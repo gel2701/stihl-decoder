@@ -1,0 +1,173 @@
+{
+  "part_number": "42821207100",
+  "planned_at": "2026-12-20T18:19:48.422Z",
+  "plan": [
+    "4282 120 7100"
+  ],
+  "marketplaces": {
+    "EBAY_NL:NL": {
+      "planned_queries": [
+        {
+          "query": "4282 120 7100",
+          "status": "DONE",
+          "attempts": 1,
+          "last_attempt_at": "2026-12-20T18:31:15.702Z",
+          "completed_at": "2026-12-20T18:31:16.095Z"
+        }
+      ],
+      "answered_queries": [
+        "4282 120 7100"
+      ],
+      "open_queries": 0,
+      "api_calls": 1,
+      "raw_results": 1,
+      "client_passed": 1,
+      "client_rejected": 0,
+      "client_rejection_reasons": {},
+      "rejected_items": [],
+      "items_seen": 0,
+      "errors": [],
+      "last_error": null,
+      "last_attempt_at": "2026-12-20T18:31:15.702Z"
+    },
+    "EBAY_NL:DE": {
+      "planned_queries": [
+        {
+          "query": "4282 120 7100",
+          "status": "DONE",
+          "attempts": 1,
+          "last_attempt_at": "2026-12-20T18:31:16.095Z",
+          "completed_at": "2026-12-20T18:31:17.068Z"
+        }
+      ],
+      "answered_queries": [
+        "4282 120 7100"
+      ],
+      "open_queries": 0,
+      "api_calls": 1,
+      "raw_results": 1,
+      "client_passed": 1,
+      "client_rejected": 0,
+      "client_rejection_reasons": {},
+      "rejected_items": [],
+      "items_seen": 0,
+      "errors": [],
+      "last_error": null,
+      "last_attempt_at": "2026-12-20T18:31:16.095Z"
+    },
+    "EBAY_DE:DE": {
+      "planned_queries": [
+        {
+          "query": "4282 120 7100",
+          "status": "DONE",
+          "attempts": 1,
+          "last_attempt_at": "2026-12-20T18:31:17.068Z",
+          "completed_at": "2026-12-20T18:31:18.311Z"
+        }
+      ],
+      "answered_queries": [
+        "4282 120 7100"
+      ],
+      "open_queries": 0,
+      "api_calls": 1,
+      "raw_results": 1,
+      "client_passed": 1,
+      "client_rejected": 0,
+      "client_rejection_reasons": {},
+      "rejected_items": [],
+      "items_seen": 0,
+      "errors": [],
+      "last_error": null,
+      "last_attempt_at": "2026-12-20T18:31:17.068Z"
+    },
+    "EBAY_DE:NL": {
+      "planned_queries": [
+        {
+          "query": "4282 120 7100",
+          "status": "DONE",
+          "attempts": 1,
+          "last_attempt_at": "2026-12-20T18:31:18.311Z",
+          "completed_at": "2026-12-20T18:31:19.252Z"
+        }
+      ],
+      "answered_queries": [
+        "4282 120 7100"
+      ],
+      "open_queries": 0,
+      "api_calls": 1,
+      "raw_results": 1,
+      "client_passed": 1,
+      "client_rejected": 0,
+      "client_rejection_reasons": {},
+      "rejected_items": [],
+      "items_seen": 0,
+      "errors": [],
+      "last_error": null,
+      "last_attempt_at": "2026-12-20T18:31:18.311Z"
+    }
+  },
+  "candidates": {
+    "active": [],
+    "review": [],
+    "rejected": [
+      {
+        "part_number": "42821207100",
+        "marketplace": "EBAY_NL",
+        "vendor": "ALL",
+        "item_id": "v1|407091184786|0",
+        "title": "BOSCH Inspektionspaket Filterset für Nissan Primera Hatchback 2.0 TD",
+        "mpn": "",
+        "reason": "validation_failed",
+        "primary_reason": "PART_NUMBER_MISMATCH",
+        "reason_codes": [
+          "PART_NUMBER_MISMATCH"
+        ],
+        "match_type": "CONTRADICTORY_MATCH",
+        "status": "REJECTED"
+      },
+      {
+        "part_number": "42821207100",
+        "marketplace": "EBAY_DE",
+        "vendor": "ALL",
+        "item_id": "v1|407091184786|0",
+        "title": "BOSCH Inspektionspaket Filterset für Nissan Primera Hatchback 2.0 TD",
+        "mpn": "",
+        "reason": "validation_failed",
+        "primary_reason": "PART_NUMBER_MISMATCH",
+        "reason_codes": [
+          "PART_NUMBER_MISMATCH"
+        ],
+        "match_type": "CONTRADICTORY_MATCH",
+        "status": "REJECTED"
+      }
+    ]
+  },
+  "complete": true,
+  "decision": "REJECT",
+  "phase130_rank": 205,
+  "phase130_impressions": 121,
+  "phase130_clicks": 0,
+  "phase130_priority_band": "A",
+  "phase130_focus_model": null,
+  "phase130_rationale": "GSC top-500 demand without a production buy link (rank 205, 121 impressions)",
+  "phase130_selected_at": "2026-12-20T18:19:48.422Z",
+  "status": "COMPLETED_LIVE",
+  "mode": "exact",
+  "updated_at": "2026-12-20T18:31:19.252Z",
+  "phase130_batch_id": "batch_02",
+  "phase130_live_updated_at": "2026-12-20T18:31:19.252Z",
+  "phase130_live": {
+    "timestamp": "2026-12-20T18:31:19.252Z",
+    "batch_id": "batch_02",
+    "api_calls_this_attempt": 4,
+    "search_calls": 4,
+    "get_item_calls": 0,
+    "total_calls": 4,
+    "raw_results": 4,
+    "client_passed": 4,
+    "client_rejected": 0,
+    "evidence_enriched": 0,
+    "evidence_reused": 0,
+    "errors": []
+  }
+}

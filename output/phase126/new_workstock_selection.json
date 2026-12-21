@@ -1,0 +1,27 @@
+{
+  "schema_version": "phase126-workstock-selection-v1",
+  "phase": "126",
+  "generated_at": "2026-12-18T03:23:28.453Z",
+  "status": "SELECTION_SKIPPED_INSUFFICIENT_API_CAPACITY",
+  "reason": "Quota 100 is below the 120-call safety reserve (usable budget 0); Phase 126 section 6 requires sufficient remaining API capacity before selecting a new workstock.",
+  "target_max": 750,
+  "priority_target": {
+    "P0": 0.6,
+    "P1": 0.25,
+    "P2": 0.15
+  },
+  "selected": 0,
+  "selected_by_priority": {
+    "P0": 0,
+    "P1": 0,
+    "P2": 0
+  },
+  "exclusions": {
+    "phase121_to_phase124_excluded_parts": 1400,
+    "phase125_selected_parts": 750,
+    "phase125_fully_researched_parts": 588,
+    "excluded_phase121_to_phase125_total": 2150,
+    "canonical_parts": 18480
+  },
+  "note": "The 162 blocked P1 checkpoints remain in the Phase 125 workstock. No new prioritisation list was created."
+}

@@ -23,6 +23,7 @@ import { defaultVerifiedOfferRegistry } from '../affiliate/VerifiedOfferRegistry
 import { classifyPackagingFromText } from '../affiliate/TwoGateVerifier.js';
 import { AmazonAffiliateProvider, COMMERCIAL_TIERS, extractTargetedSearchKeywords } from '../affiliate/AmazonAffiliateProvider.js';
 import { EbayAffiliateProvider } from '../affiliate/EbayAffiliateProvider.js';
+import { sameCommercialEbayOffer } from '../affiliate/EbayOfferStore.js';
 import { defaultResolverInstance } from '../affiliate/AffiliateOfferResolver.js';
 import { evaluateMarketShipping, validateMarketAffiliateUrl } from '../affiliate/MarketContext.js';
 import { isPartIndexable, getIndexablePartEntry } from '../seo/PartIndexationRegistry.js';
@@ -563,7 +564,12 @@ export function getPartAffiliateOffers(partNumber, partName = '', options = {}) 
 
     const displayMkt = marketplace === 'ebay.de' ? 'eBay.de' : 'eBay.nl';
 
-    if (!directByMarketplace.has(marketplace)) {
+    // Phase 131: keep every distinct verified eBay offer, so a second seller
+    // or a second marketplace can stay reachable as a compact alternative.
+    // consolidateOffersForDisplay still selects exactly one primary per slot
+    // and suppresses exact commercial duplicates.
+    {
+      const marketplaceOffers = directByMarketplace.get(marketplace) || [];
       const isEbayOem = /^stihl$/i.test(String(offer.brand || '').trim()) || /\b(?:genuine|original|origineel)\s+stihl\b/i.test(String(offer.title || ''));
       const ebayPkg = classifyPackagingFromText(offer.title || '', offer);
       const ebayPkgClass = offer.package_class || ebayPkg.package_class || 'SINGLE_UNIT';
@@ -581,7 +587,7 @@ export function getPartAffiliateOffers(partNumber, partName = '', options = {}) 
         is_genuine_oem: isEbayOem,
         package_class: ebayPkgClass
       }, 'nl-NL');
-      directByMarketplace.set(marketplace, [{
+      marketplaceOffers.push({
         type: 'DIRECT_EBAY_ITEM',
         provider: 'ebay',
         marketplace,
@@ -621,7 +627,8 @@ export function getPartAffiliateOffers(partNumber, partName = '', options = {}) 
         is_direct: true,
         is_verified: true,
         offer_type: 'DIRECT_EBAY_ITEM'
-      }]);
+      });
+      directByMarketplace.set(marketplace, marketplaceOffers);
     }
   }
 
@@ -806,15 +813,29 @@ export function consolidateOffersForDisplay(multiOfferOrArray, options = {}) {
   for (const o of directOffers) registerShown(o);
 
   const alternativeOffers = [];
+  const shownOffers = [...directOffers];
   let suppressedDuplicates = 0;
   for (const o of sortedDirect) {
     if (directOfferObjects.has(o)) continue;
     const { prov, mkt, asin, oemTier, pkgKey } = slotParts(o);
-    // Phase 118 scope is Amazon: the existing eBay comparison display stays
-    // exactly as it was (one primary per eBay slot, no extra eBay alternatives).
-    if (prov !== 'amazon') continue;
     if (shownIdentities.has(identityOf(o))) {
       suppressedDuplicates += 1;
+      continue;
+    }
+    if (prov === 'ebay') {
+      // Phase 131: a different seller, GTIN, MPN, marketplace or package form
+      // is a distinct buy option; a renewed copy from the same seller is not.
+      if (shownOffers.some((shown) => String(shown.provider || '').toLowerCase() === 'ebay' && sameCommercialEbayOffer(o, shown))) {
+        suppressedDuplicates += 1;
+        continue;
+      }
+      registerShown(o);
+      shownOffers.push(o);
+      alternativeOffers.push({
+        ...o,
+        cta_label: labelFor(o, true),
+        alternative_label: alternativeLabelFor(o)
+      });
       continue;
     }
     // The same ASIN on a second marketplace is the same physical offer copy.
@@ -829,6 +850,7 @@ export function consolidateOffersForDisplay(multiOfferOrArray, options = {}) {
       continue;
     }
     registerShown(o);
+    shownOffers.push(o);
     alternativeOffers.push({
       ...o,
       cta_label: labelFor(o, true),

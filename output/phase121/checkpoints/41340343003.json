@@ -1,0 +1,122 @@
+{
+  "part_number": "41340343003",
+  "planned_at": "2026-12-16T23:49:55.620Z",
+  "plan": [
+    "4134 034 3003",
+    "41340343003",
+    "STIHL 41340343003"
+  ],
+  "marketplaces": {
+    "EBAY_NL": {
+      "planned_queries": [
+        {
+          "query": "4134 034 3003",
+          "status": "DONE",
+          "attempts": 1,
+          "last_attempt_at": "2026-12-16T23:49:55.620Z",
+          "completed_at": "2026-12-16T23:49:56.090Z"
+        },
+        {
+          "query": "41340343003",
+          "status": "DONE",
+          "attempts": 1,
+          "last_attempt_at": "2026-12-16T23:49:56.090Z",
+          "completed_at": "2026-12-16T23:49:57.074Z"
+        },
+        {
+          "query": "STIHL 41340343003",
+          "status": "DONE",
+          "attempts": 1,
+          "last_attempt_at": "2026-12-16T23:49:57.074Z",
+          "completed_at": "2026-12-16T23:49:57.973Z"
+        }
+      ],
+      "answered_queries": [
+        "4134 034 3003",
+        "41340343003",
+        "STIHL 41340343003"
+      ],
+      "open_queries": 0,
+      "api_calls": 3,
+      "raw_results": 1,
+      "client_passed": 1,
+      "client_rejected": 0,
+      "client_rejection_reasons": {},
+      "rejected_items": [],
+      "items_seen": 0,
+      "errors": [],
+      "last_error": null,
+      "last_attempt_at": "2026-12-16T23:49:57.074Z"
+    },
+    "EBAY_DE": {
+      "planned_queries": [
+        {
+          "query": "4134 034 3003",
+          "status": "DONE",
+          "attempts": 1,
+          "last_attempt_at": "2026-12-16T23:49:57.973Z",
+          "completed_at": "2026-12-16T23:49:59.055Z"
+        },
+        {
+          "query": "41340343003",
+          "status": "DONE",
+          "attempts": 1,
+          "last_attempt_at": "2026-12-16T23:49:59.055Z",
+          "completed_at": "2026-12-16T23:50:00.146Z"
+        },
+        {
+          "query": "STIHL 41340343003",
+          "status": "DONE",
+          "attempts": 1,
+          "last_attempt_at": "2026-12-16T23:50:00.146Z",
+          "completed_at": "2026-12-16T23:50:01.224Z"
+        }
+      ],
+      "answered_queries": [
+        "4134 034 3003",
+        "41340343003",
+        "STIHL 41340343003"
+      ],
+      "open_queries": 0,
+      "api_calls": 3,
+      "raw_results": 5,
+      "client_passed": 0,
+      "client_rejected": 5,
+      "client_rejection_reasons": {
+        "PART_NUMBER_MISMATCH": 4,
+        "CONFLICTING_TITLE_PART_NUMBER": 1
+      },
+      "rejected_items": [],
+      "items_seen": 0,
+      "errors": [],
+      "last_error": null,
+      "last_attempt_at": "2026-12-16T23:50:00.146Z"
+    }
+  },
+  "candidates": {
+    "active": [],
+    "review": [],
+    "rejected": [
+      {
+        "part_number": "41340343003",
+        "marketplace": "EBAY_NL",
+        "vendor": "ALL",
+        "item_id": "v1|287226736894|0",
+        "title": "35mm x 1.2mm Piston Ring Fit Stihl FS120 R FS160 FS300 BT 120C 4134 034 3003",
+        "mpn": "4119 034 3005,41190343005,4119 034 3001",
+        "reason": "validation_failed",
+        "primary_reason": "CONFLICTING_MPN",
+        "reason_codes": [
+          "CONFLICTING_MPN",
+          "CONTRADICTORY_MATCH"
+        ],
+        "match_type": "CONTRADICTORY_MATCH",
+        "status": "REJECTED"
+      }
+    ]
+  },
+  "complete": true,
+  "decision": "REJECT",
+  "mode": "exact",
+  "updated_at": "2026-12-16T23:50:01.740Z"
+}

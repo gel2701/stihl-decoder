@@ -54,10 +54,11 @@ export const DEFAULT_EVIDENCE_MAX_AGE_MS = 30 * 24 * 60 * 60 * 1000;
 export function buildBrowseDeliveryEvidence(params = {}) {
   const httpStatus = Number.isFinite(Number(params.httpStatus)) ? Number(params.httpStatus) : null;
   const applied = params.applied === true;
+  const deliveryCountry = String(params.deliveryCountry || DELIVERY_COUNTRY).toUpperCase();
   return {
     source: SHIPPING_EVIDENCE_SOURCES.BROWSE_DELIVERY_COUNTRY_FILTER,
-    delivery_country: DELIVERY_COUNTRY,
-    filter: params.filter || BROWSE_DELIVERY_FILTER,
+    delivery_country: deliveryCountry,
+    filter: params.filter || `deliveryCountry:${deliveryCountry}`,
     marketplace: params.marketplaceId || null,
     api_status: httpStatus,
     confirmed: applied && (httpStatus === null || httpStatus === 200),

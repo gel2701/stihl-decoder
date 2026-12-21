@@ -46,6 +46,7 @@ import { measureCatalogCoverage } from './scripts/measure_catalog_coverage.mjs';
 import { logStihlEvent, EVENT_TYPES, getOutboundTelemetrySummary, isBotUserAgent } from './src/components/AnalyticsTracker.js';
 import { detectAutomatedClient } from './src/analytics/AffiliateClickIntegrity.js';
 import { normalizeAffiliateClickFields } from './src/analytics/AffiliateClickFields.js';
+import { normalizeSearchIntentTelemetry } from './src/analytics/SearchIntentNormalizer.js';
 import { getAffiliateOverview } from './src/analytics/AffiliateOverviewReader.js';
 import { renderBreadcrumbsHtml } from './src/components/Breadcrumbs.js';
 import { AffiliateOfferResolver } from './src/affiliate/AffiliateOfferResolver.js';
@@ -221,6 +222,7 @@ const PUBLIC_ROOT_FILES = new Set([
   'favicon-192x192.png',
   'favicon-512x512.png',
   'apple-touch-icon.png',
+  'og-image.png',
   'site.webmanifest'
 ]);
 const PUBLIC_PREFIXES = ['/css/'];
@@ -459,6 +461,22 @@ const server = http.createServer(async (req, res) => {
   const forwardedProto = (req.headers['x-forwarded-proto'] || 'https').toLowerCase();
   const urlObj = new URL(req.url, `http://${forwardedHost}`);
   let pathname = urlObj.pathname;
+
+  // 0. Canonical production host + protocol. Any request that reaches the app
+  // on the apex host or over plain HTTP gets one permanent redirect directly
+  // to https://www.stihldecoder.nl, preserving path and query string.
+  const canonicalHost = forwardedHost.split(',')[0].trim().replace(/:\d+$/, '');
+  const canonicalProto = forwardedProto.split(',')[0].trim().toLowerCase();
+  if (canonicalHost === 'stihldecoder.nl' || canonicalHost === PRIMARY_HOST) {
+    if (canonicalHost !== PRIMARY_HOST || canonicalProto === 'http') {
+      res.writeHead(301, { Location: `${PRIMARY_ORIGIN}${urlObj.pathname}${urlObj.search}` });
+      res.end();
+      return;
+    }
+  }
+
+  // 0b. Host redirects (apex -> www) are also handled by Render Edge CDN;
+  // the application fallback above keeps the same target when reached directly.
 
   // Diagnostic Logging for Forensics (NO PII)
   if (process.env.NODE_ENV === 'production' || process.env.DEBUG_REDIRECTS) {
@@ -883,17 +901,18 @@ const server = http.createServer(async (req, res) => {
     const searchResults = searchIntelligentParts(q, searchFilters, { database, page, limit });
 
     if (q && q.length >= 2) {
-      if (searchResults.total_matches > 0) {
-        logStihlEvent(EVENT_TYPES.PARTS_SEARCH_RESULTS, {
-          query: q,
-          total_matches: searchResults.total_matches,
-          page,
-          is_exact_part_lookup: searchResults.is_exact_part_lookup
-        }, req.headers['user-agent']);
-      } else {
-        logStihlEvent(EVENT_TYPES.PARTS_SEARCH_NO_RESULTS, {
-          query: q
-        }, req.headers['user-agent']);
+      const safeIntent = normalizeSearchIntentTelemetry({
+        query: q,
+        results: searchResults.results || [],
+        totalMatches: searchResults.total_matches,
+        isExactPartLookup: searchResults.is_exact_part_lookup === true
+      });
+      if (safeIntent) {
+        logStihlEvent(
+          searchResults.total_matches > 0 ? EVENT_TYPES.PARTS_SEARCH_RESULTS : EVENT_TYPES.PARTS_SEARCH_NO_RESULTS,
+          { ...safeIntent, page_path: '/api/parts-search' },
+          req.headers['user-agent']
+        );
       }
     }
 
@@ -1811,18 +1830,22 @@ const server = http.createServer(async (req, res) => {
           const normNo = PartNormalizer.normalizePartNumber(q);
           const resolvedPart = normNo ? PartCatalogResolver.resolvePartNumber(normNo, database) : null;
           const searchRes = resolvedPart ? [resolvedPart] : (normNo ? [] : PartCatalogResolver.searchParts(q, 1));
-          if (searchRes.length > 0) {
-            logStihlEvent(EVENT_TYPES.PARTS_SEARCH_RESULTS, {
-              query_type: normNo ? 'part_number' : 'text_search',
-              result_count: searchRes.length
-            }, req.headers['user-agent']);
-          } else {
-            logStihlEvent(EVENT_TYPES.PARTS_SEARCH_NO_RESULTS, {
-              query_type: normNo ? 'part_number' : 'text_search'
-            }, req.headers['user-agent']);
+          const safeIntent = normalizeSearchIntentTelemetry({
+            query: q,
+            results: searchRes,
+            totalMatches: searchRes.length,
+            isExactPartLookup: Boolean(normNo),
+            resolvedPart: resolvedPart || null
+          });
+          if (safeIntent) {
+            logStihlEvent(
+              searchRes.length > 0 ? EVENT_TYPES.PARTS_SEARCH_RESULTS : EVENT_TYPES.PARTS_SEARCH_NO_RESULTS,
+              { ...safeIntent, page_path: '/onderdelen/' },
+              req.headers['user-agent']
+            );
           }
         } else {
-          logStihlEvent(EVENT_TYPES.PART_SEARCH, { query: q }, req.headers['user-agent']);
+          logStihlEvent(EVENT_TYPES.PART_SEARCH, { page_path: '/onderdelen/' }, req.headers['user-agent']);
         }
       }
       res.writeHead(200, { 'Content-Type': 'text/html; charset=UTF-8' });
@@ -2577,8 +2600,9 @@ const server = http.createServer(async (req, res) => {
   <link rel="stylesheet" href="/css/styles.css">
 </head>
 <body class="bg-gray-950 text-gray-100 min-h-screen flex flex-col font-sans">
+  <a class="skip-link" href="#main-content">Naar de hoofdinhoud</a>
   <header class="border-b border-gray-800 bg-gray-900/80 p-4">
-    <div class="max-w-6xl mx-auto flex items-center justify-between">
+    <div class="max-w-6xl mx-auto px-4 flex flex-wrap items-center justify-between gap-2">
       <a href="/" class="text-xl font-bold text-white flex items-center gap-2">
         <span class="w-8 h-8 rounded bg-orange-600 flex items-center justify-center font-black">S</span>
         STIHL Decoder
@@ -2586,7 +2610,7 @@ const server = http.createServer(async (req, res) => {
       <a href="/" class="text-xs text-orange-400 font-bold hover:underline">← Terug naar Zoeken</a>
     </div>
   </header>
-  <main class="max-w-4xl mx-auto px-4 py-8 flex-1 w-full space-y-6">
+  <main id="main-content" class="max-w-4xl mx-auto px-4 py-8 flex-1 w-full space-y-6">
     <article class="bg-gray-900 border border-gray-800 rounded-2xl p-6 sm:p-8 space-y-4">
       <span class="px-3 py-1 rounded-full text-xs font-mono font-bold bg-orange-500/20 text-orange-400 border border-orange-500/30">Waardestatus</span>
       <h1 class="text-3xl font-extrabold text-white">${valuationState.titleLabel}</h1>
@@ -2630,11 +2654,16 @@ const server = http.createServer(async (req, res) => {
     }
 
     const etag = `W/"${stats.size}-${Math.floor(stats.mtimeMs)}"`;
+    const isVersionedAsset = urlObj.searchParams.has('v');
+    const isVendorAsset = pathname.startsWith('/vendor/');
     let cacheControl = 'public, max-age=0, must-revalidate';
-    if (ext === '.css' || ext === '.js' || ext === '.mjs') {
-      cacheControl = 'public, max-age=3600, stale-while-revalidate=86400';
+    if (isVendorAsset || (isVersionedAsset && (ext === '.css' || ext === '.js' || ext === '.mjs'))) {
+      // Content-hashed URLs and pinned vendor bundles never change in place.
+      cacheControl = 'public, max-age=31536000, immutable';
+    } else if (ext === '.css' || ext === '.js' || ext === '.mjs') {
+      cacheControl = 'public, max-age=86400, stale-while-revalidate=604800';
     } else if (ext === '.png' || ext === '.ico' || ext === '.svg' || ext === '.webp' || ext === '.jpg' || ext === '.jpeg' || ext === '.woff2' || ext === '.webmanifest') {
-      cacheControl = 'public, max-age=604800, stale-while-revalidate=86400';
+      cacheControl = 'public, max-age=2592000, stale-while-revalidate=604800';
     }
 
     if (req.headers['if-none-match'] === etag) {
@@ -2680,7 +2709,7 @@ const server = http.createServer(async (req, res) => {
 function renderPartNumberHubHtml(database, baseUrl) {
   const verifiedSeries = getVerifiedPartsBySeries();
   const seriesCodes = [...new Set([...getCanonicalPartSeriesCodes(database), ...verifiedSeries.keys()])].sort();
-  const seriesCards = seriesCodes.map((code) => {
+  const seriesCardHtml = seriesCodes.map((code) => {
     const models = (database.models || []).filter((m) => m.series_code === code);
     const verifiedPartCount = (verifiedSeries.get(code) || []).length;
     const modelPreview = models.slice(0, 3).map((m) => m.model_name).join(', ') + (models.length > 3 ? '...' : '');
@@ -2694,7 +2723,21 @@ function renderPartNumberHubHtml(database, baseUrl) {
         ${verifiedPartCount > 0 ? `<span class="text-2xs text-emerald-400 block">${verifiedPartCount} geverifieerde onderdelen</span>` : ''}
       </a>
     `;
-  }).join('');
+  });
+  const initialSeriesCards = seriesCardHtml.slice(0, 18).join('');
+  const remainingSeriesCards = seriesCardHtml.slice(18).join('');
+  const indexableParts = getAllIndexablePartsList();
+  const partCardHtml = indexableParts.map(p => `
+            <a href="/onderdeelnummer/${p.part_number}/" class="bg-gray-900/60 p-2.5 rounded-lg border border-gray-800/80 hover:border-orange-500/50 transition flex justify-between items-center group">
+              <div>
+                <span class="font-mono font-bold text-orange-400 block group-hover:underline">${p.part_number_display}</span>
+                <span class="text-gray-400 text-3xs">${p.clean_name || 'Vervangingsonderdeel'}</span>
+              </div>
+              <span class="text-gray-500 group-hover:text-orange-400 text-xs">→</span>
+            </a>
+          `);
+  const initialPartCards = partCardHtml.slice(0, 24).join('');
+  const remainingPartCards = partCardHtml.slice(24).join('');
 
   // Curated popular & high-intent priority models with parts catalog support
   const popularSlugs = ['ms-210', 'ms-261', 'ms-440', 'br-600', 'bg-86', 'ms-200', 'ms-170', 'fs-55'];
@@ -2764,6 +2807,7 @@ ${JSON.stringify(jsonLd, null, 2)}
   <link rel="stylesheet" href="/css/styles.css">
 </head>
 <body class="bg-gray-950 text-gray-100 min-h-screen flex flex-col font-sans">
+  <a class="skip-link" href="#main-content">Naar de hoofdinhoud</a>
   <header class="border-b border-gray-800 bg-gray-900/80 p-4">
     <div class="max-w-6xl mx-auto px-4 py-4 flex items-center justify-between">
       <a href="/" class="text-xl font-bold text-white flex items-center gap-2">
@@ -2773,7 +2817,7 @@ ${JSON.stringify(jsonLd, null, 2)}
       <a href="/" class="text-xs text-orange-400 font-bold hover:underline">← Terug naar Zoeken</a>
     </div>
   </header>
-  <main class="max-w-4xl mx-auto px-4 py-8 flex-1 w-full space-y-6">
+  <main id="main-content" class="max-w-4xl mx-auto px-4 py-8 flex-1 w-full space-y-6">
     ${breadcrumbsHtml}
     <article class="bg-gray-900 border border-gray-800 rounded-2xl p-6 space-y-6">
       <div class="space-y-2">
@@ -2804,8 +2848,18 @@ ${JSON.stringify(jsonLd, null, 2)}
           <span class="text-2xs font-mono text-orange-400 bg-orange-500/10 px-2 py-0.5 rounded">${seriesCodes.length} series</span>
         </h2>
         <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 text-xs">
-          ${seriesCards}
+          ${initialSeriesCards}
         </div>
+        ${remainingSeriesCards ? `
+        <details class="bg-gray-900/40 border border-gray-800 rounded-xl px-3">
+          <summary class="cursor-pointer py-2.5 min-h-[44px] text-xs font-semibold text-orange-300 hover:text-orange-200">
+            Toon alle ${seriesCardHtml.length} series <span class="font-mono text-2xs text-gray-400">(+${seriesCardHtml.length - 18} meer)</span>
+          </summary>
+          <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 text-xs pb-3">
+            ${remainingSeriesCards}
+          </div>
+        </details>
+        ` : ''}
       </div>
 
       ${popularModelLinks ? `
@@ -2821,20 +2875,22 @@ ${JSON.stringify(jsonLd, null, 2)}
       <div class="space-y-3 pt-4 border-t border-gray-800">
         <h2 class="text-lg font-bold text-white flex items-center gap-2">
           <span>Gedocumenteerde Onderdelen (Canonieke Catalogus)</span>
-          <span class="text-2xs font-mono text-orange-400 bg-orange-500/10 px-2 py-0.5 rounded">${getAllIndexablePartsList().length} onderdelen</span>
+          <span class="text-2xs font-mono text-orange-400 bg-orange-500/10 px-2 py-0.5 rounded">${indexableParts.length} onderdelen</span>
         </h2>
         <p class="text-xs text-gray-400">Bekijk compatibiliteit en montagedetails van geselecteerde canonieke STIHL onderdelen:</p>
         <div class="grid grid-cols-1 sm:grid-cols-2 sm:grid-cols-3 gap-2.5 text-xs">
-          ${getAllIndexablePartsList().map(p => `
-            <a href="/onderdeelnummer/${p.part_number}/" class="bg-gray-900/60 p-2.5 rounded-lg border border-gray-800/80 hover:border-orange-500/50 transition flex justify-between items-center group">
-              <div>
-                <span class="font-mono font-bold text-orange-400 block group-hover:underline">${p.part_number_display}</span>
-                <span class="text-gray-400 text-3xs">${p.clean_name || 'Vervangingsonderdeel'}</span>
-              </div>
-              <span class="text-gray-500 group-hover:text-orange-400 text-xs">→</span>
-            </a>
-          `).join('')}
+          ${initialPartCards}
         </div>
+        ${remainingPartCards ? `
+        <details class="bg-gray-900/40 border border-gray-800 rounded-xl px-3">
+          <summary class="cursor-pointer py-2.5 min-h-[44px] text-xs font-semibold text-orange-300 hover:text-orange-200">
+            Toon alle ${indexableParts.length} gedocumenteerde onderdelen <span class="font-mono text-2xs text-gray-400">(+${indexableParts.length - 24} meer)</span>
+          </summary>
+          <div class="grid grid-cols-1 sm:grid-cols-2 sm:grid-cols-3 gap-2.5 text-xs pb-3">
+            ${remainingPartCards}
+          </div>
+        </details>
+        ` : ''}
       </div>
     </article>
   </main>
@@ -2957,6 +3013,7 @@ ${JSON.stringify(jsonLd, null, 2)}
   <link rel="stylesheet" href="/css/styles.css">
 </head>
 <body class="bg-gray-950 text-gray-100 min-h-screen flex flex-col font-sans">
+  <a class="skip-link" href="#main-content">Naar de hoofdinhoud</a>
   <header class="border-b border-gray-800 bg-gray-900/80 p-4">
     <div class="max-w-6xl mx-auto px-4 py-4 flex items-center justify-between">
       <a href="/" class="text-xl font-bold text-white flex items-center gap-2">
@@ -2966,7 +3023,7 @@ ${JSON.stringify(jsonLd, null, 2)}
       <a href="/onderdeelnummer/" class="text-xs text-orange-400 font-bold hover:underline">← Alle Onderdeelnummers</a>
     </div>
   </header>
-  <main class="max-w-4xl mx-auto px-4 py-8 flex-1 w-full space-y-6">
+  <main id="main-content" class="max-w-4xl mx-auto px-4 py-8 flex-1 w-full space-y-6">
     ${breadcrumbsHtml}
     <article class="bg-gray-900 border border-gray-800 rounded-2xl p-6 space-y-4">
       <span class="px-3 py-1 rounded-full text-xs font-mono font-bold bg-orange-500/20 text-orange-400 border border-orange-500/30">Serie Code: ${seriesCode}</span>
@@ -3179,8 +3236,9 @@ function renderNotFound(res) {
   <link rel="stylesheet" href="/css/styles.css">
 </head>
 <body class="bg-gray-950 text-gray-100 min-h-screen flex flex-col font-sans">
+  <a class="skip-link" href="#main-content">Naar de hoofdinhoud</a>
   <header class="border-b border-gray-800 bg-gray-900/80 p-4">
-    <div class="max-w-6xl mx-auto flex items-center justify-between">
+    <div class="max-w-6xl mx-auto px-4 flex flex-wrap items-center justify-between gap-2">
       <a href="/" class="text-xl font-bold text-white flex items-center gap-2">
         <span class="w-8 h-8 rounded bg-orange-600 flex items-center justify-center font-black">S</span>
         STIHL Decoder
@@ -3188,7 +3246,7 @@ function renderNotFound(res) {
       <a href="/" class="text-xs text-orange-400 font-bold hover:underline">← Terug naar Home</a>
     </div>
   </header>
-  <main class="max-w-2xl mx-auto px-4 py-16 flex-1 w-full text-center space-y-6">
+  <main id="main-content" class="max-w-2xl mx-auto px-4 py-16 flex-1 w-full text-center space-y-6">
     <div class="inline-flex p-4 rounded-full bg-orange-500/10 text-orange-400 border border-orange-500/20 text-3xl font-black">
       404
     </div>

@@ -1,0 +1,67 @@
+{
+  "schema_version": "phase126-coverage-after-v1",
+  "phase": "126",
+  "generated_at": "2026-12-18T03:33:16.379Z",
+  "snapshot_generated_at": "2026-12-18T03:33:13.584Z",
+  "production_commit": "94dd799d154b519532ed1ae22fd12edd4debd85d",
+  "source": "production_snapshot",
+  "baseline_strict": {
+    "nl_total": 7631,
+    "de_total": 3916,
+    "combined_total": 7775,
+    "both_count": 3772,
+    "nl_only_count": 3859,
+    "de_only_count": 144,
+    "neither_count": 10705
+  },
+  "strict_measured": {
+    "nl_total": 7631,
+    "de_total": 3916,
+    "combined_total": 7775,
+    "both_count": 3772,
+    "nl_only_count": 3859,
+    "de_only_count": 144,
+    "neither_count": 10705
+  },
+  "delta": {
+    "nl_total": 0,
+    "de_total": 0,
+    "combined_total": 0,
+    "both_count": 0,
+    "nl_only_count": 0,
+    "de_only_count": 0,
+    "neither_count": 0
+  },
+  "snapshot_metrics": {
+    "unique_parts_count": 7775,
+    "nl_unique_parts_count": 7631,
+    "de_unique_parts_count": 3916,
+    "both_markets_parts_count": 3772,
+    "nl_only_parts_count": 3859,
+    "de_only_parts_count": 144,
+    "ebay_active_offers_count": 13927,
+    "ebay_active_parts_count": 6309,
+    "amazon_active_offers_count": 3600,
+    "amazon_active_parts_count": 2180,
+    "active_offers_total": 17527
+  },
+  "first_buy_opportunities": {
+    "nl": 0,
+    "de": 0,
+    "combined": 0,
+    "extra_active_on_buyable_parts": 0,
+    "new_unique_ebay_parts": 0
+  },
+  "amazon_unchanged": true,
+  "coverage_retained": {
+    "baseline_nl": 7631,
+    "baseline_de": 3916,
+    "baseline_combined": 7775,
+    "after_nl": 7631,
+    "after_de": 3916,
+    "after_combined": 7775,
+    "no_nl_loss": true,
+    "no_de_loss": true,
+    "no_combined_loss": true
+  }
+}

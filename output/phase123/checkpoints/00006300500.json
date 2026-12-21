@@ -1,0 +1,593 @@
+{
+  "part_number": "00006300500",
+  "phase123_group": "P0",
+  "planned_at": "2026-12-17T01:58:57.733Z",
+  "plan": [
+    "0000 630 0500"
+  ],
+  "marketplaces": {
+    "EBAY_NL:NL": {
+      "planned_queries": [
+        {
+          "query": "0000 630 0500",
+          "status": "DONE",
+          "attempts": 1,
+          "last_attempt_at": "2026-12-17T01:58:57.733Z",
+          "completed_at": "2026-12-17T01:58:58.747Z"
+        }
+      ],
+      "answered_queries": [
+        "0000 630 0500"
+      ],
+      "open_queries": 0,
+      "api_calls": 1,
+      "raw_results": 10,
+      "client_passed": 10,
+      "client_rejected": 0,
+      "client_rejection_reasons": {},
+      "rejected_items": [],
+      "items_seen": 0,
+      "errors": [],
+      "last_error": null,
+      "last_attempt_at": "2026-12-17T01:58:57.733Z"
+    },
+    "EBAY_NL:DE": {
+      "planned_queries": [
+        {
+          "query": "0000 630 0500",
+          "status": "DONE",
+          "attempts": 1,
+          "last_attempt_at": "2026-12-17T01:58:58.747Z",
+          "completed_at": "2026-12-17T01:58:59.689Z"
+        }
+      ],
+      "answered_queries": [
+        "0000 630 0500"
+      ],
+      "open_queries": 0,
+      "api_calls": 1,
+      "raw_results": 10,
+      "client_passed": 10,
+      "client_rejected": 0,
+      "client_rejection_reasons": {},
+      "rejected_items": [],
+      "items_seen": 0,
+      "errors": [],
+      "last_error": null,
+      "last_attempt_at": "2026-12-17T01:58:58.747Z"
+    },
+    "EBAY_DE:DE": {
+      "planned_queries": [
+        {
+          "query": "0000 630 0500",
+          "status": "DONE",
+          "attempts": 1,
+          "last_attempt_at": "2026-12-17T01:58:59.689Z",
+          "completed_at": "2026-12-17T01:59:00.780Z"
+        }
+      ],
+      "answered_queries": [
+        "0000 630 0500"
+      ],
+      "open_queries": 0,
+      "api_calls": 1,
+      "raw_results": 6,
+      "client_passed": 6,
+      "client_rejected": 0,
+      "client_rejection_reasons": {},
+      "rejected_items": [],
+      "items_seen": 0,
+      "errors": [],
+      "last_error": null,
+      "last_attempt_at": "2026-12-17T01:58:59.689Z"
+    },
+    "EBAY_DE:NL": {
+      "planned_queries": [
+        {
+          "query": "0000 630 0500",
+          "status": "DONE",
+          "attempts": 1,
+          "last_attempt_at": "2026-12-17T01:59:00.780Z",
+          "completed_at": "2026-12-17T01:59:01.734Z"
+        }
+      ],
+      "answered_queries": [
+        "0000 630 0500"
+      ],
+      "open_queries": 0,
+      "api_calls": 1,
+      "raw_results": 3,
+      "client_passed": 3,
+      "client_rejected": 0,
+      "client_rejection_reasons": {},
+      "rejected_items": [],
+      "items_seen": 0,
+      "errors": [],
+      "last_error": null,
+      "last_attempt_at": "2026-12-17T01:59:00.780Z"
+    }
+  },
+  "candidates": {
+    "active": [
+      {
+        "part_number": "00006300500",
+        "marketplace": "EBAY_DE",
+        "marketplaceId": "EBAY_DE",
+        "vendor": "ALL",
+        "decision": "ACCEPT",
+        "status": "ACTIVE",
+        "match_type": "EXACT_MPN",
+        "match_basis": "MPN_EXACT",
+        "item_id": "v1|376025543917|0",
+        "title": "STIHL APO 030 BENZINABSAUGPUMPE 0000 630 0500 | 886661626984",
+        "mpn": "0000 630 0500",
+        "brand": "STIHL",
+        "manufacturer": "",
+        "gtin": "886661626984",
+        "seller_name": "kubtec-performance*",
+        "price": 25.13,
+        "item_price": 25.13,
+        "currency": "EUR",
+        "shipping_cost": 5.9,
+        "shipping_cost_nl": null,
+        "shipping_cost_de": 5.9,
+        "ships_to_nl": false,
+        "ships_to_de": true,
+        "shipping_status": "SHIPPING_UNKNOWN",
+        "shipping_status_de": "SHIPS_TO_DE_CONFIRMED",
+        "shipping_destinations_de": [],
+        "shipping_evidence": {
+          "checked_at": "2026-12-17T01:59:02.125Z",
+          "delivery_country": "NL",
+          "confirmed": false,
+          "delivered": false,
+          "confirmed_at": null,
+          "destinations": [],
+          "explicit_destinations": [],
+          "excluded_destinations": [],
+          "browse_delivery": null,
+          "sources": [],
+          "status_source": null
+        },
+        "shipping_evidence_de": {
+          "checked_at": "2026-12-17T01:59:02.125Z",
+          "delivery_country": "DE",
+          "confirmed": true,
+          "delivered": true,
+          "confirmed_at": "2026-12-17T01:59:00.780Z",
+          "destinations": [],
+          "explicit_destinations": [],
+          "excluded_destinations": [],
+          "browse_delivery": {
+            "source": "BROWSE_DELIVERY_COUNTRY_FILTER",
+            "delivery_country": "DE",
+            "filter": "deliveryCountry:DE",
+            "marketplace": "EBAY_DE",
+            "api_status": 200,
+            "confirmed": true,
+            "confirmed_at": "2026-12-17T01:59:00.780Z",
+            "item_count": 6,
+            "queries": [
+              "0000 630 0500"
+            ],
+            "end_user_context": "affiliateCampaignId=5339245312,contextualLocation=country%3DDE%2Czip%3D10115"
+          },
+          "sources": [
+            {
+              "source": "BROWSE_DELIVERY_COUNTRY_FILTER",
+              "delivery_country": "DE",
+              "filter": "deliveryCountry:DE",
+              "marketplace": "EBAY_DE",
+              "api_status": 200,
+              "confirmed": true,
+              "confirmed_at": "2026-12-17T01:59:00.780Z",
+              "reused": true
+            }
+          ],
+          "status_source": "BROWSE_DELIVERY_COUNTRY_FILTER"
+        },
+        "last_shipping_verified_de": "2026-12-17T01:59:00.780Z",
+        "shipping_nl_decision": "SHIPPING_UNKNOWN",
+        "shipping_de_decision": "SHIPS_TO_DE_CONFIRMED",
+        "shipping_nl_evidence": {
+          "checked_at": "2026-12-17T01:59:02.125Z",
+          "delivery_country": "NL",
+          "confirmed": false,
+          "delivered": false,
+          "confirmed_at": null,
+          "destinations": [],
+          "explicit_destinations": [],
+          "excluded_destinations": [],
+          "browse_delivery": null,
+          "sources": [],
+          "status_source": null
+        },
+        "shipping_de_evidence": {
+          "checked_at": "2026-12-17T01:59:02.125Z",
+          "delivery_country": "DE",
+          "confirmed": true,
+          "delivered": true,
+          "confirmed_at": "2026-12-17T01:59:00.780Z",
+          "destinations": [],
+          "explicit_destinations": [],
+          "excluded_destinations": [],
+          "browse_delivery": {
+            "source": "BROWSE_DELIVERY_COUNTRY_FILTER",
+            "delivery_country": "DE",
+            "filter": "deliveryCountry:DE",
+            "marketplace": "EBAY_DE",
+            "api_status": 200,
+            "confirmed": true,
+            "confirmed_at": "2026-12-17T01:59:00.780Z",
+            "item_count": 6,
+            "queries": [
+              "0000 630 0500"
+            ],
+            "end_user_context": "affiliateCampaignId=5339245312,contextualLocation=country%3DDE%2Czip%3D10115"
+          },
+          "sources": [
+            {
+              "source": "BROWSE_DELIVERY_COUNTRY_FILTER",
+              "delivery_country": "DE",
+              "filter": "deliveryCountry:DE",
+              "marketplace": "EBAY_DE",
+              "api_status": 200,
+              "confirmed": true,
+              "confirmed_at": "2026-12-17T01:59:00.780Z",
+              "reused": true
+            }
+          ],
+          "status_source": "BROWSE_DELIVERY_COUNTRY_FILTER"
+        },
+        "shipping_destinations_nl": [],
+        "shipping_nl_publishable": false,
+        "shipping_de_publishable": true,
+        "condition": "Neu",
+        "item_url": "https://www.ebay.de/itm/376025543917?_skw=0000+630+0500&hash=item578cde74ed%3Ag%3AI3AAAeSwY8hoJatB&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+        "affiliate_url": "https://www.ebay.de/itm/376025543917?_skw=0000+630+0500&hash=item578cde74ed%3Ag%3AI3AAAeSwY8hoJatB&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+        "affiliate_url_de": "https://www.ebay.de/itm/376025543917?_skw=0000+630+0500&hash=item578cde74ed%3Ag%3AI3AAAeSwY8hoJatB&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+        "itemAffiliateWebUrl": "https://www.ebay.de/itm/376025543917?_skw=0000+630+0500&hash=item578cde74ed%3Ag%3AI3AAAeSwY8hoJatB&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+        "evidence": {
+          "product": {
+            "match_type": "EXACT_MPN",
+            "corroboration": [
+              {
+                "source": "LISTING_MPN",
+                "detail": "0000 630 0500",
+                "matched": [
+                  "00006300500"
+                ]
+              }
+            ],
+            "contradictory_part_numbers": []
+          },
+          "shipping": {
+            "checked_at": "2026-12-17T01:59:02.125Z",
+            "delivery_country": "NL",
+            "confirmed": false,
+            "delivered": false,
+            "confirmed_at": null,
+            "destinations": [],
+            "explicit_destinations": [],
+            "excluded_destinations": [],
+            "browse_delivery": null,
+            "sources": [],
+            "status_source": null
+          },
+          "shipping_de": {
+            "checked_at": "2026-12-17T01:59:02.125Z",
+            "delivery_country": "DE",
+            "confirmed": true,
+            "delivered": true,
+            "confirmed_at": "2026-12-17T01:59:00.780Z",
+            "destinations": [],
+            "explicit_destinations": [],
+            "excluded_destinations": [],
+            "browse_delivery": {
+              "source": "BROWSE_DELIVERY_COUNTRY_FILTER",
+              "delivery_country": "DE",
+              "filter": "deliveryCountry:DE",
+              "marketplace": "EBAY_DE",
+              "api_status": 200,
+              "confirmed": true,
+              "confirmed_at": "2026-12-17T01:59:00.780Z",
+              "item_count": 6,
+              "queries": [
+                "0000 630 0500"
+              ],
+              "end_user_context": "affiliateCampaignId=5339245312,contextualLocation=country%3DDE%2Czip%3D10115"
+            },
+            "sources": [
+              {
+                "source": "BROWSE_DELIVERY_COUNTRY_FILTER",
+                "delivery_country": "DE",
+                "filter": "deliveryCountry:DE",
+                "marketplace": "EBAY_DE",
+                "api_status": 200,
+                "confirmed": true,
+                "confirmed_at": "2026-12-17T01:59:00.780Z",
+                "reused": true
+              }
+            ],
+            "status_source": "BROWSE_DELIVERY_COUNTRY_FILTER"
+          },
+          "affiliate": {
+            "campaign_id": "5339245312",
+            "url_source": "itemAffiliateWebUrl"
+          }
+        },
+        "evidence_gaps": [
+          "SHIPPING_TO_NL"
+        ],
+        "checked_at": "2026-12-17T01:59:02.125Z",
+        "validation_confidence": 0.98,
+        "enrichment": "GET_ITEM"
+      }
+    ],
+    "review": [],
+    "rejected": [
+      {
+        "part_number": "00006300500",
+        "marketplace": "EBAY_NL",
+        "vendor": "ALL",
+        "item_id": "v1|336914844931|0",
+        "title": "BGA PSP7305 Hydraulikpumpe, Lenkung für RENAULT",
+        "mpn": "",
+        "reason": "validation_failed",
+        "primary_reason": "PART_NUMBER_MISMATCH",
+        "reason_codes": [
+          "PART_NUMBER_MISMATCH"
+        ],
+        "match_type": "CONTRADICTORY_MATCH",
+        "status": "REJECTED"
+      },
+      {
+        "part_number": "00006300500",
+        "marketplace": "EBAY_NL",
+        "vendor": "ALL",
+        "item_id": "v1|880166594684|0",
+        "title": "📌 HYUNDAI AIRBAG ECU Module Crash Reset 77960-TS0-B413-M1 77960-TS0-L41 📌",
+        "mpn": "",
+        "reason": "validation_failed",
+        "primary_reason": "PART_NUMBER_MISMATCH",
+        "reason_codes": [
+          "PART_NUMBER_MISMATCH"
+        ],
+        "match_type": "CONTRADICTORY_MATCH",
+        "status": "REJECTED"
+      },
+      {
+        "part_number": "00006300500",
+        "marketplace": "EBAY_NL",
+        "vendor": "ALL",
+        "item_id": "v1|116401311051|0",
+        "title": "ZIMMERMANN 2x Bremsscheibe vorne Ø300 mm für Hyundai IX35 LM EL ELH 1.6 2.0",
+        "mpn": "",
+        "reason": "validation_failed",
+        "primary_reason": "PART_NUMBER_MISMATCH",
+        "reason_codes": [
+          "PART_NUMBER_MISMATCH"
+        ],
+        "match_type": "CONTRADICTORY_MATCH",
+        "status": "REJECTED"
+      },
+      {
+        "part_number": "00006300500",
+        "marketplace": "EBAY_NL",
+        "vendor": "ALL",
+        "item_id": "v1|366786866849|0",
+        "title": "KIT TAGLIANDO Fiat 500 Panda Classic 1.2 LPG 60/69CV 07- Olio+Aria+Abit.",
+        "mpn": "",
+        "reason": "validation_failed",
+        "primary_reason": "PART_NUMBER_MISMATCH",
+        "reason_codes": [
+          "PART_NUMBER_MISMATCH",
+          "BUNDLE_OR_KIT"
+        ],
+        "match_type": "CONTRADICTORY_MATCH",
+        "status": "REJECTED"
+      },
+      {
+        "part_number": "00006300500",
+        "marketplace": "EBAY_NL",
+        "vendor": "ALL",
+        "item_id": "v1|287763764168|0",
+        "title": "Hydraulikpumpe Lenkung NTY SPW-RE-019 Aluminium für DACIA LOGAN EXPRESS DUSTER",
+        "mpn": "",
+        "reason": "validation_failed",
+        "primary_reason": "PART_NUMBER_MISMATCH",
+        "reason_codes": [
+          "PART_NUMBER_MISMATCH"
+        ],
+        "match_type": "CONTRADICTORY_MATCH",
+        "status": "REJECTED"
+      },
+      {
+        "part_number": "00006300500",
+        "marketplace": "EBAY_NL",
+        "vendor": "ALL",
+        "item_id": "v1|257886497481|0",
+        "title": "Hydraulikpumpe Lenkung BGA PSP7305 für RENAULT KANGOO FC0 CLIO 2 KC0 MEGANE 1",
+        "mpn": "",
+        "reason": "validation_failed",
+        "primary_reason": "PART_NUMBER_MISMATCH",
+        "reason_codes": [
+          "PART_NUMBER_MISMATCH"
+        ],
+        "match_type": "CONTRADICTORY_MATCH",
+        "status": "REJECTED"
+      },
+      {
+        "part_number": "00006300500",
+        "marketplace": "EBAY_NL",
+        "vendor": "ALL",
+        "item_id": "v1|287780706110|0",
+        "title": "BGA Hydraulikpumpe Lenkung PSP7305 für RENAULT CLIO 2 KANGOO FC0 MEGANE 1 BA0",
+        "mpn": "",
+        "reason": "validation_failed",
+        "primary_reason": "PART_NUMBER_MISMATCH",
+        "reason_codes": [
+          "PART_NUMBER_MISMATCH"
+        ],
+        "match_type": "CONTRADICTORY_MATCH",
+        "status": "REJECTED"
+      },
+      {
+        "part_number": "00006300500",
+        "marketplace": "EBAY_NL",
+        "vendor": "ALL",
+        "item_id": "v1|336057414168|0",
+        "title": "ESEN SKV 10SKV207 Hydraulikpumpe, Lenkung für DACIA  passend für NISSAN",
+        "mpn": "",
+        "reason": "validation_failed",
+        "primary_reason": "PART_NUMBER_MISMATCH",
+        "reason_codes": [
+          "PART_NUMBER_MISMATCH"
+        ],
+        "match_type": "CONTRADICTORY_MATCH",
+        "status": "REJECTED"
+      },
+      {
+        "part_number": "00006300500",
+        "marketplace": "EBAY_NL",
+        "vendor": "ALL",
+        "item_id": "v1|366786860355|0",
+        "title": "KIT TAGLIANDO Fiat Punto Lancia Ypsilon 1.2 Bifuel 60CV 03- Olio+Aria+Abit.",
+        "mpn": "",
+        "reason": "validation_failed",
+        "primary_reason": "PART_NUMBER_MISMATCH",
+        "reason_codes": [
+          "PART_NUMBER_MISMATCH",
+          "BUNDLE_OR_KIT"
+        ],
+        "match_type": "CONTRADICTORY_MATCH",
+        "status": "REJECTED"
+      },
+      {
+        "part_number": "00006300500",
+        "marketplace": "EBAY_NL",
+        "vendor": "ALL",
+        "item_id": "v1|366786862368|0",
+        "title": "KIT TAGLIANDO Fiat Punto Lancia Ypsilon 1.2 Bifuel 60CV 03- Olio+Aria+Abit.",
+        "mpn": "",
+        "reason": "validation_failed",
+        "primary_reason": "PART_NUMBER_MISMATCH",
+        "reason_codes": [
+          "PART_NUMBER_MISMATCH",
+          "BUNDLE_OR_KIT"
+        ],
+        "match_type": "CONTRADICTORY_MATCH",
+        "status": "REJECTED"
+      },
+      {
+        "part_number": "00006300500",
+        "marketplace": "EBAY_NL",
+        "vendor": "ALL",
+        "item_id": "v1|188632078721|0",
+        "title": "BLUE PRINT ADM52106 Ölfilter Motorölfilter Filtereinsatz Mazda Subaru Ford NMP12",
+        "mpn": "",
+        "reason": "validation_failed",
+        "primary_reason": "PART_NUMBER_MISMATCH",
+        "reason_codes": [
+          "PART_NUMBER_MISMATCH"
+        ],
+        "match_type": "CONTRADICTORY_MATCH",
+        "status": "REJECTED"
+      },
+      {
+        "part_number": "00006300500",
+        "marketplace": "EBAY_NL",
+        "vendor": "ALL",
+        "item_id": "v1|405376726791|0",
+        "title": "ZIMMERMANN 2x Bremsscheibe vorne Ø300 mm für Hyundai IX35 LM EL ELH 1.6 2.0",
+        "mpn": "",
+        "reason": "validation_failed",
+        "primary_reason": "PART_NUMBER_MISMATCH",
+        "reason_codes": [
+          "PART_NUMBER_MISMATCH"
+        ],
+        "match_type": "CONTRADICTORY_MATCH",
+        "status": "REJECTED"
+      },
+      {
+        "part_number": "00006300500",
+        "marketplace": "EBAY_DE",
+        "vendor": "ALL",
+        "item_id": "v1|287626518755|0",
+        "title": "NTY Hydraulikpumpe, Lenkung SPW-RE-019 für DACIA",
+        "mpn": "",
+        "reason": "validation_failed",
+        "primary_reason": "PART_NUMBER_MISMATCH",
+        "reason_codes": [
+          "PART_NUMBER_MISMATCH"
+        ],
+        "match_type": "CONTRADICTORY_MATCH",
+        "status": "REJECTED"
+      },
+      {
+        "part_number": "00006300500",
+        "marketplace": "EBAY_DE",
+        "vendor": "ALL",
+        "item_id": "v1|820206497919|0",
+        "title": "BGA Hydraulikpumpe, Lenkung PSP7305 für RENAULT",
+        "mpn": "",
+        "reason": "validation_failed",
+        "primary_reason": "PART_NUMBER_MISMATCH",
+        "reason_codes": [
+          "PART_NUMBER_MISMATCH"
+        ],
+        "match_type": "CONTRADICTORY_MATCH",
+        "status": "REJECTED"
+      },
+      {
+        "part_number": "00006300500",
+        "marketplace": "EBAY_DE",
+        "vendor": "ALL",
+        "item_id": "v1|336914844931|0",
+        "title": "BGA PSP7305 Hydraulikpumpe, Lenkung für RENAULT",
+        "mpn": "",
+        "reason": "validation_failed",
+        "primary_reason": "PART_NUMBER_MISMATCH",
+        "reason_codes": [
+          "PART_NUMBER_MISMATCH"
+        ],
+        "match_type": "CONTRADICTORY_MATCH",
+        "status": "REJECTED"
+      },
+      {
+        "part_number": "00006300500",
+        "marketplace": "EBAY_DE",
+        "vendor": "ALL",
+        "item_id": "v1|287446126932|0",
+        "title": "Servolenkungspumpe PSP7305 BGA für RENAULT KANGOO Express MEGANE I KANGOO",
+        "mpn": "",
+        "reason": "validation_failed",
+        "primary_reason": "PART_NUMBER_MISMATCH",
+        "reason_codes": [
+          "PART_NUMBER_MISMATCH"
+        ],
+        "match_type": "CONTRADICTORY_MATCH",
+        "status": "REJECTED"
+      },
+      {
+        "part_number": "00006300500",
+        "marketplace": "EBAY_DE",
+        "vendor": "ALL",
+        "item_id": "v1|387750746516|0",
+        "title": "BGA PSP7305 Hydraulikpumpe, Lenkung für RENAULT",
+        "mpn": "",
+        "reason": "validation_failed",
+        "primary_reason": "PART_NUMBER_MISMATCH",
+        "reason_codes": [
+          "PART_NUMBER_MISMATCH"
+        ],
+        "match_type": "CONTRADICTORY_MATCH",
+        "status": "REJECTED"
+      }
+    ]
+  },
+  "complete": true,
+  "decision": "ACCEPT",
+  "mode": "exact",
+  "updated_at": "2026-12-17T01:59:02.126Z"
+}

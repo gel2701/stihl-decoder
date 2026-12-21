@@ -1,0 +1,30 @@
+{
+  "schema_version": "phase123-coverage-baseline-v1",
+  "phase": "123",
+  "measured_at": "2026-12-17T01:47:04.517Z",
+  "snapshot_generated_at": "2026-12-17T01:47:04.440Z",
+  "source": "https://www.stihldecoder.nl/api/database-monitor/buyable-parts.json",
+  "snapshot_metrics": {
+    "unique_parts_count": 7604,
+    "nl_unique_parts_count": 7604,
+    "de_unique_parts_count": 3756,
+    "both_markets_parts_count": 3756,
+    "nl_only_parts_count": 3848,
+    "de_only_parts_count": 0,
+    "ebay_active_offers_count": 13712,
+    "ebay_active_parts_count": 6131,
+    "amazon_active_offers_count": 3600,
+    "amazon_active_parts_count": 2180
+  },
+  "strict_measured": {
+    "nl_only_count": 3848,
+    "de_only_count": 0,
+    "both_count": 3756,
+    "neither_count": 10876,
+    "nl_total": 7604,
+    "de_total": 3756,
+    "combined_total": 7604,
+    "parts_without_any_buy_link": 10876
+  },
+  "canonical_parts": 18480
+}

@@ -16,7 +16,7 @@ test.describe('Critical Homepage User Journeys', () => {
     await expect(btn).toBeVisible();
     await expect(btn).toHaveText(/Zoeken|Analyseer/);
     expect(await page.locator('script[src*="cdn.tailwindcss.com"]').count()).toBe(0);
-    await expect(page.locator('link[rel="stylesheet"][href="/css/tailwind.css"]')).toHaveCount(1);
+    await expect(page.locator('link[rel="stylesheet"][href^="/css/tailwind.css"]')).toHaveCount(1);
     const modelRequests = [];
     page.on('request', request => {
       if (request.url().includes('/api/models')) modelRequests.push(request.url());

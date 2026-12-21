@@ -1,0 +1,45 @@
+{
+  "schema_version": "phase126-amazon-authorized-check-v1",
+  "phase": "126",
+  "generated_at": "2026-12-18T03:23:28.453Z",
+  "new_authorized_source_available": false,
+  "note": "No new authorized Amazon product source is present. Existing committed registry, DE11 capture and owner-release 120a1 evidence were checked offline only; no scraping and no new evidence architecture.",
+  "registry_offers_total": 3579,
+  "open_checkpoint_parts_with_registry_offers": 20,
+  "open_checkpoint_registry_offers": 29,
+  "open_checkpoint_registry_offers_by_marketplace": {
+    "amazon.de": 12,
+    "amazon.nl": 17
+  },
+  "open_checkpoint_registry_offers_with_de_delivery": 0,
+  "open_checkpoint_production_delivery_markets": {
+    "nl": 162
+  },
+  "owner_release_120a1_open_parts_already_processed": [
+    {
+      "part_number": "07811201117",
+      "asin": "B001PH42LA",
+      "marketplace": "amazon.de",
+      "status": "ALREADY_ACTIVE",
+      "reasons": [
+        "EXISTING_ACTIVE_OFFER_KEPT"
+      ],
+      "activation": null
+    },
+    {
+      "part_number": "11221903400",
+      "asin": "B007TK1EXQ",
+      "marketplace": "amazon.de",
+      "status": "ALREADY_ACTIVE",
+      "reasons": [
+        "EXISTING_ACTIVE_OFFER_KEPT"
+      ],
+      "activation": null
+    }
+  ],
+  "existing_active_preserved": true,
+  "new_offers_activated": 0,
+  "production_amazon_active_offers_before": 3600,
+  "production_amazon_active_parts_before": 2180,
+  "amazon_changed": false
+}

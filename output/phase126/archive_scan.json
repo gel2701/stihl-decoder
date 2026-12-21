@@ -1,0 +1,29 @@
+{
+  "schema_version": "phase126-archive-scan-v1",
+  "phase": "126",
+  "generated_at": "2026-12-18T03:23:28.453Z",
+  "archive_path": "data/affiliate/ebay_offers.json",
+  "archive_active_before": 11379,
+  "archive_active_parts_before": 4336,
+  "active_by_marketplace": {
+    "EBAY_NL": 7185,
+    "EBAY_DE": 4194
+  },
+  "duplicate_composite_keys": 0,
+  "open_checkpoint_parts_with_existing_archive_offers": 90,
+  "open_checkpoint_archive_active_offers": 190,
+  "open_checkpoint_archive_offers_with_de_delivery_evidence": 0,
+  "open_checkpoint_archive_offers_non_de_only": 190,
+  "note": "Existing ACTIVE offers on open P1 parts have NL delivery only; no DE shipping proof exists in the archive for these parts.",
+  "existing_active_retention": {
+    "checked": 251,
+    "passed": 251,
+    "failed": 0,
+    "sources": {
+      "phase123": 38,
+      "phase124_offline": 1,
+      "phase124_live": 118,
+      "phase125_live": 94
+    }
+  }
+}

@@ -1,0 +1,3069 @@
+{
+  "schema_version": "phase123-ebay-batch-v1",
+  "phase": "123",
+  "batch_id": "p0_batch_03",
+  "phase123_group": "P0",
+  "batch_number": 3,
+  "batch_size": 25,
+  "generated_at": "2026-12-17T02:01:14.294Z",
+  "parts_requested": 25,
+  "parts_processed": 25,
+  "search_calls_this_run": 32,
+  "get_item_calls_this_run": 3,
+  "api_calls_this_run": 32,
+  "total_calls_this_run": 35,
+  "max_new_calls": 35,
+  "reserve_calls": 120,
+  "stopped_reason": "QUOTA_BUDGET_REACHED",
+  "quota_before": {
+    "measured_at": "2026-12-17T02:00:41.149Z",
+    "source": "eBay Developer Analytics API /developer/analytics/v1_beta/rate_limit",
+    "status": "OK",
+    "http_status": 200,
+    "browse": [
+      {
+        "api": "Browse",
+        "resource": "buy.browse",
+        "count": 4840,
+        "limit": 5000,
+        "remaining": 160,
+        "reset": "2026-12-17T08:00:00.000Z",
+        "time_window_seconds": 86400
+      },
+      {
+        "api": "Browse",
+        "resource": "buy.browse.item.bulk",
+        "count": 0,
+        "limit": 5000,
+        "remaining": 5000,
+        "reset": "2026-12-17T08:00:00.000Z",
+        "time_window_seconds": 86400
+      }
+    ],
+    "search_quota": {
+      "api": "Browse",
+      "resource": "buy.browse",
+      "count": 4840,
+      "limit": 5000,
+      "remaining": 160,
+      "reset": "2026-12-17T08:00:00.000Z",
+      "time_window_seconds": 86400
+    },
+    "item_bulk_quota": {
+      "api": "Browse",
+      "resource": "buy.browse.item.bulk",
+      "count": 0,
+      "limit": 5000,
+      "remaining": 5000,
+      "reset": "2026-12-17T08:00:00.000Z",
+      "time_window_seconds": 86400
+    },
+    "blocked": false,
+    "resume_after": "2026-12-17T08:00:00.000Z",
+    "error": null
+  },
+  "quota_after": {
+    "measured_at": "2026-12-17T02:01:13.987Z",
+    "source": "eBay Developer Analytics API /developer/analytics/v1_beta/rate_limit",
+    "status": "OK",
+    "http_status": 200,
+    "browse": [
+      {
+        "api": "Browse",
+        "resource": "buy.browse",
+        "count": 4870,
+        "limit": 5000,
+        "remaining": 130,
+        "reset": "2026-12-17T08:00:00.000Z",
+        "time_window_seconds": 86400
+      },
+      {
+        "api": "Browse",
+        "resource": "buy.browse.item.bulk",
+        "count": 0,
+        "limit": 5000,
+        "remaining": 5000,
+        "reset": "2026-12-17T08:00:00.000Z",
+        "time_window_seconds": 86400
+      }
+    ],
+    "search_quota": {
+      "api": "Browse",
+      "resource": "buy.browse",
+      "count": 4870,
+      "limit": 5000,
+      "remaining": 130,
+      "reset": "2026-12-17T08:00:00.000Z",
+      "time_window_seconds": 86400
+    },
+    "item_bulk_quota": {
+      "api": "Browse",
+      "resource": "buy.browse.item.bulk",
+      "count": 0,
+      "limit": 5000,
+      "remaining": 5000,
+      "reset": "2026-12-17T08:00:00.000Z",
+      "time_window_seconds": 86400
+    },
+    "blocked": false,
+    "resume_after": "2026-12-17T08:00:00.000Z",
+    "error": null
+  },
+  "quota_remaining_before": 160,
+  "quota_remaining_after": 130,
+  "reused_existing_active": 0,
+  "active_offers_this_batch": 3,
+  "active_parts_this_batch": 3,
+  "run_store": {
+    "path": "output/phase123/run_store.json",
+    "active_offers": 46,
+    "active_parts": 43,
+    "write": {
+      "written": 3,
+      "added": 3,
+      "updated": 0,
+      "preserved": 43,
+      "rejected": 0,
+      "conflicts": 0,
+      "metrics": {
+        "total": 46,
+        "active": 46
+      }
+    }
+  },
+  "part_results": [
+    {
+      "part_number": "00007000400",
+      "rank": 51,
+      "phase123_priority": "P0",
+      "phase123_priority_label": "P0 — In geen van beide landen koopbaar",
+      "part_description": "Wiel 200 mm",
+      "status": "REJECT",
+      "unfinished": false,
+      "resumed_from_checkpoint": false,
+      "baseline_nl_buyable": false,
+      "baseline_de_buyable": false,
+      "search_targets": [
+        "EBAY_NL:NL",
+        "EBAY_NL:DE",
+        "EBAY_DE:DE",
+        "EBAY_DE:NL"
+      ],
+      "api_calls": 4,
+      "search_calls": 4,
+      "get_item_calls": 0,
+      "total_calls": 4,
+      "raw_results": 19,
+      "active": 0,
+      "review": 0,
+      "rejected": 12,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "active_candidates": [],
+      "review_candidates": [],
+      "rejected_candidates": [
+        {
+          "part_number": "00007000400",
+          "item_id": "v1|407376445877|0",
+          "marketplace": "EBAY_NL",
+          "title": "Tie Rod End for Hisun 400CC 500CC 700CC 800CC UTV ATV 62410-103-0000",
+          "mpn": "",
+          "primary_reason": "PART_NUMBER_MISMATCH",
+          "reason_codes": [
+            "PART_NUMBER_MISMATCH"
+          ]
+        },
+        {
+          "part_number": "00007000400",
+          "item_id": "v1|146566126592|0",
+          "marketplace": "EBAY_NL",
+          "title": "150+ NEW OEM STIHL Parts  gaskets, sleeves, hoses, screws, sprockets, spring etc",
+          "mpn": "",
+          "primary_reason": "PART_NUMBER_MISMATCH",
+          "reason_codes": [
+            "PART_NUMBER_MISMATCH"
+          ]
+        },
+        {
+          "part_number": "00007000400",
+          "item_id": "v1|407434740613|0",
+          "marketplace": "EBAY_NL",
+          "title": "Recoil Starter Repair Kit For Stihl BR350,BR430,BR450,BR500,BR550,BR600,BR700",
+          "mpn": "",
+          "primary_reason": "PART_NUMBER_MISMATCH",
+          "reason_codes": [
+            "PART_NUMBER_MISMATCH",
+            "BUNDLE_OR_KIT"
+          ]
+        },
+        {
+          "part_number": "00007000400",
+          "item_id": "v1|257881882400|0",
+          "marketplace": "EBAY_NL",
+          "title": "Yamaha 550 700 Grizzly Antriebswelle hinten LHS/RHS komplett CV-Achse",
+          "mpn": "",
+          "primary_reason": "PART_NUMBER_MISMATCH",
+          "reason_codes": [
+            "PART_NUMBER_MISMATCH"
+          ]
+        },
+        {
+          "part_number": "00007000400",
+          "item_id": "v1|800948004614|0",
+          "marketplace": "EBAY_NL",
+          "title": "OEM Stihl TS700 TS800 Lot 4224-703-4300 3800 4224-677-8201 0000-670-0400",
+          "mpn": "",
+          "primary_reason": "CONFLICTING_TITLE_PART_NUMBER",
+          "reason_codes": [
+            "CONFLICTING_TITLE_PART_NUMBER",
+            "CONTRADICTORY_MATCH",
+            "PART_NUMBER_MISMATCH"
+          ]
+        },
+        {
+          "part_number": "00007000400",
+          "item_id": "v1|257881915413|0",
+          "marketplace": "EBAY_NL",
+          "title": "CV-Achse hinten für Yamaha Grizzly 550 700 & Kodiak 450 700 28P-2518E-10",
+          "mpn": "",
+          "primary_reason": "PART_NUMBER_MISMATCH",
+          "reason_codes": [
+            "PART_NUMBER_MISMATCH"
+          ]
+        },
+        {
+          "part_number": "00007000400",
+          "item_id": "v1|880166533104|0",
+          "marketplace": "EBAY_NL",
+          "title": "📌 HYUNDAI AIRBAG ECU Module Crash Reset 95910-1Q000 95910-1R250 95910-25200 📌",
+          "mpn": "",
+          "primary_reason": "PART_NUMBER_MISMATCH",
+          "reason_codes": [
+            "PART_NUMBER_MISMATCH"
+          ]
+        },
+        {
+          "part_number": "00007000400",
+          "item_id": "v1|334794631823|0",
+          "marketplace": "EBAY_NL",
+          "title": "MAHLE OC215 Ölfilter Access  4.38 750 7.46 6.46 Shade / Xtreme 480 650 850",
+          "mpn": "",
+          "primary_reason": "PART_NUMBER_MISMATCH",
+          "reason_codes": [
+            "PART_NUMBER_MISMATCH"
+          ]
+        },
+        {
+          "part_number": "00007000400",
+          "item_id": "v1|136509059765|0",
+          "marketplace": "EBAY_NL",
+          "title": "2x BREMSSCHEIBE J3310320 FÜR KIA XCEED NIRO PROCEED OPTIMA/Sportswagon SOUL/II  ",
+          "mpn": "",
+          "primary_reason": "PART_NUMBER_MISMATCH",
+          "reason_codes": [
+            "PART_NUMBER_MISMATCH"
+          ]
+        },
+        {
+          "part_number": "00007000400",
+          "item_id": "v1|334794631823|0",
+          "marketplace": "EBAY_DE",
+          "title": "MAHLE OC215 Ölfilter Access  4.38 750 7.46 6.46 Shade / Xtreme 480 650 850",
+          "mpn": "",
+          "primary_reason": "PART_NUMBER_MISMATCH",
+          "reason_codes": [
+            "PART_NUMBER_MISMATCH"
+          ]
+        },
+        {
+          "part_number": "00007000400",
+          "item_id": "v1|800451125490|0",
+          "marketplace": "EBAY_DE",
+          "title": "1x Febi Bilstein Schutzkappe/Faltenbalg, Stoßdämpfer Vorne, Links, Rechts",
+          "mpn": "",
+          "primary_reason": "PART_NUMBER_MISMATCH",
+          "reason_codes": [
+            "PART_NUMBER_MISMATCH"
+          ]
+        },
+        {
+          "part_number": "00007000400",
+          "item_id": "v1|257881882400|0",
+          "marketplace": "EBAY_DE",
+          "title": "Yamaha 550 700 Grizzly Antriebswelle hinten LHS/RHS komplett CV-Achse",
+          "mpn": "",
+          "primary_reason": "PART_NUMBER_MISMATCH",
+          "reason_codes": [
+            "PART_NUMBER_MISMATCH"
+          ]
+        }
+      ],
+      "reused_existing_candidates": [],
+      "errors": [],
+      "quota": {}
+    },
+    {
+      "part_number": "00007000425",
+      "rank": 52,
+      "phase123_priority": "P0",
+      "phase123_priority_label": "P0 — In geen van beide landen koopbaar",
+      "part_description": "Wiel",
+      "status": "ACCEPT",
+      "unfinished": false,
+      "resumed_from_checkpoint": false,
+      "baseline_nl_buyable": false,
+      "baseline_de_buyable": false,
+      "search_targets": [
+        "EBAY_NL:NL",
+        "EBAY_NL:DE",
+        "EBAY_DE:DE",
+        "EBAY_DE:NL"
+      ],
+      "api_calls": 4,
+      "search_calls": 4,
+      "get_item_calls": 1,
+      "total_calls": 5,
+      "raw_results": 23,
+      "active": 1,
+      "review": 2,
+      "rejected": 16,
+      "evidence_enriched": 1,
+      "evidence_reused": 0,
+      "active_candidates": [
+        {
+          "part_number": "00007000425",
+          "marketplace": "EBAY_DE",
+          "marketplaceId": "EBAY_DE",
+          "vendor": "ALL",
+          "decision": "ACCEPT",
+          "status": "ACTIVE",
+          "match_type": "EXACT_MPN",
+          "match_basis": "MPN_EXACT",
+          "item_id": "v1|357648104676|0",
+          "title": "* SALE * Stihl RAD  | 0000 700 0425 | 886661645244",
+          "mpn": "0000 700 0425",
+          "brand": "Stihl",
+          "manufacturer": "",
+          "gtin": "886661645244",
+          "seller_name": "kubtec-performance*",
+          "price": 28.38,
+          "item_price": 28.38,
+          "currency": "EUR",
+          "shipping_cost": 5.9,
+          "shipping_cost_nl": null,
+          "shipping_cost_de": 5.9,
+          "ships_to_nl": false,
+          "ships_to_de": true,
+          "shipping_status": "SHIPPING_UNKNOWN",
+          "shipping_status_de": "SHIPS_TO_DE_CONFIRMED",
+          "shipping_destinations_de": [],
+          "shipping_evidence": {
+            "checked_at": "2026-12-17T02:00:49.835Z",
+            "delivery_country": "NL",
+            "confirmed": false,
+            "delivered": false,
+            "confirmed_at": null,
+            "destinations": [],
+            "explicit_destinations": [],
+            "excluded_destinations": [],
+            "browse_delivery": null,
+            "sources": [],
+            "status_source": null
+          },
+          "shipping_evidence_de": {
+            "checked_at": "2026-12-17T02:00:49.835Z",
+            "delivery_country": "DE",
+            "confirmed": true,
+            "delivered": true,
+            "confirmed_at": "2026-12-17T02:00:48.249Z",
+            "destinations": [],
+            "explicit_destinations": [],
+            "excluded_destinations": [],
+            "browse_delivery": {
+              "source": "BROWSE_DELIVERY_COUNTRY_FILTER",
+              "delivery_country": "DE",
+              "filter": "deliveryCountry:DE",
+              "marketplace": "EBAY_DE",
+              "api_status": 200,
+              "confirmed": true,
+              "confirmed_at": "2026-12-17T02:00:48.249Z",
+              "item_count": 8,
+              "queries": [
+                "0000 700 0425"
+              ],
+              "end_user_context": "affiliateCampaignId=5339245312,contextualLocation=country%3DDE%2Czip%3D10115"
+            },
+            "sources": [
+              {
+                "source": "BROWSE_DELIVERY_COUNTRY_FILTER",
+                "delivery_country": "DE",
+                "filter": "deliveryCountry:DE",
+                "marketplace": "EBAY_DE",
+                "api_status": 200,
+                "confirmed": true,
+                "confirmed_at": "2026-12-17T02:00:48.249Z",
+                "reused": true
+              }
+            ],
+            "status_source": "BROWSE_DELIVERY_COUNTRY_FILTER"
+          },
+          "last_shipping_verified_de": "2026-12-17T02:00:48.249Z",
+          "shipping_nl_decision": "SHIPPING_UNKNOWN",
+          "shipping_de_decision": "SHIPS_TO_DE_CONFIRMED",
+          "shipping_nl_evidence": {
+            "checked_at": "2026-12-17T02:00:49.835Z",
+            "delivery_country": "NL",
+            "confirmed": false,
+            "delivered": false,
+            "confirmed_at": null,
+            "destinations": [],
+            "explicit_destinations": [],
+            "excluded_destinations": [],
+            "browse_delivery": null,
+            "sources": [],
+            "status_source": null
+          },
+          "shipping_de_evidence": {
+            "checked_at": "2026-12-17T02:00:49.835Z",
+            "delivery_country": "DE",
+            "confirmed": true,
+            "delivered": true,
+            "confirmed_at": "2026-12-17T02:00:48.249Z",
+            "destinations": [],
+            "explicit_destinations": [],
+            "excluded_destinations": [],
+            "browse_delivery": {
+              "source": "BROWSE_DELIVERY_COUNTRY_FILTER",
+              "delivery_country": "DE",
+              "filter": "deliveryCountry:DE",
+              "marketplace": "EBAY_DE",
+              "api_status": 200,
+              "confirmed": true,
+              "confirmed_at": "2026-12-17T02:00:48.249Z",
+              "item_count": 8,
+              "queries": [
+                "0000 700 0425"
+              ],
+              "end_user_context": "affiliateCampaignId=5339245312,contextualLocation=country%3DDE%2Czip%3D10115"
+            },
+            "sources": [
+              {
+                "source": "BROWSE_DELIVERY_COUNTRY_FILTER",
+                "delivery_country": "DE",
+                "filter": "deliveryCountry:DE",
+                "marketplace": "EBAY_DE",
+                "api_status": 200,
+                "confirmed": true,
+                "confirmed_at": "2026-12-17T02:00:48.249Z",
+                "reused": true
+              }
+            ],
+            "status_source": "BROWSE_DELIVERY_COUNTRY_FILTER"
+          },
+          "shipping_destinations_nl": [],
+          "shipping_nl_publishable": false,
+          "shipping_de_publishable": true,
+          "condition": "Neu",
+          "item_url": "https://www.ebay.de/itm/357648104676?_skw=0000+700+0425&hash=item53457cfce4%3Ag%3A0VQAAeSwDN5oz6Wn&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+          "affiliate_url": "https://www.ebay.de/itm/357648104676?_skw=0000+700+0425&hash=item53457cfce4%3Ag%3A0VQAAeSwDN5oz6Wn&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+          "affiliate_url_de": "https://www.ebay.de/itm/357648104676?_skw=0000+700+0425&hash=item53457cfce4%3Ag%3A0VQAAeSwDN5oz6Wn&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+          "itemAffiliateWebUrl": "https://www.ebay.de/itm/357648104676?_skw=0000+700+0425&hash=item53457cfce4%3Ag%3A0VQAAeSwDN5oz6Wn&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+          "evidence": {
+            "product": {
+              "match_type": "EXACT_MPN",
+              "corroboration": [
+                {
+                  "source": "LISTING_MPN",
+                  "detail": "0000 700 0425",
+                  "matched": [
+                    "00007000425"
+                  ]
+                }
+              ],
+              "contradictory_part_numbers": []
+            },
+            "shipping": {
+              "checked_at": "2026-12-17T02:00:49.835Z",
+              "delivery_country": "NL",
+              "confirmed": false,
+              "delivered": false,
+              "confirmed_at": null,
+              "destinations": [],
+              "explicit_destinations": [],
+              "excluded_destinations": [],
+              "browse_delivery": null,
+              "sources": [],
+              "status_source": null
+            },
+            "shipping_de": {
+              "checked_at": "2026-12-17T02:00:49.835Z",
+              "delivery_country": "DE",
+              "confirmed": true,
+              "delivered": true,
+              "confirmed_at": "2026-12-17T02:00:48.249Z",
+              "destinations": [],
+              "explicit_destinations": [],
+              "excluded_destinations": [],
+              "browse_delivery": {
+                "source": "BROWSE_DELIVERY_COUNTRY_FILTER",
+                "delivery_country": "DE",
+                "filter": "deliveryCountry:DE",
+                "marketplace": "EBAY_DE",
+                "api_status": 200,
+                "confirmed": true,
+                "confirmed_at": "2026-12-17T02:00:48.249Z",
+                "item_count": 8,
+                "queries": [
+                  "0000 700 0425"
+                ],
+                "end_user_context": "affiliateCampaignId=5339245312,contextualLocation=country%3DDE%2Czip%3D10115"
+              },
+              "sources": [
+                {
+                  "source": "BROWSE_DELIVERY_COUNTRY_FILTER",
+                  "delivery_country": "DE",
+                  "filter": "deliveryCountry:DE",
+                  "marketplace": "EBAY_DE",
+                  "api_status": 200,
+                  "confirmed": true,
+                  "confirmed_at": "2026-12-17T02:00:48.249Z",
+                  "reused": true
+                }
+              ],
+              "status_source": "BROWSE_DELIVERY_COUNTRY_FILTER"
+            },
+            "affiliate": {
+              "campaign_id": "5339245312",
+              "url_source": "itemAffiliateWebUrl"
+            }
+          },
+          "evidence_gaps": [
+            "SHIPPING_TO_NL"
+          ],
+          "checked_at": "2026-12-17T02:00:49.836Z",
+          "validation_confidence": 0.98,
+          "enrichment": "GET_ITEM",
+          "source": "PHASE123_EBAY_SEARCH",
+          "commercial_priority": {
+            "group": "P0",
+            "rank": 52
+          }
+        }
+      ],
+      "review_candidates": [
+        {
+          "part_number": "00007000425",
+          "item_id": "v1|128227387474|0",
+          "marketplace": "EBAY_DE",
+          "title": "STIHL Original STIHL / VIKING Antriebsrad komplett Ø 200 mm – 0000 700 0425",
+          "mpn": "",
+          "seller_name": "buchen_gmbh_olpe",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "shipping_nl_decision": "SHIPS_TO_NL_CONFIRMED",
+          "shipping_de_decision": "SHIPS_TO_DE_CONFIRMED",
+          "shipping_nl_evidence": {
+            "checked_at": "2026-12-17T02:00:49.836Z",
+            "delivery_country": "NL",
+            "confirmed": true,
+            "delivered": true,
+            "confirmed_at": "2026-12-17T02:00:49.295Z",
+            "destinations": [],
+            "explicit_destinations": [],
+            "excluded_destinations": [],
+            "browse_delivery": {
+              "source": "BROWSE_DELIVERY_COUNTRY_FILTER",
+              "delivery_country": "NL",
+              "filter": "deliveryCountry:NL",
+              "marketplace": "EBAY_DE",
+              "api_status": 200,
+              "confirmed": true,
+              "confirmed_at": "2026-12-17T02:00:49.295Z",
+              "item_count": 3,
+              "queries": [
+                "0000 700 0425"
+              ],
+              "end_user_context": "affiliateCampaignId=5339245312,contextualLocation=country%3DNL%2Czip%3D1017AB"
+            },
+            "sources": [
+              {
+                "source": "BROWSE_DELIVERY_COUNTRY_FILTER",
+                "delivery_country": "NL",
+                "filter": "deliveryCountry:NL",
+                "marketplace": "EBAY_DE",
+                "api_status": 200,
+                "confirmed": true,
+                "confirmed_at": "2026-12-17T02:00:49.295Z",
+                "reused": true
+              }
+            ],
+            "status_source": "BROWSE_DELIVERY_COUNTRY_FILTER"
+          },
+          "shipping_de_evidence": {
+            "checked_at": "2026-12-17T02:00:49.836Z",
+            "delivery_country": "DE",
+            "confirmed": true,
+            "delivered": true,
+            "confirmed_at": "2026-12-17T02:00:48.249Z",
+            "destinations": [],
+            "explicit_destinations": [],
+            "excluded_destinations": [],
+            "browse_delivery": {
+              "source": "BROWSE_DELIVERY_COUNTRY_FILTER",
+              "delivery_country": "DE",
+              "filter": "deliveryCountry:DE",
+              "marketplace": "EBAY_DE",
+              "api_status": 200,
+              "confirmed": true,
+              "confirmed_at": "2026-12-17T02:00:48.249Z",
+              "item_count": 8,
+              "queries": [
+                "0000 700 0425"
+              ],
+              "end_user_context": "affiliateCampaignId=5339245312,contextualLocation=country%3DDE%2Czip%3D10115"
+            },
+            "sources": [
+              {
+                "source": "BROWSE_DELIVERY_COUNTRY_FILTER",
+                "delivery_country": "DE",
+                "filter": "deliveryCountry:DE",
+                "marketplace": "EBAY_DE",
+                "api_status": 200,
+                "confirmed": true,
+                "confirmed_at": "2026-12-17T02:00:48.249Z",
+                "reused": true
+              }
+            ],
+            "status_source": "BROWSE_DELIVERY_COUNTRY_FILTER"
+          },
+          "enrichment": {
+            "attempted": false
+          }
+        },
+        {
+          "part_number": "00007000425",
+          "item_id": "v1|356117209980|0",
+          "marketplace": "EBAY_DE",
+          "title": "STIHL RAD 0000 700 0425 | 886661645244",
+          "mpn": "",
+          "seller_name": "kubtec-performance*",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION",
+            "SHIPPING_TO_NL"
+          ],
+          "shipping_nl_decision": "SHIPPING_UNKNOWN",
+          "shipping_de_decision": "SHIPS_TO_DE_CONFIRMED",
+          "shipping_nl_evidence": {
+            "checked_at": "2026-12-17T02:00:49.837Z",
+            "delivery_country": "NL",
+            "confirmed": false,
+            "delivered": false,
+            "confirmed_at": null,
+            "destinations": [],
+            "explicit_destinations": [],
+            "excluded_destinations": [],
+            "browse_delivery": null,
+            "sources": [],
+            "status_source": null
+          },
+          "shipping_de_evidence": {
+            "checked_at": "2026-12-17T02:00:49.837Z",
+            "delivery_country": "DE",
+            "confirmed": true,
+            "delivered": true,
+            "confirmed_at": "2026-12-17T02:00:48.249Z",
+            "destinations": [],
+            "explicit_destinations": [],
+            "excluded_destinations": [],
+            "browse_delivery": {
+              "source": "BROWSE_DELIVERY_COUNTRY_FILTER",
+              "delivery_country": "DE",
+              "filter": "deliveryCountry:DE",
+              "marketplace": "EBAY_DE",
+              "api_status": 200,
+              "confirmed": true,
+              "confirmed_at": "2026-12-17T02:00:48.249Z",
+              "item_count": 8,
+              "queries": [
+                "0000 700 0425"
+              ],
+              "end_user_context": "affiliateCampaignId=5339245312,contextualLocation=country%3DDE%2Czip%3D10115"
+            },
+            "sources": [
+              {
+                "source": "BROWSE_DELIVERY_COUNTRY_FILTER",
+                "delivery_country": "DE",
+                "filter": "deliveryCountry:DE",
+                "marketplace": "EBAY_DE",
+                "api_status": 200,
+                "confirmed": true,
+                "confirmed_at": "2026-12-17T02:00:48.249Z",
+                "reused": true
+              }
+            ],
+            "status_source": "BROWSE_DELIVERY_COUNTRY_FILTER"
+          },
+          "enrichment": {
+            "attempted": false
+          }
+        }
+      ],
+      "rejected_candidates": [
+        {
+          "part_number": "00007000425",
+          "item_id": "v1|940148352404|0",
+          "marketplace": "EBAY_NL",
+          "title": "BREMSBACKEN TROMMELBREMSE SATZ HINTEN NK 2799572 A NEU OE QUALITÄT",
+          "mpn": "",
+          "primary_reason": "PART_NUMBER_MISMATCH",
+          "reason_codes": [
+            "PART_NUMBER_MISMATCH"
+          ]
+        },
+        {
+          "part_number": "00007000425",
+          "item_id": "v1|406951849046|0",
+          "marketplace": "EBAY_NL",
+          "title": "FEBI BILSTEIN QUERLENKER-BUCHSE LAGER passend für | 29375",
+          "mpn": "",
+          "primary_reason": "PART_NUMBER_MISMATCH",
+          "reason_codes": [
+            "PART_NUMBER_MISMATCH"
+          ]
+        },
+        {
+          "part_number": "00007000425",
+          "item_id": "v1|377696912244|0",
+          "marketplace": "EBAY_NL",
+          "title": "8895 BRAKE SHOE SET KIT REAR ABS NEW OE REPLACEMENT",
+          "mpn": "",
+          "primary_reason": "PART_NUMBER_MISMATCH",
+          "reason_codes": [
+            "PART_NUMBER_MISMATCH",
+            "BUNDLE_OR_KIT"
+          ]
+        },
+        {
+          "part_number": "00007000425",
+          "item_id": "v1|800932775442|0",
+          "marketplace": "EBAY_NL",
+          "title": "MANN Filterset + 5L ORIGINAL 5W30 A5/B5 für HYUNDAI ix35 KIA SPORTAGE 3 (SL) 2.0",
+          "mpn": "",
+          "primary_reason": "PART_NUMBER_MISMATCH",
+          "reason_codes": [
+            "PART_NUMBER_MISMATCH"
+          ]
+        },
+        {
+          "part_number": "00007000425",
+          "item_id": "v1|267850853253|0",
+          "marketplace": "EBAY_NL",
+          "title": "BRAKE SHOE KIT SET REAR ATE 030137-03122 FOR RENAULT CLIO II,LAGUNA I,THALIA I",
+          "mpn": "",
+          "primary_reason": "PART_NUMBER_MISMATCH",
+          "reason_codes": [
+            "PART_NUMBER_MISMATCH",
+            "BUNDLE_OR_KIT"
+          ]
+        },
+        {
+          "part_number": "00007000425",
+          "item_id": "v1|820350096584|0",
+          "marketplace": "EBAY_NL",
+          "title": "BRAKE SHOE KIT SET REAR TRW GS8729 FOR RENAULT CLIO II,LAGUNA I,THALIA I",
+          "mpn": "",
+          "primary_reason": "PART_NUMBER_MISMATCH",
+          "reason_codes": [
+            "PART_NUMBER_MISMATCH",
+            "BUNDLE_OR_KIT"
+          ]
+        },
+        {
+          "part_number": "00007000425",
+          "item_id": "v1|940110144790|0",
+          "marketplace": "EBAY_NL",
+          "title": "BRAKE SHOE KIT SET REAR BREMBO S 61 520 FOR RENAULT CLIO II,LAGUNA I,LOGAN I",
+          "mpn": "",
+          "primary_reason": "PART_NUMBER_MISMATCH",
+          "reason_codes": [
+            "PART_NUMBER_MISMATCH",
+            "BUNDLE_OR_KIT"
+          ]
+        },
+        {
+          "part_number": "00007000425",
+          "item_id": "v1|237119718290|0",
+          "marketplace": "EBAY_NL",
+          "title": "✅Fits HENGST FILTRY H17W02 OIL FILTER  ⭐UK Seller⭐",
+          "mpn": "",
+          "primary_reason": "PART_NUMBER_MISMATCH",
+          "reason_codes": [
+            "PART_NUMBER_MISMATCH"
+          ]
+        },
+        {
+          "part_number": "00007000425",
+          "item_id": "v1|940051297357|0",
+          "marketplace": "EBAY_NL",
+          "title": "BREMSBACKEN TROMMELBREMSE SATZ ATE 030137-03122 P FÜR RENAULT CLIO II,LAGUNA I",
+          "mpn": "",
+          "primary_reason": "PART_NUMBER_MISMATCH",
+          "reason_codes": [
+            "PART_NUMBER_MISMATCH"
+          ]
+        },
+        {
+          "part_number": "00007000425",
+          "item_id": "v1|820373781615|0",
+          "marketplace": "EBAY_NL",
+          "title": "BREMSBACKEN TROMMELBREMSE SATZ TEXTAR 91048000 A FÜR RENAULT CLIO II,LOGAN I",
+          "mpn": "",
+          "primary_reason": "PART_NUMBER_MISMATCH",
+          "reason_codes": [
+            "PART_NUMBER_MISMATCH"
+          ]
+        },
+        {
+          "part_number": "00007000425",
+          "item_id": "v1|880177276020|0",
+          "marketplace": "EBAY_NL",
+          "title": "Reparatursatz Federbeinstützlager Vorderachse für RENAULT 21 Stufenheck Kombi",
+          "mpn": "",
+          "primary_reason": "PART_NUMBER_MISMATCH",
+          "reason_codes": [
+            "PART_NUMBER_MISMATCH"
+          ]
+        },
+        {
+          "part_number": "00007000425",
+          "item_id": "v1|237248963456|0",
+          "marketplace": "EBAY_DE",
+          "title": "FEBI BILSTEIN Lagerung, Lenker 29375 für SUBARU",
+          "mpn": "",
+          "primary_reason": "PART_NUMBER_MISMATCH",
+          "reason_codes": [
+            "PART_NUMBER_MISMATCH"
+          ]
+        },
+        {
+          "part_number": "00007000425",
+          "item_id": "v1|800745622102|0",
+          "marketplace": "EBAY_DE",
+          "title": "FEBI BILSTEIN 29375 Lagerung, Lenker",
+          "mpn": "",
+          "primary_reason": "PART_NUMBER_MISMATCH",
+          "reason_codes": [
+            "PART_NUMBER_MISMATCH"
+          ]
+        },
+        {
+          "part_number": "00007000425",
+          "item_id": "v1|406951849046|0",
+          "marketplace": "EBAY_DE",
+          "title": "FEBI BILSTEIN QUERLENKER-BUCHSE LAGER passend für | 29375",
+          "mpn": "",
+          "primary_reason": "PART_NUMBER_MISMATCH",
+          "reason_codes": [
+            "PART_NUMBER_MISMATCH"
+          ]
+        },
+        {
+          "part_number": "00007000425",
+          "item_id": "v1|146826560916|0",
+          "marketplace": "EBAY_DE",
+          "title": "febi bilstein 29375 Lagerung Lenker",
+          "mpn": "",
+          "primary_reason": "PART_NUMBER_MISMATCH",
+          "reason_codes": [
+            "PART_NUMBER_MISMATCH"
+          ]
+        },
+        {
+          "part_number": "00007000425",
+          "item_id": "v1|801021097560|0",
+          "marketplace": "EBAY_DE",
+          "title": "MONROE QUERLENKER HINTERACHSE L/R UNTEN passend für CITROËN C-CROSSER MITSUBISHI",
+          "mpn": "",
+          "primary_reason": "PART_NUMBER_MISMATCH",
+          "reason_codes": [
+            "PART_NUMBER_MISMATCH"
+          ]
+        }
+      ],
+      "reused_existing_candidates": [],
+      "errors": [],
+      "quota": {}
+    },
+    {
+      "part_number": "00007004502",
+      "rank": 53,
+      "phase123_priority": "P0",
+      "phase123_priority_label": "P0 — In geen van beide landen koopbaar",
+      "part_description": "Shut-off cock",
+      "status": "REJECT",
+      "unfinished": false,
+      "resumed_from_checkpoint": false,
+      "baseline_nl_buyable": false,
+      "baseline_de_buyable": false,
+      "search_targets": [
+        "EBAY_NL:NL",
+        "EBAY_NL:DE",
+        "EBAY_DE:DE",
+        "EBAY_DE:NL"
+      ],
+      "api_calls": 4,
+      "search_calls": 4,
+      "get_item_calls": 0,
+      "total_calls": 4,
+      "raw_results": 32,
+      "active": 0,
+      "review": 0,
+      "rejected": 18,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "active_candidates": [],
+      "review_candidates": [],
+      "rejected_candidates": [
+        {
+          "part_number": "00007004502",
+          "item_id": "v1|267360842888|0",
+          "marketplace": "EBAY_NL",
+          "title": "FRONT DISCS AND PADS KIT APEC BLUE FOR HONDA HR-V 1.6 L 1999-2005",
+          "mpn": "",
+          "primary_reason": "PART_NUMBER_MISMATCH",
+          "reason_codes": [
+            "PART_NUMBER_MISMATCH",
+            "BUNDLE_OR_KIT"
+          ]
+        },
+        {
+          "part_number": "00007004502",
+          "item_id": "v1|960260142368|0",
+          "marketplace": "EBAY_NL",
+          "title": "Water Pump & Timing Belt Kit 173765 FEBI BILSTEIN RF2A-12-205B RF2A-12-205B S3",
+          "mpn": "",
+          "primary_reason": "PART_NUMBER_MISMATCH",
+          "reason_codes": [
+            "PART_NUMBER_MISMATCH",
+            "BUNDLE_OR_KIT"
+          ]
+        },
+        {
+          "part_number": "00007004502",
+          "item_id": "v1|407134423954|0",
+          "marketplace": "EBAY_NL",
+          "title": "FEBI ZAHNRIEMEN-SATZ + WASSERPUMPE passend für MAZDA 323 626 PREMACY | 173765",
+          "mpn": "",
+          "primary_reason": "PART_NUMBER_MISMATCH",
+          "reason_codes": [
+            "PART_NUMBER_MISMATCH"
+          ]
+        },
+        {
+          "part_number": "00007004502",
+          "item_id": "v1|820277921367|0",
+          "marketplace": "EBAY_NL",
+          "title": "KRAFTSTOFFFILTER FEBI BILSTEIN 23155 A FÜR VAUXHALL ARENA,MOVANO I",
+          "mpn": "",
+          "primary_reason": "PART_NUMBER_MISMATCH",
+          "reason_codes": [
+            "PART_NUMBER_MISMATCH"
+          ]
+        },
+        {
+          "part_number": "00007004502",
+          "item_id": "v1|940171092282|0",
+          "marketplace": "EBAY_NL",
+          "title": "KRAFTSTOFFFILTER FEBI BILSTEIN 23155 P FÜR NISSAN PRIMERA 1.9 DCI 1.9L",
+          "mpn": "",
+          "primary_reason": "PART_NUMBER_MISMATCH",
+          "reason_codes": [
+            "PART_NUMBER_MISMATCH"
+          ]
+        },
+        {
+          "part_number": "00007004502",
+          "item_id": "v1|820281816487|0",
+          "marketplace": "EBAY_NL",
+          "title": "KRAFTSTOFFFILTER FEBI BILSTEIN 23155 A NEU OE QUALITÄT",
+          "mpn": "",
+          "primary_reason": "PART_NUMBER_MISMATCH",
+          "reason_codes": [
+            "PART_NUMBER_MISMATCH"
+          ]
+        },
+        {
+          "part_number": "00007004502",
+          "item_id": "v1|940037550405|0",
+          "marketplace": "EBAY_NL",
+          "title": "KRAFTSTOFFFILTER FEBI BILSTEIN 23155 A FÜR NISSAN PRIMERA 1.9 DCI 1.9L",
+          "mpn": "",
+          "primary_reason": "PART_NUMBER_MISMATCH",
+          "reason_codes": [
+            "PART_NUMBER_MISMATCH"
+          ]
+        },
+        {
+          "part_number": "00007004502",
+          "item_id": "v1|940170987733|0",
+          "marketplace": "EBAY_NL",
+          "title": "KRAFTSTOFFFILTER FEBI BILSTEIN 23155 P FÜR MITSUBISHI CARISMA,SPACE STAR 1.9L",
+          "mpn": "",
+          "primary_reason": "PART_NUMBER_MISMATCH",
+          "reason_codes": [
+            "PART_NUMBER_MISMATCH"
+          ]
+        },
+        {
+          "part_number": "00007004502",
+          "item_id": "v1|940136208286|0",
+          "marketplace": "EBAY_NL",
+          "title": "ADZ92309 KRAFTSTOFFFILTER BLUE PRINT FÜR OPEL MOVANO 2.5 D,2.8 DTI,1.9 DTI",
+          "mpn": "",
+          "primary_reason": "PART_NUMBER_MISMATCH",
+          "reason_codes": [
+            "PART_NUMBER_MISMATCH"
+          ]
+        },
+        {
+          "part_number": "00007004502",
+          "item_id": "v1|127295604474|0",
+          "marketplace": "EBAY_NL",
+          "title": "DISCS AND PADS KIT FRONT APEC BLUE FOR HONDA STEPWGN 2 L 2000-2005",
+          "mpn": "",
+          "primary_reason": "PART_NUMBER_MISMATCH",
+          "reason_codes": [
+            "PART_NUMBER_MISMATCH",
+            "BUNDLE_OR_KIT"
+          ]
+        },
+        {
+          "part_number": "00007004502",
+          "item_id": "v1|127295437876|0",
+          "marketplace": "EBAY_NL",
+          "title": "DISCS AND PADS KIT FRONT APEC BLUE FOR HONDA SHUTTLE 2.3 L 1997-2004",
+          "mpn": "",
+          "primary_reason": "PART_NUMBER_MISMATCH",
+          "reason_codes": [
+            "PART_NUMBER_MISMATCH",
+            "BUNDLE_OR_KIT"
+          ]
+        },
+        {
+          "part_number": "00007004502",
+          "item_id": "v1|277316914237|0",
+          "marketplace": "EBAY_NL",
+          "title": "FRONT DISCS AND PADS KIT APEC BLUE FOR HONDA SHUTTLE 3 L 1997-2004",
+          "mpn": "",
+          "primary_reason": "PART_NUMBER_MISMATCH",
+          "reason_codes": [
+            "PART_NUMBER_MISMATCH",
+            "BUNDLE_OR_KIT"
+          ]
+        },
+        {
+          "part_number": "00007004502",
+          "item_id": "v1|860194277103|0",
+          "marketplace": "EBAY_DE",
+          "title": "KRAFTSTOFFFILTER BLUE PRINT ADZ92309 P NEU OE QUALITÄT",
+          "mpn": "",
+          "primary_reason": "PART_NUMBER_MISMATCH",
+          "reason_codes": [
+            "PART_NUMBER_MISMATCH"
+          ]
+        },
+        {
+          "part_number": "00007004502",
+          "item_id": "v1|940007488584|0",
+          "marketplace": "EBAY_DE",
+          "title": "KRAFTSTOFFFILTER BLUE PRINT ADZ92309 A FÜR OPEL MOVANO 2.5 D,2.8 DTI,1.9 DTI",
+          "mpn": "",
+          "primary_reason": "PART_NUMBER_MISMATCH",
+          "reason_codes": [
+            "PART_NUMBER_MISMATCH"
+          ]
+        },
+        {
+          "part_number": "00007004502",
+          "item_id": "v1|940024633192|0",
+          "marketplace": "EBAY_DE",
+          "title": "KRAFTSTOFFFILTER BLUE PRINT ADZ92309 A NEU OE QUALITÄT",
+          "mpn": "",
+          "primary_reason": "PART_NUMBER_MISMATCH",
+          "reason_codes": [
+            "PART_NUMBER_MISMATCH"
+          ]
+        },
+        {
+          "part_number": "00007004502",
+          "item_id": "v1|940136208286|0",
+          "marketplace": "EBAY_DE",
+          "title": "ADZ92309 KRAFTSTOFFFILTER BLUE PRINT FÜR OPEL MOVANO 2.5 D,2.8 DTI,1.9 DTI",
+          "mpn": "",
+          "primary_reason": "PART_NUMBER_MISMATCH",
+          "reason_codes": [
+            "PART_NUMBER_MISMATCH"
+          ]
+        },
+        {
+          "part_number": "00007004502",
+          "item_id": "v1|940158159658|0",
+          "marketplace": "EBAY_DE",
+          "title": "ADZ92309 KRAFTSTOFFFILTER BLUE PRINT NEU OE QUALITÄT",
+          "mpn": "",
+          "primary_reason": "PART_NUMBER_MISMATCH",
+          "reason_codes": [
+            "PART_NUMBER_MISMATCH"
+          ]
+        },
+        {
+          "part_number": "00007004502",
+          "item_id": "v1|860147636024|0",
+          "marketplace": "EBAY_DE",
+          "title": "KRAFTSTOFFFILTER BLUE PRINT ADZ92309 P FÜR OPEL MOVANO 2.5 D,2.8 DTI,1.9 DTI",
+          "mpn": "",
+          "primary_reason": "PART_NUMBER_MISMATCH",
+          "reason_codes": [
+            "PART_NUMBER_MISMATCH"
+          ]
+        }
+      ],
+      "reused_existing_candidates": [],
+      "errors": [],
+      "quota": {}
+    },
+    {
+      "part_number": "00007013600",
+      "rank": 54,
+      "phase123_priority": "P0",
+      "phase123_priority_label": "P0 — In geen van beide landen koopbaar",
+      "part_description": "Kap",
+      "status": "ACCEPT",
+      "unfinished": false,
+      "resumed_from_checkpoint": false,
+      "baseline_nl_buyable": false,
+      "baseline_de_buyable": false,
+      "search_targets": [
+        "EBAY_NL:NL",
+        "EBAY_NL:DE",
+        "EBAY_DE:DE",
+        "EBAY_DE:NL"
+      ],
+      "api_calls": 4,
+      "search_calls": 4,
+      "get_item_calls": 1,
+      "total_calls": 5,
+      "raw_results": 9,
+      "active": 1,
+      "review": 0,
+      "rejected": 7,
+      "evidence_enriched": 1,
+      "evidence_reused": 0,
+      "active_candidates": [
+        {
+          "part_number": "00007013600",
+          "marketplace": "EBAY_DE",
+          "marketplaceId": "EBAY_DE",
+          "vendor": "ALL",
+          "decision": "ACCEPT",
+          "status": "ACTIVE",
+          "match_type": "EXACT_MPN",
+          "match_basis": "MPN_EXACT",
+          "item_id": "v1|375691863262|0",
+          "title": "STIHL VIKING ABDECKUNG 0000 701 3600 | 886661143269",
+          "mpn": "0000 701 3600",
+          "brand": "STIHL",
+          "manufacturer": "",
+          "gtin": "886661143269",
+          "seller_name": "kubtec-performance*",
+          "price": 8.65,
+          "item_price": 8.65,
+          "currency": "EUR",
+          "shipping_cost": 6.9,
+          "shipping_cost_nl": null,
+          "shipping_cost_de": 6.9,
+          "ships_to_nl": false,
+          "ships_to_de": true,
+          "shipping_status": "SHIPPING_UNKNOWN",
+          "shipping_status_de": "SHIPS_TO_DE_CONFIRMED",
+          "shipping_destinations_de": [],
+          "shipping_evidence": {
+            "checked_at": "2026-12-17T02:00:57.631Z",
+            "delivery_country": "NL",
+            "confirmed": false,
+            "delivered": false,
+            "confirmed_at": null,
+            "destinations": [],
+            "explicit_destinations": [],
+            "excluded_destinations": [],
+            "browse_delivery": null,
+            "sources": [],
+            "status_source": null
+          },
+          "shipping_evidence_de": {
+            "checked_at": "2026-12-17T02:00:57.631Z",
+            "delivery_country": "DE",
+            "confirmed": true,
+            "delivered": true,
+            "confirmed_at": "2026-12-17T02:00:56.443Z",
+            "destinations": [],
+            "explicit_destinations": [],
+            "excluded_destinations": [],
+            "browse_delivery": {
+              "source": "BROWSE_DELIVERY_COUNTRY_FILTER",
+              "delivery_country": "DE",
+              "filter": "deliveryCountry:DE",
+              "marketplace": "EBAY_DE",
+              "api_status": 200,
+              "confirmed": true,
+              "confirmed_at": "2026-12-17T02:00:56.443Z",
+              "item_count": 3,
+              "queries": [
+                "0000 701 3600"
+              ],
+              "end_user_context": "affiliateCampaignId=5339245312,contextualLocation=country%3DDE%2Czip%3D10115"
+            },
+            "sources": [
+              {
+                "source": "BROWSE_DELIVERY_COUNTRY_FILTER",
+                "delivery_country": "DE",
+                "filter": "deliveryCountry:DE",
+                "marketplace": "EBAY_DE",
+                "api_status": 200,
+                "confirmed": true,
+                "confirmed_at": "2026-12-17T02:00:56.443Z",
+                "reused": true
+              }
+            ],
+            "status_source": "BROWSE_DELIVERY_COUNTRY_FILTER"
+          },
+          "last_shipping_verified_de": "2026-12-17T02:00:56.443Z",
+          "shipping_nl_decision": "SHIPPING_UNKNOWN",
+          "shipping_de_decision": "SHIPS_TO_DE_CONFIRMED",
+          "shipping_nl_evidence": {
+            "checked_at": "2026-12-17T02:00:57.631Z",
+            "delivery_country": "NL",
+            "confirmed": false,
+            "delivered": false,
+            "confirmed_at": null,
+            "destinations": [],
+            "explicit_destinations": [],
+            "excluded_destinations": [],
+            "browse_delivery": null,
+            "sources": [],
+            "status_source": null
+          },
+          "shipping_de_evidence": {
+            "checked_at": "2026-12-17T02:00:57.631Z",
+            "delivery_country": "DE",
+            "confirmed": true,
+            "delivered": true,
+            "confirmed_at": "2026-12-17T02:00:56.443Z",
+            "destinations": [],
+            "explicit_destinations": [],
+            "excluded_destinations": [],
+            "browse_delivery": {
+              "source": "BROWSE_DELIVERY_COUNTRY_FILTER",
+              "delivery_country": "DE",
+              "filter": "deliveryCountry:DE",
+              "marketplace": "EBAY_DE",
+              "api_status": 200,
+              "confirmed": true,
+              "confirmed_at": "2026-12-17T02:00:56.443Z",
+              "item_count": 3,
+              "queries": [
+                "0000 701 3600"
+              ],
+              "end_user_context": "affiliateCampaignId=5339245312,contextualLocation=country%3DDE%2Czip%3D10115"
+            },
+            "sources": [
+              {
+                "source": "BROWSE_DELIVERY_COUNTRY_FILTER",
+                "delivery_country": "DE",
+                "filter": "deliveryCountry:DE",
+                "marketplace": "EBAY_DE",
+                "api_status": 200,
+                "confirmed": true,
+                "confirmed_at": "2026-12-17T02:00:56.443Z",
+                "reused": true
+              }
+            ],
+            "status_source": "BROWSE_DELIVERY_COUNTRY_FILTER"
+          },
+          "shipping_destinations_nl": [],
+          "shipping_nl_publishable": false,
+          "shipping_de_publishable": true,
+          "condition": "Neu",
+          "item_url": "https://www.ebay.de/itm/375691863262?_skw=0000+701+3600&hash=item5778fae4de%3Ag%3AUAcAAeSwmIdoJbgW&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+          "affiliate_url": "https://www.ebay.de/itm/375691863262?_skw=0000+701+3600&hash=item5778fae4de%3Ag%3AUAcAAeSwmIdoJbgW&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+          "affiliate_url_de": "https://www.ebay.de/itm/375691863262?_skw=0000+701+3600&hash=item5778fae4de%3Ag%3AUAcAAeSwmIdoJbgW&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+          "itemAffiliateWebUrl": "https://www.ebay.de/itm/375691863262?_skw=0000+701+3600&hash=item5778fae4de%3Ag%3AUAcAAeSwmIdoJbgW&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+          "evidence": {
+            "product": {
+              "match_type": "EXACT_MPN",
+              "corroboration": [
+                {
+                  "source": "LISTING_MPN",
+                  "detail": "0000 701 3600",
+                  "matched": [
+                    "00007013600"
+                  ]
+                }
+              ],
+              "contradictory_part_numbers": []
+            },
+            "shipping": {
+              "checked_at": "2026-12-17T02:00:57.631Z",
+              "delivery_country": "NL",
+              "confirmed": false,
+              "delivered": false,
+              "confirmed_at": null,
+              "destinations": [],
+              "explicit_destinations": [],
+              "excluded_destinations": [],
+              "browse_delivery": null,
+              "sources": [],
+              "status_source": null
+            },
+            "shipping_de": {
+              "checked_at": "2026-12-17T02:00:57.631Z",
+              "delivery_country": "DE",
+              "confirmed": true,
+              "delivered": true,
+              "confirmed_at": "2026-12-17T02:00:56.443Z",
+              "destinations": [],
+              "explicit_destinations": [],
+              "excluded_destinations": [],
+              "browse_delivery": {
+                "source": "BROWSE_DELIVERY_COUNTRY_FILTER",
+                "delivery_country": "DE",
+                "filter": "deliveryCountry:DE",
+                "marketplace": "EBAY_DE",
+                "api_status": 200,
+                "confirmed": true,
+                "confirmed_at": "2026-12-17T02:00:56.443Z",
+                "item_count": 3,
+                "queries": [
+                  "0000 701 3600"
+                ],
+                "end_user_context": "affiliateCampaignId=5339245312,contextualLocation=country%3DDE%2Czip%3D10115"
+              },
+              "sources": [
+                {
+                  "source": "BROWSE_DELIVERY_COUNTRY_FILTER",
+                  "delivery_country": "DE",
+                  "filter": "deliveryCountry:DE",
+                  "marketplace": "EBAY_DE",
+                  "api_status": 200,
+                  "confirmed": true,
+                  "confirmed_at": "2026-12-17T02:00:56.443Z",
+                  "reused": true
+                }
+              ],
+              "status_source": "BROWSE_DELIVERY_COUNTRY_FILTER"
+            },
+            "affiliate": {
+              "campaign_id": "5339245312",
+              "url_source": "itemAffiliateWebUrl"
+            }
+          },
+          "evidence_gaps": [
+            "SHIPPING_TO_NL"
+          ],
+          "checked_at": "2026-12-17T02:00:57.631Z",
+          "validation_confidence": 0.98,
+          "enrichment": "GET_ITEM",
+          "source": "PHASE123_EBAY_SEARCH",
+          "commercial_priority": {
+            "group": "P0",
+            "rank": 54
+          }
+        }
+      ],
+      "review_candidates": [],
+      "rejected_candidates": [
+        {
+          "part_number": "00007013600",
+          "item_id": "v1|405606959734|0",
+          "marketplace": "EBAY_NL",
+          "title": "FERODO Bremssattel vorne links Nachlaufachse für Toyota Land Cruiser 4",
+          "mpn": "",
+          "primary_reason": "PART_NUMBER_MISMATCH",
+          "reason_codes": [
+            "PART_NUMBER_MISMATCH"
+          ]
+        },
+        {
+          "part_number": "00007013600",
+          "item_id": "v1|287772573162|0",
+          "marketplace": "EBAY_NL",
+          "title": "TRISCAN Bremssattel 8170 341882 +52.36€ Pfand für CRUISER LAND TOYOTA HILUX 43mm",
+          "mpn": "",
+          "primary_reason": "PART_NUMBER_MISMATCH",
+          "reason_codes": [
+            "PART_NUMBER_MISMATCH"
+          ]
+        },
+        {
+          "part_number": "00007013600",
+          "item_id": "v1|257880927569|0",
+          "marketplace": "EBAY_NL",
+          "title": "Bremssattel TRISCAN 8170 341882 +52.36€ Pfand für TOYOTA RUNNER CRUISER HILUX 5",
+          "mpn": "",
+          "primary_reason": "PART_NUMBER_MISMATCH",
+          "reason_codes": [
+            "PART_NUMBER_MISMATCH"
+          ]
+        },
+        {
+          "part_number": "00007013600",
+          "item_id": "v1|388034489179|0",
+          "marketplace": "EBAY_DE",
+          "title": "LAUBER 77.2484 Bremssattel für TOYOTA",
+          "mpn": "",
+          "primary_reason": "PART_NUMBER_MISMATCH",
+          "reason_codes": [
+            "PART_NUMBER_MISMATCH"
+          ]
+        },
+        {
+          "part_number": "00007013600",
+          "item_id": "v1|389578329565|0",
+          "marketplace": "EBAY_DE",
+          "title": "FERODO FCL692860 Bremssattel für TOYOTA,VW",
+          "mpn": "",
+          "primary_reason": "PART_NUMBER_MISMATCH",
+          "reason_codes": [
+            "PART_NUMBER_MISMATCH"
+          ]
+        },
+        {
+          "part_number": "00007013600",
+          "item_id": "v1|257880927569|0",
+          "marketplace": "EBAY_DE",
+          "title": "Bremssattel TRISCAN 8170 341882 +52.36€ Pfand für TOYOTA RUNNER CRUISER HILUX 5",
+          "mpn": "",
+          "primary_reason": "PART_NUMBER_MISMATCH",
+          "reason_codes": [
+            "PART_NUMBER_MISMATCH"
+          ]
+        },
+        {
+          "part_number": "00007013600",
+          "item_id": "v1|287772573162|0",
+          "marketplace": "EBAY_DE",
+          "title": "TRISCAN Bremssattel 8170 341882 +52.36€ Pfand für CRUISER LAND TOYOTA HILUX 43mm",
+          "mpn": "",
+          "primary_reason": "PART_NUMBER_MISMATCH",
+          "reason_codes": [
+            "PART_NUMBER_MISMATCH"
+          ]
+        }
+      ],
+      "reused_existing_candidates": [],
+      "errors": [],
+      "quota": {}
+    },
+    {
+      "part_number": "00007025017",
+      "rank": 55,
+      "phase123_priority": "P0",
+      "phase123_priority_label": "P0 — In geen van beide landen koopbaar",
+      "part_description": "Mesbus",
+      "status": "REJECT",
+      "unfinished": false,
+      "resumed_from_checkpoint": false,
+      "baseline_nl_buyable": false,
+      "baseline_de_buyable": false,
+      "search_targets": [
+        "EBAY_NL:NL",
+        "EBAY_NL:DE",
+        "EBAY_DE:DE",
+        "EBAY_DE:NL"
+      ],
+      "api_calls": 4,
+      "search_calls": 4,
+      "get_item_calls": 0,
+      "total_calls": 4,
+      "raw_results": 40,
+      "active": 0,
+      "review": 0,
+      "rejected": 25,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "active_candidates": [],
+      "review_candidates": [],
+      "rejected_candidates": [
+        {
+          "part_number": "00007025017",
+          "item_id": "v1|317929662220|0",
+          "marketplace": "EBAY_NL",
+          "title": "ATE BREMSSCHEIBEN 305mm + CERAMIC BELÄGE VORNE für MERCEDES A-KLASSE W177 V177",
+          "mpn": "",
+          "primary_reason": "PART_NUMBER_MISMATCH",
+          "reason_codes": [
+            "PART_NUMBER_MISMATCH"
+          ]
+        },
+        {
+          "part_number": "00007025017",
+          "item_id": "v1|389330591007|0",
+          "marketplace": "EBAY_NL",
+          "title": "ATE BREMSSCHEIBEN 305mm + BELÄGE VORNE passend für MERCEDES CLA W118 X118 C118",
+          "mpn": "",
+          "primary_reason": "PART_NUMBER_MISMATCH",
+          "reason_codes": [
+            "PART_NUMBER_MISMATCH"
+          ]
+        },
+        {
+          "part_number": "00007025017",
+          "item_id": "v1|405639710549|0",
+          "marketplace": "EBAY_NL",
+          "title": "4x NGK Zündspule + BERU Zündkerze für Nissan Almera II Hatchback N16 1.5",
+          "mpn": "",
+          "primary_reason": "PART_NUMBER_MISMATCH",
+          "reason_codes": [
+            "PART_NUMBER_MISMATCH"
+          ]
+        },
+        {
+          "part_number": "00007025017",
+          "item_id": "v1|388777990332|0",
+          "marketplace": "EBAY_NL",
+          "title": "ATE BREMSSCHEIBEN 305mm + BELÄGE VORNE passend für MERCEDES A-KLASSE W177 V177",
+          "mpn": "",
+          "primary_reason": "PART_NUMBER_MISMATCH",
+          "reason_codes": [
+            "PART_NUMBER_MISMATCH"
+          ]
+        },
+        {
+          "part_number": "00007025017",
+          "item_id": "v1|406785987512|0",
+          "marketplace": "EBAY_NL",
+          "title": "TRW Set Bremsscheiben vorne voll + Bremsbeläge für Opel Astra F CC 53 54 ",
+          "mpn": "",
+          "primary_reason": "PART_NUMBER_MISMATCH",
+          "reason_codes": [
+            "PART_NUMBER_MISMATCH",
+            "BUNDLE_OR_KIT"
+          ]
+        },
+        {
+          "part_number": "00007025017",
+          "item_id": "v1|147214230630|0",
+          "marketplace": "EBAY_NL",
+          "title": "TRW Set Bremsscheiben vorne belüftet + Bremsbeläge für Opel Astra F CC 53 ",
+          "mpn": "",
+          "primary_reason": "PART_NUMBER_MISMATCH",
+          "reason_codes": [
+            "PART_NUMBER_MISMATCH",
+            "BUNDLE_OR_KIT"
+          ]
+        },
+        {
+          "part_number": "00007025017",
+          "item_id": "v1|206696207275|0",
+          "marketplace": "EBAY_NL",
+          "title": "2x Für SWAG 62 93 6852 Rubber Buffer, suspension",
+          "mpn": "",
+          "primary_reason": "PART_NUMBER_MISMATCH",
+          "reason_codes": [
+            "PART_NUMBER_MISMATCH"
+          ]
+        },
+        {
+          "part_number": "00007025017",
+          "item_id": "v1|117229482082|0",
+          "marketplace": "EBAY_NL",
+          "title": "2x FEBI BILSTEIN Anschlagpuffer Federung Hinterachse für Citroën Jumper Kasten",
+          "mpn": "",
+          "primary_reason": "PART_NUMBER_MISMATCH",
+          "reason_codes": [
+            "PART_NUMBER_MISMATCH"
+          ]
+        },
+        {
+          "part_number": "00007025017",
+          "item_id": "v1|389239531573|0",
+          "marketplace": "EBAY_NL",
+          "title": "ATE BREMSSCHEIBEN 305mm + CERAMIC BELÄGE VORNE für MERCEDES A-KLASSE W177 V177",
+          "mpn": "",
+          "primary_reason": "PART_NUMBER_MISMATCH",
+          "reason_codes": [
+            "PART_NUMBER_MISMATCH"
+          ]
+        },
+        {
+          "part_number": "00007025017",
+          "item_id": "v1|389192612052|0",
+          "marketplace": "EBAY_NL",
+          "title": "ATE BREMSSCHEIBEN 305mm + BELÄGE VORNE passend für MERCEDES B-KLASSE W247",
+          "mpn": "",
+          "primary_reason": "PART_NUMBER_MISMATCH",
+          "reason_codes": [
+            "PART_NUMBER_MISMATCH"
+          ]
+        },
+        {
+          "part_number": "00007025017",
+          "item_id": "v1|820431248216|0",
+          "marketplace": "EBAY_NL",
+          "title": "MANN-FILTER Ölfilter HU 719/7 x Filtereinsatz für VW AUDI SKODA SEAT FORD GOLF 5",
+          "mpn": "",
+          "primary_reason": "PART_NUMBER_MISMATCH",
+          "reason_codes": [
+            "PART_NUMBER_MISMATCH"
+          ]
+        },
+        {
+          "part_number": "00007025017",
+          "item_id": "v1|318158097259|0",
+          "marketplace": "EBAY_NL",
+          "title": "ATE BREMSSCHEIBEN 305mm + CERAMIC BELÄGE VORNE für MERCEDES B-KLASSE W247",
+          "mpn": "",
+          "primary_reason": "PART_NUMBER_MISMATCH",
+          "reason_codes": [
+            "PART_NUMBER_MISMATCH"
+          ]
+        },
+        {
+          "part_number": "00007025017",
+          "item_id": "v1|116514731318|0",
+          "marketplace": "EBAY_NL",
+          "title": "4x BLUE PRINT Zündspule + DENSO Zündkerze für Nissan Almera II Hatchback N16",
+          "mpn": "",
+          "primary_reason": "PART_NUMBER_MISMATCH",
+          "reason_codes": [
+            "PART_NUMBER_MISMATCH"
+          ]
+        },
+        {
+          "part_number": "00007025017",
+          "item_id": "v1|116515438510|0",
+          "marketplace": "EBAY_NL",
+          "title": "4x DENCKERMANN Zündspule + BERU Zündkerze für Nissan Almera II Hatchback N16",
+          "mpn": "",
+          "primary_reason": "PART_NUMBER_MISMATCH",
+          "reason_codes": [
+            "PART_NUMBER_MISMATCH"
+          ]
+        },
+        {
+          "part_number": "00007025017",
+          "item_id": "v1|206696207275|0",
+          "marketplace": "EBAY_DE",
+          "title": "2x Für SWAG 62 93 6852 Rubber Buffer, suspension",
+          "mpn": "",
+          "primary_reason": "PART_NUMBER_MISMATCH",
+          "reason_codes": [
+            "PART_NUMBER_MISMATCH"
+          ]
+        },
+        {
+          "part_number": "00007025017",
+          "item_id": "v1|188774469237|0",
+          "marketplace": "EBAY_DE",
+          "title": "1x Anschlagpuffer Federung hinten für Fiat Ducato 230 244 Peugeot Boxer Jumper",
+          "mpn": "",
+          "primary_reason": "PART_NUMBER_MISMATCH",
+          "reason_codes": [
+            "PART_NUMBER_MISMATCH"
+          ]
+        },
+        {
+          "part_number": "00007025017",
+          "item_id": "v1|198773783522|0",
+          "marketplace": "EBAY_DE",
+          "title": "ÖLFILTER MANN FILTER HU 719 7 X FÜR AUDI CHRYSLER DODGE FORD JEEP MITSUBISHI",
+          "mpn": "",
+          "primary_reason": "PART_NUMBER_MISMATCH",
+          "reason_codes": [
+            "PART_NUMBER_MISMATCH"
+          ]
+        },
+        {
+          "part_number": "00007025017",
+          "item_id": "v1|840169493879|0",
+          "marketplace": "EBAY_DE",
+          "title": "1x Anschlagpuffer Federung hinten Fiat Ducato 230 244 Boxer 1311826080 516650",
+          "mpn": "",
+          "primary_reason": "PART_NUMBER_MISMATCH",
+          "reason_codes": [
+            "PART_NUMBER_MISMATCH"
+          ]
+        },
+        {
+          "part_number": "00007025017",
+          "item_id": "v1|405639710549|0",
+          "marketplace": "EBAY_DE",
+          "title": "4x NGK Zündspule + BERU Zündkerze für Nissan Almera II Hatchback N16 1.5",
+          "mpn": "",
+          "primary_reason": "PART_NUMBER_MISMATCH",
+          "reason_codes": [
+            "PART_NUMBER_MISMATCH"
+          ]
+        },
+        {
+          "part_number": "00007025017",
+          "item_id": "v1|116515438510|0",
+          "marketplace": "EBAY_DE",
+          "title": "4x DENCKERMANN Zündspule + BERU Zündkerze für Nissan Almera II Hatchback N16",
+          "mpn": "",
+          "primary_reason": "PART_NUMBER_MISMATCH",
+          "reason_codes": [
+            "PART_NUMBER_MISMATCH"
+          ]
+        },
+        {
+          "part_number": "00007025017",
+          "item_id": "v1|146441419743|0",
+          "marketplace": "EBAY_DE",
+          "title": "4x MEYLE Zündspule + DENSO Zündkerze für Nissan Almera II Hatchback N16 1.5",
+          "mpn": "",
+          "primary_reason": "PART_NUMBER_MISMATCH",
+          "reason_codes": [
+            "PART_NUMBER_MISMATCH"
+          ]
+        },
+        {
+          "part_number": "00007025017",
+          "item_id": "v1|405638302649|0",
+          "marketplace": "EBAY_DE",
+          "title": "4x Oyodo Zündspule + DENSO Zündkerze für Nissan Almera Tino V10 1.8",
+          "mpn": "",
+          "primary_reason": "PART_NUMBER_MISMATCH",
+          "reason_codes": [
+            "PART_NUMBER_MISMATCH"
+          ]
+        },
+        {
+          "part_number": "00007025017",
+          "item_id": "v1|318158097259|0",
+          "marketplace": "EBAY_DE",
+          "title": "ATE BREMSSCHEIBEN 305mm + CERAMIC BELÄGE VORNE für MERCEDES B-KLASSE W247",
+          "mpn": "",
+          "primary_reason": "PART_NUMBER_MISMATCH",
+          "reason_codes": [
+            "PART_NUMBER_MISMATCH"
+          ]
+        },
+        {
+          "part_number": "00007025017",
+          "item_id": "v1|388777990332|0",
+          "marketplace": "EBAY_DE",
+          "title": "ATE BREMSSCHEIBEN 305mm + BELÄGE VORNE passend für MERCEDES A-KLASSE W177 V177",
+          "mpn": "",
+          "primary_reason": "PART_NUMBER_MISMATCH",
+          "reason_codes": [
+            "PART_NUMBER_MISMATCH"
+          ]
+        },
+        {
+          "part_number": "00007025017",
+          "item_id": "v1|116514731318|0",
+          "marketplace": "EBAY_DE",
+          "title": "4x BLUE PRINT Zündspule + DENSO Zündkerze für Nissan Almera II Hatchback N16",
+          "mpn": "",
+          "primary_reason": "PART_NUMBER_MISMATCH",
+          "reason_codes": [
+            "PART_NUMBER_MISMATCH"
+          ]
+        }
+      ],
+      "reused_existing_candidates": [],
+      "errors": [],
+      "quota": {}
+    },
+    {
+      "part_number": "00007033100",
+      "rank": 56,
+      "phase123_priority": "P0",
+      "phase123_priority_label": "P0 — In geen van beide landen koopbaar",
+      "part_description": "Kabelklem",
+      "status": "REJECT",
+      "unfinished": false,
+      "resumed_from_checkpoint": false,
+      "baseline_nl_buyable": false,
+      "baseline_de_buyable": false,
+      "search_targets": [
+        "EBAY_NL:NL",
+        "EBAY_NL:DE",
+        "EBAY_DE:DE",
+        "EBAY_DE:NL"
+      ],
+      "api_calls": 4,
+      "search_calls": 4,
+      "get_item_calls": 0,
+      "total_calls": 4,
+      "raw_results": 37,
+      "active": 0,
+      "review": 0,
+      "rejected": 27,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "active_candidates": [],
+      "review_candidates": [],
+      "rejected_candidates": [
+        {
+          "part_number": "00007033100",
+          "item_id": "v1|277622863344|0",
+          "marketplace": "EBAY_NL",
+          "title": "KAMOKA 6610 Gelenksatz, Antriebswelle for DAEWOO",
+          "mpn": "",
+          "primary_reason": "PART_NUMBER_MISMATCH",
+          "reason_codes": [
+            "PART_NUMBER_MISMATCH"
+          ]
+        },
+        {
+          "part_number": "00007033100",
+          "item_id": "v1|277193882278|0",
+          "marketplace": "EBAY_NL",
+          "title": "KAMOKA 6610 Gelenksatz, Antriebswelle for DAEWOO",
+          "mpn": "",
+          "primary_reason": "PART_NUMBER_MISMATCH",
+          "reason_codes": [
+            "PART_NUMBER_MISMATCH"
+          ]
+        },
+        {
+          "part_number": "00007033100",
+          "item_id": "v1|157309699431|0",
+          "marketplace": "EBAY_NL",
+          "title": "GELENKSATZ ANTRIEBSWELLE 6610 FÜR DAEWOO ESPERO C20LE/C20LZ 2.0L A15MF 1.5L 4cyl",
+          "mpn": "",
+          "primary_reason": "PART_NUMBER_MISMATCH",
+          "reason_codes": [
+            "PART_NUMBER_MISMATCH"
+          ]
+        },
+        {
+          "part_number": "00007033100",
+          "item_id": "v1|327017534069|0",
+          "marketplace": "EBAY_NL",
+          "title": "6x ESEN SKV Zündspule + DENSO Zündkerze für Rover 45 Stufenheck RT 2.0 V6",
+          "mpn": "",
+          "primary_reason": "PART_NUMBER_MISMATCH",
+          "reason_codes": [
+            "PART_NUMBER_MISMATCH"
+          ]
+        },
+        {
+          "part_number": "00007033100",
+          "item_id": "v1|206696015040|0",
+          "marketplace": "EBAY_NL",
+          "title": "2x Für KAMOKA PRZEGUBY PÓŁOSIE PIASTY 6610 OUTER CV JOINT 33/29/52MM DEAWOO ESP",
+          "mpn": "",
+          "primary_reason": "PART_NUMBER_MISMATCH",
+          "reason_codes": [
+            "PART_NUMBER_MISMATCH"
+          ]
+        },
+        {
+          "part_number": "00007033100",
+          "item_id": "v1|146442001887|0",
+          "marketplace": "EBAY_NL",
+          "title": "6x ERA Zündspule + DENSO Zündkerze für Rover 45 Stufenheck RT 2.0 V6",
+          "mpn": "",
+          "primary_reason": "PART_NUMBER_MISMATCH",
+          "reason_codes": [
+            "PART_NUMBER_MISMATCH"
+          ]
+        },
+        {
+          "part_number": "00007033100",
+          "item_id": "v1|327477295889|0",
+          "marketplace": "EBAY_NL",
+          "title": "2x Fits KAMOKA PRZEGUBY PÓŁOSIE PIASTY 6610 OUTER CV JOINT 33/29/52MM ⭐UK Stock⭐",
+          "mpn": "",
+          "primary_reason": "PART_NUMBER_MISMATCH",
+          "reason_codes": [
+            "PART_NUMBER_MISMATCH"
+          ]
+        },
+        {
+          "part_number": "00007033100",
+          "item_id": "v1|405637206971|0",
+          "marketplace": "EBAY_NL",
+          "title": "6x DENCKERMANN Zündspule + DENSO Zündkerze für Rover 45 Stufenheck RT 2.0 V6",
+          "mpn": "",
+          "primary_reason": "PART_NUMBER_MISMATCH",
+          "reason_codes": [
+            "PART_NUMBER_MISMATCH"
+          ]
+        },
+        {
+          "part_number": "00007033100",
+          "item_id": "v1|116993732024|0",
+          "marketplace": "EBAY_NL",
+          "title": "2x KAMOKA Gelenksatz Antriebswelle Antriebsgelenk für Daewoo Espero KLEJ",
+          "mpn": "",
+          "primary_reason": "PART_NUMBER_MISMATCH",
+          "reason_codes": [
+            "PART_NUMBER_MISMATCH"
+          ]
+        },
+        {
+          "part_number": "00007033100",
+          "item_id": "v1|146442892958|0",
+          "marketplace": "EBAY_NL",
+          "title": "8x TOPRAN Zündspule + DENSO Zündkerze für BMW 3er Cabriolet E46 320 Ci",
+          "mpn": "",
+          "primary_reason": "PART_NUMBER_MISMATCH",
+          "reason_codes": [
+            "PART_NUMBER_MISMATCH"
+          ]
+        },
+        {
+          "part_number": "00007033100",
+          "item_id": "v1|257888785306|0",
+          "marketplace": "EBAY_NL",
+          "title": "Gelenksatz Antriebswelle KAMOKA 6610 für DAEWOO ESPERO KLEJ 16V",
+          "mpn": "",
+          "primary_reason": "PART_NUMBER_MISMATCH",
+          "reason_codes": [
+            "PART_NUMBER_MISMATCH"
+          ]
+        },
+        {
+          "part_number": "00007033100",
+          "item_id": "v1|940116390822|0",
+          "marketplace": "EBAY_NL",
+          "title": "MOTOR ÖLFILTER HENGST FILTER H97W05 I FÜR ISUZU GEMINI,TROOPER III",
+          "mpn": "",
+          "primary_reason": "PART_NUMBER_MISMATCH",
+          "reason_codes": [
+            "PART_NUMBER_MISMATCH"
+          ]
+        },
+        {
+          "part_number": "00007033100",
+          "item_id": "v1|860202598297|0",
+          "marketplace": "EBAY_NL",
+          "title": "MOTOR ÖLFILTER HENGST FILTER H97W05 I FÜR DEUTZ-FAHR AGROKID 25,35,35, 45",
+          "mpn": "",
+          "primary_reason": "PART_NUMBER_MISMATCH",
+          "reason_codes": [
+            "PART_NUMBER_MISMATCH"
+          ]
+        },
+        {
+          "part_number": "00007033100",
+          "item_id": "v1|287784692951|0",
+          "marketplace": "EBAY_NL",
+          "title": "KAMOKA Gelenksatz Antriebswelle 6610 für DAEWOO ESPERO KLEJ 16V",
+          "mpn": "",
+          "primary_reason": "PART_NUMBER_MISMATCH",
+          "reason_codes": [
+            "PART_NUMBER_MISMATCH"
+          ]
+        },
+        {
+          "part_number": "00007033100",
+          "item_id": "v1|405638692599|0",
+          "marketplace": "EBAY_NL",
+          "title": "8x BOSCH Zündspule + DENSO Zündkerze für BMW 3er Cabriolet E46 320 Ci Alpina",
+          "mpn": "",
+          "primary_reason": "PART_NUMBER_MISMATCH",
+          "reason_codes": [
+            "PART_NUMBER_MISMATCH"
+          ]
+        },
+        {
+          "part_number": "00007033100",
+          "item_id": "v1|206696015040|0",
+          "marketplace": "EBAY_DE",
+          "title": "2x Für KAMOKA PRZEGUBY PÓŁOSIE PIASTY 6610 OUTER CV JOINT 33/29/52MM DEAWOO ESP",
+          "mpn": "",
+          "primary_reason": "PART_NUMBER_MISMATCH",
+          "reason_codes": [
+            "PART_NUMBER_MISMATCH"
+          ]
+        },
+        {
+          "part_number": "00007033100",
+          "item_id": "v1|277193882278|0",
+          "marketplace": "EBAY_DE",
+          "title": "KAMOKA 6610 Gelenksatz, Antriebswelle for DAEWOO",
+          "mpn": "",
+          "primary_reason": "PART_NUMBER_MISMATCH",
+          "reason_codes": [
+            "PART_NUMBER_MISMATCH"
+          ]
+        },
+        {
+          "part_number": "00007033100",
+          "item_id": "v1|277622863344|0",
+          "marketplace": "EBAY_DE",
+          "title": "KAMOKA 6610 Gelenksatz, Antriebswelle for DAEWOO",
+          "mpn": "",
+          "primary_reason": "PART_NUMBER_MISMATCH",
+          "reason_codes": [
+            "PART_NUMBER_MISMATCH"
+          ]
+        },
+        {
+          "part_number": "00007033100",
+          "item_id": "v1|366299255899|0",
+          "marketplace": "EBAY_DE",
+          "title": "1x Kamoka 6610 Gelenksatz, Antriebswelle für Daewoo ESPERO Daewoo ESPERO",
+          "mpn": "",
+          "primary_reason": "PART_NUMBER_MISMATCH",
+          "reason_codes": [
+            "PART_NUMBER_MISMATCH"
+          ]
+        },
+        {
+          "part_number": "00007033100",
+          "item_id": "v1|820383278745|0",
+          "marketplace": "EBAY_DE",
+          "title": "MOTOR ÖLFILTER HENGST FILTER H97W05 I FÜR MAZDA 929 II,929 III,E-SERIE,XEDOS 9",
+          "mpn": "",
+          "primary_reason": "PART_NUMBER_MISMATCH",
+          "reason_codes": [
+            "PART_NUMBER_MISMATCH"
+          ]
+        },
+        {
+          "part_number": "00007033100",
+          "item_id": "v1|860202598297|0",
+          "marketplace": "EBAY_DE",
+          "title": "MOTOR ÖLFILTER HENGST FILTER H97W05 I FÜR DEUTZ-FAHR AGROKID 25,35,35, 45",
+          "mpn": "",
+          "primary_reason": "PART_NUMBER_MISMATCH",
+          "reason_codes": [
+            "PART_NUMBER_MISMATCH"
+          ]
+        },
+        {
+          "part_number": "00007033100",
+          "item_id": "v1|820243350743|0",
+          "marketplace": "EBAY_DE",
+          "title": "Kamoka Gelenksatz, Antriebswelle 6610 für DAEWOO",
+          "mpn": "",
+          "primary_reason": "PART_NUMBER_MISMATCH",
+          "reason_codes": [
+            "PART_NUMBER_MISMATCH"
+          ]
+        },
+        {
+          "part_number": "00007033100",
+          "item_id": "v1|387749845985|0",
+          "marketplace": "EBAY_DE",
+          "title": "KAMOKA 6610 Gelenksatz, Antriebswelle für DAEWOO",
+          "mpn": "",
+          "primary_reason": "PART_NUMBER_MISMATCH",
+          "reason_codes": [
+            "PART_NUMBER_MISMATCH"
+          ]
+        },
+        {
+          "part_number": "00007033100",
+          "item_id": "v1|157309699431|0",
+          "marketplace": "EBAY_DE",
+          "title": "GELENKSATZ ANTRIEBSWELLE 6610 FÜR DAEWOO ESPERO C20LE/C20LZ 2.0L A15MF 1.5L 4cyl",
+          "mpn": "",
+          "primary_reason": "PART_NUMBER_MISMATCH",
+          "reason_codes": [
+            "PART_NUMBER_MISMATCH"
+          ]
+        },
+        {
+          "part_number": "00007033100",
+          "item_id": "v1|940116390822|0",
+          "marketplace": "EBAY_DE",
+          "title": "MOTOR ÖLFILTER HENGST FILTER H97W05 I FÜR ISUZU GEMINI,TROOPER III",
+          "mpn": "",
+          "primary_reason": "PART_NUMBER_MISMATCH",
+          "reason_codes": [
+            "PART_NUMBER_MISMATCH"
+          ]
+        },
+        {
+          "part_number": "00007033100",
+          "item_id": "v1|116993732024|0",
+          "marketplace": "EBAY_DE",
+          "title": "2x KAMOKA Gelenksatz Antriebswelle Antriebsgelenk für Daewoo Espero KLEJ",
+          "mpn": "",
+          "primary_reason": "PART_NUMBER_MISMATCH",
+          "reason_codes": [
+            "PART_NUMBER_MISMATCH"
+          ]
+        },
+        {
+          "part_number": "00007033100",
+          "item_id": "v1|405640068696|0",
+          "marketplace": "EBAY_DE",
+          "title": "6x BREMI Zündspule + DENSO Zündkerze für BMW 3er Cabriolet E46 320 Ci Land",
+          "mpn": "",
+          "primary_reason": "PART_NUMBER_MISMATCH",
+          "reason_codes": [
+            "PART_NUMBER_MISMATCH"
+          ]
+        }
+      ],
+      "reused_existing_candidates": [],
+      "errors": [],
+      "quota": {}
+    },
+    {
+      "part_number": "00007033101",
+      "rank": 57,
+      "phase123_priority": "P0",
+      "phase123_priority_label": "P0 — In geen van beide landen koopbaar",
+      "part_description": "Kabelklem",
+      "status": "ACCEPT",
+      "unfinished": false,
+      "resumed_from_checkpoint": false,
+      "baseline_nl_buyable": false,
+      "baseline_de_buyable": false,
+      "search_targets": [
+        "EBAY_NL:NL",
+        "EBAY_NL:DE",
+        "EBAY_DE:DE",
+        "EBAY_DE:NL"
+      ],
+      "api_calls": 4,
+      "search_calls": 4,
+      "get_item_calls": 1,
+      "total_calls": 5,
+      "raw_results": 32,
+      "active": 1,
+      "review": 0,
+      "rejected": 21,
+      "evidence_enriched": 1,
+      "evidence_reused": 0,
+      "active_candidates": [
+        {
+          "part_number": "00007033101",
+          "marketplace": "EBAY_DE",
+          "marketplaceId": "EBAY_DE",
+          "vendor": "ALL",
+          "decision": "ACCEPT",
+          "status": "ACTIVE",
+          "match_type": "EXACT_MPN",
+          "match_basis": "MPN_EXACT",
+          "item_id": "v1|375691863324|0",
+          "title": "STIHL KABELCLIP 0000 703 3101 | 886661928132",
+          "mpn": "0000 703 3101",
+          "brand": "STIHL",
+          "manufacturer": "",
+          "gtin": "886661928132",
+          "seller_name": "kubtec-performance*",
+          "price": 4.71,
+          "item_price": 4.71,
+          "currency": "EUR",
+          "shipping_cost": 6.9,
+          "shipping_cost_nl": null,
+          "shipping_cost_de": 6.9,
+          "ships_to_nl": false,
+          "ships_to_de": true,
+          "shipping_status": "SHIPPING_UNKNOWN",
+          "shipping_status_de": "SHIPS_TO_DE_CONFIRMED",
+          "shipping_destinations_de": [],
+          "shipping_evidence": {
+            "checked_at": "2026-12-17T02:01:10.001Z",
+            "delivery_country": "NL",
+            "confirmed": false,
+            "delivered": false,
+            "confirmed_at": null,
+            "destinations": [],
+            "explicit_destinations": [],
+            "excluded_destinations": [],
+            "browse_delivery": null,
+            "sources": [],
+            "status_source": null
+          },
+          "shipping_evidence_de": {
+            "checked_at": "2026-12-17T02:01:10.001Z",
+            "delivery_country": "DE",
+            "confirmed": true,
+            "delivered": true,
+            "confirmed_at": "2026-12-17T02:01:08.399Z",
+            "destinations": [],
+            "explicit_destinations": [],
+            "excluded_destinations": [],
+            "browse_delivery": {
+              "source": "BROWSE_DELIVERY_COUNTRY_FILTER",
+              "delivery_country": "DE",
+              "filter": "deliveryCountry:DE",
+              "marketplace": "EBAY_DE",
+              "api_status": 200,
+              "confirmed": true,
+              "confirmed_at": "2026-12-17T02:01:08.399Z",
+              "item_count": 10,
+              "queries": [
+                "0000 703 3101"
+              ],
+              "end_user_context": "affiliateCampaignId=5339245312,contextualLocation=country%3DDE%2Czip%3D10115"
+            },
+            "sources": [
+              {
+                "source": "BROWSE_DELIVERY_COUNTRY_FILTER",
+                "delivery_country": "DE",
+                "filter": "deliveryCountry:DE",
+                "marketplace": "EBAY_DE",
+                "api_status": 200,
+                "confirmed": true,
+                "confirmed_at": "2026-12-17T02:01:08.399Z",
+                "reused": true
+              }
+            ],
+            "status_source": "BROWSE_DELIVERY_COUNTRY_FILTER"
+          },
+          "last_shipping_verified_de": "2026-12-17T02:01:08.399Z",
+          "shipping_nl_decision": "SHIPPING_UNKNOWN",
+          "shipping_de_decision": "SHIPS_TO_DE_CONFIRMED",
+          "shipping_nl_evidence": {
+            "checked_at": "2026-12-17T02:01:10.001Z",
+            "delivery_country": "NL",
+            "confirmed": false,
+            "delivered": false,
+            "confirmed_at": null,
+            "destinations": [],
+            "explicit_destinations": [],
+            "excluded_destinations": [],
+            "browse_delivery": null,
+            "sources": [],
+            "status_source": null
+          },
+          "shipping_de_evidence": {
+            "checked_at": "2026-12-17T02:01:10.001Z",
+            "delivery_country": "DE",
+            "confirmed": true,
+            "delivered": true,
+            "confirmed_at": "2026-12-17T02:01:08.399Z",
+            "destinations": [],
+            "explicit_destinations": [],
+            "excluded_destinations": [],
+            "browse_delivery": {
+              "source": "BROWSE_DELIVERY_COUNTRY_FILTER",
+              "delivery_country": "DE",
+              "filter": "deliveryCountry:DE",
+              "marketplace": "EBAY_DE",
+              "api_status": 200,
+              "confirmed": true,
+              "confirmed_at": "2026-12-17T02:01:08.399Z",
+              "item_count": 10,
+              "queries": [
+                "0000 703 3101"
+              ],
+              "end_user_context": "affiliateCampaignId=5339245312,contextualLocation=country%3DDE%2Czip%3D10115"
+            },
+            "sources": [
+              {
+                "source": "BROWSE_DELIVERY_COUNTRY_FILTER",
+                "delivery_country": "DE",
+                "filter": "deliveryCountry:DE",
+                "marketplace": "EBAY_DE",
+                "api_status": 200,
+                "confirmed": true,
+                "confirmed_at": "2026-12-17T02:01:08.399Z",
+                "reused": true
+              }
+            ],
+            "status_source": "BROWSE_DELIVERY_COUNTRY_FILTER"
+          },
+          "shipping_destinations_nl": [],
+          "shipping_nl_publishable": false,
+          "shipping_de_publishable": true,
+          "condition": "Neu",
+          "item_url": "https://www.ebay.de/itm/375691863324?_skw=0000+703+3101&hash=item5778fae51c%3Ag%3A1qYAAeSwA5xoJbjQ&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+          "affiliate_url": "https://www.ebay.de/itm/375691863324?_skw=0000+703+3101&hash=item5778fae51c%3Ag%3A1qYAAeSwA5xoJbjQ&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+          "affiliate_url_de": "https://www.ebay.de/itm/375691863324?_skw=0000+703+3101&hash=item5778fae51c%3Ag%3A1qYAAeSwA5xoJbjQ&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+          "itemAffiliateWebUrl": "https://www.ebay.de/itm/375691863324?_skw=0000+703+3101&hash=item5778fae51c%3Ag%3A1qYAAeSwA5xoJbjQ&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+          "evidence": {
+            "product": {
+              "match_type": "EXACT_MPN",
+              "corroboration": [
+                {
+                  "source": "LISTING_MPN",
+                  "detail": "0000 703 3101",
+                  "matched": [
+                    "00007033101"
+                  ]
+                }
+              ],
+              "contradictory_part_numbers": []
+            },
+            "shipping": {
+              "checked_at": "2026-12-17T02:01:10.001Z",
+              "delivery_country": "NL",
+              "confirmed": false,
+              "delivered": false,
+              "confirmed_at": null,
+              "destinations": [],
+              "explicit_destinations": [],
+              "excluded_destinations": [],
+              "browse_delivery": null,
+              "sources": [],
+              "status_source": null
+            },
+            "shipping_de": {
+              "checked_at": "2026-12-17T02:01:10.001Z",
+              "delivery_country": "DE",
+              "confirmed": true,
+              "delivered": true,
+              "confirmed_at": "2026-12-17T02:01:08.399Z",
+              "destinations": [],
+              "explicit_destinations": [],
+              "excluded_destinations": [],
+              "browse_delivery": {
+                "source": "BROWSE_DELIVERY_COUNTRY_FILTER",
+                "delivery_country": "DE",
+                "filter": "deliveryCountry:DE",
+                "marketplace": "EBAY_DE",
+                "api_status": 200,
+                "confirmed": true,
+                "confirmed_at": "2026-12-17T02:01:08.399Z",
+                "item_count": 10,
+                "queries": [
+                  "0000 703 3101"
+                ],
+                "end_user_context": "affiliateCampaignId=5339245312,contextualLocation=country%3DDE%2Czip%3D10115"
+              },
+              "sources": [
+                {
+                  "source": "BROWSE_DELIVERY_COUNTRY_FILTER",
+                  "delivery_country": "DE",
+                  "filter": "deliveryCountry:DE",
+                  "marketplace": "EBAY_DE",
+                  "api_status": 200,
+                  "confirmed": true,
+                  "confirmed_at": "2026-12-17T02:01:08.399Z",
+                  "reused": true
+                }
+              ],
+              "status_source": "BROWSE_DELIVERY_COUNTRY_FILTER"
+            },
+            "affiliate": {
+              "campaign_id": "5339245312",
+              "url_source": "itemAffiliateWebUrl"
+            }
+          },
+          "evidence_gaps": [
+            "SHIPPING_TO_NL"
+          ],
+          "checked_at": "2026-12-17T02:01:10.001Z",
+          "validation_confidence": 0.98,
+          "enrichment": "GET_ITEM",
+          "source": "PHASE123_EBAY_SEARCH",
+          "commercial_priority": {
+            "group": "P0",
+            "rank": 57
+          }
+        }
+      ],
+      "review_candidates": [],
+      "rejected_candidates": [
+        {
+          "part_number": "00007033101",
+          "item_id": "v1|146441865613|0",
+          "marketplace": "EBAY_NL",
+          "title": "6x NGK Bobina Accensione + Denso Candela di per BMW 7er E32 730i Il 5er E34",
+          "mpn": "",
+          "primary_reason": "PART_NUMBER_MISMATCH",
+          "reason_codes": [
+            "PART_NUMBER_MISMATCH"
+          ]
+        },
+        {
+          "part_number": "00007033101",
+          "item_id": "v1|116505755219|0",
+          "marketplace": "EBAY_NL",
+          "title": "FEBI Inspektionspaket 6L LIQUI MOLY SPECIAL TEC F 5W-30 für Ford Focus DAW DBW",
+          "mpn": "",
+          "primary_reason": "PART_NUMBER_MISMATCH",
+          "reason_codes": [
+            "PART_NUMBER_MISMATCH"
+          ]
+        },
+        {
+          "part_number": "00007033101",
+          "item_id": "v1|146248205958|0",
+          "marketplace": "EBAY_NL",
+          "title": "FEBI BILSTEIN Inspektionspaket 9L MANNOL Energy 5W-30 für Ford Tourneo Connect",
+          "mpn": "",
+          "primary_reason": "PART_NUMBER_MISMATCH",
+          "reason_codes": [
+            "PART_NUMBER_MISMATCH"
+          ]
+        },
+        {
+          "part_number": "00007033101",
+          "item_id": "v1|116412253589|0",
+          "marketplace": "EBAY_NL",
+          "title": "FEBI BILSTEIN Inspektionspaket 9L MANNOL Energy 5W-30 für Ford Tourneo Connect",
+          "mpn": "",
+          "primary_reason": "PART_NUMBER_MISMATCH",
+          "reason_codes": [
+            "PART_NUMBER_MISMATCH"
+          ]
+        },
+        {
+          "part_number": "00007033101",
+          "item_id": "v1|116412177668|0",
+          "marketplace": "EBAY_NL",
+          "title": "FEBI BILSTEIN Inspektionspaket 8L MANNOL Energy 5W-30 für Ford Tourneo Connect",
+          "mpn": "",
+          "primary_reason": "PART_NUMBER_MISMATCH",
+          "reason_codes": [
+            "PART_NUMBER_MISMATCH"
+          ]
+        },
+        {
+          "part_number": "00007033101",
+          "item_id": "v1|146247099441|0",
+          "marketplace": "EBAY_NL",
+          "title": "FEBI BILSTEIN Inspektionspaket 7L MANNOL Energy 5W-30 für Ford Tourneo Connect",
+          "mpn": "",
+          "primary_reason": "PART_NUMBER_MISMATCH",
+          "reason_codes": [
+            "PART_NUMBER_MISMATCH"
+          ]
+        },
+        {
+          "part_number": "00007033101",
+          "item_id": "v1|405636948397|0",
+          "marketplace": "EBAY_NL",
+          "title": "6x NGK Zündspule + DENSO Zündkerze für BMW 5er E34 525i",
+          "mpn": "",
+          "primary_reason": "PART_NUMBER_MISMATCH",
+          "reason_codes": [
+            "PART_NUMBER_MISMATCH"
+          ]
+        },
+        {
+          "part_number": "00007033101",
+          "item_id": "v1|116399727836|0",
+          "marketplace": "EBAY_NL",
+          "title": "FEBI BILSTEIN Inspektionspaket Filterset für Ford Focus DAW DBW 1.6 16V",
+          "mpn": "",
+          "primary_reason": "PART_NUMBER_MISMATCH",
+          "reason_codes": [
+            "PART_NUMBER_MISMATCH"
+          ]
+        },
+        {
+          "part_number": "00007033101",
+          "item_id": "v1|146213754259|0",
+          "marketplace": "EBAY_NL",
+          "title": "FEBI BILSTEIN Inspektionspaket Filterset für Ford Focus Turnier DNW 1.6 16V",
+          "mpn": "",
+          "primary_reason": "PART_NUMBER_MISMATCH",
+          "reason_codes": [
+            "PART_NUMBER_MISMATCH"
+          ]
+        },
+        {
+          "part_number": "00007033101",
+          "item_id": "v1|116509821975|0",
+          "marketplace": "EBAY_NL",
+          "title": "FEBI Inspektionspaket 6L LIQUI MOLY SPECIAL TEC F 5W-30 für Ford Focus Turnier",
+          "mpn": "",
+          "primary_reason": "PART_NUMBER_MISMATCH",
+          "reason_codes": [
+            "PART_NUMBER_MISMATCH"
+          ]
+        },
+        {
+          "part_number": "00007033101",
+          "item_id": "v1|146248205958|0",
+          "marketplace": "EBAY_DE",
+          "title": "FEBI BILSTEIN Inspektionspaket 9L MANNOL Energy 5W-30 für Ford Tourneo Connect",
+          "mpn": "",
+          "primary_reason": "PART_NUMBER_MISMATCH",
+          "reason_codes": [
+            "PART_NUMBER_MISMATCH"
+          ]
+        },
+        {
+          "part_number": "00007033101",
+          "item_id": "v1|116505755219|0",
+          "marketplace": "EBAY_DE",
+          "title": "FEBI Inspektionspaket 6L LIQUI MOLY SPECIAL TEC F 5W-30 für Ford Focus DAW DBW",
+          "mpn": "",
+          "primary_reason": "PART_NUMBER_MISMATCH",
+          "reason_codes": [
+            "PART_NUMBER_MISMATCH"
+          ]
+        },
+        {
+          "part_number": "00007033101",
+          "item_id": "v1|116412253589|0",
+          "marketplace": "EBAY_DE",
+          "title": "FEBI BILSTEIN Inspektionspaket 9L MANNOL Energy 5W-30 für Ford Tourneo Connect",
+          "mpn": "",
+          "primary_reason": "PART_NUMBER_MISMATCH",
+          "reason_codes": [
+            "PART_NUMBER_MISMATCH"
+          ]
+        },
+        {
+          "part_number": "00007033101",
+          "item_id": "v1|146247099441|0",
+          "marketplace": "EBAY_DE",
+          "title": "FEBI BILSTEIN Inspektionspaket 7L MANNOL Energy 5W-30 für Ford Tourneo Connect",
+          "mpn": "",
+          "primary_reason": "PART_NUMBER_MISMATCH",
+          "reason_codes": [
+            "PART_NUMBER_MISMATCH"
+          ]
+        },
+        {
+          "part_number": "00007033101",
+          "item_id": "v1|116412177668|0",
+          "marketplace": "EBAY_DE",
+          "title": "FEBI BILSTEIN Inspektionspaket 8L MANNOL Energy 5W-30 für Ford Tourneo Connect",
+          "mpn": "",
+          "primary_reason": "PART_NUMBER_MISMATCH",
+          "reason_codes": [
+            "PART_NUMBER_MISMATCH"
+          ]
+        },
+        {
+          "part_number": "00007033101",
+          "item_id": "v1|405636948397|0",
+          "marketplace": "EBAY_DE",
+          "title": "6x NGK Zündspule + DENSO Zündkerze für BMW 5er E34 525i",
+          "mpn": "",
+          "primary_reason": "PART_NUMBER_MISMATCH",
+          "reason_codes": [
+            "PART_NUMBER_MISMATCH"
+          ]
+        },
+        {
+          "part_number": "00007033101",
+          "item_id": "v1|405635627688|0",
+          "marketplace": "EBAY_DE",
+          "title": "6x NGK Zündspule + DENSO Zündkerze für BMW 7er E32 730i iL 5er E34 525i",
+          "mpn": "",
+          "primary_reason": "PART_NUMBER_MISMATCH",
+          "reason_codes": [
+            "PART_NUMBER_MISMATCH"
+          ]
+        },
+        {
+          "part_number": "00007033101",
+          "item_id": "v1|405373832029|0",
+          "marketplace": "EBAY_DE",
+          "title": "FEBI BILSTEIN Inspektionspaket Filterset für Ford Focus Turnier DNW 1.6 16V",
+          "mpn": "",
+          "primary_reason": "PART_NUMBER_MISMATCH",
+          "reason_codes": [
+            "PART_NUMBER_MISMATCH"
+          ]
+        },
+        {
+          "part_number": "00007033101",
+          "item_id": "v1|116412265075|0",
+          "marketplace": "EBAY_DE",
+          "title": "FEBI BILSTEIN Inspektionspaket 8L MANNOL Energy 5W-30 für Ford Tourneo Connect",
+          "mpn": "",
+          "primary_reason": "PART_NUMBER_MISMATCH",
+          "reason_codes": [
+            "PART_NUMBER_MISMATCH"
+          ]
+        },
+        {
+          "part_number": "00007033101",
+          "item_id": "v1|405613703775|0",
+          "marketplace": "EBAY_DE",
+          "title": "FEBI Inspektionspaket 5L LIQUI MOLY SPECIAL TEC F 5W-30 für Ford Focus Turnier",
+          "mpn": "",
+          "primary_reason": "PART_NUMBER_MISMATCH",
+          "reason_codes": [
+            "PART_NUMBER_MISMATCH"
+          ]
+        },
+        {
+          "part_number": "00007033101",
+          "item_id": "v1|146296631050|0",
+          "marketplace": "EBAY_DE",
+          "title": "FEBI BILSTEIN Inspektionspaket 8L MANNOL Energy 5W-30 für Ford Tourneo Connect",
+          "mpn": "",
+          "primary_reason": "PART_NUMBER_MISMATCH",
+          "reason_codes": [
+            "PART_NUMBER_MISMATCH"
+          ]
+        }
+      ],
+      "reused_existing_candidates": [],
+      "errors": [],
+      "quota": {}
+    },
+    {
+      "part_number": "00007033720",
+      "rank": 58,
+      "phase123_priority": "P0",
+      "phase123_priority_label": "P0 — In geen van beide landen koopbaar",
+      "part_description": "Schroef",
+      "status": "REJECT",
+      "unfinished": false,
+      "resumed_from_checkpoint": false,
+      "baseline_nl_buyable": false,
+      "baseline_de_buyable": false,
+      "search_targets": [
+        "EBAY_NL:NL",
+        "EBAY_NL:DE",
+        "EBAY_DE:DE",
+        "EBAY_DE:NL"
+      ],
+      "api_calls": 4,
+      "search_calls": 4,
+      "get_item_calls": 0,
+      "total_calls": 4,
+      "raw_results": 21,
+      "active": 0,
+      "review": 0,
+      "rejected": 13,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "active_candidates": [],
+      "review_candidates": [],
+      "rejected_candidates": [
+        {
+          "part_number": "00007033720",
+          "item_id": "v1|327071213191|0",
+          "marketplace": "EBAY_NL",
+          "title": "6x ESEN SKV Zündspule + DENSO Zündkerze für Rover 45 Stufenheck RT 2.0 V6",
+          "mpn": "",
+          "primary_reason": "PART_NUMBER_MISMATCH",
+          "reason_codes": [
+            "PART_NUMBER_MISMATCH"
+          ]
+        },
+        {
+          "part_number": "00007033720",
+          "item_id": "v1|146441217525|0",
+          "marketplace": "EBAY_NL",
+          "title": "6x DENCKERMANN Zündspule + DENSO Zündkerze für Rover 45 Stufenheck RT 2.0 V6",
+          "mpn": "",
+          "primary_reason": "PART_NUMBER_MISMATCH",
+          "reason_codes": [
+            "PART_NUMBER_MISMATCH"
+          ]
+        },
+        {
+          "part_number": "00007033720",
+          "item_id": "v1|117466683570|0",
+          "marketplace": "EBAY_NL",
+          "title": "6x Era Bobina Accensione + Denso Candela per Rover 45 Berlina Rt 2.0 V6",
+          "mpn": "",
+          "primary_reason": "PART_NUMBER_MISMATCH",
+          "reason_codes": [
+            "PART_NUMBER_MISMATCH"
+          ]
+        },
+        {
+          "part_number": "00007033720",
+          "item_id": "v1|405633934418|0",
+          "marketplace": "EBAY_NL",
+          "title": "6x VEMO Zündspule + DENSO Zündkerze für Rover 45 Stufenheck RT 2.0 V6",
+          "mpn": "",
+          "primary_reason": "PART_NUMBER_MISMATCH",
+          "reason_codes": [
+            "PART_NUMBER_MISMATCH"
+          ]
+        },
+        {
+          "part_number": "00007033720",
+          "item_id": "v1|146441053929|0",
+          "marketplace": "EBAY_NL",
+          "title": "6x BREMI Zündspule + DENSO Zündkerze für Rover 45 Stufenheck RT 2.0 V6",
+          "mpn": "",
+          "primary_reason": "PART_NUMBER_MISMATCH",
+          "reason_codes": [
+            "PART_NUMBER_MISMATCH"
+          ]
+        },
+        {
+          "part_number": "00007033720",
+          "item_id": "v1|405634019136|0",
+          "marketplace": "EBAY_NL",
+          "title": "6x MAXGEAR Zündspule + DENSO Zündkerze für Rover 45 Stufenheck RT 2.0 V6",
+          "mpn": "",
+          "primary_reason": "PART_NUMBER_MISMATCH",
+          "reason_codes": [
+            "PART_NUMBER_MISMATCH"
+          ]
+        },
+        {
+          "part_number": "00007033720",
+          "item_id": "v1|116514307848|0",
+          "marketplace": "EBAY_NL",
+          "title": "6x ERA Zündspule + DENSO Zündkerze für Rover 45 Stufenheck RT 2.0 V6",
+          "mpn": "",
+          "primary_reason": "PART_NUMBER_MISMATCH",
+          "reason_codes": [
+            "PART_NUMBER_MISMATCH"
+          ]
+        },
+        {
+          "part_number": "00007033720",
+          "item_id": "v1|405634664983|0",
+          "marketplace": "EBAY_NL",
+          "title": "6x Bremi Bobina Accensione + Denso Candela per Rover 45 Berlina Rt 2.0 V6",
+          "mpn": "",
+          "primary_reason": "PART_NUMBER_MISMATCH",
+          "reason_codes": [
+            "PART_NUMBER_MISMATCH"
+          ]
+        },
+        {
+          "part_number": "00007033720",
+          "item_id": "v1|146441322742|0",
+          "marketplace": "EBAY_NL",
+          "title": "6x Vemo Bobina Accensione + Denso Candela per Rover 45 Berlina Rt 2.0 V6",
+          "mpn": "",
+          "primary_reason": "PART_NUMBER_MISMATCH",
+          "reason_codes": [
+            "PART_NUMBER_MISMATCH"
+          ]
+        },
+        {
+          "part_number": "00007033720",
+          "item_id": "v1|146440863683|0",
+          "marketplace": "EBAY_NL",
+          "title": "6x NGK Zündspule + DENSO Zündkerze für Rover 45 Stufenheck RT 2.0 V6",
+          "mpn": "",
+          "primary_reason": "PART_NUMBER_MISMATCH",
+          "reason_codes": [
+            "PART_NUMBER_MISMATCH"
+          ]
+        },
+        {
+          "part_number": "00007033720",
+          "item_id": "v1|960275467232|0",
+          "marketplace": "EBAY_NL",
+          "title": "91-90402-1 TRACK ROD END RACK END FRONT RIGHT RTS NEW OE REPLACEMENT",
+          "mpn": "",
+          "primary_reason": "PART_NUMBER_MISMATCH",
+          "reason_codes": [
+            "PART_NUMBER_MISMATCH"
+          ]
+        },
+        {
+          "part_number": "00007033720",
+          "item_id": "v1|146441217525|0",
+          "marketplace": "EBAY_DE",
+          "title": "6x DENCKERMANN Zündspule + DENSO Zündkerze für Rover 45 Stufenheck RT 2.0 V6",
+          "mpn": "",
+          "primary_reason": "PART_NUMBER_MISMATCH",
+          "reason_codes": [
+            "PART_NUMBER_MISMATCH"
+          ]
+        },
+        {
+          "part_number": "00007033720",
+          "item_id": "v1|327071213191|0",
+          "marketplace": "EBAY_DE",
+          "title": "6x ESEN SKV Zündspule + DENSO Zündkerze für Rover 45 Stufenheck RT 2.0 V6",
+          "mpn": "",
+          "primary_reason": "PART_NUMBER_MISMATCH",
+          "reason_codes": [
+            "PART_NUMBER_MISMATCH"
+          ]
+        }
+      ],
+      "reused_existing_candidates": [],
+      "errors": [],
+      "quota": {}
+    },
+    {
+      "part_number": "00007034900",
+      "rank": 59,
+      "phase123_priority": "P0",
+      "phase123_priority_label": "P0 — In geen van beide landen koopbaar",
+      "part_description": "Torsieveer",
+      "status": "DEFERRED_QUOTA",
+      "reused_existing_candidates": [],
+      "api_calls": 0,
+      "total_calls": 0,
+      "search_calls": 0,
+      "get_item_calls": 0,
+      "active": 0,
+      "review": 0,
+      "rejected": 0
+    },
+    {
+      "part_number": "00007036300",
+      "rank": 60,
+      "phase123_priority": "P0",
+      "phase123_priority_label": "P0 — In geen van beide landen koopbaar",
+      "part_description": "Riem",
+      "status": "DEFERRED_QUOTA",
+      "reused_existing_candidates": [],
+      "api_calls": 0,
+      "total_calls": 0,
+      "search_calls": 0,
+      "get_item_calls": 0,
+      "active": 0,
+      "review": 0,
+      "rejected": 0
+    },
+    {
+      "part_number": "00007039605",
+      "rank": 61,
+      "phase123_priority": "P0",
+      "phase123_priority_label": "P0 — In geen van beide landen koopbaar",
+      "part_description": "Grasopvangbak",
+      "status": "DEFERRED_QUOTA",
+      "reused_existing_candidates": [],
+      "api_calls": 0,
+      "total_calls": 0,
+      "search_calls": 0,
+      "get_item_calls": 0,
+      "active": 0,
+      "review": 0,
+      "rejected": 0
+    },
+    {
+      "part_number": "00007045401",
+      "rank": 62,
+      "phase123_priority": "P0",
+      "phase123_priority_label": "P0 — In geen van beide landen koopbaar",
+      "part_description": "Steun",
+      "status": "DEFERRED_QUOTA",
+      "reused_existing_candidates": [],
+      "api_calls": 0,
+      "total_calls": 0,
+      "search_calls": 0,
+      "get_item_calls": 0,
+      "active": 0,
+      "review": 0,
+      "rejected": 0
+    },
+    {
+      "part_number": "00007046700",
+      "rank": 63,
+      "phase123_priority": "P0",
+      "phase123_priority_label": "P0 — In geen van beide landen koopbaar",
+      "part_description": "Slang 15x6.0 - 6",
+      "status": "DEFERRED_QUOTA",
+      "reused_existing_candidates": [],
+      "api_calls": 0,
+      "total_calls": 0,
+      "search_calls": 0,
+      "get_item_calls": 0,
+      "active": 0,
+      "review": 0,
+      "rejected": 0
+    },
+    {
+      "part_number": "00007046703",
+      "rank": 64,
+      "phase123_priority": "P0",
+      "phase123_priority_label": "P0 — In geen van beide landen koopbaar",
+      "part_description": "Slang 20x10.0 - 8",
+      "status": "DEFERRED_QUOTA",
+      "reused_existing_candidates": [],
+      "api_calls": 0,
+      "total_calls": 0,
+      "search_calls": 0,
+      "get_item_calls": 0,
+      "active": 0,
+      "review": 0,
+      "rejected": 0
+    },
+    {
+      "part_number": "00007046705",
+      "rank": 65,
+      "phase123_priority": "P0",
+      "phase123_priority_label": "P0 — In geen van beide landen koopbaar",
+      "part_description": "Slang",
+      "status": "DEFERRED_QUOTA",
+      "reused_existing_candidates": [],
+      "api_calls": 0,
+      "total_calls": 0,
+      "search_calls": 0,
+      "get_item_calls": 0,
+      "active": 0,
+      "review": 0,
+      "rejected": 0
+    },
+    {
+      "part_number": "00007046790",
+      "rank": 66,
+      "phase123_priority": "P0",
+      "phase123_priority_label": "P0 — In geen van beide landen koopbaar",
+      "part_description": "Slang",
+      "status": "DEFERRED_QUOTA",
+      "reused_existing_candidates": [],
+      "api_calls": 0,
+      "total_calls": 0,
+      "search_calls": 0,
+      "get_item_calls": 0,
+      "active": 0,
+      "review": 0,
+      "rejected": 0
+    },
+    {
+      "part_number": "00007047400",
+      "rank": 67,
+      "phase123_priority": "P0",
+      "phase123_priority_label": "P0 — In geen van beide landen koopbaar",
+      "part_description": "Rondsel",
+      "status": "DEFERRED_QUOTA",
+      "reused_existing_candidates": [],
+      "api_calls": 0,
+      "total_calls": 0,
+      "search_calls": 0,
+      "get_item_calls": 0,
+      "active": 0,
+      "review": 0,
+      "rejected": 0
+    },
+    {
+      "part_number": "00007048300",
+      "rank": 68,
+      "phase123_priority": "P0",
+      "phase123_priority_label": "P0 — In geen van beide landen koopbaar",
+      "part_description": "Vrijloopspie",
+      "status": "DEFERRED_QUOTA",
+      "reused_existing_candidates": [
+        {
+          "item_id": "v1|407427244535|0",
+          "marketplace": "EBAY_DE",
+          "title": "Freilaufkeil Stihl 0000-704-8300 für Stihl und Viking Rasenmäher",
+          "decision": "REVIEW",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "evidence_reused_from_registry": false,
+          "offer": null
+        }
+      ],
+      "api_calls": 0,
+      "total_calls": 0,
+      "search_calls": 0,
+      "get_item_calls": 0,
+      "active": 0,
+      "review": 0,
+      "rejected": 0
+    },
+    {
+      "part_number": "00007062400",
+      "rank": 69,
+      "phase123_priority": "P0",
+      "phase123_priority_label": "P0 — In geen van beide landen koopbaar",
+      "part_description": "Klep",
+      "status": "DEFERRED_QUOTA",
+      "reused_existing_candidates": [],
+      "api_calls": 0,
+      "total_calls": 0,
+      "search_calls": 0,
+      "get_item_calls": 0,
+      "active": 0,
+      "review": 0,
+      "rejected": 0
+    },
+    {
+      "part_number": "00007064600",
+      "rank": 70,
+      "phase123_priority": "P0",
+      "phase123_priority_label": "P0 — In geen van beide landen koopbaar",
+      "part_description": "Vriesplug",
+      "status": "DEFERRED_QUOTA",
+      "reused_existing_candidates": [],
+      "api_calls": 0,
+      "total_calls": 0,
+      "search_calls": 0,
+      "get_item_calls": 0,
+      "active": 0,
+      "review": 0,
+      "rejected": 0
+    },
+    {
+      "part_number": "00007064601",
+      "rank": 71,
+      "phase123_priority": "P0",
+      "phase123_priority_label": "P0 — In geen van beide landen koopbaar",
+      "part_description": "Vriesplug",
+      "status": "DEFERRED_QUOTA",
+      "reused_existing_candidates": [],
+      "api_calls": 0,
+      "total_calls": 0,
+      "search_calls": 0,
+      "get_item_calls": 0,
+      "active": 0,
+      "review": 0,
+      "rejected": 0
+    },
+    {
+      "part_number": "00007065901",
+      "rank": 72,
+      "phase123_priority": "P0",
+      "phase123_priority_label": "P0 — In geen van beide landen koopbaar",
+      "part_description": "Pen",
+      "status": "DEFERRED_QUOTA",
+      "reused_existing_candidates": [],
+      "api_calls": 0,
+      "total_calls": 0,
+      "search_calls": 0,
+      "get_item_calls": 0,
+      "active": 0,
+      "review": 0,
+      "rejected": 0
+    },
+    {
+      "part_number": "00007065905",
+      "rank": 73,
+      "phase123_priority": "P0",
+      "phase123_priority_label": "P0 — In geen van beide landen koopbaar",
+      "part_description": "Bout",
+      "status": "DEFERRED_QUOTA",
+      "reused_existing_candidates": [],
+      "api_calls": 0,
+      "total_calls": 0,
+      "search_calls": 0,
+      "get_item_calls": 0,
+      "active": 0,
+      "review": 0,
+      "rejected": 0
+    },
+    {
+      "part_number": "00007080800",
+      "rank": 74,
+      "phase123_priority": "P0",
+      "phase123_priority_label": "P0 — In geen van beide landen koopbaar",
+      "part_description": "Veer",
+      "status": "DEFERRED_QUOTA",
+      "reused_existing_candidates": [],
+      "api_calls": 0,
+      "total_calls": 0,
+      "search_calls": 0,
+      "get_item_calls": 0,
+      "active": 0,
+      "review": 0,
+      "rejected": 0
+    },
+    {
+      "part_number": "00007103201",
+      "rank": 75,
+      "phase123_priority": "P0",
+      "phase123_priority_label": "P0 — In geen van beide landen koopbaar",
+      "part_description": "Aandrijfverlengstuk",
+      "status": "DEFERRED_QUOTA",
+      "reused_existing_candidates": [],
+      "api_calls": 0,
+      "total_calls": 0,
+      "search_calls": 0,
+      "get_item_calls": 0,
+      "active": 0,
+      "review": 0,
+      "rejected": 0
+    }
+  ]
+}

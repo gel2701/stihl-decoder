@@ -1,0 +1,1427 @@
+{
+  "schema_version": "phase130-report-metrics-v1",
+  "phase": "130",
+  "generated_at": "2026-12-20T19:45:29.252Z",
+  "kpi": {
+    "active_offers_total": {
+      "before": 17539,
+      "after": 17907
+    },
+    "amazon_active": {
+      "before": 3600,
+      "after": 3600
+    },
+    "ebay_active": {
+      "before": 13939,
+      "after": 14307
+    },
+    "unique_buyable_parts": {
+      "before": 7787,
+      "after": 8011
+    },
+    "nl_coverage": {
+      "before": 7632,
+      "after": 7668
+    },
+    "de_coverage": {
+      "before": 3927,
+      "after": 4116
+    },
+    "gsc_priority_without_buy_link": {
+      "before": 461,
+      "after": 319
+    },
+    "open_needs_evidence": {
+      "before": 1600,
+      "after": 1389
+    },
+    "new_indexable_pages": {
+      "before": 0,
+      "after": 543,
+      "wave7_incremental_new_added": 543,
+      "wave7_added_within_phase130_new_parts": 56,
+      "imported_offer_page_checks": {
+        "offer_checks_total": 369,
+        "offer_checks_passed": 369,
+        "unique_pages_checked": 359,
+        "unique_pages_passed": 359,
+        "unique_indexable_pages": 192,
+        "unique_indexable_nl": 120,
+        "unique_indexable_de": 72,
+        "unique_noindex_pages": 167,
+        "unique_noindex_nl": 50,
+        "unique_noindex_de": 117,
+        "imported_item_visible_checks": 356,
+        "imported_item_not_primary_checks": 13
+      },
+      "sitemap": {
+        "phase130_new_buyable_parts": 224,
+        "in_nl_sitemap": 80,
+        "in_de_sitemap": 72,
+        "in_neither_sitemap": 144,
+        "wave7_added": 543,
+        "wave7_added_in_nl_sitemap": 543,
+        "wave7_added_in_de_sitemap": 280,
+        "nl_sitemap_unique_parts": 3843,
+        "de_sitemap_unique_parts": 2386
+      }
+    }
+  },
+  "acquisition": {
+    "selection_selected": 686,
+    "selection_priority_a": 426,
+    "selection_priority_d": 260,
+    "examined_unique_parts_completed": 644,
+    "examined_by_band": {
+      "A": 426,
+      "D": 218
+    },
+    "checkpoint_files": 644,
+    "complete_checkpoints": 644,
+    "incomplete_checkpoints": 0,
+    "unique_candidates_considered": 3834,
+    "candidate_decisions": {
+      "REJECT": 3257,
+      "ACCEPT": 196,
+      "REVIEW": 381
+    },
+    "reused_evidence": {
+      "acquisition": 158,
+      "review_recovery": 491,
+      "checkpoint_recovery": 81
+    },
+    "automatically_completed_evidence": {
+      "acquisition": 256,
+      "review_recovery": 444,
+      "checkpoint_recovery": 50
+    },
+    "api_calls": {
+      "search_nl": 1288,
+      "search_de": 1288,
+      "search_total": 2576,
+      "get_item_acquisition": 256,
+      "get_item_review_recovery": 849,
+      "get_item_checkpoint_recovery": 102,
+      "total": 3783
+    },
+    "api_calls_per_marketplace": {
+      "EBAY_NL_search": 1288,
+      "EBAY_DE_search": 1288,
+      "get_item_total": 1207
+    },
+    "target_stats": {
+      "EBAY_NL:NL": {
+        "done": 644,
+        "raw_results": 1751,
+        "client_passed": 1751
+      },
+      "EBAY_NL:DE": {
+        "done": 644,
+        "raw_results": 1630,
+        "client_passed": 1630
+      },
+      "EBAY_DE:DE": {
+        "done": 644,
+        "raw_results": 1344,
+        "client_passed": 1344
+      },
+      "EBAY_DE:NL": {
+        "done": 644,
+        "raw_results": 1060,
+        "client_passed": 1060
+      }
+    },
+    "active_offers_per_100_calls": 9.73,
+    "rejected_reason_counts": {
+      "PART_NUMBER_MISMATCH": 3147,
+      "BUNDLE_OR_KIT": 413,
+      "CONFLICTING_TITLE_PART_NUMBER": 151,
+      "CONTRADICTORY_MATCH": 171,
+      "CONFLICTING_MPN": 20
+    },
+    "remaining_open_candidates": {
+      "ledger_open_after": 1389,
+      "phase130_review_candidates": 381,
+      "phase130_checkpoint_review_recovery_accepted": 50,
+      "phase130_ledger_review_recovery_accepted": 445
+    }
+  },
+  "import": {
+    "measured_offers": 691,
+    "imported_offers": 368,
+    "imported_unique_parts": 358,
+    "new_buyable_parts": 224,
+    "imported_by_marketplace": {
+      "EBAY_DE": 311,
+      "EBAY_NL": 57
+    },
+    "counts": {
+      "measured_offers": 691,
+      "already_active": 25,
+      "part_already_buyable": 387,
+      "extra_offer_visible": 144,
+      "extra_offer_slot_filled": 243,
+      "ready_to_activate": 279,
+      "needs_evidence": 0,
+      "rejected": 0
+    },
+    "ready_not_imported_one_first_offer_policy": 55,
+    "ready_not_imported_parts": 47,
+    "imported_delivery_markets": {
+      "nl": 179,
+      "de": 188,
+      "both": 1,
+      "neither": 0
+    },
+    "new_part_delivery_markets": {
+      "nl": 35,
+      "de": 188,
+      "both": 1,
+      "neither": 0
+    },
+    "extra_offer_delivery_markets": {
+      "nl": 144,
+      "de": 0,
+      "both": 0,
+      "neither": 0
+    }
+  },
+  "markets": {
+    "production_counts": {
+      "before": {
+        "nl_unique": 7632,
+        "de_unique": 3927,
+        "both": 3772,
+        "nl_only": 3860,
+        "de_only": 155
+      },
+      "after": {
+        "nl_unique": 7668,
+        "de_unique": 4116,
+        "both": 3773,
+        "nl_only": 3895,
+        "de_only": 343
+      },
+      "delta": {
+        "nl_unique": 36,
+        "de_unique": 189
+      }
+    },
+    "nl_five_statuses": {
+      "no_suitable_offer_parts": 369,
+      "nl_unknown_candidates": 66,
+      "nl_excluded_candidates": 0,
+      "nl_confirmed_incomplete_candidates": 315,
+      "active_nl_offers": 11,
+      "active_de_only_offers": 185,
+      "active_nl_parts": 11,
+      "active_de_parts": 166
+    },
+    "delivery_split_imported_offers": {
+      "nl": 179,
+      "de": 188,
+      "both": 1,
+      "neither": 0
+    },
+    "delivery_split_new_part_offers": {
+      "nl": 35,
+      "de": 188,
+      "both": 1,
+      "neither": 0
+    },
+    "delivery_split_extra_offers": {
+      "nl": 144,
+      "de": 0,
+      "both": 0,
+      "neither": 0
+    },
+    "live_checkpoint_parts": {
+      "total": 644,
+      "with_active_offer": 166,
+      "review_only": 109,
+      "no_suitable_offer": 369
+    },
+    "active_offer_parts": {
+      "nl": 11,
+      "de": 166
+    },
+    "new_buyable_parts_with_nl_snapshot": 224
+  },
+  "ledger": {
+    "before_stats": {
+      "open": 1600,
+      "recovered": 120,
+      "rejected": 2,
+      "total": 1722
+    },
+    "after_stats": {
+      "open": 1389,
+      "recovered": 361,
+      "rejected": 2,
+      "stale": 0,
+      "total": 1752,
+      "last_batch": "phase130_ledger_reconcile"
+    },
+    "newly_recovered_this_phase": 241
+  },
+  "production_verification": {
+    "present": true,
+    "generated_at": "2026-12-20T19:39:45.797Z",
+    "offer_page_checks_passed": 369,
+    "offer_page_checks_total": 369,
+    "page_check_summary": {
+      "by_delivery_market": {
+        "NL": 180,
+        "DE": 189
+      },
+      "passed_by_delivery_market": {
+        "NL": 180,
+        "DE": 189
+      },
+      "imported_item_visible_checks": 356,
+      "imported_item_not_primary_checks": [
+        {
+          "part_number": "00008840307",
+          "marketplace": "EBAY_NL",
+          "item_id": "v1|257253524552|0",
+          "delivery_country": "NL",
+          "url": "https://www.stihldecoder.nl/onderdeelnummer/00008840307/",
+          "displayed_offer_item_ids": [
+            "v1|157759502055|0"
+          ]
+        },
+        {
+          "part_number": "00009950800",
+          "marketplace": "EBAY_DE",
+          "item_id": "v1|198755798197|0",
+          "delivery_country": "NL",
+          "url": "https://www.stihldecoder.nl/onderdeelnummer/00009950800/",
+          "displayed_offer_item_ids": [
+            "v1|127304057461|0"
+          ]
+        },
+        {
+          "part_number": "00009970606",
+          "marketplace": "EBAY_DE",
+          "item_id": "v1|297715998762|0",
+          "delivery_country": "NL",
+          "url": "https://www.stihldecoder.nl/onderdeelnummer/00009970606/",
+          "displayed_offer_item_ids": [
+            "v1|860046607974|0"
+          ]
+        },
+        {
+          "part_number": "00009971601",
+          "marketplace": "EBAY_DE",
+          "item_id": "v1|198755808932|0",
+          "delivery_country": "NL",
+          "url": "https://www.stihldecoder.nl/onderdeelnummer/00009971601/",
+          "displayed_offer_item_ids": [
+            "v1|307160851126|0"
+          ]
+        },
+        {
+          "part_number": "00009980612",
+          "marketplace": "EBAY_DE",
+          "item_id": "v1|117493540712|0",
+          "delivery_country": "NL",
+          "url": "https://www.stihldecoder.nl/onderdeelnummer/00009980612/",
+          "displayed_offer_item_ids": [
+            "v1|307129704056|0"
+          ]
+        },
+        {
+          "part_number": "11060860510",
+          "marketplace": "EBAY_DE",
+          "item_id": "v1|297617381724|0",
+          "delivery_country": "NL",
+          "url": "https://www.stihldecoder.nl/onderdeelnummer/11060860510/",
+          "displayed_offer_item_ids": [
+            "v1|233886619631|0"
+          ]
+        },
+        {
+          "part_number": "11061629000",
+          "marketplace": "EBAY_DE",
+          "item_id": "v1|302278371423|0",
+          "delivery_country": "NL",
+          "url": "https://www.stihldecoder.nl/onderdeelnummer/11061629000/",
+          "displayed_offer_item_ids": [
+            "v1|233022075230|0"
+          ]
+        },
+        {
+          "part_number": "11217909901",
+          "marketplace": "EBAY_DE",
+          "item_id": "v1|127347394177|0",
+          "delivery_country": "NL",
+          "url": "https://www.stihldecoder.nl/onderdeelnummer/11217909901/",
+          "displayed_offer_item_ids": [
+            "v1|116388021372|0"
+          ]
+        },
+        {
+          "part_number": "11231627902",
+          "marketplace": "EBAY_DE",
+          "item_id": "v1|198755808984|0",
+          "delivery_country": "NL",
+          "url": "https://www.stihldecoder.nl/onderdeelnummer/11231627902/",
+          "displayed_offer_item_ids": [
+            "v1|116388021126|0"
+          ]
+        },
+        {
+          "part_number": "11234421602",
+          "marketplace": "EBAY_DE",
+          "item_id": "v1|117493623761|0",
+          "delivery_country": "NL",
+          "url": "https://www.stihldecoder.nl/onderdeelnummer/11234421602/",
+          "displayed_offer_item_ids": [
+            "v1|256619322363|0"
+          ]
+        },
+        {
+          "part_number": "41281950400",
+          "marketplace": "EBAY_NL",
+          "item_id": "v1|306959542287|0",
+          "delivery_country": "NL",
+          "url": "https://www.stihldecoder.nl/onderdeelnummer/41281950400/",
+          "displayed_offer_item_ids": [
+            "v1|116388021569|0"
+          ]
+        },
+        {
+          "part_number": "42057909300",
+          "marketplace": "EBAY_NL",
+          "item_id": "v1|116388021631|0",
+          "delivery_country": "NL",
+          "url": "https://www.stihldecoder.nl/onderdeelnummer/42057909300/",
+          "displayed_offer_item_ids": [
+            "v1|116388021480|0"
+          ]
+        },
+        {
+          "part_number": "42241401801",
+          "marketplace": "EBAY_NL",
+          "item_id": "v1|306417097673|0",
+          "delivery_country": "NL",
+          "url": "https://www.stihldecoder.nl/onderdeelnummer/42241401801/",
+          "displayed_offer_item_ids": [
+            "v1|168800538030|0"
+          ]
+        }
+      ],
+      "unique_urls_checked": 359,
+      "unique_urls_passed": 359,
+      "failure_reasons": {}
+    },
+    "unique_imported_pages": 359,
+    "unique_indexable_imported_pages": [
+      {
+        "url": "https://www.stihldecoder.nl/de/ersatzteil/00009741200/",
+        "robots": "index, follow",
+        "marketplace": "EBAY_DE"
+      },
+      {
+        "url": "https://www.stihldecoder.nl/de/ersatzteil/00009671500/",
+        "robots": "index, follow",
+        "marketplace": "EBAY_DE"
+      },
+      {
+        "url": "https://www.stihldecoder.nl/de/ersatzteil/11231209701/",
+        "robots": "index, follow",
+        "marketplace": "EBAY_DE"
+      },
+      {
+        "url": "https://www.stihldecoder.nl/de/ersatzteil/41801223001/",
+        "robots": "index, follow",
+        "marketplace": "EBAY_DE"
+      },
+      {
+        "url": "https://www.stihldecoder.nl/onderdeelnummer/11200290502/",
+        "robots": "index, follow",
+        "marketplace": "EBAY_NL"
+      },
+      {
+        "url": "https://www.stihldecoder.nl/onderdeelnummer/11250302002/",
+        "robots": "index, follow",
+        "marketplace": "EBAY_DE"
+      },
+      {
+        "url": "https://www.stihldecoder.nl/de/ersatzteil/00004481250/",
+        "robots": "index, follow",
+        "marketplace": "EBAY_DE"
+      },
+      {
+        "url": "https://www.stihldecoder.nl/de/ersatzteil/11221450801/",
+        "robots": "index, follow",
+        "marketplace": "EBAY_DE"
+      },
+      {
+        "url": "https://www.stihldecoder.nl/de/ersatzteil/11223500826/",
+        "robots": "index, follow",
+        "marketplace": "EBAY_DE"
+      },
+      {
+        "url": "https://www.stihldecoder.nl/de/ersatzteil/11431209701/",
+        "robots": "index, follow",
+        "marketplace": "EBAY_DE"
+      },
+      {
+        "url": "https://www.stihldecoder.nl/de/ersatzteil/41261904000/",
+        "robots": "index, follow",
+        "marketplace": "EBAY_DE"
+      },
+      {
+        "url": "https://www.stihldecoder.nl/de/ersatzteil/41287113200/",
+        "robots": "index, follow",
+        "marketplace": "EBAY_DE"
+      },
+      {
+        "url": "https://www.stihldecoder.nl/de/ersatzteil/41471400601/",
+        "robots": "index, follow",
+        "marketplace": "EBAY_DE"
+      },
+      {
+        "url": "https://www.stihldecoder.nl/de/ersatzteil/41471413201/",
+        "robots": "index, follow",
+        "marketplace": "EBAY_DE"
+      },
+      {
+        "url": "https://www.stihldecoder.nl/de/ersatzteil/41471904012/",
+        "robots": "index, follow",
+        "marketplace": "EBAY_DE"
+      },
+      {
+        "url": "https://www.stihldecoder.nl/de/ersatzteil/41800212500/",
+        "robots": "index, follow",
+        "marketplace": "EBAY_DE"
+      },
+      {
+        "url": "https://www.stihldecoder.nl/de/ersatzteil/41801223002/",
+        "robots": "index, follow",
+        "marketplace": "EBAY_DE"
+      },
+      {
+        "url": "https://www.stihldecoder.nl/onderdeelnummer/42411400605/",
+        "robots": "index, follow",
+        "marketplace": "EBAY_DE"
+      },
+      {
+        "url": "https://www.stihldecoder.nl/de/ersatzteil/42414051000/",
+        "robots": "index, follow",
+        "marketplace": "EBAY_DE"
+      },
+      {
+        "url": "https://www.stihldecoder.nl/de/ersatzteil/42417922900/",
+        "robots": "index, follow",
+        "marketplace": "EBAY_DE"
+      },
+      {
+        "url": "https://www.stihldecoder.nl/de/ersatzteil/90744784705/",
+        "robots": "index, follow",
+        "marketplace": "EBAY_DE"
+      },
+      {
+        "url": "https://www.stihldecoder.nl/de/ersatzteil/90754784720/",
+        "robots": "index, follow",
+        "marketplace": "EBAY_DE"
+      },
+      {
+        "url": "https://www.stihldecoder.nl/de/ersatzteil/90764782996/",
+        "robots": "index, follow",
+        "marketplace": "EBAY_DE"
+      },
+      {
+        "url": "https://www.stihldecoder.nl/de/ersatzteil/94606240600/",
+        "robots": "index, follow",
+        "marketplace": "EBAY_DE"
+      },
+      {
+        "url": "https://www.stihldecoder.nl/de/ersatzteil/11321217800/",
+        "robots": "index, follow",
+        "marketplace": "EBAY_DE"
+      },
+      {
+        "url": "https://www.stihldecoder.nl/de/ersatzteil/11221212900/",
+        "robots": "index, follow",
+        "marketplace": "EBAY_DE"
+      },
+      {
+        "url": "https://www.stihldecoder.nl/de/ersatzteil/42411214702/",
+        "robots": "index, follow",
+        "marketplace": "EBAY_DE"
+      },
+      {
+        "url": "https://www.stihldecoder.nl/de/ersatzteil/00001214700/",
+        "robots": "index, follow",
+        "marketplace": "EBAY_DE"
+      },
+      {
+        "url": "https://www.stihldecoder.nl/de/ersatzteil/42411214800/",
+        "robots": "index, follow",
+        "marketplace": "EBAY_DE"
+      },
+      {
+        "url": "https://www.stihldecoder.nl/de/ersatzteil/42417910800/",
+        "robots": "index, follow",
+        "marketplace": "EBAY_DE"
+      },
+      {
+        "url": "https://www.stihldecoder.nl/de/ersatzteil/42417910801/",
+        "robots": "index, follow",
+        "marketplace": "EBAY_DE"
+      },
+      {
+        "url": "https://www.stihldecoder.nl/de/ersatzteil/11291200654/",
+        "robots": "index, follow",
+        "marketplace": "EBAY_DE"
+      },
+      {
+        "url": "https://www.stihldecoder.nl/de/ersatzteil/11214420402/",
+        "robots": "index, follow",
+        "marketplace": "EBAY_DE"
+      },
+      {
+        "url": "https://www.stihldecoder.nl/de/ersatzteil/42410302001/",
+        "robots": "index, follow",
+        "marketplace": "EBAY_DE"
+      },
+      {
+        "url": "https://www.stihldecoder.nl/de/ersatzteil/42411213500/",
+        "robots": "index, follow",
+        "marketplace": "EBAY_DE"
+      },
+      {
+        "url": "https://www.stihldecoder.nl/de/ersatzteil/42417910201/",
+        "robots": "index, follow",
+        "marketplace": "EBAY_DE"
+      },
+      {
+        "url": "https://www.stihldecoder.nl/de/ersatzteil/41197186300/",
+        "robots": "index, follow",
+        "marketplace": "EBAY_DE"
+      },
+      {
+        "url": "https://www.stihldecoder.nl/de/ersatzteil/41477106900/",
+        "robots": "index, follow",
+        "marketplace": "EBAY_DE"
+      },
+      {
+        "url": "https://www.stihldecoder.nl/de/ersatzteil/41197186320/",
+        "robots": "index, follow",
+        "marketplace": "EBAY_DE"
+      },
+      {
+        "url": "https://www.stihldecoder.nl/de/ersatzteil/11451290900/",
+        "robots": "index, follow",
+        "marketplace": "EBAY_DE"
+      },
+      {
+        "url": "https://www.stihldecoder.nl/de/ersatzteil/11400071802/",
+        "robots": "index, follow",
+        "marketplace": "EBAY_DE"
+      },
+      {
+        "url": "https://www.stihldecoder.nl/de/ersatzteil/41191223002/",
+        "robots": "index, follow",
+        "marketplace": "EBAY_DE"
+      },
+      {
+        "url": "https://www.stihldecoder.nl/de/ersatzteil/41171213300/",
+        "robots": "index, follow",
+        "marketplace": "EBAY_DE"
+      },
+      {
+        "url": "https://www.stihldecoder.nl/de/ersatzteil/90744782967/",
+        "robots": "index, follow",
+        "marketplace": "EBAY_DE"
+      },
+      {
+        "url": "https://www.stihldecoder.nl/de/ersatzteil/11231223001/",
+        "robots": "index, follow",
+        "marketplace": "EBAY_DE"
+      },
+      {
+        "url": "https://www.stihldecoder.nl/de/ersatzteil/11201215405/",
+        "robots": "index, follow",
+        "marketplace": "EBAY_DE"
+      },
+      {
+        "url": "https://www.stihldecoder.nl/de/ersatzteil/11411290900/",
+        "robots": "index, follow",
+        "marketplace": "EBAY_DE"
+      },
+      {
+        "url": "https://www.stihldecoder.nl/de/ersatzteil/11201223600/",
+        "robots": "index, follow",
+        "marketplace": "EBAY_DE"
+      },
+      {
+        "url": "https://www.stihldecoder.nl/de/ersatzteil/90754783022/",
+        "robots": "index, follow",
+        "marketplace": "EBAY_DE"
+      },
+      {
+        "url": "https://www.stihldecoder.nl/de/ersatzteil/11410844100/",
+        "robots": "index, follow",
+        "marketplace": "EBAY_DE"
+      },
+      {
+        "url": "https://www.stihldecoder.nl/de/ersatzteil/11417915400/",
+        "robots": "index, follow",
+        "marketplace": "EBAY_DE"
+      },
+      {
+        "url": "https://www.stihldecoder.nl/onderdeelnummer/41191215400/",
+        "robots": "index, follow",
+        "marketplace": "EBAY_NL"
+      },
+      {
+        "url": "https://www.stihldecoder.nl/de/ersatzteil/42306424800/",
+        "robots": "index, follow",
+        "marketplace": "EBAY_DE"
+      },
+      {
+        "url": "https://www.stihldecoder.nl/de/ersatzteil/41371215601/",
+        "robots": "index, follow",
+        "marketplace": "EBAY_DE"
+      },
+      {
+        "url": "https://www.stihldecoder.nl/de/ersatzteil/11198903405/",
+        "robots": "index, follow",
+        "marketplace": "EBAY_DE"
+      },
+      {
+        "url": "https://www.stihldecoder.nl/de/ersatzteil/11411200644/",
+        "robots": "index, follow",
+        "marketplace": "EBAY_DE"
+      },
+      {
+        "url": "https://www.stihldecoder.nl/de/ersatzteil/41801209704/",
+        "robots": "index, follow",
+        "marketplace": "EBAY_DE"
+      },
+      {
+        "url": "https://www.stihldecoder.nl/de/ersatzteil/00007163101/",
+        "robots": "index, follow",
+        "marketplace": "EBAY_DE"
+      },
+      {
+        "url": "https://www.stihldecoder.nl/de/ersatzteil/41280071007/",
+        "robots": "index, follow",
+        "marketplace": "EBAY_DE"
+      },
+      {
+        "url": "https://www.stihldecoder.nl/de/ersatzteil/41471413200/",
+        "robots": "index, follow",
+        "marketplace": "EBAY_DE"
+      },
+      {
+        "url": "https://www.stihldecoder.nl/de/ersatzteil/41477108107/",
+        "robots": "index, follow",
+        "marketplace": "EBAY_DE"
+      },
+      {
+        "url": "https://www.stihldecoder.nl/de/ersatzteil/11251628002/",
+        "robots": "index, follow",
+        "marketplace": "EBAY_DE"
+      },
+      {
+        "url": "https://www.stihldecoder.nl/onderdeelnummer/41377107100/",
+        "robots": "index, follow",
+        "marketplace": "EBAY_NL"
+      },
+      {
+        "url": "https://www.stihldecoder.nl/de/ersatzteil/41801207105/",
+        "robots": "index, follow",
+        "marketplace": "EBAY_DE"
+      },
+      {
+        "url": "https://www.stihldecoder.nl/de/ersatzteil/41801213003/",
+        "robots": "index, follow",
+        "marketplace": "EBAY_DE"
+      },
+      {
+        "url": "https://www.stihldecoder.nl/de/ersatzteil/11301214701/",
+        "robots": "index, follow",
+        "marketplace": "EBAY_DE"
+      },
+      {
+        "url": "https://www.stihldecoder.nl/de/ersatzteil/41470071603/",
+        "robots": "index, follow",
+        "marketplace": "EBAY_DE"
+      },
+      {
+        "url": "https://www.stihldecoder.nl/de/ersatzteil/41470844102/",
+        "robots": "index, follow",
+        "marketplace": "EBAY_DE"
+      },
+      {
+        "url": "https://www.stihldecoder.nl/de/ersatzteil/41471213500/",
+        "robots": "index, follow",
+        "marketplace": "EBAY_DE"
+      },
+      {
+        "url": "https://www.stihldecoder.nl/de/ersatzteil/41471290904/",
+        "robots": "index, follow",
+        "marketplace": "EBAY_DE"
+      },
+      {
+        "url": "https://www.stihldecoder.nl/de/ersatzteil/41471400600/",
+        "robots": "index, follow",
+        "marketplace": "EBAY_DE"
+      },
+      {
+        "url": "https://www.stihldecoder.nl/de/ersatzteil/41471958200/",
+        "robots": "index, follow",
+        "marketplace": "EBAY_DE"
+      },
+      {
+        "url": "https://www.stihldecoder.nl/de/ersatzteil/11400071703/",
+        "robots": "index, follow",
+        "marketplace": "EBAY_DE"
+      },
+      {
+        "url": "https://www.stihldecoder.nl/de/ersatzteil/11221207200/",
+        "robots": "index, follow",
+        "marketplace": "EBAY_DE"
+      },
+      {
+        "url": "https://www.stihldecoder.nl/onderdeelnummer/11224402201/",
+        "robots": "index, follow",
+        "marketplace": "EBAY_NL"
+      },
+      {
+        "url": "https://www.stihldecoder.nl/de/ersatzteil/41477909102/",
+        "robots": "index, follow",
+        "marketplace": "EBAY_DE"
+      },
+      {
+        "url": "https://www.stihldecoder.nl/onderdeelnummer/90744783005/",
+        "robots": "index, follow",
+        "marketplace": "EBAY_NL"
+      },
+      {
+        "url": "https://www.stihldecoder.nl/onderdeelnummer/41474481207/",
+        "robots": "index, follow",
+        "marketplace": "EBAY_NL"
+      },
+      {
+        "url": "https://www.stihldecoder.nl/de/ersatzteil/41477402501/",
+        "robots": "index, follow",
+        "marketplace": "EBAY_DE"
+      },
+      {
+        "url": "https://www.stihldecoder.nl/onderdeelnummer/41477900300/",
+        "robots": "index, follow",
+        "marketplace": "EBAY_DE"
+      },
+      {
+        "url": "https://www.stihldecoder.nl/de/ersatzteil/41477900300/",
+        "robots": "index, follow",
+        "marketplace": "EBAY_DE"
+      },
+      {
+        "url": "https://www.stihldecoder.nl/onderdeelnummer/00001903403/",
+        "robots": "index, follow",
+        "marketplace": "EBAY_DE"
+      },
+      {
+        "url": "https://www.stihldecoder.nl/onderdeelnummer/00003505802/",
+        "robots": "index, follow",
+        "marketplace": "EBAY_DE"
+      },
+      {
+        "url": "https://www.stihldecoder.nl/onderdeelnummer/00006567700/",
+        "robots": "index, follow",
+        "marketplace": "EBAY_DE"
+      },
+      {
+        "url": "https://www.stihldecoder.nl/onderdeelnummer/00008840307/",
+        "robots": "index, follow",
+        "marketplace": "EBAY_NL"
+      },
+      {
+        "url": "https://www.stihldecoder.nl/onderdeelnummer/00009980612/",
+        "robots": "index, follow",
+        "marketplace": "EBAY_NL"
+      },
+      {
+        "url": "https://www.stihldecoder.nl/onderdeelnummer/11061602001/",
+        "robots": "index, follow",
+        "marketplace": "EBAY_DE"
+      },
+      {
+        "url": "https://www.stihldecoder.nl/onderdeelnummer/11068904501/",
+        "robots": "index, follow",
+        "marketplace": "EBAY_NL"
+      },
+      {
+        "url": "https://www.stihldecoder.nl/onderdeelnummer/11108904500/",
+        "robots": "index, follow",
+        "marketplace": "EBAY_NL"
+      },
+      {
+        "url": "https://www.stihldecoder.nl/onderdeelnummer/11177909100/",
+        "robots": "index, follow",
+        "marketplace": "EBAY_DE"
+      },
+      {
+        "url": "https://www.stihldecoder.nl/onderdeelnummer/11181201611/",
+        "robots": "index, follow",
+        "marketplace": "EBAY_DE"
+      },
+      {
+        "url": "https://www.stihldecoder.nl/onderdeelnummer/11187910602/",
+        "robots": "index, follow",
+        "marketplace": "EBAY_NL"
+      },
+      {
+        "url": "https://www.stihldecoder.nl/onderdeelnummer/11190292301/",
+        "robots": "index, follow",
+        "marketplace": "EBAY_NL"
+      },
+      {
+        "url": "https://www.stihldecoder.nl/onderdeelnummer/11191605401/",
+        "robots": "index, follow",
+        "marketplace": "EBAY_DE"
+      },
+      {
+        "url": "https://www.stihldecoder.nl/onderdeelnummer/11196407100/",
+        "robots": "index, follow",
+        "marketplace": "EBAY_DE"
+      },
+      {
+        "url": "https://www.stihldecoder.nl/onderdeelnummer/11210071037/",
+        "robots": "index, follow",
+        "marketplace": "EBAY_DE"
+      },
+      {
+        "url": "https://www.stihldecoder.nl/onderdeelnummer/11211400604/",
+        "robots": "index, follow",
+        "marketplace": "EBAY_DE"
+      },
+      {
+        "url": "https://www.stihldecoder.nl/onderdeelnummer/11211400606/",
+        "robots": "index, follow",
+        "marketplace": "EBAY_NL"
+      },
+      {
+        "url": "https://www.stihldecoder.nl/onderdeelnummer/11211821501/",
+        "robots": "index, follow",
+        "marketplace": "EBAY_DE"
+      },
+      {
+        "url": "https://www.stihldecoder.nl/onderdeelnummer/11213587700/",
+        "robots": "index, follow",
+        "marketplace": "EBAY_DE"
+      },
+      {
+        "url": "https://www.stihldecoder.nl/onderdeelnummer/11216409400/",
+        "robots": "index, follow",
+        "marketplace": "EBAY_DE"
+      },
+      {
+        "url": "https://www.stihldecoder.nl/onderdeelnummer/11217909901/",
+        "robots": "index, follow",
+        "marketplace": "EBAY_NL"
+      },
+      {
+        "url": "https://www.stihldecoder.nl/onderdeelnummer/11217910600/",
+        "robots": "index, follow",
+        "marketplace": "EBAY_DE"
+      },
+      {
+        "url": "https://www.stihldecoder.nl/onderdeelnummer/11220071000/",
+        "robots": "index, follow",
+        "marketplace": "EBAY_DE"
+      },
+      {
+        "url": "https://www.stihldecoder.nl/onderdeelnummer/11221401002/",
+        "robots": "index, follow",
+        "marketplace": "EBAY_NL"
+      },
+      {
+        "url": "https://www.stihldecoder.nl/onderdeelnummer/11226402002/",
+        "robots": "index, follow",
+        "marketplace": "EBAY_DE"
+      },
+      {
+        "url": "https://www.stihldecoder.nl/onderdeelnummer/11226407105/",
+        "robots": "index, follow",
+        "marketplace": "EBAY_DE"
+      },
+      {
+        "url": "https://www.stihldecoder.nl/onderdeelnummer/11227909901/",
+        "robots": "index, follow",
+        "marketplace": "EBAY_NL"
+      },
+      {
+        "url": "https://www.stihldecoder.nl/onderdeelnummer/11231201613/",
+        "robots": "index, follow",
+        "marketplace": "EBAY_NL"
+      },
+      {
+        "url": "https://www.stihldecoder.nl/onderdeelnummer/11231412200/",
+        "robots": "index, follow",
+        "marketplace": "EBAY_DE"
+      },
+      {
+        "url": "https://www.stihldecoder.nl/onderdeelnummer/11231412300/",
+        "robots": "index, follow",
+        "marketplace": "EBAY_DE"
+      },
+      {
+        "url": "https://www.stihldecoder.nl/onderdeelnummer/11231412301/",
+        "robots": "index, follow",
+        "marketplace": "EBAY_DE"
+      },
+      {
+        "url": "https://www.stihldecoder.nl/onderdeelnummer/11231418600/",
+        "robots": "index, follow",
+        "marketplace": "EBAY_DE"
+      },
+      {
+        "url": "https://www.stihldecoder.nl/onderdeelnummer/11231627902/",
+        "robots": "index, follow",
+        "marketplace": "EBAY_NL"
+      },
+      {
+        "url": "https://www.stihldecoder.nl/onderdeelnummer/11234421602/",
+        "robots": "index, follow",
+        "marketplace": "EBAY_NL"
+      },
+      {
+        "url": "https://www.stihldecoder.nl/onderdeelnummer/11236401900/",
+        "robots": "index, follow",
+        "marketplace": "EBAY_DE"
+      },
+      {
+        "url": "https://www.stihldecoder.nl/onderdeelnummer/11236642200/",
+        "robots": "index, follow",
+        "marketplace": "EBAY_DE"
+      },
+      {
+        "url": "https://www.stihldecoder.nl/onderdeelnummer/11240071008/",
+        "robots": "index, follow",
+        "marketplace": "EBAY_DE"
+      },
+      {
+        "url": "https://www.stihldecoder.nl/onderdeelnummer/11241957200/",
+        "robots": "index, follow",
+        "marketplace": "EBAY_NL"
+      },
+      {
+        "url": "https://www.stihldecoder.nl/onderdeelnummer/11251820901/",
+        "robots": "index, follow",
+        "marketplace": "EBAY_DE"
+      },
+      {
+        "url": "https://www.stihldecoder.nl/onderdeelnummer/11251852002/",
+        "robots": "index, follow",
+        "marketplace": "EBAY_DE"
+      },
+      {
+        "url": "https://www.stihldecoder.nl/onderdeelnummer/11256407110/",
+        "robots": "index, follow",
+        "marketplace": "EBAY_DE"
+      },
+      {
+        "url": "https://www.stihldecoder.nl/onderdeelnummer/11274421600/",
+        "robots": "index, follow",
+        "marketplace": "EBAY_DE"
+      },
+      {
+        "url": "https://www.stihldecoder.nl/onderdeelnummer/11276409200/",
+        "robots": "index, follow",
+        "marketplace": "EBAY_NL"
+      },
+      {
+        "url": "https://www.stihldecoder.nl/onderdeelnummer/11277901002/",
+        "robots": "index, follow",
+        "marketplace": "EBAY_NL"
+      },
+      {
+        "url": "https://www.stihldecoder.nl/onderdeelnummer/11291220100/",
+        "robots": "index, follow",
+        "marketplace": "EBAY_DE"
+      },
+      {
+        "url": "https://www.stihldecoder.nl/onderdeelnummer/11296401900/",
+        "robots": "index, follow",
+        "marketplace": "EBAY_DE"
+      },
+      {
+        "url": "https://www.stihldecoder.nl/onderdeelnummer/11303506200/",
+        "robots": "index, follow",
+        "marketplace": "EBAY_NL"
+      },
+      {
+        "url": "https://www.stihldecoder.nl/onderdeelnummer/11351413200/",
+        "robots": "index, follow",
+        "marketplace": "EBAY_NL"
+      },
+      {
+        "url": "https://www.stihldecoder.nl/onderdeelnummer/11356403200/",
+        "robots": "index, follow",
+        "marketplace": "EBAY_DE"
+      },
+      {
+        "url": "https://www.stihldecoder.nl/onderdeelnummer/11356561500/",
+        "robots": "index, follow",
+        "marketplace": "EBAY_DE"
+      },
+      {
+        "url": "https://www.stihldecoder.nl/onderdeelnummer/11371201601/",
+        "robots": "index, follow",
+        "marketplace": "EBAY_DE"
+      },
+      {
+        "url": "https://www.stihldecoder.nl/onderdeelnummer/11376401700/",
+        "robots": "index, follow",
+        "marketplace": "EBAY_DE"
+      },
+      {
+        "url": "https://www.stihldecoder.nl/onderdeelnummer/11391821500/",
+        "robots": "index, follow",
+        "marketplace": "EBAY_DE"
+      },
+      {
+        "url": "https://www.stihldecoder.nl/onderdeelnummer/11396474000/",
+        "robots": "index, follow",
+        "marketplace": "EBAY_DE"
+      },
+      {
+        "url": "https://www.stihldecoder.nl/onderdeelnummer/11401404401/",
+        "robots": "index, follow",
+        "marketplace": "EBAY_DE"
+      },
+      {
+        "url": "https://www.stihldecoder.nl/onderdeelnummer/11401851902/",
+        "robots": "index, follow",
+        "marketplace": "EBAY_DE"
+      },
+      {
+        "url": "https://www.stihldecoder.nl/onderdeelnummer/11411201600/",
+        "robots": "index, follow",
+        "marketplace": "EBAY_DE"
+      },
+      {
+        "url": "https://www.stihldecoder.nl/onderdeelnummer/11426401705/",
+        "robots": "index, follow",
+        "marketplace": "EBAY_DE"
+      },
+      {
+        "url": "https://www.stihldecoder.nl/onderdeelnummer/11427911900/",
+        "robots": "index, follow",
+        "marketplace": "EBAY_DE"
+      },
+      {
+        "url": "https://www.stihldecoder.nl/onderdeelnummer/11431820900/",
+        "robots": "index, follow",
+        "marketplace": "EBAY_DE"
+      },
+      {
+        "url": "https://www.stihldecoder.nl/onderdeelnummer/11431821500/",
+        "robots": "index, follow",
+        "marketplace": "EBAY_DE"
+      },
+      {
+        "url": "https://www.stihldecoder.nl/onderdeelnummer/11431851903/",
+        "robots": "index, follow",
+        "marketplace": "EBAY_DE"
+      },
+      {
+        "url": "https://www.stihldecoder.nl/onderdeelnummer/11431950400/",
+        "robots": "index, follow",
+        "marketplace": "EBAY_NL"
+      },
+      {
+        "url": "https://www.stihldecoder.nl/onderdeelnummer/11436640500/",
+        "robots": "index, follow",
+        "marketplace": "EBAY_DE"
+      },
+      {
+        "url": "https://www.stihldecoder.nl/onderdeelnummer/11466402006/",
+        "robots": "index, follow",
+        "marketplace": "EBAY_DE"
+      },
+      {
+        "url": "https://www.stihldecoder.nl/onderdeelnummer/11466407102/",
+        "robots": "index, follow",
+        "marketplace": "EBAY_DE"
+      },
+      {
+        "url": "https://www.stihldecoder.nl/onderdeelnummer/40028202302/",
+        "robots": "index, follow",
+        "marketplace": "EBAY_NL"
+      },
+      {
+        "url": "https://www.stihldecoder.nl/onderdeelnummer/41191201600/",
+        "robots": "index, follow",
+        "marketplace": "EBAY_DE"
+      },
+      {
+        "url": "https://www.stihldecoder.nl/onderdeelnummer/41191602906/",
+        "robots": "index, follow",
+        "marketplace": "EBAY_DE"
+      },
+      {
+        "url": "https://www.stihldecoder.nl/onderdeelnummer/41191801100/",
+        "robots": "index, follow",
+        "marketplace": "EBAY_DE"
+      },
+      {
+        "url": "https://www.stihldecoder.nl/onderdeelnummer/41261240801/",
+        "robots": "index, follow",
+        "marketplace": "EBAY_DE"
+      },
+      {
+        "url": "https://www.stihldecoder.nl/onderdeelnummer/41267133100/",
+        "robots": "index, follow",
+        "marketplace": "EBAY_NL"
+      },
+      {
+        "url": "https://www.stihldecoder.nl/onderdeelnummer/41281829500/",
+        "robots": "index, follow",
+        "marketplace": "EBAY_NL"
+      },
+      {
+        "url": "https://www.stihldecoder.nl/onderdeelnummer/41281950400/",
+        "robots": "index, follow",
+        "marketplace": "EBAY_NL"
+      },
+      {
+        "url": "https://www.stihldecoder.nl/onderdeelnummer/41283580800/",
+        "robots": "index, follow",
+        "marketplace": "EBAY_DE"
+      },
+      {
+        "url": "https://www.stihldecoder.nl/onderdeelnummer/41307131600/",
+        "robots": "index, follow",
+        "marketplace": "EBAY_NL"
+      },
+      {
+        "url": "https://www.stihldecoder.nl/onderdeelnummer/41307901300/",
+        "robots": "index, follow",
+        "marketplace": "EBAY_DE"
+      },
+      {
+        "url": "https://www.stihldecoder.nl/onderdeelnummer/41341600601/",
+        "robots": "index, follow",
+        "marketplace": "EBAY_DE"
+      },
+      {
+        "url": "https://www.stihldecoder.nl/onderdeelnummer/41371241500/",
+        "robots": "index, follow",
+        "marketplace": "EBAY_DE"
+      },
+      {
+        "url": "https://www.stihldecoder.nl/onderdeelnummer/41371242800/",
+        "robots": "index, follow",
+        "marketplace": "EBAY_DE"
+      },
+      {
+        "url": "https://www.stihldecoder.nl/onderdeelnummer/41371410500/",
+        "robots": "index, follow",
+        "marketplace": "EBAY_DE"
+      },
+      {
+        "url": "https://www.stihldecoder.nl/onderdeelnummer/41371602900/",
+        "robots": "index, follow",
+        "marketplace": "EBAY_NL"
+      },
+      {
+        "url": "https://www.stihldecoder.nl/onderdeelnummer/41371801107/",
+        "robots": "index, follow",
+        "marketplace": "EBAY_DE"
+      },
+      {
+        "url": "https://www.stihldecoder.nl/onderdeelnummer/41371821000/",
+        "robots": "index, follow",
+        "marketplace": "EBAY_DE"
+      },
+      {
+        "url": "https://www.stihldecoder.nl/onderdeelnummer/41371821001/",
+        "robots": "index, follow",
+        "marketplace": "EBAY_DE"
+      },
+      {
+        "url": "https://www.stihldecoder.nl/onderdeelnummer/41371900400/",
+        "robots": "index, follow",
+        "marketplace": "EBAY_NL"
+      },
+      {
+        "url": "https://www.stihldecoder.nl/onderdeelnummer/41377112101/",
+        "robots": "index, follow",
+        "marketplace": "EBAY_DE"
+      },
+      {
+        "url": "https://www.stihldecoder.nl/onderdeelnummer/41377907202/",
+        "robots": "index, follow",
+        "marketplace": "EBAY_DE"
+      },
+      {
+        "url": "https://www.stihldecoder.nl/onderdeelnummer/41401200623/",
+        "robots": "index, follow",
+        "marketplace": "EBAY_DE"
+      },
+      {
+        "url": "https://www.stihldecoder.nl/onderdeelnummer/41401801500/",
+        "robots": "index, follow",
+        "marketplace": "EBAY_DE"
+      },
+      {
+        "url": "https://www.stihldecoder.nl/onderdeelnummer/41404001305/",
+        "robots": "index, follow",
+        "marketplace": "EBAY_DE"
+      },
+      {
+        "url": "https://www.stihldecoder.nl/onderdeelnummer/41441801550/",
+        "robots": "index, follow",
+        "marketplace": "EBAY_DE"
+      },
+      {
+        "url": "https://www.stihldecoder.nl/onderdeelnummer/41441904013/",
+        "robots": "index, follow",
+        "marketplace": "EBAY_DE"
+      },
+      {
+        "url": "https://www.stihldecoder.nl/onderdeelnummer/41443580800/",
+        "robots": "index, follow",
+        "marketplace": "EBAY_NL"
+      },
+      {
+        "url": "https://www.stihldecoder.nl/onderdeelnummer/41446405900/",
+        "robots": "index, follow",
+        "marketplace": "EBAY_DE"
+      },
+      {
+        "url": "https://www.stihldecoder.nl/onderdeelnummer/41471404400/",
+        "robots": "index, follow",
+        "marketplace": "EBAY_DE"
+      },
+      {
+        "url": "https://www.stihldecoder.nl/onderdeelnummer/41473505802/",
+        "robots": "index, follow",
+        "marketplace": "EBAY_DE"
+      },
+      {
+        "url": "https://www.stihldecoder.nl/onderdeelnummer/41481410300/",
+        "robots": "index, follow",
+        "marketplace": "EBAY_DE"
+      },
+      {
+        "url": "https://www.stihldecoder.nl/onderdeelnummer/41801201800/",
+        "robots": "index, follow",
+        "marketplace": "EBAY_DE"
+      },
+      {
+        "url": "https://www.stihldecoder.nl/onderdeelnummer/41801401000/",
+        "robots": "index, follow",
+        "marketplace": "EBAY_NL"
+      },
+      {
+        "url": "https://www.stihldecoder.nl/onderdeelnummer/41801801150/",
+        "robots": "index, follow",
+        "marketplace": "EBAY_DE"
+      },
+      {
+        "url": "https://www.stihldecoder.nl/onderdeelnummer/42011410300/",
+        "robots": "index, follow",
+        "marketplace": "EBAY_DE"
+      },
+      {
+        "url": "https://www.stihldecoder.nl/onderdeelnummer/42011410310/",
+        "robots": "index, follow",
+        "marketplace": "EBAY_NL"
+      },
+      {
+        "url": "https://www.stihldecoder.nl/onderdeelnummer/42031410301/",
+        "robots": "index, follow",
+        "marketplace": "EBAY_DE"
+      },
+      {
+        "url": "https://www.stihldecoder.nl/onderdeelnummer/42037006318/",
+        "robots": "index, follow",
+        "marketplace": "EBAY_DE"
+      },
+      {
+        "url": "https://www.stihldecoder.nl/onderdeelnummer/42057909300/",
+        "robots": "index, follow",
+        "marketplace": "EBAY_NL"
+      },
+      {
+        "url": "https://www.stihldecoder.nl/onderdeelnummer/42211410310/",
+        "robots": "index, follow",
+        "marketplace": "EBAY_NL"
+      },
+      {
+        "url": "https://www.stihldecoder.nl/onderdeelnummer/42241401801/",
+        "robots": "index, follow",
+        "marketplace": "EBAY_NL"
+      },
+      {
+        "url": "https://www.stihldecoder.nl/onderdeelnummer/42241410300/",
+        "robots": "index, follow",
+        "marketplace": "EBAY_DE"
+      },
+      {
+        "url": "https://www.stihldecoder.nl/onderdeelnummer/42241953501/",
+        "robots": "index, follow",
+        "marketplace": "EBAY_DE"
+      },
+      {
+        "url": "https://www.stihldecoder.nl/onderdeelnummer/42261200604/",
+        "robots": "index, follow",
+        "marketplace": "EBAY_NL"
+      }
+    ],
+    "page_failures": []
+  },
+  "sitemap_indexation": {
+    "schema_version": "phase130-sitemap-indexation-check-v1",
+    "phase": "130",
+    "generated_at": "2026-12-20T19:39:33.287Z",
+    "affiliate_links_opened": false,
+    "sitemap_index": {
+      "status": 200,
+      "children": [
+        "https://www.stihldecoder.nl/sitemap-nl.xml",
+        "https://www.stihldecoder.nl/de/sitemap.xml"
+      ]
+    },
+    "sitemaps": {
+      "nl": {
+        "status": 200,
+        "urls": 4928,
+        "part_urls": 3905,
+        "unique_parts": 3843
+      },
+      "de": {
+        "status": 200,
+        "urls": 3390,
+        "part_urls": 2386,
+        "unique_parts": 2386
+      }
+    },
+    "wave7": {
+      "existing_preserved": 2457,
+      "new_added": 543,
+      "enabled_total": 3000,
+      "projected_total_indexable": 3843,
+      "in_nl_sitemap": 543,
+      "in_de_sitemap": 280,
+      "phase130_new_parts_added": 56,
+      "phase130_new_parts_added_in_nl_sitemap": 56,
+      "phase130_new_parts_added_in_de_sitemap": 50
+    },
+    "phase130_new_buyable_parts": {
+      "total": 224,
+      "in_nl_sitemap": 80,
+      "in_de_sitemap": 72,
+      "in_neither_sitemap": 144
+    }
+  }
+}

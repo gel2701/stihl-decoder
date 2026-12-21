@@ -1,0 +1,652 @@
+{
+  "part_number": "00007163101",
+  "planned_at": "2026-12-20T18:19:48.439Z",
+  "plan": [
+    "0000 716 3101"
+  ],
+  "marketplaces": {
+    "EBAY_NL:NL": {
+      "planned_queries": [
+        {
+          "query": "0000 716 3101",
+          "status": "DONE",
+          "attempts": 1,
+          "last_attempt_at": "2026-12-20T18:44:48.534Z",
+          "completed_at": "2026-12-20T18:44:49.604Z"
+        }
+      ],
+      "answered_queries": [
+        "0000 716 3101"
+      ],
+      "open_queries": 0,
+      "api_calls": 1,
+      "raw_results": 10,
+      "client_passed": 10,
+      "client_rejected": 0,
+      "client_rejection_reasons": {},
+      "rejected_items": [],
+      "items_seen": 0,
+      "errors": [],
+      "last_error": null,
+      "last_attempt_at": "2026-12-20T18:44:48.534Z"
+    },
+    "EBAY_NL:DE": {
+      "planned_queries": [
+        {
+          "query": "0000 716 3101",
+          "status": "DONE",
+          "attempts": 1,
+          "last_attempt_at": "2026-12-20T18:44:49.604Z",
+          "completed_at": "2026-12-20T18:44:50.434Z"
+        }
+      ],
+      "answered_queries": [
+        "0000 716 3101"
+      ],
+      "open_queries": 0,
+      "api_calls": 1,
+      "raw_results": 10,
+      "client_passed": 10,
+      "client_rejected": 0,
+      "client_rejection_reasons": {},
+      "rejected_items": [],
+      "items_seen": 0,
+      "errors": [],
+      "last_error": null,
+      "last_attempt_at": "2026-12-20T18:44:49.604Z"
+    },
+    "EBAY_DE:DE": {
+      "planned_queries": [
+        {
+          "query": "0000 716 3101",
+          "status": "DONE",
+          "attempts": 1,
+          "last_attempt_at": "2026-12-20T18:44:50.434Z",
+          "completed_at": "2026-12-20T18:44:51.420Z"
+        }
+      ],
+      "answered_queries": [
+        "0000 716 3101"
+      ],
+      "open_queries": 0,
+      "api_calls": 1,
+      "raw_results": 3,
+      "client_passed": 3,
+      "client_rejected": 0,
+      "client_rejection_reasons": {},
+      "rejected_items": [],
+      "items_seen": 0,
+      "errors": [],
+      "last_error": null,
+      "last_attempt_at": "2026-12-20T18:44:50.434Z"
+    },
+    "EBAY_DE:NL": {
+      "planned_queries": [
+        {
+          "query": "0000 716 3101",
+          "status": "DONE",
+          "attempts": 1,
+          "last_attempt_at": "2026-12-20T18:44:51.420Z",
+          "completed_at": "2026-12-20T18:44:52.360Z"
+        }
+      ],
+      "answered_queries": [
+        "0000 716 3101"
+      ],
+      "open_queries": 0,
+      "api_calls": 1,
+      "raw_results": 2,
+      "client_passed": 2,
+      "client_rejected": 0,
+      "client_rejection_reasons": {},
+      "rejected_items": [],
+      "items_seen": 0,
+      "errors": [],
+      "last_error": null,
+      "last_attempt_at": "2026-12-20T18:44:51.420Z"
+    }
+  },
+  "candidates": {
+    "active": [
+      {
+        "part_number": "00007163101",
+        "marketplace": "EBAY_DE",
+        "marketplaceId": "EBAY_DE",
+        "vendor": "ALL",
+        "decision": "ACCEPT",
+        "status": "ACTIVE",
+        "match_type": "EXACT_MPN",
+        "match_basis": "MPN_EXACT",
+        "item_id": "v1|356177525880|0",
+        "title": "STIHL UNTERLAGE 0000 716 3101 | 795711940690",
+        "mpn": "0000 716 3101",
+        "brand": "STIHL",
+        "manufacturer": "",
+        "gtin": "795711940690",
+        "seller_name": "kubtec-performance*",
+        "price": 10.47,
+        "item_price": 10.47,
+        "currency": "EUR",
+        "shipping_cost": 6.9,
+        "shipping_cost_nl": null,
+        "shipping_cost_de": 6.9,
+        "ships_to_nl": false,
+        "ships_to_de": true,
+        "shipping_status": "SHIPPING_UNKNOWN",
+        "shipping_status_de": "SHIPS_TO_DE_CONFIRMED",
+        "shipping_destinations_de": [],
+        "shipping_evidence": {
+          "checked_at": "2026-12-20T18:44:52.760Z",
+          "delivery_country": "NL",
+          "confirmed": false,
+          "delivered": false,
+          "confirmed_at": null,
+          "destinations": [],
+          "explicit_destinations": [],
+          "excluded_destinations": [],
+          "browse_delivery": null,
+          "sources": [],
+          "status_source": null
+        },
+        "shipping_evidence_de": {
+          "checked_at": "2026-12-20T18:44:52.760Z",
+          "delivery_country": "DE",
+          "confirmed": true,
+          "delivered": true,
+          "confirmed_at": "2026-12-20T18:44:51.420Z",
+          "destinations": [],
+          "explicit_destinations": [],
+          "excluded_destinations": [],
+          "browse_delivery": {
+            "source": "BROWSE_DELIVERY_COUNTRY_FILTER",
+            "delivery_country": "DE",
+            "filter": "deliveryCountry:DE",
+            "marketplace": "EBAY_DE",
+            "api_status": 200,
+            "confirmed": true,
+            "confirmed_at": "2026-12-20T18:44:51.420Z",
+            "item_count": 3,
+            "queries": [
+              "0000 716 3101"
+            ],
+            "end_user_context": "affiliateCampaignId=5339245312,contextualLocation=country%3DDE%2Czip%3D10115"
+          },
+          "sources": [
+            {
+              "source": "BROWSE_DELIVERY_COUNTRY_FILTER",
+              "delivery_country": "DE",
+              "filter": "deliveryCountry:DE",
+              "marketplace": "EBAY_DE",
+              "api_status": 200,
+              "confirmed": true,
+              "confirmed_at": "2026-12-20T18:44:51.420Z",
+              "reused": true
+            }
+          ],
+          "status_source": "BROWSE_DELIVERY_COUNTRY_FILTER"
+        },
+        "last_shipping_verified_de": "2026-12-20T18:44:51.420Z",
+        "shipping_nl_decision": "SHIPPING_UNKNOWN",
+        "shipping_de_decision": "SHIPS_TO_DE_CONFIRMED",
+        "shipping_nl_evidence": {
+          "checked_at": "2026-12-20T18:44:52.760Z",
+          "delivery_country": "NL",
+          "confirmed": false,
+          "delivered": false,
+          "confirmed_at": null,
+          "destinations": [],
+          "explicit_destinations": [],
+          "excluded_destinations": [],
+          "browse_delivery": null,
+          "sources": [],
+          "status_source": null
+        },
+        "shipping_de_evidence": {
+          "checked_at": "2026-12-20T18:44:52.760Z",
+          "delivery_country": "DE",
+          "confirmed": true,
+          "delivered": true,
+          "confirmed_at": "2026-12-20T18:44:51.420Z",
+          "destinations": [],
+          "explicit_destinations": [],
+          "excluded_destinations": [],
+          "browse_delivery": {
+            "source": "BROWSE_DELIVERY_COUNTRY_FILTER",
+            "delivery_country": "DE",
+            "filter": "deliveryCountry:DE",
+            "marketplace": "EBAY_DE",
+            "api_status": 200,
+            "confirmed": true,
+            "confirmed_at": "2026-12-20T18:44:51.420Z",
+            "item_count": 3,
+            "queries": [
+              "0000 716 3101"
+            ],
+            "end_user_context": "affiliateCampaignId=5339245312,contextualLocation=country%3DDE%2Czip%3D10115"
+          },
+          "sources": [
+            {
+              "source": "BROWSE_DELIVERY_COUNTRY_FILTER",
+              "delivery_country": "DE",
+              "filter": "deliveryCountry:DE",
+              "marketplace": "EBAY_DE",
+              "api_status": 200,
+              "confirmed": true,
+              "confirmed_at": "2026-12-20T18:44:51.420Z",
+              "reused": true
+            }
+          ],
+          "status_source": "BROWSE_DELIVERY_COUNTRY_FILTER"
+        },
+        "shipping_destinations_nl": [],
+        "shipping_nl_publishable": false,
+        "shipping_de_publishable": true,
+        "condition": "Neu",
+        "item_url": "https://www.ebay.de/itm/356177525880?_skw=0000+716+3101&hash=item52edd5bc78%3Ag%3AnKYAAeSwCnZoJbh3&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+        "affiliate_url": "https://www.ebay.de/itm/356177525880?_skw=0000+716+3101&hash=item52edd5bc78%3Ag%3AnKYAAeSwCnZoJbh3&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+        "affiliate_url_de": "https://www.ebay.de/itm/356177525880?_skw=0000+716+3101&hash=item52edd5bc78%3Ag%3AnKYAAeSwCnZoJbh3&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+        "itemAffiliateWebUrl": "https://www.ebay.de/itm/356177525880?_skw=0000+716+3101&hash=item52edd5bc78%3Ag%3AnKYAAeSwCnZoJbh3&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+        "evidence": {
+          "product": {
+            "match_type": "EXACT_MPN",
+            "corroboration": [
+              {
+                "source": "LISTING_MPN",
+                "detail": "0000 716 3101",
+                "matched": [
+                  "00007163101"
+                ]
+              }
+            ],
+            "contradictory_part_numbers": []
+          },
+          "shipping": {
+            "checked_at": "2026-12-20T18:44:52.760Z",
+            "delivery_country": "NL",
+            "confirmed": false,
+            "delivered": false,
+            "confirmed_at": null,
+            "destinations": [],
+            "explicit_destinations": [],
+            "excluded_destinations": [],
+            "browse_delivery": null,
+            "sources": [],
+            "status_source": null
+          },
+          "shipping_de": {
+            "checked_at": "2026-12-20T18:44:52.760Z",
+            "delivery_country": "DE",
+            "confirmed": true,
+            "delivered": true,
+            "confirmed_at": "2026-12-20T18:44:51.420Z",
+            "destinations": [],
+            "explicit_destinations": [],
+            "excluded_destinations": [],
+            "browse_delivery": {
+              "source": "BROWSE_DELIVERY_COUNTRY_FILTER",
+              "delivery_country": "DE",
+              "filter": "deliveryCountry:DE",
+              "marketplace": "EBAY_DE",
+              "api_status": 200,
+              "confirmed": true,
+              "confirmed_at": "2026-12-20T18:44:51.420Z",
+              "item_count": 3,
+              "queries": [
+                "0000 716 3101"
+              ],
+              "end_user_context": "affiliateCampaignId=5339245312,contextualLocation=country%3DDE%2Czip%3D10115"
+            },
+            "sources": [
+              {
+                "source": "BROWSE_DELIVERY_COUNTRY_FILTER",
+                "delivery_country": "DE",
+                "filter": "deliveryCountry:DE",
+                "marketplace": "EBAY_DE",
+                "api_status": 200,
+                "confirmed": true,
+                "confirmed_at": "2026-12-20T18:44:51.420Z",
+                "reused": true
+              }
+            ],
+            "status_source": "BROWSE_DELIVERY_COUNTRY_FILTER"
+          },
+          "affiliate": {
+            "campaign_id": "5339245312",
+            "url_source": "itemAffiliateWebUrl"
+          }
+        },
+        "evidence_gaps": [
+          "SHIPPING_TO_NL"
+        ],
+        "checked_at": "2026-12-20T18:44:52.760Z",
+        "validation_confidence": 0.98,
+        "enrichment": "GET_ITEM"
+      }
+    ],
+    "review": [],
+    "rejected": [
+      {
+        "part_number": "00007163101",
+        "marketplace": "EBAY_NL",
+        "vendor": "ALL",
+        "item_id": "v1|820405482140|0",
+        "title": "ANTI ÜBERROLLBÜGEL BUSH KIT HINTEN 035-00150 RTS 2PCS NEU OE QUALITÄT",
+        "mpn": "",
+        "reason": "validation_failed",
+        "primary_reason": "PART_NUMBER_MISMATCH",
+        "reason_codes": [
+          "PART_NUMBER_MISMATCH",
+          "BUNDLE_OR_KIT"
+        ],
+        "match_type": "CONTRADICTORY_MATCH",
+        "status": "REJECTED"
+      },
+      {
+        "part_number": "00007163101",
+        "marketplace": "EBAY_NL",
+        "vendor": "ALL",
+        "item_id": "v1|960132166826|0",
+        "title": "035-00150 ANTI-ROLL BAR STABILISER BUSH KIT RTS 2PCS FOR FORD MONDEO",
+        "mpn": "",
+        "reason": "validation_failed",
+        "primary_reason": "PART_NUMBER_MISMATCH",
+        "reason_codes": [
+          "PART_NUMBER_MISMATCH",
+          "BUNDLE_OR_KIT"
+        ],
+        "match_type": "CONTRADICTORY_MATCH",
+        "status": "REJECTED"
+      },
+      {
+        "part_number": "00007163101",
+        "marketplace": "EBAY_NL",
+        "vendor": "ALL",
+        "item_id": "v1|940078527958|0",
+        "title": "ANTI ÜBERROLLBÜGEL BUSH KIT RTS 035-00150 2PCS P FÜR FORD MONDEO  ,MONDEO II",
+        "mpn": "",
+        "reason": "validation_failed",
+        "primary_reason": "PART_NUMBER_MISMATCH",
+        "reason_codes": [
+          "PART_NUMBER_MISMATCH",
+          "BUNDLE_OR_KIT"
+        ],
+        "match_type": "CONTRADICTORY_MATCH",
+        "status": "REJECTED"
+      },
+      {
+        "part_number": "00007163101",
+        "marketplace": "EBAY_NL",
+        "vendor": "ALL",
+        "item_id": "v1|267857977955|0",
+        "title": "035-00150 ANTI ÜBERROLLBÜGEL BUSH KIT RTS 2PCS FÜR FORD MONDEO  ,MONDEO II",
+        "mpn": "",
+        "reason": "validation_failed",
+        "primary_reason": "PART_NUMBER_MISMATCH",
+        "reason_codes": [
+          "PART_NUMBER_MISMATCH",
+          "BUNDLE_OR_KIT"
+        ],
+        "match_type": "CONTRADICTORY_MATCH",
+        "status": "REJECTED"
+      },
+      {
+        "part_number": "00007163101",
+        "marketplace": "EBAY_NL",
+        "vendor": "ALL",
+        "item_id": "v1|940128672321|0",
+        "title": "035-00150 ANTI ÜBERROLLBÜGEL BUSH KIT HINTEN RTS 2PCS NEU OE QUALITÄT",
+        "mpn": "",
+        "reason": "validation_failed",
+        "primary_reason": "PART_NUMBER_MISMATCH",
+        "reason_codes": [
+          "PART_NUMBER_MISMATCH",
+          "BUNDLE_OR_KIT"
+        ],
+        "match_type": "CONTRADICTORY_MATCH",
+        "status": "REJECTED"
+      },
+      {
+        "part_number": "00007163101",
+        "marketplace": "EBAY_NL",
+        "vendor": "ALL",
+        "item_id": "v1|960279815649|0",
+        "title": "035-00150 ANTI-ROLL BAR STABILISER BUSH KIT REAR RTS 2PCS NEW OE REPLACEMENT",
+        "mpn": "",
+        "reason": "validation_failed",
+        "primary_reason": "PART_NUMBER_MISMATCH",
+        "reason_codes": [
+          "PART_NUMBER_MISMATCH",
+          "BUNDLE_OR_KIT"
+        ],
+        "match_type": "CONTRADICTORY_MATCH",
+        "status": "REJECTED"
+      },
+      {
+        "part_number": "00007163101",
+        "marketplace": "EBAY_NL",
+        "vendor": "ALL",
+        "item_id": "v1|801034543988|0",
+        "title": "ANTI-ROLL BAR STABILISER BUSH KIT REAR 035-00150 RTS 2PCS NEW OE REPLACEMENT",
+        "mpn": "",
+        "reason": "validation_failed",
+        "primary_reason": "PART_NUMBER_MISMATCH",
+        "reason_codes": [
+          "PART_NUMBER_MISMATCH",
+          "BUNDLE_OR_KIT"
+        ],
+        "match_type": "CONTRADICTORY_MATCH",
+        "status": "REJECTED"
+      },
+      {
+        "part_number": "00007163101",
+        "marketplace": "EBAY_NL",
+        "vendor": "ALL",
+        "item_id": "v1|920275698153|0",
+        "title": "2x Mounting Stabiliser Bar Rear Left Right 50 92 4916 SWAG 7 144 204 93BB4A037EA",
+        "mpn": "",
+        "reason": "validation_failed",
+        "primary_reason": "PART_NUMBER_MISMATCH",
+        "reason_codes": [
+          "PART_NUMBER_MISMATCH"
+        ],
+        "match_type": "CONTRADICTORY_MATCH",
+        "status": "REJECTED"
+      },
+      {
+        "part_number": "00007163101",
+        "marketplace": "EBAY_NL",
+        "vendor": "ALL",
+        "item_id": "v1|940151019668|0",
+        "title": "ANTI-ROLL BAR STABILISER BUSH KIT RTS 035-00150 2PCS FOR FORD MONDEO",
+        "mpn": "",
+        "reason": "validation_failed",
+        "primary_reason": "PART_NUMBER_MISMATCH",
+        "reason_codes": [
+          "PART_NUMBER_MISMATCH",
+          "BUNDLE_OR_KIT"
+        ],
+        "match_type": "CONTRADICTORY_MATCH",
+        "status": "REJECTED"
+      },
+      {
+        "part_number": "00007163101",
+        "marketplace": "EBAY_NL",
+        "vendor": "ALL",
+        "item_id": "v1|176952762715|0",
+        "title": "Stabilisator Gummi hinten für Ford Mondeo 93-",
+        "mpn": "",
+        "reason": "validation_failed",
+        "primary_reason": "PART_NUMBER_MISMATCH",
+        "reason_codes": [
+          "PART_NUMBER_MISMATCH"
+        ],
+        "match_type": "CONTRADICTORY_MATCH",
+        "status": "REJECTED"
+      },
+      {
+        "part_number": "00007163101",
+        "marketplace": "EBAY_NL",
+        "vendor": "ALL",
+        "item_id": "v1|287788967560|0",
+        "title": "MERTZ Stabilisatorlager Stabilager Buchse Stabilisator M-S4365 für FORD MONDEO 1",
+        "mpn": "",
+        "reason": "validation_failed",
+        "primary_reason": "PART_NUMBER_MISMATCH",
+        "reason_codes": [
+          "PART_NUMBER_MISMATCH"
+        ],
+        "match_type": "CONTRADICTORY_MATCH",
+        "status": "REJECTED"
+      },
+      {
+        "part_number": "00007163101",
+        "marketplace": "EBAY_NL",
+        "vendor": "ALL",
+        "item_id": "v1|405636948397|0",
+        "title": "6x NGK Zündspule + DENSO Zündkerze für BMW 5er E34 525i",
+        "mpn": "",
+        "reason": "validation_failed",
+        "primary_reason": "PART_NUMBER_MISMATCH",
+        "reason_codes": [
+          "PART_NUMBER_MISMATCH"
+        ],
+        "match_type": "CONTRADICTORY_MATCH",
+        "status": "REJECTED"
+      },
+      {
+        "part_number": "00007163101",
+        "marketplace": "EBAY_NL",
+        "vendor": "ALL",
+        "item_id": "v1|206581810511|0",
+        "title": "Für FEBI 24916 ANTI ROLL BAR BUSH",
+        "mpn": "",
+        "reason": "validation_failed",
+        "primary_reason": "PART_NUMBER_MISMATCH",
+        "reason_codes": [
+          "PART_NUMBER_MISMATCH"
+        ],
+        "match_type": "CONTRADICTORY_MATCH",
+        "status": "REJECTED"
+      },
+      {
+        "part_number": "00007163101",
+        "marketplace": "EBAY_NL",
+        "vendor": "ALL",
+        "item_id": "v1|267875277122|0",
+        "title": "Stabilisatorlager Stabilager Buchse Stabilisator MERTZ M-S4365 für FORD MONDEO 1",
+        "mpn": "",
+        "reason": "validation_failed",
+        "primary_reason": "PART_NUMBER_MISMATCH",
+        "reason_codes": [
+          "PART_NUMBER_MISMATCH"
+        ],
+        "match_type": "CONTRADICTORY_MATCH",
+        "status": "REJECTED"
+      },
+      {
+        "part_number": "00007163101",
+        "marketplace": "EBAY_NL",
+        "vendor": "ALL",
+        "item_id": "v1|267799722593|0",
+        "title": "FEBI Stabilisatorlager Hinten für MONDEO I II 1.6-2.5 01.93-09.00 FORD",
+        "mpn": "",
+        "reason": "validation_failed",
+        "primary_reason": "PART_NUMBER_MISMATCH",
+        "reason_codes": [
+          "PART_NUMBER_MISMATCH"
+        ],
+        "match_type": "CONTRADICTORY_MATCH",
+        "status": "REJECTED"
+      },
+      {
+        "part_number": "00007163101",
+        "marketplace": "EBAY_NL",
+        "vendor": "ALL",
+        "item_id": "v1|278423163232|0",
+        "title": "MERTZ M-S4365 Stabilisatorlager Hinten für MONDEO I II 1.6-2.5 01.93-09.00 FORD",
+        "mpn": "",
+        "reason": "validation_failed",
+        "primary_reason": "PART_NUMBER_MISMATCH",
+        "reason_codes": [
+          "PART_NUMBER_MISMATCH"
+        ],
+        "match_type": "CONTRADICTORY_MATCH",
+        "status": "REJECTED"
+      },
+      {
+        "part_number": "00007163101",
+        "marketplace": "EBAY_DE",
+        "vendor": "ALL",
+        "item_id": "v1|147464656825|0",
+        "title": "BOSCH Ölfilter für BMW 7er E38 740i iL 750i 735i E32 750iiL V12 730i",
+        "mpn": "",
+        "reason": "validation_failed",
+        "primary_reason": "PART_NUMBER_MISMATCH",
+        "reason_codes": [
+          "PART_NUMBER_MISMATCH"
+        ],
+        "match_type": "CONTRADICTORY_MATCH",
+        "status": "REJECTED"
+      },
+      {
+        "part_number": "00007163101",
+        "marketplace": "EBAY_DE",
+        "vendor": "ALL",
+        "item_id": "v1|820349640073|0",
+        "title": "Lagerung, Stabilisator MERTZ M-S4365 für FORD",
+        "mpn": "",
+        "reason": "validation_failed",
+        "primary_reason": "PART_NUMBER_MISMATCH",
+        "reason_codes": [
+          "PART_NUMBER_MISMATCH"
+        ],
+        "match_type": "CONTRADICTORY_MATCH",
+        "status": "REJECTED"
+      },
+      {
+        "part_number": "00007163101",
+        "marketplace": "EBAY_DE",
+        "vendor": "ALL",
+        "item_id": "v1|940078527958|0",
+        "title": "ANTI ÜBERROLLBÜGEL BUSH KIT RTS 035-00150 2PCS P FÜR FORD MONDEO  ,MONDEO II",
+        "mpn": "",
+        "reason": "validation_failed",
+        "primary_reason": "PART_NUMBER_MISMATCH",
+        "reason_codes": [
+          "PART_NUMBER_MISMATCH",
+          "BUNDLE_OR_KIT"
+        ],
+        "match_type": "CONTRADICTORY_MATCH",
+        "status": "REJECTED"
+      }
+    ]
+  },
+  "complete": true,
+  "decision": "ACCEPT",
+  "phase130_rank": 419,
+  "phase130_impressions": 31,
+  "phase130_clicks": 0,
+  "phase130_priority_band": "A",
+  "phase130_focus_model": null,
+  "phase130_rationale": "GSC top-500 demand without a production buy link (rank 419, 31 impressions)",
+  "phase130_selected_at": "2026-12-20T18:19:48.439Z",
+  "status": "COMPLETED_LIVE",
+  "mode": "exact",
+  "updated_at": "2026-12-20T18:44:52.760Z",
+  "phase130_batch_id": "batch_04",
+  "phase130_live_updated_at": "2026-12-20T18:44:52.760Z",
+  "phase130_live": {
+    "timestamp": "2026-12-20T18:44:52.760Z",
+    "batch_id": "batch_04",
+    "api_calls_this_attempt": 4,
+    "search_calls": 4,
+    "get_item_calls": 1,
+    "total_calls": 5,
+    "raw_results": 25,
+    "client_passed": 25,
+    "client_rejected": 0,
+    "evidence_enriched": 1,
+    "evidence_reused": 0,
+    "errors": []
+  }
+}

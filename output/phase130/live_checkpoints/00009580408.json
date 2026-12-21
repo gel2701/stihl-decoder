@@ -1,0 +1,189 @@
+{
+  "part_number": "00009580408",
+  "planned_at": "2026-12-20T18:19:48.426Z",
+  "plan": [
+    "0000 958 0408"
+  ],
+  "marketplaces": {
+    "EBAY_NL:NL": {
+      "planned_queries": [
+        {
+          "query": "0000 958 0408",
+          "status": "DONE",
+          "attempts": 1,
+          "last_attempt_at": "2026-12-20T18:34:01.505Z",
+          "completed_at": "2026-12-20T18:34:02.385Z"
+        }
+      ],
+      "answered_queries": [
+        "0000 958 0408"
+      ],
+      "open_queries": 0,
+      "api_calls": 1,
+      "raw_results": 2,
+      "client_passed": 2,
+      "client_rejected": 0,
+      "client_rejection_reasons": {},
+      "rejected_items": [],
+      "items_seen": 0,
+      "errors": [],
+      "last_error": null,
+      "last_attempt_at": "2026-12-20T18:34:01.505Z"
+    },
+    "EBAY_NL:DE": {
+      "planned_queries": [
+        {
+          "query": "0000 958 0408",
+          "status": "DONE",
+          "attempts": 1,
+          "last_attempt_at": "2026-12-20T18:34:02.385Z",
+          "completed_at": "2026-12-20T18:34:03.413Z"
+        }
+      ],
+      "answered_queries": [
+        "0000 958 0408"
+      ],
+      "open_queries": 0,
+      "api_calls": 1,
+      "raw_results": 1,
+      "client_passed": 1,
+      "client_rejected": 0,
+      "client_rejection_reasons": {},
+      "rejected_items": [],
+      "items_seen": 0,
+      "errors": [],
+      "last_error": null,
+      "last_attempt_at": "2026-12-20T18:34:02.385Z"
+    },
+    "EBAY_DE:DE": {
+      "planned_queries": [
+        {
+          "query": "0000 958 0408",
+          "status": "DONE",
+          "attempts": 1,
+          "last_attempt_at": "2026-12-20T18:34:03.413Z",
+          "completed_at": "2026-12-20T18:34:04.592Z"
+        }
+      ],
+      "answered_queries": [
+        "0000 958 0408"
+      ],
+      "open_queries": 0,
+      "api_calls": 1,
+      "raw_results": 1,
+      "client_passed": 1,
+      "client_rejected": 0,
+      "client_rejection_reasons": {},
+      "rejected_items": [],
+      "items_seen": 0,
+      "errors": [],
+      "last_error": null,
+      "last_attempt_at": "2026-12-20T18:34:03.413Z"
+    },
+    "EBAY_DE:NL": {
+      "planned_queries": [
+        {
+          "query": "0000 958 0408",
+          "status": "DONE",
+          "attempts": 1,
+          "last_attempt_at": "2026-12-20T18:34:04.592Z",
+          "completed_at": "2026-12-20T18:34:05.572Z"
+        }
+      ],
+      "answered_queries": [
+        "0000 958 0408"
+      ],
+      "open_queries": 0,
+      "api_calls": 1,
+      "raw_results": 1,
+      "client_passed": 1,
+      "client_rejected": 0,
+      "client_rejection_reasons": {},
+      "rejected_items": [],
+      "items_seen": 0,
+      "errors": [],
+      "last_error": null,
+      "last_attempt_at": "2026-12-20T18:34:04.592Z"
+    }
+  },
+  "candidates": {
+    "active": [],
+    "review": [],
+    "rejected": [
+      {
+        "part_number": "00009580408",
+        "marketplace": "EBAY_NL",
+        "vendor": "ALL",
+        "item_id": "v1|146351041433|0",
+        "title": "TOPRAN Ölfilter Anschraubfilter für Dacia Duster Logan MCV 1.6 16V 1.4 Renault",
+        "mpn": "",
+        "reason": "validation_failed",
+        "primary_reason": "PART_NUMBER_MISMATCH",
+        "reason_codes": [
+          "PART_NUMBER_MISMATCH"
+        ],
+        "match_type": "CONTRADICTORY_MATCH",
+        "status": "REJECTED"
+      },
+      {
+        "part_number": "00009580408",
+        "marketplace": "EBAY_NL",
+        "vendor": "ALL",
+        "item_id": "v1|146864452597|0",
+        "title": "Genuine OEM Stihl Washer Part# 0000 958 0408 NOS",
+        "mpn": "0000-958-1705",
+        "reason": "validation_failed",
+        "primary_reason": "CONFLICTING_MPN",
+        "reason_codes": [
+          "CONFLICTING_MPN",
+          "CONTRADICTORY_MATCH"
+        ],
+        "match_type": "CONTRADICTORY_MATCH",
+        "status": "REJECTED"
+      },
+      {
+        "part_number": "00009580408",
+        "marketplace": "EBAY_DE",
+        "vendor": "ALL",
+        "item_id": "v1|146351041433|0",
+        "title": "TOPRAN Ölfilter Anschraubfilter für Dacia Duster Logan MCV 1.6 16V 1.4 Renault",
+        "mpn": "",
+        "reason": "validation_failed",
+        "primary_reason": "PART_NUMBER_MISMATCH",
+        "reason_codes": [
+          "PART_NUMBER_MISMATCH"
+        ],
+        "match_type": "CONTRADICTORY_MATCH",
+        "status": "REJECTED"
+      }
+    ]
+  },
+  "complete": true,
+  "decision": "REJECT",
+  "phase130_rank": 251,
+  "phase130_impressions": 76,
+  "phase130_clicks": 0,
+  "phase130_priority_band": "A",
+  "phase130_focus_model": null,
+  "phase130_rationale": "GSC top-500 demand without a production buy link (rank 251, 76 impressions)",
+  "phase130_selected_at": "2026-12-20T18:19:48.426Z",
+  "status": "COMPLETED_LIVE",
+  "mode": "exact",
+  "updated_at": "2026-12-20T18:34:05.573Z",
+  "phase130_batch_id": "batch_02",
+  "phase130_live_updated_at": "2026-12-20T18:34:05.573Z",
+  "phase130_live": {
+    "timestamp": "2026-12-20T18:34:05.573Z",
+    "batch_id": "batch_02",
+    "api_calls_this_attempt": 4,
+    "search_calls": 4,
+    "get_item_calls": 0,
+    "total_calls": 4,
+    "raw_results": 5,
+    "client_passed": 5,
+    "client_rejected": 0,
+    "evidence_enriched": 0,
+    "evidence_reused": 1,
+    "errors": []
+  }
+}

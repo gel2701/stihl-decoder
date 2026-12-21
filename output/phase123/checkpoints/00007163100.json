@@ -1,0 +1,101 @@
+{
+  "part_number": "00007163100",
+  "phase123_group": "P1",
+  "planned_at": "2026-12-17T01:59:45.168Z",
+  "plan": [
+    "0000 716 3100"
+  ],
+  "marketplaces": {
+    "EBAY_NL:DE": {
+      "planned_queries": [
+        {
+          "query": "0000 716 3100",
+          "status": "DONE",
+          "attempts": 1,
+          "last_attempt_at": "2026-12-17T01:59:45.168Z",
+          "completed_at": "2026-12-17T01:59:45.609Z"
+        }
+      ],
+      "answered_queries": [
+        "0000 716 3100"
+      ],
+      "open_queries": 0,
+      "api_calls": 1,
+      "raw_results": 0,
+      "client_passed": 0,
+      "client_rejected": 0,
+      "client_rejection_reasons": {},
+      "rejected_items": [],
+      "items_seen": 0,
+      "errors": [],
+      "last_error": null,
+      "last_attempt_at": "2026-12-17T01:59:45.168Z"
+    },
+    "EBAY_DE:DE": {
+      "planned_queries": [
+        {
+          "query": "0000 716 3100",
+          "status": "DONE",
+          "attempts": 1,
+          "last_attempt_at": "2026-12-17T01:59:45.609Z",
+          "completed_at": "2026-12-17T01:59:46.620Z"
+        }
+      ],
+      "answered_queries": [
+        "0000 716 3100"
+      ],
+      "open_queries": 0,
+      "api_calls": 1,
+      "raw_results": 2,
+      "client_passed": 2,
+      "client_rejected": 0,
+      "client_rejection_reasons": {},
+      "rejected_items": [],
+      "items_seen": 0,
+      "errors": [],
+      "last_error": null,
+      "last_attempt_at": "2026-12-17T01:59:45.609Z"
+    }
+  },
+  "candidates": {
+    "active": [],
+    "review": [],
+    "rejected": [
+      {
+        "part_number": "00007163100",
+        "marketplace": "EBAY_DE",
+        "vendor": "ALL",
+        "item_id": "v1|305776681942|0",
+        "title": "Original Stihl Unterlage FS Mähschutz 0000 716 3100    4112 713 3100 ",
+        "mpn": "",
+        "reason": "validation_failed",
+        "primary_reason": "CONFLICTING_TITLE_PART_NUMBER",
+        "reason_codes": [
+          "CONFLICTING_TITLE_PART_NUMBER",
+          "CONTRADICTORY_MATCH"
+        ],
+        "match_type": "CONTRADICTORY_MATCH",
+        "status": "REJECTED"
+      },
+      {
+        "part_number": "00007163100",
+        "marketplace": "EBAY_DE",
+        "vendor": "ALL",
+        "item_id": "v1|382238433077|0",
+        "title": "Inspektionskit passend für Peugeot 307 SW 3H 206 CC 3B Estate 3E Citroen C4 I LC",
+        "mpn": "",
+        "reason": "validation_failed",
+        "primary_reason": "PART_NUMBER_MISMATCH",
+        "reason_codes": [
+          "PART_NUMBER_MISMATCH"
+        ],
+        "match_type": "CONTRADICTORY_MATCH",
+        "status": "REJECTED"
+      }
+    ]
+  },
+  "complete": true,
+  "decision": "REJECT",
+  "mode": "exact",
+  "updated_at": "2026-12-17T01:59:46.621Z"
+}

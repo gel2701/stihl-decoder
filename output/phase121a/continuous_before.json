@@ -1,0 +1,132 @@
+{
+  "phase": "113",
+  "generated_at": "2026-12-16T23:51:05.189Z",
+  "queue_total": 9027,
+  "statuses": {
+    "DISCOVERED": 8428,
+    "TECHNICAL_MATCH_ACCEPTED": 0,
+    "NEEDS_EVIDENCE": 237,
+    "READY_FOR_ACTIVATION": 0,
+    "ACTIVE": 154,
+    "ALREADY_ACTIVE": 198,
+    "REJECTED": 10,
+    "SOURCE_UNAVAILABLE": 0
+  },
+  "processed_today": 204,
+  "new_active_today": 4,
+  "new_active_today_nl": 0,
+  "new_active_today_de": 4,
+  "new_active_7d": 154,
+  "new_unique_parts_with_buy_link": 135,
+  "needs_additional_evidence": 237,
+  "awaiting_new_evidence": 233,
+  "top_blocked_reasons": [
+    {
+      "reason": "TITLE_MISSING_PART_NUMBER_BODY_MENTIONS_PART",
+      "count": 66
+    },
+    {
+      "reason": "BRAND_NOT_VERIFIABLE",
+      "count": 55
+    },
+    {
+      "reason": "MISSING_BRAND",
+      "count": 30
+    },
+    {
+      "reason": "Missing manufacturer MPN / stock number proof.",
+      "count": 26
+    },
+    {
+      "reason": "AMBIGUOUS_MULTIPLE_PART_NUMBERS",
+      "count": 25
+    },
+    {
+      "reason": "NL_DESTINATION_NOT_EVIDENCED",
+      "count": 16
+    },
+    {
+      "reason": "PACKAGE_QUANTITY_MISMATCH: Product description indicates a multi-pack, but candidate package_quantity is 1.",
+      "count": 10
+    },
+    {
+      "reason": "EXACT_PART_NUMBER_NOT_IN_TITLE",
+      "count": 5
+    },
+    {
+      "reason": "AMBIGUOUS_KIT_OR_ASSEMBLY:REPAIR_KIT",
+      "count": 3
+    },
+    {
+      "reason": "PRODUCT_TYPE_MISMATCH_COMPLETE_MACHINE",
+      "count": 3
+    },
+    {
+      "reason": "DESTINATION_NOT_EVIDENCED",
+      "count": 2
+    },
+    {
+      "reason": "PROVEN_MISMATCH_DIFFERENT_PART_NUMBER",
+      "count": 2
+    }
+  ],
+  "ready_for_activation": 0,
+  "active_sources": [
+    "EVIDENCE_ARCHIVE"
+  ],
+  "source_errors": [
+    {
+      "source": "SITESTRIPE",
+      "status": "SOURCE_UNAVAILABLE",
+      "reason": "SITESTRIPE_BATCH_NOT_CONFIGURED",
+      "checked_at": "2026-12-16T23:08:03.322Z"
+    },
+    {
+      "source": "CREATORS_API",
+      "status": "SOURCE_UNAVAILABLE",
+      "reason": "MISSING_ENV",
+      "checked_at": "2026-12-16T23:08:03.322Z"
+    },
+    {
+      "source": "SUPPLIER_FEED",
+      "status": "SOURCE_UNAVAILABLE",
+      "reason": "SUPPLIER_FEED_NOT_CONFIGURED",
+      "checked_at": "2026-12-16T23:08:03.322Z"
+    },
+    {
+      "source": "EXISTING_LINKS",
+      "status": "SOURCE_UNAVAILABLE",
+      "reason": "EXISTING_LINKS_FILE_NOT_CONFIGURED",
+      "checked_at": "2026-12-16T23:08:03.322Z"
+    }
+  ],
+  "last_successful_cycle": "2026-12-16T23:09:04.781Z",
+  "last_cycle_at": "2026-12-16T23:51:05.189Z",
+  "paused": false,
+  "killed": false,
+  "daily_limit": 200,
+  "daily_processed": 204,
+  "daily_date": "2026-12-16",
+  "totals": {
+    "cycles": 262,
+    "processed": 1022,
+    "activated": 154,
+    "needs_evidence": 289,
+    "rejected": 15,
+    "already_active": 469,
+    "source_unavailable": 48
+  },
+  "production_activation_allowed": false,
+  "last_cycle_reason": "DAILY_LIMIT_REACHED",
+  "runtime_activated_offers": 154,
+  "affiliate_overview_summary": {
+    "generated_at": "2026-12-16T23:55:40.452Z",
+    "clicks": {
+      "today": 2,
+      "last_7d": 40,
+      "last_30d": 88,
+      "all_time": 2878
+    },
+    "data_status": "MEASURED_FIRST_PARTY_EVENTS"
+  }
+}

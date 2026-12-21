@@ -1,0 +1,1219 @@
+{
+  "schema_version": "phase132-production-verification-v1",
+  "phase": "132",
+  "verified_at": "2026-12-20T23:12:47.486Z",
+  "affiliate_links_opened": false,
+  "database_writes": 0,
+  "overall_passed": true,
+  "productie": {
+    "version_status": 200,
+    "commit": "7d72c80a4f9e7a9ec7d68ae77c46ca622b1d01bd",
+    "environment": "production",
+    "deployed_at": "2026-12-20T23:12:41.731Z",
+    "database_connected": true,
+    "persistent": true
+  },
+  "before_after_delta": {
+    "active_offers_total": {
+      "before": 18142,
+      "after": 18156,
+      "delta": 14
+    },
+    "amazon_active_offers": {
+      "before": 3600,
+      "after": 3600,
+      "delta": 0
+    },
+    "ebay_active_offers": {
+      "before": 14542,
+      "after": 14556,
+      "delta": 14
+    },
+    "unique_buyable_parts": {
+      "before": 8022,
+      "after": 8022,
+      "delta": 0
+    },
+    "nl_unique_parts": {
+      "before": 7670,
+      "after": 7670,
+      "delta": 0
+    },
+    "de_unique_parts": {
+      "before": 4129,
+      "after": 4129,
+      "delta": 0
+    },
+    "both_markets_parts": {
+      "before": 3777,
+      "after": 3777
+    },
+    "nl_only_parts": {
+      "before": 3893,
+      "after": 3893
+    },
+    "de_only_parts": {
+      "before": 352,
+      "after": 352
+    },
+    "gsc_top500_without_buy_link": {
+      "before": 319,
+      "after": 319,
+      "delta": 0
+    },
+    "indexable_seo_parts": {
+      "before": 3843,
+      "after": 3843
+    }
+  },
+  "sitemap_read_only": {
+    "nl": {
+      "status": 200,
+      "unique_parts": 3843
+    },
+    "de": {
+      "status": 200,
+      "unique_parts": 2388
+    }
+  },
+  "baseline_preservation": {
+    "baseline_buyable_parts": 8022,
+    "preserved": 8022,
+    "missing": 0
+  },
+  "recovered_offers": {
+    "imported": 14,
+    "no_confirmed_delivery_market": 0,
+    "archive_active_before": 12031,
+    "archive_active_after": 12045
+  },
+  "page_check_summary": {
+    "total_pages": 14,
+    "passed_pages": 14,
+    "failed_pages": 0,
+    "expected_items_total": 14,
+    "expected_items_visible": 14,
+    "expected_items_covered": 14,
+    "expected_items_visible_as_primary": 0,
+    "expected_items_suppressed": 0,
+    "pages_with_multiple_distinct_ebay_items": 14,
+    "total_ebay_anchors": 65,
+    "wrong_host_links": 0,
+    "invalid_tracking_links": 0,
+    "missing_badge_links": 0,
+    "non_deliverable_links": 0,
+    "commercial_duplicate_pairs_displayed": 0
+  },
+  "page_checks": [
+    {
+      "url": "https://www.stihldecoder.nl/onderdeelnummer/41281212900/",
+      "part_number": "41281212900",
+      "delivery_country": "NL",
+      "status": 200,
+      "ms": 92,
+      "bytes": 104944,
+      "item_link_count": 4,
+      "unique_displayed_item_ids": [
+        "155797120584",
+        "166365801423"
+      ],
+      "displayed_links": [
+        {
+          "item_numeric": "155797120584",
+          "host": "ebay.nl",
+          "host_correct": true,
+          "tracking_correct": true,
+          "badge_present": true,
+          "archive_known": true,
+          "deliverable_for_page": true
+        },
+        {
+          "item_numeric": "166365801423",
+          "host": "ebay.nl",
+          "host_correct": true,
+          "tracking_correct": true,
+          "badge_present": true,
+          "archive_known": true,
+          "deliverable_for_page": true
+        },
+        {
+          "item_numeric": "155797120584",
+          "host": "ebay.nl",
+          "host_correct": true,
+          "tracking_correct": true,
+          "badge_present": true,
+          "archive_known": true,
+          "deliverable_for_page": true
+        },
+        {
+          "item_numeric": "166365801423",
+          "host": "ebay.nl",
+          "host_correct": true,
+          "tracking_correct": true,
+          "badge_present": true,
+          "archive_known": true,
+          "deliverable_for_page": true
+        }
+      ],
+      "expected_items": [
+        {
+          "part_number": "41281212900",
+          "marketplace": "EBAY_NL",
+          "item_id": "v1|166365801423|0",
+          "item_numeric": "166365801423",
+          "seller_name": "originaloutdoorparts",
+          "archive_item_id": "v1|166365801423|0",
+          "visible": true,
+          "suppressed_as_same_seller_equivalent": false,
+          "suppressed_as_commercial_duplicate": false,
+          "is_primary": false
+        }
+      ],
+      "all_expected_items_visible": true,
+      "all_expected_items_covered": true,
+      "commercial_duplicate_pairs_displayed": 0,
+      "robots": "index, follow",
+      "in_nl_sitemap": true,
+      "in_de_sitemap": false,
+      "passed": true,
+      "failure_reasons": []
+    },
+    {
+      "url": "https://www.stihldecoder.nl/onderdeelnummer/00009510601/",
+      "part_number": "00009510601",
+      "delivery_country": "NL",
+      "status": 200,
+      "ms": 58,
+      "bytes": 57688,
+      "item_link_count": 4,
+      "unique_displayed_item_ids": [
+        "235610238106",
+        "284171049996"
+      ],
+      "displayed_links": [
+        {
+          "item_numeric": "235610238106",
+          "host": "ebay.nl",
+          "host_correct": true,
+          "tracking_correct": true,
+          "badge_present": true,
+          "archive_known": true,
+          "deliverable_for_page": true
+        },
+        {
+          "item_numeric": "284171049996",
+          "host": "ebay.nl",
+          "host_correct": true,
+          "tracking_correct": true,
+          "badge_present": true,
+          "archive_known": true,
+          "deliverable_for_page": true
+        },
+        {
+          "item_numeric": "235610238106",
+          "host": "ebay.nl",
+          "host_correct": true,
+          "tracking_correct": true,
+          "badge_present": true,
+          "archive_known": true,
+          "deliverable_for_page": true
+        },
+        {
+          "item_numeric": "284171049996",
+          "host": "ebay.nl",
+          "host_correct": true,
+          "tracking_correct": true,
+          "badge_present": true,
+          "archive_known": true,
+          "deliverable_for_page": true
+        }
+      ],
+      "expected_items": [
+        {
+          "part_number": "00009510601",
+          "marketplace": "EBAY_NL",
+          "item_id": "v1|284171049996|0",
+          "item_numeric": "284171049996",
+          "seller_name": "wagners_chainsaw",
+          "archive_item_id": "v1|284171049996|0",
+          "visible": true,
+          "suppressed_as_same_seller_equivalent": false,
+          "suppressed_as_commercial_duplicate": false,
+          "is_primary": false
+        }
+      ],
+      "all_expected_items_visible": true,
+      "all_expected_items_covered": true,
+      "commercial_duplicate_pairs_displayed": 0,
+      "robots": "noindex, follow",
+      "in_nl_sitemap": false,
+      "in_de_sitemap": false,
+      "passed": true,
+      "failure_reasons": []
+    },
+    {
+      "url": "https://www.stihldecoder.nl/onderdeelnummer/00009515815/",
+      "part_number": "00009515815",
+      "delivery_country": "NL",
+      "status": 200,
+      "ms": 78,
+      "bytes": 56317,
+      "item_link_count": 4,
+      "unique_displayed_item_ids": [
+        "334279874724",
+        "960244863718"
+      ],
+      "displayed_links": [
+        {
+          "item_numeric": "334279874724",
+          "host": "ebay.nl",
+          "host_correct": true,
+          "tracking_correct": true,
+          "badge_present": true,
+          "archive_known": false,
+          "deliverable_for_page": null
+        },
+        {
+          "item_numeric": "960244863718",
+          "host": "ebay.nl",
+          "host_correct": true,
+          "tracking_correct": true,
+          "badge_present": true,
+          "archive_known": true,
+          "deliverable_for_page": true
+        },
+        {
+          "item_numeric": "334279874724",
+          "host": "ebay.nl",
+          "host_correct": true,
+          "tracking_correct": true,
+          "badge_present": true,
+          "archive_known": false,
+          "deliverable_for_page": null
+        },
+        {
+          "item_numeric": "960244863718",
+          "host": "ebay.nl",
+          "host_correct": true,
+          "tracking_correct": true,
+          "badge_present": true,
+          "archive_known": true,
+          "deliverable_for_page": true
+        }
+      ],
+      "expected_items": [
+        {
+          "part_number": "00009515815",
+          "marketplace": "EBAY_NL",
+          "item_id": "v1|960244863718|0",
+          "item_numeric": "960244863718",
+          "seller_name": "heke-2872",
+          "archive_item_id": "v1|960244863718|0",
+          "visible": true,
+          "suppressed_as_same_seller_equivalent": false,
+          "suppressed_as_commercial_duplicate": false,
+          "is_primary": false
+        }
+      ],
+      "all_expected_items_visible": true,
+      "all_expected_items_covered": true,
+      "commercial_duplicate_pairs_displayed": 0,
+      "robots": "noindex, follow",
+      "in_nl_sitemap": false,
+      "in_de_sitemap": false,
+      "passed": true,
+      "failure_reasons": []
+    },
+    {
+      "url": "https://www.stihldecoder.nl/onderdeelnummer/00009611200/",
+      "part_number": "00009611200",
+      "delivery_country": "NL",
+      "status": 200,
+      "ms": 49,
+      "bytes": 64518,
+      "item_link_count": 6,
+      "unique_displayed_item_ids": [
+        "236935893765",
+        "353746524965",
+        "385777591768"
+      ],
+      "displayed_links": [
+        {
+          "item_numeric": "236935893765",
+          "host": "ebay.nl",
+          "host_correct": true,
+          "tracking_correct": true,
+          "badge_present": true,
+          "archive_known": true,
+          "deliverable_for_page": true
+        },
+        {
+          "item_numeric": "353746524965",
+          "host": "ebay.nl",
+          "host_correct": true,
+          "tracking_correct": true,
+          "badge_present": true,
+          "archive_known": true,
+          "deliverable_for_page": true
+        },
+        {
+          "item_numeric": "385777591768",
+          "host": "ebay.nl",
+          "host_correct": true,
+          "tracking_correct": true,
+          "badge_present": true,
+          "archive_known": true,
+          "deliverable_for_page": true
+        },
+        {
+          "item_numeric": "236935893765",
+          "host": "ebay.nl",
+          "host_correct": true,
+          "tracking_correct": true,
+          "badge_present": true,
+          "archive_known": true,
+          "deliverable_for_page": true
+        },
+        {
+          "item_numeric": "353746524965",
+          "host": "ebay.nl",
+          "host_correct": true,
+          "tracking_correct": true,
+          "badge_present": true,
+          "archive_known": true,
+          "deliverable_for_page": true
+        },
+        {
+          "item_numeric": "385777591768",
+          "host": "ebay.nl",
+          "host_correct": true,
+          "tracking_correct": true,
+          "badge_present": true,
+          "archive_known": true,
+          "deliverable_for_page": true
+        }
+      ],
+      "expected_items": [
+        {
+          "part_number": "00009611200",
+          "marketplace": "EBAY_NL",
+          "item_id": "v1|385777591768|0",
+          "item_numeric": "385777591768",
+          "seller_name": "llrdbrn",
+          "archive_item_id": "v1|385777591768|0",
+          "visible": true,
+          "suppressed_as_same_seller_equivalent": false,
+          "suppressed_as_commercial_duplicate": false,
+          "is_primary": false
+        }
+      ],
+      "all_expected_items_visible": true,
+      "all_expected_items_covered": true,
+      "commercial_duplicate_pairs_displayed": 0,
+      "robots": "noindex, follow",
+      "in_nl_sitemap": false,
+      "in_de_sitemap": false,
+      "passed": true,
+      "failure_reasons": []
+    },
+    {
+      "url": "https://www.stihldecoder.nl/onderdeelnummer/00009890401/",
+      "part_number": "00009890401",
+      "delivery_country": "NL",
+      "status": 200,
+      "ms": 51,
+      "bytes": 65006,
+      "item_link_count": 4,
+      "unique_displayed_item_ids": [
+        "960244862530",
+        "387187528921"
+      ],
+      "displayed_links": [
+        {
+          "item_numeric": "960244862530",
+          "host": "ebay.nl",
+          "host_correct": true,
+          "tracking_correct": true,
+          "badge_present": true,
+          "archive_known": false,
+          "deliverable_for_page": null
+        },
+        {
+          "item_numeric": "387187528921",
+          "host": "ebay.nl",
+          "host_correct": true,
+          "tracking_correct": true,
+          "badge_present": true,
+          "archive_known": true,
+          "deliverable_for_page": true
+        },
+        {
+          "item_numeric": "960244862530",
+          "host": "ebay.nl",
+          "host_correct": true,
+          "tracking_correct": true,
+          "badge_present": true,
+          "archive_known": false,
+          "deliverable_for_page": null
+        },
+        {
+          "item_numeric": "387187528921",
+          "host": "ebay.nl",
+          "host_correct": true,
+          "tracking_correct": true,
+          "badge_present": true,
+          "archive_known": true,
+          "deliverable_for_page": true
+        }
+      ],
+      "expected_items": [
+        {
+          "part_number": "00009890401",
+          "marketplace": "EBAY_NL",
+          "item_id": "v1|387187528921|0",
+          "item_numeric": "387187528921",
+          "seller_name": "elha-9261",
+          "archive_item_id": "v1|387187528921|0",
+          "visible": true,
+          "suppressed_as_same_seller_equivalent": false,
+          "suppressed_as_commercial_duplicate": false,
+          "is_primary": false
+        }
+      ],
+      "all_expected_items_visible": true,
+      "all_expected_items_covered": true,
+      "commercial_duplicate_pairs_displayed": 0,
+      "robots": "index, follow",
+      "in_nl_sitemap": true,
+      "in_de_sitemap": false,
+      "passed": true,
+      "failure_reasons": []
+    },
+    {
+      "url": "https://www.stihldecoder.nl/onderdeelnummer/00009890808/",
+      "part_number": "00009890808",
+      "delivery_country": "NL",
+      "status": 200,
+      "ms": 50,
+      "bytes": 65464,
+      "item_link_count": 4,
+      "unique_displayed_item_ids": [
+        "232634458884",
+        "158210395724"
+      ],
+      "displayed_links": [
+        {
+          "item_numeric": "232634458884",
+          "host": "ebay.nl",
+          "host_correct": true,
+          "tracking_correct": true,
+          "badge_present": true,
+          "archive_known": false,
+          "deliverable_for_page": null
+        },
+        {
+          "item_numeric": "158210395724",
+          "host": "ebay.nl",
+          "host_correct": true,
+          "tracking_correct": true,
+          "badge_present": true,
+          "archive_known": true,
+          "deliverable_for_page": true
+        },
+        {
+          "item_numeric": "232634458884",
+          "host": "ebay.nl",
+          "host_correct": true,
+          "tracking_correct": true,
+          "badge_present": true,
+          "archive_known": false,
+          "deliverable_for_page": null
+        },
+        {
+          "item_numeric": "158210395724",
+          "host": "ebay.nl",
+          "host_correct": true,
+          "tracking_correct": true,
+          "badge_present": true,
+          "archive_known": true,
+          "deliverable_for_page": true
+        }
+      ],
+      "expected_items": [
+        {
+          "part_number": "00009890808",
+          "marketplace": "EBAY_NL",
+          "item_id": "v1|158210395724|0",
+          "item_numeric": "158210395724",
+          "seller_name": "heke-2872",
+          "archive_item_id": "v1|158210395724|0",
+          "visible": true,
+          "suppressed_as_same_seller_equivalent": false,
+          "suppressed_as_commercial_duplicate": false,
+          "is_primary": false
+        }
+      ],
+      "all_expected_items_visible": true,
+      "all_expected_items_covered": true,
+      "commercial_duplicate_pairs_displayed": 0,
+      "robots": "noindex, follow",
+      "in_nl_sitemap": false,
+      "in_de_sitemap": false,
+      "passed": true,
+      "failure_reasons": []
+    },
+    {
+      "url": "https://www.stihldecoder.nl/onderdeelnummer/00009926305/",
+      "part_number": "00009926305",
+      "delivery_country": "NL",
+      "status": 200,
+      "ms": 49,
+      "bytes": 61267,
+      "item_link_count": 4,
+      "unique_displayed_item_ids": [
+        "298273740662",
+        "384877080668"
+      ],
+      "displayed_links": [
+        {
+          "item_numeric": "298273740662",
+          "host": "ebay.nl",
+          "host_correct": true,
+          "tracking_correct": true,
+          "badge_present": true,
+          "archive_known": false,
+          "deliverable_for_page": null
+        },
+        {
+          "item_numeric": "384877080668",
+          "host": "ebay.nl",
+          "host_correct": true,
+          "tracking_correct": true,
+          "badge_present": true,
+          "archive_known": true,
+          "deliverable_for_page": true
+        },
+        {
+          "item_numeric": "298273740662",
+          "host": "ebay.nl",
+          "host_correct": true,
+          "tracking_correct": true,
+          "badge_present": true,
+          "archive_known": false,
+          "deliverable_for_page": null
+        },
+        {
+          "item_numeric": "384877080668",
+          "host": "ebay.nl",
+          "host_correct": true,
+          "tracking_correct": true,
+          "badge_present": true,
+          "archive_known": true,
+          "deliverable_for_page": true
+        }
+      ],
+      "expected_items": [
+        {
+          "part_number": "00009926305",
+          "marketplace": "EBAY_NL",
+          "item_id": "v1|384877080668|0",
+          "item_numeric": "384877080668",
+          "seller_name": "llrdbrn",
+          "archive_item_id": "v1|384877080668|0",
+          "visible": true,
+          "suppressed_as_same_seller_equivalent": false,
+          "suppressed_as_commercial_duplicate": false,
+          "is_primary": false
+        }
+      ],
+      "all_expected_items_visible": true,
+      "all_expected_items_covered": true,
+      "commercial_duplicate_pairs_displayed": 0,
+      "robots": "noindex, follow",
+      "in_nl_sitemap": false,
+      "in_de_sitemap": false,
+      "passed": true,
+      "failure_reasons": []
+    },
+    {
+      "url": "https://www.stihldecoder.nl/onderdeelnummer/00009970907/",
+      "part_number": "00009970907",
+      "delivery_country": "NL",
+      "status": 200,
+      "ms": 54,
+      "bytes": 63955,
+      "item_link_count": 6,
+      "unique_displayed_item_ids": [
+        "172300853846",
+        "176441541221",
+        "186429586846"
+      ],
+      "displayed_links": [
+        {
+          "item_numeric": "172300853846",
+          "host": "ebay.nl",
+          "host_correct": true,
+          "tracking_correct": true,
+          "badge_present": true,
+          "archive_known": false,
+          "deliverable_for_page": null
+        },
+        {
+          "item_numeric": "176441541221",
+          "host": "ebay.nl",
+          "host_correct": true,
+          "tracking_correct": true,
+          "badge_present": true,
+          "archive_known": true,
+          "deliverable_for_page": true
+        },
+        {
+          "item_numeric": "186429586846",
+          "host": "ebay.nl",
+          "host_correct": true,
+          "tracking_correct": true,
+          "badge_present": true,
+          "archive_known": true,
+          "deliverable_for_page": true
+        },
+        {
+          "item_numeric": "172300853846",
+          "host": "ebay.nl",
+          "host_correct": true,
+          "tracking_correct": true,
+          "badge_present": true,
+          "archive_known": false,
+          "deliverable_for_page": null
+        },
+        {
+          "item_numeric": "176441541221",
+          "host": "ebay.nl",
+          "host_correct": true,
+          "tracking_correct": true,
+          "badge_present": true,
+          "archive_known": true,
+          "deliverable_for_page": true
+        },
+        {
+          "item_numeric": "186429586846",
+          "host": "ebay.nl",
+          "host_correct": true,
+          "tracking_correct": true,
+          "badge_present": true,
+          "archive_known": true,
+          "deliverable_for_page": true
+        }
+      ],
+      "expected_items": [
+        {
+          "part_number": "00009970907",
+          "marketplace": "EBAY_NL",
+          "item_id": "v1|186429586846|0",
+          "item_numeric": "186429586846",
+          "seller_name": "qualitytools4sale",
+          "archive_item_id": "v1|186429586846|0",
+          "visible": true,
+          "suppressed_as_same_seller_equivalent": false,
+          "suppressed_as_commercial_duplicate": false,
+          "is_primary": false
+        }
+      ],
+      "all_expected_items_visible": true,
+      "all_expected_items_covered": true,
+      "commercial_duplicate_pairs_displayed": 0,
+      "robots": "noindex, follow",
+      "in_nl_sitemap": false,
+      "in_de_sitemap": false,
+      "passed": true,
+      "failure_reasons": []
+    },
+    {
+      "url": "https://www.stihldecoder.nl/onderdeelnummer/00009970928/",
+      "part_number": "00009970928",
+      "delivery_country": "NL",
+      "status": 200,
+      "ms": 48,
+      "bytes": 63147,
+      "item_link_count": 4,
+      "unique_displayed_item_ids": [
+        "232116116229",
+        "127734054825"
+      ],
+      "displayed_links": [
+        {
+          "item_numeric": "232116116229",
+          "host": "ebay.nl",
+          "host_correct": true,
+          "tracking_correct": true,
+          "badge_present": true,
+          "archive_known": true,
+          "deliverable_for_page": true
+        },
+        {
+          "item_numeric": "127734054825",
+          "host": "ebay.nl",
+          "host_correct": true,
+          "tracking_correct": true,
+          "badge_present": true,
+          "archive_known": true,
+          "deliverable_for_page": true
+        },
+        {
+          "item_numeric": "232116116229",
+          "host": "ebay.nl",
+          "host_correct": true,
+          "tracking_correct": true,
+          "badge_present": true,
+          "archive_known": true,
+          "deliverable_for_page": true
+        },
+        {
+          "item_numeric": "127734054825",
+          "host": "ebay.nl",
+          "host_correct": true,
+          "tracking_correct": true,
+          "badge_present": true,
+          "archive_known": true,
+          "deliverable_for_page": true
+        }
+      ],
+      "expected_items": [
+        {
+          "part_number": "00009970928",
+          "marketplace": "EBAY_NL",
+          "item_id": "v1|127734054825|0",
+          "item_numeric": "127734054825",
+          "seller_name": "leew22297",
+          "archive_item_id": "v1|127734054825|0",
+          "visible": true,
+          "suppressed_as_same_seller_equivalent": false,
+          "suppressed_as_commercial_duplicate": false,
+          "is_primary": false
+        }
+      ],
+      "all_expected_items_visible": true,
+      "all_expected_items_covered": true,
+      "commercial_duplicate_pairs_displayed": 0,
+      "robots": "index, follow",
+      "in_nl_sitemap": true,
+      "in_de_sitemap": false,
+      "passed": true,
+      "failure_reasons": []
+    },
+    {
+      "url": "https://www.stihldecoder.nl/onderdeelnummer/11251290500/",
+      "part_number": "11251290500",
+      "delivery_country": "NL",
+      "status": 200,
+      "ms": 47,
+      "bytes": 64150,
+      "item_link_count": 4,
+      "unique_displayed_item_ids": [
+        "234462116451",
+        "144047036806"
+      ],
+      "displayed_links": [
+        {
+          "item_numeric": "234462116451",
+          "host": "ebay.nl",
+          "host_correct": true,
+          "tracking_correct": true,
+          "badge_present": true,
+          "archive_known": false,
+          "deliverable_for_page": null
+        },
+        {
+          "item_numeric": "144047036806",
+          "host": "ebay.nl",
+          "host_correct": true,
+          "tracking_correct": true,
+          "badge_present": true,
+          "archive_known": true,
+          "deliverable_for_page": true
+        },
+        {
+          "item_numeric": "234462116451",
+          "host": "ebay.nl",
+          "host_correct": true,
+          "tracking_correct": true,
+          "badge_present": true,
+          "archive_known": false,
+          "deliverable_for_page": null
+        },
+        {
+          "item_numeric": "144047036806",
+          "host": "ebay.nl",
+          "host_correct": true,
+          "tracking_correct": true,
+          "badge_present": true,
+          "archive_known": true,
+          "deliverable_for_page": true
+        }
+      ],
+      "expected_items": [
+        {
+          "part_number": "11251290500",
+          "marketplace": "EBAY_NL",
+          "item_id": "v1|144047036806|0",
+          "item_numeric": "144047036806",
+          "seller_name": "llrdbrn",
+          "archive_item_id": "v1|144047036806|0",
+          "visible": true,
+          "suppressed_as_same_seller_equivalent": false,
+          "suppressed_as_commercial_duplicate": false,
+          "is_primary": false
+        }
+      ],
+      "all_expected_items_visible": true,
+      "all_expected_items_covered": true,
+      "commercial_duplicate_pairs_displayed": 0,
+      "robots": "index, follow",
+      "in_nl_sitemap": true,
+      "in_de_sitemap": false,
+      "passed": true,
+      "failure_reasons": []
+    },
+    {
+      "url": "https://www.stihldecoder.nl/onderdeelnummer/11210847100/",
+      "part_number": "11210847100",
+      "delivery_country": "NL",
+      "status": 200,
+      "ms": 57,
+      "bytes": 125820,
+      "item_link_count": 11,
+      "unique_displayed_item_ids": [
+        "336728075166",
+        "900118241413",
+        "298595844390",
+        "147706296125",
+        "820231259447",
+        "267811622528",
+        "840201939443"
+      ],
+      "displayed_links": [
+        {
+          "item_numeric": "336728075166",
+          "host": "ebay.nl",
+          "host_correct": true,
+          "tracking_correct": true,
+          "badge_present": true,
+          "archive_known": true,
+          "deliverable_for_page": true
+        },
+        {
+          "item_numeric": "900118241413",
+          "host": "ebay.nl",
+          "host_correct": true,
+          "tracking_correct": true,
+          "badge_present": true,
+          "archive_known": true,
+          "deliverable_for_page": true
+        },
+        {
+          "item_numeric": "298595844390",
+          "host": "ebay.nl",
+          "host_correct": true,
+          "tracking_correct": true,
+          "badge_present": true,
+          "archive_known": true,
+          "deliverable_for_page": true
+        },
+        {
+          "item_numeric": "147706296125",
+          "host": "ebay.nl",
+          "host_correct": true,
+          "tracking_correct": true,
+          "badge_present": true,
+          "archive_known": true,
+          "deliverable_for_page": true
+        },
+        {
+          "item_numeric": "336728075166",
+          "host": "ebay.nl",
+          "host_correct": true,
+          "tracking_correct": true,
+          "badge_present": true,
+          "archive_known": true,
+          "deliverable_for_page": true
+        },
+        {
+          "item_numeric": "900118241413",
+          "host": "ebay.nl",
+          "host_correct": true,
+          "tracking_correct": true,
+          "badge_present": true,
+          "archive_known": true,
+          "deliverable_for_page": true
+        },
+        {
+          "item_numeric": "298595844390",
+          "host": "ebay.nl",
+          "host_correct": true,
+          "tracking_correct": true,
+          "badge_present": true,
+          "archive_known": true,
+          "deliverable_for_page": true
+        },
+        {
+          "item_numeric": "147706296125",
+          "host": "ebay.nl",
+          "host_correct": true,
+          "tracking_correct": true,
+          "badge_present": true,
+          "archive_known": true,
+          "deliverable_for_page": true
+        },
+        {
+          "item_numeric": "820231259447",
+          "host": "ebay.nl",
+          "host_correct": true,
+          "tracking_correct": true,
+          "badge_present": true,
+          "archive_known": true,
+          "deliverable_for_page": true
+        },
+        {
+          "item_numeric": "267811622528",
+          "host": "ebay.nl",
+          "host_correct": true,
+          "tracking_correct": true,
+          "badge_present": true,
+          "archive_known": true,
+          "deliverable_for_page": true
+        },
+        {
+          "item_numeric": "840201939443",
+          "host": "ebay.nl",
+          "host_correct": true,
+          "tracking_correct": true,
+          "badge_present": true,
+          "archive_known": true,
+          "deliverable_for_page": true
+        }
+      ],
+      "expected_items": [
+        {
+          "part_number": "11210847100",
+          "marketplace": "EBAY_NL",
+          "item_id": "v1|840201939443|696299388705",
+          "item_numeric": "840201939443",
+          "seller_name": "2011-happyshopping",
+          "archive_item_id": "v1|840201939443|696299388705",
+          "visible": true,
+          "suppressed_as_same_seller_equivalent": false,
+          "suppressed_as_commercial_duplicate": false,
+          "is_primary": false
+        }
+      ],
+      "all_expected_items_visible": true,
+      "all_expected_items_covered": true,
+      "commercial_duplicate_pairs_displayed": 0,
+      "robots": "noindex, follow",
+      "in_nl_sitemap": false,
+      "in_de_sitemap": false,
+      "passed": true,
+      "failure_reasons": []
+    },
+    {
+      "url": "https://www.stihldecoder.nl/onderdeelnummer/11281215405/",
+      "part_number": "11281215405",
+      "delivery_country": "NL",
+      "status": 200,
+      "ms": 55,
+      "bytes": 58941,
+      "item_link_count": 4,
+      "unique_displayed_item_ids": [
+        "154695570830",
+        "236946853773"
+      ],
+      "displayed_links": [
+        {
+          "item_numeric": "154695570830",
+          "host": "ebay.nl",
+          "host_correct": true,
+          "tracking_correct": true,
+          "badge_present": true,
+          "archive_known": true,
+          "deliverable_for_page": true
+        },
+        {
+          "item_numeric": "236946853773",
+          "host": "ebay.nl",
+          "host_correct": true,
+          "tracking_correct": true,
+          "badge_present": true,
+          "archive_known": true,
+          "deliverable_for_page": true
+        },
+        {
+          "item_numeric": "154695570830",
+          "host": "ebay.nl",
+          "host_correct": true,
+          "tracking_correct": true,
+          "badge_present": true,
+          "archive_known": true,
+          "deliverable_for_page": true
+        },
+        {
+          "item_numeric": "236946853773",
+          "host": "ebay.nl",
+          "host_correct": true,
+          "tracking_correct": true,
+          "badge_present": true,
+          "archive_known": true,
+          "deliverable_for_page": true
+        }
+      ],
+      "expected_items": [
+        {
+          "part_number": "11281215405",
+          "marketplace": "EBAY_NL",
+          "item_id": "v1|236946853773|0",
+          "item_numeric": "236946853773",
+          "seller_name": "hatch4045",
+          "archive_item_id": "v1|236946853773|0",
+          "visible": true,
+          "suppressed_as_same_seller_equivalent": false,
+          "suppressed_as_commercial_duplicate": false,
+          "is_primary": false
+        }
+      ],
+      "all_expected_items_visible": true,
+      "all_expected_items_covered": true,
+      "commercial_duplicate_pairs_displayed": 0,
+      "robots": "noindex, follow",
+      "in_nl_sitemap": false,
+      "in_de_sitemap": false,
+      "passed": true,
+      "failure_reasons": []
+    },
+    {
+      "url": "https://www.stihldecoder.nl/onderdeelnummer/42821213000/",
+      "part_number": "42821213000",
+      "delivery_country": "NL",
+      "status": 200,
+      "ms": 52,
+      "bytes": 58001,
+      "item_link_count": 4,
+      "unique_displayed_item_ids": [
+        "150964295827",
+        "880199642762"
+      ],
+      "displayed_links": [
+        {
+          "item_numeric": "150964295827",
+          "host": "ebay.nl",
+          "host_correct": true,
+          "tracking_correct": true,
+          "badge_present": true,
+          "archive_known": false,
+          "deliverable_for_page": null
+        },
+        {
+          "item_numeric": "880199642762",
+          "host": "ebay.nl",
+          "host_correct": true,
+          "tracking_correct": true,
+          "badge_present": true,
+          "archive_known": true,
+          "deliverable_for_page": true
+        },
+        {
+          "item_numeric": "150964295827",
+          "host": "ebay.nl",
+          "host_correct": true,
+          "tracking_correct": true,
+          "badge_present": true,
+          "archive_known": false,
+          "deliverable_for_page": null
+        },
+        {
+          "item_numeric": "880199642762",
+          "host": "ebay.nl",
+          "host_correct": true,
+          "tracking_correct": true,
+          "badge_present": true,
+          "archive_known": true,
+          "deliverable_for_page": true
+        }
+      ],
+      "expected_items": [
+        {
+          "part_number": "42821213000",
+          "marketplace": "EBAY_NL",
+          "item_id": "v1|880199642762|0",
+          "item_numeric": "880199642762",
+          "seller_name": "college4you",
+          "archive_item_id": "v1|880199642762|0",
+          "visible": true,
+          "suppressed_as_same_seller_equivalent": false,
+          "suppressed_as_commercial_duplicate": false,
+          "is_primary": false
+        }
+      ],
+      "all_expected_items_visible": true,
+      "all_expected_items_covered": true,
+      "commercial_duplicate_pairs_displayed": 0,
+      "robots": "noindex, follow",
+      "in_nl_sitemap": false,
+      "in_de_sitemap": false,
+      "passed": true,
+      "failure_reasons": []
+    },
+    {
+      "url": "https://www.stihldecoder.nl/de/ersatzteil/92910210121/",
+      "part_number": "92910210121",
+      "delivery_country": "DE",
+      "status": 200,
+      "ms": 45,
+      "bytes": 38812,
+      "item_link_count": 2,
+      "unique_displayed_item_ids": [
+        "297411089246",
+        "356116650326"
+      ],
+      "displayed_links": [
+        {
+          "item_numeric": "297411089246",
+          "host": "ebay.de",
+          "host_correct": true,
+          "tracking_correct": true,
+          "badge_present": true,
+          "archive_known": true,
+          "deliverable_for_page": true
+        },
+        {
+          "item_numeric": "356116650326",
+          "host": "ebay.de",
+          "host_correct": true,
+          "tracking_correct": true,
+          "badge_present": true,
+          "archive_known": true,
+          "deliverable_for_page": true
+        }
+      ],
+      "expected_items": [
+        {
+          "part_number": "92910210121",
+          "marketplace": "EBAY_DE",
+          "item_id": "v1|356116650326|0",
+          "item_numeric": "356116650326",
+          "seller_name": "kubtec-performance*",
+          "archive_item_id": "v1|356116650326|0",
+          "visible": true,
+          "suppressed_as_same_seller_equivalent": false,
+          "suppressed_as_commercial_duplicate": false,
+          "is_primary": false
+        }
+      ],
+      "all_expected_items_visible": true,
+      "all_expected_items_covered": true,
+      "commercial_duplicate_pairs_displayed": 0,
+      "robots": "noindex, follow",
+      "in_nl_sitemap": false,
+      "in_de_sitemap": false,
+      "passed": true,
+      "failure_reasons": []
+    }
+  ]
+}

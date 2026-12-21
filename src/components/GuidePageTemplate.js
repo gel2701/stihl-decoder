@@ -11,6 +11,7 @@ import { getStructuredGuide } from '../content/guides/index.js';
 import { resolveGuideSource, getDeclaredSourceId } from '../guideSourceResolver.js';
 import { renderAffiliateDisclosureHtml } from '../affiliate/AffiliateDisclosure.js';
 import { AffiliateOfferResolver, defaultResolverInstance } from '../affiliate/AffiliateOfferResolver.js';
+import { withAffiliateAttribution } from '../affiliate/Attribution.js';
 
 const escapeOffer = value => String(value ?? '').replace(/[&<>"']/g, character => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[character]);
 
@@ -95,8 +96,9 @@ export function renderGuidePageHtml(guide, database, baseUrl = PRIMARY_ORIGIN) {
   <link rel="stylesheet" href="/css/styles.css">
 </head>
 <body class="bg-gray-950 text-gray-100 min-h-screen flex flex-col font-sans">
+  <a class="skip-link" href="#main-content">Naar de hoofdinhoud</a>
   <header class="border-b border-gray-800 bg-gray-900/80 backdrop-blur sticky top-0 z-50">
-    <div class="max-w-6xl mx-auto px-4 py-4 flex items-center justify-between">
+    <div class="max-w-6xl mx-auto px-4 py-4 flex flex-wrap items-center justify-between gap-2">
       <a href="/" class="flex items-center gap-3">
         <div class="w-10 h-10 rounded-lg bg-orange-600 flex items-center justify-center font-black text-xl text-white shadow-lg shadow-orange-600/30">
           S
@@ -113,7 +115,7 @@ export function renderGuidePageHtml(guide, database, baseUrl = PRIMARY_ORIGIN) {
     </div>
   </header>
 
-  <main class="max-w-4xl mx-auto px-4 py-8 flex-1 w-full space-y-8">
+  <main id="main-content" class="max-w-4xl mx-auto px-4 py-8 flex-1 w-full space-y-8">
     ${breadcrumbsHtml}
 
     <header class="space-y-3">
@@ -875,7 +877,7 @@ function renderStructuredGuideBody(guide) {
                      ${offer?.link_type === 'DIRECT_ASIN' ? 'Directe productpagina. Geen onbevestigde prijs of voorraadclaims.' : 'Zoekresultaten zijn niet vooraf gecontroleerd. Controleer zelf de pasvorm.'}
                   </span>
                    ${offer ? `<a
-                     href="${escapeOffer(offer.url)}"
+                     href="${escapeOffer(withAffiliateAttribution(offer.url, { provider: offer.provider, marketplace: offer.marketplace, pageType: 'guide', partNumber: part.stihl_part_number, placement: 'guide_content', linkType: offer.link_type === 'DIRECT_ASIN' ? 'DIRECT_OFFER' : 'SEARCH_FALLBACK' }))}"
                      target="_blank"
                      rel="sponsored nofollow noopener"
                      class="w-full sm:w-auto min-h-[44px] inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-orange-600 hover:bg-orange-500 text-white font-bold text-xs shadow-sm hover:shadow transition flex-shrink-0 focus:outline-none focus:ring-2 focus:ring-orange-500 focus:ring-offset-2 focus:ring-offset-gray-950"

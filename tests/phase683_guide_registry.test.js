@@ -40,7 +40,7 @@ test('active direct offer uses descriptor only', () => {
   const html = renderWith([direct], { asin: direct.asin, marketplace: direct.marketplace });
   assert.match(html, /Geverifieerde Vervangingsonderdelen & Directe Links/);
   assert.match(html, /Verified title/);
-  assert.ok(html.includes(`href="https://amazon.nl/dp/${direct.asin}?tag=test-21"`));
+  assert.ok(html.includes(`href="https://amazon.nl/dp/${direct.asin}?tag=test-21&amp;ascsubtag=sd_az_nl_guide_p11104007005_guide-content_d"`));
   assert.doesNotMatch(html, /onclick=/);
 });
 
@@ -55,7 +55,7 @@ test('staged, rejected, unknown and no provider never render direct link', () =>
 
 test('only safe provider search fallback renders link', () => {
   const html = renderWith([fallback]);
-  assert.match(html, /href="https:\/\/amazon.nl\/s\?k=STIHL\+11104007005&amp;tag=test-21"/);
+  assert.match(html, /href="https:\/\/amazon.nl\/s\?k=STIHL\+11104007005&amp;tag=test-21&amp;ascsubtag=sd_az_nl_guide_p11104007005_guide-content_s"/);
   assert.match(html, /Zoek op Amazon.nl/);
   for (const offer of [{ ...fallback, url: 'javascript:alert(1)' }, { ...fallback, url: 'https://evil.example/s?k=x&tag=y' }, { ...fallback, link_type: 'DIRECT_ASIN' }]) {
     assert.doesNotMatch(renderWith([offer]), /href="[^"]*(?:evil\.example|javascript:|amazon.nl\/s)/);

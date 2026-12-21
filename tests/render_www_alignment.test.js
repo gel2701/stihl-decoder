@@ -32,6 +32,23 @@ console.log(`✅ WWW Redirect Location: ${testWww.headers.location || 'NONE (Dir
 const wwwPass = (testWww.status === 200 && !testWww.headers.location);
 console.log(`✅ WWW Direct 200 Test: ${wwwPass ? 'PASSED (0 Application Redirects)' : 'FAILED'}`);
 
+// 2b. Audit apex and plain-HTTP requests: one 301 directly to https://www.
+const testApex = await fetchUrl('http://localhost:3096/kettingzagen/ms-261/?ref=test', {
+  'x-forwarded-host': 'stihldecoder.nl',
+  'x-forwarded-proto': 'https'
+});
+const apexPass = testApex.status === 301
+  && testApex.headers.location === `${PRIMARY_ORIGIN}/kettingzagen/ms-261/?ref=test`;
+console.log(`✅ Apex Redirect Test: ${apexPass ? `PASSED (${testApex.status} -> ${testApex.headers.location})` : 'FAILED'}`);
+
+const testWwwHttp = await fetchUrl('http://localhost:3096/kettingzagen/ms-261/?ref=test', {
+  'x-forwarded-host': 'www.stihldecoder.nl',
+  'x-forwarded-proto': 'http'
+});
+const wwwHttpPass = testWwwHttp.status === 301
+  && testWwwHttp.headers.location === `${PRIMARY_ORIGIN}/kettingzagen/ms-261/?ref=test`;
+console.log(`✅ WWW Plain-HTTP Redirect Test: ${wwwHttpPass ? `PASSED (${testWwwHttp.status} -> ${testWwwHttp.headers.location})` : 'FAILED'}`);
+
 // 3. Audit robots.txt sitemap pointer
 const robotsRes = await fetchUrl('http://localhost:3096/robots.txt');
 const robotsTxt = robotsRes.body;
@@ -70,7 +87,7 @@ console.log(`📄 Model Page Canonical Tag: ${canonicalUrl}`);
 const canonicalPass = canonicalUrl === 'https://www.stihldecoder.nl/kettingzagen/ms-261/';
 console.log(`✅ Model Canonical Tag Test: ${canonicalPass ? 'PASSED (Matches https://www.stihldecoder.nl/kettingzagen/ms-261/)' : 'FAILED'}`);
 
-const isAllPassed = wwwPass && robotsPass && sitemapPass && canonicalPass;
+const isAllPassed = wwwPass && apexPass && wwwHttpPass && robotsPass && sitemapPass && canonicalPass;
 console.log(`\n🚦 RENDER WWW ALIGNMENT DECISION: ${isAllPassed ? '✅ GO' : '❌ NO-GO'}`);
 
 process.exit(isAllPassed ? 0 : 1);

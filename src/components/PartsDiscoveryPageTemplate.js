@@ -164,34 +164,35 @@ export function renderPartsDiscoveryPageHtml(query = '', database = {}, baseUrl 
   <link rel="stylesheet" href="/css/styles.css">
 </head>
 <body class="bg-gray-950 text-gray-100 min-h-screen flex flex-col font-sans">
+  <a class="skip-link" href="#main-content">Naar de hoofdinhoud</a>
 
   <!-- Header -->
   <header class="border-b border-gray-800 bg-gray-900/80 backdrop-blur sticky top-0 z-50">
-    <div class="max-w-6xl mx-auto px-4 py-4 flex items-center justify-between">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-2">
       <a href="/" class="flex items-center gap-3">
-        <div class="w-10 h-10 rounded-lg bg-orange-600 flex items-center justify-center font-black text-xl text-white shadow-lg shadow-orange-600/30">
+        <div class="w-10 h-10 shrink-0 rounded-lg bg-orange-600 flex items-center justify-center font-black text-xl text-white shadow-lg shadow-orange-600/30">
           S
         </div>
         <div>
-          <span class="text-xl font-bold tracking-tight text-white flex items-center gap-2">
+          <span class="text-lg sm:text-xl font-bold tracking-tight text-white flex items-center gap-2">
             STIHL Decoder
           </span>
           <span class="text-2xs text-gray-400 block -mt-1 font-mono">Centrale Onderdelenzoeker</span>
         </div>
       </a>
-      <div class="flex items-center gap-3 text-xs">
-        <a href="/onderdeelnummer/" class="text-gray-300 hover:text-white transition hidden sm:inline">
+      <nav aria-label="Hoofdnavigatie" class="flex w-full flex-wrap items-center gap-x-3 gap-y-1 text-xs sm:w-auto sm:justify-end">
+        <a href="/onderdeelnummer/" class="hidden sm:inline-flex min-h-[44px] items-center text-gray-300 hover:text-white transition">
           Serie Overzicht
         </a>
-        <a href="/" class="text-orange-400 font-bold hover:underline">
+        <a href="/" class="inline-flex min-h-[44px] items-center text-orange-400 font-bold hover:underline">
           ← Naar Home
         </a>
-      </div>
+      </nav>
     </div>
   </header>
 
   <!-- Main Content -->
-  <main class="max-w-5xl mx-auto px-4 py-8 flex-1 w-full space-y-8">
+  <main id="main-content" class="max-w-5xl mx-auto px-4 py-8 flex-1 w-full space-y-8">
     ${breadcrumbsHtml}
 
     <!-- Hero / Search Section -->
@@ -211,6 +212,7 @@ export function renderPartsDiscoveryPageHtml(query = '', database = {}, baseUrl 
         <div class="flex flex-col sm:flex-row gap-2 bg-gray-900 p-2 rounded-2xl border border-gray-800 shadow-xl focus-within:border-orange-500 transition">
           <div class="flex-1 flex items-center px-3 gap-2">
             <span class="text-gray-400">🔍</span>
+            <label for="parts-query-input" class="sr-only">Zoek in de STIHL-onderdelencatalogus</label>
             <input
               type="text"
               name="q"
@@ -219,7 +221,7 @@ export function renderPartsDiscoveryPageHtml(query = '', database = {}, baseUrl 
               placeholder="Bijv. 1123 160 2050, MS 260, carburateur, bougie..."
               class="w-full bg-transparent text-white placeholder-gray-500 text-sm focus:outline-none py-2"
               autocomplete="off"
-              autofocus
+              enterkeyhint="search"
             />
           </div>
           <button
@@ -453,10 +455,10 @@ export function renderPartsDiscoveryPageHtml(query = '', database = {}, baseUrl 
       <!-- Text Search Results Table & Cards -->
       <div class="bg-gray-900/80 border border-gray-800 rounded-2xl p-5 space-y-4">
         <div class="flex justify-between items-center border-b border-gray-800 pb-2.5">
-          <h2 class="text-sm font-bold text-white flex items-center gap-2">
-            <span>📋 Tekstzoekresultaten voor "${rawQuery}":</span>
+          <div class="flex flex-wrap items-center gap-2">
+            <h2 class="text-sm font-bold text-white">Tekstzoekresultaten voor "${rawQuery}":</h2>
             <span class="text-2xs font-mono text-gray-400 bg-gray-950 px-2 py-0.5 rounded border border-gray-800">${searchOutput.total_matches} onderdelen</span>
-          </h2>
+          </div>
           <span class="text-2xs text-gray-400">Geverifieerde cataloguskoppelingen</span>
         </div>
 
@@ -750,6 +752,26 @@ export function renderPartsDiscoveryPageHtml(query = '', database = {}, baseUrl 
             el.dataset.clickedRecently = '1';
             setTimeout(function() { el.dataset.clickedRecently = '0'; }, 1200);
           }
+          // Phase 105: geautomatiseerde browsers, crawlers en verborgen pagina's
+          // worden nooit als commerciële klik geregistreerd. De klik gaat gewoon
+          // door naar de marketplace; alleen de meting wordt als test gemarkeerd.
+          var automated = false;
+          var visibilityState = 'visible';
+          var automationReason = null;
+          try {
+            visibilityState = (typeof document !== 'undefined' && document && document.visibilityState) ? document.visibilityState : 'visible';
+            if (typeof navigator !== 'undefined' && navigator && navigator.webdriver === true) {
+              automationReason = 'WEBDRIVER_FLAG';
+            } else if (typeof navigator !== 'undefined' && navigator && /playwright|puppeteer|headlesschrome|headless firefox|lighthouse|internal-test|selenium|webdriverio/i.test(navigator.userAgent || '')) {
+              automationReason = 'AUTOMATION_USER_AGENT';
+            } else if (visibilityState === 'hidden' || (typeof document !== 'undefined' && document && document.hidden === true)) {
+              visibilityState = 'hidden';
+              automationReason = 'HIDDEN_PAGE';
+            }
+            automated = automationReason !== null;
+          } catch (e) {
+            automated = false;
+          }
           var offerReference = null;
           try {
             var hrefValue = el && typeof el.href === 'string' ? el.href : '';
@@ -765,7 +787,7 @@ export function renderPartsDiscoveryPageHtml(query = '', database = {}, baseUrl 
           } catch (e) {
             offerReference = null;
           }
-          var isTest = window.location.search.indexOf('test=1') !== -1 || Boolean(data && data.is_test);
+          var isTest = automated || window.location.search.indexOf('test=1') !== -1 || Boolean(data && data.is_test);
           var offerPosition = (data && data.offer_position != null) ? Number(data.offer_position) : null;
           var linkType = (data && data.link_type) || ((data && data.offer_type === 'SEARCH_LINK') ? ('SEARCH_' + 'FALLBACK') : 'DIRECT_OFFER');
           var isGenuineOem = (data && typeof data.is_genuine_oem === 'boolean') ? data.is_genuine_oem : (data && data.condition === 'ORIGINAL' ? true : null);
@@ -797,9 +819,11 @@ export function renderPartsDiscoveryPageHtml(query = '', database = {}, baseUrl 
             placement: (data && data.placement) || 'listing',
             product_class: productClass,
             page_type: pageType,
+            visibility_state: visibilityState,
+            automation_reason: automationReason,
             is_test: isTest ? 1 : 0
           });
-          if (window.__stihlTestMode !== true && typeof window.gtag === 'function') {
+          if (!isTest && window.__stihlTestMode !== true && typeof window.gtag === 'function') {
             window.gtag('event', 'affiliate_click', {
               ...(window.stihlAffiliateEventParams ? window.stihlAffiliateEventParams(data, el) : {}),
               event_category: 'commercial_outbound',

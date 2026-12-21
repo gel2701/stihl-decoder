@@ -1,0 +1,569 @@
+{
+  "part_number": "00009530811",
+  "phase123_group": "P1",
+  "phase124_group": "P1",
+  "phase123_rank": 580,
+  "phase123_status": "NOT_STARTED",
+  "planned_at": "2026-12-17T03:49:28.568Z",
+  "plan": [
+    "0000 953 0811"
+  ],
+  "marketplaces": {
+    "EBAY_NL:DE": {
+      "planned_queries": [
+        {
+          "query": "0000 953 0811",
+          "status": "DONE",
+          "attempts": 1,
+          "last_attempt_at": "2026-12-17T09:07:24.616Z",
+          "completed_at": "2026-12-17T09:07:25.133Z"
+        }
+      ],
+      "answered_queries": [
+        "0000 953 0811"
+      ],
+      "open_queries": 0,
+      "api_calls": 1,
+      "raw_results": 6,
+      "client_passed": 6,
+      "client_rejected": 0,
+      "client_rejection_reasons": {},
+      "rejected_items": [],
+      "items_seen": 0,
+      "errors": [],
+      "last_error": null,
+      "last_attempt_at": "2026-12-17T09:07:24.616Z"
+    },
+    "EBAY_DE:DE": {
+      "planned_queries": [
+        {
+          "query": "0000 953 0811",
+          "status": "DONE",
+          "attempts": 1,
+          "last_attempt_at": "2026-12-17T09:07:25.133Z",
+          "completed_at": "2026-12-17T09:07:26.179Z"
+        }
+      ],
+      "answered_queries": [
+        "0000 953 0811"
+      ],
+      "open_queries": 0,
+      "api_calls": 1,
+      "raw_results": 10,
+      "client_passed": 10,
+      "client_rejected": 0,
+      "client_rejection_reasons": {},
+      "rejected_items": [],
+      "items_seen": 0,
+      "errors": [],
+      "last_error": null,
+      "last_attempt_at": "2026-12-17T09:07:25.133Z"
+    }
+  },
+  "candidates": {
+    "active": [
+      {
+        "part_number": "00009530811",
+        "marketplace": "EBAY_NL",
+        "marketplaceId": "EBAY_NL",
+        "vendor": "ALL",
+        "decision": "ACCEPT",
+        "status": "ACTIVE",
+        "match_type": "EXACT_MPN",
+        "match_basis": "MPN_EXACT",
+        "item_id": "v1|187757217803|0",
+        "title": "STIHL Stud M5 MS661 MS661R MS661C-M MS661C-MR 0000-953-0811 Genuine OEM",
+        "mpn": "0000-953-0811 00009530811 0000 953 0811",
+        "brand": "STIHL",
+        "manufacturer": "",
+        "gtin": null,
+        "seller_name": "qualitytools4sale",
+        "price": 7.75,
+        "item_price": 7.75,
+        "currency": "EUR",
+        "shipping_cost": 23.97,
+        "shipping_cost_nl": 23.97,
+        "shipping_cost_de": null,
+        "ships_to_nl": true,
+        "ships_to_de": false,
+        "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+        "shipping_status_de": "SHIPS_TO_DE_CONFIRMED",
+        "shipping_evidence": {
+          "checked_at": "2026-12-17T09:07:26.627Z",
+          "delivery_country": "NL",
+          "confirmed": true,
+          "delivered": true,
+          "confirmed_at": "2026-12-17T09:07:26.627Z",
+          "destinations": [
+            "NL"
+          ],
+          "explicit_destinations": [],
+          "excluded_destinations": [],
+          "browse_delivery": null,
+          "sources": [
+            {
+              "source": "ITEM_SHIPPING_OPTIONS",
+              "delivery_country": "NL",
+              "destinations": [
+                "NL"
+              ],
+              "confirmed": true,
+              "checked_at": "2026-12-17T09:07:26.627Z"
+            }
+          ],
+          "status_source": "ITEM_SHIPPING_OPTIONS"
+        },
+        "shipping_evidence_de": {
+          "checked_at": "2026-12-17T09:07:26.627Z",
+          "delivery_country": "DE",
+          "confirmed": true,
+          "delivered": true,
+          "confirmed_at": "2026-12-17T09:07:25.133Z",
+          "destinations": [
+            "NL"
+          ],
+          "explicit_destinations": [],
+          "excluded_destinations": [],
+          "browse_delivery": {
+            "source": "BROWSE_DELIVERY_COUNTRY_FILTER",
+            "delivery_country": "DE",
+            "filter": "deliveryCountry:DE",
+            "marketplace": "EBAY_NL",
+            "api_status": 200,
+            "confirmed": true,
+            "confirmed_at": "2026-12-17T09:07:25.133Z",
+            "item_count": 6,
+            "queries": [
+              "0000 953 0811"
+            ],
+            "end_user_context": "affiliateCampaignId=5339245312,contextualLocation=country%3DDE%2Czip%3D10115"
+          },
+          "sources": [
+            {
+              "source": "BROWSE_DELIVERY_COUNTRY_FILTER",
+              "delivery_country": "DE",
+              "filter": "deliveryCountry:DE",
+              "marketplace": "EBAY_NL",
+              "api_status": 200,
+              "confirmed": true,
+              "confirmed_at": "2026-12-17T09:07:25.133Z",
+              "reused": true
+            }
+          ],
+          "status_source": "BROWSE_DELIVERY_COUNTRY_FILTER"
+        },
+        "last_shipping_verified_de": null,
+        "shipping_nl_decision": "SHIPS_TO_NL_CONFIRMED",
+        "shipping_de_decision": "SHIPS_TO_DE_CONFIRMED",
+        "shipping_nl_evidence": {
+          "checked_at": "2026-12-17T09:07:26.627Z",
+          "delivery_country": "NL",
+          "confirmed": true,
+          "delivered": true,
+          "confirmed_at": "2026-12-17T09:07:26.627Z",
+          "destinations": [
+            "NL"
+          ],
+          "explicit_destinations": [],
+          "excluded_destinations": [],
+          "browse_delivery": null,
+          "sources": [
+            {
+              "source": "ITEM_SHIPPING_OPTIONS",
+              "delivery_country": "NL",
+              "destinations": [
+                "NL"
+              ],
+              "confirmed": true,
+              "checked_at": "2026-12-17T09:07:26.627Z"
+            }
+          ],
+          "status_source": "ITEM_SHIPPING_OPTIONS"
+        },
+        "shipping_de_evidence": {
+          "checked_at": "2026-12-17T09:07:26.627Z",
+          "delivery_country": "DE",
+          "confirmed": true,
+          "delivered": true,
+          "confirmed_at": "2026-12-17T09:07:25.133Z",
+          "destinations": [
+            "NL"
+          ],
+          "explicit_destinations": [],
+          "excluded_destinations": [],
+          "browse_delivery": {
+            "source": "BROWSE_DELIVERY_COUNTRY_FILTER",
+            "delivery_country": "DE",
+            "filter": "deliveryCountry:DE",
+            "marketplace": "EBAY_NL",
+            "api_status": 200,
+            "confirmed": true,
+            "confirmed_at": "2026-12-17T09:07:25.133Z",
+            "item_count": 6,
+            "queries": [
+              "0000 953 0811"
+            ],
+            "end_user_context": "affiliateCampaignId=5339245312,contextualLocation=country%3DDE%2Czip%3D10115"
+          },
+          "sources": [
+            {
+              "source": "BROWSE_DELIVERY_COUNTRY_FILTER",
+              "delivery_country": "DE",
+              "filter": "deliveryCountry:DE",
+              "marketplace": "EBAY_NL",
+              "api_status": 200,
+              "confirmed": true,
+              "confirmed_at": "2026-12-17T09:07:25.133Z",
+              "reused": true
+            }
+          ],
+          "status_source": "BROWSE_DELIVERY_COUNTRY_FILTER"
+        },
+        "shipping_destinations_nl": [
+          "NL"
+        ],
+        "shipping_nl_publishable": true,
+        "shipping_de_publishable": false,
+        "condition": "New",
+        "item_url": "https://www.ebay.nl/itm/187757217803?_skw=0000+953+0811&hash=item2bb733c80b%3Ag%3AC5QAAeSwDEBpHgeO&amdata=enc%3AAQAMAAAA8DjpraP0y%2FlFjxwOn%2FEnhiLxDRhrlkL9pxygTLTWlia41QyjWKj4LUeQjYPldK11YW0pvaEOodhIhL1k%2FDrErSgzs92PKZ6%2FPdoa%2FaCA8lwqFLa74y4a7NY3ln1oFnRLcHfeExURhR2v6y5cHPmSqfrutDh7NI9I4WwYmjuSmHYdrZ7A6mdG8qFfz1Pm5RNy2xkfYgBMjz%2BfFEQAgdMjPfHnMWBV8QssByRX4QMz%2FLeWTi4Uvp0e6pYic%2BZNLkP7IUWHvg9sMd70uL44oSkL6H1ZU5qC87%2BVlz7PGkcNiPJUb7dy8hXMaLD6SidKJM%2FELg%3D%3D&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049",
+        "affiliate_url": "https://www.ebay.nl/itm/187757217803?_skw=0000+953+0811&hash=item2bb733c80b%3Ag%3AC5QAAeSwDEBpHgeO&amdata=enc%3AAQAMAAAA8DjpraP0y%2FlFjxwOn%2FEnhiLxDRhrlkL9pxygTLTWlia41QyjWKj4LUeQjYPldK11YW0pvaEOodhIhL1k%2FDrErSgzs92PKZ6%2FPdoa%2FaCA8lwqFLa74y4a7NY3ln1oFnRLcHfeExURhR2v6y5cHPmSqfrutDh7NI9I4WwYmjuSmHYdrZ7A6mdG8qFfz1Pm5RNy2xkfYgBMjz%2BfFEQAgdMjPfHnMWBV8QssByRX4QMz%2FLeWTi4Uvp0e6pYic%2BZNLkP7IUWHvg9sMd70uL44oSkL6H1ZU5qC87%2BVlz7PGkcNiPJUb7dy8hXMaLD6SidKJM%2FELg%3D%3D&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049",
+        "itemAffiliateWebUrl": "https://www.ebay.nl/itm/187757217803?_skw=0000+953+0811&hash=item2bb733c80b%3Ag%3AC5QAAeSwDEBpHgeO&amdata=enc%3AAQAMAAAA8DjpraP0y%2FlFjxwOn%2FEnhiLxDRhrlkL9pxygTLTWlia41QyjWKj4LUeQjYPldK11YW0pvaEOodhIhL1k%2FDrErSgzs92PKZ6%2FPdoa%2FaCA8lwqFLa74y4a7NY3ln1oFnRLcHfeExURhR2v6y5cHPmSqfrutDh7NI9I4WwYmjuSmHYdrZ7A6mdG8qFfz1Pm5RNy2xkfYgBMjz%2BfFEQAgdMjPfHnMWBV8QssByRX4QMz%2FLeWTi4Uvp0e6pYic%2BZNLkP7IUWHvg9sMd70uL44oSkL6H1ZU5qC87%2BVlz7PGkcNiPJUb7dy8hXMaLD6SidKJM%2FELg%3D%3D&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049",
+        "evidence": {
+          "product": {
+            "match_type": "EXACT_MPN",
+            "corroboration": [
+              {
+                "source": "LISTING_MPN",
+                "detail": "0000-953-0811 00009530811 0000 953 0811",
+                "matched": [
+                  "00009530811"
+                ]
+              }
+            ],
+            "contradictory_part_numbers": []
+          },
+          "shipping": {
+            "checked_at": "2026-12-17T09:07:26.627Z",
+            "delivery_country": "NL",
+            "confirmed": true,
+            "delivered": true,
+            "confirmed_at": "2026-12-17T09:07:26.627Z",
+            "destinations": [
+              "NL"
+            ],
+            "explicit_destinations": [],
+            "excluded_destinations": [],
+            "browse_delivery": null,
+            "sources": [
+              {
+                "source": "ITEM_SHIPPING_OPTIONS",
+                "delivery_country": "NL",
+                "destinations": [
+                  "NL"
+                ],
+                "confirmed": true,
+                "checked_at": "2026-12-17T09:07:26.627Z"
+              }
+            ],
+            "status_source": "ITEM_SHIPPING_OPTIONS"
+          },
+          "shipping_de": {
+            "checked_at": "2026-12-17T09:07:26.627Z",
+            "delivery_country": "DE",
+            "confirmed": true,
+            "delivered": true,
+            "confirmed_at": "2026-12-17T09:07:25.133Z",
+            "destinations": [
+              "NL"
+            ],
+            "explicit_destinations": [],
+            "excluded_destinations": [],
+            "browse_delivery": {
+              "source": "BROWSE_DELIVERY_COUNTRY_FILTER",
+              "delivery_country": "DE",
+              "filter": "deliveryCountry:DE",
+              "marketplace": "EBAY_NL",
+              "api_status": 200,
+              "confirmed": true,
+              "confirmed_at": "2026-12-17T09:07:25.133Z",
+              "item_count": 6,
+              "queries": [
+                "0000 953 0811"
+              ],
+              "end_user_context": "affiliateCampaignId=5339245312,contextualLocation=country%3DDE%2Czip%3D10115"
+            },
+            "sources": [
+              {
+                "source": "BROWSE_DELIVERY_COUNTRY_FILTER",
+                "delivery_country": "DE",
+                "filter": "deliveryCountry:DE",
+                "marketplace": "EBAY_NL",
+                "api_status": 200,
+                "confirmed": true,
+                "confirmed_at": "2026-12-17T09:07:25.133Z",
+                "reused": true
+              }
+            ],
+            "status_source": "BROWSE_DELIVERY_COUNTRY_FILTER"
+          },
+          "affiliate": {
+            "campaign_id": "5339245312",
+            "url_source": "itemAffiliateWebUrl"
+          }
+        },
+        "evidence_gaps": [],
+        "checked_at": "2026-12-17T09:07:26.627Z",
+        "validation_confidence": 0.98,
+        "enrichment": "GET_ITEM"
+      }
+    ],
+    "review": [],
+    "rejected": [
+      {
+        "part_number": "00009530811",
+        "marketplace": "EBAY_NL",
+        "vendor": "ALL",
+        "item_id": "v1|277936884318|0",
+        "title": "PURFLUX Luftfilter + Luft­mas­sen­sen­sor­re­iniger für BALENO 1.3-1.9D 07.95-",
+        "mpn": "",
+        "reason": "validation_failed",
+        "primary_reason": "PART_NUMBER_MISMATCH",
+        "reason_codes": [
+          "PART_NUMBER_MISMATCH"
+        ],
+        "match_type": "CONTRADICTORY_MATCH",
+        "status": "REJECTED"
+      },
+      {
+        "part_number": "00009530811",
+        "marketplace": "EBAY_NL",
+        "vendor": "ALL",
+        "item_id": "v1|257479458288|0",
+        "title": "FILTRON Luftfilter + Luft­mas­sen­sen­sor­re­iniger für BALENO 1.3-1.9D 07.95-",
+        "mpn": "",
+        "reason": "validation_failed",
+        "primary_reason": "PART_NUMBER_MISMATCH",
+        "reason_codes": [
+          "PART_NUMBER_MISMATCH"
+        ],
+        "match_type": "CONTRADICTORY_MATCH",
+        "status": "REJECTED"
+      },
+      {
+        "part_number": "00009530811",
+        "marketplace": "EBAY_NL",
+        "vendor": "ALL",
+        "item_id": "v1|257479386671|0",
+        "title": "ASHIKA Luftfilter + Luft­mas­sen­sen­sor­re­iniger für BALENO 1.3-1.9D 07.95-",
+        "mpn": "",
+        "reason": "validation_failed",
+        "primary_reason": "PART_NUMBER_MISMATCH",
+        "reason_codes": [
+          "PART_NUMBER_MISMATCH"
+        ],
+        "match_type": "CONTRADICTORY_MATCH",
+        "status": "REJECTED"
+      },
+      {
+        "part_number": "00009530811",
+        "marketplace": "EBAY_NL",
+        "vendor": "ALL",
+        "item_id": "v1|277937245408|0",
+        "title": "KNECHT Luftfilter + Luft­mas­sen­sen­sor­re­iniger für BALENO 1.3-1.9D 07.95-",
+        "mpn": "",
+        "reason": "validation_failed",
+        "primary_reason": "PART_NUMBER_MISMATCH",
+        "reason_codes": [
+          "PART_NUMBER_MISMATCH"
+        ],
+        "match_type": "CONTRADICTORY_MATCH",
+        "status": "REJECTED"
+      },
+      {
+        "part_number": "00009530811",
+        "marketplace": "EBAY_NL",
+        "vendor": "ALL",
+        "item_id": "v1|277936604831|0",
+        "title": "MAHLE Luftfilter + Luft­mas­sen­sen­sor­re­iniger für BALENO 1.3-1.9D 07.95-",
+        "mpn": "",
+        "reason": "validation_failed",
+        "primary_reason": "PART_NUMBER_MISMATCH",
+        "reason_codes": [
+          "PART_NUMBER_MISMATCH"
+        ],
+        "match_type": "CONTRADICTORY_MATCH",
+        "status": "REJECTED"
+      },
+      {
+        "part_number": "00009530811",
+        "marketplace": "EBAY_DE",
+        "vendor": "ALL",
+        "item_id": "v1|820196305499|0",
+        "title": "MAHLE Luftfilter LX 861 für SUZUKI",
+        "mpn": "",
+        "reason": "validation_failed",
+        "primary_reason": "PART_NUMBER_MISMATCH",
+        "reason_codes": [
+          "PART_NUMBER_MISMATCH"
+        ],
+        "match_type": "CONTRADICTORY_MATCH",
+        "status": "REJECTED"
+      },
+      {
+        "part_number": "00009530811",
+        "marketplace": "EBAY_DE",
+        "vendor": "ALL",
+        "item_id": "v1|820419745338|0",
+        "title": "BOSCH Luftfilter 1 457 433 953 für SUZUKI",
+        "mpn": "",
+        "reason": "validation_failed",
+        "primary_reason": "PART_NUMBER_MISMATCH",
+        "reason_codes": [
+          "PART_NUMBER_MISMATCH"
+        ],
+        "match_type": "CONTRADICTORY_MATCH",
+        "status": "REJECTED"
+      },
+      {
+        "part_number": "00009530811",
+        "marketplace": "EBAY_DE",
+        "vendor": "ALL",
+        "item_id": "v1|820196461512|0",
+        "title": "Bosch Luftfilter 1 457 433 953 für SUZUKI",
+        "mpn": "",
+        "reason": "validation_failed",
+        "primary_reason": "PART_NUMBER_MISMATCH",
+        "reason_codes": [
+          "PART_NUMBER_MISMATCH"
+        ],
+        "match_type": "CONTRADICTORY_MATCH",
+        "status": "REJECTED"
+      },
+      {
+        "part_number": "00009530811",
+        "marketplace": "EBAY_DE",
+        "vendor": "ALL",
+        "item_id": "v1|820249601858|0",
+        "title": "KNECHT Luftfilter LX 861 für SUZUKI",
+        "mpn": "",
+        "reason": "validation_failed",
+        "primary_reason": "PART_NUMBER_MISMATCH",
+        "reason_codes": [
+          "PART_NUMBER_MISMATCH"
+        ],
+        "match_type": "CONTRADICTORY_MATCH",
+        "status": "REJECTED"
+      },
+      {
+        "part_number": "00009530811",
+        "marketplace": "EBAY_DE",
+        "vendor": "ALL",
+        "item_id": "v1|277936604831|0",
+        "title": "MAHLE Luftfilter + Luft­mas­sen­sen­sor­re­iniger für BALENO 1.3-1.9D 07.95-",
+        "mpn": "",
+        "reason": "validation_failed",
+        "primary_reason": "PART_NUMBER_MISMATCH",
+        "reason_codes": [
+          "PART_NUMBER_MISMATCH"
+        ],
+        "match_type": "CONTRADICTORY_MATCH",
+        "status": "REJECTED"
+      },
+      {
+        "part_number": "00009530811",
+        "marketplace": "EBAY_DE",
+        "vendor": "ALL",
+        "item_id": "v1|257479386671|0",
+        "title": "ASHIKA Luftfilter + Luft­mas­sen­sen­sor­re­iniger für BALENO 1.3-1.9D 07.95-",
+        "mpn": "",
+        "reason": "validation_failed",
+        "primary_reason": "PART_NUMBER_MISMATCH",
+        "reason_codes": [
+          "PART_NUMBER_MISMATCH"
+        ],
+        "match_type": "CONTRADICTORY_MATCH",
+        "status": "REJECTED"
+      },
+      {
+        "part_number": "00009530811",
+        "marketplace": "EBAY_DE",
+        "vendor": "ALL",
+        "item_id": "v1|277937245408|0",
+        "title": "KNECHT Luftfilter + Luft­mas­sen­sen­sor­re­iniger für BALENO 1.3-1.9D 07.95-",
+        "mpn": "",
+        "reason": "validation_failed",
+        "primary_reason": "PART_NUMBER_MISMATCH",
+        "reason_codes": [
+          "PART_NUMBER_MISMATCH"
+        ],
+        "match_type": "CONTRADICTORY_MATCH",
+        "status": "REJECTED"
+      },
+      {
+        "part_number": "00009530811",
+        "marketplace": "EBAY_DE",
+        "vendor": "ALL",
+        "item_id": "v1|257479458288|0",
+        "title": "FILTRON Luftfilter + Luft­mas­sen­sen­sor­re­iniger für BALENO 1.3-1.9D 07.95-",
+        "mpn": "",
+        "reason": "validation_failed",
+        "primary_reason": "PART_NUMBER_MISMATCH",
+        "reason_codes": [
+          "PART_NUMBER_MISMATCH"
+        ],
+        "match_type": "CONTRADICTORY_MATCH",
+        "status": "REJECTED"
+      },
+      {
+        "part_number": "00009530811",
+        "marketplace": "EBAY_DE",
+        "vendor": "ALL",
+        "item_id": "v1|237136643914|0",
+        "title": "MAHLE Luftfilter LX 861 für SUZUKI",
+        "mpn": "",
+        "reason": "validation_failed",
+        "primary_reason": "PART_NUMBER_MISMATCH",
+        "reason_codes": [
+          "PART_NUMBER_MISMATCH"
+        ],
+        "match_type": "CONTRADICTORY_MATCH",
+        "status": "REJECTED"
+      },
+      {
+        "part_number": "00009530811",
+        "marketplace": "EBAY_DE",
+        "vendor": "ALL",
+        "item_id": "v1|820264897742|0",
+        "title": "Purflux Luftfilter A1364 für SUZUKI",
+        "mpn": "",
+        "reason": "validation_failed",
+        "primary_reason": "PART_NUMBER_MISMATCH",
+        "reason_codes": [
+          "PART_NUMBER_MISMATCH"
+        ],
+        "match_type": "CONTRADICTORY_MATCH",
+        "status": "REJECTED"
+      }
+    ]
+  },
+  "complete": true,
+  "decision": "ACCEPT",
+  "mode": "exact",
+  "status": "COMPLETED_LIVE",
+  "quota_remaining_at_plan": 70,
+  "quota_reset": "2026-12-17T08:00:00.000Z",
+  "note": "Resume checkpoint before any live call; quota is below the safety reserve. Existing Phase 123 complete checkpoints were not touched.",
+  "updated_at": "2026-12-17T09:07:26.627Z",
+  "phase124_batch_id": "batch_19",
+  "phase124_live_updated_at": "2026-12-17T09:07:26.627Z",
+  "live_resume": {
+    "batch_id": "batch_19",
+    "processed_at": "2026-12-17T09:07:26.627Z",
+    "source_checkpoint": "output/phase124/checkpoints/00009530811.json",
+    "source_status": "PENDING_QUOTA",
+    "api_calls_this_attempt": 2,
+    "search_calls_this_attempt": 2,
+    "get_item_calls_this_attempt": 1,
+    "total_calls_this_attempt": 3
+  }
+}

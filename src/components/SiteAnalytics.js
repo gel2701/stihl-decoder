@@ -263,7 +263,27 @@
           el.dataset.clickedRecently = '1';
           setTimeout(function() { el.dataset.clickedRecently = '0'; }, 1200);
         }
-        var isTest = window.location.search.indexOf('test=1') !== -1 || Boolean(data && data.is_test);
+        // Phase 105: geautomatiseerde browsers, crawlers en verborgen pagina's
+        // worden nooit als commerciële klik geregistreerd. De klik gaat gewoon
+        // door naar de marketplace; alleen de meting wordt als test gemarkeerd.
+        var automated = false;
+        var visibilityState = 'visible';
+        var automationReason = null;
+        try {
+          visibilityState = (typeof document !== 'undefined' && document && document.visibilityState) ? document.visibilityState : 'visible';
+          if (typeof navigator !== 'undefined' && navigator && navigator.webdriver === true) {
+            automationReason = 'WEBDRIVER_FLAG';
+          } else if (typeof navigator !== 'undefined' && navigator && /playwright|puppeteer|headlesschrome|headless firefox|lighthouse|internal-test|selenium|webdriverio/i.test(navigator.userAgent || '')) {
+            automationReason = 'AUTOMATION_USER_AGENT';
+          } else if (visibilityState === 'hidden' || (typeof document !== 'undefined' && document && document.hidden === true)) {
+            visibilityState = 'hidden';
+            automationReason = 'HIDDEN_PAGE';
+          }
+          automated = automationReason !== null;
+        } catch (e) {
+          automated = false;
+        }
+        var isTest = automated || window.location.search.indexOf('test=1') !== -1 || Boolean(data && data.is_test);
         var isMobile = /mobile|android|iphone|ipad|ipod|blackberry|opera mini|iemobile/i.test(navigator.userAgent || '');
         var deviceType = isMobile ? 'mobile' : 'desktop';
         var placement = (data && data.placement) || ((data && data.product_verified) ? 'verified_product_card' : 'guide_content');
@@ -316,9 +336,11 @@
           page_type: clickFields.page_type,
           device_type: deviceType,
           is_mobile: isMobile,
+          visibility_state: visibilityState,
+          automation_reason: automationReason,
           is_test: isTest ? 1 : 0
         });
-        if (!testMode && typeof window.gtag === 'function') {
+        if (!isTest && !testMode && typeof window.gtag === 'function') {
           window.gtag('event', 'affiliate_click', {
             event_category: 'commercial_outbound',
             provider: clickFields.provider || (data && data.provider) || 'amazon',
@@ -421,20 +443,21 @@
       ? {
         ariaLabel: 'Datenschutz und Cookies',
         title: 'Datenschutz & Cookies',
-        body: 'Das Google-Tag läuft im eingeschränkten Einwilligungsmodus. Google Analytics und Microsoft Clarity (Klickverhalten und Sitzungsaufzeichnungen) werden erst nach Ihrer Einwilligung aktiviert. Externe Links zu Amazon und eBay können Cookies Dritter setzen. Lesen Sie unsere <a href="/de/datenschutz/" style="color:#f97316;text-decoration:underline">Datenschutzerklärung</a>.',
+        body: 'Google Analytics und Microsoft Clarity (Klickverhalten und Sitzungsaufzeichnungen) starten erst nach Ihrer Einwilligung. Externe Links zu Amazon und eBay können Cookies Dritter setzen. <a href="/de/datenschutz/" style="color:#f97316;text-decoration:underline">Datenschutzerklärung</a>.',
         reject: 'Ablehnen',
         accept: 'Zustimmen'
       }
       : {
         ariaLabel: 'Privacy en cookies',
         title: 'Privacy & Cookies',
-        body: 'De Google-tag is actief in beperkte consentmodus. Google Analytics en Microsoft Clarity (klikgedrag en sessieopnamen) worden pas na uw toestemming geactiveerd. Externe links naar Amazon kunnen cookies van derden plaatsen. Lees ons <a href="/privacy" style="color:#f97316;text-decoration:underline">privacy- en cookiebeleid</a>.',
+        body: 'Google Analytics en Microsoft Clarity (klikgedrag en sessieopnamen) starten pas na uw toestemming. Externe links naar Amazon kunnen cookies van derden plaatsen. <a href="/privacy" style="color:#f97316;text-decoration:underline">Privacy- en cookiebeleid</a>.',
         reject: 'Weigeren',
         accept: 'Accepteren'
       };
 
     const banner = document.createElement('div');
     banner.id = 'cookie-consent-banner';
+    banner.className = 'cookie-consent-banner';
     banner.setAttribute('role', 'dialog');
     banner.setAttribute('aria-label', consentCopy.ariaLabel);
     banner.style.cssText = [
@@ -448,26 +471,23 @@
       'background:#0a0a0a',
       'color:#e5e7eb',
       'border-top:1px solid #262626',
-      'padding:14px 16px',
       'box-shadow:0 -8px 30px rgba(0,0,0,.35)',
       // A phone screen must keep showing the page behind the notice: cap the
       // height and let long copy scroll instead of covering the content.
       'max-height:45vh',
       'overflow-y:auto',
-      'overscroll-behavior:contain',
-      'font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif',
-      'font-size:13px'
+      'overscroll-behavior:contain'
     ].join(';');
 
     banner.innerHTML = `
-      <div style="max-width:1152px;margin:0 auto;display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap">
-        <div style="max-width:760px">
+      <div class="cookie-consent-inner">
+        <div class="cookie-consent-copy">
           <strong style="display:block;color:#fff;margin-bottom:3px">${consentCopy.title}</strong>
           <span style="color:#a3a3a3">${consentCopy.body}</span>
         </div>
-        <div style="display:flex;gap:8px;margin-left:auto">
-          <button id="cookie-reject-btn" type="button" style="border:1px solid #404040;background:#262626;color:#f5f5f5;border-radius:10px;padding:8px 13px;font-weight:700;cursor:pointer">${consentCopy.reject}</button>
-          <button id="cookie-accept-btn" type="button" style="border:1px solid #c2410c;background:#c2410c;color:#fff;border-radius:10px;padding:8px 14px;font-weight:700;cursor:pointer">${consentCopy.accept}</button>
+        <div class="cookie-consent-actions">
+          <button id="cookie-reject-btn" type="button" style="border:1px solid #404040;background:#262626;color:#f5f5f5">${consentCopy.reject}</button>
+          <button id="cookie-accept-btn" type="button" style="border:1px solid #c2410c;background:#c2410c;color:#fff">${consentCopy.accept}</button>
         </div>
       </div>`;
 

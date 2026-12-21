@@ -1,0 +1,169 @@
+{
+  "part_number": "00008898004",
+  "phase123_group": "P0",
+  "phase124_group": "P0",
+  "phase123_rank": 131,
+  "phase123_status": "NOT_STARTED",
+  "planned_at": "2026-12-17T03:49:28.482Z",
+  "plan": [
+    "0000 889 8004"
+  ],
+  "marketplaces": {
+    "EBAY_NL:NL": {
+      "planned_queries": [
+        {
+          "query": "0000 889 8004",
+          "status": "DONE",
+          "attempts": 1,
+          "last_attempt_at": "2026-12-17T08:41:41.383Z",
+          "completed_at": "2026-12-17T08:41:42.453Z"
+        }
+      ],
+      "answered_queries": [
+        "0000 889 8004"
+      ],
+      "open_queries": 0,
+      "api_calls": 1,
+      "raw_results": 2,
+      "client_passed": 2,
+      "client_rejected": 0,
+      "client_rejection_reasons": {},
+      "rejected_items": [],
+      "items_seen": 0,
+      "errors": [],
+      "last_error": null,
+      "last_attempt_at": "2026-12-17T08:41:41.383Z"
+    },
+    "EBAY_NL:DE": {
+      "planned_queries": [
+        {
+          "query": "0000 889 8004",
+          "status": "DONE",
+          "attempts": 1,
+          "last_attempt_at": "2026-12-17T08:41:42.453Z",
+          "completed_at": "2026-12-17T08:41:43.385Z"
+        }
+      ],
+      "answered_queries": [
+        "0000 889 8004"
+      ],
+      "open_queries": 0,
+      "api_calls": 1,
+      "raw_results": 2,
+      "client_passed": 2,
+      "client_rejected": 0,
+      "client_rejection_reasons": {},
+      "rejected_items": [],
+      "items_seen": 0,
+      "errors": [],
+      "last_error": null,
+      "last_attempt_at": "2026-12-17T08:41:42.453Z"
+    },
+    "EBAY_DE:DE": {
+      "planned_queries": [
+        {
+          "query": "0000 889 8004",
+          "status": "DONE",
+          "attempts": 1,
+          "last_attempt_at": "2026-12-17T08:41:43.385Z",
+          "completed_at": "2026-12-17T08:41:44.408Z"
+        }
+      ],
+      "answered_queries": [
+        "0000 889 8004"
+      ],
+      "open_queries": 0,
+      "api_calls": 1,
+      "raw_results": 0,
+      "client_passed": 0,
+      "client_rejected": 0,
+      "client_rejection_reasons": {},
+      "rejected_items": [],
+      "items_seen": 0,
+      "errors": [],
+      "last_error": null,
+      "last_attempt_at": "2026-12-17T08:41:43.385Z"
+    },
+    "EBAY_DE:NL": {
+      "planned_queries": [
+        {
+          "query": "0000 889 8004",
+          "status": "DONE",
+          "attempts": 1,
+          "last_attempt_at": "2026-12-17T08:41:44.408Z",
+          "completed_at": "2026-12-17T08:41:45.354Z"
+        }
+      ],
+      "answered_queries": [
+        "0000 889 8004"
+      ],
+      "open_queries": 0,
+      "api_calls": 1,
+      "raw_results": 0,
+      "client_passed": 0,
+      "client_rejected": 0,
+      "client_rejection_reasons": {},
+      "rejected_items": [],
+      "items_seen": 0,
+      "errors": [],
+      "last_error": null,
+      "last_attempt_at": "2026-12-17T08:41:44.408Z"
+    }
+  },
+  "candidates": {
+    "active": [],
+    "review": [],
+    "rejected": [
+      {
+        "part_number": "00008898004",
+        "marketplace": "EBAY_NL",
+        "vendor": "ALL",
+        "item_id": "v1|940055296824|0",
+        "title": "LH RH TRACK CONTROL ARM PAIR FRONT NTY ZWD-SU-008 2PCS FOR SUZUKI SWIFT II,SWIFT",
+        "mpn": "",
+        "reason": "validation_failed",
+        "primary_reason": "PART_NUMBER_MISMATCH",
+        "reason_codes": [
+          "PART_NUMBER_MISMATCH"
+        ],
+        "match_type": "CONTRADICTORY_MATCH",
+        "status": "REJECTED"
+      },
+      {
+        "part_number": "00008898004",
+        "marketplace": "EBAY_NL",
+        "vendor": "ALL",
+        "item_id": "v1|820300219257|0",
+        "title": "TRACK CONTROL ARM WISHBONE FRONT RIGHT NTY ZWD-SU-008 FOR SUBARU JUSTY II",
+        "mpn": "",
+        "reason": "validation_failed",
+        "primary_reason": "PART_NUMBER_MISMATCH",
+        "reason_codes": [
+          "PART_NUMBER_MISMATCH"
+        ],
+        "match_type": "CONTRADICTORY_MATCH",
+        "status": "REJECTED"
+      }
+    ]
+  },
+  "complete": true,
+  "decision": "REJECT",
+  "mode": "exact",
+  "status": "COMPLETED_LIVE",
+  "quota_remaining_at_plan": 70,
+  "quota_reset": "2026-12-17T08:00:00.000Z",
+  "note": "Resume checkpoint before any live call; quota is below the safety reserve. Existing Phase 123 complete checkpoints were not touched.",
+  "updated_at": "2026-12-17T08:41:45.354Z",
+  "phase124_batch_id": "batch_03",
+  "phase124_live_updated_at": "2026-12-17T08:41:45.354Z",
+  "live_resume": {
+    "batch_id": "batch_03",
+    "processed_at": "2026-12-17T08:41:45.354Z",
+    "source_checkpoint": "output/phase124/checkpoints/00008898004.json",
+    "source_status": "PENDING_QUOTA",
+    "api_calls_this_attempt": 4,
+    "search_calls_this_attempt": 4,
+    "get_item_calls_this_attempt": 0,
+    "total_calls_this_attempt": 4
+  }
+}

@@ -1,0 +1,208 @@
+{
+  "part_number": "11404403000",
+  "planned_at": "2026-12-17T00:48:21.122Z",
+  "plan": [
+    "1140 440 3000",
+    "11404403000"
+  ],
+  "marketplaces": {
+    "EBAY_NL": {
+      "planned_queries": [
+        {
+          "query": "1140 440 3000",
+          "status": "DONE",
+          "attempts": 1,
+          "last_attempt_at": "2026-12-17T00:48:21.122Z",
+          "completed_at": "2026-12-17T00:48:21.702Z"
+        },
+        {
+          "query": "11404403000",
+          "status": "DONE",
+          "attempts": 1,
+          "last_attempt_at": "2026-12-17T00:48:22.790Z",
+          "completed_at": "2026-12-17T00:48:23.639Z"
+        }
+      ],
+      "answered_queries": [
+        "1140 440 3000",
+        "11404403000"
+      ],
+      "open_queries": 0,
+      "api_calls": 2,
+      "raw_results": 2,
+      "client_passed": 0,
+      "client_rejected": 2,
+      "client_rejection_reasons": {
+        "PART_NUMBER_MISMATCH": 2
+      },
+      "rejected_items": [],
+      "items_seen": 0,
+      "errors": [],
+      "last_error": null,
+      "last_attempt_at": "2026-12-17T00:48:22.790Z"
+    },
+    "EBAY_DE": {
+      "planned_queries": [
+        {
+          "query": "1140 440 3000",
+          "status": "DONE",
+          "attempts": 1,
+          "last_attempt_at": "2026-12-17T00:48:21.702Z",
+          "completed_at": "2026-12-17T00:48:22.789Z"
+        },
+        {
+          "query": "11404403000",
+          "status": "DONE",
+          "attempts": 1,
+          "last_attempt_at": "2026-12-17T00:48:23.639Z",
+          "completed_at": "2026-12-17T00:48:24.677Z"
+        }
+      ],
+      "answered_queries": [
+        "1140 440 3000",
+        "11404403000"
+      ],
+      "open_queries": 0,
+      "api_calls": 2,
+      "raw_results": 4,
+      "client_passed": 1,
+      "client_rejected": 3,
+      "client_rejection_reasons": {
+        "PART_NUMBER_MISMATCH": 3
+      },
+      "rejected_items": [],
+      "items_seen": 0,
+      "errors": [],
+      "last_error": null,
+      "last_attempt_at": "2026-12-17T00:48:23.639Z"
+    }
+  },
+  "candidates": {
+    "active": [
+      {
+        "part_number": "11404403000",
+        "marketplace": "EBAY_DE",
+        "marketplaceId": "EBAY_DE",
+        "vendor": "ALL",
+        "decision": "ACCEPT",
+        "status": "ACTIVE",
+        "match_type": "EXACT_MPN",
+        "match_basis": "MPN_EXACT",
+        "item_id": "v1|136203551728|0",
+        "title": "Kabelbaum 11404403000",
+        "mpn": "11404403000",
+        "brand": "Stihl",
+        "manufacturer": "",
+        "gtin": "795711520113",
+        "seller_name": "soluzi56",
+        "price": 10.6,
+        "item_price": 10.6,
+        "currency": "EUR",
+        "shipping_cost": 15,
+        "shipping_cost_nl": 15,
+        "shipping_cost_de": null,
+        "ships_to_nl": true,
+        "ships_to_de": false,
+        "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+        "shipping_status_de": "SHIPPING_UNKNOWN",
+        "shipping_evidence": {
+          "checked_at": "2026-12-17T00:48:25.185Z",
+          "destinations": [
+            "NL"
+          ],
+          "browse_delivery": {
+            "source": "BROWSE_DELIVERY_COUNTRY_FILTER",
+            "delivery_country": "NL",
+            "filter": "deliveryCountry:NL",
+            "marketplace": "EBAY_DE",
+            "api_status": 200,
+            "confirmed": true,
+            "confirmed_at": "2026-12-17T00:48:24.677Z",
+            "item_count": 2,
+            "queries": [
+              "11404403000"
+            ],
+            "end_user_context": "affiliateCampaignId=5339245312,contextualLocation=country%3DNL%2Czip%3D1017AB"
+          },
+          "sources": [
+            {
+              "source": "ITEM_SHIPPING_OPTIONS",
+              "delivery_country": "NL",
+              "destinations": [
+                "NL"
+              ],
+              "confirmed": true,
+              "checked_at": "2026-12-17T00:48:25.185Z"
+            }
+          ]
+        },
+        "shipping_evidence_de": null,
+        "last_shipping_verified_de": null,
+        "condition": "Nuovo",
+        "item_url": "https://www.ebay.de/itm/136203551728?_skw=11404403000&hash=item1fb65d43f0%3Ag%3AZgsAAeSwA69ogMtC&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+        "affiliate_url": "https://www.ebay.de/itm/136203551728?_skw=11404403000&hash=item1fb65d43f0%3Ag%3AZgsAAeSwA69ogMtC&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+        "itemAffiliateWebUrl": "https://www.ebay.de/itm/136203551728?_skw=11404403000&hash=item1fb65d43f0%3Ag%3AZgsAAeSwA69ogMtC&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+        "evidence": {
+          "product": {
+            "match_type": "EXACT_MPN",
+            "corroboration": [
+              {
+                "source": "LISTING_MPN",
+                "detail": "11404403000",
+                "matched": [
+                  "11404403000"
+                ]
+              }
+            ],
+            "contradictory_part_numbers": []
+          },
+          "shipping": {
+            "checked_at": "2026-12-17T00:48:25.185Z",
+            "destinations": [
+              "NL"
+            ],
+            "browse_delivery": {
+              "source": "BROWSE_DELIVERY_COUNTRY_FILTER",
+              "delivery_country": "NL",
+              "filter": "deliveryCountry:NL",
+              "marketplace": "EBAY_DE",
+              "api_status": 200,
+              "confirmed": true,
+              "confirmed_at": "2026-12-17T00:48:24.677Z",
+              "item_count": 2,
+              "queries": [
+                "11404403000"
+              ],
+              "end_user_context": "affiliateCampaignId=5339245312,contextualLocation=country%3DNL%2Czip%3D1017AB"
+            },
+            "sources": [
+              {
+                "source": "ITEM_SHIPPING_OPTIONS",
+                "delivery_country": "NL",
+                "destinations": [
+                  "NL"
+                ],
+                "confirmed": true,
+                "checked_at": "2026-12-17T00:48:25.185Z"
+              }
+            ]
+          },
+          "affiliate": {
+            "campaign_id": "5339245312",
+            "url_source": "itemAffiliateWebUrl"
+          }
+        },
+        "evidence_gaps": [],
+        "checked_at": "2026-12-17T00:48:25.185Z",
+        "validation_confidence": 0.98,
+        "enrichment": "GET_ITEM"
+      }
+    ],
+    "review": [],
+    "rejected": []
+  },
+  "complete": true,
+  "decision": "ACCEPT",
+  "mode": "exact",
+  "updated_at": "2026-12-17T00:48:25.185Z"
+}

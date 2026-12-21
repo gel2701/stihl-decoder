@@ -1,0 +1,5747 @@
+{
+  "schema_version": "phase131-offline-evidence-audit-v1",
+  "phase": "131",
+  "generated_at": "2026-12-20T21:36:16.723Z",
+  "affiliate_links_opened": false,
+  "network_calls": 0,
+  "preflight": {
+    "enabled": true,
+    "ready": true,
+    "missing": []
+  },
+  "recovery_store": {
+    "path": "output/phase131/run_store_offline_recovery.json",
+    "write": {
+      "written": 209,
+      "added": 209,
+      "updated": 0,
+      "preserved": 0,
+      "rejected": 0,
+      "conflicts": 0,
+      "metrics": {
+        "total": 209,
+        "active": 209
+      }
+    },
+    "active": 209,
+    "active_parts": 189
+  },
+  "knowledge_bank": {
+    "access": "ACCESS_UNAVAILABLE",
+    "workstation_path": "C:\\Users\\GelliusSnippe\\.agents\\stihl-knowledge-bank",
+    "cloud_bundle": "gel2701/stihl-knowledge-bank-derived",
+    "note": "No fact imported; no fact invented to fill the gap."
+  },
+  "ledger_open_offline": {
+    "open_ledger_items": 1303,
+    "parts_evaluated": 903,
+    "processed_candidates": 1303,
+    "unique_items": 1303,
+    "get_item_requests": 0,
+    "get_item_network_calls": 0,
+    "get_item_reused": 1050,
+    "accepted": 159,
+    "accepted_parts": 147,
+    "needs_evidence": 1091,
+    "rejected": 53,
+    "blocker_counts": {
+      "SHIPPING_NOT_CONFIRMED": 23,
+      "PRODUCT_IDENTITY_EVIDENCE_MISSING": 1068,
+      "PRODUCT_TYPE_CONFLICT": 4,
+      "CONFLICTING_MPN": 49
+    },
+    "reason_counts": {
+      "SHIPPING_NOT_CONFIRMED": 23,
+      "PRODUCT_TYPE_CONFLICT": 5,
+      "CONFLICTING_MPN": 49,
+      "CONTRADICTORY_MATCH": 49,
+      "DE_AFFILIATE_URL_UNAVAILABLE": 29
+    },
+    "identity_blockers": {
+      "PRODUCT_IDENTITY_EVIDENCE_MISSING": 1068,
+      "PRODUCT_TYPE_CONFLICT": 4,
+      "CONFLICTING_MPN": 49
+    },
+    "shipping_blockers": {
+      "SHIPPING_NOT_CONFIRMED": 23
+    },
+    "accepted_rows": [
+      {
+        "part_number": "41487900304",
+        "marketplace": "EBAY_DE",
+        "item_id": "v1|198755798059|0",
+        "ships_to_nl": true,
+        "ships_to_de": false
+      },
+      {
+        "part_number": "11371209704",
+        "marketplace": "EBAY_DE",
+        "item_id": "v1|198755798214|0",
+        "ships_to_nl": true,
+        "ships_to_de": false
+      },
+      {
+        "part_number": "11461953500",
+        "marketplace": "EBAY_DE",
+        "item_id": "v1|198755808724|0",
+        "ships_to_nl": true,
+        "ships_to_de": false
+      },
+      {
+        "part_number": "41280209400",
+        "marketplace": "EBAY_DE",
+        "item_id": "v1|117493455669|0",
+        "ships_to_nl": true,
+        "ships_to_de": false
+      },
+      {
+        "part_number": "11391821000",
+        "marketplace": "EBAY_DE",
+        "item_id": "v1|117493530652|0",
+        "ships_to_nl": true,
+        "ships_to_de": false
+      },
+      {
+        "part_number": "41476407302",
+        "marketplace": "EBAY_DE",
+        "item_id": "v1|198755680658|0",
+        "ships_to_nl": true,
+        "ships_to_de": false
+      },
+      {
+        "part_number": "11390211100",
+        "marketplace": "EBAY_DE",
+        "item_id": "v1|198755798053|0",
+        "ships_to_nl": true,
+        "ships_to_de": false
+      },
+      {
+        "part_number": "41484301000",
+        "marketplace": "EBAY_DE",
+        "item_id": "v1|117493455676|0",
+        "ships_to_nl": true,
+        "ships_to_de": false
+      },
+      {
+        "part_number": "11431851905",
+        "marketplace": "EBAY_DE",
+        "item_id": "v1|117493530817|0",
+        "ships_to_nl": true,
+        "ships_to_de": false
+      },
+      {
+        "part_number": "41283526500",
+        "marketplace": "EBAY_DE",
+        "item_id": "v1|117493530822|0",
+        "ships_to_nl": true,
+        "ships_to_de": false
+      },
+      {
+        "part_number": "41407131501",
+        "marketplace": "EBAY_DE",
+        "item_id": "v1|117493530829|0",
+        "ships_to_nl": true,
+        "ships_to_de": false
+      },
+      {
+        "part_number": "41471202300",
+        "marketplace": "EBAY_DE",
+        "item_id": "v1|117493530730|0",
+        "ships_to_nl": true,
+        "ships_to_de": false
+      },
+      {
+        "part_number": "42231418600",
+        "marketplace": "EBAY_DE",
+        "item_id": "v1|198755798082|0",
+        "ships_to_nl": true,
+        "ships_to_de": false
+      },
+      {
+        "part_number": "41481600609",
+        "marketplace": "EBAY_DE",
+        "item_id": "v1|117493455613|0",
+        "ships_to_nl": true,
+        "ships_to_de": false
+      },
+      {
+        "part_number": "42241820800",
+        "marketplace": "EBAY_DE",
+        "item_id": "v1|117493530843|0",
+        "ships_to_nl": true,
+        "ships_to_de": false
+      },
+      {
+        "part_number": "41821628900",
+        "marketplace": "EBAY_DE",
+        "item_id": "v1|198755798081|0",
+        "ships_to_nl": true,
+        "ships_to_de": false
+      },
+      {
+        "part_number": "11371820800",
+        "marketplace": "EBAY_DE",
+        "item_id": "v1|198755798215|0",
+        "ships_to_nl": true,
+        "ships_to_de": false
+      },
+      {
+        "part_number": "11436401731",
+        "marketplace": "EBAY_DE",
+        "item_id": "v1|198755798144|0",
+        "ships_to_nl": true,
+        "ships_to_de": false
+      },
+      {
+        "part_number": "11184421600",
+        "marketplace": "EBAY_DE",
+        "item_id": "v1|198755798200|0",
+        "ships_to_nl": true,
+        "ships_to_de": false
+      },
+      {
+        "part_number": "11461404400",
+        "marketplace": "EBAY_DE",
+        "item_id": "v1|198755895650|0",
+        "ships_to_nl": true,
+        "ships_to_de": false
+      },
+      {
+        "part_number": "11216642800",
+        "marketplace": "EBAY_DE",
+        "item_id": "v1|117493530785|0",
+        "ships_to_nl": true,
+        "ships_to_de": false
+      },
+      {
+        "part_number": "41491214801",
+        "marketplace": "EBAY_DE",
+        "item_id": "v1|117493530832|0",
+        "ships_to_nl": true,
+        "ships_to_de": false
+      },
+      {
+        "part_number": "11331487000",
+        "marketplace": "EBAY_DE",
+        "item_id": "v1|198755798212|0",
+        "ships_to_nl": true,
+        "ships_to_de": false
+      },
+      {
+        "part_number": "42247608500",
+        "marketplace": "EBAY_DE",
+        "item_id": "v1|117493432160|0",
+        "ships_to_nl": true,
+        "ships_to_de": false
+      },
+      {
+        "part_number": "11457910602",
+        "marketplace": "EBAY_DE",
+        "item_id": "v1|117493530815|0",
+        "ships_to_nl": true,
+        "ships_to_de": false
+      },
+      {
+        "part_number": "42216600400",
+        "marketplace": "EBAY_DE",
+        "item_id": "v1|117493530839|0",
+        "ships_to_nl": true,
+        "ships_to_de": false
+      },
+      {
+        "part_number": "41307131501",
+        "marketplace": "EBAY_DE",
+        "item_id": "v1|117493530826|0",
+        "ships_to_nl": true,
+        "ships_to_de": false
+      },
+      {
+        "part_number": "41487103801",
+        "marketplace": "EBAY_DE",
+        "item_id": "v1|117493530613|0",
+        "ships_to_nl": true,
+        "ships_to_de": false
+      },
+      {
+        "part_number": "41281418000",
+        "marketplace": "EBAY_DE",
+        "item_id": "v1|117493530820|0",
+        "ships_to_nl": true,
+        "ships_to_de": false
+      },
+      {
+        "part_number": "42241821000",
+        "marketplace": "EBAY_DE",
+        "item_id": "v1|117493530844|0",
+        "ships_to_nl": true,
+        "ships_to_de": false
+      },
+      {
+        "part_number": "11114300210",
+        "marketplace": "EBAY_DE",
+        "item_id": "v1|117493623760|0",
+        "ships_to_nl": true,
+        "ships_to_de": false
+      },
+      {
+        "part_number": "11427908301",
+        "marketplace": "EBAY_DE",
+        "item_id": "v1|198755798104|0",
+        "ships_to_nl": true,
+        "ships_to_de": false
+      },
+      {
+        "part_number": "11371412301",
+        "marketplace": "EBAY_DE",
+        "item_id": "v1|198755798140|0",
+        "ships_to_nl": true,
+        "ships_to_de": false
+      },
+      {
+        "part_number": "11377910600",
+        "marketplace": "EBAY_DE",
+        "item_id": "v1|198755798219|0",
+        "ships_to_nl": true,
+        "ships_to_de": false
+      },
+      {
+        "part_number": "42244300503",
+        "marketplace": "EBAY_DE",
+        "item_id": "v1|198755891747|0",
+        "ships_to_nl": true,
+        "ships_to_de": false
+      },
+      {
+        "part_number": "41807919303",
+        "marketplace": "EBAY_DE",
+        "item_id": "v1|117493530657|0",
+        "ships_to_nl": true,
+        "ships_to_de": false
+      },
+      {
+        "part_number": "41477919411",
+        "marketplace": "EBAY_DE",
+        "item_id": "v1|117493530680|0",
+        "ships_to_nl": true,
+        "ships_to_de": false
+      },
+      {
+        "part_number": "42037004501",
+        "marketplace": "EBAY_DE",
+        "item_id": "v1|117493530836|0",
+        "ships_to_nl": true,
+        "ships_to_de": false
+      },
+      {
+        "part_number": "11397908100",
+        "marketplace": "EBAY_DE",
+        "item_id": "v1|198755798032|0",
+        "ships_to_nl": true,
+        "ships_to_de": false
+      },
+      {
+        "part_number": "11431627901",
+        "marketplace": "EBAY_DE",
+        "item_id": "v1|198755808982|0",
+        "ships_to_nl": true,
+        "ships_to_de": false
+      },
+      {
+        "part_number": "41471822803",
+        "marketplace": "EBAY_DE",
+        "item_id": "v1|117493530605|0",
+        "ships_to_nl": true,
+        "ships_to_de": false
+      },
+      {
+        "part_number": "41471822803",
+        "marketplace": "EBAY_DE",
+        "item_id": "v1|127281261019|0",
+        "ships_to_nl": true,
+        "ships_to_de": false
+      },
+      {
+        "part_number": "41471821500",
+        "marketplace": "EBAY_DE",
+        "item_id": "v1|117493530678|0",
+        "ships_to_nl": true,
+        "ships_to_de": false
+      },
+      {
+        "part_number": "12081624200",
+        "marketplace": "EBAY_DE",
+        "item_id": "v1|117493530727|0",
+        "ships_to_nl": true,
+        "ships_to_de": false
+      },
+      {
+        "part_number": "41491821000",
+        "marketplace": "EBAY_DE",
+        "item_id": "v1|117493530732|0",
+        "ships_to_nl": true,
+        "ships_to_de": false
+      },
+      {
+        "part_number": "41477919310",
+        "marketplace": "EBAY_DE",
+        "item_id": "v1|198755798107|0",
+        "ships_to_nl": true,
+        "ships_to_de": false
+      },
+      {
+        "part_number": "11131409200",
+        "marketplace": "EBAY_DE",
+        "item_id": "v1|117493530779|0",
+        "ships_to_nl": true,
+        "ships_to_de": false
+      },
+      {
+        "part_number": "41321625000",
+        "marketplace": "EBAY_DE",
+        "item_id": "v1|117493530828|0",
+        "ships_to_nl": true,
+        "ships_to_de": false
+      },
+      {
+        "part_number": "12526407100",
+        "marketplace": "EBAY_DE",
+        "item_id": "v1|198755798074|0",
+        "ships_to_nl": true,
+        "ships_to_de": false
+      },
+      {
+        "part_number": "41471223201",
+        "marketplace": "EBAY_DE",
+        "item_id": "v1|198755798147|0",
+        "ships_to_nl": true,
+        "ships_to_de": false
+      },
+      {
+        "part_number": "41441801501",
+        "marketplace": "EBAY_DE",
+        "item_id": "v1|117493530677|0",
+        "ships_to_nl": true,
+        "ships_to_de": false
+      },
+      {
+        "part_number": "11417906100",
+        "marketplace": "EBAY_DE",
+        "item_id": "v1|198755798088|0",
+        "ships_to_nl": true,
+        "ships_to_de": false
+      },
+      {
+        "part_number": "11376401701",
+        "marketplace": "EBAY_DE",
+        "item_id": "v1|198755680641|0",
+        "ships_to_nl": true,
+        "ships_to_de": false
+      },
+      {
+        "part_number": "41801211607",
+        "marketplace": "EBAY_DE",
+        "item_id": "v1|117493530639|0",
+        "ships_to_nl": true,
+        "ships_to_de": false
+      },
+      {
+        "part_number": "11411820900",
+        "marketplace": "EBAY_DE",
+        "item_id": "v1|117493530696|0",
+        "ships_to_nl": true,
+        "ships_to_de": false
+      },
+      {
+        "part_number": "41497919300",
+        "marketplace": "EBAY_DE",
+        "item_id": "v1|198755798067|0",
+        "ships_to_nl": true,
+        "ships_to_de": false
+      },
+      {
+        "part_number": "11337917201",
+        "marketplace": "EBAY_DE",
+        "item_id": "v1|198755798211|0",
+        "ships_to_nl": true,
+        "ships_to_de": false
+      },
+      {
+        "part_number": "12504300501",
+        "marketplace": "EBAY_DE",
+        "item_id": "v1|198755891779|0",
+        "ships_to_nl": true,
+        "ships_to_de": false
+      },
+      {
+        "part_number": "11371201605",
+        "marketplace": "EBAY_DE",
+        "item_id": "v1|198755895648|0",
+        "ships_to_nl": true,
+        "ships_to_de": false
+      },
+      {
+        "part_number": "41481821500",
+        "marketplace": "EBAY_DE",
+        "item_id": "v1|117493530681|0",
+        "ships_to_nl": true,
+        "ships_to_de": false
+      },
+      {
+        "part_number": "11411820920",
+        "marketplace": "EBAY_DE",
+        "item_id": "v1|117493530810|0",
+        "ships_to_nl": true,
+        "ships_to_de": false
+      },
+      {
+        "part_number": "11231240800",
+        "marketplace": "EBAY_DE",
+        "item_id": "v1|117493626795|0",
+        "ships_to_nl": true,
+        "ships_to_de": false
+      },
+      {
+        "part_number": "41471603000",
+        "marketplace": "EBAY_DE",
+        "item_id": "v1|198755798089|0",
+        "ships_to_nl": true,
+        "ships_to_de": false
+      },
+      {
+        "part_number": "11451800902",
+        "marketplace": "EBAY_DE",
+        "item_id": "v1|198755798226|0",
+        "ships_to_nl": true,
+        "ships_to_de": false
+      },
+      {
+        "part_number": "41481404400",
+        "marketplace": "EBAY_DE",
+        "item_id": "v1|198755895671|0",
+        "ships_to_nl": true,
+        "ships_to_de": false
+      },
+      {
+        "part_number": "41471223200",
+        "marketplace": "EBAY_DE",
+        "item_id": "v1|198755798245|0",
+        "ships_to_nl": true,
+        "ships_to_de": false
+      },
+      {
+        "part_number": "41441824501",
+        "marketplace": "EBAY_DE",
+        "item_id": "v1|198755808985|0",
+        "ships_to_nl": true,
+        "ships_to_de": false
+      },
+      {
+        "part_number": "41261240800",
+        "marketplace": "EBAY_DE",
+        "item_id": "v1|198755895635|0",
+        "ships_to_nl": true,
+        "ships_to_de": false
+      },
+      {
+        "part_number": "00009980618",
+        "marketplace": "EBAY_DE",
+        "item_id": "v1|117493540928|0",
+        "ships_to_nl": true,
+        "ships_to_de": false
+      },
+      {
+        "part_number": "11371201606",
+        "marketplace": "EBAY_DE",
+        "item_id": "v1|198755895667|0",
+        "ships_to_nl": true,
+        "ships_to_de": false
+      },
+      {
+        "part_number": "11061953000",
+        "marketplace": "EBAY_DE",
+        "item_id": "v1|135348839504|0",
+        "ships_to_nl": true,
+        "ships_to_de": false
+      },
+      {
+        "part_number": "42017008116",
+        "marketplace": "EBAY_DE",
+        "item_id": "v1|136216820938|0",
+        "ships_to_nl": true,
+        "ships_to_de": false
+      },
+      {
+        "part_number": "11257909906",
+        "marketplace": "EBAY_DE",
+        "item_id": "v1|127376843849|0",
+        "ships_to_nl": true,
+        "ships_to_de": false
+      },
+      {
+        "part_number": "11257909906",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|116388021247|0",
+        "ships_to_nl": true,
+        "ships_to_de": false
+      },
+      {
+        "part_number": "12506000203",
+        "marketplace": "EBAY_DE",
+        "item_id": "v1|127264025796|0",
+        "ships_to_nl": true,
+        "ships_to_de": false
+      },
+      {
+        "part_number": "11241900600",
+        "marketplace": "EBAY_DE",
+        "item_id": "v1|135364577575|0",
+        "ships_to_nl": true,
+        "ships_to_de": false
+      },
+      {
+        "part_number": "11241900600",
+        "marketplace": "EBAY_DE",
+        "item_id": "v1|127376842180|0",
+        "ships_to_nl": true,
+        "ships_to_de": false
+      },
+      {
+        "part_number": "11201419000",
+        "marketplace": "EBAY_DE",
+        "item_id": "v1|136405258182|0",
+        "ships_to_nl": true,
+        "ships_to_de": false
+      },
+      {
+        "part_number": "12066427600",
+        "marketplace": "EBAY_DE",
+        "item_id": "v1|127347392481|0",
+        "ships_to_nl": true,
+        "ships_to_de": false
+      },
+      {
+        "part_number": "11351459001",
+        "marketplace": "EBAY_DE",
+        "item_id": "v1|135350041696|0",
+        "ships_to_nl": true,
+        "ships_to_de": false
+      },
+      {
+        "part_number": "11146567705",
+        "marketplace": "EBAY_DE",
+        "item_id": "v1|136405783162|0",
+        "ships_to_nl": true,
+        "ships_to_de": false
+      },
+      {
+        "part_number": "42017609500",
+        "marketplace": "EBAY_DE",
+        "item_id": "v1|136475646612|0",
+        "ships_to_nl": true,
+        "ships_to_de": false
+      },
+      {
+        "part_number": "11231237500",
+        "marketplace": "EBAY_DE",
+        "item_id": "v1|127408293400|0",
+        "ships_to_nl": true,
+        "ships_to_de": false
+      },
+      {
+        "part_number": "11231237500",
+        "marketplace": "EBAY_DE",
+        "item_id": "v1|136307188601|0",
+        "ships_to_nl": true,
+        "ships_to_de": false
+      },
+      {
+        "part_number": "41477929301",
+        "marketplace": "EBAY_DE",
+        "item_id": "v1|127347395475|0",
+        "ships_to_nl": true,
+        "ships_to_de": false
+      },
+      {
+        "part_number": "11131409510",
+        "marketplace": "EBAY_DE",
+        "item_id": "v1|127347453005|0",
+        "ships_to_nl": true,
+        "ships_to_de": false
+      },
+      {
+        "part_number": "00883421406",
+        "marketplace": "EBAY_DE",
+        "item_id": "v1|136767666664|0",
+        "ships_to_nl": true,
+        "ships_to_de": false
+      },
+      {
+        "part_number": "11191450800",
+        "marketplace": "EBAY_DE",
+        "item_id": "v1|126919435911|0",
+        "ships_to_nl": true,
+        "ships_to_de": false
+      },
+      {
+        "part_number": "40027139704",
+        "marketplace": "EBAY_DE",
+        "item_id": "v1|136405095016|0",
+        "ships_to_nl": true,
+        "ships_to_de": false
+      },
+      {
+        "part_number": "11437915900",
+        "marketplace": "EBAY_DE",
+        "item_id": "v1|136474155856|0",
+        "ships_to_nl": true,
+        "ships_to_de": false
+      },
+      {
+        "part_number": "11471490600",
+        "marketplace": "EBAY_DE",
+        "item_id": "v1|136474041127|0",
+        "ships_to_nl": true,
+        "ships_to_de": false
+      },
+      {
+        "part_number": "11231902900",
+        "marketplace": "EBAY_DE",
+        "item_id": "v1|126788889265|0",
+        "ships_to_nl": true,
+        "ships_to_de": false
+      },
+      {
+        "part_number": "42031829501",
+        "marketplace": "EBAY_DE",
+        "item_id": "v1|127281214623|0",
+        "ships_to_nl": true,
+        "ships_to_de": false
+      },
+      {
+        "part_number": "11061904600",
+        "marketplace": "EBAY_DE",
+        "item_id": "v1|135348898292|0",
+        "ships_to_nl": true,
+        "ships_to_de": false
+      },
+      {
+        "part_number": "41383532700",
+        "marketplace": "EBAY_DE",
+        "item_id": "v1|136253642489|0",
+        "ships_to_nl": true,
+        "ships_to_de": false
+      },
+      {
+        "part_number": "12066427801",
+        "marketplace": "EBAY_DE",
+        "item_id": "v1|127347393345|0",
+        "ships_to_nl": true,
+        "ships_to_de": false
+      },
+      {
+        "part_number": "11391216901",
+        "marketplace": "EBAY_DE",
+        "item_id": "v1|136474360267|0",
+        "ships_to_nl": true,
+        "ships_to_de": false
+      },
+      {
+        "part_number": "11461605400",
+        "marketplace": "EBAY_DE",
+        "item_id": "v1|127377516891|0",
+        "ships_to_nl": true,
+        "ships_to_de": false
+      },
+      {
+        "part_number": "11210300400",
+        "marketplace": "EBAY_DE",
+        "item_id": "v1|136475724811|0",
+        "ships_to_nl": true,
+        "ships_to_de": false
+      },
+      {
+        "part_number": "11221451200",
+        "marketplace": "EBAY_DE",
+        "item_id": "v1|127347392021|0",
+        "ships_to_nl": true,
+        "ships_to_de": false
+      },
+      {
+        "part_number": "11221605500",
+        "marketplace": "EBAY_DE",
+        "item_id": "v1|127376841192|0",
+        "ships_to_nl": true,
+        "ships_to_de": false
+      },
+      {
+        "part_number": "11080300403",
+        "marketplace": "EBAY_DE",
+        "item_id": "v1|127281502344|0",
+        "ships_to_nl": true,
+        "ships_to_de": false
+      },
+      {
+        "part_number": "40037136800",
+        "marketplace": "EBAY_DE",
+        "item_id": "v1|126763280448|0",
+        "ships_to_nl": true,
+        "ships_to_de": false
+      },
+      {
+        "part_number": "41281237502",
+        "marketplace": "EBAY_DE",
+        "item_id": "v1|127376805098|0",
+        "ships_to_nl": true,
+        "ships_to_de": false
+      },
+      {
+        "part_number": "42017088401",
+        "marketplace": "EBAY_DE",
+        "item_id": "v1|135350038318|0",
+        "ships_to_nl": true,
+        "ships_to_de": false
+      },
+      {
+        "part_number": "11304401100",
+        "marketplace": "EBAY_DE",
+        "item_id": "v1|127347445510|0",
+        "ships_to_nl": true,
+        "ships_to_de": false
+      },
+      {
+        "part_number": "12064350310",
+        "marketplace": "EBAY_DE",
+        "item_id": "v1|127376806717|0",
+        "ships_to_nl": true,
+        "ships_to_de": false
+      },
+      {
+        "part_number": "11221900600",
+        "marketplace": "EBAY_DE",
+        "item_id": "v1|136474149460|0",
+        "ships_to_nl": true,
+        "ships_to_de": false
+      },
+      {
+        "part_number": "42241900600",
+        "marketplace": "EBAY_DE",
+        "item_id": "v1|127281256926|0",
+        "ships_to_nl": true,
+        "ships_to_de": false
+      },
+      {
+        "part_number": "41047103900",
+        "marketplace": "EBAY_DE",
+        "item_id": "v1|126763283587|0",
+        "ships_to_nl": true,
+        "ships_to_de": false
+      },
+      {
+        "part_number": "11271623200",
+        "marketplace": "EBAY_DE",
+        "item_id": "v1|127347396874|0",
+        "ships_to_nl": true,
+        "ships_to_de": false
+      },
+      {
+        "part_number": "41191490600",
+        "marketplace": "EBAY_DE",
+        "item_id": "v1|135391772390|0",
+        "ships_to_nl": true,
+        "ships_to_de": false
+      },
+      {
+        "part_number": "41383519300",
+        "marketplace": "EBAY_DE",
+        "item_id": "v1|135348819091|0",
+        "ships_to_nl": true,
+        "ships_to_de": false
+      },
+      {
+        "part_number": "41801290904",
+        "marketplace": "EBAY_DE",
+        "item_id": "v1|136405145236|0",
+        "ships_to_nl": true,
+        "ships_to_de": false
+      },
+      {
+        "part_number": "41801290904",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|306966290335|0",
+        "ships_to_nl": true,
+        "ships_to_de": false
+      },
+      {
+        "part_number": "11250343003",
+        "marketplace": "EBAY_DE",
+        "item_id": "v1|135348907666|0",
+        "ships_to_nl": true,
+        "ships_to_de": false
+      },
+      {
+        "part_number": "41827107111",
+        "marketplace": "EBAY_DE",
+        "item_id": "v1|136504349264|0",
+        "ships_to_nl": true,
+        "ships_to_de": false
+      },
+      {
+        "part_number": "41284481200",
+        "marketplace": "EBAY_DE",
+        "item_id": "v1|136307133560|0",
+        "ships_to_nl": true,
+        "ships_to_de": false
+      },
+      {
+        "part_number": "41471822802",
+        "marketplace": "EBAY_DE",
+        "item_id": "v1|127281261627|0",
+        "ships_to_nl": true,
+        "ships_to_de": false
+      },
+      {
+        "part_number": "42017040504",
+        "marketplace": "EBAY_DE",
+        "item_id": "v1|136474036516|0",
+        "ships_to_nl": true,
+        "ships_to_de": false
+      },
+      {
+        "part_number": "12066427810",
+        "marketplace": "EBAY_DE",
+        "item_id": "v1|127376806683|0",
+        "ships_to_nl": true,
+        "ships_to_de": false
+      },
+      {
+        "part_number": "11421821000",
+        "marketplace": "EBAY_DE",
+        "item_id": "v1|127377514563|0",
+        "ships_to_nl": true,
+        "ships_to_de": false
+      },
+      {
+        "part_number": "11357908100",
+        "marketplace": "EBAY_DE",
+        "item_id": "v1|136474350890|0",
+        "ships_to_nl": true,
+        "ships_to_de": false
+      },
+      {
+        "part_number": "11461952000",
+        "marketplace": "EBAY_DE",
+        "item_id": "v1|136475465317|0",
+        "ships_to_nl": true,
+        "ships_to_de": false
+      },
+      {
+        "part_number": "11200071007",
+        "marketplace": "EBAY_DE",
+        "item_id": "v1|278066427517|0",
+        "ships_to_nl": true,
+        "ships_to_de": false
+      },
+      {
+        "part_number": "11231419000",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|186118695869|0",
+        "ships_to_nl": true,
+        "ships_to_de": false
+      },
+      {
+        "part_number": "00009374142",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|185505109576|0",
+        "ships_to_nl": true,
+        "ships_to_de": false
+      },
+      {
+        "part_number": "41477900909",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|267870613183|0",
+        "ships_to_nl": true,
+        "ships_to_de": false
+      },
+      {
+        "part_number": "11131290910",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|234432098915|0",
+        "ships_to_nl": true,
+        "ships_to_de": false
+      },
+      {
+        "part_number": "11470341501",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|157601435453|0",
+        "ships_to_nl": true,
+        "ships_to_de": false
+      },
+      {
+        "part_number": "11431200900",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|157626584412|0",
+        "ships_to_nl": true,
+        "ships_to_de": false
+      },
+      {
+        "part_number": "00009975616",
+        "marketplace": "EBAY_DE",
+        "item_id": "v1|305776742137|0",
+        "ships_to_nl": true,
+        "ships_to_de": false
+      },
+      {
+        "part_number": "00009975616",
+        "marketplace": "EBAY_DE",
+        "item_id": "v1|296685650337|0",
+        "ships_to_nl": true,
+        "ships_to_de": false
+      },
+      {
+        "part_number": "11060343003",
+        "marketplace": "EBAY_DE",
+        "item_id": "v1|305775345836|0",
+        "ships_to_nl": true,
+        "ships_to_de": false
+      },
+      {
+        "part_number": "11060343010",
+        "marketplace": "EBAY_DE",
+        "item_id": "v1|296685656819|0",
+        "ships_to_nl": true,
+        "ships_to_de": false
+      },
+      {
+        "part_number": "11330847800",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|800718748395|0",
+        "ships_to_nl": true,
+        "ships_to_de": false
+      },
+      {
+        "part_number": "11370211100",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|267785984035|0",
+        "ships_to_nl": true,
+        "ships_to_de": false
+      },
+      {
+        "part_number": "11457908302",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|136474365840|0",
+        "ships_to_nl": true,
+        "ships_to_de": false
+      },
+      {
+        "part_number": "42237109500",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|127377516055|0",
+        "ships_to_nl": true,
+        "ships_to_de": false
+      },
+      {
+        "part_number": "12070071002",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|126763409155|0",
+        "ships_to_nl": true,
+        "ships_to_de": false
+      },
+      {
+        "part_number": "11421417500",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|227169584060|0",
+        "ships_to_nl": true,
+        "ships_to_de": false
+      },
+      {
+        "part_number": "11421417500",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|226324372807|0",
+        "ships_to_nl": true,
+        "ships_to_de": false
+      },
+      {
+        "part_number": "11410873005",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|227552060894|0",
+        "ships_to_nl": true,
+        "ships_to_de": false
+      },
+      {
+        "part_number": "11410873005",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|227163661916|0",
+        "ships_to_nl": true,
+        "ships_to_de": false
+      },
+      {
+        "part_number": "11410873005",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|227306961771|0",
+        "ships_to_nl": true,
+        "ships_to_de": false
+      },
+      {
+        "part_number": "11430873003",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|226026299578|0",
+        "ships_to_nl": true,
+        "ships_to_de": false
+      },
+      {
+        "part_number": "11430873003",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|226009604010|0",
+        "ships_to_nl": true,
+        "ships_to_de": false
+      },
+      {
+        "part_number": "11430873003",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|226006418849|0",
+        "ships_to_nl": true,
+        "ships_to_de": false
+      },
+      {
+        "part_number": "11430873003",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|226006420476|0",
+        "ships_to_nl": true,
+        "ships_to_de": false
+      },
+      {
+        "part_number": "11451404400",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|800808258785|0",
+        "ships_to_nl": true,
+        "ships_to_de": false
+      },
+      {
+        "part_number": "41803506502",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|168834423446|0",
+        "ships_to_nl": true,
+        "ships_to_de": false
+      },
+      {
+        "part_number": "42237929300",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|256792685051|0",
+        "ships_to_nl": true,
+        "ships_to_de": false
+      },
+      {
+        "part_number": "11080290500",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|266218208024|0",
+        "ships_to_nl": true,
+        "ships_to_de": false
+      },
+      {
+        "part_number": "11181419005",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|257256746139|0",
+        "ships_to_nl": true,
+        "ships_to_de": false
+      },
+      {
+        "part_number": "42031821000",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|266300617496|0",
+        "ships_to_nl": true,
+        "ships_to_de": false
+      },
+      {
+        "part_number": "41161290901",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|267133853573|0",
+        "ships_to_nl": true,
+        "ships_to_de": false
+      },
+      {
+        "part_number": "42017088403",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|257217881310|0",
+        "ships_to_nl": true,
+        "ships_to_de": false
+      },
+      {
+        "part_number": "11101226201",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|307173675856|0",
+        "ships_to_nl": true,
+        "ships_to_de": false
+      },
+      {
+        "part_number": "42011490501",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|306959221582|0",
+        "ships_to_nl": true,
+        "ships_to_de": false
+      }
+    ],
+    "rejected_rows": [
+      {
+        "part_number": "41161401901",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|114095076522|0",
+        "reason_codes": [
+          "PRODUCT_TYPE_CONFLICT"
+        ]
+      },
+      {
+        "part_number": "48577112500",
+        "marketplace": "EBAY_DE",
+        "item_id": "v1|356099117908|0",
+        "reason_codes": [
+          "CONFLICTING_MPN",
+          "CONTRADICTORY_MATCH"
+        ]
+      },
+      {
+        "part_number": "42267106056",
+        "marketplace": "EBAY_DE",
+        "item_id": "v1|257553484999|0",
+        "reason_codes": [
+          "CONFLICTING_MPN",
+          "CONTRADICTORY_MATCH"
+        ]
+      },
+      {
+        "part_number": "41493500411",
+        "marketplace": "EBAY_DE",
+        "item_id": "v1|306392870914|0",
+        "reason_codes": [
+          "CONFLICTING_MPN",
+          "CONTRADICTORY_MATCH"
+        ]
+      },
+      {
+        "part_number": "41261904000",
+        "marketplace": "EBAY_DE",
+        "item_id": "v1|372008701114|641256979166",
+        "reason_codes": [
+          "CONFLICTING_MPN",
+          "CONTRADICTORY_MATCH"
+        ]
+      },
+      {
+        "part_number": "41167108201",
+        "marketplace": "EBAY_DE",
+        "item_id": "v1|164105117339|0",
+        "reason_codes": [
+          "CONFLICTING_MPN",
+          "CONTRADICTORY_MATCH"
+        ]
+      },
+      {
+        "part_number": "41167108201",
+        "marketplace": "EBAY_DE",
+        "item_id": "v1|164105116862|0",
+        "reason_codes": [
+          "CONFLICTING_MPN",
+          "CONTRADICTORY_MATCH"
+        ]
+      },
+      {
+        "part_number": "41167108201",
+        "marketplace": "EBAY_DE",
+        "item_id": "v1|164105116793|0",
+        "reason_codes": [
+          "CONFLICTING_MPN",
+          "CONTRADICTORY_MATCH"
+        ]
+      },
+      {
+        "part_number": "41167108201",
+        "marketplace": "EBAY_DE",
+        "item_id": "v1|164105117368|0",
+        "reason_codes": [
+          "CONFLICTING_MPN",
+          "CONTRADICTORY_MATCH"
+        ]
+      },
+      {
+        "part_number": "41167108201",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|153849502683|0",
+        "reason_codes": [
+          "CONFLICTING_MPN",
+          "CONTRADICTORY_MATCH"
+        ]
+      },
+      {
+        "part_number": "41167108201",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|153849503207|0",
+        "reason_codes": [
+          "CONFLICTING_MPN",
+          "CONTRADICTORY_MATCH"
+        ]
+      },
+      {
+        "part_number": "41167108201",
+        "marketplace": "EBAY_DE",
+        "item_id": "v1|153849502683|0",
+        "reason_codes": [
+          "CONFLICTING_MPN",
+          "CONTRADICTORY_MATCH"
+        ]
+      },
+      {
+        "part_number": "41167108201",
+        "marketplace": "EBAY_DE",
+        "item_id": "v1|153849503207|0",
+        "reason_codes": [
+          "CONFLICTING_MPN",
+          "CONTRADICTORY_MATCH"
+        ]
+      },
+      {
+        "part_number": "41167108201",
+        "marketplace": "EBAY_DE",
+        "item_id": "v1|153849502936|0",
+        "reason_codes": [
+          "CONFLICTING_MPN",
+          "CONTRADICTORY_MATCH"
+        ]
+      },
+      {
+        "part_number": "41167108201",
+        "marketplace": "EBAY_DE",
+        "item_id": "v1|153849503006|0",
+        "reason_codes": [
+          "CONFLICTING_MPN",
+          "CONTRADICTORY_MATCH"
+        ]
+      },
+      {
+        "part_number": "41167108201",
+        "marketplace": "EBAY_DE",
+        "item_id": "v1|153849503115|0",
+        "reason_codes": [
+          "CONFLICTING_MPN",
+          "CONTRADICTORY_MATCH"
+        ]
+      },
+      {
+        "part_number": "48596400515",
+        "marketplace": "EBAY_DE",
+        "item_id": "v1|298393574441|0",
+        "reason_codes": [
+          "CONFLICTING_MPN",
+          "CONTRADICTORY_MATCH"
+        ]
+      },
+      {
+        "part_number": "90163191350",
+        "marketplace": "EBAY_DE",
+        "item_id": "v1|203793332046|0",
+        "reason_codes": [
+          "CONFLICTING_MPN",
+          "CONTRADICTORY_MATCH"
+        ]
+      },
+      {
+        "part_number": "41287109000",
+        "marketplace": "EBAY_DE",
+        "item_id": "v1|266995073481|0",
+        "reason_codes": [
+          "CONFLICTING_MPN",
+          "CONTRADICTORY_MATCH"
+        ]
+      },
+      {
+        "part_number": "41341237501",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|333842147427|0",
+        "reason_codes": [
+          "CONFLICTING_MPN",
+          "CONTRADICTORY_MATCH"
+        ]
+      },
+      {
+        "part_number": "41474301400",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|256649189678|0",
+        "reason_codes": [
+          "CONFLICTING_MPN",
+          "CONTRADICTORY_MATCH"
+        ]
+      },
+      {
+        "part_number": "41474301400",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|256649189704|0",
+        "reason_codes": [
+          "CONFLICTING_MPN",
+          "CONTRADICTORY_MATCH"
+        ]
+      },
+      {
+        "part_number": "41474301400",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|276650654054|0",
+        "reason_codes": [
+          "CONFLICTING_MPN",
+          "CONTRADICTORY_MATCH"
+        ]
+      },
+      {
+        "part_number": "11370802109",
+        "marketplace": "EBAY_DE",
+        "item_id": "v1|267693069052|0",
+        "reason_codes": [
+          "CONFLICTING_MPN",
+          "CONTRADICTORY_MATCH"
+        ]
+      },
+      {
+        "part_number": "11157909901",
+        "marketplace": "EBAY_DE",
+        "item_id": "v1|257553486131|0",
+        "reason_codes": [
+          "CONFLICTING_MPN",
+          "CONTRADICTORY_MATCH"
+        ]
+      },
+      {
+        "part_number": "42831950421",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|185827097757|0",
+        "reason_codes": [
+          "CONFLICTING_MPN",
+          "CONTRADICTORY_MATCH"
+        ]
+      },
+      {
+        "part_number": "42447109006",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|185505078400|0",
+        "reason_codes": [
+          "CONFLICTING_MPN",
+          "CONTRADICTORY_MATCH"
+        ]
+      },
+      {
+        "part_number": "41477900909",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|820423018422|0",
+        "reason_codes": [
+          "CONFLICTING_MPN",
+          "CONTRADICTORY_MATCH"
+        ]
+      },
+      {
+        "part_number": "41477900909",
+        "marketplace": "EBAY_DE",
+        "item_id": "v1|820423018422|0",
+        "reason_codes": [
+          "CONFLICTING_MPN",
+          "CONTRADICTORY_MATCH"
+        ]
+      },
+      {
+        "part_number": "11259671504",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|336394258272|0",
+        "reason_codes": [
+          "CONFLICTING_MPN",
+          "CONTRADICTORY_MATCH"
+        ]
+      },
+      {
+        "part_number": "63107602801",
+        "marketplace": "EBAY_DE",
+        "item_id": "v1|306741652465|0",
+        "reason_codes": [
+          "CONFLICTING_MPN",
+          "CONTRADICTORY_MATCH"
+        ]
+      },
+      {
+        "part_number": "63107602801",
+        "marketplace": "EBAY_DE",
+        "item_id": "v1|297987025702|0",
+        "reason_codes": [
+          "CONFLICTING_MPN",
+          "CONTRADICTORY_MATCH"
+        ]
+      },
+      {
+        "part_number": "41471904012",
+        "marketplace": "EBAY_DE",
+        "item_id": "v1|307013646965|0",
+        "reason_codes": [
+          "CONFLICTING_MPN",
+          "CONTRADICTORY_MATCH"
+        ]
+      },
+      {
+        "part_number": "41471904012",
+        "marketplace": "EBAY_DE",
+        "item_id": "v1|307013646959|0",
+        "reason_codes": [
+          "CONFLICTING_MPN",
+          "CONTRADICTORY_MATCH"
+        ]
+      },
+      {
+        "part_number": "41161490500",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|233344438584|0",
+        "reason_codes": [
+          "CONFLICTING_MPN",
+          "CONTRADICTORY_MATCH"
+        ]
+      },
+      {
+        "part_number": "41471413201",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|168249518718|0",
+        "reason_codes": [
+          "CONFLICTING_MPN",
+          "CONTRADICTORY_MATCH"
+        ]
+      },
+      {
+        "part_number": "41470071701",
+        "marketplace": "EBAY_DE",
+        "item_id": "v1|267330023556|0",
+        "reason_codes": [
+          "CONFLICTING_MPN",
+          "CONTRADICTORY_MATCH"
+        ]
+      },
+      {
+        "part_number": "11191401904",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|278049137789|0",
+        "reason_codes": [
+          "PRODUCT_TYPE_CONFLICT"
+        ]
+      },
+      {
+        "part_number": "11191401904",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|336394263332|0",
+        "reason_codes": [
+          "CONFLICTING_MPN",
+          "CONTRADICTORY_MATCH",
+          "PRODUCT_TYPE_CONFLICT"
+        ]
+      },
+      {
+        "part_number": "11221401900",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|273523075839|0",
+        "reason_codes": [
+          "PRODUCT_TYPE_CONFLICT"
+        ]
+      },
+      {
+        "part_number": "11291200607",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|276178644732|0",
+        "reason_codes": [
+          "PRODUCT_TYPE_CONFLICT"
+        ]
+      },
+      {
+        "part_number": "42211290902",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|158133381082|0",
+        "reason_codes": [
+          "CONFLICTING_MPN",
+          "CONTRADICTORY_MATCH"
+        ]
+      },
+      {
+        "part_number": "11281621000",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|336394258315|0",
+        "reason_codes": [
+          "CONFLICTING_MPN",
+          "CONTRADICTORY_MATCH"
+        ]
+      },
+      {
+        "part_number": "11229671503",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|336394266494|0",
+        "reason_codes": [
+          "CONFLICTING_MPN",
+          "CONTRADICTORY_MATCH"
+        ]
+      },
+      {
+        "part_number": "42381290901",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|225905393973|0",
+        "reason_codes": [
+          "CONFLICTING_MPN",
+          "CONTRADICTORY_MATCH"
+        ]
+      },
+      {
+        "part_number": "00001957200",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|150872320551|0",
+        "reason_codes": [
+          "CONFLICTING_MPN",
+          "CONTRADICTORY_MATCH"
+        ]
+      },
+      {
+        "part_number": "11377909900",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|267787461432|0",
+        "reason_codes": [
+          "CONFLICTING_MPN",
+          "CONTRADICTORY_MATCH"
+        ]
+      },
+      {
+        "part_number": "41801290907",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|257109657631|0",
+        "reason_codes": [
+          "CONFLICTING_MPN",
+          "CONTRADICTORY_MATCH"
+        ]
+      },
+      {
+        "part_number": "42241410300",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|257108491079|0",
+        "reason_codes": [
+          "CONFLICTING_MPN",
+          "CONTRADICTORY_MATCH"
+        ]
+      },
+      {
+        "part_number": "11249671501",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|117412757444|0",
+        "reason_codes": [
+          "CONFLICTING_MPN",
+          "CONTRADICTORY_MATCH"
+        ]
+      },
+      {
+        "part_number": "42243500817",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|117104887223|0",
+        "reason_codes": [
+          "CONFLICTING_MPN",
+          "CONTRADICTORY_MATCH"
+        ]
+      },
+      {
+        "part_number": "40067102121",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|116715645212|0",
+        "reason_codes": [
+          "CONFLICTING_MPN",
+          "CONTRADICTORY_MATCH"
+        ]
+      },
+      {
+        "part_number": "11247909901",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|116388021337|0",
+        "reason_codes": [
+          "CONFLICTING_MPN",
+          "CONTRADICTORY_MATCH"
+        ]
+      }
+    ]
+  },
+  "live_review_offline": {
+    "raw_review_entries": 381,
+    "parts_evaluated": 150,
+    "processed_candidates": 381,
+    "unique_items": 381,
+    "get_item_requests": 0,
+    "get_item_network_calls": 0,
+    "get_item_reused": 381,
+    "accepted": 50,
+    "accepted_parts": 42,
+    "needs_evidence": 321,
+    "rejected": 10,
+    "blocker_counts": {
+      "PRODUCT_IDENTITY_EVIDENCE_MISSING": 321,
+      "CONFLICTING_MPN": 10
+    },
+    "reason_counts": {
+      "DE_AFFILIATE_URL_UNAVAILABLE": 182,
+      "CONFLICTING_MPN": 10,
+      "CONTRADICTORY_MATCH": 10
+    },
+    "identity_blockers": {
+      "PRODUCT_IDENTITY_EVIDENCE_MISSING": 321,
+      "CONFLICTING_MPN": 10
+    },
+    "shipping_blockers": {},
+    "accepted_already_active_in_archive": 46,
+    "accepted_not_yet_active": 4,
+    "decision_counts": {
+      "NEEDS_EVIDENCE": 321,
+      "ACCEPT": 50,
+      "REJECTED": 10
+    },
+    "unresolved_by_marketplace": {
+      "EBAY_NL": 222,
+      "EBAY_DE": 99
+    },
+    "unresolved_by_first_blocker": {
+      "PRODUCT_IDENTITY_EVIDENCE_MISSING": 321
+    },
+    "unresolved_rows": [
+      {
+        "part_number": "00004304801",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|236016407286|0",
+        "reason_codes": [
+          "DE_AFFILIATE_URL_UNAVAILABLE"
+        ],
+        "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+        "evidence_gaps": [
+          "LISTING_MPN",
+          "MODEL_COMPATIBILITY_CORROBORATION"
+        ]
+      },
+      {
+        "part_number": "00004481250",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|178476343363|0",
+        "reason_codes": [
+          "DE_AFFILIATE_URL_UNAVAILABLE"
+        ],
+        "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+        "evidence_gaps": [
+          "LISTING_MPN",
+          "MODEL_COMPATIBILITY_CORROBORATION"
+        ]
+      },
+      {
+        "part_number": "00004481250",
+        "marketplace": "EBAY_DE",
+        "item_id": "v1|178476343363|0",
+        "reason_codes": [],
+        "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+        "evidence_gaps": [
+          "LISTING_MPN",
+          "MODEL_COMPATIBILITY_CORROBORATION"
+        ]
+      },
+      {
+        "part_number": "00009374070",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|178496191215|0",
+        "reason_codes": [
+          "DE_AFFILIATE_URL_UNAVAILABLE"
+        ],
+        "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+        "evidence_gaps": [
+          "LISTING_MPN",
+          "MODEL_COMPATIBILITY_CORROBORATION"
+        ]
+      },
+      {
+        "part_number": "00009374070",
+        "marketplace": "EBAY_DE",
+        "item_id": "v1|178496191215|0",
+        "reason_codes": [],
+        "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+        "evidence_gaps": [
+          "LISTING_MPN",
+          "MODEL_COMPATIBILITY_CORROBORATION"
+        ]
+      },
+      {
+        "part_number": "00009530807",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|800503006404|0",
+        "reason_codes": [
+          "DE_AFFILIATE_URL_UNAVAILABLE"
+        ],
+        "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+        "evidence_gaps": [
+          "LISTING_MPN",
+          "MODEL_COMPATIBILITY_CORROBORATION"
+        ]
+      },
+      {
+        "part_number": "00009530808",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|317848808422|0",
+        "reason_codes": [
+          "DE_AFFILIATE_URL_UNAVAILABLE"
+        ],
+        "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+        "evidence_gaps": [
+          "LISTING_MPN",
+          "MODEL_COMPATIBILITY_CORROBORATION"
+        ]
+      },
+      {
+        "part_number": "00009530808",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|276813372508|0",
+        "reason_codes": [
+          "DE_AFFILIATE_URL_UNAVAILABLE"
+        ],
+        "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+        "evidence_gaps": [
+          "LISTING_MPN",
+          "MODEL_COMPATIBILITY_CORROBORATION"
+        ]
+      },
+      {
+        "part_number": "00009677280",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|126305367515|0",
+        "reason_codes": [
+          "DE_AFFILIATE_URL_UNAVAILABLE"
+        ],
+        "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+        "evidence_gaps": [
+          "LISTING_MPN",
+          "MODEL_COMPATIBILITY_CORROBORATION"
+        ]
+      },
+      {
+        "part_number": "00009970617",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|178294527296|0",
+        "reason_codes": [
+          "DE_AFFILIATE_URL_UNAVAILABLE"
+        ],
+        "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+        "evidence_gaps": [
+          "LISTING_MPN",
+          "MODEL_COMPATIBILITY_CORROBORATION"
+        ]
+      },
+      {
+        "part_number": "00009970617",
+        "marketplace": "EBAY_DE",
+        "item_id": "v1|178294527296|0",
+        "reason_codes": [],
+        "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+        "evidence_gaps": [
+          "LISTING_MPN",
+          "MODEL_COMPATIBILITY_CORROBORATION"
+        ]
+      },
+      {
+        "part_number": "11181459000",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|298333079305|0",
+        "reason_codes": [
+          "DE_AFFILIATE_URL_UNAVAILABLE"
+        ],
+        "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+        "evidence_gaps": [
+          "LISTING_MPN",
+          "MODEL_COMPATIBILITY_CORROBORATION"
+        ]
+      },
+      {
+        "part_number": "11181459000",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|178509854346|0",
+        "reason_codes": [
+          "DE_AFFILIATE_URL_UNAVAILABLE"
+        ],
+        "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+        "evidence_gaps": [
+          "LISTING_MPN",
+          "MODEL_COMPATIBILITY_CORROBORATION"
+        ]
+      },
+      {
+        "part_number": "11181459000",
+        "marketplace": "EBAY_DE",
+        "item_id": "v1|178509854346|0",
+        "reason_codes": [],
+        "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+        "evidence_gaps": [
+          "LISTING_MPN",
+          "MODEL_COMPATIBILITY_CORROBORATION"
+        ]
+      },
+      {
+        "part_number": "11201223600",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|146438820658|0",
+        "reason_codes": [
+          "DE_AFFILIATE_URL_UNAVAILABLE"
+        ],
+        "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+        "evidence_gaps": [
+          "LISTING_MPN",
+          "MODEL_COMPATIBILITY_CORROBORATION"
+        ]
+      },
+      {
+        "part_number": "11201226200",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|265068350639|0",
+        "reason_codes": [
+          "DE_AFFILIATE_URL_UNAVAILABLE"
+        ],
+        "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+        "evidence_gaps": [
+          "LISTING_MPN",
+          "MODEL_COMPATIBILITY_CORROBORATION"
+        ]
+      },
+      {
+        "part_number": "11201226200",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|167131253219|0",
+        "reason_codes": [
+          "DE_AFFILIATE_URL_UNAVAILABLE"
+        ],
+        "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+        "evidence_gaps": [
+          "LISTING_MPN",
+          "MODEL_COMPATIBILITY_CORROBORATION"
+        ]
+      },
+      {
+        "part_number": "11214420402",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|146884154777|0",
+        "reason_codes": [
+          "DE_AFFILIATE_URL_UNAVAILABLE"
+        ],
+        "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+        "evidence_gaps": [
+          "LISTING_MPN",
+          "MODEL_COMPATIBILITY_CORROBORATION"
+        ]
+      },
+      {
+        "part_number": "11216419400",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|146879681253|0",
+        "reason_codes": [
+          "DE_AFFILIATE_URL_UNAVAILABLE"
+        ],
+        "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+        "evidence_gaps": [
+          "LISTING_MPN",
+          "MODEL_COMPATIBILITY_CORROBORATION"
+        ]
+      },
+      {
+        "part_number": "11216419400",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|227641564336|0",
+        "reason_codes": [
+          "DE_AFFILIATE_URL_UNAVAILABLE"
+        ],
+        "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+        "evidence_gaps": [
+          "LISTING_MPN",
+          "MODEL_COMPATIBILITY_CORROBORATION"
+        ]
+      },
+      {
+        "part_number": "11216419400",
+        "marketplace": "EBAY_DE",
+        "item_id": "v1|227641564336|0",
+        "reason_codes": [],
+        "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+        "evidence_gaps": [
+          "LISTING_MPN",
+          "MODEL_COMPATIBILITY_CORROBORATION"
+        ]
+      },
+      {
+        "part_number": "11221237504",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|277464189291|0",
+        "reason_codes": [
+          "DE_AFFILIATE_URL_UNAVAILABLE"
+        ],
+        "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+        "evidence_gaps": [
+          "LISTING_MPN",
+          "MODEL_COMPATIBILITY_CORROBORATION"
+        ]
+      },
+      {
+        "part_number": "11221450801",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|287681877818|0",
+        "reason_codes": [
+          "DE_AFFILIATE_URL_UNAVAILABLE"
+        ],
+        "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+        "evidence_gaps": [
+          "LISTING_MPN",
+          "MODEL_COMPATIBILITY_CORROBORATION"
+        ]
+      },
+      {
+        "part_number": "11221450801",
+        "marketplace": "EBAY_DE",
+        "item_id": "v1|287681877818|0",
+        "reason_codes": [],
+        "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+        "evidence_gaps": [
+          "LISTING_MPN",
+          "MODEL_COMPATIBILITY_CORROBORATION"
+        ]
+      },
+      {
+        "part_number": "11223500826",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|273377280357|0",
+        "reason_codes": [
+          "DE_AFFILIATE_URL_UNAVAILABLE"
+        ],
+        "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+        "evidence_gaps": [
+          "LISTING_MPN",
+          "MODEL_COMPATIBILITY_CORROBORATION"
+        ]
+      },
+      {
+        "part_number": "11224402201",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|276855932183|0",
+        "reason_codes": [
+          "DE_AFFILIATE_URL_UNAVAILABLE"
+        ],
+        "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+        "evidence_gaps": [
+          "LISTING_MPN",
+          "MODEL_COMPATIBILITY_CORROBORATION"
+        ]
+      },
+      {
+        "part_number": "11226402001",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|325495390046|0",
+        "reason_codes": [
+          "DE_AFFILIATE_URL_UNAVAILABLE"
+        ],
+        "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+        "evidence_gaps": [
+          "LISTING_MPN",
+          "MODEL_COMPATIBILITY_CORROBORATION"
+        ]
+      },
+      {
+        "part_number": "11226402001",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|362018913873|0",
+        "reason_codes": [
+          "DE_AFFILIATE_URL_UNAVAILABLE"
+        ],
+        "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+        "evidence_gaps": [
+          "LISTING_MPN",
+          "MODEL_COMPATIBILITY_CORROBORATION"
+        ]
+      },
+      {
+        "part_number": "11226402001",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|298355379424|0",
+        "reason_codes": [
+          "DE_AFFILIATE_URL_UNAVAILABLE"
+        ],
+        "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+        "evidence_gaps": [
+          "LISTING_MPN",
+          "MODEL_COMPATIBILITY_CORROBORATION"
+        ]
+      },
+      {
+        "part_number": "11226402001",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|154971846680|0",
+        "reason_codes": [
+          "DE_AFFILIATE_URL_UNAVAILABLE"
+        ],
+        "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+        "evidence_gaps": [
+          "LISTING_MPN",
+          "MODEL_COMPATIBILITY_CORROBORATION"
+        ]
+      },
+      {
+        "part_number": "11226402001",
+        "marketplace": "EBAY_DE",
+        "item_id": "v1|116571115511|0",
+        "reason_codes": [],
+        "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+        "evidence_gaps": [
+          "LISTING_MPN",
+          "MODEL_COMPATIBILITY_CORROBORATION",
+          "SHIPPING_TO_NL"
+        ]
+      },
+      {
+        "part_number": "11226402001",
+        "marketplace": "EBAY_DE",
+        "item_id": "v1|396236259339|0",
+        "reason_codes": [],
+        "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+        "evidence_gaps": [
+          "LISTING_MPN",
+          "MODEL_COMPATIBILITY_CORROBORATION",
+          "SHIPPING_TO_DE"
+        ]
+      },
+      {
+        "part_number": "11226402001",
+        "marketplace": "EBAY_DE",
+        "item_id": "v1|154971846680|0",
+        "reason_codes": [],
+        "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+        "evidence_gaps": [
+          "LISTING_MPN",
+          "MODEL_COMPATIBILITY_CORROBORATION"
+        ]
+      },
+      {
+        "part_number": "11226470601",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|276825910659|0",
+        "reason_codes": [
+          "DE_AFFILIATE_URL_UNAVAILABLE"
+        ],
+        "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+        "evidence_gaps": [
+          "LISTING_MPN",
+          "MODEL_COMPATIBILITY_CORROBORATION"
+        ]
+      },
+      {
+        "part_number": "11226470601",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|277516665608|0",
+        "reason_codes": [
+          "DE_AFFILIATE_URL_UNAVAILABLE"
+        ],
+        "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+        "evidence_gaps": [
+          "LISTING_MPN",
+          "MODEL_COMPATIBILITY_CORROBORATION"
+        ]
+      },
+      {
+        "part_number": "11226470602",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|276341153200|0",
+        "reason_codes": [
+          "DE_AFFILIATE_URL_UNAVAILABLE"
+        ],
+        "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+        "evidence_gaps": [
+          "LISTING_MPN",
+          "MODEL_COMPATIBILITY_CORROBORATION"
+        ]
+      },
+      {
+        "part_number": "11227909922",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|147696578023|0",
+        "reason_codes": [
+          "DE_AFFILIATE_URL_UNAVAILABLE"
+        ],
+        "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+        "evidence_gaps": [
+          "LISTING_MPN",
+          "MODEL_COMPATIBILITY_CORROBORATION"
+        ]
+      },
+      {
+        "part_number": "11227909922",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|146569940835|0",
+        "reason_codes": [],
+        "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+        "evidence_gaps": [
+          "LISTING_MPN",
+          "MODEL_COMPATIBILITY_CORROBORATION",
+          "SHIPPING_TO_DE"
+        ]
+      },
+      {
+        "part_number": "11227909922",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|147696578204|0",
+        "reason_codes": [],
+        "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+        "evidence_gaps": [
+          "LISTING_MPN",
+          "MODEL_COMPATIBILITY_CORROBORATION",
+          "SHIPPING_TO_DE"
+        ]
+      },
+      {
+        "part_number": "11227909922",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|147701466763|0",
+        "reason_codes": [],
+        "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+        "evidence_gaps": [
+          "LISTING_MPN",
+          "MODEL_COMPATIBILITY_CORROBORATION",
+          "SHIPPING_TO_DE"
+        ]
+      },
+      {
+        "part_number": "11227909922",
+        "marketplace": "EBAY_DE",
+        "item_id": "v1|147696578023|0",
+        "reason_codes": [],
+        "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+        "evidence_gaps": [
+          "LISTING_MPN",
+          "MODEL_COMPATIBILITY_CORROBORATION"
+        ]
+      },
+      {
+        "part_number": "11227909922",
+        "marketplace": "EBAY_DE",
+        "item_id": "v1|145715172972|0",
+        "reason_codes": [],
+        "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+        "evidence_gaps": [
+          "LISTING_MPN",
+          "MODEL_COMPATIBILITY_CORROBORATION"
+        ]
+      },
+      {
+        "part_number": "11231237503",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|178509915894|0",
+        "reason_codes": [
+          "DE_AFFILIATE_URL_UNAVAILABLE"
+        ],
+        "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+        "evidence_gaps": [
+          "LISTING_MPN",
+          "MODEL_COMPATIBILITY_CORROBORATION"
+        ]
+      },
+      {
+        "part_number": "11231237503",
+        "marketplace": "EBAY_DE",
+        "item_id": "v1|178509915894|0",
+        "reason_codes": [],
+        "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+        "evidence_gaps": [
+          "LISTING_MPN",
+          "MODEL_COMPATIBILITY_CORROBORATION"
+        ]
+      },
+      {
+        "part_number": "11231237503",
+        "marketplace": "EBAY_DE",
+        "item_id": "v1|168372327391|0",
+        "reason_codes": [],
+        "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+        "evidence_gaps": [
+          "LISTING_MPN",
+          "MODEL_COMPATIBILITY_CORROBORATION",
+          "SHIPPING_TO_NL"
+        ]
+      },
+      {
+        "part_number": "11234403002",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|156638716239|0",
+        "reason_codes": [
+          "DE_AFFILIATE_URL_UNAVAILABLE"
+        ],
+        "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+        "evidence_gaps": [
+          "LISTING_MPN",
+          "MODEL_COMPATIBILITY_CORROBORATION"
+        ]
+      },
+      {
+        "part_number": "11240202116",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|358779979779|0",
+        "reason_codes": [
+          "DE_AFFILIATE_URL_UNAVAILABLE"
+        ],
+        "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+        "evidence_gaps": [
+          "LISTING_MPN",
+          "MODEL_COMPATIBILITY_CORROBORATION"
+        ]
+      },
+      {
+        "part_number": "11240202116",
+        "marketplace": "EBAY_DE",
+        "item_id": "v1|358779979779|0",
+        "reason_codes": [],
+        "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+        "evidence_gaps": [
+          "LISTING_MPN",
+          "MODEL_COMPATIBILITY_CORROBORATION"
+        ]
+      },
+      {
+        "part_number": "11240202602",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|276897235680|0",
+        "reason_codes": [
+          "DE_AFFILIATE_URL_UNAVAILABLE"
+        ],
+        "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+        "evidence_gaps": [
+          "LISTING_MPN",
+          "MODEL_COMPATIBILITY_CORROBORATION"
+        ]
+      },
+      {
+        "part_number": "11240202903",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|276897245222|0",
+        "reason_codes": [
+          "DE_AFFILIATE_URL_UNAVAILABLE"
+        ],
+        "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+        "evidence_gaps": [
+          "LISTING_MPN",
+          "MODEL_COMPATIBILITY_CORROBORATION"
+        ]
+      },
+      {
+        "part_number": "11240211120",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|147700519157|0",
+        "reason_codes": [
+          "DE_AFFILIATE_URL_UNAVAILABLE"
+        ],
+        "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+        "evidence_gaps": [
+          "LISTING_MPN",
+          "MODEL_COMPATIBILITY_CORROBORATION"
+        ]
+      },
+      {
+        "part_number": "11240211120",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|276018558473|0",
+        "reason_codes": [
+          "DE_AFFILIATE_URL_UNAVAILABLE"
+        ],
+        "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+        "evidence_gaps": [
+          "LISTING_MPN",
+          "MODEL_COMPATIBILITY_CORROBORATION"
+        ]
+      },
+      {
+        "part_number": "11240211120",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|146569941588|0",
+        "reason_codes": [],
+        "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+        "evidence_gaps": [
+          "LISTING_MPN",
+          "MODEL_COMPATIBILITY_CORROBORATION",
+          "SHIPPING_TO_DE"
+        ]
+      },
+      {
+        "part_number": "11240211120",
+        "marketplace": "EBAY_DE",
+        "item_id": "v1|147700519157|0",
+        "reason_codes": [],
+        "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+        "evidence_gaps": [
+          "LISTING_MPN",
+          "MODEL_COMPATIBILITY_CORROBORATION"
+        ]
+      },
+      {
+        "part_number": "11240302002",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|277408217308|0",
+        "reason_codes": [
+          "DE_AFFILIATE_URL_UNAVAILABLE"
+        ],
+        "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+        "evidence_gaps": [
+          "LISTING_MPN",
+          "MODEL_COMPATIBILITY_CORROBORATION"
+        ]
+      },
+      {
+        "part_number": "11240847810",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|276836031410|0",
+        "reason_codes": [
+          "DE_AFFILIATE_URL_UNAVAILABLE"
+        ],
+        "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+        "evidence_gaps": [
+          "LISTING_MPN",
+          "MODEL_COMPATIBILITY_CORROBORATION"
+        ]
+      },
+      {
+        "part_number": "11241214800",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|164322098306|0",
+        "reason_codes": [
+          "DE_AFFILIATE_URL_UNAVAILABLE"
+        ],
+        "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+        "evidence_gaps": [
+          "LISTING_MPN",
+          "MODEL_COMPATIBILITY_CORROBORATION"
+        ]
+      },
+      {
+        "part_number": "11241214800",
+        "marketplace": "EBAY_DE",
+        "item_id": "v1|164322098306|0",
+        "reason_codes": [],
+        "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+        "evidence_gaps": [
+          "LISTING_MPN",
+          "MODEL_COMPATIBILITY_CORROBORATION"
+        ]
+      },
+      {
+        "part_number": "11241215000",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|336336545145|0",
+        "reason_codes": [
+          "DE_AFFILIATE_URL_UNAVAILABLE"
+        ],
+        "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+        "evidence_gaps": [
+          "LISTING_MPN",
+          "MODEL_COMPATIBILITY_CORROBORATION"
+        ]
+      },
+      {
+        "part_number": "11241215000",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|293574539911|0",
+        "reason_codes": [
+          "DE_AFFILIATE_URL_UNAVAILABLE"
+        ],
+        "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+        "evidence_gaps": [
+          "LISTING_MPN",
+          "MODEL_COMPATIBILITY_CORROBORATION"
+        ]
+      },
+      {
+        "part_number": "11241215000",
+        "marketplace": "EBAY_DE",
+        "item_id": "v1|293574539911|0",
+        "reason_codes": [],
+        "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+        "evidence_gaps": [
+          "LISTING_MPN",
+          "MODEL_COMPATIBILITY_CORROBORATION"
+        ]
+      },
+      {
+        "part_number": "11246472400",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|233453681702|0",
+        "reason_codes": [
+          "DE_AFFILIATE_URL_UNAVAILABLE"
+        ],
+        "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+        "evidence_gaps": [
+          "LISTING_MPN",
+          "MODEL_COMPATIBILITY_CORROBORATION"
+        ]
+      },
+      {
+        "part_number": "11246472400",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|277427088367|0",
+        "reason_codes": [
+          "DE_AFFILIATE_URL_UNAVAILABLE"
+        ],
+        "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+        "evidence_gaps": [
+          "LISTING_MPN",
+          "MODEL_COMPATIBILITY_CORROBORATION"
+        ]
+      },
+      {
+        "part_number": "11246472400",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|264647512531|0",
+        "reason_codes": [
+          "DE_AFFILIATE_URL_UNAVAILABLE"
+        ],
+        "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+        "evidence_gaps": [
+          "LISTING_MPN",
+          "MODEL_COMPATIBILITY_CORROBORATION"
+        ]
+      },
+      {
+        "part_number": "11246472400",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|295240625226|0",
+        "reason_codes": [
+          "DE_AFFILIATE_URL_UNAVAILABLE"
+        ],
+        "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+        "evidence_gaps": [
+          "LISTING_MPN",
+          "MODEL_COMPATIBILITY_CORROBORATION"
+        ]
+      },
+      {
+        "part_number": "11246645300",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|276821659219|0",
+        "reason_codes": [
+          "DE_AFFILIATE_URL_UNAVAILABLE"
+        ],
+        "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+        "evidence_gaps": [
+          "LISTING_MPN",
+          "MODEL_COMPATIBILITY_CORROBORATION"
+        ]
+      },
+      {
+        "part_number": "11251628002",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|286107971416|0",
+        "reason_codes": [
+          "DE_AFFILIATE_URL_UNAVAILABLE"
+        ],
+        "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+        "evidence_gaps": [
+          "LISTING_MPN",
+          "MODEL_COMPATIBILITY_CORROBORATION"
+        ]
+      },
+      {
+        "part_number": "11256419400",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|326542418192|0",
+        "reason_codes": [
+          "DE_AFFILIATE_URL_UNAVAILABLE"
+        ],
+        "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+        "evidence_gaps": [
+          "LISTING_MPN",
+          "MODEL_COMPATIBILITY_CORROBORATION"
+        ]
+      },
+      {
+        "part_number": "11271226701",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|405155379771|0",
+        "reason_codes": [
+          "DE_AFFILIATE_URL_UNAVAILABLE"
+        ],
+        "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+        "evidence_gaps": [
+          "LISTING_MPN",
+          "MODEL_COMPATIBILITY_CORROBORATION"
+        ]
+      },
+      {
+        "part_number": "11280218100",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|147696578122|0",
+        "reason_codes": [
+          "DE_AFFILIATE_URL_UNAVAILABLE"
+        ],
+        "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+        "evidence_gaps": [
+          "LISTING_MPN",
+          "MODEL_COMPATIBILITY_CORROBORATION"
+        ]
+      },
+      {
+        "part_number": "11280218100",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|147714646513|0",
+        "reason_codes": [],
+        "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+        "evidence_gaps": [
+          "LISTING_MPN",
+          "MODEL_COMPATIBILITY_CORROBORATION",
+          "SHIPPING_TO_DE"
+        ]
+      },
+      {
+        "part_number": "11280218100",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|147315577329|0",
+        "reason_codes": [],
+        "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+        "evidence_gaps": [
+          "LISTING_MPN",
+          "MODEL_COMPATIBILITY_CORROBORATION",
+          "SHIPPING_TO_DE"
+        ]
+      },
+      {
+        "part_number": "11280218100",
+        "marketplace": "EBAY_DE",
+        "item_id": "v1|147696578122|0",
+        "reason_codes": [],
+        "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+        "evidence_gaps": [
+          "LISTING_MPN",
+          "MODEL_COMPATIBILITY_CORROBORATION"
+        ]
+      },
+      {
+        "part_number": "11280218100",
+        "marketplace": "EBAY_DE",
+        "item_id": "v1|147310891503|0",
+        "reason_codes": [],
+        "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+        "evidence_gaps": [
+          "LISTING_MPN",
+          "MODEL_COMPATIBILITY_CORROBORATION"
+        ]
+      },
+      {
+        "part_number": "11280807500",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|336467062790|0",
+        "reason_codes": [
+          "DE_AFFILIATE_URL_UNAVAILABLE"
+        ],
+        "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+        "evidence_gaps": [
+          "LISTING_MPN",
+          "MODEL_COMPATIBILITY_CORROBORATION"
+        ]
+      },
+      {
+        "part_number": "11281226703",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|387335192667|0",
+        "reason_codes": [
+          "DE_AFFILIATE_URL_UNAVAILABLE"
+        ],
+        "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+        "evidence_gaps": [
+          "LISTING_MPN",
+          "MODEL_COMPATIBILITY_CORROBORATION"
+        ]
+      },
+      {
+        "part_number": "11281410900",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|147701466704|0",
+        "reason_codes": [
+          "DE_AFFILIATE_URL_UNAVAILABLE"
+        ],
+        "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+        "evidence_gaps": [
+          "LISTING_MPN",
+          "MODEL_COMPATIBILITY_CORROBORATION"
+        ]
+      },
+      {
+        "part_number": "11281410900",
+        "marketplace": "EBAY_DE",
+        "item_id": "v1|147701466704|0",
+        "reason_codes": [],
+        "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+        "evidence_gaps": [
+          "LISTING_MPN",
+          "MODEL_COMPATIBILITY_CORROBORATION"
+        ]
+      },
+      {
+        "part_number": "11281410900",
+        "marketplace": "EBAY_DE",
+        "item_id": "v1|147310837944|0",
+        "reason_codes": [],
+        "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+        "evidence_gaps": [
+          "LISTING_MPN",
+          "MODEL_COMPATIBILITY_CORROBORATION"
+        ]
+      },
+      {
+        "part_number": "11281621000",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|287004455892|0",
+        "reason_codes": [
+          "DE_AFFILIATE_URL_UNAVAILABLE"
+        ],
+        "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+        "evidence_gaps": [
+          "LISTING_MPN",
+          "MODEL_COMPATIBILITY_CORROBORATION"
+        ]
+      },
+      {
+        "part_number": "11286470606",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|128035021174|0",
+        "reason_codes": [
+          "DE_AFFILIATE_URL_UNAVAILABLE"
+        ],
+        "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+        "evidence_gaps": [
+          "LISTING_MPN",
+          "MODEL_COMPATIBILITY_CORROBORATION"
+        ]
+      },
+      {
+        "part_number": "11286642200",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|358112366115|0",
+        "reason_codes": [
+          "DE_AFFILIATE_URL_UNAVAILABLE"
+        ],
+        "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+        "evidence_gaps": [
+          "LISTING_MPN",
+          "MODEL_COMPATIBILITY_CORROBORATION"
+        ]
+      },
+      {
+        "part_number": "11291209701",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|178509656099|0",
+        "reason_codes": [
+          "DE_AFFILIATE_URL_UNAVAILABLE"
+        ],
+        "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+        "evidence_gaps": [
+          "LISTING_MPN",
+          "MODEL_COMPATIBILITY_CORROBORATION"
+        ]
+      },
+      {
+        "part_number": "11291209701",
+        "marketplace": "EBAY_DE",
+        "item_id": "v1|178509656099|0",
+        "reason_codes": [],
+        "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+        "evidence_gaps": [
+          "LISTING_MPN",
+          "MODEL_COMPATIBILITY_CORROBORATION"
+        ]
+      },
+      {
+        "part_number": "11291209701",
+        "marketplace": "EBAY_DE",
+        "item_id": "v1|168370850488|0",
+        "reason_codes": [],
+        "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+        "evidence_gaps": [
+          "LISTING_MPN",
+          "MODEL_COMPATIBILITY_CORROBORATION",
+          "SHIPPING_TO_NL"
+        ]
+      },
+      {
+        "part_number": "11291237505",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|187907401973|0",
+        "reason_codes": [
+          "DE_AFFILIATE_URL_UNAVAILABLE"
+        ],
+        "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+        "evidence_gaps": [
+          "LISTING_MPN",
+          "MODEL_COMPATIBILITY_CORROBORATION"
+        ]
+      },
+      {
+        "part_number": "11291237509",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|178294538405|0",
+        "reason_codes": [
+          "DE_AFFILIATE_URL_UNAVAILABLE"
+        ],
+        "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+        "evidence_gaps": [
+          "LISTING_MPN",
+          "MODEL_COMPATIBILITY_CORROBORATION"
+        ]
+      },
+      {
+        "part_number": "11291237509",
+        "marketplace": "EBAY_DE",
+        "item_id": "v1|178294538405|0",
+        "reason_codes": [],
+        "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+        "evidence_gaps": [
+          "LISTING_MPN",
+          "MODEL_COMPATIBILITY_CORROBORATION"
+        ]
+      },
+      {
+        "part_number": "11291412300",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|178516141719|0",
+        "reason_codes": [
+          "DE_AFFILIATE_URL_UNAVAILABLE"
+        ],
+        "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+        "evidence_gaps": [
+          "LISTING_MPN",
+          "MODEL_COMPATIBILITY_CORROBORATION"
+        ]
+      },
+      {
+        "part_number": "11291412300",
+        "marketplace": "EBAY_DE",
+        "item_id": "v1|178516141719|0",
+        "reason_codes": [],
+        "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+        "evidence_gaps": [
+          "LISTING_MPN",
+          "MODEL_COMPATIBILITY_CORROBORATION"
+        ]
+      },
+      {
+        "part_number": "11291821502",
+        "marketplace": "EBAY_DE",
+        "item_id": "v1|168371847606|0",
+        "reason_codes": [],
+        "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+        "evidence_gaps": [
+          "LISTING_MPN",
+          "MODEL_COMPATIBILITY_CORROBORATION",
+          "SHIPPING_TO_NL"
+        ]
+      },
+      {
+        "part_number": "11293500851",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|276858837664|0",
+        "reason_codes": [
+          "DE_AFFILIATE_URL_UNAVAILABLE"
+        ],
+        "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+        "evidence_gaps": [
+          "LISTING_MPN",
+          "MODEL_COMPATIBILITY_CORROBORATION"
+        ]
+      },
+      {
+        "part_number": "11293513000",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|168138407262|0",
+        "reason_codes": [
+          "DE_AFFILIATE_URL_UNAVAILABLE"
+        ],
+        "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+        "evidence_gaps": [
+          "LISTING_MPN",
+          "MODEL_COMPATIBILITY_CORROBORATION"
+        ]
+      },
+      {
+        "part_number": "11296477000",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|178307482125|0",
+        "reason_codes": [
+          "DE_AFFILIATE_URL_UNAVAILABLE"
+        ],
+        "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+        "evidence_gaps": [
+          "LISTING_MPN",
+          "MODEL_COMPATIBILITY_CORROBORATION"
+        ]
+      },
+      {
+        "part_number": "11296477000",
+        "marketplace": "EBAY_DE",
+        "item_id": "v1|178307482125|0",
+        "reason_codes": [],
+        "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+        "evidence_gaps": [
+          "LISTING_MPN",
+          "MODEL_COMPATIBILITY_CORROBORATION"
+        ]
+      },
+      {
+        "part_number": "11297933001",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|285900855337|0",
+        "reason_codes": [
+          "DE_AFFILIATE_URL_UNAVAILABLE"
+        ],
+        "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+        "evidence_gaps": [
+          "LISTING_MPN",
+          "MODEL_COMPATIBILITY_CORROBORATION"
+        ]
+      },
+      {
+        "part_number": "11299671503",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|278039709385|0",
+        "reason_codes": [
+          "DE_AFFILIATE_URL_UNAVAILABLE"
+        ],
+        "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+        "evidence_gaps": [
+          "LISTING_MPN",
+          "MODEL_COMPATIBILITY_CORROBORATION"
+        ]
+      },
+      {
+        "part_number": "11299671504",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|275205522777|0",
+        "reason_codes": [
+          "DE_AFFILIATE_URL_UNAVAILABLE"
+        ],
+        "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+        "evidence_gaps": [
+          "LISTING_MPN",
+          "MODEL_COMPATIBILITY_CORROBORATION"
+        ]
+      },
+      {
+        "part_number": "11301210802",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|155805827465|0",
+        "reason_codes": [
+          "DE_AFFILIATE_URL_UNAVAILABLE"
+        ],
+        "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+        "evidence_gaps": [
+          "LISTING_MPN",
+          "MODEL_COMPATIBILITY_CORROBORATION"
+        ]
+      },
+      {
+        "part_number": "11309671508",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|147701466782|0",
+        "reason_codes": [
+          "DE_AFFILIATE_URL_UNAVAILABLE"
+        ],
+        "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+        "evidence_gaps": [
+          "LISTING_MPN",
+          "MODEL_COMPATIBILITY_CORROBORATION"
+        ]
+      },
+      {
+        "part_number": "11309671508",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|147269079217|0",
+        "reason_codes": [],
+        "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+        "evidence_gaps": [
+          "LISTING_MPN",
+          "MODEL_COMPATIBILITY_CORROBORATION",
+          "SHIPPING_TO_DE"
+        ]
+      },
+      {
+        "part_number": "11309671508",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|147707335519|0",
+        "reason_codes": [],
+        "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+        "evidence_gaps": [
+          "LISTING_MPN",
+          "MODEL_COMPATIBILITY_CORROBORATION",
+          "SHIPPING_TO_DE"
+        ]
+      },
+      {
+        "part_number": "11309671508",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|147714646524|0",
+        "reason_codes": [],
+        "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+        "evidence_gaps": [
+          "LISTING_MPN",
+          "MODEL_COMPATIBILITY_CORROBORATION",
+          "SHIPPING_TO_DE"
+        ]
+      },
+      {
+        "part_number": "11309671508",
+        "marketplace": "EBAY_DE",
+        "item_id": "v1|147701466782|0",
+        "reason_codes": [],
+        "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+        "evidence_gaps": [
+          "LISTING_MPN",
+          "MODEL_COMPATIBILITY_CORROBORATION"
+        ]
+      },
+      {
+        "part_number": "11309671508",
+        "marketplace": "EBAY_DE",
+        "item_id": "v1|147261453046|0",
+        "reason_codes": [],
+        "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+        "evidence_gaps": [
+          "LISTING_MPN",
+          "MODEL_COMPATIBILITY_CORROBORATION"
+        ]
+      },
+      {
+        "part_number": "11331209700",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|178509803276|0",
+        "reason_codes": [
+          "DE_AFFILIATE_URL_UNAVAILABLE"
+        ],
+        "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+        "evidence_gaps": [
+          "LISTING_MPN",
+          "MODEL_COMPATIBILITY_CORROBORATION"
+        ]
+      },
+      {
+        "part_number": "11331209700",
+        "marketplace": "EBAY_DE",
+        "item_id": "v1|178509803276|0",
+        "reason_codes": [],
+        "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+        "evidence_gaps": [
+          "LISTING_MPN",
+          "MODEL_COMPATIBILITY_CORROBORATION"
+        ]
+      },
+      {
+        "part_number": "11377908100",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|178456080633|0",
+        "reason_codes": [
+          "DE_AFFILIATE_URL_UNAVAILABLE"
+        ],
+        "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+        "evidence_gaps": [
+          "LISTING_MPN",
+          "MODEL_COMPATIBILITY_CORROBORATION"
+        ]
+      },
+      {
+        "part_number": "11377908100",
+        "marketplace": "EBAY_DE",
+        "item_id": "v1|178456080633|0",
+        "reason_codes": [],
+        "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+        "evidence_gaps": [
+          "LISTING_MPN",
+          "MODEL_COMPATIBILITY_CORROBORATION"
+        ]
+      },
+      {
+        "part_number": "11380071006",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|147695159582|0",
+        "reason_codes": [
+          "DE_AFFILIATE_URL_UNAVAILABLE"
+        ],
+        "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+        "evidence_gaps": [
+          "LISTING_MPN",
+          "MODEL_COMPATIBILITY_CORROBORATION"
+        ]
+      },
+      {
+        "part_number": "11380071006",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|146569939619|0",
+        "reason_codes": [],
+        "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+        "evidence_gaps": [
+          "LISTING_MPN",
+          "MODEL_COMPATIBILITY_CORROBORATION",
+          "SHIPPING_TO_DE"
+        ]
+      },
+      {
+        "part_number": "11380071006",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|147695158795|0",
+        "reason_codes": [],
+        "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+        "evidence_gaps": [
+          "LISTING_MPN",
+          "MODEL_COMPATIBILITY_CORROBORATION",
+          "SHIPPING_TO_DE"
+        ]
+      },
+      {
+        "part_number": "11380071006",
+        "marketplace": "EBAY_DE",
+        "item_id": "v1|147695159582|0",
+        "reason_codes": [],
+        "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+        "evidence_gaps": [
+          "LISTING_MPN",
+          "MODEL_COMPATIBILITY_CORROBORATION"
+        ]
+      },
+      {
+        "part_number": "11380071006",
+        "marketplace": "EBAY_DE",
+        "item_id": "v1|145239927934|0",
+        "reason_codes": [],
+        "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+        "evidence_gaps": [
+          "LISTING_MPN",
+          "MODEL_COMPATIBILITY_CORROBORATION"
+        ]
+      },
+      {
+        "part_number": "11380202903",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|276897321789|0",
+        "reason_codes": [
+          "DE_AFFILIATE_URL_UNAVAILABLE"
+        ],
+        "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+        "evidence_gaps": [
+          "LISTING_MPN",
+          "MODEL_COMPATIBILITY_CORROBORATION"
+        ]
+      },
+      {
+        "part_number": "11380847800",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|287798905707|0",
+        "reason_codes": [
+          "DE_AFFILIATE_URL_UNAVAILABLE"
+        ],
+        "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+        "evidence_gaps": [
+          "LISTING_MPN",
+          "MODEL_COMPATIBILITY_CORROBORATION"
+        ]
+      },
+      {
+        "part_number": "11381204102",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|147696577997|0",
+        "reason_codes": [
+          "DE_AFFILIATE_URL_UNAVAILABLE"
+        ],
+        "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+        "evidence_gaps": [
+          "LISTING_MPN",
+          "MODEL_COMPATIBILITY_CORROBORATION"
+        ]
+      },
+      {
+        "part_number": "11381204102",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|147695159654|0",
+        "reason_codes": [
+          "DE_AFFILIATE_URL_UNAVAILABLE"
+        ],
+        "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+        "evidence_gaps": [
+          "LISTING_MPN",
+          "MODEL_COMPATIBILITY_CORROBORATION"
+        ]
+      },
+      {
+        "part_number": "11381204102",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|146898412804|0",
+        "reason_codes": [],
+        "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+        "evidence_gaps": [
+          "LISTING_MPN",
+          "MODEL_COMPATIBILITY_CORROBORATION",
+          "SHIPPING_TO_DE"
+        ]
+      },
+      {
+        "part_number": "11381204102",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|146937656029|0",
+        "reason_codes": [],
+        "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+        "evidence_gaps": [
+          "LISTING_MPN",
+          "MODEL_COMPATIBILITY_CORROBORATION",
+          "SHIPPING_TO_DE"
+        ]
+      },
+      {
+        "part_number": "11381204102",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|147700518899|0",
+        "reason_codes": [],
+        "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+        "evidence_gaps": [
+          "LISTING_MPN",
+          "MODEL_COMPATIBILITY_CORROBORATION",
+          "SHIPPING_TO_DE"
+        ]
+      },
+      {
+        "part_number": "11381204102",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|147704585720|0",
+        "reason_codes": [],
+        "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+        "evidence_gaps": [
+          "LISTING_MPN",
+          "MODEL_COMPATIBILITY_CORROBORATION",
+          "SHIPPING_TO_DE"
+        ]
+      },
+      {
+        "part_number": "11381204102",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|147704586066|0",
+        "reason_codes": [],
+        "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+        "evidence_gaps": [
+          "LISTING_MPN",
+          "MODEL_COMPATIBILITY_CORROBORATION",
+          "SHIPPING_TO_DE"
+        ]
+      },
+      {
+        "part_number": "11381204102",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|147714646505|0",
+        "reason_codes": [],
+        "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+        "evidence_gaps": [
+          "LISTING_MPN",
+          "MODEL_COMPATIBILITY_CORROBORATION",
+          "SHIPPING_TO_DE"
+        ]
+      },
+      {
+        "part_number": "11381204102",
+        "marketplace": "EBAY_DE",
+        "item_id": "v1|147696577997|0",
+        "reason_codes": [],
+        "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+        "evidence_gaps": [
+          "LISTING_MPN",
+          "MODEL_COMPATIBILITY_CORROBORATION"
+        ]
+      },
+      {
+        "part_number": "11381204102",
+        "marketplace": "EBAY_DE",
+        "item_id": "v1|147695159654|0",
+        "reason_codes": [],
+        "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+        "evidence_gaps": [
+          "LISTING_MPN",
+          "MODEL_COMPATIBILITY_CORROBORATION"
+        ]
+      },
+      {
+        "part_number": "11381204102",
+        "marketplace": "EBAY_DE",
+        "item_id": "v1|146897289671|0",
+        "reason_codes": [],
+        "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+        "evidence_gaps": [
+          "LISTING_MPN",
+          "MODEL_COMPATIBILITY_CORROBORATION"
+        ]
+      },
+      {
+        "part_number": "11381204102",
+        "marketplace": "EBAY_DE",
+        "item_id": "v1|146937584404|0",
+        "reason_codes": [],
+        "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+        "evidence_gaps": [
+          "LISTING_MPN",
+          "MODEL_COMPATIBILITY_CORROBORATION"
+        ]
+      },
+      {
+        "part_number": "11381410902",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|147698637904|0",
+        "reason_codes": [
+          "DE_AFFILIATE_URL_UNAVAILABLE"
+        ],
+        "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+        "evidence_gaps": [
+          "LISTING_MPN",
+          "MODEL_COMPATIBILITY_CORROBORATION"
+        ]
+      },
+      {
+        "part_number": "11381410902",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|146937655910|0",
+        "reason_codes": [],
+        "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+        "evidence_gaps": [
+          "LISTING_MPN",
+          "MODEL_COMPATIBILITY_CORROBORATION",
+          "SHIPPING_TO_DE"
+        ]
+      },
+      {
+        "part_number": "11381410902",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|147695159144|0",
+        "reason_codes": [],
+        "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+        "evidence_gaps": [
+          "LISTING_MPN",
+          "MODEL_COMPATIBILITY_CORROBORATION",
+          "SHIPPING_TO_DE"
+        ]
+      },
+      {
+        "part_number": "11381410902",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|147696578843|0",
+        "reason_codes": [],
+        "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+        "evidence_gaps": [
+          "LISTING_MPN",
+          "MODEL_COMPATIBILITY_CORROBORATION",
+          "SHIPPING_TO_DE"
+        ]
+      },
+      {
+        "part_number": "11381410902",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|146937655958|0",
+        "reason_codes": [],
+        "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+        "evidence_gaps": [
+          "LISTING_MPN",
+          "MODEL_COMPATIBILITY_CORROBORATION",
+          "SHIPPING_TO_DE"
+        ]
+      },
+      {
+        "part_number": "11381410902",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|147698959477|0",
+        "reason_codes": [],
+        "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+        "evidence_gaps": [
+          "LISTING_MPN",
+          "MODEL_COMPATIBILITY_CORROBORATION",
+          "SHIPPING_TO_DE"
+        ]
+      },
+      {
+        "part_number": "11381410902",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|147714646193|0",
+        "reason_codes": [],
+        "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+        "evidence_gaps": [
+          "LISTING_MPN",
+          "MODEL_COMPATIBILITY_CORROBORATION",
+          "SHIPPING_TO_DE"
+        ]
+      },
+      {
+        "part_number": "11381410902",
+        "marketplace": "EBAY_DE",
+        "item_id": "v1|147698637904|0",
+        "reason_codes": [],
+        "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+        "evidence_gaps": [
+          "LISTING_MPN",
+          "MODEL_COMPATIBILITY_CORROBORATION"
+        ]
+      },
+      {
+        "part_number": "11381410902",
+        "marketplace": "EBAY_DE",
+        "item_id": "v1|146937550280|0",
+        "reason_codes": [],
+        "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+        "evidence_gaps": [
+          "LISTING_MPN",
+          "MODEL_COMPATIBILITY_CORROBORATION"
+        ]
+      },
+      {
+        "part_number": "11381410902",
+        "marketplace": "EBAY_DE",
+        "item_id": "v1|146937551818|0",
+        "reason_codes": [],
+        "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+        "evidence_gaps": [
+          "LISTING_MPN",
+          "MODEL_COMPATIBILITY_CORROBORATION"
+        ]
+      },
+      {
+        "part_number": "11401209700",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|178476338155|0",
+        "reason_codes": [
+          "DE_AFFILIATE_URL_UNAVAILABLE"
+        ],
+        "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+        "evidence_gaps": [
+          "LISTING_MPN",
+          "MODEL_COMPATIBILITY_CORROBORATION"
+        ]
+      },
+      {
+        "part_number": "11401209700",
+        "marketplace": "EBAY_DE",
+        "item_id": "v1|178476338155|0",
+        "reason_codes": [],
+        "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+        "evidence_gaps": [
+          "LISTING_MPN",
+          "MODEL_COMPATIBILITY_CORROBORATION"
+        ]
+      },
+      {
+        "part_number": "11401214701",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|298320985919|0",
+        "reason_codes": [
+          "DE_AFFILIATE_URL_UNAVAILABLE"
+        ],
+        "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+        "evidence_gaps": [
+          "LISTING_MPN",
+          "MODEL_COMPATIBILITY_CORROBORATION"
+        ]
+      },
+      {
+        "part_number": "11410802103",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|307172232054|0",
+        "reason_codes": [
+          "DE_AFFILIATE_URL_UNAVAILABLE"
+        ],
+        "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+        "evidence_gaps": [
+          "LISTING_MPN",
+          "MODEL_COMPATIBILITY_CORROBORATION"
+        ]
+      },
+      {
+        "part_number": "11411290900",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|155794907103|0",
+        "reason_codes": [
+          "DE_AFFILIATE_URL_UNAVAILABLE"
+        ],
+        "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+        "evidence_gaps": [
+          "LISTING_MPN",
+          "MODEL_COMPATIBILITY_CORROBORATION"
+        ]
+      },
+      {
+        "part_number": "11414001202",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|278170398271|0",
+        "reason_codes": [
+          "DE_AFFILIATE_URL_UNAVAILABLE"
+        ],
+        "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+        "evidence_gaps": [
+          "LISTING_MPN",
+          "MODEL_COMPATIBILITY_CORROBORATION"
+        ]
+      },
+      {
+        "part_number": "11414403004",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|298579674854|0",
+        "reason_codes": [
+          "DE_AFFILIATE_URL_UNAVAILABLE"
+        ],
+        "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+        "evidence_gaps": [
+          "LISTING_MPN",
+          "MODEL_COMPATIBILITY_CORROBORATION"
+        ]
+      },
+      {
+        "part_number": "11417903800",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|178476341782|0",
+        "reason_codes": [
+          "DE_AFFILIATE_URL_UNAVAILABLE"
+        ],
+        "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+        "evidence_gaps": [
+          "LISTING_MPN",
+          "MODEL_COMPATIBILITY_CORROBORATION"
+        ]
+      },
+      {
+        "part_number": "11417903800",
+        "marketplace": "EBAY_DE",
+        "item_id": "v1|178476341782|0",
+        "reason_codes": [],
+        "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+        "evidence_gaps": [
+          "LISTING_MPN",
+          "MODEL_COMPATIBILITY_CORROBORATION"
+        ]
+      },
+      {
+        "part_number": "11417911900",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|178476340453|0",
+        "reason_codes": [
+          "DE_AFFILIATE_URL_UNAVAILABLE"
+        ],
+        "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+        "evidence_gaps": [
+          "LISTING_MPN",
+          "MODEL_COMPATIBILITY_CORROBORATION"
+        ]
+      },
+      {
+        "part_number": "11417911900",
+        "marketplace": "EBAY_DE",
+        "item_id": "v1|178476340453|0",
+        "reason_codes": [],
+        "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+        "evidence_gaps": [
+          "LISTING_MPN",
+          "MODEL_COMPATIBILITY_CORROBORATION"
+        ]
+      },
+      {
+        "part_number": "11417922930",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|178509780656|0",
+        "reason_codes": [
+          "DE_AFFILIATE_URL_UNAVAILABLE"
+        ],
+        "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+        "evidence_gaps": [
+          "LISTING_MPN",
+          "MODEL_COMPATIBILITY_CORROBORATION"
+        ]
+      },
+      {
+        "part_number": "11417922930",
+        "marketplace": "EBAY_DE",
+        "item_id": "v1|178509780656|0",
+        "reason_codes": [],
+        "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+        "evidence_gaps": [
+          "LISTING_MPN",
+          "MODEL_COMPATIBILITY_CORROBORATION"
+        ]
+      },
+      {
+        "part_number": "11431209701",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|178433525897|0",
+        "reason_codes": [
+          "DE_AFFILIATE_URL_UNAVAILABLE"
+        ],
+        "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+        "evidence_gaps": [
+          "LISTING_MPN",
+          "MODEL_COMPATIBILITY_CORROBORATION"
+        ]
+      },
+      {
+        "part_number": "11431209701",
+        "marketplace": "EBAY_DE",
+        "item_id": "v1|178433525897|0",
+        "reason_codes": [],
+        "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+        "evidence_gaps": [
+          "LISTING_MPN",
+          "MODEL_COMPATIBILITY_CORROBORATION"
+        ]
+      },
+      {
+        "part_number": "11431209701",
+        "marketplace": "EBAY_DE",
+        "item_id": "v1|168370836927|0",
+        "reason_codes": [],
+        "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+        "evidence_gaps": [
+          "LISTING_MPN",
+          "MODEL_COMPATIBILITY_CORROBORATION",
+          "SHIPPING_TO_NL"
+        ]
+      },
+      {
+        "part_number": "11431209701",
+        "marketplace": "EBAY_DE",
+        "item_id": "v1|168370837148|0",
+        "reason_codes": [],
+        "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+        "evidence_gaps": [
+          "LISTING_MPN",
+          "MODEL_COMPATIBILITY_CORROBORATION",
+          "SHIPPING_TO_NL"
+        ]
+      },
+      {
+        "part_number": "11436642402",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|389049501280|0",
+        "reason_codes": [
+          "DE_AFFILIATE_URL_UNAVAILABLE"
+        ],
+        "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+        "evidence_gaps": [
+          "LISTING_MPN",
+          "MODEL_COMPATIBILITY_CORROBORATION"
+        ]
+      },
+      {
+        "part_number": "11441214700",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|384609168446|0",
+        "reason_codes": [
+          "DE_AFFILIATE_URL_UNAVAILABLE"
+        ],
+        "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+        "evidence_gaps": [
+          "LISTING_MPN",
+          "MODEL_COMPATIBILITY_CORROBORATION"
+        ]
+      },
+      {
+        "part_number": "11450071601",
+        "marketplace": "EBAY_DE",
+        "item_id": "v1|168826193668|0",
+        "reason_codes": [],
+        "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+        "evidence_gaps": [
+          "LISTING_MPN",
+          "MODEL_COMPATIBILITY_CORROBORATION",
+          "SHIPPING_TO_NL"
+        ]
+      },
+      {
+        "part_number": "11450202603",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|178480011872|0",
+        "reason_codes": [
+          "DE_AFFILIATE_URL_UNAVAILABLE"
+        ],
+        "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+        "evidence_gaps": [
+          "LISTING_MPN",
+          "MODEL_COMPATIBILITY_CORROBORATION"
+        ]
+      },
+      {
+        "part_number": "11450343001",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|235879779951|0",
+        "reason_codes": [
+          "DE_AFFILIATE_URL_UNAVAILABLE"
+        ],
+        "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+        "evidence_gaps": [
+          "LISTING_MPN",
+          "MODEL_COMPATIBILITY_CORROBORATION"
+        ]
+      },
+      {
+        "part_number": "11451410901",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|177287789052|0",
+        "reason_codes": [
+          "DE_AFFILIATE_URL_UNAVAILABLE"
+        ],
+        "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+        "evidence_gaps": [
+          "LISTING_MPN",
+          "MODEL_COMPATIBILITY_CORROBORATION"
+        ]
+      },
+      {
+        "part_number": "11451410901",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|176611441738|0",
+        "reason_codes": [
+          "DE_AFFILIATE_URL_UNAVAILABLE"
+        ],
+        "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+        "evidence_gaps": [
+          "LISTING_MPN",
+          "MODEL_COMPATIBILITY_CORROBORATION"
+        ]
+      },
+      {
+        "part_number": "11451851902",
+        "marketplace": "EBAY_DE",
+        "item_id": "v1|168371814089|0",
+        "reason_codes": [],
+        "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+        "evidence_gaps": [
+          "LISTING_MPN",
+          "MODEL_COMPATIBILITY_CORROBORATION",
+          "SHIPPING_TO_NL"
+        ]
+      },
+      {
+        "part_number": "11451851902",
+        "marketplace": "EBAY_DE",
+        "item_id": "v1|168370855120|0",
+        "reason_codes": [],
+        "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+        "evidence_gaps": [
+          "LISTING_MPN",
+          "MODEL_COMPATIBILITY_CORROBORATION",
+          "SHIPPING_TO_NL"
+        ]
+      },
+      {
+        "part_number": "11456474800",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|178272948485|0",
+        "reason_codes": [
+          "DE_AFFILIATE_URL_UNAVAILABLE"
+        ],
+        "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+        "evidence_gaps": [
+          "LISTING_MPN",
+          "MODEL_COMPATIBILITY_CORROBORATION"
+        ]
+      },
+      {
+        "part_number": "11456474800",
+        "marketplace": "EBAY_DE",
+        "item_id": "v1|178272948485|0",
+        "reason_codes": [],
+        "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+        "evidence_gaps": [
+          "LISTING_MPN",
+          "MODEL_COMPATIBILITY_CORROBORATION"
+        ]
+      },
+      {
+        "part_number": "11456479100",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|178288250758|0",
+        "reason_codes": [
+          "DE_AFFILIATE_URL_UNAVAILABLE"
+        ],
+        "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+        "evidence_gaps": [
+          "LISTING_MPN",
+          "MODEL_COMPATIBILITY_CORROBORATION"
+        ]
+      },
+      {
+        "part_number": "11456479100",
+        "marketplace": "EBAY_DE",
+        "item_id": "v1|178288250758|0",
+        "reason_codes": [],
+        "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+        "evidence_gaps": [
+          "LISTING_MPN",
+          "MODEL_COMPATIBILITY_CORROBORATION"
+        ]
+      },
+      {
+        "part_number": "11457909100",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|287301221382|0",
+        "reason_codes": [
+          "DE_AFFILIATE_URL_UNAVAILABLE"
+        ],
+        "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+        "evidence_gaps": [
+          "LISTING_MPN",
+          "MODEL_COMPATIBILITY_CORROBORATION"
+        ]
+      },
+      {
+        "part_number": "11457909100",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|276476506497|0",
+        "reason_codes": [
+          "DE_AFFILIATE_URL_UNAVAILABLE"
+        ],
+        "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+        "evidence_gaps": [
+          "LISTING_MPN",
+          "MODEL_COMPATIBILITY_CORROBORATION"
+        ]
+      },
+      {
+        "part_number": "11457909100",
+        "marketplace": "EBAY_DE",
+        "item_id": "v1|287301221382|0",
+        "reason_codes": [],
+        "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+        "evidence_gaps": [
+          "LISTING_MPN",
+          "MODEL_COMPATIBILITY_CORROBORATION"
+        ]
+      },
+      {
+        "part_number": "11459671502",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|276641335964|0",
+        "reason_codes": [
+          "DE_AFFILIATE_URL_UNAVAILABLE"
+        ],
+        "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+        "evidence_gaps": [
+          "LISTING_MPN",
+          "MODEL_COMPATIBILITY_CORROBORATION"
+        ]
+      },
+      {
+        "part_number": "11459671502",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|276641389262|0",
+        "reason_codes": [
+          "DE_AFFILIATE_URL_UNAVAILABLE"
+        ],
+        "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+        "evidence_gaps": [
+          "LISTING_MPN",
+          "MODEL_COMPATIBILITY_CORROBORATION"
+        ]
+      },
+      {
+        "part_number": "11470209700",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|278229366062|0",
+        "reason_codes": [
+          "DE_AFFILIATE_URL_UNAVAILABLE"
+        ],
+        "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+        "evidence_gaps": [
+          "LISTING_MPN",
+          "MODEL_COMPATIBILITY_CORROBORATION"
+        ]
+      },
+      {
+        "part_number": "11470847401",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|298581997174|0",
+        "reason_codes": [
+          "DE_AFFILIATE_URL_UNAVAILABLE"
+        ],
+        "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+        "evidence_gaps": [
+          "LISTING_MPN",
+          "MODEL_COMPATIBILITY_CORROBORATION"
+        ]
+      },
+      {
+        "part_number": "11471313800",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|147693715910|0",
+        "reason_codes": [
+          "DE_AFFILIATE_URL_UNAVAILABLE"
+        ],
+        "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+        "evidence_gaps": [
+          "LISTING_MPN",
+          "MODEL_COMPATIBILITY_CORROBORATION"
+        ]
+      },
+      {
+        "part_number": "11471313800",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|146569943960|0",
+        "reason_codes": [],
+        "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+        "evidence_gaps": [
+          "LISTING_MPN",
+          "MODEL_COMPATIBILITY_CORROBORATION",
+          "SHIPPING_TO_DE"
+        ]
+      },
+      {
+        "part_number": "11471313800",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|147693715666|0",
+        "reason_codes": [],
+        "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+        "evidence_gaps": [
+          "LISTING_MPN",
+          "MODEL_COMPATIBILITY_CORROBORATION",
+          "SHIPPING_TO_DE"
+        ]
+      },
+      {
+        "part_number": "11471313800",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|147693715709|0",
+        "reason_codes": [],
+        "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+        "evidence_gaps": [
+          "LISTING_MPN",
+          "MODEL_COMPATIBILITY_CORROBORATION",
+          "SHIPPING_TO_DE"
+        ]
+      },
+      {
+        "part_number": "11471313800",
+        "marketplace": "EBAY_DE",
+        "item_id": "v1|147693715910|0",
+        "reason_codes": [],
+        "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+        "evidence_gaps": [
+          "LISTING_MPN",
+          "MODEL_COMPATIBILITY_CORROBORATION"
+        ]
+      },
+      {
+        "part_number": "11471313800",
+        "marketplace": "EBAY_DE",
+        "item_id": "v1|146229031280|0",
+        "reason_codes": [],
+        "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+        "evidence_gaps": [
+          "LISTING_MPN",
+          "MODEL_COMPATIBILITY_CORROBORATION"
+        ]
+      },
+      {
+        "part_number": "11471413200",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|276841166889|0",
+        "reason_codes": [
+          "DE_AFFILIATE_URL_UNAVAILABLE"
+        ],
+        "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+        "evidence_gaps": [
+          "LISTING_MPN",
+          "MODEL_COMPATIBILITY_CORROBORATION"
+        ]
+      },
+      {
+        "part_number": "11474321700",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|147693715650|0",
+        "reason_codes": [
+          "DE_AFFILIATE_URL_UNAVAILABLE"
+        ],
+        "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+        "evidence_gaps": [
+          "LISTING_MPN",
+          "MODEL_COMPATIBILITY_CORROBORATION"
+        ]
+      },
+      {
+        "part_number": "11474321700",
+        "marketplace": "EBAY_DE",
+        "item_id": "v1|147693715650|0",
+        "reason_codes": [],
+        "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+        "evidence_gaps": [
+          "LISTING_MPN",
+          "MODEL_COMPATIBILITY_CORROBORATION"
+        ]
+      },
+      {
+        "part_number": "11474321700",
+        "marketplace": "EBAY_DE",
+        "item_id": "v1|146108758446|0",
+        "reason_codes": [],
+        "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+        "evidence_gaps": [
+          "LISTING_MPN",
+          "MODEL_COMPATIBILITY_CORROBORATION"
+        ]
+      },
+      {
+        "part_number": "11477911900",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|278164156056|0",
+        "reason_codes": [
+          "DE_AFFILIATE_URL_UNAVAILABLE"
+        ],
+        "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+        "evidence_gaps": [
+          "LISTING_MPN",
+          "MODEL_COMPATIBILITY_CORROBORATION"
+        ]
+      },
+      {
+        "part_number": "30036559200",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|146911025321|0",
+        "reason_codes": [
+          "DE_AFFILIATE_URL_UNAVAILABLE"
+        ],
+        "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+        "evidence_gaps": [
+          "LISTING_MPN",
+          "MODEL_COMPATIBILITY_CORROBORATION"
+        ]
+      },
+      {
+        "part_number": "41261402800",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|175894453675|0",
+        "reason_codes": [
+          "DE_AFFILIATE_URL_UNAVAILABLE"
+        ],
+        "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+        "evidence_gaps": [
+          "LISTING_MPN",
+          "MODEL_COMPATIBILITY_CORROBORATION"
+        ]
+      },
+      {
+        "part_number": "41261402800",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|206342907025|0",
+        "reason_codes": [
+          "DE_AFFILIATE_URL_UNAVAILABLE"
+        ],
+        "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+        "evidence_gaps": [
+          "LISTING_MPN",
+          "MODEL_COMPATIBILITY_CORROBORATION"
+        ]
+      },
+      {
+        "part_number": "41261904000",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|287301211509|0",
+        "reason_codes": [
+          "DE_AFFILIATE_URL_UNAVAILABLE"
+        ],
+        "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+        "evidence_gaps": [
+          "LISTING_MPN",
+          "MODEL_COMPATIBILITY_CORROBORATION"
+        ]
+      },
+      {
+        "part_number": "41261904000",
+        "marketplace": "EBAY_DE",
+        "item_id": "v1|287301211509|0",
+        "reason_codes": [],
+        "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+        "evidence_gaps": [
+          "LISTING_MPN",
+          "MODEL_COMPATIBILITY_CORROBORATION"
+        ]
+      },
+      {
+        "part_number": "41264001001",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|206354877987|0",
+        "reason_codes": [
+          "DE_AFFILIATE_URL_UNAVAILABLE"
+        ],
+        "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+        "evidence_gaps": [
+          "LISTING_MPN",
+          "MODEL_COMPATIBILITY_CORROBORATION"
+        ]
+      },
+      {
+        "part_number": "41264001001",
+        "marketplace": "EBAY_DE",
+        "item_id": "v1|336935475000|0",
+        "reason_codes": [],
+        "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+        "evidence_gaps": [
+          "LISTING_MPN",
+          "MODEL_COMPATIBILITY_CORROBORATION",
+          "SHIPPING_TO_DE"
+        ]
+      },
+      {
+        "part_number": "41287106700",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|135885232399|0",
+        "reason_codes": [
+          "DE_AFFILIATE_URL_UNAVAILABLE"
+        ],
+        "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+        "evidence_gaps": [
+          "LISTING_MPN",
+          "MODEL_COMPATIBILITY_CORROBORATION"
+        ]
+      },
+      {
+        "part_number": "41287113200",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|287755247491|0",
+        "reason_codes": [
+          "DE_AFFILIATE_URL_UNAVAILABLE"
+        ],
+        "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+        "evidence_gaps": [
+          "LISTING_MPN",
+          "MODEL_COMPATIBILITY_CORROBORATION"
+        ]
+      },
+      {
+        "part_number": "41287113200",
+        "marketplace": "EBAY_DE",
+        "item_id": "v1|287755247491|0",
+        "reason_codes": [],
+        "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+        "evidence_gaps": [
+          "LISTING_MPN",
+          "MODEL_COMPATIBILITY_CORROBORATION"
+        ]
+      },
+      {
+        "part_number": "41401227100",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|167037701016|0",
+        "reason_codes": [
+          "DE_AFFILIATE_URL_UNAVAILABLE"
+        ],
+        "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+        "evidence_gaps": [
+          "LISTING_MPN",
+          "MODEL_COMPATIBILITY_CORROBORATION"
+        ]
+      },
+      {
+        "part_number": "41470071001",
+        "marketplace": "EBAY_DE",
+        "item_id": "v1|125665440514|0",
+        "reason_codes": [],
+        "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+        "evidence_gaps": [
+          "LISTING_MPN",
+          "MODEL_COMPATIBILITY_CORROBORATION"
+        ]
+      },
+      {
+        "part_number": "41471202201",
+        "marketplace": "EBAY_DE",
+        "item_id": "v1|188666061644|0",
+        "reason_codes": [],
+        "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+        "evidence_gaps": [
+          "LISTING_MPN",
+          "MODEL_COMPATIBILITY_CORROBORATION",
+          "SHIPPING_TO_DE"
+        ]
+      },
+      {
+        "part_number": "41471216605",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|226549343852|0",
+        "reason_codes": [
+          "DE_AFFILIATE_URL_UNAVAILABLE"
+        ],
+        "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+        "evidence_gaps": [
+          "LISTING_MPN",
+          "MODEL_COMPATIBILITY_CORROBORATION"
+        ]
+      },
+      {
+        "part_number": "41471400600",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|178204133008|0",
+        "reason_codes": [
+          "DE_AFFILIATE_URL_UNAVAILABLE"
+        ],
+        "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+        "evidence_gaps": [
+          "LISTING_MPN",
+          "MODEL_COMPATIBILITY_CORROBORATION"
+        ]
+      },
+      {
+        "part_number": "41471400600",
+        "marketplace": "EBAY_DE",
+        "item_id": "v1|178204133008|0",
+        "reason_codes": [],
+        "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+        "evidence_gaps": [
+          "LISTING_MPN",
+          "MODEL_COMPATIBILITY_CORROBORATION"
+        ]
+      },
+      {
+        "part_number": "41471400601",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|147714646430|0",
+        "reason_codes": [
+          "DE_AFFILIATE_URL_UNAVAILABLE"
+        ],
+        "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+        "evidence_gaps": [
+          "LISTING_MPN",
+          "MODEL_COMPATIBILITY_CORROBORATION"
+        ]
+      },
+      {
+        "part_number": "41471400601",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|287307204407|0",
+        "reason_codes": [
+          "DE_AFFILIATE_URL_UNAVAILABLE"
+        ],
+        "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+        "evidence_gaps": [
+          "LISTING_MPN",
+          "MODEL_COMPATIBILITY_CORROBORATION"
+        ]
+      },
+      {
+        "part_number": "41471400601",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|146569948299|0",
+        "reason_codes": [
+          "DE_AFFILIATE_URL_UNAVAILABLE"
+        ],
+        "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+        "evidence_gaps": [
+          "LISTING_MPN",
+          "MODEL_COMPATIBILITY_CORROBORATION"
+        ]
+      },
+      {
+        "part_number": "41471400601",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|147700519003|0",
+        "reason_codes": [
+          "DE_AFFILIATE_URL_UNAVAILABLE"
+        ],
+        "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+        "evidence_gaps": [
+          "LISTING_MPN",
+          "MODEL_COMPATIBILITY_CORROBORATION"
+        ]
+      },
+      {
+        "part_number": "41471400601",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|147707335235|0",
+        "reason_codes": [],
+        "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+        "evidence_gaps": [
+          "LISTING_MPN",
+          "MODEL_COMPATIBILITY_CORROBORATION",
+          "SHIPPING_TO_DE"
+        ]
+      },
+      {
+        "part_number": "41471400601",
+        "marketplace": "EBAY_DE",
+        "item_id": "v1|287307204407|0",
+        "reason_codes": [],
+        "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+        "evidence_gaps": [
+          "LISTING_MPN",
+          "MODEL_COMPATIBILITY_CORROBORATION"
+        ]
+      },
+      {
+        "part_number": "41471400601",
+        "marketplace": "EBAY_DE",
+        "item_id": "v1|147714646430|0",
+        "reason_codes": [],
+        "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+        "evidence_gaps": [
+          "LISTING_MPN",
+          "MODEL_COMPATIBILITY_CORROBORATION"
+        ]
+      },
+      {
+        "part_number": "41471400601",
+        "marketplace": "EBAY_DE",
+        "item_id": "v1|146562765677|0",
+        "reason_codes": [],
+        "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+        "evidence_gaps": [
+          "LISTING_MPN",
+          "MODEL_COMPATIBILITY_CORROBORATION"
+        ]
+      },
+      {
+        "part_number": "41471904012",
+        "marketplace": "EBAY_DE",
+        "item_id": "v1|336949902133|0",
+        "reason_codes": [],
+        "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+        "evidence_gaps": [
+          "LISTING_MPN",
+          "MODEL_COMPATIBILITY_CORROBORATION",
+          "SHIPPING_TO_DE"
+        ]
+      },
+      {
+        "part_number": "41474421600",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|203816404009|0",
+        "reason_codes": [
+          "DE_AFFILIATE_URL_UNAVAILABLE"
+        ],
+        "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+        "evidence_gaps": [
+          "LISTING_MPN",
+          "MODEL_COMPATIBILITY_CORROBORATION"
+        ]
+      },
+      {
+        "part_number": "41474421600",
+        "marketplace": "EBAY_DE",
+        "item_id": "v1|203816404009|0",
+        "reason_codes": [],
+        "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+        "evidence_gaps": [
+          "LISTING_MPN",
+          "MODEL_COMPATIBILITY_CORROBORATION"
+        ]
+      },
+      {
+        "part_number": "41477108200",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|287301214754|0",
+        "reason_codes": [
+          "DE_AFFILIATE_URL_UNAVAILABLE"
+        ],
+        "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+        "evidence_gaps": [
+          "LISTING_MPN",
+          "MODEL_COMPATIBILITY_CORROBORATION"
+        ]
+      },
+      {
+        "part_number": "41477108200",
+        "marketplace": "EBAY_DE",
+        "item_id": "v1|287301214754|0",
+        "reason_codes": [],
+        "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+        "evidence_gaps": [
+          "LISTING_MPN",
+          "MODEL_COMPATIBILITY_CORROBORATION"
+        ]
+      },
+      {
+        "part_number": "41477172701",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|178338157893|0",
+        "reason_codes": [
+          "DE_AFFILIATE_URL_UNAVAILABLE"
+        ],
+        "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+        "evidence_gaps": [
+          "LISTING_MPN",
+          "MODEL_COMPATIBILITY_CORROBORATION"
+        ]
+      },
+      {
+        "part_number": "41477172701",
+        "marketplace": "EBAY_DE",
+        "item_id": "v1|178338157893|0",
+        "reason_codes": [],
+        "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+        "evidence_gaps": [
+          "LISTING_MPN",
+          "MODEL_COMPATIBILITY_CORROBORATION"
+        ]
+      },
+      {
+        "part_number": "41477911700",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|287331727709|0",
+        "reason_codes": [
+          "DE_AFFILIATE_URL_UNAVAILABLE"
+        ],
+        "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+        "evidence_gaps": [
+          "LISTING_MPN",
+          "MODEL_COMPATIBILITY_CORROBORATION"
+        ]
+      },
+      {
+        "part_number": "41477911700",
+        "marketplace": "EBAY_DE",
+        "item_id": "v1|287331727709|0",
+        "reason_codes": [],
+        "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+        "evidence_gaps": [
+          "LISTING_MPN",
+          "MODEL_COMPATIBILITY_CORROBORATION"
+        ]
+      },
+      {
+        "part_number": "41800212500",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|147690571814|0",
+        "reason_codes": [
+          "DE_AFFILIATE_URL_UNAVAILABLE"
+        ],
+        "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+        "evidence_gaps": [
+          "LISTING_MPN",
+          "MODEL_COMPATIBILITY_CORROBORATION"
+        ]
+      },
+      {
+        "part_number": "41800212500",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|147690571857|0",
+        "reason_codes": [
+          "DE_AFFILIATE_URL_UNAVAILABLE"
+        ],
+        "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+        "evidence_gaps": [
+          "LISTING_MPN",
+          "MODEL_COMPATIBILITY_CORROBORATION"
+        ]
+      },
+      {
+        "part_number": "41800212500",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|147690571900|0",
+        "reason_codes": [
+          "DE_AFFILIATE_URL_UNAVAILABLE"
+        ],
+        "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+        "evidence_gaps": [
+          "LISTING_MPN",
+          "MODEL_COMPATIBILITY_CORROBORATION"
+        ]
+      },
+      {
+        "part_number": "41800212500",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|257681238625|0",
+        "reason_codes": [
+          "DE_AFFILIATE_URL_UNAVAILABLE"
+        ],
+        "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+        "evidence_gaps": [
+          "LISTING_MPN",
+          "MODEL_COMPATIBILITY_CORROBORATION"
+        ]
+      },
+      {
+        "part_number": "41800212500",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|146569947448|0",
+        "reason_codes": [
+          "DE_AFFILIATE_URL_UNAVAILABLE"
+        ],
+        "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+        "evidence_gaps": [
+          "LISTING_MPN",
+          "MODEL_COMPATIBILITY_CORROBORATION"
+        ]
+      },
+      {
+        "part_number": "41800212500",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|147647664675|0",
+        "reason_codes": [],
+        "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+        "evidence_gaps": [
+          "LISTING_MPN",
+          "MODEL_COMPATIBILITY_CORROBORATION",
+          "SHIPPING_TO_DE"
+        ]
+      },
+      {
+        "part_number": "41800212500",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|147690571805|0",
+        "reason_codes": [],
+        "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+        "evidence_gaps": [
+          "LISTING_MPN",
+          "MODEL_COMPATIBILITY_CORROBORATION",
+          "SHIPPING_TO_DE"
+        ]
+      },
+      {
+        "part_number": "41800212500",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|147690571896|0",
+        "reason_codes": [],
+        "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+        "evidence_gaps": [
+          "LISTING_MPN",
+          "MODEL_COMPATIBILITY_CORROBORATION",
+          "SHIPPING_TO_DE"
+        ]
+      },
+      {
+        "part_number": "41800212500",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|147690571916|0",
+        "reason_codes": [],
+        "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+        "evidence_gaps": [
+          "LISTING_MPN",
+          "MODEL_COMPATIBILITY_CORROBORATION",
+          "SHIPPING_TO_DE"
+        ]
+      },
+      {
+        "part_number": "41800212500",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|147690572064|0",
+        "reason_codes": [],
+        "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+        "evidence_gaps": [
+          "LISTING_MPN",
+          "MODEL_COMPATIBILITY_CORROBORATION",
+          "SHIPPING_TO_DE"
+        ]
+      },
+      {
+        "part_number": "41800212500",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|147695159425|0",
+        "reason_codes": [
+          "DE_AFFILIATE_URL_UNAVAILABLE"
+        ],
+        "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+        "evidence_gaps": [
+          "LISTING_MPN",
+          "MODEL_COMPATIBILITY_CORROBORATION"
+        ]
+      },
+      {
+        "part_number": "41800212500",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|147707335367|0",
+        "reason_codes": [
+          "DE_AFFILIATE_URL_UNAVAILABLE"
+        ],
+        "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+        "evidence_gaps": [
+          "LISTING_MPN",
+          "MODEL_COMPATIBILITY_CORROBORATION"
+        ]
+      },
+      {
+        "part_number": "41800212500",
+        "marketplace": "EBAY_DE",
+        "item_id": "v1|147690571814|0",
+        "reason_codes": [],
+        "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+        "evidence_gaps": [
+          "LISTING_MPN",
+          "MODEL_COMPATIBILITY_CORROBORATION"
+        ]
+      },
+      {
+        "part_number": "41800212500",
+        "marketplace": "EBAY_DE",
+        "item_id": "v1|147690571857|0",
+        "reason_codes": [],
+        "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+        "evidence_gaps": [
+          "LISTING_MPN",
+          "MODEL_COMPATIBILITY_CORROBORATION"
+        ]
+      },
+      {
+        "part_number": "41800212500",
+        "marketplace": "EBAY_DE",
+        "item_id": "v1|147690571900|0",
+        "reason_codes": [],
+        "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+        "evidence_gaps": [
+          "LISTING_MPN",
+          "MODEL_COMPATIBILITY_CORROBORATION"
+        ]
+      },
+      {
+        "part_number": "41800212500",
+        "marketplace": "EBAY_DE",
+        "item_id": "v1|147647482051|0",
+        "reason_codes": [],
+        "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+        "evidence_gaps": [
+          "LISTING_MPN",
+          "MODEL_COMPATIBILITY_CORROBORATION"
+        ]
+      },
+      {
+        "part_number": "41800212500",
+        "marketplace": "EBAY_DE",
+        "item_id": "v1|147647479774|0",
+        "reason_codes": [],
+        "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+        "evidence_gaps": [
+          "LISTING_MPN",
+          "MODEL_COMPATIBILITY_CORROBORATION"
+        ]
+      },
+      {
+        "part_number": "41800212500",
+        "marketplace": "EBAY_DE",
+        "item_id": "v1|147647477997|0",
+        "reason_codes": [],
+        "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+        "evidence_gaps": [
+          "LISTING_MPN",
+          "MODEL_COMPATIBILITY_CORROBORATION"
+        ]
+      },
+      {
+        "part_number": "41800212500",
+        "marketplace": "EBAY_DE",
+        "item_id": "v1|146486158424|0",
+        "reason_codes": [],
+        "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+        "evidence_gaps": [
+          "LISTING_MPN",
+          "MODEL_COMPATIBILITY_CORROBORATION"
+        ]
+      },
+      {
+        "part_number": "41801210803",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|156495827977|0",
+        "reason_codes": [
+          "DE_AFFILIATE_URL_UNAVAILABLE"
+        ],
+        "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+        "evidence_gaps": [
+          "LISTING_MPN",
+          "MODEL_COMPATIBILITY_CORROBORATION"
+        ]
+      },
+      {
+        "part_number": "41801210803",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|154767313995|0",
+        "reason_codes": [
+          "DE_AFFILIATE_URL_UNAVAILABLE"
+        ],
+        "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+        "evidence_gaps": [
+          "LISTING_MPN",
+          "MODEL_COMPATIBILITY_CORROBORATION"
+        ]
+      },
+      {
+        "part_number": "41801223002",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|178285163574|0",
+        "reason_codes": [
+          "DE_AFFILIATE_URL_UNAVAILABLE"
+        ],
+        "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+        "evidence_gaps": [
+          "LISTING_MPN",
+          "MODEL_COMPATIBILITY_CORROBORATION"
+        ]
+      },
+      {
+        "part_number": "41801223002",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|178496064379|0",
+        "reason_codes": [
+          "DE_AFFILIATE_URL_UNAVAILABLE"
+        ],
+        "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+        "evidence_gaps": [
+          "LISTING_MPN",
+          "MODEL_COMPATIBILITY_CORROBORATION"
+        ]
+      },
+      {
+        "part_number": "41801223002",
+        "marketplace": "EBAY_DE",
+        "item_id": "v1|178285163574|0",
+        "reason_codes": [],
+        "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+        "evidence_gaps": [
+          "LISTING_MPN",
+          "MODEL_COMPATIBILITY_CORROBORATION"
+        ]
+      },
+      {
+        "part_number": "41801223002",
+        "marketplace": "EBAY_DE",
+        "item_id": "v1|178496064379|0",
+        "reason_codes": [],
+        "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+        "evidence_gaps": [
+          "LISTING_MPN",
+          "MODEL_COMPATIBILITY_CORROBORATION"
+        ]
+      },
+      {
+        "part_number": "41801227100",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|156558199120|0",
+        "reason_codes": [
+          "DE_AFFILIATE_URL_UNAVAILABLE"
+        ],
+        "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+        "evidence_gaps": [
+          "LISTING_MPN",
+          "MODEL_COMPATIBILITY_CORROBORATION"
+        ]
+      },
+      {
+        "part_number": "41801227100",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|155826606690|0",
+        "reason_codes": [
+          "DE_AFFILIATE_URL_UNAVAILABLE"
+        ],
+        "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+        "evidence_gaps": [
+          "LISTING_MPN",
+          "MODEL_COMPATIBILITY_CORROBORATION"
+        ]
+      },
+      {
+        "part_number": "41801227100",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|166368835252|0",
+        "reason_codes": [
+          "DE_AFFILIATE_URL_UNAVAILABLE"
+        ],
+        "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+        "evidence_gaps": [
+          "LISTING_MPN",
+          "MODEL_COMPATIBILITY_CORROBORATION"
+        ]
+      },
+      {
+        "part_number": "41801227100",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|166368835928|0",
+        "reason_codes": [
+          "DE_AFFILIATE_URL_UNAVAILABLE"
+        ],
+        "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+        "evidence_gaps": [
+          "LISTING_MPN",
+          "MODEL_COMPATIBILITY_CORROBORATION"
+        ]
+      },
+      {
+        "part_number": "42411202202",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|178469739638|0",
+        "reason_codes": [
+          "DE_AFFILIATE_URL_UNAVAILABLE"
+        ],
+        "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+        "evidence_gaps": [
+          "LISTING_MPN",
+          "MODEL_COMPATIBILITY_CORROBORATION"
+        ]
+      },
+      {
+        "part_number": "42411202202",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|147663413320|0",
+        "reason_codes": [
+          "DE_AFFILIATE_URL_UNAVAILABLE"
+        ],
+        "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+        "evidence_gaps": [
+          "LISTING_MPN",
+          "MODEL_COMPATIBILITY_CORROBORATION"
+        ]
+      },
+      {
+        "part_number": "42411202202",
+        "marketplace": "EBAY_DE",
+        "item_id": "v1|147663413320|0",
+        "reason_codes": [],
+        "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+        "evidence_gaps": [
+          "LISTING_MPN",
+          "MODEL_COMPATIBILITY_CORROBORATION"
+        ]
+      },
+      {
+        "part_number": "42411202202",
+        "marketplace": "EBAY_DE",
+        "item_id": "v1|178469739638|0",
+        "reason_codes": [],
+        "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+        "evidence_gaps": [
+          "LISTING_MPN",
+          "MODEL_COMPATIBILITY_CORROBORATION"
+        ]
+      },
+      {
+        "part_number": "42411210800",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|156636734251|0",
+        "reason_codes": [
+          "DE_AFFILIATE_URL_UNAVAILABLE"
+        ],
+        "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+        "evidence_gaps": [
+          "LISTING_MPN",
+          "MODEL_COMPATIBILITY_CORROBORATION"
+        ]
+      },
+      {
+        "part_number": "42411227100",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|156636737397|0",
+        "reason_codes": [
+          "DE_AFFILIATE_URL_UNAVAILABLE"
+        ],
+        "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+        "evidence_gaps": [
+          "LISTING_MPN",
+          "MODEL_COMPATIBILITY_CORROBORATION"
+        ]
+      },
+      {
+        "part_number": "42411400601",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|147714646367|0",
+        "reason_codes": [
+          "DE_AFFILIATE_URL_UNAVAILABLE"
+        ],
+        "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+        "evidence_gaps": [
+          "LISTING_MPN",
+          "MODEL_COMPATIBILITY_CORROBORATION"
+        ]
+      },
+      {
+        "part_number": "42411400601",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|128031875417|0",
+        "reason_codes": [
+          "DE_AFFILIATE_URL_UNAVAILABLE"
+        ],
+        "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+        "evidence_gaps": [
+          "LISTING_MPN",
+          "MODEL_COMPATIBILITY_CORROBORATION"
+        ]
+      },
+      {
+        "part_number": "42411400601",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|146569946062|0",
+        "reason_codes": [],
+        "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+        "evidence_gaps": [
+          "LISTING_MPN",
+          "MODEL_COMPATIBILITY_CORROBORATION",
+          "SHIPPING_TO_DE"
+        ]
+      },
+      {
+        "part_number": "42411400601",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|147707335434|0",
+        "reason_codes": [],
+        "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+        "evidence_gaps": [
+          "LISTING_MPN",
+          "MODEL_COMPATIBILITY_CORROBORATION",
+          "SHIPPING_TO_DE"
+        ]
+      },
+      {
+        "part_number": "42411400601",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|147714646232|0",
+        "reason_codes": [],
+        "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+        "evidence_gaps": [
+          "LISTING_MPN",
+          "MODEL_COMPATIBILITY_CORROBORATION",
+          "SHIPPING_TO_DE"
+        ]
+      },
+      {
+        "part_number": "42411400601",
+        "marketplace": "EBAY_DE",
+        "item_id": "v1|147714646367|0",
+        "reason_codes": [],
+        "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+        "evidence_gaps": [
+          "LISTING_MPN",
+          "MODEL_COMPATIBILITY_CORROBORATION"
+        ]
+      },
+      {
+        "part_number": "42411400601",
+        "marketplace": "EBAY_DE",
+        "item_id": "v1|146403734947|0",
+        "reason_codes": [],
+        "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+        "evidence_gaps": [
+          "LISTING_MPN",
+          "MODEL_COMPATIBILITY_CORROBORATION"
+        ]
+      },
+      {
+        "part_number": "42411400605",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|166365802197|0",
+        "reason_codes": [
+          "DE_AFFILIATE_URL_UNAVAILABLE"
+        ],
+        "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+        "evidence_gaps": [
+          "LISTING_MPN",
+          "MODEL_COMPATIBILITY_CORROBORATION"
+        ]
+      },
+      {
+        "part_number": "42411400605",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|155782824069|0",
+        "reason_codes": [
+          "DE_AFFILIATE_URL_UNAVAILABLE"
+        ],
+        "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+        "evidence_gaps": [
+          "LISTING_MPN",
+          "MODEL_COMPATIBILITY_CORROBORATION"
+        ]
+      },
+      {
+        "part_number": "42411824201",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|397625291026|0",
+        "reason_codes": [
+          "DE_AFFILIATE_URL_UNAVAILABLE"
+        ],
+        "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+        "evidence_gaps": [
+          "LISTING_MPN",
+          "MODEL_COMPATIBILITY_CORROBORATION"
+        ]
+      },
+      {
+        "part_number": "42414051000",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|147695159147|0",
+        "reason_codes": [
+          "DE_AFFILIATE_URL_UNAVAILABLE"
+        ],
+        "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+        "evidence_gaps": [
+          "LISTING_MPN",
+          "MODEL_COMPATIBILITY_CORROBORATION"
+        ]
+      },
+      {
+        "part_number": "42414051000",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|147714646456|0",
+        "reason_codes": [
+          "DE_AFFILIATE_URL_UNAVAILABLE"
+        ],
+        "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+        "evidence_gaps": [
+          "LISTING_MPN",
+          "MODEL_COMPATIBILITY_CORROBORATION"
+        ]
+      },
+      {
+        "part_number": "42414051000",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|146894963839|0",
+        "reason_codes": [
+          "DE_AFFILIATE_URL_UNAVAILABLE"
+        ],
+        "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+        "evidence_gaps": [
+          "LISTING_MPN",
+          "MODEL_COMPATIBILITY_CORROBORATION"
+        ]
+      },
+      {
+        "part_number": "42414051000",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|146900156378|0",
+        "reason_codes": [],
+        "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+        "evidence_gaps": [
+          "LISTING_MPN",
+          "MODEL_COMPATIBILITY_CORROBORATION",
+          "SHIPPING_TO_DE"
+        ]
+      },
+      {
+        "part_number": "42414051000",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|147696578172|0",
+        "reason_codes": [
+          "DE_AFFILIATE_URL_UNAVAILABLE"
+        ],
+        "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+        "evidence_gaps": [
+          "LISTING_MPN",
+          "MODEL_COMPATIBILITY_CORROBORATION"
+        ]
+      },
+      {
+        "part_number": "42414051000",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|147700519693|0",
+        "reason_codes": [],
+        "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+        "evidence_gaps": [
+          "LISTING_MPN",
+          "MODEL_COMPATIBILITY_CORROBORATION",
+          "SHIPPING_TO_DE"
+        ]
+      },
+      {
+        "part_number": "42414051000",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|147704585901|0",
+        "reason_codes": [],
+        "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+        "evidence_gaps": [
+          "LISTING_MPN",
+          "MODEL_COMPATIBILITY_CORROBORATION",
+          "SHIPPING_TO_DE"
+        ]
+      },
+      {
+        "part_number": "42414051000",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|147707335497|0",
+        "reason_codes": [],
+        "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+        "evidence_gaps": [
+          "LISTING_MPN",
+          "MODEL_COMPATIBILITY_CORROBORATION",
+          "SHIPPING_TO_DE"
+        ]
+      },
+      {
+        "part_number": "42414051000",
+        "marketplace": "EBAY_DE",
+        "item_id": "v1|147695159147|0",
+        "reason_codes": [],
+        "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+        "evidence_gaps": [
+          "LISTING_MPN",
+          "MODEL_COMPATIBILITY_CORROBORATION"
+        ]
+      },
+      {
+        "part_number": "42414051000",
+        "marketplace": "EBAY_DE",
+        "item_id": "v1|147714646456|0",
+        "reason_codes": [],
+        "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+        "evidence_gaps": [
+          "LISTING_MPN",
+          "MODEL_COMPATIBILITY_CORROBORATION"
+        ]
+      },
+      {
+        "part_number": "42414051000",
+        "marketplace": "EBAY_DE",
+        "item_id": "v1|146894765847|0",
+        "reason_codes": [],
+        "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+        "evidence_gaps": [
+          "LISTING_MPN",
+          "MODEL_COMPATIBILITY_CORROBORATION"
+        ]
+      },
+      {
+        "part_number": "42414051000",
+        "marketplace": "EBAY_DE",
+        "item_id": "v1|146899585301|0",
+        "reason_codes": [],
+        "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+        "evidence_gaps": [
+          "LISTING_MPN",
+          "MODEL_COMPATIBILITY_CORROBORATION"
+        ]
+      },
+      {
+        "part_number": "42417922900",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|306831518536|0",
+        "reason_codes": [
+          "DE_AFFILIATE_URL_UNAVAILABLE"
+        ],
+        "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+        "evidence_gaps": [
+          "LISTING_MPN",
+          "MODEL_COMPATIBILITY_CORROBORATION"
+        ]
+      },
+      {
+        "part_number": "42417922900",
+        "marketplace": "EBAY_DE",
+        "item_id": "v1|306831518536|0",
+        "reason_codes": [],
+        "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+        "evidence_gaps": [
+          "LISTING_MPN",
+          "MODEL_COMPATIBILITY_CORROBORATION"
+        ]
+      },
+      {
+        "part_number": "42421227100",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|156495829376|0",
+        "reason_codes": [
+          "DE_AFFILIATE_URL_UNAVAILABLE"
+        ],
+        "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+        "evidence_gaps": [
+          "LISTING_MPN",
+          "MODEL_COMPATIBILITY_CORROBORATION"
+        ]
+      },
+      {
+        "part_number": "42821412900",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|396231022874|0",
+        "reason_codes": [
+          "DE_AFFILIATE_URL_UNAVAILABLE"
+        ],
+        "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+        "evidence_gaps": [
+          "LISTING_MPN",
+          "MODEL_COMPATIBILITY_CORROBORATION"
+        ]
+      },
+      {
+        "part_number": "42821412900",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|277439816377|0",
+        "reason_codes": [
+          "DE_AFFILIATE_URL_UNAVAILABLE"
+        ],
+        "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+        "evidence_gaps": [
+          "LISTING_MPN",
+          "MODEL_COMPATIBILITY_CORROBORATION"
+        ]
+      },
+      {
+        "part_number": "42821827801",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|224372568467|0",
+        "reason_codes": [
+          "DE_AFFILIATE_URL_UNAVAILABLE"
+        ],
+        "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+        "evidence_gaps": [
+          "LISTING_MPN",
+          "MODEL_COMPATIBILITY_CORROBORATION"
+        ]
+      },
+      {
+        "part_number": "42821827801",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|295668292494|0",
+        "reason_codes": [
+          "DE_AFFILIATE_URL_UNAVAILABLE"
+        ],
+        "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+        "evidence_gaps": [
+          "LISTING_MPN",
+          "MODEL_COMPATIBILITY_CORROBORATION"
+        ]
+      },
+      {
+        "part_number": "42821827802",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|224400074273|0",
+        "reason_codes": [
+          "DE_AFFILIATE_URL_UNAVAILABLE"
+        ],
+        "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+        "evidence_gaps": [
+          "LISTING_MPN",
+          "MODEL_COMPATIBILITY_CORROBORATION"
+        ]
+      },
+      {
+        "part_number": "42827010700",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|276398988333|0",
+        "reason_codes": [
+          "DE_AFFILIATE_URL_UNAVAILABLE"
+        ],
+        "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+        "evidence_gaps": [
+          "LISTING_MPN",
+          "MODEL_COMPATIBILITY_CORROBORATION"
+        ]
+      },
+      {
+        "part_number": "42827010700",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|397319376225|0",
+        "reason_codes": [
+          "DE_AFFILIATE_URL_UNAVAILABLE"
+        ],
+        "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+        "evidence_gaps": [
+          "LISTING_MPN",
+          "MODEL_COMPATIBILITY_CORROBORATION"
+        ]
+      },
+      {
+        "part_number": "42827063221",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|256995609200|0",
+        "reason_codes": [
+          "DE_AFFILIATE_URL_UNAVAILABLE"
+        ],
+        "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+        "evidence_gaps": [
+          "LISTING_MPN",
+          "MODEL_COMPATIBILITY_CORROBORATION"
+        ]
+      },
+      {
+        "part_number": "42827063221",
+        "marketplace": "EBAY_DE",
+        "item_id": "v1|256995609200|0",
+        "reason_codes": [],
+        "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+        "evidence_gaps": [
+          "LISTING_MPN",
+          "MODEL_COMPATIBILITY_CORROBORATION"
+        ]
+      },
+      {
+        "part_number": "42827109300",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|178258116418|0",
+        "reason_codes": [
+          "DE_AFFILIATE_URL_UNAVAILABLE"
+        ],
+        "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+        "evidence_gaps": [
+          "LISTING_MPN",
+          "MODEL_COMPATIBILITY_CORROBORATION"
+        ]
+      },
+      {
+        "part_number": "42827407100",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|178258112283|0",
+        "reason_codes": [
+          "DE_AFFILIATE_URL_UNAVAILABLE"
+        ],
+        "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+        "evidence_gaps": [
+          "LISTING_MPN",
+          "MODEL_COMPATIBILITY_CORROBORATION"
+        ]
+      },
+      {
+        "part_number": "42827407101",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|226484035557|0",
+        "reason_codes": [
+          "DE_AFFILIATE_URL_UNAVAILABLE"
+        ],
+        "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+        "evidence_gaps": [
+          "LISTING_MPN",
+          "MODEL_COMPATIBILITY_CORROBORATION"
+        ]
+      },
+      {
+        "part_number": "42827407101",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|178258106060|0",
+        "reason_codes": [
+          "DE_AFFILIATE_URL_UNAVAILABLE"
+        ],
+        "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+        "evidence_gaps": [
+          "LISTING_MPN",
+          "MODEL_COMPATIBILITY_CORROBORATION"
+        ]
+      },
+      {
+        "part_number": "42827407101",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|358446840145|0",
+        "reason_codes": [
+          "DE_AFFILIATE_URL_UNAVAILABLE"
+        ],
+        "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+        "evidence_gaps": [
+          "LISTING_MPN",
+          "MODEL_COMPATIBILITY_CORROBORATION"
+        ]
+      },
+      {
+        "part_number": "42827900302",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|157548225817|0",
+        "reason_codes": [
+          "DE_AFFILIATE_URL_UNAVAILABLE"
+        ],
+        "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+        "evidence_gaps": [
+          "LISTING_MPN",
+          "MODEL_COMPATIBILITY_CORROBORATION"
+        ]
+      },
+      {
+        "part_number": "56050071030",
+        "marketplace": "EBAY_DE",
+        "item_id": "v1|167624897107|0",
+        "reason_codes": [],
+        "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+        "evidence_gaps": [
+          "LISTING_MPN",
+          "MODEL_COMPATIBILITY_CORROBORATION",
+          "SHIPPING_TO_DE"
+        ]
+      },
+      {
+        "part_number": "90223410650",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|276915435004|0",
+        "reason_codes": [
+          "DE_AFFILIATE_URL_UNAVAILABLE"
+        ],
+        "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+        "evidence_gaps": [
+          "LISTING_MPN",
+          "MODEL_COMPATIBILITY_CORROBORATION"
+        ]
+      },
+      {
+        "part_number": "90223410650",
+        "marketplace": "EBAY_DE",
+        "item_id": "v1|168372015937|0",
+        "reason_codes": [],
+        "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+        "evidence_gaps": [
+          "LISTING_MPN",
+          "MODEL_COMPATIBILITY_CORROBORATION",
+          "SHIPPING_TO_NL"
+        ]
+      },
+      {
+        "part_number": "90223460658",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|354270815833|0",
+        "reason_codes": [
+          "DE_AFFILIATE_URL_UNAVAILABLE"
+        ],
+        "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+        "evidence_gaps": [
+          "LISTING_MPN",
+          "MODEL_COMPATIBILITY_CORROBORATION"
+        ]
+      },
+      {
+        "part_number": "90223990950",
+        "marketplace": "EBAY_DE",
+        "item_id": "v1|168372013118|0",
+        "reason_codes": [],
+        "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+        "evidence_gaps": [
+          "LISTING_MPN",
+          "MODEL_COMPATIBILITY_CORROBORATION",
+          "SHIPPING_TO_NL"
+        ]
+      },
+      {
+        "part_number": "90225001051",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|147693715877|0",
+        "reason_codes": [
+          "DE_AFFILIATE_URL_UNAVAILABLE"
+        ],
+        "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+        "evidence_gaps": [
+          "LISTING_MPN",
+          "MODEL_COMPATIBILITY_CORROBORATION"
+        ]
+      },
+      {
+        "part_number": "90225001051",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|326542316197|0",
+        "reason_codes": [
+          "DE_AFFILIATE_URL_UNAVAILABLE"
+        ],
+        "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+        "evidence_gaps": [
+          "LISTING_MPN",
+          "MODEL_COMPATIBILITY_CORROBORATION"
+        ]
+      },
+      {
+        "part_number": "90225001051",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|800525867725|0",
+        "reason_codes": [
+          "DE_AFFILIATE_URL_UNAVAILABLE"
+        ],
+        "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+        "evidence_gaps": [
+          "LISTING_MPN",
+          "MODEL_COMPATIBILITY_CORROBORATION"
+        ]
+      },
+      {
+        "part_number": "90225001051",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|146569943674|0",
+        "reason_codes": [],
+        "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+        "evidence_gaps": [
+          "LISTING_MPN",
+          "MODEL_COMPATIBILITY_CORROBORATION",
+          "SHIPPING_TO_DE"
+        ]
+      },
+      {
+        "part_number": "90225001051",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|147693715635|0",
+        "reason_codes": [],
+        "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+        "evidence_gaps": [
+          "LISTING_MPN",
+          "MODEL_COMPATIBILITY_CORROBORATION",
+          "SHIPPING_TO_DE"
+        ]
+      },
+      {
+        "part_number": "90225001051",
+        "marketplace": "EBAY_DE",
+        "item_id": "v1|147693715877|0",
+        "reason_codes": [],
+        "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+        "evidence_gaps": [
+          "LISTING_MPN",
+          "MODEL_COMPATIBILITY_CORROBORATION"
+        ]
+      },
+      {
+        "part_number": "90225001051",
+        "marketplace": "EBAY_DE",
+        "item_id": "v1|146108687055|0",
+        "reason_codes": [],
+        "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+        "evidence_gaps": [
+          "LISTING_MPN",
+          "MODEL_COMPATIBILITY_CORROBORATION"
+        ]
+      },
+      {
+        "part_number": "90744783005",
+        "marketplace": "EBAY_DE",
+        "item_id": "v1|168371763498|0",
+        "reason_codes": [],
+        "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+        "evidence_gaps": [
+          "LISTING_MPN",
+          "MODEL_COMPATIBILITY_CORROBORATION",
+          "SHIPPING_TO_NL"
+        ]
+      },
+      {
+        "part_number": "90744784705",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|276832136451|0",
+        "reason_codes": [
+          "DE_AFFILIATE_URL_UNAVAILABLE"
+        ],
+        "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+        "evidence_gaps": [
+          "LISTING_MPN",
+          "MODEL_COMPATIBILITY_CORROBORATION"
+        ]
+      },
+      {
+        "part_number": "90754783022",
+        "marketplace": "EBAY_DE",
+        "item_id": "v1|168371763464|0",
+        "reason_codes": [],
+        "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+        "evidence_gaps": [
+          "LISTING_MPN",
+          "MODEL_COMPATIBILITY_CORROBORATION",
+          "SHIPPING_TO_NL"
+        ]
+      },
+      {
+        "part_number": "90754784720",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|128034925329|0",
+        "reason_codes": [
+          "DE_AFFILIATE_URL_UNAVAILABLE"
+        ],
+        "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+        "evidence_gaps": [
+          "LISTING_MPN",
+          "MODEL_COMPATIBILITY_CORROBORATION"
+        ]
+      },
+      {
+        "part_number": "90764782996",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|264734282660|0",
+        "reason_codes": [
+          "DE_AFFILIATE_URL_UNAVAILABLE"
+        ],
+        "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+        "evidence_gaps": [
+          "LISTING_MPN",
+          "MODEL_COMPATIBILITY_CORROBORATION"
+        ]
+      },
+      {
+        "part_number": "90764782996",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|155802224711|0",
+        "reason_codes": [
+          "DE_AFFILIATE_URL_UNAVAILABLE"
+        ],
+        "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+        "evidence_gaps": [
+          "LISTING_MPN",
+          "MODEL_COMPATIBILITY_CORROBORATION"
+        ]
+      },
+      {
+        "part_number": "90764782996",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|155802224758|0",
+        "reason_codes": [
+          "DE_AFFILIATE_URL_UNAVAILABLE"
+        ],
+        "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+        "evidence_gaps": [
+          "LISTING_MPN",
+          "MODEL_COMPATIBILITY_CORROBORATION"
+        ]
+      },
+      {
+        "part_number": "90764782996",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|167130976139|0",
+        "reason_codes": [
+          "DE_AFFILIATE_URL_UNAVAILABLE"
+        ],
+        "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+        "evidence_gaps": [
+          "LISTING_MPN",
+          "MODEL_COMPATIBILITY_CORROBORATION"
+        ]
+      },
+      {
+        "part_number": "92122600700",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|298604344334|0",
+        "reason_codes": [
+          "DE_AFFILIATE_URL_UNAVAILABLE"
+        ],
+        "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+        "evidence_gaps": [
+          "LISTING_MPN",
+          "MODEL_COMPATIBILITY_CORROBORATION"
+        ]
+      },
+      {
+        "part_number": "93070210100",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|298484584303|0",
+        "reason_codes": [
+          "DE_AFFILIATE_URL_UNAVAILABLE"
+        ],
+        "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+        "evidence_gaps": [
+          "LISTING_MPN",
+          "MODEL_COMPATIBILITY_CORROBORATION"
+        ]
+      },
+      {
+        "part_number": "93714702600",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|287066236141|0",
+        "reason_codes": [
+          "DE_AFFILIATE_URL_UNAVAILABLE"
+        ],
+        "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+        "evidence_gaps": [
+          "LISTING_MPN",
+          "MODEL_COMPATIBILITY_CORROBORATION"
+        ]
+      },
+      {
+        "part_number": "93714702683",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|203825066506|0",
+        "reason_codes": [
+          "DE_AFFILIATE_URL_UNAVAILABLE"
+        ],
+        "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+        "evidence_gaps": [
+          "LISTING_MPN",
+          "MODEL_COMPATIBILITY_CORROBORATION"
+        ]
+      },
+      {
+        "part_number": "93714702683",
+        "marketplace": "EBAY_DE",
+        "item_id": "v1|203825066506|0",
+        "reason_codes": [],
+        "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+        "evidence_gaps": [
+          "LISTING_MPN",
+          "MODEL_COMPATIBILITY_CORROBORATION"
+        ]
+      },
+      {
+        "part_number": "94080214530",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|178516098212|0",
+        "reason_codes": [
+          "DE_AFFILIATE_URL_UNAVAILABLE"
+        ],
+        "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+        "evidence_gaps": [
+          "LISTING_MPN",
+          "MODEL_COMPATIBILITY_CORROBORATION"
+        ]
+      },
+      {
+        "part_number": "94080214530",
+        "marketplace": "EBAY_DE",
+        "item_id": "v1|178516098212|0",
+        "reason_codes": [],
+        "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+        "evidence_gaps": [
+          "LISTING_MPN",
+          "MODEL_COMPATIBILITY_CORROBORATION"
+        ]
+      }
+    ],
+    "rejected_rows": [
+      {
+        "part_number": "11226470601",
+        "marketplace": "EBAY_DE",
+        "item_id": "v1|155445315507|0",
+        "reason_codes": [
+          "CONFLICTING_MPN",
+          "CONTRADICTORY_MATCH"
+        ]
+      },
+      {
+        "part_number": "41261904000",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|371682339451|641301578710",
+        "reason_codes": [
+          "CONFLICTING_MPN",
+          "CONTRADICTORY_MATCH"
+        ]
+      },
+      {
+        "part_number": "41261904000",
+        "marketplace": "EBAY_DE",
+        "item_id": "v1|372008701114|641256979166",
+        "reason_codes": [
+          "CONFLICTING_MPN",
+          "CONTRADICTORY_MATCH"
+        ]
+      },
+      {
+        "part_number": "41261904000",
+        "marketplace": "EBAY_DE",
+        "item_id": "v1|371682339451|641301578710",
+        "reason_codes": [
+          "CONFLICTING_MPN",
+          "CONTRADICTORY_MATCH"
+        ]
+      },
+      {
+        "part_number": "41471904012",
+        "marketplace": "EBAY_DE",
+        "item_id": "v1|307013646957|0",
+        "reason_codes": [
+          "CONFLICTING_MPN",
+          "CONTRADICTORY_MATCH"
+        ]
+      },
+      {
+        "part_number": "41471904012",
+        "marketplace": "EBAY_DE",
+        "item_id": "v1|307013646965|0",
+        "reason_codes": [
+          "CONFLICTING_MPN",
+          "CONTRADICTORY_MATCH"
+        ]
+      },
+      {
+        "part_number": "42827900301",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|206701687233|0",
+        "reason_codes": [
+          "CONFLICTING_MPN",
+          "CONTRADICTORY_MATCH"
+        ]
+      },
+      {
+        "part_number": "42827900301",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|840125107118|0",
+        "reason_codes": [
+          "CONFLICTING_MPN",
+          "CONTRADICTORY_MATCH"
+        ]
+      },
+      {
+        "part_number": "42827900301",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|147680642284|0",
+        "reason_codes": [
+          "CONFLICTING_MPN",
+          "CONTRADICTORY_MATCH"
+        ]
+      },
+      {
+        "part_number": "42827900301",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|206305647567|0",
+        "reason_codes": [
+          "CONFLICTING_MPN",
+          "CONTRADICTORY_MATCH"
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,169 @@
+{
+  "part_number": "00009673454",
+  "phase123_group": "P0",
+  "phase124_group": "P0",
+  "phase123_rank": 210,
+  "phase123_status": "NOT_STARTED",
+  "planned_at": "2026-12-17T03:49:28.504Z",
+  "plan": [
+    "0000 967 3454"
+  ],
+  "marketplaces": {
+    "EBAY_NL:NL": {
+      "planned_queries": [
+        {
+          "query": "0000 967 3454",
+          "status": "DONE",
+          "attempts": 1,
+          "last_attempt_at": "2026-12-17T08:46:59.549Z",
+          "completed_at": "2026-12-17T08:47:00.544Z"
+        }
+      ],
+      "answered_queries": [
+        "0000 967 3454"
+      ],
+      "open_queries": 0,
+      "api_calls": 1,
+      "raw_results": 1,
+      "client_passed": 1,
+      "client_rejected": 0,
+      "client_rejection_reasons": {},
+      "rejected_items": [],
+      "items_seen": 0,
+      "errors": [],
+      "last_error": null,
+      "last_attempt_at": "2026-12-17T08:46:59.549Z"
+    },
+    "EBAY_NL:DE": {
+      "planned_queries": [
+        {
+          "query": "0000 967 3454",
+          "status": "DONE",
+          "attempts": 1,
+          "last_attempt_at": "2026-12-17T08:47:00.544Z",
+          "completed_at": "2026-12-17T08:47:01.493Z"
+        }
+      ],
+      "answered_queries": [
+        "0000 967 3454"
+      ],
+      "open_queries": 0,
+      "api_calls": 1,
+      "raw_results": 0,
+      "client_passed": 0,
+      "client_rejected": 0,
+      "client_rejection_reasons": {},
+      "rejected_items": [],
+      "items_seen": 0,
+      "errors": [],
+      "last_error": null,
+      "last_attempt_at": "2026-12-17T08:47:00.544Z"
+    },
+    "EBAY_DE:DE": {
+      "planned_queries": [
+        {
+          "query": "0000 967 3454",
+          "status": "DONE",
+          "attempts": 1,
+          "last_attempt_at": "2026-12-17T08:47:01.493Z",
+          "completed_at": "2026-12-17T08:47:02.607Z"
+        }
+      ],
+      "answered_queries": [
+        "0000 967 3454"
+      ],
+      "open_queries": 0,
+      "api_calls": 1,
+      "raw_results": 1,
+      "client_passed": 1,
+      "client_rejected": 0,
+      "client_rejection_reasons": {},
+      "rejected_items": [],
+      "items_seen": 0,
+      "errors": [],
+      "last_error": null,
+      "last_attempt_at": "2026-12-17T08:47:01.493Z"
+    },
+    "EBAY_DE:NL": {
+      "planned_queries": [
+        {
+          "query": "0000 967 3454",
+          "status": "DONE",
+          "attempts": 1,
+          "last_attempt_at": "2026-12-17T08:47:02.607Z",
+          "completed_at": "2026-12-17T08:47:03.608Z"
+        }
+      ],
+      "answered_queries": [
+        "0000 967 3454"
+      ],
+      "open_queries": 0,
+      "api_calls": 1,
+      "raw_results": 1,
+      "client_passed": 1,
+      "client_rejected": 0,
+      "client_rejection_reasons": {},
+      "rejected_items": [],
+      "items_seen": 0,
+      "errors": [],
+      "last_error": null,
+      "last_attempt_at": "2026-12-17T08:47:02.607Z"
+    }
+  },
+  "candidates": {
+    "active": [],
+    "review": [],
+    "rejected": [
+      {
+        "part_number": "00009673454",
+        "marketplace": "EBAY_NL",
+        "vendor": "ALL",
+        "item_id": "v1|387342373236|0",
+        "title": "Innenraumfilter Pollenfilter Aktivkohle für GIULIA 16- 77368519 68320112AA",
+        "mpn": "",
+        "reason": "validation_failed",
+        "primary_reason": "PART_NUMBER_MISMATCH",
+        "reason_codes": [
+          "PART_NUMBER_MISMATCH"
+        ],
+        "match_type": "CONTRADICTORY_MATCH",
+        "status": "REJECTED"
+      },
+      {
+        "part_number": "00009673454",
+        "marketplace": "EBAY_DE",
+        "vendor": "ALL",
+        "item_id": "v1|387342373236|0",
+        "title": "Innenraumfilter Pollenfilter Aktivkohle für GIULIA 16- 77368519 68320112AA",
+        "mpn": "",
+        "reason": "validation_failed",
+        "primary_reason": "PART_NUMBER_MISMATCH",
+        "reason_codes": [
+          "PART_NUMBER_MISMATCH"
+        ],
+        "match_type": "CONTRADICTORY_MATCH",
+        "status": "REJECTED"
+      }
+    ]
+  },
+  "complete": true,
+  "decision": "REJECT",
+  "mode": "exact",
+  "status": "COMPLETED_LIVE",
+  "quota_remaining_at_plan": 70,
+  "quota_reset": "2026-12-17T08:00:00.000Z",
+  "note": "Resume checkpoint before any live call; quota is below the safety reserve. Existing Phase 123 complete checkpoints were not touched.",
+  "updated_at": "2026-12-17T08:47:03.608Z",
+  "phase124_batch_id": "batch_07",
+  "phase124_live_updated_at": "2026-12-17T08:47:03.608Z",
+  "live_resume": {
+    "batch_id": "batch_07",
+    "processed_at": "2026-12-17T08:47:03.608Z",
+    "source_checkpoint": "output/phase124/checkpoints/00009673454.json",
+    "source_status": "PENDING_QUOTA",
+    "api_calls_this_attempt": 4,
+    "search_calls_this_attempt": 4,
+    "get_item_calls_this_attempt": 0,
+    "total_calls_this_attempt": 4
+  }
+}

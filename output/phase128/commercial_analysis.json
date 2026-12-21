@@ -1,0 +1,3393 @@
+{
+  "schema_version": "phase128-commercial-analysis-v1",
+  "phase": 128,
+  "generated_at": "2026-12-20T02:22:48.971Z",
+  "official_amazon": {
+    "period_2026_11_02_2026_12_01": {
+      "source": "reports/phase106_operational_status.json#commercial_reference",
+      "clicks": 1913,
+      "ordered": 2,
+      "commission_eur": 3.54,
+      "amazon_de": "NOT_MEASURED"
+    },
+    "user_supplied_17_dec_report": {
+      "source": "Phase 128 user-supplied report table; official export file and report period are not available in this workspace",
+      "report_date": "2026-12-17",
+      "report_period": "NOT_PROVIDED",
+      "total_clicks": 1622,
+      "nl_tag_clicks": 1599,
+      "direct_orders": 0,
+      "indirect_orders": 2,
+      "commission_eur": 3.54,
+      "amazon_de": "NOT_MEASURED"
+    },
+    "derived_if_17_dec_is_one_report_total": {
+      "nl_tag_share_pct": 98.6,
+      "orders_per_100_total_clicks": 0.123,
+      "orders_per_100_nl_tag_clicks": 0.125,
+      "commission_per_100_total_clicks_eur": 0.22,
+      "commission_per_order_eur": 1.77
+    },
+    "definitions": {
+      "clicks": "Officiële Amazon Associates-tagklikken zoals gerapporteerd; geen unieke bezoekers en niet gelijk aan geconsenteerde GA-events.",
+      "tag_filter": "1.599 van 1.622 klikken vallen onder NL-tag srihldecoder2-21; 23 onder een andere/ontbrekende tag.",
+      "orders": "0 directe en 2 indirecte bestellingen; indirect wil zeggen binnen de attributieperiode na een andere productklik.",
+      "report_period": "Onbekend voor het 17-decemberoverzicht. Zelfde 2 bestellingen en €3,54 als de bekende 2 nov–1 dec rapportage maken een periode-aggregatie waarschijnlijk, maar dat is niet bewezen.",
+      "official_export_available": false
+    }
+  },
+  "gsc_scope": {
+    "source": "data/gsc/gsc_export_2026-11-02_2026-11-29.json",
+    "period": {
+      "start": "2026-11-02",
+      "end": "2026-11-29",
+      "days": 28
+    },
+    "dimension": "query_only",
+    "landing_pages_available": false,
+    "property_totals": {
+      "clicks": 143,
+      "impressions": 4002,
+      "ctr": 0.03573213393303348,
+      "average_position": 7.82183908045977
+    },
+    "visible_query_rows": 318
+  },
+  "internal_historical": {
+    "source": "output/phase120/affiliate_overview.json",
+    "measurement_start": "2026-10-14",
+    "measurement_end": "2026-12-16",
+    "clicks": {
+      "today": 2,
+      "last_7d": 40,
+      "last_30d": 88,
+      "all_time": 2878
+    },
+    "by_provider": {
+      "amazon": 2852,
+      "ebay": 26,
+      "other": 0
+    },
+    "by_marketplace": {
+      "amazon.nl": 2820,
+      "amazon.de": 32,
+      "ebay.nl": 22,
+      "ebay.de": 4
+    },
+    "by_page_type": {
+      "part_detail": 35,
+      "repair": 0,
+      "search": 2843
+    },
+    "destination_analysis": {
+      "total_real_clicks": 2878,
+      "by_destination": {
+        "amazon_direct_product": 62,
+        "amazon_search_link": 2790,
+        "ebay_direct_product": 20,
+        "ebay_search_link": 6,
+        "other_affiliate": 0,
+        "not_classifiable": 0
+      },
+      "by_destination_reliability": {
+        "DESTINATION_URL": 2878,
+        "RECORDED_LINK_TYPE": 0,
+        "UNCLASSIFIABLE": 0
+      },
+      "by_page_type_and_destination": {
+        "search": {
+          "amazon_direct_product": 55,
+          "amazon_search_link": 2768,
+          "ebay_direct_product": 14,
+          "ebay_search_link": 6,
+          "other_affiliate": 0,
+          "not_classifiable": 0
+        },
+        "part_detail": {
+          "amazon_direct_product": 7,
+          "amazon_search_link": 22,
+          "ebay_direct_product": 6,
+          "ebay_search_link": 0,
+          "other_affiliate": 0,
+          "not_classifiable": 0
+        },
+        "repair": {
+          "amazon_direct_product": 0,
+          "amazon_search_link": 0,
+          "ebay_direct_product": 0,
+          "ebay_search_link": 0,
+          "other_affiliate": 0,
+          "not_classifiable": 0
+        }
+      },
+      "summary": {
+        "direct_product_clicks": 82,
+        "amazon_direct_product_clicks": 62,
+        "ebay_direct_product_clicks": 20,
+        "dynamic_search_link_clicks": 2796,
+        "amazon_search_link_clicks": 2790,
+        "ebay_search_link_clicks": 6,
+        "other_affiliate_clicks": 0,
+        "not_classifiable_clicks": 0,
+        "search_result_page_clicks": 2843,
+        "search_result_page_direct_product_clicks": 69,
+        "search_result_page_dynamic_search_clicks": 2774,
+        "part_detail_page_clicks": 35,
+        "part_detail_page_direct_product_clicks": 13,
+        "part_detail_page_dynamic_search_clicks": 22
+      },
+      "field_availability": {
+        "click_date": 2878,
+        "destination_url": 2878,
+        "recorded_link_type_or_offer_type": 2878,
+        "provider": 2878,
+        "marketplace": 2878,
+        "page_path_or_page_type": 2878,
+        "part_number": 2878,
+        "model": 2619,
+        "placement_new_field": 0,
+        "page_type_new_field": 0,
+        "offer_id_stored": 82,
+        "search_term_from_destination_url": 2796
+      },
+      "missing_data": {
+        "destination_url_missing": 0,
+        "search_term_missing_on_search_link_clicks": 0,
+        "search_term_rejected_as_unsafe": 0,
+        "part_number_missing": 0,
+        "model_missing": 259,
+        "not_classifiable": 0
+      },
+      "top_search_destination_terms": [
+        {
+          "term": "stihl 00003503504",
+          "clicks": 4,
+          "part_numbers": [
+            "00003503504"
+          ],
+          "marketplaces": {
+            "amazon.nl": 4
+          },
+          "providers": {
+            "amazon": 4
+          },
+          "page_types": {
+            "part_detail": 3,
+            "search": 1
+          }
+        },
+        {
+          "term": "stihl 1141 120 1602 luchtfilter",
+          "clicks": 4,
+          "part_numbers": [
+            "11411201602"
+          ],
+          "marketplaces": {
+            "amazon.nl": 4
+          },
+          "providers": {
+            "amazon": 4
+          },
+          "page_types": {
+            "search": 4
+          }
+        },
+        {
+          "term": "stihl 00009302802",
+          "clicks": 3,
+          "part_numbers": [
+            "00009302802"
+          ],
+          "marketplaces": {
+            "amazon.nl": 3
+          },
+          "providers": {
+            "amazon": 3
+          },
+          "page_types": {
+            "part_detail": 2,
+            "search": 1
+          }
+        },
+        {
+          "term": "stihl 4282 120 0611",
+          "clicks": 3,
+          "part_numbers": [
+            "42821200611"
+          ],
+          "marketplaces": {
+            "amazon.nl": 3
+          },
+          "providers": {
+            "amazon": 3
+          },
+          "page_types": {
+            "part_detail": 2,
+            "search": 1
+          }
+        },
+        {
+          "term": "stihl 0000 997 5515",
+          "clicks": 2,
+          "part_numbers": [
+            "00009975515"
+          ],
+          "marketplaces": {
+            "amazon.nl": 2
+          },
+          "providers": {
+            "amazon": 2
+          },
+          "page_types": {
+            "part_detail": 1,
+            "search": 1
+          }
+        },
+        {
+          "term": "stihl 00003503500",
+          "clicks": 2,
+          "part_numbers": [
+            "00003503500"
+          ],
+          "marketplaces": {
+            "amazon.nl": 2
+          },
+          "providers": {
+            "amazon": 2
+          },
+          "page_types": {
+            "part_detail": 1,
+            "search": 1
+          }
+        },
+        {
+          "term": "stihl 11231602050",
+          "clicks": 2,
+          "part_numbers": [
+            "11231602050"
+          ],
+          "marketplaces": {
+            "amazon.nl": 2
+          },
+          "providers": {
+            "amazon": 2
+          },
+          "page_types": {
+            "search": 2
+          }
+        },
+        {
+          "term": "stihl 1125 140 0607",
+          "clicks": 2,
+          "part_numbers": [
+            "11251400607"
+          ],
+          "marketplaces": {
+            "amazon.nl": 2
+          },
+          "providers": {
+            "amazon": 2
+          },
+          "page_types": {
+            "part_detail": 1,
+            "search": 1
+          }
+        },
+        {
+          "term": "stihl 11251290500",
+          "clicks": 2,
+          "part_numbers": [
+            "11251290500"
+          ],
+          "marketplaces": {
+            "amazon.nl": 2
+          },
+          "providers": {
+            "amazon": 2
+          },
+          "page_types": {
+            "search": 2
+          }
+        },
+        {
+          "term": "stihl 1140 007 4101 onderhoudsset hd2",
+          "clicks": 2,
+          "part_numbers": [
+            "11400074101"
+          ],
+          "marketplaces": {
+            "ebay.nl": 2
+          },
+          "providers": {
+            "ebay": 2
+          },
+          "page_types": {
+            "search": 2
+          }
+        },
+        {
+          "term": "stihl 41801200619",
+          "clicks": 2,
+          "part_numbers": [
+            "41801200619"
+          ],
+          "marketplaces": {
+            "amazon.nl": 2
+          },
+          "providers": {
+            "amazon": 2
+          },
+          "page_types": {
+            "search": 2
+          }
+        },
+        {
+          "term": "stihl 42411214702",
+          "clicks": 2,
+          "part_numbers": [
+            "42411214702"
+          ],
+          "marketplaces": {
+            "amazon.nl": 2
+          },
+          "providers": {
+            "amazon": 2
+          },
+          "page_types": {
+            "search": 2
+          }
+        },
+        {
+          "term": "stihl 42417004118",
+          "clicks": 2,
+          "part_numbers": [
+            "42417004118"
+          ],
+          "marketplaces": {
+            "amazon.nl": 2
+          },
+          "providers": {
+            "amazon": 2
+          },
+          "page_types": {
+            "search": 2
+          }
+        },
+        {
+          "term": "stihl 4282 007 1010",
+          "clicks": 2,
+          "part_numbers": [
+            "42820071010"
+          ],
+          "marketplaces": {
+            "amazon.nl": 2
+          },
+          "providers": {
+            "amazon": 2
+          },
+          "page_types": {
+            "part_detail": 1,
+            "search": 1
+          }
+        },
+        {
+          "term": "stihl 4282 020 0203",
+          "clicks": 2,
+          "part_numbers": [
+            "42820200203"
+          ],
+          "marketplaces": {
+            "amazon.nl": 2
+          },
+          "providers": {
+            "amazon": 2
+          },
+          "page_types": {
+            "part_detail": 1,
+            "search": 1
+          }
+        },
+        {
+          "term": "stihl 4282 120 0613",
+          "clicks": 2,
+          "part_numbers": [
+            "42821200613"
+          ],
+          "marketplaces": {
+            "amazon.nl": 2
+          },
+          "providers": {
+            "amazon": 2
+          },
+          "page_types": {
+            "part_detail": 1,
+            "search": 1
+          }
+        },
+        {
+          "term": "stihl 42821900303",
+          "clicks": 2,
+          "part_numbers": [
+            "42821900303"
+          ],
+          "marketplaces": {
+            "amazon.nl": 2
+          },
+          "providers": {
+            "amazon": 2
+          },
+          "page_types": {
+            "part_detail": 1,
+            "search": 1
+          }
+        },
+        {
+          "term": "1130 967 1500",
+          "clicks": 1,
+          "part_numbers": [
+            "11309671500"
+          ],
+          "marketplaces": {
+            "amazon.nl": 1
+          },
+          "providers": {
+            "amazon": 1
+          },
+          "page_types": {
+            "part_detail": 1
+          }
+        },
+        {
+          "term": "stihl 0000 007 1300",
+          "clicks": 1,
+          "part_numbers": [
+            "00000071300"
+          ],
+          "marketplaces": {
+            "amazon.nl": 1
+          },
+          "providers": {
+            "amazon": 1
+          },
+          "page_types": {
+            "search": 1
+          }
+        },
+        {
+          "term": "stihl 0000 121 2704",
+          "clicks": 1,
+          "part_numbers": [
+            "00001212704"
+          ],
+          "marketplaces": {
+            "amazon.nl": 1
+          },
+          "providers": {
+            "amazon": 1
+          },
+          "page_types": {
+            "search": 1
+          }
+        },
+        {
+          "term": "stihl 0000 121 4700",
+          "clicks": 1,
+          "part_numbers": [
+            "00001214700"
+          ],
+          "marketplaces": {
+            "amazon.nl": 1
+          },
+          "providers": {
+            "amazon": 1
+          },
+          "page_types": {
+            "search": 1
+          }
+        },
+        {
+          "term": "stihl 0000 124 0800",
+          "clicks": 1,
+          "part_numbers": [
+            "00001240800"
+          ],
+          "marketplaces": {
+            "amazon.nl": 1
+          },
+          "providers": {
+            "amazon": 1
+          },
+          "page_types": {
+            "search": 1
+          }
+        },
+        {
+          "term": "stihl 0000 141 0300",
+          "clicks": 1,
+          "part_numbers": [
+            "00001410300"
+          ],
+          "marketplaces": {
+            "amazon.nl": 1
+          },
+          "providers": {
+            "amazon": 1
+          },
+          "page_types": {
+            "search": 1
+          }
+        },
+        {
+          "term": "stihl 0000 141 0601",
+          "clicks": 1,
+          "part_numbers": [
+            "00001410601"
+          ],
+          "marketplaces": {
+            "amazon.nl": 1
+          },
+          "providers": {
+            "amazon": 1
+          },
+          "page_types": {
+            "search": 1
+          }
+        },
+        {
+          "term": "stihl 0000 190 3400",
+          "clicks": 1,
+          "part_numbers": [
+            "00001903400"
+          ],
+          "marketplaces": {
+            "amazon.nl": 1
+          },
+          "providers": {
+            "amazon": 1
+          },
+          "page_types": {
+            "search": 1
+          }
+        },
+        {
+          "term": "stihl 0000 190 3404",
+          "clicks": 1,
+          "part_numbers": [
+            "00001903404"
+          ],
+          "marketplaces": {
+            "amazon.nl": 1
+          },
+          "providers": {
+            "amazon": 1
+          },
+          "page_types": {
+            "search": 1
+          }
+        },
+        {
+          "term": "stihl 0000 195 8200",
+          "clicks": 1,
+          "part_numbers": [
+            "00001958200"
+          ],
+          "marketplaces": {
+            "amazon.nl": 1
+          },
+          "providers": {
+            "amazon": 1
+          },
+          "page_types": {
+            "search": 1
+          }
+        },
+        {
+          "term": "stihl 0000 350 0520",
+          "clicks": 1,
+          "part_numbers": [
+            "00003500520"
+          ],
+          "marketplaces": {
+            "amazon.nl": 1
+          },
+          "providers": {
+            "amazon": 1
+          },
+          "page_types": {
+            "search": 1
+          }
+        },
+        {
+          "term": "stihl 0000 350 0533",
+          "clicks": 1,
+          "part_numbers": [
+            "00003500533"
+          ],
+          "marketplaces": {
+            "amazon.nl": 1
+          },
+          "providers": {
+            "amazon": 1
+          },
+          "page_types": {
+            "search": 1
+          }
+        },
+        {
+          "term": "stihl 0000 350 0542",
+          "clicks": 1,
+          "part_numbers": [
+            "00003500542"
+          ],
+          "marketplaces": {
+            "amazon.nl": 1
+          },
+          "providers": {
+            "amazon": 1
+          },
+          "page_types": {
+            "search": 1
+          }
+        },
+        {
+          "term": "stihl 0000 350 0546",
+          "clicks": 1,
+          "part_numbers": [
+            "00003500546"
+          ],
+          "marketplaces": {
+            "amazon.nl": 1
+          },
+          "providers": {
+            "amazon": 1
+          },
+          "page_types": {
+            "search": 1
+          }
+        },
+        {
+          "term": "stihl 0000 350 0564",
+          "clicks": 1,
+          "part_numbers": [
+            "00003500564"
+          ],
+          "marketplaces": {
+            "amazon.nl": 1
+          },
+          "providers": {
+            "amazon": 1
+          },
+          "page_types": {
+            "search": 1
+          }
+        },
+        {
+          "term": "stihl 0000 350 0900",
+          "clicks": 1,
+          "part_numbers": [
+            "00003500900"
+          ],
+          "marketplaces": {
+            "amazon.nl": 1
+          },
+          "providers": {
+            "amazon": 1
+          },
+          "page_types": {
+            "search": 1
+          }
+        },
+        {
+          "term": "stihl 0000 350 3518",
+          "clicks": 1,
+          "part_numbers": [
+            "00003503518"
+          ],
+          "marketplaces": {
+            "amazon.nl": 1
+          },
+          "providers": {
+            "amazon": 1
+          },
+          "page_types": {
+            "search": 1
+          }
+        },
+        {
+          "term": "stihl 0000 350 5800",
+          "clicks": 1,
+          "part_numbers": [
+            "00003505800"
+          ],
+          "marketplaces": {
+            "amazon.nl": 1
+          },
+          "providers": {
+            "amazon": 1
+          },
+          "page_types": {
+            "search": 1
+          }
+        },
+        {
+          "term": "stihl 0000 351 3201",
+          "clicks": 1,
+          "part_numbers": [
+            "00003513201"
+          ],
+          "marketplaces": {
+            "amazon.nl": 1
+          },
+          "providers": {
+            "amazon": 1
+          },
+          "page_types": {
+            "search": 1
+          }
+        },
+        {
+          "term": "stihl 0000 353 0600",
+          "clicks": 1,
+          "part_numbers": [
+            "00003530600"
+          ],
+          "marketplaces": {
+            "amazon.nl": 1
+          },
+          "providers": {
+            "amazon": 1
+          },
+          "page_types": {
+            "search": 1
+          }
+        },
+        {
+          "term": "stihl 0000 353 0800",
+          "clicks": 1,
+          "part_numbers": [
+            "00003530800"
+          ],
+          "marketplaces": {
+            "amazon.nl": 1
+          },
+          "providers": {
+            "amazon": 1
+          },
+          "page_types": {
+            "search": 1
+          }
+        },
+        {
+          "term": "stihl 0000 359 1203",
+          "clicks": 1,
+          "part_numbers": [
+            "00003591203"
+          ],
+          "marketplaces": {
+            "amazon.nl": 1
+          },
+          "providers": {
+            "amazon": 1
+          },
+          "page_types": {
+            "search": 1
+          }
+        },
+        {
+          "term": "stihl 0000 359 1207",
+          "clicks": 1,
+          "part_numbers": [
+            "00003591207"
+          ],
+          "marketplaces": {
+            "amazon.nl": 1
+          },
+          "providers": {
+            "amazon": 1
+          },
+          "page_types": {
+            "search": 1
+          }
+        },
+        {
+          "term": "stihl 0000 400 7000",
+          "clicks": 1,
+          "part_numbers": [
+            "00004007000"
+          ],
+          "marketplaces": {
+            "amazon.nl": 1
+          },
+          "providers": {
+            "amazon": 1
+          },
+          "page_types": {
+            "search": 1
+          }
+        },
+        {
+          "term": "stihl 0000 400 7011",
+          "clicks": 1,
+          "part_numbers": [
+            "00004007011"
+          ],
+          "marketplaces": {
+            "amazon.nl": 1
+          },
+          "providers": {
+            "amazon": 1
+          },
+          "page_types": {
+            "search": 1
+          }
+        },
+        {
+          "term": "stihl 0000 400 7026",
+          "clicks": 1,
+          "part_numbers": [
+            "00004007026"
+          ],
+          "marketplaces": {
+            "amazon.nl": 1
+          },
+          "providers": {
+            "amazon": 1
+          },
+          "page_types": {
+            "search": 1
+          }
+        },
+        {
+          "term": "stihl 0000 405 1007",
+          "clicks": 1,
+          "part_numbers": [
+            "00004051007"
+          ],
+          "marketplaces": {
+            "amazon.nl": 1
+          },
+          "providers": {
+            "amazon": 1
+          },
+          "page_types": {
+            "search": 1
+          }
+        },
+        {
+          "term": "stihl 0000 430 9900",
+          "clicks": 1,
+          "part_numbers": [
+            "00004309900"
+          ],
+          "marketplaces": {
+            "amazon.nl": 1
+          },
+          "providers": {
+            "amazon": 1
+          },
+          "page_types": {
+            "search": 1
+          }
+        },
+        {
+          "term": "stihl 0000 491 0100",
+          "clicks": 1,
+          "part_numbers": [
+            "00004910100"
+          ],
+          "marketplaces": {
+            "amazon.nl": 1
+          },
+          "providers": {
+            "amazon": 1
+          },
+          "page_types": {
+            "search": 1
+          }
+        },
+        {
+          "term": "stihl 0000 642 1239",
+          "clicks": 1,
+          "part_numbers": [
+            "00006421239"
+          ],
+          "marketplaces": {
+            "amazon.nl": 1
+          },
+          "providers": {
+            "amazon": 1
+          },
+          "page_types": {
+            "search": 1
+          }
+        },
+        {
+          "term": "stihl 0000 642 1240",
+          "clicks": 1,
+          "part_numbers": [
+            "00006421240"
+          ],
+          "marketplaces": {
+            "amazon.nl": 1
+          },
+          "providers": {
+            "amazon": 1
+          },
+          "page_types": {
+            "search": 1
+          }
+        },
+        {
+          "term": "stihl 0000 656 7700",
+          "clicks": 1,
+          "part_numbers": [
+            "00006567700"
+          ],
+          "marketplaces": {
+            "amazon.nl": 1
+          },
+          "providers": {
+            "amazon": 1
+          },
+          "page_types": {
+            "search": 1
+          }
+        },
+        {
+          "term": "stihl 0000 660 0850",
+          "clicks": 1,
+          "part_numbers": [
+            "00006600850"
+          ],
+          "marketplaces": {
+            "amazon.nl": 1
+          },
+          "providers": {
+            "amazon": 1
+          },
+          "page_types": {
+            "search": 1
+          }
+        }
+      ],
+      "notes": [
+        "De bestemmings-URL is leidend wanneer die is opgeslagen; anders alleen expliciet opgeslagen link_type/offer_type.",
+        "Een klik op een Amazon- of eBay-zoeklink is een zoekbestemming en geen directe productkooplink.",
+        "Zoektermen komen uitsluitend uit de opgeslagen bestemmings-URL; ontbrekende historische zoektermen worden niet verzonnen.",
+        "Een klik is geen verkoop."
+      ]
+    },
+    "caveat": "Bevat localhost-/testperiode tot 13 november; niet presenteren als onafhankelijk geverifieerde menselijke klikken."
+  },
+  "ranking_by_measured_gsc_impressions": [
+    {
+      "model_family": "MS 210",
+      "impressions": 126,
+      "clicks": 1,
+      "ctr": 0.007936507936507936,
+      "commercial_relevance": "MEDIUM",
+      "parts_without_buy_link_in_family": 42
+    },
+    {
+      "model_family": "MS 440",
+      "impressions": 111,
+      "clicks": 0,
+      "ctr": 0,
+      "commercial_relevance": "HIGH",
+      "parts_without_buy_link_in_family": 39
+    },
+    {
+      "model_family": "BR 600",
+      "impressions": 89,
+      "clicks": 0,
+      "ctr": 0,
+      "commercial_relevance": "HIGH",
+      "parts_without_buy_link_in_family": 62
+    },
+    {
+      "model_family": "MS 200",
+      "impressions": 75,
+      "clicks": 1,
+      "ctr": 0.013333333333333334,
+      "commercial_relevance": "HIGH",
+      "parts_without_buy_link_in_family": 44
+    },
+    {
+      "model_family": "MS 261",
+      "impressions": 62,
+      "clicks": 0,
+      "ctr": 0,
+      "commercial_relevance": "HIGH",
+      "parts_without_buy_link_in_family": 92
+    },
+    {
+      "model_family": "BG 86",
+      "impressions": 58,
+      "clicks": 1,
+      "ctr": 0.017241379310344827,
+      "commercial_relevance": "HIGH",
+      "parts_without_buy_link_in_family": 37
+    },
+    {
+      "model_family": "MS 201",
+      "impressions": 58,
+      "clicks": 0,
+      "ctr": 0,
+      "commercial_relevance": "HIGH",
+      "parts_without_buy_link_in_family": 81
+    },
+    {
+      "model_family": "MS 362",
+      "impressions": 47,
+      "clicks": 0,
+      "ctr": 0,
+      "commercial_relevance": "MEDIUM",
+      "parts_without_buy_link_in_family": 109
+    },
+    {
+      "model_family": "MS 880",
+      "impressions": 35,
+      "clicks": 0,
+      "ctr": 0,
+      "commercial_relevance": "MEDIUM",
+      "parts_without_buy_link_in_family": 69
+    },
+    {
+      "model_family": "BR 500",
+      "impressions": 31,
+      "clicks": 0,
+      "ctr": 0,
+      "commercial_relevance": "MEDIUM",
+      "parts_without_buy_link_in_family": 68
+    },
+    {
+      "model_family": "MS 461",
+      "impressions": 27,
+      "clicks": 0,
+      "ctr": 0,
+      "commercial_relevance": "MEDIUM",
+      "parts_without_buy_link_in_family": 44
+    },
+    {
+      "model_family": "MS 170",
+      "impressions": 22,
+      "clicks": 0,
+      "ctr": 0,
+      "commercial_relevance": "HIGH",
+      "parts_without_buy_link_in_family": 45
+    }
+  ],
+  "requested_models": [
+    {
+      "model": "MS 170",
+      "fitment_ids": [
+        "ms_170"
+      ],
+      "gsc": {
+        "model": "MS 170",
+        "gsc_export_visible_rows": {
+          "queries": 4,
+          "impressions": 16,
+          "clicks": 0
+        },
+        "gsc_priority_model_coverage": {
+          "queries": 10,
+          "impressions": 22,
+          "clicks": 0,
+          "ctr": 0,
+          "average_position": 13.318181818181818,
+          "commercial_relevance": "HIGH",
+          "parts_without_buy_link_in_family": 45
+        },
+        "coverage_status": "MEASURED_IN_GSC_PRIORITY_MODEL_COVERAGE"
+      },
+      "coverage_before": {
+        "fitment_parts_total": 248,
+        "buyable_any": 206,
+        "buyable_nl": 206,
+        "buyable_de": 174,
+        "buyable_amazon_nl": 90,
+        "buyable_amazon_de": 94,
+        "buyable_ebay_nl": 198,
+        "buyable_ebay_de": 139,
+        "parts_without_direct_buy": 42,
+        "direct_cover_pct": 83.1
+      },
+      "coverage_after": {
+        "fitment_parts_total": 248,
+        "buyable_any": 206,
+        "buyable_nl": 206,
+        "buyable_de": 174,
+        "buyable_amazon_nl": 90,
+        "buyable_amazon_de": 94,
+        "buyable_ebay_nl": 198,
+        "buyable_ebay_de": 139,
+        "parts_without_direct_buy": 42,
+        "direct_cover_pct": 83.1
+      },
+      "page_links_before": {
+        "nl": {
+          "status": 200,
+          "direct_anchors": 30,
+          "search_anchors": 0,
+          "top_slots_filled": 6,
+          "top_parts": [
+            "11300074100",
+            "11300074101",
+            "11300074103",
+            "11300071061",
+            "11104007005",
+            "11231957200"
+          ]
+        },
+        "de": {
+          "status": 200,
+          "direct_anchors": 37,
+          "search_anchors": 4,
+          "top_slots_filled": 6,
+          "top_parts": [
+            "11300074100",
+            "11300074101",
+            "11300074103",
+            "11300071061",
+            "11231957200",
+            "11300802110"
+          ]
+        },
+        "direct_anchor_share_pct": 94.4
+      },
+      "page_links_after": {
+        "nl": {
+          "status": 200,
+          "direct_anchors": 30,
+          "search_anchors": 0,
+          "top_slots_filled": 6,
+          "top_parts": [
+            "11300074100",
+            "11300074101",
+            "11300074103",
+            "11300071061",
+            "11104007005",
+            "11231957200"
+          ]
+        },
+        "de": {
+          "status": 200,
+          "direct_anchors": 37,
+          "search_anchors": 4,
+          "top_slots_filled": 6,
+          "top_parts": [
+            "11300074100",
+            "11300074101",
+            "11300074103",
+            "11300071061",
+            "11231957200",
+            "11300802110"
+          ]
+        },
+        "direct_anchor_share_pct": 94.4
+      },
+      "first_party_model_analytics_before_telemetry_fix": {
+        "views": 76,
+        "clicks": 0,
+        "ctr_pct": 0,
+        "matched_labels": [
+          "MS 170"
+        ],
+        "matched_rows": [
+          {
+            "model": "MS 170",
+            "views": 76,
+            "clicks": 0,
+            "ctr_pct": 0
+          }
+        ]
+      },
+      "first_party_model_analytics_after_telemetry_fix": {
+        "views": 323,
+        "clicks": 6,
+        "ctr_pct": null,
+        "matched_labels": [
+          "ms_170",
+          "ms-170",
+          "MS 170"
+        ],
+        "matched_rows": [
+          {
+            "model": "ms_170",
+            "views": 0,
+            "clicks": 5,
+            "ctr_pct": null
+          },
+          {
+            "model": "ms-170",
+            "views": 0,
+            "clicks": 1,
+            "ctr_pct": null
+          },
+          {
+            "model": "MS 170",
+            "views": 323,
+            "clicks": 0,
+            "ctr_pct": 0
+          }
+        ]
+      },
+      "commission_attribution": {
+        "status": "NOT_AVAILABLE_NO_MODEL_LEVEL_OFFICIAL_COMMISSION_DATA",
+        "confirmed_commission_eur": null
+      }
+    },
+    {
+      "model": "MS 200",
+      "fitment_ids": [
+        "ms_200"
+      ],
+      "gsc": {
+        "model": "MS 200",
+        "gsc_export_visible_rows": {
+          "queries": 9,
+          "impressions": 53,
+          "clicks": 0
+        },
+        "gsc_priority_model_coverage": {
+          "queries": 16,
+          "impressions": 75,
+          "clicks": 1,
+          "ctr": 0.013333333333333334,
+          "average_position": 7.973333333333334,
+          "commercial_relevance": "HIGH",
+          "parts_without_buy_link_in_family": 44
+        },
+        "coverage_status": "MEASURED_IN_GSC_PRIORITY_MODEL_COVERAGE"
+      },
+      "coverage_before": {
+        "fitment_parts_total": 260,
+        "buyable_any": 220,
+        "buyable_nl": 219,
+        "buyable_de": 175,
+        "buyable_amazon_nl": 53,
+        "buyable_amazon_de": 72,
+        "buyable_ebay_nl": 157,
+        "buyable_ebay_de": 135,
+        "parts_without_direct_buy": 40,
+        "direct_cover_pct": 84.6
+      },
+      "coverage_after": {
+        "fitment_parts_total": 260,
+        "buyable_any": 220,
+        "buyable_nl": 219,
+        "buyable_de": 175,
+        "buyable_amazon_nl": 53,
+        "buyable_amazon_de": 72,
+        "buyable_ebay_nl": 157,
+        "buyable_ebay_de": 135,
+        "parts_without_direct_buy": 40,
+        "direct_cover_pct": 84.6
+      },
+      "page_links_before": {
+        "nl": {
+          "status": 200,
+          "direct_anchors": 19,
+          "search_anchors": 0,
+          "top_slots_filled": 6,
+          "top_parts": [
+            "11290071062",
+            "59108936600",
+            "11104007005",
+            "11181953500",
+            "11290802105",
+            "00001903409"
+          ]
+        },
+        "de": {
+          "status": 200,
+          "direct_anchors": 29,
+          "search_anchors": 6,
+          "top_slots_filled": 6,
+          "top_parts": [
+            "11290071062",
+            "59108936600",
+            "11181953500",
+            "11290802105",
+            "00001903409",
+            "00001958205"
+          ]
+        },
+        "direct_anchor_share_pct": 88.9
+      },
+      "page_links_after": {
+        "nl": {
+          "status": 200,
+          "direct_anchors": 19,
+          "search_anchors": 0,
+          "top_slots_filled": 6,
+          "top_parts": [
+            "11290071062",
+            "59108936600",
+            "11104007005",
+            "11181953500",
+            "11290802105",
+            "00001903409"
+          ]
+        },
+        "de": {
+          "status": 200,
+          "direct_anchors": 29,
+          "search_anchors": 6,
+          "top_slots_filled": 6,
+          "top_parts": [
+            "11290071062",
+            "59108936600",
+            "11181953500",
+            "11290802105",
+            "00001903409",
+            "00001958205"
+          ]
+        },
+        "direct_anchor_share_pct": 88.9
+      },
+      "first_party_model_analytics_before_telemetry_fix": {
+        "views": 48,
+        "clicks": 0,
+        "ctr_pct": 0,
+        "matched_labels": [
+          "MS 200 / 020 T"
+        ],
+        "matched_rows": [
+          {
+            "model": "MS 200 / 020 T",
+            "views": 48,
+            "clicks": 0,
+            "ctr_pct": 0
+          }
+        ]
+      },
+      "first_party_model_analytics_after_telemetry_fix": {
+        "views": 172,
+        "clicks": 0,
+        "ctr_pct": null,
+        "matched_labels": [
+          "MS 200 / 020 T",
+          "MS 200 T"
+        ],
+        "matched_rows": [
+          {
+            "model": "MS 200 / 020 T",
+            "views": 111,
+            "clicks": 0,
+            "ctr_pct": 0
+          },
+          {
+            "model": "MS 200 T",
+            "views": 61,
+            "clicks": 0,
+            "ctr_pct": 0
+          }
+        ]
+      },
+      "commission_attribution": {
+        "status": "NOT_AVAILABLE_NO_MODEL_LEVEL_OFFICIAL_COMMISSION_DATA",
+        "confirmed_commission_eur": null
+      }
+    },
+    {
+      "model": "MS 230",
+      "fitment_ids": [
+        "ms_230"
+      ],
+      "gsc": {
+        "model": "MS 230",
+        "gsc_export_visible_rows": {
+          "queries": 1,
+          "impressions": 2,
+          "clicks": 0
+        },
+        "gsc_priority_model_coverage": {
+          "queries": 1,
+          "impressions": 2,
+          "clicks": 0,
+          "ctr": 0,
+          "average_position": 9.5,
+          "commercial_relevance": "HIGH",
+          "parts_without_buy_link_in_family": 37
+        },
+        "coverage_status": "MEASURED_IN_GSC_PRIORITY_MODEL_COVERAGE"
+      },
+      "coverage_before": {
+        "fitment_parts_total": 280,
+        "buyable_any": 246,
+        "buyable_nl": 246,
+        "buyable_de": 184,
+        "buyable_amazon_nl": 106,
+        "buyable_amazon_de": 118,
+        "buyable_ebay_nl": 185,
+        "buyable_ebay_de": 125,
+        "parts_without_direct_buy": 34,
+        "direct_cover_pct": 87.9
+      },
+      "coverage_after": {
+        "fitment_parts_total": 280,
+        "buyable_any": 246,
+        "buyable_nl": 246,
+        "buyable_de": 184,
+        "buyable_amazon_nl": 106,
+        "buyable_amazon_de": 118,
+        "buyable_ebay_nl": 185,
+        "buyable_ebay_de": 125,
+        "parts_without_direct_buy": 34,
+        "direct_cover_pct": 87.9
+      },
+      "page_links_before": {
+        "nl": {
+          "status": 200,
+          "direct_anchors": 28,
+          "search_anchors": 0,
+          "top_slots_filled": 6,
+          "top_parts": [
+            "11230071060",
+            "11231200632",
+            "00001958200",
+            "00004007000",
+            "00009302208",
+            "00009302211"
+          ]
+        },
+        "de": {
+          "status": 200,
+          "direct_anchors": 32,
+          "search_anchors": 4,
+          "top_slots_filled": 6,
+          "top_parts": [
+            "11230071060",
+            "11231200632",
+            "00001958200",
+            "00004007000",
+            "00009302208",
+            "00009302211"
+          ]
+        },
+        "direct_anchor_share_pct": 93.8
+      },
+      "page_links_after": {
+        "nl": {
+          "status": 200,
+          "direct_anchors": 28,
+          "search_anchors": 0,
+          "top_slots_filled": 6,
+          "top_parts": [
+            "11230071060",
+            "11231200632",
+            "00001958200",
+            "00004007000",
+            "00009302208",
+            "00009302211"
+          ]
+        },
+        "de": {
+          "status": 200,
+          "direct_anchors": 32,
+          "search_anchors": 4,
+          "top_slots_filled": 6,
+          "top_parts": [
+            "11230071060",
+            "11231200632",
+            "00001958200",
+            "00004007000",
+            "00009302208",
+            "00009302211"
+          ]
+        },
+        "direct_anchor_share_pct": 93.8
+      },
+      "first_party_model_analytics_before_telemetry_fix": {
+        "views": 50,
+        "clicks": 0,
+        "ctr_pct": 0,
+        "matched_labels": [
+          "MS 230"
+        ],
+        "matched_rows": [
+          {
+            "model": "MS 230",
+            "views": 50,
+            "clicks": 0,
+            "ctr_pct": 0
+          }
+        ]
+      },
+      "first_party_model_analytics_after_telemetry_fix": {
+        "views": 250,
+        "clicks": 0,
+        "ctr_pct": 0,
+        "matched_labels": [
+          "MS 230"
+        ],
+        "matched_rows": [
+          {
+            "model": "MS 230",
+            "views": 250,
+            "clicks": 0,
+            "ctr_pct": 0
+          }
+        ]
+      },
+      "commission_attribution": {
+        "status": "NOT_AVAILABLE_NO_MODEL_LEVEL_OFFICIAL_COMMISSION_DATA",
+        "confirmed_commission_eur": null
+      }
+    },
+    {
+      "model": "MS 250",
+      "fitment_ids": [
+        "ms_250"
+      ],
+      "gsc": {
+        "model": "MS 250",
+        "gsc_export_visible_rows": {
+          "queries": 3,
+          "impressions": 7,
+          "clicks": 1
+        },
+        "gsc_priority_model_coverage": {
+          "queries": 5,
+          "impressions": 9,
+          "clicks": 1,
+          "ctr": 0.1111111111111111,
+          "average_position": 9.666666666666666,
+          "commercial_relevance": "HIGH",
+          "parts_without_buy_link_in_family": 38
+        },
+        "coverage_status": "MEASURED_IN_GSC_PRIORITY_MODEL_COVERAGE"
+      },
+      "coverage_before": {
+        "fitment_parts_total": 276,
+        "buyable_any": 241,
+        "buyable_nl": 241,
+        "buyable_de": 179,
+        "buyable_amazon_nl": 104,
+        "buyable_amazon_de": 117,
+        "buyable_ebay_nl": 179,
+        "buyable_ebay_de": 118,
+        "parts_without_direct_buy": 35,
+        "direct_cover_pct": 87.3
+      },
+      "coverage_after": {
+        "fitment_parts_total": 276,
+        "buyable_any": 241,
+        "buyable_nl": 241,
+        "buyable_de": 179,
+        "buyable_amazon_nl": 104,
+        "buyable_amazon_de": 117,
+        "buyable_ebay_nl": 179,
+        "buyable_ebay_de": 118,
+        "parts_without_direct_buy": 35,
+        "direct_cover_pct": 87.3
+      },
+      "page_links_before": {
+        "nl": {
+          "status": 200,
+          "direct_anchors": 25,
+          "search_anchors": 0,
+          "top_slots_filled": 6,
+          "top_parts": [
+            "11230071060",
+            "11231200632",
+            "11230802115",
+            "00001958200",
+            "00004007000",
+            "00009302208"
+          ]
+        },
+        "de": {
+          "status": 200,
+          "direct_anchors": 31,
+          "search_anchors": 4,
+          "top_slots_filled": 6,
+          "top_parts": [
+            "11230071060",
+            "11231200632",
+            "00001958200",
+            "00004007000",
+            "00009302208",
+            "00009302211"
+          ]
+        },
+        "direct_anchor_share_pct": 93.3
+      },
+      "page_links_after": {
+        "nl": {
+          "status": 200,
+          "direct_anchors": 25,
+          "search_anchors": 0,
+          "top_slots_filled": 6,
+          "top_parts": [
+            "11230071060",
+            "11231200632",
+            "11230802115",
+            "00001958200",
+            "00004007000",
+            "00009302208"
+          ]
+        },
+        "de": {
+          "status": 200,
+          "direct_anchors": 31,
+          "search_anchors": 4,
+          "top_slots_filled": 6,
+          "top_parts": [
+            "11230071060",
+            "11231200632",
+            "00001958200",
+            "00004007000",
+            "00009302208",
+            "00009302211"
+          ]
+        },
+        "direct_anchor_share_pct": 93.3
+      },
+      "first_party_model_analytics_before_telemetry_fix": {
+        "views": 54,
+        "clicks": 21,
+        "ctr_pct": null,
+        "matched_labels": [
+          "ms-250",
+          "MS 250"
+        ],
+        "matched_rows": [
+          {
+            "model": "ms-250",
+            "views": 0,
+            "clicks": 21,
+            "ctr_pct": null
+          },
+          {
+            "model": "MS 250",
+            "views": 54,
+            "clicks": 0,
+            "ctr_pct": 0
+          }
+        ]
+      },
+      "first_party_model_analytics_after_telemetry_fix": {
+        "views": 254,
+        "clicks": 21,
+        "ctr_pct": null,
+        "matched_labels": [
+          "ms-250",
+          "MS 250"
+        ],
+        "matched_rows": [
+          {
+            "model": "ms-250",
+            "views": 0,
+            "clicks": 21,
+            "ctr_pct": null
+          },
+          {
+            "model": "MS 250",
+            "views": 254,
+            "clicks": 0,
+            "ctr_pct": 0
+          }
+        ]
+      },
+      "commission_attribution": {
+        "status": "NOT_AVAILABLE_NO_MODEL_LEVEL_OFFICIAL_COMMISSION_DATA",
+        "confirmed_commission_eur": null
+      }
+    },
+    {
+      "model": "MS 261",
+      "fitment_ids": [
+        "ms_261"
+      ],
+      "gsc": {
+        "model": "MS 261",
+        "gsc_export_visible_rows": {
+          "queries": 7,
+          "impressions": 32,
+          "clicks": 0
+        },
+        "gsc_priority_model_coverage": {
+          "queries": 19,
+          "impressions": 62,
+          "clicks": 0,
+          "ctr": 0,
+          "average_position": 14.758064516129032,
+          "commercial_relevance": "HIGH",
+          "parts_without_buy_link_in_family": 92
+        },
+        "coverage_status": "MEASURED_IN_GSC_PRIORITY_MODEL_COVERAGE"
+      },
+      "coverage_before": {
+        "fitment_parts_total": 358,
+        "buyable_any": 268,
+        "buyable_nl": 267,
+        "buyable_de": 198,
+        "buyable_amazon_nl": 67,
+        "buyable_amazon_de": 78,
+        "buyable_ebay_nl": 195,
+        "buyable_ebay_de": 163,
+        "parts_without_direct_buy": 90,
+        "direct_cover_pct": 74.9
+      },
+      "coverage_after": {
+        "fitment_parts_total": 358,
+        "buyable_any": 269,
+        "buyable_nl": 267,
+        "buyable_de": 199,
+        "buyable_amazon_nl": 67,
+        "buyable_amazon_de": 78,
+        "buyable_ebay_nl": 195,
+        "buyable_ebay_de": 164,
+        "parts_without_direct_buy": 89,
+        "direct_cover_pct": 75.1
+      },
+      "page_links_before": {
+        "nl": {
+          "status": 200,
+          "direct_anchors": 23,
+          "search_anchors": 0,
+          "top_slots_filled": 6,
+          "top_parts": [
+            "11410071030",
+            "11411201602",
+            "59108936600",
+            "11411200606",
+            "11411201600",
+            "00001903401"
+          ]
+        },
+        "de": {
+          "status": 200,
+          "direct_anchors": 30,
+          "search_anchors": 6,
+          "top_slots_filled": 6,
+          "top_parts": [
+            "11400074101",
+            "11410071030",
+            "11411201602",
+            "59108936600",
+            "11411200606",
+            "11411201600"
+          ]
+        },
+        "direct_anchor_share_pct": 89.8
+      },
+      "page_links_after": {
+        "nl": {
+          "status": 200,
+          "direct_anchors": 23,
+          "search_anchors": 0,
+          "top_slots_filled": 6,
+          "top_parts": [
+            "11410071030",
+            "11411201602",
+            "59108936600",
+            "11411200606",
+            "11411201600",
+            "00001903401"
+          ]
+        },
+        "de": {
+          "status": 200,
+          "direct_anchors": 30,
+          "search_anchors": 6,
+          "top_slots_filled": 6,
+          "top_parts": [
+            "11400074101",
+            "11410071030",
+            "11411201602",
+            "59108936600",
+            "11411200606",
+            "11411201600"
+          ]
+        },
+        "direct_anchor_share_pct": 89.8
+      },
+      "first_party_model_analytics_before_telemetry_fix": {
+        "views": 79,
+        "clicks": 0,
+        "ctr_pct": 0,
+        "matched_labels": [
+          "MS 261"
+        ],
+        "matched_rows": [
+          {
+            "model": "MS 261",
+            "views": 79,
+            "clicks": 0,
+            "ctr_pct": 0
+          }
+        ]
+      },
+      "first_party_model_analytics_after_telemetry_fix": {
+        "views": 411,
+        "clicks": 8,
+        "ctr_pct": null,
+        "matched_labels": [
+          "ms-261",
+          "ms_261",
+          "MS 261",
+          "MS 261 C-M"
+        ],
+        "matched_rows": [
+          {
+            "model": "ms-261",
+            "views": 0,
+            "clicks": 5,
+            "ctr_pct": null
+          },
+          {
+            "model": "ms_261",
+            "views": 0,
+            "clicks": 3,
+            "ctr_pct": null
+          },
+          {
+            "model": "MS 261",
+            "views": 354,
+            "clicks": 0,
+            "ctr_pct": 0
+          },
+          {
+            "model": "MS 261 C-M",
+            "views": 57,
+            "clicks": 0,
+            "ctr_pct": 0
+          }
+        ]
+      },
+      "commission_attribution": {
+        "status": "NOT_AVAILABLE_NO_MODEL_LEVEL_OFFICIAL_COMMISSION_DATA",
+        "confirmed_commission_eur": null
+      }
+    },
+    {
+      "model": "MS 440",
+      "fitment_ids": [
+        "ms_440"
+      ],
+      "gsc": {
+        "model": "MS 440",
+        "gsc_export_visible_rows": {
+          "queries": 5,
+          "impressions": 51,
+          "clicks": 0
+        },
+        "gsc_priority_model_coverage": {
+          "queries": 10,
+          "impressions": 111,
+          "clicks": 0,
+          "ctr": 0,
+          "average_position": 9.252252252252251,
+          "commercial_relevance": "HIGH",
+          "parts_without_buy_link_in_family": 39
+        },
+        "coverage_status": "MEASURED_IN_GSC_PRIORITY_MODEL_COVERAGE"
+      },
+      "coverage_before": {
+        "fitment_parts_total": 277,
+        "buyable_any": 238,
+        "buyable_nl": 238,
+        "buyable_de": 200,
+        "buyable_amazon_nl": 83,
+        "buyable_amazon_de": 112,
+        "buyable_ebay_nl": 219,
+        "buyable_ebay_de": 154,
+        "parts_without_direct_buy": 39,
+        "direct_cover_pct": 85.9
+      },
+      "coverage_after": {
+        "fitment_parts_total": 277,
+        "buyable_any": 238,
+        "buyable_nl": 238,
+        "buyable_de": 200,
+        "buyable_amazon_nl": 83,
+        "buyable_amazon_de": 112,
+        "buyable_ebay_nl": 219,
+        "buyable_ebay_de": 154,
+        "parts_without_direct_buy": 39,
+        "direct_cover_pct": 85.9
+      },
+      "page_links_before": {
+        "nl": {
+          "status": 200,
+          "direct_anchors": 26,
+          "search_anchors": 0,
+          "top_slots_filled": 6,
+          "top_parts": [
+            "11281201604",
+            "59108936600",
+            "11280802104",
+            "00004007000",
+            "11104007005",
+            "11281902900"
+          ]
+        },
+        "de": {
+          "status": 200,
+          "direct_anchors": 35,
+          "search_anchors": 4,
+          "top_slots_filled": 6,
+          "top_parts": [
+            "11280071066",
+            "11281201604",
+            "59108936600",
+            "11280802104",
+            "00004007000",
+            "11281902900"
+          ]
+        },
+        "direct_anchor_share_pct": 93.8
+      },
+      "page_links_after": {
+        "nl": {
+          "status": 200,
+          "direct_anchors": 26,
+          "search_anchors": 0,
+          "top_slots_filled": 6,
+          "top_parts": [
+            "11281201604",
+            "59108936600",
+            "11280802104",
+            "00004007000",
+            "11104007005",
+            "11281902900"
+          ]
+        },
+        "de": {
+          "status": 200,
+          "direct_anchors": 35,
+          "search_anchors": 4,
+          "top_slots_filled": 6,
+          "top_parts": [
+            "11280071066",
+            "11281201604",
+            "59108936600",
+            "11280802104",
+            "00004007000",
+            "11281902900"
+          ]
+        },
+        "direct_anchor_share_pct": 93.8
+      },
+      "first_party_model_analytics_before_telemetry_fix": {
+        "views": 41,
+        "clicks": 0,
+        "ctr_pct": 0,
+        "matched_labels": [
+          "MS 440"
+        ],
+        "matched_rows": [
+          {
+            "model": "MS 440",
+            "views": 41,
+            "clicks": 0,
+            "ctr_pct": 0
+          }
+        ]
+      },
+      "first_party_model_analytics_after_telemetry_fix": {
+        "views": 223,
+        "clicks": 10,
+        "ctr_pct": null,
+        "matched_labels": [
+          "ms_440",
+          "MS 440"
+        ],
+        "matched_rows": [
+          {
+            "model": "ms_440",
+            "views": 0,
+            "clicks": 10,
+            "ctr_pct": null
+          },
+          {
+            "model": "MS 440",
+            "views": 223,
+            "clicks": 0,
+            "ctr_pct": 0
+          }
+        ]
+      },
+      "commission_attribution": {
+        "status": "NOT_AVAILABLE_NO_MODEL_LEVEL_OFFICIAL_COMMISSION_DATA",
+        "confirmed_commission_eur": null
+      }
+    },
+    {
+      "model": "MS 461",
+      "fitment_ids": [
+        "ms_461"
+      ],
+      "gsc": {
+        "model": "MS 461",
+        "gsc_export_visible_rows": {
+          "queries": 3,
+          "impressions": 26,
+          "clicks": 0
+        },
+        "gsc_priority_model_coverage": {
+          "queries": 4,
+          "impressions": 27,
+          "clicks": 0,
+          "ctr": 0,
+          "average_position": 10.518518518518519,
+          "commercial_relevance": "MEDIUM",
+          "parts_without_buy_link_in_family": 44
+        },
+        "coverage_status": "MEASURED_IN_GSC_PRIORITY_MODEL_COVERAGE"
+      },
+      "coverage_before": {
+        "fitment_parts_total": 263,
+        "buyable_any": 219,
+        "buyable_nl": 219,
+        "buyable_de": 176,
+        "buyable_amazon_nl": 74,
+        "buyable_amazon_de": 101,
+        "buyable_ebay_nl": 191,
+        "buyable_ebay_de": 135,
+        "parts_without_direct_buy": 44,
+        "direct_cover_pct": 83.3
+      },
+      "coverage_after": {
+        "fitment_parts_total": 263,
+        "buyable_any": 219,
+        "buyable_nl": 219,
+        "buyable_de": 176,
+        "buyable_amazon_nl": 74,
+        "buyable_amazon_de": 101,
+        "buyable_ebay_nl": 191,
+        "buyable_ebay_de": 135,
+        "parts_without_direct_buy": 44,
+        "direct_cover_pct": 83.3
+      },
+      "page_links_before": {
+        "nl": {
+          "status": 200,
+          "direct_anchors": 26,
+          "search_anchors": 0,
+          "top_slots_filled": 6,
+          "top_parts": [
+            "00001404407",
+            "00004007000",
+            "11104007005",
+            "11281902900",
+            "11281903400",
+            "11284051000"
+          ]
+        },
+        "de": {
+          "status": 200,
+          "direct_anchors": 28,
+          "search_anchors": 4,
+          "top_slots_filled": 6,
+          "top_parts": [
+            "11280071066",
+            "00001404407",
+            "00004007000",
+            "11281902900",
+            "11281903400",
+            "11284051000"
+          ]
+        },
+        "direct_anchor_share_pct": 93.1
+      },
+      "page_links_after": {
+        "nl": {
+          "status": 200,
+          "direct_anchors": 26,
+          "search_anchors": 0,
+          "top_slots_filled": 6,
+          "top_parts": [
+            "00001404407",
+            "00004007000",
+            "11104007005",
+            "11281902900",
+            "11281903400",
+            "11284051000"
+          ]
+        },
+        "de": {
+          "status": 200,
+          "direct_anchors": 28,
+          "search_anchors": 4,
+          "top_slots_filled": 6,
+          "top_parts": [
+            "11280071066",
+            "00001404407",
+            "00004007000",
+            "11281902900",
+            "11281903400",
+            "11284051000"
+          ]
+        },
+        "direct_anchor_share_pct": 93.1
+      },
+      "first_party_model_analytics_before_telemetry_fix": {
+        "views": 0,
+        "clicks": 0,
+        "ctr_pct": null,
+        "matched_labels": [],
+        "matched_rows": []
+      },
+      "first_party_model_analytics_after_telemetry_fix": {
+        "views": 208,
+        "clicks": 10,
+        "ctr_pct": null,
+        "matched_labels": [
+          "ms_461",
+          "MS 461"
+        ],
+        "matched_rows": [
+          {
+            "model": "ms_461",
+            "views": 0,
+            "clicks": 10,
+            "ctr_pct": null
+          },
+          {
+            "model": "MS 461",
+            "views": 208,
+            "clicks": 0,
+            "ctr_pct": 0
+          }
+        ]
+      },
+      "commission_attribution": {
+        "status": "NOT_AVAILABLE_NO_MODEL_LEVEL_OFFICIAL_COMMISSION_DATA",
+        "confirmed_commission_eur": null
+      }
+    },
+    {
+      "model": "044",
+      "fitment_ids": [
+        "044"
+      ],
+      "gsc": {
+        "model": "044",
+        "gsc_export_visible_rows": {
+          "queries": 0,
+          "impressions": 0,
+          "clicks": 0
+        },
+        "gsc_priority_model_coverage": null,
+        "coverage_status": "NOT_IN_GSC_PRIORITY_MODEL_COVERAGE_VISIBLE_EXPORT_ZERO_MATCHES"
+      },
+      "coverage_before": {
+        "fitment_parts_total": 343,
+        "buyable_any": 293,
+        "buyable_nl": 293,
+        "buyable_de": 237,
+        "buyable_amazon_nl": 91,
+        "buyable_amazon_de": 121,
+        "buyable_ebay_nl": 270,
+        "buyable_ebay_de": 186,
+        "parts_without_direct_buy": 50,
+        "direct_cover_pct": 85.4
+      },
+      "coverage_after": {
+        "fitment_parts_total": 343,
+        "buyable_any": 293,
+        "buyable_nl": 293,
+        "buyable_de": 237,
+        "buyable_amazon_nl": 91,
+        "buyable_amazon_de": 121,
+        "buyable_ebay_nl": 270,
+        "buyable_ebay_de": 186,
+        "parts_without_direct_buy": 50,
+        "direct_cover_pct": 85.4
+      },
+      "page_links_before": {
+        "nl": {
+          "status": 200,
+          "direct_anchors": 25,
+          "search_anchors": 0,
+          "top_slots_filled": 6,
+          "top_parts": [
+            "11280071065",
+            "11281201615",
+            "11280802104",
+            "00001404407",
+            "00004007000",
+            "00009302203"
+          ]
+        },
+        "de": {
+          "status": 200,
+          "direct_anchors": 30,
+          "search_anchors": 5,
+          "top_slots_filled": 6,
+          "top_parts": [
+            "11280071065",
+            "11280071066",
+            "11280802104",
+            "00001404407",
+            "00004007000",
+            "00009302203"
+          ]
+        },
+        "direct_anchor_share_pct": 91.7
+      },
+      "page_links_after": {
+        "nl": {
+          "status": 200,
+          "direct_anchors": 25,
+          "search_anchors": 0,
+          "top_slots_filled": 6,
+          "top_parts": [
+            "11280071065",
+            "11281201615",
+            "11280802104",
+            "00001404407",
+            "00004007000",
+            "00009302203"
+          ]
+        },
+        "de": {
+          "status": 200,
+          "direct_anchors": 30,
+          "search_anchors": 5,
+          "top_slots_filled": 6,
+          "top_parts": [
+            "11280071065",
+            "11280071066",
+            "11280802104",
+            "00001404407",
+            "00004007000",
+            "00009302203"
+          ]
+        },
+        "direct_anchor_share_pct": 91.7
+      },
+      "first_party_model_analytics_before_telemetry_fix": {
+        "views": 57,
+        "clicks": 0,
+        "ctr_pct": 0,
+        "matched_labels": [
+          "044"
+        ],
+        "matched_rows": [
+          {
+            "model": "044",
+            "views": 57,
+            "clicks": 0,
+            "ctr_pct": 0
+          }
+        ]
+      },
+      "first_party_model_analytics_after_telemetry_fix": {
+        "views": 261,
+        "clicks": 138,
+        "ctr_pct": 52.87,
+        "matched_labels": [
+          "044"
+        ],
+        "matched_rows": [
+          {
+            "model": "044",
+            "views": 261,
+            "clicks": 138,
+            "ctr_pct": 52.87
+          }
+        ]
+      },
+      "commission_attribution": {
+        "status": "NOT_AVAILABLE_NO_MODEL_LEVEL_OFFICIAL_COMMISSION_DATA",
+        "confirmed_commission_eur": null
+      }
+    },
+    {
+      "model": "066",
+      "fitment_ids": [
+        "066"
+      ],
+      "gsc": {
+        "model": "066",
+        "gsc_export_visible_rows": {
+          "queries": 0,
+          "impressions": 0,
+          "clicks": 0
+        },
+        "gsc_priority_model_coverage": null,
+        "coverage_status": "NOT_IN_GSC_PRIORITY_MODEL_COVERAGE_VISIBLE_EXPORT_ZERO_MATCHES"
+      },
+      "coverage_before": {
+        "fitment_parts_total": 330,
+        "buyable_any": 278,
+        "buyable_nl": 278,
+        "buyable_de": 192,
+        "buyable_amazon_nl": 87,
+        "buyable_amazon_de": 108,
+        "buyable_ebay_nl": 201,
+        "buyable_ebay_de": 134,
+        "parts_without_direct_buy": 52,
+        "direct_cover_pct": 84.2
+      },
+      "coverage_after": {
+        "fitment_parts_total": 330,
+        "buyable_any": 278,
+        "buyable_nl": 278,
+        "buyable_de": 192,
+        "buyable_amazon_nl": 87,
+        "buyable_amazon_de": 108,
+        "buyable_ebay_nl": 201,
+        "buyable_ebay_de": 134,
+        "parts_without_direct_buy": 52,
+        "direct_cover_pct": 84.2
+      },
+      "page_links_before": {
+        "nl": {
+          "status": 200,
+          "direct_anchors": 22,
+          "search_anchors": 0,
+          "top_slots_filled": 6,
+          "top_parts": [
+            "11220802110",
+            "00001201653",
+            "00001404407",
+            "00004007000",
+            "00009302213",
+            "11071958200"
+          ]
+        },
+        "de": {
+          "status": 200,
+          "direct_anchors": 24,
+          "search_anchors": 5,
+          "top_slots_filled": 6,
+          "top_parts": [
+            "11220802110",
+            "00001201653",
+            "00001404407",
+            "00004007000",
+            "11071958200",
+            "11221902900"
+          ]
+        },
+        "direct_anchor_share_pct": 90.2
+      },
+      "page_links_after": {
+        "nl": {
+          "status": 200,
+          "direct_anchors": 22,
+          "search_anchors": 0,
+          "top_slots_filled": 6,
+          "top_parts": [
+            "11220802110",
+            "00001201653",
+            "00001404407",
+            "00004007000",
+            "00009302213",
+            "11071958200"
+          ]
+        },
+        "de": {
+          "status": 200,
+          "direct_anchors": 24,
+          "search_anchors": 5,
+          "top_slots_filled": 6,
+          "top_parts": [
+            "11220802110",
+            "00001201653",
+            "00001404407",
+            "00004007000",
+            "11071958200",
+            "11221902900"
+          ]
+        },
+        "direct_anchor_share_pct": 90.2
+      },
+      "first_party_model_analytics_before_telemetry_fix": {
+        "views": 50,
+        "clicks": 0,
+        "ctr_pct": 0,
+        "matched_labels": [
+          "066"
+        ],
+        "matched_rows": [
+          {
+            "model": "066",
+            "views": 50,
+            "clicks": 0,
+            "ctr_pct": 0
+          }
+        ]
+      },
+      "first_party_model_analytics_after_telemetry_fix": {
+        "views": 199,
+        "clicks": 3,
+        "ctr_pct": 1.51,
+        "matched_labels": [
+          "066"
+        ],
+        "matched_rows": [
+          {
+            "model": "066",
+            "views": 199,
+            "clicks": 3,
+            "ctr_pct": 1.51
+          }
+        ]
+      },
+      "commission_attribution": {
+        "status": "NOT_AVAILABLE_NO_MODEL_LEVEL_OFFICIAL_COMMISSION_DATA",
+        "confirmed_commission_eur": null
+      }
+    },
+    {
+      "model": "BR 500",
+      "fitment_ids": [
+        "br_500"
+      ],
+      "gsc": {
+        "model": "BR 500",
+        "gsc_export_visible_rows": {
+          "queries": 2,
+          "impressions": 27,
+          "clicks": 0
+        },
+        "gsc_priority_model_coverage": {
+          "queries": 4,
+          "impressions": 31,
+          "clicks": 0,
+          "ctr": 0,
+          "average_position": 9.193548387096774,
+          "commercial_relevance": "MEDIUM",
+          "parts_without_buy_link_in_family": 68
+        },
+        "coverage_status": "MEASURED_IN_GSC_PRIORITY_MODEL_COVERAGE"
+      },
+      "coverage_before": {
+        "fitment_parts_total": 242,
+        "buyable_any": 180,
+        "buyable_nl": 180,
+        "buyable_de": 84,
+        "buyable_amazon_nl": 37,
+        "buyable_amazon_de": 50,
+        "buyable_ebay_nl": 126,
+        "buyable_ebay_de": 56,
+        "parts_without_direct_buy": 62,
+        "direct_cover_pct": 74.4
+      },
+      "coverage_after": {
+        "fitment_parts_total": 242,
+        "buyable_any": 180,
+        "buyable_nl": 180,
+        "buyable_de": 84,
+        "buyable_amazon_nl": 37,
+        "buyable_amazon_de": 50,
+        "buyable_ebay_nl": 126,
+        "buyable_ebay_de": 56,
+        "parts_without_direct_buy": 62,
+        "direct_cover_pct": 74.4
+      },
+      "page_links_before": {
+        "nl": {
+          "status": 200,
+          "direct_anchors": 21,
+          "search_anchors": 0,
+          "top_slots_filled": 6,
+          "top_parts": [
+            "42830071700",
+            "11131958200",
+            "41804051000",
+            "42821410300",
+            "42821900303",
+            "42821900400"
+          ]
+        },
+        "de": {
+          "status": 200,
+          "direct_anchors": 26,
+          "search_anchors": 4,
+          "top_slots_filled": 6,
+          "top_parts": [
+            "42820071700",
+            "42830071700",
+            "11131958200",
+            "41804051000",
+            "42821410300",
+            "42821900303"
+          ]
+        },
+        "direct_anchor_share_pct": 92.2
+      },
+      "page_links_after": {
+        "nl": {
+          "status": 200,
+          "direct_anchors": 21,
+          "search_anchors": 0,
+          "top_slots_filled": 6,
+          "top_parts": [
+            "42830071700",
+            "11131958200",
+            "41804051000",
+            "42821410300",
+            "42821900303",
+            "42821900400"
+          ]
+        },
+        "de": {
+          "status": 200,
+          "direct_anchors": 26,
+          "search_anchors": 4,
+          "top_slots_filled": 6,
+          "top_parts": [
+            "42820071700",
+            "42830071700",
+            "11131958200",
+            "41804051000",
+            "42821410300",
+            "42821900303"
+          ]
+        },
+        "direct_anchor_share_pct": 92.2
+      },
+      "first_party_model_analytics_before_telemetry_fix": {
+        "views": 0,
+        "clicks": 0,
+        "ctr_pct": null,
+        "matched_labels": [],
+        "matched_rows": []
+      },
+      "first_party_model_analytics_after_telemetry_fix": {
+        "views": 66,
+        "clicks": 146,
+        "ctr_pct": null,
+        "matched_labels": [
+          "br_500",
+          "BR 500"
+        ],
+        "matched_rows": [
+          {
+            "model": "br_500",
+            "views": 0,
+            "clicks": 146,
+            "ctr_pct": null
+          },
+          {
+            "model": "BR 500",
+            "views": 66,
+            "clicks": 0,
+            "ctr_pct": 0
+          }
+        ]
+      },
+      "commission_attribution": {
+        "status": "NOT_AVAILABLE_NO_MODEL_LEVEL_OFFICIAL_COMMISSION_DATA",
+        "confirmed_commission_eur": null
+      }
+    },
+    {
+      "model": "BR 600",
+      "fitment_ids": [
+        "br_600"
+      ],
+      "gsc": {
+        "model": "BR 600",
+        "gsc_export_visible_rows": {
+          "queries": 9,
+          "impressions": 59,
+          "clicks": 0
+        },
+        "gsc_priority_model_coverage": {
+          "queries": 14,
+          "impressions": 89,
+          "clicks": 0,
+          "ctr": 0,
+          "average_position": 14.44943820224719,
+          "commercial_relevance": "HIGH",
+          "parts_without_buy_link_in_family": 62
+        },
+        "coverage_status": "MEASURED_IN_GSC_PRIORITY_MODEL_COVERAGE"
+      },
+      "coverage_before": {
+        "fitment_parts_total": 239,
+        "buyable_any": 183,
+        "buyable_nl": 183,
+        "buyable_de": 93,
+        "buyable_amazon_nl": 38,
+        "buyable_amazon_de": 52,
+        "buyable_ebay_nl": 130,
+        "buyable_ebay_de": 61,
+        "parts_without_direct_buy": 56,
+        "direct_cover_pct": 76.6
+      },
+      "coverage_after": {
+        "fitment_parts_total": 239,
+        "buyable_any": 183,
+        "buyable_nl": 183,
+        "buyable_de": 93,
+        "buyable_amazon_nl": 38,
+        "buyable_amazon_de": 52,
+        "buyable_ebay_nl": 130,
+        "buyable_ebay_de": 61,
+        "parts_without_direct_buy": 56,
+        "direct_cover_pct": 76.6
+      },
+      "page_links_before": {
+        "nl": {
+          "status": 200,
+          "direct_anchors": 20,
+          "search_anchors": 0,
+          "top_slots_filled": 6,
+          "top_parts": [
+            "42830071700",
+            "42821200611",
+            "42821900303",
+            "11131958200",
+            "41804051000",
+            "42821410300"
+          ]
+        },
+        "de": {
+          "status": 200,
+          "direct_anchors": 24,
+          "search_anchors": 5,
+          "top_slots_filled": 6,
+          "top_parts": [
+            "42820071700",
+            "42830071700",
+            "42821200611",
+            "42821900303",
+            "11131958200",
+            "41804051000"
+          ]
+        },
+        "direct_anchor_share_pct": 89.8
+      },
+      "page_links_after": {
+        "nl": {
+          "status": 200,
+          "direct_anchors": 20,
+          "search_anchors": 0,
+          "top_slots_filled": 6,
+          "top_parts": [
+            "42830071700",
+            "42821200611",
+            "42821900303",
+            "11131958200",
+            "41804051000",
+            "42821410300"
+          ]
+        },
+        "de": {
+          "status": 200,
+          "direct_anchors": 24,
+          "search_anchors": 5,
+          "top_slots_filled": 6,
+          "top_parts": [
+            "42820071700",
+            "42830071700",
+            "42821200611",
+            "42821900303",
+            "11131958200",
+            "41804051000"
+          ]
+        },
+        "direct_anchor_share_pct": 89.8
+      },
+      "first_party_model_analytics_before_telemetry_fix": {
+        "views": 67,
+        "clicks": 0,
+        "ctr_pct": 0,
+        "matched_labels": [
+          "BR 600"
+        ],
+        "matched_rows": [
+          {
+            "model": "BR 600",
+            "views": 67,
+            "clicks": 0,
+            "ctr_pct": 0
+          }
+        ]
+      },
+      "first_party_model_analytics_after_telemetry_fix": {
+        "views": 316,
+        "clicks": 9,
+        "ctr_pct": null,
+        "matched_labels": [
+          "br-600",
+          "br_600",
+          "BR 600"
+        ],
+        "matched_rows": [
+          {
+            "model": "br-600",
+            "views": 0,
+            "clicks": 7,
+            "ctr_pct": null
+          },
+          {
+            "model": "br_600",
+            "views": 0,
+            "clicks": 2,
+            "ctr_pct": null
+          },
+          {
+            "model": "BR 600",
+            "views": 316,
+            "clicks": 0,
+            "ctr_pct": 0
+          }
+        ]
+      },
+      "commission_attribution": {
+        "status": "NOT_AVAILABLE_NO_MODEL_LEVEL_OFFICIAL_COMMISSION_DATA",
+        "confirmed_commission_eur": null
+      }
+    }
+  ],
+  "kpis": {
+    "organic_visitors": {
+      "status": "NOT_MEASURED",
+      "value": null,
+      "reason": "Geen live GA4/GSC-sessiekoppeling en geen export met landingspagina-sessies; de 17-december GA4-dag (18 sessies) is geen volledige organische bezoekreeks."
+    },
+    "affiliate_click_ratio": {
+      "status": "NOT_COMPARABLE_WITH_ORGANIC_VISITORS",
+      "value": null,
+      "first_party_all_time_click_per_pageview_pct": 1.52,
+      "first_party_28d_click_per_pageview_pct": 0.08,
+      "note": "Eigen paginaweergaven zijn geen organische bezoekerssessies; daarom niet als affiliateklikratio per organische bezoeker gepresenteerd."
+    },
+    "direct_buy_ratio": {
+      "status": "MEASURED_FIRST_PARTY",
+      "before_telemetry_fix_all_time": {
+        "direct": 28,
+        "search": 7,
+        "total": 35,
+        "direct_share_pct": 80
+      },
+      "after_telemetry_fix_all_time": {
+        "direct": 91,
+        "search": 2796,
+        "total": 2887,
+        "direct_share_pct": 3.15
+      },
+      "after_telemetry_fix_28d": {
+        "direct": 82,
+        "search": 15,
+        "total": 97,
+        "direct_share_pct": 84.54
+      }
+    },
+    "marketplace_conversion": {
+      "phase106_2nov_1dec": {
+        "status": "OFFICIAL_AGGREGATE_REPORTED",
+        "clicks": 1913,
+        "ordered": 2,
+        "conversion_pct_derived": 0.105
+      },
+      "december_17_report": {
+        "status": "OFFICIAL_AGGREGATE_REPORTED_PERIOD_UNKNOWN",
+        "total_clicks": 1622,
+        "nl_tag_clicks": 1599,
+        "indirect_orders": 2,
+        "conversion_pct_derived_total_clicks": 0.123,
+        "conversion_pct_derived_nl_tag_clicks": 0.125
+      },
+      "ebay_epn": {
+        "status": "NOT_AVAILABLE_NO_OFFICIAL_EPN_REPORT_IN_WORKSPACE"
+      }
+    },
+    "revenue_per_100_visitors": {
+      "status": "NOT_MEASURABLE_NO_ORGANIC_VISITOR_DENOMINATOR",
+      "value_eur": null,
+      "official_commission_per_100_amazon_clicks_eur": {
+        "period_2nov_1dec": 0.19,
+        "user_supplied_17_dec_report": 0.22
+      }
+    },
+    "revenue_per_model": {
+      "status": "NOT_ATTRIBUTABLE_NO_OFFICIAL_MODEL_LEVEL_COMMISSION_DATA"
+    },
+    "revenue_per_part": {
+      "status": "NOT_ATTRIBUTABLE_NO_OFFICIAL_PART_LEVEL_COMMISSION_DATA"
+    }
+  },
+  "candidate_counts": {
+    "prioritized_total": 500,
+    "prioritized_without_direct_buy_before": 473,
+    "prioritized_without_direct_buy_after_production_snapshot": 471,
+    "prioritized_newly_linked_after": [
+      {
+        "part_number": "11456402050",
+        "rank": 309,
+        "part_name": "Stihl Set Of Spur Sprocket/Worm 3/8\" Picco 7T",
+        "models": [
+          "MS 201"
+        ],
+        "impressions": 58,
+        "clicks": 0
+      },
+      {
+        "part_number": "11411214730",
+        "rank": 370,
+        "part_name": "Stihl Metering Diaphragm",
+        "models": [
+          "KM 111",
+          "MS 261"
+        ],
+        "impressions": 63,
+        "clicks": 0
+      }
+    ],
+    "prioritized_unlinked_after_top10": [
+      {
+        "part_number": "11251224200",
+        "rank": 1,
+        "part_name": "Stihl Ball",
+        "models": [
+          "021",
+          "BG 86",
+          "BR 500",
+          "BR 550",
+          "BR 600",
+          "BT 45",
+          "FS 300",
+          "FS 460",
+          "FS 80",
+          "HL 45",
+          "HS 80",
+          "HS 81",
+          "HT 75",
+          "KM 111",
+          "MS 181",
+          "MS 200",
+          "MS 210",
+          "MS 211",
+          "MS 230",
+          "MS 250",
+          "MS 340",
+          "SH 86"
+        ],
+        "impressions": 439,
+        "clicks": 4
+      },
+      {
+        "part_number": "11141227400",
+        "rank": 3,
+        "part_name": "Stihl Screw",
+        "models": [
+          "017",
+          "021",
+          "026",
+          "051",
+          "BG 72",
+          "FS 106",
+          "FS 36",
+          "FS 66",
+          "FS 72",
+          "FS 80",
+          "FS 90",
+          "HS 80",
+          "MS 210",
+          "MS 230",
+          "MS 250",
+          "MS 260",
+          "MS 290",
+          "MS 361",
+          "MS 390",
+          "MS 440",
+          "MS 460",
+          "MS 461",
+          "MS 880",
+          "SR 420"
+        ],
+        "impressions": 381,
+        "clicks": 3
+      },
+      {
+        "part_number": "00009890814",
+        "rank": 4,
+        "part_name": "Stihl Grommet",
+        "models": [
+          "MS 200",
+          "MS 210",
+          "MS 230",
+          "MS 250",
+          "MS 290",
+          "MS 390",
+          "MS 440",
+          "MS 460",
+          "MS 461"
+        ],
+        "impressions": 364,
+        "clicks": 3
+      },
+      {
+        "part_number": "92910210121",
+        "rank": 5,
+        "part_name": "Stihl Washer Din125-A5,3",
+        "models": [
+          "021",
+          "FS 300",
+          "FS 80",
+          "HS 80",
+          "HT 75",
+          "MS 200",
+          "MS 210",
+          "MS 230",
+          "MS 250",
+          "SR 420"
+        ],
+        "impressions": 246,
+        "clicks": 3
+      },
+      {
+        "part_number": "11231229000",
+        "rank": 6,
+        "part_name": "Stihl E-Clip",
+        "models": [
+          "017",
+          "021",
+          "MS 210",
+          "MS 230",
+          "MS 250",
+          "MS 290",
+          "MS 361",
+          "MS 390",
+          "MS 440",
+          "MS 460",
+          "MS 461"
+        ],
+        "impressions": 298,
+        "clicks": 2
+      },
+      {
+        "part_number": "11291223001",
+        "rank": 7,
+        "part_name": "Stihl Spring",
+        "models": [
+          "BG 86",
+          "MS 210",
+          "MS 230",
+          "MS 250",
+          "MS 362",
+          "SH 86"
+        ],
+        "impressions": 244,
+        "clicks": 3
+      },
+      {
+        "part_number": "11291226802",
+        "rank": 9,
+        "part_name": "Stihl Low Speed Screw",
+        "models": [
+          "MS 200",
+          "MS 210",
+          "MS 230",
+          "MS 250"
+        ],
+        "impressions": 212,
+        "clicks": 3
+      },
+      {
+        "part_number": "00001227101",
+        "rank": 10,
+        "part_name": "Stihl 00001227101 Screw for SH 86, C-E, HS 87 T, FS 70 C-E.",
+        "models": [
+          "BG 86",
+          "FS 460",
+          "FS 80",
+          "HT 75",
+          "KM 111",
+          "MS 150",
+          "MS 170",
+          "MS 172",
+          "MS 180",
+          "MS 201",
+          "MS 261",
+          "MS 362"
+        ],
+        "impressions": 276,
+        "clicks": 1
+      },
+      {
+        "part_number": "00009741200",
+        "rank": 11,
+        "part_name": "Stihl Notched Pin 2,6X8",
+        "models": [
+          "MS 260",
+          "MS 261",
+          "MS 290",
+          "MS 340",
+          "MS 361",
+          "MS 362",
+          "MS 390",
+          "MS 440",
+          "MS 460",
+          "MS 461",
+          "MS 880"
+        ],
+        "impressions": 305,
+        "clicks": 0
+      },
+      {
+        "part_number": "11131210800",
+        "rank": 13,
+        "part_name": "Stihl Fuel Strainer Cover",
+        "models": [
+          "017",
+          "021",
+          "026",
+          "FS 106",
+          "FS 36",
+          "FS 66",
+          "FS 90",
+          "MS 210",
+          "MS 230",
+          "MS 250"
+        ],
+        "impressions": 155,
+        "clicks": 3
+      }
+    ],
+    "phase128_imported_active_parts": [
+      "11411214730",
+      "11456402050"
+    ]
+  },
+  "telemetry_reconciliation": {
+    "before_telemetry_fix": {
+      "source": "sqlite_analytics_events",
+      "generated_at": "2026-12-20T01:24:14.391Z",
+      "total_events": 100000,
+      "real_affiliate_clicks": 35,
+      "direct_product_clicks": 28,
+      "search_link_clicks": 7,
+      "telemetry_read": null
+    },
+    "after_telemetry_fix": {
+      "source": "sqlite_analytics_events",
+      "generated_at": "2026-12-20T02:22:42.280Z",
+      "total_events": 496328,
+      "real_affiliate_clicks": 2887,
+      "direct_product_clicks": 91,
+      "search_link_clicks": 2796,
+      "telemetry_read": {
+        "complete": true,
+        "rows_read": 496328,
+        "db_row_count": 496328,
+        "row_cap_applied": false,
+        "pagination": "id_keyset_desc"
+      }
+    }
+  },
+  "attribution_before_after": {
+    "before": {
+      "pages": 41,
+      "pages_http_ok": 40,
+      "total_anchors": 1076,
+      "direct_anchors": 803,
+      "search_anchors": 273,
+      "by_provider": {
+        "ebay": 591,
+        "amazon": 485
+      },
+      "by_marketplace": {
+        "ebay.nl": 315,
+        "amazon.nl": 302,
+        "amazon.de": 183,
+        "ebay.de": 276
+      },
+      "by_type_marketplace": {
+        "ebay.nl_direct": 233,
+        "amazon.nl_direct": 174,
+        "amazon.de_direct": 147,
+        "ebay.de_direct": 249,
+        "ebay.de_search": 27,
+        "amazon.de_search": 36,
+        "amazon.nl_search": 128,
+        "ebay.nl_search": 82
+      },
+      "amazon": {
+        "anchors": 485,
+        "valid_tag": 485,
+        "wrong_or_missing_tag": 0,
+        "duplicate_tag": 0,
+        "with_ascsubtag": 0,
+        "valid_ascsubtag": 0,
+        "missing_ascsubtag": 485,
+        "duplicate_ascsubtag": 0
+      },
+      "ebay": {
+        "anchors": 591,
+        "valid_campaign": 591,
+        "wrong_or_missing_campaign": 0,
+        "valid_mkrid": 591,
+        "wrong_or_missing_mkrid": 0,
+        "with_customid": 0,
+        "valid_customid": 0,
+        "missing_customid": 591,
+        "duplicate_customid": 0
+      },
+      "attribution_ready": 0,
+      "attribution_not_ready": 1076
+    },
+    "after": {
+      "pages": 41,
+      "pages_http_ok": 40,
+      "total_anchors": 1076,
+      "direct_anchors": 803,
+      "search_anchors": 273,
+      "by_provider": {
+        "ebay": 591,
+        "amazon": 485
+      },
+      "by_marketplace": {
+        "ebay.nl": 315,
+        "amazon.nl": 302,
+        "amazon.de": 183,
+        "ebay.de": 276
+      },
+      "by_type_marketplace": {
+        "ebay.nl_direct": 233,
+        "amazon.nl_direct": 174,
+        "amazon.de_direct": 147,
+        "ebay.de_direct": 249,
+        "ebay.de_search": 27,
+        "amazon.de_search": 36,
+        "amazon.nl_search": 128,
+        "ebay.nl_search": 82
+      },
+      "amazon": {
+        "anchors": 485,
+        "valid_tag": 485,
+        "wrong_or_missing_tag": 0,
+        "duplicate_tag": 0,
+        "with_ascsubtag": 485,
+        "valid_ascsubtag": 485,
+        "missing_ascsubtag": 0,
+        "duplicate_ascsubtag": 0
+      },
+      "ebay": {
+        "anchors": 591,
+        "valid_campaign": 591,
+        "wrong_or_missing_campaign": 0,
+        "valid_mkrid": 591,
+        "wrong_or_missing_mkrid": 0,
+        "with_customid": 591,
+        "valid_customid": 591,
+        "missing_customid": 0,
+        "duplicate_customid": 0
+      },
+      "attribution_ready": 1076,
+      "attribution_not_ready": 0
+    },
+    "before_commit": "eba214c8dc0676b58d12a56483a15447650af39f",
+    "after_commit": "ddf9369ba08111917be510d417f23b979e62a056",
+    "after_coverage": {
+      "catalog_parts": 18480,
+      "model_part_fitments": 181394,
+      "amazon": {
+        "active_offers": 3600,
+        "unique_parts": 2180,
+        "marketplaces": {
+          "amazon.nl": 1638,
+          "amazon.de": 1962
+        },
+        "registry_offers": 3579,
+        "overlay_offers": 154,
+        "overlay_rejected": 0,
+        "overlay_duplicates": 0
+      },
+      "ebay": {
+        "store_active_offers": 13929,
+        "store_unique_parts": 6311,
+        "published_direct_offers": 13178,
+        "published_unique_parts": 6088,
+        "marketplaces": {
+          "EBAY_NL": 9009,
+          "EBAY_DE": 4169
+        }
+      },
+      "combined": {
+        "store_unique_parts_with_buy_option": 7777,
+        "published_unique_parts_with_buy_option": 7631,
+        "country_union_unique_parts": 7777,
+        "discrepancy_parts": 146
+      },
+      "markets_overlap": {
+        "country_union_unique_parts": 7777,
+        "both_countries_unique_parts": 3772,
+        "nl_only_unique_parts": 3859,
+        "de_only_unique_parts": 146
+      },
+      "gsc_priority_coverage": {
+        "total": 20,
+        "with_page": 20,
+        "with_parts": 20,
+        "with_buy_option": 20,
+        "models": [
+          {
+            "model": "BG 86",
+            "tier": "P1",
+            "page": true,
+            "parts": 169,
+            "buyable_parts": 133
+          },
+          {
+            "model": "MS 201",
+            "tier": "P1",
+            "page": true,
+            "parts": 303,
+            "buyable_parts": 223
+          },
+          {
+            "model": "MS 200",
+            "tier": "P1",
+            "page": true,
+            "parts": 260,
+            "buyable_parts": 220
+          },
+          {
+            "model": "BR 600",
+            "tier": "P1",
+            "page": true,
+            "parts": 239,
+            "buyable_parts": 183
+          },
+          {
+            "model": "MS 210",
+            "tier": "P1",
+            "page": true,
+            "parts": 276,
+            "buyable_parts": 237
+          },
+          {
+            "model": "MS 440",
+            "tier": "P1",
+            "page": true,
+            "parts": 277,
+            "buyable_parts": 238
+          },
+          {
+            "model": "MS 261",
+            "tier": "P1",
+            "page": true,
+            "parts": 358,
+            "buyable_parts": 269
+          },
+          {
+            "model": "BR 500",
+            "tier": "P2",
+            "page": true,
+            "parts": 242,
+            "buyable_parts": 180
+          },
+          {
+            "model": "MS 880",
+            "tier": "P2",
+            "page": true,
+            "parts": 276,
+            "buyable_parts": 212
+          },
+          {
+            "model": "MS 362",
+            "tier": "P2",
+            "page": true,
+            "parts": 389,
+            "buyable_parts": 285
+          },
+          {
+            "model": "MS 170",
+            "tier": "P2",
+            "page": true,
+            "parts": 248,
+            "buyable_parts": 206
+          },
+          {
+            "model": "MS 461",
+            "tier": "P2",
+            "page": true,
+            "parts": 263,
+            "buyable_parts": 219
+          },
+          {
+            "model": "FS 80",
+            "tier": "P2",
+            "page": true,
+            "parts": 424,
+            "buyable_parts": 369
+          },
+          {
+            "model": "BR 800",
+            "tier": "P2",
+            "page": true,
+            "parts": 182,
+            "buyable_parts": 134
+          },
+          {
+            "model": "FS 100",
+            "tier": "P3",
+            "page": true,
+            "parts": 252,
+            "buyable_parts": 217
+          },
+          {
+            "model": "MS 390",
+            "tier": "P3",
+            "page": true,
+            "parts": 213,
+            "buyable_parts": 194
+          },
+          {
+            "model": "MS 250",
+            "tier": "P3",
+            "page": true,
+            "parts": 276,
+            "buyable_parts": 241
+          },
+          {
+            "model": "FS 90",
+            "tier": "P3",
+            "page": true,
+            "parts": 412,
+            "buyable_parts": 340
+          },
+          {
+            "model": "MS 181",
+            "tier": "P3",
+            "page": true,
+            "parts": 242,
+            "buyable_parts": 211
+          },
+          {
+            "model": "MS 361",
+            "tier": "P3",
+            "page": true,
+            "parts": 278,
+            "buyable_parts": 241
+          }
+        ]
+      }
+    },
+    "after_buyable_summary": {
+      "generatedAt": "2026-12-20T02:22:40.963Z",
+      "unique_parts_count": 7777,
+      "nl_unique_parts_count": 7631,
+      "de_unique_parts_count": 3918,
+      "both_markets_parts_count": 3772,
+      "nl_only_parts_count": 3859,
+      "de_only_parts_count": 146,
+      "amazon_active_parts_count": 2180,
+      "amazon_active_offers_count": 3600,
+      "ebay_active_parts_count": 6311,
+      "ebay_active_offers_count": 13929,
+      "active_offers_total": 17529
+    }
+  },
+  "limitations": [
+    "Officiële Amazon PartnerNet- en eBay EPN-dagrapporten en commissie-exports zijn niet beschikbaar in de workspace.",
+    "De rapportperiode van het gebruikersopgegeven 17-decemberoverzicht ontbreekt.",
+    "Amazon- en eBay-commissies zijn niet betrouwbaar op model- of onderdeelniveau toe te rekenen.",
+    "Organische bezoekerssessies per landingspagina ontbreken; GA4-dagtotalen zijn niet volledig en niet per model beschikbaar.",
+    "Eerste-partijklikken zijn een diagnosebron, geen officiële omzet- of unieke-mensentelling; de historische 2.878 vallen deels samen met de localhost-testperiode."
+  ]
+}

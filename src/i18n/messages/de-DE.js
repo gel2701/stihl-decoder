@@ -52,7 +52,7 @@ export default Object.freeze({
   'category.accu-kettingzagen': 'Akku-Motorsägen',
 
   // Homepage
-  'home.title': 'STIHL Ersatzteile, Technische Daten & Modellkatalog | STIHLDecoder',
+  'home.title': 'STIHL Ersatzteile & Technische Daten | STIHLDecoder',
   'home.description': 'Unabhängiger Katalog für 500+ STIHL Modelle: belegte technische Daten, 18.480 Ersatzteilnummern mit Lieferstatus DE, Störungssuche und Seriennummern-Decoder.',
   'home.h1': 'STIHL Ersatzteile, Technische Daten & Modelle im Überblick',
   'home.lead': 'STIHLDecoder nutzt dieselbe zentrale Maschinen-, Seriennummern- und Ersatzteildatenbank sowie dieselbe Quellenprüfung wie die niederländische Fassung. Unterschiedlich sind die Oberfläche, der Markt der Kauflinks und die Prüfung der Lieferung nach Deutschland.',

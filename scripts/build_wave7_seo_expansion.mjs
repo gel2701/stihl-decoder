@@ -80,6 +80,7 @@ async function fetchLiveBuyableParts() {
 async function main() {
   const targetTotal = Math.max(2500, Number(process.argv.includes('--target') ? process.argv[process.argv.indexOf('--target') + 1] : 2750));
   const useLive = !process.argv.includes('--no-live');
+  const incremental = process.argv.includes('--incremental');
 
   const stihlDb = readJson('data/stihl_database.json', { models: [] });
   const catalog = readJson('data/parts_catalog.json', { parts: [] });
@@ -207,6 +208,32 @@ async function main() {
   candidates.sort((a, b) => b.score - a.score || b.published_model_count - a.published_model_count || a.part_number.localeCompare(b.part_number));
   const selected = candidates.slice(0, maxNewAllowed);
 
+  // Phase 130: opt-in incremental mode. Existing enabled Wave 7 entries stay
+  // untouched; only new catalog parts that pass the exact same H1-H7 gates are
+  // appended, within the existing cohort ceiling. Default behaviour unchanged.
+  let finalSelected = selected;
+  let incrementalStats = null;
+  if (incremental) {
+    const existingDoc = readJson('data/seo/part_indexation_wave7.json', { parts: [] });
+    const existingParts = Array.isArray(existingDoc?.parts)
+      ? existingDoc.parts.filter(p => p && p.enabled === true)
+      : [];
+    const existingSet = new Set(existingParts
+      .map(p => PartNormalizer.normalizePartNumber(p.part_number))
+      .filter(Boolean));
+    const capacity = Math.max(0, MAX_WAVE7_COHORT_SIZE - existingParts.length);
+    const newParts = candidates
+      .filter(c => !existingSet.has(c.part_number))
+      .slice(0, capacity);
+    finalSelected = [...existingParts, ...newParts];
+    incrementalStats = {
+      existing_preserved: existingParts.length,
+      new_added: newParts.length,
+      capacity,
+      new_parts: newParts.map(p => p.part_number)
+    };
+  }
+
   const wave7Doc = {
     schema_version: 'wave7-seo-indexation-v1',
     generated_at: new Date().toISOString(),
@@ -219,10 +246,11 @@ async function main() {
     ],
     pre_wave7_count: preWave7Set.size,
     eligible_candidates_total: candidates.length,
-    selected_count: selected.length,
-    projected_total_indexable: preWave7Set.size + selected.length,
+    selected_count: finalSelected.length,
+    projected_total_indexable: preWave7Set.size + finalSelected.length,
     rejected_summary: rejected,
-    parts: selected
+    ...(incrementalStats ? { incremental: incrementalStats } : {}),
+    parts: finalSelected
   };
 
   writeJsonAtomic('data/seo/part_indexation_wave7.json', wave7Doc);
@@ -232,10 +260,11 @@ async function main() {
   const summary = {
     pre_wave7_count: preWave7Set.size,
     eligible_candidates_total: candidates.length,
-    wave7_added_count: selected.length,
+    wave7_added_count: finalSelected.length,
     final_total_indexable_parts: finalAll.length,
     live_buyable_snapshot_count: liveBuyable.size,
-    rejected
+    rejected,
+    ...(incrementalStats ? { incremental: incrementalStats } : {})
   };
   writeJsonAtomic('output/wave7/WAVE7_SEO_EXPANSION_REPORT.json', summary);
   console.log('✅ Wave 7 SEO Expansion complete:', JSON.stringify(summary, null, 2));

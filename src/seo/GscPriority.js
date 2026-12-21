@@ -101,7 +101,7 @@ export function buildFamilyAliasIndex(baseline, databaseModels = []) {
   return map;
 }
 
-function familyMatchesForCanonicalId(canonicalId, measuredFamilies, aliasIndex) {
+export function familyMatchesForCanonicalId(canonicalId, measuredFamilies, aliasIndex) {
   const id = clean(canonicalId).toLowerCase();
   if (!id) return [];
   const found = new Set();

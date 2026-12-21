@@ -1,0 +1,90 @@
+{
+  "part_number": "00001481200",
+  "planned_at": "2026-12-17T00:43:16.156Z",
+  "plan": [
+    "0000 148 1200",
+    "00001481200"
+  ],
+  "marketplaces": {
+    "EBAY_NL": {
+      "planned_queries": [
+        {
+          "query": "0000 148 1200",
+          "status": "DONE",
+          "attempts": 1,
+          "last_attempt_at": "2026-12-17T00:43:16.156Z",
+          "completed_at": "2026-12-17T00:43:17.162Z"
+        },
+        {
+          "query": "00001481200",
+          "status": "DONE",
+          "attempts": 1,
+          "last_attempt_at": "2026-12-17T00:43:18.269Z",
+          "completed_at": "2026-12-17T00:43:19.097Z"
+        }
+      ],
+      "answered_queries": [
+        "0000 148 1200",
+        "00001481200"
+      ],
+      "open_queries": 0,
+      "api_calls": 2,
+      "raw_results": 10,
+      "client_passed": 0,
+      "client_rejected": 10,
+      "client_rejection_reasons": {
+        "PART_NUMBER_MISMATCH": 9,
+        "CONFLICTING_TITLE_PART_NUMBER": 1
+      },
+      "rejected_items": [],
+      "items_seen": 0,
+      "errors": [],
+      "last_error": null,
+      "last_attempt_at": "2026-12-17T00:43:18.269Z"
+    },
+    "EBAY_DE": {
+      "planned_queries": [
+        {
+          "query": "0000 148 1200",
+          "status": "DONE",
+          "attempts": 1,
+          "last_attempt_at": "2026-12-17T00:43:17.162Z",
+          "completed_at": "2026-12-17T00:43:18.268Z"
+        },
+        {
+          "query": "00001481200",
+          "status": "DONE",
+          "attempts": 1,
+          "last_attempt_at": "2026-12-17T00:43:19.097Z",
+          "completed_at": "2026-12-17T00:43:20.281Z"
+        }
+      ],
+      "answered_queries": [
+        "0000 148 1200",
+        "00001481200"
+      ],
+      "open_queries": 0,
+      "api_calls": 2,
+      "raw_results": 10,
+      "client_passed": 0,
+      "client_rejected": 10,
+      "client_rejection_reasons": {
+        "PART_NUMBER_MISMATCH": 10
+      },
+      "rejected_items": [],
+      "items_seen": 0,
+      "errors": [],
+      "last_error": null,
+      "last_attempt_at": "2026-12-17T00:43:19.097Z"
+    }
+  },
+  "candidates": {
+    "active": [],
+    "review": [],
+    "rejected": []
+  },
+  "complete": true,
+  "decision": "LISTINGS_FILTERED_OUT",
+  "mode": "exact",
+  "updated_at": "2026-12-17T00:43:20.281Z"
+}

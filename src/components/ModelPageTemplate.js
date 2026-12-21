@@ -13,6 +13,7 @@ import { ModelFamilyDriveRegistry } from '../ModelFamilyDriveRegistry.js';
 import { PRIMARY_ORIGIN } from '../config.js';
 import { PartCatalogResolver } from '../parts/PartCatalogResolver.js';
 import { AffiliateOfferResolver } from '../affiliate/AffiliateOfferResolver.js';
+import { withAffiliateAttribution } from '../affiliate/Attribution.js';
 import { buildModelVariantIntelligence } from '../VariantIntelligence.js';
 import { buildRepairToPartsLinks } from '../RepairToPartsIntelligence.js';
 import { buildRepairSymptomDiagnostics, renderRepairSymptomSectionHtml, getPartOriginBadge } from '../RepairSymptomIntelligence.js';
@@ -20,6 +21,7 @@ import { getRepairAuthorityEntriesForModel } from '../repair/RepairAuthorityCata
 import { consolidateOffersForDisplay, getPartAffiliateOffers } from '../search/IntelligentPartsSearchEngine.js';
 import { renderMultiMarketplaceButtonsHtml } from './MarketplaceButtons.js';
 import { directOfferCtaLabel, productLabelMetaForOffer } from '../affiliate/OfferCtaCopy.js';
+import { prioritizeMaintenanceParts } from '../parts/MaintenancePartPriority.js';
 import { partitionOffersForMarket, sortOffersForMarket, validateMarketAffiliateUrl } from '../affiliate/MarketContext.js';
 import { PartNameNormalizer } from '../parts/PartNameNormalizer.js';
 import { renderDiagramAvailabilityNoticeHtml } from './DiagramAvailabilityNotice.js';
@@ -70,36 +72,36 @@ const NL_MODEL_BUY_SCAN_LIMIT = 60;
 
 function collectNlBuyableParts(modelSections = [], modelName = '', limit = NL_MODEL_BUY_LIMIT) {
   const rows = [];
-  const seenPn = new Set();
   let scanned = 0;
+  // Maintenance parts (spark plugs, filters, carburettors, starters, service
+  // kits) are tried first so the model buy route shows purchase-relevant parts.
+  // The scan stops after the existing bounded number of offer lookups.
+  const candidates = prioritizeMaintenanceParts(modelSections.flatMap(section => section.parts || []));
 
-  for (const section of modelSections) {
-    for (const part of section.parts || []) {
-      if (rows.length >= limit || scanned >= NL_MODEL_BUY_SCAN_LIMIT) return rows;
-      const pn = part?.part_number;
-      if (!pn || seenPn.has(pn)) continue;
-      scanned += 1;
-      const multi = getPartAffiliateOffers(pn, part.part_name || '', { market: 'NL' });
-      const candidates = Array.isArray(multi?.direct_offers) ? multi.direct_offers : [];
-      const nlValid = candidates.filter(o => o && o.url && validateMarketAffiliateUrl(o.url, 'NL').valid);
-      const nlDirect = sortOffersForMarket(partitionOffersForMarket(nlValid, 'NL').direct_offers, 'NL');
-      if (nlDirect.length === 0) continue;
+  for (const part of candidates) {
+    if (rows.length >= limit || scanned >= NL_MODEL_BUY_SCAN_LIMIT) return rows;
+    const pn = part?.part_number;
+    if (!pn) continue;
+    scanned += 1;
+    const multi = getPartAffiliateOffers(pn, part.part_name || '', { market: 'NL' });
+    const directCandidates = Array.isArray(multi?.direct_offers) ? multi.direct_offers : [];
+    const nlValid = directCandidates.filter(o => o && o.url && validateMarketAffiliateUrl(o.url, 'NL').valid);
+    const nlDirect = sortOffersForMarket(partitionOffersForMarket(nlValid, 'NL').direct_offers, 'NL');
+    if (nlDirect.length === 0) continue;
 
-      seenPn.add(pn);
-      const badge = getPartOriginBadge({ part_name: part.part_name, available_offers: nlDirect }, 'nl-NL');
-      const buttonsHtml = renderMultiMarketplaceButtonsHtml(
-        { direct_offers: nlDirect, search_offers: [] },
-        { locale: 'nl-NL', partNumber: pn, compact: true, sectionContext: 'model_buyable', modelContext: modelName }
-      );
-      if (!buttonsHtml) continue;
-      rows.push({
-        partNumber: pn,
-        partNumberDisplay: PartNameNormalizer?.formatPartNumber ? PartNameNormalizer.formatPartNumber(pn) : pn,
-        partName: part.part_name || pn,
-        badge,
-        buttonsHtml
-      });
-    }
+    const badge = getPartOriginBadge({ part_name: part.part_name, available_offers: nlDirect }, 'nl-NL');
+    const buttonsHtml = renderMultiMarketplaceButtonsHtml(
+      { direct_offers: nlDirect, search_offers: [] },
+      { locale: 'nl-NL', partNumber: pn, compact: true, sectionContext: 'model_buyable', modelContext: modelName }
+    );
+    if (!buttonsHtml) continue;
+    rows.push({
+      partNumber: pn,
+      partNumberDisplay: PartNameNormalizer?.formatPartNumber ? PartNameNormalizer.formatPartNumber(pn) : pn,
+      partName: part.part_name || pn,
+      badge,
+      buttonsHtml
+    });
   }
   return rows;
 }
@@ -404,6 +406,14 @@ export function renderModelPageHtml(model, database, baseUrl = PRIMARY_ORIGIN) {
     ? renderComparisonValue(comparisonPartner.slug || comparisonPartner.model_name, 'weight_kg', comparisonDatabase, (value) => `${value} kg`)
     : null;
 
+  const confidenceCode = String(verification.displayConfidence || '').toUpperCase();
+  const qualityBadgeClass = confidenceCode === 'HIGH'
+    ? 'bg-emerald-500/10 text-emerald-400 border-emerald-500/30'
+    : (confidenceCode === 'MEDIUM'
+      ? 'bg-sky-500/10 text-sky-300 border-sky-500/30'
+      : 'bg-amber-500/10 text-amber-300 border-amber-500/30');
+  const confidenceLabel = ({ HIGH: 'hoog', MEDIUM: 'middel', LOW: 'laag' })[confidenceCode] || (verification.displayConfidence || 'onbekend');
+
   return `<!DOCTYPE html>
 <html lang="nl" class="dark">
 <head>
@@ -413,32 +423,33 @@ export function renderModelPageHtml(model, database, baseUrl = PRIMARY_ORIGIN) {
   <link rel="stylesheet" href="/css/styles.css">
 </head>
 <body class="bg-gray-950 text-gray-100 min-h-screen flex flex-col font-sans">
+  <a class="skip-link" href="#main-content">Naar de hoofdinhoud</a>
 
   <!-- Header -->
   <header class="border-b border-gray-800 bg-gray-900/80 backdrop-blur sticky top-0 z-50">
-    <div class="max-w-6xl mx-auto px-4 py-4 flex items-center justify-between">
-      <a href="/" class="flex items-center gap-3">
-        <div class="w-10 h-10 rounded-lg bg-orange-600 flex items-center justify-center font-black text-xl text-white shadow-lg shadow-orange-600/30">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-2">
+      <a href="/" class="flex min-w-0 items-center gap-3">
+        <div class="w-10 h-10 shrink-0 rounded-lg bg-orange-600 flex items-center justify-center font-black text-xl text-white shadow-lg shadow-orange-600/30">
           S
         </div>
-        <div>
-          <span class="text-xl font-bold tracking-tight text-white flex items-center gap-2">
+        <div class="min-w-0">
+          <span class="text-lg sm:text-xl font-bold tracking-tight text-white flex flex-wrap items-center gap-2">
             STIHL Decoder
-            <span class="text-xs font-mono font-medium px-2 py-0.5 rounded-full bg-orange-500/20 text-orange-400 border border-orange-500/30">Modelgids met bronstatus</span>
+            <span class="hidden sm:inline-flex text-xs font-mono font-medium px-2 py-0.5 rounded-full bg-orange-500/20 text-orange-400 border border-orange-500/30">Modelgids met bronstatus</span>
           </span>
-          <p class="text-xs text-gray-400">Serienummers, Specificaties & Waardebepaling</p>
+          <p class="hidden sm:block text-xs text-gray-400">Serienummers, Specificaties & Waardebepaling</p>
         </div>
       </a>
-      <div class="flex items-center gap-4">
-        ${germanModelPath ? `<a href="${germanModelPath}" hreflang="de-DE" lang="de" class="text-xs text-gray-300 font-bold hover:text-white transition">Deutsch</a>` : ''}
-        <a href="/stihl-paspoort/" class="text-xs text-orange-400 font-bold hover:underline flex items-center gap-1">📋 Mijn machines</a>
-        <a href="/" class="text-xs text-gray-400 font-bold hover:text-white transition">← Terug naar Zoeken</a>
-      </div>
+      <nav aria-label="Hoofdnavigatie" class="flex w-full flex-wrap items-center gap-x-3 gap-y-1 text-xs sm:w-auto sm:justify-end">
+        ${germanModelPath ? `<a href="${germanModelPath}" hreflang="de-DE" lang="de" class="inline-flex min-h-[44px] items-center text-gray-300 font-bold hover:text-white transition">Deutsch</a>` : ''}
+        <a href="/stihl-paspoort/" class="inline-flex min-h-[44px] items-center text-orange-400 font-bold hover:underline">Mijn machines</a>
+        <a href="/" class="inline-flex min-h-[44px] items-center text-gray-400 font-bold hover:text-white transition">← Terug naar Zoeken</a>
+      </nav>
     </div>
   </header>
 
   <!-- Main Content -->
-  <main class="max-w-4xl mx-auto px-4 py-6 flex-1 w-full space-y-8">
+  <main id="main-content" class="max-w-4xl mx-auto px-4 py-6 flex-1 w-full space-y-8">
 
     <!-- Breadcrumbs -->
     ${breadcrumbsHtml}
@@ -449,9 +460,9 @@ export function renderModelPageHtml(model, database, baseUrl = PRIMARY_ORIGIN) {
         ${categorySlug ? `<a href="/${categorySlug}/" class="px-3 py-1 rounded-full text-xs font-mono font-bold bg-orange-500/20 text-orange-400 border border-orange-500/30 hover:underline">
           STIHL ${model.category || 'Modelgids'} Categorie
         </a>` : `<span class="px-3 py-1 rounded-full text-xs font-mono font-bold bg-gray-800 text-gray-300 border border-gray-700">Categorie: UNKNOWN</span>`}
-        <span class="px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-500/10 text-emerald-400 border border-emerald-500/30 flex items-center gap-1">
+        <span class="px-2.5 py-1 rounded-full text-xs font-bold border ${qualityBadgeClass} flex items-center gap-1">
           <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
-          Data Kwaliteit: ${verification.displayConfidence} (${verification.badgeLabel})
+          Datakwaliteit: ${confidenceLabel} (${verification.badgeLabel})
         </span>
         <span class="px-2.5 py-1 rounded-full text-xs font-bold bg-blue-500/10 text-blue-400 border border-blue-500/30">
           Bronstatus: ${publicSummary.display_fact_count > 0 ? publicSummary.summaryLabel : verification.sourceLabel}
@@ -723,7 +734,8 @@ export function renderModelPageHtml(model, database, baseUrl = PRIMARY_ORIGIN) {
               const productLabel = productLabelMetaForOffer({ ...offer, package_class: pkgClass }, 'nl-NL');
               const pos = idx + 1;
               const payloadExpr = `{provider:'${escapeAttr(provLower)}',marketplace:'${escapeAttr(mpLabel)}',part_number:'${escapeAttr(partNumber)}',model:'${escapeAttr(model.model_name)}',model_slug:'${escapeAttr(slug)}',offer_type:'${escapeAttr(offer.offer_type || 'MANUAL_ASIN')}',match_type:'${escapeAttr(offer.match_type || offer.offer_type || 'MANUAL_ASIN')}',link_type:'DIRECT_OFFER',is_genuine_oem:${isGenuine},package_class:'${escapeAttr(pkgClass)}',offer_position:${pos},section_context:'${escapeAttr(sectionContext)}',wave_identifier:'wave6',asin_if_known:'${escapeAttr(offer.asin || '')}',product_verified:true}`;
-              return `<span class="inline-flex flex-col items-start gap-0.5" data-offer-wrap="true"><span class="inline-flex items-center px-1.5 py-0.5 rounded border text-3xs font-bold whitespace-nowrap ${productLabel.cssClass}" data-product-label="${escapeAttr(productLabel.label)}" data-product-label-code="${escapeAttr(productLabel.code)}">${escapeAttr(productLabel.label)}</span><a href="${escapeAttr(offer.url)}" target="_blank" rel="sponsored nofollow noopener" data-part-number="${escapeAttr(partNumber)}" data-provider="${escapeAttr(provLower)}" data-marketplace="${escapeAttr(mpLabel)}" data-offer-position="${pos}" data-section-context="${escapeAttr(sectionContext)}" data-link-type="DIRECT_OFFER" onclick="if(window.handleAffiliateClick){window.handleAffiliateClick(this, event, ${payloadExpr});}" title="${escapeAttr(`${productLabel.label} · via ${mpLabel}`)}" class="px-2.5 py-1 rounded-lg bg-emerald-600/20 border border-emerald-500/40 text-emerald-300 hover:bg-emerald-600/30 text-3xs font-bold inline-flex items-center gap-1 transition">${escapeAttr(ctaText)} ↗</a></span>`;
+              const trackedUrl = withAffiliateAttribution(offer.url, { provider: provLower, marketplace: mpLabel, pageType: 'model', partNumber, model: slug, placement: 'repair', linkType: 'DIRECT_OFFER' });
+              return `<span class="inline-flex flex-col items-start gap-0.5" data-offer-wrap="true"><span class="inline-flex items-center px-1.5 py-0.5 rounded border text-3xs font-bold whitespace-nowrap ${productLabel.cssClass}" data-product-label="${escapeAttr(productLabel.label)}" data-product-label-code="${escapeAttr(productLabel.code)}">${escapeAttr(productLabel.label)}</span><a href="${escapeAttr(trackedUrl)}" target="_blank" rel="sponsored nofollow noopener" data-part-number="${escapeAttr(partNumber)}" data-provider="${escapeAttr(provLower)}" data-marketplace="${escapeAttr(mpLabel)}" data-offer-position="${pos}" data-section-context="${escapeAttr(sectionContext)}" data-link-type="DIRECT_OFFER" onclick="if(window.handleAffiliateClick){window.handleAffiliateClick(this, event, ${payloadExpr});}" title="${escapeAttr(`${productLabel.label} · via ${mpLabel}`)}" class="px-2.5 py-1 rounded-lg bg-emerald-600/20 border border-emerald-500/40 text-emerald-300 hover:bg-emerald-600/30 text-3xs font-bold inline-flex items-center gap-1 transition">${!String(ctaText).toLowerCase().includes(String(mpLabel).toLowerCase()) ? `<span class="opacity-75 font-mono">${escapeAttr(mpLabel)}</span> ` : ''}${escapeAttr(ctaText)} ↗</a></span>`;
             }).join('')}
           </div>`;
         };

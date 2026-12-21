@@ -15,6 +15,7 @@ import { consolidateOffersForDisplay, getPartAffiliateOffers } from '../search/I
 import { partitionOffersForMarket, sortOffersForMarket, validateMarketAffiliateUrl } from '../affiliate/MarketContext.js';
 import { localizePassportHubHtmlDe } from './de/GermanPassportLocalizer.js';
 import { directOfferCtaLabel } from '../affiliate/OfferCtaCopy.js';
+import { localizeMarketplaceLabel, withAffiliateAttribution } from '../affiliate/Attribution.js';
 
 export function renderIntentPageHtml(intent, database, baseUrl = PRIMARY_ORIGIN) {
   const canonicalUrl = `${baseUrl}/${intent.slug}/`;
@@ -58,10 +59,11 @@ export function renderIntentPageHtml(intent, database, baseUrl = PRIMARY_ORIGIN)
   <link rel="stylesheet" href="/css/styles.css">
 </head>
 <body class="bg-gray-950 text-gray-100 min-h-screen flex flex-col font-sans">
+  <a class="skip-link" href="#main-content">Naar de hoofdinhoud</a>
 
   <!-- Header -->
   <header class="border-b border-gray-800 bg-gray-900/80 backdrop-blur sticky top-0 z-50">
-    <div class="max-w-6xl mx-auto px-4 py-4 flex items-center justify-between">
+    <div class="max-w-6xl mx-auto px-4 py-4 flex flex-wrap items-center justify-between gap-2">
       <a href="/" class="flex items-center gap-3">
         <div class="w-10 h-10 rounded-lg bg-orange-600 flex items-center justify-center font-black text-xl text-white shadow-lg shadow-orange-600/30">
           S
@@ -79,7 +81,7 @@ export function renderIntentPageHtml(intent, database, baseUrl = PRIMARY_ORIGIN)
   </header>
 
   <!-- Main Content -->
-  <main class="max-w-4xl mx-auto px-4 py-6 flex-1 w-full space-y-8">
+  <main id="main-content" class="max-w-4xl mx-auto px-4 py-6 flex-1 w-full space-y-8">
 
     <!-- Breadcrumbs -->
     ${breadcrumbsHtml}
@@ -209,7 +211,9 @@ function pickServiceKitOffers(partNumber, partName, market = 'NL') {
       if (offer[field] !== undefined && offer[field] !== null) compact[field] = offer[field];
     }
     compact.label = directOfferCtaLabel({ ...offer, package_class: offer.package_class || 'SERVICE_KIT' }, marketLocale);
-    compact.url = url;
+    const marketplace = offer.marketplace || (String(offer.provider || '').toLowerCase() === 'ebay' ? (normalizedMarket === 'DE' ? 'ebay.de' : 'ebay.nl') : (normalizedMarket === 'DE' ? 'amazon.de' : 'amazon.nl'));
+    compact.url = withAffiliateAttribution(url, { provider: offer.provider, marketplace, pageType: 'passport', partNumber, placement: 'service_kit', linkType: 'DIRECT_OFFER' });
+    if (compact.label) compact.label = localizeMarketplaceLabel(compact.label, marketplace);
     direct.push(compact);
     if (direct.length >= 3) break;
   }
@@ -286,7 +290,7 @@ export function renderPassportHubHtml({ intent, database, baseUrl, seoMetaHtml, 
   const topHeaderMarkup = headerHtml || `
   <!-- Header -->
   <header class="border-b border-gray-800 bg-gray-900/80 backdrop-blur sticky top-0 z-40">
-    <div class="max-w-6xl mx-auto px-4 py-4 flex items-center justify-between">
+    <div class="max-w-6xl mx-auto px-4 py-4 flex flex-wrap items-center justify-between gap-2">
       <a href="/" class="flex items-center gap-3">
         <div class="w-10 h-10 rounded-lg bg-orange-600 flex items-center justify-center font-black text-xl text-white shadow-lg shadow-orange-600/30">
           S
@@ -311,11 +315,12 @@ export function renderPassportHubHtml({ intent, database, baseUrl, seoMetaHtml, 
   <link rel="stylesheet" href="/css/styles.css">
 </head>
 <body class="bg-gray-950 text-gray-100 min-h-screen flex flex-col font-sans">
+  <a class="skip-link" href="#main-content">Naar de hoofdinhoud</a>
 
 ${topHeaderMarkup}
 
   <!-- Main Content -->
-  <main class="max-w-5xl mx-auto px-4 py-6 flex-1 w-full space-y-6">
+  <main id="main-content" class="max-w-5xl mx-auto px-4 py-6 flex-1 w-full space-y-6">
 
     <!-- Breadcrumbs -->
     ${breadcrumbsHtml}

@@ -78,6 +78,10 @@ export function selectPublishableEbayOffer(item, part, options = {}) {
   if (market === 'NL' && !confirmedToNl) return null;
   if (market === 'DE' && !confirmedToDe) return null;
   if (!confirmedToNl && !confirmedToDe) return null;
+  // A caller without an explicit market renders the default Dutch context.
+  // An offer that is only proven for Germany must never become a direct NL
+  // buy option just because the opposite country's proof is present.
+  if (!market && !confirmedToNl) return null;
 
   // A stored REVIEW / NEEDS_EVIDENCE record must never be published.
   if (item.decision && item.decision !== 'ACCEPT') return null;

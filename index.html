@@ -10,6 +10,25 @@
   <link rel="alternate" hreflang="de-DE" href="https://www.stihldecoder.nl/de/">
   <link rel="alternate" hreflang="x-default" href="https://www.stihldecoder.nl/">
   <meta name="robots" content="index, follow">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#121824">
+
+  <!-- Open Graph & Twitter Card Tags -->
+  <meta property="og:title" content="STIHL Serienummer Decoder — Bouwjaar & Model Checker">
+  <meta property="og:description" content="Controleer STIHL serienummers en onderdeelnummers, bekijk herkomstsignalen en zie welke modeldata al aan primaire bronverwijzingen is gekoppeld.">
+  <meta property="og:url" content="https://www.stihldecoder.nl/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="nl_NL">
+  <meta property="og:site_name" content="STIHLDecoder.nl">
+  <meta property="og:image" content="https://www.stihldecoder.nl/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="STIHLDecoder.nl — serienummer- en onderdeelcheck">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="STIHL Serienummer Decoder — Bouwjaar & Model Checker">
+  <meta name="twitter:description" content="Controleer STIHL serienummers en onderdeelnummers, bekijk herkomstsignalen en zie welke modeldata al aan primaire bronverwijzingen is gekoppeld.">
+  <meta name="twitter:image" content="https://www.stihldecoder.nl/og-image.png">
+  <meta name="twitter:image:alt" content="STIHLDecoder.nl — serienummer- en onderdeelcheck">
 
   <!-- Favicon & Web App Branding Assets -->
   <link rel="icon" type="image/x-icon" href="/favicon.ico">
@@ -131,6 +150,7 @@
   </script>
 </head>
 <body class="bg-gray-950 text-gray-100 min-h-screen flex flex-col font-sans">
+  <a class="skip-link" href="#main-content">Naar de hoofdinhoud</a>
 
   <!-- Toast Notification -->
   <div id="toast-notification" class="fixed bottom-6 right-6 bg-emerald-600 text-white px-5 py-3 rounded-xl shadow-2xl font-semibold text-xs transition transform translate-y-20 opacity-0 z-50 flex items-center gap-2 border border-emerald-400">
@@ -140,30 +160,30 @@
 
   <!-- Header -->
   <header class="border-b border-gray-800 bg-gray-900/80 backdrop-blur sticky top-0 z-50">
-    <div class="max-w-6xl mx-auto px-4 py-4 flex items-center justify-between">
-      <div class="flex items-center gap-3">
-        <div class="w-10 h-10 rounded-lg bg-orange-600 flex items-center justify-center font-black text-xl text-white shadow-lg shadow-orange-600/30">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-2">
+      <div class="flex min-w-0 flex-1 items-center gap-3">
+        <div class="w-10 h-10 shrink-0 rounded-lg bg-orange-600 flex items-center justify-center font-black text-xl text-white shadow-lg shadow-orange-600/30">
           S
         </div>
-        <div>
-          <h1 class="text-lg sm:text-xl font-bold tracking-tight text-white">
+        <div class="min-w-0">
+          <h1 class="text-base sm:text-xl font-bold tracking-tight text-white leading-tight">
             <span>STIHL Serienummer Decoder — Bouwjaar en model controleren</span>
           </h1>
-          <span class="text-2xs font-mono font-medium px-2 py-0.5 rounded-full bg-orange-500/20 text-orange-400 border border-orange-500/30 w-max inline-block mt-1">v3.0 Serial Breakpoints Engine</span>
-          <p class="text-xs text-gray-400">Serienummers, herkomstsignalen, bronstatus en onafhankelijk rapport</p>
+          <span class="text-2xs font-mono font-medium px-2 py-0.5 rounded-full bg-orange-500/20 text-orange-400 border border-orange-500/30 w-max max-w-full inline-block mt-1 whitespace-normal">v3.0 Serienummer-analyse</span>
+          <p class="hidden sm:block text-xs text-gray-400">Serienummers, herkomstsignalen, bronstatus en onafhankelijk rapport</p>
         </div>
       </div>
-      <div class="hidden sm:flex items-center gap-4 text-xs font-medium text-gray-400">
-        <a href="/stihl-paspoort/" class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-orange-600/20 hover:bg-orange-600/30 text-orange-400 border border-orange-500/30 transition text-xs font-semibold">📋 Mijn machines</a>
-        <a href="/de/" hreflang="de-DE" lang="de" class="px-2.5 py-1.5 rounded-lg bg-gray-900 hover:bg-gray-800 text-gray-300 border border-gray-700 transition text-xs font-semibold">Deutsch</a>
-        <span class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-emerald-500"></span> Breakpoint-gebaseerde serienummeranalyse</span>
-        <span class="flex items-center gap-1.5 text-orange-400"><span class="w-2 h-2 rounded-full bg-orange-500"></span> Bronstatus zichtbaar</span>
-      </div>
+      <nav aria-label="Hoofdnavigatie" class="flex w-full flex-wrap items-center gap-2 text-xs font-medium text-gray-400 sm:w-auto sm:justify-end">
+        <a href="/stihl-paspoort/" class="inline-flex min-h-[44px] items-center gap-1.5 px-3 py-1.5 rounded-lg bg-orange-600/20 hover:bg-orange-600/30 text-orange-400 border border-orange-500/30 transition text-xs font-semibold">Mijn machines</a>
+        <a href="/de/" hreflang="de-DE" lang="de" class="inline-flex min-h-[44px] items-center px-3 py-1.5 rounded-lg bg-gray-900 hover:bg-gray-800 text-gray-300 border border-gray-700 transition text-xs font-semibold">Deutsch</a>
+        <span class="hidden lg:flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-emerald-500"></span> Breakpoint-gebaseerde serienummeranalyse</span>
+        <span class="hidden lg:flex items-center gap-1.5 text-orange-400"><span class="w-2 h-2 rounded-full bg-orange-500"></span> Bronstatus zichtbaar</span>
+      </nav>
     </div>
   </header>
 
   <!-- Main Content -->
-  <main class="max-w-6xl mx-auto px-4 py-8 flex-1 w-full space-y-10">
+  <main id="main-content" class="max-w-6xl mx-auto px-4 py-8 flex-1 w-full space-y-10">
 
     <!-- Search Section (Phase 1 Modernized) -->
     <section id="decoder" class="bg-gray-900 border border-gray-800 rounded-2xl p-6 sm:p-8 stihl-orange-glow relative overflow-hidden">
@@ -185,8 +205,14 @@
             id="code-input"
             placeholder="Zoek model, onderdeelnummer of serienummer..."
             class="w-full bg-transparent px-4 py-2.5 text-base sm:text-lg font-mono font-semibold text-white placeholder-gray-500 focus:outline-none"
+            role="combobox"
             autocomplete="off"
+            autocapitalize="off"
+            spellcheck="false"
+            enterkeyhint="search"
             aria-autocomplete="list"
+            aria-haspopup="listbox"
+            aria-expanded="false"
             aria-controls="search-suggestions-dropdown"
           />
           <button id="clear-btn" class="p-2 text-gray-400 hover:text-white transition cursor-pointer min-h-[44px] min-w-[44px] flex items-center justify-center" title="Wis invoer" aria-label="Wis invoer">
@@ -1393,19 +1419,19 @@
       </p>
     </div>
   <!-- Cookie Consent Banner (GDPR/ePrivacy Compliant) -->
-  <div id="cookie-consent-banner" class="fixed bottom-0 left-0 right-0 bg-neutral-900/95 backdrop-blur border-t border-neutral-800 p-4 text-xs text-neutral-300 z-50 hidden shadow-2xl">
-    <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
-      <div class="space-y-1">
-        <span class="font-bold text-white block">🍪 Privacy & Cookies</span>
-        <p class="text-neutral-400 text-2xs leading-relaxed max-w-2xl">
-          De Google-tag gebruikt standaard een beperkte consentmodus. Analytische cookies en Analytics-opslag worden alleen ingeschakeld na uw expliciete toestemming. Externe links naar Amazon kunnen cookies van derden plaatsen bij het bezoeken van de aanbieder. Lees ons <a href="/privacy" class="underline text-orange-400 hover:text-orange-300">privacy- en cookiebeleid</a>.
-        </p>
+  <div id="cookie-consent-banner" role="dialog" aria-label="Privacy en cookies" class="cookie-consent-banner fixed bottom-0 left-0 right-0 bg-neutral-900/95 backdrop-blur border-t border-neutral-800 text-neutral-300 z-50 hidden shadow-2xl" style="max-height:45vh;overflow-y:auto">
+    <div class="cookie-consent-inner">
+      <div class="cookie-consent-copy">
+        <strong class="text-white block">Privacy &amp; Cookies</strong>
+        <span class="text-neutral-400">
+          Google Analytics en Microsoft Clarity (klikgedrag en sessieopnamen) starten pas na uw toestemming. Externe links naar Amazon kunnen cookies van derden plaatsen. <a href="/privacy" class="underline text-orange-400 hover:text-orange-300">Privacy- en cookiebeleid</a>.
+        </span>
       </div>
-      <div class="flex items-center gap-2 flex-shrink-0 self-end sm:self-center">
-        <button id="cookie-reject-btn" class="px-3.5 py-2 rounded-xl bg-neutral-800 hover:bg-neutral-700 text-neutral-200 font-bold transition text-xs cursor-pointer">
+      <div class="cookie-consent-actions">
+        <button id="cookie-reject-btn" type="button" class="bg-neutral-800 hover:bg-neutral-700 text-neutral-200 font-bold transition text-xs cursor-pointer">
           Weigeren
         </button>
-        <button id="cookie-accept-btn" class="px-4 py-2 rounded-xl bg-orange-600 hover:bg-orange-500 text-white font-bold transition text-xs shadow-md shadow-orange-600/30 cursor-pointer">
+        <button id="cookie-accept-btn" type="button" class="bg-orange-600 hover:bg-orange-500 text-white font-bold transition text-xs shadow-md shadow-orange-600/30 cursor-pointer">
           Accepteren
         </button>
       </div>
@@ -2964,7 +2990,14 @@
           const emptySuggestionsContainer = document.getElementById('empty-state-suggestions-container');
           if (emptySuggestionsContainer) emptySuggestionsContainer.classList.add('hidden');
           const searchSuggestionsDropdown = document.getElementById('search-suggestions-dropdown');
-          if (searchSuggestionsDropdown) searchSuggestionsDropdown.classList.add('hidden');
+          if (searchSuggestionsDropdown) {
+            searchSuggestionsDropdown.classList.add('hidden');
+            searchSuggestionsDropdown.innerHTML = '';
+          }
+          if (inputEl) {
+            inputEl.setAttribute('aria-expanded', 'false');
+            inputEl.removeAttribute('aria-activedescendant');
+          }
           emptyState.classList.remove('hidden');
           if (safePreviewCard) safePreviewCard.classList.add('hidden');
           const assistContainer = document.getElementById('model-assist-container');
@@ -3127,6 +3160,10 @@
           suggestionsDropdown.classList.add('hidden');
           suggestionsDropdown.innerHTML = '';
         }
+        if (inputEl) {
+          inputEl.setAttribute('aria-expanded', 'false');
+          inputEl.removeAttribute('aria-activedescendant');
+        }
         activeSuggestionIndex = -1;
         currentSuggestions = [];
       }
@@ -3144,7 +3181,9 @@
         suggestionsDropdown.innerHTML = suggestions.map((s, idx) => `
           <div
             class="suggestion-item px-4 py-3 hover:bg-gray-900 cursor-pointer flex items-center justify-between text-xs transition min-h-[44px]"
+            id="search-suggestion-${idx}"
             role="option"
+            aria-selected="false"
             data-index="${idx}"
             data-model="${escapeHtml(s.model_name)}"
           >
@@ -3169,18 +3208,26 @@
         });
 
         suggestionsDropdown.classList.remove('hidden');
+        if (inputEl) inputEl.setAttribute('aria-expanded', 'true');
       }
 
       function updateSuggestionHighlight() {
         if (!suggestionsDropdown) return;
         const items = suggestionsDropdown.querySelectorAll('.suggestion-item');
         items.forEach((item, idx) => {
-          if (idx === activeSuggestionIndex) {
-            item.classList.add('bg-gray-800/90');
-          } else {
-            item.classList.remove('bg-gray-800/90');
-          }
+          const isActive = idx === activeSuggestionIndex;
+          item.classList.toggle('bg-gray-800/90', isActive);
+          item.setAttribute('aria-selected', isActive ? 'true' : 'false');
         });
+        if (inputEl) {
+          const activeItem = activeSuggestionIndex >= 0 ? items[activeSuggestionIndex] : null;
+          if (activeItem) {
+            inputEl.setAttribute('aria-activedescendant', activeItem.id);
+            activeItem.scrollIntoView({ block: 'nearest' });
+          } else {
+            inputEl.removeAttribute('aria-activedescendant');
+          }
+        }
       }
 
       async function fetchSuggestions(query) {

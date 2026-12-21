@@ -6,6 +6,7 @@
 
 import { consolidateOffersForDisplay } from '../search/IntelligentPartsSearchEngine.js';
 import { directOfferCtaLabel, productLabelMetaForOffer, searchOfferCtaLabel } from '../affiliate/OfferCtaCopy.js';
+import { getMarketplaceDisplayName, withAffiliateAttribution } from '../affiliate/Attribution.js';
 
 function escapeAttr(str) {
   return String(str || '')
@@ -95,8 +96,21 @@ function renderSingleButton(offer, ctx, tier = 'primary', offerPosition = 1) {
   const localeText = getLocaleText(ctx.locale);
   const label = isDirect
     ? directOfferCtaLabel(offer, locale)
-    : (offer.cta_label || offer.consolidated_label || searchOfferCtaLabel(offer, locale));
+    : searchOfferCtaLabel(offer, locale);
   const productLabel = isDirect ? productLabelMetaForOffer(offer, locale) : null;
+  const displayMarketplace = getMarketplaceDisplayName(marketplace) || marketplace;
+  const marketplaceBadge = displayMarketplace && !String(label).toLowerCase().includes(displayMarketplace.toLowerCase())
+    ? `<span class="opacity-80 text-3xs font-mono" data-cta-marketplace="${escapeAttr(marketplace)}">${escapeAttr(displayMarketplace)}</span>`
+    : '';
+  const attributedUrl = withAffiliateAttribution(offer.url, {
+    provider,
+    marketplace,
+    pageType: pageType || (ctx.trackingMode === 'model_table' ? 'model_parts' : 'page'),
+    partNumber,
+    model: modelContext,
+    placement,
+    linkType: isDirect ? 'DIRECT_OFFER' : 'SEARCH_FALLBACK'
+  });
 
   // The tooltip follows the page language. A German page must never carry Dutch
   // copy, and a German direct offer must never claim Dutch delivery.
@@ -145,7 +159,7 @@ function renderSingleButton(offer, ctx, tier = 'primary', offerPosition = 1) {
 
   const icon = isDirect ? '🛒' : '🔍';
 
-  const anchorHtml = `<a href="${escapeAttr(offer.url)}" target="_blank" rel="sponsored nofollow noopener" data-part-number="${escapeAttr(partNumber)}" data-provider="${escapeAttr(provider)}" data-marketplace="${escapeAttr(marketplace)}" data-offer-type="${escapeAttr(offerType)}" data-offer-position="${posNum}" data-offer-id="${escapeAttr(offerId)}" data-placement="${escapeAttr(placement)}" data-product-class="${escapeAttr(productClass || '')}"${pageType ? ` data-page-type="${escapeAttr(pageType)}"` : ''}${modelContext ? ` data-model="${escapeAttr(modelContext)}"` : ''} class="${sizeClass} ${colorClass} rounded-lg font-semibold transition inline-flex items-center justify-center gap-1.5 whitespace-nowrap focus:outline-none focus:ring-2 focus:ring-orange-500/70" onclick="${escapeAttr(onclickAttr)}" title="${escapeAttr(title)}"><span>${icon} ${escapeAttr(label)}</span><span class="opacity-65 text-3xs" aria-hidden="true">↗</span></a>`;
+  const anchorHtml = `<a href="${escapeAttr(attributedUrl)}" target="_blank" rel="sponsored nofollow noopener" data-part-number="${escapeAttr(partNumber)}" data-provider="${escapeAttr(provider)}" data-marketplace="${escapeAttr(marketplace)}" data-offer-type="${escapeAttr(offerType)}" data-offer-position="${posNum}" data-offer-id="${escapeAttr(offerId)}" data-placement="${escapeAttr(placement)}" data-product-class="${escapeAttr(productClass || '')}"${pageType ? ` data-page-type="${escapeAttr(pageType)}"` : ''}${modelContext ? ` data-model="${escapeAttr(modelContext)}"` : ''} class="${sizeClass} ${colorClass} rounded-lg font-semibold transition inline-flex items-center justify-center gap-1.5 whitespace-nowrap focus:outline-none focus:ring-2 focus:ring-orange-500/70" onclick="${escapeAttr(onclickAttr)}" title="${escapeAttr(title)}"><span>${icon} ${escapeAttr(label)}</span>${marketplaceBadge}<span class="opacity-65 text-3xs" aria-hidden="true">↗</span></a>`;
 
   if (!productLabel) return anchorHtml;
   return `<span class="inline-flex flex-col items-start gap-0.5" data-offer-wrap="true"><span class="inline-flex items-center px-1.5 py-0.5 rounded border text-3xs font-bold whitespace-nowrap ${productLabel.cssClass}" data-product-label="${escapeAttr(productLabel.label)}" data-product-label-code="${escapeAttr(productLabel.code)}">${escapeAttr(productLabel.label)}</span>${anchorHtml}</span>`;
@@ -190,7 +204,15 @@ export function renderMultiMarketplaceButtonsHtml(multiOffer, ctx = {}) {
   let secondaryHtml = '';
   if (extraSearch.length > 0) {
     const extraSearchHtml = `<div class="flex flex-wrap items-center ${alignClass} gap-1.5" data-offer-group="search">${extraSearch.map((o, idx) => renderSingleButton(o, ctx, 'search-secondary', extraSearchBase + idx + 1)).join('')}</div>`;
-    secondaryHtml = extraSearchHtml;
+    if (hasDirect) {
+      // Direct buy buttons stay visible above the fold. Search fallbacks for a
+      // marketplace without a verified direct offer stay available, but are
+      // collapsed so they do not compete with the direct purchase route.
+      const moreLabel = `${localeText.moreSearch} (+${extraSearch.length})`;
+      secondaryHtml = `<details class="w-full sm:w-auto" data-search-options="collapsed"><summary class="cursor-pointer select-none list-none inline-flex items-center min-h-[44px] px-1 text-2xs text-gray-400 hover:text-gray-200 font-semibold">🔍 ${escapeAttr(moreLabel)}</summary><div class="pt-1.5">${extraSearchHtml}</div></details>`;
+    } else {
+      secondaryHtml = extraSearchHtml;
+    }
   }
 
   // Phase 118: extra verified buy options stay reachable as compact links.

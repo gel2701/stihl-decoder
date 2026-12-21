@@ -1,0 +1,525 @@
+{
+  "schema_version": "phase125-live-acquisition-summary-v1",
+  "phase": "125",
+  "generated_at": "2026-12-18T02:19:12.269Z",
+  "campaign_id": "5339245312",
+  "reserve_calls": 120,
+  "batch_size_max": 25,
+  "batches_total_planned": 30,
+  "batches_completed": 24,
+  "quota_before": {
+    "measured_at": "2026-12-18T01:42:52.750Z",
+    "source": "eBay Developer Analytics API /developer/analytics/v1_beta/rate_limit",
+    "status": "OK",
+    "http_status": 200,
+    "browse": [
+      {
+        "api": "Browse",
+        "resource": "buy.browse",
+        "count": 2500,
+        "limit": 5000,
+        "remaining": 2500,
+        "reset": "2026-12-18T08:00:00.000Z",
+        "time_window_seconds": 86400
+      },
+      {
+        "api": "Browse",
+        "resource": "buy.browse.item.bulk",
+        "count": 0,
+        "limit": 5000,
+        "remaining": 5000,
+        "reset": "2026-12-18T08:00:00.000Z",
+        "time_window_seconds": 86400
+      }
+    ],
+    "search_quota": {
+      "api": "Browse",
+      "resource": "buy.browse",
+      "count": 2500,
+      "limit": 5000,
+      "remaining": 2500,
+      "reset": "2026-12-18T08:00:00.000Z",
+      "time_window_seconds": 86400
+    },
+    "item_bulk_quota": {
+      "api": "Browse",
+      "resource": "buy.browse.item.bulk",
+      "count": 0,
+      "limit": 5000,
+      "remaining": 5000,
+      "reset": "2026-12-18T08:00:00.000Z",
+      "time_window_seconds": 86400
+    },
+    "blocked": false,
+    "resume_after": "2026-12-18T08:00:00.000Z",
+    "error": null
+  },
+  "quota_after": {
+    "measured_at": "2026-12-18T02:19:11.956Z",
+    "source": "eBay Developer Analytics API /developer/analytics/v1_beta/rate_limit",
+    "status": "OK",
+    "http_status": 200,
+    "browse": [
+      {
+        "api": "Browse",
+        "resource": "buy.browse",
+        "count": 4880,
+        "limit": 5000,
+        "remaining": 120,
+        "reset": "2026-12-18T08:00:00.000Z",
+        "time_window_seconds": 86400
+      },
+      {
+        "api": "Browse",
+        "resource": "buy.browse.item.bulk",
+        "count": 0,
+        "limit": 5000,
+        "remaining": 5000,
+        "reset": "2026-12-18T08:00:00.000Z",
+        "time_window_seconds": 86400
+      }
+    ],
+    "search_quota": {
+      "api": "Browse",
+      "resource": "buy.browse",
+      "count": 4880,
+      "limit": 5000,
+      "remaining": 120,
+      "reset": "2026-12-18T08:00:00.000Z",
+      "time_window_seconds": 86400
+    },
+    "item_bulk_quota": {
+      "api": "Browse",
+      "resource": "buy.browse.item.bulk",
+      "count": 0,
+      "limit": 5000,
+      "remaining": 5000,
+      "reset": "2026-12-18T08:00:00.000Z",
+      "time_window_seconds": 86400
+    },
+    "blocked": false,
+    "resume_after": "2026-12-18T08:00:00.000Z",
+    "error": null
+  },
+  "calls_this_run": {
+    "search_calls": 2170,
+    "get_item_calls": 229,
+    "get_items_calls": 0
+  },
+  "total_calls_this_run": 2399,
+  "parts_pending_at_start": 747,
+  "completed_live_checkpoints": 585,
+  "remaining_pending_checkpoints": 162,
+  "decisions": {
+    "REJECT": 164,
+    "REVIEW": 81,
+    "NO_LISTING_FOUND": 200,
+    "ACCEPT": 140,
+    "DEFERRED_QUOTA": 1
+  },
+  "active_offers_total": 143,
+  "active_parts_total": 143,
+  "stopped_reason": "QUOTA_BUDGET_REACHED",
+  "batches": [
+    {
+      "batch_id": "batch_01",
+      "batch_number": 1,
+      "parts_requested": 25,
+      "parts_processed": 25,
+      "skipped_complete": 0,
+      "stopped_reason": null,
+      "calls_this_batch": 111,
+      "quota_remaining_after": 2390,
+      "active_offers_this_batch": 4,
+      "decisions": {
+        "REJECT": 8,
+        "REVIEW": 6,
+        "NO_LISTING_FOUND": 7,
+        "ACCEPT": 4
+      }
+    },
+    {
+      "batch_id": "batch_02",
+      "batch_number": 2,
+      "parts_requested": 25,
+      "parts_processed": 25,
+      "skipped_complete": 0,
+      "stopped_reason": null,
+      "calls_this_batch": 110,
+      "quota_remaining_after": 2280,
+      "active_offers_this_batch": 10,
+      "decisions": {
+        "ACCEPT": 10,
+        "REJECT": 4,
+        "NO_LISTING_FOUND": 11
+      }
+    },
+    {
+      "batch_id": "batch_03",
+      "batch_number": 3,
+      "parts_requested": 25,
+      "parts_processed": 25,
+      "skipped_complete": 0,
+      "stopped_reason": null,
+      "calls_this_batch": 111,
+      "quota_remaining_after": 2170,
+      "active_offers_this_batch": 8,
+      "decisions": {
+        "NO_LISTING_FOUND": 11,
+        "ACCEPT": 8,
+        "REVIEW": 3,
+        "REJECT": 3
+      }
+    },
+    {
+      "batch_id": "batch_04",
+      "batch_number": 4,
+      "parts_requested": 25,
+      "parts_processed": 25,
+      "skipped_complete": 0,
+      "stopped_reason": null,
+      "calls_this_batch": 107,
+      "quota_remaining_after": 2070,
+      "active_offers_this_batch": 5,
+      "decisions": {
+        "REJECT": 16,
+        "ACCEPT": 5,
+        "REVIEW": 1,
+        "NO_LISTING_FOUND": 3
+      }
+    },
+    {
+      "batch_id": "batch_05",
+      "batch_number": 5,
+      "parts_requested": 25,
+      "parts_processed": 25,
+      "skipped_complete": 0,
+      "stopped_reason": null,
+      "calls_this_batch": 105,
+      "quota_remaining_after": 1960,
+      "active_offers_this_batch": 1,
+      "decisions": {
+        "REJECT": 10,
+        "NO_LISTING_FOUND": 11,
+        "REVIEW": 3,
+        "ACCEPT": 1
+      }
+    },
+    {
+      "batch_id": "batch_06",
+      "batch_number": 6,
+      "parts_requested": 25,
+      "parts_processed": 25,
+      "skipped_complete": 0,
+      "stopped_reason": null,
+      "calls_this_batch": 112,
+      "quota_remaining_after": 1850,
+      "active_offers_this_batch": 7,
+      "decisions": {
+        "REJECT": 9,
+        "REVIEW": 4,
+        "ACCEPT": 7,
+        "NO_LISTING_FOUND": 5
+      }
+    },
+    {
+      "batch_id": "batch_07",
+      "batch_number": 7,
+      "parts_requested": 25,
+      "parts_processed": 25,
+      "skipped_complete": 0,
+      "stopped_reason": null,
+      "calls_this_batch": 103,
+      "quota_remaining_after": 1740,
+      "active_offers_this_batch": 2,
+      "decisions": {
+        "REJECT": 8,
+        "NO_LISTING_FOUND": 14,
+        "ACCEPT": 2,
+        "REVIEW": 1
+      }
+    },
+    {
+      "batch_id": "batch_08",
+      "batch_number": 8,
+      "parts_requested": 25,
+      "parts_processed": 25,
+      "skipped_complete": 0,
+      "stopped_reason": null,
+      "calls_this_batch": 109,
+      "quota_remaining_after": 1630,
+      "active_offers_this_batch": 6,
+      "decisions": {
+        "ACCEPT": 6,
+        "REVIEW": 2,
+        "NO_LISTING_FOUND": 14,
+        "REJECT": 3
+      }
+    },
+    {
+      "batch_id": "batch_09",
+      "batch_number": 9,
+      "parts_requested": 25,
+      "parts_processed": 25,
+      "skipped_complete": 0,
+      "stopped_reason": null,
+      "calls_this_batch": 105,
+      "quota_remaining_after": 1530,
+      "active_offers_this_batch": 4,
+      "decisions": {
+        "REJECT": 13,
+        "NO_LISTING_FOUND": 7,
+        "ACCEPT": 4,
+        "REVIEW": 1
+      }
+    },
+    {
+      "batch_id": "batch_10",
+      "batch_number": 10,
+      "parts_requested": 25,
+      "parts_processed": 25,
+      "skipped_complete": 0,
+      "stopped_reason": null,
+      "calls_this_batch": 106,
+      "quota_remaining_after": 1430,
+      "active_offers_this_batch": 1,
+      "decisions": {
+        "REJECT": 10,
+        "REVIEW": 5,
+        "NO_LISTING_FOUND": 9,
+        "ACCEPT": 1
+      }
+    },
+    {
+      "batch_id": "batch_11",
+      "batch_number": 11,
+      "parts_requested": 25,
+      "parts_processed": 25,
+      "skipped_complete": 0,
+      "stopped_reason": null,
+      "calls_this_batch": 110,
+      "quota_remaining_after": 1320,
+      "active_offers_this_batch": 3,
+      "decisions": {
+        "REVIEW": 5,
+        "NO_LISTING_FOUND": 10,
+        "REJECT": 7,
+        "ACCEPT": 3
+      }
+    },
+    {
+      "batch_id": "batch_12",
+      "batch_number": 12,
+      "parts_requested": 25,
+      "parts_processed": 25,
+      "skipped_complete": 0,
+      "stopped_reason": null,
+      "calls_this_batch": 104,
+      "quota_remaining_after": 1210,
+      "active_offers_this_batch": 2,
+      "decisions": {
+        "ACCEPT": 2,
+        "REJECT": 8,
+        "REVIEW": 2,
+        "NO_LISTING_FOUND": 13
+      }
+    },
+    {
+      "batch_id": "batch_13",
+      "batch_number": 13,
+      "parts_requested": 25,
+      "parts_processed": 25,
+      "skipped_complete": 0,
+      "stopped_reason": null,
+      "calls_this_batch": 102,
+      "quota_remaining_after": 1110,
+      "active_offers_this_batch": 1,
+      "decisions": {
+        "NO_LISTING_FOUND": 18,
+        "REJECT": 5,
+        "REVIEW": 1,
+        "ACCEPT": 1
+      }
+    },
+    {
+      "batch_id": "batch_14",
+      "batch_number": 14,
+      "parts_requested": 25,
+      "parts_processed": 25,
+      "skipped_complete": 0,
+      "stopped_reason": null,
+      "calls_this_batch": 105,
+      "quota_remaining_after": 1010,
+      "active_offers_this_batch": 2,
+      "decisions": {
+        "REJECT": 4,
+        "NO_LISTING_FOUND": 16,
+        "REVIEW": 3,
+        "ACCEPT": 2
+      }
+    },
+    {
+      "batch_id": "batch_15",
+      "batch_number": 15,
+      "parts_requested": 25,
+      "parts_processed": 25,
+      "skipped_complete": 0,
+      "stopped_reason": null,
+      "calls_this_batch": 110,
+      "quota_remaining_after": 900,
+      "active_offers_this_batch": 8,
+      "decisions": {
+        "ACCEPT": 8,
+        "NO_LISTING_FOUND": 11,
+        "REJECT": 4,
+        "REVIEW": 2
+      }
+    },
+    {
+      "batch_id": "batch_16",
+      "batch_number": 16,
+      "parts_requested": 25,
+      "parts_processed": 25,
+      "skipped_complete": 0,
+      "stopped_reason": null,
+      "calls_this_batch": 102,
+      "quota_remaining_after": 800,
+      "active_offers_this_batch": 2,
+      "decisions": {
+        "NO_LISTING_FOUND": 8,
+        "ACCEPT": 2,
+        "REJECT": 15
+      }
+    },
+    {
+      "batch_id": "batch_17",
+      "batch_number": 17,
+      "parts_requested": 25,
+      "parts_processed": 25,
+      "skipped_complete": 0,
+      "stopped_reason": null,
+      "calls_this_batch": 108,
+      "quota_remaining_after": 690,
+      "active_offers_this_batch": 0,
+      "decisions": {
+        "REJECT": 9,
+        "REVIEW": 8,
+        "NO_LISTING_FOUND": 8
+      }
+    },
+    {
+      "batch_id": "batch_18",
+      "batch_number": 18,
+      "parts_requested": 25,
+      "parts_processed": 25,
+      "skipped_complete": 0,
+      "stopped_reason": null,
+      "calls_this_batch": 115,
+      "quota_remaining_after": 580,
+      "active_offers_this_batch": 11,
+      "decisions": {
+        "REJECT": 5,
+        "REVIEW": 3,
+        "NO_LISTING_FOUND": 6,
+        "ACCEPT": 11
+      }
+    },
+    {
+      "batch_id": "batch_19",
+      "batch_number": 19,
+      "parts_requested": 25,
+      "parts_processed": 25,
+      "skipped_complete": 0,
+      "stopped_reason": null,
+      "calls_this_batch": 107,
+      "quota_remaining_after": 470,
+      "active_offers_this_batch": 4,
+      "decisions": {
+        "REJECT": 8,
+        "NO_LISTING_FOUND": 10,
+        "ACCEPT": 4,
+        "REVIEW": 3
+      }
+    },
+    {
+      "batch_id": "batch_20",
+      "batch_number": 20,
+      "parts_requested": 25,
+      "parts_processed": 25,
+      "skipped_complete": 0,
+      "stopped_reason": null,
+      "calls_this_batch": 104,
+      "quota_remaining_after": 360,
+      "active_offers_this_batch": 3,
+      "decisions": {
+        "REJECT": 14,
+        "NO_LISTING_FOUND": 7,
+        "ACCEPT": 3,
+        "REVIEW": 1
+      }
+    },
+    {
+      "batch_id": "batch_21",
+      "batch_number": 21,
+      "parts_requested": 25,
+      "parts_processed": 25,
+      "skipped_complete": 0,
+      "stopped_reason": null,
+      "calls_this_batch": 75,
+      "quota_remaining_after": 290,
+      "active_offers_this_batch": 18,
+      "decisions": {
+        "REVIEW": 7,
+        "ACCEPT": 18
+      }
+    },
+    {
+      "batch_id": "batch_22",
+      "batch_number": 22,
+      "parts_requested": 25,
+      "parts_processed": 25,
+      "skipped_complete": 0,
+      "stopped_reason": null,
+      "calls_this_batch": 75,
+      "quota_remaining_after": 220,
+      "active_offers_this_batch": 20,
+      "decisions": {
+        "ACCEPT": 20,
+        "REVIEW": 5
+      }
+    },
+    {
+      "batch_id": "batch_23",
+      "batch_number": 23,
+      "parts_requested": 25,
+      "parts_processed": 25,
+      "skipped_complete": 0,
+      "stopped_reason": null,
+      "calls_this_batch": 73,
+      "quota_remaining_after": 150,
+      "active_offers_this_batch": 12,
+      "decisions": {
+        "REJECT": 1,
+        "REVIEW": 11,
+        "ACCEPT": 12,
+        "NO_LISTING_FOUND": 1
+      }
+    },
+    {
+      "batch_id": "batch_24",
+      "batch_number": 24,
+      "parts_requested": 25,
+      "parts_processed": 10,
+      "skipped_complete": 0,
+      "stopped_reason": "QUOTA_BUDGET_REACHED",
+      "calls_this_batch": 30,
+      "quota_remaining_after": 120,
+      "active_offers_this_batch": 6,
+      "decisions": {
+        "ACCEPT": 6,
+        "REVIEW": 4,
+        "DEFERRED_QUOTA": 1
+      }
+    }
+  ]
+}

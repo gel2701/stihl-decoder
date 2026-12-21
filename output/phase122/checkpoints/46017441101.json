@@ -1,0 +1,777 @@
+{
+  "part_number": "46017441101",
+  "planned_at": "2026-12-17T00:55:30.098Z",
+  "plan": [
+    "4601 744 1101"
+  ],
+  "marketplaces": {
+    "EBAY_NL": {
+      "planned_queries": [
+        {
+          "query": "4601 744 1101",
+          "status": "DONE",
+          "attempts": 1,
+          "last_attempt_at": "2026-12-17T00:55:30.098Z",
+          "completed_at": "2026-12-17T00:55:31.188Z"
+        }
+      ],
+      "answered_queries": [
+        "4601 744 1101"
+      ],
+      "open_queries": 0,
+      "api_calls": 1,
+      "raw_results": 9,
+      "client_passed": 3,
+      "client_rejected": 6,
+      "client_rejection_reasons": {
+        "PART_NUMBER_MISMATCH": 6
+      },
+      "rejected_items": [],
+      "items_seen": 0,
+      "errors": [],
+      "last_error": null,
+      "last_attempt_at": "2026-12-17T00:55:30.098Z"
+    },
+    "EBAY_DE": {
+      "planned_queries": [
+        {
+          "query": "4601 744 1101",
+          "status": "DONE",
+          "attempts": 1,
+          "last_attempt_at": "2026-12-17T00:55:31.188Z",
+          "completed_at": "2026-12-17T00:55:32.164Z"
+        }
+      ],
+      "answered_queries": [
+        "4601 744 1101"
+      ],
+      "open_queries": 0,
+      "api_calls": 1,
+      "raw_results": 7,
+      "client_passed": 3,
+      "client_rejected": 4,
+      "client_rejection_reasons": {
+        "PART_NUMBER_MISMATCH": 4
+      },
+      "rejected_items": [],
+      "items_seen": 0,
+      "errors": [],
+      "last_error": null,
+      "last_attempt_at": "2026-12-17T00:55:31.188Z"
+    }
+  },
+  "candidates": {
+    "active": [
+      {
+        "part_number": "46017441101",
+        "marketplace": "EBAY_NL",
+        "marketplaceId": "EBAY_NL",
+        "vendor": "ALL",
+        "decision": "ACCEPT",
+        "status": "ACTIVE",
+        "match_type": "EXACT_MPN",
+        "match_basis": "MPN_EXACT",
+        "item_id": "v1|203731522706|0",
+        "title": "Stihl Spring Tine Left 4601 744 1101 MM-BF MM-BK MM-FC MM-KB MM-KW MM-MF 'J07",
+        "mpn": "4601 744 1101",
+        "brand": "Stihl",
+        "manufacturer": "",
+        "gtin": "Does not apply",
+        "seller_name": "southcoasttoolsales",
+        "price": 4.8,
+        "item_price": 4.8,
+        "currency": "EUR",
+        "shipping_cost": 10.58,
+        "shipping_cost_nl": 10.58,
+        "shipping_cost_de": null,
+        "ships_to_nl": true,
+        "ships_to_de": false,
+        "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+        "shipping_status_de": "SHIPPING_UNKNOWN",
+        "shipping_evidence": {
+          "checked_at": "2026-12-17T00:55:32.761Z",
+          "destinations": [
+            "NL"
+          ],
+          "browse_delivery": {
+            "source": "BROWSE_DELIVERY_COUNTRY_FILTER",
+            "delivery_country": "NL",
+            "filter": "deliveryCountry:NL",
+            "marketplace": "EBAY_NL",
+            "api_status": 200,
+            "confirmed": true,
+            "confirmed_at": "2026-12-17T00:55:31.188Z",
+            "item_count": 9,
+            "queries": [
+              "4601 744 1101"
+            ],
+            "end_user_context": "affiliateCampaignId=5339245312,contextualLocation=country%3DNL%2Czip%3D1017AB"
+          },
+          "sources": [
+            {
+              "source": "ITEM_SHIPPING_OPTIONS",
+              "delivery_country": "NL",
+              "destinations": [
+                "NL"
+              ],
+              "confirmed": true,
+              "checked_at": "2026-12-17T00:55:32.761Z"
+            }
+          ]
+        },
+        "shipping_evidence_de": null,
+        "last_shipping_verified_de": null,
+        "condition": "New",
+        "item_url": "https://www.ebay.nl/itm/203731522706?_skw=4601+744+1101&hash=item2f6f585492%3Ag%3ASCMAAOSw4BBhp414&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049",
+        "affiliate_url": "https://www.ebay.nl/itm/203731522706?_skw=4601+744+1101&hash=item2f6f585492%3Ag%3ASCMAAOSw4BBhp414&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049",
+        "itemAffiliateWebUrl": "https://www.ebay.nl/itm/203731522706?_skw=4601+744+1101&hash=item2f6f585492%3Ag%3ASCMAAOSw4BBhp414&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049",
+        "evidence": {
+          "product": {
+            "match_type": "EXACT_MPN",
+            "corroboration": [
+              {
+                "source": "LISTING_MPN",
+                "detail": "4601 744 1101",
+                "matched": [
+                  "46017441101"
+                ]
+              }
+            ],
+            "contradictory_part_numbers": []
+          },
+          "shipping": {
+            "checked_at": "2026-12-17T00:55:32.761Z",
+            "destinations": [
+              "NL"
+            ],
+            "browse_delivery": {
+              "source": "BROWSE_DELIVERY_COUNTRY_FILTER",
+              "delivery_country": "NL",
+              "filter": "deliveryCountry:NL",
+              "marketplace": "EBAY_NL",
+              "api_status": 200,
+              "confirmed": true,
+              "confirmed_at": "2026-12-17T00:55:31.188Z",
+              "item_count": 9,
+              "queries": [
+                "4601 744 1101"
+              ],
+              "end_user_context": "affiliateCampaignId=5339245312,contextualLocation=country%3DNL%2Czip%3D1017AB"
+            },
+            "sources": [
+              {
+                "source": "ITEM_SHIPPING_OPTIONS",
+                "delivery_country": "NL",
+                "destinations": [
+                  "NL"
+                ],
+                "confirmed": true,
+                "checked_at": "2026-12-17T00:55:32.761Z"
+              }
+            ]
+          },
+          "affiliate": {
+            "campaign_id": "5339245312",
+            "url_source": "itemAffiliateWebUrl"
+          }
+        },
+        "evidence_gaps": [],
+        "checked_at": "2026-12-17T00:55:32.761Z",
+        "validation_confidence": 0.98,
+        "enrichment": "GET_ITEM"
+      }
+    ],
+    "review": [
+      {
+        "part_number": "46017441101",
+        "marketplace": "EBAY_NL",
+        "marketplaceId": "EBAY_NL",
+        "vendor": "ALL",
+        "decision": "REVIEW",
+        "status": "NEEDS_EVIDENCE",
+        "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+        "match_basis": "TITLE_ONLY",
+        "item_id": "v1|116382773355|0",
+        "title": "Genuine STIHL Spring Tine, Left 4601 744 1101",
+        "mpn": "",
+        "brand": "",
+        "manufacturer": "",
+        "gtin": null,
+        "seller_name": "simsgardenmachinery",
+        "price": 4.25,
+        "item_price": 4.25,
+        "currency": "EUR",
+        "shipping_cost": null,
+        "shipping_cost_nl": null,
+        "shipping_cost_de": null,
+        "ships_to_nl": true,
+        "ships_to_de": false,
+        "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+        "shipping_status_de": "SHIPPING_UNKNOWN",
+        "shipping_evidence": {
+          "checked_at": "2026-12-17T00:55:32.761Z",
+          "destinations": [
+            "NL"
+          ],
+          "browse_delivery": {
+            "source": "BROWSE_DELIVERY_COUNTRY_FILTER",
+            "delivery_country": "NL",
+            "filter": "deliveryCountry:NL",
+            "marketplace": "EBAY_NL",
+            "api_status": 200,
+            "confirmed": true,
+            "confirmed_at": "2026-12-17T00:55:31.188Z",
+            "item_count": 9,
+            "queries": [
+              "4601 744 1101"
+            ],
+            "end_user_context": "affiliateCampaignId=5339245312,contextualLocation=country%3DNL%2Czip%3D1017AB"
+          },
+          "sources": [
+            {
+              "source": "ITEM_SHIPPING_OPTIONS",
+              "delivery_country": "NL",
+              "destinations": [
+                "NL"
+              ],
+              "confirmed": true,
+              "checked_at": "2026-12-17T00:55:32.761Z"
+            }
+          ]
+        },
+        "shipping_evidence_de": null,
+        "last_shipping_verified_de": null,
+        "condition": "New",
+        "item_url": "https://www.ebay.nl/itm/116382773355?_skw=4601+744+1101&hash=item1b18f4306b%3Ag%3A-gcAAeSw9e5q%7EvjH&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049",
+        "affiliate_url": "https://www.ebay.nl/itm/116382773355?_skw=4601+744+1101&hash=item1b18f4306b%3Ag%3A-gcAAeSw9e5q%7EvjH&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049",
+        "itemAffiliateWebUrl": "https://www.ebay.nl/itm/116382773355?_skw=4601+744+1101&hash=item1b18f4306b%3Ag%3A-gcAAeSw9e5q%7EvjH&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049",
+        "evidence": {
+          "product": {
+            "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+            "corroboration": [],
+            "contradictory_part_numbers": []
+          },
+          "shipping": {
+            "checked_at": "2026-12-17T00:55:32.761Z",
+            "destinations": [
+              "NL"
+            ],
+            "browse_delivery": {
+              "source": "BROWSE_DELIVERY_COUNTRY_FILTER",
+              "delivery_country": "NL",
+              "filter": "deliveryCountry:NL",
+              "marketplace": "EBAY_NL",
+              "api_status": 200,
+              "confirmed": true,
+              "confirmed_at": "2026-12-17T00:55:31.188Z",
+              "item_count": 9,
+              "queries": [
+                "4601 744 1101"
+              ],
+              "end_user_context": "affiliateCampaignId=5339245312,contextualLocation=country%3DNL%2Czip%3D1017AB"
+            },
+            "sources": [
+              {
+                "source": "ITEM_SHIPPING_OPTIONS",
+                "delivery_country": "NL",
+                "destinations": [
+                  "NL"
+                ],
+                "confirmed": true,
+                "checked_at": "2026-12-17T00:55:32.761Z"
+              }
+            ]
+          },
+          "affiliate": {
+            "campaign_id": "5339245312",
+            "url_source": "itemAffiliateWebUrl"
+          }
+        },
+        "evidence_gaps": [
+          "LISTING_MPN",
+          "MODEL_COMPATIBILITY_CORROBORATION"
+        ],
+        "checked_at": "2026-12-17T00:55:32.761Z",
+        "validation_confidence": 0.85,
+        "reason_codes": [],
+        "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+        "enrichment": {
+          "attempted": false
+        }
+      },
+      {
+        "part_number": "46017441101",
+        "marketplace": "EBAY_NL",
+        "marketplaceId": "EBAY_NL",
+        "vendor": "ALL",
+        "decision": "REVIEW",
+        "status": "NEEDS_EVIDENCE",
+        "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+        "match_basis": "TITLE_ONLY",
+        "item_id": "v1|318530175648|0",
+        "title": "A4 Genuine STIHL Spring Tine left 4601-744-1101",
+        "mpn": "",
+        "brand": "",
+        "manufacturer": "",
+        "gtin": null,
+        "seller_name": "oxsoslow",
+        "price": 2.89,
+        "item_price": 2.89,
+        "currency": "EUR",
+        "shipping_cost": null,
+        "shipping_cost_nl": null,
+        "shipping_cost_de": null,
+        "ships_to_nl": true,
+        "ships_to_de": false,
+        "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+        "shipping_status_de": "SHIPPING_UNKNOWN",
+        "shipping_evidence": {
+          "checked_at": "2026-12-17T00:55:32.761Z",
+          "destinations": [
+            "NL"
+          ],
+          "browse_delivery": {
+            "source": "BROWSE_DELIVERY_COUNTRY_FILTER",
+            "delivery_country": "NL",
+            "filter": "deliveryCountry:NL",
+            "marketplace": "EBAY_NL",
+            "api_status": 200,
+            "confirmed": true,
+            "confirmed_at": "2026-12-17T00:55:31.188Z",
+            "item_count": 9,
+            "queries": [
+              "4601 744 1101"
+            ],
+            "end_user_context": "affiliateCampaignId=5339245312,contextualLocation=country%3DNL%2Czip%3D1017AB"
+          },
+          "sources": [
+            {
+              "source": "ITEM_SHIPPING_OPTIONS",
+              "delivery_country": "NL",
+              "destinations": [
+                "NL"
+              ],
+              "confirmed": true,
+              "checked_at": "2026-12-17T00:55:32.761Z"
+            }
+          ]
+        },
+        "shipping_evidence_de": null,
+        "last_shipping_verified_de": null,
+        "condition": "New",
+        "item_url": "https://www.ebay.nl/itm/318530175648?_skw=4601+744+1101&hash=item4a29e0c2a0%3Ag%3AussAAeSwBoBqRWpF&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049",
+        "affiliate_url": "https://www.ebay.nl/itm/318530175648?_skw=4601+744+1101&hash=item4a29e0c2a0%3Ag%3AussAAeSwBoBqRWpF&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049",
+        "itemAffiliateWebUrl": "https://www.ebay.nl/itm/318530175648?_skw=4601+744+1101&hash=item4a29e0c2a0%3Ag%3AussAAeSwBoBqRWpF&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049",
+        "evidence": {
+          "product": {
+            "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+            "corroboration": [],
+            "contradictory_part_numbers": []
+          },
+          "shipping": {
+            "checked_at": "2026-12-17T00:55:32.761Z",
+            "destinations": [
+              "NL"
+            ],
+            "browse_delivery": {
+              "source": "BROWSE_DELIVERY_COUNTRY_FILTER",
+              "delivery_country": "NL",
+              "filter": "deliveryCountry:NL",
+              "marketplace": "EBAY_NL",
+              "api_status": 200,
+              "confirmed": true,
+              "confirmed_at": "2026-12-17T00:55:31.188Z",
+              "item_count": 9,
+              "queries": [
+                "4601 744 1101"
+              ],
+              "end_user_context": "affiliateCampaignId=5339245312,contextualLocation=country%3DNL%2Czip%3D1017AB"
+            },
+            "sources": [
+              {
+                "source": "ITEM_SHIPPING_OPTIONS",
+                "delivery_country": "NL",
+                "destinations": [
+                  "NL"
+                ],
+                "confirmed": true,
+                "checked_at": "2026-12-17T00:55:32.761Z"
+              }
+            ]
+          },
+          "affiliate": {
+            "campaign_id": "5339245312",
+            "url_source": "itemAffiliateWebUrl"
+          }
+        },
+        "evidence_gaps": [
+          "LISTING_MPN",
+          "MODEL_COMPATIBILITY_CORROBORATION"
+        ],
+        "checked_at": "2026-12-17T00:55:32.761Z",
+        "validation_confidence": 0.85,
+        "reason_codes": [],
+        "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+        "enrichment": {
+          "attempted": false
+        }
+      },
+      {
+        "part_number": "46017441101",
+        "marketplace": "EBAY_DE",
+        "marketplaceId": "EBAY_DE",
+        "vendor": "ALL",
+        "decision": "REVIEW",
+        "status": "NEEDS_EVIDENCE",
+        "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+        "match_basis": "TITLE_ONLY",
+        "item_id": "v1|203731522706|0",
+        "title": "Stihl Federzinken links 4601 744 1101 MM-BF MM-BK MM-FC MM-KB MM-KW MM-MF 'J07",
+        "mpn": "",
+        "brand": "",
+        "manufacturer": "",
+        "gtin": null,
+        "seller_name": "southcoasttoolsales",
+        "price": 4.8,
+        "item_price": 4.8,
+        "currency": "EUR",
+        "shipping_cost": null,
+        "shipping_cost_nl": null,
+        "shipping_cost_de": null,
+        "ships_to_nl": true,
+        "ships_to_de": false,
+        "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+        "shipping_status_de": "SHIPPING_UNKNOWN",
+        "shipping_evidence": {
+          "checked_at": "2026-12-17T00:55:32.761Z",
+          "destinations": [
+            "NL"
+          ],
+          "browse_delivery": {
+            "source": "BROWSE_DELIVERY_COUNTRY_FILTER",
+            "delivery_country": "NL",
+            "filter": "deliveryCountry:NL",
+            "marketplace": "EBAY_DE",
+            "api_status": 200,
+            "confirmed": true,
+            "confirmed_at": "2026-12-17T00:55:32.162Z",
+            "item_count": 7,
+            "queries": [
+              "4601 744 1101"
+            ],
+            "end_user_context": "affiliateCampaignId=5339245312,contextualLocation=country%3DNL%2Czip%3D1017AB"
+          },
+          "sources": [
+            {
+              "source": "ITEM_SHIPPING_OPTIONS",
+              "delivery_country": "NL",
+              "destinations": [
+                "NL"
+              ],
+              "confirmed": true,
+              "checked_at": "2026-12-17T00:55:32.761Z"
+            }
+          ]
+        },
+        "shipping_evidence_de": null,
+        "last_shipping_verified_de": null,
+        "condition": "New",
+        "item_url": "https://www.ebay.de/itm/203731522706?_skw=4601+744+1101&hash=item2f6f585492%3Ag%3ASCMAAOSw4BBhp414&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+        "affiliate_url": "https://www.ebay.de/itm/203731522706?_skw=4601+744+1101&hash=item2f6f585492%3Ag%3ASCMAAOSw4BBhp414&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+        "itemAffiliateWebUrl": "https://www.ebay.de/itm/203731522706?_skw=4601+744+1101&hash=item2f6f585492%3Ag%3ASCMAAOSw4BBhp414&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+        "evidence": {
+          "product": {
+            "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+            "corroboration": [],
+            "contradictory_part_numbers": []
+          },
+          "shipping": {
+            "checked_at": "2026-12-17T00:55:32.761Z",
+            "destinations": [
+              "NL"
+            ],
+            "browse_delivery": {
+              "source": "BROWSE_DELIVERY_COUNTRY_FILTER",
+              "delivery_country": "NL",
+              "filter": "deliveryCountry:NL",
+              "marketplace": "EBAY_DE",
+              "api_status": 200,
+              "confirmed": true,
+              "confirmed_at": "2026-12-17T00:55:32.162Z",
+              "item_count": 7,
+              "queries": [
+                "4601 744 1101"
+              ],
+              "end_user_context": "affiliateCampaignId=5339245312,contextualLocation=country%3DNL%2Czip%3D1017AB"
+            },
+            "sources": [
+              {
+                "source": "ITEM_SHIPPING_OPTIONS",
+                "delivery_country": "NL",
+                "destinations": [
+                  "NL"
+                ],
+                "confirmed": true,
+                "checked_at": "2026-12-17T00:55:32.761Z"
+              }
+            ]
+          },
+          "affiliate": {
+            "campaign_id": "5339245312",
+            "url_source": "itemAffiliateWebUrl"
+          }
+        },
+        "evidence_gaps": [
+          "LISTING_MPN",
+          "MODEL_COMPATIBILITY_CORROBORATION"
+        ],
+        "checked_at": "2026-12-17T00:55:32.761Z",
+        "validation_confidence": 0.85,
+        "reason_codes": [],
+        "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+        "enrichment": {
+          "attempted": false
+        }
+      },
+      {
+        "part_number": "46017441101",
+        "marketplace": "EBAY_DE",
+        "marketplaceId": "EBAY_DE",
+        "vendor": "ALL",
+        "decision": "REVIEW",
+        "status": "NEEDS_EVIDENCE",
+        "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+        "match_basis": "TITLE_ONLY",
+        "item_id": "v1|318530175648|0",
+        "title": "A4 Genuine STIHL Spring Tine left 4601-744-1101",
+        "mpn": "",
+        "brand": "",
+        "manufacturer": "",
+        "gtin": null,
+        "seller_name": "oxsoslow",
+        "price": 2.89,
+        "item_price": 2.89,
+        "currency": "EUR",
+        "shipping_cost": null,
+        "shipping_cost_nl": null,
+        "shipping_cost_de": null,
+        "ships_to_nl": true,
+        "ships_to_de": false,
+        "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+        "shipping_status_de": "SHIPPING_UNKNOWN",
+        "shipping_evidence": {
+          "checked_at": "2026-12-17T00:55:32.761Z",
+          "destinations": [
+            "NL"
+          ],
+          "browse_delivery": {
+            "source": "BROWSE_DELIVERY_COUNTRY_FILTER",
+            "delivery_country": "NL",
+            "filter": "deliveryCountry:NL",
+            "marketplace": "EBAY_DE",
+            "api_status": 200,
+            "confirmed": true,
+            "confirmed_at": "2026-12-17T00:55:32.162Z",
+            "item_count": 7,
+            "queries": [
+              "4601 744 1101"
+            ],
+            "end_user_context": "affiliateCampaignId=5339245312,contextualLocation=country%3DNL%2Czip%3D1017AB"
+          },
+          "sources": [
+            {
+              "source": "ITEM_SHIPPING_OPTIONS",
+              "delivery_country": "NL",
+              "destinations": [
+                "NL"
+              ],
+              "confirmed": true,
+              "checked_at": "2026-12-17T00:55:32.761Z"
+            }
+          ]
+        },
+        "shipping_evidence_de": null,
+        "last_shipping_verified_de": null,
+        "condition": "New",
+        "item_url": "https://www.ebay.de/itm/318530175648?_skw=4601+744+1101&hash=item4a29e0c2a0%3Ag%3AussAAeSwBoBqRWpF&amdata=enc%3AAQAMAAAA8DjpraP0y%2FlFjxwOn%2FEnhiIxFOjqoBcQ7gLs%2Bfe9xfUmvFhTZatigIg5q03CIVCUp%2FYeS2Ii6HxrA2lEhODcAqQ5wqdYlmVI1QFWszMb28RtuGD0cVeOIPzD5094KUpq6yYt6GHYz89ClUOaG6ij0Obj1277OK6d%2B0wPX7YlXALPtvbbjsKuQagqJo5U98E1KD%2Bawm5HODEkXm96RIRWhFSb11woyrRChjpARUw69bxeAe1eHL2mPldLm4ZRMplYPfTkhYF5T0fCsxMkI4XmBmm39XysZ%2BnQKYQg2p%2BjjuEY%2F5Bl2Bbc61QGmgljZiyOtw%3D%3D&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+        "affiliate_url": "https://www.ebay.de/itm/318530175648?_skw=4601+744+1101&hash=item4a29e0c2a0%3Ag%3AussAAeSwBoBqRWpF&amdata=enc%3AAQAMAAAA8DjpraP0y%2FlFjxwOn%2FEnhiIxFOjqoBcQ7gLs%2Bfe9xfUmvFhTZatigIg5q03CIVCUp%2FYeS2Ii6HxrA2lEhODcAqQ5wqdYlmVI1QFWszMb28RtuGD0cVeOIPzD5094KUpq6yYt6GHYz89ClUOaG6ij0Obj1277OK6d%2B0wPX7YlXALPtvbbjsKuQagqJo5U98E1KD%2Bawm5HODEkXm96RIRWhFSb11woyrRChjpARUw69bxeAe1eHL2mPldLm4ZRMplYPfTkhYF5T0fCsxMkI4XmBmm39XysZ%2BnQKYQg2p%2BjjuEY%2F5Bl2Bbc61QGmgljZiyOtw%3D%3D&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+        "itemAffiliateWebUrl": "https://www.ebay.de/itm/318530175648?_skw=4601+744+1101&hash=item4a29e0c2a0%3Ag%3AussAAeSwBoBqRWpF&amdata=enc%3AAQAMAAAA8DjpraP0y%2FlFjxwOn%2FEnhiIxFOjqoBcQ7gLs%2Bfe9xfUmvFhTZatigIg5q03CIVCUp%2FYeS2Ii6HxrA2lEhODcAqQ5wqdYlmVI1QFWszMb28RtuGD0cVeOIPzD5094KUpq6yYt6GHYz89ClUOaG6ij0Obj1277OK6d%2B0wPX7YlXALPtvbbjsKuQagqJo5U98E1KD%2Bawm5HODEkXm96RIRWhFSb11woyrRChjpARUw69bxeAe1eHL2mPldLm4ZRMplYPfTkhYF5T0fCsxMkI4XmBmm39XysZ%2BnQKYQg2p%2BjjuEY%2F5Bl2Bbc61QGmgljZiyOtw%3D%3D&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+        "evidence": {
+          "product": {
+            "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+            "corroboration": [],
+            "contradictory_part_numbers": []
+          },
+          "shipping": {
+            "checked_at": "2026-12-17T00:55:32.761Z",
+            "destinations": [
+              "NL"
+            ],
+            "browse_delivery": {
+              "source": "BROWSE_DELIVERY_COUNTRY_FILTER",
+              "delivery_country": "NL",
+              "filter": "deliveryCountry:NL",
+              "marketplace": "EBAY_DE",
+              "api_status": 200,
+              "confirmed": true,
+              "confirmed_at": "2026-12-17T00:55:32.162Z",
+              "item_count": 7,
+              "queries": [
+                "4601 744 1101"
+              ],
+              "end_user_context": "affiliateCampaignId=5339245312,contextualLocation=country%3DNL%2Czip%3D1017AB"
+            },
+            "sources": [
+              {
+                "source": "ITEM_SHIPPING_OPTIONS",
+                "delivery_country": "NL",
+                "destinations": [
+                  "NL"
+                ],
+                "confirmed": true,
+                "checked_at": "2026-12-17T00:55:32.761Z"
+              }
+            ]
+          },
+          "affiliate": {
+            "campaign_id": "5339245312",
+            "url_source": "itemAffiliateWebUrl"
+          }
+        },
+        "evidence_gaps": [
+          "LISTING_MPN",
+          "MODEL_COMPATIBILITY_CORROBORATION"
+        ],
+        "checked_at": "2026-12-17T00:55:32.761Z",
+        "validation_confidence": 0.85,
+        "reason_codes": [],
+        "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+        "enrichment": {
+          "attempted": false
+        }
+      },
+      {
+        "part_number": "46017441101",
+        "marketplace": "EBAY_DE",
+        "marketplaceId": "EBAY_DE",
+        "vendor": "ALL",
+        "decision": "REVIEW",
+        "status": "NEEDS_EVIDENCE",
+        "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+        "match_basis": "TITLE_ONLY",
+        "item_id": "v1|116382773355|0",
+        "title": "Genuine STIHL Spring Tine, Left 4601 744 1101",
+        "mpn": "",
+        "brand": "",
+        "manufacturer": "",
+        "gtin": null,
+        "seller_name": "simsgardenmachinery",
+        "price": 4.25,
+        "item_price": 4.25,
+        "currency": "EUR",
+        "shipping_cost": null,
+        "shipping_cost_nl": null,
+        "shipping_cost_de": null,
+        "ships_to_nl": true,
+        "ships_to_de": false,
+        "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+        "shipping_status_de": "SHIPPING_UNKNOWN",
+        "shipping_evidence": {
+          "checked_at": "2026-12-17T00:55:32.761Z",
+          "destinations": [
+            "NL"
+          ],
+          "browse_delivery": {
+            "source": "BROWSE_DELIVERY_COUNTRY_FILTER",
+            "delivery_country": "NL",
+            "filter": "deliveryCountry:NL",
+            "marketplace": "EBAY_DE",
+            "api_status": 200,
+            "confirmed": true,
+            "confirmed_at": "2026-12-17T00:55:32.162Z",
+            "item_count": 7,
+            "queries": [
+              "4601 744 1101"
+            ],
+            "end_user_context": "affiliateCampaignId=5339245312,contextualLocation=country%3DNL%2Czip%3D1017AB"
+          },
+          "sources": [
+            {
+              "source": "ITEM_SHIPPING_OPTIONS",
+              "delivery_country": "NL",
+              "destinations": [
+                "NL"
+              ],
+              "confirmed": true,
+              "checked_at": "2026-12-17T00:55:32.761Z"
+            }
+          ]
+        },
+        "shipping_evidence_de": null,
+        "last_shipping_verified_de": null,
+        "condition": "New",
+        "item_url": "https://www.ebay.de/itm/116382773355?_skw=4601+744+1101&hash=item1b18f4306b%3Ag%3A-gcAAeSw9e5q%7EvjH&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+        "affiliate_url": "https://www.ebay.de/itm/116382773355?_skw=4601+744+1101&hash=item1b18f4306b%3Ag%3A-gcAAeSw9e5q%7EvjH&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+        "itemAffiliateWebUrl": "https://www.ebay.de/itm/116382773355?_skw=4601+744+1101&hash=item1b18f4306b%3Ag%3A-gcAAeSw9e5q%7EvjH&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+        "evidence": {
+          "product": {
+            "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+            "corroboration": [],
+            "contradictory_part_numbers": []
+          },
+          "shipping": {
+            "checked_at": "2026-12-17T00:55:32.761Z",
+            "destinations": [
+              "NL"
+            ],
+            "browse_delivery": {
+              "source": "BROWSE_DELIVERY_COUNTRY_FILTER",
+              "delivery_country": "NL",
+              "filter": "deliveryCountry:NL",
+              "marketplace": "EBAY_DE",
+              "api_status": 200,
+              "confirmed": true,
+              "confirmed_at": "2026-12-17T00:55:32.162Z",
+              "item_count": 7,
+              "queries": [
+                "4601 744 1101"
+              ],
+              "end_user_context": "affiliateCampaignId=5339245312,contextualLocation=country%3DNL%2Czip%3D1017AB"
+            },
+            "sources": [
+              {
+                "source": "ITEM_SHIPPING_OPTIONS",
+                "delivery_country": "NL",
+                "destinations": [
+                  "NL"
+                ],
+                "confirmed": true,
+                "checked_at": "2026-12-17T00:55:32.761Z"
+              }
+            ]
+          },
+          "affiliate": {
+            "campaign_id": "5339245312",
+            "url_source": "itemAffiliateWebUrl"
+          }
+        },
+        "evidence_gaps": [
+          "LISTING_MPN",
+          "MODEL_COMPATIBILITY_CORROBORATION"
+        ],
+        "checked_at": "2026-12-17T00:55:32.761Z",
+        "validation_confidence": 0.85,
+        "reason_codes": [],
+        "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+        "enrichment": {
+          "attempted": false
+        }
+      }
+    ],
+    "rejected": []
+  },
+  "complete": true,
+  "decision": "ACCEPT",
+  "mode": "exact",
+  "updated_at": "2026-12-17T00:55:32.761Z"
+}

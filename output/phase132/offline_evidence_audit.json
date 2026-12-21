@@ -1,0 +1,140 @@
+{
+  "schema_version": "phase132-offline-evidence-audit-v1",
+  "phase": "132",
+  "generated_at": "2026-12-20T22:58:40.755Z",
+  "network_calls_browse": 0,
+  "affiliate_links_opened": false,
+  "gates_relaxed": false,
+  "knowledge_bank": {
+    "access": "READY_VIA_GITHUB_INTEGRATION",
+    "cloud_repository": "gel2701/stihl-knowledge-bank-derived",
+    "commit": "d042beb0ec04a4ded2bb38bc551706d41735aa2f",
+    "reevaluation": {
+      "generated_at": "2026-12-20T22:45:27.322Z",
+      "network_calls": 0,
+      "ledger": {
+        "parts": 728,
+        "accepted": 0,
+        "needs": 1091,
+        "rejected": 0,
+        "blockers": {
+          "SHIPPING_NOT_CONFIRMED": 31,
+          "PRODUCT_IDENTITY_EVIDENCE_MISSING": 1060
+        }
+      },
+      "live_review_381": {
+        "parts": 150,
+        "accepted": 50,
+        "needs": 321,
+        "rejected": 10,
+        "blockers": {
+          "PRODUCT_IDENTITY_EVIDENCE_MISSING": 321,
+          "CONFLICTING_MPN": 10
+        }
+      },
+      "checkpoint_review_13": {
+        "parts": 4,
+        "items": 13,
+        "accepted": 0,
+        "needs": 13,
+        "rejected": 0,
+        "blockers": {
+          "PRODUCT_IDENTITY_EVIDENCE_MISSING": 13
+        },
+        "reasons": {
+          "DE_AFFILIATE_URL_UNAVAILABLE": 4
+        }
+      }
+    },
+    "note": "Re-evaluated existing ledger and live REVIEW candidates with the existing engine and knowledge-bank model enrichment; no listing-bound MPN/model or shipping proof was closed."
+  },
+  "ledger": {
+    "open_before": 1091,
+    "shipping_blocked_before": 23,
+    "identity_blocked_before": 1068,
+    "evaluated": 1091,
+    "new_accepted": 0,
+    "new_rejected": 0,
+    "remaining_open": 1091,
+    "shipping_blocked_remaining": 23,
+    "identity_blocked_remaining": 1068,
+    "annotation": "phase131_offline_review",
+    "next_step": "Targeted listing-level MPN/model compatibility and shipping evidence; retain NEEDS_EVIDENCE until proven."
+  },
+  "live_review": {
+    "review_candidates_before": 321,
+    "parts": 150,
+    "evaluated": 381,
+    "accepted_existing": 50,
+    "rejected_existing": 10,
+    "remaining_needs_evidence": 321,
+    "new_accepted": 0,
+    "new_rejected": 0,
+    "next_step": "Targeted listing-level product identity (MPN/model corroboration); no rejection without proven mismatch."
+  },
+  "checkpoint_review_13": {
+    "parts": 4,
+    "items": 13,
+    "evaluated": 13,
+    "new_accepted": 0,
+    "new_rejected": 0,
+    "remaining_needs_evidence": 13,
+    "top_reason": "PRODUCT_IDENTITY_EVIDENCE_MISSING (4 records also DE_AFFILIATE_URL_UNAVAILABLE)"
+  },
+  "old_run_store_recovery": {
+    "scanned_unarchived_accepts": 57,
+    "already_visible_in_production_html": 7,
+    "candidates_imported_to_archive_check": 50,
+    "classified": {
+      "EBAY_ALTERNATIVE_VISIBLE": 14,
+      "EBAY_BUTTON_ALREADY_PRESENT": 36
+    },
+    "imported_active": 14,
+    "extra_offers_nl": 13,
+    "extra_offers_de": 1,
+    "new_unique_buyable_parts": 0,
+    "new_unique_nl_parts": 0,
+    "new_unique_de_parts": 0,
+    "archive_active_before": 12031,
+    "archive_active_after": 12045,
+    "archive_nl_before": 7304,
+    "archive_nl_after": 7317,
+    "archive_de_before": 4727,
+    "archive_de_after": 4728,
+    "receipt": "output/phase132/offline_recovery_import_receipt.json",
+    "all_had_existing_affiliate_parameters": true,
+    "campaign_id": "5339245312",
+    "note": "All 14 imported offers passed the existing add-only importer gates; 13 are NL-deliverable and 1 DE-deliverable; they are extra offers on existing buyable parts, not new unique parts."
+  },
+  "open_checkpoints_14": {
+    "open": 14,
+    "parts": [
+      "41806407301",
+      "41806410800",
+      "90223411371",
+      "41801213301",
+      "41800341501",
+      "41801207106",
+      "41801215802",
+      "41801223003",
+      "41377107136",
+      "41800200201",
+      "41801213004",
+      "41801226703",
+      "41801226801",
+      "41801829501"
+    ],
+    "source_dir": "output/phase130/checkpoints",
+    "phase132_checkpoint_dir": "output/phase132/checkpoints",
+    "completed_this_phase": 0,
+    "resumable_queue_entries": 14,
+    "next_step": "Resume after eBay Browse quota reset (2026-12-21T08:00:00Z) with scripts/phase132_ebay_acquisition.mjs; per-part checkpoint preserved."
+  },
+  "next_steps_central": [
+    "Live queue ready: output/phase132/phase132_batch_selection.json (1,014 unique parts, 1,014 immutable checkpoints), run scripts/phase132_ebay_acquisition.mjs only after live quota > reserve 120.",
+    "Keep all 1,091 ledger items and 321 live REVIEW + 13 checkpoint-REVIEW items as NEEDS_EVIDENCE until listing-bound proof exists.",
+    "Resume 14 open Priority D checkpoints from output/phase132/checkpoints.",
+    "Owner decision required for Wave 7 cohort ceiling 3,000/3,000 (76 content-gate-valid parts blocked); no gate or ceiling changed.",
+    "Gather published-model fitment evidence for 22 noindex parts; knowledge bank has only OEM part-number facts for 1 of them."
+  ]
+}

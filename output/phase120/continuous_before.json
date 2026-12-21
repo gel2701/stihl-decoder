@@ -1,0 +1,579 @@
+{
+  "phase": "113",
+  "generated_at": "2026-12-16T22:20:59.104Z",
+  "queue_total": 9023,
+  "statuses": {
+    "DISCOVERED": 8428,
+    "TECHNICAL_MATCH_ACCEPTED": 0,
+    "NEEDS_EVIDENCE": 237,
+    "READY_FOR_ACTIVATION": 0,
+    "ACTIVE": 150,
+    "ALREADY_ACTIVE": 198,
+    "REJECTED": 10,
+    "SOURCE_UNAVAILABLE": 0
+  },
+  "processed_today": 200,
+  "new_active_today": 0,
+  "new_active_today_nl": 0,
+  "new_active_today_de": 0,
+  "new_active_7d": 150,
+  "new_unique_parts_with_buy_link": 132,
+  "needs_additional_evidence": 237,
+  "awaiting_new_evidence": 233,
+  "top_blocked_reasons": [
+    {
+      "reason": "TITLE_MISSING_PART_NUMBER_BODY_MENTIONS_PART",
+      "count": 66
+    },
+    {
+      "reason": "BRAND_NOT_VERIFIABLE",
+      "count": 55
+    },
+    {
+      "reason": "MISSING_BRAND",
+      "count": 30
+    },
+    {
+      "reason": "Missing manufacturer MPN / stock number proof.",
+      "count": 26
+    },
+    {
+      "reason": "AMBIGUOUS_MULTIPLE_PART_NUMBERS",
+      "count": 25
+    },
+    {
+      "reason": "NL_DESTINATION_NOT_EVIDENCED",
+      "count": 16
+    },
+    {
+      "reason": "PACKAGE_QUANTITY_MISMATCH: Product description indicates a multi-pack, but candidate package_quantity is 1.",
+      "count": 10
+    },
+    {
+      "reason": "EXACT_PART_NUMBER_NOT_IN_TITLE",
+      "count": 5
+    },
+    {
+      "reason": "AMBIGUOUS_KIT_OR_ASSEMBLY:REPAIR_KIT",
+      "count": 3
+    },
+    {
+      "reason": "PRODUCT_TYPE_MISMATCH_COMPLETE_MACHINE",
+      "count": 3
+    },
+    {
+      "reason": "DESTINATION_NOT_EVIDENCED",
+      "count": 2
+    },
+    {
+      "reason": "PROVEN_MISMATCH_DIFFERENT_PART_NUMBER",
+      "count": 2
+    }
+  ],
+  "ready_for_activation": 0,
+  "active_sources": [
+    "EVIDENCE_ARCHIVE"
+  ],
+  "source_errors": [
+    {
+      "source": "SITESTRIPE",
+      "status": "SOURCE_UNAVAILABLE",
+      "reason": "SITESTRIPE_BATCH_NOT_CONFIGURED",
+      "checked_at": "2026-12-16T17:00:21.219Z"
+    },
+    {
+      "source": "CREATORS_API",
+      "status": "SOURCE_UNAVAILABLE",
+      "reason": "MISSING_ENV",
+      "checked_at": "2026-12-16T17:00:21.219Z"
+    },
+    {
+      "source": "SUPPLIER_FEED",
+      "status": "SOURCE_UNAVAILABLE",
+      "reason": "SUPPLIER_FEED_NOT_CONFIGURED",
+      "checked_at": "2026-12-16T17:00:21.219Z"
+    },
+    {
+      "source": "EXISTING_LINKS",
+      "status": "SOURCE_UNAVAILABLE",
+      "reason": "EXISTING_LINKS_FILE_NOT_CONFIGURED",
+      "checked_at": "2026-12-16T17:00:21.219Z"
+    }
+  ],
+  "last_successful_cycle": "2026-12-15T02:38:59.375Z",
+  "last_cycle_at": "2026-12-16T22:20:59.104Z",
+  "paused": false,
+  "killed": false,
+  "killed_reason": null,
+  "daily_limit": 200,
+  "daily_processed": 200,
+  "daily_date": "2026-12-16",
+  "tries_without_new_evidence": 237,
+  "totals": {
+    "cycles": 255,
+    "processed": 1018,
+    "activated": 150,
+    "needs_evidence": 289,
+    "rejected": 15,
+    "already_active": 469,
+    "source_unavailable": 44
+  },
+  "cursor": {
+    "last_key": "11181821006|amazon.de|B0F28XXZYD",
+    "last_selected_at": "2026-12-16T09:45:20.649Z"
+  },
+  "production_activation_allowed": false,
+  "last_cycle_reason": "DAILY_LIMIT_REACHED",
+  "last_batch_size": 0,
+  "source_refresh": null,
+  "runtime_activated_offers": 150,
+  "growth": {
+    "generated_at": "2026-12-16T22:26:03.184Z",
+    "active": {
+      "amazon_nl": 1638,
+      "amazon_de": 1958,
+      "total": 3596,
+      "unique_parts_with_direct_link": 2180,
+      "unique_parts": 2180,
+      "marketplaces": {
+        "amazon.nl": 1638,
+        "amazon.de": 1958
+      }
+    },
+    "growth": {
+      "new_active_today": 0,
+      "new_active_today_nl": 0,
+      "new_active_today_de": 0,
+      "new_active_7d": 150,
+      "new_asins_discovered_today": 0,
+      "new_asins_discovered_total": 0,
+      "new_technical_matches_today": 0,
+      "new_candidates_today": 0,
+      "needs_evidence": 237,
+      "ready_for_activation": 0
+    },
+    "statuses": {
+      "DISCOVERED": 8428,
+      "TECHNICAL_MATCH_ACCEPTED": 0,
+      "NEEDS_EVIDENCE": 237,
+      "READY_FOR_ACTIVATION": 0,
+      "ACTIVE": 150,
+      "ALREADY_ACTIVE": 198,
+      "REJECTED": 10,
+      "SOURCE_UNAVAILABLE": 0
+    },
+    "sources": [
+      {
+        "source": "SITESTRIPE",
+        "status": "SOURCE_UNAVAILABLE",
+        "reason": "SITESTRIPE_BATCH_NOT_CONFIGURED",
+        "checked_at": "2026-12-16T17:00:21.219Z",
+        "last_success_at": null
+      },
+      {
+        "source": "EVIDENCE_ARCHIVE",
+        "status": "READY",
+        "reason": null,
+        "checked_at": "2026-12-16T17:00:21.219Z",
+        "last_success_at": "2026-12-16T17:00:21.219Z"
+      },
+      {
+        "source": "CREATORS_API",
+        "status": "SOURCE_UNAVAILABLE",
+        "reason": "MISSING_ENV",
+        "checked_at": "2026-12-16T17:00:21.219Z",
+        "last_success_at": null
+      },
+      {
+        "source": "SUPPLIER_FEED",
+        "status": "SOURCE_UNAVAILABLE",
+        "reason": "SUPPLIER_FEED_NOT_CONFIGURED",
+        "checked_at": "2026-12-16T17:00:21.219Z",
+        "last_success_at": null
+      },
+      {
+        "source": "EXISTING_LINKS",
+        "status": "SOURCE_UNAVAILABLE",
+        "reason": "EXISTING_LINKS_FILE_NOT_CONFIGURED",
+        "checked_at": "2026-12-16T17:00:21.219Z",
+        "last_success_at": null
+      }
+    ],
+    "last_successful_discovery": null,
+    "last_automatic_cycle_at": "2026-12-16T22:20:59.104Z",
+    "automatic_cycles": 255,
+    "deviations": {
+      "registry_active": 3446,
+      "overlay_records_on_disk": 150,
+      "overlay_accepted": 150,
+      "overlay_rejected": 0,
+      "overlay_rejected_reasons": [],
+      "overlay_duplicate_keys": 0,
+      "overlay_offers_in_runtime": 150,
+      "file_active_total": 3596,
+      "runtime_active_total": 3596,
+      "suppressed_by_runtime_gate": 0,
+      "public_endpoints_use_same_function": true
+    }
+  },
+  "affiliate_overview": {
+    "schema_version": "phase119-affiliate-overview-v1",
+    "phase": "119",
+    "generated_at": "2026-12-16T22:26:05.142Z",
+    "data_status": "MEASURED_FIRST_PARTY_EVENTS",
+    "source": "sqlite_analytics_events:affiliate_click",
+    "event_filter": {
+      "event_type": "affiliate_click",
+      "is_test_excluded": true,
+      "automation_excluded": true
+    },
+    "clicks": {
+      "today": 2,
+      "last_7d": 40,
+      "last_30d": 90,
+      "all_time": 2878
+    },
+    "by_provider": {
+      "amazon": 2852,
+      "ebay": 26,
+      "other": 0
+    },
+    "by_marketplace": {
+      "amazon.nl": 2820,
+      "amazon.de": 32,
+      "ebay.nl": 22,
+      "ebay.de": 4
+    },
+    "by_marketplace_group": {
+      "amazon_nl": 2820,
+      "amazon_de": 32,
+      "ebay": 26,
+      "other": 0
+    },
+    "by_placement": {
+      "primary": 2878,
+      "alternative": 0,
+      "listing": 0
+    },
+    "by_product_class": {
+      "OEM": 0,
+      "aftermarket": 3,
+      "kit": 0,
+      "unknown": 2875
+    },
+    "by_page_type": {
+      "part_detail": 35,
+      "repair": 0,
+      "search": 2843
+    },
+    "top_parts": [
+      {
+        "part_number": "00004007000",
+        "clicks": 9
+      },
+      {
+        "part_number": "00001958200",
+        "clicks": 5
+      },
+      {
+        "part_number": "11211201617",
+        "clicks": 5
+      },
+      {
+        "part_number": "11231201612",
+        "clicks": 5
+      },
+      {
+        "part_number": "00003503504",
+        "clicks": 4
+      },
+      {
+        "part_number": "11231602050",
+        "clicks": 4
+      },
+      {
+        "part_number": "11290071062",
+        "clicks": 4
+      },
+      {
+        "part_number": "42821200611",
+        "clicks": 4
+      },
+      {
+        "part_number": "56050071028",
+        "clicks": 4
+      },
+      {
+        "part_number": "00009302802",
+        "clicks": 3
+      }
+    ],
+    "top_models": [
+      {
+        "model": "br_500",
+        "clicks": 146
+      },
+      {
+        "model": "017",
+        "clicks": 138
+      },
+      {
+        "model": "044",
+        "clicks": 138
+      },
+      {
+        "model": "009",
+        "clicks": 136
+      },
+      {
+        "model": "024",
+        "clicks": 128
+      },
+      {
+        "model": "ts_410",
+        "clicks": 119
+      },
+      {
+        "model": "ms_231",
+        "clicks": 99
+      },
+      {
+        "model": "034",
+        "clicks": 83
+      },
+      {
+        "model": "bg_56",
+        "clicks": 75
+      },
+      {
+        "model": "bt_120",
+        "clicks": 71
+      }
+    ],
+    "measurement": {
+      "first_click_at": "2026-10-14T14:30:26.023Z",
+      "last_click_at": "2026-12-16T07:28:16.247Z",
+      "total_click_events": 2880,
+      "real_click_events": 2878,
+      "excluded_test_or_automated": 2,
+      "fields_derived_from_legacy": 2878,
+      "windows": {
+        "today_utc": "2026-12-16",
+        "last_7d": "rolling_168h_until_now",
+        "last_30d": "rolling_720h_until_now"
+      },
+      "note": "Nieuwe affiliate_click-events bevatten de acht Phase 119-velden; oudere klikken worden met dezelfde regels uit bestaande metadata genormaliseerd."
+    },
+    "traffic_vs_clicks_vs_sales": {
+      "organic_visits": {
+        "measurable": false,
+        "value": null,
+        "status": "NOT_MEASURED_NO_GA4_GSC_SESSIONS",
+        "note": "Geen gekoppelde GA4/GSC-sessietelling voor organische bezoekers; eerste-partij paginaweergaven zijn niet als organisch te scheiden."
+      },
+      "affiliate_clicks": 2878,
+      "confirmed_sales": null,
+      "confirmed_commission_eur": null
+    },
+    "click_rate_per_100_organic_visits": {
+      "measurable": false,
+      "value_per_100_organic_visits": null,
+      "status": "NOT_MEASURABLE_NO_COMPARABLE_ORGANIC_VISITS",
+      "basis": null,
+      "reason": "Er zijn geen vergelijkbare Google-organische bezoekcijfers per pagina beschikbaar (geen GA4/GSC-landingspagina-sessies). Eigen paginaweergaven zijn geen organische bezoekerssessies en worden daarom niet gebruikt."
+    },
+    "revenue": {
+      "available": false,
+      "status": "NOT_AVAILABLE_NO_COMMISSION_REPORT_IMPORTED",
+      "reports_imported": 0,
+      "confirmed_sales": null,
+      "confirmed_commission_eur": null,
+      "display_sales": "Onbekend",
+      "display_commission": "Onbekend",
+      "display_rpm": "Onbekend",
+      "last_import_at": null,
+      "note": "Werkelijke verkopen en commissies komen uitsluitend uit geïmporteerde officiële Amazon Associates- of eBay EPN-rapportages. Een affiliateklik is geen verkoop en wordt nooit als omzet geteld."
+    },
+    "organic_opportunities": {
+      "data_status": "MEASURED_GSC_QUERY_DEMAND_MAPPED_VIA_FITMENTS",
+      "source": "first_party_gsc_priority",
+      "source_file": "data/gsc/gsc_export_2026-11-02_2026-11-29.json",
+      "period": {
+        "start": "2026-11-02",
+        "end": "2026-11-29",
+        "days": 28
+      },
+      "note": "GSC-vraag per zoekopdracht/model-familie is via canonieke fitments aan onderdelen zonder directe kooplink gekoppeld. Dit zijn GSC-vertoningen/klikken, geen organische bezoeksessies per pagina.",
+      "prioritized_total": 500,
+      "top_unlinked_parts": [
+        {
+          "rank": 1,
+          "part_number": "11251224200",
+          "part_name": "Kogel",
+          "model_families": [
+            "021",
+            "BG 86",
+            "BR 500",
+            "BR 550",
+            "BR 600",
+            "BT 45"
+          ],
+          "impressions": 439,
+          "clicks": 4,
+          "average_position": 9.252847380410023,
+          "score": 95.87
+        },
+        {
+          "rank": 2,
+          "part_number": "11201226600",
+          "part_name": "Kraagschroef",
+          "model_families": [
+            "017",
+            "021",
+            "070",
+            "BR 500",
+            "BR 550",
+            "BR 600"
+          ],
+          "impressions": 437,
+          "clicks": 4,
+          "average_position": 9.8558352402746,
+          "score": 94.37
+        },
+        {
+          "rank": 3,
+          "part_number": "11141227400",
+          "part_name": "Schroef",
+          "model_families": [
+            "017",
+            "021",
+            "026",
+            "051",
+            "BG 72",
+            "FS 106"
+          ],
+          "impressions": 381,
+          "clicks": 3,
+          "average_position": 8.713910761154855,
+          "score": 84.2
+        },
+        {
+          "rank": 4,
+          "part_number": "00009890814",
+          "part_name": "Doorvoertule",
+          "model_families": [
+            "MS 200",
+            "MS 210",
+            "MS 230",
+            "MS 250",
+            "MS 290",
+            "MS 390"
+          ],
+          "impressions": 364,
+          "clicks": 3,
+          "average_position": 8.604395604395604,
+          "score": 82.51
+        },
+        {
+          "rank": 5,
+          "part_number": "92910210121",
+          "part_name": "Sluitring DIN 125-A5,3",
+          "model_families": [
+            "021",
+            "FS 300",
+            "FS 80",
+            "HS 80",
+            "HT 75",
+            "MS 200"
+          ],
+          "impressions": 246,
+          "clicks": 3,
+          "average_position": 8.101626016260163,
+          "score": 70.67
+        },
+        {
+          "rank": 6,
+          "part_number": "11231229000",
+          "part_name": "Borgclip (E-clip)",
+          "model_families": [
+            "017",
+            "021",
+            "MS 210",
+            "MS 230",
+            "MS 250",
+            "MS 290"
+          ],
+          "impressions": 298,
+          "clicks": 2,
+          "average_position": 8.798657718120806,
+          "score": 70.65
+        },
+        {
+          "rank": 7,
+          "part_number": "11291223001",
+          "part_name": "Veer",
+          "model_families": [
+            "BG 86",
+            "MS 210",
+            "MS 230",
+            "MS 250",
+            "MS 362",
+            "SH 86"
+          ],
+          "impressions": 244,
+          "clicks": 3,
+          "average_position": 8.39344262295082,
+          "score": 69.31
+        },
+        {
+          "rank": 8,
+          "part_number": "11291212701",
+          "part_name": "Dop",
+          "model_families": [
+            "MS 200",
+            "MS 210",
+            "MS 230",
+            "MS 250"
+          ],
+          "impressions": 212,
+          "clicks": 3,
+          "average_position": 8.056603773584905,
+          "score": 67.2
+        },
+        {
+          "rank": 9,
+          "part_number": "11291226802",
+          "part_name": "L-stelschroef (stationair)",
+          "model_families": [
+            "MS 200",
+            "MS 210",
+            "MS 230",
+            "MS 250"
+          ],
+          "impressions": 212,
+          "clicks": 3,
+          "average_position": 8.056603773584905,
+          "score": 66.2
+        },
+        {
+          "rank": 10,
+          "part_number": "00001227101",
+          "part_name": "Schroef",
+          "model_families": [
+            "BG 86",
+            "FS 460",
+            "FS 80",
+            "HT 75",
+            "KM 111",
+            "MS 150"
+          ],
+          "impressions": 276,
+          "clicks": 1,
+          "average_position": 10.76086956521739,
+          "score": 63.41
+        }
+      ]
+    },
+    "disclaimer": "Een affiliateklik is een uitgaande klik, geen verkoop. Verkopen en commissies worden alleen getoond uit geïmporteerde officiële rapportages."
+  }
+}

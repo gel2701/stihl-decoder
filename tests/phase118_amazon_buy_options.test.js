@@ -112,7 +112,7 @@ function makeRegistry(records) {
   return reg;
 }
 
-function makeOffer({ marketplace = 'amazon.nl', asin, provider = 'amazon', classification = 'MANUFACTURER_AFTERMARKET', brand = 'Bosch', title = '', rawTitle = '', packageClass = 'SINGLE_UNIT', qty = 1 } = {}) {
+function makeOffer({ marketplace = 'amazon.nl', asin, provider = 'amazon', classification = 'MANUFACTURER_AFTERMARKET', brand = 'Bosch', title = '', rawTitle = '', packageClass = 'SINGLE_UNIT', qty = 1, sellerName = '' } = {}) {
   const tag = marketplace === 'amazon.de' ? 'srihldecode00-21' : 'srihldecoder2-21';
   const isGenuine = classification === 'GENUINE_STIHL';
   const raw = rawTitle || title || `Listing ${asin}`;
@@ -136,6 +136,7 @@ function makeOffer({ marketplace = 'amazon.nl', asin, provider = 'amazon', class
     title: title || raw,
     display_title_nl: title || raw,
     raw_product_title: raw,
+    seller_name: sellerName,
     is_direct: true,
     is_verified: true,
     shipping_to_nl_status: 'SHIPS_TO_NL_CONFIRMED',
@@ -225,21 +226,26 @@ test('118.3 identical duplicates are suppressed; distinct variants and marketpla
   assert.equal(cons.all_offers.filter(o => o.asin).length, 1 + cons.alternative_offers.length);
 });
 
-test('118.3b eBay display rules stay unchanged: no extra eBay alternatives are introduced', () => {
+test('118.3b distinct verified eBay offers stay reachable as alternatives, exact seller copies are suppressed', () => {
   const offers = {
     direct_offers: [
-      makeOffer({ marketplace: 'ebay.nl', provider: 'ebay', asin: '119', rawTitle: 'eBay NL listing' }),
-      makeOffer({ marketplace: 'ebay.de', provider: 'ebay', asin: '120', rawTitle: 'eBay DE listing' }),
+      makeOffer({ marketplace: 'ebay.nl', provider: 'ebay', asin: '119', rawTitle: 'eBay NL listing', sellerName: 'seller_one' }),
+      makeOffer({ marketplace: 'ebay.nl', provider: 'ebay', asin: '121', rawTitle: 'eBay NL tweede verkoper', sellerName: 'seller_two' }),
+      makeOffer({ marketplace: 'ebay.nl', provider: 'ebay', asin: '122', rawTitle: 'eBay NL listing', sellerName: 'seller_one' }),
+      makeOffer({ marketplace: 'ebay.de', provider: 'ebay', asin: '120', rawTitle: 'eBay DE listing', sellerName: 'seller_three' }),
       makeOffer({ marketplace: 'amazon.nl', asin: 'B0NLAFT001', rawTitle: 'Amazon listing' })
     ],
     search_offers: []
   };
   const cons = consolidateOffersForDisplay(offers, { locale: 'nl-NL' });
   const altProviders = cons.alternative_offers.map(o => o.provider);
-  assert.ok(!altProviders.includes('ebay'), 'eBay offers never become Amazon-style alternatives');
-  assert.equal(cons.alternative_offers.length, 0);
+  assert.ok(altProviders.includes('ebay'), 'Distinct eBay offers become compact alternatives');
+  assert.equal(cons.alternative_offers.length, 2, 'A second seller and another marketplace stay once; the same-seller copy is suppressed');
+  assert.ok(!cons.all_offers.some(o => o.item_id === '122'), 'Same seller, same title copy does not create a duplicate button');
   assert.ok(cons.direct_offers.some(o => o.provider === 'ebay'), 'eBay primary stays');
   assert.ok(cons.direct_offers.some(o => o.provider === 'amazon'), 'Amazon primary stays');
+  assert.ok(cons.alternative_offers.some(o => o.alternative_label === 'Bekijk onderdeel op eBay'), 'Alternative eBay CTA is neutral');
+  assert.ok(cons.alternative_offers.some(o => o.seller_name === 'seller_two'), 'Distinct seller stays represented in the offer data');
 });
 
 test('118.4 direct and alternative buttons use neutral NL/DE copy; packaging stays in offer data', () => {
@@ -290,7 +296,7 @@ test('118.4 direct and alternative buttons use neutral NL/DE copy; packaging sta
   }
 });
 
-test('118.5 PartDetailPageTemplate shows the primary button, compact alternatives and keeps Amazon search links', () => {
+test('118.5 PartDetailPageTemplate shows the primary button, compact alternatives and suppresses same-market search fallbacks', () => {
   const part = '00006421223';
   const resolvedPart = PartCatalogResolver.resolvePartNumber(part, database);
   assert.ok(resolvedPart, 'Part must resolve in the catalog');
@@ -331,8 +337,9 @@ test('118.5 PartDetailPageTemplate shows the primary button, compact alternative
     assert.ok(altSlice.includes('rel="sponsored nofollow noopener"'), 'Alternative carries the affiliate disclosure rel');
     assert.ok(!altSlice.includes('€'), 'Alternative row must not claim a price');
 
-    assert.ok(html.includes('Zoek dit onderdeel op Amazon.nl'), 'Amazon.nl search link stays');
-    assert.ok(html.includes('Zoek dit onderdeel op Amazon.de'), 'Amazon.de search link stays');
+    assert.ok(!html.includes('Zoek dit onderdeel op Amazon.nl'), 'Amazon.nl search fallback is hidden when Amazon.nl already has a direct offer');
+    assert.ok(!html.includes('Zoek dit onderdeel op Amazon.de'), 'Amazon.de search fallback is hidden when Amazon.de already has a direct offer');
+    assert.ok(!html.includes('data-search-options="collapsed"'), 'No empty search-options block is rendered');
     assert.ok(html.includes('Affiliatelinks'), 'Affiliate disclosure stays');
 
     // Alternative card also appears in the offers section with its verified metadata.

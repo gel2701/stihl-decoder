@@ -1,0 +1,442 @@
+{
+  "part_number": "41477908300",
+  "planned_at": "2026-12-17T00:56:31.428Z",
+  "plan": [
+    "4147 790 8300",
+    "41477908300"
+  ],
+  "marketplaces": {
+    "EBAY_NL": {
+      "planned_queries": [
+        {
+          "query": "4147 790 8300",
+          "status": "DONE",
+          "attempts": 1,
+          "last_attempt_at": "2026-12-17T00:56:31.428Z",
+          "completed_at": "2026-12-17T00:56:32.449Z"
+        },
+        {
+          "query": "41477908300",
+          "status": "DONE",
+          "attempts": 1,
+          "last_attempt_at": "2026-12-17T00:56:33.926Z",
+          "completed_at": "2026-12-17T00:56:34.364Z"
+        }
+      ],
+      "answered_queries": [
+        "4147 790 8300",
+        "41477908300"
+      ],
+      "open_queries": 0,
+      "api_calls": 2,
+      "raw_results": 1,
+      "client_passed": 1,
+      "client_rejected": 0,
+      "client_rejection_reasons": {},
+      "rejected_items": [],
+      "items_seen": 0,
+      "errors": [],
+      "last_error": null,
+      "last_attempt_at": "2026-12-17T00:56:33.926Z"
+    },
+    "EBAY_DE": {
+      "planned_queries": [
+        {
+          "query": "4147 790 8300",
+          "status": "DONE",
+          "attempts": 1,
+          "last_attempt_at": "2026-12-17T00:56:32.449Z",
+          "completed_at": "2026-12-17T00:56:33.485Z"
+        },
+        {
+          "query": "41477908300",
+          "status": "DONE",
+          "attempts": 1,
+          "last_attempt_at": "2026-12-17T00:56:34.364Z",
+          "completed_at": "2026-12-17T00:56:35.489Z"
+        }
+      ],
+      "answered_queries": [
+        "4147 790 8300",
+        "41477908300"
+      ],
+      "open_queries": 0,
+      "api_calls": 2,
+      "raw_results": 10,
+      "client_passed": 2,
+      "client_rejected": 8,
+      "client_rejection_reasons": {
+        "PART_NUMBER_MISMATCH": 8
+      },
+      "rejected_items": [],
+      "items_seen": 0,
+      "errors": [],
+      "last_error": null,
+      "last_attempt_at": "2026-12-17T00:56:34.364Z"
+    }
+  },
+  "candidates": {
+    "active": [
+      {
+        "part_number": "41477908300",
+        "marketplace": "EBAY_DE",
+        "marketplaceId": "EBAY_DE",
+        "vendor": "ALL",
+        "decision": "ACCEPT",
+        "status": "ACTIVE",
+        "match_type": "EXACT_MPN",
+        "match_basis": "MPN_EXACT",
+        "item_id": "v1|136203577979|0",
+        "title": "AV-Molla 41477908300",
+        "mpn": "41477908300",
+        "brand": "Stihl",
+        "manufacturer": "",
+        "gtin": "795711555740",
+        "seller_name": "soluzi56",
+        "price": 9.5,
+        "item_price": 9.5,
+        "currency": "EUR",
+        "shipping_cost": 15,
+        "shipping_cost_nl": 15,
+        "shipping_cost_de": null,
+        "ships_to_nl": true,
+        "ships_to_de": false,
+        "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+        "shipping_status_de": "SHIPPING_UNKNOWN",
+        "shipping_evidence": {
+          "checked_at": "2026-12-17T00:56:35.883Z",
+          "destinations": [
+            "NL"
+          ],
+          "browse_delivery": {
+            "source": "BROWSE_DELIVERY_COUNTRY_FILTER",
+            "delivery_country": "NL",
+            "filter": "deliveryCountry:NL",
+            "marketplace": "EBAY_DE",
+            "api_status": 200,
+            "confirmed": true,
+            "confirmed_at": "2026-12-17T00:56:35.489Z",
+            "item_count": 9,
+            "queries": [
+              "41477908300"
+            ],
+            "end_user_context": "affiliateCampaignId=5339245312,contextualLocation=country%3DNL%2Czip%3D1017AB"
+          },
+          "sources": [
+            {
+              "source": "ITEM_SHIPPING_OPTIONS",
+              "delivery_country": "NL",
+              "destinations": [
+                "NL"
+              ],
+              "confirmed": true,
+              "checked_at": "2026-12-17T00:56:35.883Z"
+            }
+          ]
+        },
+        "shipping_evidence_de": null,
+        "last_shipping_verified_de": null,
+        "condition": "Nuovo",
+        "item_url": "https://www.ebay.de/itm/136203577979?_skw=41477908300&hash=item1fb65daa7b%3Ag%3AgQcAAeSwEN9ogM4-&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+        "affiliate_url": "https://www.ebay.de/itm/136203577979?_skw=41477908300&hash=item1fb65daa7b%3Ag%3AgQcAAeSwEN9ogM4-&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+        "itemAffiliateWebUrl": "https://www.ebay.de/itm/136203577979?_skw=41477908300&hash=item1fb65daa7b%3Ag%3AgQcAAeSwEN9ogM4-&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+        "evidence": {
+          "product": {
+            "match_type": "EXACT_MPN",
+            "corroboration": [
+              {
+                "source": "LISTING_MPN",
+                "detail": "41477908300",
+                "matched": [
+                  "41477908300"
+                ]
+              }
+            ],
+            "contradictory_part_numbers": []
+          },
+          "shipping": {
+            "checked_at": "2026-12-17T00:56:35.883Z",
+            "destinations": [
+              "NL"
+            ],
+            "browse_delivery": {
+              "source": "BROWSE_DELIVERY_COUNTRY_FILTER",
+              "delivery_country": "NL",
+              "filter": "deliveryCountry:NL",
+              "marketplace": "EBAY_DE",
+              "api_status": 200,
+              "confirmed": true,
+              "confirmed_at": "2026-12-17T00:56:35.489Z",
+              "item_count": 9,
+              "queries": [
+                "41477908300"
+              ],
+              "end_user_context": "affiliateCampaignId=5339245312,contextualLocation=country%3DNL%2Czip%3D1017AB"
+            },
+            "sources": [
+              {
+                "source": "ITEM_SHIPPING_OPTIONS",
+                "delivery_country": "NL",
+                "destinations": [
+                  "NL"
+                ],
+                "confirmed": true,
+                "checked_at": "2026-12-17T00:56:35.883Z"
+              }
+            ]
+          },
+          "affiliate": {
+            "campaign_id": "5339245312",
+            "url_source": "itemAffiliateWebUrl"
+          }
+        },
+        "evidence_gaps": [],
+        "checked_at": "2026-12-17T00:56:35.883Z",
+        "validation_confidence": 0.98,
+        "enrichment": "GET_ITEM"
+      }
+    ],
+    "review": [
+      {
+        "part_number": "41477908300",
+        "marketplace": "EBAY_NL",
+        "marketplaceId": "EBAY_NL",
+        "vendor": "ALL",
+        "decision": "REVIEW",
+        "status": "NEEDS_EVIDENCE",
+        "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+        "match_basis": "TITLE_ONLY",
+        "item_id": "v1|178516093578|0",
+        "title": "AV Feder Original Stihl FC360C, FS410C, FS460C, FS560C 4147-790-8300 NEU OVP",
+        "mpn": "",
+        "brand": "STIHL",
+        "manufacturer": "",
+        "gtin": null,
+        "seller_name": "classic_parts_ireland",
+        "price": 12.95,
+        "item_price": 12.95,
+        "currency": "EUR",
+        "shipping_cost": 8,
+        "shipping_cost_nl": 8,
+        "shipping_cost_de": null,
+        "ships_to_nl": true,
+        "ships_to_de": false,
+        "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+        "shipping_status_de": "SHIPPING_UNKNOWN",
+        "shipping_evidence": {
+          "checked_at": "2026-12-17T00:56:33.926Z",
+          "destinations": [
+            "NL"
+          ],
+          "browse_delivery": {
+            "source": "BROWSE_DELIVERY_COUNTRY_FILTER",
+            "delivery_country": "NL",
+            "filter": "deliveryCountry:NL",
+            "marketplace": "EBAY_NL",
+            "api_status": 200,
+            "confirmed": true,
+            "confirmed_at": "2026-12-17T00:56:32.449Z",
+            "item_count": 1,
+            "queries": [
+              "4147 790 8300"
+            ],
+            "end_user_context": "affiliateCampaignId=5339245312,contextualLocation=country%3DNL%2Czip%3D1017AB"
+          },
+          "sources": [
+            {
+              "source": "ITEM_SHIPPING_OPTIONS",
+              "delivery_country": "NL",
+              "destinations": [
+                "NL"
+              ],
+              "confirmed": true,
+              "checked_at": "2026-12-17T00:56:33.926Z"
+            }
+          ]
+        },
+        "shipping_evidence_de": null,
+        "last_shipping_verified_de": null,
+        "condition": "Neu",
+        "item_url": "https://www.ebay.nl/itm/178516093578?_skw=4147+790+8300&hash=item2990636a8a%3Ag%3A54gAAeSwMXRqsT2a&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049",
+        "affiliate_url": "https://www.ebay.nl/itm/178516093578?_skw=4147+790+8300&hash=item2990636a8a%3Ag%3A54gAAeSwMXRqsT2a&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049",
+        "itemAffiliateWebUrl": "https://www.ebay.nl/itm/178516093578?_skw=4147+790+8300&hash=item2990636a8a%3Ag%3A54gAAeSwMXRqsT2a&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049",
+        "evidence": {
+          "product": {
+            "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+            "corroboration": [],
+            "contradictory_part_numbers": []
+          },
+          "shipping": {
+            "checked_at": "2026-12-17T00:56:33.926Z",
+            "destinations": [
+              "NL"
+            ],
+            "browse_delivery": {
+              "source": "BROWSE_DELIVERY_COUNTRY_FILTER",
+              "delivery_country": "NL",
+              "filter": "deliveryCountry:NL",
+              "marketplace": "EBAY_NL",
+              "api_status": 200,
+              "confirmed": true,
+              "confirmed_at": "2026-12-17T00:56:32.449Z",
+              "item_count": 1,
+              "queries": [
+                "4147 790 8300"
+              ],
+              "end_user_context": "affiliateCampaignId=5339245312,contextualLocation=country%3DNL%2Czip%3D1017AB"
+            },
+            "sources": [
+              {
+                "source": "ITEM_SHIPPING_OPTIONS",
+                "delivery_country": "NL",
+                "destinations": [
+                  "NL"
+                ],
+                "confirmed": true,
+                "checked_at": "2026-12-17T00:56:33.926Z"
+              }
+            ]
+          },
+          "affiliate": {
+            "campaign_id": "5339245312",
+            "url_source": "itemAffiliateWebUrl"
+          }
+        },
+        "evidence_gaps": [
+          "LISTING_MPN",
+          "MODEL_COMPATIBILITY_CORROBORATION"
+        ],
+        "checked_at": "2026-12-17T00:56:33.926Z",
+        "validation_confidence": 0.85,
+        "reason_codes": [],
+        "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+        "enrichment": {
+          "attempted": true,
+          "source": "GET_ITEM"
+        }
+      },
+      {
+        "part_number": "41477908300",
+        "marketplace": "EBAY_DE",
+        "marketplaceId": "EBAY_DE",
+        "vendor": "ALL",
+        "decision": "REVIEW",
+        "status": "NEEDS_EVIDENCE",
+        "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+        "match_basis": "TITLE_ONLY",
+        "item_id": "v1|178516093578|0",
+        "title": "AV Feder Original Stihl FC360C, FS410C, FS460C, FS560C 4147-790-8300 NEU OVP",
+        "mpn": "",
+        "brand": "",
+        "manufacturer": "",
+        "gtin": null,
+        "seller_name": "classic_parts_ireland",
+        "price": 12.95,
+        "item_price": 12.95,
+        "currency": "EUR",
+        "shipping_cost": null,
+        "shipping_cost_nl": null,
+        "shipping_cost_de": null,
+        "ships_to_nl": true,
+        "ships_to_de": false,
+        "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+        "shipping_status_de": "SHIPPING_UNKNOWN",
+        "shipping_evidence": {
+          "checked_at": "2026-12-17T00:56:33.926Z",
+          "destinations": [
+            "NL"
+          ],
+          "browse_delivery": {
+            "source": "BROWSE_DELIVERY_COUNTRY_FILTER",
+            "delivery_country": "NL",
+            "filter": "deliveryCountry:NL",
+            "marketplace": "EBAY_DE",
+            "api_status": 200,
+            "confirmed": true,
+            "confirmed_at": "2026-12-17T00:56:33.484Z",
+            "item_count": 1,
+            "queries": [
+              "4147 790 8300"
+            ],
+            "end_user_context": "affiliateCampaignId=5339245312,contextualLocation=country%3DNL%2Czip%3D1017AB"
+          },
+          "sources": [
+            {
+              "source": "ITEM_SHIPPING_OPTIONS",
+              "delivery_country": "NL",
+              "destinations": [
+                "NL"
+              ],
+              "confirmed": true,
+              "checked_at": "2026-12-17T00:56:33.926Z"
+            }
+          ]
+        },
+        "shipping_evidence_de": null,
+        "last_shipping_verified_de": null,
+        "condition": "Neu",
+        "item_url": "https://www.ebay.de/itm/178516093578?_skw=4147+790+8300&hash=item2990636a8a%3Ag%3A54gAAeSwMXRqsT2a&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+        "affiliate_url": "https://www.ebay.de/itm/178516093578?_skw=4147+790+8300&hash=item2990636a8a%3Ag%3A54gAAeSwMXRqsT2a&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+        "itemAffiliateWebUrl": "https://www.ebay.de/itm/178516093578?_skw=4147+790+8300&hash=item2990636a8a%3Ag%3A54gAAeSwMXRqsT2a&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+        "evidence": {
+          "product": {
+            "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+            "corroboration": [],
+            "contradictory_part_numbers": []
+          },
+          "shipping": {
+            "checked_at": "2026-12-17T00:56:33.926Z",
+            "destinations": [
+              "NL"
+            ],
+            "browse_delivery": {
+              "source": "BROWSE_DELIVERY_COUNTRY_FILTER",
+              "delivery_country": "NL",
+              "filter": "deliveryCountry:NL",
+              "marketplace": "EBAY_DE",
+              "api_status": 200,
+              "confirmed": true,
+              "confirmed_at": "2026-12-17T00:56:33.484Z",
+              "item_count": 1,
+              "queries": [
+                "4147 790 8300"
+              ],
+              "end_user_context": "affiliateCampaignId=5339245312,contextualLocation=country%3DNL%2Czip%3D1017AB"
+            },
+            "sources": [
+              {
+                "source": "ITEM_SHIPPING_OPTIONS",
+                "delivery_country": "NL",
+                "destinations": [
+                  "NL"
+                ],
+                "confirmed": true,
+                "checked_at": "2026-12-17T00:56:33.926Z"
+              }
+            ]
+          },
+          "affiliate": {
+            "campaign_id": "5339245312",
+            "url_source": "itemAffiliateWebUrl"
+          }
+        },
+        "evidence_gaps": [
+          "LISTING_MPN",
+          "MODEL_COMPATIBILITY_CORROBORATION"
+        ],
+        "checked_at": "2026-12-17T00:56:33.926Z",
+        "validation_confidence": 0.85,
+        "reason_codes": [],
+        "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+        "enrichment": {
+          "attempted": false
+        }
+      }
+    ],
+    "rejected": []
+  },
+  "complete": true,
+  "decision": "ACCEPT",
+  "mode": "exact",
+  "updated_at": "2026-12-17T00:56:35.884Z"
+}

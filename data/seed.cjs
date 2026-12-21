@@ -215,8 +215,12 @@ function recreateSqliteDatabase(database) {
 
   if (Database) {
     const db = new Database(dbPath);
-    db.pragma('journal_mode = WAL');
-    db.pragma('synchronous = NORMAL');
+    // Phase 131A: rebuild is a pure derived export from canonical JSON. Bulk
+    // load into non-journaled tables, then switch back to WAL before closing.
+    db.pragma('journal_mode = OFF');
+    db.pragma('synchronous = OFF');
+    db.pragma('temp_store = MEMORY');
+    db.pragma('cache_size = -65536');
 
     db.exec(`
       CREATE TABLE plants (
@@ -277,7 +281,6 @@ function recreateSqliteDatabase(database) {
         candidate_model_ids TEXT,
         FOREIGN KEY (model_id) REFERENCES models(id)
       );
-      CREATE INDEX idx_serial_lookup ON model_serial_ranges (plant_code, serial_start, serial_end);
 
       CREATE TABLE IF NOT EXISTS official_serial_anchors (
         serial_number VARCHAR(20) PRIMARY KEY,
@@ -334,9 +337,6 @@ function recreateSqliteDatabase(database) {
         source_url TEXT,
         source_evidence_status VARCHAR(50)
       );
-      CREATE INDEX IF NOT EXISTS idx_fitments_part ON model_part_fitments(part_number);
-      CREATE INDEX IF NOT EXISTS idx_fitments_model ON model_part_fitments(canonical_model_id);
-      CREATE INDEX IF NOT EXISTS idx_fitments_model_var_cfg ON model_part_fitments(canonical_model_id, variant_key, configuration_key);
 
       CREATE TABLE IF NOT EXISTS part_fitment_evidence (
         evidence_id VARCHAR(150) PRIMARY KEY,
@@ -359,9 +359,6 @@ function recreateSqliteDatabase(database) {
         part_name_raw TEXT,
         quantity INTEGER DEFAULT 1
       );
-      CREATE INDEX IF NOT EXISTS idx_evidence_part ON part_fitment_evidence(part_number);
-      CREATE INDEX IF NOT EXISTS idx_evidence_model ON part_fitment_evidence(canonical_model_id);
-      CREATE INDEX IF NOT EXISTS idx_evidence_model_var_cfg ON part_fitment_evidence(canonical_model_id, variant_key, configuration_key);
 
       CREATE TABLE IF NOT EXISTS parts_sources (
         source_id VARCHAR(50) PRIMARY KEY,
@@ -404,7 +401,6 @@ function recreateSqliteDatabase(database) {
         source_url TEXT,
         source_product_id VARCHAR(50)
       );
-      CREATE INDEX IF NOT EXISTS idx_configs_lookup ON parts_model_configurations(canonical_model_id, variant_key, configuration_key);
 
       CREATE TABLE IF NOT EXISTS model_part_fitment_section_contexts (
         context_id VARCHAR(150) PRIMARY KEY,
@@ -427,9 +423,6 @@ function recreateSqliteDatabase(database) {
         section_context_status VARCHAR(50) NOT NULL DEFAULT 'SOURCE_OBSERVED_MULTI_CONTEXT',
         provenance_hash VARCHAR(64) NOT NULL
       );
-      CREATE INDEX IF NOT EXISTS idx_section_contexts_fitment ON model_part_fitment_section_contexts(fitment_id);
-      CREATE INDEX IF NOT EXISTS idx_section_contexts_model_part ON model_part_fitment_section_contexts(canonical_model_id, part_number);
-      CREATE INDEX IF NOT EXISTS idx_section_contexts_section ON model_part_fitment_section_contexts(section_key);
 
       CREATE TABLE IF NOT EXISTS part_fitment_scope_resolutions (
         resolution_id VARCHAR(150) PRIMARY KEY,
@@ -441,8 +434,6 @@ function recreateSqliteDatabase(database) {
         resolution_status VARCHAR(100) NOT NULL,
         provenance_hash VARCHAR(64) NOT NULL
       );
-      CREATE INDEX IF NOT EXISTS idx_scope_res_fitment ON part_fitment_scope_resolutions(resolved_fitment_id);
-      CREATE INDEX IF NOT EXISTS idx_scope_res_source ON part_fitment_scope_resolutions(source_evidence_id);
 
       CREATE TABLE IF NOT EXISTS analytics_events (
         id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -454,8 +445,6 @@ function recreateSqliteDatabase(database) {
         is_test BOOLEAN DEFAULT FALSE,
         created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
       );
-      CREATE INDEX idx_analytics_event_type ON analytics_events(event_type);
-      CREATE INDEX idx_analytics_created ON analytics_events(created_at);
     `);
 
     const plantStmt = db.prepare(`INSERT INTO plants VALUES (?, ?, ?, ?, ?)`);
@@ -721,6 +710,30 @@ function recreateSqliteDatabase(database) {
       });
       insertScopeRes();
     }
+
+    // Phase 131A: build secondary indexes after all bulk inserts (much faster
+    // than maintaining them per inserted fitment/evidence row).
+    db.exec(`
+      CREATE INDEX idx_serial_lookup ON model_serial_ranges (plant_code, serial_start, serial_end);
+      CREATE INDEX IF NOT EXISTS idx_fitments_part ON model_part_fitments(part_number);
+      CREATE INDEX IF NOT EXISTS idx_fitments_model ON model_part_fitments(canonical_model_id);
+      CREATE INDEX IF NOT EXISTS idx_fitments_model_var_cfg ON model_part_fitments(canonical_model_id, variant_key, configuration_key);
+      CREATE INDEX IF NOT EXISTS idx_evidence_part ON part_fitment_evidence(part_number);
+      CREATE INDEX IF NOT EXISTS idx_evidence_model ON part_fitment_evidence(canonical_model_id);
+      CREATE INDEX IF NOT EXISTS idx_evidence_model_var_cfg ON part_fitment_evidence(canonical_model_id, variant_key, configuration_key);
+      CREATE INDEX IF NOT EXISTS idx_configs_lookup ON parts_model_configurations(canonical_model_id, variant_key, configuration_key);
+      CREATE INDEX IF NOT EXISTS idx_section_contexts_fitment ON model_part_fitment_section_contexts(fitment_id);
+      CREATE INDEX IF NOT EXISTS idx_section_contexts_model_part ON model_part_fitment_section_contexts(canonical_model_id, part_number);
+      CREATE INDEX IF NOT EXISTS idx_section_contexts_section ON model_part_fitment_section_contexts(section_key);
+      CREATE INDEX IF NOT EXISTS idx_scope_res_fitment ON part_fitment_scope_resolutions(resolved_fitment_id);
+      CREATE INDEX IF NOT EXISTS idx_scope_res_source ON part_fitment_scope_resolutions(source_evidence_id);
+      CREATE INDEX idx_analytics_event_type ON analytics_events(event_type);
+      CREATE INDEX idx_analytics_created ON analytics_events(created_at);
+      ANALYZE;
+    `);
+    db.pragma('journal_mode = WAL');
+    db.pragma('synchronous = NORMAL');
+    db.pragma('wal_checkpoint(TRUNCATE)');
 
     db.close();
     return true;

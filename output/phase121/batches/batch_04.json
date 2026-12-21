@@ -1,0 +1,1531 @@
+{
+  "schema_version": "phase121-ebay-batch-v1",
+  "phase": "121",
+  "batch_id": "batch_04",
+  "batch_number": 4,
+  "batch_size": 25,
+  "generated_at": "2026-12-16T23:40:03.383Z",
+  "parts_requested": 25,
+  "parts_processed": 25,
+  "api_calls_this_run": 150,
+  "api_http_requests": {
+    "total": 168,
+    "search": 150,
+    "get_item": 15,
+    "get_items": 0,
+    "oauth": 1,
+    "rate_limit": 2
+  },
+  "quota_before": {
+    "measured_at": "2026-12-16T23:37:27.289Z",
+    "source": "eBay Developer Analytics API /developer/analytics/v1_beta/rate_limit",
+    "status": "OK",
+    "http_status": 200,
+    "browse": [
+      {
+        "api": "Browse",
+        "resource": "buy.browse",
+        "count": 820,
+        "limit": 5000,
+        "remaining": 4180,
+        "reset": "2026-12-17T08:00:00.000Z",
+        "time_window_seconds": 86400
+      },
+      {
+        "api": "Browse",
+        "resource": "buy.browse.item.bulk",
+        "count": 0,
+        "limit": 5000,
+        "remaining": 5000,
+        "reset": "2026-12-17T08:00:00.000Z",
+        "time_window_seconds": 86400
+      }
+    ],
+    "search_quota": {
+      "api": "Browse",
+      "resource": "buy.browse",
+      "count": 820,
+      "limit": 5000,
+      "remaining": 4180,
+      "reset": "2026-12-17T08:00:00.000Z",
+      "time_window_seconds": 86400
+    },
+    "item_bulk_quota": {
+      "api": "Browse",
+      "resource": "buy.browse.item.bulk",
+      "count": 0,
+      "limit": 5000,
+      "remaining": 5000,
+      "reset": "2026-12-17T08:00:00.000Z",
+      "time_window_seconds": 86400
+    },
+    "blocked": false,
+    "resume_after": "2026-12-17T08:00:00.000Z",
+    "error": null
+  },
+  "quota_after": {
+    "measured_at": "2026-12-16T23:40:03.044Z",
+    "source": "eBay Developer Analytics API /developer/analytics/v1_beta/rate_limit",
+    "status": "OK",
+    "http_status": 200,
+    "browse": [
+      {
+        "api": "Browse",
+        "resource": "buy.browse",
+        "count": 980,
+        "limit": 5000,
+        "remaining": 4020,
+        "reset": "2026-12-17T08:00:00.000Z",
+        "time_window_seconds": 86400
+      },
+      {
+        "api": "Browse",
+        "resource": "buy.browse.item.bulk",
+        "count": 0,
+        "limit": 5000,
+        "remaining": 5000,
+        "reset": "2026-12-17T08:00:00.000Z",
+        "time_window_seconds": 86400
+      }
+    ],
+    "search_quota": {
+      "api": "Browse",
+      "resource": "buy.browse",
+      "count": 980,
+      "limit": 5000,
+      "remaining": 4020,
+      "reset": "2026-12-17T08:00:00.000Z",
+      "time_window_seconds": 86400
+    },
+    "item_bulk_quota": {
+      "api": "Browse",
+      "resource": "buy.browse.item.bulk",
+      "count": 0,
+      "limit": 5000,
+      "remaining": 5000,
+      "reset": "2026-12-17T08:00:00.000Z",
+      "time_window_seconds": 86400
+    },
+    "blocked": false,
+    "resume_after": "2026-12-17T08:00:00.000Z",
+    "error": null
+  },
+  "quota_remaining_before": 4180,
+  "quota_remaining_after": 4020,
+  "reused_existing_candidates": 15,
+  "reused_existing_active": 0,
+  "active_offers_this_batch": 5,
+  "active_parts_this_batch": 4,
+  "run_store": {
+    "path": "output/phase121/run_store.json",
+    "active_offers": 11,
+    "active_parts": 10,
+    "write": {
+      "written": 5,
+      "added": 5,
+      "updated": 0,
+      "preserved": 6,
+      "rejected": 0,
+      "conflicts": 0,
+      "metrics": {
+        "total": 11,
+        "active": 11
+      }
+    }
+  },
+  "part_results": [
+    {
+      "part_number": "42291223001",
+      "rank": 76,
+      "gsc_category": "C",
+      "part_description": "Veer",
+      "status": "LISTINGS_FILTERED_OUT",
+      "unfinished": false,
+      "resumed_from_checkpoint": false,
+      "api_calls": 6,
+      "raw_results": 3,
+      "active": 0,
+      "review": 0,
+      "rejected": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "active_candidates": [],
+      "review_candidates": [],
+      "rejected_candidates": [],
+      "reused_existing_candidates": [],
+      "errors": [],
+      "quota": {}
+    },
+    {
+      "part_number": "90073191130",
+      "rank": 77,
+      "gsc_category": "C",
+      "part_description": "Zeskantschroef",
+      "status": "ACCEPT",
+      "unfinished": false,
+      "resumed_from_checkpoint": false,
+      "api_calls": 6,
+      "raw_results": 1,
+      "active": 1,
+      "review": 0,
+      "rejected": 0,
+      "evidence_enriched": 1,
+      "evidence_reused": 0,
+      "active_candidates": [
+        {
+          "part_number": "90073191130",
+          "marketplace": "EBAY_NL",
+          "item_id": "v1|155818039811|0",
+          "title": "Stihl Fs75 Trimmer Intake Bolt￼ Oem Original 9007 319 1130",
+          "mpn": "",
+          "brand": "STIHL",
+          "seller_name": "originaloutdoorparts",
+          "item_price": 5.61,
+          "currency": "EUR",
+          "match_type": "EXACT_PART_NUMBER_WITH_CORROBORATION",
+          "affiliate_url": "https://www.ebay.nl/itm/155818039811?_skw=9007+319+1130&hash=item24477a9a03%3Ag%3A19cAAOSwgNNhtzxT&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049",
+          "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+          "ships_to_nl": true,
+          "source": "PHASE121_EBAY_SEARCH"
+        }
+      ],
+      "review_candidates": [],
+      "rejected_candidates": [],
+      "reused_existing_candidates": [],
+      "errors": [],
+      "quota": {}
+    },
+    {
+      "part_number": "94080214530",
+      "rank": 78,
+      "gsc_category": "C",
+      "part_description": "Klinknagel DIN 7331-An4x8x6",
+      "status": "REVIEW",
+      "unfinished": false,
+      "resumed_from_checkpoint": false,
+      "api_calls": 6,
+      "raw_results": 4,
+      "active": 0,
+      "review": 2,
+      "rejected": 0,
+      "evidence_enriched": 1,
+      "evidence_reused": 1,
+      "active_candidates": [],
+      "review_candidates": [
+        {
+          "item_id": "v1|178516098212|0",
+          "marketplace": "EBAY_NL",
+          "title": "10x Nietteil 4x8x6 Original Stihl 038, MS380, SP85 9408-021-4530 NEU OVP",
+          "mpn": "",
+          "seller_name": "classic_parts_ireland",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": true,
+            "source": "GET_ITEM"
+          }
+        },
+        {
+          "item_id": "v1|178516098212|0",
+          "marketplace": "EBAY_DE",
+          "title": "10x Nietteil 4x8x6 Original Stihl 038, MS380, SP85 9408-021-4530 NEU OVP",
+          "mpn": "",
+          "seller_name": "classic_parts_ireland",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": true,
+            "source": "REGISTRY"
+          }
+        }
+      ],
+      "rejected_candidates": [],
+      "reused_existing_candidates": [
+        {
+          "item_id": "v1|178516098212|0",
+          "marketplace": "EBAY_NL",
+          "title": "10x Nietteil 4x8x6 Original Stihl 038, MS380, SP85 9408-021-4530 NEU OVP",
+          "decision": "REVIEW",
+          "first_blocking_step": "SHIPPING_NOT_CONFIRMED",
+          "reason_codes": [
+            "SHIPPING_NOT_CONFIRMED"
+          ],
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "evidence_reused_from_registry": false,
+          "offer": null
+        },
+        {
+          "item_id": "v1|178516098212|0",
+          "marketplace": "EBAY_DE",
+          "title": "10x Nietteil 4x8x6 Original Stihl 038, MS380, SP85 9408-021-4530 NEU OVP",
+          "decision": "REVIEW",
+          "first_blocking_step": "SHIPPING_NOT_CONFIRMED",
+          "reason_codes": [
+            "SHIPPING_NOT_CONFIRMED"
+          ],
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "evidence_reused_from_registry": false,
+          "offer": null
+        }
+      ],
+      "errors": [],
+      "quota": {}
+    },
+    {
+      "part_number": "41191223002",
+      "rank": 79,
+      "gsc_category": "C",
+      "part_description": "Veer",
+      "status": "LISTINGS_FILTERED_OUT",
+      "unfinished": false,
+      "resumed_from_checkpoint": false,
+      "api_calls": 6,
+      "raw_results": 12,
+      "active": 0,
+      "review": 0,
+      "rejected": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "active_candidates": [],
+      "review_candidates": [],
+      "rejected_candidates": [],
+      "reused_existing_candidates": [],
+      "errors": [],
+      "quota": {}
+    },
+    {
+      "part_number": "41191224200",
+      "rank": 80,
+      "gsc_category": "C",
+      "part_description": "Kogel",
+      "status": "LISTINGS_FILTERED_OUT",
+      "unfinished": false,
+      "resumed_from_checkpoint": false,
+      "api_calls": 6,
+      "raw_results": 6,
+      "active": 0,
+      "review": 0,
+      "rejected": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "active_candidates": [],
+      "review_candidates": [],
+      "rejected_candidates": [],
+      "reused_existing_candidates": [],
+      "errors": [],
+      "quota": {}
+    },
+    {
+      "part_number": "41281212900",
+      "rank": 81,
+      "gsc_category": "C",
+      "part_description": "Chokeklep",
+      "status": "ACCEPT",
+      "unfinished": false,
+      "resumed_from_checkpoint": false,
+      "api_calls": 6,
+      "raw_results": 4,
+      "active": 2,
+      "review": 0,
+      "rejected": 0,
+      "evidence_enriched": 2,
+      "evidence_reused": 0,
+      "active_candidates": [
+        {
+          "part_number": "41281212900",
+          "marketplace": "EBAY_NL",
+          "item_id": "v1|155797120584|0",
+          "title": "STIHL Fs110 Fs90 Fs100 C1Q Carburetor Choke Plate Genuine Oem 4128 121 2900",
+          "mpn": "",
+          "brand": "STIHL",
+          "seller_name": "originaloutdoorparts",
+          "item_price": 4.5,
+          "currency": "EUR",
+          "match_type": "EXACT_PART_NUMBER_WITH_CORROBORATION",
+          "affiliate_url": "https://www.ebay.nl/itm/155797120584?_skw=4128+121+2900&hash=item24463b6648%3Ag%3AeTsAAOSwMFFh9Bre&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049",
+          "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+          "ships_to_nl": true,
+          "source": "PHASE121_EBAY_SEARCH"
+        },
+        {
+          "part_number": "41281212900",
+          "marketplace": "EBAY_NL",
+          "item_id": "v1|166365801423|0",
+          "title": "STIHL Fs110 Fs90 S174 Carb Choke Plate OEM Genuine 4128 121 2900",
+          "mpn": "",
+          "brand": "STIHL",
+          "seller_name": "originaloutdoorparts",
+          "item_price": 3.37,
+          "currency": "EUR",
+          "match_type": "EXACT_PART_NUMBER_WITH_CORROBORATION",
+          "affiliate_url": "https://www.ebay.nl/itm/166365801423?_skw=4128+121+2900&hash=item26bc2cabcf%3Ag%3AW9kAAOSwwOJiL0Gi&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049",
+          "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+          "ships_to_nl": true,
+          "source": "PHASE121_EBAY_SEARCH"
+        }
+      ],
+      "review_candidates": [],
+      "rejected_candidates": [],
+      "reused_existing_candidates": [],
+      "errors": [],
+      "quota": {}
+    },
+    {
+      "part_number": "41800212500",
+      "rank": 82,
+      "gsc_category": "C",
+      "part_description": "Motorcarterplaat",
+      "status": "REVIEW",
+      "unfinished": false,
+      "resumed_from_checkpoint": false,
+      "api_calls": 6,
+      "raw_results": 23,
+      "active": 0,
+      "review": 17,
+      "rejected": 0,
+      "evidence_enriched": 2,
+      "evidence_reused": 0,
+      "active_candidates": [],
+      "review_candidates": [
+        {
+          "item_id": "v1|147690571814|0",
+          "marketplace": "EBAY_NL",
+          "title": "Stihl Motorsense Untere Abdeckung für FS 100 4180 021 2500 (3)",
+          "mpn": "4180",
+          "seller_name": "occazmotoculture76210",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": true,
+            "source": "GET_ITEM"
+          }
+        },
+        {
+          "item_id": "v1|147690571857|0",
+          "marketplace": "EBAY_NL",
+          "title": "Unteres Messer Schutz für Stihl FS 100 4-MIX 2-Takt 4180 021 2500",
+          "mpn": "4180",
+          "seller_name": "occazmotoculture76210",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": true,
+            "source": "GET_ITEM"
+          }
+        },
+        {
+          "item_id": "v1|147690571900|0",
+          "marketplace": "EBAY_NL",
+          "title": "Stihl Untere Abdeckung Freischneider FS 100 4-MIX 2-Takt 4180 021 2500 (2)",
+          "mpn": "",
+          "seller_name": "occazmotoculture76210",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": false
+          }
+        },
+        {
+          "item_id": "v1|257681238625|0",
+          "marketplace": "EBAY_NL",
+          "title": "Stihl FS   Trimmer  Crankcase - Used - 4180/60    AZ91  part # 4180 021 2500",
+          "mpn": "",
+          "seller_name": "coolparts101",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": false
+          }
+        },
+        {
+          "item_id": "v1|146569947448|0",
+          "marketplace": "EBAY_NL",
+          "title": "Carter Inférieur Taille Haie Sur Perche STIHL HL 100 Réf : 4180 021 2500",
+          "mpn": "",
+          "seller_name": "occazmotoculture76210",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": false
+          }
+        },
+        {
+          "item_id": "v1|147647664675|0",
+          "marketplace": "EBAY_NL",
+          "title": "Carter Inférieur Débroussailleuse Stihl FS 100 Réf: 4180 021 2500 (3)",
+          "mpn": "",
+          "seller_name": "occazmotoculture76210",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": false
+          }
+        },
+        {
+          "item_id": "v1|147690571805|0",
+          "marketplace": "EBAY_NL",
+          "title": "Unteres Messer Schutz für Stihl FS 100 4-MIX 2-Takt 4180 021 2500",
+          "mpn": "",
+          "seller_name": "occazmotoculture76210",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": false
+          }
+        },
+        {
+          "item_id": "v1|147690571896|0",
+          "marketplace": "EBAY_NL",
+          "title": "Stihl Motorsense Untere Abdeckung für FS 100 4180 021 2500 (3)",
+          "mpn": "",
+          "seller_name": "occazmotoculture76210",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": false
+          }
+        },
+        {
+          "item_id": "v1|147690571916|0",
+          "marketplace": "EBAY_NL",
+          "title": "Stihl Untere Abdeckung Freischneider FS 100 4-MIX 2-Takt 4180 021 2500 (2)",
+          "mpn": "",
+          "seller_name": "occazmotoculture76210",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": false
+          }
+        },
+        {
+          "item_id": "v1|147690572064|0",
+          "marketplace": "EBAY_NL",
+          "title": "Stihl FS 100 Lower Engine Cover 4180 021 2500 Brushcutter 4-MIX",
+          "mpn": "",
+          "seller_name": "occazmotoculture76210",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": false
+          }
+        },
+        {
+          "item_id": "v1|146486158424|0",
+          "marketplace": "EBAY_DE",
+          "title": "Unteres Gehäuse Heckenschere auf Stange Stihl HL 100 Ref: 4180 021 2500",
+          "mpn": "",
+          "seller_name": "occazmotoculture76210",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": false
+          }
+        },
+        {
+          "item_id": "v1|147690571814|0",
+          "marketplace": "EBAY_DE",
+          "title": "Stihl Motorsense Untere Abdeckung für FS 100 4180 021 2500 (3)",
+          "mpn": "",
+          "seller_name": "occazmotoculture76210",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": false
+          }
+        },
+        {
+          "item_id": "v1|147690571857|0",
+          "marketplace": "EBAY_DE",
+          "title": "Unteres Messer Schutz für Stihl FS 100 4-MIX 2-Takt 4180 021 2500",
+          "mpn": "",
+          "seller_name": "occazmotoculture76210",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": false
+          }
+        },
+        {
+          "item_id": "v1|147690571900|0",
+          "marketplace": "EBAY_DE",
+          "title": "Stihl Untere Abdeckung Freischneider FS 100 4-MIX 2-Takt 4180 021 2500 (2)",
+          "mpn": "",
+          "seller_name": "occazmotoculture76210",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": false
+          }
+        },
+        {
+          "item_id": "v1|147647477997|0",
+          "marketplace": "EBAY_DE",
+          "title": "Untergehäuse Freischneider Stihl FS 100 Ref: 4180 021 2500",
+          "mpn": "",
+          "seller_name": "occazmotoculture76210",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": false
+          }
+        },
+        {
+          "item_id": "v1|147647479774|0",
+          "marketplace": "EBAY_DE",
+          "title": "Unteres Gehäuse Motorsense Stihl FS 100 Ref: 4180 021 2500 (2)",
+          "mpn": "",
+          "seller_name": "occazmotoculture76210",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": false
+          }
+        },
+        {
+          "item_id": "v1|147647482051|0",
+          "marketplace": "EBAY_DE",
+          "title": "Untergehäuse Freischneider Stihl FS 100 Ref: 4180 021 2500 (3)",
+          "mpn": "",
+          "seller_name": "occazmotoculture76210",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": false
+          }
+        }
+      ],
+      "rejected_candidates": [],
+      "reused_existing_candidates": [
+        {
+          "item_id": "v1|257681238625|0",
+          "marketplace": "EBAY_NL",
+          "title": "Stihl FS   Trimmer  Crankcase - Used - 4180/60    AZ91  part # 4180 021 2500",
+          "decision": "REVIEW",
+          "first_blocking_step": "SHIPPING_NOT_CONFIRMED",
+          "reason_codes": [
+            "SHIPPING_NOT_CONFIRMED"
+          ],
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "evidence_reused_from_registry": false,
+          "offer": null
+        },
+        {
+          "item_id": "v1|146486158424|0",
+          "marketplace": "EBAY_DE",
+          "title": "Unteres Gehäuse Heckenschere auf Stange Stihl HL 100 Ref: 4180 021 2500",
+          "decision": "REVIEW",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "evidence_reused_from_registry": false,
+          "offer": null
+        },
+        {
+          "item_id": "v1|147690571900|0",
+          "marketplace": "EBAY_DE",
+          "title": "Stihl Untere Abdeckung Freischneider FS 100 4-MIX 2-Takt 4180 021 2500 (2)",
+          "decision": "REVIEW",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "evidence_reused_from_registry": false,
+          "offer": null
+        },
+        {
+          "item_id": "v1|147690571814|0",
+          "marketplace": "EBAY_DE",
+          "title": "Stihl Motorsense Untere Abdeckung für FS 100 4180 021 2500 (3)",
+          "decision": "REVIEW",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "evidence_reused_from_registry": false,
+          "offer": null
+        },
+        {
+          "item_id": "v1|147690571857|0",
+          "marketplace": "EBAY_DE",
+          "title": "Unteres Messer Schutz für Stihl FS 100 4-MIX 2-Takt 4180 021 2500",
+          "decision": "REVIEW",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "evidence_reused_from_registry": false,
+          "offer": null
+        }
+      ],
+      "errors": [],
+      "quota": {}
+    },
+    {
+      "part_number": "41801212900",
+      "rank": 83,
+      "gsc_category": "C",
+      "part_description": "Chokeklep",
+      "status": "LISTINGS_FILTERED_OUT",
+      "unfinished": false,
+      "resumed_from_checkpoint": false,
+      "api_calls": 6,
+      "raw_results": 2,
+      "active": 0,
+      "review": 0,
+      "rejected": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "active_candidates": [],
+      "review_candidates": [],
+      "rejected_candidates": [],
+      "reused_existing_candidates": [],
+      "errors": [],
+      "quota": {}
+    },
+    {
+      "part_number": "41801223002",
+      "rank": 84,
+      "gsc_category": "C",
+      "part_description": "Veer",
+      "status": "REVIEW",
+      "unfinished": false,
+      "resumed_from_checkpoint": false,
+      "api_calls": 6,
+      "raw_results": 8,
+      "active": 0,
+      "review": 4,
+      "rejected": 0,
+      "evidence_enriched": 2,
+      "evidence_reused": 0,
+      "active_candidates": [],
+      "review_candidates": [
+        {
+          "item_id": "v1|178496064379|0",
+          "marketplace": "EBAY_NL",
+          "title": "Feder Original Stihl BG55, FS110, FS55R, FS90, HL95 4180-122-3002 NEU OVP",
+          "mpn": "",
+          "seller_name": "classic_parts_ireland",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": true,
+            "source": "GET_ITEM"
+          }
+        },
+        {
+          "item_id": "v1|178285163574|0",
+          "marketplace": "EBAY_NL",
+          "title": "Feder Original Stihl FS100, FS100R, BG85, FC90, HL100, KM90 4180-122-3002 NEU",
+          "mpn": "",
+          "seller_name": "classic_parts_ireland",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": true,
+            "source": "GET_ITEM"
+          }
+        },
+        {
+          "item_id": "v1|178285163574|0",
+          "marketplace": "EBAY_DE",
+          "title": "Feder Original Stihl FS100, FS100R, BG85, FC90, HL100, KM90 4180-122-3002 NEU",
+          "mpn": "",
+          "seller_name": "classic_parts_ireland",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": false
+          }
+        },
+        {
+          "item_id": "v1|178496064379|0",
+          "marketplace": "EBAY_DE",
+          "title": "Feder Original Stihl BG55, FS110, FS55R, FS90, HL95 4180-122-3002 NEU OVP",
+          "mpn": "",
+          "seller_name": "classic_parts_ireland",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": false
+          }
+        }
+      ],
+      "rejected_candidates": [],
+      "reused_existing_candidates": [
+        {
+          "item_id": "v1|178496064379|0",
+          "marketplace": "EBAY_NL",
+          "title": "Feder Original Stihl BG55, FS110, FS55R, FS90, HL95 4180-122-3002 NEU OVP",
+          "decision": "REVIEW",
+          "first_blocking_step": "SHIPPING_NOT_CONFIRMED",
+          "reason_codes": [
+            "SHIPPING_NOT_CONFIRMED"
+          ],
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "evidence_reused_from_registry": false,
+          "offer": null
+        },
+        {
+          "item_id": "v1|178496064379|0",
+          "marketplace": "EBAY_DE",
+          "title": "Feder Original Stihl BG55, FS110, FS55R, FS90, HL95 4180-122-3002 NEU OVP",
+          "decision": "REVIEW",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "evidence_reused_from_registry": false,
+          "offer": null
+        },
+        {
+          "item_id": "v1|178285163574|0",
+          "marketplace": "EBAY_NL",
+          "title": "Feder Original Stihl FS100, FS100R, BG85, FC90, HL100, KM90 4180-122-3002 NEU",
+          "decision": "REVIEW",
+          "first_blocking_step": "SHIPPING_NOT_CONFIRMED",
+          "reason_codes": [
+            "SHIPPING_NOT_CONFIRMED"
+          ],
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "evidence_reused_from_registry": false,
+          "offer": null
+        },
+        {
+          "item_id": "v1|178285163574|0",
+          "marketplace": "EBAY_DE",
+          "title": "Feder Original Stihl FS100, FS100R, BG85, FC90, HL100, KM90 4180-122-3002 NEU",
+          "decision": "REVIEW",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "evidence_reused_from_registry": false,
+          "offer": null
+        }
+      ],
+      "errors": [],
+      "quota": {}
+    },
+    {
+      "part_number": "42441226700",
+      "rank": 85,
+      "gsc_category": "C",
+      "part_description": "H-stelschroef (volgas)",
+      "status": "LISTINGS_FILTERED_OUT",
+      "unfinished": false,
+      "resumed_from_checkpoint": false,
+      "api_calls": 6,
+      "raw_results": 4,
+      "active": 0,
+      "review": 0,
+      "rejected": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "active_candidates": [],
+      "review_candidates": [],
+      "rejected_candidates": [],
+      "reused_existing_candidates": [],
+      "errors": [],
+      "quota": {}
+    },
+    {
+      "part_number": "42423532600",
+      "rank": 86,
+      "gsc_category": "C",
+      "part_description": "Kniekoppeling",
+      "status": "ACCEPT",
+      "unfinished": false,
+      "resumed_from_checkpoint": false,
+      "api_calls": 6,
+      "raw_results": 9,
+      "active": 1,
+      "review": 2,
+      "rejected": 0,
+      "evidence_enriched": 2,
+      "evidence_reused": 0,
+      "active_candidates": [
+        {
+          "part_number": "42423532600",
+          "marketplace": "EBAY_NL",
+          "item_id": "v1|276198616857|0",
+          "title": "Genuine Used Oem STIHL 4242 353 2600 Elbow Connector  Fits Many Models E2-2",
+          "mpn": "4242 353 2600",
+          "brand": "STIHL",
+          "seller_name": "waynwrigh1",
+          "item_price": 4.49,
+          "currency": "EUR",
+          "match_type": "EXACT_MPN",
+          "affiliate_url": "https://www.ebay.nl/itm/276198616857?_skw=4242+353+2600&hash=item404eb86f19%3Ag%3Aw6QAAOSwzjdlZoLq&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049",
+          "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+          "ships_to_nl": true,
+          "source": "PHASE121_EBAY_SEARCH"
+        }
+      ],
+      "review_candidates": [
+        {
+          "item_id": "v1|235688379558|0",
+          "marketplace": "EBAY_NL",
+          "title": "Stihl OEM Elbow Connector HS 46 MS 241 251 150 4242-353-2600 #GM-P4A4",
+          "mpn": "",
+          "seller_name": "hatch4045",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": true,
+            "source": "GET_ITEM"
+          }
+        },
+        {
+          "item_id": "v1|157947511020|0",
+          "marketplace": "EBAY_NL",
+          "title": "Stihl Genuine FS94R/KM94 Fuel Tank Elbow & Line - OEM Used - 4242 353 2600",
+          "mpn": "",
+          "seller_name": "shoresmallenginepartsandaccessories",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": false
+          }
+        }
+      ],
+      "rejected_candidates": [],
+      "reused_existing_candidates": [
+        {
+          "item_id": "v1|235688379558|0",
+          "marketplace": "EBAY_NL",
+          "title": "Stihl OEM Elbow Connector HS 46 MS 241 251 150 4242-353-2600 #GM-P4A4",
+          "decision": "REVIEW",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "evidence_reused_from_registry": false,
+          "offer": null
+        },
+        {
+          "item_id": "v1|157947511020|0",
+          "marketplace": "EBAY_NL",
+          "title": "Stihl Genuine FS94R/KM94 Fuel Tank Elbow & Line - OEM Used - 4242 353 2600",
+          "decision": "REVIEW",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "evidence_reused_from_registry": false,
+          "offer": null
+        }
+      ],
+      "errors": [],
+      "quota": {}
+    },
+    {
+      "part_number": "00009580600",
+      "rank": 87,
+      "gsc_category": "C",
+      "part_description": "Sluitring",
+      "status": "LISTINGS_FILTERED_OUT",
+      "unfinished": false,
+      "resumed_from_checkpoint": false,
+      "api_calls": 6,
+      "raw_results": 22,
+      "active": 0,
+      "review": 0,
+      "rejected": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "active_candidates": [],
+      "review_candidates": [],
+      "rejected_candidates": [],
+      "reused_existing_candidates": [],
+      "errors": [],
+      "quota": {}
+    },
+    {
+      "part_number": "00009677275",
+      "rank": 88,
+      "gsc_category": "C",
+      "part_description": "Waarschuwingspictogram Fs",
+      "status": "LISTINGS_FILTERED_OUT",
+      "unfinished": false,
+      "resumed_from_checkpoint": false,
+      "api_calls": 6,
+      "raw_results": 2,
+      "active": 0,
+      "review": 0,
+      "rejected": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "active_candidates": [],
+      "review_candidates": [],
+      "rejected_candidates": [],
+      "reused_existing_candidates": [],
+      "errors": [],
+      "quota": {}
+    },
+    {
+      "part_number": "41401213302",
+      "rank": 89,
+      "gsc_category": "C",
+      "part_description": "Gasklep",
+      "status": "LISTINGS_FILTERED_OUT",
+      "unfinished": false,
+      "resumed_from_checkpoint": false,
+      "api_calls": 6,
+      "raw_results": 2,
+      "active": 0,
+      "review": 0,
+      "rejected": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "active_candidates": [],
+      "review_candidates": [],
+      "rejected_candidates": [],
+      "reused_existing_candidates": [],
+      "errors": [],
+      "quota": {}
+    },
+    {
+      "part_number": "41441227100",
+      "rank": 90,
+      "gsc_category": "C",
+      "part_description": "Schroef",
+      "status": "REVIEW",
+      "unfinished": false,
+      "resumed_from_checkpoint": false,
+      "api_calls": 6,
+      "raw_results": 11,
+      "active": 0,
+      "review": 1,
+      "rejected": 0,
+      "evidence_enriched": 1,
+      "evidence_reused": 0,
+      "active_candidates": [],
+      "review_candidates": [
+        {
+          "item_id": "v1|145206718729|0",
+          "marketplace": "EBAY_NL",
+          "title": "Stihl Screw 41441227100",
+          "mpn": "",
+          "seller_name": "agmgardencare",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": true,
+            "source": "GET_ITEM"
+          }
+        }
+      ],
+      "rejected_candidates": [],
+      "reused_existing_candidates": [],
+      "errors": [],
+      "quota": {}
+    },
+    {
+      "part_number": "41471229001",
+      "rank": 91,
+      "gsc_category": "C",
+      "part_description": "E Clip",
+      "status": "LISTINGS_FILTERED_OUT",
+      "unfinished": false,
+      "resumed_from_checkpoint": false,
+      "api_calls": 6,
+      "raw_results": 2,
+      "active": 0,
+      "review": 0,
+      "rejected": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "active_candidates": [],
+      "review_candidates": [],
+      "rejected_candidates": [],
+      "reused_existing_candidates": [],
+      "errors": [],
+      "quota": {}
+    },
+    {
+      "part_number": "41801202209",
+      "rank": 92,
+      "gsc_category": "C",
+      "part_description": "Flens",
+      "status": "LISTINGS_FILTERED_OUT",
+      "unfinished": false,
+      "resumed_from_checkpoint": false,
+      "api_calls": 6,
+      "raw_results": 2,
+      "active": 0,
+      "review": 0,
+      "rejected": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "active_candidates": [],
+      "review_candidates": [],
+      "rejected_candidates": [],
+      "reused_existing_candidates": [],
+      "errors": [],
+      "quota": {}
+    },
+    {
+      "part_number": "41801213005",
+      "rank": 93,
+      "gsc_category": "C",
+      "part_description": "Choke-as",
+      "status": "LISTINGS_FILTERED_OUT",
+      "unfinished": false,
+      "resumed_from_checkpoint": false,
+      "api_calls": 6,
+      "raw_results": 2,
+      "active": 0,
+      "review": 0,
+      "rejected": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "active_candidates": [],
+      "review_candidates": [],
+      "rejected_candidates": [],
+      "reused_existing_candidates": [],
+      "errors": [],
+      "quota": {}
+    },
+    {
+      "part_number": "41801213301",
+      "rank": 94,
+      "gsc_category": "C",
+      "part_description": "Gasklep",
+      "status": "LISTINGS_FILTERED_OUT",
+      "unfinished": false,
+      "resumed_from_checkpoint": false,
+      "api_calls": 6,
+      "raw_results": 7,
+      "active": 0,
+      "review": 0,
+      "rejected": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "active_candidates": [],
+      "review_candidates": [],
+      "rejected_candidates": [],
+      "reused_existing_candidates": [],
+      "errors": [],
+      "quota": {}
+    },
+    {
+      "part_number": "41801216601",
+      "rank": 95,
+      "gsc_category": "C",
+      "part_description": "Hendel",
+      "status": "LISTINGS_FILTERED_OUT",
+      "unfinished": false,
+      "resumed_from_checkpoint": false,
+      "api_calls": 6,
+      "raw_results": 2,
+      "active": 0,
+      "review": 0,
+      "rejected": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "active_candidates": [],
+      "review_candidates": [],
+      "rejected_candidates": [],
+      "reused_existing_candidates": [],
+      "errors": [],
+      "quota": {}
+    },
+    {
+      "part_number": "41801223007",
+      "rank": 96,
+      "gsc_category": "C",
+      "part_description": "Veer",
+      "status": "LISTINGS_FILTERED_OUT",
+      "unfinished": false,
+      "resumed_from_checkpoint": false,
+      "api_calls": 6,
+      "raw_results": 2,
+      "active": 0,
+      "review": 0,
+      "rejected": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "active_candidates": [],
+      "review_candidates": [],
+      "rejected_candidates": [],
+      "reused_existing_candidates": [],
+      "errors": [],
+      "quota": {}
+    },
+    {
+      "part_number": "41801223008",
+      "rank": 97,
+      "gsc_category": "C",
+      "part_description": "Veer",
+      "status": "LISTINGS_FILTERED_OUT",
+      "unfinished": false,
+      "resumed_from_checkpoint": false,
+      "api_calls": 6,
+      "raw_results": 2,
+      "active": 0,
+      "review": 0,
+      "rejected": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "active_candidates": [],
+      "review_candidates": [],
+      "rejected_candidates": [],
+      "reused_existing_candidates": [],
+      "errors": [],
+      "quota": {}
+    },
+    {
+      "part_number": "41801226704",
+      "rank": 98,
+      "gsc_category": "C",
+      "part_description": "H-stelschroef (volgas)",
+      "status": "LISTINGS_FILTERED_OUT",
+      "unfinished": false,
+      "resumed_from_checkpoint": false,
+      "api_calls": 6,
+      "raw_results": 2,
+      "active": 0,
+      "review": 0,
+      "rejected": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "active_candidates": [],
+      "review_candidates": [],
+      "rejected_candidates": [],
+      "reused_existing_candidates": [],
+      "errors": [],
+      "quota": {}
+    },
+    {
+      "part_number": "41804058000",
+      "rank": 99,
+      "gsc_category": "C",
+      "part_description": "Isolator",
+      "status": "ACCEPT",
+      "unfinished": false,
+      "resumed_from_checkpoint": false,
+      "api_calls": 6,
+      "raw_results": 8,
+      "active": 1,
+      "review": 1,
+      "rejected": 0,
+      "evidence_enriched": 2,
+      "evidence_reused": 0,
+      "active_candidates": [
+        {
+          "part_number": "41804058000",
+          "marketplace": "EBAY_NL",
+          "item_id": "v1|187520149755|0",
+          "title": "STIHL Ignition Coil Insulator/Spacer FS91 FS111 FS131 4180-405-8000 Genuine OEM",
+          "mpn": "4180-405-8000 41804058000 4180 405 8000",
+          "brand": "STIHL",
+          "seller_name": "qualitytools4sale",
+          "item_price": 7.81,
+          "currency": "EUR",
+          "match_type": "EXACT_MPN",
+          "affiliate_url": "https://www.ebay.nl/itm/187520149755?_skw=4180+405+8000&hash=item2ba91268fb%3Ag%3AtfYAAeSwljhoreMk&amdata=enc%3AAQAMAAAA8DjpraP0y%2FlFjxwOn%2FEnhiLf%2BUWKppJoJ8eHj8I25MgsoFYlEydH%2FKu5joQCILEY%2Fp1%2BNMNGbZ34XptcySLXKrgQxv14MQBWLqZdN6uzCAHo7I3M1y4EHqNTUgmRO7hN9rglp7GWZcc%2Bc%2B0VPB7aWHPUVwziRKbHy8InmW662qQHgRQZfYvfxy6dU9wNu5Y%2Fm5dhdvc%2FBcc8ndXk3nwHkG2WtE2LGXLyyO6AbKC24iUetEANvQXv4lRHC85dcnZ8wRFHDBCvqHjjpfspTnLsb0sj4sHfUcUzbinzlATHuIrR2RTxo9gb%2Fy7wXFgN%2BlGm9Q%3D%3D&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049",
+          "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+          "ships_to_nl": true,
+          "source": "PHASE121_EBAY_SEARCH"
+        }
+      ],
+      "review_candidates": [
+        {
+          "item_id": "v1|156495849157|0",
+          "marketplace": "EBAY_NL",
+          "title": "STIHL FS111 Ignition Coil Spacer OEM GENUINE 4180 405 8000",
+          "mpn": "",
+          "seller_name": "originaloutdoorparts",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": true,
+            "source": "GET_ITEM"
+          }
+        }
+      ],
+      "rejected_candidates": [],
+      "reused_existing_candidates": [],
+      "errors": [],
+      "quota": {}
+    },
+    {
+      "part_number": "41804481201",
+      "rank": 100,
+      "gsc_category": "C",
+      "part_description": "Kabelhouder",
+      "status": "REVIEW",
+      "unfinished": false,
+      "resumed_from_checkpoint": false,
+      "api_calls": 6,
+      "raw_results": 8,
+      "active": 0,
+      "review": 6,
+      "rejected": 0,
+      "evidence_enriched": 2,
+      "evidence_reused": 0,
+      "active_candidates": [],
+      "review_candidates": [
+        {
+          "item_id": "v1|147700519029|0",
+          "marketplace": "EBAY_NL",
+          "title": "Kabelbinder Für Freischneider STIHL FS 131 Ref: 4180 448 1201",
+          "mpn": "",
+          "seller_name": "occazmotoculture76210",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": true,
+            "source": "GET_ITEM"
+          }
+        },
+        {
+          "item_id": "v1|146569947133|0",
+          "marketplace": "EBAY_NL",
+          "title": "Attache De Câble Débroussailleuse STIHL FS 131 Réf : 4180 448 1201",
+          "mpn": "",
+          "seller_name": "occazmotoculture76210",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": true,
+            "source": "GET_ITEM"
+          }
+        },
+        {
+          "item_id": "v1|147693715939|0",
+          "marketplace": "EBAY_NL",
+          "title": "Kabelbinder Für Freischneider STIHL FS 131 Ref: 4180 448 1201",
+          "mpn": "",
+          "seller_name": "occazmotoculture76210",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": false
+          }
+        },
+        {
+          "item_id": "v1|147700519882|0",
+          "marketplace": "EBAY_NL",
+          "title": "STIHL FS 131 Brushcutter Cable Attachment Ref: 4180 448 1201",
+          "mpn": "",
+          "seller_name": "occazmotoculture76210",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": false
+          }
+        },
+        {
+          "item_id": "v1|146486717943|0",
+          "marketplace": "EBAY_DE",
+          "title": "Kabelbinder Motorsense Stihl FS 131 Ref: 4180 448 1201",
+          "mpn": "",
+          "seller_name": "occazmotoculture76210",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": false
+          }
+        },
+        {
+          "item_id": "v1|147700519029|0",
+          "marketplace": "EBAY_DE",
+          "title": "Kabelbinder Für Freischneider STIHL FS 131 Ref: 4180 448 1201",
+          "mpn": "",
+          "seller_name": "occazmotoculture76210",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": false
+          }
+        }
+      ],
+      "rejected_candidates": [],
+      "reused_existing_candidates": [
+        {
+          "item_id": "v1|146486717943|0",
+          "marketplace": "EBAY_DE",
+          "title": "Kabelbinder Motorsense Stihl FS 131 Ref: 4180 448 1201",
+          "decision": "REVIEW",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "evidence_reused_from_registry": false,
+          "offer": null
+        },
+        {
+          "item_id": "v1|147700519029|0",
+          "marketplace": "EBAY_DE",
+          "title": "Kabelbinder Für Freischneider STIHL FS 131 Ref: 4180 448 1201",
+          "decision": "REVIEW",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "evidence_reused_from_registry": false,
+          "offer": null
+        }
+      ],
+      "errors": [],
+      "quota": {}
+    }
+  ]
+}

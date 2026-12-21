@@ -1,0 +1,128 @@
+{
+  "schema_version": "phase124-offline-recovery-v1",
+  "phase": "124",
+  "generated_at": "2026-12-17T03:49:32.413Z",
+  "network_calls": 0,
+  "recovered": [
+    {
+      "part_number": "11061621110",
+      "marketplace": "EBAY_NL",
+      "item_id": "v1|284171045146|0",
+      "title": "Big Clutch Washer Gasket For Stihl 070 090 Chainsaw OEM 1106 162 1110 Wagners",
+      "match_type": "EXACT_PART_NUMBER_WITH_CORROBORATION",
+      "brand": "Farmertec",
+      "seller_name": "wagners_chainsaw",
+      "ships_to_nl": true,
+      "ships_to_de": false,
+      "shipping_nl_decision": "SHIPS_TO_NL_CONFIRMED",
+      "shipping_de_decision": "SHIPPING_UNKNOWN",
+      "shipping_nl_evidence": {
+        "checked_at": "2026-12-17T03:49:28.780Z",
+        "delivery_country": "NL",
+        "confirmed": true,
+        "delivered": true,
+        "confirmed_at": "2026-12-12T23:55:28.177Z",
+        "destinations": [
+          "NL"
+        ],
+        "explicit_destinations": [],
+        "excluded_destinations": [],
+        "browse_delivery": {
+          "source": "BROWSE_DELIVERY_COUNTRY_FILTER",
+          "delivery_country": "NL",
+          "filter": "deliveryCountry:NL,sellers:{wagners_chainsaw}",
+          "marketplace": "EBAY_NL",
+          "api_status": 200,
+          "confirmed": true,
+          "confirmed_at": "2026-12-12T23:55:28.177Z"
+        },
+        "sources": [
+          {
+            "source": "ITEM_SHIPPING_OPTIONS",
+            "delivery_country": "NL",
+            "destinations": [
+              "NL"
+            ],
+            "confirmed": true,
+            "checked_at": "2026-12-17T03:49:28.780Z"
+          },
+          {
+            "source": "BROWSE_DELIVERY_COUNTRY_FILTER",
+            "delivery_country": "NL",
+            "filter": "deliveryCountry:NL,sellers:{wagners_chainsaw}",
+            "marketplace": "EBAY_NL",
+            "api_status": 200,
+            "confirmed": true,
+            "confirmed_at": "2026-12-12T23:55:28.177Z",
+            "reused": true
+          }
+        ],
+        "status_source": "BROWSE_DELIVERY_COUNTRY_FILTER"
+      },
+      "shipping_de_evidence": {
+        "checked_at": "2026-12-17T03:49:28.780Z",
+        "delivery_country": "DE",
+        "confirmed": false,
+        "delivered": false,
+        "confirmed_at": null,
+        "destinations": [
+          "NL"
+        ],
+        "explicit_destinations": [],
+        "excluded_destinations": [],
+        "browse_delivery": null,
+        "sources": [],
+        "status_source": null
+      },
+      "affiliate_url": "https://www.ebay.nl/itm/284171045146?_skw=STIHL&hash=item4229ea091a%3Ag%3AHbAAAOSw9rVgGnGs&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049",
+      "baseline_delivery_markets": [],
+      "detail_source": "STORED_CANDIDATE_RAW_ITEM",
+      "network_calls": 0
+    }
+  ],
+  "run_store_write": {
+    "written": 1,
+    "added": 1,
+    "updated": 0,
+    "preserved": 0,
+    "rejected": 0,
+    "conflicts": 0,
+    "metrics": {
+      "total": 1,
+      "active": 1
+    }
+  },
+  "import": {
+    "records_selected": 1,
+    "unique_parts_selected": 1,
+    "expected_new_production_parts": 1,
+    "extra_offers_on_buyable_parts": 0,
+    "extra_offers_nl": 0,
+    "extra_offers_de": 0,
+    "applied": true,
+    "added": 1,
+    "updated": 0,
+    "rejected_by_gate": 0,
+    "conflicts": 0,
+    "verified_active_before": 11166,
+    "verified_active_after": 11167,
+    "verified": true
+  },
+  "archive": {
+    "active_before": 11166,
+    "active_after": 11167,
+    "nl_before": 7116,
+    "nl_after": 7117,
+    "de_before": 4050,
+    "de_after": 4050
+  },
+  "classifications": [
+    {
+      "part_number": "11061621110",
+      "marketplace": "EBAY_NL",
+      "item_id": "v1|284171045146|0",
+      "classification": "READY_TO_ACTIVATE",
+      "reason": null
+    }
+  ]
+}

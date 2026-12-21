@@ -1,0 +1,188 @@
+{
+  "part_number": "11411212702",
+  "planned_at": "2026-12-20T18:19:48.437Z",
+  "plan": [
+    "1141 121 2702"
+  ],
+  "marketplaces": {
+    "EBAY_NL:NL": {
+      "planned_queries": [
+        {
+          "query": "1141 121 2702",
+          "status": "DONE",
+          "attempts": 1,
+          "last_attempt_at": "2026-12-20T18:42:54.828Z",
+          "completed_at": "2026-12-20T18:42:55.748Z"
+        }
+      ],
+      "answered_queries": [
+        "1141 121 2702"
+      ],
+      "open_queries": 0,
+      "api_calls": 1,
+      "raw_results": 2,
+      "client_passed": 2,
+      "client_rejected": 0,
+      "client_rejection_reasons": {},
+      "rejected_items": [],
+      "items_seen": 0,
+      "errors": [],
+      "last_error": null,
+      "last_attempt_at": "2026-12-20T18:42:54.828Z"
+    },
+    "EBAY_NL:DE": {
+      "planned_queries": [
+        {
+          "query": "1141 121 2702",
+          "status": "DONE",
+          "attempts": 1,
+          "last_attempt_at": "2026-12-20T18:42:55.748Z",
+          "completed_at": "2026-12-20T18:42:56.757Z"
+        }
+      ],
+      "answered_queries": [
+        "1141 121 2702"
+      ],
+      "open_queries": 0,
+      "api_calls": 1,
+      "raw_results": 2,
+      "client_passed": 2,
+      "client_rejected": 0,
+      "client_rejection_reasons": {},
+      "rejected_items": [],
+      "items_seen": 0,
+      "errors": [],
+      "last_error": null,
+      "last_attempt_at": "2026-12-20T18:42:55.748Z"
+    },
+    "EBAY_DE:DE": {
+      "planned_queries": [
+        {
+          "query": "1141 121 2702",
+          "status": "DONE",
+          "attempts": 1,
+          "last_attempt_at": "2026-12-20T18:42:56.757Z",
+          "completed_at": "2026-12-20T18:42:57.801Z"
+        }
+      ],
+      "answered_queries": [
+        "1141 121 2702"
+      ],
+      "open_queries": 0,
+      "api_calls": 1,
+      "raw_results": 1,
+      "client_passed": 1,
+      "client_rejected": 0,
+      "client_rejection_reasons": {},
+      "rejected_items": [],
+      "items_seen": 0,
+      "errors": [],
+      "last_error": null,
+      "last_attempt_at": "2026-12-20T18:42:56.757Z"
+    },
+    "EBAY_DE:NL": {
+      "planned_queries": [
+        {
+          "query": "1141 121 2702",
+          "status": "DONE",
+          "attempts": 1,
+          "last_attempt_at": "2026-12-20T18:42:57.801Z",
+          "completed_at": "2026-12-20T18:42:58.847Z"
+        }
+      ],
+      "answered_queries": [
+        "1141 121 2702"
+      ],
+      "open_queries": 0,
+      "api_calls": 1,
+      "raw_results": 1,
+      "client_passed": 1,
+      "client_rejected": 0,
+      "client_rejection_reasons": {},
+      "rejected_items": [],
+      "items_seen": 0,
+      "errors": [],
+      "last_error": null,
+      "last_attempt_at": "2026-12-20T18:42:57.801Z"
+    }
+  },
+  "candidates": {
+    "active": [],
+    "review": [],
+    "rejected": [
+      {
+        "part_number": "11411212702",
+        "marketplace": "EBAY_NL",
+        "vendor": "ALL",
+        "item_id": "v1|157469132391|0",
+        "title": "BREMSBELAGSATZ SCHEIBENBREMSE J3613019 FÜR CADILLAC RENAULT LAGUNA/III/Sport BLS",
+        "mpn": "",
+        "reason": "validation_failed",
+        "primary_reason": "PART_NUMBER_MISMATCH",
+        "reason_codes": [
+          "PART_NUMBER_MISMATCH"
+        ],
+        "match_type": "CONTRADICTORY_MATCH",
+        "status": "REJECTED"
+      },
+      {
+        "part_number": "11411212702",
+        "marketplace": "EBAY_NL",
+        "vendor": "ALL",
+        "item_id": "v1|318926926766|0",
+        "title": "(2-PACK) Genuine OEM STIHL 1141-121-2702 CARBURETOR CAP MS261, MS271, MS291 ~hbh",
+        "mpn": "",
+        "reason": "validation_failed",
+        "primary_reason": "BUNDLE_OR_KIT",
+        "reason_codes": [
+          "BUNDLE_OR_KIT"
+        ],
+        "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+        "status": "REJECTED"
+      },
+      {
+        "part_number": "11411212702",
+        "marketplace": "EBAY_DE",
+        "vendor": "ALL",
+        "item_id": "v1|157469132391|0",
+        "title": "BREMSBELAGSATZ SCHEIBENBREMSE J3613019 FÜR CADILLAC RENAULT LAGUNA/III/Sport BLS",
+        "mpn": "",
+        "reason": "validation_failed",
+        "primary_reason": "PART_NUMBER_MISMATCH",
+        "reason_codes": [
+          "PART_NUMBER_MISMATCH"
+        ],
+        "match_type": "CONTRADICTORY_MATCH",
+        "status": "REJECTED"
+      }
+    ]
+  },
+  "complete": true,
+  "decision": "REJECT",
+  "phase130_rank": 389,
+  "phase130_impressions": 62,
+  "phase130_clicks": 0,
+  "phase130_priority_band": "A",
+  "phase130_focus_model": null,
+  "phase130_rationale": "GSC top-500 demand without a production buy link (rank 389, 62 impressions)",
+  "phase130_selected_at": "2026-12-20T18:19:48.437Z",
+  "status": "COMPLETED_LIVE",
+  "mode": "exact",
+  "updated_at": "2026-12-20T18:42:58.847Z",
+  "phase130_batch_id": "batch_04",
+  "phase130_live_updated_at": "2026-12-20T18:42:58.847Z",
+  "phase130_live": {
+    "timestamp": "2026-12-20T18:42:58.847Z",
+    "batch_id": "batch_04",
+    "api_calls_this_attempt": 4,
+    "search_calls": 4,
+    "get_item_calls": 0,
+    "total_calls": 4,
+    "raw_results": 6,
+    "client_passed": 6,
+    "client_rejected": 0,
+    "evidence_enriched": 0,
+    "evidence_reused": 0,
+    "errors": []
+  }
+}

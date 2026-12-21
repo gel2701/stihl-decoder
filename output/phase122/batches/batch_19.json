@@ -1,0 +1,2072 @@
+{
+  "schema_version": "phase122-ebay-batch-v1",
+  "phase": "122",
+  "batch_id": "batch_19",
+  "batch_number": 19,
+  "batch_size": 25,
+  "generated_at": "2026-12-17T00:58:39.248Z",
+  "parts_requested": 25,
+  "parts_processed": 25,
+  "api_calls_this_run": 50,
+  "api_http_requests": {
+    "total": 127,
+    "search": 100,
+    "get_item": 24,
+    "get_items": 0,
+    "oauth": 1,
+    "rate_limit": 2
+  },
+  "used_calls_this_run": 124,
+  "max_new_calls": 790,
+  "reserve_calls": 400,
+  "stopped_reason": null,
+  "quota_before": {
+    "measured_at": "2026-12-17T00:56:58.651Z",
+    "source": "eBay Developer Analytics API /developer/analytics/v1_beta/rate_limit",
+    "status": "OK",
+    "http_status": 200,
+    "browse": [
+      {
+        "api": "Browse",
+        "resource": "buy.browse",
+        "count": 3810,
+        "limit": 5000,
+        "remaining": 1190,
+        "reset": "2026-12-17T08:00:00.000Z",
+        "time_window_seconds": 86400
+      },
+      {
+        "api": "Browse",
+        "resource": "buy.browse.item.bulk",
+        "count": 0,
+        "limit": 5000,
+        "remaining": 5000,
+        "reset": "2026-12-17T08:00:00.000Z",
+        "time_window_seconds": 86400
+      }
+    ],
+    "search_quota": {
+      "api": "Browse",
+      "resource": "buy.browse",
+      "count": 3810,
+      "limit": 5000,
+      "remaining": 1190,
+      "reset": "2026-12-17T08:00:00.000Z",
+      "time_window_seconds": 86400
+    },
+    "item_bulk_quota": {
+      "api": "Browse",
+      "resource": "buy.browse.item.bulk",
+      "count": 0,
+      "limit": 5000,
+      "remaining": 5000,
+      "reset": "2026-12-17T08:00:00.000Z",
+      "time_window_seconds": 86400
+    },
+    "blocked": false,
+    "resume_after": "2026-12-17T08:00:00.000Z",
+    "error": null
+  },
+  "quota_after": {
+    "measured_at": "2026-12-17T00:58:38.846Z",
+    "source": "eBay Developer Analytics API /developer/analytics/v1_beta/rate_limit",
+    "status": "OK",
+    "http_status": 200,
+    "browse": [
+      {
+        "api": "Browse",
+        "resource": "buy.browse",
+        "count": 4280,
+        "limit": 5000,
+        "remaining": 720,
+        "reset": "2026-12-17T08:00:00.000Z",
+        "time_window_seconds": 86400
+      },
+      {
+        "api": "Browse",
+        "resource": "buy.browse.item.bulk",
+        "count": 0,
+        "limit": 5000,
+        "remaining": 5000,
+        "reset": "2026-12-17T08:00:00.000Z",
+        "time_window_seconds": 86400
+      }
+    ],
+    "search_quota": {
+      "api": "Browse",
+      "resource": "buy.browse",
+      "count": 4280,
+      "limit": 5000,
+      "remaining": 720,
+      "reset": "2026-12-17T08:00:00.000Z",
+      "time_window_seconds": 86400
+    },
+    "item_bulk_quota": {
+      "api": "Browse",
+      "resource": "buy.browse.item.bulk",
+      "count": 0,
+      "limit": 5000,
+      "remaining": 5000,
+      "reset": "2026-12-17T08:00:00.000Z",
+      "time_window_seconds": 86400
+    },
+    "blocked": false,
+    "resume_after": "2026-12-17T08:00:00.000Z",
+    "error": null
+  },
+  "quota_remaining_before": 1190,
+  "quota_remaining_after": 720,
+  "reused_existing_candidates": 25,
+  "reused_existing_active": 0,
+  "active_offers_this_batch": 1,
+  "active_parts_this_batch": 1,
+  "run_store": {
+    "path": "output/phase122/parallel/run_store_19.json",
+    "active_offers": 1,
+    "active_parts": 1,
+    "write": {
+      "written": 1,
+      "added": 1,
+      "updated": 0,
+      "preserved": 0,
+      "rejected": 0,
+      "conflicts": 0,
+      "metrics": {
+        "total": 1,
+        "active": 1
+      }
+    }
+  },
+  "part_results": [
+    {
+      "part_number": "42030071002",
+      "rank": 451,
+      "phase122_category": "D",
+      "part_description": "Draaggordelgesp",
+      "status": "REVIEW",
+      "unfinished": false,
+      "resumed_from_checkpoint": false,
+      "api_calls": 2,
+      "raw_results": 18,
+      "active": 0,
+      "review": 1,
+      "rejected": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "active_candidates": [],
+      "review_candidates": [
+        {
+          "item_id": "v1|178291837382|0",
+          "marketplace": "EBAY_NL",
+          "title": "STIHL Harness Buckle 4203 007 1002",
+          "mpn": "",
+          "seller_name": "chinomowerparts",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": true,
+            "source": "GET_ITEM"
+          }
+        }
+      ],
+      "rejected_candidates": [],
+      "reused_existing_candidates": [
+        {
+          "item_id": "v1|205330803167|0",
+          "marketplace": "EBAY_NL",
+          "title": "Stihl 4203 007 1002 Harness Buckle for BR320, 340, 380, 420, SR400, 420 OEM",
+          "decision": "REVIEW",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "evidence_reused_from_registry": false,
+          "offer": null
+        }
+      ],
+      "errors": [],
+      "quota": {}
+    },
+    {
+      "part_number": "42037608100",
+      "rank": 452,
+      "phase122_category": "D",
+      "part_description": "Beschermzeef",
+      "status": "REVIEW",
+      "unfinished": false,
+      "resumed_from_checkpoint": false,
+      "api_calls": 2,
+      "raw_results": 4,
+      "active": 0,
+      "review": 2,
+      "rejected": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "active_candidates": [],
+      "review_candidates": [
+        {
+          "item_id": "v1|227284319449|0",
+          "marketplace": "EBAY_NL",
+          "title": "Genuine Stihl BR340 BR380 BR420 Protective Screen Gaurd 4203-760-8100",
+          "mpn": "",
+          "seller_name": "bikertim40",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": true,
+            "source": "GET_ITEM"
+          }
+        },
+        {
+          "item_id": "v1|227284319449|0",
+          "marketplace": "EBAY_DE",
+          "title": "Original Stihl BR340 BR380 BR420 Schutzscheibe Gaurd 4203-760-8100",
+          "mpn": "",
+          "seller_name": "bikertim40",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": false
+          }
+        }
+      ],
+      "rejected_candidates": [],
+      "reused_existing_candidates": [
+        {
+          "item_id": "v1|227284319449|0",
+          "marketplace": "EBAY_DE",
+          "title": "Original Stihl BR340 BR380 BR420 Schutzscheibe Gaurd 4203-760-8100",
+          "decision": "REVIEW",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "evidence_reused_from_registry": false,
+          "offer": null
+        }
+      ],
+      "errors": [],
+      "quota": {}
+    },
+    {
+      "part_number": "48597403300",
+      "rank": 453,
+      "phase122_category": "D",
+      "part_description": "Aanslagplaat 50cm",
+      "status": "REVIEW",
+      "unfinished": false,
+      "resumed_from_checkpoint": false,
+      "api_calls": 2,
+      "raw_results": 9,
+      "active": 0,
+      "review": 2,
+      "rejected": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "active_candidates": [],
+      "review_candidates": [
+        {
+          "item_id": "v1|407427255737|0",
+          "marketplace": "EBAY_NL",
+          "title": "Déflecteur Origine STIHL 4859-740-3300 – Taille-Haie HSA HSE HLA HS – Neuf",
+          "mpn": "",
+          "seller_name": "malinmatos3",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": true,
+            "source": "GET_ITEM"
+          }
+        },
+        {
+          "item_id": "v1|407427255737|0",
+          "marketplace": "EBAY_DE",
+          "title": "Original STIHL Windabweiser 4859-740-3300 – Heckenschere HSA HSE HLA HS – Neu",
+          "mpn": "",
+          "seller_name": "malinmatos3",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": false
+          }
+        }
+      ],
+      "rejected_candidates": [],
+      "reused_existing_candidates": [
+        {
+          "item_id": "v1|407427255737|0",
+          "marketplace": "EBAY_DE",
+          "title": "Original STIHL Windabweiser 4859-740-3300 – Heckenschere HSA HSE HLA HS – Neu",
+          "decision": "REVIEW",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "evidence_reused_from_registry": false,
+          "offer": null
+        }
+      ],
+      "errors": [],
+      "quota": {}
+    },
+    {
+      "part_number": "11250801830",
+      "rank": 454,
+      "phase122_category": "D",
+      "part_description": "Ventilatorhuis",
+      "status": "REVIEW",
+      "unfinished": false,
+      "resumed_from_checkpoint": false,
+      "api_calls": 2,
+      "raw_results": 12,
+      "active": 0,
+      "review": 4,
+      "rejected": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "active_candidates": [],
+      "review_candidates": [
+        {
+          "item_id": "v1|176245939727|0",
+          "marketplace": "EBAY_NL",
+          "title": "STIHL 1125 080 1830 NOS Fan Housing MS 340 MS360 MS360C/ Location Bin 028",
+          "mpn": "",
+          "seller_name": "mari19892010",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": true,
+            "source": "REGISTRY"
+          }
+        },
+        {
+          "item_id": "v1|226789644168|0",
+          "marketplace": "EBAY_NL",
+          "title": "STIHL FAN HOUSING 1125-080-1830",
+          "mpn": "",
+          "seller_name": "ddbjr82",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": false
+          }
+        },
+        {
+          "item_id": "v1|188688129657|0",
+          "marketplace": "EBAY_NL",
+          "title": "OEM NOS Genuine Stihl 1125-080-1830 Fan Housing",
+          "mpn": "",
+          "seller_name": "pheigle870",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": false
+          }
+        },
+        {
+          "item_id": "v1|166508950243|0",
+          "marketplace": "EBAY_NL",
+          "title": "OEM STIHL 1125 080 1830 NOS Fan Housing MS 340 MS360 MS360C",
+          "mpn": "",
+          "seller_name": "ne.equipment.sales",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": false
+          }
+        }
+      ],
+      "rejected_candidates": [],
+      "reused_existing_candidates": [
+        {
+          "item_id": "v1|176245939727|0",
+          "marketplace": "EBAY_NL",
+          "title": "STIHL 1125 080 1830 NOS Fan Housing MS 340 MS360 MS360C/ Location Bin 028",
+          "decision": "REVIEW",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "evidence_reused_from_registry": true,
+          "offer": null
+        }
+      ],
+      "errors": [],
+      "quota": {}
+    },
+    {
+      "part_number": "11300212500",
+      "rank": 455,
+      "phase122_category": "D",
+      "part_description": "Motorcarterplaat",
+      "status": "REVIEW",
+      "unfinished": false,
+      "resumed_from_checkpoint": false,
+      "api_calls": 2,
+      "raw_results": 14,
+      "active": 0,
+      "review": 6,
+      "rejected": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "active_candidates": [],
+      "review_candidates": [
+        {
+          "item_id": "v1|147701466733|0",
+          "marketplace": "EBAY_NL",
+          "title": "Stihl 017/018 Motoreinheit für Motorsäge, 1995, Ref: 1130 021 2500",
+          "mpn": "",
+          "seller_name": "occazmotoculture76210",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": true,
+            "source": "GET_ITEM"
+          }
+        },
+        {
+          "item_id": "v1|166431351667|0",
+          "marketplace": "EBAY_NL",
+          "title": "Stihl 017 Engine Pan Original OEM 1130 021 2500",
+          "mpn": "",
+          "seller_name": "originaloutdoorparts",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": false
+          }
+        },
+        {
+          "item_id": "v1|146569945834|0",
+          "marketplace": "EBAY_NL",
+          "title": "Bas Moteur Tronçonneuse Stihl 017/ 018 Réf : 1130 021 2500",
+          "mpn": "",
+          "seller_name": "occazmotoculture76210",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": false
+          }
+        },
+        {
+          "item_id": "v1|147693715711|0",
+          "marketplace": "EBAY_NL",
+          "title": "Stihl 017/018 Motoreinheit für Motorsäge, 1995, Ref: 1130 021 2500",
+          "mpn": "",
+          "seller_name": "occazmotoculture76210",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": false
+          }
+        },
+        {
+          "item_id": "v1|147714646506|0",
+          "marketplace": "EBAY_NL",
+          "title": "Stihl Chainsaw Lower Engine 017/018 Ref: 1130 021 2500",
+          "mpn": "",
+          "seller_name": "occazmotoculture76210",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": false
+          }
+        },
+        {
+          "item_id": "v1|147701466733|0",
+          "marketplace": "EBAY_DE",
+          "title": "Stihl 017/018 Motoreinheit für Motorsäge, 1995, Ref: 1130 021 2500",
+          "mpn": "",
+          "seller_name": "occazmotoculture76210",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": false
+          }
+        }
+      ],
+      "rejected_candidates": [],
+      "reused_existing_candidates": [
+        {
+          "item_id": "v1|147701466733|0",
+          "marketplace": "EBAY_DE",
+          "title": "Stihl 017/018 Motoreinheit für Motorsäge, 1995, Ref: 1130 021 2500",
+          "decision": "REVIEW",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "evidence_reused_from_registry": false,
+          "offer": null
+        }
+      ],
+      "errors": [],
+      "quota": {}
+    },
+    {
+      "part_number": "00009970901",
+      "rank": 456,
+      "phase122_category": "D",
+      "part_description": "Spiraalveer",
+      "status": "REVIEW",
+      "unfinished": false,
+      "resumed_from_checkpoint": false,
+      "api_calls": 2,
+      "raw_results": 1,
+      "active": 0,
+      "review": 1,
+      "rejected": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "active_candidates": [],
+      "review_candidates": [
+        {
+          "item_id": "v1|222680132005|0",
+          "marketplace": "EBAY_NL",
+          "title": "STIHL MS 880, MS 780 CHAINSAW SPRING 0000 997 0901",
+          "mpn": "",
+          "seller_name": "today0",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": true,
+            "source": "GET_ITEM"
+          }
+        }
+      ],
+      "rejected_candidates": [],
+      "reused_existing_candidates": [
+        {
+          "item_id": "v1|222680132005|0",
+          "marketplace": "EBAY_NL",
+          "title": "STIHL MS 880, MS 780 CHAINSAW SPRING 0000 997 0901",
+          "decision": "REVIEW",
+          "first_blocking_step": "SHIPPING_NOT_CONFIRMED",
+          "reason_codes": [
+            "SHIPPING_NOT_CONFIRMED"
+          ],
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "evidence_reused_from_registry": false,
+          "offer": null
+        }
+      ],
+      "errors": [],
+      "quota": {}
+    },
+    {
+      "part_number": "11211237504",
+      "rank": 457,
+      "phase122_category": "D",
+      "part_description": "Doorvoertule",
+      "status": "REVIEW",
+      "unfinished": false,
+      "resumed_from_checkpoint": false,
+      "api_calls": 2,
+      "raw_results": 3,
+      "active": 0,
+      "review": 2,
+      "rejected": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "active_candidates": [],
+      "review_candidates": [
+        {
+          "item_id": "v1|255797578684|0",
+          "marketplace": "EBAY_NL",
+          "title": "STIHl Chainsaw part Grommet Fits Models MS260, MS260C, 026 ( 1121-123-7504 )",
+          "mpn": "",
+          "seller_name": "slick2228",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": true,
+            "source": "GET_ITEM"
+          }
+        },
+        {
+          "item_id": "v1|960308527444|0",
+          "marketplace": "EBAY_NL",
+          "title": "Genuine STIHL OEM Grommet 1121-123-7504",
+          "mpn": "",
+          "seller_name": "heke-2872",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": false
+          }
+        }
+      ],
+      "rejected_candidates": [],
+      "reused_existing_candidates": [
+        {
+          "item_id": "v1|255797578684|0",
+          "marketplace": "EBAY_NL",
+          "title": "STIHl Chainsaw part Grommet Fits Models MS260, MS260C, 026 ( 1121-123-7504 )",
+          "decision": "REVIEW",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "evidence_reused_from_registry": false,
+          "offer": null
+        }
+      ],
+      "errors": [],
+      "quota": {}
+    },
+    {
+      "part_number": "44046803054",
+      "rank": 458,
+      "phase122_category": "D",
+      "part_description": "Boorkop",
+      "status": "REVIEW",
+      "unfinished": false,
+      "resumed_from_checkpoint": false,
+      "api_calls": 2,
+      "raw_results": 3,
+      "active": 0,
+      "review": 1,
+      "rejected": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "active_candidates": [],
+      "review_candidates": [
+        {
+          "item_id": "v1|175897037956|0",
+          "marketplace": "EBAY_NL",
+          "title": "STIHL 4404 680 3054 Drill Head 150mm 44046803054/ Bin 029",
+          "mpn": "",
+          "seller_name": "mari19892010",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": true,
+            "source": "REGISTRY"
+          }
+        }
+      ],
+      "rejected_candidates": [],
+      "reused_existing_candidates": [
+        {
+          "item_id": "v1|175897037956|0",
+          "marketplace": "EBAY_NL",
+          "title": "STIHL 4404 680 3054 Drill Head 150mm 44046803054/ Bin 029",
+          "decision": "REVIEW",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "evidence_reused_from_registry": true,
+          "offer": null
+        }
+      ],
+      "errors": [],
+      "quota": {}
+    },
+    {
+      "part_number": "90422161400",
+      "rank": 459,
+      "phase122_category": "D",
+      "part_description": "Bolkopschroef M6x40",
+      "status": "REVIEW",
+      "unfinished": false,
+      "resumed_from_checkpoint": false,
+      "api_calls": 2,
+      "raw_results": 8,
+      "active": 0,
+      "review": 2,
+      "rejected": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "active_candidates": [],
+      "review_candidates": [
+        {
+          "item_id": "v1|276920718557|0",
+          "marketplace": "EBAY_NL",
+          "title": "STIHL Genuine 070AV 090AV M6 X 40mm Lower C Cup Slotted Screw  # 9042 216 1400",
+          "mpn": "",
+          "seller_name": "outbushman",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": true,
+            "source": "GET_ITEM"
+          }
+        },
+        {
+          "item_id": "v1|266328291828|0",
+          "marketplace": "EBAY_NL",
+          "title": "STIHL Metric Flat / Slotted Pan Head Screw M6 x 40mm Fastener 9042-216-1400 OEM",
+          "mpn": "",
+          "seller_name": "alltiedup05",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": false
+          }
+        }
+      ],
+      "rejected_candidates": [],
+      "reused_existing_candidates": [
+        {
+          "item_id": "v1|276920718557|0",
+          "marketplace": "EBAY_NL",
+          "title": "STIHL Genuine 070AV 090AV M6 X 40mm Lower C Cup Slotted Screw  # 9042 216 1400",
+          "decision": "REVIEW",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "evidence_reused_from_registry": false,
+          "offer": null
+        }
+      ],
+      "errors": [],
+      "quota": {}
+    },
+    {
+      "part_number": "11309671502",
+      "rank": 460,
+      "phase122_category": "D",
+      "part_description": "Typeplaatje 018 C",
+      "status": "ACCEPT",
+      "unfinished": false,
+      "resumed_from_checkpoint": false,
+      "api_calls": 2,
+      "raw_results": 8,
+      "active": 1,
+      "review": 6,
+      "rejected": 0,
+      "evidence_enriched": 1,
+      "evidence_reused": 0,
+      "active_candidates": [
+        {
+          "part_number": "11309671502",
+          "marketplace": "EBAY_DE",
+          "item_id": "v1|900130001722|0",
+          "title": "NEU Original Stihl Typenschild 018 C  11309671502",
+          "mpn": "1130 967 1502  11309671502  1130-967-1502",
+          "brand": "Stihl",
+          "seller_name": "msg-parts",
+          "item_price": 6.95,
+          "currency": "EUR",
+          "match_type": "EXACT_MPN",
+          "affiliate_url": "https://www.ebay.de/itm/900130001722?_skw=11309671502&hash=itemd193edd33a%3Ag%3AmswAAeSw%7EKRrCx4P&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+          "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+          "ships_to_nl": true,
+          "source": "PHASE122_EBAY_SEARCH"
+        }
+      ],
+      "review_candidates": [
+        {
+          "item_id": "v1|147700519106|0",
+          "marketplace": "EBAY_NL",
+          "title": "Neue Stihl 018 C Nummernschild Ref: 1130 967 1502",
+          "mpn": "",
+          "seller_name": "occazmotoculture76210",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": true,
+            "source": "GET_ITEM"
+          }
+        },
+        {
+          "item_id": "v1|146569941055|0",
+          "marketplace": "EBAY_NL",
+          "title": "Plaque De Matricule Neuve Stihl 018 C Réf : 1130 967 1502",
+          "mpn": "",
+          "seller_name": "occazmotoculture76210",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": false
+          }
+        },
+        {
+          "item_id": "v1|147696578135|0",
+          "marketplace": "EBAY_NL",
+          "title": "Neue Stihl 018 C Nummernschild Ref: 1130 967 1502",
+          "mpn": "",
+          "seller_name": "occazmotoculture76210",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": false
+          }
+        },
+        {
+          "item_id": "v1|147714646333|0",
+          "marketplace": "EBAY_NL",
+          "title": "New License Plate Stihl 018 C Ref: 1130 967 1502",
+          "mpn": "",
+          "seller_name": "occazmotoculture76210",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": false
+          }
+        },
+        {
+          "item_id": "v1|145733442749|0",
+          "marketplace": "EBAY_DE",
+          "title": "Neues Kennzeichen Stihl 018 C Ref: 1130 967 1502",
+          "mpn": "",
+          "seller_name": "occazmotoculture76210",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": false
+          }
+        },
+        {
+          "item_id": "v1|147700519106|0",
+          "marketplace": "EBAY_DE",
+          "title": "Neue Stihl 018 C Nummernschild Ref: 1130 967 1502",
+          "mpn": "",
+          "seller_name": "occazmotoculture76210",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": false
+          }
+        }
+      ],
+      "rejected_candidates": [],
+      "reused_existing_candidates": [
+        {
+          "item_id": "v1|147700519106|0",
+          "marketplace": "EBAY_DE",
+          "title": "Neue Stihl 018 C Nummernschild Ref: 1130 967 1502",
+          "decision": "REVIEW",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "evidence_reused_from_registry": false,
+          "offer": null
+        }
+      ],
+      "errors": [],
+      "quota": {}
+    },
+    {
+      "part_number": "41800200205",
+      "rank": 461,
+      "phase122_category": "D",
+      "part_description": "Motor Ø 43 mm",
+      "status": "REVIEW",
+      "unfinished": false,
+      "resumed_from_checkpoint": false,
+      "api_calls": 2,
+      "raw_results": 4,
+      "active": 0,
+      "review": 1,
+      "rejected": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "active_candidates": [],
+      "review_candidates": [
+        {
+          "item_id": "v1|386997726081|0",
+          "marketplace": "EBAY_NL",
+          "title": "Stihl OEM FS131 Short Block 43m 4180-020-0205 KM FB HT BT 131 311 KM131 #GM-SS1M",
+          "mpn": "",
+          "seller_name": "hatch4045",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": true,
+            "source": "GET_ITEM"
+          }
+        }
+      ],
+      "rejected_candidates": [],
+      "reused_existing_candidates": [
+        {
+          "item_id": "v1|386997726081|0",
+          "marketplace": "EBAY_NL",
+          "title": "Stihl OEM FS131 Short Block 43m 4180-020-0205 KM FB HT BT 131 311 KM131 #GM-SS1M",
+          "decision": "REVIEW",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "evidence_reused_from_registry": false,
+          "offer": null
+        }
+      ],
+      "errors": [],
+      "quota": {}
+    },
+    {
+      "part_number": "41800201210",
+      "rank": 462,
+      "phase122_category": "D",
+      "part_description": "Cilinder met zuiger Ø 43 mm",
+      "status": "REVIEW",
+      "unfinished": false,
+      "resumed_from_checkpoint": false,
+      "api_calls": 2,
+      "raw_results": 3,
+      "active": 0,
+      "review": 1,
+      "rejected": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "active_candidates": [],
+      "review_candidates": [
+        {
+          "item_id": "v1|235564226399|0",
+          "marketplace": "EBAY_NL",
+          "title": "Stihl OEM FS131 Piston & Cylinder 43m 4180-020-1210 KM FS 131 HT131 HT #GM-R12C1",
+          "mpn": "",
+          "seller_name": "hatch4045",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": true,
+            "source": "GET_ITEM"
+          }
+        }
+      ],
+      "rejected_candidates": [],
+      "reused_existing_candidates": [
+        {
+          "item_id": "v1|235564226399|0",
+          "marketplace": "EBAY_NL",
+          "title": "Stihl OEM FS131 Piston & Cylinder 43m 4180-020-1210 KM FS 131 HT131 HT #GM-R12C1",
+          "decision": "REVIEW",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "evidence_reused_from_registry": false,
+          "offer": null
+        }
+      ],
+      "errors": [],
+      "quota": {}
+    },
+    {
+      "part_number": "42387010203",
+      "rank": 463,
+      "phase122_category": "D",
+      "part_description": "Gietarm",
+      "status": "REVIEW",
+      "unfinished": false,
+      "resumed_from_checkpoint": false,
+      "api_calls": 2,
+      "raw_results": 4,
+      "active": 0,
+      "review": 3,
+      "rejected": 0,
+      "evidence_enriched": 1,
+      "evidence_reused": 0,
+      "active_candidates": [],
+      "review_candidates": [
+        {
+          "item_id": "v1|226794221602|0",
+          "marketplace": "EBAY_NL",
+          "title": "STIHL CONNECTOR 0 300 MM 12\" 4238-701-0203",
+          "mpn": "",
+          "seller_name": "ddbjr82",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": true,
+            "source": "GET_ITEM"
+          }
+        },
+        {
+          "item_id": "v1|177215804284|0",
+          "marketplace": "EBAY_NL",
+          "title": "STIHL Anschlussstück TS 410 original Ersatzteil 42387010203",
+          "mpn": "",
+          "seller_name": "madlock85",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": true,
+            "source": "GET_ITEM"
+          }
+        },
+        {
+          "item_id": "v1|177215804284|0",
+          "marketplace": "EBAY_DE",
+          "title": "STIHL Anschlussstück TS 410 original Ersatzteil 42387010203",
+          "mpn": "",
+          "seller_name": "madlock85",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": false
+          }
+        }
+      ],
+      "rejected_candidates": [],
+      "reused_existing_candidates": [
+        {
+          "item_id": "v1|177215804284|0",
+          "marketplace": "EBAY_DE",
+          "title": "STIHL Anschlussstück TS 410 original Ersatzteil 42387010203",
+          "decision": "REVIEW",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "evidence_reused_from_registry": false,
+          "offer": null
+        }
+      ],
+      "errors": [],
+      "quota": {}
+    },
+    {
+      "part_number": "42441202300",
+      "rank": 464,
+      "phase122_category": "D",
+      "part_description": "Afstandsflens",
+      "status": "REVIEW",
+      "unfinished": false,
+      "resumed_from_checkpoint": false,
+      "api_calls": 2,
+      "raw_results": 5,
+      "active": 0,
+      "review": 5,
+      "rejected": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "active_candidates": [],
+      "review_candidates": [
+        {
+          "item_id": "v1|880210771960|0",
+          "marketplace": "EBAY_NL",
+          "title": "4244-120-2300 Blower Spacer Flange Metal Replacement Part for BR430 B2M42647",
+          "mpn": "",
+          "seller_name": "printli0",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": true,
+            "source": "GET_ITEM"
+          }
+        },
+        {
+          "item_id": "v1|203604011554|0",
+          "marketplace": "EBAY_NL",
+          "title": "Stihl Spacer Flange BR 350, BR 430, BR 450, SR 450 4244-120-2300",
+          "mpn": "",
+          "seller_name": "toolsandpartsforless",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": false
+          }
+        },
+        {
+          "item_id": "v1|206374653390|0",
+          "marketplace": "EBAY_NL",
+          "title": "Spacer Flange for Stihl SR430, SR450 - 4244 120 2300",
+          "mpn": "",
+          "seller_name": "petebe-8832",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": false
+          }
+        },
+        {
+          "item_id": "v1|237013611927|0",
+          "marketplace": "EBAY_NL",
+          "title": "BR430/450/450C Hair Dryer Universal Adapter Flange 4244-120-2300",
+          "mpn": "",
+          "seller_name": "hengyangchengzhidianz_0",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": false
+          }
+        },
+        {
+          "item_id": "v1|206374653390|0",
+          "marketplace": "EBAY_DE",
+          "title": "Distanzflansch für Stihl SR430, SR450 - 4244 120 2300",
+          "mpn": "",
+          "seller_name": "petebe-8832",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": false
+          }
+        }
+      ],
+      "rejected_candidates": [],
+      "reused_existing_candidates": [
+        {
+          "item_id": "v1|203604011554|0",
+          "marketplace": "EBAY_NL",
+          "title": "Stihl Spacer Flange BR 350, BR 430, BR 450, SR 450 4244-120-2300",
+          "decision": "REVIEW",
+          "first_blocking_step": "SHIPPING_NOT_CONFIRMED",
+          "reason_codes": [
+            "SHIPPING_NOT_CONFIRMED"
+          ],
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "evidence_reused_from_registry": false,
+          "offer": null
+        }
+      ],
+      "errors": [],
+      "quota": {}
+    },
+    {
+      "part_number": "48114350300",
+      "rank": 465,
+      "phase122_category": "D",
+      "part_description": "Schakelaar",
+      "status": "REVIEW",
+      "unfinished": false,
+      "resumed_from_checkpoint": false,
+      "api_calls": 2,
+      "raw_results": 1,
+      "active": 0,
+      "review": 1,
+      "rejected": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "active_candidates": [],
+      "review_candidates": [
+        {
+          "item_id": "v1|960251005117|0",
+          "marketplace": "EBAY_NL",
+          "title": "STIHL 4811-435-0300 Switch OEM BGE 71",
+          "mpn": "",
+          "seller_name": "heke-2872",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": true,
+            "source": "GET_ITEM"
+          }
+        }
+      ],
+      "rejected_candidates": [],
+      "reused_existing_candidates": [
+        {
+          "item_id": "v1|960251005117|0",
+          "marketplace": "EBAY_NL",
+          "title": "STIHL 4811-435-0300 Switch OEM BGE 71",
+          "decision": "REVIEW",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "evidence_reused_from_registry": false,
+          "offer": null
+        }
+      ],
+      "errors": [],
+      "quota": {}
+    },
+    {
+      "part_number": "48117003401",
+      "rank": 466,
+      "phase122_category": "D",
+      "part_description": "Ventilatorwiel",
+      "status": "REVIEW",
+      "unfinished": false,
+      "resumed_from_checkpoint": false,
+      "api_calls": 2,
+      "raw_results": 19,
+      "active": 0,
+      "review": 2,
+      "rejected": 0,
+      "evidence_enriched": 1,
+      "evidence_reused": 0,
+      "active_candidates": [],
+      "review_candidates": [
+        {
+          "item_id": "v1|820393291309|0",
+          "marketplace": "EBAY_NL",
+          "title": "VENTOLA MOTORE ORIGINALE STIHL PER SHE 81-SHE 71-BE 600-BE 55-  48117003401",
+          "mpn": "",
+          "seller_name": "lu.ci.26",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": true,
+            "source": "GET_ITEM"
+          }
+        },
+        {
+          "item_id": "v1|287333322542|0",
+          "marketplace": "EBAY_NL",
+          "title": "Stihl 48117003401 Ventilateur",
+          "mpn": "",
+          "seller_name": "reo_fr1",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": false
+          }
+        }
+      ],
+      "rejected_candidates": [],
+      "reused_existing_candidates": [
+        {
+          "item_id": "v1|820393291309|0",
+          "marketplace": "EBAY_NL",
+          "title": "VENTOLA MOTORE ORIGINALE STIHL PER SHE 81-SHE 71-BE 600-BE 55-  48117003401",
+          "decision": "REVIEW",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "evidence_reused_from_registry": false,
+          "offer": null
+        }
+      ],
+      "errors": [],
+      "quota": {}
+    },
+    {
+      "part_number": "90223411280",
+      "rank": 467,
+      "phase122_category": "D",
+      "part_description": "Torx-schroef IS-M6x16",
+      "status": "REVIEW",
+      "unfinished": false,
+      "resumed_from_checkpoint": false,
+      "api_calls": 2,
+      "raw_results": 4,
+      "active": 0,
+      "review": 1,
+      "rejected": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "active_candidates": [],
+      "review_candidates": [
+        {
+          "item_id": "v1|405552652251|0",
+          "marketplace": "EBAY_DE",
+          "title": "Original Stihl T27 Keilschraube M6x16 9022 341 1280 (5 Stück) 90223411280",
+          "mpn": "",
+          "seller_name": "betterondeals",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": true,
+            "source": "GET_ITEM"
+          }
+        }
+      ],
+      "rejected_candidates": [],
+      "reused_existing_candidates": [
+        {
+          "item_id": "v1|405552652251|0",
+          "marketplace": "EBAY_DE",
+          "title": "Original Stihl T27 Keilschraube M6x16 9022 341 1280 (5 Stück) 90223411280",
+          "decision": "REVIEW",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "evidence_reused_from_registry": false,
+          "offer": null
+        }
+      ],
+      "errors": [],
+      "quota": {}
+    },
+    {
+      "part_number": "11281400607",
+      "rank": 468,
+      "phase122_category": "D",
+      "part_description": "Uitlaat",
+      "status": "REVIEW",
+      "unfinished": false,
+      "resumed_from_checkpoint": false,
+      "api_calls": 2,
+      "raw_results": 13,
+      "active": 0,
+      "review": 5,
+      "rejected": 1,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "active_candidates": [],
+      "review_candidates": [
+        {
+          "item_id": "v1|136923552821|0",
+          "marketplace": "EBAY_NL",
+          "title": "For 044 046 MS440 MS460 1128 140 0607 1128 140 0607 Dual Port Muffler Cover",
+          "mpn": "",
+          "seller_name": "tools-gatherca",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": false
+          }
+        },
+        {
+          "item_id": "v1|307333980857|0",
+          "marketplace": "EBAY_NL",
+          "title": "2 Pcs 128 140 0607 Dual Port Muffler Cover 1128 140 0607 For 044 046 MS440 MS460",
+          "mpn": "",
+          "seller_name": "waltyotur",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": false
+          }
+        },
+        {
+          "item_id": "v1|277604707021|0",
+          "marketplace": "EBAY_NL",
+          "title": "STIHL Genuine 044 MS440 Muffler with Spark Arrestor Screen  # 1128 140 0607",
+          "mpn": "",
+          "seller_name": "outbushman",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": false
+          }
+        },
+        {
+          "item_id": "v1|900151840720|0",
+          "marketplace": "EBAY_NL",
+          "title": "2 Pcs 128 140 0607 1128 140 0607 Dual Port Muffler Cover For 044 046 MS440 MS460",
+          "mpn": "",
+          "seller_name": "turitrade",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": false
+          }
+        },
+        {
+          "item_id": "v1|840177376228|0",
+          "marketplace": "EBAY_NL",
+          "title": "2 Pcs Dual Port Muffler Cover 128 140 0607 For 044 046 MS440 MS460 1128 140 0607",
+          "mpn": "",
+          "seller_name": "gggreatparts",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": false
+          }
+        }
+      ],
+      "rejected_candidates": [
+        {
+          "item_id": "v1|820340712251|0",
+          "marketplace": "EBAY_NL",
+          "title": "Dual Port Muffler Cover 1128 140 0607 For 044 046 MS440 MS460 1128 140 0607",
+          "mpn": "1128 140 0607, 1128 140 0604",
+          "primary_reason": "CONFLICTING_MPN",
+          "reason_codes": [
+            "CONFLICTING_MPN",
+            "CONTRADICTORY_MATCH"
+          ]
+        }
+      ],
+      "reused_existing_candidates": [
+        {
+          "item_id": "v1|277604707021|0",
+          "marketplace": "EBAY_NL",
+          "title": "STIHL Genuine 044 MS440 Muffler with Spark Arrestor Screen  # 1128 140 0607",
+          "decision": "REVIEW",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "evidence_reused_from_registry": false,
+          "offer": null
+        }
+      ],
+      "errors": [],
+      "quota": {}
+    },
+    {
+      "part_number": "42380302008",
+      "rank": 469,
+      "phase122_category": "D",
+      "part_description": "Zuiger Ø 50 mm",
+      "status": "REVIEW",
+      "unfinished": false,
+      "resumed_from_checkpoint": false,
+      "api_calls": 2,
+      "raw_results": 22,
+      "active": 0,
+      "review": 1,
+      "rejected": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "active_candidates": [],
+      "review_candidates": [
+        {
+          "item_id": "v1|334717579446|0",
+          "marketplace": "EBAY_NL",
+          "title": "STIHL 4238 030 2008 Piston 50mm TS 410 410-A 420 420-A 440-A",
+          "mpn": "",
+          "seller_name": "nunormtech",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": true,
+            "source": "GET_ITEM"
+          }
+        }
+      ],
+      "rejected_candidates": [],
+      "reused_existing_candidates": [
+        {
+          "item_id": "v1|334717579446|0",
+          "marketplace": "EBAY_NL",
+          "title": "STIHL 4238 030 2008 Piston 50mm TS 410 410-A 420 420-A 440-A",
+          "decision": "REVIEW",
+          "first_blocking_step": "SHIPPING_NOT_CONFIRMED",
+          "reason_codes": [
+            "SHIPPING_NOT_CONFIRMED"
+          ],
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "evidence_reused_from_registry": false,
+          "offer": null
+        }
+      ],
+      "errors": [],
+      "quota": {}
+    },
+    {
+      "part_number": "42381290901",
+      "rank": 470,
+      "phase122_category": "D",
+      "part_description": "Pakking",
+      "status": "REVIEW",
+      "unfinished": false,
+      "resumed_from_checkpoint": false,
+      "api_calls": 2,
+      "raw_results": 4,
+      "active": 0,
+      "review": 2,
+      "rejected": 1,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "active_candidates": [],
+      "review_candidates": [
+        {
+          "item_id": "v1|225905393973|0",
+          "marketplace": "EBAY_NL",
+          "title": "NEW OEM STIHL  Gasket 4238 129 0901",
+          "mpn": "",
+          "seller_name": "cycleshack_ms",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": false
+          }
+        },
+        {
+          "item_id": "v1|156266933112|0",
+          "marketplace": "EBAY_NL",
+          "title": "NEW OEM STIHL  Gasket 4238 129 0901",
+          "mpn": "",
+          "seller_name": "acmeonline.con",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": false
+          }
+        }
+      ],
+      "rejected_candidates": [
+        {
+          "item_id": "v1|196949195831|0",
+          "marketplace": "EBAY_NL",
+          "title": "STIHL 4238 129 0901 Gasket FITS TS 410, TS420 OEM",
+          "mpn": "1130 129 0901, 11301290901",
+          "primary_reason": "CONFLICTING_MPN",
+          "reason_codes": [
+            "CONFLICTING_MPN",
+            "CONTRADICTORY_MATCH"
+          ]
+        }
+      ],
+      "reused_existing_candidates": [
+        {
+          "item_id": "v1|225905393973|0",
+          "marketplace": "EBAY_NL",
+          "title": "NEW OEM STIHL  Gasket 4238 129 0901",
+          "decision": "REVIEW",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "evidence_reused_from_registry": false,
+          "offer": null
+        }
+      ],
+      "errors": [],
+      "quota": {}
+    },
+    {
+      "part_number": "42381416300",
+      "rank": 471,
+      "phase122_category": "D",
+      "part_description": "Luchtgeleider",
+      "status": "REVIEW",
+      "unfinished": false,
+      "resumed_from_checkpoint": false,
+      "api_calls": 2,
+      "raw_results": 5,
+      "active": 0,
+      "review": 2,
+      "rejected": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "active_candidates": [],
+      "review_candidates": [
+        {
+          "item_id": "v1|178476473275|0",
+          "marketplace": "EBAY_NL",
+          "title": "Stihl Ts420 Air Baffle Cover Used -genuine- 4238 141 6300",
+          "mpn": "",
+          "seller_name": "marcorusso75",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": true,
+            "source": "GET_ITEM"
+          }
+        },
+        {
+          "item_id": "v1|336394265128|0",
+          "marketplace": "EBAY_NL",
+          "title": "OEM Stihl Air Baffle Cover for TS410 TS420 Cut-off Saws (4238 141 6300)",
+          "mpn": "",
+          "seller_name": "coch-17",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": false
+          }
+        }
+      ],
+      "rejected_candidates": [],
+      "reused_existing_candidates": [
+        {
+          "item_id": "v1|336394265128|0",
+          "marketplace": "EBAY_NL",
+          "title": "OEM Stihl Air Baffle Cover for TS410 TS420 Cut-off Saws (4238 141 6300)",
+          "decision": "REVIEW",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "evidence_reused_from_registry": false,
+          "offer": null
+        }
+      ],
+      "errors": [],
+      "quota": {}
+    },
+    {
+      "part_number": "42447109006",
+      "rank": 472,
+      "phase122_category": "D",
+      "part_description": "Draaggordel",
+      "status": "REVIEW",
+      "unfinished": false,
+      "resumed_from_checkpoint": false,
+      "api_calls": 2,
+      "raw_results": 20,
+      "active": 0,
+      "review": 3,
+      "rejected": 1,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "active_candidates": [],
+      "review_candidates": [
+        {
+          "item_id": "v1|185783591395|0",
+          "marketplace": "EBAY_NL",
+          "title": "STIHL (1) Shoulder Harness Strap BR350 BR430 BR450 4244-710-9006 Genuine OEM",
+          "mpn": "",
+          "seller_name": "qualitytools4sale",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": false
+          }
+        },
+        {
+          "item_id": "v1|185783589917|0",
+          "marketplace": "EBAY_NL",
+          "title": "STIHL (2) Shoulder Harness Strap BR350 BR430 BR450 4244-710-9006 Genuine OEM",
+          "mpn": "",
+          "seller_name": "qualitytools4sale",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": false
+          }
+        },
+        {
+          "item_id": "v1|185505078400|0",
+          "marketplace": "EBAY_NL",
+          "title": "STIHL (1) Shoulder Harness Strap BR350 BR430 BR450 4244-710-9006 Genuine OEM",
+          "mpn": "",
+          "seller_name": "qualitytools4sale",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": false
+          }
+        }
+      ],
+      "rejected_candidates": [
+        {
+          "item_id": "v1|185505081861|0",
+          "marketplace": "EBAY_NL",
+          "title": "STIHL (2) Shoulder Harness Strap BR350 BR430 BR450 4244-710-9006 Genuine OEM",
+          "mpn": "4244-710-9005 42447109005 4244 710 9005, 4244 710 9001 42447109001 4244-710-9001, 4244-710-9006 42447109006 4244 710 9006",
+          "primary_reason": "CONFLICTING_MPN",
+          "reason_codes": [
+            "CONFLICTING_MPN",
+            "CONTRADICTORY_MATCH"
+          ]
+        }
+      ],
+      "reused_existing_candidates": [
+        {
+          "item_id": "v1|185505078400|0",
+          "marketplace": "EBAY_NL",
+          "title": "STIHL (1) Shoulder Harness Strap BR350 BR430 BR450 4244-710-9006 Genuine OEM",
+          "decision": "REVIEW",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "evidence_reused_from_registry": false,
+          "offer": null
+        }
+      ],
+      "errors": [],
+      "quota": {}
+    },
+    {
+      "part_number": "42447407101",
+      "rank": 473,
+      "phase122_category": "D",
+      "part_description": "Antistatische draad",
+      "status": "REVIEW",
+      "unfinished": false,
+      "resumed_from_checkpoint": false,
+      "api_calls": 2,
+      "raw_results": 1,
+      "active": 0,
+      "review": 1,
+      "rejected": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "active_candidates": [],
+      "review_candidates": [
+        {
+          "item_id": "v1|177740590118|0",
+          "marketplace": "EBAY_NL",
+          "title": "ANTISTATIC WIRE SR 450 - 4244 740 7101 - 4244 740 7101/ Bin 19/20",
+          "mpn": "",
+          "seller_name": "mari19892010",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": true,
+            "source": "GET_ITEM"
+          }
+        }
+      ],
+      "rejected_candidates": [],
+      "reused_existing_candidates": [
+        {
+          "item_id": "v1|177740590118|0",
+          "marketplace": "EBAY_NL",
+          "title": "ANTISTATIC WIRE SR 450 - 4244 740 7101 - 4244 740 7101/ Bin 19/20",
+          "decision": "REVIEW",
+          "first_blocking_step": "SHIPPING_NOT_CONFIRMED",
+          "reason_codes": [
+            "SHIPPING_NOT_CONFIRMED"
+          ],
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "evidence_reused_from_registry": false,
+          "offer": null
+        }
+      ],
+      "errors": [],
+      "quota": {}
+    },
+    {
+      "part_number": "48117603501",
+      "rank": 474,
+      "phase122_category": "D",
+      "part_description": "Zuigbuis",
+      "status": "REVIEW",
+      "unfinished": false,
+      "resumed_from_checkpoint": false,
+      "api_calls": 2,
+      "raw_results": 1,
+      "active": 0,
+      "review": 1,
+      "rejected": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "active_candidates": [],
+      "review_candidates": [
+        {
+          "item_id": "v1|175799879436|0",
+          "marketplace": "EBAY_NL",
+          "title": "STIHL BGE 61/ 71 Suction Tube #4811 760 3501 \" Missing Half Of The Tube\"",
+          "mpn": "",
+          "seller_name": "mari19892010",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": true,
+            "source": "REGISTRY"
+          }
+        }
+      ],
+      "rejected_candidates": [],
+      "reused_existing_candidates": [
+        {
+          "item_id": "v1|175799879436|0",
+          "marketplace": "EBAY_NL",
+          "title": "STIHL BGE 61/ 71 Suction Tube #4811 760 3501 \" Missing Half Of The Tube\"",
+          "decision": "REVIEW",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "evidence_reused_from_registry": true,
+          "offer": null
+        }
+      ],
+      "errors": [],
+      "quota": {}
+    },
+    {
+      "part_number": "48117923700",
+      "rank": 475,
+      "phase122_category": "D",
+      "part_description": "Klikhendel",
+      "status": "REVIEW",
+      "unfinished": false,
+      "resumed_from_checkpoint": false,
+      "api_calls": 2,
+      "raw_results": 1,
+      "active": 0,
+      "review": 1,
+      "rejected": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "active_candidates": [],
+      "review_candidates": [
+        {
+          "item_id": "v1|234978216264|0",
+          "marketplace": "EBAY_NL",
+          "title": "Genuine STIHL OEM Detent Lever BGE71 BGE81 4811-792-3700",
+          "mpn": "",
+          "seller_name": "woodchucksbc",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": true,
+            "source": "GET_ITEM"
+          }
+        }
+      ],
+      "rejected_candidates": [],
+      "reused_existing_candidates": [
+        {
+          "item_id": "v1|234978216264|0",
+          "marketplace": "EBAY_NL",
+          "title": "Genuine STIHL OEM Detent Lever BGE71 BGE81 4811-792-3700",
+          "decision": "REVIEW",
+          "first_blocking_step": "SHIPPING_NOT_CONFIRMED",
+          "reason_codes": [
+            "SHIPPING_NOT_CONFIRMED"
+          ],
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "evidence_reused_from_registry": false,
+          "offer": null
+        }
+      ],
+      "errors": [],
+      "quota": {}
+    }
+  ]
+}

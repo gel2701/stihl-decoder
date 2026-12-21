@@ -1,0 +1,3182 @@
+{
+  "schema_version": "phase125-live-batch-v1",
+  "phase": "125",
+  "batch_id": "batch_24",
+  "batch_number": 24,
+  "batch_size": 25,
+  "generated_at": "2026-12-18T02:19:11.955Z",
+  "parts_requested": 25,
+  "parts_processed": 10,
+  "skipped_complete": 0,
+  "stopped_reason": "QUOTA_BUDGET_REACHED",
+  "quota_before": {
+    "measured_at": "2026-12-18T02:18:51.439Z",
+    "source": "eBay Developer Analytics API /developer/analytics/v1_beta/rate_limit",
+    "status": "OK",
+    "http_status": 200,
+    "browse": [
+      {
+        "api": "Browse",
+        "resource": "buy.browse",
+        "count": 4850,
+        "limit": 5000,
+        "remaining": 150,
+        "reset": "2026-12-18T08:00:00.000Z",
+        "time_window_seconds": 86400
+      },
+      {
+        "api": "Browse",
+        "resource": "buy.browse.item.bulk",
+        "count": 0,
+        "limit": 5000,
+        "remaining": 5000,
+        "reset": "2026-12-18T08:00:00.000Z",
+        "time_window_seconds": 86400
+      }
+    ],
+    "search_quota": {
+      "api": "Browse",
+      "resource": "buy.browse",
+      "count": 4850,
+      "limit": 5000,
+      "remaining": 150,
+      "reset": "2026-12-18T08:00:00.000Z",
+      "time_window_seconds": 86400
+    },
+    "item_bulk_quota": {
+      "api": "Browse",
+      "resource": "buy.browse.item.bulk",
+      "count": 0,
+      "limit": 5000,
+      "remaining": 5000,
+      "reset": "2026-12-18T08:00:00.000Z",
+      "time_window_seconds": 86400
+    },
+    "blocked": false,
+    "resume_after": "2026-12-18T08:00:00.000Z",
+    "error": null
+  },
+  "quota_after": {
+    "measured_at": "2026-12-18T02:19:11.625Z",
+    "source": "eBay Developer Analytics API /developer/analytics/v1_beta/rate_limit",
+    "status": "OK",
+    "http_status": 200,
+    "browse": [
+      {
+        "api": "Browse",
+        "resource": "buy.browse",
+        "count": 4880,
+        "limit": 5000,
+        "remaining": 120,
+        "reset": "2026-12-18T08:00:00.000Z",
+        "time_window_seconds": 86400
+      },
+      {
+        "api": "Browse",
+        "resource": "buy.browse.item.bulk",
+        "count": 0,
+        "limit": 5000,
+        "remaining": 5000,
+        "reset": "2026-12-18T08:00:00.000Z",
+        "time_window_seconds": 86400
+      }
+    ],
+    "search_quota": {
+      "api": "Browse",
+      "resource": "buy.browse",
+      "count": 4880,
+      "limit": 5000,
+      "remaining": 120,
+      "reset": "2026-12-18T08:00:00.000Z",
+      "time_window_seconds": 86400
+    },
+    "item_bulk_quota": {
+      "api": "Browse",
+      "resource": "buy.browse.item.bulk",
+      "count": 0,
+      "limit": 5000,
+      "remaining": 5000,
+      "reset": "2026-12-18T08:00:00.000Z",
+      "time_window_seconds": 86400
+    },
+    "blocked": false,
+    "resume_after": "2026-12-18T08:00:00.000Z",
+    "error": null
+  },
+  "quota_remaining_before": 150,
+  "quota_remaining_after": 120,
+  "reserve_calls": 120,
+  "usable_batch_budget": 30,
+  "calls_this_batch": 30,
+  "active_offers_this_batch": 6,
+  "active_parts_this_batch": 6,
+  "run_store": {
+    "path": "output/phase125/live/run_store.json",
+    "write": {
+      "written": 6,
+      "added": 6,
+      "updated": 0,
+      "preserved": 137,
+      "rejected": 0,
+      "conflicts": 0,
+      "metrics": {
+        "total": 143,
+        "active": 143
+      }
+    },
+    "active_offers": 143,
+    "active_parts": 143
+  },
+  "decisions": {
+    "ACCEPT": 6,
+    "REVIEW": 4,
+    "DEFERRED_QUOTA": 1
+  },
+  "part_results": [
+    {
+      "part_number": "42827922900",
+      "phase125_group": "P1",
+      "rank": 577,
+      "checkpoint_status": "COMPLETED_LIVE",
+      "checkpoint_complete": true,
+      "status": "ACCEPT",
+      "unfinished": false,
+      "resumed_from_checkpoint": true,
+      "search_targets": [
+        "EBAY_NL:DE",
+        "EBAY_DE:DE"
+      ],
+      "api_calls": 2,
+      "search_calls": 2,
+      "get_item_calls": 1,
+      "total_calls": 3,
+      "raw_results": 10,
+      "active": 1,
+      "review": 3,
+      "rejected": 6,
+      "evidence_enriched": 1,
+      "evidence_reused": 0,
+      "active_candidates": [
+        {
+          "part_number": "42827922900",
+          "marketplace": "EBAY_NL",
+          "marketplaceId": "EBAY_NL",
+          "vendor": "ALL",
+          "decision": "ACCEPT",
+          "status": "ACTIVE",
+          "match_type": "EXACT_MPN",
+          "match_basis": "MPN_EXACT",
+          "item_id": "v1|158133739940|0",
+          "title": "Genuine STIHL OEM Bearing Plug (AV Mount) 4282-792-2900 BR500 BR550 BR600 BR700",
+          "mpn": "4282 792 2900",
+          "brand": "STIHL",
+          "manufacturer": "",
+          "gtin": "Does not apply",
+          "seller_name": "heke-2872",
+          "price": 8.92,
+          "item_price": 8.92,
+          "currency": "EUR",
+          "shipping_cost": 19.92,
+          "shipping_cost_nl": 19.92,
+          "shipping_cost_de": null,
+          "ships_to_nl": true,
+          "ships_to_de": false,
+          "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+          "shipping_status_de": "SHIPS_TO_DE_CONFIRMED",
+          "shipping_evidence": {
+            "checked_at": "2026-12-18T02:18:53.491Z",
+            "delivery_country": "NL",
+            "confirmed": true,
+            "delivered": true,
+            "confirmed_at": "2026-12-18T02:18:53.491Z",
+            "destinations": [
+              "NL"
+            ],
+            "explicit_destinations": [],
+            "excluded_destinations": [],
+            "browse_delivery": null,
+            "sources": [
+              {
+                "source": "ITEM_SHIPPING_OPTIONS",
+                "delivery_country": "NL",
+                "destinations": [
+                  "NL"
+                ],
+                "confirmed": true,
+                "checked_at": "2026-12-18T02:18:53.491Z"
+              }
+            ],
+            "status_source": "ITEM_SHIPPING_OPTIONS"
+          },
+          "shipping_evidence_de": {
+            "checked_at": "2026-12-18T02:18:53.491Z",
+            "delivery_country": "DE",
+            "confirmed": true,
+            "delivered": true,
+            "confirmed_at": "2026-12-18T02:18:52.095Z",
+            "destinations": [
+              "NL"
+            ],
+            "explicit_destinations": [],
+            "excluded_destinations": [],
+            "browse_delivery": {
+              "source": "BROWSE_DELIVERY_COUNTRY_FILTER",
+              "delivery_country": "DE",
+              "filter": "deliveryCountry:DE",
+              "marketplace": "EBAY_NL",
+              "api_status": 200,
+              "confirmed": true,
+              "confirmed_at": "2026-12-18T02:18:52.095Z",
+              "item_count": 8,
+              "queries": [
+                "4282 792 2900"
+              ],
+              "end_user_context": "affiliateCampaignId=5339245312,contextualLocation=country%3DDE%2Czip%3D10115"
+            },
+            "sources": [
+              {
+                "source": "BROWSE_DELIVERY_COUNTRY_FILTER",
+                "delivery_country": "DE",
+                "filter": "deliveryCountry:DE",
+                "marketplace": "EBAY_NL",
+                "api_status": 200,
+                "confirmed": true,
+                "confirmed_at": "2026-12-18T02:18:52.095Z",
+                "reused": true
+              }
+            ],
+            "status_source": "BROWSE_DELIVERY_COUNTRY_FILTER"
+          },
+          "last_shipping_verified_de": null,
+          "shipping_nl_decision": "SHIPS_TO_NL_CONFIRMED",
+          "shipping_de_decision": "SHIPS_TO_DE_CONFIRMED",
+          "shipping_nl_evidence": {
+            "checked_at": "2026-12-18T02:18:53.491Z",
+            "delivery_country": "NL",
+            "confirmed": true,
+            "delivered": true,
+            "confirmed_at": "2026-12-18T02:18:53.491Z",
+            "destinations": [
+              "NL"
+            ],
+            "explicit_destinations": [],
+            "excluded_destinations": [],
+            "browse_delivery": null,
+            "sources": [
+              {
+                "source": "ITEM_SHIPPING_OPTIONS",
+                "delivery_country": "NL",
+                "destinations": [
+                  "NL"
+                ],
+                "confirmed": true,
+                "checked_at": "2026-12-18T02:18:53.491Z"
+              }
+            ],
+            "status_source": "ITEM_SHIPPING_OPTIONS"
+          },
+          "shipping_de_evidence": {
+            "checked_at": "2026-12-18T02:18:53.491Z",
+            "delivery_country": "DE",
+            "confirmed": true,
+            "delivered": true,
+            "confirmed_at": "2026-12-18T02:18:52.095Z",
+            "destinations": [
+              "NL"
+            ],
+            "explicit_destinations": [],
+            "excluded_destinations": [],
+            "browse_delivery": {
+              "source": "BROWSE_DELIVERY_COUNTRY_FILTER",
+              "delivery_country": "DE",
+              "filter": "deliveryCountry:DE",
+              "marketplace": "EBAY_NL",
+              "api_status": 200,
+              "confirmed": true,
+              "confirmed_at": "2026-12-18T02:18:52.095Z",
+              "item_count": 8,
+              "queries": [
+                "4282 792 2900"
+              ],
+              "end_user_context": "affiliateCampaignId=5339245312,contextualLocation=country%3DDE%2Czip%3D10115"
+            },
+            "sources": [
+              {
+                "source": "BROWSE_DELIVERY_COUNTRY_FILTER",
+                "delivery_country": "DE",
+                "filter": "deliveryCountry:DE",
+                "marketplace": "EBAY_NL",
+                "api_status": 200,
+                "confirmed": true,
+                "confirmed_at": "2026-12-18T02:18:52.095Z",
+                "reused": true
+              }
+            ],
+            "status_source": "BROWSE_DELIVERY_COUNTRY_FILTER"
+          },
+          "shipping_destinations_nl": [
+            "NL"
+          ],
+          "shipping_nl_publishable": true,
+          "shipping_de_publishable": false,
+          "condition": "New",
+          "item_url": "https://www.ebay.nl/itm/158133739940?_skw=4282+792+2900&hash=item24d18161a4%3Ag%3ARugAAeSwcQBqatfk&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049",
+          "affiliate_url": "https://www.ebay.nl/itm/158133739940?_skw=4282+792+2900&hash=item24d18161a4%3Ag%3ARugAAeSwcQBqatfk&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049",
+          "itemAffiliateWebUrl": "https://www.ebay.nl/itm/158133739940?_skw=4282+792+2900&hash=item24d18161a4%3Ag%3ARugAAeSwcQBqatfk&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049",
+          "evidence": {
+            "product": {
+              "match_type": "EXACT_MPN",
+              "corroboration": [
+                {
+                  "source": "LISTING_MPN",
+                  "detail": "4282 792 2900",
+                  "matched": [
+                    "42827922900"
+                  ]
+                }
+              ],
+              "contradictory_part_numbers": []
+            },
+            "shipping": {
+              "checked_at": "2026-12-18T02:18:53.491Z",
+              "delivery_country": "NL",
+              "confirmed": true,
+              "delivered": true,
+              "confirmed_at": "2026-12-18T02:18:53.491Z",
+              "destinations": [
+                "NL"
+              ],
+              "explicit_destinations": [],
+              "excluded_destinations": [],
+              "browse_delivery": null,
+              "sources": [
+                {
+                  "source": "ITEM_SHIPPING_OPTIONS",
+                  "delivery_country": "NL",
+                  "destinations": [
+                    "NL"
+                  ],
+                  "confirmed": true,
+                  "checked_at": "2026-12-18T02:18:53.491Z"
+                }
+              ],
+              "status_source": "ITEM_SHIPPING_OPTIONS"
+            },
+            "shipping_de": {
+              "checked_at": "2026-12-18T02:18:53.491Z",
+              "delivery_country": "DE",
+              "confirmed": true,
+              "delivered": true,
+              "confirmed_at": "2026-12-18T02:18:52.095Z",
+              "destinations": [
+                "NL"
+              ],
+              "explicit_destinations": [],
+              "excluded_destinations": [],
+              "browse_delivery": {
+                "source": "BROWSE_DELIVERY_COUNTRY_FILTER",
+                "delivery_country": "DE",
+                "filter": "deliveryCountry:DE",
+                "marketplace": "EBAY_NL",
+                "api_status": 200,
+                "confirmed": true,
+                "confirmed_at": "2026-12-18T02:18:52.095Z",
+                "item_count": 8,
+                "queries": [
+                  "4282 792 2900"
+                ],
+                "end_user_context": "affiliateCampaignId=5339245312,contextualLocation=country%3DDE%2Czip%3D10115"
+              },
+              "sources": [
+                {
+                  "source": "BROWSE_DELIVERY_COUNTRY_FILTER",
+                  "delivery_country": "DE",
+                  "filter": "deliveryCountry:DE",
+                  "marketplace": "EBAY_NL",
+                  "api_status": 200,
+                  "confirmed": true,
+                  "confirmed_at": "2026-12-18T02:18:52.095Z",
+                  "reused": true
+                }
+              ],
+              "status_source": "BROWSE_DELIVERY_COUNTRY_FILTER"
+            },
+            "affiliate": {
+              "campaign_id": "5339245312",
+              "url_source": "itemAffiliateWebUrl"
+            }
+          },
+          "evidence_gaps": [],
+          "checked_at": "2026-12-18T02:18:53.491Z",
+          "validation_confidence": 0.98,
+          "enrichment": "GET_ITEM",
+          "source": "PHASE125_LIVE_CHECKPOINT_RESUME",
+          "commercial_priority": {
+            "group": "P1",
+            "rank": 577
+          }
+        }
+      ],
+      "review_candidates": [
+        {
+          "item_id": "v1|155371758470|0",
+          "marketplace": "EBAY_NL",
+          "title": "Genuine STIHL OEM Bearing Plug 4282 792 2900",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "DE_AFFILIATE_URL_UNAVAILABLE",
+          "reason_codes": [
+            "DE_AFFILIATE_URL_UNAVAILABLE"
+          ],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION",
+            "SHIPPING_TO_NL"
+          ],
+          "shipping_nl_decision": "SHIPPING_UNKNOWN",
+          "shipping_de_decision": "SHIPS_TO_DE_CONFIRMED"
+        },
+        {
+          "item_id": "v1|155130867327|0",
+          "marketplace": "EBAY_DE",
+          "title": "Stihl Ersatzteil Lagerstopfen 4282-792-2900",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION",
+            "SHIPPING_TO_NL"
+          ],
+          "shipping_nl_decision": "SHIPPING_UNKNOWN",
+          "shipping_de_decision": "SHIPS_TO_DE_CONFIRMED"
+        },
+        {
+          "item_id": "v1|356556497070|0",
+          "marketplace": "EBAY_DE",
+          "title": "STIHL LAGERSTOPFEN 4282 792 2900 | 795711618919",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION",
+            "SHIPPING_TO_NL"
+          ],
+          "shipping_nl_decision": "SHIPPING_UNKNOWN",
+          "shipping_de_decision": "SHIPS_TO_DE_CONFIRMED"
+        }
+      ],
+      "errors": []
+    },
+    {
+      "part_number": "11303506200",
+      "phase125_group": "P1",
+      "rank": 578,
+      "checkpoint_status": "COMPLETED_LIVE",
+      "checkpoint_complete": true,
+      "status": "REVIEW",
+      "unfinished": false,
+      "resumed_from_checkpoint": true,
+      "search_targets": [
+        "EBAY_NL:DE",
+        "EBAY_DE:DE"
+      ],
+      "api_calls": 2,
+      "search_calls": 2,
+      "get_item_calls": 1,
+      "total_calls": 3,
+      "raw_results": 20,
+      "active": 0,
+      "review": 18,
+      "rejected": 2,
+      "evidence_enriched": 1,
+      "evidence_reused": 0,
+      "active_candidates": [],
+      "review_candidates": [
+        {
+          "item_id": "v1|128143835424|0",
+          "marketplace": "EBAY_NL",
+          "title": "REPLACES 1130-350-6200 FUEL PUMP FITS STIHL NHC 203-5931 ROT 12997",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [
+            "DE_AFFILIATE_URL_UNAVAILABLE"
+          ],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "shipping_nl_decision": "SHIPS_TO_NL_CONFIRMED",
+          "shipping_de_decision": "SHIPS_TO_DE_CONFIRMED"
+        },
+        {
+          "item_id": "v1|800074748868|0",
+          "marketplace": "EBAY_NL",
+          "title": "Stihl Primer Bulb 1130-350-6200 - Better than OEM Standards, Fits BR500 BR600",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "DE_AFFILIATE_URL_UNAVAILABLE",
+          "reason_codes": [
+            "DE_AFFILIATE_URL_UNAVAILABLE"
+          ],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION",
+            "SHIPPING_TO_NL"
+          ],
+          "shipping_nl_decision": "SHIPPING_UNKNOWN",
+          "shipping_de_decision": "SHIPS_TO_DE_CONFIRMED"
+        },
+        {
+          "item_id": "v1|234836541954|0",
+          "marketplace": "EBAY_NL",
+          "title": "Stihl OEM Fuel Pump Primer 1130-350-6200 BR 500 550 600 TS 700 800 210 #GM-N5D2",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "DE_AFFILIATE_URL_UNAVAILABLE",
+          "reason_codes": [
+            "DE_AFFILIATE_URL_UNAVAILABLE"
+          ],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION",
+            "SHIPPING_TO_NL"
+          ],
+          "shipping_nl_decision": "SHIPPING_UNKNOWN",
+          "shipping_de_decision": "SHIPS_TO_DE_CONFIRMED"
+        },
+        {
+          "item_id": "v1|237097194054|0",
+          "marketplace": "EBAY_NL",
+          "title": "Stihl Primer Bulb 1130-350-6200 - Better than OEM Standards, Fits BR500 BR600",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "DE_AFFILIATE_URL_UNAVAILABLE",
+          "reason_codes": [
+            "DE_AFFILIATE_URL_UNAVAILABLE"
+          ],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION",
+            "SHIPPING_TO_NL"
+          ],
+          "shipping_nl_decision": "SHIPPING_UNKNOWN",
+          "shipping_de_decision": "SHIPS_TO_DE_CONFIRMED"
+        },
+        {
+          "item_id": "v1|193773242571|0",
+          "marketplace": "EBAY_NL",
+          "title": "5 X Snap In Primer Bulb For STIHL BR500 BR550  Blowers 1130 350 6200",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "DE_AFFILIATE_URL_UNAVAILABLE",
+          "reason_codes": [
+            "DE_AFFILIATE_URL_UNAVAILABLE"
+          ],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION",
+            "SHIPPING_TO_NL"
+          ],
+          "shipping_nl_decision": "SHIPPING_UNKNOWN",
+          "shipping_de_decision": "SHIPS_TO_DE_CONFIRMED"
+        },
+        {
+          "item_id": "v1|920068322355|666845604774",
+          "marketplace": "EBAY_NL",
+          "title": "1130 350 6200 Ölbecher kompatibel mit für BG55 BG65 BG66 BG75 BG86 Einheiten",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "DE_AFFILIATE_URL_UNAVAILABLE",
+          "reason_codes": [
+            "DE_AFFILIATE_URL_UNAVAILABLE"
+          ],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION",
+            "SHIPPING_TO_NL"
+          ],
+          "shipping_nl_decision": "SHIPPING_UNKNOWN",
+          "shipping_de_decision": "SHIPS_TO_DE_CONFIRMED"
+        },
+        {
+          "item_id": "v1|193850959152|0",
+          "marketplace": "EBAY_NL",
+          "title": "GENUINE STIHL PRIMER BULB BR500 BR550 BR600 TS700 1130 350 6200 BACKPACK BLOWER",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "DE_AFFILIATE_URL_UNAVAILABLE",
+          "reason_codes": [
+            "DE_AFFILIATE_URL_UNAVAILABLE"
+          ],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION",
+            "SHIPPING_TO_NL"
+          ],
+          "shipping_nl_decision": "SHIPPING_UNKNOWN",
+          "shipping_de_decision": "SHIPS_TO_DE_CONFIRMED"
+        },
+        {
+          "item_id": "v1|960319278757|0",
+          "marketplace": "EBAY_NL",
+          "title": "2x Primer Bulb for Stihl BR600 BR550 Backpack Blower 1130 350 6200",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "DE_AFFILIATE_URL_UNAVAILABLE",
+          "reason_codes": [
+            "DE_AFFILIATE_URL_UNAVAILABLE"
+          ],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION",
+            "SHIPPING_TO_NL"
+          ],
+          "shipping_nl_decision": "SHIPPING_UNKNOWN",
+          "shipping_de_decision": "SHIPS_TO_DE_CONFIRMED"
+        },
+        {
+          "item_id": "v1|168763290267|0",
+          "marketplace": "EBAY_NL",
+          "title": "Stihl Primer Bulb 1130 350 6200 OEM",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "DE_AFFILIATE_URL_UNAVAILABLE",
+          "reason_codes": [
+            "DE_AFFILIATE_URL_UNAVAILABLE"
+          ],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION",
+            "SHIPPING_TO_NL"
+          ],
+          "shipping_nl_decision": "SHIPPING_UNKNOWN",
+          "shipping_de_decision": "SHIPS_TO_DE_CONFIRMED"
+        },
+        {
+          "item_id": "v1|355543885282|0",
+          "marketplace": "EBAY_DE",
+          "title": "STIHL KRAFTSTOFFPUMPE 1130 350 6200 | 795711530679",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION",
+            "SHIPPING_TO_NL"
+          ],
+          "shipping_nl_decision": "SHIPPING_UNKNOWN",
+          "shipping_de_decision": "SHIPS_TO_DE_CONFIRMED"
+        },
+        {
+          "item_id": "v1|117079277622|417125846795",
+          "marketplace": "EBAY_DE",
+          "title": "1130 350 6200 Ölbecher kompatibel mit für BG55 BG65 BG66 BG75 BG86 Einheiten",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION",
+            "SHIPPING_TO_NL"
+          ],
+          "shipping_nl_decision": "SHIPPING_UNKNOWN",
+          "shipping_de_decision": "SHIPS_TO_DE_CONFIRMED"
+        },
+        {
+          "item_id": "v1|188378780770|695902280702",
+          "marketplace": "EBAY_DE",
+          "title": "?lbecher Ersatz 1130-350-6200 Direkter Ersatz f��r Pumpenschmierung",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION",
+            "SHIPPING_TO_NL"
+          ],
+          "shipping_nl_decision": "SHIPPING_UNKNOWN",
+          "shipping_de_decision": "SHIPS_TO_DE_CONFIRMED"
+        },
+        {
+          "item_id": "v1|375593436758|0",
+          "marketplace": "EBAY_DE",
+          "title": "GRANIT Primerkolben passend für Stihl | 1130 350 6200,12997 | 40271430",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION",
+            "SHIPPING_TO_NL"
+          ],
+          "shipping_nl_decision": "SHIPPING_UNKNOWN",
+          "shipping_de_decision": "SHIPS_TO_DE_CONFIRMED"
+        },
+        {
+          "item_id": "v1|357648031960|0",
+          "marketplace": "EBAY_DE",
+          "title": "* SALE * Stihl KRAFTSTOFFPUMPE  | 1130 350 6200 | 795711530679",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION",
+            "SHIPPING_TO_NL"
+          ],
+          "shipping_nl_decision": "SHIPPING_UNKNOWN",
+          "shipping_de_decision": "SHIPS_TO_DE_CONFIRMED"
+        },
+        {
+          "item_id": "v1|920068322355|666845604774",
+          "marketplace": "EBAY_DE",
+          "title": "1130 350 6200 Ölbecher kompatibel mit für BG55 BG65 BG66 BG75 BG86 Einheiten",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION",
+            "SHIPPING_TO_NL"
+          ],
+          "shipping_nl_decision": "SHIPPING_UNKNOWN",
+          "shipping_de_decision": "SHIPS_TO_DE_CONFIRMED"
+        },
+        {
+          "item_id": "v1|327507444572|0",
+          "marketplace": "EBAY_DE",
+          "title": "Für Primer Birne 1130-350-6200 Ersatz für BR500 BR550 BR600 Gebläse",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION",
+            "SHIPPING_TO_NL"
+          ],
+          "shipping_nl_decision": "SHIPPING_UNKNOWN",
+          "shipping_de_decision": "SHIPS_TO_DE_CONFIRMED"
+        },
+        {
+          "item_id": "v1|116455673123|0",
+          "marketplace": "EBAY_DE",
+          "title": "Rotary 12997 Kraftstoffpumpe Primer für BR500 Gebläse - ersetzt 1130-350-6200",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION",
+            "SHIPPING_TO_NL"
+          ],
+          "shipping_nl_decision": "SHIPPING_UNKNOWN",
+          "shipping_de_decision": "SHIPS_TO_DE_CONFIRMED"
+        },
+        {
+          "item_id": "v1|198871901074|0",
+          "marketplace": "EBAY_DE",
+          "title": "Für Primer Birne 1130-350-6200 Ersatz für BR500 BR550 BR600 Gebläse",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION",
+            "SHIPPING_TO_NL"
+          ],
+          "shipping_nl_decision": "SHIPPING_UNKNOWN",
+          "shipping_de_decision": "SHIPS_TO_DE_CONFIRMED"
+        }
+      ],
+      "errors": []
+    },
+    {
+      "part_number": "41800380801",
+      "phase125_group": "P1",
+      "rank": 579,
+      "checkpoint_status": "COMPLETED_LIVE",
+      "checkpoint_complete": true,
+      "status": "ACCEPT",
+      "unfinished": false,
+      "resumed_from_checkpoint": true,
+      "search_targets": [
+        "EBAY_NL:DE",
+        "EBAY_DE:DE"
+      ],
+      "api_calls": 2,
+      "search_calls": 2,
+      "get_item_calls": 1,
+      "total_calls": 3,
+      "raw_results": 9,
+      "active": 1,
+      "review": 8,
+      "rejected": 0,
+      "evidence_enriched": 1,
+      "evidence_reused": 0,
+      "active_candidates": [
+        {
+          "part_number": "41800380801",
+          "marketplace": "EBAY_NL",
+          "marketplaceId": "EBAY_NL",
+          "vendor": "ALL",
+          "decision": "ACCEPT",
+          "status": "ACTIVE",
+          "match_type": "EXACT_MPN",
+          "match_basis": "MPN_EXACT",
+          "item_id": "v1|185847451790|0",
+          "title": "STIHL Timing Pin BR500 BR600 BR700 BR800 FS91 4180-038-0801 Genuine OEM",
+          "mpn": "4180-038-0801 41800380801 4180 038 0801",
+          "brand": "STIHL",
+          "manufacturer": "",
+          "gtin": null,
+          "seller_name": "qualitytools4sale",
+          "price": 7.75,
+          "item_price": 7.75,
+          "currency": "EUR",
+          "shipping_cost": 23.97,
+          "shipping_cost_nl": 23.97,
+          "shipping_cost_de": null,
+          "ships_to_nl": true,
+          "ships_to_de": false,
+          "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+          "shipping_status_de": "SHIPS_TO_DE_CONFIRMED",
+          "shipping_evidence": {
+            "checked_at": "2026-12-18T02:18:57.496Z",
+            "delivery_country": "NL",
+            "confirmed": true,
+            "delivered": true,
+            "confirmed_at": "2026-12-18T02:18:57.496Z",
+            "destinations": [
+              "NL"
+            ],
+            "explicit_destinations": [],
+            "excluded_destinations": [],
+            "browse_delivery": null,
+            "sources": [
+              {
+                "source": "ITEM_SHIPPING_OPTIONS",
+                "delivery_country": "NL",
+                "destinations": [
+                  "NL"
+                ],
+                "confirmed": true,
+                "checked_at": "2026-12-18T02:18:57.496Z"
+              }
+            ],
+            "status_source": "ITEM_SHIPPING_OPTIONS"
+          },
+          "shipping_evidence_de": {
+            "checked_at": "2026-12-18T02:18:57.496Z",
+            "delivery_country": "DE",
+            "confirmed": true,
+            "delivered": true,
+            "confirmed_at": "2026-12-18T02:18:56.063Z",
+            "destinations": [
+              "NL"
+            ],
+            "explicit_destinations": [],
+            "excluded_destinations": [],
+            "browse_delivery": {
+              "source": "BROWSE_DELIVERY_COUNTRY_FILTER",
+              "delivery_country": "DE",
+              "filter": "deliveryCountry:DE",
+              "marketplace": "EBAY_NL",
+              "api_status": 200,
+              "confirmed": true,
+              "confirmed_at": "2026-12-18T02:18:56.063Z",
+              "item_count": 8,
+              "queries": [
+                "4180 038 0801"
+              ],
+              "end_user_context": "affiliateCampaignId=5339245312,contextualLocation=country%3DDE%2Czip%3D10115"
+            },
+            "sources": [
+              {
+                "source": "BROWSE_DELIVERY_COUNTRY_FILTER",
+                "delivery_country": "DE",
+                "filter": "deliveryCountry:DE",
+                "marketplace": "EBAY_NL",
+                "api_status": 200,
+                "confirmed": true,
+                "confirmed_at": "2026-12-18T02:18:56.063Z",
+                "reused": true
+              }
+            ],
+            "status_source": "BROWSE_DELIVERY_COUNTRY_FILTER"
+          },
+          "last_shipping_verified_de": null,
+          "shipping_nl_decision": "SHIPS_TO_NL_CONFIRMED",
+          "shipping_de_decision": "SHIPS_TO_DE_CONFIRMED",
+          "shipping_nl_evidence": {
+            "checked_at": "2026-12-18T02:18:57.496Z",
+            "delivery_country": "NL",
+            "confirmed": true,
+            "delivered": true,
+            "confirmed_at": "2026-12-18T02:18:57.496Z",
+            "destinations": [
+              "NL"
+            ],
+            "explicit_destinations": [],
+            "excluded_destinations": [],
+            "browse_delivery": null,
+            "sources": [
+              {
+                "source": "ITEM_SHIPPING_OPTIONS",
+                "delivery_country": "NL",
+                "destinations": [
+                  "NL"
+                ],
+                "confirmed": true,
+                "checked_at": "2026-12-18T02:18:57.496Z"
+              }
+            ],
+            "status_source": "ITEM_SHIPPING_OPTIONS"
+          },
+          "shipping_de_evidence": {
+            "checked_at": "2026-12-18T02:18:57.496Z",
+            "delivery_country": "DE",
+            "confirmed": true,
+            "delivered": true,
+            "confirmed_at": "2026-12-18T02:18:56.063Z",
+            "destinations": [
+              "NL"
+            ],
+            "explicit_destinations": [],
+            "excluded_destinations": [],
+            "browse_delivery": {
+              "source": "BROWSE_DELIVERY_COUNTRY_FILTER",
+              "delivery_country": "DE",
+              "filter": "deliveryCountry:DE",
+              "marketplace": "EBAY_NL",
+              "api_status": 200,
+              "confirmed": true,
+              "confirmed_at": "2026-12-18T02:18:56.063Z",
+              "item_count": 8,
+              "queries": [
+                "4180 038 0801"
+              ],
+              "end_user_context": "affiliateCampaignId=5339245312,contextualLocation=country%3DDE%2Czip%3D10115"
+            },
+            "sources": [
+              {
+                "source": "BROWSE_DELIVERY_COUNTRY_FILTER",
+                "delivery_country": "DE",
+                "filter": "deliveryCountry:DE",
+                "marketplace": "EBAY_NL",
+                "api_status": 200,
+                "confirmed": true,
+                "confirmed_at": "2026-12-18T02:18:56.063Z",
+                "reused": true
+              }
+            ],
+            "status_source": "BROWSE_DELIVERY_COUNTRY_FILTER"
+          },
+          "shipping_destinations_nl": [
+            "NL"
+          ],
+          "shipping_nl_publishable": true,
+          "shipping_de_publishable": false,
+          "condition": "New",
+          "item_url": "https://www.ebay.nl/itm/185847451790?_skw=4180+038+0801&hash=item2b455f108e%3Ag%3APMgAAOSw9mVkMOdF&amdata=enc%3AAQAMAAAA8DjpraP0y%2FlFjxwOn%2FEnhiKt6ystX9MS5Vs%2Fe5D6y97fDZa1KWD1xT7Sp5Cvje9XVtnWcsK7kJ%2BQ0OxwtmTIoJrjm6ooZMeMkQg82i%2F5IRBf1iucyygz5hooHR3Agf4LwY6KBPZAWOx2eyDC9CE9xt%2BqOgM2UW3Ei%2BMXAiEEz6uHq0DWYtmItb%2FexjK%2BQQzVrlSklSfXVstoLuCsZIQGAk8%2F6Oym4SttZPkmni5Wb5Cn5fXYZ31JqiWsMdXZm%2BryLG1DD96sC5NIEzUANg8rqn%2Bg70AnrnhF0H%2BjlNc%2B%2BVFYCKcNK4Dc7F4kJA02NDkofw%3D%3D&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049",
+          "affiliate_url": "https://www.ebay.nl/itm/185847451790?_skw=4180+038+0801&hash=item2b455f108e%3Ag%3APMgAAOSw9mVkMOdF&amdata=enc%3AAQAMAAAA8DjpraP0y%2FlFjxwOn%2FEnhiKt6ystX9MS5Vs%2Fe5D6y97fDZa1KWD1xT7Sp5Cvje9XVtnWcsK7kJ%2BQ0OxwtmTIoJrjm6ooZMeMkQg82i%2F5IRBf1iucyygz5hooHR3Agf4LwY6KBPZAWOx2eyDC9CE9xt%2BqOgM2UW3Ei%2BMXAiEEz6uHq0DWYtmItb%2FexjK%2BQQzVrlSklSfXVstoLuCsZIQGAk8%2F6Oym4SttZPkmni5Wb5Cn5fXYZ31JqiWsMdXZm%2BryLG1DD96sC5NIEzUANg8rqn%2Bg70AnrnhF0H%2BjlNc%2B%2BVFYCKcNK4Dc7F4kJA02NDkofw%3D%3D&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049",
+          "itemAffiliateWebUrl": "https://www.ebay.nl/itm/185847451790?_skw=4180+038+0801&hash=item2b455f108e%3Ag%3APMgAAOSw9mVkMOdF&amdata=enc%3AAQAMAAAA8DjpraP0y%2FlFjxwOn%2FEnhiKt6ystX9MS5Vs%2Fe5D6y97fDZa1KWD1xT7Sp5Cvje9XVtnWcsK7kJ%2BQ0OxwtmTIoJrjm6ooZMeMkQg82i%2F5IRBf1iucyygz5hooHR3Agf4LwY6KBPZAWOx2eyDC9CE9xt%2BqOgM2UW3Ei%2BMXAiEEz6uHq0DWYtmItb%2FexjK%2BQQzVrlSklSfXVstoLuCsZIQGAk8%2F6Oym4SttZPkmni5Wb5Cn5fXYZ31JqiWsMdXZm%2BryLG1DD96sC5NIEzUANg8rqn%2Bg70AnrnhF0H%2BjlNc%2B%2BVFYCKcNK4Dc7F4kJA02NDkofw%3D%3D&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049",
+          "evidence": {
+            "product": {
+              "match_type": "EXACT_MPN",
+              "corroboration": [
+                {
+                  "source": "LISTING_MPN",
+                  "detail": "4180-038-0801 41800380801 4180 038 0801",
+                  "matched": [
+                    "41800380801"
+                  ]
+                }
+              ],
+              "contradictory_part_numbers": []
+            },
+            "shipping": {
+              "checked_at": "2026-12-18T02:18:57.496Z",
+              "delivery_country": "NL",
+              "confirmed": true,
+              "delivered": true,
+              "confirmed_at": "2026-12-18T02:18:57.496Z",
+              "destinations": [
+                "NL"
+              ],
+              "explicit_destinations": [],
+              "excluded_destinations": [],
+              "browse_delivery": null,
+              "sources": [
+                {
+                  "source": "ITEM_SHIPPING_OPTIONS",
+                  "delivery_country": "NL",
+                  "destinations": [
+                    "NL"
+                  ],
+                  "confirmed": true,
+                  "checked_at": "2026-12-18T02:18:57.496Z"
+                }
+              ],
+              "status_source": "ITEM_SHIPPING_OPTIONS"
+            },
+            "shipping_de": {
+              "checked_at": "2026-12-18T02:18:57.496Z",
+              "delivery_country": "DE",
+              "confirmed": true,
+              "delivered": true,
+              "confirmed_at": "2026-12-18T02:18:56.063Z",
+              "destinations": [
+                "NL"
+              ],
+              "explicit_destinations": [],
+              "excluded_destinations": [],
+              "browse_delivery": {
+                "source": "BROWSE_DELIVERY_COUNTRY_FILTER",
+                "delivery_country": "DE",
+                "filter": "deliveryCountry:DE",
+                "marketplace": "EBAY_NL",
+                "api_status": 200,
+                "confirmed": true,
+                "confirmed_at": "2026-12-18T02:18:56.063Z",
+                "item_count": 8,
+                "queries": [
+                  "4180 038 0801"
+                ],
+                "end_user_context": "affiliateCampaignId=5339245312,contextualLocation=country%3DDE%2Czip%3D10115"
+              },
+              "sources": [
+                {
+                  "source": "BROWSE_DELIVERY_COUNTRY_FILTER",
+                  "delivery_country": "DE",
+                  "filter": "deliveryCountry:DE",
+                  "marketplace": "EBAY_NL",
+                  "api_status": 200,
+                  "confirmed": true,
+                  "confirmed_at": "2026-12-18T02:18:56.063Z",
+                  "reused": true
+                }
+              ],
+              "status_source": "BROWSE_DELIVERY_COUNTRY_FILTER"
+            },
+            "affiliate": {
+              "campaign_id": "5339245312",
+              "url_source": "itemAffiliateWebUrl"
+            }
+          },
+          "evidence_gaps": [],
+          "checked_at": "2026-12-18T02:18:57.496Z",
+          "validation_confidence": 0.98,
+          "enrichment": "GET_ITEM",
+          "source": "PHASE125_LIVE_CHECKPOINT_RESUME",
+          "commercial_priority": {
+            "group": "P1",
+            "rank": 579
+          }
+        }
+      ],
+      "review_candidates": [
+        {
+          "item_id": "v1|266390916047|0",
+          "marketplace": "EBAY_NL",
+          "title": "Genuine STIHL 4180 038 0801 Timing Pin fits BR500 BR600 BR700 BR800 FS91 OEM",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "DE_AFFILIATE_URL_UNAVAILABLE",
+          "reason_codes": [
+            "DE_AFFILIATE_URL_UNAVAILABLE"
+          ],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION",
+            "SHIPPING_TO_NL"
+          ],
+          "shipping_nl_decision": "SHIPPING_UNKNOWN",
+          "shipping_de_decision": "SHIPS_TO_DE_CONFIRMED"
+        },
+        {
+          "item_id": "v1|155876113058|0",
+          "marketplace": "EBAY_NL",
+          "title": "Stihl Trimmer Fs100 Gear Cam Cover ￼Pin OEM Original 4180 038 0801",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "DE_AFFILIATE_URL_UNAVAILABLE",
+          "reason_codes": [
+            "DE_AFFILIATE_URL_UNAVAILABLE"
+          ],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION",
+            "SHIPPING_TO_NL"
+          ],
+          "shipping_nl_decision": "SHIPPING_UNKNOWN",
+          "shipping_de_decision": "SHIPS_TO_DE_CONFIRMED"
+        },
+        {
+          "item_id": "v1|166491973140|0",
+          "marketplace": "EBAY_NL",
+          "title": "Stihl Trimmer Fs100 Gear Cam Cover ￼Pin OEM Original 4180 038 0801",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "DE_AFFILIATE_URL_UNAVAILABLE",
+          "reason_codes": [
+            "DE_AFFILIATE_URL_UNAVAILABLE"
+          ],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION",
+            "SHIPPING_TO_NL"
+          ],
+          "shipping_nl_decision": "SHIPPING_UNKNOWN",
+          "shipping_de_decision": "SHIPS_TO_DE_CONFIRMED"
+        },
+        {
+          "item_id": "v1|155808504625|0",
+          "marketplace": "EBAY_NL",
+          "title": "Stihl FS100 Gear Cam Cover  Pin OEM Original 4180 038 0801",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "DE_AFFILIATE_URL_UNAVAILABLE",
+          "reason_codes": [
+            "DE_AFFILIATE_URL_UNAVAILABLE"
+          ],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION",
+            "SHIPPING_TO_NL"
+          ],
+          "shipping_nl_decision": "SHIPPING_UNKNOWN",
+          "shipping_de_decision": "SHIPS_TO_DE_CONFIRMED"
+        },
+        {
+          "item_id": "v1|155792195502|0",
+          "marketplace": "EBAY_NL",
+          "title": "Stihl BR600 Z Gear Cam Pin Oem Original 4180 038 0801",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "DE_AFFILIATE_URL_UNAVAILABLE",
+          "reason_codes": [
+            "DE_AFFILIATE_URL_UNAVAILABLE"
+          ],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION",
+            "SHIPPING_TO_NL"
+          ],
+          "shipping_nl_decision": "SHIPPING_UNKNOWN",
+          "shipping_de_decision": "SHIPS_TO_DE_CONFIRMED"
+        },
+        {
+          "item_id": "v1|167038066425|0",
+          "marketplace": "EBAY_NL",
+          "title": "Stihl FC 91 R Edger Gear Pin OEM Genuine 4180 038 0801",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "DE_AFFILIATE_URL_UNAVAILABLE",
+          "reason_codes": [
+            "DE_AFFILIATE_URL_UNAVAILABLE"
+          ],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION",
+            "SHIPPING_TO_NL"
+          ],
+          "shipping_nl_decision": "SHIPPING_UNKNOWN",
+          "shipping_de_decision": "SHIPS_TO_DE_CONFIRMED"
+        },
+        {
+          "item_id": "v1|155776546303|0",
+          "marketplace": "EBAY_NL",
+          "title": "Stihl Br600 Gear Cam Cover  Pin ￼ Oem Genuine 4180 038 0801",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "DE_AFFILIATE_URL_UNAVAILABLE",
+          "reason_codes": [
+            "DE_AFFILIATE_URL_UNAVAILABLE"
+          ],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION",
+            "SHIPPING_TO_NL"
+          ],
+          "shipping_nl_decision": "SHIPPING_UNKNOWN",
+          "shipping_de_decision": "SHIPS_TO_DE_CONFIRMED"
+        },
+        {
+          "item_id": "v1|356116906174|0",
+          "marketplace": "EBAY_DE",
+          "title": "STIHL BOLZEN 4180 038 0801 | 795711558628",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION",
+            "SHIPPING_TO_NL"
+          ],
+          "shipping_nl_decision": "SHIPPING_UNKNOWN",
+          "shipping_de_decision": "SHIPS_TO_DE_CONFIRMED"
+        }
+      ],
+      "errors": []
+    },
+    {
+      "part_number": "41801226200",
+      "phase125_group": "P1",
+      "rank": 580,
+      "checkpoint_status": "COMPLETED_LIVE",
+      "checkpoint_complete": true,
+      "status": "REVIEW",
+      "unfinished": false,
+      "resumed_from_checkpoint": true,
+      "search_targets": [
+        "EBAY_NL:DE",
+        "EBAY_DE:DE"
+      ],
+      "api_calls": 2,
+      "search_calls": 2,
+      "get_item_calls": 1,
+      "total_calls": 3,
+      "raw_results": 11,
+      "active": 0,
+      "review": 3,
+      "rejected": 8,
+      "evidence_enriched": 1,
+      "evidence_reused": 0,
+      "active_candidates": [],
+      "review_candidates": [
+        {
+          "item_id": "v1|155826606716|0",
+          "marketplace": "EBAY_NL",
+          "title": "Stihl Trimmer Fs100 C10 Carburetor idle speed screw OEM Original 4180 122 6200",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [
+            "DE_AFFILIATE_URL_UNAVAILABLE"
+          ],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "shipping_nl_decision": "SHIPS_TO_NL_CONFIRMED",
+          "shipping_de_decision": "SHIPS_TO_DE_CONFIRMED"
+        },
+        {
+          "item_id": "v1|155826606722|0",
+          "marketplace": "EBAY_NL",
+          "title": "Stihl Trimmer Fs100 C10 Carburetor idle speed screw OEM Original 4180 122 6200",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "DE_AFFILIATE_URL_UNAVAILABLE",
+          "reason_codes": [
+            "DE_AFFILIATE_URL_UNAVAILABLE"
+          ],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION",
+            "SHIPPING_TO_NL"
+          ],
+          "shipping_nl_decision": "SHIPPING_UNKNOWN",
+          "shipping_de_decision": "SHIPS_TO_DE_CONFIRMED"
+        },
+        {
+          "item_id": "v1|155353223744|0",
+          "marketplace": "EBAY_DE",
+          "title": "Stihl Ersatzteil Leerlaufanschlagschraube 4180-122-6200",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION",
+            "SHIPPING_TO_NL"
+          ],
+          "shipping_nl_decision": "SHIPPING_UNKNOWN",
+          "shipping_de_decision": "SHIPS_TO_DE_CONFIRMED"
+        }
+      ],
+      "errors": []
+    },
+    {
+      "part_number": "42291214700",
+      "phase125_group": "P1",
+      "rank": 581,
+      "checkpoint_status": "COMPLETED_LIVE",
+      "checkpoint_complete": true,
+      "status": "REVIEW",
+      "unfinished": false,
+      "resumed_from_checkpoint": true,
+      "search_targets": [
+        "EBAY_NL:DE",
+        "EBAY_DE:DE"
+      ],
+      "api_calls": 2,
+      "search_calls": 2,
+      "get_item_calls": 1,
+      "total_calls": 3,
+      "raw_results": 9,
+      "active": 0,
+      "review": 4,
+      "rejected": 5,
+      "evidence_enriched": 1,
+      "evidence_reused": 0,
+      "active_candidates": [],
+      "review_candidates": [
+        {
+          "item_id": "v1|286108537787|0",
+          "marketplace": "EBAY_NL",
+          "title": "Metering diaphragm For ST HS81 FS85 FS120 4229 121 4700",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [
+            "DE_AFFILIATE_URL_UNAVAILABLE"
+          ],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "shipping_nl_decision": "SHIPS_TO_NL_CONFIRMED",
+          "shipping_de_decision": "SHIPS_TO_DE_CONFIRMED"
+        },
+        {
+          "item_id": "v1|157002302505|0",
+          "marketplace": "EBAY_NL",
+          "title": "NEW GENUINE STIHL 4229-121-4700 METERING DIAPHRAGM",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "DE_AFFILIATE_URL_UNAVAILABLE",
+          "reason_codes": [
+            "DE_AFFILIATE_URL_UNAVAILABLE"
+          ],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION",
+            "SHIPPING_TO_NL"
+          ],
+          "shipping_nl_decision": "SHIPPING_UNKNOWN",
+          "shipping_de_decision": "SHIPS_TO_DE_CONFIRMED"
+        },
+        {
+          "item_id": "v1|267638010119|0",
+          "marketplace": "EBAY_NL",
+          "title": "Stihl 4229 121 4700 Metering Diaphragm OEM",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "DE_AFFILIATE_URL_UNAVAILABLE",
+          "reason_codes": [
+            "DE_AFFILIATE_URL_UNAVAILABLE"
+          ],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION",
+            "SHIPPING_TO_NL"
+          ],
+          "shipping_nl_decision": "SHIPPING_UNKNOWN",
+          "shipping_de_decision": "SHIPS_TO_DE_CONFIRMED"
+        },
+        {
+          "item_id": "v1|356116858535|0",
+          "marketplace": "EBAY_DE",
+          "title": "STIHL REGELMEMBRANE 4229 121 4700 | 795711605018",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION",
+            "SHIPPING_TO_NL"
+          ],
+          "shipping_nl_decision": "SHIPPING_UNKNOWN",
+          "shipping_de_decision": "SHIPS_TO_DE_CONFIRMED"
+        }
+      ],
+      "errors": []
+    },
+    {
+      "part_number": "42291290901",
+      "phase125_group": "P1",
+      "rank": 582,
+      "checkpoint_status": "COMPLETED_LIVE",
+      "checkpoint_complete": true,
+      "status": "REVIEW",
+      "unfinished": false,
+      "resumed_from_checkpoint": true,
+      "search_targets": [
+        "EBAY_NL:DE",
+        "EBAY_DE:DE"
+      ],
+      "api_calls": 2,
+      "search_calls": 2,
+      "get_item_calls": 1,
+      "total_calls": 3,
+      "raw_results": 17,
+      "active": 0,
+      "review": 11,
+      "rejected": 6,
+      "evidence_enriched": 1,
+      "evidence_reused": 0,
+      "active_candidates": [],
+      "review_candidates": [
+        {
+          "item_id": "v1|353566830346|0",
+          "marketplace": "EBAY_NL",
+          "title": "4229 129 0901 Carburetor Fits STIHL BR350 BR430 BR450 SR430 SR450 Carb C1Q-S210",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "DE_AFFILIATE_URL_UNAVAILABLE",
+          "reason_codes": [
+            "DE_AFFILIATE_URL_UNAVAILABLE"
+          ],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION",
+            "SHIPPING_TO_NL"
+          ],
+          "shipping_nl_decision": "SHIPPING_UNKNOWN",
+          "shipping_de_decision": "SHIPS_TO_DE_CONFIRMED"
+        },
+        {
+          "item_id": "v1|900175983544|0",
+          "marketplace": "EBAY_NL",
+          "title": "For Stihl BR350 BR430 BR450 SR430 SR450 4229 129 0901 Carburetor with Air Filter",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "DE_AFFILIATE_URL_UNAVAILABLE",
+          "reason_codes": [
+            "DE_AFFILIATE_URL_UNAVAILABLE"
+          ],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION",
+            "SHIPPING_TO_NL"
+          ],
+          "shipping_nl_decision": "SHIPPING_UNKNOWN",
+          "shipping_de_decision": "SHIPS_TO_DE_CONFIRMED"
+        },
+        {
+          "item_id": "v1|235778823966|0",
+          "marketplace": "EBAY_NL",
+          "title": "Carburetor For Stihl BR350 BR430 BR450 SR430 SR450 4229 129 0901 with Air Filter",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "DE_AFFILIATE_URL_UNAVAILABLE",
+          "reason_codes": [
+            "DE_AFFILIATE_URL_UNAVAILABLE"
+          ],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION",
+            "SHIPPING_TO_NL"
+          ],
+          "shipping_nl_decision": "SHIPPING_UNKNOWN",
+          "shipping_de_decision": "SHIPS_TO_DE_CONFIRMED"
+        },
+        {
+          "item_id": "v1|327096321420|0",
+          "marketplace": "EBAY_NL",
+          "title": "Carburetor for Stihl BR350 BR430 BR450 SR430 SR450 4229 129 0901 with Air Filter",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "DE_AFFILIATE_URL_UNAVAILABLE",
+          "reason_codes": [
+            "DE_AFFILIATE_URL_UNAVAILABLE"
+          ],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION",
+            "SHIPPING_TO_NL"
+          ],
+          "shipping_nl_decision": "SHIPPING_UNKNOWN",
+          "shipping_de_decision": "SHIPS_TO_DE_CONFIRMED"
+        },
+        {
+          "item_id": "v1|820467497568|0",
+          "marketplace": "EBAY_NL",
+          "title": "Carburetor for Stihl BR350 BR430 BR450 SR430 SR450 4229 129 0901 with Air Filter",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "DE_AFFILIATE_URL_UNAVAILABLE",
+          "reason_codes": [
+            "DE_AFFILIATE_URL_UNAVAILABLE"
+          ],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION",
+            "SHIPPING_TO_NL"
+          ],
+          "shipping_nl_decision": "SHIPPING_UNKNOWN",
+          "shipping_de_decision": "SHIPS_TO_DE_CONFIRMED"
+        },
+        {
+          "item_id": "v1|256380356186|0",
+          "marketplace": "EBAY_NL",
+          "title": "Carburetor for Stihl BR350 BR430 BR450 SR430 SR450 4229 129 0901 with Air Filter",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "DE_AFFILIATE_URL_UNAVAILABLE",
+          "reason_codes": [
+            "DE_AFFILIATE_URL_UNAVAILABLE"
+          ],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION",
+            "SHIPPING_TO_NL"
+          ],
+          "shipping_nl_decision": "SHIPPING_UNKNOWN",
+          "shipping_de_decision": "SHIPS_TO_DE_CONFIRMED"
+        },
+        {
+          "item_id": "v1|375691596918|0",
+          "marketplace": "EBAY_DE",
+          "title": "STIHL DICHTUNG 4229 129 0901 | 795711606350",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION",
+            "SHIPPING_TO_NL"
+          ],
+          "shipping_nl_decision": "SHIPPING_UNKNOWN",
+          "shipping_de_decision": "SHIPS_TO_DE_CONFIRMED"
+        },
+        {
+          "item_id": "v1|377306466455|0",
+          "marketplace": "EBAY_DE",
+          "title": "Vergaser-Ersatz Für BR350 BR430 BR450 BR450C EF SR430 SR450 4229 129 0901",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION",
+            "SHIPPING_TO_NL"
+          ],
+          "shipping_nl_decision": "SHIPPING_UNKNOWN",
+          "shipping_de_decision": "SHIPS_TO_DE_CONFIRMED"
+        },
+        {
+          "item_id": "v1|376383052789|0",
+          "marketplace": "EBAY_DE",
+          "title": "Granit Vergaserdichtung 4229 129 0901 | 40272570",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION",
+            "SHIPPING_TO_NL"
+          ],
+          "shipping_nl_decision": "SHIPPING_UNKNOWN",
+          "shipping_de_decision": "SHIPS_TO_DE_CONFIRMED"
+        },
+        {
+          "item_id": "v1|298034762365|0",
+          "marketplace": "EBAY_DE",
+          "title": "Stihl HL45 4229-129-0901 Vergaser Membrandichtsatz",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION",
+            "SHIPPING_TO_NL"
+          ],
+          "shipping_nl_decision": "SHIPPING_UNKNOWN",
+          "shipping_de_decision": "SHIPS_TO_DE_CONFIRMED"
+        },
+        {
+          "item_id": "v1|334968798343|0",
+          "marketplace": "EBAY_DE",
+          "title": "ORIGINAL Dichtung für Stihl HS45, SH55 - 4229 129 0901 T18/2",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION",
+            "SHIPPING_TO_NL"
+          ],
+          "shipping_nl_decision": "SHIPPING_UNKNOWN",
+          "shipping_de_decision": "SHIPS_TO_DE_CONFIRMED"
+        }
+      ],
+      "errors": []
+    },
+    {
+      "part_number": "42820382600",
+      "phase125_group": "P1",
+      "rank": 583,
+      "checkpoint_status": "COMPLETED_LIVE",
+      "checkpoint_complete": true,
+      "status": "ACCEPT",
+      "unfinished": false,
+      "resumed_from_checkpoint": true,
+      "search_targets": [
+        "EBAY_NL:DE",
+        "EBAY_DE:DE"
+      ],
+      "api_calls": 2,
+      "search_calls": 2,
+      "get_item_calls": 1,
+      "total_calls": 3,
+      "raw_results": 5,
+      "active": 1,
+      "review": 2,
+      "rejected": 2,
+      "evidence_enriched": 1,
+      "evidence_reused": 0,
+      "active_candidates": [
+        {
+          "part_number": "42820382600",
+          "marketplace": "EBAY_NL",
+          "marketplaceId": "EBAY_NL",
+          "vendor": "ALL",
+          "decision": "ACCEPT",
+          "status": "ACTIVE",
+          "match_type": "EXACT_MPN",
+          "match_basis": "MPN_EXACT",
+          "item_id": "v1|186368557630|0",
+          "title": "STIHL (1) Push Rod BR500 BR550 BR600 BR700 4282-038-2600 Genuine OEM",
+          "mpn": "4282-038-2600 42820382600 4282 038 2600",
+          "brand": "STIHL",
+          "manufacturer": "",
+          "gtin": null,
+          "seller_name": "qualitytools4sale",
+          "price": 17.79,
+          "item_price": 17.79,
+          "currency": "EUR",
+          "shipping_cost": 13.46,
+          "shipping_cost_nl": 13.46,
+          "shipping_cost_de": null,
+          "ships_to_nl": true,
+          "ships_to_de": false,
+          "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+          "shipping_status_de": "SHIPS_TO_DE_CONFIRMED",
+          "shipping_evidence": {
+            "checked_at": "2026-12-18T02:19:05.445Z",
+            "delivery_country": "NL",
+            "confirmed": true,
+            "delivered": true,
+            "confirmed_at": "2026-12-18T02:19:05.445Z",
+            "destinations": [
+              "NL"
+            ],
+            "explicit_destinations": [],
+            "excluded_destinations": [],
+            "browse_delivery": null,
+            "sources": [
+              {
+                "source": "ITEM_SHIPPING_OPTIONS",
+                "delivery_country": "NL",
+                "destinations": [
+                  "NL"
+                ],
+                "confirmed": true,
+                "checked_at": "2026-12-18T02:19:05.445Z"
+              }
+            ],
+            "status_source": "ITEM_SHIPPING_OPTIONS"
+          },
+          "shipping_evidence_de": {
+            "checked_at": "2026-12-18T02:19:05.445Z",
+            "delivery_country": "DE",
+            "confirmed": true,
+            "delivered": true,
+            "confirmed_at": "2026-12-18T02:19:04.027Z",
+            "destinations": [
+              "NL"
+            ],
+            "explicit_destinations": [],
+            "excluded_destinations": [],
+            "browse_delivery": {
+              "source": "BROWSE_DELIVERY_COUNTRY_FILTER",
+              "delivery_country": "DE",
+              "filter": "deliveryCountry:DE",
+              "marketplace": "EBAY_NL",
+              "api_status": 200,
+              "confirmed": true,
+              "confirmed_at": "2026-12-18T02:19:04.027Z",
+              "item_count": 4,
+              "queries": [
+                "4282 038 2600"
+              ],
+              "end_user_context": "affiliateCampaignId=5339245312,contextualLocation=country%3DDE%2Czip%3D10115"
+            },
+            "sources": [
+              {
+                "source": "BROWSE_DELIVERY_COUNTRY_FILTER",
+                "delivery_country": "DE",
+                "filter": "deliveryCountry:DE",
+                "marketplace": "EBAY_NL",
+                "api_status": 200,
+                "confirmed": true,
+                "confirmed_at": "2026-12-18T02:19:04.027Z",
+                "reused": true
+              }
+            ],
+            "status_source": "BROWSE_DELIVERY_COUNTRY_FILTER"
+          },
+          "last_shipping_verified_de": null,
+          "shipping_nl_decision": "SHIPS_TO_NL_CONFIRMED",
+          "shipping_de_decision": "SHIPS_TO_DE_CONFIRMED",
+          "shipping_nl_evidence": {
+            "checked_at": "2026-12-18T02:19:05.445Z",
+            "delivery_country": "NL",
+            "confirmed": true,
+            "delivered": true,
+            "confirmed_at": "2026-12-18T02:19:05.445Z",
+            "destinations": [
+              "NL"
+            ],
+            "explicit_destinations": [],
+            "excluded_destinations": [],
+            "browse_delivery": null,
+            "sources": [
+              {
+                "source": "ITEM_SHIPPING_OPTIONS",
+                "delivery_country": "NL",
+                "destinations": [
+                  "NL"
+                ],
+                "confirmed": true,
+                "checked_at": "2026-12-18T02:19:05.445Z"
+              }
+            ],
+            "status_source": "ITEM_SHIPPING_OPTIONS"
+          },
+          "shipping_de_evidence": {
+            "checked_at": "2026-12-18T02:19:05.445Z",
+            "delivery_country": "DE",
+            "confirmed": true,
+            "delivered": true,
+            "confirmed_at": "2026-12-18T02:19:04.027Z",
+            "destinations": [
+              "NL"
+            ],
+            "explicit_destinations": [],
+            "excluded_destinations": [],
+            "browse_delivery": {
+              "source": "BROWSE_DELIVERY_COUNTRY_FILTER",
+              "delivery_country": "DE",
+              "filter": "deliveryCountry:DE",
+              "marketplace": "EBAY_NL",
+              "api_status": 200,
+              "confirmed": true,
+              "confirmed_at": "2026-12-18T02:19:04.027Z",
+              "item_count": 4,
+              "queries": [
+                "4282 038 2600"
+              ],
+              "end_user_context": "affiliateCampaignId=5339245312,contextualLocation=country%3DDE%2Czip%3D10115"
+            },
+            "sources": [
+              {
+                "source": "BROWSE_DELIVERY_COUNTRY_FILTER",
+                "delivery_country": "DE",
+                "filter": "deliveryCountry:DE",
+                "marketplace": "EBAY_NL",
+                "api_status": 200,
+                "confirmed": true,
+                "confirmed_at": "2026-12-18T02:19:04.027Z",
+                "reused": true
+              }
+            ],
+            "status_source": "BROWSE_DELIVERY_COUNTRY_FILTER"
+          },
+          "shipping_destinations_nl": [
+            "NL"
+          ],
+          "shipping_nl_publishable": true,
+          "shipping_de_publishable": false,
+          "condition": "New",
+          "item_url": "https://www.ebay.nl/itm/186368557630?_skw=4282+038+2600&hash=item2b646e823e%3Ag%3ASrwAAOSw3BhlKWxq&amdata=enc%3AAQAMAAAA8DjpraP0y%2FlFjxwOn%2FEnhiKYbwi%2Fbth27ZPcMCO92j7TKIwUj1N9BbUJgerp1cROB6WzhHYXdoNsdRgaL9Tz7eup1xrp%2FCeCTBcHyLS2Pg1Nn1ZMwNFIW9mqEVLb0dudJ38S7UlpFWElp6yAmiJy190BewptAIQ8WxLHJTcpok2P3vU1PaBUGdnLFANEUImt8BoPN57yKNi--GtiyWeSr2zWx3KugIMK0rbi7iVqqP%2BrAtZs0ljyWELf9uXYtyTs2gaB6keZZ5fT7gdr9kEASh2SiPoqut%2FSL7MAzi5owD2Mu%2FSRDc1IArsbwXpuFh0YTg%3D%3D&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049",
+          "affiliate_url": "https://www.ebay.nl/itm/186368557630?_skw=4282+038+2600&hash=item2b646e823e%3Ag%3ASrwAAOSw3BhlKWxq&amdata=enc%3AAQAMAAAA8DjpraP0y%2FlFjxwOn%2FEnhiKYbwi%2Fbth27ZPcMCO92j7TKIwUj1N9BbUJgerp1cROB6WzhHYXdoNsdRgaL9Tz7eup1xrp%2FCeCTBcHyLS2Pg1Nn1ZMwNFIW9mqEVLb0dudJ38S7UlpFWElp6yAmiJy190BewptAIQ8WxLHJTcpok2P3vU1PaBUGdnLFANEUImt8BoPN57yKNi--GtiyWeSr2zWx3KugIMK0rbi7iVqqP%2BrAtZs0ljyWELf9uXYtyTs2gaB6keZZ5fT7gdr9kEASh2SiPoqut%2FSL7MAzi5owD2Mu%2FSRDc1IArsbwXpuFh0YTg%3D%3D&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049",
+          "itemAffiliateWebUrl": "https://www.ebay.nl/itm/186368557630?_skw=4282+038+2600&hash=item2b646e823e%3Ag%3ASrwAAOSw3BhlKWxq&amdata=enc%3AAQAMAAAA8DjpraP0y%2FlFjxwOn%2FEnhiKYbwi%2Fbth27ZPcMCO92j7TKIwUj1N9BbUJgerp1cROB6WzhHYXdoNsdRgaL9Tz7eup1xrp%2FCeCTBcHyLS2Pg1Nn1ZMwNFIW9mqEVLb0dudJ38S7UlpFWElp6yAmiJy190BewptAIQ8WxLHJTcpok2P3vU1PaBUGdnLFANEUImt8BoPN57yKNi--GtiyWeSr2zWx3KugIMK0rbi7iVqqP%2BrAtZs0ljyWELf9uXYtyTs2gaB6keZZ5fT7gdr9kEASh2SiPoqut%2FSL7MAzi5owD2Mu%2FSRDc1IArsbwXpuFh0YTg%3D%3D&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049",
+          "evidence": {
+            "product": {
+              "match_type": "EXACT_MPN",
+              "corroboration": [
+                {
+                  "source": "LISTING_MPN",
+                  "detail": "4282-038-2600 42820382600 4282 038 2600",
+                  "matched": [
+                    "42820382600"
+                  ]
+                }
+              ],
+              "contradictory_part_numbers": []
+            },
+            "shipping": {
+              "checked_at": "2026-12-18T02:19:05.445Z",
+              "delivery_country": "NL",
+              "confirmed": true,
+              "delivered": true,
+              "confirmed_at": "2026-12-18T02:19:05.445Z",
+              "destinations": [
+                "NL"
+              ],
+              "explicit_destinations": [],
+              "excluded_destinations": [],
+              "browse_delivery": null,
+              "sources": [
+                {
+                  "source": "ITEM_SHIPPING_OPTIONS",
+                  "delivery_country": "NL",
+                  "destinations": [
+                    "NL"
+                  ],
+                  "confirmed": true,
+                  "checked_at": "2026-12-18T02:19:05.445Z"
+                }
+              ],
+              "status_source": "ITEM_SHIPPING_OPTIONS"
+            },
+            "shipping_de": {
+              "checked_at": "2026-12-18T02:19:05.445Z",
+              "delivery_country": "DE",
+              "confirmed": true,
+              "delivered": true,
+              "confirmed_at": "2026-12-18T02:19:04.027Z",
+              "destinations": [
+                "NL"
+              ],
+              "explicit_destinations": [],
+              "excluded_destinations": [],
+              "browse_delivery": {
+                "source": "BROWSE_DELIVERY_COUNTRY_FILTER",
+                "delivery_country": "DE",
+                "filter": "deliveryCountry:DE",
+                "marketplace": "EBAY_NL",
+                "api_status": 200,
+                "confirmed": true,
+                "confirmed_at": "2026-12-18T02:19:04.027Z",
+                "item_count": 4,
+                "queries": [
+                  "4282 038 2600"
+                ],
+                "end_user_context": "affiliateCampaignId=5339245312,contextualLocation=country%3DDE%2Czip%3D10115"
+              },
+              "sources": [
+                {
+                  "source": "BROWSE_DELIVERY_COUNTRY_FILTER",
+                  "delivery_country": "DE",
+                  "filter": "deliveryCountry:DE",
+                  "marketplace": "EBAY_NL",
+                  "api_status": 200,
+                  "confirmed": true,
+                  "confirmed_at": "2026-12-18T02:19:04.027Z",
+                  "reused": true
+                }
+              ],
+              "status_source": "BROWSE_DELIVERY_COUNTRY_FILTER"
+            },
+            "affiliate": {
+              "campaign_id": "5339245312",
+              "url_source": "itemAffiliateWebUrl"
+            }
+          },
+          "evidence_gaps": [],
+          "checked_at": "2026-12-18T02:19:05.445Z",
+          "validation_confidence": 0.98,
+          "enrichment": "GET_ITEM",
+          "source": "PHASE125_LIVE_CHECKPOINT_RESUME",
+          "commercial_priority": {
+            "group": "P1",
+            "rank": 583
+          }
+        }
+      ],
+      "review_candidates": [
+        {
+          "item_id": "v1|186120068859|0",
+          "marketplace": "EBAY_NL",
+          "title": "STIHL (1) Push Rod BR500 BR550 BR600 BR700 4282-038-2600 Genuine OEM",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "DE_AFFILIATE_URL_UNAVAILABLE",
+          "reason_codes": [
+            "DE_AFFILIATE_URL_UNAVAILABLE"
+          ],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION",
+            "SHIPPING_TO_NL"
+          ],
+          "shipping_nl_decision": "SHIPPING_UNKNOWN",
+          "shipping_de_decision": "SHIPS_TO_DE_CONFIRMED"
+        },
+        {
+          "item_id": "v1|165678755623|0",
+          "marketplace": "EBAY_DE",
+          "title": "Stihl Ersatzteil Sto Stange 4282-038-2600",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION",
+            "SHIPPING_TO_NL"
+          ],
+          "shipping_nl_decision": "SHIPPING_UNKNOWN",
+          "shipping_de_decision": "SHIPS_TO_DE_CONFIRMED"
+        }
+      ],
+      "errors": []
+    },
+    {
+      "part_number": "42821213000",
+      "phase125_group": "P1",
+      "rank": 584,
+      "checkpoint_status": "COMPLETED_LIVE",
+      "checkpoint_complete": true,
+      "status": "ACCEPT",
+      "unfinished": false,
+      "resumed_from_checkpoint": true,
+      "search_targets": [
+        "EBAY_NL:DE",
+        "EBAY_DE:DE"
+      ],
+      "api_calls": 2,
+      "search_calls": 2,
+      "get_item_calls": 1,
+      "total_calls": 3,
+      "raw_results": 20,
+      "active": 1,
+      "review": 19,
+      "rejected": 0,
+      "evidence_enriched": 1,
+      "evidence_reused": 0,
+      "active_candidates": [
+        {
+          "part_number": "42821213000",
+          "marketplace": "EBAY_NL",
+          "marketplaceId": "EBAY_NL",
+          "vendor": "ALL",
+          "decision": "ACCEPT",
+          "status": "ACTIVE",
+          "match_type": "EXACT_PART_NUMBER_WITH_CORROBORATION",
+          "match_basis": "PART_NUMBER_CORROBORATED",
+          "item_id": "v1|880199642762|0",
+          "title": "Chokewelle 4282 121 3000 Metall Ersatz für BR500 BR550 BR600",
+          "mpn": "",
+          "brand": "Markenlos",
+          "manufacturer": "",
+          "gtin": "Nicht zutreffend",
+          "seller_name": "college4you",
+          "price": 31.32,
+          "item_price": 31.32,
+          "currency": "EUR",
+          "shipping_cost": 0,
+          "shipping_cost_nl": 0,
+          "shipping_cost_de": null,
+          "ships_to_nl": true,
+          "ships_to_de": false,
+          "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+          "shipping_status_de": "SHIPS_TO_DE_CONFIRMED",
+          "shipping_evidence": {
+            "checked_at": "2026-12-18T02:19:07.410Z",
+            "delivery_country": "NL",
+            "confirmed": true,
+            "delivered": true,
+            "confirmed_at": "2026-12-18T02:19:07.410Z",
+            "destinations": [
+              "NL"
+            ],
+            "explicit_destinations": [],
+            "excluded_destinations": [],
+            "browse_delivery": null,
+            "sources": [
+              {
+                "source": "ITEM_SHIPPING_OPTIONS",
+                "delivery_country": "NL",
+                "destinations": [
+                  "NL"
+                ],
+                "confirmed": true,
+                "checked_at": "2026-12-18T02:19:07.410Z"
+              }
+            ],
+            "status_source": "ITEM_SHIPPING_OPTIONS"
+          },
+          "shipping_evidence_de": {
+            "checked_at": "2026-12-18T02:19:07.410Z",
+            "delivery_country": "DE",
+            "confirmed": true,
+            "delivered": true,
+            "confirmed_at": "2026-12-18T02:19:06.098Z",
+            "destinations": [
+              "NL"
+            ],
+            "explicit_destinations": [],
+            "excluded_destinations": [],
+            "browse_delivery": {
+              "source": "BROWSE_DELIVERY_COUNTRY_FILTER",
+              "delivery_country": "DE",
+              "filter": "deliveryCountry:DE",
+              "marketplace": "EBAY_NL",
+              "api_status": 200,
+              "confirmed": true,
+              "confirmed_at": "2026-12-18T02:19:06.098Z",
+              "item_count": 10,
+              "queries": [
+                "4282 121 3000"
+              ],
+              "end_user_context": "affiliateCampaignId=5339245312,contextualLocation=country%3DDE%2Czip%3D10115"
+            },
+            "sources": [
+              {
+                "source": "BROWSE_DELIVERY_COUNTRY_FILTER",
+                "delivery_country": "DE",
+                "filter": "deliveryCountry:DE",
+                "marketplace": "EBAY_NL",
+                "api_status": 200,
+                "confirmed": true,
+                "confirmed_at": "2026-12-18T02:19:06.098Z",
+                "reused": true
+              }
+            ],
+            "status_source": "BROWSE_DELIVERY_COUNTRY_FILTER"
+          },
+          "last_shipping_verified_de": null,
+          "shipping_nl_decision": "SHIPS_TO_NL_CONFIRMED",
+          "shipping_de_decision": "SHIPS_TO_DE_CONFIRMED",
+          "shipping_nl_evidence": {
+            "checked_at": "2026-12-18T02:19:07.410Z",
+            "delivery_country": "NL",
+            "confirmed": true,
+            "delivered": true,
+            "confirmed_at": "2026-12-18T02:19:07.410Z",
+            "destinations": [
+              "NL"
+            ],
+            "explicit_destinations": [],
+            "excluded_destinations": [],
+            "browse_delivery": null,
+            "sources": [
+              {
+                "source": "ITEM_SHIPPING_OPTIONS",
+                "delivery_country": "NL",
+                "destinations": [
+                  "NL"
+                ],
+                "confirmed": true,
+                "checked_at": "2026-12-18T02:19:07.410Z"
+              }
+            ],
+            "status_source": "ITEM_SHIPPING_OPTIONS"
+          },
+          "shipping_de_evidence": {
+            "checked_at": "2026-12-18T02:19:07.410Z",
+            "delivery_country": "DE",
+            "confirmed": true,
+            "delivered": true,
+            "confirmed_at": "2026-12-18T02:19:06.098Z",
+            "destinations": [
+              "NL"
+            ],
+            "explicit_destinations": [],
+            "excluded_destinations": [],
+            "browse_delivery": {
+              "source": "BROWSE_DELIVERY_COUNTRY_FILTER",
+              "delivery_country": "DE",
+              "filter": "deliveryCountry:DE",
+              "marketplace": "EBAY_NL",
+              "api_status": 200,
+              "confirmed": true,
+              "confirmed_at": "2026-12-18T02:19:06.098Z",
+              "item_count": 10,
+              "queries": [
+                "4282 121 3000"
+              ],
+              "end_user_context": "affiliateCampaignId=5339245312,contextualLocation=country%3DDE%2Czip%3D10115"
+            },
+            "sources": [
+              {
+                "source": "BROWSE_DELIVERY_COUNTRY_FILTER",
+                "delivery_country": "DE",
+                "filter": "deliveryCountry:DE",
+                "marketplace": "EBAY_NL",
+                "api_status": 200,
+                "confirmed": true,
+                "confirmed_at": "2026-12-18T02:19:06.098Z",
+                "reused": true
+              }
+            ],
+            "status_source": "BROWSE_DELIVERY_COUNTRY_FILTER"
+          },
+          "shipping_destinations_nl": [
+            "NL"
+          ],
+          "shipping_nl_publishable": true,
+          "shipping_de_publishable": false,
+          "condition": "Neu",
+          "item_url": "https://www.ebay.nl/itm/880199642762?_skw=4282+121+3000&hash=itemcceffcae8a%3Ag%3ARgIAAeSwqT9rHOQW&amdata=enc%3AAQAMAAAA8DjpraP0y%2FlFjxwOn%2FEnhiLqJxNOUt6AF9BC%2FaGrZIOyM%2B%2F8akNM1efY1LyE45fofHbgXyLjE3VS7SFZulXIkBDbd46FdxfSFUYhiSJSMq%2Feh932JzhAoNpvmXURnwBS3I%2BPKdmpdDHk8JK6GHzd%2B4uJboYD3A1Q%2BAicsl6z%2FhNY2M5ZeitBUKGPwkatwtylUZAnMqu%2BWts%2BZVCZVpED3ljdD1uPRiFq0BBW4llvjamhe1f50cjc%2BZQy%2BHsbGtmrb8XpDffZmWBqTih86aKQVMCjiMSSPMsD4ijYlgrxVRDIyMBX2h02RNAzOk3%2FrnH67Q%3D%3D&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049",
+          "affiliate_url": "https://www.ebay.nl/itm/880199642762?_skw=4282+121+3000&hash=itemcceffcae8a%3Ag%3ARgIAAeSwqT9rHOQW&amdata=enc%3AAQAMAAAA8DjpraP0y%2FlFjxwOn%2FEnhiLqJxNOUt6AF9BC%2FaGrZIOyM%2B%2F8akNM1efY1LyE45fofHbgXyLjE3VS7SFZulXIkBDbd46FdxfSFUYhiSJSMq%2Feh932JzhAoNpvmXURnwBS3I%2BPKdmpdDHk8JK6GHzd%2B4uJboYD3A1Q%2BAicsl6z%2FhNY2M5ZeitBUKGPwkatwtylUZAnMqu%2BWts%2BZVCZVpED3ljdD1uPRiFq0BBW4llvjamhe1f50cjc%2BZQy%2BHsbGtmrb8XpDffZmWBqTih86aKQVMCjiMSSPMsD4ijYlgrxVRDIyMBX2h02RNAzOk3%2FrnH67Q%3D%3D&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049",
+          "itemAffiliateWebUrl": "https://www.ebay.nl/itm/880199642762?_skw=4282+121+3000&hash=itemcceffcae8a%3Ag%3ARgIAAeSwqT9rHOQW&amdata=enc%3AAQAMAAAA8DjpraP0y%2FlFjxwOn%2FEnhiLqJxNOUt6AF9BC%2FaGrZIOyM%2B%2F8akNM1efY1LyE45fofHbgXyLjE3VS7SFZulXIkBDbd46FdxfSFUYhiSJSMq%2Feh932JzhAoNpvmXURnwBS3I%2BPKdmpdDHk8JK6GHzd%2B4uJboYD3A1Q%2BAicsl6z%2FhNY2M5ZeitBUKGPwkatwtylUZAnMqu%2BWts%2BZVCZVpED3ljdD1uPRiFq0BBW4llvjamhe1f50cjc%2BZQy%2BHsbGtmrb8XpDffZmWBqTih86aKQVMCjiMSSPMsD4ijYlgrxVRDIyMBX2h02RNAzOk3%2FrnH67Q%3D%3D&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049",
+          "evidence": {
+            "product": {
+              "match_type": "EXACT_PART_NUMBER_WITH_CORROBORATION",
+              "corroboration": [
+                {
+                  "source": "EBAY_ITEM_ASPECT_MODEL",
+                  "detail": "Compatible Product=BR500",
+                  "matched": [
+                    "br500"
+                  ]
+                },
+                {
+                  "source": "EBAY_ITEM_ASPECT_MODEL_FAMILY",
+                  "detail": "Compatible Product=BR500",
+                  "matched": [
+                    "BR500"
+                  ]
+                },
+                {
+                  "source": "EBAY_ITEM_ASPECT_MODEL",
+                  "detail": "Compatible Product=BR500",
+                  "matched": [
+                    "br500"
+                  ]
+                },
+                {
+                  "source": "EBAY_ITEM_ASPECT_MODEL_FAMILY",
+                  "detail": "Compatible Product=BR500",
+                  "matched": [
+                    "BR500"
+                  ]
+                }
+              ],
+              "contradictory_part_numbers": []
+            },
+            "shipping": {
+              "checked_at": "2026-12-18T02:19:07.410Z",
+              "delivery_country": "NL",
+              "confirmed": true,
+              "delivered": true,
+              "confirmed_at": "2026-12-18T02:19:07.410Z",
+              "destinations": [
+                "NL"
+              ],
+              "explicit_destinations": [],
+              "excluded_destinations": [],
+              "browse_delivery": null,
+              "sources": [
+                {
+                  "source": "ITEM_SHIPPING_OPTIONS",
+                  "delivery_country": "NL",
+                  "destinations": [
+                    "NL"
+                  ],
+                  "confirmed": true,
+                  "checked_at": "2026-12-18T02:19:07.410Z"
+                }
+              ],
+              "status_source": "ITEM_SHIPPING_OPTIONS"
+            },
+            "shipping_de": {
+              "checked_at": "2026-12-18T02:19:07.410Z",
+              "delivery_country": "DE",
+              "confirmed": true,
+              "delivered": true,
+              "confirmed_at": "2026-12-18T02:19:06.098Z",
+              "destinations": [
+                "NL"
+              ],
+              "explicit_destinations": [],
+              "excluded_destinations": [],
+              "browse_delivery": {
+                "source": "BROWSE_DELIVERY_COUNTRY_FILTER",
+                "delivery_country": "DE",
+                "filter": "deliveryCountry:DE",
+                "marketplace": "EBAY_NL",
+                "api_status": 200,
+                "confirmed": true,
+                "confirmed_at": "2026-12-18T02:19:06.098Z",
+                "item_count": 10,
+                "queries": [
+                  "4282 121 3000"
+                ],
+                "end_user_context": "affiliateCampaignId=5339245312,contextualLocation=country%3DDE%2Czip%3D10115"
+              },
+              "sources": [
+                {
+                  "source": "BROWSE_DELIVERY_COUNTRY_FILTER",
+                  "delivery_country": "DE",
+                  "filter": "deliveryCountry:DE",
+                  "marketplace": "EBAY_NL",
+                  "api_status": 200,
+                  "confirmed": true,
+                  "confirmed_at": "2026-12-18T02:19:06.098Z",
+                  "reused": true
+                }
+              ],
+              "status_source": "BROWSE_DELIVERY_COUNTRY_FILTER"
+            },
+            "affiliate": {
+              "campaign_id": "5339245312",
+              "url_source": "itemAffiliateWebUrl"
+            }
+          },
+          "evidence_gaps": [],
+          "checked_at": "2026-12-18T02:19:07.410Z",
+          "validation_confidence": 0.95,
+          "enrichment": "GET_ITEM",
+          "source": "PHASE125_LIVE_CHECKPOINT_RESUME",
+          "commercial_priority": {
+            "group": "P1",
+            "rank": 584
+          }
+        }
+      ],
+      "review_candidates": [
+        {
+          "item_id": "v1|377726016420|0",
+          "marketplace": "EBAY_NL",
+          "title": "Chokewelle 4282 121 3000 Metall Ersatz für BR500 BR550 BR600",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "DE_AFFILIATE_URL_UNAVAILABLE",
+          "reason_codes": [
+            "DE_AFFILIATE_URL_UNAVAILABLE"
+          ],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION",
+            "SHIPPING_TO_NL"
+          ],
+          "shipping_nl_decision": "SHIPPING_UNKNOWN",
+          "shipping_de_decision": "SHIPS_TO_DE_CONFIRMED"
+        },
+        {
+          "item_id": "v1|820470150419|0",
+          "marketplace": "EBAY_NL",
+          "title": "Ersatz Chokewelle 4282 121 3000 für BR500 BR550 BR600 Vergaser",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "DE_AFFILIATE_URL_UNAVAILABLE",
+          "reason_codes": [
+            "DE_AFFILIATE_URL_UNAVAILABLE"
+          ],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION",
+            "SHIPPING_TO_NL"
+          ],
+          "shipping_nl_decision": "SHIPPING_UNKNOWN",
+          "shipping_de_decision": "SHIPS_TO_DE_CONFIRMED"
+        },
+        {
+          "item_id": "v1|880176771875|0",
+          "marketplace": "EBAY_NL",
+          "title": "Ersatz Chokewelle 4282 121 3000 für BR500 BR550 BR600 Vergaser",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "DE_AFFILIATE_URL_UNAVAILABLE",
+          "reason_codes": [
+            "DE_AFFILIATE_URL_UNAVAILABLE"
+          ],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION",
+            "SHIPPING_TO_NL"
+          ],
+          "shipping_nl_decision": "SHIPPING_UNKNOWN",
+          "shipping_de_decision": "SHIPS_TO_DE_CONFIRMED"
+        },
+        {
+          "item_id": "v1|960318082791|0",
+          "marketplace": "EBAY_NL",
+          "title": "Drosselwelle 4282 121 3000 für BR500 BR550 BR600 für Laubbläser Reparatursatz",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "DE_AFFILIATE_URL_UNAVAILABLE",
+          "reason_codes": [
+            "DE_AFFILIATE_URL_UNAVAILABLE"
+          ],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION",
+            "SHIPPING_TO_NL"
+          ],
+          "shipping_nl_decision": "SHIPPING_UNKNOWN",
+          "shipping_de_decision": "SHIPS_TO_DE_CONFIRMED"
+        },
+        {
+          "item_id": "v1|860232076282|0",
+          "marketplace": "EBAY_NL",
+          "title": "Drosselwelle 4282 121 3000 für BR500 BR550 BR600 Handgerät für Laubbläser",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "DE_AFFILIATE_URL_UNAVAILABLE",
+          "reason_codes": [
+            "DE_AFFILIATE_URL_UNAVAILABLE"
+          ],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION",
+            "SHIPPING_TO_NL"
+          ],
+          "shipping_nl_decision": "SHIPPING_UNKNOWN",
+          "shipping_de_decision": "SHIPS_TO_DE_CONFIRMED"
+        },
+        {
+          "item_id": "v1|128253066282|0",
+          "marketplace": "EBAY_NL",
+          "title": "Drosselwelle 4282 121 3000 für BR500 BR550 BR600 für Laubbläser Reparatursatz",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "DE_AFFILIATE_URL_UNAVAILABLE",
+          "reason_codes": [
+            "DE_AFFILIATE_URL_UNAVAILABLE"
+          ],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION",
+            "SHIPPING_TO_NL"
+          ],
+          "shipping_nl_decision": "SHIPPING_UNKNOWN",
+          "shipping_de_decision": "SHIPS_TO_DE_CONFIRMED"
+        },
+        {
+          "item_id": "v1|820487451374|0",
+          "marketplace": "EBAY_NL",
+          "title": "BR500 BR550 BR600 kompatible Drosselwelle 4282 121 3000 Metallbauteil",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "DE_AFFILIATE_URL_UNAVAILABLE",
+          "reason_codes": [
+            "DE_AFFILIATE_URL_UNAVAILABLE"
+          ],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION",
+            "SHIPPING_TO_NL"
+          ],
+          "shipping_nl_decision": "SHIPPING_UNKNOWN",
+          "shipping_de_decision": "SHIPS_TO_DE_CONFIRMED"
+        },
+        {
+          "item_id": "v1|840206902637|0",
+          "marketplace": "EBAY_NL",
+          "title": "Ersatz Chokewelle 4282 121 3000 für BR500 BR550 BR600 Elektrowerkzeuge",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "DE_AFFILIATE_URL_UNAVAILABLE",
+          "reason_codes": [
+            "DE_AFFILIATE_URL_UNAVAILABLE"
+          ],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION",
+            "SHIPPING_TO_NL"
+          ],
+          "shipping_nl_decision": "SHIPPING_UNKNOWN",
+          "shipping_de_decision": "SHIPS_TO_DE_CONFIRMED"
+        },
+        {
+          "item_id": "v1|920230996322|0",
+          "marketplace": "EBAY_NL",
+          "title": "Drosselwelle 4282 121 3000 für BR500 BR550 BR600 Handgerät für Laubbläser",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "DE_AFFILIATE_URL_UNAVAILABLE",
+          "reason_codes": [
+            "DE_AFFILIATE_URL_UNAVAILABLE"
+          ],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION",
+            "SHIPPING_TO_NL"
+          ],
+          "shipping_nl_decision": "SHIPPING_UNKNOWN",
+          "shipping_de_decision": "SHIPS_TO_DE_CONFIRMED"
+        },
+        {
+          "item_id": "v1|356251960775|0",
+          "marketplace": "EBAY_DE",
+          "title": "STIHL STARTWELLE 4282 121 3000 | 795711617813",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION",
+            "SHIPPING_TO_NL"
+          ],
+          "shipping_nl_decision": "SHIPPING_UNKNOWN",
+          "shipping_de_decision": "SHIPS_TO_DE_CONFIRMED"
+        },
+        {
+          "item_id": "v1|880199642762|0",
+          "marketplace": "EBAY_DE",
+          "title": "Chokewelle 4282 121 3000 Metall Ersatz für BR500 BR550 BR600",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION",
+            "SHIPPING_TO_NL"
+          ],
+          "shipping_nl_decision": "SHIPPING_UNKNOWN",
+          "shipping_de_decision": "SHIPS_TO_DE_CONFIRMED"
+        },
+        {
+          "item_id": "v1|377726016420|0",
+          "marketplace": "EBAY_DE",
+          "title": "Chokewelle 4282 121 3000 Metall Ersatz für BR500 BR550 BR600",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION",
+            "SHIPPING_TO_NL"
+          ],
+          "shipping_nl_decision": "SHIPPING_UNKNOWN",
+          "shipping_de_decision": "SHIPS_TO_DE_CONFIRMED"
+        },
+        {
+          "item_id": "v1|820470150419|0",
+          "marketplace": "EBAY_DE",
+          "title": "Ersatz Chokewelle 4282 121 3000 für BR500 BR550 BR600 Vergaser",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION",
+            "SHIPPING_TO_NL"
+          ],
+          "shipping_nl_decision": "SHIPPING_UNKNOWN",
+          "shipping_de_decision": "SHIPS_TO_DE_CONFIRMED"
+        },
+        {
+          "item_id": "v1|128253066282|0",
+          "marketplace": "EBAY_DE",
+          "title": "Drosselwelle 4282 121 3000 für BR500 BR550 BR600 für Laubbläser Reparatursatz",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION",
+            "SHIPPING_TO_NL"
+          ],
+          "shipping_nl_decision": "SHIPPING_UNKNOWN",
+          "shipping_de_decision": "SHIPS_TO_DE_CONFIRMED"
+        },
+        {
+          "item_id": "v1|960318082791|0",
+          "marketplace": "EBAY_DE",
+          "title": "Drosselwelle 4282 121 3000 für BR500 BR550 BR600 für Laubbläser Reparatursatz",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION",
+            "SHIPPING_TO_NL"
+          ],
+          "shipping_nl_decision": "SHIPPING_UNKNOWN",
+          "shipping_de_decision": "SHIPS_TO_DE_CONFIRMED"
+        },
+        {
+          "item_id": "v1|860232076282|0",
+          "marketplace": "EBAY_DE",
+          "title": "Drosselwelle 4282 121 3000 für BR500 BR550 BR600 Handgerät für Laubbläser",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION",
+            "SHIPPING_TO_NL"
+          ],
+          "shipping_nl_decision": "SHIPPING_UNKNOWN",
+          "shipping_de_decision": "SHIPS_TO_DE_CONFIRMED"
+        },
+        {
+          "item_id": "v1|820487451374|0",
+          "marketplace": "EBAY_DE",
+          "title": "BR500 BR550 BR600 kompatible Drosselwelle 4282 121 3000 Metallbauteil",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION",
+            "SHIPPING_TO_NL"
+          ],
+          "shipping_nl_decision": "SHIPPING_UNKNOWN",
+          "shipping_de_decision": "SHIPS_TO_DE_CONFIRMED"
+        },
+        {
+          "item_id": "v1|880176771875|0",
+          "marketplace": "EBAY_DE",
+          "title": "Ersatz Chokewelle 4282 121 3000 für BR500 BR550 BR600 Vergaser",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION",
+            "SHIPPING_TO_NL"
+          ],
+          "shipping_nl_decision": "SHIPPING_UNKNOWN",
+          "shipping_de_decision": "SHIPS_TO_DE_CONFIRMED"
+        },
+        {
+          "item_id": "v1|920230996322|0",
+          "marketplace": "EBAY_DE",
+          "title": "Drosselwelle 4282 121 3000 für BR500 BR550 BR600 Handgerät für Laubbläser",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION",
+            "SHIPPING_TO_NL"
+          ],
+          "shipping_nl_decision": "SHIPPING_UNKNOWN",
+          "shipping_de_decision": "SHIPS_TO_DE_CONFIRMED"
+        }
+      ],
+      "errors": []
+    },
+    {
+      "part_number": "42821216900",
+      "phase125_group": "P1",
+      "rank": 585,
+      "checkpoint_status": "COMPLETED_LIVE",
+      "checkpoint_complete": true,
+      "status": "ACCEPT",
+      "unfinished": false,
+      "resumed_from_checkpoint": true,
+      "search_targets": [
+        "EBAY_NL:DE",
+        "EBAY_DE:DE"
+      ],
+      "api_calls": 2,
+      "search_calls": 2,
+      "get_item_calls": 1,
+      "total_calls": 3,
+      "raw_results": 3,
+      "active": 1,
+      "review": 2,
+      "rejected": 0,
+      "evidence_enriched": 1,
+      "evidence_reused": 0,
+      "active_candidates": [
+        {
+          "part_number": "42821216900",
+          "marketplace": "EBAY_NL",
+          "marketplaceId": "EBAY_NL",
+          "vendor": "ALL",
+          "decision": "ACCEPT",
+          "status": "ACTIVE",
+          "match_type": "EXACT_MPN",
+          "match_basis": "MPN_EXACT",
+          "item_id": "v1|820265204772|0",
+          "title": "OEM Baffle Stihl BR500 BR550 BR600 BR700 Backpack Blowers 4282 121 6900",
+          "mpn": "4282 121 6900",
+          "brand": "STIHL",
+          "manufacturer": "",
+          "gtin": null,
+          "seller_name": "crankcasesupply",
+          "price": 11.15,
+          "item_price": 11.15,
+          "currency": "EUR",
+          "shipping_cost": 19.66,
+          "shipping_cost_nl": 19.66,
+          "shipping_cost_de": null,
+          "ships_to_nl": true,
+          "ships_to_de": false,
+          "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+          "shipping_status_de": "SHIPS_TO_DE_CONFIRMED",
+          "shipping_evidence": {
+            "checked_at": "2026-12-18T02:19:09.470Z",
+            "delivery_country": "NL",
+            "confirmed": true,
+            "delivered": true,
+            "confirmed_at": "2026-12-18T02:19:09.470Z",
+            "destinations": [
+              "NL"
+            ],
+            "explicit_destinations": [],
+            "excluded_destinations": [],
+            "browse_delivery": null,
+            "sources": [
+              {
+                "source": "ITEM_SHIPPING_OPTIONS",
+                "delivery_country": "NL",
+                "destinations": [
+                  "NL"
+                ],
+                "confirmed": true,
+                "checked_at": "2026-12-18T02:19:09.470Z"
+              }
+            ],
+            "status_source": "ITEM_SHIPPING_OPTIONS"
+          },
+          "shipping_evidence_de": {
+            "checked_at": "2026-12-18T02:19:09.470Z",
+            "delivery_country": "DE",
+            "confirmed": true,
+            "delivered": true,
+            "confirmed_at": "2026-12-18T02:19:08.073Z",
+            "destinations": [
+              "NL"
+            ],
+            "explicit_destinations": [],
+            "excluded_destinations": [],
+            "browse_delivery": {
+              "source": "BROWSE_DELIVERY_COUNTRY_FILTER",
+              "delivery_country": "DE",
+              "filter": "deliveryCountry:DE",
+              "marketplace": "EBAY_NL",
+              "api_status": 200,
+              "confirmed": true,
+              "confirmed_at": "2026-12-18T02:19:08.073Z",
+              "item_count": 3,
+              "queries": [
+                "4282 121 6900"
+              ],
+              "end_user_context": "affiliateCampaignId=5339245312,contextualLocation=country%3DDE%2Czip%3D10115"
+            },
+            "sources": [
+              {
+                "source": "BROWSE_DELIVERY_COUNTRY_FILTER",
+                "delivery_country": "DE",
+                "filter": "deliveryCountry:DE",
+                "marketplace": "EBAY_NL",
+                "api_status": 200,
+                "confirmed": true,
+                "confirmed_at": "2026-12-18T02:19:08.073Z",
+                "reused": true
+              }
+            ],
+            "status_source": "BROWSE_DELIVERY_COUNTRY_FILTER"
+          },
+          "last_shipping_verified_de": null,
+          "shipping_nl_decision": "SHIPS_TO_NL_CONFIRMED",
+          "shipping_de_decision": "SHIPS_TO_DE_CONFIRMED",
+          "shipping_nl_evidence": {
+            "checked_at": "2026-12-18T02:19:09.470Z",
+            "delivery_country": "NL",
+            "confirmed": true,
+            "delivered": true,
+            "confirmed_at": "2026-12-18T02:19:09.470Z",
+            "destinations": [
+              "NL"
+            ],
+            "explicit_destinations": [],
+            "excluded_destinations": [],
+            "browse_delivery": null,
+            "sources": [
+              {
+                "source": "ITEM_SHIPPING_OPTIONS",
+                "delivery_country": "NL",
+                "destinations": [
+                  "NL"
+                ],
+                "confirmed": true,
+                "checked_at": "2026-12-18T02:19:09.470Z"
+              }
+            ],
+            "status_source": "ITEM_SHIPPING_OPTIONS"
+          },
+          "shipping_de_evidence": {
+            "checked_at": "2026-12-18T02:19:09.470Z",
+            "delivery_country": "DE",
+            "confirmed": true,
+            "delivered": true,
+            "confirmed_at": "2026-12-18T02:19:08.073Z",
+            "destinations": [
+              "NL"
+            ],
+            "explicit_destinations": [],
+            "excluded_destinations": [],
+            "browse_delivery": {
+              "source": "BROWSE_DELIVERY_COUNTRY_FILTER",
+              "delivery_country": "DE",
+              "filter": "deliveryCountry:DE",
+              "marketplace": "EBAY_NL",
+              "api_status": 200,
+              "confirmed": true,
+              "confirmed_at": "2026-12-18T02:19:08.073Z",
+              "item_count": 3,
+              "queries": [
+                "4282 121 6900"
+              ],
+              "end_user_context": "affiliateCampaignId=5339245312,contextualLocation=country%3DDE%2Czip%3D10115"
+            },
+            "sources": [
+              {
+                "source": "BROWSE_DELIVERY_COUNTRY_FILTER",
+                "delivery_country": "DE",
+                "filter": "deliveryCountry:DE",
+                "marketplace": "EBAY_NL",
+                "api_status": 200,
+                "confirmed": true,
+                "confirmed_at": "2026-12-18T02:19:08.073Z",
+                "reused": true
+              }
+            ],
+            "status_source": "BROWSE_DELIVERY_COUNTRY_FILTER"
+          },
+          "shipping_destinations_nl": [
+            "NL"
+          ],
+          "shipping_nl_publishable": true,
+          "shipping_de_publishable": false,
+          "condition": "Used",
+          "item_url": "https://www.ebay.nl/itm/820265204772?_skw=4282+121+6900&hash=itembefb9dbc24%3Ag%3AFdAAAeSwz4pq2b0n&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049",
+          "affiliate_url": "https://www.ebay.nl/itm/820265204772?_skw=4282+121+6900&hash=itembefb9dbc24%3Ag%3AFdAAAeSwz4pq2b0n&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049",
+          "itemAffiliateWebUrl": "https://www.ebay.nl/itm/820265204772?_skw=4282+121+6900&hash=itembefb9dbc24%3Ag%3AFdAAAeSwz4pq2b0n&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049",
+          "evidence": {
+            "product": {
+              "match_type": "EXACT_MPN",
+              "corroboration": [
+                {
+                  "source": "LISTING_MPN",
+                  "detail": "4282 121 6900",
+                  "matched": [
+                    "42821216900"
+                  ]
+                }
+              ],
+              "contradictory_part_numbers": []
+            },
+            "shipping": {
+              "checked_at": "2026-12-18T02:19:09.470Z",
+              "delivery_country": "NL",
+              "confirmed": true,
+              "delivered": true,
+              "confirmed_at": "2026-12-18T02:19:09.470Z",
+              "destinations": [
+                "NL"
+              ],
+              "explicit_destinations": [],
+              "excluded_destinations": [],
+              "browse_delivery": null,
+              "sources": [
+                {
+                  "source": "ITEM_SHIPPING_OPTIONS",
+                  "delivery_country": "NL",
+                  "destinations": [
+                    "NL"
+                  ],
+                  "confirmed": true,
+                  "checked_at": "2026-12-18T02:19:09.470Z"
+                }
+              ],
+              "status_source": "ITEM_SHIPPING_OPTIONS"
+            },
+            "shipping_de": {
+              "checked_at": "2026-12-18T02:19:09.470Z",
+              "delivery_country": "DE",
+              "confirmed": true,
+              "delivered": true,
+              "confirmed_at": "2026-12-18T02:19:08.073Z",
+              "destinations": [
+                "NL"
+              ],
+              "explicit_destinations": [],
+              "excluded_destinations": [],
+              "browse_delivery": {
+                "source": "BROWSE_DELIVERY_COUNTRY_FILTER",
+                "delivery_country": "DE",
+                "filter": "deliveryCountry:DE",
+                "marketplace": "EBAY_NL",
+                "api_status": 200,
+                "confirmed": true,
+                "confirmed_at": "2026-12-18T02:19:08.073Z",
+                "item_count": 3,
+                "queries": [
+                  "4282 121 6900"
+                ],
+                "end_user_context": "affiliateCampaignId=5339245312,contextualLocation=country%3DDE%2Czip%3D10115"
+              },
+              "sources": [
+                {
+                  "source": "BROWSE_DELIVERY_COUNTRY_FILTER",
+                  "delivery_country": "DE",
+                  "filter": "deliveryCountry:DE",
+                  "marketplace": "EBAY_NL",
+                  "api_status": 200,
+                  "confirmed": true,
+                  "confirmed_at": "2026-12-18T02:19:08.073Z",
+                  "reused": true
+                }
+              ],
+              "status_source": "BROWSE_DELIVERY_COUNTRY_FILTER"
+            },
+            "affiliate": {
+              "campaign_id": "5339245312",
+              "url_source": "itemAffiliateWebUrl"
+            }
+          },
+          "evidence_gaps": [],
+          "checked_at": "2026-12-18T02:19:09.471Z",
+          "validation_confidence": 0.98,
+          "enrichment": "GET_ITEM",
+          "source": "PHASE125_LIVE_CHECKPOINT_RESUME",
+          "commercial_priority": {
+            "group": "P1",
+            "rank": 585
+          }
+        }
+      ],
+      "review_candidates": [
+        {
+          "item_id": "v1|167044546312|0",
+          "marketplace": "EBAY_NL",
+          "title": "STIHL BR550 BR600 BR550 BR700 BLOWER AIR BAFFLE 4282 121 6900-",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "DE_AFFILIATE_URL_UNAVAILABLE",
+          "reason_codes": [
+            "DE_AFFILIATE_URL_UNAVAILABLE"
+          ],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION",
+            "SHIPPING_TO_NL"
+          ],
+          "shipping_nl_decision": "SHIPPING_UNKNOWN",
+          "shipping_de_decision": "SHIPS_TO_DE_CONFIRMED"
+        },
+        {
+          "item_id": "v1|336394263355|0",
+          "marketplace": "EBAY_NL",
+          "title": "OEM Stihl Air Filter Intake Baffle BR500 BR550 BR600 Leaf Blower (4282 121 6900)",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "DE_AFFILIATE_URL_UNAVAILABLE",
+          "reason_codes": [
+            "DE_AFFILIATE_URL_UNAVAILABLE"
+          ],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION",
+            "SHIPPING_TO_NL"
+          ],
+          "shipping_nl_decision": "SHIPPING_UNKNOWN",
+          "shipping_de_decision": "SHIPS_TO_DE_CONFIRMED"
+        }
+      ],
+      "errors": []
+    },
+    {
+      "part_number": "42821229000",
+      "phase125_group": "P1",
+      "rank": 586,
+      "checkpoint_status": "COMPLETED_LIVE",
+      "checkpoint_complete": true,
+      "status": "ACCEPT",
+      "unfinished": false,
+      "resumed_from_checkpoint": true,
+      "search_targets": [
+        "EBAY_NL:DE",
+        "EBAY_DE:DE"
+      ],
+      "api_calls": 2,
+      "search_calls": 2,
+      "get_item_calls": 1,
+      "total_calls": 3,
+      "raw_results": 4,
+      "active": 1,
+      "review": 3,
+      "rejected": 0,
+      "evidence_enriched": 1,
+      "evidence_reused": 0,
+      "active_candidates": [
+        {
+          "part_number": "42821229000",
+          "marketplace": "EBAY_NL",
+          "marketplaceId": "EBAY_NL",
+          "vendor": "ALL",
+          "decision": "ACCEPT",
+          "status": "ACTIVE",
+          "match_type": "EXACT_MPN",
+          "match_basis": "MPN_EXACT",
+          "item_id": "v1|157842882545|0",
+          "title": "STIHL Part # 4282 122 9000   E-Clip",
+          "mpn": "4282 122 9000",
+          "brand": "STIHL",
+          "manufacturer": "",
+          "gtin": "Does not apply",
+          "seller_name": "adjusterc152-4",
+          "price": 11.15,
+          "item_price": 11.15,
+          "currency": "EUR",
+          "shipping_cost": 13.27,
+          "shipping_cost_nl": 13.27,
+          "shipping_cost_de": null,
+          "ships_to_nl": true,
+          "ships_to_de": false,
+          "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+          "shipping_status_de": "SHIPS_TO_DE_CONFIRMED",
+          "shipping_evidence": {
+            "checked_at": "2026-12-18T02:19:11.567Z",
+            "delivery_country": "NL",
+            "confirmed": true,
+            "delivered": true,
+            "confirmed_at": "2026-12-18T02:19:11.567Z",
+            "destinations": [
+              "NL"
+            ],
+            "explicit_destinations": [],
+            "excluded_destinations": [],
+            "browse_delivery": null,
+            "sources": [
+              {
+                "source": "ITEM_SHIPPING_OPTIONS",
+                "delivery_country": "NL",
+                "destinations": [
+                  "NL"
+                ],
+                "confirmed": true,
+                "checked_at": "2026-12-18T02:19:11.567Z"
+              }
+            ],
+            "status_source": "ITEM_SHIPPING_OPTIONS"
+          },
+          "shipping_evidence_de": {
+            "checked_at": "2026-12-18T02:19:11.567Z",
+            "delivery_country": "DE",
+            "confirmed": true,
+            "delivered": true,
+            "confirmed_at": "2026-12-18T02:19:10.042Z",
+            "destinations": [
+              "NL"
+            ],
+            "explicit_destinations": [],
+            "excluded_destinations": [],
+            "browse_delivery": {
+              "source": "BROWSE_DELIVERY_COUNTRY_FILTER",
+              "delivery_country": "DE",
+              "filter": "deliveryCountry:DE",
+              "marketplace": "EBAY_NL",
+              "api_status": 200,
+              "confirmed": true,
+              "confirmed_at": "2026-12-18T02:19:10.042Z",
+              "item_count": 3,
+              "queries": [
+                "4282 122 9000"
+              ],
+              "end_user_context": "affiliateCampaignId=5339245312,contextualLocation=country%3DDE%2Czip%3D10115"
+            },
+            "sources": [
+              {
+                "source": "BROWSE_DELIVERY_COUNTRY_FILTER",
+                "delivery_country": "DE",
+                "filter": "deliveryCountry:DE",
+                "marketplace": "EBAY_NL",
+                "api_status": 200,
+                "confirmed": true,
+                "confirmed_at": "2026-12-18T02:19:10.042Z",
+                "reused": true
+              }
+            ],
+            "status_source": "BROWSE_DELIVERY_COUNTRY_FILTER"
+          },
+          "last_shipping_verified_de": null,
+          "shipping_nl_decision": "SHIPS_TO_NL_CONFIRMED",
+          "shipping_de_decision": "SHIPS_TO_DE_CONFIRMED",
+          "shipping_nl_evidence": {
+            "checked_at": "2026-12-18T02:19:11.567Z",
+            "delivery_country": "NL",
+            "confirmed": true,
+            "delivered": true,
+            "confirmed_at": "2026-12-18T02:19:11.567Z",
+            "destinations": [
+              "NL"
+            ],
+            "explicit_destinations": [],
+            "excluded_destinations": [],
+            "browse_delivery": null,
+            "sources": [
+              {
+                "source": "ITEM_SHIPPING_OPTIONS",
+                "delivery_country": "NL",
+                "destinations": [
+                  "NL"
+                ],
+                "confirmed": true,
+                "checked_at": "2026-12-18T02:19:11.567Z"
+              }
+            ],
+            "status_source": "ITEM_SHIPPING_OPTIONS"
+          },
+          "shipping_de_evidence": {
+            "checked_at": "2026-12-18T02:19:11.567Z",
+            "delivery_country": "DE",
+            "confirmed": true,
+            "delivered": true,
+            "confirmed_at": "2026-12-18T02:19:10.042Z",
+            "destinations": [
+              "NL"
+            ],
+            "explicit_destinations": [],
+            "excluded_destinations": [],
+            "browse_delivery": {
+              "source": "BROWSE_DELIVERY_COUNTRY_FILTER",
+              "delivery_country": "DE",
+              "filter": "deliveryCountry:DE",
+              "marketplace": "EBAY_NL",
+              "api_status": 200,
+              "confirmed": true,
+              "confirmed_at": "2026-12-18T02:19:10.042Z",
+              "item_count": 3,
+              "queries": [
+                "4282 122 9000"
+              ],
+              "end_user_context": "affiliateCampaignId=5339245312,contextualLocation=country%3DDE%2Czip%3D10115"
+            },
+            "sources": [
+              {
+                "source": "BROWSE_DELIVERY_COUNTRY_FILTER",
+                "delivery_country": "DE",
+                "filter": "deliveryCountry:DE",
+                "marketplace": "EBAY_NL",
+                "api_status": 200,
+                "confirmed": true,
+                "confirmed_at": "2026-12-18T02:19:10.042Z",
+                "reused": true
+              }
+            ],
+            "status_source": "BROWSE_DELIVERY_COUNTRY_FILTER"
+          },
+          "shipping_destinations_nl": [
+            "NL"
+          ],
+          "shipping_nl_publishable": true,
+          "shipping_de_publishable": false,
+          "condition": "New",
+          "item_url": "https://www.ebay.nl/itm/157842882545?_skw=4282+122+9000&hash=item24c02b3ff1%3Ag%3AyqoAAeSw0lVp45F0&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049",
+          "affiliate_url": "https://www.ebay.nl/itm/157842882545?_skw=4282+122+9000&hash=item24c02b3ff1%3Ag%3AyqoAAeSw0lVp45F0&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049",
+          "itemAffiliateWebUrl": "https://www.ebay.nl/itm/157842882545?_skw=4282+122+9000&hash=item24c02b3ff1%3Ag%3AyqoAAeSw0lVp45F0&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049",
+          "evidence": {
+            "product": {
+              "match_type": "EXACT_MPN",
+              "corroboration": [
+                {
+                  "source": "LISTING_MPN",
+                  "detail": "4282 122 9000",
+                  "matched": [
+                    "42821229000"
+                  ]
+                }
+              ],
+              "contradictory_part_numbers": []
+            },
+            "shipping": {
+              "checked_at": "2026-12-18T02:19:11.567Z",
+              "delivery_country": "NL",
+              "confirmed": true,
+              "delivered": true,
+              "confirmed_at": "2026-12-18T02:19:11.567Z",
+              "destinations": [
+                "NL"
+              ],
+              "explicit_destinations": [],
+              "excluded_destinations": [],
+              "browse_delivery": null,
+              "sources": [
+                {
+                  "source": "ITEM_SHIPPING_OPTIONS",
+                  "delivery_country": "NL",
+                  "destinations": [
+                    "NL"
+                  ],
+                  "confirmed": true,
+                  "checked_at": "2026-12-18T02:19:11.567Z"
+                }
+              ],
+              "status_source": "ITEM_SHIPPING_OPTIONS"
+            },
+            "shipping_de": {
+              "checked_at": "2026-12-18T02:19:11.567Z",
+              "delivery_country": "DE",
+              "confirmed": true,
+              "delivered": true,
+              "confirmed_at": "2026-12-18T02:19:10.042Z",
+              "destinations": [
+                "NL"
+              ],
+              "explicit_destinations": [],
+              "excluded_destinations": [],
+              "browse_delivery": {
+                "source": "BROWSE_DELIVERY_COUNTRY_FILTER",
+                "delivery_country": "DE",
+                "filter": "deliveryCountry:DE",
+                "marketplace": "EBAY_NL",
+                "api_status": 200,
+                "confirmed": true,
+                "confirmed_at": "2026-12-18T02:19:10.042Z",
+                "item_count": 3,
+                "queries": [
+                  "4282 122 9000"
+                ],
+                "end_user_context": "affiliateCampaignId=5339245312,contextualLocation=country%3DDE%2Czip%3D10115"
+              },
+              "sources": [
+                {
+                  "source": "BROWSE_DELIVERY_COUNTRY_FILTER",
+                  "delivery_country": "DE",
+                  "filter": "deliveryCountry:DE",
+                  "marketplace": "EBAY_NL",
+                  "api_status": 200,
+                  "confirmed": true,
+                  "confirmed_at": "2026-12-18T02:19:10.042Z",
+                  "reused": true
+                }
+              ],
+              "status_source": "BROWSE_DELIVERY_COUNTRY_FILTER"
+            },
+            "affiliate": {
+              "campaign_id": "5339245312",
+              "url_source": "itemAffiliateWebUrl"
+            }
+          },
+          "evidence_gaps": [],
+          "checked_at": "2026-12-18T02:19:11.567Z",
+          "validation_confidence": 0.98,
+          "enrichment": "GET_ITEM",
+          "source": "PHASE125_LIVE_CHECKPOINT_RESUME",
+          "commercial_priority": {
+            "group": "P1",
+            "rank": 586
+          }
+        }
+      ],
+      "review_candidates": [
+        {
+          "item_id": "v1|960044771626|0",
+          "marketplace": "EBAY_NL",
+          "title": "OEM STIHL THROTTLE SHAFT E-CLIP 4282-122-9000 BR600 BR700 FS111 MS181 MS211 -B69",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "DE_AFFILIATE_URL_UNAVAILABLE",
+          "reason_codes": [
+            "DE_AFFILIATE_URL_UNAVAILABLE"
+          ],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION",
+            "SHIPPING_TO_NL"
+          ],
+          "shipping_nl_decision": "SHIPPING_UNKNOWN",
+          "shipping_de_decision": "SHIPS_TO_DE_CONFIRMED"
+        },
+        {
+          "item_id": "v1|177530343773|0",
+          "marketplace": "EBAY_NL",
+          "title": "OEM STIHL THROTTLE SHAFT E-CLIP 4282-122-9000 BR600 BR700 FS111 MS181 MS211 -B69",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "DE_AFFILIATE_URL_UNAVAILABLE",
+          "reason_codes": [
+            "DE_AFFILIATE_URL_UNAVAILABLE"
+          ],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION",
+            "SHIPPING_TO_NL"
+          ],
+          "shipping_nl_decision": "SHIPPING_UNKNOWN",
+          "shipping_de_decision": "SHIPS_TO_DE_CONFIRMED"
+        },
+        {
+          "item_id": "v1|375691560359|0",
+          "marketplace": "EBAY_DE",
+          "title": "STIHL SICHERUNGSRING 4282 122 9000 | 795711621377",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION",
+            "SHIPPING_TO_NL"
+          ],
+          "shipping_nl_decision": "SHIPPING_UNKNOWN",
+          "shipping_de_decision": "SHIPS_TO_DE_CONFIRMED"
+        }
+      ],
+      "errors": []
+    },
+    {
+      "part_number": "42821801100",
+      "phase125_group": "P1",
+      "status": "DEFERRED_QUOTA",
+      "checkpoint_status": "PENDING_LIVE",
+      "api_calls": 0,
+      "total_calls": 0
+    }
+  ]
+}

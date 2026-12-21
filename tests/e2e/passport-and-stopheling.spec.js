@@ -208,7 +208,19 @@ test('Desktop: Ambiguous MS 260 dual revisions, evidence separation, and newly e
   await expect(page.locator('html')).toHaveAttribute('lang', 'de');
   await expect(page.locator('body')).not.toContainText('Bekijk onderdeel op Amazon');
 
-  // Cookie consent granted -> handleAffiliateClick emits revenue_status OUTBOUND_CLICK_UNCONFIRMED without PII
+  // Cookie consent granted -> handleAffiliateClick emits revenue_status OUTBOUND_CLICK_UNCONFIRMED without PII.
+  // Playwright is inherently automated (WebDriver flag + HeadlessChrome UA), and the
+  // production click handler intentionally suppresses GA events for automated traffic.
+  // Present human browser signals for this consent-event check so the human path is exercised.
+  await page.addInitScript(() => {
+    try {
+      Object.defineProperty(navigator, 'webdriver', { get: () => false, configurable: true });
+      Object.defineProperty(navigator, 'userAgent', {
+        get: () => 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36',
+        configurable: true
+      });
+    } catch {}
+  });
   await page.goto('/onderdeelnummer/11231201612/');
   await page.evaluate(() => {
     window.__capturedGtag = [];

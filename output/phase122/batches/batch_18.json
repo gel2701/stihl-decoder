@@ -1,0 +1,2712 @@
+{
+  "schema_version": "phase122-ebay-batch-v1",
+  "phase": "122",
+  "batch_id": "batch_18",
+  "batch_number": 18,
+  "batch_size": 25,
+  "generated_at": "2026-12-17T00:58:41.336Z",
+  "parts_requested": 25,
+  "parts_processed": 25,
+  "api_calls_this_run": 50,
+  "api_http_requests": {
+    "total": 129,
+    "search": 100,
+    "get_item": 26,
+    "get_items": 0,
+    "oauth": 1,
+    "rate_limit": 2
+  },
+  "used_calls_this_run": 126,
+  "max_new_calls": 790,
+  "reserve_calls": 400,
+  "stopped_reason": null,
+  "quota_before": {
+    "measured_at": "2026-12-17T00:56:58.697Z",
+    "source": "eBay Developer Analytics API /developer/analytics/v1_beta/rate_limit",
+    "status": "OK",
+    "http_status": 200,
+    "browse": [
+      {
+        "api": "Browse",
+        "resource": "buy.browse",
+        "count": 3810,
+        "limit": 5000,
+        "remaining": 1190,
+        "reset": "2026-12-17T08:00:00.000Z",
+        "time_window_seconds": 86400
+      },
+      {
+        "api": "Browse",
+        "resource": "buy.browse.item.bulk",
+        "count": 0,
+        "limit": 5000,
+        "remaining": 5000,
+        "reset": "2026-12-17T08:00:00.000Z",
+        "time_window_seconds": 86400
+      }
+    ],
+    "search_quota": {
+      "api": "Browse",
+      "resource": "buy.browse",
+      "count": 3810,
+      "limit": 5000,
+      "remaining": 1190,
+      "reset": "2026-12-17T08:00:00.000Z",
+      "time_window_seconds": 86400
+    },
+    "item_bulk_quota": {
+      "api": "Browse",
+      "resource": "buy.browse.item.bulk",
+      "count": 0,
+      "limit": 5000,
+      "remaining": 5000,
+      "reset": "2026-12-17T08:00:00.000Z",
+      "time_window_seconds": 86400
+    },
+    "blocked": false,
+    "resume_after": "2026-12-17T08:00:00.000Z",
+    "error": null
+  },
+  "quota_after": {
+    "measured_at": "2026-12-17T00:58:41.045Z",
+    "source": "eBay Developer Analytics API /developer/analytics/v1_beta/rate_limit",
+    "status": "OK",
+    "http_status": 200,
+    "browse": [
+      {
+        "api": "Browse",
+        "resource": "buy.browse",
+        "count": 4280,
+        "limit": 5000,
+        "remaining": 720,
+        "reset": "2026-12-17T08:00:00.000Z",
+        "time_window_seconds": 86400
+      },
+      {
+        "api": "Browse",
+        "resource": "buy.browse.item.bulk",
+        "count": 0,
+        "limit": 5000,
+        "remaining": 5000,
+        "reset": "2026-12-17T08:00:00.000Z",
+        "time_window_seconds": 86400
+      }
+    ],
+    "search_quota": {
+      "api": "Browse",
+      "resource": "buy.browse",
+      "count": 4280,
+      "limit": 5000,
+      "remaining": 720,
+      "reset": "2026-12-17T08:00:00.000Z",
+      "time_window_seconds": 86400
+    },
+    "item_bulk_quota": {
+      "api": "Browse",
+      "resource": "buy.browse.item.bulk",
+      "count": 0,
+      "limit": 5000,
+      "remaining": 5000,
+      "reset": "2026-12-17T08:00:00.000Z",
+      "time_window_seconds": 86400
+    },
+    "blocked": false,
+    "resume_after": "2026-12-17T08:00:00.000Z",
+    "error": null
+  },
+  "quota_remaining_before": 1190,
+  "quota_remaining_after": 720,
+  "reused_existing_candidates": 47,
+  "reused_existing_active": 0,
+  "active_offers_this_batch": 1,
+  "active_parts_this_batch": 1,
+  "run_store": {
+    "path": "output/phase122/parallel/run_store_18.json",
+    "active_offers": 1,
+    "active_parts": 1,
+    "write": {
+      "written": 1,
+      "added": 1,
+      "updated": 0,
+      "preserved": 0,
+      "rejected": 0,
+      "conflicts": 0,
+      "metrics": {
+        "total": 1,
+        "active": 1
+      }
+    }
+  },
+  "part_results": [
+    {
+      "part_number": "61703510400",
+      "rank": 426,
+      "phase122_category": "D",
+      "part_description": "Brandstoftank",
+      "status": "REVIEW",
+      "unfinished": false,
+      "resumed_from_checkpoint": false,
+      "api_calls": 2,
+      "raw_results": 2,
+      "active": 0,
+      "review": 2,
+      "rejected": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "active_candidates": [],
+      "review_candidates": [
+        {
+          "item_id": "v1|178331938998|0",
+          "marketplace": "EBAY_NL",
+          "title": "Benzintank Original Stihl Viking RT4097.0 SX, MT4112.0S 6170-351-0400 NEU",
+          "mpn": "",
+          "seller_name": "classic_parts_ireland",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": true,
+            "source": "GET_ITEM"
+          }
+        },
+        {
+          "item_id": "v1|178331938998|0",
+          "marketplace": "EBAY_DE",
+          "title": "Benzintank Original Stihl Viking RT4097.0 SX, MT4112.0S 6170-351-0400 NEU",
+          "mpn": "",
+          "seller_name": "classic_parts_ireland",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": false
+          }
+        }
+      ],
+      "rejected_candidates": [],
+      "reused_existing_candidates": [
+        {
+          "item_id": "v1|178331938998|0",
+          "marketplace": "EBAY_DE",
+          "title": "Benzintank Original Stihl Viking RT4097.0 SX, MT4112.0S 6170-351-0400 NEU",
+          "decision": "REVIEW",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "evidence_reused_from_registry": false,
+          "offer": null
+        },
+        {
+          "item_id": "v1|178331938998|0",
+          "marketplace": "EBAY_NL",
+          "title": "Benzintank Original Stihl Viking RT4097.0 SX, MT4112.0S 6170-351-0400 NEU",
+          "decision": "REVIEW",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "evidence_reused_from_registry": false,
+          "offer": null
+        }
+      ],
+      "errors": [],
+      "quota": {}
+    },
+    {
+      "part_number": "61707037900",
+      "rank": 427,
+      "phase122_category": "D",
+      "part_description": "Schakelstang",
+      "status": "REVIEW",
+      "unfinished": false,
+      "resumed_from_checkpoint": false,
+      "api_calls": 2,
+      "raw_results": 2,
+      "active": 0,
+      "review": 2,
+      "rejected": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "active_candidates": [],
+      "review_candidates": [
+        {
+          "item_id": "v1|178492322514|0",
+          "marketplace": "EBAY_NL",
+          "title": "Schaltstange Fuelsstandsmesser Original Stihl RT 4082.0 6170-703-7900 NEU OVP",
+          "mpn": "",
+          "seller_name": "classic_parts_ireland",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": true,
+            "source": "GET_ITEM"
+          }
+        },
+        {
+          "item_id": "v1|178492322514|0",
+          "marketplace": "EBAY_DE",
+          "title": "Schaltstange Fuelsstandsmesser Original Stihl RT 4082.0 6170-703-7900 NEU OVP",
+          "mpn": "",
+          "seller_name": "classic_parts_ireland",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": false
+          }
+        }
+      ],
+      "rejected_candidates": [],
+      "reused_existing_candidates": [
+        {
+          "item_id": "v1|178492322514|0",
+          "marketplace": "EBAY_DE",
+          "title": "Schaltstange Fuelsstandsmesser Original Stihl RT 4082.0 6170-703-7900 NEU OVP",
+          "decision": "REVIEW",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "evidence_reused_from_registry": false,
+          "offer": null
+        },
+        {
+          "item_id": "v1|178492322514|0",
+          "marketplace": "EBAY_NL",
+          "title": "Schaltstange Fuelsstandsmesser Original Stihl RT 4082.0 6170-703-7900 NEU OVP",
+          "decision": "REVIEW",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "evidence_reused_from_registry": false,
+          "offer": null
+        }
+      ],
+      "errors": [],
+      "quota": {}
+    },
+    {
+      "part_number": "61707049420",
+      "rank": 428,
+      "phase122_category": "D",
+      "part_description": "Snaargeleider (links)",
+      "status": "REVIEW",
+      "unfinished": false,
+      "resumed_from_checkpoint": false,
+      "api_calls": 2,
+      "raw_results": 4,
+      "active": 0,
+      "review": 4,
+      "rejected": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "active_candidates": [],
+      "review_candidates": [
+        {
+          "item_id": "v1|117493540723|0",
+          "marketplace": "EBAY_NL",
+          "title": "AL-KO Belt Guide 6170-704-9420-A AL-KO: 47395730 Stihl: 6170 704 9420",
+          "mpn": "47395730",
+          "seller_name": "daltonsatvs",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": true,
+            "source": "GET_ITEM"
+          }
+        },
+        {
+          "item_id": "v1|287397023788|0",
+          "marketplace": "EBAY_NL",
+          "title": "AL-KO 47395730 Guide courroie 6170-704-9420-A",
+          "mpn": "",
+          "seller_name": "reo_fr1",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": false
+          }
+        },
+        {
+          "item_id": "v1|287397023788|0",
+          "marketplace": "EBAY_DE",
+          "title": "AL-KO 47395730 Keilriemenführung 6170-704-9420-A",
+          "mpn": "",
+          "seller_name": "reo_fr1",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": false
+          }
+        },
+        {
+          "item_id": "v1|117493540723|0",
+          "marketplace": "EBAY_DE",
+          "title": "AL-KO Riemenführung 6170-704-9420-A AL-KO: 47395730 Stihl: 6170 704 9420",
+          "mpn": "",
+          "seller_name": "daltonsatvs",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": false
+          }
+        }
+      ],
+      "rejected_candidates": [],
+      "reused_existing_candidates": [
+        {
+          "item_id": "v1|117493540723|0",
+          "marketplace": "EBAY_DE",
+          "title": "AL-KO Riemenführung 6170-704-9420-A AL-KO: 47395730 Stihl: 6170 704 9420",
+          "decision": "REVIEW",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "evidence_reused_from_registry": false,
+          "offer": null
+        },
+        {
+          "item_id": "v1|117493540723|0",
+          "marketplace": "EBAY_NL",
+          "title": "AL-KO Belt Guide 6170-704-9420-A AL-KO: 47395730 Stihl: 6170 704 9420",
+          "decision": "REVIEW",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "evidence_reused_from_registry": false,
+          "offer": null
+        }
+      ],
+      "errors": [],
+      "quota": {}
+    },
+    {
+      "part_number": "61707633700",
+      "rank": 429,
+      "phase122_category": "D",
+      "part_description": "Afstandsring",
+      "status": "REVIEW",
+      "unfinished": false,
+      "resumed_from_checkpoint": false,
+      "api_calls": 2,
+      "raw_results": 2,
+      "active": 0,
+      "review": 2,
+      "rejected": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "active_candidates": [],
+      "review_candidates": [
+        {
+          "item_id": "v1|178516066420|0",
+          "marketplace": "EBAY_NL",
+          "title": "2x Distanzring Original Stihl Viking MR 4082.1, RT 4082.0 6170-763-3700 NEU OVP",
+          "mpn": "",
+          "seller_name": "classic_parts_ireland",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": true,
+            "source": "GET_ITEM"
+          }
+        },
+        {
+          "item_id": "v1|178516066420|0",
+          "marketplace": "EBAY_DE",
+          "title": "2x Distanzring Original Stihl Viking MR 4082.1, RT 4082.0 6170-763-3700 NEU OVP",
+          "mpn": "",
+          "seller_name": "classic_parts_ireland",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": false
+          }
+        }
+      ],
+      "rejected_candidates": [],
+      "reused_existing_candidates": [
+        {
+          "item_id": "v1|178516066420|0",
+          "marketplace": "EBAY_DE",
+          "title": "2x Distanzring Original Stihl Viking MR 4082.1, RT 4082.0 6170-763-3700 NEU OVP",
+          "decision": "REVIEW",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "evidence_reused_from_registry": false,
+          "offer": null
+        },
+        {
+          "item_id": "v1|178516066420|0",
+          "marketplace": "EBAY_NL",
+          "title": "2x Distanzring Original Stihl Viking MR 4082.1, RT 4082.0 6170-763-3700 NEU OVP",
+          "decision": "REVIEW",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "evidence_reused_from_registry": false,
+          "offer": null
+        }
+      ],
+      "errors": [],
+      "quota": {}
+    },
+    {
+      "part_number": "61707640410",
+      "rank": 430,
+      "phase122_category": "D",
+      "part_description": "Naaf",
+      "status": "REVIEW",
+      "unfinished": false,
+      "resumed_from_checkpoint": false,
+      "api_calls": 2,
+      "raw_results": 2,
+      "active": 0,
+      "review": 2,
+      "rejected": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "active_candidates": [],
+      "review_candidates": [
+        {
+          "item_id": "v1|397592917765|0",
+          "marketplace": "EBAY_NL",
+          "title": "Original Stihl Viking 6170 764 0410 Nabe Radnabe RT 6112.0 ZL RT 6127.0 ZL",
+          "mpn": "",
+          "seller_name": "robert--873",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": true,
+            "source": "GET_ITEM"
+          }
+        },
+        {
+          "item_id": "v1|397592917765|0",
+          "marketplace": "EBAY_DE",
+          "title": "Original Stihl Viking 6170 764 0410 Nabe Radnabe RT 6112.0 ZL RT 6127.0 ZL",
+          "mpn": "",
+          "seller_name": "robert--873",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": false
+          }
+        }
+      ],
+      "rejected_candidates": [],
+      "reused_existing_candidates": [
+        {
+          "item_id": "v1|397592917765|0",
+          "marketplace": "EBAY_NL",
+          "title": "Original Stihl Viking 6170 764 0410 Nabe Radnabe RT 6112.0 ZL RT 6127.0 ZL",
+          "decision": "REVIEW",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "evidence_reused_from_registry": false,
+          "offer": null
+        },
+        {
+          "item_id": "v1|397592917765|0",
+          "marketplace": "EBAY_DE",
+          "title": "Original Stihl Viking 6170 764 0410 Nabe Radnabe RT 6112.0 ZL RT 6127.0 ZL",
+          "decision": "REVIEW",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "evidence_reused_from_registry": false,
+          "offer": null
+        }
+      ],
+      "errors": [],
+      "quota": {}
+    },
+    {
+      "part_number": "61707910200",
+      "rank": 431,
+      "phase122_category": "D",
+      "part_description": "Handgreep",
+      "status": "REVIEW",
+      "unfinished": false,
+      "resumed_from_checkpoint": false,
+      "api_calls": 2,
+      "raw_results": 2,
+      "active": 0,
+      "review": 2,
+      "rejected": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "active_candidates": [],
+      "review_candidates": [
+        {
+          "item_id": "v1|880016703508|0",
+          "marketplace": "EBAY_NL",
+          "title": "Griff Grasfangbox Original Stihl Viking RT 4082.0 6170-791-0200 NEU OVP",
+          "mpn": "",
+          "seller_name": "classic_parts_ireland",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": true,
+            "source": "GET_ITEM"
+          }
+        },
+        {
+          "item_id": "v1|880016703508|0",
+          "marketplace": "EBAY_DE",
+          "title": "Griff Grasfangbox Original Stihl Viking RT 4082.0 6170-791-0200 NEU OVP",
+          "mpn": "",
+          "seller_name": "classic_parts_ireland",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": false
+          }
+        }
+      ],
+      "rejected_candidates": [],
+      "reused_existing_candidates": [
+        {
+          "item_id": "v1|880016703508|0",
+          "marketplace": "EBAY_DE",
+          "title": "Griff Grasfangbox Original Stihl Viking RT 4082.0 6170-791-0200 NEU OVP",
+          "decision": "REVIEW",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "evidence_reused_from_registry": false,
+          "offer": null
+        },
+        {
+          "item_id": "v1|880016703508|0",
+          "marketplace": "EBAY_NL",
+          "title": "Griff Grasfangbox Original Stihl Viking RT 4082.0 6170-791-0200 NEU OVP",
+          "decision": "REVIEW",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "evidence_reused_from_registry": false,
+          "offer": null
+        }
+      ],
+      "errors": [],
+      "quota": {}
+    },
+    {
+      "part_number": "63014305215",
+      "rank": 432,
+      "phase122_category": "D",
+      "part_description": "Printplaat",
+      "status": "REVIEW",
+      "unfinished": false,
+      "resumed_from_checkpoint": false,
+      "api_calls": 2,
+      "raw_results": 22,
+      "active": 0,
+      "review": 7,
+      "rejected": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "active_candidates": [],
+      "review_candidates": [
+        {
+          "item_id": "v1|147690571813|0",
+          "marketplace": "EBAY_NL",
+          "title": "Stihl RMI 422 Akku-Rasenmähroboter Platine Stop 6301 430 5215",
+          "mpn": "",
+          "seller_name": "occazmotoculture76210",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": true,
+            "source": "GET_ITEM"
+          }
+        },
+        {
+          "item_id": "v1|146710395256|0",
+          "marketplace": "EBAY_NL",
+          "title": "Stihl | Platine Haubensensor 6301 430 5215",
+          "mpn": "",
+          "seller_name": "lohmeier-shop",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": false
+          }
+        },
+        {
+          "item_id": "v1|227136510852|0",
+          "marketplace": "EBAY_NL",
+          "title": "STIHL Original VIKING PLATINE 6301 430 5215A",
+          "mpn": "",
+          "seller_name": "feiolg0",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": false
+          }
+        },
+        {
+          "item_id": "v1|147521681399|0",
+          "marketplace": "EBAY_NL",
+          "title": "Platine Stop Robot Tondeuse Stihl RMI 422 Réf: 6301 430 5215 À",
+          "mpn": "",
+          "seller_name": "occazmotoculture76210",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": false
+          }
+        },
+        {
+          "item_id": "v1|146710395256|0",
+          "marketplace": "EBAY_DE",
+          "title": "Stihl | Platine Haubensensor 6301 430 5215",
+          "mpn": "",
+          "seller_name": "lohmeier-shop",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": false
+          }
+        },
+        {
+          "item_id": "v1|147690571813|0",
+          "marketplace": "EBAY_DE",
+          "title": "Stihl RMI 422 Akku-Rasenmähroboter Platine Stop 6301 430 5215",
+          "mpn": "",
+          "seller_name": "occazmotoculture76210",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": false
+          }
+        },
+        {
+          "item_id": "v1|227136510852|0",
+          "marketplace": "EBAY_DE",
+          "title": "STIHL Original VIKING PLATINE 6301 430 5215A",
+          "mpn": "",
+          "seller_name": "feiolg0",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": false
+          }
+        }
+      ],
+      "rejected_candidates": [],
+      "reused_existing_candidates": [
+        {
+          "item_id": "v1|147519736167|0",
+          "marketplace": "EBAY_DE",
+          "title": "Stop-Platte Mähroboter Stihl RMI 422 Ref: 6301 430 5215 A",
+          "decision": "REVIEW",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "evidence_reused_from_registry": false,
+          "offer": null
+        },
+        {
+          "item_id": "v1|147690571813|0",
+          "marketplace": "EBAY_DE",
+          "title": "Stihl RMI 422 Akku-Rasenmähroboter Platine Stop 6301 430 5215",
+          "decision": "REVIEW",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "evidence_reused_from_registry": false,
+          "offer": null
+        }
+      ],
+      "errors": [],
+      "quota": {}
+    },
+    {
+      "part_number": "63107602801",
+      "rank": 433,
+      "phase122_category": "D",
+      "part_description": "Schroef",
+      "status": "REVIEW",
+      "unfinished": false,
+      "resumed_from_checkpoint": false,
+      "api_calls": 2,
+      "raw_results": 16,
+      "active": 0,
+      "review": 5,
+      "rejected": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "active_candidates": [],
+      "review_candidates": [
+        {
+          "item_id": "v1|317564913346|0",
+          "marketplace": "EBAY_NL",
+          "title": "Genuine STIHL Screw 6310-760-2801 Models In Description",
+          "mpn": "",
+          "seller_name": "oxsoslow",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": true,
+            "source": "GET_ITEM"
+          }
+        },
+        {
+          "item_id": "v1|317564913346|0",
+          "marketplace": "EBAY_DE",
+          "title": "Original STIHL Schraube 6310-760-2801 Modelle in Beschreibung",
+          "mpn": "",
+          "seller_name": "oxsoslow",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": false
+          }
+        },
+        {
+          "item_id": "v1|297987025702|0",
+          "marketplace": "EBAY_DE",
+          "title": "NEU Original Stihl VIKING ME 360 410 443 AMK 039 043 Messerschraube 63107602801",
+          "mpn": "",
+          "seller_name": "msg-parts",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": false
+          }
+        },
+        {
+          "item_id": "v1|306741652465|0",
+          "marketplace": "EBAY_DE",
+          "title": "NEU Original Stihl VIKING RMA 339 370 410 RME 339 443 Messerschraube 63107602801",
+          "mpn": "",
+          "seller_name": "msg-parts",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": false
+          }
+        },
+        {
+          "item_id": "v1|306741656066|0",
+          "marketplace": "EBAY_DE",
+          "title": "NEU Original Stihl VIKING MA 339 350 443 ME 339 340 Messerschraube 63107602801",
+          "mpn": "",
+          "seller_name": "msg-parts",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": false
+          }
+        }
+      ],
+      "rejected_candidates": [],
+      "reused_existing_candidates": [
+        {
+          "item_id": "v1|306741652465|0",
+          "marketplace": "EBAY_DE",
+          "title": "NEU Original Stihl VIKING RMA 339 370 410 RME 339 443 Messerschraube 63107602801",
+          "decision": "REVIEW",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "evidence_reused_from_registry": false,
+          "offer": null
+        },
+        {
+          "item_id": "v1|297987025702|0",
+          "marketplace": "EBAY_DE",
+          "title": "NEU Original Stihl VIKING ME 360 410 443 AMK 039 043 Messerschraube 63107602801",
+          "decision": "REVIEW",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "evidence_reused_from_registry": false,
+          "offer": null
+        }
+      ],
+      "errors": [],
+      "quota": {}
+    },
+    {
+      "part_number": "63407035100",
+      "rank": 434,
+      "phase122_category": "D",
+      "part_description": "Trekveer",
+      "status": "REVIEW",
+      "unfinished": false,
+      "resumed_from_checkpoint": false,
+      "api_calls": 2,
+      "raw_results": 2,
+      "active": 0,
+      "review": 2,
+      "rejected": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "active_candidates": [],
+      "review_candidates": [
+        {
+          "item_id": "v1|186762952097|0",
+          "marketplace": "EBAY_NL",
+          "title": "Tension Spring for Stihl RM545.1T, RM545.1VE, RM545.0VE 6340 703 5100 B38",
+          "mpn": "",
+          "seller_name": "dovecote-machinery-spares",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": true,
+            "source": "GET_ITEM"
+          }
+        },
+        {
+          "item_id": "v1|186762952097|0",
+          "marketplace": "EBAY_DE",
+          "title": "Tension Spring for Stihl RM545.1T, RM545.1VE, RM545.0VE 6340 703 5100 B38",
+          "mpn": "",
+          "seller_name": "dovecote-machinery-spares",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": false
+          }
+        }
+      ],
+      "rejected_candidates": [],
+      "reused_existing_candidates": [
+        {
+          "item_id": "v1|186762952097|0",
+          "marketplace": "EBAY_NL",
+          "title": "Tension Spring for Stihl RM545.1T, RM545.1VE, RM545.0VE 6340 703 5100 B38",
+          "decision": "REVIEW",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "evidence_reused_from_registry": false,
+          "offer": null
+        },
+        {
+          "item_id": "v1|186762952097|0",
+          "marketplace": "EBAY_DE",
+          "title": "Zugfeder für Stihl RM545.1T, RM545.1VE, RM545.0VE 6340 703 5100 B38",
+          "decision": "REVIEW",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "evidence_reused_from_registry": false,
+          "offer": null
+        }
+      ],
+      "errors": [],
+      "quota": {}
+    },
+    {
+      "part_number": "63407066600",
+      "rank": 435,
+      "phase122_category": "D",
+      "part_description": "Geleider",
+      "status": "REVIEW",
+      "unfinished": false,
+      "resumed_from_checkpoint": false,
+      "api_calls": 2,
+      "raw_results": 4,
+      "active": 0,
+      "review": 3,
+      "rejected": 1,
+      "evidence_enriched": 1,
+      "evidence_reused": 0,
+      "active_candidates": [],
+      "review_candidates": [
+        {
+          "item_id": "v1|186762810203|0",
+          "marketplace": "EBAY_NL",
+          "title": "Guide for Stihl RM 545.0 VE, RM 545.0 VR Lawn Mowers - OEM No. 6340 706 6600 B38",
+          "mpn": "",
+          "seller_name": "dovecote-machinery-spares",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": true,
+            "source": "GET_ITEM"
+          }
+        },
+        {
+          "item_id": "v1|186762810203|0",
+          "marketplace": "EBAY_DE",
+          "title": "Guide for Stihl RM 545.0 VE, RM 545.0 VR Lawn Mowers - OEM No. 6340 706 6600 B38",
+          "mpn": "",
+          "seller_name": "dovecote-machinery-spares",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": false
+          }
+        },
+        {
+          "item_id": "v1|128197319330|0",
+          "marketplace": "EBAY_DE",
+          "title": "Stihl Führung 63407066600 Original Stihl",
+          "mpn": "",
+          "seller_name": "sallythespringer",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": false
+          }
+        }
+      ],
+      "rejected_candidates": [
+        {
+          "item_id": "v1|128197319330|0",
+          "marketplace": "EBAY_NL",
+          "title": "Stihl Guide 63407066600 Genuine Stihl",
+          "mpn": "6375-706-6610",
+          "primary_reason": "CONFLICTING_MPN",
+          "reason_codes": [
+            "CONFLICTING_MPN",
+            "CONTRADICTORY_MATCH"
+          ]
+        }
+      ],
+      "reused_existing_candidates": [
+        {
+          "item_id": "v1|186762810203|0",
+          "marketplace": "EBAY_NL",
+          "title": "Guide for Stihl RM 545.0 VE, RM 545.0 VR Lawn Mowers - OEM No. 6340 706 6600 B38",
+          "decision": "REVIEW",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "evidence_reused_from_registry": false,
+          "offer": null
+        },
+        {
+          "item_id": "v1|186762810203|0",
+          "marketplace": "EBAY_DE",
+          "title": "Anleitung für Stihl RM 545.0 VE, RM 545.0 VR Rasenmäher - OEM Nr. 6340 706 6600 B38",
+          "decision": "REVIEW",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "evidence_reused_from_registry": false,
+          "offer": null
+        }
+      ],
+      "errors": [],
+      "quota": {}
+    },
+    {
+      "part_number": "63606433800",
+      "rank": 436,
+      "phase122_category": "D",
+      "part_description": "Trekveer",
+      "status": "REVIEW",
+      "unfinished": false,
+      "resumed_from_checkpoint": false,
+      "api_calls": 2,
+      "raw_results": 4,
+      "active": 0,
+      "review": 4,
+      "rejected": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "active_candidates": [],
+      "review_candidates": [
+        {
+          "item_id": "v1|178328466605|0",
+          "marketplace": "EBAY_NL",
+          "title": "Zugfeder Original Stihl Viking RM 545.0, MB545.0 V, MB650.3VS 6360-643-3800 NEU",
+          "mpn": "",
+          "seller_name": "classic_parts_ireland",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": true,
+            "source": "GET_ITEM"
+          }
+        },
+        {
+          "item_id": "v1|317581401667|0",
+          "marketplace": "EBAY_NL",
+          "title": "Genuine STIHL Tension Spring 6360-643-3800 Models In Description",
+          "mpn": "",
+          "seller_name": "oxsoslow",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": false
+          }
+        },
+        {
+          "item_id": "v1|178328466605|0",
+          "marketplace": "EBAY_DE",
+          "title": "Zugfeder Original Stihl Viking RM 545.0, MB545.0 V, MB650.3VS 6360-643-3800 NEU",
+          "mpn": "",
+          "seller_name": "classic_parts_ireland",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": false
+          }
+        },
+        {
+          "item_id": "v1|317581401667|0",
+          "marketplace": "EBAY_DE",
+          "title": "Genuine STIHL Tension Spring 6360-643-3800 Models In Description",
+          "mpn": "",
+          "seller_name": "oxsoslow",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": false
+          }
+        }
+      ],
+      "rejected_candidates": [],
+      "reused_existing_candidates": [
+        {
+          "item_id": "v1|178328466605|0",
+          "marketplace": "EBAY_NL",
+          "title": "Zugfeder Original Stihl Viking RM 545.0, MB545.0 V, MB650.3VS 6360-643-3800 NEU",
+          "decision": "REVIEW",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "evidence_reused_from_registry": false,
+          "offer": null
+        },
+        {
+          "item_id": "v1|178328466605|0",
+          "marketplace": "EBAY_DE",
+          "title": "Zugfeder Original Stihl Viking RM 545.0, MB545.0 V, MB650.3VS 6360-643-3800 NEU",
+          "decision": "REVIEW",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "evidence_reused_from_registry": false,
+          "offer": null
+        }
+      ],
+      "errors": [],
+      "quota": {}
+    },
+    {
+      "part_number": "63747040500",
+      "rank": 437,
+      "phase122_category": "D",
+      "part_description": "As",
+      "status": "REVIEW",
+      "unfinished": false,
+      "resumed_from_checkpoint": false,
+      "api_calls": 2,
+      "raw_results": 2,
+      "active": 0,
+      "review": 2,
+      "rejected": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "active_candidates": [],
+      "review_candidates": [
+        {
+          "item_id": "v1|127054091393|0",
+          "marketplace": "EBAY_NL",
+          "title": "Stihl Viking roller Shaft MB655.3RS RM655.0 RS 6374 704 0500",
+          "mpn": "",
+          "seller_name": "gken42",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": true,
+            "source": "GET_ITEM"
+          }
+        },
+        {
+          "item_id": "v1|127054091393|0",
+          "marketplace": "EBAY_DE",
+          "title": "Stihl Viking Walzenwelle MB655.3RS RM655.0 RS 6374 704 0500",
+          "mpn": "",
+          "seller_name": "gken42",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": false
+          }
+        }
+      ],
+      "rejected_candidates": [],
+      "reused_existing_candidates": [
+        {
+          "item_id": "v1|127054091393|0",
+          "marketplace": "EBAY_NL",
+          "title": "Stihl Viking roller Shaft MB655.3RS RM655.0 RS 6374 704 0500",
+          "decision": "REVIEW",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "evidence_reused_from_registry": false,
+          "offer": null
+        },
+        {
+          "item_id": "v1|127054091393|0",
+          "marketplace": "EBAY_DE",
+          "title": "Stihl Viking Walzenwelle MB655.3RS RM655.0 RS 6374 704 0500",
+          "decision": "REVIEW",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "evidence_reused_from_registry": false,
+          "offer": null
+        }
+      ],
+      "errors": [],
+      "quota": {}
+    },
+    {
+      "part_number": "63757042110",
+      "rank": 438,
+      "phase122_category": "D",
+      "part_description": "V-snaar",
+      "status": "REVIEW",
+      "unfinished": false,
+      "resumed_from_checkpoint": false,
+      "api_calls": 2,
+      "raw_results": 36,
+      "active": 0,
+      "review": 20,
+      "rejected": 0,
+      "evidence_enriched": 1,
+      "evidence_reused": 0,
+      "active_candidates": [],
+      "review_candidates": [
+        {
+          "item_id": "v1|205500526504|0",
+          "marketplace": "EBAY_NL",
+          "title": "Fits  6375-704-2110 Viking / Stihl Mower Drive belt MB 750.0 GK, MB 755.0 937",
+          "mpn": "582028",
+          "seller_name": "appliancesparesonline2012",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": true,
+            "source": "GET_ITEM"
+          }
+        },
+        {
+          "item_id": "v1|113954298026|0",
+          "marketplace": "EBAY_NL",
+          "title": "VIKING Keilriemen 6375 704 2110 für Fahrantrieb",
+          "mpn": "",
+          "seller_name": "top-industrieteile",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": false
+          }
+        },
+        {
+          "item_id": "v1|153941880402|0",
+          "marketplace": "EBAY_NL",
+          "title": "Keilriemen Viking Vgl.Nr. 6375 704 2110, 63757042110 für Rasenmäher 750.0 GK",
+          "mpn": "",
+          "seller_name": "mgz-mietpark",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": false
+          }
+        },
+        {
+          "item_id": "v1|153941880847|0",
+          "marketplace": "EBAY_NL",
+          "title": "Keilriemen Viking Vgl.Nr. 6375 704 2110, 63757042110 für Rasenmäher 750.1 KS",
+          "mpn": "",
+          "seller_name": "mgz-mietpark",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": false
+          }
+        },
+        {
+          "item_id": "v1|153941880693|0",
+          "marketplace": "EBAY_NL",
+          "title": "Keilriemen Viking Vgl.Nr. 6375 704 2110, 63757042110 für Rasenmäher 750.1 GK",
+          "mpn": "",
+          "seller_name": "mgz-mietpark",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": false
+          }
+        },
+        {
+          "item_id": "v1|153941881253|0",
+          "marketplace": "EBAY_NL",
+          "title": "Keilriemen Viking Vgl.Nr. 6375 704 2110, 63757042110 für Rasenmäher 750.2 KS",
+          "mpn": "",
+          "seller_name": "mgz-mietpark",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": false
+          }
+        },
+        {
+          "item_id": "v1|153941881379|0",
+          "marketplace": "EBAY_NL",
+          "title": "Keilriemen Viking Vgl.Nr. 6375 704 2110, 63757042110 für Rasenmäher 755.0 KS",
+          "mpn": "",
+          "seller_name": "mgz-mietpark",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": false
+          }
+        },
+        {
+          "item_id": "v1|164213150581|0",
+          "marketplace": "EBAY_NL",
+          "title": "Keilriemen Viking Vgl.Nr. 6375 704 2110, 63757042110 für Rasenmäher 755.1 KS",
+          "mpn": "",
+          "seller_name": "mgz-mietpark",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": false
+          }
+        },
+        {
+          "item_id": "v1|153941881641|0",
+          "marketplace": "EBAY_NL",
+          "title": "Keilriemen Viking Vgl.Nr. 6375 704 2110, 63757042110 für Rasenmäher 755.2 KS",
+          "mpn": "",
+          "seller_name": "mgz-mietpark",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": false
+          }
+        },
+        {
+          "item_id": "v1|113954298026|0",
+          "marketplace": "EBAY_DE",
+          "title": "VIKING Keilriemen 6375 704 2110 für Fahrantrieb",
+          "mpn": "",
+          "seller_name": "top-industrieteile",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": false
+          }
+        },
+        {
+          "item_id": "v1|153941880402|0",
+          "marketplace": "EBAY_DE",
+          "title": "Keilriemen Viking Vgl.Nr. 6375 704 2110, 63757042110 für Rasenmäher 750.0 GK",
+          "mpn": "",
+          "seller_name": "mgz-mietpark",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": false
+          }
+        },
+        {
+          "item_id": "v1|153941880847|0",
+          "marketplace": "EBAY_DE",
+          "title": "Keilriemen Viking Vgl.Nr. 6375 704 2110, 63757042110 für Rasenmäher 750.1 KS",
+          "mpn": "",
+          "seller_name": "mgz-mietpark",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": false
+          }
+        },
+        {
+          "item_id": "v1|153941880693|0",
+          "marketplace": "EBAY_DE",
+          "title": "Keilriemen Viking Vgl.Nr. 6375 704 2110, 63757042110 für Rasenmäher 750.1 GK",
+          "mpn": "",
+          "seller_name": "mgz-mietpark",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": false
+          }
+        },
+        {
+          "item_id": "v1|153941881253|0",
+          "marketplace": "EBAY_DE",
+          "title": "Keilriemen Viking Vgl.Nr. 6375 704 2110, 63757042110 für Rasenmäher 750.2 KS",
+          "mpn": "",
+          "seller_name": "mgz-mietpark",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": false
+          }
+        },
+        {
+          "item_id": "v1|153941881379|0",
+          "marketplace": "EBAY_DE",
+          "title": "Keilriemen Viking Vgl.Nr. 6375 704 2110, 63757042110 für Rasenmäher 755.0 KS",
+          "mpn": "",
+          "seller_name": "mgz-mietpark",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": false
+          }
+        },
+        {
+          "item_id": "v1|153941881641|0",
+          "marketplace": "EBAY_DE",
+          "title": "Keilriemen Viking Vgl.Nr. 6375 704 2110, 63757042110 für Rasenmäher 755.2 KS",
+          "mpn": "",
+          "seller_name": "mgz-mietpark",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": false
+          }
+        },
+        {
+          "item_id": "v1|164213150581|0",
+          "marketplace": "EBAY_DE",
+          "title": "Keilriemen Viking Vgl.Nr. 6375 704 2110, 63757042110 für Rasenmäher 755.1 KS",
+          "mpn": "",
+          "seller_name": "mgz-mietpark",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": false
+          }
+        },
+        {
+          "item_id": "v1|205500526504|0",
+          "marketplace": "EBAY_DE",
+          "title": "Passend für 6375-704-2110 Viking / Stihl Mähwerk Antriebsriemen MB 750.0 GK, MB 755.0 937",
+          "mpn": "",
+          "seller_name": "appliancesparesonline2012",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": false
+          }
+        },
+        {
+          "item_id": "v1|287104207152|0",
+          "marketplace": "EBAY_NL",
+          "title": "Viking 63757042110 Courroie trapézoïdale",
+          "mpn": "",
+          "seller_name": "reo_fr1",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": true,
+            "source": "GET_ITEM"
+          }
+        },
+        {
+          "item_id": "v1|287104207152|0",
+          "marketplace": "EBAY_DE",
+          "title": "Viking 63757042110 Keilriemen",
+          "mpn": "",
+          "seller_name": "reo_fr1",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": false
+          }
+        }
+      ],
+      "rejected_candidates": [],
+      "reused_existing_candidates": [
+        {
+          "item_id": "v1|205500526504|0",
+          "marketplace": "EBAY_NL",
+          "title": "Fits  6375-704-2110 Viking / Stihl Mower Drive belt MB 750.0 GK, MB 755.0 937",
+          "decision": "REVIEW",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "evidence_reused_from_registry": false,
+          "offer": null
+        },
+        {
+          "item_id": "v1|205500526504|0",
+          "marketplace": "EBAY_DE",
+          "title": "Passend für 6375-704-2110 Viking / Stihl Mähwerk Antriebsriemen MB 750.0 GK, MB 755.0 937",
+          "decision": "REVIEW",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "evidence_reused_from_registry": false,
+          "offer": null
+        }
+      ],
+      "errors": [],
+      "quota": {}
+    },
+    {
+      "part_number": "90073192010",
+      "rank": 439,
+      "phase122_category": "D",
+      "part_description": "Zeskantbout",
+      "status": "REVIEW",
+      "unfinished": false,
+      "resumed_from_checkpoint": false,
+      "api_calls": 2,
+      "raw_results": 9,
+      "active": 0,
+      "review": 2,
+      "rejected": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "active_candidates": [],
+      "review_candidates": [
+        {
+          "item_id": "v1|880016715814|0",
+          "marketplace": "EBAY_NL",
+          "title": "Schraube Original Stihl Viking MB 545.0, MB 650.0, RM 545 9007-319-2010 NEU OVP",
+          "mpn": "",
+          "seller_name": "classic_parts_ireland",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": true,
+            "source": "GET_ITEM"
+          }
+        },
+        {
+          "item_id": "v1|880016715814|0",
+          "marketplace": "EBAY_DE",
+          "title": "Schraube Original Stihl Viking MB 545.0, MB 650.0, RM 545 9007-319-2010 NEU OVP",
+          "mpn": "",
+          "seller_name": "classic_parts_ireland",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": false
+          }
+        }
+      ],
+      "rejected_candidates": [],
+      "reused_existing_candidates": [
+        {
+          "item_id": "v1|880016715814|0",
+          "marketplace": "EBAY_NL",
+          "title": "Schraube Original Stihl Viking MB 545.0, MB 650.0, RM 545 9007-319-2010 NEU OVP",
+          "decision": "REVIEW",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "evidence_reused_from_registry": false,
+          "offer": null
+        },
+        {
+          "item_id": "v1|880016715814|0",
+          "marketplace": "EBAY_DE",
+          "title": "Schraube Original Stihl Viking MB 545.0, MB 650.0, RM 545 9007-319-2010 NEU OVP",
+          "decision": "REVIEW",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "evidence_reused_from_registry": false,
+          "offer": null
+        }
+      ],
+      "errors": [],
+      "quota": {}
+    },
+    {
+      "part_number": "90083191780",
+      "rank": 440,
+      "phase122_category": "D",
+      "part_description": "Schroef",
+      "status": "REVIEW",
+      "unfinished": false,
+      "resumed_from_checkpoint": false,
+      "api_calls": 2,
+      "raw_results": 4,
+      "active": 0,
+      "review": 2,
+      "rejected": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "active_candidates": [],
+      "review_candidates": [
+        {
+          "item_id": "v1|405553341148|0",
+          "marketplace": "EBAY_NL",
+          "title": "Hexagon Head Screw Genuine Stihl TS400, TS350, TS360 9008 319 1780 90083191780",
+          "mpn": "",
+          "seller_name": "betterondeals",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": true,
+            "source": "GET_ITEM"
+          }
+        },
+        {
+          "item_id": "v1|405553341148|0",
+          "marketplace": "EBAY_DE",
+          "title": "Sechskantschraube Original Stihl TS400, TS350, TS360 9008 319 1780 90083191780",
+          "mpn": "",
+          "seller_name": "betterondeals",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": false
+          }
+        }
+      ],
+      "rejected_candidates": [],
+      "reused_existing_candidates": [
+        {
+          "item_id": "v1|405553341148|0",
+          "marketplace": "EBAY_NL",
+          "title": "Hexagon Head Screw Genuine Stihl TS400, TS350, TS360 9008 319 1780 90083191780",
+          "decision": "REVIEW",
+          "first_blocking_step": "SHIPPING_NOT_CONFIRMED",
+          "reason_codes": [
+            "SHIPPING_NOT_CONFIRMED"
+          ],
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "evidence_reused_from_registry": false,
+          "offer": null
+        },
+        {
+          "item_id": "v1|405553341148|0",
+          "marketplace": "EBAY_DE",
+          "title": "Sechskantschraube Original Stihl TS400, TS350, TS360 9008 319 1780 90083191780",
+          "decision": "REVIEW",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "evidence_reused_from_registry": false,
+          "offer": null
+        }
+      ],
+      "errors": [],
+      "quota": {}
+    },
+    {
+      "part_number": "90270681280",
+      "rank": 441,
+      "phase122_category": "D",
+      "part_description": "Platkopschroef M6x16",
+      "status": "REVIEW",
+      "unfinished": false,
+      "resumed_from_checkpoint": false,
+      "api_calls": 2,
+      "raw_results": 2,
+      "active": 0,
+      "review": 2,
+      "rejected": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "active_candidates": [],
+      "review_candidates": [
+        {
+          "item_id": "v1|880003728301|0",
+          "marketplace": "EBAY_NL",
+          "title": "2x Schraube Original Stihl Viking RM 756.0 GS, RY 4112.0S 9027-068-1280 NEU OVP",
+          "mpn": "",
+          "seller_name": "classic_parts_ireland",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": true,
+            "source": "GET_ITEM"
+          }
+        },
+        {
+          "item_id": "v1|880003728301|0",
+          "marketplace": "EBAY_DE",
+          "title": "2x Schraube Original Stihl Viking RM 756.0 GS, RY 4112.0S 9027-068-1280 NEU OVP",
+          "mpn": "",
+          "seller_name": "classic_parts_ireland",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": false
+          }
+        }
+      ],
+      "rejected_candidates": [],
+      "reused_existing_candidates": [
+        {
+          "item_id": "v1|880003728301|0",
+          "marketplace": "EBAY_NL",
+          "title": "2x Schraube Original Stihl Viking RM 756.0 GS, RY 4112.0S 9027-068-1280 NEU OVP",
+          "decision": "REVIEW",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "evidence_reused_from_registry": false,
+          "offer": null
+        },
+        {
+          "item_id": "v1|880003728301|0",
+          "marketplace": "EBAY_DE",
+          "title": "2x Schraube Original Stihl Viking RM 756.0 GS, RY 4112.0S 9027-068-1280 NEU OVP",
+          "decision": "REVIEW",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "evidence_reused_from_registry": false,
+          "offer": null
+        }
+      ],
+      "errors": [],
+      "quota": {}
+    },
+    {
+      "part_number": "91040038734",
+      "rank": 442,
+      "phase122_category": "D",
+      "part_description": "Zelftappende schroef IS-P4x16-10.9",
+      "status": "REVIEW",
+      "unfinished": false,
+      "resumed_from_checkpoint": false,
+      "api_calls": 2,
+      "raw_results": 2,
+      "active": 0,
+      "review": 2,
+      "rejected": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "active_candidates": [],
+      "review_candidates": [
+        {
+          "item_id": "v1|880003724966|0",
+          "marketplace": "EBAY_NL",
+          "title": "8x Schraube P4x16 Original Stihl Viking MA443.1, MB655.3 9104-003-8734 NEU OVP",
+          "mpn": "",
+          "seller_name": "classic_parts_ireland",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": true,
+            "source": "GET_ITEM"
+          }
+        },
+        {
+          "item_id": "v1|880003724966|0",
+          "marketplace": "EBAY_DE",
+          "title": "8x Schraube P4x16 Original Stihl Viking MA443.1, MB655.3 9104-003-8734 NEU OVP",
+          "mpn": "",
+          "seller_name": "classic_parts_ireland",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": false
+          }
+        }
+      ],
+      "rejected_candidates": [],
+      "reused_existing_candidates": [
+        {
+          "item_id": "v1|880003724966|0",
+          "marketplace": "EBAY_NL",
+          "title": "8x Schraube P4x16 Original Stihl Viking MA443.1, MB655.3 9104-003-8734 NEU OVP",
+          "decision": "REVIEW",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "evidence_reused_from_registry": false,
+          "offer": null
+        },
+        {
+          "item_id": "v1|880003724966|0",
+          "marketplace": "EBAY_DE",
+          "title": "8x Schraube P4x16 Original Stihl Viking MA443.1, MB655.3 9104-003-8734 NEU OVP",
+          "decision": "REVIEW",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "evidence_reused_from_registry": false,
+          "offer": null
+        }
+      ],
+      "errors": [],
+      "quota": {}
+    },
+    {
+      "part_number": "11088932405",
+      "rank": 443,
+      "phase122_category": "D",
+      "part_description": "Drukhuls",
+      "status": "REVIEW",
+      "unfinished": false,
+      "resumed_from_checkpoint": false,
+      "api_calls": 2,
+      "raw_results": 3,
+      "active": 0,
+      "review": 2,
+      "rejected": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "active_candidates": [],
+      "review_candidates": [
+        {
+          "item_id": "v1|236049762981|0",
+          "marketplace": "EBAY_NL",
+          "title": "Stihl OEM Specialty Tool Mounting / Press Sleeve 1108-893-2405 461 462 #GM-A9D1",
+          "mpn": "",
+          "seller_name": "hatch4045",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": true,
+            "source": "GET_ITEM"
+          }
+        },
+        {
+          "item_id": "v1|276038392990|0",
+          "marketplace": "EBAY_NL",
+          "title": "STIHL 066L MS660 Case Seal Driver / Press Sleeve  # 1108 893 2405",
+          "mpn": "",
+          "seller_name": "outbushman",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": false
+          }
+        }
+      ],
+      "rejected_candidates": [],
+      "reused_existing_candidates": [
+        {
+          "item_id": "v1|276038392990|0",
+          "marketplace": "EBAY_NL",
+          "title": "STIHL 066L MS660 Case Seal Driver / Press Sleeve  # 1108 893 2405",
+          "decision": "REVIEW",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "evidence_reused_from_registry": false,
+          "offer": null
+        },
+        {
+          "item_id": "v1|236049762981|0",
+          "marketplace": "EBAY_NL",
+          "title": "Stihl OEM Specialty Tool Mounting / Press Sleeve 1108-893-2405 461 462 #GM-A9D1",
+          "decision": "REVIEW",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "evidence_reused_from_registry": false,
+          "offer": null
+        }
+      ],
+      "errors": [],
+      "quota": {}
+    },
+    {
+      "part_number": "30030009721",
+      "rank": 444,
+      "phase122_category": "D",
+      "part_description": "20\" - Pro Zaagblad.404\" - 063\" - 3003 000 9721 - (D025)",
+      "status": "REVIEW",
+      "unfinished": false,
+      "resumed_from_checkpoint": false,
+      "api_calls": 2,
+      "raw_results": 6,
+      "active": 0,
+      "review": 1,
+      "rejected": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "active_candidates": [],
+      "review_candidates": [
+        {
+          "item_id": "v1|276016497224|0",
+          "marketplace": "EBAY_NL",
+          "title": "STIHL 20 inch MIG NLA ROLLOMATIC ES  .404 x .063\" (MM) Bar # 3003 000 9721",
+          "mpn": "",
+          "seller_name": "outbushman",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": true,
+            "source": "GET_ITEM"
+          }
+        }
+      ],
+      "rejected_candidates": [],
+      "reused_existing_candidates": [
+        {
+          "item_id": "v1|278154885879|0",
+          "marketplace": "EBAY_NL",
+          "title": "STIHL 20 inch .404 x .063  \"STRONG X\" PRO ROLLOMATIC ES (MM) Bar  #3003 000 9721",
+          "decision": "REVIEW",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "evidence_reused_from_registry": false,
+          "offer": null
+        },
+        {
+          "item_id": "v1|276016497224|0",
+          "marketplace": "EBAY_NL",
+          "title": "STIHL 20 inch MIG NLA ROLLOMATIC ES  .404 x .063\" (MM) Bar # 3003 000 9721",
+          "decision": "REVIEW",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "evidence_reused_from_registry": false,
+          "offer": null
+        }
+      ],
+      "errors": [],
+      "quota": {}
+    },
+    {
+      "part_number": "30050004409",
+      "rank": 445,
+      "phase122_category": "D",
+      "part_description": "14\" - Light 04 Zaagblad3/8\" LP - 043\" - 3005 000 4409 - (A074)",
+      "status": "ACCEPT",
+      "unfinished": false,
+      "resumed_from_checkpoint": false,
+      "api_calls": 2,
+      "raw_results": 12,
+      "active": 1,
+      "review": 6,
+      "rejected": 0,
+      "evidence_enriched": 1,
+      "evidence_reused": 0,
+      "active_candidates": [
+        {
+          "part_number": "30050004409",
+          "marketplace": "EBAY_NL",
+          "item_id": "v1|206626722563|0",
+          "title": "STIHL Führungsschiene Rollomatic E Light 35cm / 14\" - 3/8\" - 1,1 mm 30050004409",
+          "mpn": "30050004409",
+          "brand": "STIHL",
+          "seller_name": "mrstihl38",
+          "item_price": 39.9,
+          "currency": "EUR",
+          "match_type": "EXACT_MPN",
+          "affiliate_url": "https://www.ebay.nl/itm/206626722563?_skw=30050004409&hash=item301be99303%3Ag%3AnC0AAeSwetBqz213&amdata=enc%3AAQAMAAAA8DjpraP0y%2FlFjxwOn%2FEnhiKyTYPT%2FPkqEf18H8wZ0bD2KHnpJBHDEGfkZ6iCQGPPrW1%2FPteN9knJwZphIytvyagxxehayKpfHg8ZUEpEFuw9eD1HRnIPpkx7isTHTU%2FptQPj3YkP5dQkhNr%2FdC5MQc9F9gwVO2kxf097s1Hpn97c0Mrtm9T50cGGRRTb3MfiExg5rjY96OrNIRC6eykJTlAas%2FL0bW7MXxrBgLy5ZTlM5nq6SmwGOEY%2BvEV%2FKDqg%2Bhuub4morrDRQuHmDM%2FAr29hor16S5cyGO4Zfs1pEfcuh4PsEqzjvMvD18Bck8euCA%3D%3D&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049",
+          "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+          "ships_to_nl": true,
+          "source": "PHASE122_EBAY_SEARCH"
+        }
+      ],
+      "review_candidates": [
+        {
+          "item_id": "v1|387466096719|0",
+          "marketplace": "EBAY_NL",
+          "title": "Stihl OEM 14\" Guide Bar 3/8P\" .043\" 50DL 3005-000-4409 201T 194T 193T #GM-S3C1",
+          "mpn": "",
+          "seller_name": "hatch4045",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": true,
+            "source": "GET_ITEM"
+          }
+        },
+        {
+          "item_id": "v1|920124380571|0",
+          "marketplace": "EBAY_NL",
+          "title": "STIHL Light 04 14\" Chainsaw Guide Bar 3/8P .043 50DL OEM 3005 000 4409",
+          "mpn": "",
+          "seller_name": "tanschoe_27",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": false
+          }
+        },
+        {
+          "item_id": "v1|128027553677|0",
+          "marketplace": "EBAY_DE",
+          "title": "STIHL  Original Führungsschiene   3005 000 4409  Bsp. MS 194 C-E MS 194 T MS 201",
+          "mpn": "",
+          "seller_name": "buchen_gmbh_olpe",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": false
+          }
+        },
+        {
+          "item_id": "v1|157301046598|0",
+          "marketplace": "EBAY_DE",
+          "title": "Stihl Führungsschiene Light 04 1,1mm 3/8P\" 35cm | 3005 000 4409",
+          "mpn": "",
+          "seller_name": "ag.maschinen",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": false
+          }
+        },
+        {
+          "item_id": "v1|920167285420|0",
+          "marketplace": "EBAY_NL",
+          "title": "PROWADNICA LIGHT 04 3/8” 1.1MM 35CM - S30050004409 Stihl",
+          "mpn": "",
+          "seller_name": "katomixshop",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": false
+          }
+        },
+        {
+          "item_id": "v1|206626722563|0",
+          "marketplace": "EBAY_DE",
+          "title": "STIHL Führungsschiene Rollomatic E Light 35cm / 14\" - 3/8\" - 1,1 mm 30050004409",
+          "mpn": "",
+          "seller_name": "mrstihl38",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": false
+          }
+        }
+      ],
+      "rejected_candidates": [],
+      "reused_existing_candidates": [
+        {
+          "item_id": "v1|387466096719|0",
+          "marketplace": "EBAY_NL",
+          "title": "Stihl OEM 14\" Guide Bar 3/8P\" .043\" 50DL 3005-000-4409 201T 194T 193T #GM-S3C1",
+          "decision": "REVIEW",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "evidence_reused_from_registry": false,
+          "offer": null
+        },
+        {
+          "item_id": "v1|128027553677|0",
+          "marketplace": "EBAY_DE",
+          "title": "STIHL  Original Führungsschiene   3005 000 4409  Bsp. MS 194 C-E MS 194 T MS 201",
+          "decision": "REVIEW",
+          "first_blocking_step": "SHIPPING_NOT_CONFIRMED",
+          "reason_codes": [
+            "SHIPPING_NOT_CONFIRMED"
+          ],
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "evidence_reused_from_registry": false,
+          "offer": null
+        }
+      ],
+      "errors": [],
+      "quota": {}
+    },
+    {
+      "part_number": "36100001640",
+      "rank": 446,
+      "phase122_category": "D",
+      "part_description": "3/8\" LP - 043\" Zaagketting100ft - 3610 000 1640 (Picco Micro Mini)",
+      "status": "REVIEW",
+      "unfinished": false,
+      "resumed_from_checkpoint": false,
+      "api_calls": 2,
+      "raw_results": 6,
+      "active": 0,
+      "review": 2,
+      "rejected": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "active_candidates": [],
+      "review_candidates": [
+        {
+          "item_id": "v1|387913055205|0",
+          "marketplace": "EBAY_NL",
+          "title": "Stihl OEM 100' Roll 61PMM3 Chain 3/8P\" .043\" 1.1mm Picco 3610-000-1640 #GM-ZJ2J",
+          "mpn": "",
+          "seller_name": "hatch4045",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": true,
+            "source": "GET_ITEM"
+          }
+        },
+        {
+          "item_id": "v1|275603944304|0",
+          "marketplace": "EBAY_NL",
+          "title": "STIHL 61PMM100FT  3/8\"P x .043\" Picco Micro Mini 3  # 3610 000 1640",
+          "mpn": "",
+          "seller_name": "outbushman",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": false
+          }
+        }
+      ],
+      "rejected_candidates": [],
+      "reused_existing_candidates": [
+        {
+          "item_id": "v1|387913055205|0",
+          "marketplace": "EBAY_NL",
+          "title": "Stihl OEM 100' Roll 61PMM3 Chain 3/8P\" .043\" 1.1mm Picco 3610-000-1640 #GM-ZJ2J",
+          "decision": "REVIEW",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "evidence_reused_from_registry": false,
+          "offer": null
+        },
+        {
+          "item_id": "v1|275603944304|0",
+          "marketplace": "EBAY_NL",
+          "title": "STIHL 61PMM100FT  3/8\"P x .043\" Picco Micro Mini 3  # 3610 000 1640",
+          "decision": "REVIEW",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "evidence_reused_from_registry": false,
+          "offer": null
+        }
+      ],
+      "errors": [],
+      "quota": {}
+    },
+    {
+      "part_number": "47097083600",
+      "rank": 447,
+      "phase122_category": "D",
+      "part_description": "Lockwasher",
+      "status": "REVIEW",
+      "unfinished": false,
+      "resumed_from_checkpoint": false,
+      "api_calls": 2,
+      "raw_results": 1,
+      "active": 0,
+      "review": 1,
+      "rejected": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "active_candidates": [],
+      "review_candidates": [
+        {
+          "item_id": "v1|154965464187|0",
+          "marketplace": "EBAY_NL",
+          "title": "OEM STIHL Lock Washer For SE50, SE80, SE90, SE100, SE200, SE201  #4709 708 3600",
+          "mpn": "",
+          "seller_name": "g_burky",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": true,
+            "source": "GET_ITEM"
+          }
+        }
+      ],
+      "rejected_candidates": [],
+      "reused_existing_candidates": [
+        {
+          "item_id": "v1|357635872344|0",
+          "marketplace": "EBAY_NL",
+          "title": "y23d OEM STIHL Lock Washer SE50, SE80, SE90, SE100, SE200, SE201  #4709 708 3600",
+          "decision": "REVIEW",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "evidence_reused_from_registry": false,
+          "offer": null
+        },
+        {
+          "item_id": "v1|154965464187|0",
+          "marketplace": "EBAY_NL",
+          "title": "OEM STIHL Lock Washer For SE50, SE80, SE90, SE100, SE200, SE201  #4709 708 3600",
+          "decision": "REVIEW",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "evidence_reused_from_registry": false,
+          "offer": null
+        }
+      ],
+      "errors": [],
+      "quota": {}
+    },
+    {
+      "part_number": "11240847810",
+      "rank": 448,
+      "phase122_category": "D",
+      "part_description": "Segment",
+      "status": "REVIEW",
+      "unfinished": false,
+      "resumed_from_checkpoint": false,
+      "api_calls": 2,
+      "raw_results": 1,
+      "active": 0,
+      "review": 1,
+      "rejected": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "active_candidates": [],
+      "review_candidates": [
+        {
+          "item_id": "v1|276836031410|0",
+          "marketplace": "EBAY_NL",
+          "title": "STIHL Genuine 088 MS780 MS880 Fan Cowling  # 1124 084 7810",
+          "mpn": "",
+          "seller_name": "outbushman",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": true,
+            "source": "GET_ITEM"
+          }
+        }
+      ],
+      "rejected_candidates": [],
+      "reused_existing_candidates": [
+        {
+          "item_id": "v1|276836031410|0",
+          "marketplace": "EBAY_NL",
+          "title": "STIHL Genuine 088 MS780 MS880 Fan Cowling  # 1124 084 7810",
+          "decision": "REVIEW",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "evidence_reused_from_registry": false,
+          "offer": null
+        }
+      ],
+      "errors": [],
+      "quota": {}
+    },
+    {
+      "part_number": "11241215000",
+      "rank": 449,
+      "phase122_category": "D",
+      "part_description": "Inlaatregelhevel",
+      "status": "REVIEW",
+      "unfinished": false,
+      "resumed_from_checkpoint": false,
+      "api_calls": 2,
+      "raw_results": 17,
+      "active": 0,
+      "review": 3,
+      "rejected": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "active_candidates": [],
+      "review_candidates": [
+        {
+          "item_id": "v1|336336545145|0",
+          "marketplace": "EBAY_NL",
+          "title": "GENUINE OEM STIHL INLET CONTROL LEVER 1124 121 5000 FITS 045 041AV B63",
+          "mpn": "",
+          "seller_name": "robzgarage",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": true,
+            "source": "REGISTRY"
+          }
+        },
+        {
+          "item_id": "v1|293574539911|0",
+          "marketplace": "EBAY_NL",
+          "title": "Stihl Inlet Control Lever 1124-121-5000 GENUINE ",
+          "mpn": "",
+          "seller_name": "old_parts_store",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": false
+          }
+        },
+        {
+          "item_id": "v1|293574539911|0",
+          "marketplace": "EBAY_DE",
+          "title": "Stihl Einlasssteuerhebel 1124-121-5000 ORIGINAL ",
+          "mpn": "",
+          "seller_name": "old_parts_store",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": false
+          }
+        }
+      ],
+      "rejected_candidates": [],
+      "reused_existing_candidates": [
+        {
+          "item_id": "v1|336336545145|0",
+          "marketplace": "EBAY_NL",
+          "title": "GENUINE OEM STIHL INLET CONTROL LEVER 1124 121 5000 FITS 045 041AV B63",
+          "decision": "REVIEW",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "evidence_reused_from_registry": true,
+          "offer": null
+        }
+      ],
+      "errors": [],
+      "quota": {}
+    },
+    {
+      "part_number": "11241412201",
+      "rank": 450,
+      "phase122_category": "D",
+      "part_description": "Spruitstuk",
+      "status": "REVIEW",
+      "unfinished": false,
+      "resumed_from_checkpoint": false,
+      "api_calls": 2,
+      "raw_results": 21,
+      "active": 0,
+      "review": 1,
+      "rejected": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "active_candidates": [],
+      "review_candidates": [
+        {
+          "item_id": "v1|275178870706|0",
+          "marketplace": "EBAY_NL",
+          "title": "STIHL 084  088  NLA Carburettor / Manifold Boot  # 1124 141 2201",
+          "mpn": "",
+          "seller_name": "outbushman",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": true,
+            "source": "REGISTRY"
+          }
+        }
+      ],
+      "rejected_candidates": [],
+      "reused_existing_candidates": [
+        {
+          "item_id": "v1|275178870706|0",
+          "marketplace": "EBAY_NL",
+          "title": "STIHL 084  088  NLA Carburettor / Manifold Boot  # 1124 141 2201",
+          "decision": "REVIEW",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "evidence_reused_from_registry": true,
+          "offer": null
+        }
+      ],
+      "errors": [],
+      "quota": {}
+    }
+  ]
+}

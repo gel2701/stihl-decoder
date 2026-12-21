@@ -124,16 +124,44 @@ function toTopList(map) {
  * @returns {object} gemeten samenvatting met expliciete datastatus
  */
 export function summarizeOutboundClicks(events = []) {
-  const rows = (Array.isArray(events) ? events : []).filter(
+  const outboundRows = (Array.isArray(events) ? events : []).filter(
     (row) => row && OUTBOUND_EVENT_TYPES.has(String(row.event_type || ''))
   );
+
+  // The tracking endpoint stores every click twice: one generic affiliate_click
+  // and one provider/type-specific event with `${event_id}_spec`. Those are two
+  // views of one click and must never count as two outbound clicks. A specific
+  // event without its generic companion (legacy imports) still counts once.
+  const primaryEventIds = new Set(
+    outboundRows
+      .filter((row) => String(row.event_type || '') === 'affiliate_click' && row.event_id)
+      .map((row) => String(row.event_id))
+  );
+  let deduplicatedCompanionEvents = 0;
+  const rows = outboundRows.filter((row) => {
+    const eventType = String(row.event_type || '');
+    const eventId = String(row.event_id || '');
+    if (eventType !== 'affiliate_click' && eventId.endsWith('_spec')) {
+      const baseId = eventId.slice(0, -5);
+      if (primaryEventIds.has(baseId)) {
+        deduplicatedCompanionEvents += 1;
+        return false;
+      }
+    }
+    return true;
+  });
 
   const byMarketplace = new Map();
   const byProvider = new Map();
   const byPlacement = new Map();
   const byDeviceType = new Map();
   const byPart = new Map();
-  const excluded = { test_or_automated: 0 };
+  const byLinkType = new Map();
+  const byProviderAndLinkType = new Map();
+  const byModel = new Map();
+  const byPageType = new Map();
+  const byMarket = new Map();
+  const excluded = { test_or_automated: 0, test_flag: 0, automation_marker: 0 };
 
   for (const row of rows) {
     const metadata = parseMetadata(row);
@@ -141,22 +169,43 @@ export function summarizeOutboundClicks(events = []) {
     const automated = Boolean(metadata.automation_reason) || Boolean(metadata.automated_client);
     if (isTest || automated) {
       excluded.test_or_automated += 1;
+      if (isTest) excluded.test_flag += 1;
+      if (automated) excluded.automation_marker += 1;
       continue;
     }
-    bump(byMarketplace, metadata.marketplace || null);
-    bump(byProvider, metadata.provider || null);
+    const provider = metadata.provider || null;
+    const marketplace = metadata.marketplace || null;
+    const linkType = metadata.link_type
+      || ((metadata.offer_type === 'SEARCH_LINK' || metadata.match_type === 'SEARCH_LINK')
+        ? 'SEARCH_FALLBACK'
+        : 'DIRECT_OFFER');
+    const market = metadata.market
+      || (marketplace ? (String(marketplace).endsWith('.de') ? 'DE' : 'NL') : null);
+    bump(byMarketplace, marketplace);
+    bump(byProvider, provider);
     bump(byPlacement, metadata.placement || null);
     bump(byDeviceType, metadata.device_type || null);
     bump(byPart, metadata.part_number || null);
+    bump(byLinkType, linkType);
+    if (provider) bump(byProviderAndLinkType, `${provider}:${linkType}`);
+    bump(byModel, metadata.model || null);
+    bump(byPageType, metadata.page_type || null);
+    bump(byMarket, market);
   }
 
   return {
     data_status: rows.length > 0 ? 'MEASURED_FROM_STORED_EVENTS' : 'NO_EVENTS_AVAILABLE',
     outbound_clicks: rows.length - excluded.test_or_automated,
-    events_considered: rows.length,
+    events_considered: outboundRows.length,
+    deduplicated_companion_events: deduplicatedCompanionEvents,
     excluded,
     by_marketplace: toTopList(byMarketplace),
     by_provider: toTopList(byProvider),
+    by_link_type: toTopList(byLinkType),
+    by_provider_and_link_type: toTopList(byProviderAndLinkType),
+    by_market: toTopList(byMarket),
+    by_model: toTopList(byModel),
+    by_page_type: toTopList(byPageType),
     by_placement: toTopList(byPlacement),
     by_device_type: toTopList(byDeviceType),
     unique_parts_clicked: byPart.size,

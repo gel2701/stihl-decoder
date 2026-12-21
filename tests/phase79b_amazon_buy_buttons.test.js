@@ -41,7 +41,8 @@ const DE_TAG = 'srihldecode00-21';
 const activeOffers = registryDoc.offers.filter(o => o.status === 'ACTIVE');
 const inactiveOffers = registryDoc.offers.filter(o => o.status !== 'ACTIVE');
 const marketplaceKey = (offer) => String(offer.marketplace || 'amazon.nl').toLowerCase();
-const offerHref = (marketplace, asin, tag) => `href="https://${marketplace}/dp/${asin}?tag=${tag}"`;
+// Phase 128 adds ascsubtag after the existing tag; keep matching the exact base URL and tag.
+const offerHref = (marketplace, asin, tag) => `href="https://${marketplace}/dp/${asin}?tag=${tag}`;
 const tagOf = (offer) => {
   const match = /[?&]tag=([^&]+)/.exec(String(offer.url || ''));
   return match ? decodeURIComponent(match[1]) : null;
@@ -301,7 +302,7 @@ test('Phase 79B - Test 10: rendered HTML keeps exact ASINs, marketplaces and tag
     const html = renderPartDetailPageHtml(partNumber, database, 'https://www.stihldecoder.nl');
     for (const offer of offers) {
       const href = offerHref(offer.marketplace, offer.asin, offer.tag);
-      assert.ok(html.includes(href), `${partNumber} must render direct link ${href}`);
+      assert.ok(html.includes(`${href}&ascsubtag=sd_az_`), `${partNumber} must render direct link ${href} with ascsubtag`);
     }
     assert.ok(
       !/https:\/\/amazon\.de\/dp\/[^"]+tag=srihldecoder2-21/.test(html),

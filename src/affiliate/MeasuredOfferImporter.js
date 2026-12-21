@@ -50,6 +50,7 @@ import { PartNormalizer } from '../parts/PartNormalizer.js';
 import {
   ebayOfferKey,
   loadEbayStoreSummary,
+  sameCommercialEbayOffer,
   saveEbayOfferStoreStreaming,
   streamEbayOfferRecords,
   toCanonicalEbayOffer
@@ -118,6 +119,26 @@ export function loadProductionMarketplaces(snapshot) {
 }
 
 /**
+ * Phase 123: per part, the delivery countries production can currently serve.
+ * A new offer for a missing country adds real visibility even when the part
+ * already has a buy link for the other country.
+ *
+ * @param {string|Object} snapshot
+ * @returns {Map<string, Set<'nl'|'de'>>}
+ */
+export function loadProductionDeliveryMarkets(snapshot) {
+  const doc = typeof snapshot === 'string' ? JSON.parse(fs.readFileSync(snapshot, 'utf8')) : snapshot;
+  const byPart = doc?.delivery_markets_by_part || {};
+  const map = new Map();
+  for (const [part, markets] of Object.entries(byPart)) {
+    const key = norm(part);
+    if (!key) continue;
+    map.set(key, new Set((Array.isArray(markets) ? markets : []).map((m) => String(m).toLowerCase())));
+  }
+  return map;
+}
+
+/**
  * Streams the committed archive once and keeps, per part, the best offer tier
  * per marketplace plus every ACTIVE offer key.
  *
@@ -127,7 +148,8 @@ export function loadProductionMarketplaces(snapshot) {
 export function buildArchiveDisplayIndex(archivePath) {
   const activeKeys = new Set();
   const tierByPartMarketplace = new Map();
-  if (!archivePath || !fs.existsSync(archivePath)) return { activeKeys, tierByPartMarketplace };
+  const ebayOffersByPart = new Map();
+  if (!archivePath || !fs.existsSync(archivePath)) return { activeKeys, tierByPartMarketplace, ebayOffersByPart };
   streamEbayOfferRecords(archivePath, (record) => {
     if (!record || typeof record !== 'object') return;
     if (String(record.status || '').toUpperCase() !== 'ACTIVE') return;
@@ -141,8 +163,21 @@ export function buildArchiveDisplayIndex(archivePath) {
     const slots = tierByPartMarketplace.get(part);
     const previous = slots.get(marketplace);
     if (previous === undefined || tier < previous) slots.set(marketplace, tier);
+    if (!ebayOffersByPart.has(part)) ebayOffersByPart.set(part, []);
+    ebayOffersByPart.get(part).push({
+      marketplace,
+      item_id: record.item_id,
+      seller_name: record.seller_name || '',
+      gtin: record.gtin || null,
+      mpn: record.mpn || '',
+      title: record.title || '',
+      raw_product_title: record.raw_product_title || '',
+      brand: record.brand || '',
+      package_class: record.package_class || null,
+      package_quantity: record.package_quantity ?? 1
+    });
   });
-  return { activeKeys, tierByPartMarketplace };
+  return { activeKeys, tierByPartMarketplace, ebayOffersByPart };
 }
 
 /**
@@ -158,6 +193,30 @@ export function measureDisplaySlot({ part, offer, archiveIndex, productionMarket
   const archiveTiers = [...archiveSlots.values()];
   const productionMarkets = productionMarketplaces?.get(norm(part)) || new Set();
   const productionHasEbay = [...productionMarkets].some((market) => String(market).startsWith('ebay.'));
+  const isEbay = String(offer?.provider || '').toLowerCase() === 'ebay'
+    || /^ebay[._]/i.test(String(offer?.marketplace || ''));
+
+  // Phase 131: every distinct verified eBay offer is reachable as a compact
+  // alternative next to the primary button. Only a renewed copy from the same
+  // seller for the same physical product (GTIN/MPN/title) is a duplicate; a
+  // different seller, GTIN, MPN, package or marketplace adds real value.
+  if (isEbay) {
+    const archivedEbay = archiveIndex?.ebayOffersByPart?.get(norm(part)) || [];
+    if (archivedEbay.length > 0) {
+      if (archivedEbay.some((existing) => sameCommercialEbayOffer(offer, existing))) {
+        return { visible: false, duplicate: true, reason: 'EBAY_BUTTON_ALREADY_PRESENT' };
+      }
+      return { visible: true, duplicate: false, reason: 'EBAY_ALTERNATIVE_VISIBLE' };
+    }
+    // Production can hold an older persistent offer that is not in the
+    // committed archive. The new, fully gated offer is still a valid buy
+    // option: the renderer keeps one primary and suppresses an exact copy
+    // (same seller, marketplace and product) while showing distinct sellers,
+    // packages and marketplaces as alternatives.
+    if (productionHasEbay) {
+      return { visible: true, duplicate: false, reason: 'EBAY_ALTERNATIVE_VISIBLE' };
+    }
+  }
 
   if (tier === OEM_TIER) {
     if (archiveTiers.includes(OEM_TIER)) return { visible: false, reason: 'OEM_OFFER_ALREADY_ACTIVE' };
@@ -250,6 +309,7 @@ export function classifyMeasuredOffer({
   productionParts,
   archiveIndex = { activeKeys: new Set(), tierByPartMarketplace: new Map() },
   productionMarketplaces = new Map(),
+  deliveryMarketplaces = new Map(),
   campaignId
 }) {
   const part = norm(measured?.part_number);
@@ -284,8 +344,20 @@ export function classifyMeasuredOffer({
     return { ...base, classification: IMPORT_CLASSIFICATIONS.NEEDS_EVIDENCE, reason: 'EXISTING_GATE_NOT_PASSED' };
   }
   if (productionParts.has(part)) {
+    // Phase 123: NL and DE are separate destination markets. An offer that
+    // proves delivery to a country production cannot serve yet is a new
+    // country-level buy link, not a duplicate of the other country's button.
+    const servedCountries = deliveryMarketplaces instanceof Map ? deliveryMarketplaces.get(part) : null;
+    if (servedCountries instanceof Set) {
+      if (canonical.ships_to_de === true && !servedCountries.has('de')) {
+        return { ...base, classification: IMPORT_CLASSIFICATIONS.PART_ALREADY_BUYABLE, reason: 'NEW_DELIVERY_MARKET_DE' };
+      }
+      if (canonical.ships_to_nl === true && !servedCountries.has('nl')) {
+        return { ...base, classification: IMPORT_CLASSIFICATIONS.PART_ALREADY_BUYABLE, reason: 'NEW_DELIVERY_MARKET_NL' };
+      }
+    }
     const slot = measureDisplaySlot({ part, offer: canonical, archiveIndex, productionMarketplaces });
-    return { ...base, classification: IMPORT_CLASSIFICATIONS.PART_ALREADY_BUYABLE, reason: slot.reason };
+    return { ...base, classification: IMPORT_CLASSIFICATIONS.PART_ALREADY_BUYABLE, reason: slot.reason, duplicate: slot.duplicate === true };
   }
   return { ...base, classification: IMPORT_CLASSIFICATIONS.READY_TO_ACTIVATE, reason: null };
 }
@@ -307,6 +379,7 @@ export function importMeasuredOffers(options = {}) {
   const measured = Array.isArray(options.measured) ? options.measured : [];
   const productionParts = loadProductionBuyableParts(options.productionSnapshot);
   const productionMarketplaces = loadProductionMarketplaces(options.productionSnapshot);
+  const deliveryMarketplaces = loadProductionDeliveryMarkets(options.productionSnapshot);
   const archiveIndex = buildArchiveDisplayIndex(options.archivePath);
   const archiveSummaryBefore = loadEbayStoreSummary(options.archivePath, { includeRows: false });
   const sourceRecords = collectSourceRecords(options.sourceStorePath, measured);
@@ -320,6 +393,7 @@ export function importMeasuredOffers(options = {}) {
       productionParts,
       archiveIndex,
       productionMarketplaces,
+      deliveryMarketplaces,
       campaignId
     });
   });
@@ -344,33 +418,53 @@ export function importMeasuredOffers(options = {}) {
   const importRecords = [];
   const importedKeys = new Set();
   const importedParts = new Set();
-  const pushRecord = (record, part) => {
+  const importedByPart = new Map();
+  const duplicateOffers = [];
+  const pushRecord = (record, part, source) => {
     const key = ebayOfferKey(record.item_id, record.marketplace, part);
-    if (!key || importedKeys.has(key)) return;
+    if (!key || importedKeys.has(key)) return false;
+    // Phase 131: one first buy link per new part is no longer a reason to drop
+    // another separately validated offer. Distinct sellers, marketplaces,
+    // packages and variants all stay reachable; only an exact commercial copy
+    // from the same seller is skipped.
+    const selectedForPart = importedByPart.get(part) || [];
+    if (selectedForPart.some((existing) => sameCommercialEbayOffer(existing, record))) {
+      duplicateOffers.push({
+        part_number: part,
+        marketplace: normMarketplace(record.marketplace),
+        item_id: record.item_id,
+        duplicate_of: selectedForPart.find((existing) => sameCommercialEbayOffer(existing, record))?.item_id || null,
+        source: source || null,
+        reason: 'SAME_SELLER_SAME_PRODUCT'
+      });
+      return false;
+    }
     importedKeys.add(key);
     importedParts.add(part);
+    if (!importedByPart.has(part)) importedByPart.set(part, []);
+    importedByPart.get(part).push(record);
     importRecords.push(record);
+    return true;
   };
 
   for (const item of classifications) {
     if (item.classification !== IMPORT_CLASSIFICATIONS.READY_TO_ACTIVATE) continue;
-    if (importedParts.has(item.part_number)) continue;
     const record = sourceRecords.get(ebayOfferKey(item.item_id, item.marketplace, item.part_number));
     if (!record) continue;
-    pushRecord(record, item.part_number);
+    pushRecord(record, item.part_number, 'READY_TO_ACTIVATE');
   }
   for (const item of visibleExtraOffers) {
     const record = sourceRecords.get(ebayOfferKey(item.item_id, item.marketplace, item.part_number));
     if (!record) continue;
-    pushRecord(record, item.part_number);
+    pushRecord(record, item.part_number, item.reason || 'EXTRA_OFFER');
   }
 
   if (options.includeRunStoreDeltas !== false) {
     for (const record of collectProductionNewRecords(options.sourceStorePath, productionParts, { since: options.since })) {
       const part = norm(record.part_number);
-      if (!part || importedParts.has(part)) continue;
+      if (!part) continue;
       if (!toCanonicalEbayOffer(record, { campaignId })) continue;
-      pushRecord(record, part);
+      pushRecord(record, part, 'RUN_STORE_DELTA');
     }
   }
 
@@ -406,6 +500,8 @@ export function importMeasuredOffers(options = {}) {
       directly_buyable_parts: productionParts.size
     },
     counts,
+    duplicate_offers_skipped: duplicateOffers.length,
+    duplicate_offers: duplicateOffers,
     import: {
       records_selected: selected.length,
       unique_parts_selected: [...new Set(selected.map((r) => norm(r.part_number)))].length,

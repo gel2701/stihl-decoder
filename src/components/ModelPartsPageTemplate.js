@@ -271,6 +271,10 @@ export function renderModelPartsPageHtml(model, database, baseUrl = PRIMARY_ORIG
         <span>SNEL NAAR SECTIE (tekeningposities):</span>
         <span class="text-orange-400 font-bold">${sections.length} secties</span>
       </div>
+      <div class="flex flex-wrap gap-1.5 pt-1 pb-1">
+        <button type="button" data-parts-sections-toggle="open" class="px-2.5 py-1.5 min-h-[36px] rounded-lg text-2xs font-semibold bg-orange-600/20 border border-orange-500/40 text-orange-200 hover:bg-orange-600/30 transition">Alle secties openen</button>
+        <button type="button" data-parts-sections-toggle="close" class="px-2.5 py-1.5 min-h-[36px] rounded-lg text-2xs font-semibold bg-gray-950 border border-gray-800 text-gray-300 hover:text-white transition">Alles sluiten</button>
+      </div>
       <div class="flex flex-wrap gap-1.5 pt-1">
         ${sections.map((sec, idx) => `
           <a
@@ -302,15 +306,17 @@ export function renderModelPartsPageHtml(model, database, baseUrl = PRIMARY_ORIG
 
       <div class="space-y-6">
         ${sections.map((sec, idx) => `
-          <div id="section-${idx}" class="bg-gray-900/80 border border-gray-800 rounded-2xl p-5 space-y-3 scroll-mt-20">
-            <div class="flex justify-between items-center border-b border-gray-800/80 pb-2.5">
-              <h3 class="font-bold text-white text-sm sm:text-base flex items-center gap-2">
-                <span class="w-2 h-2 rounded-full bg-orange-500"></span>
-                <span>${formatPublicSectionName(sec.section_name)}</span>
-              </h3>
-              <span class="text-2xs font-mono text-gray-400 bg-gray-950 px-2.5 py-1 rounded-lg border border-gray-800">${sec.parts.length} onderdelen</span>
-            </div>
-            <div class="overflow-x-auto">
+          <details id="section-${idx}" class="parts-section bg-gray-900/80 border border-gray-800 rounded-2xl px-5 scroll-mt-20" ${idx === 0 ? 'open' : ''}>
+            <summary class="cursor-pointer py-4 min-h-[44px]">
+              <div class="flex justify-between items-center gap-2">
+                <h3 class="font-bold text-white text-sm sm:text-base flex items-center gap-2">
+                  <span class="w-2 h-2 rounded-full bg-orange-500"></span>
+                  <span>${formatPublicSectionName(sec.section_name)}</span>
+                </h3>
+                <span class="text-2xs font-mono text-gray-400 bg-gray-950 px-2.5 py-1 rounded-lg border border-gray-800">${sec.parts.length} onderdelen</span>
+              </div>
+            </summary>
+            <div class="overflow-x-auto pb-4">
               <table class="w-full text-left text-xs">
                 <thead>
                   <tr class="text-gray-400 border-b border-gray-800 text-2xs font-mono uppercase tracking-wider">
@@ -359,7 +365,7 @@ export function renderModelPartsPageHtml(model, database, baseUrl = PRIMARY_ORIG
                 </tbody>
               </table>
             </div>
-          </div>
+          </details>
         `).join('')}
       </div>
     </section>
@@ -373,35 +379,36 @@ export function renderModelPartsPageHtml(model, database, baseUrl = PRIMARY_ORIG
   <link rel="stylesheet" href="/css/tailwind.css">
 </head>
 <body class="bg-gray-950 text-gray-100 min-h-screen flex flex-col font-sans">
+  <a class="skip-link" href="#main-content">Naar de hoofdinhoud</a>
 
   <!-- Header -->
   <header class="border-b border-gray-800 bg-gray-900/80 backdrop-blur sticky top-0 z-50">
-    <div class="max-w-6xl mx-auto px-4 py-4 flex items-center justify-between">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-2">
       <a href="/" class="flex items-center gap-3">
-        <div class="w-10 h-10 rounded-lg bg-orange-600 flex items-center justify-center font-black text-xl text-white shadow-lg shadow-orange-600/30">
+        <div class="w-10 h-10 shrink-0 rounded-lg bg-orange-600 flex items-center justify-center font-black text-xl text-white shadow-lg shadow-orange-600/30">
           S
         </div>
         <div>
-          <span class="text-xl font-bold tracking-tight text-white flex items-center gap-2">
+          <span class="text-lg sm:text-xl font-bold tracking-tight text-white flex items-center gap-2">
             STIHL Decoder
           </span>
           <span class="text-2xs text-gray-400 block -mt-1 font-mono">Model Onderdelen Gids</span>
         </div>
       </a>
-      <div class="flex items-center gap-3 text-xs">
-        ${alternatePaths ? `<a href="${dePartsPath}" hreflang="de-DE" lang="de" class="text-gray-300 font-bold hover:text-white transition">Deutsch</a>` : ''}
-        <a href="/onderdelen/" class="text-gray-300 hover:text-white transition hidden sm:inline">
+      <nav aria-label="Hoofdnavigatie" class="flex w-full flex-wrap items-center gap-x-3 gap-y-1 text-xs sm:w-auto sm:justify-end">
+        ${alternatePaths ? `<a href="${dePartsPath}" hreflang="de-DE" lang="de" class="inline-flex min-h-[44px] items-center text-gray-300 font-bold hover:text-white transition">Deutsch</a>` : ''}
+        <a href="/onderdelen/" class="hidden sm:inline-flex min-h-[44px] items-center text-gray-300 hover:text-white transition">
           Centrale Onderdelenzoeker
         </a>
-        <a href="${modelPath || '/'}" class="text-orange-400 font-bold hover:underline">
+        <a href="${modelPath || '/'}" class="inline-flex min-h-[44px] items-center text-orange-400 font-bold hover:underline">
           ← Terug naar STIHL ${model.model_name}
         </a>
-      </div>
+      </nav>
     </div>
   </header>
 
   <!-- Main Container -->
-  <main class="max-w-5xl mx-auto px-4 py-8 flex-1 w-full space-y-8">
+  <main id="main-content" class="max-w-5xl mx-auto px-4 py-8 flex-1 w-full space-y-8">
     ${breadcrumbsHtml}
 
     <header class="space-y-3 border-b border-gray-800 pb-6">
@@ -447,10 +454,10 @@ export function renderModelPartsPageHtml(model, database, baseUrl = PRIMARY_ORIG
 
     <!-- Essential Parts Grid -->
     <section class="space-y-4">
-      <h2 class="text-xl font-bold text-white flex items-center gap-2">
-        <span>Onderhoud & Slijtageonderdelen STIHL ${model.model_name}</span>
+      <div class="flex flex-wrap items-baseline gap-2">
+        <h2 class="text-xl font-bold text-white">Onderhoud & Slijtageonderdelen STIHL ${model.model_name}</h2>
         <span class="text-2xs text-gray-400 font-normal">${verification.badgeLabel}</span>
-      </h2>
+      </div>
 
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
         ${isPetrol ? `<div class="bg-gray-900/70 p-5 rounded-2xl border border-gray-800 space-y-2">
@@ -690,7 +697,7 @@ export function renderModelPartsPageHtml(model, database, baseUrl = PRIMARY_ORIG
             automation_reason: automationReason,
             is_test: isTest ? 1 : 0
           });
-          if (window.__stihlTestMode !== true && typeof window.gtag === 'function') {
+          if (!isTest && window.__stihlTestMode !== true && typeof window.gtag === 'function') {
             window.gtag('event', 'affiliate_click', {
               ...(window.stihlAffiliateEventParams ? window.stihlAffiliateEventParams(data, el) : {}),
               event_category: 'commercial_outbound',
@@ -720,6 +727,34 @@ export function renderModelPartsPageHtml(model, database, baseUrl = PRIMARY_ORIG
           // Fail-open: tracking failure must never prevent navigation
         }
       };
+    })();
+
+    // Open a collapsed section when the user follows a section-pill link or
+    // reloads with a #section-N hash, and support open/close-all controls.
+    (function() {
+      var sections = Array.prototype.slice.call(document.querySelectorAll('details.parts-section'));
+      if (!sections.length) return;
+      function revealHashSection() {
+        var hash = window.location.hash || '';
+        if (!/^#section-\\d+$/.test(hash)) return;
+        var target = document.getElementById(hash.slice(1));
+        if (target && target.tagName === 'DETAILS' && !target.open) {
+          target.open = true;
+          try { target.scrollIntoView({ block: 'start' }); } catch (e) {}
+        }
+      }
+      document.querySelectorAll('[data-parts-sections-toggle]').forEach(function(btn) {
+        btn.addEventListener('click', function() {
+          var shouldOpen = btn.getAttribute('data-parts-sections-toggle') === 'open';
+          sections.forEach(function(item) { item.open = shouldOpen; });
+        });
+      });
+      window.addEventListener('hashchange', revealHashSection);
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', revealHashSection);
+      } else {
+        revealHashSection();
+      }
     })();
   </script>
 </body>

@@ -1,0 +1,129 @@
+{
+  "schema_version": "phase126-live-acquisition-summary-v1",
+  "phase": "126",
+  "generated_at": "2026-12-18T03:23:36.103Z",
+  "campaign_id": "5339245312",
+  "reserve_calls": 120,
+  "batch_size_max": 25,
+  "batches_total_planned": 0,
+  "batches_completed": 0,
+  "parts_pending_at_start": 162,
+  "parts_researched_live": 0,
+  "completed_live_checkpoints": 0,
+  "remaining_pending_checkpoints": 162,
+  "quota_before": {
+    "measured_at": "2026-12-18T03:23:33.714Z",
+    "source": "eBay Developer Analytics API /developer/analytics/v1_beta/rate_limit",
+    "status": "OK",
+    "http_status": 200,
+    "browse": [
+      {
+        "api": "Browse",
+        "resource": "buy.browse",
+        "count": 4900,
+        "limit": 5000,
+        "remaining": 100,
+        "reset": "2026-12-18T08:00:00.000Z",
+        "time_window_seconds": 86400
+      },
+      {
+        "api": "Browse",
+        "resource": "buy.browse.item.bulk",
+        "count": 0,
+        "limit": 5000,
+        "remaining": 5000,
+        "reset": "2026-12-18T08:00:00.000Z",
+        "time_window_seconds": 86400
+      }
+    ],
+    "search_quota": {
+      "api": "Browse",
+      "resource": "buy.browse",
+      "count": 4900,
+      "limit": 5000,
+      "remaining": 100,
+      "reset": "2026-12-18T08:00:00.000Z",
+      "time_window_seconds": 86400
+    },
+    "item_bulk_quota": {
+      "api": "Browse",
+      "resource": "buy.browse.item.bulk",
+      "count": 0,
+      "limit": 5000,
+      "remaining": 5000,
+      "reset": "2026-12-18T08:00:00.000Z",
+      "time_window_seconds": 86400
+    },
+    "blocked": false,
+    "resume_after": "2026-12-18T08:00:00.000Z",
+    "error": null
+  },
+  "quota_after_recheck": {
+    "measured_at": "2026-12-18T03:23:35.624Z",
+    "source": "eBay Developer Analytics API /developer/analytics/v1_beta/rate_limit",
+    "status": "OK",
+    "http_status": 200,
+    "browse": [
+      {
+        "api": "Browse",
+        "resource": "buy.browse",
+        "count": 4900,
+        "limit": 5000,
+        "remaining": 100,
+        "reset": "2026-12-18T08:00:00.000Z",
+        "time_window_seconds": 86400
+      },
+      {
+        "api": "Browse",
+        "resource": "buy.browse.item.bulk",
+        "count": 0,
+        "limit": 5000,
+        "remaining": 5000,
+        "reset": "2026-12-18T08:00:00.000Z",
+        "time_window_seconds": 86400
+      }
+    ],
+    "search_quota": {
+      "api": "Browse",
+      "resource": "buy.browse",
+      "count": 4900,
+      "limit": 5000,
+      "remaining": 100,
+      "reset": "2026-12-18T08:00:00.000Z",
+      "time_window_seconds": 86400
+    },
+    "item_bulk_quota": {
+      "api": "Browse",
+      "resource": "buy.browse.item.bulk",
+      "count": 0,
+      "limit": 5000,
+      "remaining": 5000,
+      "reset": "2026-12-18T08:00:00.000Z",
+      "time_window_seconds": 86400
+    },
+    "blocked": false,
+    "resume_after": "2026-12-18T08:00:00.000Z",
+    "error": null
+  },
+  "calls_this_run": {
+    "search": 0,
+    "get_item": 0,
+    "get_items": 0
+  },
+  "total_calls_this_run": 0,
+  "calls_per_part": null,
+  "accept_per_100_calls": null,
+  "first_nl_per_100_calls": null,
+  "first_de_per_100_calls": null,
+  "first_combined_per_100_calls": null,
+  "decisions": {},
+  "accept_counts": {
+    "accepted_offers_total": 0,
+    "accepted_ebay_nl": 0,
+    "accepted_ebay_de": 0
+  },
+  "active_offers_total": 11379,
+  "active_parts_total": 4336,
+  "stopped_reason": "QUOTA_BELOW_RESERVE",
+  "batches": []
+}

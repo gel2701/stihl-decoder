@@ -94,7 +94,7 @@ export function renderCategoryPageHtml(categorySlug, database, baseUrl = PRIMARY
   });
 
   const seoMetaHtml = renderSeoMeta({
-    title: `${categoryTitle} Modellen Overzicht & Serienummer Decoder | STIHLDecoder`,
+    title: `${categoryTitle} Modellen & Serienummer | STIHLDecoder`,
     description: `Compleet overzicht van alle ${categoryTitle}. Bekijk modeldata, bronstatus en controleer serienummers zonder meer zekerheid te claimen dan de bronlaag ondersteunt.`,
     canonicalUrl,
     ogType: 'website',
@@ -105,6 +105,35 @@ export function renderCategoryPageHtml(categorySlug, database, baseUrl = PRIMARY
 
   const activeComparisons = getRegisteredComparisons(categorySlug);
 
+  // Keep the category landing page compact: the first 12 model cards are
+  // always visible, all remaining models stay in the HTML inside a native
+  // <details> element so search engines keep every internal link.
+  const modelCardHtml = categoryModels.map(m => {
+    const modelPath = getSafeModelPath(m);
+    const verification = getModelVerificationSummary(m);
+    if (!modelPath) return '';
+    return `
+            <a href="${modelPath}" class="bg-gray-900/70 border border-gray-800 hover:border-orange-500 p-5 rounded-2xl transition space-y-3 block group">
+              <div class="flex justify-between items-start">
+                <span class="font-extrabold text-white text-lg group-hover:text-orange-400 font-mono">STIHL ${m.model_name}</span>
+                <span class="px-2 py-0.5 rounded text-2xs font-bold bg-orange-500/10 text-orange-400 border border-orange-500/20">${m.series_code ? `Serie ${m.series_code}` : 'Model'}</span>
+              </div>
+              <div class="text-xs text-gray-400 space-y-1">
+                <p>• Vermogen: <strong class="text-gray-200">${renderCategorySpec(m, 'power_kw', database, (value) => `${value} kW`)}</strong></p>
+                <p>• Cilinderinhoud: <strong class="text-gray-200">${renderCategorySpec(m, 'displacement_cc', database, (value) => `${value} cc`)}</strong></p>
+                <p>• Gewicht: <strong class="text-gray-200">${renderCategorySpec(m, 'weight_kg', database, (value) => `${value} kg`)}</strong></p>
+                <p>• Bronstatus: <strong class="text-gray-200">${verification.badgeLabel}</strong></p>
+              </div>
+              <div class="pt-2 border-t border-gray-800 flex justify-between items-center text-2xs font-bold text-orange-400">
+                <span>Bekijk Modelgids & Serienummers</span>
+                <span>→</span>
+              </div>
+            </a>
+          `;
+  }).filter(Boolean);
+  const initialModelCards = modelCardHtml.slice(0, 12).join('');
+  const remainingModelCards = modelCardHtml.slice(12).join('');
+
   return `<!DOCTYPE html>
 <html lang="nl" class="dark">
 <head>
@@ -114,10 +143,11 @@ export function renderCategoryPageHtml(categorySlug, database, baseUrl = PRIMARY
   <link rel="stylesheet" href="/css/styles.css">
 </head>
 <body class="bg-gray-950 text-gray-100 min-h-screen flex flex-col font-sans">
+  <a class="skip-link" href="#main-content">Naar de hoofdinhoud</a>
 
   <!-- Header -->
   <header class="border-b border-gray-800 bg-gray-900/80 backdrop-blur sticky top-0 z-50">
-    <div class="max-w-6xl mx-auto px-4 py-4 flex items-center justify-between">
+    <div class="max-w-6xl mx-auto px-4 py-4 flex flex-wrap items-center justify-between gap-2">
       <a href="/" class="flex items-center gap-3">
         <div class="w-10 h-10 rounded-lg bg-orange-600 flex items-center justify-center font-black text-xl text-white shadow-lg shadow-orange-600/30">
           S
@@ -135,7 +165,7 @@ export function renderCategoryPageHtml(categorySlug, database, baseUrl = PRIMARY
   </header>
 
   <!-- Main Content -->
-  <main class="max-w-5xl mx-auto px-4 py-6 flex-1 w-full space-y-8">
+  <main id="main-content" class="max-w-5xl mx-auto px-4 py-6 flex-1 w-full space-y-8">
 
     <!-- Breadcrumbs -->
     ${breadcrumbsHtml}
@@ -181,32 +211,18 @@ export function renderCategoryPageHtml(categorySlug, database, baseUrl = PRIMARY
       </h2>
 
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-        ${categoryModels.map(m => {
-          const modelPath = getSafeModelPath(m);
-          const verification = getModelVerificationSummary(m);
-          if (!modelPath) {
-            return '';
-          }
-          return `
-            <a href="${modelPath}" class="bg-gray-900/70 border border-gray-800 hover:border-orange-500 p-5 rounded-2xl transition space-y-3 block group">
-              <div class="flex justify-between items-start">
-                <span class="font-extrabold text-white text-lg group-hover:text-orange-400 font-mono">STIHL ${m.model_name}</span>
-                <span class="px-2 py-0.5 rounded text-2xs font-bold bg-orange-500/10 text-orange-400 border border-orange-500/20">${m.series_code ? `Serie ${m.series_code}` : 'Model'}</span>
-              </div>
-              <div class="text-xs text-gray-400 space-y-1">
-                <p>• Vermogen: <strong class="text-gray-200">${renderCategorySpec(m, 'power_kw', database, (value) => `${value} kW`)}</strong></p>
-                <p>• Cilinderinhoud: <strong class="text-gray-200">${renderCategorySpec(m, 'displacement_cc', database, (value) => `${value} cc`)}</strong></p>
-                <p>• Gewicht: <strong class="text-gray-200">${renderCategorySpec(m, 'weight_kg', database, (value) => `${value} kg`)}</strong></p>
-                <p>• Bronstatus: <strong class="text-gray-200">${verification.badgeLabel}</strong></p>
-              </div>
-              <div class="pt-2 border-t border-gray-800 flex justify-between items-center text-2xs font-bold text-orange-400">
-                <span>Bekijk Modelgids & Serienummers</span>
-                <span>→</span>
-              </div>
-            </a>
-          `;
-        }).filter(Boolean).join('')}
+        ${initialModelCards}
       </div>
+      ${remainingModelCards ? `
+      <details class="bg-gray-900/40 border border-gray-800 rounded-2xl px-4">
+        <summary class="cursor-pointer py-3 min-h-[44px] text-sm font-semibold text-orange-300 hover:text-orange-200">
+          Toon alle ${modelCardHtml.length} modellen <span class="text-2xs font-mono text-gray-400">(+${modelCardHtml.length - 12} meer)</span>
+        </summary>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 pb-4">
+          ${remainingModelCards}
+        </div>
+      </details>
+      ` : ''}
     </section>
 
     <!-- Category Popular Comparisons -->

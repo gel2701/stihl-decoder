@@ -1,0 +1,265 @@
+{
+  "schema_version": "phase125-phase124-reconciliation-v1",
+  "phase": "125",
+  "generated_at": "2026-12-18T01:45:51.309Z",
+  "network_calls": 0,
+  "difference_a_ebay_active_counts": {
+    "status": "EXPLAINED_EXISTING_PRODUCTION_RECORDS_COMPOSITE_KEY_DEDUP",
+    "archive_added_total": 119,
+    "archive_added_offline": 1,
+    "archive_added_live": 118,
+    "production_active_before_phase124": 13734,
+    "production_active_after_offline_import": 13735,
+    "production_active_after_live_import": 13835,
+    "production_delta_total": 101,
+    "difference": 18,
+    "persistent_store_minus_archive_gap_before_live_import": 2568,
+    "persistent_store_minus_archive_gap_after_live_import": 2550,
+    "gap_change": -18,
+    "live_archive_additions_by_marketplace": {
+      "EBAY_DE": 70,
+      "EBAY_NL": 48
+    },
+    "live_production_offer_delta": 100,
+    "already_present_in_production_store_by_composite_key": 18,
+    "ebay_de_archive_added": 70,
+    "ebay_de_effective_production_delta_market_view": 70,
+    "ebay_nl_archive_added": 48,
+    "ebay_nl_new_in_production": 30,
+    "ebay_nl_already_present_in_production": 18,
+    "production_nl_publishable_offer_delta": 41,
+    "production_de_publishable_offer_delta": 70,
+    "cross_border_de_to_nl_delta": 9,
+    "cross_border_dual_market_delta": 11,
+    "arithmetic_check": {
+      "live_production_delta_equals_new_nl_plus_all_de": true,
+      "gap_change_equals_minus_existing_present": true,
+      "nl_publishable_delta_equals_new_nl_plus_de_crossborder_plus_two_upgrades": true,
+      "dual_market_delta_equals_de_crossborder_plus_two_upgrades": true
+    },
+    "explanation": "The production persistent store already contained 2,568 more ACTIVE offers than the committed archive. On deploy, the existing add-only EbayStoreBootstrap streams the archive and inserts only records whose composite key (part_number, marketplace, item_id) is absent. Of the 118 live archive additions, 70 were EBAY_DE (all 70 new in production) and 48 were EBAY_NL; 18 of those 48 EBAY_NL records already existed in the production store, so only 30 added an ACTIVE row. 30 + 70 = 100 live production additions; with the 1 offline addition the total production delta is 101. The persistent-store-minus-archive gap shrank by exactly 18 (2,568 -> 2,550). Two of the existing EBAY_NL records gained NL delivery proof through the merge, which explains the NL publishable offer delta of 41 (30 new + 9 DE->NL + 2 upgrades) and the dual-market delta of 11 (9 + 2). No ACTIVE offer was removed. Individual production records cannot be listed because the Render persistent disk is not exposed; the per-part/per-market aggregate arithmetic closes to the unit.",
+    "evidence_files": [
+      "output/phase124/coverage_baseline.json",
+      "output/phase124/live/ebay_import_receipt.json",
+      "output/phase124/live/buyable_before_import.json",
+      "output/phase124/live/buyable_after.json",
+      "src/affiliate/EbayStoreBootstrap.js",
+      "server.js"
+    ]
+  },
+  "difference_b_browse_quota_counts": {
+    "status": "EXPLAINED_ANALYTICS_COUNTER_LAG_AND_PRECOMPLETED_TIMING",
+    "local_calls_total": 2179,
+    "local_main_run_calls": 2171,
+    "precompleted_test_parts": [
+      "00007034900",
+      "00007036300"
+    ],
+    "precompleted_calls": 8,
+    "analytics_count_before": 1,
+    "analytics_count_after": 2170,
+    "analytics_incremental": 2169,
+    "analytics_after_minus_local_total": -9,
+    "analytics_incremental_minus_local_total": -10,
+    "main_run_analytics_delta_sum": 2169,
+    "main_run_analytics_delta_minus_local": -2,
+    "per_batch_differences": [
+      {
+        "batch_id": "batch_01",
+        "local_calls": 99,
+        "analytics_count_before": 1,
+        "analytics_count_after": 100,
+        "analytics_delta": 99,
+        "difference": 0
+      },
+      {
+        "batch_id": "batch_02",
+        "local_calls": 112,
+        "analytics_count_before": 100,
+        "analytics_count_after": 210,
+        "analytics_delta": 110,
+        "difference": -2
+      },
+      {
+        "batch_id": "batch_03",
+        "local_calls": 105,
+        "analytics_count_before": 210,
+        "analytics_count_after": 310,
+        "analytics_delta": 100,
+        "difference": -5
+      },
+      {
+        "batch_id": "batch_04",
+        "local_calls": 112,
+        "analytics_count_before": 310,
+        "analytics_count_after": 420,
+        "analytics_delta": 110,
+        "difference": -2
+      },
+      {
+        "batch_id": "batch_05",
+        "local_calls": 108,
+        "analytics_count_before": 420,
+        "analytics_count_after": 530,
+        "analytics_delta": 110,
+        "difference": 2
+      },
+      {
+        "batch_id": "batch_06",
+        "local_calls": 110,
+        "analytics_count_before": 530,
+        "analytics_count_after": 640,
+        "analytics_delta": 110,
+        "difference": 0
+      },
+      {
+        "batch_id": "batch_07",
+        "local_calls": 104,
+        "analytics_count_before": 640,
+        "analytics_count_after": 750,
+        "analytics_delta": 110,
+        "difference": 6
+      },
+      {
+        "batch_id": "batch_08",
+        "local_calls": 105,
+        "analytics_count_before": 750,
+        "analytics_count_after": 860,
+        "analytics_delta": 110,
+        "difference": 5
+      },
+      {
+        "batch_id": "batch_09",
+        "local_calls": 104,
+        "analytics_count_before": 860,
+        "analytics_count_after": 960,
+        "analytics_delta": 100,
+        "difference": -4
+      },
+      {
+        "batch_id": "batch_10",
+        "local_calls": 116,
+        "analytics_count_before": 960,
+        "analytics_count_after": 1070,
+        "analytics_delta": 110,
+        "difference": -6
+      },
+      {
+        "batch_id": "batch_11",
+        "local_calls": 105,
+        "analytics_count_before": 1070,
+        "analytics_count_after": 1180,
+        "analytics_delta": 110,
+        "difference": 5
+      },
+      {
+        "batch_id": "batch_12",
+        "local_calls": 101,
+        "analytics_count_before": 1180,
+        "analytics_count_after": 1280,
+        "analytics_delta": 100,
+        "difference": -1
+      },
+      {
+        "batch_id": "batch_13",
+        "local_calls": 101,
+        "analytics_count_before": 1280,
+        "analytics_count_after": 1380,
+        "analytics_delta": 100,
+        "difference": -1
+      },
+      {
+        "batch_id": "batch_14",
+        "local_calls": 101,
+        "analytics_count_before": 1380,
+        "analytics_count_after": 1480,
+        "analytics_delta": 100,
+        "difference": -1
+      },
+      {
+        "batch_id": "batch_15",
+        "local_calls": 102,
+        "analytics_count_before": 1480,
+        "analytics_count_after": 1580,
+        "analytics_delta": 100,
+        "difference": -2
+      },
+      {
+        "batch_id": "batch_16",
+        "local_calls": 104,
+        "analytics_count_before": 1580,
+        "analytics_count_after": 1690,
+        "analytics_delta": 110,
+        "difference": 6
+      },
+      {
+        "batch_id": "batch_17",
+        "local_calls": 108,
+        "analytics_count_before": 1690,
+        "analytics_count_after": 1800,
+        "analytics_delta": 110,
+        "difference": 2
+      },
+      {
+        "batch_id": "batch_18",
+        "local_calls": 102,
+        "analytics_count_before": 1800,
+        "analytics_count_after": 1890,
+        "analytics_delta": 90,
+        "difference": -12
+      },
+      {
+        "batch_id": "batch_19",
+        "local_calls": 74,
+        "analytics_count_before": 1890,
+        "analytics_count_after": 1960,
+        "analytics_delta": 70,
+        "difference": -4
+      },
+      {
+        "batch_id": "batch_20",
+        "local_calls": 75,
+        "analytics_count_before": 1960,
+        "analytics_count_after": 2040,
+        "analytics_delta": 80,
+        "difference": 5
+      },
+      {
+        "batch_id": "batch_21",
+        "local_calls": 75,
+        "analytics_count_before": 2040,
+        "analytics_count_after": 2120,
+        "analytics_delta": 80,
+        "difference": 5
+      },
+      {
+        "batch_id": "batch_22",
+        "local_calls": 48,
+        "analytics_count_before": 2120,
+        "analytics_count_after": 2170,
+        "analytics_delta": 50,
+        "difference": 2
+      }
+    ],
+    "per_batch_difference_min": -12,
+    "per_batch_difference_max": 6,
+    "precompleted_last_call_at": "2026-12-17T08:36:52.219Z",
+    "analytics_before_measured_at": null,
+    "analytics_after_measured_at": null,
+    "arithmetic_check": {
+      "total_equals_main_plus_precompleted": true,
+      "end_count_gap_equals_precompleted_plus_main_net_lag_minus_prior_count": true,
+      "analytics_incremental_gap_equals_precompleted_plus_main_net_lag": true
+    },
+    "explanation": "The local counter counts actual Browse HTTP requests sent (search + get_item; no retries were added by the client). The external Analytics API returned a rolling count that moves in coarse increments. Before the main run, the count was 1 at 08:36:59Z even though the two pre-completed test parts had already made 8 search calls at 08:36:48-52Z. The main run logged 2,171 calls; the sum of the 22 per-batch Analytics deltas is 2,169 (net -2), with individual per-batch differences from -12 to +6 around the local count. The 8 pre-completed calls plus the 2-call net reporting lag account for the 10-call difference between local 2,179 and the Analytics incremental delta of 2,169. The Analytics end count 2,170 includes the pre-existing 1 call, so 2,170 vs 2,179 is a 9-call difference. This is measurement timing/aggregation, not missing Browse requests.",
+    "evidence_files": [
+      "output/phase124/live/quota_before.json",
+      "output/phase124/live/quota_after.json",
+      "output/phase124/live/acquisition_summary.json",
+      "output/phase124/live/batches/*.json",
+      "output/phase124/live/checkpoints/00007034900.json",
+      "output/phase124/live/checkpoints/00007036300.json"
+    ]
+  },
+  "unresolved_differences": []
+}

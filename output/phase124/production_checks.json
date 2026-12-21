@@ -1,0 +1,568 @@
+{
+  "schema_version": "phase124-production-checks-v1",
+  "phase": "124",
+  "generated_at": "2026-12-17T04:03:43.151Z",
+  "production_commit": "4152bd35667793ecf48bad69ff4e9558b9728ecf",
+  "snapshot_generated_at": "2026-12-17T04:03:42.566Z",
+  "snapshot": {
+    "unique_parts_count": 7618,
+    "nl_unique_parts_count": 7605,
+    "de_unique_parts_count": 3772,
+    "both_markets_parts_count": 3759,
+    "nl_only_parts_count": 3846,
+    "de_only_parts_count": 13,
+    "ebay_active_offers_count": 13735,
+    "ebay_active_parts_count": 6146,
+    "amazon_active_offers_count": 3600,
+    "amazon_active_parts_count": 2180,
+    "active_offers_total": 17335
+  },
+  "strict_coverage_after": {
+    "nl_total": 7605,
+    "de_total": 3772,
+    "combined_total": 7618,
+    "both_count": 3759,
+    "nl_only_count": 3846,
+    "de_only_count": 13,
+    "neither_count": 10862
+  },
+  "coverage_retained": {
+    "baseline_nl": 7604,
+    "baseline_de": 3772,
+    "baseline_combined": 7617,
+    "after_nl": 7605,
+    "after_de": 3772,
+    "after_combined": 7618,
+    "no_nl_loss": true,
+    "no_de_loss": true,
+    "no_combined_loss": true
+  },
+  "checked": 1,
+  "passed": 1,
+  "failed": 0,
+  "nl_pages_checked": 1,
+  "de_pages_checked": 1,
+  "nl_expected_visible": 1,
+  "de_expected_visible": 0,
+  "retention": {
+    "checked": 38,
+    "passed": 38,
+    "failed": 0,
+    "checks": [
+      {
+        "part_number": "00000071043",
+        "marketplace": "EBAY_DE",
+        "item_id": "v1|155252758883|0",
+        "expects_nl": false,
+        "expects_de": true,
+        "prod_buyable": true,
+        "prod_delivery_countries": [
+          "de"
+        ],
+        "status": "PASS"
+      },
+      {
+        "part_number": "00000071044",
+        "marketplace": "EBAY_DE",
+        "item_id": "v1|375691859493|0",
+        "expects_nl": false,
+        "expects_de": true,
+        "prod_buyable": true,
+        "prod_delivery_countries": [
+          "de"
+        ],
+        "status": "PASS"
+      },
+      {
+        "part_number": "00000820413",
+        "marketplace": "EBAY_DE",
+        "item_id": "v1|165584231719|0",
+        "expects_nl": false,
+        "expects_de": true,
+        "prod_buyable": true,
+        "prod_delivery_countries": [
+          "de"
+        ],
+        "status": "PASS"
+      },
+      {
+        "part_number": "00001212300",
+        "marketplace": "EBAY_DE",
+        "item_id": "v1|165856304370|0",
+        "expects_nl": false,
+        "expects_de": true,
+        "prod_buyable": true,
+        "prod_delivery_countries": [
+          "de"
+        ],
+        "status": "PASS"
+      },
+      {
+        "part_number": "00001903501",
+        "marketplace": "EBAY_DE",
+        "item_id": "v1|376025542442|0",
+        "expects_nl": false,
+        "expects_de": true,
+        "prod_buyable": true,
+        "prod_delivery_countries": [
+          "de"
+        ],
+        "status": "PASS"
+      },
+      {
+        "part_number": "00003581808",
+        "marketplace": "EBAY_DE",
+        "item_id": "v1|356117206925|0",
+        "expects_nl": false,
+        "expects_de": true,
+        "prod_buyable": true,
+        "prod_delivery_countries": [
+          "de"
+        ],
+        "status": "PASS"
+      },
+      {
+        "part_number": "00004308101",
+        "marketplace": "EBAY_DE",
+        "item_id": "v1|375691861955|0",
+        "expects_nl": false,
+        "expects_de": true,
+        "prod_buyable": true,
+        "prod_delivery_countries": [
+          "de"
+        ],
+        "status": "PASS"
+      },
+      {
+        "part_number": "00006051015",
+        "marketplace": "EBAY_DE",
+        "item_id": "v1|375691862216|0",
+        "expects_nl": false,
+        "expects_de": true,
+        "prod_buyable": true,
+        "prod_delivery_countries": [
+          "de"
+        ],
+        "status": "PASS"
+      },
+      {
+        "part_number": "00006300500",
+        "marketplace": "EBAY_DE",
+        "item_id": "v1|376025543917|0",
+        "expects_nl": false,
+        "expects_de": true,
+        "prod_buyable": true,
+        "prod_delivery_countries": [
+          "de"
+        ],
+        "status": "PASS"
+      },
+      {
+        "part_number": "00006701700",
+        "marketplace": "EBAY_DE",
+        "item_id": "v1|356737534671|0",
+        "expects_nl": false,
+        "expects_de": true,
+        "prod_buyable": true,
+        "prod_delivery_countries": [
+          "de"
+        ],
+        "status": "PASS"
+      },
+      {
+        "part_number": "00007000425",
+        "marketplace": "EBAY_DE",
+        "item_id": "v1|357648104676|0",
+        "expects_nl": false,
+        "expects_de": true,
+        "prod_buyable": true,
+        "prod_delivery_countries": [
+          "de"
+        ],
+        "status": "PASS"
+      },
+      {
+        "part_number": "00007013600",
+        "marketplace": "EBAY_DE",
+        "item_id": "v1|375691863262|0",
+        "expects_nl": false,
+        "expects_de": true,
+        "prod_buyable": true,
+        "prod_delivery_countries": [
+          "de"
+        ],
+        "status": "PASS"
+      },
+      {
+        "part_number": "00007033101",
+        "marketplace": "EBAY_DE",
+        "item_id": "v1|375691863324|0",
+        "expects_nl": false,
+        "expects_de": true,
+        "prod_buyable": true,
+        "prod_delivery_countries": [
+          "de"
+        ],
+        "status": "PASS"
+      },
+      {
+        "part_number": "00000073600",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|177799363275|0",
+        "expects_nl": true,
+        "expects_de": false,
+        "prod_buyable": true,
+        "prod_delivery_countries": [
+          "nl"
+        ],
+        "status": "PASS"
+      },
+      {
+        "part_number": "00001205104",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|187764091122|0",
+        "expects_nl": true,
+        "expects_de": false,
+        "prod_buyable": true,
+        "prod_delivery_countries": [
+          "nl"
+        ],
+        "status": "PASS"
+      },
+      {
+        "part_number": "00001212702",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|389345331969|0",
+        "expects_nl": true,
+        "expects_de": false,
+        "prod_buyable": true,
+        "prod_delivery_countries": [
+          "nl"
+        ],
+        "status": "PASS"
+      },
+      {
+        "part_number": "00001303307",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|275946273132|0",
+        "expects_nl": true,
+        "expects_de": false,
+        "prod_buyable": true,
+        "prod_delivery_countries": [
+          "nl"
+        ],
+        "status": "PASS"
+      },
+      {
+        "part_number": "00001414900",
+        "marketplace": "EBAY_DE",
+        "item_id": "v1|376025541576|0",
+        "expects_nl": false,
+        "expects_de": true,
+        "prod_buyable": true,
+        "prod_delivery_countries": [
+          "nl",
+          "de"
+        ],
+        "status": "PASS"
+      },
+      {
+        "part_number": "00001903421",
+        "marketplace": "EBAY_DE",
+        "item_id": "v1|306099451117|0",
+        "expects_nl": true,
+        "expects_de": true,
+        "prod_buyable": true,
+        "prod_delivery_countries": [
+          "nl",
+          "de"
+        ],
+        "status": "PASS"
+      },
+      {
+        "part_number": "00003503521",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|185505048088|0",
+        "expects_nl": true,
+        "expects_de": false,
+        "prod_buyable": true,
+        "prod_delivery_countries": [
+          "nl"
+        ],
+        "status": "PASS"
+      },
+      {
+        "part_number": "00003503522",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|185783914804|0",
+        "expects_nl": true,
+        "expects_de": false,
+        "prod_buyable": true,
+        "prod_delivery_countries": [
+          "nl"
+        ],
+        "status": "PASS"
+      },
+      {
+        "part_number": "00003503523",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|227504797073|0",
+        "expects_nl": true,
+        "expects_de": false,
+        "prod_buyable": true,
+        "prod_delivery_countries": [
+          "nl"
+        ],
+        "status": "PASS"
+      },
+      {
+        "part_number": "00003505812",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|117493530704|0",
+        "expects_nl": true,
+        "expects_de": false,
+        "prod_buyable": true,
+        "prod_delivery_countries": [
+          "nl"
+        ],
+        "status": "PASS"
+      },
+      {
+        "part_number": "00003591201",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|236520566407|0",
+        "expects_nl": true,
+        "expects_de": false,
+        "prod_buyable": true,
+        "prod_delivery_countries": [
+          "nl"
+        ],
+        "status": "PASS"
+      },
+      {
+        "part_number": "00003591210",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|186787684185|0",
+        "expects_nl": true,
+        "expects_de": false,
+        "prod_buyable": true,
+        "prod_delivery_countries": [
+          "nl"
+        ],
+        "status": "PASS"
+      },
+      {
+        "part_number": "00006421152",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|276197730425|0",
+        "expects_nl": true,
+        "expects_de": false,
+        "prod_buyable": true,
+        "prod_delivery_countries": [
+          "nl"
+        ],
+        "status": "PASS"
+      },
+      {
+        "part_number": "00006421206",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|227031891922|0",
+        "expects_nl": true,
+        "expects_de": false,
+        "prod_buyable": true,
+        "prod_delivery_countries": [
+          "nl"
+        ],
+        "status": "PASS"
+      },
+      {
+        "part_number": "00006642402",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|313046406175|0",
+        "expects_nl": true,
+        "expects_de": false,
+        "prod_buyable": true,
+        "prod_delivery_countries": [
+          "nl"
+        ],
+        "status": "PASS"
+      },
+      {
+        "part_number": "00006642404",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|227480151410|0",
+        "expects_nl": true,
+        "expects_de": false,
+        "prod_buyable": true,
+        "prod_delivery_countries": [
+          "nl"
+        ],
+        "status": "PASS"
+      },
+      {
+        "part_number": "00006792000",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|227449497369|0",
+        "expects_nl": true,
+        "expects_de": false,
+        "prod_buyable": true,
+        "prod_delivery_countries": [
+          "nl"
+        ],
+        "status": "PASS"
+      },
+      {
+        "part_number": "00007000415",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|136504362626|0",
+        "expects_nl": true,
+        "expects_de": false,
+        "prod_buyable": true,
+        "prod_delivery_countries": [
+          "nl"
+        ],
+        "status": "PASS"
+      },
+      {
+        "part_number": "00007107102",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|276159971219|0",
+        "expects_nl": true,
+        "expects_de": false,
+        "prod_buyable": true,
+        "prod_delivery_countries": [
+          "nl"
+        ],
+        "status": "PASS"
+      },
+      {
+        "part_number": "00007112502",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|227480152361|0",
+        "expects_nl": true,
+        "expects_de": false,
+        "prod_buyable": true,
+        "prod_delivery_countries": [
+          "nl"
+        ],
+        "status": "PASS"
+      },
+      {
+        "part_number": "00007603811",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|117493530776|0",
+        "expects_nl": true,
+        "expects_de": false,
+        "prod_buyable": true,
+        "prod_delivery_countries": [
+          "nl"
+        ],
+        "status": "PASS"
+      },
+      {
+        "part_number": "00007908600",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|186966288980|0",
+        "expects_nl": true,
+        "expects_de": false,
+        "prod_buyable": true,
+        "prod_delivery_countries": [
+          "nl"
+        ],
+        "status": "PASS"
+      },
+      {
+        "part_number": "00007926600",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|960251197012|0",
+        "expects_nl": true,
+        "expects_de": false,
+        "prod_buyable": true,
+        "prod_delivery_countries": [
+          "nl"
+        ],
+        "status": "PASS"
+      },
+      {
+        "part_number": "00007929600",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|820058817122|0",
+        "expects_nl": true,
+        "expects_de": false,
+        "prod_buyable": true,
+        "prod_delivery_countries": [
+          "nl"
+        ],
+        "status": "PASS"
+      },
+      {
+        "part_number": "00007929601",
+        "marketplace": "EBAY_DE",
+        "item_id": "v1|375691852219|0",
+        "expects_nl": false,
+        "expects_de": true,
+        "prod_buyable": true,
+        "prod_delivery_countries": [
+          "nl",
+          "de"
+        ],
+        "status": "PASS"
+      }
+    ]
+  },
+  "checks": [
+    {
+      "part_number": "11061621110",
+      "marketplace": "EBAY_NL",
+      "item_id": "v1|284171045146|0",
+      "ships_to_nl": true,
+      "ships_to_de": false,
+      "first_nl": true,
+      "first_de": false,
+      "new_part": true,
+      "nl": {
+        "url": "https://www.stihldecoder.nl/onderdeelnummer/11061621110/",
+        "http_status": 200,
+        "part_number_present": true,
+        "item_id_present": true,
+        "imported_offer_visible": true,
+        "any_direct_ebay_offer_visible": true,
+        "direct_ebay_offer_count": 2,
+        "shipping_badge_visible": true,
+        "shipping_badge_rule_pass": true,
+        "campaign_present": true,
+        "expected_direct_buy_link": true,
+        "expected_self_visible": true,
+        "error": null
+      },
+      "de": {
+        "url": "https://www.stihldecoder.nl/de/ersatzteil/11061621110/",
+        "http_status": 200,
+        "part_number_present": true,
+        "item_id_present": false,
+        "imported_offer_visible": false,
+        "any_direct_ebay_offer_visible": false,
+        "direct_ebay_offer_count": 0,
+        "shipping_badge_visible": false,
+        "shipping_badge_rule_pass": true,
+        "campaign_present": true,
+        "expected_direct_buy_link": false,
+        "expected_self_visible": false,
+        "error": null
+      },
+      "snapshot": {
+        "part_buyable": true,
+        "delivery_countries": [
+          "nl"
+        ],
+        "marketplace_present": true,
+        "expected_nl": true,
+        "expected_de": false,
+        "nl_delivery_confirmed_in_snapshot": true,
+        "de_delivery_confirmed_in_snapshot": true
+      },
+      "status": "PASS",
+      "checked_at": "2026-12-17T04:03:43.139Z"
+    }
+  ]
+}

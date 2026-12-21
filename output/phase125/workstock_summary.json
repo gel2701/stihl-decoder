@@ -1,0 +1,91 @@
+{
+  "schema_version": "phase125-workstock-summary-v1",
+  "phase": "125",
+  "generated_at": "2026-12-18T01:41:43.487Z",
+  "production_commit": "192a8540dca179b9da4307be2b3ce29e83338dde",
+  "snapshot_generated_at": "2026-12-18T01:41:41.317Z",
+  "baseline": {
+    "nl_total": 7620,
+    "de_total": 3842,
+    "combined_total": 7691,
+    "both_count": 3771,
+    "nl_only_count": 3849,
+    "de_only_count": 71,
+    "neither_count": 10789
+  },
+  "quota_gate": {
+    "schema_version": "phase125-quota-gate-v1",
+    "phase": "125",
+    "measured_at": "2026-12-18T01:41:41.415Z",
+    "browse_search": {
+      "limit": 5000,
+      "count": 2500,
+      "remaining": 2500,
+      "reset": "2026-12-18T08:00:00.000Z"
+    },
+    "browse_item_bulk": {
+      "limit": 5000,
+      "count": 0,
+      "remaining": 5000,
+      "reset": "2026-12-18T08:00:00.000Z",
+      "used": false
+    },
+    "safety_reserve_calls": 120,
+    "usable_search_budget": 2380,
+    "live_search_allowed": true,
+    "decision": "LIVE_SEARCH_ALLOWED",
+    "http_429_observed": false,
+    "blocked": false,
+    "marketplaces": [
+      "EBAY_NL",
+      "EBAY_DE"
+    ],
+    "campaign_id": "5339245312"
+  },
+  "exclusions": {
+    "phase121_to_phase124_parts": 1400,
+    "by_phase": {
+      "phase121": 250,
+      "phase122": 500,
+      "phase123": 650
+    },
+    "already_buyable_both_countries_excluded": 3756,
+    "canonical_parts": 18480
+  },
+  "summary": {
+    "workstock_target": 750,
+    "workstock_count": 750,
+    "groups_selected": {
+      "P0": 500,
+      "P1": 250,
+      "P2": 0
+    },
+    "eligible_parts": {
+      "P0": 9684,
+      "P1": 3640,
+      "P2": 0
+    },
+    "selected_with_P3_repeated_clicks": 7,
+    "selected_with_P4_gsc": 489
+  },
+  "offline_recovery": {
+    "stored_candidates_evaluated": 24,
+    "parts_with_stored_candidates": 12,
+    "decisions": {
+      "ACCEPT": 3,
+      "REVIEW": 21
+    },
+    "recovered_offers": 3,
+    "recovered_parts": 3,
+    "recovered_part_numbers": [
+      "11211625010",
+      "11246641001",
+      "41281824504"
+    ]
+  },
+  "pending_live_checkpoints": 747,
+  "pending_live_by_group": {
+    "P0": 500,
+    "P1": 247
+  }
+}
