@@ -1,5 +1,6 @@
 import http from 'http';
 import crypto from 'crypto';
+import { startClarityDailyScheduler, getClarityPublicSummary } from './src/analytics/ClarityExportClient.js';
 import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
@@ -1191,6 +1192,22 @@ const server = http.createServer(async (req, res) => {
       'X-Robots-Tag': 'noindex, nofollow'
     });
     res.end(JSON.stringify(buyableSnapshot));
+    return;
+  }
+
+  // Privacy-safe Microsoft Clarity aggregate snapshot. Never exposes API credentials,
+  // recordings, Clarity visitor IDs, form data, or URL query parameters.
+  if (pathname === '/api/database-monitor/clarity-summary.json' && req.method === 'GET') {
+    const claritySummary = getClarityPublicSummary({
+      filePath: path.join(path.dirname(getDatabasePath()), 'analytics', 'clarity-export-v1.json'),
+      configured: Boolean(process.env.CLARITY_API_TOKEN)
+    });
+    res.writeHead(200, {
+      'Content-Type': 'application/json; charset=UTF-8',
+      'Cache-Control': 'public, max-age=300',
+      'X-Robots-Tag': 'noindex, nofollow'
+    });
+    res.end(JSON.stringify(claritySummary));
     return;
   }
 
@@ -3175,6 +3192,15 @@ function startEbayDailyDispatchScheduler() {
 }
 
 startEbayDailyDispatchScheduler();
+
+// Clarity Data Export uses the existing Render persistent disk and token; no
+// new paid worker, browser recording access, or affiliate-engine modifications.
+if (process.env.NODE_ENV !== 'test' && process.env.CLARITY_API_TOKEN) {
+  startClarityDailyScheduler({
+    token: process.env.CLARITY_API_TOKEN,
+    filePath: path.join(path.dirname(getDatabasePath()), 'analytics', 'clarity-export-v1.json')
+  });
+}
 
 export { server, renderPartNumberHubHtml, renderPartNumberSeriesHtml };
 
