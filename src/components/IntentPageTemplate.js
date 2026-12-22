@@ -491,14 +491,18 @@ ${topHeaderMarkup}
 
       <form id="form-add-machine" class="space-y-3.5 text-xs">
         <input type="hidden" id="input-edit-dossier-id" value="">
-        <div>
+        <div id="model-picker-field">
           <label for="search-model-input" class="block font-bold text-neutral-300 mb-1">Zoek &amp; kies STIHL Model *</label>
-          <input type="text" id="search-model-input" placeholder="Zoek op modelnummer, bv. 023, 025 of MS 261..." class="w-full bg-neutral-950 border border-neutral-800 rounded-xl px-3 py-2 text-white placeholder-neutral-500 focus:outline-none focus:border-orange-500 mb-2">
+          <input type="text" id="search-model-input" placeholder="Zoek op modelnummer, bv. 023, 025 of MS 261..." autocomplete="off" enterkeyhint="search" aria-controls="model-search-results" aria-expanded="false" class="w-full bg-neutral-950 border border-neutral-800 rounded-xl px-3 py-2 text-white placeholder-neutral-500 focus:outline-none focus:border-orange-500">
+          <p id="model-search-hint" class="text-2xs text-neutral-400 mt-1 mb-2">Typ een modelnaam en kies het juiste model uit de resultaten. Bij meerdere treffers wordt niets automatisch gekozen.</p>
+          <div id="model-search-results" class="hidden mb-2 max-h-56 overflow-y-auto rounded-xl border border-neutral-700 bg-neutral-950 divide-y divide-neutral-800" role="listbox" aria-label="Gevonden STIHL-modellen"></div>
+          <div id="model-selected-indicator" class="hidden mb-2 p-2.5 rounded-xl bg-emerald-950/40 border border-emerald-700/60 text-emerald-200 text-xs font-semibold" role="status" aria-live="polite"></div>
           <label for="select-model" class="sr-only">Beschikbaar STIHL-model</label>
           <select id="select-model" class="w-full bg-neutral-950 border border-neutral-700 rounded-xl px-3 py-2.5 text-white font-medium focus:outline-none focus:border-orange-500" required>
             <option value="">-- Selecteer model --</option>
             ${modelOptions.map((m) => `<option value="${m.slug}" data-name="${m.name}" data-category="${m.category}" data-category-slug="${m.categorySlug}" data-series="${m.series || ''}">STIHL ${m.name} (${m.category})</option>`).join('')}
           </select>
+          <div id="add-error-model" class="hidden mt-2 p-3 rounded-xl bg-red-950/50 border border-red-800/80 text-red-300 text-xs font-semibold" role="alert" aria-live="assertive"></div>
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -3570,6 +3574,183 @@ ${!isGermanLocale ? `      const detailStopHelingLink = document.getElementById(
       document.getElementById('btn-empty-add')?.addEventListener('click', openAdd);
       document.getElementById('btn-open-create-modal')?.addEventListener('click', openAdd);
 
+      const MODEL_SELECTION_ERROR = 'Selecteer eerst het juiste STIHL-model uit de resultaten.';
+      let modelSearchMatches = [];
+
+      function normalizeModelQuery(value) {
+        return String(value || '')
+          .toLowerCase()
+          .normalize('NFD')
+          .replace(/[\u0300-\u036f]/g, '')
+          .replace(/^stihl[\s_-]+/i, '')
+          .replace(/[^a-z0-9]+/g, '');
+      }
+
+      function trackModelUx(eventName, params) {
+        try {
+          if (typeof window.trackStihlUx === 'function') {
+            window.trackStihlUx(eventName, { placement: 'passport_modal', ...(params || {}) });
+          }
+        } catch (e) {}
+      }
+
+      function showModelSelectionError(message) {
+        const errDiv = document.getElementById('add-error-model');
+        const select = document.getElementById('select-model');
+        const searchInput = document.getElementById('search-model-input');
+        const show = Boolean(message);
+        if (errDiv) {
+          if (show) {
+            if (errDiv.textContent !== message) errDiv.textContent = message;
+            errDiv.classList.remove('hidden');
+          } else {
+            errDiv.classList.add('hidden');
+            errDiv.textContent = '';
+          }
+        }
+        [select, searchInput].forEach((el) => {
+          if (!el) return;
+          if (show) el.setAttribute('aria-invalid', 'true');
+          else el.removeAttribute('aria-invalid');
+        });
+      }
+
+      function updateModelSelectedIndicator() {
+        const select = document.getElementById('select-model');
+        const indicator = document.getElementById('model-selected-indicator');
+        if (!select || !indicator) return;
+        const opt = Array.from(select.options).find((o) => o.value && o.value === select.value);
+        if (!opt) {
+          indicator.classList.add('hidden');
+          indicator.textContent = '';
+          return;
+        }
+        const name = opt.getAttribute('data-name') || opt.textContent.replace(/^STIHL\s+/i, '').replace(/\s*\([^)]*\)\s*$/, '');
+        const category = opt.getAttribute('data-category') || '';
+        indicator.textContent = 'Geselecteerd model: STIHL ' + name + (category ? ' (' + category + ')' : '');
+        indicator.classList.remove('hidden');
+      }
+
+      function hideModelSearchResults() {
+        const resultsEl = document.getElementById('model-search-results');
+        const searchInput = document.getElementById('search-model-input');
+        modelSearchMatches = [];
+        if (resultsEl) {
+          resultsEl.classList.add('hidden');
+          resultsEl.innerHTML = '';
+        }
+        if (searchInput) searchInput.setAttribute('aria-expanded', 'false');
+      }
+
+      function selectModelSlug(slug, source) {
+        const select = document.getElementById('select-model');
+        if (!select || !slug) return;
+        const opt = Array.from(select.options).find((o) => o.value === slug);
+        if (!opt) return;
+        select.value = opt.value;
+        showModelSelectionError('');
+        updateModelSelectedIndicator();
+        hideModelSearchResults();
+        const searchInput = document.getElementById('search-model-input');
+        if (searchInput) {
+          searchInput.value = opt.getAttribute('data-name') || opt.value;
+          searchInput.setAttribute('aria-expanded', 'false');
+        }
+        trackModelUx('ux_model_selected', { source: source || 'result_click', model_slug: opt.value });
+      }
+
+      function renderModelSearchResults(rawQuery) {
+        const select = document.getElementById('select-model');
+        const resultsEl = document.getElementById('model-search-results');
+        const searchInput = document.getElementById('search-model-input');
+        if (!select || !resultsEl) return;
+        const normalized = normalizeModelQuery(rawQuery);
+        if (!normalized) {
+          hideModelSearchResults();
+          return;
+        }
+
+        const matches = [];
+        const exactMatches = [];
+        for (const opt of Array.from(select.options)) {
+          if (!opt.value) continue;
+          const nameNorm = normalizeModelQuery(opt.getAttribute('data-name') || opt.textContent);
+          const slugNorm = normalizeModelQuery(opt.value);
+          if (nameNorm.includes(normalized) || slugNorm.includes(normalized)) {
+            matches.push(opt);
+            if (nameNorm === normalized) exactMatches.push(opt);
+          }
+        }
+        modelSearchMatches = matches;
+
+        // One exact model name match is unambiguous and may be confirmed directly.
+        if (exactMatches.length === 1) {
+          selectModelSlug(exactMatches[0].value, 'exact_match');
+          return;
+        }
+
+        // Any new query clears an earlier selection: never keep a model that does not match.
+        select.value = '';
+        updateModelSelectedIndicator();
+
+        if (matches.length === 0) {
+          resultsEl.innerHTML = '<div class="px-3 py-3 text-xs text-neutral-300" role="status">Geen passend STIHL-model gevonden. Controleer de schrijfwijze of kies het model uit de lijst.</div>';
+        } else {
+          const shown = matches.slice(0, 12);
+          const more = matches.length - shown.length;
+          resultsEl.innerHTML = shown.map((opt) => {
+            const name = opt.getAttribute('data-name') || opt.value;
+            const category = opt.getAttribute('data-category') || '';
+            const safeSlug = String(opt.value).replace(/"/g, '&quot;');
+            const safeName = String(name).replace(/</g, '&lt;').replace(/>/g, '&gt;');
+            const safeCategory = String(category).replace(/</g, '&lt;').replace(/>/g, '&gt;');
+            return '<button type="button" class="model-result-btn w-full px-3 py-2.5 text-left hover:bg-neutral-800 active:bg-neutral-800 transition cursor-pointer flex items-center justify-between gap-2 min-h-[44px]" role="option" data-slug="' + safeSlug + '">' +
+              '<span class="font-semibold text-white text-xs">STIHL ' + safeName + '</span>' +
+              '<span class="text-2xs text-neutral-400">' + safeCategory + '</span>' +
+              '</button>';
+          }).join('') + (more > 0 ? '<div class="px-3 py-2 text-2xs text-neutral-400">En nog ' + more + ' modellen. Maak de zoekopdracht specifieker.</div>' : '');
+        }
+        resultsEl.classList.remove('hidden');
+        if (searchInput) searchInput.setAttribute('aria-expanded', 'true');
+      }
+
+      document.getElementById('model-search-results')?.addEventListener('click', (ev) => {
+        const btn = ev.target && ev.target.closest ? ev.target.closest('.model-result-btn') : null;
+        if (!btn) return;
+        selectModelSlug(btn.getAttribute('data-slug'), 'result_click');
+      });
+
+      document.getElementById('search-model-input')?.addEventListener('keydown', (ev) => {
+        if (ev.key === 'Escape') {
+          hideModelSearchResults();
+          return;
+        }
+        if (ev.key !== 'Enter') return;
+        ev.preventDefault();
+        const resultsEl = document.getElementById('model-search-results');
+        if (modelSearchMatches.length === 1) {
+          selectModelSlug(modelSearchMatches[0].value, 'keyboard_confirm');
+        } else if (resultsEl && !resultsEl.classList.contains('hidden')) {
+          resultsEl.querySelector('.model-result-btn')?.focus();
+        }
+      });
+
+      document.getElementById('select-model')?.addEventListener('change', (ev) => {
+        const select = ev.target;
+        if (!select) return;
+        if (select.value) {
+          showModelSelectionError('');
+          updateModelSelectedIndicator();
+          hideModelSearchResults();
+          const searchInput = document.getElementById('search-model-input');
+          const opt = Array.from(select.options).find((o) => o.value === select.value);
+          if (searchInput && opt) searchInput.value = opt.getAttribute('data-name') || opt.value;
+          trackModelUx('ux_model_selected', { source: 'select', model_slug: select.value });
+        } else {
+          updateModelSelectedIndicator();
+        }
+      });
+
       const closeAdd = () => {
         document.getElementById('modal-add').classList.add('hidden');
         const editIdEl = document.getElementById('input-edit-dossier-id');
@@ -3577,6 +3758,9 @@ ${!isGermanLocale ? `      const detailStopHelingLink = document.getElementById(
         pendingUploadedPhotos = [];
         renderPhotoStrip();
         document.getElementById('form-add-machine')?.reset();
+        showModelSelectionError('');
+        hideModelSearchResults();
+        updateModelSelectedIndicator();
       };
       document.getElementById('btn-close-add')?.addEventListener('click', closeAdd);
       document.getElementById('btn-cancel-add')?.addEventListener('click', closeAdd);
@@ -3604,9 +3788,26 @@ ${!isGermanLocale ? `      const detailStopHelingLink = document.getElementById(
         }
       });
       document.getElementById('btn-add-generate-passport')?.addEventListener('click', () => {
+        const modelSelect = document.getElementById('select-model');
+        if (!modelSelect || !modelSelect.value) {
+          // Keep every entered value and point straight at the missing step.
+          showModelSelectionError(MODEL_SELECTION_ERROR);
+          trackModelUx('ux_model_missing');
+          const searchInput = document.getElementById('search-model-input');
+          const resultsEl = document.getElementById('model-search-results');
+          const firstResult = resultsEl && !resultsEl.classList.contains('hidden') ? resultsEl.querySelector('.model-result-btn') : null;
+          const focusTarget = firstResult || (searchInput && searchInput.value.trim() ? searchInput : modelSelect);
+          const field = document.getElementById('model-picker-field');
+          if (field) field.scrollIntoView({ block: 'center' });
+          if (focusTarget) {
+            if (!focusTarget.hasAttribute('tabindex')) focusTarget.setAttribute('tabindex', '-1');
+            focusTarget.focus({ preventScroll: true });
+          }
+          return;
+        }
         try {
           const dossier = buildModelPassportDossier({
-            modelSlug: document.getElementById('select-model')?.value || '',
+            modelSlug: modelSelect.value,
             variant: document.getElementById('input-variant')?.value || '',
             serial: document.getElementById('input-serial')?.value || '',
             buildYear: document.getElementById('input-build-year')?.value || '',
@@ -3616,12 +3817,14 @@ ${!isGermanLocale ? `      const detailStopHelingLink = document.getElementById(
             lastServiceDate: document.getElementById('input-last-service')?.value || null,
             photos: pendingUploadedPhotos
           });
+          const createdSlug = dossier?.identity?.model_slug || modelSelect.value;
           closeAdd();
           openModelPassport(dossier);
+          trackModelUx('ux_passport_created', { model_slug: createdSlug, source: 'model_only' });
         } catch (err) {
           const errDiv = document.getElementById('add-error');
           if (errDiv) {
-            errDiv.textContent = err.message || 'Kies eerst een STIHL-model.';
+            errDiv.textContent = err.message || MODEL_SELECTION_ERROR;
             errDiv.classList.remove('hidden');
           }
         }
@@ -3635,21 +3838,12 @@ ${!isGermanLocale ? `      const detailStopHelingLink = document.getElementById(
       document.getElementById('btn-close-detail')?.addEventListener('click', closeDetail);
       document.getElementById('btn-close-detail-bottom')?.addEventListener('click', closeDetail);
 
-      // Searchable model picker & EXIF-free photo compression
+      // Searchable model picker: explicit result list instead of hidden native options,
+      // so Android Chrome, Samsung Internet and iOS Safari behave the same way.
       document.getElementById('search-model-input')?.addEventListener('input', (ev) => {
-        const q = String(ev.target.value || '').trim().toLowerCase();
-        const select = document.getElementById('select-model');
-        if (!select) return;
-        let firstMatch = null;
-        for (const opt of select.options) {
-          if (!opt.value) continue;
-          const matches = !q || opt.textContent.toLowerCase().includes(q) || opt.value.toLowerCase().includes(q);
-          opt.hidden = !matches;
-          if (matches && !firstMatch) firstMatch = opt.value;
-        }
-        if (q && firstMatch && select.selectedOptions[0]?.hidden) {
-          select.value = firstMatch;
-        }
+        const raw = String(ev.target.value || '');
+        showModelSelectionError('');
+        renderModelSearchResults(raw);
       });
 
       document.getElementById('input-photos')?.addEventListener('change', async (ev) => {
@@ -3675,7 +3869,14 @@ ${!isGermanLocale ? `      const detailStopHelingLink = document.getElementById(
         const opt = select.options[select.selectedIndex];
         const confirmed = document.getElementById('check-confirm-model').checked;
 
-        if (!select.value || !confirmed) {
+        if (!select.value) {
+          showModelSelectionError(MODEL_SELECTION_ERROR);
+          trackModelUx('ux_model_missing');
+          document.getElementById('model-picker-field')?.scrollIntoView({ block: 'center' });
+          (document.getElementById('search-model-input')?.value.trim() ? document.getElementById('search-model-input') : select)?.focus({ preventScroll: true });
+          return;
+        }
+        if (!confirmed) {
           const errDiv = document.getElementById('add-error');
           errDiv.textContent = 'Bevestig dat dit uw model is alvorens op te slaan.';
           errDiv.classList.remove('hidden');
