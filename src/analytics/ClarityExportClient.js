@@ -332,19 +332,48 @@ function withCollectLock(key, fn) {
   return current;
 }
 
+function safeErrorCode(error) {
+  if (error && typeof error.status === 'number' && [400, 401, 403, 429, 500, 502, 503, 504].includes(error.status)) {
+    return 'API_HTTP_' + error.status;
+  }
+  const message = String(error?.message || '');
+  if (/^(API_HTTP_\d{3}|NETWORK_ERROR|INVALID_JSON_RESPONSE|INVALID_RESPONSE_SHAPE|STATE_WRITE_FAILED)$/.test(message)) {
+    return message;
+  }
+  if (['ENOSPC', 'EACCES', 'EPERM', 'EROFS', 'ENOTDIR', 'EISDIR', 'ENOENT'].includes(error?.code)) {
+    return 'STATE_WRITE_FAILED';
+  }
+  return 'UNKNOWN_ERROR';
+}
+
+function persistState(filePath, state) {
+  try {
+    saveState(filePath, state);
+    return true;
+  } catch {
+    return false;
+  }
+}
+
 async function collectClaritySnapshotInner({
   token, filePath, now = new Date(), fetchImpl = globalThis.fetch
 } = {}) {
   if (!token || !filePath) return { status: 'UNCONFIGURED' };
-  const state = stateForDay(filePath, now);
-  if (state.last_success_at && utcDay(state.last_success_at) === utcDay(now)) {
-    return { status: 'ALREADY_COLLECTED', last_success_at: state.last_success_at };
+  let state;
+  try {
+    state = stateForDay(filePath, now);
+    if (state.last_success_at && utcDay(state.last_success_at) === utcDay(now)) {
+      return { status: 'ALREADY_COLLECTED', last_success_at: state.last_success_at };
+    }
+    if (state.attempts_today >= MAX_ATTEMPTS_PER_DAY) {
+      return { status: 'DAILY_ATTEMPT_LIMIT', last_error_code: state.last_error_code };
+    }
+    state.attempts_today += 1;
+    // Persist the attempt before spending API quota. Never throw on disk errors.
+    if (!persistState(filePath, state)) return { status: 'ERROR', error_code: 'STATE_WRITE_FAILED' };
+  } catch {
+    return { status: 'ERROR', error_code: 'STATE_WRITE_FAILED' };
   }
-  if (state.attempts_today >= MAX_ATTEMPTS_PER_DAY) {
-    return { status: 'DAILY_ATTEMPT_LIMIT', last_error_code: state.last_error_code };
-  }
-  state.attempts_today += 1;
-  saveState(filePath, state); // Persist the attempt before spending API quota.
   try {
     // Exactly two requests on a successful import (under Microsoft's ten-per-project quota).
     const rawOverview = await requestExport({ token, days: 3, fetchImpl });
@@ -367,13 +396,13 @@ async function collectClaritySnapshotInner({
     state.last_success_at = snapshot.captured_at;
     state.last_error_code = null;
     state.history = [...(state.history || []), snapshot].slice(-MAX_HISTORY);
-    saveState(filePath, state);
+    if (!persistState(filePath, state)) return { status: 'ERROR', error_code: 'STATE_WRITE_FAILED' };
     return { status: 'SUCCESS', last_success_at: state.last_success_at, snapshot };
   } catch (error) {
     // No HTTP body, token, or raw data is ever stored/logged.
-    state.last_error_code = String(error.message || 'UNKNOWN_ERROR').slice(0, 40);
-    if ([400, 401, 403, 429].includes(error.status)) state.attempts_today = MAX_ATTEMPTS_PER_DAY;
-    saveState(filePath, state);
+    state.last_error_code = safeErrorCode(error);
+    if ([400, 401, 403, 429].includes(error?.status)) state.attempts_today = MAX_ATTEMPTS_PER_DAY;
+    persistState(filePath, state);
     return { status: 'ERROR', error_code: state.last_error_code };
   }
 }
@@ -545,6 +574,9 @@ export function startClarityDailyScheduler({ token, filePath, fetchImpl = global
       } else if (result.status === 'ERROR') {
         console.warn('[clarity-export] export failed:', result.error_code);
       }
+    } catch (error) {
+      const code = (error && typeof error.code === 'string' && /^[A-Z0-9_]{1,40}$/.test(error.code)) ? error.code : 'UNEXPECTED_ERROR';
+      console.warn('[clarity-export] export failed:', code);
     } finally {
       running = false;
     }

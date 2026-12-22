@@ -338,6 +338,23 @@ test('invalid JSON and invalid shape produce safe error codes only', async () =>
   }
 });
 
+test('persistence failures fail closed and never spend API quota', async () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'clarity-'));
+  const blocker = path.join(dir, 'blocker');
+  fs.writeFileSync(blocker, 'not a directory');
+  const filePath = path.join(blocker, 'analytics', 'clarity.json');
+  let calls = 0;
+  try {
+    const result = await collectClaritySnapshot({
+      token: 'TEST_TOKEN', filePath, now: new Date('2026-12-22T10:00:00Z'),
+      fetchImpl: async () => { calls += 1; return { ok: true, status: 200, json: async () => [] }; }
+    });
+    assert.equal(result.status, 'ERROR');
+    assert.equal(result.error_code, 'STATE_WRITE_FAILED');
+    assert.equal(calls, 0);
+  } finally { fs.rmSync(dir, { recursive: true, force: true }); }
+});
+
 test('public summary exposes all required statuses', () => {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'clarity-'));
   const filePath = path.join(dir, 'clarity.json');
