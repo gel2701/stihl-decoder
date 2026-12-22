@@ -27,6 +27,8 @@ const argValue = (name, fallback) => {
 const CHECKPOINT_DIR = path.resolve(projectRoot, argValue('checkpoints', 'output/phase129/live_checkpoints'));
 const LEDGER_PATH = path.resolve(projectRoot, argValue('ledger', 'data/affiliate/needs_evidence_candidates.json'));
 const OUT_PATH = path.resolve(projectRoot, argValue('out', 'output/phase130/review_ledger_import.json'));
+const PHASE_TAG = String(argValue('phase', '129')).replace(/[^0-9a-z]/gi, '') || '129';
+const BATCH_LABEL = argValue('batch-label', 'phase130_review_ledger');
 
 const readJson = (filePath) => JSON.parse(fs.readFileSync(filePath, 'utf8'));
 const writeJson = (filePath, value) => {
@@ -155,17 +157,22 @@ for (const fileName of checkpointFiles) {
         marketplace_audience: marketplace === 'EBAY_NL' ? 'NL' : 'DE'
       },
       raw_item: rawItem,
-      search_source: 'PHASE129_LIVE_CHECKPOINT',
+      search_source: `PHASE${PHASE_TAG}_LIVE_CHECKPOINT`,
       source: {
-        phase: '129',
+        phase: PHASE_TAG,
         checkpoint: path.relative(projectRoot, checkpointPath),
         checkpoint_decision: checkpoint.decision || null,
         original_match_type: candidate.match_type || null,
         first_blocking_step: firstStep,
         reason_codes: Array.isArray(candidate.reason_codes) ? candidate.reason_codes : []
       },
-      batch_id: checkpoint.phase129_batch_id || 'phase129_live',
-      original_evidence_at: candidate.checked_at || checkpoint.phase129_live_updated_at || now,
+      batch_id: checkpoint[`phase${PHASE_TAG}_batch_id`] || checkpoint.phase130_batch_id || `phase${PHASE_TAG}_live`,
+      original_evidence_at: candidate.checked_at || checkpoint[`phase${PHASE_TAG}_live_updated_at`] || now,
+      next_evidence_step: blockingReason === 'SHIPPING_NOT_CONFIRMED'
+        ? 'CONFIRM_SHIPPING_TO_DESTINATION_MARKET'
+        : (evidenceMissing.includes('PRODUCT_IDENTITY_EVIDENCE')
+          ? 'COLLECT_LISTING_MPN_GTIN_AND_MODEL_SPECIFIC_IDENTITY'
+          : 'RESOLVE_FIRST_BLOCKING_STEP_WITH_NEW_EVIDENCE'),
       last_reviewed_at: now,
       review_count: 1,
       recovery: {
@@ -175,7 +182,7 @@ for (const fileName of checkpointFiles) {
         last_decision: 'REVIEW',
         recovered_at: null,
         store_key: null,
-        note: 'IMPORTED_FROM_PHASE129_LIVE_CHECKPOINT'
+        note: `IMPORTED_FROM_PHASE${PHASE_TAG}_LIVE_CHECKPOINT`
       },
       evidence_strategy: evidenceStrategy,
       evidence_at: now
@@ -255,7 +262,7 @@ for (const item of Object.values(ledger.items)) {
 }
 ledger.updated_at = now;
 ledger.item_count = counts.total;
-ledger.stats = { ...(ledger.stats || {}), ...counts, last_batch: 'phase130_review_ledger' };
+ledger.stats = { ...(ledger.stats || {}), ...counts, last_batch: BATCH_LABEL };
 writeJson(LEDGER_PATH, ledger);
 
 const summary = {
