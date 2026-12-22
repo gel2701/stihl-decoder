@@ -138,7 +138,10 @@ async function main() {
     const url = String(archiveOffer.affiliate_url || '');
     const expected = expectedHost(marketplace);
     const hostOk = new RegExp(`^https://(?:www\\.)?${expected.host.replace('.', '\\.')}/`, 'i').test(url);
-    const trackingOk = hostOk && url.includes('campid=5339245312') && url.includes(`mkrid=${expected.mkrid}`) && /[?&]customid=sd_eb_/.test(url);
+    // The stored archive URL carries the base EPN parameters (campid, mkrid);
+    // the runtime adds customid=sd_eb_... per rendered anchor, verified below
+    // on every displayed page link (invalid_tracking_links).
+    const trackingOk = hostOk && url.includes('campid=5339245312') && url.includes(`mkrid=${expected.mkrid}`);
     const campaignOk = String(archiveOffer.campaign_id || '') === '5339245312';
     const statusOk = String(archiveOffer.status || '').toUpperCase() === 'ACTIVE';
     const passed = hostOk && trackingOk && campaignOk && statusOk;
