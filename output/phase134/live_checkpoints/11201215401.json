@@ -1,0 +1,177 @@
+{
+  "part_number": "11201215401",
+  "planned_at": "2026-12-20T22:51:22.590Z",
+  "plan": [
+    "1120 121 5401"
+  ],
+  "marketplaces": {
+    "EBAY_NL:NL": {
+      "planned_queries": [
+        {
+          "query": "1120 121 5401",
+          "status": "DONE",
+          "attempts": 1,
+          "last_attempt_at": "2026-12-22T20:41:37.867Z",
+          "completed_at": "2026-12-22T20:41:38.306Z"
+        }
+      ],
+      "answered_queries": [
+        "1120 121 5401"
+      ],
+      "open_queries": 0,
+      "api_calls": 1,
+      "raw_results": 2,
+      "client_passed": 2,
+      "client_rejected": 0,
+      "client_rejection_reasons": {},
+      "rejected_items": [],
+      "items_seen": 0,
+      "errors": [],
+      "last_error": null,
+      "last_attempt_at": "2026-12-22T20:41:37.867Z"
+    },
+    "EBAY_NL:DE": {
+      "planned_queries": [
+        {
+          "query": "1120 121 5401",
+          "status": "DONE",
+          "attempts": 1,
+          "last_attempt_at": "2026-12-22T20:41:38.306Z",
+          "completed_at": "2026-12-22T20:41:39.294Z"
+        }
+      ],
+      "answered_queries": [
+        "1120 121 5401"
+      ],
+      "open_queries": 0,
+      "api_calls": 1,
+      "raw_results": 2,
+      "client_passed": 2,
+      "client_rejected": 0,
+      "client_rejection_reasons": {},
+      "rejected_items": [],
+      "items_seen": 0,
+      "errors": [],
+      "last_error": null,
+      "last_attempt_at": "2026-12-22T20:41:38.306Z"
+    },
+    "EBAY_DE:DE": {
+      "planned_queries": [
+        {
+          "query": "1120 121 5401",
+          "status": "DONE",
+          "attempts": 1,
+          "last_attempt_at": "2026-12-22T20:41:39.294Z",
+          "completed_at": "2026-12-22T20:41:40.362Z"
+        }
+      ],
+      "answered_queries": [
+        "1120 121 5401"
+      ],
+      "open_queries": 0,
+      "api_calls": 1,
+      "raw_results": 0,
+      "client_passed": 0,
+      "client_rejected": 0,
+      "client_rejection_reasons": {},
+      "rejected_items": [],
+      "items_seen": 0,
+      "errors": [],
+      "last_error": null,
+      "last_attempt_at": "2026-12-22T20:41:39.294Z"
+    },
+    "EBAY_DE:NL": {
+      "planned_queries": [
+        {
+          "query": "1120 121 5401",
+          "status": "DONE",
+          "attempts": 1,
+          "last_attempt_at": "2026-12-22T20:41:40.362Z",
+          "completed_at": "2026-12-22T20:41:41.432Z"
+        }
+      ],
+      "answered_queries": [
+        "1120 121 5401"
+      ],
+      "open_queries": 0,
+      "api_calls": 1,
+      "raw_results": 0,
+      "client_passed": 0,
+      "client_rejected": 0,
+      "client_rejection_reasons": {},
+      "rejected_items": [],
+      "items_seen": 0,
+      "errors": [],
+      "last_error": null,
+      "last_attempt_at": "2026-12-22T20:41:40.362Z"
+    }
+  },
+  "candidates": {
+    "active": [],
+    "review": [],
+    "rejected": [
+      {
+        "part_number": "11201215401",
+        "marketplace": "EBAY_NL",
+        "vendor": "ALL",
+        "item_id": "v1|236513767448|0",
+        "title": "GENUINE OEM STIHL VALVE JET 1120 121 5401 009 010 011 012 070 090 B19",
+        "mpn": "1115 121 5401, 11151215401",
+        "reason": "validation_failed",
+        "primary_reason": "CONFLICTING_MPN",
+        "reason_codes": [
+          "CONFLICTING_MPN",
+          "CONTRADICTORY_MATCH"
+        ],
+        "match_type": "CONTRADICTORY_MATCH",
+        "status": "REJECTED"
+      },
+      {
+        "part_number": "11201215401",
+        "marketplace": "EBAY_NL",
+        "vendor": "ALL",
+        "item_id": "v1|276842050009|0",
+        "title": "Stihl 1120 121 5401 Valve jet BOX3",
+        "mpn": "1115 121 5401",
+        "reason": "validation_failed",
+        "primary_reason": "CONFLICTING_MPN",
+        "reason_codes": [
+          "CONFLICTING_MPN",
+          "CONTRADICTORY_MATCH"
+        ],
+        "match_type": "CONTRADICTORY_MATCH",
+        "status": "REJECTED"
+      }
+    ]
+  },
+  "complete": true,
+  "decision": "REJECT",
+  "phase130_rank": null,
+  "phase130_impressions": null,
+  "phase130_clicks": null,
+  "phase130_priority_band": "D",
+  "phase130_focus_model": "090",
+  "phase130_rationale": "Phase 132 expanded STIHL model-fitment queue (090); maintenance/wear part; fits 6 STIHL models",
+  "phase130_selected_at": "2026-12-20T22:51:22.590Z",
+  "phase132_rank": null,
+  "phase132_priority_band": "D",
+  "status": "COMPLETED_LIVE",
+  "mode": "exact",
+  "updated_at": "2026-12-22T20:41:42.400Z",
+  "phase130_batch_id": "batch_05",
+  "phase130_live_updated_at": "2026-12-22T20:41:42.400Z",
+  "phase130_live": {
+    "timestamp": "2026-12-22T20:41:42.400Z",
+    "batch_id": "batch_05",
+    "api_calls_this_attempt": 4,
+    "search_calls": 4,
+    "get_item_calls": 2,
+    "total_calls": 6,
+    "raw_results": 4,
+    "client_passed": 4,
+    "client_rejected": 0,
+    "evidence_enriched": 2,
+    "evidence_reused": 0,
+    "errors": []
+  }
+}
