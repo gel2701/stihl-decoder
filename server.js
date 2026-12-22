@@ -1,6 +1,6 @@
 import http from 'http';
 import crypto from 'crypto';
-import { startClarityDailyScheduler, getClarityPublicSummary } from './src/analytics/ClarityExportClient.js';
+import { startClarityDailyScheduler, getClarityPublicSummary, buildClaritySiteComparison } from './src/analytics/ClarityExportClient.js';
 import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
@@ -48,7 +48,7 @@ import { logStihlEvent, EVENT_TYPES, getOutboundTelemetrySummary, isBotUserAgent
 import { detectAutomatedClient } from './src/analytics/AffiliateClickIntegrity.js';
 import { normalizeAffiliateClickFields } from './src/analytics/AffiliateClickFields.js';
 import { normalizeSearchIntentTelemetry } from './src/analytics/SearchIntentNormalizer.js';
-import { getAffiliateOverview } from './src/analytics/AffiliateOverviewReader.js';
+import { getAffiliateOverview, loadGscPriorityDocument } from './src/analytics/AffiliateOverviewReader.js';
 import { renderBreadcrumbsHtml } from './src/components/Breadcrumbs.js';
 import { AffiliateOfferResolver } from './src/affiliate/AffiliateOfferResolver.js';
 import { defaultVerifiedOfferRegistry } from './src/affiliate/VerifiedOfferRegistry.js';
@@ -1202,12 +1202,20 @@ const server = http.createServer(async (req, res) => {
       filePath: path.join(path.dirname(getDatabasePath()), 'analytics', 'clarity-export-v1.json'),
       configured: Boolean(process.env.CLARITY_API_TOKEN)
     });
+    let telemetrySummary = null;
+    try { telemetrySummary = await getOutboundTelemetrySummary(); } catch {}
+    let gscPriority = null;
+    try { gscPriority = loadGscPriorityDocument(); } catch {}
+    const payload = {
+      ...claritySummary,
+      site_comparison: buildClaritySiteComparison({ claritySummary, telemetrySummary, gscPriority })
+    };
     res.writeHead(200, {
       'Content-Type': 'application/json; charset=UTF-8',
       'Cache-Control': 'public, max-age=300',
       'X-Robots-Tag': 'noindex, nofollow'
     });
-    res.end(JSON.stringify(claritySummary));
+    res.end(JSON.stringify(payload));
     return;
   }
 
