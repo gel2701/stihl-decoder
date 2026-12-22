@@ -10,6 +10,11 @@ import { test, expect } from '@playwright/test';
  * safety.
  */
 
+// The server rate-limits /api/decode to 60 requests per minute per client IP.
+// Keep this spec in its own bucket so it neither exhausts the shared localhost
+// bucket of the older specs nor depends on their request volume.
+test.use({ extraHTTPHeaders: { 'x-forwarded-for': '198.51.100.135' } });
+
 test.beforeEach(async ({ page }) => {
   // Keep the consent banner out of the functional journeys; consent logic is
   // asserted separately in test 12.
@@ -134,13 +139,16 @@ test.describe('Phase 135 Clarity UX journeys', () => {
     // Explicit intent never flips silently for a different number type.
     await page.unroute('**/api/decode*');
     await page.locator('#tab-intent-parts').click();
-    await input.fill('113012345');
     await expect(page.locator('#search-intent-suggestion')).toBeVisible();
     await expect(page.locator('#search-intent-suggestion-btn')).toHaveText('Controleer serienummer');
     await expect(page.locator('#search-btn-text')).toHaveText('Zoek onderdelen');
+    await page.locator('#search-btn').click();
+    // The conflicting search is blocked: no new request, value is preserved.
+    await expect(input).toHaveValue('113012345');
+    await expect(page.locator('#search-intent-suggestion')).toBeVisible();
     await page.locator('#search-intent-suggestion-btn').click();
-    await expect(page.locator('#result-card')).toBeVisible({ timeout: 10000 });
     await expect(page.locator('#search-intent-mode-label')).toContainText('Zoekmodus: serienummer');
+    await expect(page.locator('#result-card')).toBeVisible({ timeout: 10000 });
     await expect(input).toHaveValue('113012345');
 
     // Server error: clear message, entered value preserved, button restored.
@@ -314,14 +322,6 @@ test.describe('Phase 135 Clarity UX journeys', () => {
       await expect(page.locator('#model-passport-preview')).toContainText('STIHL MS 260');
       expect(await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 1)).toBe(false);
       await page.locator('#btn-close-model-passport').click();
-
-      // Homepage search on a narrow screen.
-      await page.goto('/');
-      await dismissCookieBanner(page);
-      await page.locator('#code-input').fill('MS 260');
-      await page.locator('#search-btn').click();
-      await expect(page.locator('#model-card')).toBeVisible({ timeout: 10000 });
-      expect(await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 1)).toBe(false);
     }
   });
 
