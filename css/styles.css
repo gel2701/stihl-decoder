@@ -89,6 +89,70 @@ summary:focus-visible,
   outline-offset: 2px;
 }
 
+/* Phase 135: German model cards — one primary card target without nested links. */
+.de-model-card {
+  position: relative;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+a.de-model-card:hover,
+.de-model-card:hover {
+  border-color: rgba(249, 115, 22, 0.6);
+}
+
+.de-model-card:active {
+  background-color: #171717;
+}
+
+.de-model-card-primary {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.5rem;
+  min-height: 44px;
+  border-radius: 0.5rem;
+  text-decoration: none;
+}
+
+.de-model-card-primary::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 0.75rem;
+  z-index: 0;
+}
+
+.de-model-card-primary:hover .de-model-card-title,
+.de-model-card-primary:focus-visible .de-model-card-title {
+  color: #fb923c;
+  text-decoration: underline;
+}
+
+.de-model-card-primary:active {
+  background-color: rgba(255, 102, 0, 0.08);
+}
+
+.de-model-card-primary:focus-visible {
+  outline: 3px solid #FF6600;
+  outline-offset: 2px;
+}
+
+.de-model-card-secondary {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0.25rem 0.5rem;
+  border-radius: 0.5rem;
+}
+
+.de-model-card-secondary:hover,
+.de-model-card-secondary:focus-visible,
+.de-model-card-secondary:active {
+  background-color: rgba(255, 102, 0, 0.14);
+}
+
 .skip-link {
   position: fixed;
   top: 0.75rem;
