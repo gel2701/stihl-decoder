@@ -174,7 +174,7 @@
         </div>
       </div>
       <nav aria-label="Hoofdnavigatie" class="flex w-full flex-wrap items-center gap-2 text-xs font-medium text-gray-400 sm:w-auto sm:justify-end">
-        <a href="/stihl-paspoort/" class="inline-flex min-h-[44px] items-center gap-1.5 px-3 py-1.5 rounded-lg bg-orange-600/20 hover:bg-orange-600/30 text-orange-400 border border-orange-500/30 transition text-xs font-semibold">Mijn machines</a>
+        <a href="/stihl-paspoort/" class="inline-flex min-h-[44px] items-center gap-1.5 px-3 py-1.5 rounded-lg bg-orange-600/20 hover:bg-orange-600/30 text-orange-400 border border-orange-500/30 transition text-xs font-semibold">Mijn Machinegarage</a>
         <a href="/de/" hreflang="de-DE" lang="de" class="inline-flex min-h-[44px] items-center px-3 py-1.5 rounded-lg bg-gray-900 hover:bg-gray-800 text-gray-300 border border-gray-700 transition text-xs font-semibold">Deutsch</a>
         <span class="hidden lg:flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-emerald-500"></span> Breakpoint-gebaseerde serienummeranalyse</span>
         <span class="hidden lg:flex items-center gap-1.5 text-orange-400"><span class="w-2 h-2 rounded-full bg-orange-500"></span> Bronstatus zichtbaar</span>
@@ -236,8 +236,18 @@
 
         <!-- Helper text under search field -->
         <p id="search-helper-text" class="mt-2 text-center text-xs text-gray-400">
-          Typ een model voor onderdelen, een onderdeelnummer voor pasvorm, of een serienummer voor machine-identificatie.
+          Typ een model voor onderdelen, een onderdeelnummer voor pasvorm, of een serienummer voor machine-identificatie. Een serienummer (9 cijfers) is iets anders dan een 11-cijferig onderdeelnummer.
         </p>
+
+        <!-- Explicit search mode + switch suggestion -->
+        <div id="search-intent-mode" class="hidden mt-2 flex flex-wrap items-center justify-center gap-2 text-2xs text-gray-300">
+          <span id="search-intent-mode-label" class="px-2.5 py-1 rounded-full bg-orange-500/15 border border-orange-500/30 text-orange-300 font-semibold"></span>
+          <button type="button" id="search-intent-auto-btn" class="cursor-pointer px-3 py-1.5 rounded-lg bg-gray-800 hover:bg-gray-700 text-gray-200 border border-gray-700 font-semibold min-h-[44px]">Automatisch herkennen</button>
+        </div>
+        <div id="search-intent-suggestion" class="hidden mt-2 p-3 rounded-xl bg-amber-950/40 border border-amber-700/60 text-xs text-amber-200 text-center" role="status" aria-live="polite">
+          <span id="search-intent-suggestion-text"></span>
+          <button type="button" id="search-intent-suggestion-btn" class="ml-2 mt-1 sm:mt-0 cursor-pointer px-3 py-2 rounded-lg bg-orange-600 hover:bg-orange-500 text-white font-bold min-h-[44px]"></button>
+        </div>
 
         <!-- Probeer Voorbeelden (Klikbaar) -->
         <div class="mt-3.5 flex flex-wrap items-center justify-center gap-2 text-xs">
@@ -256,11 +266,11 @@
             <span class="p-2 rounded-lg bg-orange-500/10 text-orange-400 border border-orange-500/20 text-lg group-hover:scale-105 transition">⚙️</span>
             <div>
               <span class="text-sm font-bold text-white group-hover:text-orange-400 transition block">Onderdelen zoeken</span>
-              <span class="text-3xs text-orange-400/80 uppercase font-mono tracking-wider font-semibold">Catalogus & Pasvorm</span>
+              <span class="text-3xs text-orange-400/80 uppercase font-mono tracking-wider font-semibold">Model & Onderdeelnummer</span>
             </div>
           </div>
           <p class="text-2xs text-gray-400 mt-2.5 leading-relaxed">
-            Vind direct passende onderdelen voor jouw model of controleer een 11-cijferig onderdeelnummer.
+            Vind passende onderdelen voor een STIHL-model (bijv. MS 260 of FS 350) of controleer een 11-cijferig onderdeelnummer, met of zonder spaties.
           </p>
         </button>
 
@@ -270,11 +280,11 @@
             <span class="p-2 rounded-lg bg-orange-500/10 text-orange-400 border border-orange-500/20 text-lg group-hover:scale-105 transition">🔍</span>
             <div>
               <span class="text-sm font-bold text-white group-hover:text-orange-400 transition block">Machine identificeren</span>
-              <span class="text-3xs text-orange-400/80 uppercase font-mono tracking-wider font-semibold">Model & Serienummer</span>
+              <span class="text-3xs text-orange-400/80 uppercase font-mono tracking-wider font-semibold">Alleen serienummer</span>
             </div>
           </div>
           <p class="text-2xs text-gray-400 mt-2.5 leading-relaxed">
-            Achterhaal model, bouwjaarindicatie en productielocatie via modelnaam of 9-cijferig serienummer.
+            Controleer een 9-cijferig serienummer op bouwjaarindicatie, fabriek en bronstatus. Een serienummer is iets anders dan een onderdeelnummer.
           </p>
         </button>
 
@@ -422,9 +432,14 @@
               <p id="warn-part-name" class="text-sm font-semibold text-orange-400 hidden mt-0.5"></p>
             </div>
           </div>
-          <div id="warn-part-detail-cta" class="hidden self-start sm:self-center">
-            <a id="warn-part-detail-link" href="#" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-orange-600 hover:bg-orange-500 text-white text-xs font-bold transition shadow-md shadow-orange-600/30 min-h-[44px]">
-              <span>⚙️ Bekijk compatibiliteit & onderdelen →</span>
+          <div class="flex flex-col gap-2 self-start sm:self-center">
+            <div id="warn-part-detail-cta" class="hidden">
+              <a id="warn-part-detail-link" href="#" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-orange-600 hover:bg-orange-500 text-white text-xs font-bold transition shadow-md shadow-orange-600/30 min-h-[44px]">
+                <span>⚙️ Bekijk compatibiliteit & onderdelen →</span>
+              </a>
+            </div>
+            <a id="warn-part-search-link" href="/onderdelen/" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-gray-800 hover:bg-gray-700 text-gray-100 border border-gray-700 text-xs font-bold transition min-h-[44px]">
+              <span>🔍 Zoek in de onderdelenzoeker →</span>
             </a>
           </div>
         </div>
@@ -432,6 +447,7 @@
         <!-- LAAG 2: ONDERSCHEID BEVESTIGDE COMPATIBILITEIT VS MODELGROEP -->
         <div class="space-y-4">
           <p id="warn-message" class="text-xs sm:text-sm font-medium text-amber-200/90 leading-relaxed"></p>
+          <p id="warn-part-catalog-note" class="hidden text-xs text-gray-300 leading-relaxed"></p>
 
           <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
             <!-- 1. Bevestigde compatibiliteit (bevestigde modellen) -->
@@ -760,9 +776,12 @@
                 <span>Ik heb dit serienummer zelf op StopHeling gecontroleerd (optioneel, niet onafhankelijk geverifieerd)</span>
               </label>
               <!-- Opslaan in Mijn machines blijft een optionele functie -->
-              <button id="res-save-dossier-btn" class="px-4 py-2.5 bg-emerald-600/20 hover:bg-emerald-600/30 text-emerald-300 border border-emerald-500/40 font-bold text-xs rounded-xl flex items-center gap-2 transition cursor-pointer min-h-[44px]" aria-label="Opslaan in Mijn Dossier">
-                <span>💾 Bewaar in Mijn machines (optioneel)</span>
+              <button id="res-save-dossier-btn" class="px-4 py-2.5 bg-emerald-600/20 hover:bg-emerald-600/30 text-emerald-300 border border-emerald-500/40 font-bold text-xs rounded-xl flex items-center gap-2 transition cursor-pointer min-h-[44px]" aria-label="Opslaan in Mijn Machinegarage">
+                <span>💾 Bewaar in Mijn Machinegarage (optioneel)</span>
               </button>
+              <a href="/stihl-paspoort/#dossier-grid" id="res-open-garage-link" class="px-4 py-2.5 bg-gray-900 hover:bg-gray-800 text-orange-300 border border-orange-500/35 font-bold text-xs rounded-xl flex items-center gap-2 transition cursor-pointer min-h-[44px] no-underline" aria-label="Open Mijn Machinegarage">
+                <span>🏠 Mijn Machinegarage →</span>
+              </a>
             </div>
           </div>
         </div>
@@ -1397,7 +1416,7 @@
         <a href="/heggenscharen/" class="text-gray-400 hover:text-orange-400 transition">Heggenscharen</a>
         <a href="/gidsen/serienummer-locaties/" class="text-gray-400 hover:text-orange-400 transition">Serienummer locaties</a>
         <a href="/onderdeelnummer/" class="text-gray-400 hover:text-orange-400 transition">Onderdeelnummer</a>
-        <a href="/stihl-paspoort/" class="text-gray-400 hover:text-orange-400 transition">Mijn machines</a>
+        <a href="/stihl-paspoort/" class="text-gray-400 hover:text-orange-400 transition">Mijn Machinegarage</a>
         <a href="/privacy" class="text-gray-400 hover:text-orange-400 transition">Privacy & Cookies</a>
       </div>
       <nav aria-label="Over deze site" class="inline-flex flex-wrap justify-center gap-x-4 gap-y-2 text-2xs text-gray-500">
@@ -1639,6 +1658,8 @@
       let currentSelectedModelSlug = null;
       let allSearchIdentities = [];
       let modelIdentitiesPromise;
+      let explicitIntent = null;
+      let activeDecodeAbort = null;
       function loadModelIdentities() {
         modelIdentitiesPromise ||= fetch('/api/models').then(r => r.json()).then(data => {
           allSearchIdentities = data;
@@ -1652,14 +1673,58 @@
         [tabParts, tabSerial].forEach(tab => {
           if (!tab) return;
           const isActive = (tab === activeTab);
-          if (isActive) {
-            tab.className = 'intent-tab px-3 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer border border-orange-500/40 bg-orange-600/20 text-orange-400 flex items-center gap-1.5 shadow-sm';
-               if (tab.tagName === 'BUTTON') tab.setAttribute('aria-pressed', 'true');
-          } else {
-            tab.className = 'intent-tab px-3 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer border border-gray-800 bg-gray-950/70 text-gray-400 hover:text-orange-400 hover:border-orange-500/30 flex items-center gap-1.5';
-               if (tab.tagName === 'BUTTON') tab.setAttribute('aria-pressed', 'false');
-          }
+          tab.classList.toggle('border-orange-500/50', isActive);
+          tab.classList.toggle('bg-orange-950/20', isActive);
+          tab.classList.toggle('border-gray-800', !isActive);
+          tab.classList.toggle('bg-gray-950/80', !isActive);
+          if (tab.tagName === 'BUTTON') tab.setAttribute('aria-pressed', isActive ? 'true' : 'false');
         });
+      }
+
+      function getIntentConflict(explicit, detected) {
+        if (explicit === 'parts' && detected === 'serial') return 'serial';
+        if (explicit === 'serial' && (detected === 'part' || detected === 'model')) return 'parts';
+        return null;
+      }
+
+      function updateIntentSuggestion(val) {
+        const modeBox = document.getElementById('search-intent-mode');
+        const modeLabel = document.getElementById('search-intent-mode-label');
+        const suggestion = document.getElementById('search-intent-suggestion');
+        const suggestionText = document.getElementById('search-intent-suggestion-text');
+        const suggestionBtn = document.getElementById('search-intent-suggestion-btn');
+        if (modeBox) modeBox.classList.toggle('hidden', !explicitIntent);
+        if (modeLabel) {
+          modeLabel.innerText = explicitIntent === 'parts'
+            ? 'Zoekmodus: onderdeel of model'
+            : (explicitIntent === 'serial' ? 'Zoekmodus: serienummer' : '');
+        }
+        const detected = detectSearchIntent(val || '');
+        const conflict = explicitIntent && val && val.trim() ? getIntentConflict(explicitIntent, detected) : null;
+        if (!conflict || !suggestion || !suggestionText || !suggestionBtn) {
+          if (suggestion) suggestion.classList.add('hidden');
+          return;
+        }
+        if (conflict === 'serial') {
+          suggestionText.innerText = 'Dit ziet eruit als een 9-cijferig serienummer, geen onderdeel of model.';
+          suggestionBtn.innerText = 'Controleer serienummer';
+        } else if (detected === 'part') {
+          suggestionText.innerText = 'Dit ziet eruit als een 11-cijferig onderdeelnummer, geen machinenummer.';
+          suggestionBtn.innerText = 'Zoek onderdeel';
+        } else {
+          suggestionText.innerText = 'Dit ziet eruit als een modelnaam, geen machinenummer.';
+          suggestionBtn.innerText = 'Zoek model of onderdeel';
+        }
+        suggestion.dataset.target = conflict;
+        suggestion.classList.remove('hidden');
+      }
+
+      function trackSearchUx(eventName, params) {
+        try {
+          if (typeof window.trackStihlUx === 'function') {
+            window.trackStihlUx(eventName, { placement: 'homepage_search', intent: explicitIntent || 'auto', ...(params || {}) });
+          }
+        } catch (e) {}
       }
 
       function detectSearchIntent(raw) {
@@ -1710,12 +1775,31 @@
         return 'unknown';
       }
 
+      function defaultSearchHelperText() {
+        return 'Typ een model voor onderdelen, een onderdeelnummer voor pasvorm, of een serienummer voor machine-identificatie. Een serienummer (9 cijfers) is iets anders dan een 11-cijferig onderdeelnummer.';
+      }
+
       function updateDynamicSearchButton() {
         const val = inputEl ? inputEl.value : '';
         const intent = detectSearchIntent(val);
         const searchBtnText = document.getElementById('search-btn-text');
 
-        if (intent === 'model') {
+        if (explicitIntent === 'parts') {
+          const isPart = intent === 'part';
+          if (searchBtnText) searchBtnText.innerText = isPart ? 'Zoek onderdeel' : 'Zoek onderdelen';
+          if (searchBtn) searchBtn.setAttribute('aria-label', isPart ? 'Onderdeelnummer opzoeken' : 'Onderdelen voor model zoeken');
+          setActiveIntentTab(tabParts);
+          if (searchHelperText) {
+            searchHelperText.innerText = 'Zoekmodus onderdeel of model: voer een STIHL-model in (bijv. MS 260 of FS 350) of een 11-cijferig onderdeelnummer met of zonder spaties.';
+          }
+        } else if (explicitIntent === 'serial') {
+          if (searchBtnText) searchBtnText.innerText = 'Controleer serienummer';
+          if (searchBtn) searchBtn.setAttribute('aria-label', 'Serienummer controleren');
+          setActiveIntentTab(tabSerial);
+          if (searchHelperText) {
+            searchHelperText.innerText = 'Zoekmodus serienummer: voer het 9-cijferige machinenummer in. Een 11-cijferig nummer is een onderdeelnummer, geen serienummer.';
+          }
+        } else if (intent === 'model') {
           if (searchBtnText) searchBtnText.innerText = 'Zoek onderdelen';
           if (searchBtn) searchBtn.setAttribute('aria-label', 'Onderdelen voor model zoeken');
           setActiveIntentTab(tabParts);
@@ -1725,9 +1809,9 @@
         } else if (intent === 'part') {
           if (searchBtnText) searchBtnText.innerText = 'Zoek onderdeel';
           if (searchBtn) searchBtn.setAttribute('aria-label', 'Onderdeelnummer opzoeken');
-          setActiveIntentTab(null);
+          setActiveIntentTab(tabParts);
           if (searchHelperText) {
-            searchHelperText.innerText = 'Voer een 11-cijferig onderdeelnummer in om pasvorm en compatibele modellen te controleren.';
+            searchHelperText.innerText = 'Voer een 11-cijferig onderdeelnummer in om pasvorm en compatibele modellen te controleren. Dit is geen machinenummer.';
           }
         } else if (intent === 'serial') {
           if (searchBtnText) searchBtnText.innerText = 'Controleer serienummer';
@@ -1741,9 +1825,10 @@
           if (searchBtn) searchBtn.setAttribute('aria-label', 'Zoeken');
           setActiveIntentTab(null);
           if (searchHelperText) {
-            searchHelperText.innerText = 'Typ een model voor onderdelen, een onderdeelnummer voor pasvorm, of een serienummer voor machine-identificatie.';
+            searchHelperText.innerText = defaultSearchHelperText();
           }
         }
+        updateIntentSuggestion(val);
       }
 
       function setVisibility(element, visible) {
@@ -1971,11 +2056,35 @@
       }
 
       async function handleDecode() {
-        const val = inputEl.value.trim();
+        const val = inputEl ? inputEl.value.trim() : '';
+        const searchBtnText = document.getElementById('search-btn-text');
+
+        // An explicit search mode never flips silently. Show a clear switch
+        // suggestion when the entered number clearly belongs to another type.
+        if (val && explicitIntent) {
+          const conflict = getIntentConflict(explicitIntent, detectSearchIntent(val));
+          if (conflict) {
+            updateDynamicSearchButton();
+            const suggestion = document.getElementById('search-intent-suggestion');
+            if (suggestion) {
+              suggestion.classList.remove('hidden');
+              suggestion.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            }
+            document.getElementById('search-intent-suggestion-btn')?.focus({ preventScroll: true });
+            return;
+          }
+        }
+
         const requestId = ++activeDecodeRequestId;
+        // Only one network search runs at a time; a newer request cancels the older one.
+        if (activeDecodeAbort) {
+          try { activeDecodeAbort.abort(); } catch (e) {}
+        }
+        const decodeController = new AbortController();
+        activeDecodeAbort = decodeController;
+        const detectedIntent = detectSearchIntent(val);
         const loadingStateEl = document.getElementById('decode-loading-state');
         const loadingTextEl = document.getElementById('decode-loading-text');
-        const searchBtnText = document.getElementById('search-btn-text');
 
         // Reset visibility of all cards
         resultCard.classList.add('hidden');
@@ -2063,22 +2172,25 @@
 
         let res = null;
         try {
-          const response = await fetch(`${decodeEndpoint}?code=${encodeURIComponent(val)}`);
+          const response = await fetch(`${decodeEndpoint}?code=${encodeURIComponent(val)}`, { signal: decodeController.signal });
           if (!response.ok) {
             throw new Error(`HTTP error ${response.status}`);
           }
           res = await response.json();
         } catch (err) {
+          if (err && err.name === 'AbortError') return;
           if (requestId !== activeDecodeRequestId) return;
           if (loadingStateEl) loadingStateEl.classList.add('hidden');
+          trackSearchUx('ux_search_no_result', { result_type: 'error', intent: explicitIntent || detectedIntent || 'unknown', has_results: false });
           showToast('De analyse kon niet worden uitgevoerd. Probeer het opnieuw.');
           if (emptyTitle) emptyTitle.innerText = 'De analyse kon niet worden uitgevoerd. Probeer het opnieuw.';
-          if (emptyDesc) emptyDesc.innerText = 'Controleer uw verbinding of probeer het over enkele ogenblikken nogmaals.';
+          if (emptyDesc) emptyDesc.innerText = 'Controleer uw verbinding of probeer het over enkele ogenblikken nogmaals. Uw zoekwaarde blijft ingevuld.';
           emptyState.classList.remove('hidden');
           focusAndScrollToResult(emptyState, emptyTitle);
           return;
         } finally {
           if (requestId === activeDecodeRequestId) {
+            if (activeDecodeAbort === decodeController) activeDecodeAbort = null;
             if (loadingStateEl) loadingStateEl.classList.add('hidden');
             if (searchBtn) {
               searchBtn.disabled = false;
@@ -2106,6 +2218,7 @@
         // CASE 1B: Ambiguous Model Query -> DISAMBIGUATION CARDS (Phase 4)
         if (res && res.type === 'MODEL_DISAMBIGUATION') {
           currentDecodeResult = res;
+          trackSearchUx('ux_search_result', { result_type: 'model_disambiguation', intent: explicitIntent || detectedIntent, has_results: true });
           const qBadge = document.getElementById('disambiguation-query-badge');
           if (qBadge) qBadge.innerText = `Zoekterm: "${res.query || val}"`;
           const msgEl = document.getElementById('disambiguation-message');
@@ -2188,13 +2301,29 @@
             modelsListEl.classList.remove('hidden');
           }
 
+          const partSearchLinkEl = document.getElementById('warn-part-search-link');
+          const cleanPartDigits = String(res.cleaned || val).replace(/[^0-9]/g, '');
+          if (partSearchLinkEl && cleanPartDigits) {
+            partSearchLinkEl.href = '/onderdelen/?q=' + encodeURIComponent(cleanPartDigits);
+          }
+          const catalogNoteEl = document.getElementById('warn-part-catalog-note');
           if (res.catalogPart && res.catalogPart.part_number) {
             detailLinkEl.href = '/onderdeelnummer/' + res.catalogPart.part_number + '/';
             detailCtaEl.classList.remove('hidden');
+            if (catalogNoteEl) catalogNoteEl.classList.add('hidden');
           } else {
             detailCtaEl.classList.add('hidden');
+            if (catalogNoteEl) {
+              catalogNoteEl.innerText = 'Geen exacte catalogusmatch voor dit nummer gevonden. Controleer het nummer op de verpakking of bekijk de onderdelenzoeker met dezelfde zoekwaarde.';
+              catalogNoteEl.classList.remove('hidden');
+            }
           }
 
+          trackSearchUx(res.catalogPart ? 'ux_search_result' : 'ux_search_no_result', {
+            result_type: 'part',
+            intent: explicitIntent || detectedIntent,
+            has_results: Boolean(res.catalogPart && res.catalogPart.part_number)
+          });
           warningCard.classList.remove('hidden');
           focusAndScrollToResult(warningCard, document.getElementById('warn-part-no'));
           return;
@@ -2203,6 +2332,7 @@
         // CASE 3: Model Name Search (e.g. "MS 261 C-M")
         if (res && res.type === 'MODEL_DECODE' && res.success) {
           currentDecodeResult = res;
+          trackSearchUx('ux_search_result', { result_type: 'model', intent: explicitIntent || detectedIntent, has_results: true });
           currentSerial = '';
           const modelName = (res.normalized_model || res.input || '').toUpperCase();
           const enteredVariant = res.enteredVariant || null;
@@ -2415,6 +2545,7 @@
 
         // CASE 4: Recognized Serial Number -> FULL PASSPORT & SERIAL BREAKPOINTS ENGINE
         if (res && res.type === 'SERIAL_NUMBER') {
+          trackSearchUx('ux_search_result', { result_type: 'serial', intent: explicitIntent || detectedIntent, has_results: true });
           renderSerialResult(res);
           focusAndScrollToResult(resultCard, document.getElementById('res-model'));
           return;
@@ -2440,6 +2571,11 @@
 
           emptySuggestionsContainer.classList.remove('hidden');
         }
+        trackSearchUx('ux_search_no_result', {
+          result_type: detectedIntent || 'unknown',
+          intent: explicitIntent || detectedIntent || 'unknown',
+          has_results: false
+        });
         emptyState.classList.remove('hidden');
         focusAndScrollToResult(emptyState, emptyTitle);
       }
@@ -2926,44 +3062,63 @@
         inputEl.addEventListener('keypress', e => { if (e.key === 'Enter') handleDecode(); });
       }
 
-      // Search Intent Buttons Listeners
+      // Search Intent Buttons Listeners (explicit modes)
       if (tabParts) {
         tabParts.addEventListener('click', () => {
-          setActiveIntentTab(tabParts);
+          explicitIntent = 'parts';
           if (inputEl) {
-            inputEl.placeholder = 'Bijv. MS 200, FS 55, MS 261...';
+            inputEl.placeholder = 'Bijv. MS 260, FS 350 of 1123 120 1612...';
             inputEl.focus();
           }
-          if (searchHelperText) {
-            searchHelperText.innerText = 'Voer een STIHL model in (bijv. MS 200 of FS 55) om passende onderdelen en onderhoudsartikelen te vinden.';
-          }
-          if (inputEl && inputEl.value.trim()) {
-            updateDynamicSearchButton();
-          } else {
-            const searchBtnText = document.getElementById('search-btn-text');
-            if (searchBtnText) searchBtnText.innerText = 'Zoek onderdelen';
-          }
+          updateDynamicSearchButton();
         });
       }
 
       if (tabSerial) {
         tabSerial.addEventListener('click', () => {
-          setActiveIntentTab(tabSerial);
+          explicitIntent = 'serial';
           if (inputEl) {
             inputEl.placeholder = 'Bijv. 163130555 of 184592301 (9 cijfers)...';
             inputEl.focus();
           }
-          if (searchHelperText) {
-            searchHelperText.innerText = 'Voer het 9-cijferige serienummer in om bouwjaar, fabriek en bronstatus te controleren.';
-          }
-          if (inputEl && inputEl.value.trim()) {
-            updateDynamicSearchButton();
-          } else {
-            const searchBtnText = document.getElementById('search-btn-text');
-            if (searchBtnText) searchBtnText.innerText = 'Controleer serienummer';
-          }
+          updateDynamicSearchButton();
         });
       }
+
+      document.getElementById('search-intent-auto-btn')?.addEventListener('click', () => {
+        explicitIntent = null;
+        if (inputEl) {
+          inputEl.placeholder = 'Zoek model, onderdeelnummer of serienummer...';
+          inputEl.focus();
+        }
+        updateDynamicSearchButton();
+      });
+
+      document.getElementById('search-intent-suggestion-btn')?.addEventListener('click', () => {
+        const suggestion = document.getElementById('search-intent-suggestion');
+        const target = suggestion && suggestion.dataset ? suggestion.dataset.target : null;
+        if (!target) return;
+        explicitIntent = target;
+        if (inputEl) {
+          inputEl.placeholder = target === 'serial'
+            ? 'Bijv. 163130555 of 184592301 (9 cijfers)...'
+            : 'Bijv. MS 260, FS 350 of 1123 120 1612...';
+        }
+        updateDynamicSearchButton();
+        if (inputEl && inputEl.value.trim()) handleDecode();
+      });
+
+      // Aggregated navigation measurement: only a coarse link type, never the URL or query.
+      document.addEventListener('click', (event) => {
+        const link = event.target && event.target.closest ? event.target.closest('a[href^="/onderdeelnummer/"], a[href^="/onderdelen/"]') : null;
+        if (!link) return;
+        const href = link.getAttribute('href') || '';
+        trackSearchUx('ux_part_navigation', {
+          intent: explicitIntent || 'auto',
+          result_type: href.startsWith('/onderdeelnummer/') ? 'part_detail' : 'parts_search',
+          has_results: true
+        });
+      }, true);
 
       // Parameter Ingestion (Phase 49A)
       try {
@@ -3005,12 +3160,13 @@
           const resPartsCta = document.getElementById('res-model-parts-cta');
           if (resPartsCta) resPartsCta.classList.add('hidden');
           if (searchHelperText) {
-            searchHelperText.innerText = 'Typ een model voor onderdelen, een onderdeelnummer voor pasvorm, of een serienummer voor machine-identificatie.';
+            searchHelperText.innerText = defaultSearchHelperText();
           }
           if (inputEl) {
-            inputEl.placeholder = 'Bijv. MS 200, FS 55, 1123 020 1200 of 163130555';
+            inputEl.placeholder = 'Zoek model, onderdeelnummer of serienummer...';
             inputEl.focus();
           }
+          explicitIntent = null;
           setActiveIntentTab(null);
           updateDynamicSearchButton();
         });
@@ -3343,6 +3499,7 @@
           }, { showSerial: showSerialOnImage });
           if (window.trackStihlEvent) {
             window.trackStihlEvent('passport_download', { placement: 'homepage_decoder', serial_masked: !showSerialOnImage });
+            window.trackStihlEvent('passport_exported', { model_slug: currentDecodeResult?.modelSlug || null, action_context: 'homepage_decoder_png', section_context: 'machinegarage' });
           }
         });
       }
@@ -3486,6 +3643,11 @@
               placement: 'serial_result_quick_passport',
               serial_masked: document.getElementById('res-show-serial-on-passport')?.checked !== true
             });
+            window.trackStihlEvent?.('passport_exported', {
+              model_slug: res.modelSlug || res.model_slug || null,
+              action_context: 'serial_result_quick_passport',
+              section_context: 'machinegarage'
+            });
           } catch (error) {
             console.error('Machinepaspoort PNG download mislukt:', error);
             showToast('Het paspoort kon niet worden gemaakt. Probeer het opnieuw.');
@@ -3608,10 +3770,15 @@
             if (saveRes.success) {
               closeSaveModal();
               const targetDossierId = dossier.dossier_id;
+              window.trackStihlEvent?.('machine_added', { model_slug: modelSlug || null, action_context: 'homepage_save', section_context: 'machinegarage' });
+              window.trackStihlEvent?.('passport_created', { placement: 'homepage_save', serial_present: Boolean(serialNumber), model_slug: modelSlug || null, action_context: 'homepage_save', section_context: 'machinegarage' });
               showToast(`
                 <div class="flex items-center justify-between gap-3">
                   <span>✅ <strong>Machinepaspoort aangemaakt</strong></span>
-                  <a href="/stihl-paspoort/#passport=${encodeURIComponent(targetDossierId)}" class="px-2.5 py-1 rounded-lg bg-white/20 hover:bg-white/30 text-white font-bold text-xs underline whitespace-nowrap">Bekijk machinepaspoort →</a>
+                  <span class="flex items-center gap-1.5">
+                    <a href="/stihl-paspoort/#passport=${encodeURIComponent(targetDossierId)}" class="px-2.5 py-1 rounded-lg bg-white/20 hover:bg-white/30 text-white font-bold text-xs underline whitespace-nowrap">Bekijk machinepaspoort →</a>
+                    <a href="/stihl-paspoort/#dossier-grid" class="px-2.5 py-1 rounded-lg bg-white/20 hover:bg-white/30 text-white font-bold text-xs underline whitespace-nowrap">Machinegarage →</a>
+                  </span>
                 </div>
               `, 6000);
             } else {

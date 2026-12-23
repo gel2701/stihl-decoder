@@ -1,0 +1,4269 @@
+{
+  "schema_version": "phase134-live-import-receipt-v1",
+  "phase": "134",
+  "generated_at": "2026-12-22T21:04:10.942Z",
+  "archive_path": "/workspace/chats/d50de1e06504f788336a840e/data/affiliate/ebay_offers.json",
+  "source_store_path": "/workspace/chats/d50de1e06504f788336a840e/output/phase134/run_store_search.json",
+  "campaign_id": "5339245312",
+  "production_baseline": {
+    "directly_buyable_parts": 8022
+  },
+  "counts": {
+    "measured_offers": 263,
+    "already_active": 0,
+    "part_already_buyable": 0,
+    "extra_offer_visible": 0,
+    "extra_offer_slot_filled": 0,
+    "ready_to_activate": 263,
+    "needs_evidence": 0,
+    "rejected": 0
+  },
+  "duplicate_offers_skipped": 10,
+  "duplicate_offers": [
+    {
+      "part_number": "41800200201",
+      "marketplace": "EBAY_NL",
+      "item_id": "v1|267876295090|0",
+      "duplicate_of": "v1|257904363953|0",
+      "source": "READY_TO_ACTIVATE",
+      "reason": "SAME_SELLER_SAME_PRODUCT"
+    },
+    {
+      "part_number": "41801829501",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|357647991260|0",
+      "duplicate_of": "v1|375351742950|0",
+      "source": "READY_TO_ACTIVATE",
+      "reason": "SAME_SELLER_SAME_PRODUCT"
+    },
+    {
+      "part_number": "61700290500",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|356762320885|0",
+      "duplicate_of": "v1|376413975522|0",
+      "source": "READY_TO_ACTIVATE",
+      "reason": "SAME_SELLER_SAME_PRODUCT"
+    },
+    {
+      "part_number": "95030035295",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|357647858484|0",
+      "duplicate_of": "v1|355698212504|0",
+      "source": "READY_TO_ACTIVATE",
+      "reason": "SAME_SELLER_SAME_PRODUCT"
+    },
+    {
+      "part_number": "62417165610",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|376564884190|0",
+      "duplicate_of": "v1|375456629498|0",
+      "source": "READY_TO_ACTIVATE",
+      "reason": "SAME_SELLER_SAME_PRODUCT"
+    },
+    {
+      "part_number": "95130031550",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|155369239124|0",
+      "duplicate_of": "v1|165896637773|0",
+      "source": "READY_TO_ACTIVATE",
+      "reason": "SAME_SELLER_SAME_PRODUCT"
+    },
+    {
+      "part_number": "41801207100",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|375691632782|0",
+      "duplicate_of": "v1|357647987164|0",
+      "source": "READY_TO_ACTIVATE",
+      "reason": "SAME_SELLER_SAME_PRODUCT"
+    },
+    {
+      "part_number": "43141223600",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|376153905612|0",
+      "duplicate_of": "v1|376177700307|0",
+      "source": "READY_TO_ACTIVATE",
+      "reason": "SAME_SELLER_SAME_PRODUCT"
+    },
+    {
+      "part_number": "00009975524",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|357648110333|0",
+      "duplicate_of": "v1|375937262350|0",
+      "source": "READY_TO_ACTIVATE",
+      "reason": "SAME_SELLER_SAME_PRODUCT"
+    },
+    {
+      "part_number": "41484403002",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|376307132459|0",
+      "duplicate_of": "v1|376153904856|0",
+      "source": "READY_TO_ACTIVATE",
+      "reason": "SAME_SELLER_SAME_PRODUCT"
+    }
+  ],
+  "import": {
+    "records_selected": 253,
+    "unique_parts_selected": 205,
+    "expected_new_production_parts": 205,
+    "extra_offers_on_buyable_parts": 0,
+    "extra_offers_nl": 0,
+    "extra_offers_de": 0,
+    "applied": true,
+    "added": 253,
+    "updated": 0,
+    "rejected_by_gate": 0,
+    "conflicts": 0,
+    "verified_active_before": 12045,
+    "verified_active_after": 12298,
+    "verified": true
+  },
+  "archive": {
+    "active_before": 12045,
+    "active_after": 12298,
+    "nl_before": 7317,
+    "nl_after": 7339,
+    "de_before": 4728,
+    "de_after": 4959
+  },
+  "classifications": [
+    {
+      "part_number": "41806407301",
+      "marketplace": "EBAY_NL",
+      "item_id": "v1|336787733385|0",
+      "classification": "READY_TO_ACTIVATE",
+      "reason": null
+    },
+    {
+      "part_number": "41806407301",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|336787733473|0",
+      "classification": "READY_TO_ACTIVATE",
+      "reason": null
+    },
+    {
+      "part_number": "41377107136",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|356116962250|0",
+      "classification": "READY_TO_ACTIVATE",
+      "reason": null
+    },
+    {
+      "part_number": "41800200201",
+      "marketplace": "EBAY_NL",
+      "item_id": "v1|257904363953|0",
+      "classification": "READY_TO_ACTIVATE",
+      "reason": null
+    },
+    {
+      "part_number": "41800200201",
+      "marketplace": "EBAY_NL",
+      "item_id": "v1|267876295090|0",
+      "classification": "READY_TO_ACTIVATE",
+      "reason": null
+    },
+    {
+      "part_number": "41801829501",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|375351742950|0",
+      "classification": "READY_TO_ACTIVATE",
+      "reason": null
+    },
+    {
+      "part_number": "41801829501",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|357647991260|0",
+      "classification": "READY_TO_ACTIVATE",
+      "reason": null
+    },
+    {
+      "part_number": "11401216600",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|155356302399|0",
+      "classification": "READY_TO_ACTIVATE",
+      "reason": null
+    },
+    {
+      "part_number": "11401216602",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|155356281028|0",
+      "classification": "READY_TO_ACTIVATE",
+      "reason": null
+    },
+    {
+      "part_number": "11400801626",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|351991392594|0",
+      "classification": "READY_TO_ACTIVATE",
+      "reason": null
+    },
+    {
+      "part_number": "11400801632",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|356117064946|0",
+      "classification": "READY_TO_ACTIVATE",
+      "reason": null
+    },
+    {
+      "part_number": "11401208350",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|165883473801|0",
+      "classification": "READY_TO_ACTIVATE",
+      "reason": null
+    },
+    {
+      "part_number": "11401216603",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|165941922146|0",
+      "classification": "READY_TO_ACTIVATE",
+      "reason": null
+    },
+    {
+      "part_number": "11241605000",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|155400519460|0",
+      "classification": "READY_TO_ACTIVATE",
+      "reason": null
+    },
+    {
+      "part_number": "11254481201",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|155101375028|0",
+      "classification": "READY_TO_ACTIVATE",
+      "reason": null
+    },
+    {
+      "part_number": "93070210180",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|306351766436|0",
+      "classification": "READY_TO_ACTIVATE",
+      "reason": null
+    },
+    {
+      "part_number": "93070210180",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|376564877941|0",
+      "classification": "READY_TO_ACTIVATE",
+      "reason": null
+    },
+    {
+      "part_number": "61037047910",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|376022340160|0",
+      "classification": "READY_TO_ACTIVATE",
+      "reason": null
+    },
+    {
+      "part_number": "93070200120",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|297411090802|0",
+      "classification": "READY_TO_ACTIVATE",
+      "reason": null
+    },
+    {
+      "part_number": "93070200120",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|356116629007|0",
+      "classification": "READY_TO_ACTIVATE",
+      "reason": null
+    },
+    {
+      "part_number": "96459457501",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|166240783490|0",
+      "classification": "READY_TO_ACTIVATE",
+      "reason": null
+    },
+    {
+      "part_number": "92910200220",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|297411089164|0",
+      "classification": "READY_TO_ACTIVATE",
+      "reason": null
+    },
+    {
+      "part_number": "92910200220",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|356283006236|0",
+      "classification": "READY_TO_ACTIVATE",
+      "reason": null
+    },
+    {
+      "part_number": "63757088000",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|375295372736|0",
+      "classification": "READY_TO_ACTIVATE",
+      "reason": null
+    },
+    {
+      "part_number": "93090210180",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|155367627756|0",
+      "classification": "READY_TO_ACTIVATE",
+      "reason": null
+    },
+    {
+      "part_number": "93306300180",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|306351766686|0",
+      "classification": "READY_TO_ACTIVATE",
+      "reason": null
+    },
+    {
+      "part_number": "93306300180",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|356116629533|0",
+      "classification": "READY_TO_ACTIVATE",
+      "reason": null
+    },
+    {
+      "part_number": "93306300120",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|376022234716|0",
+      "classification": "READY_TO_ACTIVATE",
+      "reason": null
+    },
+    {
+      "part_number": "93070100140",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|356116628948|0",
+      "classification": "READY_TO_ACTIVATE",
+      "reason": null
+    },
+    {
+      "part_number": "93070100140",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|297411090776|0",
+      "classification": "READY_TO_ACTIVATE",
+      "reason": null
+    },
+    {
+      "part_number": "61707631000",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|375691511480|0",
+      "classification": "READY_TO_ACTIVATE",
+      "reason": null
+    },
+    {
+      "part_number": "96459457520",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|155697486974|0",
+      "classification": "READY_TO_ACTIVATE",
+      "reason": null
+    },
+    {
+      "part_number": "96459457520",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|297411043749|0",
+      "classification": "READY_TO_ACTIVATE",
+      "reason": null
+    },
+    {
+      "part_number": "61700290500",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|376413975522|0",
+      "classification": "READY_TO_ACTIVATE",
+      "reason": null
+    },
+    {
+      "part_number": "61700290500",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|356762320885|0",
+      "classification": "READY_TO_ACTIVATE",
+      "reason": null
+    },
+    {
+      "part_number": "41401223600",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|376022450510|0",
+      "classification": "READY_TO_ACTIVATE",
+      "reason": null
+    },
+    {
+      "part_number": "96459457699",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|297410992765|0",
+      "classification": "READY_TO_ACTIVATE",
+      "reason": null
+    },
+    {
+      "part_number": "96459457699",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|356111750461|0",
+      "classification": "READY_TO_ACTIVATE",
+      "reason": null
+    },
+    {
+      "part_number": "61704370800",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|376022287852|0",
+      "classification": "READY_TO_ACTIVATE",
+      "reason": null
+    },
+    {
+      "part_number": "61707031920",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|356440624752|0",
+      "classification": "READY_TO_ACTIVATE",
+      "reason": null
+    },
+    {
+      "part_number": "61707630910",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|376022288283|0",
+      "classification": "READY_TO_ACTIVATE",
+      "reason": null
+    },
+    {
+      "part_number": "61707633010",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|376307138820|0",
+      "classification": "READY_TO_ACTIVATE",
+      "reason": null
+    },
+    {
+      "part_number": "92890210190",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|155409923473|0",
+      "classification": "READY_TO_ACTIVATE",
+      "reason": null
+    },
+    {
+      "part_number": "93070200200",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|376307201370|0",
+      "classification": "READY_TO_ACTIVATE",
+      "reason": null
+    },
+    {
+      "part_number": "93216300200",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|297411091207|0",
+      "classification": "READY_TO_ACTIVATE",
+      "reason": null
+    },
+    {
+      "part_number": "93216300200",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|375691443367|0",
+      "classification": "READY_TO_ACTIVATE",
+      "reason": null
+    },
+    {
+      "part_number": "94856482044",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|356556468160|0",
+      "classification": "READY_TO_ACTIVATE",
+      "reason": null
+    },
+    {
+      "part_number": "94856482044",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|297411058577|0",
+      "classification": "READY_TO_ACTIVATE",
+      "reason": null
+    },
+    {
+      "part_number": "60007092000",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|375801866060|0",
+      "classification": "READY_TO_ACTIVATE",
+      "reason": null
+    },
+    {
+      "part_number": "99910030546",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|306351701349|0",
+      "classification": "READY_TO_ACTIVATE",
+      "reason": null
+    },
+    {
+      "part_number": "99910030546",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|356606759863|0",
+      "classification": "READY_TO_ACTIVATE",
+      "reason": null
+    },
+    {
+      "part_number": "61657633011",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|356370593488|0",
+      "classification": "READY_TO_ACTIVATE",
+      "reason": null
+    },
+    {
+      "part_number": "63387034900",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|375844510202|0",
+      "classification": "READY_TO_ACTIVATE",
+      "reason": null
+    },
+    {
+      "part_number": "49155050102",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|375691532855|0",
+      "classification": "READY_TO_ACTIVATE",
+      "reason": null
+    },
+    {
+      "part_number": "61707034900",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|375713577916|0",
+      "classification": "READY_TO_ACTIVATE",
+      "reason": null
+    },
+    {
+      "part_number": "93100210180",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|376153906628|0",
+      "classification": "READY_TO_ACTIVATE",
+      "reason": null
+    },
+    {
+      "part_number": "61657633000",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|356116751929|0",
+      "classification": "READY_TO_ACTIVATE",
+      "reason": null
+    },
+    {
+      "part_number": "63507041000",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|900121543978|0",
+      "classification": "READY_TO_ACTIVATE",
+      "reason": null
+    },
+    {
+      "part_number": "63507041000",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|356116708932|0",
+      "classification": "READY_TO_ACTIVATE",
+      "reason": null
+    },
+    {
+      "part_number": "95030035295",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|355698212504|0",
+      "classification": "READY_TO_ACTIVATE",
+      "reason": null
+    },
+    {
+      "part_number": "95030035295",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|357647858484|0",
+      "classification": "READY_TO_ACTIVATE",
+      "reason": null
+    },
+    {
+      "part_number": "99910030548",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|357034886022|0",
+      "classification": "READY_TO_ACTIVATE",
+      "reason": null
+    },
+    {
+      "part_number": "61701623700",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|375691505286|0",
+      "classification": "READY_TO_ACTIVATE",
+      "reason": null
+    },
+    {
+      "part_number": "92980211528",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|297411090730|0",
+      "classification": "READY_TO_ACTIVATE",
+      "reason": null
+    },
+    {
+      "part_number": "92980211528",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|356116628823|0",
+      "classification": "READY_TO_ACTIVATE",
+      "reason": null
+    },
+    {
+      "part_number": "96459457692",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|297411045776|0",
+      "classification": "READY_TO_ACTIVATE",
+      "reason": null
+    },
+    {
+      "part_number": "96459457692",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|376022242259|0",
+      "classification": "READY_TO_ACTIVATE",
+      "reason": null
+    },
+    {
+      "part_number": "63387035100",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|356466855870|0",
+      "classification": "READY_TO_ACTIVATE",
+      "reason": null
+    },
+    {
+      "part_number": "63587035100",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|375691480978|0",
+      "classification": "READY_TO_ACTIVATE",
+      "reason": null
+    },
+    {
+      "part_number": "92890030190",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|306351765361|0",
+      "classification": "READY_TO_ACTIVATE",
+      "reason": null
+    },
+    {
+      "part_number": "92890030190",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|356606756036|0",
+      "classification": "READY_TO_ACTIVATE",
+      "reason": null
+    },
+    {
+      "part_number": "93400030320",
+      "marketplace": "EBAY_NL",
+      "item_id": "v1|137928123106|0",
+      "classification": "READY_TO_ACTIVATE",
+      "reason": null
+    },
+    {
+      "part_number": "43140071053",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|376022358434|0",
+      "classification": "READY_TO_ACTIVATE",
+      "reason": null
+    },
+    {
+      "part_number": "96459451075",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|306351724373|0",
+      "classification": "READY_TO_ACTIVATE",
+      "reason": null
+    },
+    {
+      "part_number": "96459451075",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|356111749349|0",
+      "classification": "READY_TO_ACTIVATE",
+      "reason": null
+    },
+    {
+      "part_number": "96459457603",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|166240764584|0",
+      "classification": "READY_TO_ACTIVATE",
+      "reason": null
+    },
+    {
+      "part_number": "63507084500",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|356606841014|0",
+      "classification": "READY_TO_ACTIVATE",
+      "reason": null
+    },
+    {
+      "part_number": "63757035120",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|375691483656|0",
+      "classification": "READY_TO_ACTIVATE",
+      "reason": null
+    },
+    {
+      "part_number": "96459483046",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|166258012151|0",
+      "classification": "READY_TO_ACTIVATE",
+      "reason": null
+    },
+    {
+      "part_number": "96459483046",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|306351698066|0",
+      "classification": "READY_TO_ACTIVATE",
+      "reason": null
+    },
+    {
+      "part_number": "96459513341",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|166244132072|0",
+      "classification": "READY_TO_ACTIVATE",
+      "reason": null
+    },
+    {
+      "part_number": "00009972201",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|356117164207|0",
+      "classification": "READY_TO_ACTIVATE",
+      "reason": null
+    },
+    {
+      "part_number": "42031290902",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|356607034069|0",
+      "classification": "READY_TO_ACTIVATE",
+      "reason": null
+    },
+    {
+      "part_number": "63507080316",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|356606840583|0",
+      "classification": "READY_TO_ACTIVATE",
+      "reason": null
+    },
+    {
+      "part_number": "95170035060",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|155367116078|0",
+      "classification": "READY_TO_ACTIVATE",
+      "reason": null
+    },
+    {
+      "part_number": "62417111220",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|356870519488|0",
+      "classification": "READY_TO_ACTIVATE",
+      "reason": null
+    },
+    {
+      "part_number": "62417115010",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|375691513436|0",
+      "classification": "READY_TO_ACTIVATE",
+      "reason": null
+    },
+    {
+      "part_number": "62417165610",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|375456629498|0",
+      "classification": "READY_TO_ACTIVATE",
+      "reason": null
+    },
+    {
+      "part_number": "62417165610",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|376564884190|0",
+      "classification": "READY_TO_ACTIVATE",
+      "reason": null
+    },
+    {
+      "part_number": "63387634800",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|375691493764|0",
+      "classification": "READY_TO_ACTIVATE",
+      "reason": null
+    },
+    {
+      "part_number": "63507035105",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|356606839458|0",
+      "classification": "READY_TO_ACTIVATE",
+      "reason": null
+    },
+    {
+      "part_number": "63751407290",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|375691483139|0",
+      "classification": "READY_TO_ACTIVATE",
+      "reason": null
+    },
+    {
+      "part_number": "92910213861",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|297425306047|0",
+      "classification": "READY_TO_ACTIVATE",
+      "reason": null
+    },
+    {
+      "part_number": "96300032929",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|357034803918|0",
+      "classification": "READY_TO_ACTIVATE",
+      "reason": null
+    },
+    {
+      "part_number": "96459457704",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|306351697645|0",
+      "classification": "READY_TO_ACTIVATE",
+      "reason": null
+    },
+    {
+      "part_number": "96459458588",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|166258023893|0",
+      "classification": "READY_TO_ACTIVATE",
+      "reason": null
+    },
+    {
+      "part_number": "99910030556",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|306351701383|0",
+      "classification": "READY_TO_ACTIVATE",
+      "reason": null
+    },
+    {
+      "part_number": "99910030556",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|375687894104|0",
+      "classification": "READY_TO_ACTIVATE",
+      "reason": null
+    },
+    {
+      "part_number": "11101214800",
+      "marketplace": "EBAY_NL",
+      "item_id": "v1|185228919568|0",
+      "classification": "READY_TO_ACTIVATE",
+      "reason": null
+    },
+    {
+      "part_number": "11101214800",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|185228919568|0",
+      "classification": "READY_TO_ACTIVATE",
+      "reason": null
+    },
+    {
+      "part_number": "12064358000",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|165612983373|0",
+      "classification": "READY_TO_ACTIVATE",
+      "reason": null
+    },
+    {
+      "part_number": "41800201210",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|356639809315|0",
+      "classification": "READY_TO_ACTIVATE",
+      "reason": null
+    },
+    {
+      "part_number": "42307909800",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|155130879124|0",
+      "classification": "READY_TO_ACTIVATE",
+      "reason": null
+    },
+    {
+      "part_number": "42307909800",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|375691599155|0",
+      "classification": "READY_TO_ACTIVATE",
+      "reason": null
+    },
+    {
+      "part_number": "42307929000",
+      "marketplace": "EBAY_NL",
+      "item_id": "v1|144925092637|0",
+      "classification": "READY_TO_ACTIVATE",
+      "reason": null
+    },
+    {
+      "part_number": "42307929000",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|155130887910|0",
+      "classification": "READY_TO_ACTIVATE",
+      "reason": null
+    },
+    {
+      "part_number": "42371958200",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|356116843551|0",
+      "classification": "READY_TO_ACTIVATE",
+      "reason": null
+    },
+    {
+      "part_number": "42497106900",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|356129781440|0",
+      "classification": "READY_TO_ACTIVATE",
+      "reason": null
+    },
+    {
+      "part_number": "63097035100",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|376177703596|0",
+      "classification": "READY_TO_ACTIVATE",
+      "reason": null
+    },
+    {
+      "part_number": "63607002513",
+      "marketplace": "EBAY_NL",
+      "item_id": "v1|374898882915|0",
+      "classification": "READY_TO_ACTIVATE",
+      "reason": null
+    },
+    {
+      "part_number": "63607002513",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|356116679798|0",
+      "classification": "READY_TO_ACTIVATE",
+      "reason": null
+    },
+    {
+      "part_number": "94856480362",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|166258051948|0",
+      "classification": "READY_TO_ACTIVATE",
+      "reason": null
+    },
+    {
+      "part_number": "94856480362",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|306351731272|0",
+      "classification": "READY_TO_ACTIVATE",
+      "reason": null
+    },
+    {
+      "part_number": "95030035632",
+      "marketplace": "EBAY_NL",
+      "item_id": "v1|178374189671|0",
+      "classification": "READY_TO_ACTIVATE",
+      "reason": null
+    },
+    {
+      "part_number": "96459451320",
+      "marketplace": "EBAY_NL",
+      "item_id": "v1|373489105371|0",
+      "classification": "READY_TO_ACTIVATE",
+      "reason": null
+    },
+    {
+      "part_number": "96459457908",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|166240760081|0",
+      "classification": "READY_TO_ACTIVATE",
+      "reason": null
+    },
+    {
+      "part_number": "96459457908",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|297410993277|0",
+      "classification": "READY_TO_ACTIVATE",
+      "reason": null
+    },
+    {
+      "part_number": "96459517666",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|297410998081|0",
+      "classification": "READY_TO_ACTIVATE",
+      "reason": null
+    },
+    {
+      "part_number": "96459517666",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|375804063139|0",
+      "classification": "READY_TO_ACTIVATE",
+      "reason": null
+    },
+    {
+      "part_number": "41827119822",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|356607033371|0",
+      "classification": "READY_TO_ACTIVATE",
+      "reason": null
+    },
+    {
+      "part_number": "42306428200",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|376022366575|0",
+      "classification": "READY_TO_ACTIVATE",
+      "reason": null
+    },
+    {
+      "part_number": "42307084500",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|155356266088|0",
+      "classification": "READY_TO_ACTIVATE",
+      "reason": null
+    },
+    {
+      "part_number": "42307909200",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|375691599083|0",
+      "classification": "READY_TO_ACTIVATE",
+      "reason": null
+    },
+    {
+      "part_number": "60087037300",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|165866041525|0",
+      "classification": "READY_TO_ACTIVATE",
+      "reason": null
+    },
+    {
+      "part_number": "61707034910",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|375691509603|0",
+      "classification": "READY_TO_ACTIVATE",
+      "reason": null
+    },
+    {
+      "part_number": "63387035111",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|355627941106|0",
+      "classification": "READY_TO_ACTIVATE",
+      "reason": null
+    },
+    {
+      "part_number": "92960211280",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|297411090093|0",
+      "classification": "READY_TO_ACTIVATE",
+      "reason": null
+    },
+    {
+      "part_number": "92960211280",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|356606756236|0",
+      "classification": "READY_TO_ACTIVATE",
+      "reason": null
+    },
+    {
+      "part_number": "94866480300",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|357034716207|0",
+      "classification": "READY_TO_ACTIVATE",
+      "reason": null
+    },
+    {
+      "part_number": "95130031550",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|165896637773|0",
+      "classification": "READY_TO_ACTIVATE",
+      "reason": null
+    },
+    {
+      "part_number": "95130031550",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|155369239124|0",
+      "classification": "READY_TO_ACTIVATE",
+      "reason": null
+    },
+    {
+      "part_number": "96459457472",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|306351724824|0",
+      "classification": "READY_TO_ACTIVATE",
+      "reason": null
+    },
+    {
+      "part_number": "41341402801",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|356116984984|0",
+      "classification": "READY_TO_ACTIVATE",
+      "reason": null
+    },
+    {
+      "part_number": "41801207100",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|357647987164|0",
+      "classification": "READY_TO_ACTIVATE",
+      "reason": null
+    },
+    {
+      "part_number": "41801207100",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|375691632782|0",
+      "classification": "READY_TO_ACTIVATE",
+      "reason": null
+    },
+    {
+      "part_number": "42376490304",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|165631527117|0",
+      "classification": "READY_TO_ACTIVATE",
+      "reason": null
+    },
+    {
+      "part_number": "42376490304",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|375766949275|0",
+      "classification": "READY_TO_ACTIVATE",
+      "reason": null
+    },
+    {
+      "part_number": "61657034900",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|356606916479|0",
+      "classification": "READY_TO_ACTIVATE",
+      "reason": null
+    },
+    {
+      "part_number": "62417115001",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|375691513379|0",
+      "classification": "READY_TO_ACTIVATE",
+      "reason": null
+    },
+    {
+      "part_number": "95030035090",
+      "marketplace": "EBAY_NL",
+      "item_id": "v1|222975202953|0",
+      "classification": "READY_TO_ACTIVATE",
+      "reason": null
+    },
+    {
+      "part_number": "96459457552",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|165881386548|0",
+      "classification": "READY_TO_ACTIVATE",
+      "reason": null
+    },
+    {
+      "part_number": "11061223005",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|155677285658|0",
+      "classification": "READY_TO_ACTIVATE",
+      "reason": null
+    },
+    {
+      "part_number": "41321627800",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|376022443847|0",
+      "classification": "READY_TO_ACTIVATE",
+      "reason": null
+    },
+    {
+      "part_number": "41321627800",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|165876519722|0",
+      "classification": "READY_TO_ACTIVATE",
+      "reason": null
+    },
+    {
+      "part_number": "41474403004",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|356116915415|0",
+      "classification": "READY_TO_ACTIVATE",
+      "reason": null
+    },
+    {
+      "part_number": "41480071600",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|356116919630|0",
+      "classification": "READY_TO_ACTIVATE",
+      "reason": null
+    },
+    {
+      "part_number": "41481209500",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|376022428510|0",
+      "classification": "READY_TO_ACTIVATE",
+      "reason": null
+    },
+    {
+      "part_number": "41481214700",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|376307132115|0",
+      "classification": "READY_TO_ACTIVATE",
+      "reason": null
+    },
+    {
+      "part_number": "41481402800",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|165719040161|0",
+      "classification": "READY_TO_ACTIVATE",
+      "reason": null
+    },
+    {
+      "part_number": "41481490600",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|356116920467|0",
+      "classification": "READY_TO_ACTIVATE",
+      "reason": null
+    },
+    {
+      "part_number": "41800071036",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|376022429639|0",
+      "classification": "READY_TO_ACTIVATE",
+      "reason": null
+    },
+    {
+      "part_number": "42017006250",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|407398038294|0",
+      "classification": "READY_TO_ACTIVATE",
+      "reason": null
+    },
+    {
+      "part_number": "43141223600",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|376177700307|0",
+      "classification": "READY_TO_ACTIVATE",
+      "reason": null
+    },
+    {
+      "part_number": "43141223600",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|376153905612|0",
+      "classification": "READY_TO_ACTIVATE",
+      "reason": null
+    },
+    {
+      "part_number": "62417190206",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|375691513539|0",
+      "classification": "READY_TO_ACTIVATE",
+      "reason": null
+    },
+    {
+      "part_number": "63577080810",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|356116678617|0",
+      "classification": "READY_TO_ACTIVATE",
+      "reason": null
+    },
+    {
+      "part_number": "63577080815",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|356116678725|0",
+      "classification": "READY_TO_ACTIVATE",
+      "reason": null
+    },
+    {
+      "part_number": "63751623700",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|376420875742|0",
+      "classification": "READY_TO_ACTIVATE",
+      "reason": null
+    },
+    {
+      "part_number": "64606431000",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|356116691788|0",
+      "classification": "READY_TO_ACTIVATE",
+      "reason": null
+    },
+    {
+      "part_number": "65031292500",
+      "marketplace": "EBAY_NL",
+      "item_id": "v1|225261531208|0",
+      "classification": "READY_TO_ACTIVATE",
+      "reason": null
+    },
+    {
+      "part_number": "93714702580",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|306351766893|0",
+      "classification": "READY_TO_ACTIVATE",
+      "reason": null
+    },
+    {
+      "part_number": "93714702580",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|375691444376|0",
+      "classification": "READY_TO_ACTIVATE",
+      "reason": null
+    },
+    {
+      "part_number": "95030030040",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|155365378611|0",
+      "classification": "READY_TO_ACTIVATE",
+      "reason": null
+    },
+    {
+      "part_number": "95120032347",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|306351741260|0",
+      "classification": "READY_TO_ACTIVATE",
+      "reason": null
+    },
+    {
+      "part_number": "95120032347",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|376022240555|0",
+      "classification": "READY_TO_ACTIVATE",
+      "reason": null
+    },
+    {
+      "part_number": "96459457588",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|166244144180|0",
+      "classification": "READY_TO_ACTIVATE",
+      "reason": null
+    },
+    {
+      "part_number": "96459457845",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|155680217092|0",
+      "classification": "READY_TO_ACTIVATE",
+      "reason": null
+    },
+    {
+      "part_number": "96910032607",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|306351700727|0",
+      "classification": "READY_TO_ACTIVATE",
+      "reason": null
+    },
+    {
+      "part_number": "96910032607",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|356111752257|0",
+      "classification": "READY_TO_ACTIVATE",
+      "reason": null
+    },
+    {
+      "part_number": "99910030647",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|306351701414|0",
+      "classification": "READY_TO_ACTIVATE",
+      "reason": null
+    },
+    {
+      "part_number": "99910030647",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|356111753578|0",
+      "classification": "READY_TO_ACTIVATE",
+      "reason": null
+    },
+    {
+      "part_number": "00009981000",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|155379735563|0",
+      "classification": "READY_TO_ACTIVATE",
+      "reason": null
+    },
+    {
+      "part_number": "11074007000",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|155087365997|0",
+      "classification": "READY_TO_ACTIVATE",
+      "reason": null
+    },
+    {
+      "part_number": "41287914300",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|376022443509|0",
+      "classification": "READY_TO_ACTIVATE",
+      "reason": null
+    },
+    {
+      "part_number": "41470343004",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|356116944943|0",
+      "classification": "READY_TO_ACTIVATE",
+      "reason": null
+    },
+    {
+      "part_number": "42011211100",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|165619011137|0",
+      "classification": "READY_TO_ACTIVATE",
+      "reason": null
+    },
+    {
+      "part_number": "42211219400",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|165610882060|0",
+      "classification": "READY_TO_ACTIVATE",
+      "reason": null
+    },
+    {
+      "part_number": "61407034930",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|356116749316|0",
+      "classification": "READY_TO_ACTIVATE",
+      "reason": null
+    },
+    {
+      "part_number": "63017068800",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|376084883949|0",
+      "classification": "READY_TO_ACTIVATE",
+      "reason": null
+    },
+    {
+      "part_number": "63096090200",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|356606832291|0",
+      "classification": "READY_TO_ACTIVATE",
+      "reason": null
+    },
+    {
+      "part_number": "63207035121",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|375766951177|0",
+      "classification": "READY_TO_ACTIVATE",
+      "reason": null
+    },
+    {
+      "part_number": "63647035100",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|357647914002|0",
+      "classification": "READY_TO_ACTIVATE",
+      "reason": null
+    },
+    {
+      "part_number": "63757042110",
+      "marketplace": "EBAY_NL",
+      "item_id": "v1|113954298026|0",
+      "classification": "READY_TO_ACTIVATE",
+      "reason": null
+    },
+    {
+      "part_number": "93236300200",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|297411091514|0",
+      "classification": "READY_TO_ACTIVATE",
+      "reason": null
+    },
+    {
+      "part_number": "93236300200",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|356116629408|0",
+      "classification": "READY_TO_ACTIVATE",
+      "reason": null
+    },
+    {
+      "part_number": "96459451670",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|297411041824|0",
+      "classification": "READY_TO_ACTIVATE",
+      "reason": null
+    },
+    {
+      "part_number": "96459451670",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|375687888664|0",
+      "classification": "READY_TO_ACTIVATE",
+      "reason": null
+    },
+    {
+      "part_number": "96459487591",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|166261526618|0",
+      "classification": "READY_TO_ACTIVATE",
+      "reason": null
+    },
+    {
+      "part_number": "96459487591",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|297410996257|0",
+      "classification": "READY_TO_ACTIVATE",
+      "reason": null
+    },
+    {
+      "part_number": "00009981003",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|165908485172|0",
+      "classification": "READY_TO_ACTIVATE",
+      "reason": null
+    },
+    {
+      "part_number": "00009981003",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|376023169792|0",
+      "classification": "READY_TO_ACTIVATE",
+      "reason": null
+    },
+    {
+      "part_number": "11411625801",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|356607323197|0",
+      "classification": "READY_TO_ACTIVATE",
+      "reason": null
+    },
+    {
+      "part_number": "41281402800",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|375376371350|0",
+      "classification": "READY_TO_ACTIVATE",
+      "reason": null
+    },
+    {
+      "part_number": "41440302002",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|375806981762|0",
+      "classification": "READY_TO_ACTIVATE",
+      "reason": null
+    },
+    {
+      "part_number": "41441901111",
+      "marketplace": "EBAY_NL",
+      "item_id": "v1|800234176823|0",
+      "classification": "READY_TO_ACTIVATE",
+      "reason": null
+    },
+    {
+      "part_number": "41444051000",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|356116936556|0",
+      "classification": "READY_TO_ACTIVATE",
+      "reason": null
+    },
+    {
+      "part_number": "41471290905",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|375784769787|0",
+      "classification": "READY_TO_ACTIVATE",
+      "reason": null
+    },
+    {
+      "part_number": "41491214701",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|357034599477|0",
+      "classification": "READY_TO_ACTIVATE",
+      "reason": null
+    },
+    {
+      "part_number": "41491214702",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|376022429282|0",
+      "classification": "READY_TO_ACTIVATE",
+      "reason": null
+    },
+    {
+      "part_number": "41491290904",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|376022429363|0",
+      "classification": "READY_TO_ACTIVATE",
+      "reason": null
+    },
+    {
+      "part_number": "42011223000",
+      "marketplace": "EBAY_NL",
+      "item_id": "v1|374891192417|0",
+      "classification": "READY_TO_ACTIVATE",
+      "reason": null
+    },
+    {
+      "part_number": "49500070801",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|356116759296|0",
+      "classification": "READY_TO_ACTIVATE",
+      "reason": null
+    },
+    {
+      "part_number": "61407088900",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|375691525738|0",
+      "classification": "READY_TO_ACTIVATE",
+      "reason": null
+    },
+    {
+      "part_number": "61657641600",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|376142134093|0",
+      "classification": "READY_TO_ACTIVATE",
+      "reason": null
+    },
+    {
+      "part_number": "63387035110",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|375691493180|0",
+      "classification": "READY_TO_ACTIVATE",
+      "reason": null
+    },
+    {
+      "part_number": "63407800601",
+      "marketplace": "EBAY_NL",
+      "item_id": "v1|277074491547|0",
+      "classification": "READY_TO_ACTIVATE",
+      "reason": null
+    },
+    {
+      "part_number": "63407800601",
+      "marketplace": "EBAY_NL",
+      "item_id": "v1|960023984694|0",
+      "classification": "READY_TO_ACTIVATE",
+      "reason": null
+    },
+    {
+      "part_number": "63757803000",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|356116686462|0",
+      "classification": "READY_TO_ACTIVATE",
+      "reason": null
+    },
+    {
+      "part_number": "92960211694",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|297411090149|0",
+      "classification": "READY_TO_ACTIVATE",
+      "reason": null
+    },
+    {
+      "part_number": "92960211694",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|375691442107|0",
+      "classification": "READY_TO_ACTIVATE",
+      "reason": null
+    },
+    {
+      "part_number": "95030036321",
+      "marketplace": "EBAY_NL",
+      "item_id": "v1|205447285875|0",
+      "classification": "READY_TO_ACTIVATE",
+      "reason": null
+    },
+    {
+      "part_number": "95330030000",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|297411037129|0",
+      "classification": "READY_TO_ACTIVATE",
+      "reason": null
+    },
+    {
+      "part_number": "95330030000",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|356606758750|0",
+      "classification": "READY_TO_ACTIVATE",
+      "reason": null
+    },
+    {
+      "part_number": "96459457532",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|306351725409|0",
+      "classification": "READY_TO_ACTIVATE",
+      "reason": null
+    },
+    {
+      "part_number": "96459457532",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|356111749833|0",
+      "classification": "READY_TO_ACTIVATE",
+      "reason": null
+    },
+    {
+      "part_number": "96459457567",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|297411044940|0",
+      "classification": "READY_TO_ACTIVATE",
+      "reason": null
+    },
+    {
+      "part_number": "96459457567",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|356111750147|0",
+      "classification": "READY_TO_ACTIVATE",
+      "reason": null
+    },
+    {
+      "part_number": "96459457980",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|155697495386|0",
+      "classification": "READY_TO_ACTIVATE",
+      "reason": null
+    },
+    {
+      "part_number": "96459487402",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|297410995031|0",
+      "classification": "READY_TO_ACTIVATE",
+      "reason": null
+    },
+    {
+      "part_number": "96529451620",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|306351700361|0",
+      "classification": "READY_TO_ACTIVATE",
+      "reason": null
+    },
+    {
+      "part_number": "96529451620",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|356639814226|0",
+      "classification": "READY_TO_ACTIVATE",
+      "reason": null
+    },
+    {
+      "part_number": "00009927105",
+      "marketplace": "EBAY_NL",
+      "item_id": "v1|336191390436|0",
+      "classification": "READY_TO_ACTIVATE",
+      "reason": null
+    },
+    {
+      "part_number": "00009975524",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|375937262350|0",
+      "classification": "READY_TO_ACTIVATE",
+      "reason": null
+    },
+    {
+      "part_number": "00009975524",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|357648110333|0",
+      "classification": "READY_TO_ACTIVATE",
+      "reason": null
+    },
+    {
+      "part_number": "11067918600",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|166765577487|0",
+      "classification": "READY_TO_ACTIVATE",
+      "reason": null
+    },
+    {
+      "part_number": "11206567700",
+      "marketplace": "EBAY_NL",
+      "item_id": "v1|266955285141|0",
+      "classification": "READY_TO_ACTIVATE",
+      "reason": null
+    },
+    {
+      "part_number": "11301214700",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|375691774848|0",
+      "classification": "READY_TO_ACTIVATE",
+      "reason": null
+    },
+    {
+      "part_number": "11301290900",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|375784764434|0",
+      "classification": "READY_TO_ACTIVATE",
+      "reason": null
+    },
+    {
+      "part_number": "12061627900",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|155106138683|0",
+      "classification": "READY_TO_ACTIVATE",
+      "reason": null
+    },
+    {
+      "part_number": "41161411700",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|155097045543|0",
+      "classification": "READY_TO_ACTIVATE",
+      "reason": null
+    },
+    {
+      "part_number": "41161411700",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|356607152814|0",
+      "classification": "READY_TO_ACTIVATE",
+      "reason": null
+    },
+    {
+      "part_number": "41161490500",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|165602574139|0",
+      "classification": "READY_TO_ACTIVATE",
+      "reason": null
+    },
+    {
+      "part_number": "41161490600",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|155097056879|0",
+      "classification": "READY_TO_ACTIVATE",
+      "reason": null
+    },
+    {
+      "part_number": "41161490600",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|356283003333|0",
+      "classification": "READY_TO_ACTIVATE",
+      "reason": null
+    },
+    {
+      "part_number": "41164007150",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|155095919753|0",
+      "classification": "READY_TO_ACTIVATE",
+      "reason": null
+    },
+    {
+      "part_number": "41191411700",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|375691694754|0",
+      "classification": "READY_TO_ACTIVATE",
+      "reason": null
+    },
+    {
+      "part_number": "41306401405",
+      "marketplace": "EBAY_NL",
+      "item_id": "v1|395704476875|0",
+      "classification": "READY_TO_ACTIVATE",
+      "reason": null
+    },
+    {
+      "part_number": "41340343003",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|375691679253|0",
+      "classification": "READY_TO_ACTIVATE",
+      "reason": null
+    },
+    {
+      "part_number": "41471200654",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|375700993421|0",
+      "classification": "READY_TO_ACTIVATE",
+      "reason": null
+    },
+    {
+      "part_number": "41480201200",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|356116919759|0",
+      "classification": "READY_TO_ACTIVATE",
+      "reason": null
+    },
+    {
+      "part_number": "41484403002",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|376153904856|0",
+      "classification": "READY_TO_ACTIVATE",
+      "reason": null
+    },
+    {
+      "part_number": "41484403002",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|376307132459|0",
+      "classification": "READY_TO_ACTIVATE",
+      "reason": null
+    },
+    {
+      "part_number": "41487908350",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|375960603190|0",
+      "classification": "READY_TO_ACTIVATE",
+      "reason": null
+    },
+    {
+      "part_number": "41487908351",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|376022429040|0",
+      "classification": "READY_TO_ACTIVATE",
+      "reason": null
+    },
+    {
+      "part_number": "41487914300",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|376022429067|0",
+      "classification": "READY_TO_ACTIVATE",
+      "reason": null
+    },
+    {
+      "part_number": "42037084100",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|376564933673|0",
+      "classification": "READY_TO_ACTIVATE",
+      "reason": null
+    },
+    {
+      "part_number": "42241622600",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|165614435487|0",
+      "classification": "READY_TO_ACTIVATE",
+      "reason": null
+    },
+    {
+      "part_number": "42241622600",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|356607041624|0",
+      "classification": "READY_TO_ACTIVATE",
+      "reason": null
+    },
+    {
+      "part_number": "42261823600",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|155111696345|0",
+      "classification": "READY_TO_ACTIVATE",
+      "reason": null
+    },
+    {
+      "part_number": "42267105903",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|375691611544|0",
+      "classification": "READY_TO_ACTIVATE",
+      "reason": null
+    },
+    {
+      "part_number": "42267929102",
+      "marketplace": "EBAY_NL",
+      "item_id": "v1|174203136775|0",
+      "classification": "READY_TO_ACTIVATE",
+      "reason": null
+    },
+    {
+      "part_number": "42271490606",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|165622678668|0",
+      "classification": "READY_TO_ACTIVATE",
+      "reason": null
+    },
+    {
+      "part_number": "42371401003",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|356154957011|0",
+      "classification": "READY_TO_ACTIVATE",
+      "reason": null
+    },
+    {
+      "part_number": "43111627805",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|155134903267|0",
+      "classification": "READY_TO_ACTIVATE",
+      "reason": null
+    },
+    {
+      "part_number": "46027302600",
+      "marketplace": "EBAY_NL",
+      "item_id": "v1|276667143578|0",
+      "classification": "READY_TO_ACTIVATE",
+      "reason": null
+    },
+    {
+      "part_number": "46027302600",
+      "marketplace": "EBAY_NL",
+      "item_id": "v1|137983887423|0",
+      "classification": "READY_TO_ACTIVATE",
+      "reason": null
+    },
+    {
+      "part_number": "48590842600",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|356138350605|0",
+      "classification": "READY_TO_ACTIVATE",
+      "reason": null
+    },
+    {
+      "part_number": "48596408400",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|375691542672|0",
+      "classification": "READY_TO_ACTIVATE",
+      "reason": null
+    },
+    {
+      "part_number": "48596419400",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|165865725882|0",
+      "classification": "READY_TO_ACTIVATE",
+      "reason": null
+    },
+    {
+      "part_number": "48596419400",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|356370593342|0",
+      "classification": "READY_TO_ACTIVATE",
+      "reason": null
+    },
+    {
+      "part_number": "48607301100",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|356677873546|0",
+      "classification": "READY_TO_ACTIVATE",
+      "reason": null
+    },
+    {
+      "part_number": "49500071008",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|155106242016|0",
+      "classification": "READY_TO_ACTIVATE",
+      "reason": null
+    },
+    {
+      "part_number": "49500071008",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|375691533040|0",
+      "classification": "READY_TO_ACTIVATE",
+      "reason": null
+    }
+  ],
+  "imported": [
+    {
+      "part_number": "41806407301",
+      "marketplace": "EBAY_NL",
+      "item_id": "v1|336787733385|0",
+      "affiliate_url": "https://www.ebay.nl/itm/336787733385?_skw=4180+640+7301&hash=item4e6a1cfb89%3Ag%3AcQsAAeSwGDRqoli8&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049",
+      "seller_name": "qianqianstore",
+      "brand": "Unbranded",
+      "new_part": true
+    },
+    {
+      "part_number": "41806407301",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|336787733473|0",
+      "affiliate_url": "https://www.ebay.de/itm/336787733473?_skw=4180+640+7301&hash=item4e6a1cfbe1%3Ag%3AOccAAeSwy0lqoli%7E&amdata=enc%3AAQAMAAAA8DjpraP0y%2FlFjxwOn%2FEnhiJJCwY8Gtv%2BErn71Xk4WmhGlcrcVENPpkSOBIMqdv2R01TxywbNjN2l2wpBItaURTn7xeE2BDXZfYYFhLLnezLnoTeg%2Fpl3slwRyOgB7Y6N0T7yPhswNgyH5Xxk6MUbVoQ1gmYEq29A8TPgQm6nIkknHYVd%2FKTduMDxmcpv4u1nYqHzJ%2BNmGAbMMS0Zh9Z4X0DRRUXkv1hL%2Bs0rIbNWYZgixXwEEZsy46lbQ1M1KKvZIzd3FDfW3y75DYgrN4ErOWcK%2BdLit62%2FqSKUXepBuM3ic4CYe6kUTaF5UpcSmFp7rw%3D%3D&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+      "seller_name": "sincerelysales99",
+      "brand": "Unbranded",
+      "new_part": true
+    },
+    {
+      "part_number": "41377107136",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|356116962250|0",
+      "affiliate_url": "https://www.ebay.de/itm/356116962250?_skw=4137+710+7136&hash=item52ea399bca%3Ag%3A4HIAAeSwN2FoJZ2v&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+      "seller_name": "kubtec-performance*",
+      "brand": "STIHL",
+      "new_part": true
+    },
+    {
+      "part_number": "41800200201",
+      "marketplace": "EBAY_NL",
+      "item_id": "v1|257904363953|0",
+      "affiliate_url": "https://www.ebay.nl/itm/257904363953?_skw=4180+020+0201&hash=item3c0c4c49b1%3Ag%3AJxoAAeSwOU9rJVKR&amdata=enc%3AAQAMAAAA8DjpraP0y%2FlFjxwOn%2FEnhiJU93J8UAGVGEUbpxVaoJ9MPgWG0NbUGuMaEZOU%2FAhsbDYDcy1jcZrnErhwGizVEhaq6ACAR6gkhV4XCHOuCavY88MzLnzBNZTUll%2BgDH69DSJwkUACjHnwVJpP%2FSz5zaeqX245gFMfYALXzTZINM%2B9KHlooNKRrnyFmtNx2dHi7eBXUiRNOnzwz%2B%2FDPQihK%2B9AN7qyADGcUmOqKm2PvPC%2FILv0bztYeff0rrxt0hJEfQ7DrAtCutKofgrTWrVZJMvxRgIKv5iuU2Uq6SETEifhnozhAUPopiWCxWgLZqfN5A%3D%3D&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049",
+      "seller_name": "newgardenstore",
+      "brand": "Stihl",
+      "new_part": true
+    },
+    {
+      "part_number": "41801829501",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|375351742950|0",
+      "affiliate_url": "https://www.ebay.de/itm/375351742950?_skw=4180+182+9501&hash=item5764b511e6%3Ag%3AcKgAAeSwKQ1osT4I&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+      "seller_name": "kubtec-performance*",
+      "brand": "STIHL",
+      "new_part": true
+    },
+    {
+      "part_number": "11401216600",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|155356302399|0",
+      "affiliate_url": "https://www.ebay.de/itm/155356302399?_skw=1140+121+6600&hash=item242bf50c3f%3Ag%3ALp4AAOSwrlpjwQ6f&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+      "seller_name": "hamohg",
+      "brand": "STIHL",
+      "new_part": true
+    },
+    {
+      "part_number": "11401216602",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|155356281028|0",
+      "affiliate_url": "https://www.ebay.de/itm/155356281028?_skw=1140+121+6602&hash=item242bf4b8c4%3Ag%3A5zAAAOSw40ljwQny&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+      "seller_name": "hamohg",
+      "brand": "STIHL",
+      "new_part": true
+    },
+    {
+      "part_number": "11400801626",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|351991392594|0",
+      "affiliate_url": "https://www.ebay.de/itm/351991392594?_skw=1140+080+1626&hash=item51f4526952%3Ag%3AjQMAAeSwTDFosT4m&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+      "seller_name": "kubtec-performance*",
+      "brand": "STIHL",
+      "new_part": true
+    },
+    {
+      "part_number": "11400801632",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|356117064946|0",
+      "affiliate_url": "https://www.ebay.de/itm/356117064946?_skw=1140+080+1632&hash=item52ea3b2cf2%3Ag%3AiGEAAeSwQV1oJYtl&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+      "seller_name": "kubtec-performance*",
+      "brand": "STIHL",
+      "new_part": true
+    },
+    {
+      "part_number": "11401208350",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|165883473801|0",
+      "affiliate_url": "https://www.ebay.de/itm/165883473801?_skw=1140+120+8350&hash=item269f6cef89%3Ag%3AaMIAAOSw02tjwQqm&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+      "seller_name": "hamohg",
+      "brand": "STIHL",
+      "new_part": true
+    },
+    {
+      "part_number": "11401216603",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|165941922146|0",
+      "affiliate_url": "https://www.ebay.de/itm/165941922146?_skw=1140+121+6603&hash=item26a2e8c962%3Ag%3AircAAOSwK-Fj7gtu&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+      "seller_name": "hamohg",
+      "brand": "Stihl",
+      "new_part": true
+    },
+    {
+      "part_number": "11241605000",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|155400519460|0",
+      "affiliate_url": "https://www.ebay.de/itm/155400519460?_skw=1124+160+5000&hash=item242e97bf24%3Ag%3AsHYAAOSwdldj5QHH&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+      "seller_name": "hamohg",
+      "brand": "Stihl",
+      "new_part": true
+    },
+    {
+      "part_number": "11254481201",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|155101375028|0",
+      "affiliate_url": "https://www.ebay.de/itm/155101375028?_skw=1125+448+1201&hash=item241cc32a34%3Ag%3ApZkAAOSwtChi6RDn&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+      "seller_name": "hamohg",
+      "brand": "STIHL",
+      "new_part": true
+    },
+    {
+      "part_number": "93070210180",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|306351766436|0",
+      "affiliate_url": "https://www.ebay.de/itm/306351766436?_skw=9307+021+0180&hash=item4753fcfba4%3Ag%3AzYkAAeSwT5NoTW4E&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+      "seller_name": "schlepper-teile-shop",
+      "brand": "Stihl",
+      "new_part": true
+    },
+    {
+      "part_number": "93070210180",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|376564877941|0",
+      "affiliate_url": "https://www.ebay.de/itm/376564877941?_skw=9307+021+0180&hash=item57ad040a75%3Ag%3AfSQAAeSwqAloz5Ju&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+      "seller_name": "kubtec-performance*",
+      "brand": "Stihl",
+      "new_part": true
+    },
+    {
+      "part_number": "61037047910",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|376022340160|0",
+      "affiliate_url": "https://www.ebay.de/itm/376022340160?_skw=6103+704+7910&hash=item578cad9240%3Ag%3ABqkAAeSw2exoJaID&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+      "seller_name": "kubtec-performance*",
+      "brand": "STIHL",
+      "new_part": true
+    },
+    {
+      "part_number": "93070200120",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|297411090802|0",
+      "affiliate_url": "https://www.ebay.de/itm/297411090802?_skw=9307+020+0120&hash=item453f151972%3Ag%3A9YkAAeSw8rBoTW32&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+      "seller_name": "schlepper-teile-shop",
+      "brand": "Stihl",
+      "new_part": true
+    },
+    {
+      "part_number": "93070200120",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|356116629007|0",
+      "affiliate_url": "https://www.ebay.de/itm/356116629007?_skw=9307+020+0120&hash=item52ea34860f%3Ag%3A66sAAeSwTXRoJbQH&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+      "seller_name": "kubtec-performance*",
+      "brand": "STIHL",
+      "new_part": true
+    },
+    {
+      "part_number": "96459457501",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|166240783490|0",
+      "affiliate_url": "https://www.ebay.de/itm/166240783490?_skw=9645+945+7501&hash=item26b4b90c82%3Ag%3AuqoAAOSwAmdku2Ow&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+      "seller_name": "hamohg",
+      "brand": "STIHL",
+      "new_part": true
+    },
+    {
+      "part_number": "92910200220",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|297411089164|0",
+      "affiliate_url": "https://www.ebay.de/itm/297411089164?_skw=9291+020+0220&hash=item453f15130c%3Ag%3Atd0AAeSwzH1oTW3p&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+      "seller_name": "schlepper-teile-shop",
+      "brand": "Stihl",
+      "new_part": true
+    },
+    {
+      "part_number": "92910200220",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|356283006236|0",
+      "affiliate_url": "https://www.ebay.de/itm/356283006236?_skw=9291+020+0220&hash=item52f41f3d1c%3Ag%3AIngAAeSwGqNoJatR&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+      "seller_name": "kubtec-performance*",
+      "brand": "STIHL",
+      "new_part": true
+    },
+    {
+      "part_number": "63757088000",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|375295372736|0",
+      "affiliate_url": "https://www.ebay.de/itm/375295372736?_skw=6375+708+8000&hash=item576158edc0%3Ag%3AcpIAAeSw6a5osT8a&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+      "seller_name": "kubtec-performance*",
+      "brand": "STIHL",
+      "new_part": true
+    },
+    {
+      "part_number": "93090210180",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|155367627756|0",
+      "affiliate_url": "https://www.ebay.de/itm/155367627756?_skw=9309+021+0180&hash=item242ca1dbec%3Ag%3AP4EAAOSwunpjyU0j&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+      "seller_name": "hamohg",
+      "brand": "STIHL",
+      "new_part": true
+    },
+    {
+      "part_number": "93306300180",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|306351766686|0",
+      "affiliate_url": "https://www.ebay.de/itm/306351766686?_skw=9330+630+0180&hash=item4753fcfc9e%3Ag%3A830AAeSwRidoTW7e&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+      "seller_name": "schlepper-teile-shop",
+      "brand": "Stihl",
+      "new_part": true
+    },
+    {
+      "part_number": "93306300180",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|356116629533|0",
+      "affiliate_url": "https://www.ebay.de/itm/356116629533?_skw=9330+630+0180&hash=item52ea34881d%3Ag%3AMKIAAeSwlZpoJbSA&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+      "seller_name": "kubtec-performance*",
+      "brand": "STIHL",
+      "new_part": true
+    },
+    {
+      "part_number": "93306300120",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|376022234716|0",
+      "affiliate_url": "https://www.ebay.de/itm/376022234716?_skw=9330+630+0120&hash=item578cabf65c%3Ag%3AAgEAAeSw1ERosV3t&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+      "seller_name": "kubtec-performance*",
+      "brand": "STIHL",
+      "new_part": true
+    },
+    {
+      "part_number": "93070100140",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|356116628948|0",
+      "affiliate_url": "https://www.ebay.de/itm/356116628948?_skw=9307+010+0140&hash=item52ea3485d4%3Ag%3AF7MAAeSwwnJoJbR5&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+      "seller_name": "kubtec-performance*",
+      "brand": "STIHL",
+      "new_part": true
+    },
+    {
+      "part_number": "93070100140",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|297411090776|0",
+      "affiliate_url": "https://www.ebay.de/itm/297411090776?_skw=9307+010+0140&hash=item453f151958%3Ag%3AUGkAAeSw%7EpdoTW4A&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+      "seller_name": "schlepper-teile-shop",
+      "brand": "Stihl",
+      "new_part": true
+    },
+    {
+      "part_number": "61707631000",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|375691511480|0",
+      "affiliate_url": "https://www.ebay.de/itm/375691511480?_skw=6170+763+1000&hash=item5778f586b8%3Ag%3AjsEAAeSwo-RphKHW&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+      "seller_name": "kubtec-performance*",
+      "brand": "STIHL",
+      "new_part": true
+    },
+    {
+      "part_number": "96459457520",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|155697486974|0",
+      "affiliate_url": "https://www.ebay.de/itm/155697486974?_skw=9645+945+7520&hash=item24404b1c7e%3Ag%3AMv8AAOSwlONkyPeS&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+      "seller_name": "hamohg",
+      "brand": "STIHL",
+      "new_part": true
+    },
+    {
+      "part_number": "96459457520",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|297411043749|0",
+      "affiliate_url": "https://www.ebay.de/itm/297411043749?_skw=9645+945+7520&hash=item453f1461a5%3Ag%3A4QQAAeSwRHhosVzp&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+      "seller_name": "schlepper-teile-shop",
+      "brand": "Stihl",
+      "new_part": true
+    },
+    {
+      "part_number": "61700290500",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|376413975522|0",
+      "affiliate_url": "https://www.ebay.de/itm/376413975522?_skw=6170+029+0500&hash=item57a40573e2%3Ag%3AasgAAeSwAMloeioT&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+      "seller_name": "kubtec-performance*",
+      "brand": "Stihl",
+      "new_part": true
+    },
+    {
+      "part_number": "41401223600",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|376022450510|0",
+      "affiliate_url": "https://www.ebay.de/itm/376022450510?_skw=4140+122+3600&hash=item578caf414e%3Ag%3AG%7EIAAeSwY7VoJauN&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+      "seller_name": "kubtec-performance*",
+      "brand": "STIHL",
+      "new_part": true
+    },
+    {
+      "part_number": "96459457699",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|297410992765|0",
+      "affiliate_url": "https://www.ebay.de/itm/297410992765?_skw=9645+945+7699&hash=item453f139a7d%3Ag%3AviQAAeSw2-poTWLW&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+      "seller_name": "schlepper-teile-shop",
+      "brand": "Stihl",
+      "new_part": true
+    },
+    {
+      "part_number": "96459457699",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|356111750461|0",
+      "affiliate_url": "https://www.ebay.de/itm/356111750461?_skw=9645+945+7699&hash=item52e9ea153d%3Ag%3A0uoAAeSwdlxoJbUQ&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+      "seller_name": "kubtec-performance*",
+      "brand": "STIHL",
+      "new_part": true
+    },
+    {
+      "part_number": "61704370800",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|376022287852|0",
+      "affiliate_url": "https://www.ebay.de/itm/376022287852?_skw=6170+437+0800&hash=item578cacc5ec%3Ag%3AePQAAeSwyJVoJaMT&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+      "seller_name": "kubtec-performance*",
+      "brand": "STIHL",
+      "new_part": true
+    },
+    {
+      "part_number": "61707031920",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|356440624752|0",
+      "affiliate_url": "https://www.ebay.de/itm/356440624752?_skw=6170+703+1920&hash=item52fd844e70%3Ag%3ApecAAeSw84JoJao7&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+      "seller_name": "kubtec-performance*",
+      "brand": "STIHL",
+      "new_part": true
+    },
+    {
+      "part_number": "61707630910",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|376022288283|0",
+      "affiliate_url": "https://www.ebay.de/itm/376022288283?_skw=6170+763+0910&hash=item578cacc79b%3Ag%3A6dUAAeSw6rloJaPP&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+      "seller_name": "kubtec-performance*",
+      "brand": "STIHL",
+      "new_part": true
+    },
+    {
+      "part_number": "61707633010",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|376307138820|0",
+      "affiliate_url": "https://www.ebay.de/itm/376307138820?_skw=6170+763+3010&hash=item579da74104%3Ag%3AKHIAAeSwQgBoQJmh&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+      "seller_name": "kubtec-performance*",
+      "brand": "Stihl",
+      "new_part": true
+    },
+    {
+      "part_number": "92890210190",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|155409923473|0",
+      "affiliate_url": "https://www.ebay.de/itm/155409923473?_skw=9289+021+0190&hash=item242f273d91%3Ag%3A-qMAAOSwnN9j7MqB&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+      "seller_name": "hamohg",
+      "brand": "Stihl",
+      "new_part": true
+    },
+    {
+      "part_number": "93070200200",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|376307201370|0",
+      "affiliate_url": "https://www.ebay.de/itm/376307201370?_skw=9307+020+0200&hash=item579da8355a%3Ag%3An48AAeSwFy9oQJ2A&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+      "seller_name": "kubtec-performance*",
+      "brand": "Stihl",
+      "new_part": true
+    },
+    {
+      "part_number": "93216300200",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|297411091207|0",
+      "affiliate_url": "https://www.ebay.de/itm/297411091207?_skw=9321+630+0200&hash=item453f151b07%3Ag%3A9kQAAeSw8rBoTW5G&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+      "seller_name": "schlepper-teile-shop",
+      "brand": "Stihl",
+      "new_part": true
+    },
+    {
+      "part_number": "93216300200",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|375691443367|0",
+      "affiliate_url": "https://www.ebay.de/itm/375691443367?_skw=9321+630+0200&hash=item5778f47ca7%3Ag%3AT-cAAeSwuAtoJbR1&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+      "seller_name": "kubtec-performance*",
+      "brand": "STIHL",
+      "new_part": true
+    },
+    {
+      "part_number": "94856482044",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|356556468160|0",
+      "affiliate_url": "https://www.ebay.de/itm/356556468160?_skw=9485+648+2044&hash=item53046befc0%3Ag%3AZasAAeSwqzpoJaCE&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+      "seller_name": "kubtec-performance*",
+      "brand": "STIHL",
+      "new_part": true
+    },
+    {
+      "part_number": "94856482044",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|297411058577|0",
+      "affiliate_url": "https://www.ebay.de/itm/297411058577?_skw=9485+648+2044&hash=item453f149b91%3Ag%3AvJkAAeSw6aZoTWk-&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+      "seller_name": "schlepper-teile-shop",
+      "brand": "Stihl",
+      "new_part": true
+    },
+    {
+      "part_number": "60007092000",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|375801866060|0",
+      "affiliate_url": "https://www.ebay.de/itm/375801866060?_skw=6000+709+2000&hash=item577f89674c%3Ag%3ApOAAAeSwrwJosUKi&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+      "seller_name": "kubtec-performance*",
+      "brand": "STIHL",
+      "new_part": true
+    },
+    {
+      "part_number": "99910030546",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|306351701349|0",
+      "affiliate_url": "https://www.ebay.de/itm/306351701349?_skw=9991+003+0546&hash=item4753fbfd65%3Ag%3A0jkAAeSwbMZoTWOC&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+      "seller_name": "schlepper-teile-shop",
+      "brand": "Stihl",
+      "new_part": true
+    },
+    {
+      "part_number": "99910030546",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|356606759863|0",
+      "affiliate_url": "https://www.ebay.de/itm/356606759863?_skw=9991+003+0546&hash=item53076b53b7%3Ag%3AaRIAAeSw92doJaD6&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+      "seller_name": "kubtec-performance*",
+      "brand": "STIHL",
+      "new_part": true
+    },
+    {
+      "part_number": "61657633011",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|356370593488|0",
+      "affiliate_url": "https://www.ebay.de/itm/356370593488?_skw=6165+763+3011&hash=item52f957b6d0%3Ag%3A8A0AAeSwQV1oJarH&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+      "seller_name": "kubtec-performance*",
+      "brand": "STIHL",
+      "new_part": true
+    },
+    {
+      "part_number": "63387034900",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|375844510202|0",
+      "affiliate_url": "https://www.ebay.de/itm/375844510202?_skw=6338+703+4900&hash=item57821419fa%3Ag%3AjjQAAeSwdIhosUJg&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+      "seller_name": "kubtec-performance*",
+      "brand": "STIHL",
+      "new_part": true
+    },
+    {
+      "part_number": "49155050102",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|375691532855|0",
+      "affiliate_url": "https://www.ebay.de/itm/375691532855?_skw=4915+505+0102&hash=item5778f5da37%3Ag%3AwSsAAeSwuAtoJZDf&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+      "seller_name": "kubtec-performance*",
+      "brand": "STIHL",
+      "new_part": true
+    },
+    {
+      "part_number": "61707034900",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|375713577916|0",
+      "affiliate_url": "https://www.ebay.de/itm/375713577916?_skw=6170+703+4900&hash=item577a463bbc%3Ag%3AWdwAAeSwkXVoJYp7&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+      "seller_name": "kubtec-performance*",
+      "brand": "STIHL",
+      "new_part": true
+    },
+    {
+      "part_number": "93100210180",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|376153906628|0",
+      "affiliate_url": "https://www.ebay.de/itm/376153906628?_skw=9310+021+0180&hash=item5794851dc4%3Ag%3AxEIAAeSwGt5n-L1o&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+      "seller_name": "kubtec-performance*",
+      "brand": "Stihl",
+      "new_part": true
+    },
+    {
+      "part_number": "61657633000",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|356116751929|0",
+      "affiliate_url": "https://www.ebay.de/itm/356116751929?_skw=6165+763+3000&hash=item52ea366639%3Ag%3AorcAAeSwpeJoJY7k&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+      "seller_name": "kubtec-performance*",
+      "brand": "STIHL",
+      "new_part": true
+    },
+    {
+      "part_number": "63507041000",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|900121543978|0",
+      "affiliate_url": "https://www.ebay.de/itm/900121543978?_skw=6350+704+1000&hash=itemd1936cc52a%3Ag%3AohEAAeSwEZNrByl2&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+      "seller_name": "kruse-gartentechnik-petershagen",
+      "brand": "Viking",
+      "new_part": true
+    },
+    {
+      "part_number": "63507041000",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|356116708932|0",
+      "affiliate_url": "https://www.ebay.de/itm/356116708932?_skw=6350+704+1000&hash=item52ea35be44%3Ag%3ACVAAAOSwGitnEkbh&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+      "seller_name": "kubtec-performance*",
+      "brand": "STIHL",
+      "new_part": true
+    },
+    {
+      "part_number": "95030035295",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|355698212504|0",
+      "affiliate_url": "https://www.ebay.de/itm/355698212504?_skw=9503+003+5295&hash=item52d143fe98%3Ag%3A-NEAAeSw2pho5AoG&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+      "seller_name": "kubtec-performance*",
+      "brand": "STIHL",
+      "new_part": true
+    },
+    {
+      "part_number": "99910030548",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|357034886022|0",
+      "affiliate_url": "https://www.ebay.de/itm/357034886022?_skw=9991+003+0548&hash=item5320f00386%3Ag%3ApGAAAeSwoURoQKgC&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+      "seller_name": "kubtec-performance*",
+      "brand": "Stihl",
+      "new_part": true
+    },
+    {
+      "part_number": "61701623700",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|375691505286|0",
+      "affiliate_url": "https://www.ebay.de/itm/375691505286?_skw=6170+162+3700&hash=item5778f56e86%3Ag%3A73UAAeSwpxhoJbWp&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+      "seller_name": "kubtec-performance*",
+      "brand": "STIHL",
+      "new_part": true
+    },
+    {
+      "part_number": "92980211528",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|297411090730|0",
+      "affiliate_url": "https://www.ebay.de/itm/297411090730?_skw=9298+021+1528&hash=item453f15192a%3Ag%3A25IAAeSwWHpoTW4%7E&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+      "seller_name": "schlepper-teile-shop",
+      "brand": "Stihl",
+      "new_part": true
+    },
+    {
+      "part_number": "92980211528",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|356116628823|0",
+      "affiliate_url": "https://www.ebay.de/itm/356116628823?_skw=9298+021+1528&hash=item52ea348557%3Ag%3A01cAAeSw7kBoJbPo&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+      "seller_name": "kubtec-performance*",
+      "brand": "STIHL",
+      "new_part": true
+    },
+    {
+      "part_number": "96459457692",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|297411045776|0",
+      "affiliate_url": "https://www.ebay.de/itm/297411045776?_skw=9645+945+7692&hash=item453f146990%3Ag%3AyGEAAeSwOaZoTWhz&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+      "seller_name": "schlepper-teile-shop",
+      "brand": "Stihl",
+      "new_part": true
+    },
+    {
+      "part_number": "96459457692",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|376022242259|0",
+      "affiliate_url": "https://www.ebay.de/itm/376022242259?_skw=9645+945+7692&hash=item578cac13d3%3Ag%3A%7EtkAAeSwSPRoJaDR&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+      "seller_name": "kubtec-performance*",
+      "brand": "STIHL",
+      "new_part": true
+    },
+    {
+      "part_number": "63387035100",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|356466855870|0",
+      "affiliate_url": "https://www.ebay.de/itm/356466855870?_skw=6338+703+5100&hash=item52ff148fbe%3Ag%3Ag9YAAeSwFy9oJYh0&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+      "seller_name": "kubtec-performance*",
+      "brand": "STIHL",
+      "new_part": true
+    },
+    {
+      "part_number": "63587035100",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|375691480978|0",
+      "affiliate_url": "https://www.ebay.de/itm/375691480978?_skw=6358+703+5100&hash=item5778f50f92%3Ag%3AlhkAAeSwvQZoJbIv&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+      "seller_name": "kubtec-performance*",
+      "brand": "STIHL",
+      "new_part": true
+    },
+    {
+      "part_number": "92890030190",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|306351765361|0",
+      "affiliate_url": "https://www.ebay.de/itm/306351765361?_skw=9289+003+0190&hash=item4753fcf771%3Ag%3A-lAAAeSwvHNoTW1e&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+      "seller_name": "schlepper-teile-shop",
+      "brand": "Stihl",
+      "new_part": true
+    },
+    {
+      "part_number": "92890030190",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|356606756036|0",
+      "affiliate_url": "https://www.ebay.de/itm/356606756036?_skw=9289+003+0190&hash=item53076b44c4%3Ag%3AFUAAAeSwAsdoJaPW&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+      "seller_name": "kubtec-performance*",
+      "brand": "STIHL",
+      "new_part": true
+    },
+    {
+      "part_number": "93400030320",
+      "marketplace": "EBAY_NL",
+      "item_id": "v1|137928123106|0",
+      "affiliate_url": "https://www.ebay.nl/itm/137928123106?_skw=9340+003+0320&hash=item201d2822e2%3Ag%3A6ncAAeSwBe1qB2qt&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049",
+      "seller_name": "gleze.danie",
+      "brand": "STIHL",
+      "new_part": true
+    },
+    {
+      "part_number": "43140071053",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|376022358434|0",
+      "affiliate_url": "https://www.ebay.de/itm/376022358434?_skw=4314+007+1053&hash=item578cadd9a2%3Ag%3AoZsAAeSwTiZoJaMV&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+      "seller_name": "kubtec-performance*",
+      "brand": "STIHL",
+      "new_part": true
+    },
+    {
+      "part_number": "96459451075",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|306351724373|0",
+      "affiliate_url": "https://www.ebay.de/itm/306351724373?_skw=9645+945+1075&hash=item4753fc5755%3Ag%3AhmUAAeSwjAxoTWhV&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+      "seller_name": "schlepper-teile-shop",
+      "brand": "Stihl",
+      "new_part": true
+    },
+    {
+      "part_number": "96459451075",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|356111749349|0",
+      "affiliate_url": "https://www.ebay.de/itm/356111749349?_skw=9645+945+1075&hash=item52e9ea10e5%3Ag%3APyMAAeSwWJdoJbSq&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+      "seller_name": "kubtec-performance*",
+      "brand": "STIHL",
+      "new_part": true
+    },
+    {
+      "part_number": "96459457603",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|166240764584|0",
+      "affiliate_url": "https://www.ebay.de/itm/166240764584?_skw=9645+945+7603&hash=item26b4b8c2a8%3Ag%3Ai1gAAOSw7Hhku14N&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+      "seller_name": "hamohg",
+      "brand": "STIHL",
+      "new_part": true
+    },
+    {
+      "part_number": "63507084500",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|356606841014|0",
+      "affiliate_url": "https://www.ebay.de/itm/356606841014?_skw=6350+708+4500&hash=item53076c90b6%3Ag%3A310AAeSwMtloJZ-Y&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+      "seller_name": "kubtec-performance*",
+      "brand": "STIHL",
+      "new_part": true
+    },
+    {
+      "part_number": "63757035120",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|375691483656|0",
+      "affiliate_url": "https://www.ebay.de/itm/375691483656?_skw=6375+703+5120&hash=item5778f51a08%3Ag%3AmNYAAeSw2LZoJbLm&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+      "seller_name": "kubtec-performance*",
+      "brand": "STIHL",
+      "new_part": true
+    },
+    {
+      "part_number": "96459483046",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|166258012151|0",
+      "affiliate_url": "https://www.ebay.de/itm/166258012151?_skw=9645+948+3046&hash=item26b5bfeff7%3Ag%3Aj-8AAOSwjUFkyPXH&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+      "seller_name": "hamohg",
+      "brand": "STIHL",
+      "new_part": true
+    },
+    {
+      "part_number": "96459483046",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|306351698066|0",
+      "affiliate_url": "https://www.ebay.de/itm/306351698066?_skw=9645+948+3046&hash=item4753fbf092%3Ag%3A7dsAAeSwqetosV2G&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+      "seller_name": "schlepper-teile-shop",
+      "brand": "Stihl",
+      "new_part": true
+    },
+    {
+      "part_number": "96459513341",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|166244132072|0",
+      "affiliate_url": "https://www.ebay.de/itm/166244132072?_skw=9645+951+3341&hash=item26b4ec24e8%3Ag%3AwsQAAOSwM2JkvmGW&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+      "seller_name": "hamohg",
+      "brand": "STIHL",
+      "new_part": true
+    },
+    {
+      "part_number": "00009972201",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|356117164207|0",
+      "affiliate_url": "https://www.ebay.de/itm/356117164207?_skw=0000+997+2201&hash=item52ea3cb0af%3Ag%3AliwAAeSwdshoJYwM&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+      "seller_name": "kubtec-performance*",
+      "brand": "STIHL",
+      "new_part": true
+    },
+    {
+      "part_number": "42031290902",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|356607034069|0",
+      "affiliate_url": "https://www.ebay.de/itm/356607034069?_skw=4203+129+0902&hash=item53076f82d5%3Ag%3AmhsAAeSwEthoJarj&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+      "seller_name": "kubtec-performance*",
+      "brand": "STIHL",
+      "new_part": true
+    },
+    {
+      "part_number": "63507080316",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|356606840583|0",
+      "affiliate_url": "https://www.ebay.de/itm/356606840583?_skw=6350+708+0316&hash=item53076c8f07%3Ag%3AL9AAAeSwQ2tnvW1-&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+      "seller_name": "kubtec-performance*",
+      "brand": "STIHL",
+      "new_part": true
+    },
+    {
+      "part_number": "95170035060",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|155367116078|0",
+      "affiliate_url": "https://www.ebay.de/itm/155367116078?_skw=9517+003+5060&hash=item242c9a0d2e%3Ag%3Ay7oAAOSwbe5jyOxK&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+      "seller_name": "hamohg",
+      "brand": "STIHL",
+      "new_part": true
+    },
+    {
+      "part_number": "62417111220",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|356870519488|0",
+      "affiliate_url": "https://www.ebay.de/itm/356870519488?_skw=6241+711+1220&hash=item531723fac0%3Ag%3AaIoAAeSwzKloG58N&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+      "seller_name": "kubtec-performance*",
+      "brand": "Stihl",
+      "new_part": true
+    },
+    {
+      "part_number": "62417115010",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|375691513436|0",
+      "affiliate_url": "https://www.ebay.de/itm/375691513436?_skw=6241+711+5010&hash=item5778f58e5c%3Ag%3AeWsAAOSwlz9nADBJ&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+      "seller_name": "kubtec-performance*",
+      "brand": "STIHL",
+      "new_part": true
+    },
+    {
+      "part_number": "62417165610",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|375456629498|0",
+      "affiliate_url": "https://www.ebay.de/itm/375456629498?_skw=6241+716+5610&hash=item576af582fa%3Ag%3AqSgAAeSwtnlosUbk&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+      "seller_name": "kubtec-performance*",
+      "brand": "STIHL",
+      "new_part": true
+    },
+    {
+      "part_number": "63387634800",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|375691493764|0",
+      "affiliate_url": "https://www.ebay.de/itm/375691493764?_skw=6338+763+4800&hash=item5778f54184%3Ag%3Azg0AAeSwoZRoJbWM&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+      "seller_name": "kubtec-performance*",
+      "brand": "STIHL",
+      "new_part": true
+    },
+    {
+      "part_number": "63507035105",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|356606839458|0",
+      "affiliate_url": "https://www.ebay.de/itm/356606839458?_skw=6350+703+5105&hash=item53076c8aa2%3Ag%3A2XoAAeSwwBRoJZ%7EO&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+      "seller_name": "kubtec-performance*",
+      "brand": "STIHL",
+      "new_part": true
+    },
+    {
+      "part_number": "63751407290",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|375691483139|0",
+      "affiliate_url": "https://www.ebay.de/itm/375691483139?_skw=6375+140+7290&hash=item5778f51803%3Ag%3ASSAAAeSwIjBoJbLL&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+      "seller_name": "kubtec-performance*",
+      "brand": "STIHL",
+      "new_part": true
+    },
+    {
+      "part_number": "92910213861",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|297425306047|0",
+      "affiliate_url": "https://www.ebay.de/itm/297425306047?_skw=9291+021+3861&hash=item453fee01bf%3Ag%3Aq6EAAeSw%7EfhoVCOW&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+      "seller_name": "schlepper-teile-shop",
+      "brand": "Stihl",
+      "new_part": true
+    },
+    {
+      "part_number": "96300032929",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|357034803918|0",
+      "affiliate_url": "https://www.ebay.de/itm/357034803918?_skw=9630+003+2929&hash=item5320eec2ce%3Ag%3ANtAAAeSwR1BoQKOr&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+      "seller_name": "kubtec-performance*",
+      "brand": "Stihl",
+      "new_part": true
+    },
+    {
+      "part_number": "96459457704",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|306351697645|0",
+      "affiliate_url": "https://www.ebay.de/itm/306351697645?_skw=9645+945+7704&hash=item4753fbeeed%3Ag%3A2%7EUAAeSwlvZoTWKv&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+      "seller_name": "schlepper-teile-shop",
+      "brand": "Stihl",
+      "new_part": true
+    },
+    {
+      "part_number": "96459458588",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|166258023893|0",
+      "affiliate_url": "https://www.ebay.de/itm/166258023893?_skw=9645+945+8588&hash=item26b5c01dd5%3Ag%3AZjAAAOSwl5NkyPfs&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+      "seller_name": "hamohg",
+      "brand": "STIHL",
+      "new_part": true
+    },
+    {
+      "part_number": "99910030556",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|306351701383|0",
+      "affiliate_url": "https://www.ebay.de/itm/306351701383?_skw=9991+003+0556&hash=item4753fbfd87%3Ag%3A3scAAeSwOIhoTWOI&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+      "seller_name": "schlepper-teile-shop",
+      "brand": "Stihl",
+      "new_part": true
+    },
+    {
+      "part_number": "99910030556",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|375687894104|0",
+      "affiliate_url": "https://www.ebay.de/itm/375687894104?_skw=9991+003+0556&hash=item5778be5458%3Ag%3Av4gAAeSwH2JoJbVf&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+      "seller_name": "kubtec-performance*",
+      "brand": "STIHL",
+      "new_part": true
+    },
+    {
+      "part_number": "11101214800",
+      "marketplace": "EBAY_NL",
+      "item_id": "v1|185228919568|0",
+      "affiliate_url": "https://www.ebay.nl/itm/185228919568?_skw=1110+121+4800&hash=item2b20810310%3Ag%3AFBwAAOSwoLFeoAEk&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049",
+      "seller_name": "klaus580117",
+      "brand": "STIHL",
+      "new_part": true
+    },
+    {
+      "part_number": "11101214800",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|185228919568|0",
+      "affiliate_url": "https://www.ebay.de/itm/185228919568?_skw=1110+121+4800&hash=item2b20810310%3Ag%3AFBwAAOSwoLFeoAEk&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+      "seller_name": "klaus580117",
+      "brand": "STIHL",
+      "new_part": true
+    },
+    {
+      "part_number": "12064358000",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|165612983373|0",
+      "affiliate_url": "https://www.ebay.de/itm/165612983373?_skw=1206+435+8000&hash=item268f4d944d%3Ag%3AcAwAAOSwKXti7ORr&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+      "seller_name": "hamohg",
+      "brand": "STIHL",
+      "new_part": true
+    },
+    {
+      "part_number": "41800201210",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|356639809315|0",
+      "affiliate_url": "https://www.ebay.de/itm/356639809315?_skw=4180+020+1210&hash=item5309639f23%3Ag%3AweQAAeSwflpnya2U&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+      "seller_name": "kubtec-performance*",
+      "brand": "STIHL",
+      "new_part": true
+    },
+    {
+      "part_number": "42307909800",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|155130879124|0",
+      "affiliate_url": "https://www.ebay.de/itm/155130879124?_skw=4230+790+9800&hash=item241e855c94%3Ag%3AcFgAAOSwjpNjBMJT&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+      "seller_name": "hamohg",
+      "brand": "Stihl",
+      "new_part": true
+    },
+    {
+      "part_number": "42307909800",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|375691599155|0",
+      "affiliate_url": "https://www.ebay.de/itm/375691599155?_skw=4230+790+9800&hash=item5778f6dd33%3Ag%3AtSIAAeSwiqtoJY6X&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+      "seller_name": "kubtec-performance*",
+      "brand": "STIHL",
+      "new_part": true
+    },
+    {
+      "part_number": "42307929000",
+      "marketplace": "EBAY_NL",
+      "item_id": "v1|144925092637|0",
+      "affiliate_url": "https://www.ebay.nl/itm/144925092637?_skw=4230+792+9000&hash=item21be356b1d%3Ag%3AKgAAAOSwuxhbldTJ&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049",
+      "seller_name": "doeeyeddee",
+      "brand": "STIHL",
+      "new_part": true
+    },
+    {
+      "part_number": "42307929000",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|155130887910|0",
+      "affiliate_url": "https://www.ebay.de/itm/155130887910?_skw=4230+792+9000&hash=item241e857ee6%3Ag%3AtxQAAOSwt-JjBMPC&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+      "seller_name": "hamohg",
+      "brand": "Stihl",
+      "new_part": true
+    },
+    {
+      "part_number": "42371958200",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|356116843551|0",
+      "affiliate_url": "https://www.ebay.de/itm/356116843551?_skw=4237+195+8200&hash=item52ea37cc1f%3Ag%3AojsAAeSw%7EfBoJY%7Ea&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+      "seller_name": "kubtec-performance*",
+      "brand": "STIHL",
+      "new_part": true
+    },
+    {
+      "part_number": "42497106900",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|356129781440|0",
+      "affiliate_url": "https://www.ebay.de/itm/356129781440?_skw=4249+710+6900&hash=item52eafd36c0%3Ag%3AyZYAAeSwKmNoJbps&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+      "seller_name": "kubtec-performance*",
+      "brand": "STIHL",
+      "new_part": true
+    },
+    {
+      "part_number": "63097035100",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|376177703596|0",
+      "affiliate_url": "https://www.ebay.de/itm/376177703596?_skw=6309+703+5100&hash=item5795f03aac%3Ag%3AJ5cAAeSwAAxoAUhx&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+      "seller_name": "kubtec-performance*",
+      "brand": "Stihl",
+      "new_part": true
+    },
+    {
+      "part_number": "63607002513",
+      "marketplace": "EBAY_NL",
+      "item_id": "v1|374898882915|0",
+      "affiliate_url": "https://www.ebay.nl/itm/374898882915?_skw=6360+700+2513&hash=item5749b6f963%3Ag%3AyiUAAOSwDD1k52%7E4&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049",
+      "seller_name": "com-merce",
+      "brand": "Viking / Stihl",
+      "new_part": true
+    },
+    {
+      "part_number": "63607002513",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|356116679798|0",
+      "affiliate_url": "https://www.ebay.de/itm/356116679798?_skw=6360+700+2513&hash=item52ea354c76%3Ag%3A3DYAAOSwdDpnACvr&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+      "seller_name": "kubtec-performance*",
+      "brand": "STIHL",
+      "new_part": true
+    },
+    {
+      "part_number": "94856480362",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|166258051948|0",
+      "affiliate_url": "https://www.ebay.de/itm/166258051948?_skw=9485+648+0362&hash=item26b5c08b6c%3Ag%3AfCgAAOSw3YRkyPzz&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+      "seller_name": "hamohg",
+      "brand": "STIHL",
+      "new_part": true
+    },
+    {
+      "part_number": "94856480362",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|306351731272|0",
+      "affiliate_url": "https://www.ebay.de/itm/306351731272?_skw=9485+648+0362&hash=item4753fc7248%3Ag%3A6L8AAeSwun9oTWll&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+      "seller_name": "schlepper-teile-shop",
+      "brand": "Stihl",
+      "new_part": true
+    },
+    {
+      "part_number": "95030035632",
+      "marketplace": "EBAY_NL",
+      "item_id": "v1|178374189671|0",
+      "affiliate_url": "https://www.ebay.nl/itm/178374189671?_skw=9503+003+5632&hash=item2987ee2267%3Ag%3AFeMAAeSwLQFqcX3r&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049",
+      "seller_name": "martynscratch68",
+      "brand": "STIHL",
+      "new_part": true
+    },
+    {
+      "part_number": "96459451320",
+      "marketplace": "EBAY_NL",
+      "item_id": "v1|373489105371|0",
+      "affiliate_url": "https://www.ebay.nl/itm/373489105371?_skw=9645+945+1320&hash=item56f5af79db%3Ag%3A6AQAAOSwyahgRkHE&amdata=enc%3AAQAMAAAA8DjpraP0y%2FlFjxwOn%2FEnhiL9i3A8jK8v4qOvl4p6Qu13C1wDRx1sC1s0JYHPRPuHxrSyOiy9QZyu1REYeXBEM49M%2FmMIm3AjM6%2FwXHCGz1zpfVaupgCDK7tc9GZ5vwS3SL8atzLC3zlC0VySCXdntNeKTmyO4vLzKrOXyR0wVuBc6ErZUQEacUysBGjaq0VSkTGjK1c%2Fzm58S2E6azIk4qAZV7evKb7kMOlzG7hb9Ds9pLjr4npdNtL%2FfMtMfz09uXUSTRKv2c%2FPQpdFmDua5Y6V6kV4o2ObJr9cY1zqjldPQHIiW4m2z3ByATtuuntvLQ%3D%3D&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049",
+      "seller_name": "maxdeal73",
+      "brand": "STIHL",
+      "new_part": true
+    },
+    {
+      "part_number": "96459457908",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|166240760081|0",
+      "affiliate_url": "https://www.ebay.de/itm/166240760081?_skw=9645+945+7908&hash=item26b4b8b111%3Ag%3A2gYAAOSwm%7Edku1yF&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+      "seller_name": "hamohg",
+      "brand": "STIHL",
+      "new_part": true
+    },
+    {
+      "part_number": "96459457908",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|297410993277|0",
+      "affiliate_url": "https://www.ebay.de/itm/297410993277?_skw=9645+945+7908&hash=item453f139c7d%3Ag%3A5vgAAeSwSCZoTWKb&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+      "seller_name": "schlepper-teile-shop",
+      "brand": "Stihl",
+      "new_part": true
+    },
+    {
+      "part_number": "96459517666",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|297410998081|0",
+      "affiliate_url": "https://www.ebay.de/itm/297410998081?_skw=9645+951+7666&hash=item453f13af41%3Ag%3AI0UAAeSw25JosV4v&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+      "seller_name": "schlepper-teile-shop",
+      "brand": "Stihl",
+      "new_part": true
+    },
+    {
+      "part_number": "96459517666",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|375804063139|0",
+      "affiliate_url": "https://www.ebay.de/itm/375804063139?_skw=9645+951+7666&hash=item577faaeda3%3Ag%3ALsYAAeSwvc9oJaro&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+      "seller_name": "kubtec-performance*",
+      "brand": "STIHL",
+      "new_part": true
+    },
+    {
+      "part_number": "41827119822",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|356607033371|0",
+      "affiliate_url": "https://www.ebay.de/itm/356607033371?_skw=4182+711+9822&hash=item53076f801b%3Ag%3ADI4AAeSwaqVoJapn&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+      "seller_name": "kubtec-performance*",
+      "brand": "STIHL",
+      "new_part": true
+    },
+    {
+      "part_number": "42306428200",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|376022366575|0",
+      "affiliate_url": "https://www.ebay.de/itm/376022366575?_skw=4230+642+8200&hash=item578cadf96f%3Ag%3AlnMAAeSwUw1oJak7&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+      "seller_name": "kubtec-performance*",
+      "brand": "STIHL",
+      "new_part": true
+    },
+    {
+      "part_number": "42307084500",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|155356266088|0",
+      "affiliate_url": "https://www.ebay.de/itm/155356266088?_skw=4230+708+4500&hash=item242bf47e68%3Ag%3AHJAAAOSwwi9jwQen&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+      "seller_name": "hamohg",
+      "brand": "STIHL",
+      "new_part": true
+    },
+    {
+      "part_number": "42307909200",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|375691599083|0",
+      "affiliate_url": "https://www.ebay.de/itm/375691599083?_skw=4230+790+9200&hash=item5778f6dceb%3Ag%3AazQAAOSwz71nhioI&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+      "seller_name": "kubtec-performance*",
+      "brand": "STIHL",
+      "new_part": true
+    },
+    {
+      "part_number": "60087037300",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|165866041525|0",
+      "affiliate_url": "https://www.ebay.de/itm/165866041525?_skw=6008+703+7300&hash=item269e62f0b5%3Ag%3AhT4AAOSwdJZjtBtK&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+      "seller_name": "hamohg",
+      "brand": "STIHL",
+      "new_part": true
+    },
+    {
+      "part_number": "61707034910",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|375691509603|0",
+      "affiliate_url": "https://www.ebay.de/itm/375691509603?_skw=6170+703+4910&hash=item5778f57f63%3Ag%3AwkcAAeSwxb5oJbY3&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+      "seller_name": "kubtec-performance*",
+      "brand": "STIHL",
+      "new_part": true
+    },
+    {
+      "part_number": "63387035111",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|355627941106|0",
+      "affiliate_url": "https://www.ebay.de/itm/355627941106?_skw=6338+703+5111&hash=item52cd13bcf2%3Ag%3AmX4AAeSwn6JosT%7Eq&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+      "seller_name": "kubtec-performance*",
+      "brand": "STIHL",
+      "new_part": true
+    },
+    {
+      "part_number": "92960211280",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|297411090093|0",
+      "affiliate_url": "https://www.ebay.de/itm/297411090093?_skw=9296+021+1280&hash=item453f1516ad%3Ag%3A600AAeSw%7EkRoTW5-&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+      "seller_name": "schlepper-teile-shop",
+      "brand": "Stihl",
+      "new_part": true
+    },
+    {
+      "part_number": "92960211280",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|356606756236|0",
+      "affiliate_url": "https://www.ebay.de/itm/356606756236?_skw=9296+021+1280&hash=item53076b458c%3Ag%3Ae38AAeSwLe1oJZ-k&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+      "seller_name": "kubtec-performance*",
+      "brand": "STIHL",
+      "new_part": true
+    },
+    {
+      "part_number": "94866480300",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|357034716207|0",
+      "affiliate_url": "https://www.ebay.de/itm/357034716207?_skw=9486+648+0300&hash=item5320ed6c2f%3Ag%3ABDYAAeSwbbZoQKBt&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+      "seller_name": "kubtec-performance*",
+      "brand": "Stihl",
+      "new_part": true
+    },
+    {
+      "part_number": "95130031550",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|165896637773|0",
+      "affiliate_url": "https://www.ebay.de/itm/165896637773?_skw=9513+003+1550&hash=item26a035cd4d%3Ag%3AiAsAAOSwRWVjyoVj&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+      "seller_name": "hamohg",
+      "brand": "STIHL",
+      "new_part": true
+    },
+    {
+      "part_number": "96459457472",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|306351724824|0",
+      "affiliate_url": "https://www.ebay.de/itm/306351724824?_skw=9645+945+7472&hash=item4753fc5918%3Ag%3A6EEAAeSwA91oTWhI&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+      "seller_name": "schlepper-teile-shop",
+      "brand": "Stihl",
+      "new_part": true
+    },
+    {
+      "part_number": "41341402801",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|356116984984|0",
+      "affiliate_url": "https://www.ebay.de/itm/356116984984?_skw=4134+140+2801&hash=item52ea39f498%3Ag%3AQ7AAAeSwoEFoJZwG&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+      "seller_name": "kubtec-performance*",
+      "brand": "STIHL",
+      "new_part": true
+    },
+    {
+      "part_number": "41801207100",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|357647987164|0",
+      "affiliate_url": "https://www.ebay.de/itm/357647987164?_skw=4180+120+7100&hash=item53457b31dc%3Ag%3AuqYAAeSw%7E%7EBoz5w1&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+      "seller_name": "kubtec-performance*",
+      "brand": "Stihl",
+      "new_part": true
+    },
+    {
+      "part_number": "42376490304",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|165631527117|0",
+      "affiliate_url": "https://www.ebay.de/itm/165631527117?_skw=4237+649+0304&hash=item26906888cd%3Ag%3AAfcAAOSwu%7ENi%7EOLC&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+      "seller_name": "hamohg",
+      "brand": "STIHL",
+      "new_part": true
+    },
+    {
+      "part_number": "42376490304",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|375766949275|0",
+      "affiliate_url": "https://www.ebay.de/itm/375766949275?_skw=4237+649+0304&hash=item577d749d9b%3Ag%3ANQEAAeSwUZZoJY9j&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+      "seller_name": "kubtec-performance*",
+      "brand": "STIHL",
+      "new_part": true
+    },
+    {
+      "part_number": "61657034900",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|356606916479|0",
+      "affiliate_url": "https://www.ebay.de/itm/356606916479?_skw=6165+703+4900&hash=item53076db77f%3Ag%3AiHYAAeSwTddoJaJq&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+      "seller_name": "kubtec-performance*",
+      "brand": "STIHL",
+      "new_part": true
+    },
+    {
+      "part_number": "62417115001",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|375691513379|0",
+      "affiliate_url": "https://www.ebay.de/itm/375691513379?_skw=6241+711+5001&hash=item5778f58e23%3Ag%3ABxYAAOSw6MVnAC9k&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+      "seller_name": "kubtec-performance*",
+      "brand": "STIHL",
+      "new_part": true
+    },
+    {
+      "part_number": "95030035090",
+      "marketplace": "EBAY_NL",
+      "item_id": "v1|222975202953|0",
+      "affiliate_url": "https://www.ebay.nl/itm/222975202953?_skw=9503+003+5090&hash=item33ea5b9689%3Ag%3AB8kAAOSwcEha9fJL&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049",
+      "seller_name": "today0",
+      "brand": "STIHL",
+      "new_part": true
+    },
+    {
+      "part_number": "96459457552",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|165881386548|0",
+      "affiliate_url": "https://www.ebay.de/itm/165881386548?_skw=9645+945+7552&hash=item269f4d1634%3Ag%3AzJ8AAOSwrrZjv59L&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+      "seller_name": "hamohg",
+      "brand": "STIHL",
+      "new_part": true
+    },
+    {
+      "part_number": "11061223005",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|155677285658|0",
+      "affiliate_url": "https://www.ebay.de/itm/155677285658?_skw=1106+122+3005&hash=item243f16dd1a%3Ag%3AYdQAAOSwqKtkuSur&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+      "seller_name": "hamohg",
+      "brand": "STIHL",
+      "new_part": true
+    },
+    {
+      "part_number": "41321627800",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|376022443847|0",
+      "affiliate_url": "https://www.ebay.de/itm/376022443847?_skw=4132+162+7800&hash=item578caf2747%3Ag%3ABksAAeSw29xoJany&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+      "seller_name": "kubtec-performance*",
+      "brand": "STIHL",
+      "new_part": true
+    },
+    {
+      "part_number": "41321627800",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|165876519722|0",
+      "affiliate_url": "https://www.ebay.de/itm/165876519722?_skw=4132+162+7800&hash=item269f02d32a%3Ag%3A88QAAOSwAPhjvBaR&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+      "seller_name": "hamohg",
+      "brand": "STIHL",
+      "new_part": true
+    },
+    {
+      "part_number": "41474403004",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|356116915415|0",
+      "affiliate_url": "https://www.ebay.de/itm/356116915415?_skw=4147+440+3004&hash=item52ea38e4d7%3Ag%3AAywAAeSwZclosUPg&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+      "seller_name": "kubtec-performance*",
+      "brand": "STIHL",
+      "new_part": true
+    },
+    {
+      "part_number": "41480071600",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|356116919630|0",
+      "affiliate_url": "https://www.ebay.de/itm/356116919630?_skw=4148+007+1600&hash=item52ea38f54e%3Ag%3ActgAAeSw7kVoJZ60&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+      "seller_name": "kubtec-performance*",
+      "brand": "STIHL",
+      "new_part": true
+    },
+    {
+      "part_number": "41481209500",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|376022428510|0",
+      "affiliate_url": "https://www.ebay.de/itm/376022428510?_skw=4148+120+9500&hash=item578caeeb5e%3Ag%3AGjgAAeSwpeJoJa1i&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+      "seller_name": "kubtec-performance*",
+      "brand": "STIHL",
+      "new_part": true
+    },
+    {
+      "part_number": "41481214700",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|376307132115|0",
+      "affiliate_url": "https://www.ebay.de/itm/376307132115?_skw=4148+121+4700&hash=item579da726d3%3Ag%3AlBUAAeSwN%7EpoQJp7&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+      "seller_name": "kubtec-performance*",
+      "brand": "Stihl",
+      "new_part": true
+    },
+    {
+      "part_number": "41481402800",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|165719040161|0",
+      "affiliate_url": "https://www.ebay.de/itm/165719040161?_skw=4148+140+2800&hash=item26959fe0a1%3Ag%3AF0QAAOSwNn5jRBsr&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+      "seller_name": "hamohg",
+      "brand": "STIHL",
+      "new_part": true
+    },
+    {
+      "part_number": "41481490600",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|356116920467|0",
+      "affiliate_url": "https://www.ebay.de/itm/356116920467?_skw=4148+149+0600&hash=item52ea38f893%3Ag%3A2rgAAeSwbN5oJZ87&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+      "seller_name": "kubtec-performance*",
+      "brand": "STIHL",
+      "new_part": true
+    },
+    {
+      "part_number": "41800071036",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|376022429639|0",
+      "affiliate_url": "https://www.ebay.de/itm/376022429639?_skw=4180+007+1036&hash=item578caeefc7%3Ag%3ALQsAAeSwg1xoJam6&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+      "seller_name": "kubtec-performance*",
+      "brand": "STIHL",
+      "new_part": true
+    },
+    {
+      "part_number": "42017006250",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|407398038294|0",
+      "affiliate_url": "https://www.ebay.de/itm/407398038294?_skw=4201+700+6250&hash=item5edad0bb16%3Ag%3A9poAAeSwkjlrDKFG&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+      "seller_name": "ge-692065",
+      "brand": "STIHL",
+      "new_part": true
+    },
+    {
+      "part_number": "43141223600",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|376177700307|0",
+      "affiliate_url": "https://www.ebay.de/itm/376177700307?_skw=4314+122+3600&hash=item5795f02dd3%3Ag%3AUj8AAeSwcy1oAUf1&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+      "seller_name": "kubtec-performance*",
+      "brand": "Stihl",
+      "new_part": true
+    },
+    {
+      "part_number": "62417190206",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|375691513539|0",
+      "affiliate_url": "https://www.ebay.de/itm/375691513539?_skw=6241+719+0206&hash=item5778f58ec3%3Ag%3ARzMAAeSwqX9oJY2k&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+      "seller_name": "kubtec-performance*",
+      "brand": "STIHL",
+      "new_part": true
+    },
+    {
+      "part_number": "63577080810",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|356116678617|0",
+      "affiliate_url": "https://www.ebay.de/itm/356116678617?_skw=6357+708+0810&hash=item52ea3547d9%3Ag%3AtJYAAeSwH2JoJbI-&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+      "seller_name": "kubtec-performance*",
+      "brand": "STIHL",
+      "new_part": true
+    },
+    {
+      "part_number": "63577080815",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|356116678725|0",
+      "affiliate_url": "https://www.ebay.de/itm/356116678725?_skw=6357+708+0815&hash=item52ea354845%3Ag%3ABFAAAeSwQV1oJbHr&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+      "seller_name": "kubtec-performance*",
+      "brand": "STIHL",
+      "new_part": true
+    },
+    {
+      "part_number": "63751623700",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|376420875742|0",
+      "affiliate_url": "https://www.ebay.de/itm/376420875742?_skw=6375+162+3700&hash=item57a46ebdde%3Ag%3ARu4AAeSwxwRoffyB&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+      "seller_name": "kubtec-performance*",
+      "brand": "Stihl",
+      "new_part": true
+    },
+    {
+      "part_number": "64606431000",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|356116691788|0",
+      "affiliate_url": "https://www.ebay.de/itm/356116691788?_skw=6460+643+1000&hash=item52ea357b4c%3Ag%3AK3IAAeSwESpoJbP0&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+      "seller_name": "kubtec-performance*",
+      "brand": "STIHL",
+      "new_part": true
+    },
+    {
+      "part_number": "65031292500",
+      "marketplace": "EBAY_NL",
+      "item_id": "v1|225261531208|0",
+      "affiliate_url": "https://www.ebay.nl/itm/225261531208?_skw=6503+129+2500&hash=item3472a23048%3Ag%3A1y4AAOSwg7JjenpA&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049",
+      "seller_name": "marjefste",
+      "brand": "Stihl",
+      "new_part": true
+    },
+    {
+      "part_number": "93714702580",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|306351766893|0",
+      "affiliate_url": "https://www.ebay.de/itm/306351766893?_skw=9371+470+2580&hash=item4753fcfd6d%3Ag%3A1KUAAeSwObpoTW5c&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+      "seller_name": "schlepper-teile-shop",
+      "brand": "Stihl",
+      "new_part": true
+    },
+    {
+      "part_number": "93714702580",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|375691444376|0",
+      "affiliate_url": "https://www.ebay.de/itm/375691444376?_skw=9371+470+2580&hash=item5778f48098%3Ag%3Az0wAAeSwCE5oJbT8&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+      "seller_name": "kubtec-performance*",
+      "brand": "STIHL",
+      "new_part": true
+    },
+    {
+      "part_number": "95030030040",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|155365378611|0",
+      "affiliate_url": "https://www.ebay.de/itm/155365378611?_skw=9503+003+0040&hash=item242c7f8a33%3Ag%3A0WIAAOSwzIxjx6LW&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+      "seller_name": "hamohg",
+      "brand": "STIHL",
+      "new_part": true
+    },
+    {
+      "part_number": "95120032347",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|306351741260|0",
+      "affiliate_url": "https://www.ebay.de/itm/306351741260?_skw=9512+003+2347&hash=item4753fc994c%3Ag%3AmdoAAeSwk5poTWnt&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+      "seller_name": "schlepper-teile-shop",
+      "brand": "Stihl",
+      "new_part": true
+    },
+    {
+      "part_number": "95120032347",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|376022240555|0",
+      "affiliate_url": "https://www.ebay.de/itm/376022240555?_skw=9512+003+2347&hash=item578cac0d2b%3Ag%3AlVwAAeSw1yNoJZ%7Ek&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+      "seller_name": "kubtec-performance*",
+      "brand": "STIHL",
+      "new_part": true
+    },
+    {
+      "part_number": "96459457588",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|166244144180|0",
+      "affiliate_url": "https://www.ebay.de/itm/166244144180?_skw=9645+945+7588&hash=item26b4ec5434%3Ag%3AXM4AAOSwMmNkvmOu&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+      "seller_name": "hamohg",
+      "brand": "STIHL",
+      "new_part": true
+    },
+    {
+      "part_number": "96459457845",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|155680217092|0",
+      "affiliate_url": "https://www.ebay.de/itm/155680217092?_skw=9645+945+7845&hash=item243f439804%3Ag%3A4qgAAOSwvpVku10B&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+      "seller_name": "hamohg",
+      "brand": "STIHL",
+      "new_part": true
+    },
+    {
+      "part_number": "96910032607",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|306351700727|0",
+      "affiliate_url": "https://www.ebay.de/itm/306351700727?_skw=9691+003+2607&hash=item4753fbfaf7%3Ag%3A52sAAeSwvFJoTWLv&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+      "seller_name": "schlepper-teile-shop",
+      "brand": "Stihl",
+      "new_part": true
+    },
+    {
+      "part_number": "96910032607",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|356111752257|0",
+      "affiliate_url": "https://www.ebay.de/itm/356111752257?_skw=9691+003+2607&hash=item52e9ea1c41%3Ag%3A0oUAAeSwtLRoJbX5&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+      "seller_name": "kubtec-performance*",
+      "brand": "STIHL",
+      "new_part": true
+    },
+    {
+      "part_number": "99910030647",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|306351701414|0",
+      "affiliate_url": "https://www.ebay.de/itm/306351701414?_skw=9991+003+0647&hash=item4753fbfda6%3Ag%3AJfgAAeSwpsxoTWOm&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+      "seller_name": "schlepper-teile-shop",
+      "brand": "Stihl",
+      "new_part": true
+    },
+    {
+      "part_number": "99910030647",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|356111753578|0",
+      "affiliate_url": "https://www.ebay.de/itm/356111753578?_skw=9991+003+0647&hash=item52e9ea216a%3Ag%3AtsQAAeSwYqFoJbYG&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+      "seller_name": "kubtec-performance*",
+      "brand": "STIHL",
+      "new_part": true
+    },
+    {
+      "part_number": "00009981000",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|155379735563|0",
+      "affiliate_url": "https://www.ebay.de/itm/155379735563?_skw=0000+998+1000&hash=item242d5a9c0b%3Ag%3AC98AAOSwxs9j03K8&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+      "seller_name": "hamohg",
+      "brand": "Stihl",
+      "new_part": true
+    },
+    {
+      "part_number": "11074007000",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|155087365997|0",
+      "affiliate_url": "https://www.ebay.de/itm/155087365997?_skw=1107+400+7000&hash=item241bed676d%3Ag%3AVl8AAOSw4api2pv9&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+      "seller_name": "hamohg",
+      "brand": "STIHL",
+      "new_part": true
+    },
+    {
+      "part_number": "41287914300",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|376022443509|0",
+      "affiliate_url": "https://www.ebay.de/itm/376022443509?_skw=4128+791+4300&hash=item578caf25f5%3Ag%3AKrAAAeSwBgRoJaoG&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+      "seller_name": "kubtec-performance*",
+      "brand": "STIHL",
+      "new_part": true
+    },
+    {
+      "part_number": "41470343004",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|356116944943|0",
+      "affiliate_url": "https://www.ebay.de/itm/356116944943?_skw=4147+034+3004&hash=item52ea39582f%3Ag%3ADIIAAeSwT8NoJZye&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+      "seller_name": "kubtec-performance*",
+      "brand": "STIHL",
+      "new_part": true
+    },
+    {
+      "part_number": "42011211100",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|165619011137|0",
+      "affiliate_url": "https://www.ebay.de/itm/165619011137?_skw=4201+121+1100&hash=item268fa98e41%3Ag%3A2qsAAOSwFXti8kgv&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+      "seller_name": "hamohg",
+      "brand": "STIHL",
+      "new_part": true
+    },
+    {
+      "part_number": "42211219400",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|165610882060|0",
+      "affiliate_url": "https://www.ebay.de/itm/165610882060?_skw=4221+121+9400&hash=item268f2d840c%3Ag%3Ad0UAAOSwUn1i66jY&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+      "seller_name": "hamohg",
+      "brand": "STIHL",
+      "new_part": true
+    },
+    {
+      "part_number": "61407034930",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|356116749316|0",
+      "affiliate_url": "https://www.ebay.de/itm/356116749316?_skw=6140+703+4930&hash=item52ea365c04%3Ag%3At9cAAeSwSPRoJY7U&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+      "seller_name": "kubtec-performance*",
+      "brand": "STIHL",
+      "new_part": true
+    },
+    {
+      "part_number": "63017068800",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|376084883949|0",
+      "affiliate_url": "https://www.ebay.de/itm/376084883949?_skw=6301+706+8800&hash=item579067e9ed%3Ag%3AljkAAeSwprhn3Ca%7E&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+      "seller_name": "kubtec-performance*",
+      "brand": "STIHL",
+      "new_part": true
+    },
+    {
+      "part_number": "63096090200",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|356606832291|0",
+      "affiliate_url": "https://www.ebay.de/itm/356606832291?_skw=6309+609+0200&hash=item53076c6ea3%3Ag%3Aiu4AAeSwHNtoJaR6&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+      "seller_name": "kubtec-performance*",
+      "brand": "STIHL",
+      "new_part": true
+    },
+    {
+      "part_number": "63207035121",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|375766951177|0",
+      "affiliate_url": "https://www.ebay.de/itm/375766951177?_skw=6320+703+5121&hash=item577d74a509%3Ag%3AxZgAAeSwZS1oJY9y&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+      "seller_name": "kubtec-performance*",
+      "brand": "STIHL",
+      "new_part": true
+    },
+    {
+      "part_number": "63647035100",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|357647914002|0",
+      "affiliate_url": "https://www.ebay.de/itm/357647914002?_skw=6364+703+5100&hash=item53457a1412%3Ag%3A7SwAAeSweZFoz5Xk&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+      "seller_name": "kubtec-performance*",
+      "brand": "Stihl",
+      "new_part": true
+    },
+    {
+      "part_number": "63757042110",
+      "marketplace": "EBAY_NL",
+      "item_id": "v1|113954298026|0",
+      "affiliate_url": "https://www.ebay.nl/itm/113954298026?_skw=6375+704+2110&hash=item1a883498aa%3Ag%3AXT0AAOSww8lnYlaE&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049",
+      "seller_name": "top-industrieteile",
+      "brand": "TOP INDUSTRIETEILE",
+      "new_part": true
+    },
+    {
+      "part_number": "93236300200",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|297411091514|0",
+      "affiliate_url": "https://www.ebay.de/itm/297411091514?_skw=9323+630+0200&hash=item453f151c3a%3Ag%3Ar24AAeSwVlFoTW7P&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+      "seller_name": "schlepper-teile-shop",
+      "brand": "Stihl",
+      "new_part": true
+    },
+    {
+      "part_number": "93236300200",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|356116629408|0",
+      "affiliate_url": "https://www.ebay.de/itm/356116629408?_skw=9323+630+0200&hash=item52ea3487a0%3Ag%3AOeUAAeSwuaxoJbQO&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+      "seller_name": "kubtec-performance*",
+      "brand": "STIHL",
+      "new_part": true
+    },
+    {
+      "part_number": "96459451670",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|297411041824|0",
+      "affiliate_url": "https://www.ebay.de/itm/297411041824?_skw=9645+945+1670&hash=item453f145a20%3Ag%3A328AAeSwUG1oTWgO&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+      "seller_name": "schlepper-teile-shop",
+      "brand": "Stihl",
+      "new_part": true
+    },
+    {
+      "part_number": "96459451670",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|375687888664|0",
+      "affiliate_url": "https://www.ebay.de/itm/375687888664?_skw=9645+945+1670&hash=item5778be3f18%3Ag%3AVfsAAeSwEvtoJbS%7E&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+      "seller_name": "kubtec-performance*",
+      "brand": "STIHL",
+      "new_part": true
+    },
+    {
+      "part_number": "96459487591",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|166261526618|0",
+      "affiliate_url": "https://www.ebay.de/itm/166261526618?_skw=9645+948+7591&hash=item26b5f5905a%3Ag%3AwyoAAOSwCXpky4Ma&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+      "seller_name": "hamohg",
+      "brand": "STIHL",
+      "new_part": true
+    },
+    {
+      "part_number": "96459487591",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|297410996257|0",
+      "affiliate_url": "https://www.ebay.de/itm/297410996257?_skw=9645+948+7591&hash=item453f13a821%3Ag%3A4twAAeSwT61osV1c&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+      "seller_name": "schlepper-teile-shop",
+      "brand": "Stihl",
+      "new_part": true
+    },
+    {
+      "part_number": "00009981003",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|165908485172|0",
+      "affiliate_url": "https://www.ebay.de/itm/165908485172?_skw=0000+998+1003&hash=item26a0ea9434%3Ag%3ANykAAOSwRWVj03L%7E&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+      "seller_name": "hamohg",
+      "brand": "Stihl",
+      "new_part": true
+    },
+    {
+      "part_number": "00009981003",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|376023169792|0",
+      "affiliate_url": "https://www.ebay.de/itm/376023169792?_skw=0000+998+1003&hash=item578cba3b00%3Ag%3AGSoAAeSwBb1oJasC&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+      "seller_name": "kubtec-performance*",
+      "brand": "STIHL",
+      "new_part": true
+    },
+    {
+      "part_number": "11411625801",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|356607323197|0",
+      "affiliate_url": "https://www.ebay.de/itm/356607323197?_skw=1141+162+5801&hash=item530773ec3d%3Ag%3Aq28AAeSwiWJoJazl&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+      "seller_name": "kubtec-performance*",
+      "brand": "STIHL",
+      "new_part": true
+    },
+    {
+      "part_number": "41281402800",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|375376371350|0",
+      "affiliate_url": "https://www.ebay.de/itm/375376371350?_skw=4128+140+2800&hash=item57662cde96%3Ag%3AkXwAAeSwTfVosUQn&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+      "seller_name": "kubtec-performance*",
+      "brand": "STIHL",
+      "new_part": true
+    },
+    {
+      "part_number": "41440302002",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|375806981762|0",
+      "affiliate_url": "https://www.ebay.de/itm/375806981762?_skw=4144+030+2002&hash=item577fd77682%3Ag%3AHQsAAeSw3lpoJatr&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+      "seller_name": "kubtec-performance*",
+      "brand": "STIHL",
+      "new_part": true
+    },
+    {
+      "part_number": "41441901111",
+      "marketplace": "EBAY_NL",
+      "item_id": "v1|800234176823|0",
+      "affiliate_url": "https://www.ebay.nl/itm/800234176823?_skw=4144+190+1111&hash=itemba51ac8137%3Ag%3AKE8AAeSwX5NqO1Ol&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049",
+      "seller_name": "easttexasbargains",
+      "brand": "STIHL",
+      "new_part": true
+    },
+    {
+      "part_number": "41444051000",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|356116936556|0",
+      "affiliate_url": "https://www.ebay.de/itm/356116936556?_skw=4144+405+1000&hash=item52ea39376c%3Ag%3AYccAAeSwh8loJZvi&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+      "seller_name": "kubtec-performance*",
+      "brand": "STIHL",
+      "new_part": true
+    },
+    {
+      "part_number": "41471290905",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|375784769787|0",
+      "affiliate_url": "https://www.ebay.de/itm/375784769787?_skw=4147+129+0905&hash=item577e8488fb%3Ag%3AD%7EQAAeSwrCtoJasL&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+      "seller_name": "kubtec-performance*",
+      "brand": "STIHL",
+      "new_part": true
+    },
+    {
+      "part_number": "41491214701",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|357034599477|0",
+      "affiliate_url": "https://www.ebay.de/itm/357034599477?_skw=4149+121+4701&hash=item5320eba435%3Ag%3AW3MAAeSwTopoQJkd&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+      "seller_name": "kubtec-performance*",
+      "brand": "Stihl",
+      "new_part": true
+    },
+    {
+      "part_number": "41491214702",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|376022429282|0",
+      "affiliate_url": "https://www.ebay.de/itm/376022429282?_skw=4149+121+4702&hash=item578caeee62%3Ag%3A2uUAAeSwPiZoJajP&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+      "seller_name": "kubtec-performance*",
+      "brand": "STIHL",
+      "new_part": true
+    },
+    {
+      "part_number": "41491290904",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|376022429363|0",
+      "affiliate_url": "https://www.ebay.de/itm/376022429363?_skw=4149+129+0904&hash=item578caeeeb3%3Ag%3AVssAAeSwqppoJajX&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+      "seller_name": "kubtec-performance*",
+      "brand": "STIHL",
+      "new_part": true
+    },
+    {
+      "part_number": "42011223000",
+      "marketplace": "EBAY_NL",
+      "item_id": "v1|374891192417|0",
+      "affiliate_url": "https://www.ebay.nl/itm/374891192417?_skw=4201+122+3000&hash=item574941a061%3Ag%3Ae0wAAOSwrOlk4XVF&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049",
+      "seller_name": "iamindycar",
+      "brand": "STIHL",
+      "new_part": true
+    },
+    {
+      "part_number": "49500070801",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|356116759296|0",
+      "affiliate_url": "https://www.ebay.de/itm/356116759296?_skw=4950+007+0801&hash=item52ea368300%3Ag%3ApO4AAeSwOxJoJZC1&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+      "seller_name": "kubtec-performance*",
+      "brand": "STIHL",
+      "new_part": true
+    },
+    {
+      "part_number": "61407088900",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|375691525738|0",
+      "affiliate_url": "https://www.ebay.de/itm/375691525738?_skw=6140+708+8900&hash=item5778f5be6a%3Ag%3AoKQAAeSw0c5oJY8Q&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+      "seller_name": "kubtec-performance*",
+      "brand": "STIHL",
+      "new_part": true
+    },
+    {
+      "part_number": "61657641600",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|376142134093|0",
+      "affiliate_url": "https://www.ebay.de/itm/376142134093?_skw=6165+764+1600&hash=item5793d17b4d%3Ag%3AfGkAAeSwXXhn84Xk&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+      "seller_name": "kubtec-performance*",
+      "brand": "Stihl",
+      "new_part": true
+    },
+    {
+      "part_number": "63387035110",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|375691493180|0",
+      "affiliate_url": "https://www.ebay.de/itm/375691493180?_skw=6338+703+5110&hash=item5778f53f3c%3Ag%3AlSgAAeSwf21oJbSD&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+      "seller_name": "kubtec-performance*",
+      "brand": "STIHL",
+      "new_part": true
+    },
+    {
+      "part_number": "63407800601",
+      "marketplace": "EBAY_NL",
+      "item_id": "v1|277074491547|0",
+      "affiliate_url": "https://www.ebay.nl/itm/277074491547?_skw=6340+780+0601&hash=item4082ed389b%3Ag%3AUL4AAOSw%7Ef9oOWIS&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049",
+      "seller_name": "yorkshiregardenservices",
+      "brand": "STIHL",
+      "new_part": true
+    },
+    {
+      "part_number": "63407800601",
+      "marketplace": "EBAY_NL",
+      "item_id": "v1|960023984694|0",
+      "affiliate_url": "https://www.ebay.nl/itm/960023984694?_skw=6340+780+0601&hash=itemdf85e37a36%3Ag%3AOIkAAeSwnBlqxNM-&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049",
+      "seller_name": "sglbearings",
+      "brand": "SGL",
+      "new_part": true
+    },
+    {
+      "part_number": "63757803000",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|356116686462|0",
+      "affiliate_url": "https://www.ebay.de/itm/356116686462?_skw=6375+780+3000&hash=item52ea35667e%3Ag%3AWJoAAeSwg1xoJbMu&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+      "seller_name": "kubtec-performance*",
+      "brand": "STIHL",
+      "new_part": true
+    },
+    {
+      "part_number": "92960211694",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|297411090149|0",
+      "affiliate_url": "https://www.ebay.de/itm/297411090149?_skw=9296+021+1694&hash=item453f1516e5%3Ag%3A5cYAAeSwFWhoTW5I&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+      "seller_name": "schlepper-teile-shop",
+      "brand": "Stihl",
+      "new_part": true
+    },
+    {
+      "part_number": "92960211694",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|375691442107|0",
+      "affiliate_url": "https://www.ebay.de/itm/375691442107?_skw=9296+021+1694&hash=item5778f477bb%3Ag%3A0FQAAeSwb1BoJbRB&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+      "seller_name": "kubtec-performance*",
+      "brand": "STIHL",
+      "new_part": true
+    },
+    {
+      "part_number": "95030036321",
+      "marketplace": "EBAY_NL",
+      "item_id": "v1|205447285875|0",
+      "affiliate_url": "https://www.ebay.nl/itm/205447285875?_skw=9503+003+6321&hash=item2fd59ccc73%3Ag%3AM6oAAOSwuytoC-j3&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049",
+      "seller_name": "powerpac_jd",
+      "brand": "STIHL",
+      "new_part": true
+    },
+    {
+      "part_number": "95330030000",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|297411037129|0",
+      "affiliate_url": "https://www.ebay.de/itm/297411037129?_skw=9533+003+0000&hash=item453f1447c9%3Ag%3A1hwAAeSwKc5oTWdX&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+      "seller_name": "schlepper-teile-shop",
+      "brand": "Stihl",
+      "new_part": true
+    },
+    {
+      "part_number": "95330030000",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|356606758750|0",
+      "affiliate_url": "https://www.ebay.de/itm/356606758750?_skw=9533+003+0000&hash=item53076b4f5e%3Ag%3A4A0AAeSwFy9oJZ%7E-&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+      "seller_name": "kubtec-performance*",
+      "brand": "STIHL",
+      "new_part": true
+    },
+    {
+      "part_number": "96459457532",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|306351725409|0",
+      "affiliate_url": "https://www.ebay.de/itm/306351725409?_skw=9645+945+7532&hash=item4753fc5b61%3Ag%3AqAoAAeSwkS9oTWh2&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+      "seller_name": "schlepper-teile-shop",
+      "brand": "Stihl",
+      "new_part": true
+    },
+    {
+      "part_number": "96459457532",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|356111749833|0",
+      "affiliate_url": "https://www.ebay.de/itm/356111749833?_skw=9645+945+7532&hash=item52e9ea12c9%3Ag%3APRUAAeSwKVFoJbVS&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+      "seller_name": "kubtec-performance*",
+      "brand": "STIHL",
+      "new_part": true
+    },
+    {
+      "part_number": "96459457567",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|297411044940|0",
+      "affiliate_url": "https://www.ebay.de/itm/297411044940?_skw=9645+945+7567&hash=item453f14664c%3Ag%3A1loAAeSw9rJoTWjH&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+      "seller_name": "schlepper-teile-shop",
+      "brand": "Stihl",
+      "new_part": true
+    },
+    {
+      "part_number": "96459457567",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|356111750147|0",
+      "affiliate_url": "https://www.ebay.de/itm/356111750147?_skw=9645+945+7567&hash=item52e9ea1403%3Ag%3AkTQAAeSwCnZoJbS5&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+      "seller_name": "kubtec-performance*",
+      "brand": "STIHL",
+      "new_part": true
+    },
+    {
+      "part_number": "96459457980",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|155697495386|0",
+      "affiliate_url": "https://www.ebay.de/itm/155697495386?_skw=9645+945+7980&hash=item24404b3d5a%3Ag%3A%7E68AAOSw5R5kyPi-&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+      "seller_name": "hamohg",
+      "brand": "STIHL",
+      "new_part": true
+    },
+    {
+      "part_number": "96459487402",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|297410995031|0",
+      "affiliate_url": "https://www.ebay.de/itm/297410995031?_skw=9645+948+7402&hash=item453f13a357%3Ag%3AqIAAAeSw44BoTWKF&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+      "seller_name": "schlepper-teile-shop",
+      "brand": "Stihl",
+      "new_part": true
+    },
+    {
+      "part_number": "96529451620",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|306351700361|0",
+      "affiliate_url": "https://www.ebay.de/itm/306351700361?_skw=9652+945+1620&hash=item4753fbf989%3Ag%3AepMAAeSwjAxoTWMZ&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+      "seller_name": "schlepper-teile-shop",
+      "brand": "Stihl",
+      "new_part": true
+    },
+    {
+      "part_number": "96529451620",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|356639814226|0",
+      "affiliate_url": "https://www.ebay.de/itm/356639814226?_skw=9652+945+1620&hash=item530963b252%3Ag%3Ab7sAAeSwdhxnya3c&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+      "seller_name": "kubtec-performance*",
+      "brand": "STIHL",
+      "new_part": true
+    },
+    {
+      "part_number": "00009927105",
+      "marketplace": "EBAY_NL",
+      "item_id": "v1|336191390436|0",
+      "affiliate_url": "https://www.ebay.nl/itm/336191390436?_skw=0000+992+7105&hash=item4e469182e4%3Ag%3AqyYAAOSw2%7EBfLx3k&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049",
+      "seller_name": "robzgarage",
+      "brand": "OEM STIHL",
+      "new_part": true
+    },
+    {
+      "part_number": "00009975524",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|375937262350|0",
+      "affiliate_url": "https://www.ebay.de/itm/375937262350?_skw=0000+997+5524&hash=item57879b630e%3Ag%3A7GkAAeSwCPpo5BvA&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+      "seller_name": "kubtec-performance*",
+      "brand": "STIHL",
+      "new_part": true
+    },
+    {
+      "part_number": "11067918600",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|166765577487|0",
+      "affiliate_url": "https://www.ebay.de/itm/166765577487?_skw=1106+791+8600&hash=item26d400c50f%3Ag%3AIR8AAOSwuI5mRgZ6&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+      "seller_name": "hamohg",
+      "brand": "Stihl",
+      "new_part": true
+    },
+    {
+      "part_number": "11206567700",
+      "marketplace": "EBAY_NL",
+      "item_id": "v1|266955285141|0",
+      "affiliate_url": "https://www.ebay.nl/itm/266955285141?_skw=1120+656+7700&hash=item3e27c66295%3Ag%3AZIoAAOSwghFmpqJQ&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049",
+      "seller_name": "mb545-747",
+      "brand": "STIHL",
+      "new_part": true
+    },
+    {
+      "part_number": "11301214700",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|375691774848|0",
+      "affiliate_url": "https://www.ebay.de/itm/375691774848?_skw=1130+121+4700&hash=item5778f98b80%3Ag%3ATWIAAeSw3NtoJYr2&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+      "seller_name": "kubtec-performance*",
+      "brand": "STIHL",
+      "new_part": true
+    },
+    {
+      "part_number": "11301290900",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|375784764434|0",
+      "affiliate_url": "https://www.ebay.de/itm/375784764434?_skw=1130+129+0900&hash=item577e847412%3Ag%3A5l0AAeSwf21oJauf&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+      "seller_name": "kubtec-performance*",
+      "brand": "STIHL",
+      "new_part": true
+    },
+    {
+      "part_number": "12061627900",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|155106138683|0",
+      "affiliate_url": "https://www.ebay.de/itm/155106138683?_skw=1206+162+7900&hash=item241d0bda3b%3Ag%3ADNAAAOSwlEZi7N9j&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+      "seller_name": "hamohg",
+      "brand": "STIHL",
+      "new_part": true
+    },
+    {
+      "part_number": "41161411700",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|155097045543|0",
+      "affiliate_url": "https://www.ebay.de/itm/155097045543?_skw=4116+141+1700&hash=item241c811a27%3Ag%3ALq0AAOSwVTdi5Mq1&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+      "seller_name": "hamohg",
+      "brand": "STIHL",
+      "new_part": true
+    },
+    {
+      "part_number": "41161411700",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|356607152814|0",
+      "affiliate_url": "https://www.ebay.de/itm/356607152814?_skw=4116+141+1700&hash=item53077152ae%3Ag%3AoRMAAeSwEthoJaz%7E&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+      "seller_name": "kubtec-performance*",
+      "brand": "STIHL",
+      "new_part": true
+    },
+    {
+      "part_number": "41161490500",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|165602574139|0",
+      "affiliate_url": "https://www.ebay.de/itm/165602574139?_skw=4116+149+0500&hash=item268eaebf3b%3Ag%3AVm0AAOSwsRdi5M2i&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+      "seller_name": "hamohg",
+      "brand": "STIHL",
+      "new_part": true
+    },
+    {
+      "part_number": "41161490600",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|155097056879|0",
+      "affiliate_url": "https://www.ebay.de/itm/155097056879?_skw=4116+149+0600&hash=item241c81466f%3Ag%3At4YAAOSwoUBi5M33&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+      "seller_name": "hamohg",
+      "brand": "STIHL",
+      "new_part": true
+    },
+    {
+      "part_number": "41161490600",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|356283003333|0",
+      "affiliate_url": "https://www.ebay.de/itm/356283003333?_skw=4116+149+0600&hash=item52f41f31c5%3Ag%3A-CIAAeSwwnJoJatC&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+      "seller_name": "kubtec-performance*",
+      "brand": "STIHL",
+      "new_part": true
+    },
+    {
+      "part_number": "41164007150",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|155095919753|0",
+      "affiliate_url": "https://www.ebay.de/itm/155095919753?_skw=4116+400+7150&hash=item241c6fec89%3Ag%3AtwkAAOSwrDNi47wa&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+      "seller_name": "hamohg",
+      "brand": "STIHL",
+      "new_part": true
+    },
+    {
+      "part_number": "41191411700",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|375691694754|0",
+      "affiliate_url": "https://www.ebay.de/itm/375691694754?_skw=4119+141+1700&hash=item5778f852a2%3Ag%3A7vYAAeSwiqtoJZ0R&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+      "seller_name": "kubtec-performance*",
+      "brand": "STIHL",
+      "new_part": true
+    },
+    {
+      "part_number": "41306401405",
+      "marketplace": "EBAY_NL",
+      "item_id": "v1|395704476875|0",
+      "affiliate_url": "https://www.ebay.nl/itm/395704476875?_skw=4130+640+1405&hash=item5c21d324cb%3Ag%3ACb8AAOSwXghm7Hbx&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049",
+      "seller_name": "richlandcreekholdingsllc",
+      "brand": "STIHL",
+      "new_part": true
+    },
+    {
+      "part_number": "41340343003",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|375691679253|0",
+      "affiliate_url": "https://www.ebay.de/itm/375691679253?_skw=4134+034+3003&hash=item5778f81615%3Ag%3Adt4AAeSwkXBn49kY&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+      "seller_name": "kubtec-performance*",
+      "brand": "STIHL",
+      "new_part": true
+    },
+    {
+      "part_number": "41471200654",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|375700993421|0",
+      "affiliate_url": "https://www.ebay.de/itm/375700993421?_skw=4147+120+0654&hash=item577986358d%3Ag%3AZW4AAeSwiWFosX1o&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+      "seller_name": "kubtec-performance*",
+      "brand": "STIHL",
+      "new_part": true
+    },
+    {
+      "part_number": "41480201200",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|356116919759|0",
+      "affiliate_url": "https://www.ebay.de/itm/356116919759?_skw=4148+020+1200&hash=item52ea38f5cf%3Ag%3A2qAAAeSwUvpoJZ7H&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+      "seller_name": "kubtec-performance*",
+      "brand": "STIHL",
+      "new_part": true
+    },
+    {
+      "part_number": "41484403002",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|376153904856|0",
+      "affiliate_url": "https://www.ebay.de/itm/376153904856?_skw=4148+440+3002&hash=item57948516d8%3Ag%3A37oAAeSwZptn-L1J&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+      "seller_name": "kubtec-performance*",
+      "brand": "Stihl",
+      "new_part": true
+    },
+    {
+      "part_number": "41487908350",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|375960603190|0",
+      "affiliate_url": "https://www.ebay.de/itm/375960603190?_skw=4148+790+8350&hash=item5788ff8a36%3Ag%3AtpkAAeSwHDhoJbkm&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+      "seller_name": "kubtec-performance*",
+      "brand": "STIHL",
+      "new_part": true
+    },
+    {
+      "part_number": "41487908351",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|376022429040|0",
+      "affiliate_url": "https://www.ebay.de/itm/376022429040?_skw=4148+790+8351&hash=item578caeed70%3Ag%3ADV4AAeSwdWdoJai1&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+      "seller_name": "kubtec-performance*",
+      "brand": "STIHL",
+      "new_part": true
+    },
+    {
+      "part_number": "41487914300",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|376022429067|0",
+      "affiliate_url": "https://www.ebay.de/itm/376022429067?_skw=4148+791+4300&hash=item578caeed8b%3Ag%3ADOUAAeSwoOxoJaiI&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+      "seller_name": "kubtec-performance*",
+      "brand": "STIHL",
+      "new_part": true
+    },
+    {
+      "part_number": "42037084100",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|376564933673|0",
+      "affiliate_url": "https://www.ebay.de/itm/376564933673?_skw=4203+708+4100&hash=item57ad04e429%3Ag%3As3EAAeSwr3Boz5z6&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+      "seller_name": "kubtec-performance*",
+      "brand": "Stihl",
+      "new_part": true
+    },
+    {
+      "part_number": "42241622600",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|165614435487|0",
+      "affiliate_url": "https://www.ebay.de/itm/165614435487?_skw=4224+162+2600&hash=item268f63bc9f%3Ag%3AXD4AAOSwU3li7gtK&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+      "seller_name": "hamohg",
+      "brand": "STIHL",
+      "new_part": true
+    },
+    {
+      "part_number": "42241622600",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|356607041624|0",
+      "affiliate_url": "https://www.ebay.de/itm/356607041624?_skw=4224+162+2600&hash=item53076fa058%3Ag%3AGtsAAeSwVU9oJats&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+      "seller_name": "kubtec-performance*",
+      "brand": "STIHL",
+      "new_part": true
+    },
+    {
+      "part_number": "42261823600",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|155111696345|0",
+      "affiliate_url": "https://www.ebay.de/itm/155111696345?_skw=4226+182+3600&hash=item241d60a7d9%3Ag%3AshoAAOSwdI1i8kND&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+      "seller_name": "hamohg",
+      "brand": "STIHL",
+      "new_part": true
+    },
+    {
+      "part_number": "42267105903",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|375691611544|0",
+      "affiliate_url": "https://www.ebay.de/itm/375691611544?_skw=4226+710+5903&hash=item5778f70d98%3Ag%3ApNIAAeSwyjFoJZBZ&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+      "seller_name": "kubtec-performance*",
+      "brand": "STIHL",
+      "new_part": true
+    },
+    {
+      "part_number": "42267929102",
+      "marketplace": "EBAY_NL",
+      "item_id": "v1|174203136775|0",
+      "affiliate_url": "https://www.ebay.nl/itm/174203136775?_skw=4226+792+9102&hash=item288f50eb07%3Ag%3AOFwAAOSwRsJeVrXN&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049",
+      "seller_name": "roman8567",
+      "brand": "STIHL",
+      "new_part": true
+    },
+    {
+      "part_number": "42271490606",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|165622678668|0",
+      "affiliate_url": "https://www.ebay.de/itm/165622678668?_skw=4227+149+0606&hash=item268fe1848c%3Ag%3AVtQAAOSwr9pi9PwC&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+      "seller_name": "hamohg",
+      "brand": "STIHL",
+      "new_part": true
+    },
+    {
+      "part_number": "42371401003",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|356154957011|0",
+      "affiliate_url": "https://www.ebay.de/itm/356154957011?_skw=4237+140+1003&hash=item52ec7d5cd3%3Ag%3ALhoAAeSwpf9oJYus&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+      "seller_name": "kubtec-performance*",
+      "brand": "STIHL",
+      "new_part": true
+    },
+    {
+      "part_number": "43111627805",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|155134903267|0",
+      "affiliate_url": "https://www.ebay.de/itm/155134903267?_skw=4311+162+7805&hash=item241ec2c3e3%3Ag%3Aa7sAAOSwhU1jCJ8-&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+      "seller_name": "hamohg",
+      "brand": "Stihl",
+      "new_part": true
+    },
+    {
+      "part_number": "46027302600",
+      "marketplace": "EBAY_NL",
+      "item_id": "v1|276667143578|0",
+      "affiliate_url": "https://www.ebay.nl/itm/276667143578?_skw=4602+730+2600&hash=item406aa5959a%3Ag%3AakMAAeSwPMBpFSJV&amdata=enc%3AAQAMAAAA8DjpraP0y%2FlFjxwOn%2FEnhiLbR02J3eu4mvwq0mA%2FK%2FfRKwY95Ei8NWxwNIubAde2TQN309dbG8%2B41yekp8scm%2FxvyWxEkN2TIYMPv0K19UhsCE8Bwq0pAU4%2BxpPXESSbehh68JvYl9L0%2FIxhhdse1cNxgJJKsmUr%2BVIiJ1f22a0QCObt2cG18vv6KcvP%2BGCj2AhXLtz0hgN%2Fdj67m0rnyE%2Bkb1%2B%2F4BwCOxSYxkE%2FcWSB%2BbG0ciIBdU9xCGafSJXw3Cv0qAbGud46s%2BnRivY5Z3BqONDAQL424UZcqSQQiiXkEn9Dvf91lHYM4D8TKuC5Cw%3D%3D&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049",
+      "seller_name": "midwestmowerpro",
+      "brand": "Stihl",
+      "new_part": true
+    },
+    {
+      "part_number": "46027302600",
+      "marketplace": "EBAY_NL",
+      "item_id": "v1|137983887423|0",
+      "affiliate_url": "https://www.ebay.nl/itm/137983887423?_skw=4602+730+2600&hash=item20207b083f%3Ag%3A-dwAAeSw529qWmFc&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049",
+      "seller_name": "gleze.danie",
+      "brand": "STIHL",
+      "new_part": true
+    },
+    {
+      "part_number": "48590842600",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|356138350605|0",
+      "affiliate_url": "https://www.ebay.de/itm/356138350605?_skw=4859+084+2600&hash=item52eb7ff80d%3Ag%3ANe0AAeSwZt9oJYpX&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+      "seller_name": "kubtec-performance*",
+      "brand": "STIHL",
+      "new_part": true
+    },
+    {
+      "part_number": "48596408400",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|375691542672|0",
+      "affiliate_url": "https://www.ebay.de/itm/375691542672?_skw=4859+640+8400&hash=item5778f60090%3Ag%3A2nIAAOSwcq1nNcON&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+      "seller_name": "kubtec-performance*",
+      "brand": "STIHL",
+      "new_part": true
+    },
+    {
+      "part_number": "48596419400",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|165865725882|0",
+      "affiliate_url": "https://www.ebay.de/itm/165865725882?_skw=4859+641+9400&hash=item269e5e1fba%3Ag%3AQoQAAOSwzB1js9Zh&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+      "seller_name": "hamohg",
+      "brand": "STIHL",
+      "new_part": true
+    },
+    {
+      "part_number": "48596419400",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|356370593342|0",
+      "affiliate_url": "https://www.ebay.de/itm/356370593342?_skw=4859+641+9400&hash=item52f957b63e%3Ag%3ARCIAAeSwO45oJata&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+      "seller_name": "kubtec-performance*",
+      "brand": "STIHL",
+      "new_part": true
+    },
+    {
+      "part_number": "48607301100",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|356677873546|0",
+      "affiliate_url": "https://www.ebay.de/itm/356677873546?_skw=4860+730+1100&hash=item530ba86f8a%3Ag%3AVuwAAeSwgB9n19X9&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+      "seller_name": "kubtec-performance*",
+      "brand": "STIHL",
+      "new_part": true
+    },
+    {
+      "part_number": "49500071008",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|155106242016|0",
+      "affiliate_url": "https://www.ebay.de/itm/155106242016?_skw=4950+007+1008&hash=item241d0d6de0%3Ag%3AyiMAAOSwBqZi7POE&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+      "seller_name": "hamohg",
+      "brand": "STIHL",
+      "new_part": true
+    },
+    {
+      "part_number": "49500071008",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|375691533040|0",
+      "affiliate_url": "https://www.ebay.de/itm/375691533040?_skw=4950+007+1008&hash=item5778f5daf0%3Ag%3ANpYAAeSwK5doJZBq&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+      "seller_name": "kubtec-performance*",
+      "brand": "STIHL",
+      "new_part": true
+    }
+  ],
+  "archive_before_import": {
+    "active": 12045,
+    "nl": 7317,
+    "de": 4728,
+    "active_parts": 4845
+  },
+  "archive_after": {
+    "active": 12298,
+    "nl": 7339,
+    "de": 4959,
+    "active_parts": 5050
+  },
+  "production_before_import": {
+    "production_commit_at_import": "bed99df35c6cb64f429e8813acb0ffaa1a5e3be9",
+    "snapshot_generated_at": "2026-12-22T21:04:07.600Z",
+    "snapshot_directly_buyable_parts": 8022,
+    "snapshot_marketplaces_for_measured_parts": {},
+    "snapshot_delivery_markets_for_measured_parts": {}
+  }
+}

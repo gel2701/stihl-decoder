@@ -54,7 +54,7 @@ if (process.env.EBAY_EPN_CAMPAIGN_ID !== CAMPAIGN) {
   process.exit(2);
 }
 
-const outDir = path.join(projectRoot, 'output', 'phase132');
+const outDir = path.resolve(projectRoot, argValue('out-dir', 'output/phase132'));
 const liveCheckpointDir = path.join(outDir, 'live_checkpoints');
 const batchDir = path.join(outDir, 'batches');
 const runStorePath = path.join(outDir, 'run_store_search.json');

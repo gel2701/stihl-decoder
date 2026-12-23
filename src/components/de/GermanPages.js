@@ -12,6 +12,7 @@
 import fs from 'fs';
 import { renderGermanDocument, renderGermanBreadcrumbs, buildGermanJsonLd, renderGermanOfferBlock, resolveGermanOffers, renderHeader as renderGermanHeader, renderFooter as renderGermanFooter } from './GermanLayout.js';
 import { renderPassportHubHtml } from '../IntentPageTemplate.js';
+import { renderPartsListButtonsHtml, PARTS_CONTROLS_SCRIPT_HTML } from '../../parts/PartsListButtons.js';
 import { renderSeoMeta } from '../SeoMeta.js';
 import { PRIMARY_ORIGIN } from '../../config.js';
 import { escapeHtml, translate } from '../../i18n/index.js';
@@ -676,32 +677,76 @@ export function renderGermanHomePage(database = {}) {
  * @param {string} [params.category]
  * @returns {string}
  */
+/**
+ * Normalises a German model query so "MS260", "ms 260" and "MS 260" match
+ * the same documented model, while variant suffixes stay visible as variants.
+ * @param {string} value
+ * @returns {string}
+ */
+function normalizeGermanModelQuery(value) {
+  return String(value || '')
+    .toLowerCase()
+    .replace(/^\s*stihl[\s_-]+/i, '')
+    .replace(/[^a-z0-9]+/g, '');
+}
+
 export function renderGermanModelSearchPage(database = {}, { query = '', category = '' } = {}) {
   const published = getDePublishedModels(database);
   const stats = collectGermanPilotStats(database);
   const partsBySlug = new Map(stats.partsByModel.map(entry => [entry.slug, entry]));
-  const normalizedQuery = String(query || '').trim().toLowerCase();
+  const rawQuery = String(query || '').trim();
+  const normalizedQuery = normalizeGermanModelQuery(rawQuery);
   const normalizedCategory = String(category || '').trim().toLowerCase();
   const categories = [...new Set(published.map(model => getSafeCategorySlug(model)).filter(Boolean))].sort();
 
-  const filtered = published.filter((model) => {
+  const categoryMatches = (model) => {
     const modelCategory = getSafeCategorySlug(model);
-    if (normalizedCategory && modelCategory !== normalizedCategory) return false;
-    if (!normalizedQuery) return true;
-    const haystack = [
+    return !normalizedCategory || modelCategory === normalizedCategory;
+  };
+  const modelHaystack = (model) => {
+    const modelCategory = getSafeCategorySlug(model);
+    return normalizeGermanModelQuery([
       String(model.model_name || ''),
       String(getSafeModelSlug(model) || ''),
       String(getDeCategoryLabel(modelCategory) || ''),
+      String(getDeModelCategoryLabel(model) || ''),
       String(model.series_code || '')
-    ].join(' ').toLowerCase();
-    return haystack.includes(normalizedQuery);
+    ].join(' '));
+  };
+
+  let filtered = published.filter((model) => {
+    if (!categoryMatches(model)) return false;
+    if (!normalizedQuery) return true;
+    return modelHaystack(model).includes(normalizedQuery);
   });
 
-  const outsidePilot = normalizedQuery
+  // A variant such as "MS 260 C" or "MS 260/C" without its own documented
+  // model entry may point to the documented base model. The UI says explicitly
+  // that the variant itself is not confirmed; no verification status is raised.
+  let variantFallback = false;
+  let variantBaseQuery = '';
+  if (rawQuery && normalizedQuery && filtered.length === 0) {
+    const baseCandidate = normalizedQuery.replace(/[a-z]+$/, '');
+    if (baseCandidate && baseCandidate !== normalizedQuery && baseCandidate.length >= 2) {
+      const baseMatches = published.filter((model) => {
+        if (!categoryMatches(model)) return false;
+        const nameNorm = normalizeGermanModelQuery(model.model_name);
+        const slugNorm = normalizeGermanModelQuery(getSafeModelSlug(model));
+        return nameNorm === baseCandidate || slugNorm === baseCandidate;
+      });
+      if (baseMatches.length > 0) {
+        filtered = baseMatches;
+        variantFallback = true;
+        variantBaseQuery = baseCandidate;
+      }
+    }
+  }
+
+  const outsidePilot = rawQuery
     ? (database.models || []).find((model) => {
       if (isDePublishedModel(model)) return false;
-      const name = String(model.model_name || '').toLowerCase();
-      const slug = String(getSafeModelSlug(model) || '').toLowerCase();
+      const name = normalizeGermanModelQuery(model.model_name);
+      const slug = normalizeGermanModelQuery(getSafeModelSlug(model));
       return name === normalizedQuery || slug === normalizedQuery;
     }) || null
     : null;
@@ -711,7 +756,7 @@ export function renderGermanModelSearchPage(database = {}, { query = '', categor
       <div class="grid grid-cols-1 sm:grid-cols-[1fr_220px_auto] gap-2 items-end">
         <label class="space-y-1 block">
           <span class="text-2xs text-gray-400 block">${escapeHtml(t('search.label'))}</span>
-          <input type="search" name="q" value="${escapeHtml(query)}" placeholder="${escapeHtml(t('search.placeholder'))}" class="w-full px-3 py-2.5 rounded-xl bg-gray-950 border border-gray-700 text-white text-sm focus:outline-none focus:ring-2 focus:ring-orange-500/70" autocomplete="off">
+          <input type="search" name="q" value="${escapeHtml(rawQuery)}" placeholder="${escapeHtml(t('search.placeholder'))}" class="w-full px-3 py-2.5 rounded-xl bg-gray-950 border border-gray-700 text-white text-sm focus:outline-none focus:ring-2 focus:ring-orange-500/70" autocomplete="off">
         </label>
         <label class="space-y-1 block">
           <span class="text-2xs text-gray-400 block">${escapeHtml(t('search.filterCategory'))}</span>
@@ -724,21 +769,34 @@ export function renderGermanModelSearchPage(database = {}, { query = '', categor
       </div>
     </form>`;
 
+  const variantNoticeHtml = variantFallback
+    ? `<div class="bg-amber-950/30 border border-amber-500/40 rounded-2xl p-4 text-xs text-amber-100 space-y-1" data-de-variant-fallback="true" data-de-variant-base="${escapeHtml(variantBaseQuery)}">
+        <p class="font-bold text-amber-200">${escapeHtml(t('search.variantFallbackTitle'))}</p>
+        <p class="leading-relaxed">${escapeHtml(t('search.variantFallbackBody', { query: rawQuery }))}</p>
+      </div>`
+    : '';
+
   const resultsHtml = filtered.length > 0
     ? `<div class="space-y-2">
         <p class="text-xs text-gray-400" data-de-search-count="${filtered.length}">${escapeHtml(t('search.results', { count: filtered.length }))}</p>
-        <ul class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2 text-xs">
+        <ul class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 text-xs">
           ${filtered.map((model) => {
             const slug = getSafeModelSlug(model);
             const entry = partsBySlug.get(slug);
             const modelPath = getDeModelPath(model);
-            return `<li class="bg-gray-900 border border-gray-800 rounded-xl p-3 space-y-1">
-              <a href="${escapeHtml(modelPath)}" class="text-white font-bold hover:text-orange-400 hover:underline">STIHL ${escapeHtml(model.model_name)}</a>
-              <p class="text-2xs text-gray-400">${escapeHtml(getDeModelCategoryLabel(model) || '')}${model.series_code ? ` · ${escapeHtml(t('model.seriesCode'))} ${escapeHtml(model.series_code)}` : ''}</p>
-              ${entry ? `<p class="text-2xs text-gray-500">${escapeHtml(t('model.partsCount', { count: entry.parts, sections: entry.sections }))}</p>` : ''}
-              <div class="flex flex-wrap items-center gap-3 pt-0.5">
-                <a href="${escapeHtml(getDeModelPartsPath(model))}" class="text-2xs text-orange-400 hover:underline inline-block">${escapeHtml(t('model.partsCta'))} →</a>
-                <a href="/de/stoerungen/?modell=${escapeHtml(slug)}" class="text-2xs text-gray-300 hover:text-orange-300 hover:underline inline-block">Störungshilfe →</a>
+            const partsPath = getDeModelPartsPath(model);
+            return `<li class="de-model-card bg-gray-900 border border-gray-800 rounded-xl p-3 space-y-1.5" data-de-model-card="${escapeHtml(slug)}">
+              <a href="${escapeHtml(modelPath)}" class="de-model-card-primary" data-de-model-primary-link="true" aria-label="STIHL ${escapeHtml(model.model_name)}: Modellseite öffnen">
+                <span class="min-w-0">
+                  <span class="de-model-card-title block text-white font-bold">STIHL ${escapeHtml(model.model_name)}</span>
+                  <span class="block text-2xs text-gray-400">${escapeHtml(getDeModelCategoryLabel(model) || '')}${model.series_code ? ` · ${escapeHtml(t('model.seriesCode'))} ${escapeHtml(model.series_code)}` : ''}</span>
+                </span>
+                <span class="text-2xs text-orange-400 font-bold whitespace-nowrap pt-0.5">Details →</span>
+              </a>
+              ${entry ? `<p class="text-2xs text-gray-500 px-1">${escapeHtml(t('model.partsCount', { count: entry.parts, sections: entry.sections }))}</p>` : ''}
+              <div class="flex flex-wrap items-center gap-1 pt-1 border-t border-gray-800/70">
+                <a href="${escapeHtml(partsPath)}" class="de-model-card-secondary text-2xs font-semibold text-orange-300" data-de-model-parts-link="true">${escapeHtml(t('model.partsCta'))} →</a>
+                <a href="/de/stoerungen/?modell=${escapeHtml(slug)}" class="de-model-card-secondary text-2xs font-medium text-gray-200" data-de-model-repair-link="true">Störungshilfe →</a>
               </div>
             </li>`;
           }).join('')}
@@ -765,10 +823,14 @@ export function renderGermanModelSearchPage(database = {}, { query = '', categor
         <span class="text-gray-400">${escapeHtml(t('search.availableCount', { count: published.length }))}</span>
         <a href="/de/stoerungen/" class="text-orange-300 font-bold hover:underline" data-de-search-repair-link="true">🩺 ${escapeHtml(t('home.repairCta'))} →</a>
       </div>
-      ${normalizedQuery ? `<p class="text-2xs text-gray-500">${escapeHtml(t('search.queryFor', { query }))}</p>` : ''}
+      ${rawQuery ? `<p class="text-2xs text-gray-500 flex flex-wrap items-center gap-2">
+        <span>${escapeHtml(t('search.queryFor', { query: rawQuery }))}</span>
+        <a href="${SEARCH_PATH}" class="text-orange-400 hover:underline font-semibold inline-flex min-h-[44px] items-center" data-de-search-reset="true">${escapeHtml(t('search.clearQuery'))} →</a>
+      </p>` : ''}
     </section>
 
     ${searchForm}
+    ${variantNoticeHtml}
     ${resultsHtml}
   `;
 
@@ -963,6 +1025,7 @@ export function renderGermanModelPage(model, database = {}, options = {}) {
       <div class="flex flex-wrap items-center gap-2">
         <span class="text-2xs font-mono font-bold px-2.5 py-1 rounded-full bg-orange-500/20 text-orange-400 border border-orange-500/30">${escapeHtml(categoryLabel || '')}</span>
         ${model.series_code ? `<span class="text-2xs font-mono px-2.5 py-1 rounded-full bg-gray-800 text-gray-300 border border-gray-700">${escapeHtml(t('model.seriesCode'))} ${escapeHtml(model.series_code)}</span>` : ''}
+        <a href="${SEARCH_PATH}" class="inline-flex min-h-[44px] items-center text-2xs text-orange-400 hover:underline font-semibold" data-de-back-to-search="true">← ${escapeHtml(t('search.backToResults'))}</a>
       </div>
       <h1 class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">STIHL ${escapeHtml(model.model_name)}: ${escapeHtml(t('model.specs'))} &amp; ${escapeHtml(t('common.parts'))}</h1>
       <p class="text-sm text-gray-300 max-w-3xl leading-relaxed">${escapeHtml(t('model.lead'))}</p>
@@ -1263,6 +1326,7 @@ export function renderGermanModelPage(model, database = {}, options = {}) {
       <div class="flex flex-col sm:flex-row gap-2">
         <a href="${PASSPORT_PATH}#maak=${escapeHtml(slug)}" class="px-4 py-2.5 rounded-xl bg-orange-600 hover:bg-orange-500 text-white text-xs font-bold text-center transition">📄 ${escapeHtml(t('model.passportCreate'))}</a>
         <a href="${PASSPORT_PATH}#add=${escapeHtml(slug)}" class="px-4 py-2.5 rounded-xl bg-gray-800 hover:bg-gray-700 text-gray-200 border border-gray-700 text-xs font-bold text-center transition">➕ ${escapeHtml(t('model.passportAdd'))}</a>
+        <a href="/de/meine-maschinen/#dossier-grid" class="px-4 py-2.5 rounded-xl bg-gray-900 hover:bg-gray-800 text-orange-300 border border-orange-500/35 text-xs font-bold text-center transition">🏠 Meine Maschinengarage →</a>
       </div>
     </section>
 
@@ -1454,6 +1518,16 @@ export function renderGermanModelPartsPage(model, database = {}) {
                 compact: true,
                 withDisclosure: sectionIndex === 0 && index === 0
               })}
+              ${renderPartsListButtonsHtml({
+                partNumber: part.part_number,
+                partName: dePartLabel,
+                modelSlug: getSafeModelSlug(model),
+                modelName: model.model_name,
+                fitmentProven: true,
+                locale: 'de-DE',
+                hasVerifiedOffer: false,
+                compact: true
+              })}
             </article>`;
           }).join('')}
         </div>
@@ -1480,11 +1554,13 @@ export function renderGermanModelPartsPage(model, database = {}) {
       <p>${escapeHtml(t('parts.diagramHint'))}</p>
       <p class="text-gray-400">${escapeHtml(t('parts.oemNote'))}</p>
       <p class="text-amber-300/90">${escapeHtml(t('evidence.explainer'))}</p>
+      <p class="text-amber-300/90" data-psl-compat-note="true">Ein gemerktes Teil ist nie automatisch kompatibel; maßgeblich sind die belegten Fitments. Merken und Beobachten bleibt lokal auf diesem Gerät.</p>
       <p class="text-gray-500 border-t border-gray-800 pt-2"><strong class="text-gray-300">${escapeHtml(t('glossary.title'))}:</strong> ${escapeHtml(t('glossary.body'))}</p>
     </section>
 
     ${sectionsHtml}
 
+    ${PARTS_CONTROLS_SCRIPT_HTML}
     ${renderAffiliateDisclosureHtml({ locale: 'de-DE' })}
   `;
 
@@ -1595,6 +1671,17 @@ export function renderGermanPartPage(partNumber, database = {}) {
       ${renderGermanBreadcrumbs(breadcrumbItems)}
       <h1 class="text-3xl font-extrabold text-white tracking-tight">${escapeHtml(t('part.title', { part: displayNumber }))}</h1>
       <p class="text-sm text-gray-300">${escapeHtml(partName)}</p>
+      <div class="bg-gray-900/60 border border-gray-800 rounded-xl p-3 space-y-1" data-parts-list-actions="true">
+        <p class="text-2xs text-gray-300">Teil lokal in Meine Maschinengarage merken oder beobachten.Ein gemerktes Teil ist nie automatisch kompatibel.</p>
+        ${renderPartsListButtonsHtml({
+          partNumber: normalized,
+          partName,
+          locale: 'de-DE',
+          allowModelSelect: true,
+          compatibleModels: uniquePilotModels.map((m) => ({ model_slug: getSafeModelSlug(m), model_name: m.model_name })),
+          hasVerifiedOffer: false
+        })}
+      </div>
       <a href="/onderdeelnummer/${escapeHtml(normalized)}/" hreflang="nl-NL" lang="nl" class="text-2xs text-gray-400 hover:underline">${escapeHtml(t('model.switchToDutch'))} →</a>
     </section>
 
@@ -1621,6 +1708,7 @@ export function renderGermanPartPage(partNumber, database = {}) {
       </div>
     </section>
 
+    ${PARTS_CONTROLS_SCRIPT_HTML}
     ${renderAffiliateDisclosureHtml({ locale: 'de-DE' })}
   `;
 
@@ -1795,6 +1883,7 @@ function renderDecoderResult(result, database) {
         ? `#maak=${encodeURIComponent(slug)}&seriennummer=${encodeURIComponent(serialParam)}`
         : `#maak=${encodeURIComponent(slug)}`;
       ctaLinks.push(`<a href="${PASSPORT_PATH}${escapeHtml(passHash)}" class="inline-flex px-4 py-2.5 rounded-xl bg-gray-800 hover:bg-gray-700 border border-orange-500/40 text-orange-300 text-sm font-bold transition">📄 ${escapeHtml(t('decoder.passportButton'))}</a>`);
+      ctaLinks.push(`<a href="/de/meine-maschinen/#dossier-grid" class="inline-flex px-4 py-2.5 rounded-xl bg-gray-900 hover:bg-gray-800 border border-gray-700 text-gray-200 text-sm font-bold transition">🏠 Meine Maschinengarage →</a>`);
     }
     if (result.type === 'PART_NUMBER' && result.cleaned) {
       ctaLinks.push(`<a href="${escapeHtml(getDePartPath(result.cleaned))}" class="inline-flex px-4 py-2.5 rounded-xl bg-orange-600 hover:bg-orange-500 text-white text-sm font-bold transition">${escapeHtml(t('parts.partDetail'))} →</a>`);
@@ -1810,6 +1899,29 @@ function renderDecoderResult(result, database) {
     ? `<div class="pt-2 border-t border-gray-800 space-y-1 text-xs">
         <p class="text-white font-bold">${escapeHtml(t('decoder.noModelTitle'))}</p>
         <p class="text-gray-300">${escapeHtml(t('decoder.noModelBody'))}</p>
+      </div>`
+    : '';
+
+  // Phase 135: when a serial does not confirm a model, offer an honest, direct
+  // next step. The model name must come from the type plate; the serial number
+  // is never copied into the model query field.
+  const showsManualModelFallback = result.type === 'SERIAL_NUMBER'
+    && !matchedModelRecord
+    && result.identityStatus !== 'USER_CONFIRMED_MODEL'
+    && !result.exactModel && !result.confirmedModel
+    && !result.canonicalModelPath;
+  const manualModelFallbackHtml = showsManualModelFallback
+    ? `<div class="pt-3 mt-1 border-t border-gray-800 space-y-2 text-xs" data-de-decoder-fallback="manual-model">
+        <h3 class="text-sm font-bold text-white">${escapeHtml(t('decoder.manualModelTitle'))}</h3>
+        <p class="text-gray-300 leading-relaxed">${escapeHtml(t('decoder.manualModelBody'))}</p>
+        <form action="${SEARCH_PATH}" method="get" class="flex flex-col sm:flex-row sm:items-end gap-2" role="search">
+          <label class="flex-1 block space-y-1">
+            <span class="text-2xs text-gray-400 block">${escapeHtml(t('decoder.manualModelLabel'))}</span>
+            <input type="search" name="q" value="" placeholder="${escapeHtml(t('decoder.manualModelPlaceholder'))}" autocomplete="off" enterkeyhint="search" class="w-full px-3 py-2.5 rounded-xl bg-gray-950 border border-gray-700 text-white text-base focus:outline-none focus:ring-2 focus:ring-orange-500/70">
+          </label>
+          <button type="submit" class="px-4 py-2.5 rounded-xl bg-orange-600 hover:bg-orange-500 text-white text-sm font-bold transition min-h-[44px]">${escapeHtml(t('decoder.manualModelSubmit'))}</button>
+        </form>
+        <a href="${SEARCH_PATH}" class="inline-flex min-h-[44px] items-center text-orange-400 hover:underline font-semibold" data-de-decoder-model-search-link="true">${escapeHtml(t('decoder.toModelSearch'))} →</a>
       </div>`
     : '';
 
@@ -1830,6 +1942,7 @@ function renderDecoderResult(result, database) {
     ${decoderTechPreviewHtml}
     ${hint ? `<p class="text-2xs text-gray-400 leading-relaxed">${escapeHtml(hint)}</p>` : ''}
     ${noModelNotice}
+    ${manualModelFallbackHtml}
     ${modelLink ? `<div class="pt-1">${modelLink}</div>` : ''}
     <p class="text-3xs text-gray-500 border-t border-gray-800 pt-2">${escapeHtml(t('decoder.sourceNote'))}</p>
   </div>`;

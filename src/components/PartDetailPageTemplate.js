@@ -30,6 +30,7 @@ import { getVerifiedIndexedPart } from '../parts/VerifiedPartNumberIndex.js';
 import { consolidateOffersForDisplay } from '../search/IntelligentPartsSearchEngine.js';
 import { getPartOriginBadge } from '../RepairSymptomIntelligence.js';
 import { directOfferCtaLabel, productLabelForOffer, productLabelMetaForOffer, searchOfferCtaLabel } from '../affiliate/OfferCtaCopy.js';
+import { renderPartsListButtonsHtml, PARTS_CONTROLS_SCRIPT_HTML } from '../parts/PartsListButtons.js';
 
 function trackedProductClass(offer = {}) {
   const packageClass = String(offer.package_class || '').toUpperCase();
@@ -155,10 +156,11 @@ export function renderPartDetailPageHtml(rawPartNumberOrResolved, database = nul
         </a>
       </div>
     </div>
-  </main>
+    </main>
+  ${PARTS_CONTROLS_SCRIPT_HTML}
 </body>
 </html>`;
-  }
+}
 
   const isIndexable = Boolean(resolved?.part_number && isPartIndexable(resolved.part_number));
   const indexEntry = isIndexable ? getIndexablePartEntry(resolved.part_number) : null;
@@ -208,6 +210,7 @@ export function renderPartDetailPageHtml(rawPartNumberOrResolved, database = nul
   const primaryOffers = consolidatedOffersResult.all_offers.length > 0
     ? [...consolidatedOffersResult.direct_offers, ...consolidatedOffersResult.search_offers]
     : rawOffers;
+  const hasVerifiedDirectOffer = offers.some((o) => o && o.offer_type !== 'SEARCH_LINK' && o.match_type !== 'SEARCH_LINK' && (o.is_verified || o.match_type === 'MANUAL_ASIN' || o.is_direct === true));
   const alternativeBuyOptionsHtml = alternativeOffers.length > 0 ? (() => {
     const shown = alternativeOffers.slice(0, 3);
     const rest = alternativeOffers.length - shown.length;
@@ -513,6 +516,17 @@ export function renderPartDetailPageHtml(rawPartNumberOrResolved, database = nul
       ${alternativeBuyOptionsHtml}
       <p class="text-2xs text-gray-400 mt-2">Affiliatelinks. Controleer de uitvoering en compatibiliteit vóór bestellen.</p>
     </nav>` : ''}
+    <section class="rounded-xl border border-gray-800 bg-gray-900/60 p-3 space-y-1" data-parts-list-actions="true">
+      <p class="text-2xs text-gray-300">Bewaar of volg dit onderdeel lokaal in Mijn Machinegarage. Bewaard betekent nooit automatisch compatibel.</p>
+      ${renderPartsListButtonsHtml({
+        partNumber: resolved.part_number,
+        partName: displayPartName,
+        locale: 'nl-NL',
+        allowModelSelect: true,
+        compatibleModels,
+        hasVerifiedOffer: hasVerifiedDirectOffer
+      })}
+    </section>
     ${amazonSearchLinks.length ? (() => {
       const searchFallbackBody = `<p class="text-xs text-gray-300 mb-2">Zoekresultaten zijn geen geverifieerde productaanbiedingen. Controleer het onderdeel vóór bestellen.</p>
       <div class="flex flex-col sm:flex-row gap-2">${amazonSearchLinks.map(link => `<a href="${withAffiliateAttribution(link.url, { provider: 'amazon', marketplace: link.marketplace, pageType: 'part_detail', partNumber: resolved.part_number, model: trackedModelContext || undefined, placement: 'search', linkType: 'SEARCH_FALLBACK' })}" target="_blank" rel="sponsored nofollow noopener" data-part-number="${resolved.part_number}" data-marketplace="${link.marketplace}" data-offer-type="SEARCH_LINK" data-placement="primary" data-page-type="part_detail" class="flex items-center justify-center min-h-[44px] px-4 py-2.5 rounded-lg bg-gray-800 hover:bg-gray-700 text-sm font-bold text-white" onclick="window.handleAffiliateClick?.(this,event,{provider:'amazon',marketplace:'${link.marketplace}',part_number:'${resolved.part_number}',offer_type:'SEARCH_LINK',link_type:'SEARCH_FALLBACK',offer_position:0,is_genuine_oem:false,package_class:'SINGLE_UNIT',asin_if_known:'',offer_id:null,product_class:null,page_type:'part_detail',model:${trackedModelJs},product_verified:false,placement:'part_detail_search',section_context:'search',page_path:window.location.pathname});">Zoek dit onderdeel op Amazon.${link.marketplace.slice(-2)} ↗</a>`).join('')}</div>
@@ -1182,6 +1196,7 @@ ${supersessionHtml}
       };
     })();
   </script>
+  ${PARTS_CONTROLS_SCRIPT_HTML}
 </body>
 </html>`;
 }

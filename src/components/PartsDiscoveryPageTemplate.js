@@ -32,6 +32,15 @@ import {
   MACHINE_TYPES
 } from '../search/IntelligentPartsSearchEngine.js';
 
+function escapePartsHtml(value) {
+  return String(value ?? '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#039;');
+}
+
 function formatPublicSectionName(sectionName, fallback = 'Algemeen') {
   if (!sectionName) return fallback;
   const trimmed = String(sectionName).trim();
@@ -112,12 +121,26 @@ export function renderPartsDiscoveryPageHtml(query = '', database = {}, baseUrl 
     ? PartCatalogResolver.getSearchSuggestions(rawQuery)
     : null;
 
+  // Phase 135: when an 11-digit part number is not in the catalog, keep the
+  // value visible and offer known parts from the same documented series.
+  let relatedPartNumbers = [];
+  if (isPartNumberQuery && !exactMatchResult && normPartNo) {
+    const seriesPrefix = normPartNo.slice(0, 4);
+    try {
+      relatedPartNumbers = PartCatalogResolver.searchParts(seriesPrefix, 12)
+        .filter((part) => part && part.part_number && String(part.part_number).startsWith(seriesPrefix) && String(part.part_number) !== normPartNo)
+        .slice(0, 6);
+    } catch (e) {
+      relatedPartNumbers = [];
+    }
+  }
+
   const pageTitle = searched
-    ? `STIHL Onderdelen Zoeken: "${rawQuery}" | STIHLDecoder`
+    ? `STIHL Onderdelen Zoeken: "${escapePartsHtml(rawQuery)}" | STIHLDecoder`
     : `STIHL Onderdelen Zoeken & Tekeningposities Catalogus | STIHLDecoder`;
 
   const metaDescription = searched
-    ? `Zoekresultaten voor STIHL onderdelen "${rawQuery}". Controleer onderdeelnummers, tekeningposities en compatibele STIHL modellen.`
+    ? `Zoekresultaten voor STIHL onderdelen "${escapePartsHtml(rawQuery)}". Controleer onderdeelnummers, tekeningposities en compatibele STIHL modellen.`
     : `Centrale onderdelenzoeker voor alle 17.082 STIHL onderdelen. Zoek direct op onderdeelnummer (compact of geformatteerd), model of diagramsectie.`;
 
   const jsonLdData = {
@@ -217,7 +240,7 @@ export function renderPartsDiscoveryPageHtml(query = '', database = {}, baseUrl 
               type="text"
               name="q"
               id="parts-query-input"
-              value="${rawQuery.replace(/"/g, '&quot;')}"
+              value="${escapePartsHtml(rawQuery)}"
               placeholder="Bijv. 1123 160 2050, MS 260, carburateur, bougie..."
               class="w-full bg-transparent text-white placeholder-gray-500 text-sm focus:outline-none py-2"
               autocomplete="off"
@@ -349,17 +372,34 @@ export function renderPartsDiscoveryPageHtml(query = '', database = {}, baseUrl 
       </div>
       ` : (isPartNumberQuery ? `
       <!-- Part Number Not Found Banner -->
-      <div class="bg-gray-900/80 border border-gray-800 rounded-2xl p-6 text-center space-y-3">
+      <div class="bg-gray-900/80 border border-gray-800 rounded-2xl p-6 text-center space-y-3" data-part-not-found="true">
         <span class="text-3xl">⚠️</span>
-        <h2 class="text-lg font-bold text-white">Geen Exacte Match voor "${rawQuery}"</h2>
+        <h2 class="text-lg font-bold text-white">Geen exacte match voor "${escapePartsHtml(rawQuery)}"</h2>
         <p class="text-xs text-gray-400 max-w-xl mx-auto">
-          Het nummer <strong>${normPartNo}</strong> is een geldig 11-cijferig formaat, maar komt niet voor in de actuele canonieke STIHL-catalogus. Controleer het nummer op de originele verpakking of het oude onderdeel.
+          Het nummer <strong class="font-mono">${escapePartsHtml(normPartNo)}</strong> heeft een geldig 11-cijferig formaat, maar staat niet in de actuele canonieke STIHL-catalogus. Wat ontbreekt is een catalogusvermelding voor dit exacte nummer. Controleer het nummer op de originele verpakking of het oude onderdeel; je zoekwaarde blijft ingevuld.
         </p>
+        <div class="pt-2 flex flex-wrap justify-center gap-2 text-xs">
+          <a href="/onderdeelnummer/" class="px-4 py-2.5 rounded-xl bg-orange-600 hover:bg-orange-500 text-white font-bold transition min-h-[44px] inline-flex items-center">Bekijk series &amp; onderdeelnummers →</a>
+          <a href="/" class="px-4 py-2.5 rounded-xl bg-gray-950 border border-gray-800 hover:border-orange-500/50 text-gray-200 font-semibold transition min-h-[44px] inline-flex items-center">Controleer serienummer op de homepage →</a>
+        </div>
+        ${relatedPartNumbers.length > 0 ? `
+        <div class="pt-3 border-t border-gray-800 space-y-2" data-related-parts="true">
+          <span class="text-2xs uppercase tracking-wider text-gray-400 font-mono block">Bekende onderdeelnummers uit dezelfde serie (${escapePartsHtml(normPartNo.slice(0, 4))}):</span>
+          <div class="flex flex-wrap justify-center gap-2">
+            ${relatedPartNumbers.map(part => `
+              <a href="/onderdeelnummer/${escapePartsHtml(part.part_number)}/" class="px-3 py-2 rounded-lg bg-gray-950 border border-gray-800 hover:border-orange-500/50 text-xs text-gray-200 hover:text-white transition min-h-[44px] inline-flex items-center gap-1.5">
+                <span class="font-mono text-orange-400">${escapePartsHtml(part.part_number_display || part.part_number)}</span>
+                <span class="text-2xs text-gray-400 truncate max-w-[150px]">${escapePartsHtml(part.clean_name || part.part_name || 'Onderdeel')}</span>
+              </a>
+            `).join('')}
+          </div>
+        </div>
+        ` : ''}
         <div class="pt-2 space-y-2">
           <span class="text-2xs uppercase tracking-wider text-gray-400 font-mono block">Zoek op veelgezochte categorieën:</span>
           <div class="flex flex-wrap justify-center gap-2">
             ${['Bougie', 'Luchtfilter', 'Carburateur', 'Zaagketting', 'Zaagblad'].map(chip => `
-              <a href="/onderdelen/?q=${encodeURIComponent(chip)}" class="px-3 py-1 rounded-lg bg-gray-950 border border-gray-800 hover:border-orange-500/50 text-xs text-gray-300 hover:text-white transition min-h-[36px] flex items-center">
+              <a href="/onderdelen/?q=${encodeURIComponent(chip)}" class="px-3 py-2 rounded-lg bg-gray-950 border border-gray-800 hover:border-orange-500/50 text-xs text-gray-300 hover:text-white transition min-h-[44px] flex items-center">
                 ${chip}
               </a>
             `).join('')}
@@ -372,7 +412,7 @@ export function renderPartsDiscoveryPageHtml(query = '', database = {}, baseUrl 
       <!-- Model Matches Section -->
       <div class="bg-gray-900/80 border border-gray-800 rounded-2xl p-5 space-y-3">
         <h3 class="text-sm font-bold text-white flex items-center gap-2">
-          <span>⚙️ Gevonden STIHL Modellen voor "${rawQuery}":</span>
+          <span>⚙️ Gevonden STIHL Modellen voor "${escapePartsHtml(rawQuery)}":</span>
           <span class="text-2xs font-mono text-orange-400 bg-orange-500/10 px-2 py-0.5 rounded">${modelMatches.length}</span>
         </h3>
         <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3">
@@ -456,7 +496,7 @@ export function renderPartsDiscoveryPageHtml(query = '', database = {}, baseUrl 
       <div class="bg-gray-900/80 border border-gray-800 rounded-2xl p-5 space-y-4">
         <div class="flex justify-between items-center border-b border-gray-800 pb-2.5">
           <div class="flex flex-wrap items-center gap-2">
-            <h2 class="text-sm font-bold text-white">Tekstzoekresultaten voor "${rawQuery}":</h2>
+            <h2 class="text-sm font-bold text-white">Tekstzoekresultaten voor "${escapePartsHtml(rawQuery)}":</h2>
             <span class="text-2xs font-mono text-gray-400 bg-gray-950 px-2 py-0.5 rounded border border-gray-800">${searchOutput.total_matches} onderdelen</span>
           </div>
           <span class="text-2xs text-gray-400">Geverifieerde cataloguskoppelingen</span>
@@ -612,12 +652,15 @@ export function renderPartsDiscoveryPageHtml(query = '', database = {}, baseUrl 
       </div>
       ` : (!exactMatchResult && modelMatches.length === 0 && !isPartNumberQuery ? `
       <!-- No Results State with Helpful Suggestions (Phase 56F) -->
-      <div class="bg-gray-900/80 border border-gray-800 rounded-2xl p-8 text-center space-y-4">
+      <div class="bg-gray-900/80 border border-gray-800 rounded-2xl p-8 text-center space-y-4" data-parts-no-results="true">
         <span class="text-3xl">🔍</span>
-        <h2 class="text-base font-bold text-white">Geen onderdelen gevonden voor "${rawQuery}"</h2>
+        <h2 class="text-base font-bold text-white">Geen onderdelen gevonden voor "${escapePartsHtml(rawQuery)}"</h2>
         <p class="text-xs text-gray-400 max-w-md mx-auto">
-          We konden geen directe onderdelen vinden voor deze zoekterm. Controleer de spelling of kies uit de onderstaande suggesties:
+          We konden geen directe onderdelen vinden voor deze zoekterm. Controleer de spelling, kies een suggestie of bekijk de onderdeelnummers per serie. Je zoekwaarde blijft ingevuld.
         </p>
+        <div class="flex flex-wrap justify-center gap-2 text-xs">
+          <a href="/onderdeelnummer/" class="px-4 py-2.5 rounded-xl bg-gray-950 border border-gray-800 hover:border-orange-500/50 text-gray-200 font-semibold transition min-h-[44px] inline-flex items-center">Bekijk series &amp; onderdeelnummers →</a>
+        </div>
 
         ${searchSuggestions?.suggestion ? `
           <div class="pt-1">

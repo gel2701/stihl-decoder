@@ -361,6 +361,13 @@ export function renderDatabaseMonitorHtml(stats, baseUrl = PRIMARY_ORIGIN) {
           <span class="text-3xs text-gray-400 block">Paspoortweergaven: ${formatCount(ts.passport_usage?.views)} · Aangemaakt: ${formatCount(ts.passport_usage?.created)} · Exports: ${formatCount(ts.passport_usage?.exported)}</span>
           <span class="text-3xs text-gray-400 block">Onderhoudsplannen: ${formatCount(ts.passport_usage?.maintenance_plans_created)} · Afgerond: ${formatCount(ts.passport_usage?.maintenance_completed)} · Reparaties: ${formatCount(ts.passport_usage?.repair_histories_saved)} · Terugkerend: ${formatCount(ts.passport_usage?.returning_visitors)}</span>
         </div>
+        <div class="bg-gray-950/60 border border-gray-800 rounded-xl p-3">
+          <span class="text-2xs text-gray-400 block">Mijn Machinegarage</span>
+          <span class="text-lg font-black text-white font-mono">${formatCount(ts.machinegarage_usage?.opened)}</span>
+          <span class="text-3xs text-gray-400 block">Geopend: ${formatCount(ts.machinegarage_usage?.opened)} · Machines toegevoegd: ${formatCount(ts.machinegarage_usage?.machines_added)} · Passen geëxporteerd: ${formatCount(ts.machinegarage_usage?.passports_exported)}</span>
+          <span class="text-3xs text-gray-400 block">Onderhoud geregistreerd: ${formatCount(ts.machinegarage_usage?.maintenance_registered)} · Herinneringen: ${formatCount(ts.machinegarage_usage?.reminders_created)} · Kalenderexports: ${formatCount(ts.machinegarage_usage?.calendar_exports)}</span>
+          <span class="text-3xs text-gray-400 block">Onderdeelkliks: ${formatCount(ts.machinegarage_usage?.parts_clicks)} · Affiliatekliks: ${formatCount(ts.machinegarage_usage?.affiliate_clicks)}</span>
+        </div>
       </div>
 
       <div class="space-y-2">
@@ -464,6 +471,100 @@ export function renderDatabaseMonitorHtml(stats, baseUrl = PRIMARY_ORIGIN) {
         Uitgaande affiliate-kliks meten uitsluitend toestemmingsgebaseerd klikgedrag (<code class="font-mono text-gray-300">is_test = 0</code>) en zijn nadrukkelijk geen bevestigde verkoop.
         Officiële Amazon Associates- en eBay EPN-CSV's kunnen gededupliceerd worden geïmporteerd via <code class="font-mono text-gray-300">scripts/import_commission_report.mjs</code>; zonder rapportage blijft omzet op <strong class="text-amber-300">Onbekend</strong> staan (nooit €0).
       </p>
+    </section>`;
+    })() : ''}
+
+    ${stats?.telemetrySummary ? (() => {
+      const ts = stats.telemetrySummary;
+      const mg = ts.machinegarage_usage || {};
+      const pp = ts.passport_usage || {};
+      const ud = ts.user_demand_intelligence || null;
+      const cc = ts.confirmed_commissions || {};
+      const signals = Array.isArray(ud?.signals) ? ud.signals.slice(0, 12) : [];
+      const demandStatus = ud?.status || 'NOT_MEASURED';
+      const demandActivations = ud?.demand_related_activations || { status: 'NOT_MEASURED', count: null };
+      const notMeasured = '<span class="text-amber-300 font-mono text-2xs">NOT_MEASURED</span>';
+      const metric = (value) => (value === null || value === undefined)
+        ? notMeasured
+        : `<span class="font-mono text-white">${formatCount(value)}</span>`;
+      const conversionValue = cc.available
+        ? `<span class="font-mono text-emerald-300">${cc.display_commission || 'Onbekend'} · ${cc.display_sales || 'Onbekend'} verkopen</span>`
+        : '<span class="text-amber-300 font-mono text-2xs">NOT_OBSERVABLE (geen geautoriseerde rapportage geïmporteerd)</span>';
+      const demandOfferLabel = (value) => value === true ? 'Ja' : (value === false ? 'Nee' : 'Onbekend');
+      return `
+    <section class="bg-gray-900/60 border border-gray-800 rounded-2xl p-5 space-y-4" data-database-coverage="machinegarage-user-demand" id="machinegarage-user-demand-monitor">
+      <div class="flex flex-wrap items-center justify-between gap-2 border-b border-gray-800 pb-2">
+        <h2 class="text-lg font-bold text-white">Machinegarage &amp; User Demand (geaggregeerd, zero-PII)</h2>
+        <span class="text-2xs font-mono px-2.5 py-0.5 rounded ${demandStatus === 'MEASURED_CONSENTED_ACTIONS' ? 'bg-emerald-500/15 text-emerald-300 border border-emerald-500/35' : 'bg-amber-500/15 text-amber-300 border border-amber-500/35'}">${demandStatus}</span>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
+        <div class="bg-gray-950/60 border border-gray-800 rounded-xl p-3 space-y-1">
+          <h3 class="font-bold text-white">Machinegarage-gebruik</h3>
+          <p class="text-2xs text-gray-300">Geopend: ${metric(mg.opened)} · Machines toegevoegd: ${metric(mg.machines_added)}</p>
+          <p class="text-2xs text-gray-300">Passen geëxporteerd: ${metric(mg.passports_exported)} · Onderhoud geregistreerd: ${metric(mg.maintenance_registered)}</p>
+          <p class="text-2xs text-gray-300">Herinneringen: ${metric(mg.reminders_created)} · Afgeronde taken: ${metric(pp.maintenance_completed)}</p>
+          <p class="text-2xs text-gray-300">Kalenderexports: ${metric(mg.calendar_exports)} · Terugkerende bezoeken: ${metric(mg.returning_visitors)}</p>
+          <p class="text-2xs text-gray-300">Onderdeelkliks: ${metric(mg.parts_clicks)} · Affiliatekliks vanuit garage: ${metric(mg.affiliate_clicks)}</p>
+        </div>
+        <div class="bg-gray-950/60 border border-gray-800 rounded-xl p-3 space-y-1">
+          <h3 class="font-bold text-white">Onderdelenlijst &amp; Parts Watch</h3>
+          <p class="text-2xs text-gray-300">Opgeslagen onderdelen (acties): ${metric(mg.parts_saved)}</p>
+          <p class="text-2xs text-gray-300">Gevolgde niet-koopbare onderdelen (acties): ${metric(mg.parts_watched)}</p>
+          <p class="text-2xs text-gray-300">Eerste koopmogelijkheden door watch: ${metric(mg.watch_first_availability)}</p>
+          <p class="text-2xs text-gray-300">Overige watch-meldingen (nieuwe leverancier / extra aanbieding / verlopen): ${metric(mg.watch_offers)}</p>
+          <p class="text-3xs text-gray-400">Lokale lijsten staan alleen op het apparaat; alleen geaggregeerde consent-gebaseerde acties komen hier.</p>
+        </div>
+        <div class="bg-gray-950/60 border border-gray-800 rounded-xl p-3 space-y-1">
+          <h3 class="font-bold text-white">User Demand Intelligence</h3>
+          <p class="text-2xs text-gray-300">Status: <span class="font-mono ${demandStatus === 'MEASURED_CONSENTED_ACTIONS' ? 'text-emerald-300' : 'text-amber-300'}">${demandStatus}</span></p>
+          <p class="text-2xs text-gray-300">Gededupliceerde signalen: ${metric(ud?.totals?.deduped_signals)} · Unieke onderdelen: ${metric(ud?.totals?.unique_parts)} · Modellen: ${metric(ud?.totals?.unique_models)}</p>
+          <p class="text-2xs text-gray-300">Bewaaracties: ${metric(ud?.totals?.save_actions)} · Volgacties: ${metric(ud?.totals?.watch_actions)} · Klikacties: ${metric(ud?.totals?.part_click_actions)}</p>
+          <p class="text-2xs text-gray-300">Signalen zonder koopmogelijkheid: ${metric(ud?.totals?.signals_without_offer)} · met koopmogelijkheid: ${metric(ud?.totals?.signals_with_offer)}</p>
+          <p class="text-3xs text-gray-400">Test/bot/automatisering geweerd: ${metric(ud?.totals?.skipped_test_or_automation)} · Alleen canoniek onderdeelnummer, model-ID, markt en actieaantallen; geen serienummers, notities, dossiers of e-mail.</p>
+        </div>
+        <div class="bg-gray-950/60 border border-gray-800 rounded-xl p-3 space-y-1">
+          <h3 class="font-bold text-white">Vraag → activatie &amp; conversie</h3>
+          <p class="text-2xs text-gray-300">Vraaggerelateerde activaties: ${demandActivations.status === 'NOT_MEASURED' ? notMeasured : `<span class="font-mono text-white">${demandActivations.count}</span>`}</p>
+          <p class="text-2xs text-gray-300">Geautoriseerde affiliateconversies/commissie: ${conversionValue}</p>
+          <p class="text-2xs text-gray-300">Commissie per Machinegarage-klik: ${notMeasured} · Conversieratio per watch-melding: ${notMeasured}</p>
+          <p class="text-3xs text-gray-400">Uitgaande kliks zijn nooit een bevestigde verkoop. Ontbrekende metingen worden expliciet als NOT_MEASURED of NOT_OBSERVABLE gemarkeerd.</p>
+        </div>
+      </div>
+
+      <div class="space-y-2">
+        <h3 class="text-xs font-bold uppercase tracking-wider text-gray-300">Top gededupliceerde gebruikersvraag (geaggregeerd)</h3>
+        ${signals.length > 0 ? `
+        <div class="overflow-x-auto">
+          <table class="w-full text-xs text-left">
+            <thead>
+              <tr class="text-2xs uppercase tracking-wide text-gray-400 border-b border-gray-800">
+                <th class="pb-1.5 pr-3">Onderdeel</th>
+                <th class="pb-1.5 pr-3">Model</th>
+                <th class="pb-1.5 pr-3">Markt</th>
+                <th class="pb-1.5 pr-3">Acties</th>
+                <th class="pb-1.5 pr-3">Bewaar</th>
+                <th class="pb-1.5 pr-3">Volg</th>
+                <th class="pb-1.5 pr-3">Score</th>
+                <th class="pb-1.5">Bestaande koopoptie</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-gray-800/70">
+              ${signals.map((s) => `
+                <tr>
+                  <td class="py-1.5 pr-3 font-mono text-orange-300">${s.part_number}</td>
+                  <td class="py-1.5 pr-3 text-gray-200">${s.model_slug || '—'}</td>
+                  <td class="py-1.5 pr-3 font-mono text-gray-300">${s.market}</td>
+                  <td class="py-1.5 pr-3 font-mono text-gray-200">${formatCount(s.actions)}</td>
+                  <td class="py-1.5 pr-3 font-mono text-gray-300">${formatCount(s.save_actions)}</td>
+                  <td class="py-1.5 pr-3 font-mono text-gray-300">${formatCount(s.watch_actions)}</td>
+                  <td class="py-1.5 pr-3 font-mono text-white">${formatCount(s.demand_score)}</td>
+                  <td class="py-1.5 font-mono text-gray-300">${demandOfferLabel(s.has_existing_offer)}</td>
+                </tr>`).join('')}
+            </tbody>
+          </table>
+        </div>` : `<p class="text-2xs text-gray-400">${demandStatus === 'NO_PRODUCTION_DEMAND_YET' ? 'Nog geen productiegebruikersvraag gemeten (NO_PRODUCTION_DEMAND_YET). Er wordt geen vraag verzonnen.' : 'Geen vraaggegevens beschikbaar (NOT_MEASURED).'}</p>`}
+      </div>
     </section>`;
     })() : ''}
 

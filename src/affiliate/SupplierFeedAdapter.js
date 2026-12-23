@@ -163,6 +163,30 @@ export const SUPPLIER_PROGRAMS = Object.freeze({
     source_urls: ['https://stegemann.de/Ersatzteile/Stihl', 'https://www.stegemann.de/Kontakt/UEber-uns'],
     source_note: 'STIHL spare parts shop with article numbers, but no active affiliate program or feed was found.'
   }),
+  bol_com_site_1573864: Object.freeze({
+    id: 'bol_com_site_1573864',
+    network: 'BOL',
+    program_id: 1573864,
+    site_id: 1573864,
+    merchant: 'Bol.com',
+    status: SUPPLIER_PROGRAM_STATUS.NEEDS_AUTHORIZATION,
+    active: false,
+    authorized: false,
+    owner_authorization_required: true,
+    account_status: 'NIEUW',
+    api_access_confirmed: false,
+    feed_access_confirmed: false,
+    feed_url: null,
+    feed_format: null,
+    feed_available: null,
+    feed_status: 'UNVERIFIED_NO_AUTHORIZED_API_OR_FEED_ACCESS',
+    deeplink_allowed: null,
+    ships_to_nl: null,
+    ships_to_de: null,
+    missing_authorization: ['CONFIRMED_PARTNER_ACCESS', 'AUTHORIZED_API_OR_FEED_ACCESS', 'TRACKING_TEMPLATE', 'OWNER_ACTIVATION_CONSENT'],
+    checked_at: '2026-12-23',
+    source_note: 'Bol Affiliate Site ID 1573864; historical account status Nieuw. API and product feed access are not confirmed. No credentials, tracking links, product matches or activations are created; the adapter stays disabled until access is confirmed and the owner approves.'
+  }),
   stihl_uk_awin_128489: Object.freeze({
     id: 'stihl_uk_awin_128489',
     network: 'AWIN',
@@ -183,6 +207,14 @@ export const SUPPLIER_PROGRAMS = Object.freeze({
 });
 
 // ADCELL published CSV fields (English + German headers, incl. common variants).
+export const SUPPLIER_ADAPTER_CAPABILITIES = Object.freeze({
+  amazon: Object.freeze({ adapter: 'VerifiedOfferRegistry + MeasuredOfferImporter', status: 'ACTIVE_FOR_VERIFIED_ASIN_AND_SEARCH_FALLBACK', feed_required: false, authorized: true, activations_allowed_via: 'EXISTING_TWO_GATE_AND_EVIDENCE_RULES' }),
+  ebay: Object.freeze({ adapter: 'EbayBrowseApiClient + EbayActiveOfferStore', status: 'ACTIVE_FOR_VERIFIED_LISTINGS', feed_required: false, authorized: true, activations_allowed_via: 'EXISTING_TWO_GATE_AND_EVIDENCE_RULES' }),
+  bol: Object.freeze({ adapter: 'SupplierFeedAdapter (generic CSV) + future authorized API adapter', status: 'NEEDS_AUTHORIZATION', site_id: 1573864, account_status: 'NIEUW', api_access_confirmed: false, feed_access_confirmed: false, authorized: false, activations_allowed_via: 'EXISTING_TWO_GATE_AND_EVIDENCE_RULES' }),
+  simon_profi_technik_awin: Object.freeze({ adapter: 'SupplierFeedAdapter (generic CSV)', status: 'NEEDS_AUTHORIZATION', program_id: 113884, network: 'AWIN', feed_available: null, authorized: false, activations_allowed_via: 'EXISTING_TWO_GATE_AND_EVIDENCE_RULES' }),
+  future_authorized_supplier: Object.freeze({ adapter: 'SupplierFeedAdapter (generic CSV columns + explicit program entry)', status: 'EXTENSIBLE_BY_DESIGN', authorized: false, requirements: ['ACTIVE_AUTHORIZED_PROGRAM', 'OWNER_CONSENT', 'AUTHORIZED_FEED_URL', 'SHIPPING_EVIDENCE_PER_MARKET', 'EXISTING_TWO_GATE_AND_EVIDENCE_RULES'] })
+});
+
 const HEADER_ALIASES = Object.freeze({
   deeplink: ['product deeplink', 'produkt deeplink', 'produkt-deeplink', 'deeplink', 'product_deeplink'],
   title: ['product title', 'produkt-titel', 'produkttitel', 'title'],

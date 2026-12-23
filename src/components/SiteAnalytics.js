@@ -75,6 +75,13 @@
     repair_history_saved: true,
     maintenance_part_click: true,
     returning_visitor: true,
+    machinegarage_opened: true,
+    machinegarage_calendar_export: true,
+    machinegarage_parts_click: true,
+    machinegarage_affiliate_click: true,
+    machinegarage_part_saved: true,
+    machinegarage_part_watch: true,
+    machinegarage_watch_availability: true,
     MACHINE_ADDED: 'machine_added',
     PASSPORT_CREATED: 'passport_created',
     PASSPORT_EXPORTED: 'passport_exported',
@@ -238,6 +245,43 @@
       page_type: fields.page_type || 'search',
       model: fields.model || (data && data.model) || ''
     };
+  };
+
+  // Phase 135: privacy-safe, aggregated UX measurements. Only after consent,
+  // only fixed event names and a small allowlist of non-personal coarse fields.
+  // Never accepts queries, serial numbers, model input or form content.
+  const UX_TELEMETRY_EVENTS = {
+    ux_model_missing: true,
+    ux_model_selected: true,
+    ux_search_result: true,
+    ux_search_no_result: true,
+    ux_part_navigation: true,
+    ux_passport_created: true
+  };
+  const UX_TELEMETRY_ALLOWED_KEYS = [
+    'placement', 'intent', 'result_type', 'has_results', 'match_count_bucket', 'source', 'model_slug'
+  ];
+
+  window.trackStihlUx = function trackStihlUx(eventName, params = {}) {
+    try {
+      if (testMode || getConsent() !== 'granted') return;
+      if (!UX_TELEMETRY_EVENTS[eventName]) return;
+      const input = params && typeof params === 'object' ? params : {};
+      const safe = { transport_type: 'beacon' };
+      for (const key of UX_TELEMETRY_ALLOWED_KEYS) {
+        const value = input[key];
+        if (value === undefined || value === null) continue;
+        if (typeof value === 'boolean') {
+          safe[key] = value;
+        } else {
+          safe[key] = String(value).replace(/[<>]/g, '').slice(0, 64);
+        }
+      }
+      safe.page_path = window.location.pathname || '/';
+      if (typeof window.gtag === 'function') {
+        window.gtag('event', eventName, safe);
+      }
+    } catch (e) {}
   };
 
   window.trackStihlEvent = function trackStihlEvent(eventName, params = {}) {

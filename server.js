@@ -1,5 +1,6 @@
 import http from 'http';
 import crypto from 'crypto';
+import { startClarityDailyScheduler, getClarityPublicSummary, buildClaritySiteComparison } from './src/analytics/ClarityExportClient.js';
 import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
@@ -47,7 +48,7 @@ import { logStihlEvent, EVENT_TYPES, getOutboundTelemetrySummary, isBotUserAgent
 import { detectAutomatedClient } from './src/analytics/AffiliateClickIntegrity.js';
 import { normalizeAffiliateClickFields } from './src/analytics/AffiliateClickFields.js';
 import { normalizeSearchIntentTelemetry } from './src/analytics/SearchIntentNormalizer.js';
-import { getAffiliateOverview } from './src/analytics/AffiliateOverviewReader.js';
+import { getAffiliateOverview, loadGscPriorityDocument } from './src/analytics/AffiliateOverviewReader.js';
 import { renderBreadcrumbsHtml } from './src/components/Breadcrumbs.js';
 import { AffiliateOfferResolver } from './src/affiliate/AffiliateOfferResolver.js';
 import { defaultVerifiedOfferRegistry } from './src/affiliate/VerifiedOfferRegistry.js';
@@ -135,7 +136,7 @@ import { installSiteAnalyticsResponseInjection } from './src/components/SiteAnal
 import { installSecurityHeaders } from './src/components/SecurityHeaders.js';
 import { AUTHORITY_PAGES, renderAuthorityPageHtml } from './src/components/AuthorityPagesTemplate.js';
 import { generateLlmsTxt } from './src/components/LlmsTxtGenerator.js';
-import { collectDatabaseMonitorStats, collectBuyablePartsSnapshot, DATABASE_MONITOR_PATH } from './src/databaseMonitor.js';
+import { collectDatabaseMonitorStats, collectBuyablePartsSnapshot, collectPartsWatchSnapshot, buildBuyableMarketSets, DATABASE_MONITOR_PATH } from './src/databaseMonitor.js';
 import { renderDatabaseMonitorHtml } from './src/components/DatabaseMonitorTemplate.js';
 import { buildStructuredData } from './src/components/StructuredData.js';
 // Phase DE-1: German preview pages under /de/ (same data layer, German market).
@@ -248,6 +249,10 @@ const PUBLIC_EXACT_FILES = new Set([
   '/src/ModelFamilyDriveRegistry.js',
   '/src/ModelMachineEligibilityRegistry.js',
   '/src/passport/PassportMaintenanceIntelligence.js',
+  '/src/passport/MachineGarage.js',
+  '/src/parts/MaintenancePartPriority.js',
+  '/src/parts/PersonalPartsList.js',
+  '/src/parts/PartsListPageControls.js',
   '/src/passport/PurchaseProofParser.js',
   '/src/utils/qrCode.js'
 ]);
@@ -1194,8 +1199,50 @@ const server = http.createServer(async (req, res) => {
     return;
   }
 
+  // Privacy-safe Microsoft Clarity aggregate snapshot. Never exposes API credentials,
+  // recordings, Clarity visitor IDs, form data, or URL query parameters.
+  if (pathname === '/api/database-monitor/clarity-summary.json' && req.method === 'GET') {
+    const claritySummary = getClarityPublicSummary({
+      filePath: path.join(path.dirname(getDatabasePath()), 'analytics', 'clarity-export-v1.json'),
+      configured: Boolean(process.env.CLARITY_API_TOKEN)
+    });
+    let telemetrySummary = null;
+    try { telemetrySummary = await getOutboundTelemetrySummary(); } catch {}
+    let gscPriority = null;
+    try { gscPriority = loadGscPriorityDocument(); } catch {}
+    const payload = {
+      ...claritySummary,
+      site_comparison: buildClaritySiteComparison({ claritySummary, telemetrySummary, gscPriority })
+    };
+    res.writeHead(200, {
+      'Content-Type': 'application/json; charset=UTF-8',
+      'Cache-Control': 'public, max-age=300',
+      'X-Robots-Tag': 'noindex, nofollow'
+    });
+    res.end(JSON.stringify(payload));
+    return;
+  }
+
+  // Phase 137: read-only Parts Watch availability for locally watched canonical
+  // parts. Reuses the existing ACTIVE runtime sets; no PII, no prices, no URLs.
+  if (pathname === '/api/database-monitor/parts-watch.json' && req.method === 'GET') {
+    const market = String(urlObj.searchParams.get('market') || 'NL').trim().toUpperCase() === 'DE' ? 'DE' : 'NL';
+    const partsParam = String(urlObj.searchParams.get('parts') || '');
+    const requestedParts = partsParam ? partsParam.split(',') : [];
+    const watchSnapshot = collectPartsWatchSnapshot({ partNumbers: requestedParts, market });
+    res.writeHead(200, {
+      'Content-Type': 'application/json; charset=UTF-8',
+      'Cache-Control': 'public, max-age=60',
+      'X-Robots-Tag': 'noindex, nofollow'
+    });
+    res.end(JSON.stringify(watchSnapshot));
+    return;
+  }
+
   if (pathname === '/api/database-monitor/analytics-summary.json' && req.method === 'GET') {
-    const analyticsSummary = await getOutboundTelemetrySummary();
+    const analyticsSummary = await getOutboundTelemetrySummary({
+      buyableByMarket: buildBuyableMarketSets(collectBuyablePartsSnapshot())
+    });
     res.writeHead(200, {
       'Content-Type': 'application/json; charset=UTF-8',
       'Cache-Control': 'public, max-age=60',
@@ -1268,7 +1315,9 @@ const server = http.createServer(async (req, res) => {
       return;
     }
     const monitorStats = collectDatabaseMonitorStats(database);
-    const telemetrySummary = await getOutboundTelemetrySummary();
+    const telemetrySummary = await getOutboundTelemetrySummary({
+      buyableByMarket: buildBuyableMarketSets(collectBuyablePartsSnapshot())
+    });
     const monitorHtml = renderDatabaseMonitorHtml({ ...monitorStats, telemetrySummary }, PRIMARY_ORIGIN);
     res.writeHead(200, {
       'Content-Type': 'text/html; charset=UTF-8',
@@ -1598,7 +1647,14 @@ const server = http.createServer(async (req, res) => {
         EVENT_TYPES.MAINTENANCE_COMPLETED,
         EVENT_TYPES.REPAIR_HISTORY_SAVED,
         EVENT_TYPES.MAINTENANCE_PART_CLICK,
-        EVENT_TYPES.RETURNING_VISITOR
+        EVENT_TYPES.RETURNING_VISITOR,
+        EVENT_TYPES.MACHINEGARAGE_OPENED,
+        EVENT_TYPES.MACHINEGARAGE_CALENDAR_EXPORT,
+        EVENT_TYPES.MACHINEGARAGE_PARTS_CLICK,
+        EVENT_TYPES.MACHINEGARAGE_AFFILIATE_CLICK,
+        EVENT_TYPES.MACHINEGARAGE_PART_SAVED,
+        EVENT_TYPES.MACHINEGARAGE_PART_WATCH,
+        EVENT_TYPES.MACHINEGARAGE_WATCH_AVAILABILITY
       ]);
 
       const rawType = String(data.event_type || data.eventType || '').trim().toLowerCase();
@@ -1625,6 +1681,24 @@ const server = http.createServer(async (req, res) => {
       const cleanPartNum = typeof data.part_number === 'string'
         ? PartNormalizer.normalizePartNumber(data.part_number)
         : null;
+      const cleanActionContext = typeof data.action_context === 'string'
+        ? data.action_context.trim().slice(0, 64)
+        : null;
+
+      // Phase 137: deterministic event_id per day/part/model/market/action makes
+      // repeated clicks or double sends collapse in the existing INSERT OR IGNORE.
+      const demandEventTypes = new Set([
+        EVENT_TYPES.MACHINEGARAGE_PART_SAVED,
+        EVENT_TYPES.MACHINEGARAGE_PART_WATCH,
+        EVENT_TYPES.MACHINEGARAGE_WATCH_AVAILABILITY
+      ]);
+      let deterministicEventId = null;
+      if (demandEventTypes.has(rawType) && cleanPartNum) {
+        const demandDay = new Date().toISOString().slice(0, 10);
+        const demandMarket = eventSiteLang === 'de-DE' ? 'DE' : 'NL';
+        const dedupeInput = [rawType, demandDay, cleanPartNum, cleanModelSlug || 'general', demandMarket, cleanActionContext || rawType].join('|');
+        deterministicEventId = 'p137_' + crypto.createHash('sha256').update(dedupeInput).digest('hex').slice(0, 32);
+      }
 
       // Zero PII: strip serial numbers, freeform notes, receipt text, names, emails.
       logStihlEvent(rawType, {
@@ -1635,7 +1709,8 @@ const server = http.createServer(async (req, res) => {
         page_path: eventPagePath,
         source_page: typeof data.source_page === 'string' && data.source_page.startsWith('/') ? data.source_page.slice(0, 120) : eventPagePath,
         section_context: typeof data.section_context === 'string' ? data.section_context.trim().slice(0, 64) : null,
-        action_context: typeof data.action_context === 'string' ? data.action_context.trim().slice(0, 64) : null,
+        action_context: cleanActionContext,
+        event_id: deterministicEventId || undefined,
         has_official_intervals: typeof data.has_official_intervals === 'boolean' ? data.has_official_intervals : undefined,
         site_language: eventSiteLang,
         market: eventSiteLang === 'de-DE' ? 'DE' : 'NL',
@@ -2428,6 +2503,16 @@ const server = http.createServer(async (req, res) => {
     return;
   }
 
+  // 11b. Phase 136: Mijn Machinegarage alias → canonical Dutch Machine Passport hub.
+  // One indexable hub only; /mijn-machines/ redirects permanently and keeps all
+  // existing queries/hash routing on the canonical hub.
+  if (pathname === '/mijn-machines' || pathname === '/mijn-machines/') {
+    const querySuffix = urlObj.search || '';
+    res.writeHead(301, { Location: `${PRIMARY_ORIGIN}/stihl-paspoort/${querySuffix}` });
+    res.end();
+    return;
+  }
+
   // 12. Intent Landing Pages
   const cleanPath = pathname.replace(/^\//, '').replace(/\/$/, '');
   if (INTENT_ROUTE_CONFIG[cleanPath]) {
@@ -3175,6 +3260,15 @@ function startEbayDailyDispatchScheduler() {
 }
 
 startEbayDailyDispatchScheduler();
+
+// Clarity Data Export uses the existing Render persistent disk and token; no
+// new paid worker, browser recording access, or affiliate-engine modifications.
+if (process.env.NODE_ENV !== 'test' && process.env.CLARITY_API_TOKEN) {
+  startClarityDailyScheduler({
+    token: process.env.CLARITY_API_TOKEN,
+    filePath: path.join(path.dirname(getDatabasePath()), 'analytics', 'clarity-export-v1.json')
+  });
+}
 
 export { server, renderPartNumberHubHtml, renderPartNumberSeriesHtml };
 

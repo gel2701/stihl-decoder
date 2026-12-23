@@ -117,6 +117,7 @@ export function renderHeader({ neutralPath = '/' }) {
         <a href="/de/stoerungen/" class="inline-flex min-h-[44px] shrink-0 items-center whitespace-nowrap px-2.5 py-1.5 rounded-lg hover:bg-gray-800 text-gray-300 hover:text-white transition">Störungssuche</a>
         <a href="/de/seriennummer/" class="inline-flex min-h-[44px] shrink-0 items-center whitespace-nowrap px-2.5 py-1.5 rounded-lg hover:bg-gray-800 text-gray-300 hover:text-white transition">Seriennummern-Decoder</a>
         <a href="/de/maschinenpass/" class="inline-flex min-h-[44px] shrink-0 items-center whitespace-nowrap px-2.5 py-1.5 rounded-lg hover:bg-gray-800 text-gray-300 hover:text-white transition">Maschinenpass</a>
+        <a href="/de/meine-maschinen/" class="inline-flex min-h-[44px] shrink-0 items-center whitespace-nowrap px-2.5 py-1.5 rounded-lg hover:bg-gray-800 text-gray-300 hover:text-white transition">Meine Maschinen</a>
         <a href="/de/rechtliches/" class="inline-flex min-h-[44px] shrink-0 items-center whitespace-nowrap px-2.5 py-1.5 rounded-lg hover:bg-gray-800 text-gray-300 hover:text-white transition">Rechtliches</a>
         <a href="${escapeHtml(dutchHref)}" hreflang="nl-NL" lang="nl" class="inline-flex min-h-[44px] shrink-0 items-center whitespace-nowrap px-2.5 py-1.5 rounded-lg bg-gray-800 hover:bg-gray-700 text-gray-200 border border-gray-700 transition">Nederlands</a>
       </nav>

@@ -24,6 +24,7 @@ import { getPartAffiliateOffers } from '../search/IntelligentPartsSearchEngine.j
 import { renderMultiMarketplaceButtonsHtml } from './MarketplaceButtons.js';
 import { getDeModelPartsPath, isDeIndexApproved, isDeIndexableModel } from '../i18n/dePublication.js';
 import { renderDiagramAvailabilityNoticeHtml } from './DiagramAvailabilityNotice.js';
+import { renderPartsListButtonsHtml, PARTS_CONTROLS_SCRIPT_HTML } from '../parts/PartsListButtons.js';
 
 function renderSafeTechnicalValue(model, field, database, formatter) {
   const state = getPublicTechnicalDisplayState(model.slug || model.model_name, field, database);
@@ -301,6 +302,7 @@ export function renderModelPartsPageHtml(model, database, baseUrl = PRIMARY_ORIG
             <span class="text-xs font-mono font-bold bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 px-2 py-0.5 rounded-full">${totalPartsCount} onderdelen</span>
           </h2>
           <p class="text-xs text-gray-400">Onderdelen ingedeeld volgens officiële diagramsecties en documentatiereeksen, met positienummers uit de onderdelentekening.</p>
+          <p class="text-2xs text-amber-300/90" data-psl-compat-note="true">Bewaard betekent nooit automatisch compatibel: maatgevend zijn de bewezen fitments van dit model. Bewaren en volgen gebeurt lokaal op dit apparaat.</p>
         </div>
       </div>
 
@@ -359,6 +361,16 @@ export function renderModelPartsPageHtml(model, database, baseUrl = PRIMARY_ORIG
                       <td class="py-2 px-3 text-center font-mono text-gray-400">${p.quantity || 1}</td>
                       <td class="py-2 pl-3 text-right">
                         ${buyCellHtml}
+                        ${renderPartsListButtonsHtml({
+                          partNumber: p.part_number,
+                          partName: p.part_name_normalized || PartNameNormalizer.normalizeDisplayName(p.part_name, p.part_number),
+                          modelSlug: String(model.slug || String(model.id || '').replace(/_/g, '-')).toLowerCase(),
+                          modelName: model.model_name,
+                          fitmentProven: true,
+                          locale: 'nl-NL',
+                          hasVerifiedOffer: Boolean(multiOffer && Array.isArray(multiOffer.direct_offers) && multiOffer.direct_offers.length > 0),
+                          compact: true
+                        })}
                       </td>
                     </tr>
                   `;}).join('')}
@@ -444,7 +456,7 @@ export function renderModelPartsPageHtml(model, database, baseUrl = PRIMARY_ORIG
         <span class="text-gray-600 hidden sm:inline">•</span>
         <a href="/stihl-paspoort/#maak=${encodeURIComponent(slug)}" class="text-gray-300 hover:text-white hover:underline">📄 Maak machinepaspoort STIHL ${model.model_name} →</a>
         <span class="text-gray-600 hidden sm:inline">•</span>
-        <a href="/stihl-paspoort/#add=${encodeURIComponent(slug)}" class="text-gray-300 hover:text-white hover:underline">➕ Voeg toe aan Mijn Machines →</a>
+        <a href="/stihl-paspoort/#add=${encodeURIComponent(slug)}" class="text-gray-300 hover:text-white hover:underline">➕ Voeg toe aan Mijn Machinegarage →</a>
       </div>
     </header>
 
@@ -757,6 +769,7 @@ export function renderModelPartsPageHtml(model, database, baseUrl = PRIMARY_ORIG
       }
     })();
   </script>
+  ${PARTS_CONTROLS_SCRIPT_HTML}
 </body>
 </html>`;
 }
