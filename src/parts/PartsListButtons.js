@@ -74,7 +74,7 @@ export function renderPartsListButtonsHtml({
     `data-fitment-proven="${fitmentProven ? 'true' : 'false'}"`,
     selectId ? `data-psl-use-model-select="${escapeAttr(selectId)}"` : ''
   ].filter(Boolean).join(' ');
-  const sizeClass = compact ? 'px-2.5 py-1.5 min-h-[36px] text-2xs' : 'px-3 py-2 min-h-[44px] text-xs';
+  const sizeClass = compact ? 'px-2.5 py-1.5 min-h-[44px] text-2xs' : 'px-3 py-2 min-h-[44px] text-xs';
   const selectHtml = selectId ? `
     <label class="block w-full sm:w-auto">
       <span class="sr-only">${isGerman ? 'Maschine auswählen' : 'Machine kiezen'}</span>

@@ -468,17 +468,6 @@ export function renderPartDetailPageHtml(rawPartNumberOrResolved, database = nul
         <a href="/onderdeelnummer/stihl-${resolved.part_number.slice(0, 4)}/" class="text-orange-400 font-semibold hover:underline">Alle geverifieerde onderdelen in serie ${resolved.part_number.slice(0, 4)} →</a>
       </p>` : ''}
     </header>
-    <section class="rounded-xl border border-gray-800 bg-gray-900/60 p-3 space-y-1" data-parts-list-actions="true">
-      <p class="text-2xs text-gray-300">Bewaar of volg dit onderdeel lokaal in Mijn Machinegarage. Bewaard betekent nooit automatisch compatibel.</p>
-      ${renderPartsListButtonsHtml({
-        partNumber: resolved.part_number,
-        partName: displayPartName,
-        locale: 'nl-NL',
-        allowModelSelect: true,
-        compatibleModels,
-        hasVerifiedOffer: hasVerifiedDirectOffer
-      })}
-    </section>
     <!-- Compact purchase actions: visible immediately on mobile before technical details. -->
     ${offers.length > 0 ? `
     <nav aria-label="Snel bestellen" class="rounded-xl border border-orange-500/30 bg-orange-950/20 p-3 sm:p-4">
@@ -527,6 +516,17 @@ export function renderPartDetailPageHtml(rawPartNumberOrResolved, database = nul
       ${alternativeBuyOptionsHtml}
       <p class="text-2xs text-gray-400 mt-2">Affiliatelinks. Controleer de uitvoering en compatibiliteit vóór bestellen.</p>
     </nav>` : ''}
+    <section class="rounded-xl border border-gray-800 bg-gray-900/60 p-3 space-y-1" data-parts-list-actions="true">
+      <p class="text-2xs text-gray-300">Bewaar of volg dit onderdeel lokaal in Mijn Machinegarage. Bewaard betekent nooit automatisch compatibel.</p>
+      ${renderPartsListButtonsHtml({
+        partNumber: resolved.part_number,
+        partName: displayPartName,
+        locale: 'nl-NL',
+        allowModelSelect: true,
+        compatibleModels,
+        hasVerifiedOffer: hasVerifiedDirectOffer
+      })}
+    </section>
     ${amazonSearchLinks.length ? (() => {
       const searchFallbackBody = `<p class="text-xs text-gray-300 mb-2">Zoekresultaten zijn geen geverifieerde productaanbiedingen. Controleer het onderdeel vóór bestellen.</p>
       <div class="flex flex-col sm:flex-row gap-2">${amazonSearchLinks.map(link => `<a href="${withAffiliateAttribution(link.url, { provider: 'amazon', marketplace: link.marketplace, pageType: 'part_detail', partNumber: resolved.part_number, model: trackedModelContext || undefined, placement: 'search', linkType: 'SEARCH_FALLBACK' })}" target="_blank" rel="sponsored nofollow noopener" data-part-number="${resolved.part_number}" data-marketplace="${link.marketplace}" data-offer-type="SEARCH_LINK" data-placement="primary" data-page-type="part_detail" class="flex items-center justify-center min-h-[44px] px-4 py-2.5 rounded-lg bg-gray-800 hover:bg-gray-700 text-sm font-bold text-white" onclick="window.handleAffiliateClick?.(this,event,{provider:'amazon',marketplace:'${link.marketplace}',part_number:'${resolved.part_number}',offer_type:'SEARCH_LINK',link_type:'SEARCH_FALLBACK',offer_position:0,is_genuine_oem:false,package_class:'SINGLE_UNIT',asin_if_known:'',offer_id:null,product_class:null,page_type:'part_detail',model:${trackedModelJs},product_verified:false,placement:'part_detail_search',section_context:'search',page_path:window.location.pathname});">Zoek dit onderdeel op Amazon.${link.marketplace.slice(-2)} ↗</a>`).join('')}</div>

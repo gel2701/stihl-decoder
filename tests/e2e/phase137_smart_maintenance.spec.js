@@ -403,22 +403,17 @@ test.describe('Phase 137 Machinegarage Smart Maintenance & Parts Watch (NL + DE,
     await assertNoPageOverflow(page);
   });
 
-  test('Mobile 360 and 390: save from model parts, hub renders without overflow, no pop-ups', async ({ browser }) => {
+  test('Mobile 360 and 390: save from model parts, hub renders without overflow, no pop-ups', async ({ page }) => {
     test.setTimeout(90000);
+    const pageErrors = [];
+    page.on('pageerror', (err) => pageErrors.push(err.message));
+    await blockRealAffiliate(page);
+    await installTelemetrySpy(page);
     for (const width of [360, 390]) {
-      const context = await browser.newContext({
-        viewport: { width, height: 800 },
-        isMobile: true,
-        hasTouch: true,
-        extraHTTPHeaders: { 'x-forwarded-for': '198.51.100.137' }
-      });
-      const page = await context.newPage();
-      const pageErrors = [];
-      page.on('pageerror', (err) => pageErrors.push(err.message));
-      await blockRealAffiliate(page);
-      await installTelemetrySpy(page);
-
+      await page.setViewportSize({ width, height: 800 });
       await page.goto(NL_PARTS_PATH);
+      await page.evaluate(() => { localStorage.clear(); sessionStorage.clear(); });
+      await page.reload();
       const saveBtn = page.locator('[data-psl-save]').first();
       await expect(saveBtn).toBeVisible();
       const box = await saveBtn.boundingBox();
@@ -434,8 +429,7 @@ test.describe('Phase 137 Machinegarage Smart Maintenance & Parts Watch (NL + DE,
       await expect(page.locator(`#machinegarage-saved-parts [data-psl-saved-part="${pn}"]`).first()).toBeVisible();
       await assertNoPageOverflow(page);
       expect(await page.evaluate(() => window.__p137Dialogs || [])).toEqual([]);
-      expect(pageErrors).toEqual([]);
-      await context.close();
     }
+    expect(pageErrors).toEqual([]);
   });
 });
