@@ -221,12 +221,14 @@ export const currentProductionSuites = [
   'tests/phase131a_supplier_adapter.test.js',
   'tests/phase131a_machinegarage.test.js',
   'tests/phase135_clarity_ux.test.js',
-  'tests/phase136_machinegarage.test.js'
+  'tests/phase136_machinegarage.test.js',
+  'tests/phase137_smart_maintenance.test.js'
 ];
 
 export const SUITE_DURATION_HINTS_MS = {
   'tests/phase135_clarity_ux.test.js': 3500,
   'tests/phase136_machinegarage.test.js': 6000,
+  'tests/phase137_smart_maintenance.test.js': 12000,
   'tests/phase56i_wave4_activation.test.js': 123023,
   'tests/phase53a_reproducibility.test.js': 94899,
   'tests/phase56p_mb_drive_expansion.test.js': 78841,

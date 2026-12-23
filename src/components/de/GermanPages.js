@@ -12,6 +12,7 @@
 import fs from 'fs';
 import { renderGermanDocument, renderGermanBreadcrumbs, buildGermanJsonLd, renderGermanOfferBlock, resolveGermanOffers, renderHeader as renderGermanHeader, renderFooter as renderGermanFooter } from './GermanLayout.js';
 import { renderPassportHubHtml } from '../IntentPageTemplate.js';
+import { renderPartsListButtonsHtml, PARTS_CONTROLS_SCRIPT_HTML } from '../../parts/PartsListButtons.js';
 import { renderSeoMeta } from '../SeoMeta.js';
 import { PRIMARY_ORIGIN } from '../../config.js';
 import { escapeHtml, translate } from '../../i18n/index.js';
@@ -1517,6 +1518,16 @@ export function renderGermanModelPartsPage(model, database = {}) {
                 compact: true,
                 withDisclosure: sectionIndex === 0 && index === 0
               })}
+              ${renderPartsListButtonsHtml({
+                partNumber: part.part_number,
+                partName: dePartLabel,
+                modelSlug: getSafeModelSlug(model),
+                modelName: model.model_name,
+                fitmentProven: true,
+                locale: 'de-DE',
+                hasVerifiedOffer: false,
+                compact: true
+              })}
             </article>`;
           }).join('')}
         </div>
@@ -1543,11 +1554,13 @@ export function renderGermanModelPartsPage(model, database = {}) {
       <p>${escapeHtml(t('parts.diagramHint'))}</p>
       <p class="text-gray-400">${escapeHtml(t('parts.oemNote'))}</p>
       <p class="text-amber-300/90">${escapeHtml(t('evidence.explainer'))}</p>
+      <p class="text-amber-300/90" data-psl-compat-note="true">Ein gemerktes Teil ist nie automatisch kompatibel; maßgeblich sind die belegten Fitments. Merken und Beobachten bleibt lokal auf diesem Gerät.</p>
       <p class="text-gray-500 border-t border-gray-800 pt-2"><strong class="text-gray-300">${escapeHtml(t('glossary.title'))}:</strong> ${escapeHtml(t('glossary.body'))}</p>
     </section>
 
     ${sectionsHtml}
 
+    ${PARTS_CONTROLS_SCRIPT_HTML}
     ${renderAffiliateDisclosureHtml({ locale: 'de-DE' })}
   `;
 
@@ -1658,6 +1671,17 @@ export function renderGermanPartPage(partNumber, database = {}) {
       ${renderGermanBreadcrumbs(breadcrumbItems)}
       <h1 class="text-3xl font-extrabold text-white tracking-tight">${escapeHtml(t('part.title', { part: displayNumber }))}</h1>
       <p class="text-sm text-gray-300">${escapeHtml(partName)}</p>
+      <div class="bg-gray-900/60 border border-gray-800 rounded-xl p-3 space-y-1" data-parts-list-actions="true">
+        <p class="text-2xs text-gray-300">Teil lokal in Meine Maschinengarage merken oder beobachten.Ein gemerktes Teil ist nie automatisch kompatibel.</p>
+        ${renderPartsListButtonsHtml({
+          partNumber: normalized,
+          partName,
+          locale: 'de-DE',
+          allowModelSelect: true,
+          compatibleModels: uniquePilotModels.map((m) => ({ model_slug: getSafeModelSlug(m), model_name: m.model_name })),
+          hasVerifiedOffer: false
+        })}
+      </div>
       <a href="/onderdeelnummer/${escapeHtml(normalized)}/" hreflang="nl-NL" lang="nl" class="text-2xs text-gray-400 hover:underline">${escapeHtml(t('model.switchToDutch'))} →</a>
     </section>
 
@@ -1684,6 +1708,7 @@ export function renderGermanPartPage(partNumber, database = {}) {
       </div>
     </section>
 
+    ${PARTS_CONTROLS_SCRIPT_HTML}
     ${renderAffiliateDisclosureHtml({ locale: 'de-DE' })}
   `;
 

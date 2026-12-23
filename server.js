@@ -136,7 +136,7 @@ import { installSiteAnalyticsResponseInjection } from './src/components/SiteAnal
 import { installSecurityHeaders } from './src/components/SecurityHeaders.js';
 import { AUTHORITY_PAGES, renderAuthorityPageHtml } from './src/components/AuthorityPagesTemplate.js';
 import { generateLlmsTxt } from './src/components/LlmsTxtGenerator.js';
-import { collectDatabaseMonitorStats, collectBuyablePartsSnapshot, DATABASE_MONITOR_PATH } from './src/databaseMonitor.js';
+import { collectDatabaseMonitorStats, collectBuyablePartsSnapshot, collectPartsWatchSnapshot, buildBuyableMarketSets, DATABASE_MONITOR_PATH } from './src/databaseMonitor.js';
 import { renderDatabaseMonitorHtml } from './src/components/DatabaseMonitorTemplate.js';
 import { buildStructuredData } from './src/components/StructuredData.js';
 // Phase DE-1: German preview pages under /de/ (same data layer, German market).
@@ -251,6 +251,8 @@ const PUBLIC_EXACT_FILES = new Set([
   '/src/passport/PassportMaintenanceIntelligence.js',
   '/src/passport/MachineGarage.js',
   '/src/parts/MaintenancePartPriority.js',
+  '/src/parts/PersonalPartsList.js',
+  '/src/parts/PartsListPageControls.js',
   '/src/passport/PurchaseProofParser.js',
   '/src/utils/qrCode.js'
 ]);
@@ -1221,8 +1223,26 @@ const server = http.createServer(async (req, res) => {
     return;
   }
 
+  // Phase 137: read-only Parts Watch availability for locally watched canonical
+  // parts. Reuses the existing ACTIVE runtime sets; no PII, no prices, no URLs.
+  if (pathname === '/api/database-monitor/parts-watch.json' && req.method === 'GET') {
+    const market = String(urlObj.searchParams.get('market') || 'NL').trim().toUpperCase() === 'DE' ? 'DE' : 'NL';
+    const partsParam = String(urlObj.searchParams.get('parts') || '');
+    const requestedParts = partsParam ? partsParam.split(',') : [];
+    const watchSnapshot = collectPartsWatchSnapshot({ partNumbers: requestedParts, market });
+    res.writeHead(200, {
+      'Content-Type': 'application/json; charset=UTF-8',
+      'Cache-Control': 'public, max-age=60',
+      'X-Robots-Tag': 'noindex, nofollow'
+    });
+    res.end(JSON.stringify(watchSnapshot));
+    return;
+  }
+
   if (pathname === '/api/database-monitor/analytics-summary.json' && req.method === 'GET') {
-    const analyticsSummary = await getOutboundTelemetrySummary();
+    const analyticsSummary = await getOutboundTelemetrySummary({
+      buyableByMarket: buildBuyableMarketSets(collectBuyablePartsSnapshot())
+    });
     res.writeHead(200, {
       'Content-Type': 'application/json; charset=UTF-8',
       'Cache-Control': 'public, max-age=60',
@@ -1295,7 +1315,9 @@ const server = http.createServer(async (req, res) => {
       return;
     }
     const monitorStats = collectDatabaseMonitorStats(database);
-    const telemetrySummary = await getOutboundTelemetrySummary();
+    const telemetrySummary = await getOutboundTelemetrySummary({
+      buyableByMarket: buildBuyableMarketSets(collectBuyablePartsSnapshot())
+    });
     const monitorHtml = renderDatabaseMonitorHtml({ ...monitorStats, telemetrySummary }, PRIMARY_ORIGIN);
     res.writeHead(200, {
       'Content-Type': 'text/html; charset=UTF-8',
@@ -1629,7 +1651,10 @@ const server = http.createServer(async (req, res) => {
         EVENT_TYPES.MACHINEGARAGE_OPENED,
         EVENT_TYPES.MACHINEGARAGE_CALENDAR_EXPORT,
         EVENT_TYPES.MACHINEGARAGE_PARTS_CLICK,
-        EVENT_TYPES.MACHINEGARAGE_AFFILIATE_CLICK
+        EVENT_TYPES.MACHINEGARAGE_AFFILIATE_CLICK,
+        EVENT_TYPES.MACHINEGARAGE_PART_SAVED,
+        EVENT_TYPES.MACHINEGARAGE_PART_WATCH,
+        EVENT_TYPES.MACHINEGARAGE_WATCH_AVAILABILITY
       ]);
 
       const rawType = String(data.event_type || data.eventType || '').trim().toLowerCase();
@@ -1656,6 +1681,24 @@ const server = http.createServer(async (req, res) => {
       const cleanPartNum = typeof data.part_number === 'string'
         ? PartNormalizer.normalizePartNumber(data.part_number)
         : null;
+      const cleanActionContext = typeof data.action_context === 'string'
+        ? data.action_context.trim().slice(0, 64)
+        : null;
+
+      // Phase 137: deterministic event_id per day/part/model/market/action makes
+      // repeated clicks or double sends collapse in the existing INSERT OR IGNORE.
+      const demandEventTypes = new Set([
+        EVENT_TYPES.MACHINEGARAGE_PART_SAVED,
+        EVENT_TYPES.MACHINEGARAGE_PART_WATCH,
+        EVENT_TYPES.MACHINEGARAGE_WATCH_AVAILABILITY
+      ]);
+      let deterministicEventId = null;
+      if (demandEventTypes.has(rawType) && cleanPartNum) {
+        const demandDay = new Date().toISOString().slice(0, 10);
+        const demandMarket = eventSiteLang === 'de-DE' ? 'DE' : 'NL';
+        const dedupeInput = [rawType, demandDay, cleanPartNum, cleanModelSlug || 'general', demandMarket, cleanActionContext || rawType].join('|');
+        deterministicEventId = 'p137_' + crypto.createHash('sha256').update(dedupeInput).digest('hex').slice(0, 32);
+      }
 
       // Zero PII: strip serial numbers, freeform notes, receipt text, names, emails.
       logStihlEvent(rawType, {
@@ -1666,7 +1709,8 @@ const server = http.createServer(async (req, res) => {
         page_path: eventPagePath,
         source_page: typeof data.source_page === 'string' && data.source_page.startsWith('/') ? data.source_page.slice(0, 120) : eventPagePath,
         section_context: typeof data.section_context === 'string' ? data.section_context.trim().slice(0, 64) : null,
-        action_context: typeof data.action_context === 'string' ? data.action_context.trim().slice(0, 64) : null,
+        action_context: cleanActionContext,
+        event_id: deterministicEventId || undefined,
         has_official_intervals: typeof data.has_official_intervals === 'boolean' ? data.has_official_intervals : undefined,
         site_language: eventSiteLang,
         market: eventSiteLang === 'de-DE' ? 'DE' : 'NL',

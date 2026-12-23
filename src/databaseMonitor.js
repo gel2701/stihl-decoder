@@ -1148,11 +1148,185 @@ export function collectBuyablePartsSnapshot(options = {}) {
   return snapshot;
 }
 
+/* ------------------------------------------------------------------ */
+/* Phase 137 — Parts Watch snapshot (read-only, public availability)    */
+/* ------------------------------------------------------------------ */
+
+let partsWatchCache = null;
+let needsEvidenceSetCache = null;
+
+function normalizeWatchPartNumber(value) {
+  const digits = String(value ?? '').replace(/\D/g, '');
+  return /^\d{11}$/.test(digits) ? digits : null;
+}
+
+function getNeedsEvidencePartSet() {
+  const filePath = path.join(ROOT_DIR, 'data', 'affiliate', 'needs_evidence_candidates.json');
+  const mtimeMs = readMtimeMs(filePath);
+  if (needsEvidenceSetCache && needsEvidenceSetCache.mtimeMs === mtimeMs) return needsEvidenceSetCache.set;
+  const set = new Set();
+  try {
+    const parsed = JSON.parse(fs.readFileSync(filePath, 'utf8'));
+    const items = parsed && parsed.items && typeof parsed.items === 'object' ? parsed.items : {};
+    const list = Array.isArray(items) ? items : Object.values(items);
+    for (const item of list) {
+      const recoveryStatus = String(item?.recovery?.status || item?.review?.outcome || item?.review_outcome || '').toUpperCase();
+      // Only open candidates are presented as NEEDS_EVIDENCE. Recovered or
+      // rejected candidates never turn back into open evidence requests.
+      if (recoveryStatus !== 'OPEN') continue;
+      const pn = normalizeWatchPartNumber(item?.part_number);
+      if (pn) set.add(pn);
+    }
+  } catch {
+    // Missing ledger means no NEEDS_EVIDENCE hints; never invent candidates.
+  }
+  needsEvidenceSetCache = { mtimeMs, set };
+  return set;
+}
+
+function runtimePartsWatchBase() {
+  const ebayStorePath = getEbayOfferStorePath();
+  const overlayPath = getAmazonActiveOverlayPath();
+  const registryPath = resolveAmazonRegistryPath();
+  const ebaySourcePath = fs.existsSync(ebayStorePath)
+    ? ebayStorePath
+    : path.join(ROOT_DIR, 'data', 'affiliate', 'ebay_offers.json');
+  const cacheKey = {
+    ebaySourcePath,
+    ebayMtimeMs: readMtimeMs(ebaySourcePath),
+    overlayPath,
+    overlayMtimeMs: readMtimeMs(overlayPath),
+    registryPath,
+    registryMtimeMs: readMtimeMs(registryPath),
+    campaignId: process.env.EBAY_EPN_CAMPAIGN_ID || '',
+    amazonEnabled: process.env.AMAZON_DIRECT_ASIN_ENABLED !== 'false'
+  };
+  if (partsWatchCache && partsWatchCache.cacheKey && JSON.stringify(partsWatchCache.cacheKey) === JSON.stringify(cacheKey) && Date.now() - partsWatchCache.computedAt < MONITOR_CACHE_TTL_MS) {
+    return partsWatchCache.base;
+  }
+  const amazonRuntime = getRuntimeAmazonActiveData();
+  const activeAmazonOffers = amazonRuntime.activeAmazonOffers || [];
+  const activeAmazonOffersDe = amazonRuntime.activeAmazonOffersDe || [];
+  const ebayRuntime = getRuntimeEbayRows(ebaySourcePath);
+  const ebayActiveRows = ebayRuntime.available ? ebayRuntime.rows : [];
+  const nlEbayRows = selectPublishableMarketEbayRows(ebayActiveRows, 'NL') || [];
+  const deEbayRows = selectPublishableMarketEbayRows(ebayActiveRows, 'DE') || [];
+
+  const buildMarketMap = (amazonOffers, ebayRows, amazonMarketplace, ebayMarketplace) => {
+    const map = new Map();
+    const add = (rawPn, provider, marketplace) => {
+      const pn = normalizeWatchPartNumber(rawPn);
+      if (!pn) return;
+      let entry = map.get(pn);
+      if (!entry) {
+        entry = { offers: [], keys: new Set() };
+        map.set(pn, entry);
+      }
+      const key = `${provider}|${marketplace}`;
+      if (entry.keys.has(key)) return;
+      entry.keys.add(key);
+      entry.offers.push({ provider, marketplace });
+    };
+    for (const offer of (amazonOffers || [])) {
+      add(offer?.part_number, 'amazon', offer?.marketplace || amazonMarketplace);
+    }
+    for (const row of (ebayRows || [])) {
+      add(row?.part_number, 'ebay', row?.marketplace === 'EBAY_DE' ? 'ebay.de' : ebayMarketplace);
+    }
+    return map;
+  };
+
+  const base = {
+    NL: buildMarketMap(activeAmazonOffers, nlEbayRows, 'amazon.nl', 'ebay.nl'),
+    DE: buildMarketMap(activeAmazonOffersDe, deEbayRows, 'amazon.de', 'ebay.de')
+  };
+  partsWatchCache = { cacheKey, computedAt: Date.now(), base };
+  return base;
+}
+
+/**
+ * Public, zero-PII Parts Watch availability for requested canonical part
+ * numbers in one market. Reuses the existing ACTIVE runtime sets; no prices,
+ * stock, delivery promises or affiliate URLs are returned.
+ */
+export function collectPartsWatchSnapshot({ partNumbers = [], market = 'NL' } = {}) {
+  const activeMarket = String(market || '').trim().toUpperCase() === 'DE' ? 'DE' : 'NL';
+  const seen = new Set();
+  const requested = [];
+  for (const raw of (Array.isArray(partNumbers) ? partNumbers : [])) {
+    const pn = normalizeWatchPartNumber(raw);
+    if (!pn || seen.has(pn)) continue;
+    seen.add(pn);
+    requested.push(pn);
+    if (requested.length >= 60) break;
+  }
+  const generatedAt = new Date().toISOString();
+  if (requested.length === 0) {
+    return {
+      schema_version: 'phase137-parts-watch-v1',
+      generated_at: generatedAt,
+      market: activeMarket,
+      source: 'existing_runtime_active_offers',
+      parts: {},
+      limits: { max_parts: 60, requested: 0 }
+    };
+  }
+  const base = runtimePartsWatchBase();
+  const marketMap = base[activeMarket] || new Map();
+  const needsEvidence = getNeedsEvidencePartSet();
+  const parts = {};
+  for (const pn of requested) {
+    const entry = marketMap.get(pn);
+    const offers = entry ? entry.offers.map((o) => ({ ...o })) : [];
+    const available = offers.length > 0;
+    const candidate = needsEvidence.has(pn);
+    parts[pn] = {
+      part_number: pn,
+      market: activeMarket,
+      available,
+      offer_count: available ? offers.length : 0,
+      offers,
+      needs_evidence: !available && candidate,
+      status: available ? 'AVAILABLE' : (candidate ? 'NEEDS_EVIDENCE' : 'NO_VERIFIED_OFFER')
+    };
+  }
+  return {
+    schema_version: 'phase137-parts-watch-v1',
+    generated_at: generatedAt,
+    market: activeMarket,
+    source: 'existing_runtime_active_offers',
+    parts,
+    limits: { max_parts: 60, requested: requested.length }
+  };
+}
+
+/**
+ * Lightweight { NL: Set, DE: Set } view of the current delivery markets for
+ * the User Demand signal `has_existing_offer` field.
+ */
+export function buildBuyableMarketSets(snapshot = null) {
+  const nl = new Set();
+  const de = new Set();
+  const source = snapshot || collectBuyablePartsSnapshot();
+  const delivery = source && source.delivery_markets_by_part && typeof source.delivery_markets_by_part === 'object'
+    ? source.delivery_markets_by_part
+    : {};
+  for (const [rawPn, markets] of Object.entries(delivery)) {
+    const pn = normalizeWatchPartNumber(rawPn);
+    if (!pn || !Array.isArray(markets)) continue;
+    if (markets.includes('nl')) nl.add(pn);
+    if (markets.includes('de')) de.add(pn);
+  }
+  return { NL: nl, DE: de, available: true };
+}
+
 export function resetDatabaseMonitorCache() {
   monitorCache = null;
   buyableSnapshotCache = null;
   runtimeAmazonCache = null;
   runtimeEbayRowsCache = null;
+  partsWatchCache = null;
+  needsEvidenceSetCache = null;
   if (databaseHandle && databaseHandle !== false) {
     try {
       databaseHandle.close();

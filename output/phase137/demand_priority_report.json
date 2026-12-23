@@ -1,0 +1,211 @@
+{
+  "schema_version": "phase137-demand-priority-v1",
+  "generated_at": "2026-12-23T07:58:40.157Z",
+  "base_url": "https://www.stihldecoder.nl",
+  "existing_worklist": {
+    "source": "data/affiliate/needs_evidence_candidates.json",
+    "total_items": 2005,
+    "open_needs_evidence_items": 1344,
+    "recovered_or_evidence_present_items": 606,
+    "rejected_items": 55,
+    "open_unique_parts": 808,
+    "open_by_marketplace": {
+      "EBAY_NL": 734,
+      "EBAY_DE": 610
+    },
+    "state_mapping": {
+      "OPEN": "NEEDS_EVIDENCE",
+      "REJECTED": "REJECTED",
+      "other": "existing evidence state preserved (never downgraded)"
+    }
+  },
+  "user_demand": {
+    "status": "NO_PRODUCTION_DEMAND_YET",
+    "fetch_error": null,
+    "totals": null,
+    "demand_parts": 0,
+    "open_worklist_parts_with_demand": 0
+  },
+  "prioritized_existing_candidates": [
+    {
+      "part_number": "61247640900",
+      "open_items": 23,
+      "marketplaces": [
+        "EBAY_NL",
+        "EBAY_DE"
+      ],
+      "models": [],
+      "user_demand_score": 0,
+      "demand_boost": 0,
+      "existing_state": "NEEDS_EVIDENCE"
+    },
+    {
+      "part_number": "63757042110",
+      "open_items": 17,
+      "marketplaces": [
+        "EBAY_NL",
+        "EBAY_DE"
+      ],
+      "models": [
+        "MB 750.0",
+        "MB 750.1",
+        "MB 755.0",
+        "MB 755.1",
+        "MB 755.2",
+        "MB 780.1"
+      ],
+      "user_demand_score": 0,
+      "demand_boost": 0,
+      "existing_state": "NEEDS_EVIDENCE"
+    },
+    {
+      "part_number": "42306490304",
+      "open_items": 9,
+      "marketplaces": [
+        "EBAY_NL",
+        "EBAY_DE"
+      ],
+      "models": [
+        "HL 100",
+        "HL 45",
+        "HL 75"
+      ],
+      "user_demand_score": 0,
+      "demand_boost": 0,
+      "existing_state": "NEEDS_EVIDENCE"
+    },
+    {
+      "part_number": "63014403010",
+      "open_items": 9,
+      "marketplaces": [
+        "EBAY_DE",
+        "EBAY_NL"
+      ],
+      "models": [
+        "MI 422.0",
+        "MI 422.1",
+        "RMI 422.0",
+        "RMI 422.1",
+        "RMI 422.2",
+        "RMI 522.0"
+      ],
+      "user_demand_score": 0,
+      "demand_boost": 0,
+      "existing_state": "NEEDS_EVIDENCE"
+    },
+    {
+      "part_number": "42267105942",
+      "open_items": 8,
+      "marketplaces": [
+        "EBAY_DE",
+        "EBAY_NL"
+      ],
+      "models": [
+        "HS 75",
+        "HS 80"
+      ],
+      "user_demand_score": 0,
+      "demand_boost": 0,
+      "existing_state": "NEEDS_EVIDENCE"
+    },
+    {
+      "part_number": "42410841100",
+      "open_items": 8,
+      "marketplaces": [
+        "EBAY_NL"
+      ],
+      "models": [
+        "BG 56",
+        "BG 66",
+        "BG 86",
+        "BR 200",
+        "SH 56",
+        "SH 86",
+        "SR 200"
+      ],
+      "user_demand_score": 0,
+      "demand_boost": 0,
+      "existing_state": "NEEDS_EVIDENCE"
+    },
+    {
+      "part_number": "42011407200",
+      "open_items": 7,
+      "marketplaces": [
+        "EBAY_NL",
+        "EBAY_DE"
+      ],
+      "models": [
+        "TS 350",
+        "TS 360"
+      ],
+      "user_demand_score": 0,
+      "demand_boost": 0,
+      "existing_state": "NEEDS_EVIDENCE"
+    },
+    {
+      "part_number": "42247068802",
+      "open_items": 7,
+      "marketplaces": [
+        "EBAY_NL",
+        "EBAY_DE"
+      ],
+      "models": [
+        "TS 410",
+        "TS 420",
+        "TS 440",
+        "TS 480i",
+        "TS 500i",
+        "TS 700",
+        "TS 710",
+        "TSA 500"
+      ],
+      "user_demand_score": 0,
+      "demand_boost": 0,
+      "existing_state": "NEEDS_EVIDENCE"
+    },
+    {
+      "part_number": "42291410501",
+      "open_items": 7,
+      "marketplaces": [
+        "EBAY_NL"
+      ],
+      "models": [
+        "BG 45",
+        "BG 55",
+        "BG 85",
+        "BR 45",
+        "SH 55",
+        "SH 85"
+      ],
+      "user_demand_score": 0,
+      "demand_boost": 0,
+      "existing_state": "NEEDS_EVIDENCE"
+    },
+    {
+      "part_number": "42414051000",
+      "open_items": 7,
+      "marketplaces": [
+        "EBAY_NL",
+        "EBAY_DE"
+      ],
+      "models": [
+        "BG 56",
+        "BG 66",
+        "BG 86",
+        "BR 200",
+        "SH 56",
+        "SH 86",
+        "SR 200"
+      ],
+      "user_demand_score": 0,
+      "demand_boost": 0,
+      "existing_state": "NEEDS_EVIDENCE"
+    }
+  ],
+  "policy": {
+    "separate_queue_created": false,
+    "demand_source": "consent-gated analytics_events; is_test and bot/automation excluded; deduped per day/action/part/model/market",
+    "activation_rules": "unchanged Two-Gate, production admission and marketplace caps; missing evidence stays NEEDS_EVIDENCE",
+    "live_calls_made_by_this_script": 0
+  }
+}

@@ -28,6 +28,7 @@ import { renderDiagramAvailabilityNoticeHtml } from './DiagramAvailabilityNotice
 import { renderModelKnowledgeBlockHtml } from './ModelKnowledgeBlock.js';
 import { renderModelSearchIntentBlockHtml } from './ModelSearchIntentBlock.js';
 import { buildModelSeoProfile } from '../seo/ModelSeoProfile.js';
+import { renderPartsListButtonsHtml, PARTS_CONTROLS_SCRIPT_HTML } from '../parts/PartsListButtons.js';
 import { buildAlternatePaths } from '../i18n/locales.js';
 import { getDeModelPath, isDeIndexApproved, isDeIndexableModel } from '../i18n/dePublication.js';
 import { getSearchIntentSignalsForModel } from '../seo/KeywordIntelligence.js';
@@ -507,6 +508,7 @@ export function renderModelPageHtml(model, database, baseUrl = PRIMARY_ORIGIN) {
         <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-500/35 text-emerald-300 text-3xs font-bold">Verzending NL bevestigd</span>
       </div>
       <p class="text-xs text-gray-300 leading-relaxed">Selectie van ${nlBuyableParts.length} passende onderdelen met geverifieerde Nederlandse webshoplichting en herkomstaanduiding. Bekijk de webshop voor actuele prijs en voorraad.</p>
+      <p class="text-2xs text-amber-300/90" data-psl-compat-note="true">Bewaard betekent nooit automatisch compatibel: maatgevend zijn de bewezen fitments van dit model. Bewaren en volgen gebeurt lokaal op dit apparaat.</p>
       <ul class="space-y-2">
         ${nlBuyableParts.map(({ partNumber, partNumberDisplay, partName, badge, buttonsHtml }) => `
         <li class="bg-gray-950/75 border border-gray-800 rounded-xl p-3 space-y-2" data-nl-buyable-part="${partNumber}">
@@ -518,6 +520,16 @@ export function renderModelPageHtml(model, database, baseUrl = PRIMARY_ORIGIN) {
             <span class="inline-flex items-center px-2 py-0.5 rounded border text-3xs font-bold ${badge.cssClass}">${badge.label}</span>
           </div>
           ${buttonsHtml}
+          ${renderPartsListButtonsHtml({
+            partNumber,
+            partName,
+            modelSlug: slug,
+            modelName: model.model_name,
+            fitmentProven: true,
+            locale: 'nl-NL',
+            hasVerifiedOffer: true,
+            compact: true
+          })}
         </li>`).join('')}
       </ul>
       ${safePartsPath ? `<a href="${safePartsPath}" class="inline-flex px-4 py-2.5 rounded-xl bg-orange-600 hover:bg-orange-500 text-white text-xs font-bold transition" data-nl-buyable-all="${modelPartCount}">Alle ${modelPartCount} onderdelen voor STIHL ${model.model_name} bekijken →</a>` : ''}
@@ -1267,6 +1279,7 @@ export function renderModelPageHtml(model, database, baseUrl = PRIMARY_ORIGIN) {
     </div>
   </footer>
 
+  ${PARTS_CONTROLS_SCRIPT_HTML}
 </body>
 </html>`;
 }

@@ -23,6 +23,7 @@ import path from 'node:path';
 import { createRequire } from 'node:module';
 import { PartNormalizer } from '../parts/PartNormalizer.js';
 import { resolveRuntimeActiveAmazonOffers } from '../databaseMonitor.js';
+import { normalizeDemandScoreMap, userDemandScoreBoost } from './UserDemandSignal.js';
 
 const require = createRequire(import.meta.url);
 
@@ -158,8 +159,12 @@ function classifyUncheckedSubstatus(amazonRecords = [], evidenceRecords = [], se
 export function buildCommercialWorkqueue({
   rootDir = process.cwd(),
   liveBuyableSnapshot = null,
-  includeFullQueues = false
+  includeFullQueues = false,
+  userDemand = null
 } = {}) {
+  // Phase 137: measured user demand is added as a bounded extra score inside
+  // the existing tier order. It never creates a second queue or changes tiers.
+  const userDemandMap = normalizeDemandScoreMap(userDemand);
   const catalogDoc = safeReadJson(path.join(rootDir, 'data', 'parts_catalog.json'), { parts: [] });
   const parts = Array.isArray(catalogDoc.parts) ? catalogDoc.parts : [];
   const fitmentsDoc = safeReadJson(path.join(rootDir, 'data', 'model_part_fitments.json'), { part_counts: {} });
@@ -364,6 +369,8 @@ export function buildCommercialWorkqueue({
       priorityReason = hasLiveAmazon ? 'Amazon_Only_Upgrade_Ebay' : 'Ebay_Only_Upgrade_Amazon';
     }
 
+    const demandScore = Math.max(0, Number(userDemandMap.get(pn)) || 0);
+    const demandBoost = demandScore > 0 ? userDemandScoreBoost(userDemandMap, pn) : 0;
     const row = {
       part_number: pn,
       part_name_nl: displayName,
@@ -379,7 +386,10 @@ export function buildCommercialWorkqueue({
       is_seo_target: isSeoTarget,
       priority_tier: priorityTier,
       priority_reason: priorityReason,
-      score: (isServiceKit ? 500 : 0) + (state === 'DEMOTED_OR_BROKEN_LINK' ? 400 : 0) + (isHighWear ? 150 : 0) + Math.min(fitmentCount * 15, 250) + (isGscDemand ? 120 : 0)
+      user_demand_score: demandScore,
+      has_user_demand: demandScore > 0,
+      user_demand_boost: demandBoost,
+      score: (isServiceKit ? 500 : 0) + (state === 'DEMOTED_OR_BROKEN_LINK' ? 400 : 0) + (isHighWear ? 150 : 0) + Math.min(fitmentCount * 15, 250) + (isGscDemand ? 120 : 0) + demandBoost
     };
     items.push(row);
 
@@ -434,6 +444,12 @@ export function buildCommercialWorkqueue({
     live_snapshot_used: Boolean(liveBuyableSnapshot),
     live_unique_buyable_parts: liveBuyableSnapshot ? liveBuyableSnapshot.unique_parts_count : null,
     total_catalog_parts: items.length,
+    user_demand_signal: {
+      status: userDemandMap.size > 0 ? 'MEASURED_USED_AS_EXTRA_SIGNAL' : 'NO_PRODUCTION_DEMAND',
+      demand_parts: userDemandMap.size,
+      queue_rows_with_demand: items.filter((row) => row.has_user_demand).length,
+      note: 'Gebruikersvraag is een begrensde extra score binnen de bestaande prioriteitstiers; geen tweede wachtrij of beslismodel.'
+    },
     state_counts: stateCounts,
     unchecked_or_dead_substatuses: substatusCounts,
     tier_counts: Object.fromEntries(
