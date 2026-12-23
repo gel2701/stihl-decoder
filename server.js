@@ -249,6 +249,8 @@ const PUBLIC_EXACT_FILES = new Set([
   '/src/ModelFamilyDriveRegistry.js',
   '/src/ModelMachineEligibilityRegistry.js',
   '/src/passport/PassportMaintenanceIntelligence.js',
+  '/src/passport/MachineGarage.js',
+  '/src/parts/MaintenancePartPriority.js',
   '/src/passport/PurchaseProofParser.js',
   '/src/utils/qrCode.js'
 ]);
@@ -1623,7 +1625,11 @@ const server = http.createServer(async (req, res) => {
         EVENT_TYPES.MAINTENANCE_COMPLETED,
         EVENT_TYPES.REPAIR_HISTORY_SAVED,
         EVENT_TYPES.MAINTENANCE_PART_CLICK,
-        EVENT_TYPES.RETURNING_VISITOR
+        EVENT_TYPES.RETURNING_VISITOR,
+        EVENT_TYPES.MACHINEGARAGE_OPENED,
+        EVENT_TYPES.MACHINEGARAGE_CALENDAR_EXPORT,
+        EVENT_TYPES.MACHINEGARAGE_PARTS_CLICK,
+        EVENT_TYPES.MACHINEGARAGE_AFFILIATE_CLICK
       ]);
 
       const rawType = String(data.event_type || data.eventType || '').trim().toLowerCase();
@@ -2450,6 +2456,16 @@ const server = http.createServer(async (req, res) => {
       }
     }
     renderNotFound(res);
+    return;
+  }
+
+  // 11b. Phase 136: Mijn Machinegarage alias → canonical Dutch Machine Passport hub.
+  // One indexable hub only; /mijn-machines/ redirects permanently and keeps all
+  // existing queries/hash routing on the canonical hub.
+  if (pathname === '/mijn-machines' || pathname === '/mijn-machines/') {
+    const querySuffix = urlObj.search || '';
+    res.writeHead(301, { Location: `${PRIMARY_ORIGIN}/stihl-paspoort/${querySuffix}` });
+    res.end();
     return;
   }
 

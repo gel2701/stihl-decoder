@@ -361,6 +361,13 @@ export function renderDatabaseMonitorHtml(stats, baseUrl = PRIMARY_ORIGIN) {
           <span class="text-3xs text-gray-400 block">Paspoortweergaven: ${formatCount(ts.passport_usage?.views)} · Aangemaakt: ${formatCount(ts.passport_usage?.created)} · Exports: ${formatCount(ts.passport_usage?.exported)}</span>
           <span class="text-3xs text-gray-400 block">Onderhoudsplannen: ${formatCount(ts.passport_usage?.maintenance_plans_created)} · Afgerond: ${formatCount(ts.passport_usage?.maintenance_completed)} · Reparaties: ${formatCount(ts.passport_usage?.repair_histories_saved)} · Terugkerend: ${formatCount(ts.passport_usage?.returning_visitors)}</span>
         </div>
+        <div class="bg-gray-950/60 border border-gray-800 rounded-xl p-3">
+          <span class="text-2xs text-gray-400 block">Mijn Machinegarage</span>
+          <span class="text-lg font-black text-white font-mono">${formatCount(ts.machinegarage_usage?.opened)}</span>
+          <span class="text-3xs text-gray-400 block">Geopend: ${formatCount(ts.machinegarage_usage?.opened)} · Machines toegevoegd: ${formatCount(ts.machinegarage_usage?.machines_added)} · Passen geëxporteerd: ${formatCount(ts.machinegarage_usage?.passports_exported)}</span>
+          <span class="text-3xs text-gray-400 block">Onderhoud geregistreerd: ${formatCount(ts.machinegarage_usage?.maintenance_registered)} · Herinneringen: ${formatCount(ts.machinegarage_usage?.reminders_created)} · Kalenderexports: ${formatCount(ts.machinegarage_usage?.calendar_exports)}</span>
+          <span class="text-3xs text-gray-400 block">Onderdeelkliks: ${formatCount(ts.machinegarage_usage?.parts_clicks)} · Affiliatekliks: ${formatCount(ts.machinegarage_usage?.affiliate_clicks)}</span>
+        </div>
       </div>
 
       <div class="space-y-2">

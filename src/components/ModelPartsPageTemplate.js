@@ -444,7 +444,7 @@ export function renderModelPartsPageHtml(model, database, baseUrl = PRIMARY_ORIG
         <span class="text-gray-600 hidden sm:inline">•</span>
         <a href="/stihl-paspoort/#maak=${encodeURIComponent(slug)}" class="text-gray-300 hover:text-white hover:underline">📄 Maak machinepaspoort STIHL ${model.model_name} →</a>
         <span class="text-gray-600 hidden sm:inline">•</span>
-        <a href="/stihl-paspoort/#add=${encodeURIComponent(slug)}" class="text-gray-300 hover:text-white hover:underline">➕ Voeg toe aan Mijn Machines →</a>
+        <a href="/stihl-paspoort/#add=${encodeURIComponent(slug)}" class="text-gray-300 hover:text-white hover:underline">➕ Voeg toe aan Mijn Machinegarage →</a>
       </div>
     </header>
 

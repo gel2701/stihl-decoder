@@ -174,7 +174,7 @@
         </div>
       </div>
       <nav aria-label="Hoofdnavigatie" class="flex w-full flex-wrap items-center gap-2 text-xs font-medium text-gray-400 sm:w-auto sm:justify-end">
-        <a href="/stihl-paspoort/" class="inline-flex min-h-[44px] items-center gap-1.5 px-3 py-1.5 rounded-lg bg-orange-600/20 hover:bg-orange-600/30 text-orange-400 border border-orange-500/30 transition text-xs font-semibold">Mijn machines</a>
+        <a href="/stihl-paspoort/" class="inline-flex min-h-[44px] items-center gap-1.5 px-3 py-1.5 rounded-lg bg-orange-600/20 hover:bg-orange-600/30 text-orange-400 border border-orange-500/30 transition text-xs font-semibold">Mijn Machinegarage</a>
         <a href="/de/" hreflang="de-DE" lang="de" class="inline-flex min-h-[44px] items-center px-3 py-1.5 rounded-lg bg-gray-900 hover:bg-gray-800 text-gray-300 border border-gray-700 transition text-xs font-semibold">Deutsch</a>
         <span class="hidden lg:flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-emerald-500"></span> Breakpoint-gebaseerde serienummeranalyse</span>
         <span class="hidden lg:flex items-center gap-1.5 text-orange-400"><span class="w-2 h-2 rounded-full bg-orange-500"></span> Bronstatus zichtbaar</span>
@@ -776,9 +776,12 @@
                 <span>Ik heb dit serienummer zelf op StopHeling gecontroleerd (optioneel, niet onafhankelijk geverifieerd)</span>
               </label>
               <!-- Opslaan in Mijn machines blijft een optionele functie -->
-              <button id="res-save-dossier-btn" class="px-4 py-2.5 bg-emerald-600/20 hover:bg-emerald-600/30 text-emerald-300 border border-emerald-500/40 font-bold text-xs rounded-xl flex items-center gap-2 transition cursor-pointer min-h-[44px]" aria-label="Opslaan in Mijn Dossier">
-                <span>💾 Bewaar in Mijn machines (optioneel)</span>
+              <button id="res-save-dossier-btn" class="px-4 py-2.5 bg-emerald-600/20 hover:bg-emerald-600/30 text-emerald-300 border border-emerald-500/40 font-bold text-xs rounded-xl flex items-center gap-2 transition cursor-pointer min-h-[44px]" aria-label="Opslaan in Mijn Machinegarage">
+                <span>💾 Bewaar in Mijn Machinegarage (optioneel)</span>
               </button>
+              <a href="/stihl-paspoort/#dossier-grid" id="res-open-garage-link" class="px-4 py-2.5 bg-gray-900 hover:bg-gray-800 text-orange-300 border border-orange-500/35 font-bold text-xs rounded-xl flex items-center gap-2 transition cursor-pointer min-h-[44px] no-underline" aria-label="Open Mijn Machinegarage">
+                <span>🏠 Mijn Machinegarage →</span>
+              </a>
             </div>
           </div>
         </div>
@@ -1413,7 +1416,7 @@
         <a href="/heggenscharen/" class="text-gray-400 hover:text-orange-400 transition">Heggenscharen</a>
         <a href="/gidsen/serienummer-locaties/" class="text-gray-400 hover:text-orange-400 transition">Serienummer locaties</a>
         <a href="/onderdeelnummer/" class="text-gray-400 hover:text-orange-400 transition">Onderdeelnummer</a>
-        <a href="/stihl-paspoort/" class="text-gray-400 hover:text-orange-400 transition">Mijn machines</a>
+        <a href="/stihl-paspoort/" class="text-gray-400 hover:text-orange-400 transition">Mijn Machinegarage</a>
         <a href="/privacy" class="text-gray-400 hover:text-orange-400 transition">Privacy & Cookies</a>
       </div>
       <nav aria-label="Over deze site" class="inline-flex flex-wrap justify-center gap-x-4 gap-y-2 text-2xs text-gray-500">
@@ -3496,6 +3499,7 @@
           }, { showSerial: showSerialOnImage });
           if (window.trackStihlEvent) {
             window.trackStihlEvent('passport_download', { placement: 'homepage_decoder', serial_masked: !showSerialOnImage });
+            window.trackStihlEvent('passport_exported', { model_slug: currentDecodeResult?.modelSlug || null, action_context: 'homepage_decoder_png', section_context: 'machinegarage' });
           }
         });
       }
@@ -3639,6 +3643,11 @@
               placement: 'serial_result_quick_passport',
               serial_masked: document.getElementById('res-show-serial-on-passport')?.checked !== true
             });
+            window.trackStihlEvent?.('passport_exported', {
+              model_slug: res.modelSlug || res.model_slug || null,
+              action_context: 'serial_result_quick_passport',
+              section_context: 'machinegarage'
+            });
           } catch (error) {
             console.error('Machinepaspoort PNG download mislukt:', error);
             showToast('Het paspoort kon niet worden gemaakt. Probeer het opnieuw.');
@@ -3761,10 +3770,15 @@
             if (saveRes.success) {
               closeSaveModal();
               const targetDossierId = dossier.dossier_id;
+              window.trackStihlEvent?.('machine_added', { model_slug: modelSlug || null, action_context: 'homepage_save', section_context: 'machinegarage' });
+              window.trackStihlEvent?.('passport_created', { placement: 'homepage_save', serial_present: Boolean(serialNumber), model_slug: modelSlug || null, action_context: 'homepage_save', section_context: 'machinegarage' });
               showToast(`
                 <div class="flex items-center justify-between gap-3">
                   <span>✅ <strong>Machinepaspoort aangemaakt</strong></span>
-                  <a href="/stihl-paspoort/#passport=${encodeURIComponent(targetDossierId)}" class="px-2.5 py-1 rounded-lg bg-white/20 hover:bg-white/30 text-white font-bold text-xs underline whitespace-nowrap">Bekijk machinepaspoort →</a>
+                  <span class="flex items-center gap-1.5">
+                    <a href="/stihl-paspoort/#passport=${encodeURIComponent(targetDossierId)}" class="px-2.5 py-1 rounded-lg bg-white/20 hover:bg-white/30 text-white font-bold text-xs underline whitespace-nowrap">Bekijk machinepaspoort →</a>
+                    <a href="/stihl-paspoort/#dossier-grid" class="px-2.5 py-1 rounded-lg bg-white/20 hover:bg-white/30 text-white font-bold text-xs underline whitespace-nowrap">Machinegarage →</a>
+                  </span>
                 </div>
               `, 6000);
             } else {

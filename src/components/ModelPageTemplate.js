@@ -442,7 +442,7 @@ export function renderModelPageHtml(model, database, baseUrl = PRIMARY_ORIGIN) {
       </a>
       <nav aria-label="Hoofdnavigatie" class="flex w-full flex-wrap items-center gap-x-3 gap-y-1 text-xs sm:w-auto sm:justify-end">
         ${germanModelPath ? `<a href="${germanModelPath}" hreflang="de-DE" lang="de" class="inline-flex min-h-[44px] items-center text-gray-300 font-bold hover:text-white transition">Deutsch</a>` : ''}
-        <a href="/stihl-paspoort/" class="inline-flex min-h-[44px] items-center text-orange-400 font-bold hover:underline">Mijn machines</a>
+        <a href="/stihl-paspoort/" class="inline-flex min-h-[44px] items-center text-orange-400 font-bold hover:underline">Mijn Machinegarage</a>
         <a href="/" class="inline-flex min-h-[44px] items-center text-gray-400 font-bold hover:text-white transition">← Terug naar Zoeken</a>
       </nav>
     </div>

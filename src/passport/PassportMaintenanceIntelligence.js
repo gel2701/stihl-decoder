@@ -337,12 +337,17 @@ export function generatePassportMaintenancePlanIcs({
   const dateCompact = cleanDue.replace(/-/g, '');
   const dtstamp = dtstampOverride || (new Date().toISOString().replace(/[-:]/g, '').split('.')[0] + 'Z');
   const uid = uidOverride || `stihl_plan_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 8)}@stihldecoder.nl`;
+  const safeTaskTitle = String(taskTitle || '')
+    .replace(/https?:\/\/[^\s]+/gi, '')
+    .replace(/\b(?:www\.)?(?:amazon|ebay|amzn)\.[a-z0-9.-]+[^\s]*/gi, '')
+    .replace(/\s{2,}/g, ' ')
+    .trim();
   const summary = escapeIcsValue(
     isGerman ? `Wartung STIHL ${modelName}` : `Onderhoud STIHL ${modelName}`
   );
   const description = escapeIcsValue(
-    taskTitle
-      ? (isGerman ? `Geplante Aufgabe: ${taskTitle} (STIHLDecoder Maschinenpass)` : `Geplande taak: ${taskTitle} (STIHLDecoder Machinepaspoort)`)
+    safeTaskTitle
+      ? (isGerman ? `Geplante Aufgabe: ${safeTaskTitle} (STIHLDecoder Maschinenpass)` : `Geplande taak: ${safeTaskTitle} (STIHLDecoder Machinepaspoort)`)
       : (isGerman ? 'Geplante Wartungskontrolle (STIHLDecoder Maschinenpass)' : 'Geplande onderhoudscontrole (STIHLDecoder Machinepaspoort)')
   );
 

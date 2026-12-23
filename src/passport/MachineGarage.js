@@ -24,6 +24,7 @@ import {
   buildPersonalMaintenancePlan,
   generatePassportMaintenancePlanIcs
 } from './PassportMaintenanceIntelligence.js';
+import { prioritizeMaintenanceParts } from '../parts/MaintenancePartPriority.js';
 
 export const MACHINEGARAGE_SCHEMA_VERSION = 'machinegarage-v1';
 export const MACHINEGARAGE_REMINDER_PREFS_KEY = 'stihl_machinegarage_reminder_prefs_v1';
@@ -57,6 +58,94 @@ function getModelContext(modelContextBySlug, slug) {
   if (!modelContextBySlug || !slug) return {};
   const value = modelContextBySlug[slug];
   return value && typeof value === 'object' ? value : {};
+}
+
+function getVerifiedOffers(item) {
+  const raw = Array.isArray(item?.available_offers)
+    ? item.available_offers
+    : (Array.isArray(item?.offers) ? item.offers : []);
+  return raw.filter((offer) => offer && typeof offer === 'object' && typeof offer.url === 'string' && offer.url);
+}
+
+function positiveYear(value) {
+  const num = Number(value);
+  return Number.isInteger(num) && num >= 1900 && num <= 2100 ? num : null;
+}
+
+/**
+ * Keeps official confirmed build year and user-declared build year separated.
+ * A user-declared year is never upgraded to an official value.
+ */
+function buildYearEvidence(machine) {
+  const confirmed = positiveYear(machine?.verified_build_year);
+  const declared = positiveYear(machine?.owner_declared_year ?? machine?.build_year);
+  const value = confirmed ?? declared;
+  return {
+    value,
+    source: confirmed ? 'OFFICIAL_VERIFIED' : (declared ? 'OWNER_DECLARED' : null),
+    verified_build_year: confirmed,
+    owner_declared_year: declared
+  };
+}
+
+function normalizeMaintenanceHistory(dossier) {
+  const events = Array.isArray(dossier?.maintenance?.events) ? dossier.maintenance.events : [];
+  return events
+    .filter((ev) => ev && typeof ev === 'object' && typeof ev.date === 'string')
+    .map((ev) => ({
+      date: ev.date,
+      type: ev.type || 'GENERAL_SERVICE',
+      label: String(ev.label || '').slice(0, 100),
+      cost_eur: Number.isFinite(Number(ev.cost_eur)) && ev.cost_eur !== null && ev.cost_eur !== undefined
+        ? Number(Number(ev.cost_eur).toFixed(2))
+        : null
+    }))
+    .sort((a, b) => String(b.date).localeCompare(String(a.date)))
+    .slice(0, 5);
+}
+
+function buildRelevantParts(serviceKits = [], repairLinks = []) {
+  const out = [];
+  const seen = new Set();
+
+  // Official STIHL service kits first (fitment comes from the existing registry).
+  for (const kit of (Array.isArray(serviceKits) ? serviceKits : [])) {
+    const partNumber = kit?.part_number;
+    if (!partNumber || seen.has(partNumber)) continue;
+    const offers = getVerifiedOffers(kit);
+    if (offers.length === 0) continue;
+    seen.add(partNumber);
+    out.push({
+      part_number: partNumber,
+      part_number_display: kit.part_number_display || kit.part_number_formatted || partNumber,
+      part_name: String(kit.title || `Service Kit ${kit.kit_number || ''}`).trim(),
+      kit_number: kit.kit_number || null,
+      is_service_kit: true,
+      available_offers: offers.slice(0, 2)
+    });
+    if (out.length >= 4) break;
+  }
+
+  // Then wear/maintenance parts from the existing model fitment links. Only
+  // entries with an offer from the existing verified affiliate engine are kept.
+  const prioritized = prioritizeMaintenanceParts(
+    (Array.isArray(repairLinks) ? repairLinks : []).filter((link) => link && link.part_number && getVerifiedOffers(link).length > 0)
+  );
+  for (const link of prioritized) {
+    if (out.length >= 6) break;
+    if (seen.has(link.part_number)) continue;
+    seen.add(link.part_number);
+    out.push({
+      part_number: link.part_number,
+      part_number_display: link.part_number_display || link.part_number,
+      part_name: String(link.part_name || link.spec_label || link.part_number).trim(),
+      kit_number: null,
+      is_service_kit: false,
+      corroborated_by_fitment: Boolean(link.corroborated_by_fitment),
+      available_offers: getVerifiedOffers(link).slice(0, 2)
+    });
+  }
+  return out;
 }
 
 function normalizeReminders(dossier, todayStr) {
@@ -104,8 +193,9 @@ export function buildMachineGarage({
 
   for (const dossier of list) {
     const machine = getDossierMachine(dossier);
-    const modelSlug = String(machine.model_slug || dossier.model_slug || '').trim();
-    const modelName = String(machine.model_name || dossier.model_name || modelSlug || (isGermanLocale(locale) ? 'Maschine' : 'Machine')).trim();
+    const identity = dossier && typeof dossier.identity === 'object' && dossier.identity ? dossier.identity : {};
+    const modelSlug = String(machine.model_slug || identity.model_slug || dossier.model_slug || '').trim();
+    const modelName = String(machine.model_name || identity.model_name || dossier.model_name || modelSlug || (isGermanLocale(locale) ? 'Maschine' : 'Machine')).trim();
     const nickname = String(machine.nickname || dossier.nickname || '').trim() || null;
     const context = getModelContext(modelContextBySlug, modelSlug);
     const effectiveLastServiceDate = calculateEffectiveLastServiceDate(dossier);
@@ -128,28 +218,51 @@ export function buildMachineGarage({
     const plan = buildPersonalMaintenancePlan(planInput);
     const reminders = normalizeReminders(dossier, today);
     const repairs = Array.isArray(dossier.repairs) ? dossier.repairs.filter((repair) => repair && typeof repair === 'object') : [];
-    const openRepairs = repairs.filter((repair) => ['OPEN', 'IN_PROGRESS'].includes(String(repair.status || '').toUpperCase())).length;
+    const openRepairItems = repairs
+      .filter((repair) => ['OPEN', 'IN_PROGRESS', 'UNRESOLVED'].includes(String(repair.status || '').toUpperCase()))
+      .map((repair) => ({
+        id: repair.id || null,
+        date: repair.date || null,
+        status: String(repair.status || 'OPEN').toUpperCase(),
+        symptom_title: String(repair.symptom_title || '').slice(0, 140),
+        cost_eur: repair.cost_eur !== null && repair.cost_eur !== undefined && Number.isFinite(Number(repair.cost_eur))
+          ? Number(Number(repair.cost_eur).toFixed(2))
+          : null
+      }));
+    const openRepairs = openRepairItems.length;
     const calendarDate = plan.next_scheduled_reminder?.due_date
       || plan.suggested_planning_check?.suggested_date
       || null;
+    const maintenanceHistory = normalizeMaintenanceHistory(dossier);
+    const relevantParts = buildRelevantParts(context.serviceKits, context.repairLinks);
 
     machines.push({
-      dossier_id: dossier.id || null,
+      dossier_id: dossier.id || dossier.dossier_id || null,
       model_slug: modelSlug || null,
       model_name: modelName,
       nickname,
       display_name: nickname || modelName,
-      identity_status: machine.identity_status || dossier.identity_status || null,
+      identity_status: identity.identity_status || machine.identity_status || dossier.identity_status || null,
+      identity_source: identity.identity_source || machine.identity_source || dossier.identity_source || null,
+      serial_status: machine.serial_status || dossier.serial_status || null,
+      has_serial: Boolean(machine.serial_number || dossier.serial_number),
+      build_year: buildYearEvidence(machine),
       effective_last_service_date: effectiveLastServiceDate,
       maintenance_urgency_status: plan.service_urgency_status,
+      has_official_intervals: Boolean(plan.has_official_intervals),
       next_reminder: plan.next_scheduled_reminder || null,
       next_calendar_date: validIsoDate(calendarDate) ? calendarDate : null,
       reminders_due: reminders.filter((reminder) => reminder.state === 'OVERDUE' || reminder.state === 'DUE_TODAY').length,
       reminders_soon: reminders.filter((reminder) => reminder.state === 'SOON').length,
       reminders,
       open_repairs: openRepairs,
+      open_repair_items: openRepairItems,
+      maintenance_events_count: Array.isArray(dossier?.maintenance?.events) ? dossier.maintenance.events.length : 0,
+      maintenance_history: maintenanceHistory,
+      last_maintenance_event: maintenanceHistory[0] || null,
       total_cost_eur: calculateDossierTotalCostEur(dossier),
       calendar_export_available: validIsoDate(calendarDate),
+      relevant_parts: relevantParts,
       plan
     });
   }
@@ -180,6 +293,7 @@ export function buildMachineGarage({
       open_repairs: machines.reduce((sum, item) => sum + item.open_repairs, 0),
       total_cost_eur: Number(machines.reduce((sum, item) => sum + item.total_cost_eur, 0).toFixed(2)),
       machines_with_calendar_export: machines.filter((item) => item.calendar_export_available).length,
+      machines_with_relevant_parts: machines.filter((item) => item.relevant_parts.length > 0).length,
       email_reminders_enabled: false,
       commercial_mail_enabled: false
     },
