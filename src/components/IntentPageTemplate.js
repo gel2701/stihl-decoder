@@ -403,6 +403,18 @@ ${topHeaderMarkup}
       <p class="text-2xs text-blue-200/80 leading-relaxed">${isGermanLocale ? 'PDF- und Kalender-Exporte enthalten keine Affiliate-Links, Seriennummern oder persönlichen Notizen.' : 'PDF- en agenda-exports bevatten geen affiliatelinks, serienummers of persoonlijke notities.'}</p>
     </section>
 
+    <!-- Phase 137: Persoonlijke onderdelenlijst, Parts Watch & smart maintenance -->
+    <section id="machinegarage-parts-watch" data-machinegarage-parts-watch="true" class="bg-neutral-900 border border-neutral-800 rounded-2xl p-4 sm:p-5 space-y-3" aria-label="${isGermanLocale ? 'Meine Teileliste und Teile-Watch' : 'Mijn onderdelenlijst en Parts Watch'}">
+      <div class="flex flex-wrap items-start justify-between gap-2">
+        <div class="space-y-0.5">
+          <span class="text-2xs font-mono font-bold uppercase tracking-wider text-orange-400">${isGermanLocale ? 'Teile & Wartung' : 'Onderdelen & onderhoud'}</span>
+          <h2 class="text-xl font-extrabold text-white">${isGermanLocale ? 'Meine Teileliste & Teile-Watch' : 'Mijn onderdelenlijst & Parts Watch'}</h2>
+        </div>
+      </div>
+      <div id="machinegarage-parts-watch-body" data-psl-hub="true" class="space-y-3 text-xs text-neutral-400">${isGermanLocale ? 'Lokale Teileliste wird geladen...' : 'Lokale onderdelenlijst wordt geladen...'}</div>
+      <script type="module" src="/src/parts/PartsListPageControls.js"></script>
+    </section>
+
     <!-- Privacy Guarantee Banner -->
     <section class="bg-emerald-950/30 border border-emerald-800/50 p-4 rounded-2xl text-xs text-emerald-200 flex items-start sm:items-center gap-3">
       <span class="text-xl flex-shrink-0">🔒</span>
@@ -1947,6 +1959,18 @@ ${topHeaderMarkup}
           appendGarageOfferButton(offersWrap, offer, part, dossier, idx);
         });
         if (offersWrap.childNodes.length > 0) row.appendChild(offersWrap);
+        // Phase 137: save this fitment-proven part to the local parts list.
+        const pslBtn = document.createElement('button');
+        pslBtn.type = 'button';
+        pslBtn.dataset.pslSave = 'true';
+        pslBtn.dataset.partNumber = part.part_number || '';
+        pslBtn.dataset.partName = String(part.part_name || '').slice(0, 160);
+        pslBtn.dataset.modelSlug = String(garageMachine.model_slug || '').toLowerCase();
+        pslBtn.dataset.modelName = String(garageMachine.model_name || '');
+        pslBtn.dataset.fitmentProven = 'true';
+        pslBtn.className = 'inline-flex items-center min-h-[36px] px-2.5 py-1 rounded-lg border border-orange-500/40 bg-orange-500/10 hover:bg-orange-500/20 text-2xs font-bold text-orange-200 cursor-pointer';
+        pslBtn.textContent = IS_GERMAN_LOCALE ? 'Teil merken' : 'Onderdeel bewaren';
+        row.appendChild(pslBtn);
         list.appendChild(row);
       });
       block.appendChild(list);

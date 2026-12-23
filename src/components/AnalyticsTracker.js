@@ -8,6 +8,7 @@ import path from 'path';
 import { fileURLToPath } from 'url';
 import { getDatabaseConnection, getDatabaseHealthSnapshot, isPersistentDiskActive } from '../databaseConfig.js';
 import { summarizeCommissionLedger } from '../analytics/PartnerRevenueLedger.js';
+import { aggregateUserDemandRows, USER_DEMAND_EVENT_TYPES } from '../affiliate/UserDemandSignal.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -38,6 +39,9 @@ export const EVENT_TYPES = {
   MACHINEGARAGE_CALENDAR_EXPORT: 'machinegarage_calendar_export',
   MACHINEGARAGE_PARTS_CLICK: 'machinegarage_parts_click',
   MACHINEGARAGE_AFFILIATE_CLICK: 'machinegarage_affiliate_click',
+  MACHINEGARAGE_PART_SAVED: 'machinegarage_part_saved',
+  MACHINEGARAGE_PART_WATCH: 'machinegarage_part_watch',
+  MACHINEGARAGE_WATCH_AVAILABILITY: 'machinegarage_watch_availability',
   RETURNING_VISITOR: 'returning_visitor',
   RECOMMENDATION_VIEWED: 'recommendation_viewed',
   AFFILIATE_OFFER_IMPRESSION: 'affiliate_offer_impression',
@@ -333,6 +337,9 @@ export function summarizeAnalyticsRows(rows = [], options = {}) {
 
   const parsedRealEvents = realRows.map((row) => ({ row, meta: parseMeta(row), ts: Date.parse(row.created_at || '') }));
   const parsedRealClicks = parsedRealEvents.filter((x) => x.row.event_type === EVENT_TYPES.AFFILIATE_CLICK);
+  const userDemandIntelligence = aggregateUserDemandRows(realRows, {
+    buyableByMarket: options.buyableByMarket || null
+  });
 
   const parsedTestClicks = [];
   for (const r of testRows) {
@@ -576,9 +583,15 @@ export function summarizeAnalyticsRows(rows = [], options = {}) {
     passports_exported: countRealType(EVENT_TYPES.PASSPORT_EXPORTED),
     maintenance_registered: countRealType(EVENT_TYPES.MAINTENANCE_ADDED),
     reminders_created: countRealType(EVENT_TYPES.MAINTENANCE_PLAN_CREATED),
+    maintenance_completed: countRealType(EVENT_TYPES.MAINTENANCE_COMPLETED),
     calendar_exports: countRealType(EVENT_TYPES.MACHINEGARAGE_CALENDAR_EXPORT),
     parts_clicks: countRealType(EVENT_TYPES.MACHINEGARAGE_PARTS_CLICK),
-    affiliate_clicks: countRealType(EVENT_TYPES.MACHINEGARAGE_AFFILIATE_CLICK)
+    affiliate_clicks: countRealType(EVENT_TYPES.MACHINEGARAGE_AFFILIATE_CLICK),
+    returning_visitors: countRealType(EVENT_TYPES.RETURNING_VISITOR),
+    parts_saved: countRealType(EVENT_TYPES.MACHINEGARAGE_PART_SAVED),
+    parts_watched: countRealType(EVENT_TYPES.MACHINEGARAGE_PART_WATCH),
+    watch_first_availability: userDemandIntelligence.signals.reduce((sum, s) => sum + (s.action_breakdown?.watch_first_availability || 0), 0),
+    watch_offers: userDemandIntelligence.signals.reduce((sum, s) => sum + (s.action_breakdown?.watch_offer || 0), 0)
   };
 
   const hasConfirmedReport = ledgerSummary.reports_imported > 0;
@@ -634,6 +647,7 @@ export function summarizeAnalyticsRows(rows = [], options = {}) {
     },
     passport_usage: passportUsage,
     machinegarage_usage: machinegarageUsage,
+    user_demand_intelligence: userDemandIntelligence,
     by_page_type: pageTypeStats,
     by_model_ctr: byModelCtr,
     by_time_window: byTimeWindow,
@@ -863,13 +877,24 @@ async function readAggregatedTelemetry(db, options = {}) {
   );
   if (!Array.isArray(clickRows)) return null;
 
+  // Phase 137: consent-gated demand events only. These are few, contain no PII
+  // and are aggregated per canonical part/model/market with daily dedupe.
+  const demandRows = await queryAll(
+    db,
+    `SELECT id, event_type, model_slug, page_path, metadata_json, is_test, created_at
+     FROM analytics_events WHERE event_type IN (${USER_DEMAND_EVENT_TYPES.map(() => '?').join(', ')}) ORDER BY id DESC`,
+    USER_DEMAND_EVENT_TYPES
+  );
+  if (!Array.isArray(demandRows)) return null;
+
   return {
     nowMs,
     totalRows,
     typeRows,
     nonCanonicalRows,
     viewRows,
-    clickRows
+    clickRows,
+    demandRows
   };
 }
 
@@ -913,6 +938,10 @@ function summarizeAggregatedTelemetry(blocks, options = {}) {
 
   const parsedRealClicks = [];
   let parsedTestClicksCount = 0;
+  const userDemandIntelligence = aggregateUserDemandRows(
+    (Array.isArray(blocks.demandRows) ? blocks.demandRows : []).filter((row) => !isTestTelemetryValue(row.is_test)),
+    { buyableByMarket: options.buyableByMarket || null }
+  );
   for (const row of blocks.clickRows) {
     if (isTestTelemetryValue(row.is_test)) {
       parsedTestClicksCount += 1;
@@ -1185,9 +1214,15 @@ function summarizeAggregatedTelemetry(blocks, options = {}) {
     passports_exported: countRealType(EVENT_TYPES.PASSPORT_EXPORTED),
     maintenance_registered: countRealType(EVENT_TYPES.MAINTENANCE_ADDED),
     reminders_created: countRealType(EVENT_TYPES.MAINTENANCE_PLAN_CREATED),
+    maintenance_completed: countRealType(EVENT_TYPES.MAINTENANCE_COMPLETED),
     calendar_exports: countRealType(EVENT_TYPES.MACHINEGARAGE_CALENDAR_EXPORT),
     parts_clicks: countRealType(EVENT_TYPES.MACHINEGARAGE_PARTS_CLICK),
-    affiliate_clicks: countRealType(EVENT_TYPES.MACHINEGARAGE_AFFILIATE_CLICK)
+    affiliate_clicks: countRealType(EVENT_TYPES.MACHINEGARAGE_AFFILIATE_CLICK),
+    returning_visitors: countRealType(EVENT_TYPES.RETURNING_VISITOR),
+    parts_saved: countRealType(EVENT_TYPES.MACHINEGARAGE_PART_SAVED),
+    parts_watched: countRealType(EVENT_TYPES.MACHINEGARAGE_PART_WATCH),
+    watch_first_availability: userDemandIntelligence.signals.reduce((sum, s) => sum + (s.action_breakdown?.watch_first_availability || 0), 0),
+    watch_offers: userDemandIntelligence.signals.reduce((sum, s) => sum + (s.action_breakdown?.watch_offer || 0), 0)
   };
 
   const hasConfirmedReport = ledgerSummary.reports_imported > 0;
@@ -1243,6 +1278,7 @@ function summarizeAggregatedTelemetry(blocks, options = {}) {
     },
     passport_usage: passportUsage,
     machinegarage_usage: machinegarageUsage,
+    user_demand_intelligence: userDemandIntelligence,
     by_page_type: pageTypeStats,
     by_model_ctr: byModelCtr,
     by_time_window: byTimeWindow,
@@ -1280,7 +1316,10 @@ export async function getOutboundTelemetrySummary(options = {}) {
       let cacheToken = null;
       if (cacheEligible) {
         const tokenRows = await queryAll(db, `SELECT COUNT(*) AS total, COALESCE(MAX(id), 0) AS max_id, COALESCE(MAX(created_at), '') AS max_created_at FROM analytics_events`, []);
-        if (tokenRows) cacheToken = `${Number(tokenRows[0]?.total) || 0}:${Number(tokenRows[0]?.max_id) || 0}:${tokenRows[0]?.max_created_at || ''}`;
+        const buyableToken = options.buyableByMarket
+          ? `${options.buyableByMarket.NL?.size || 0}:${options.buyableByMarket.DE?.size || 0}`
+          : 'none';
+        if (tokenRows) cacheToken = `${Number(tokenRows[0]?.total) || 0}:${Number(tokenRows[0]?.max_id) || 0}:${tokenRows[0]?.max_created_at || ''}:${buyableToken}`;
         if (
           telemetrySummaryCache &&
           telemetrySummaryCache.db === db &&

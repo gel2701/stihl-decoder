@@ -18,6 +18,7 @@ import {
   isRepairSection,
   isServiceKitSection
 } from './AmazonEvidenceExpansion.js';
+import { normalizeDemandScoreMap } from './UserDemandSignal.js';
 
 /**
  * Split a marketplace list into Amazon and eBay coverage per country.
@@ -61,6 +62,7 @@ export function splitCoverageMarkets(marketplaces = []) {
  * @param {Iterable<string>} [input.gscModels]
  * @param {Iterable<string>} [input.sections]
  * @param {boolean} [input.productionAvailable]
+ * @param {number} [input.userDemandScore] Phase 137 bounded extra demand signal
  * @returns {Object}
  */
 export function evaluateGrowthOpportunity({
@@ -68,7 +70,8 @@ export function evaluateGrowthOpportunity({
   marketplaces = [],
   gscModels = [],
   sections = [],
-  productionAvailable = true
+  productionAvailable = true,
+  userDemandScore = 0
 } = {}) {
   const coverage = splitCoverageMarkets(marketplaces);
   const models = [...(gscModels || [])].filter(Boolean).sort();
@@ -92,7 +95,8 @@ export function evaluateGrowthOpportunity({
     has_de_buy_option: coverage.countries.includes('de'),
     has_nl_buy_option: coverage.countries.includes('nl'),
     has_amazon: coverage.amazon_markets.length > 0,
-    has_ebay: coverage.ebay_markets.length > 0
+    has_ebay: coverage.ebay_markets.length > 0,
+    user_demand_score: Math.max(0, Number(userDemandScore) || 0)
   };
 }
 
@@ -105,22 +109,29 @@ export function evaluateGrowthOpportunity({
  * output is stable between runs.
  *
  * @param {Array<Object>} rows rows from `evaluateGrowthOpportunity`
- * @param {{ limit?: number }} [options]
+ * Phase 137: a measured, consent-gated user demand score is added as a bounded
+ * extra priority signal. It never overrides the primary coverage priority and
+ * changes nothing when no demand exists.
+ *
+ * @param {{ limit?: number, userDemand?: Map|Array|Object }} [options]
  * @returns {{ rows: Array<Object>, summary: Object }}
  */
-export function rankGrowthOpportunities(rows = [], { limit = 400 } = {}) {
+export function rankGrowthOpportunities(rows = [], { limit = 400, userDemand = null } = {}) {
+  const demandMap = normalizeDemandScoreMap(userDemand);
   // One row per part and marketplace: two marketplaces of the same part are two
   // separate evidence rows and must not collapse into one delivery row.
   const byRow = new Map();
   for (const row of rows) {
     if (!row || !/^\d{11}$/.test(String(row.part_number || ''))) continue;
-    const key = `${row.part_number}|${String(row.marketplace || '')}`;
+    const demandScore = Math.max(Number(row.user_demand_score) || 0, demandMap.get(String(row.part_number)) || 0);
+    const enrichedRow = { ...row, user_demand_score: demandScore, has_user_demand: demandScore > 0 };
+    const key = `${enrichedRow.part_number}|${String(enrichedRow.marketplace || '')}`;
     const previous = byRow.get(key);
     const better = !previous
-      || (row.primary_priority ?? 99) < (previous.primary_priority ?? 99)
-      || ((row.primary_priority ?? 99) === (previous.primary_priority ?? 99)
-        && Number(row.has_any_buy_option) < Number(previous.has_any_buy_option));
-    if (better) byRow.set(key, row);
+      || (enrichedRow.primary_priority ?? 99) < (previous.primary_priority ?? 99)
+      || ((enrichedRow.primary_priority ?? 99) === (previous.primary_priority ?? 99)
+        && Number(enrichedRow.has_any_buy_option) < Number(previous.has_any_buy_option));
+    if (better) byRow.set(key, enrichedRow);
   }
 
   const ranked = [...byRow.values()].sort((a, b) => {
@@ -130,6 +141,8 @@ export function rankGrowthOpportunities(rows = [], { limit = 400 } = {}) {
     if (noBuy !== 0) return noBuy;
     const deGap = Number(a.has_de_buy_option) - Number(b.has_de_buy_option);
     if (deGap !== 0) return deGap;
+    const demandDiff = (Number(b.user_demand_score) || 0) - (Number(a.user_demand_score) || 0);
+    if (demandDiff !== 0) return demandDiff;
     return a.part_number.localeCompare(b.part_number)
       || String(a.marketplace || '').localeCompare(String(b.marketplace || ''));
   });
@@ -153,6 +166,8 @@ export function rankGrowthOpportunities(rows = [], { limit = 400 } = {}) {
       no_buy_option_any_market: ranked.filter(row => !row.has_any_buy_option).length,
       no_de_buy_option: ranked.filter(row => !row.has_de_buy_option).length,
       ebay_without_amazon: ranked.filter(row => row.has_ebay && !row.has_amazon).length,
+      rows_with_user_demand: ranked.filter(row => Number(row.user_demand_score) > 0).length,
+      user_demand_status: demandMap.size > 0 ? 'MEASURED_USED_AS_EXTRA_SIGNAL' : 'NO_PRODUCTION_DEMAND',
       by_priority: byPriority
     }
   };
@@ -166,10 +181,15 @@ export function rankGrowthOpportunities(rows = [], { limit = 400 } = {}) {
  * queued. A part that already sells in both markets is never placed before a
  * part that sells nowhere.
  *
+ * Phase 137: measured user demand is inserted as a bounded priority signal
+ * after the coverage priorities (no buy option / no DE option) and before the
+ * GSC/model tie-breakers. With no real demand the order is unchanged.
+ *
  * @param {Array<{part_number:string, part_name?:string, markets?:string[], gsc_models?:string[], sections?:string[]}>} rows
- * @param {{ limit?: number }} [options]
+ * @param {{ limit?: number, userDemand?: Map|Array|Object }} [options]
  */
-export function rankFirstBuyQueue(rows = [], { limit = 1500 } = {}) {
+export function rankFirstBuyQueue(rows = [], { limit = 1500, userDemand = null } = {}) {
+  const demandMap = normalizeDemandScoreMap(userDemand);
   const candidates = [];
   for (const row of rows) {
     const part = String(row?.part_number || '');
@@ -183,12 +203,15 @@ export function rankFirstBuyQueue(rows = [], { limit = 1500 } = {}) {
     const maintenance = !serviceKit && sections.some(isMaintenanceSection);
     const repair = sections.some(isRepairSection);
     const gscModels = [...(row.gsc_models || [])].filter(Boolean).sort();
+    const demandScore = Math.max(0, Number(demandMap.get(part)) || 0);
     candidates.push({
       part_number: part,
       part_name: row.part_name || null,
       reason: noBuyOption ? 'NO_DIRECT_BUY_LINK' : 'NL_WITHOUT_DE',
       gsc_models: gscModels,
       marketplaces: coverage.markets,
+      user_demand_score: demandScore,
+      has_user_demand: demandScore > 0,
       section_classes: [
         serviceKit ? 'SERVICE_KIT' : null,
         maintenance ? 'MAINTENANCE_PART' : null,
@@ -197,6 +220,7 @@ export function rankFirstBuyQueue(rows = [], { limit = 1500 } = {}) {
       sort_key: [
         noBuyOption ? 0 : 1,
         noDeBuyOption ? 0 : 1,
+        demandScore > 0 ? 0 : 1,
         gscModels.length > 0 ? 0 : 1,
         maintenance || repair ? 0 : 1,
         serviceKit ? 0 : 1
@@ -209,6 +233,8 @@ export function rankFirstBuyQueue(rows = [], { limit = 1500 } = {}) {
       const diff = a.sort_key[index] - b.sort_key[index];
       if (diff !== 0) return diff;
     }
+    const demandDiff = b.user_demand_score - a.user_demand_score;
+    if (demandDiff !== 0) return demandDiff;
     return a.part_number.localeCompare(b.part_number);
   });
 
@@ -221,6 +247,8 @@ export function rankFirstBuyQueue(rows = [], { limit = 1500 } = {}) {
       no_direct_buy_link: candidates.filter(row => row.reason === 'NO_DIRECT_BUY_LINK').length,
       nl_without_de: candidates.filter(row => row.reason === 'NL_WITHOUT_DE').length,
       with_gsc_model: candidates.filter(row => row.gsc_models.length > 0).length,
+      with_user_demand: candidates.filter(row => row.has_user_demand).length,
+      user_demand_status: demandMap.size > 0 ? 'MEASURED_USED_AS_EXTRA_SIGNAL' : 'NO_PRODUCTION_DEMAND',
       service_kits: candidates.filter(row => row.section_classes.includes('SERVICE_KIT')).length,
       maintenance_parts: candidates.filter(row => row.section_classes.includes('MAINTENANCE_PART')).length,
       repair_parts: candidates.filter(row => row.section_classes.includes('REPAIR_PART')).length

@@ -30,6 +30,7 @@ import { getVerifiedIndexedPart } from '../parts/VerifiedPartNumberIndex.js';
 import { consolidateOffersForDisplay } from '../search/IntelligentPartsSearchEngine.js';
 import { getPartOriginBadge } from '../RepairSymptomIntelligence.js';
 import { directOfferCtaLabel, productLabelForOffer, productLabelMetaForOffer, searchOfferCtaLabel } from '../affiliate/OfferCtaCopy.js';
+import { renderPartsListButtonsHtml, PARTS_CONTROLS_SCRIPT_HTML } from '../parts/PartsListButtons.js';
 
 function trackedProductClass(offer = {}) {
   const packageClass = String(offer.package_class || '').toUpperCase();
@@ -155,10 +156,11 @@ export function renderPartDetailPageHtml(rawPartNumberOrResolved, database = nul
         </a>
       </div>
     </div>
-  </main>
+    </main>
+  ${PARTS_CONTROLS_SCRIPT_HTML}
 </body>
 </html>`;
-  }
+}
 
   const isIndexable = Boolean(resolved?.part_number && isPartIndexable(resolved.part_number));
   const indexEntry = isIndexable ? getIndexablePartEntry(resolved.part_number) : null;
@@ -208,6 +210,7 @@ export function renderPartDetailPageHtml(rawPartNumberOrResolved, database = nul
   const primaryOffers = consolidatedOffersResult.all_offers.length > 0
     ? [...consolidatedOffersResult.direct_offers, ...consolidatedOffersResult.search_offers]
     : rawOffers;
+  const hasVerifiedDirectOffer = offers.some((o) => o && o.offer_type !== 'SEARCH_LINK' && o.match_type !== 'SEARCH_LINK' && (o.is_verified || o.match_type === 'MANUAL_ASIN' || o.is_direct === true));
   const alternativeBuyOptionsHtml = alternativeOffers.length > 0 ? (() => {
     const shown = alternativeOffers.slice(0, 3);
     const rest = alternativeOffers.length - shown.length;
@@ -465,6 +468,17 @@ export function renderPartDetailPageHtml(rawPartNumberOrResolved, database = nul
         <a href="/onderdeelnummer/stihl-${resolved.part_number.slice(0, 4)}/" class="text-orange-400 font-semibold hover:underline">Alle geverifieerde onderdelen in serie ${resolved.part_number.slice(0, 4)} →</a>
       </p>` : ''}
     </header>
+    <section class="rounded-xl border border-gray-800 bg-gray-900/60 p-3 space-y-1" data-parts-list-actions="true">
+      <p class="text-2xs text-gray-300">Bewaar of volg dit onderdeel lokaal in Mijn Machinegarage. Bewaard betekent nooit automatisch compatibel.</p>
+      ${renderPartsListButtonsHtml({
+        partNumber: resolved.part_number,
+        partName: displayPartName,
+        locale: 'nl-NL',
+        allowModelSelect: true,
+        compatibleModels,
+        hasVerifiedOffer: hasVerifiedDirectOffer
+      })}
+    </section>
     <!-- Compact purchase actions: visible immediately on mobile before technical details. -->
     ${offers.length > 0 ? `
     <nav aria-label="Snel bestellen" class="rounded-xl border border-orange-500/30 bg-orange-950/20 p-3 sm:p-4">
@@ -1182,6 +1196,7 @@ ${supersessionHtml}
       };
     })();
   </script>
+  ${PARTS_CONTROLS_SCRIPT_HTML}
 </body>
 </html>`;
 }

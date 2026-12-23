@@ -23,10 +23,17 @@ import {
 import { loadEbayOfferStore, loadEbayStoreSummary } from '../src/affiliate/EbayOfferStore.js';
 
 const CAMPAIGN = '5339245312';
-const BASE = 'https://www.stihldecoder.nl';
-const outDir = path.join(projectRoot, 'output', 'phase134');
+const args = process.argv.slice(2);
+const argValue = (name, fallback) => {
+  const idx = args.indexOf(`--${name}`);
+  if (idx >= 0 && args[idx + 1]) return args[idx + 1];
+  const eq = args.find(a => a.startsWith(`--${name}=`));
+  return eq ? eq.slice(name.length + 3) : fallback;
+};
+const BASE = String(argValue('base', 'https://www.stihldecoder.nl')).replace(/\/+$/, '');
+const outDir = path.resolve(projectRoot, argValue('out-dir', 'output/phase134'));
 const sourceStorePath = path.join(outDir, 'run_store_search.json');
-const receiptPath = path.join(outDir, 'ebay_import_receipt.json');
+const receiptPath = path.resolve(projectRoot, argValue('receipt', path.join(outDir, 'ebay_import_receipt.json')));
 
 const readJson = (filePath, fallback = null) => {
   try {
