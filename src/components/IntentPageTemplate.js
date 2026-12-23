@@ -368,6 +368,41 @@ ${topHeaderMarkup}
       </p>
     </header>
 
+    <!-- Phase 136: Mijn Machinegarage klantreis -->
+    <section id="machinegarage-journey" data-machinegarage-journey="true" class="bg-neutral-900/70 border border-neutral-800 rounded-2xl p-4 sm:p-5 space-y-3">
+      <div class="space-y-1">
+        <h2 class="text-lg sm:text-xl font-extrabold text-white">${isGermanLocale ? 'Meine Maschinengarage: vom Seriennummern-Check bis zur Wartung' : 'Mijn Machinegarage: van serienummer tot onderhoud'}</h2>
+        <p class="text-xs text-neutral-300 leading-relaxed">${isGermanLocale ? 'Ein Ort für alle Ihre STIHL-Maschinen: Pass, Wartung, Erinnerungen, Kosten und passende Teile – lokal auf diesem Gerät, ohne Konto.' : 'Eén plek voor al je STIHL-machines: paspoort, onderhoud, herinneringen, kosten en passende onderdelen. Lokaal op dit apparaat, zonder account.'}</p>
+      </div>
+      <ol class="grid grid-cols-1 sm:grid-cols-5 gap-2 text-xs" aria-label="${isGermanLocale ? 'Ablauf der Maschinengarage' : 'Route in de Machinegarage'}">
+        <li><a href="${isGermanLocale ? '/de/seriennummer/' : '/#decoder'}" data-garage-journey-step="serial" class="flex min-h-[44px] items-center gap-2 rounded-xl border border-neutral-800 bg-neutral-950 px-3 py-2 text-neutral-200 hover:border-orange-500/50 hover:text-white transition"><span class="font-mono font-black text-orange-400">1</span><span>${isGermanLocale ? 'Seriennummer prüfen' : 'Serienummer controleren'}</span></a></li>
+        <li><button type="button" data-garage-open-add="true" data-garage-journey-step="passport" class="w-full min-h-[44px] flex items-center gap-2 rounded-xl border border-neutral-800 bg-neutral-950 px-3 py-2 text-left text-neutral-200 hover:border-orange-500/50 hover:text-white transition cursor-pointer"><span class="font-mono font-black text-orange-400">2</span><span>${isGermanLocale ? 'Maschinenpass erstellen' : 'Machinepaspoort maken'}</span></button></li>
+        <li><button type="button" data-garage-open-add="true" data-garage-journey-step="save" class="w-full min-h-[44px] flex items-center gap-2 rounded-xl border border-neutral-800 bg-neutral-950 px-3 py-2 text-left text-neutral-200 hover:border-orange-500/50 hover:text-white transition cursor-pointer"><span class="font-mono font-black text-orange-400">3</span><span>${isGermanLocale ? 'Maschine speichern' : 'Machine opslaan'}</span></button></li>
+        <li><a href="#machinegarage-overview" data-garage-journey-step="maintenance" class="flex min-h-[44px] items-center gap-2 rounded-xl border border-neutral-800 bg-neutral-950 px-3 py-2 text-neutral-200 hover:border-orange-500/50 hover:text-white transition"><span class="font-mono font-black text-orange-400">4</span><span>${isGermanLocale ? 'Wartung ansehen' : 'Onderhoud bekijken'}</span></a></li>
+        <li><a href="#mijn-machines" data-garage-journey-step="parts" class="flex min-h-[44px] items-center gap-2 rounded-xl border border-neutral-800 bg-neutral-950 px-3 py-2 text-neutral-200 hover:border-orange-500/50 hover:text-white transition"><span class="font-mono font-black text-orange-400">5</span><span>${isGermanLocale ? 'Passende Teile finden' : 'Passende onderdelen vinden'}</span></a></li>
+      </ol>
+      <p class="text-2xs text-neutral-400 leading-relaxed" data-garage-model-only-note="true">${isGermanLocale ? 'Seriennummer noch nicht bestätigt? Fügen Sie die Maschine auf Basis des Modells hinzu. Das Modell bleibt dann sichtbar als Benutzerangabe markiert und erhält keine offizielle Seriennummern-Bestätigung.' : 'Serienummer nog niet geverifieerd? Voeg de machine toe op basis van het model. Het model blijft dan zichtbaar als gebruikersopgave gemarkeerd en krijgt geen officiële serienummerbevestiging.'}</p>
+    </section>
+
+    <!-- Phase 136: Mijn Machinegarage overzicht -->
+    <section id="machinegarage-overview" data-machinegarage-overview="true" class="bg-neutral-900 border border-orange-500/30 rounded-2xl p-4 sm:p-5 space-y-3">
+      <div class="flex flex-wrap items-start justify-between gap-2">
+        <div class="space-y-0.5">
+          <span class="text-2xs font-mono font-bold uppercase tracking-wider text-orange-400">${isGermanLocale ? 'Meine Maschinengarage' : 'Mijn Machinegarage'}</span>
+          <h2 class="text-xl font-extrabold text-white">${isGermanLocale ? 'Meine Maschinengarage' : 'Mijn Machinegarage'}</h2>
+          <p class="text-xs text-neutral-300 leading-relaxed">${isGermanLocale ? 'Überblick über alle gespeicherten Maschinen mit Wartungsstatus, Terminen, offenen Reparaturen, Kosten und passenden Teilen.' : 'Overzicht van al je opgeslagen machines met onderhoudsstatus, planning, open reparaties, kosten en passende onderdelen.'}</p>
+        </div>
+      </div>
+      <div id="machinegarage-overview-body" class="space-y-3 text-xs text-neutral-400">${isGermanLocale ? 'Lokale Garage wird geladen...' : 'Lokale garage wordt geladen...'}</div>
+    </section>
+
+    <!-- Phase 136: Herinneringen & agenda (e-mailvoorbereiding zonder e-mailadressen) -->
+    <section id="machinegarage-reminder-prep" data-reminder-email-status="not-active" class="bg-blue-950/20 border border-blue-800/40 rounded-2xl p-4 text-xs text-blue-100 space-y-1.5">
+      <h3 class="font-bold text-blue-200">${isGermanLocale ? 'Wartungserinnerungen & Kalender' : 'Onderhoudsherinneringen & agenda'}</h3>
+      <p class="leading-relaxed">${isGermanLocale ? 'Planen Sie pro Maschine eigene Wartungstermine und exportieren Sie diese als .ics in Ihren Kalender. E-Mail-Erinnerungen sind vorbereitet, aber noch nicht aktiv: Wir sammeln noch keine E-Mail-Adressen und versenden keine Nachrichten. Es gibt keinen kommerziellen Newsletter.' : 'Plan per machine zelf onderhoudsmomenten en exporteer ze als .ics naar je agenda. E-mailherinneringen zijn voorbereid, maar nog niet actief: we verzamelen nog geen e-mailadressen en versturen geen berichten. Er is geen commerciële mailing.'}</p>
+      <p class="text-2xs text-blue-200/80 leading-relaxed">${isGermanLocale ? 'PDF- und Kalender-Exporte enthalten keine Affiliate-Links, Seriennummern oder persönlichen Notizen.' : 'PDF- en agenda-exports bevatten geen affiliatelinks, serienummers of persoonlijke notities.'}</p>
+    </section>
+
     <!-- Privacy Guarantee Banner -->
     <section class="bg-emerald-950/30 border border-emerald-800/50 p-4 rounded-2xl text-xs text-emerald-200 flex items-start sm:items-center gap-3">
       <span class="text-xl flex-shrink-0">🔒</span>
@@ -428,7 +463,7 @@ ${topHeaderMarkup}
     </section>
 
     <!-- Machines Toolbar & Filters -->
-    <section class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 border-b border-gray-800 pb-4">
+    <section id="mijn-machines" class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 border-b border-gray-800 pb-4">
       <div class="flex items-center gap-2">
         <h2 class="text-xl font-bold text-white flex items-center gap-2">
           <span>Mijn Machines</span>
@@ -1355,6 +1390,10 @@ ${topHeaderMarkup}
       generatePassportMaintenancePlanIcs
     } from '/src/passport/PassportMaintenanceIntelligence.js';
     import {
+      buildMachineGarage,
+      buildMachineGarageCalendarIcs
+    } from '/src/passport/MachineGarage.js';
+    import {
       parsePurchaseProofText,
       extractDocumentTextInBrowser
     } from '/src/passport/PurchaseProofParser.js';
@@ -1468,7 +1507,102 @@ ${topHeaderMarkup}
       emptyDefaultDesc: 'Kies je model en maak direct een gratis machinepaspoort. Een serienummer is niet verplicht en je gegevens blijven op dit apparaat.'
     };
 
+    const GARAGE_TXT = IS_GERMAN_LOCALE ? {
+      overviewEmptyTitle: 'Deine Maschinengarage ist noch leer',
+      overviewEmptyDesc: 'Prüfe zuerst eine Seriennummer oder wähle dein Modell und erstelle einen kostenlosen Maschinenpass. Auch ohne bestätigte Seriennummer kannst du eine Maschine als Benutzerangabe hinzufügen.',
+      summaryMachines: 'Maschinen',
+      summaryOverdue: 'Überfällig / heute',
+      summarySoon: 'Demnächst (30 Tage)',
+      summaryOpenRepairs: 'Offene Reparaturen',
+      summaryCosts: 'Registrierte Kosten',
+      summaryParts: 'Mit passenden Teilen',
+      nextActionsTitle: 'Nächste Schritte pro Maschine',
+      openGarage: 'Maschine öffnen',
+      viewPassport: 'Pass ansehen',
+      identityExact: 'Modell exakt identifiziert',
+      identityUser: 'Modell durch Benutzer bestätigt (Benutzerangabe)',
+      serialVerifiedSuffix: ' (offiziell bestätigt)',
+      serialDeclaredSuffix: ' (angegeben)',
+      buildYearLabel: 'Baujahr',
+      buildYearVerified: 'offiziell bestätigt',
+      buildYearDeclared: 'durch Benutzer angegeben',
+      buildYearUnknown: 'Nicht angegeben',
+      buildYearBoth: 'Benutzerangabe abweichend',
+      history: 'Wartungshistorie',
+      eventsUnit: 'Einträge',
+      noHistory: 'Noch keine Wartungseinträge.',
+      lastEvent: 'Letzter Eintrag',
+      planningSuggestion: 'persönlicher Planungsvorschlag, kein offizielles Intervall',
+      statusOverdue: 'Wartung überfällig',
+      statusDuePlanning: 'Planung prüfen',
+      statusSoon: 'Wartung demnächst',
+      statusOnTrack: 'Auf Kurs',
+      statusNoPlan: 'Kein Termin geplant',
+      partsTitle: 'Passende Teile & Wartungssets',
+      partsLoading: 'Geprüfte Teile werden geladen...',
+      partsNone: 'Für dieses Modell ist derzeit kein geprüfter Kauflink hinterlegt.',
+      serviceKit: 'Wartungsset',
+      part: 'Teil',
+      buyOn: 'Ansehen bei',
+      scheduleReminder: '⏰ Erinnerung planen',
+      calendar: '📅 Kalender (.ics)',
+      evidenceLabel: 'Nachweisstatus',
+      officialNotice: 'Offiziell bestätigte Daten, Benutzerangaben und allgemeine Pflegehinweise bleiben getrennt. Wartungsempfehlungen ohne Herstellernachweis sind Planungshilfen, keine offiziellen STIHL-Intervalle.',
+      noneYet: 'Noch keine',
+      costsLabel: 'Kosten',
+      openRepairsLabel: 'Offene Reparaturen',
+      nextLabel: 'Geplante Wartung',
+      lastLabel: 'Letzte Wartung'
+    } : {
+      overviewEmptyTitle: 'Je Machinegarage is nog leeg',
+      overviewEmptyDesc: 'Controleer eerst een serienummer of kies je model en maak een gratis machinepaspoort. Ook zonder geverifieerd serienummer kun je een machine als gebruikersopgave toevoegen.',
+      summaryMachines: 'Machines',
+      summaryOverdue: 'Verlopen / vandaag',
+      summarySoon: 'Binnenkort (30 dagen)',
+      summaryOpenRepairs: 'Open reparaties',
+      summaryCosts: 'Geregistreerde kosten',
+      summaryParts: 'Met passende onderdelen',
+      nextActionsTitle: 'Volgende stappen per machine',
+      openGarage: 'Machine openen',
+      viewPassport: 'Paspoort bekijken',
+      identityExact: 'Model exact geïdentificeerd',
+      identityUser: 'Model door gebruiker bevestigd (gebruikersopgave)',
+      serialVerifiedSuffix: ' (officieel bevestigd)',
+      serialDeclaredSuffix: ' (opgegeven)',
+      buildYearLabel: 'Bouwjaar',
+      buildYearVerified: 'officieel bevestigd',
+      buildYearDeclared: 'door gebruiker opgegeven',
+      buildYearUnknown: 'Niet opgegeven',
+      buildYearBoth: 'Gebruikersopgave wijkt af',
+      history: 'Onderhoudshistorie',
+      eventsUnit: 'registraties',
+      noHistory: 'Nog geen onderhoudsregistraties.',
+      lastEvent: 'Laatste registratie',
+      planningSuggestion: 'persoonlijk planningsadvies, geen officieel interval',
+      statusOverdue: 'Onderhoud verlopen',
+      statusDuePlanning: 'Planning bekijken',
+      statusSoon: 'Binnenkort onderhoud',
+      statusOnTrack: 'Op schema',
+      statusNoPlan: 'Geen planning',
+      partsTitle: 'Passende onderdelen & onderhoudssets',
+      partsLoading: 'Geverifieerde onderdelen worden geladen...',
+      partsNone: 'Voor dit model is momenteel geen geverifieerde kooplink beschikbaar.',
+      serviceKit: 'Onderhoudsset',
+      part: 'Onderdeel',
+      buyOn: 'Bekijk op',
+      scheduleReminder: '⏰ Herinnering plannen',
+      calendar: '📅 Agenda (.ics)',
+      evidenceLabel: 'Bewijsstatus',
+      officialNotice: 'Officieel bevestigde gegevens, gebruikersopgaven en algemene onderhoudsadviezen blijven gescheiden. Onderhoudsadviezen zonder fabrieksbewijs zijn planningshulp, geen officiële STIHL-intervallen.',
+      noneYet: 'Nog geen',
+      costsLabel: 'Kosten',
+      openRepairsLabel: 'Open reparaties',
+      nextLabel: 'Gepland onderhoud',
+      lastLabel: 'Laatste onderhoud'
+    };
+
     const modelIntelligenceCache = new Map();
+    const garageIntelligenceRequests = new Set();
     const activeMaintenancePlanByDossier = new Map();
 
     function formatEuro(val) {
@@ -1559,6 +1693,377 @@ ${topHeaderMarkup}
         }
       });
       return a;
+    }
+
+    function garageLocale() {
+      return IS_GERMAN_LOCALE ? 'de-DE' : 'nl-NL';
+    }
+
+    function readServiceKitMap() {
+      try {
+        return JSON.parse(document.getElementById('service-kit-data')?.textContent || '{}') || {};
+      } catch (err) {
+        return {};
+      }
+    }
+
+    function hasGarageIntel(modelSlug) {
+      return modelIntelligenceCache.has(String(modelSlug || '').toLowerCase());
+    }
+
+    function buildGarageModelContextBySlug(dossiers) {
+      const kitMap = readServiceKitMap();
+      const bySlug = {};
+      for (const d of (Array.isArray(dossiers) ? dossiers : [])) {
+        const slug = String(d?.identity?.model_slug || '').trim().toLowerCase();
+        if (!slug || bySlug[slug]) continue;
+        const intel = modelIntelligenceCache.get(slug) || null;
+        const mapKits = Array.isArray(kitMap[slug]) ? kitMap[slug] : [];
+        const intelKits = Array.isArray(intel?.serviceKits) ? intel.serviceKits : [];
+        bySlug[slug] = {
+          category: intel?.category || d?.identity?.category || '',
+          driveClassification: intel?.driveClassification || null,
+          technicalSpecs: intel?.technicalSpecs || {},
+          repairIntelligence: intel?.repairIntelligence || {},
+          serviceKits: mapKits.length > 0 ? mapKits : intelKits,
+          repairLinks: Array.isArray(intel?.repairLinks) ? intel.repairLinks : []
+        };
+      }
+      return bySlug;
+    }
+
+    function requestGarageIntelligence(dossiers) {
+      const slugs = [...new Set((Array.isArray(dossiers) ? dossiers : [])
+        .map((d) => String(d?.identity?.model_slug || '').trim().toLowerCase())
+        .filter(Boolean))];
+      for (const slug of slugs) {
+        if (modelIntelligenceCache.has(slug) || garageIntelligenceRequests.has(slug)) continue;
+        garageIntelligenceRequests.add(slug);
+        fetchModelIntelligence(slug).then((intel) => {
+          if (intel) renderDossierList();
+        }).catch(() => {});
+      }
+    }
+
+    function getGarageUrgencyLabel(machine) {
+      const status = machine?.maintenance_urgency_status;
+      if (status === 'OVERDUE') return GARAGE_TXT.statusOverdue;
+      if (status === 'DUE_FOR_PLANNING') return GARAGE_TXT.statusDuePlanning;
+      if (status === 'SOON') return GARAGE_TXT.statusSoon;
+      if (status === 'ON_TRACK') return GARAGE_TXT.statusOnTrack;
+      return GARAGE_TXT.statusNoPlan;
+    }
+
+    function appendGarageOfferButton(parent, offer, part, dossier, idx) {
+      if (!offer || !offer.url) return;
+      const providerRaw = String(offer.provider || '').toLowerCase();
+      const isAmz = providerRaw.includes('amazon') || String(offer.marketplace || '').toLowerCase().includes('amazon');
+      const provider = isAmz ? 'amazon' : 'ebay';
+      const fallbackMarketplace = IS_GERMAN_LOCALE ? (isAmz ? 'amazon.de' : 'ebay.de') : (isAmz ? 'amazon.nl' : 'ebay.nl');
+      const marketplace = offer.marketplace || fallbackMarketplace;
+      const providerLabel = isAmz ? 'Amazon' : 'eBay';
+      const slug = dossier?.identity?.model_slug || null;
+      const partNumber = part.part_number || '';
+      const offerId = offer.asin || offer.item_id || offer.listing_id || offer.offer_id || '';
+      const placement = idx === 0 ? 'primary' : 'alternative';
+      const productClass = part.is_service_kit ? 'kit' : ((offer.is_genuine_oem === true || offer.oem_brand_classification === 'GENUINE_STIHL') ? 'OEM' : 'aftermarket');
+      const link = document.createElement('a');
+      link.href = offer.url;
+      link.target = '_blank';
+      link.rel = 'sponsored nofollow noopener';
+      link.className = isAmz
+        ? 'inline-flex min-h-[36px] items-center gap-1 px-2.5 py-1.5 rounded-lg bg-orange-600/20 hover:bg-orange-600 text-orange-300 hover:text-white border border-orange-500/40 text-3xs font-bold transition no-underline'
+        : 'inline-flex min-h-[36px] items-center gap-1 px-2.5 py-1.5 rounded-lg bg-blue-600/20 hover:bg-blue-600 text-blue-300 hover:text-white border border-blue-500/40 text-3xs font-bold transition no-underline';
+      const cta = offer.label || (GARAGE_TXT.buyOn + ' ' + providerLabel);
+      link.textContent = cta + ' ↗';
+      link.dataset.garageOffer = 'true';
+      link.dataset.partNumber = partNumber;
+      link.dataset.provider = provider;
+      link.dataset.marketplace = marketplace;
+      link.dataset.offerId = offerId;
+      link.dataset.offerPosition = String(idx + 1);
+      link.dataset.placement = placement;
+      link.dataset.productClass = productClass;
+      link.dataset.pageType = 'repair';
+      link.dataset.sectionContext = 'machinegarage';
+      link.dataset.modelSlug = slug || '';
+      link.addEventListener('click', (ev) => {
+        const clickData = {
+          provider,
+          marketplace,
+          part_number: partNumber || null,
+          model: part.part_name || slug || null,
+          model_slug: slug || null,
+          offer_type: part.is_service_kit ? 'SERVICE_KIT' : 'DIRECT_OFFER',
+          match_type: part.is_service_kit ? 'SERVICE_KIT' : (offer.match_type || 'DIRECT_OFFER'),
+          link_type: 'DIRECT_OFFER',
+          is_genuine_oem: part.is_service_kit ? Boolean(offer.is_genuine_oem) : (offer.is_genuine_oem === true),
+          package_class: part.is_service_kit ? 'SERVICE_KIT' : (offer.package_class || undefined),
+          offer_id: offerId || null,
+          placement,
+          product_class: productClass,
+          page_type: 'repair',
+          offer_position: idx + 1,
+          section_context: 'machinegarage',
+          product_verified: true
+        };
+        if (typeof window.handleAffiliateClick === 'function') window.handleAffiliateClick(link, ev, clickData);
+        if (window.trackStihlEvent) {
+          window.trackStihlEvent('machinegarage_affiliate_click', {
+            model_slug: slug || null,
+            part_number: partNumber || null,
+            provider,
+            marketplace,
+            section_context: 'machinegarage',
+            action_context: 'garage_card_offer'
+          });
+        }
+      });
+      parent.appendChild(link);
+    }
+
+    function buildGarageHistoryBlock(garageMachine) {
+      if (!garageMachine) return null;
+      const history = Array.isArray(garageMachine.maintenance_history) ? garageMachine.maintenance_history : [];
+      const openRepairs = Array.isArray(garageMachine.open_repair_items) ? garageMachine.open_repair_items : [];
+      const block = document.createElement('div');
+      block.className = 'mt-2 pt-2 border-t border-neutral-800/70 space-y-1.5';
+      block.dataset.garageHistoryList = 'true';
+      const head = document.createElement('p');
+      head.className = 'text-3xs font-bold uppercase tracking-wider text-neutral-400';
+      head.textContent = GARAGE_TXT.history;
+      block.appendChild(head);
+      if (history.length === 0) {
+        const none = document.createElement('p');
+        none.className = 'text-2xs text-neutral-500';
+        none.textContent = GARAGE_TXT.noHistory;
+        block.appendChild(none);
+      } else {
+        const list = document.createElement('div');
+        list.className = 'space-y-1';
+        for (const ev of history) {
+          const row = document.createElement('div');
+          row.className = 'flex flex-wrap items-baseline gap-x-2 gap-y-0.5 text-2xs text-neutral-300';
+          row.dataset.garageHistoryEvent = ev.date || '';
+          const date = document.createElement('span');
+          date.className = 'font-mono text-neutral-400';
+          date.textContent = ev.date || '';
+          const label = document.createElement('span');
+          label.className = 'text-neutral-200 break-words';
+          label.textContent = ev.label || ev.type || '';
+          row.appendChild(date);
+          row.appendChild(label);
+          if (ev.cost_eur !== null && ev.cost_eur !== undefined) {
+            const cost = document.createElement('span');
+            cost.className = 'font-mono text-emerald-300 font-bold';
+            cost.textContent = formatEuro(ev.cost_eur);
+            row.appendChild(cost);
+          }
+          list.appendChild(row);
+        }
+        block.appendChild(list);
+      }
+      if (openRepairs.length > 0) {
+        const repHead = document.createElement('p');
+        repHead.className = 'text-3xs font-bold uppercase tracking-wider text-amber-300 pt-1';
+        repHead.textContent = GARAGE_TXT.openRepairsLabel;
+        block.appendChild(repHead);
+        const repList = document.createElement('div');
+        repList.className = 'space-y-1';
+        for (const rep of openRepairs) {
+          const row = document.createElement('div');
+          row.className = 'flex flex-wrap items-baseline gap-x-2 gap-y-0.5 text-2xs text-neutral-300';
+          row.dataset.garageOpenRepair = rep.id || '';
+          const status = document.createElement('span');
+          status.className = 'font-mono text-amber-300 font-bold';
+          status.textContent = RETENTION_TXT.statusLabels[rep.status] || rep.status || '';
+          const text = document.createElement('span');
+          text.className = 'text-neutral-200 break-words';
+          text.textContent = (rep.date ? rep.date + ' · ' : '') + (rep.symptom_title || '');
+          row.appendChild(status);
+          row.appendChild(text);
+          repList.appendChild(row);
+        }
+        block.appendChild(repList);
+      }
+      return block;
+    }
+
+    function buildGaragePartsBlock(garageMachine, dossier) {
+      if (!garageMachine) return null;
+      const block = document.createElement('div');
+      block.className = 'mt-2 pt-2 border-t border-neutral-800/70 space-y-1.5';
+      block.dataset.garageParts = 'true';
+      const head = document.createElement('p');
+      head.className = 'text-3xs font-bold uppercase tracking-wider text-orange-400';
+      head.textContent = GARAGE_TXT.partsTitle;
+      block.appendChild(head);
+      const parts = Array.isArray(garageMachine.relevant_parts) ? garageMachine.relevant_parts : [];
+      if (parts.length === 0) {
+        const none = document.createElement('p');
+        none.className = 'text-2xs text-neutral-500';
+        none.textContent = hasGarageIntel(garageMachine.model_slug) ? GARAGE_TXT.partsNone : GARAGE_TXT.partsLoading;
+        block.appendChild(none);
+        return block;
+      }
+      const list = document.createElement('div');
+      list.className = 'space-y-1.5';
+      parts.forEach((part) => {
+        const row = document.createElement('div');
+        row.className = 'rounded-lg bg-neutral-950 border border-neutral-800 p-2 space-y-1 min-w-0';
+        row.dataset.garagePart = part.part_number || '';
+        const label = document.createElement('p');
+        label.className = 'text-2xs text-neutral-200 font-bold break-words';
+        const pn = part.part_number_display || part.part_number || '';
+        label.textContent = (part.is_service_kit ? GARAGE_TXT.serviceKit : GARAGE_TXT.part) + ' ' + pn + (part.part_name ? ' · ' + String(part.part_name).slice(0, 64) : '');
+        row.appendChild(label);
+        const offersWrap = document.createElement('div');
+        offersWrap.className = 'flex flex-wrap items-center gap-1.5';
+        (Array.isArray(part.available_offers) ? part.available_offers : []).slice(0, 2).forEach((offer, idx) => {
+          appendGarageOfferButton(offersWrap, offer, part, dossier, idx);
+        });
+        if (offersWrap.childNodes.length > 0) row.appendChild(offersWrap);
+        list.appendChild(row);
+      });
+      block.appendChild(list);
+      return block;
+    }
+
+    function downloadGarageCalendar(dossier) {
+      if (!dossier) return;
+      const context = buildGarageModelContextBySlug([dossier]);
+      const ics = buildMachineGarageCalendarIcs({
+        dossier,
+        modelContext: context[String(dossier?.identity?.model_slug || '').toLowerCase()] || {},
+        locale: garageLocale(),
+        todayStr: getLocalTodayString()
+      });
+      if (!ics) return;
+      const slug = dossier?.identity?.model_slug || 'machine';
+      const fileName = IS_GERMAN_LOCALE
+        ? 'stihl-' + slug + '-kalender.ics'
+        : 'stihl-' + slug + '-agenda.ics';
+      downloadTextFile(ics, fileName, 'text/calendar;charset=utf-8');
+      window.trackStihlEvent?.('machinegarage_calendar_export', {
+        model_slug: slug,
+        action_context: 'garage_card_ics',
+        section_context: 'machinegarage'
+      });
+    }
+
+    function renderGarageOverview(garage, dossiers) {
+      const container = document.getElementById('machinegarage-overview-body');
+      if (!container) return;
+      container.replaceChildren();
+      const list = Array.isArray(garage?.machines) ? garage.machines : [];
+      if (list.length === 0) {
+        const title = document.createElement('p');
+        title.className = 'text-sm font-bold text-white';
+        title.textContent = GARAGE_TXT.overviewEmptyTitle;
+        const desc = document.createElement('p');
+        desc.className = 'text-xs text-neutral-300 leading-relaxed';
+        desc.textContent = GARAGE_TXT.overviewEmptyDesc;
+        const actions = document.createElement('div');
+        actions.className = 'flex flex-wrap gap-2 pt-1';
+        const createBtn = document.createElement('button');
+        createBtn.type = 'button';
+        createBtn.className = 'bg-orange-600 hover:bg-orange-500 text-white font-bold text-xs px-4 py-2.5 rounded-xl cursor-pointer';
+        createBtn.textContent = IS_GERMAN_LOCALE ? 'Maschinenpass erstellen' : 'Machinepaspoort maken';
+        createBtn.addEventListener('click', () => document.getElementById('btn-open-add')?.click());
+        const serialLink = document.createElement('a');
+        serialLink.href = IS_GERMAN_LOCALE ? '/de/seriennummer/' : '/#decoder';
+        serialLink.className = 'text-orange-300 hover:text-orange-200 font-bold text-xs px-4 py-2.5 rounded-xl border border-orange-500/35 bg-orange-950/30 no-underline inline-flex items-center';
+        serialLink.textContent = IS_GERMAN_LOCALE ? 'Seriennummer prüfen' : 'Serienummer controleren';
+        actions.appendChild(createBtn);
+        actions.appendChild(serialLink);
+        container.appendChild(title);
+        container.appendChild(desc);
+        container.appendChild(actions);
+        return;
+      }
+      const summary = garage.summary || {};
+      const statDefs = [
+        ['machines', GARAGE_TXT.summaryMachines, String(summary.machine_count ?? list.length)],
+        ['overdue', GARAGE_TXT.summaryOverdue, String(summary.overdue_reminders ?? 0)],
+        ['soon', GARAGE_TXT.summarySoon, String(summary.soon_reminders ?? 0)],
+        ['open_repairs', GARAGE_TXT.summaryOpenRepairs, String(summary.open_repairs ?? 0)],
+        ['costs', GARAGE_TXT.summaryCosts, formatEuro(summary.total_cost_eur ?? 0)],
+        ['parts', GARAGE_TXT.summaryParts, String(summary.machines_with_relevant_parts ?? 0) + ' / ' + String(summary.machine_count ?? list.length)]
+      ];
+      const statGrid = document.createElement('div');
+      statGrid.className = 'grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2';
+      for (const [key, label, value] of statDefs) {
+        const stat = document.createElement('div');
+        stat.className = 'rounded-xl bg-neutral-950 border border-neutral-800 p-2.5 min-w-0';
+        stat.dataset.garageStat = key;
+        const v = document.createElement('span');
+        v.className = 'block text-base font-black text-white font-mono break-words';
+        v.textContent = value;
+        const l = document.createElement('span');
+        l.className = 'block text-3xs text-neutral-400 leading-tight';
+        l.textContent = label;
+        stat.appendChild(v);
+        stat.appendChild(l);
+        statGrid.appendChild(stat);
+      }
+      container.appendChild(statGrid);
+
+      const actionsTitle = document.createElement('p');
+      actionsTitle.className = 'text-3xs font-bold uppercase tracking-wider text-neutral-400 pt-1';
+      actionsTitle.textContent = GARAGE_TXT.nextActionsTitle;
+      container.appendChild(actionsTitle);
+      const actionList = document.createElement('div');
+      actionList.className = 'space-y-2';
+      const dossierById = new Map((Array.isArray(dossiers) ? dossiers : []).map((d) => [d.dossier_id || d.id, d]));
+      for (const m of list) {
+        const row = document.createElement('div');
+        row.className = 'rounded-xl bg-neutral-950 border border-neutral-800 p-3 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between';
+        row.dataset.garageOverviewMachine = m.dossier_id || '';
+        const left = document.createElement('div');
+        left.className = 'min-w-0 space-y-0.5';
+        const name = document.createElement('p');
+        name.className = 'text-xs font-bold text-white break-words';
+        name.textContent = m.nickname ? (m.nickname + ' · STIHL ' + m.model_name) : ('STIHL ' + m.model_name);
+        const status = document.createElement('p');
+        status.className = 'text-2xs text-orange-300 font-bold';
+        status.textContent = getGarageUrgencyLabel(m) + ' · ' + GARAGE_TXT.openRepairsLabel + ': ' + (m.open_repairs || 0) + ' · ' + GARAGE_TXT.costsLabel + ': ' + formatEuro(m.total_cost_eur || 0);
+        const dates = document.createElement('p');
+        dates.className = 'text-2xs text-neutral-400 font-mono break-words';
+        dates.textContent = GARAGE_TXT.lastLabel + ': ' + (m.effective_last_service_date || GARAGE_TXT.noneYet) + ' · ' + GARAGE_TXT.nextLabel + ': ' + (m.next_calendar_date || GARAGE_TXT.noneYet);
+        left.appendChild(name);
+        left.appendChild(status);
+        left.appendChild(dates);
+        const btns = document.createElement('div');
+        btns.className = 'flex flex-wrap gap-1.5 shrink-0';
+        const openBtn = document.createElement('button');
+        openBtn.type = 'button';
+        openBtn.className = 'bg-neutral-800 hover:bg-neutral-700 text-neutral-200 border border-neutral-700 text-2xs font-bold py-2 px-3 rounded-xl cursor-pointer';
+        openBtn.textContent = GARAGE_TXT.openGarage;
+        openBtn.addEventListener('click', () => openDossierDetail(m.dossier_id));
+        btns.appendChild(openBtn);
+        const passBtn = document.createElement('button');
+        passBtn.type = 'button';
+        passBtn.className = 'bg-orange-600/20 hover:bg-orange-600 text-orange-300 hover:text-white border border-orange-500/30 text-2xs font-bold py-2 px-3 rounded-xl cursor-pointer';
+        passBtn.textContent = GARAGE_TXT.viewPassport;
+        passBtn.addEventListener('click', () => openPassportModal(m.dossier_id));
+        btns.appendChild(passBtn);
+        if (m.calendar_export_available) {
+          const calBtn = document.createElement('button');
+          calBtn.type = 'button';
+          calBtn.className = 'bg-neutral-800 hover:bg-neutral-700 text-neutral-200 border border-neutral-700 text-2xs font-bold py-2 px-3 rounded-xl cursor-pointer';
+          calBtn.textContent = GARAGE_TXT.calendar;
+          calBtn.addEventListener('click', () => downloadGarageCalendar(dossierById.get(m.dossier_id)));
+          btns.appendChild(calBtn);
+        }
+        row.appendChild(left);
+        row.appendChild(btns);
+        actionList.appendChild(row);
+      }
+      container.appendChild(actionList);
+      const notice = document.createElement('p');
+      notice.className = 'text-3xs text-neutral-500 leading-relaxed pt-1';
+      notice.textContent = GARAGE_TXT.officialNotice;
+      container.appendChild(notice);
     }
 
     async function fetchModelIntelligence(modelSlug) {
@@ -2262,6 +2767,17 @@ ${!isGermanLocale ? `    function bindPassportModalStopHeling(container, dossier
       badge.textContent = String(dossiers.length);
       grid.replaceChildren();
 
+      const garageContext = buildGarageModelContextBySlug(dossiers);
+      const garage = buildMachineGarage({
+        dossiers,
+        modelContextBySlug: garageContext,
+        locale: garageLocale(),
+        todayStr
+      });
+      const garageMachineById = new Map(garage.machines.map((m) => [m.dossier_id, m]));
+      renderGarageOverview(garage, dossiers);
+      requestGarageIntelligence(dossiers);
+
       // Filter dossiers
       let filteredDossiers = dossiers;
       if (currentFilter === 'soon') {
@@ -2293,6 +2809,7 @@ ${!isGermanLocale ? `    function bindPassportModalStopHeling(container, dossier
       empty.classList.add('hidden');
 
       for (const d of filteredDossiers) {
+        const gm = garageMachineById.get(d.dossier_id || d.id) || null;
         const card = document.createElement('article');
         card.className = 'bg-neutral-900 border border-neutral-800 hover:border-orange-500/50 p-4 sm:p-5 rounded-2xl space-y-3 transition shadow-lg flex flex-col justify-between';
 
@@ -2312,19 +2829,24 @@ ${!isGermanLocale ? `    function bindPassportModalStopHeling(container, dossier
         const hasOverdue = activeReminders.some((r) => evaluateReminderState(r, todayStr) === REMINDER_STATES.VERLOPEN);
         const hasSoon = activeReminders.some((r) => isWithinSoonWindow(r.due_date, todayStr));
 
+        const urgency = gm?.maintenance_urgency_status || null;
         const statusBadge = document.createElement('span');
-        if (hasOverdue) {
+        statusBadge.dataset.garageStatus = urgency || '';
+        if (hasOverdue || urgency === 'OVERDUE') {
           statusBadge.className = 'px-2 py-0.5 rounded font-bold bg-red-950/60 text-red-300 border border-red-700/50';
-          statusBadge.textContent = RETENTION_TXT.statusOverdue;
-        } else if (hasSoon) {
+          statusBadge.textContent = GARAGE_TXT.statusOverdue;
+        } else if (urgency === 'DUE_FOR_PLANNING') {
           statusBadge.className = 'px-2 py-0.5 rounded font-bold bg-amber-950/60 text-amber-300 border border-amber-700/50';
-          statusBadge.textContent = RETENTION_TXT.statusSoon;
-        } else if (activeReminders.length > 0) {
+          statusBadge.textContent = GARAGE_TXT.statusDuePlanning;
+        } else if (hasSoon || urgency === 'SOON') {
+          statusBadge.className = 'px-2 py-0.5 rounded font-bold bg-amber-950/60 text-amber-300 border border-amber-700/50';
+          statusBadge.textContent = GARAGE_TXT.statusSoon;
+        } else if (activeReminders.length > 0 || urgency === 'ON_TRACK') {
           statusBadge.className = 'px-2 py-0.5 rounded font-bold bg-emerald-950/50 text-emerald-300 border border-emerald-700/40';
-          statusBadge.textContent = RETENTION_TXT.statusPlanned;
+          statusBadge.textContent = GARAGE_TXT.statusOnTrack;
         } else {
           statusBadge.className = 'px-2 py-0.5 rounded font-bold text-orange-400 bg-orange-500/10 border border-orange-500/20';
-          statusBadge.textContent = RETENTION_TXT.statusUnplanned;
+          statusBadge.textContent = GARAGE_TXT.statusNoPlan;
         }
 
         tagRow.appendChild(catSpan);
@@ -2362,11 +2884,33 @@ ${!isGermanLocale ? `    function bindPassportModalStopHeling(container, dossier
 
         const serialP = document.createElement('p');
         serialP.className = 'font-mono';
+        const serialOfficial = gm?.serial_status === 'SERIAL_OFFICIALLY_VERIFIED';
+        serialP.dataset.garageSerialStatus = gm?.serial_status || d.machine?.serial_status || '';
         if (d.machine && d.machine.serial_number) {
-          serialP.textContent = (IS_GERMAN_LOCALE ? 'Seriennummer: ' : 'Serienummer: ') + d.machine.serial_number + RETENTION_TXT.serialDeclaredSuffix;
+          serialP.textContent = (IS_GERMAN_LOCALE ? 'Seriennummer: ' : 'Serienummer: ') + d.machine.serial_number + (serialOfficial ? GARAGE_TXT.serialVerifiedSuffix : RETENTION_TXT.serialDeclaredSuffix);
         } else {
           serialP.textContent = (IS_GERMAN_LOCALE ? 'Seriennummer: ' : 'Serienummer: ') + RETENTION_TXT.serialMissing;
         }
+
+        const evidenceP = document.createElement('p');
+        evidenceP.className = 'text-neutral-300';
+        const isExactIdentity = (d.identity?.identity_status || '') === 'EXACT_MODEL_IDENTIFIED';
+        evidenceP.textContent = GARAGE_TXT.evidenceLabel + ': ' + (isExactIdentity ? GARAGE_TXT.identityExact : GARAGE_TXT.identityUser);
+        evidenceP.dataset.garageIdentityStatus = d.identity?.identity_status || '';
+
+        const yearP = document.createElement('p');
+        const by = gm?.build_year || { value: null, source: null, verified_build_year: null, owner_declared_year: null };
+        if (by.value) {
+          let yTxt = GARAGE_TXT.buildYearLabel + ': ' + by.value + ' (' + (by.source === 'OFFICIAL_VERIFIED' ? GARAGE_TXT.buildYearVerified : GARAGE_TXT.buildYearDeclared) + ')';
+          if (by.verified_build_year && by.owner_declared_year && Number(by.verified_build_year) !== Number(by.owner_declared_year)) {
+            yTxt += ' · ' + GARAGE_TXT.buildYearBoth + ': ' + by.owner_declared_year;
+          }
+          yearP.textContent = yTxt;
+        } else {
+          yearP.textContent = GARAGE_TXT.buildYearLabel + ': ' + GARAGE_TXT.buildYearUnknown;
+        }
+        yearP.dataset.garageBuildYear = by.value ? String(by.value) : '';
+        yearP.dataset.garageBuildYearSource = by.source || '';
 
         const driveP = document.createElement('p');
         const listDrive = resolveMachineClassification({
@@ -2383,9 +2927,27 @@ ${!isGermanLocale ? `    function bindPassportModalStopHeling(container, dossier
 
         const nextRem = activeReminders[0] || null;
         const remP = document.createElement('p');
-        remP.textContent = nextRem
-          ? (RETENTION_TXT.nextPrefix + nextRem.due_date + ' (' + nextRem.label + ')')
-          : (RETENTION_TXT.plannedMaintPrefix + activeReminders.length);
+        remP.dataset.garageNextService = gm?.next_calendar_date || '';
+        if (nextRem) {
+          remP.textContent = RETENTION_TXT.nextPrefix + nextRem.due_date + ' (' + nextRem.label + ')';
+        } else if (gm?.next_calendar_date) {
+          remP.textContent = RETENTION_TXT.nextPrefix + gm.next_calendar_date + ' (' + GARAGE_TXT.planningSuggestion + ')';
+        } else {
+          remP.textContent = RETENTION_TXT.plannedMaintPrefix + activeReminders.length;
+        }
+
+        const histP = document.createElement('p');
+        const histCount = gm?.maintenance_events_count ?? 0;
+        const histCountText = IS_GERMAN_LOCALE
+          ? (histCount === 1 ? '1 Eintrag' : histCount + ' Einträge')
+          : (histCount === 1 ? '1 registratie' : histCount + ' registraties');
+        const histBits = [GARAGE_TXT.history + ': ' + histCountText];
+        if (gm?.last_maintenance_event) {
+          const ev = gm.last_maintenance_event;
+          histBits.push(GARAGE_TXT.lastEvent + ': ' + ev.date + (ev.label ? ' · ' + ev.label : '') + (ev.cost_eur !== null && ev.cost_eur !== undefined ? ' (' + formatEuro(ev.cost_eur) + ')' : ''));
+        }
+        histP.textContent = histBits.join(' · ');
+        histP.dataset.garageHistory = 'true';
 
         const openRepairsCount = Array.isArray(d.repairs)
           ? d.repairs.filter((r) => r.status === 'OPEN' || r.status === 'IN_PROGRESS' || r.status === 'UNRESOLVED').length
@@ -2397,13 +2959,20 @@ ${!isGermanLocale ? `    function bindPassportModalStopHeling(container, dossier
 
         metaDiv.appendChild(driveP);
         metaDiv.appendChild(serialP);
+        metaDiv.appendChild(evidenceP);
+        metaDiv.appendChild(yearP);
         metaDiv.appendChild(serviceP);
         metaDiv.appendChild(remP);
+        metaDiv.appendChild(histP);
         metaDiv.appendChild(retentionRowP);
 
         topDiv.appendChild(tagRow);
         topDiv.appendChild(headerFlex);
         topDiv.appendChild(metaDiv);
+        const historyBlock = buildGarageHistoryBlock(gm);
+        if (historyBlock) topDiv.appendChild(historyBlock);
+        const partsBlock = buildGaragePartsBlock(gm, d);
+        if (partsBlock) topDiv.appendChild(partsBlock);
 
         const actionsDiv = document.createElement('div');
         actionsDiv.className = 'pt-2 border-t border-neutral-800/80 flex flex-wrap items-center gap-1.5';
@@ -2436,12 +3005,44 @@ ${!isGermanLocale ? `    function bindPassportModalStopHeling(container, dossier
         };
         actionsDiv.appendChild(maintBtn);
 
+        const reminderBtn = document.createElement('button');
+        reminderBtn.type = 'button';
+        reminderBtn.dataset.garageScheduleReminder = 'true';
+        reminderBtn.className = 'bg-neutral-800 hover:bg-neutral-700 text-neutral-200 border border-neutral-700 text-2xs font-bold py-2 px-2.5 rounded-xl transition cursor-pointer text-center whitespace-nowrap';
+        reminderBtn.textContent = GARAGE_TXT.scheduleReminder;
+        reminderBtn.onclick = async () => {
+          await openDossierDetail(d.dossier_id);
+          setTimeout(() => {
+            document.getElementById('form-add-reminder')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            document.getElementById('input-rem-date')?.focus({ preventScroll: true });
+          }, 180);
+        };
+        actionsDiv.appendChild(reminderBtn);
+
+        if (gm?.calendar_export_available) {
+          const calBtn = document.createElement('button');
+          calBtn.type = 'button';
+          calBtn.dataset.garageCalendarExport = 'true';
+          calBtn.className = 'bg-neutral-800 hover:bg-neutral-700 text-neutral-200 border border-neutral-700 text-2xs font-bold py-2 px-2.5 rounded-xl transition cursor-pointer text-center whitespace-nowrap';
+          calBtn.textContent = GARAGE_TXT.calendar;
+          calBtn.onclick = () => downloadGarageCalendar(d);
+          actionsDiv.appendChild(calBtn);
+        }
+
         const partsHref = buildModelPartsHref(d.identity?.model_slug, d.identity?.category_slug || null);
         if (partsHref) {
           const partsLink = document.createElement('a');
           partsLink.href = partsHref;
           partsLink.className = 'bg-neutral-800 hover:bg-neutral-700 text-orange-300 border border-orange-500/30 text-2xs font-bold py-2 px-2.5 rounded-xl transition text-center whitespace-nowrap no-underline';
           partsLink.textContent = RETENTION_TXT.partsBtn;
+          partsLink.dataset.garagePartsLink = 'true';
+          partsLink.addEventListener('click', () => {
+            window.trackStihlEvent?.('machinegarage_parts_click', {
+              model_slug: d.identity?.model_slug || null,
+              section_context: 'machinegarage',
+              action_context: 'model_parts_page'
+            });
+          });
           actionsDiv.appendChild(partsLink);
         }
 
@@ -2661,6 +3262,11 @@ ${!isGermanLocale ? `        if (!IS_GERMAN_LOCALE) {
             label: rem.label
           });
           downloadTextFile(icsContent, 'onderhoud-stihl-' + dossier.identity.model_slug + '-' + rem.due_date + '.ics', 'text/calendar;charset=utf-8');
+          window.trackStihlEvent?.('machinegarage_calendar_export', {
+            model_slug: dossier.identity?.model_slug || null,
+            action_context: 'detail_reminder_ics',
+            section_context: 'machinegarage'
+          });
         };
         actionsDiv.appendChild(icsBtn);
 
@@ -3151,6 +3757,7 @@ ${!isGermanLocale ? `        if (!IS_GERMAN_LOCALE) {
         return;
       }
       try {
+        const wasAlreadySaved = Boolean(activeModelPassportSavedId);
         if (activeModelPassportSavedId) {
           const upd = updateDossierFields(activeModelPassportSavedId, {
             variant: candidate.identity.variant || null,
@@ -3177,7 +3784,16 @@ ${!isGermanLocale ? `        if (!IS_GERMAN_LOCALE) {
         const saveBtn = document.getElementById('btn-mp-save');
         if (saveBtn) saveBtn.textContent = '✓ Opgeslagen in Mijn Machines';
         showModelPassportMessage('Opgeslagen in Mijn Machines. U vindt de machine terug in de lijst met de knop "Paspoort bekijken".', 'ok');
-        if (window.trackStihlEvent) window.trackStihlEvent('passport_saved', { placement: 'model_only' });
+        if (window.trackStihlEvent) {
+          window.trackStihlEvent('passport_saved', { placement: 'model_only' });
+          if (!wasAlreadySaved) {
+            window.trackStihlEvent('machine_added', {
+              model_slug: activeModelPassport?.identity?.model_slug || null,
+              action_context: 'model_only',
+              section_context: 'machinegarage'
+            });
+          }
+        }
       } catch (err) {
         fail(err.message || 'Opslaan is niet gelukt.');
       }
@@ -3542,6 +4158,7 @@ ${!isGermanLocale ? `      const detailStopHelingLink = document.getElementById(
     // Event listeners initialization
     document.addEventListener('DOMContentLoaded', () => {
       renderDossierList();
+      window.trackStihlEvent?.('machinegarage_opened', { section_context: 'machinegarage' });
       handleHashRouting();
       window.addEventListener('hashchange', handleHashRouting);
 
@@ -3573,6 +4190,7 @@ ${!isGermanLocale ? `      const detailStopHelingLink = document.getElementById(
       document.getElementById('btn-open-add')?.addEventListener('click', openAdd);
       document.getElementById('btn-empty-add')?.addEventListener('click', openAdd);
       document.getElementById('btn-open-create-modal')?.addEventListener('click', openAdd);
+      document.querySelectorAll('[data-garage-open-add]').forEach((btn) => btn.addEventListener('click', openAdd));
 
       const MODEL_SELECTION_ERROR = 'Selecteer eerst het juiste STIHL-model uit de resultaten.';
       let modelSearchMatches = [];
@@ -3776,7 +4394,7 @@ ${!isGermanLocale ? `      const detailStopHelingLink = document.getElementById(
         downloadStihlPassportImage(currentModelPassportInput(), { showSerial: false, locale: PASSPORT_LOCALE });
         if (window.trackStihlEvent) {
           window.trackStihlEvent('passport_download', { placement: 'model_only_png', serial_masked: true });
-          window.trackStihlEvent('passport_exported', { model_slug: activeModelPassport?.identity?.model_slug || null, action_context: 'model_only_png' });
+          window.trackStihlEvent('passport_exported', { model_slug: activeModelPassport?.identity?.model_slug || null, action_context: 'model_only_png', section_context: 'machinegarage' });
         }
       });
       document.getElementById('btn-mp-download-pdf')?.addEventListener('click', () => {
@@ -3784,7 +4402,7 @@ ${!isGermanLocale ? `      const detailStopHelingLink = document.getElementById(
         downloadStihlPassportPdf(currentModelPassportInput(), { showSerial: false, locale: PASSPORT_LOCALE });
         if (window.trackStihlEvent) {
           window.trackStihlEvent('passport_download', { placement: 'model_only_pdf', serial_masked: true });
-          window.trackStihlEvent('passport_exported', { model_slug: activeModelPassport?.identity?.model_slug || null, action_context: 'model_only_pdf' });
+          window.trackStihlEvent('passport_exported', { model_slug: activeModelPassport?.identity?.model_slug || null, action_context: 'model_only_pdf', section_context: 'machinegarage' });
         }
       });
       document.getElementById('btn-add-generate-passport')?.addEventListener('click', () => {
@@ -3960,8 +4578,8 @@ ${!isGermanLocale ? `      const detailStopHelingLink = document.getElementById(
           document.getElementById('form-add-machine').reset();
           renderDossierList();
           if (!editId) {
-            window.trackStihlEvent?.('machine_added', { model_slug: modelSlug, action_context: 'passport_hub' });
-            window.trackStihlEvent?.('passport_created', { placement: 'passport_hub', serial_present: Boolean(serial), model_slug: modelSlug, action_context: 'passport_hub' });
+            window.trackStihlEvent?.('machine_added', { model_slug: modelSlug, action_context: 'passport_hub', section_context: 'machinegarage' });
+            window.trackStihlEvent?.('passport_created', { placement: 'passport_hub', serial_present: Boolean(serial), model_slug: modelSlug, action_context: 'passport_hub', section_context: 'machinegarage' });
           }
           if (createdDossierId) openPassportModal(createdDossierId);
         } catch (err) {
@@ -4006,6 +4624,11 @@ ${!isGermanLocale ? `      const detailStopHelingLink = document.getElementById(
             model_slug: res.dossier.identity?.model_slug || null,
             action_context: 'maintenance_event_added'
           });
+          window.trackStihlEvent?.('maintenance_added', {
+            model_slug: res.dossier.identity?.model_slug || null,
+            action_context: 'maintenance_event_added',
+            section_context: 'machinegarage'
+          });
         }
       });
 
@@ -4027,7 +4650,8 @@ ${!isGermanLocale ? `      const detailStopHelingLink = document.getElementById(
           renderDossierList();
           window.trackStihlEvent?.('maintenance_plan_created', {
             model_slug: res.dossier.identity?.model_slug || null,
-            action_context: 'reminder_scheduled'
+            action_context: 'reminder_scheduled',
+            section_context: 'machinegarage'
           });
         }
       });
@@ -4072,6 +4696,13 @@ ${!isGermanLocale ? `      const detailStopHelingLink = document.getElementById(
             model_slug: res.dossier.identity?.model_slug || null,
             action_context: 'reminder_completed'
           });
+          if (createEvent) {
+            window.trackStihlEvent?.('maintenance_added', {
+              model_slug: res.dossier.identity?.model_slug || null,
+              action_context: 'reminder_completed',
+              section_context: 'machinegarage'
+            });
+          }
         }
       });
 
@@ -4258,7 +4889,7 @@ ${!isGermanLocale ? `      const detailStopHelingLink = document.getElementById(
             : 'downloadStihlPassportImage(activePassportDossier, { showSerial, locale: PASSPORT_LOCALE });'}
           if (window.trackStihlEvent) {
             window.trackStihlEvent('passport_download', { placement: 'passport_hub', serial_masked: !showSerial });
-            window.trackStihlEvent('passport_exported', { model_slug: activePassportDossier?.identity?.model_slug || null, action_context: 'passport_hub_png' });
+            window.trackStihlEvent('passport_exported', { model_slug: activePassportDossier?.identity?.model_slug || null, action_context: 'passport_hub_png', section_context: 'machinegarage' });
           }
         }
       });
@@ -4269,7 +4900,7 @@ ${!isGermanLocale ? `      const detailStopHelingLink = document.getElementById(
           downloadStihlPassportPdf(activePassportDossier, { showSerial, locale: PASSPORT_LOCALE });
           if (window.trackStihlEvent) {
             window.trackStihlEvent('passport_download', { placement: 'passport_hub_pdf', serial_masked: !showSerial });
-            window.trackStihlEvent('passport_exported', { model_slug: activePassportDossier?.identity?.model_slug || null, action_context: 'passport_hub_pdf' });
+            window.trackStihlEvent('passport_exported', { model_slug: activePassportDossier?.identity?.model_slug || null, action_context: 'passport_hub_pdf', section_context: 'machinegarage' });
           }
         }
       });
@@ -4298,7 +4929,13 @@ ${!isGermanLocale ? `      const detailStopHelingLink = document.getElementById(
         window.trackStihlEvent?.('maintenance_plan_created', {
           model_slug: d.identity?.model_slug || null,
           has_official_intervals: Boolean(plan.has_official_intervals),
-          action_context: 'ics_plan_export'
+          action_context: 'ics_plan_export',
+          section_context: 'machinegarage'
+        });
+        window.trackStihlEvent?.('machinegarage_calendar_export', {
+          model_slug: d.identity?.model_slug || null,
+          action_context: 'detail_plan_ics',
+          section_context: 'machinegarage'
         });
       });
 

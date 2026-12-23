@@ -1325,6 +1325,7 @@ export function renderGermanModelPage(model, database = {}, options = {}) {
       <div class="flex flex-col sm:flex-row gap-2">
         <a href="${PASSPORT_PATH}#maak=${escapeHtml(slug)}" class="px-4 py-2.5 rounded-xl bg-orange-600 hover:bg-orange-500 text-white text-xs font-bold text-center transition">📄 ${escapeHtml(t('model.passportCreate'))}</a>
         <a href="${PASSPORT_PATH}#add=${escapeHtml(slug)}" class="px-4 py-2.5 rounded-xl bg-gray-800 hover:bg-gray-700 text-gray-200 border border-gray-700 text-xs font-bold text-center transition">➕ ${escapeHtml(t('model.passportAdd'))}</a>
+        <a href="/de/meine-maschinen/#dossier-grid" class="px-4 py-2.5 rounded-xl bg-gray-900 hover:bg-gray-800 text-orange-300 border border-orange-500/35 text-xs font-bold text-center transition">🏠 Meine Maschinengarage →</a>
       </div>
     </section>
 
@@ -1857,6 +1858,7 @@ function renderDecoderResult(result, database) {
         ? `#maak=${encodeURIComponent(slug)}&seriennummer=${encodeURIComponent(serialParam)}`
         : `#maak=${encodeURIComponent(slug)}`;
       ctaLinks.push(`<a href="${PASSPORT_PATH}${escapeHtml(passHash)}" class="inline-flex px-4 py-2.5 rounded-xl bg-gray-800 hover:bg-gray-700 border border-orange-500/40 text-orange-300 text-sm font-bold transition">📄 ${escapeHtml(t('decoder.passportButton'))}</a>`);
+      ctaLinks.push(`<a href="/de/meine-maschinen/#dossier-grid" class="inline-flex px-4 py-2.5 rounded-xl bg-gray-900 hover:bg-gray-800 border border-gray-700 text-gray-200 text-sm font-bold transition">🏠 Meine Maschinengarage →</a>`);
     }
     if (result.type === 'PART_NUMBER' && result.cleaned) {
       ctaLinks.push(`<a href="${escapeHtml(getDePartPath(result.cleaned))}" class="inline-flex px-4 py-2.5 rounded-xl bg-orange-600 hover:bg-orange-500 text-white text-sm font-bold transition">${escapeHtml(t('parts.partDetail'))} →</a>`);

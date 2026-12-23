@@ -34,6 +34,10 @@ export const EVENT_TYPES = {
   MAINTENANCE_COMPLETED: 'maintenance_completed',
   REPAIR_HISTORY_SAVED: 'repair_history_saved',
   MAINTENANCE_PART_CLICK: 'maintenance_part_click',
+  MACHINEGARAGE_OPENED: 'machinegarage_opened',
+  MACHINEGARAGE_CALENDAR_EXPORT: 'machinegarage_calendar_export',
+  MACHINEGARAGE_PARTS_CLICK: 'machinegarage_parts_click',
+  MACHINEGARAGE_AFFILIATE_CLICK: 'machinegarage_affiliate_click',
   RETURNING_VISITOR: 'returning_visitor',
   RECOMMENDATION_VIEWED: 'recommendation_viewed',
   AFFILIATE_OFFER_IMPRESSION: 'affiliate_offer_impression',
@@ -566,6 +570,17 @@ export function summarizeAnalyticsRows(rows = [], options = {}) {
     returning_visitors: countRealType(EVENT_TYPES.RETURNING_VISITOR)
   };
 
+  const machinegarageUsage = {
+    opened: countRealType(EVENT_TYPES.MACHINEGARAGE_OPENED),
+    machines_added: countRealType(EVENT_TYPES.MACHINE_ADDED),
+    passports_exported: countRealType(EVENT_TYPES.PASSPORT_EXPORTED),
+    maintenance_registered: countRealType(EVENT_TYPES.MAINTENANCE_ADDED),
+    reminders_created: countRealType(EVENT_TYPES.MAINTENANCE_PLAN_CREATED),
+    calendar_exports: countRealType(EVENT_TYPES.MACHINEGARAGE_CALENDAR_EXPORT),
+    parts_clicks: countRealType(EVENT_TYPES.MACHINEGARAGE_PARTS_CLICK),
+    affiliate_clicks: countRealType(EVENT_TYPES.MACHINEGARAGE_AFFILIATE_CLICK)
+  };
+
   const hasConfirmedReport = ledgerSummary.reports_imported > 0;
   const summary = {
     schema_version: 'wave9a-analytics-summary-v3',
@@ -618,6 +633,7 @@ export function summarizeAnalyticsRows(rows = [], options = {}) {
       direct_product_clicks: byTimeWindow.all_time.direct_product_clicks
     },
     passport_usage: passportUsage,
+    machinegarage_usage: machinegarageUsage,
     by_page_type: pageTypeStats,
     by_model_ctr: byModelCtr,
     by_time_window: byTimeWindow,
@@ -1163,6 +1179,17 @@ function summarizeAggregatedTelemetry(blocks, options = {}) {
     returning_visitors: countRealType(EVENT_TYPES.RETURNING_VISITOR)
   };
 
+  const machinegarageUsage = {
+    opened: countRealType(EVENT_TYPES.MACHINEGARAGE_OPENED),
+    machines_added: countRealType(EVENT_TYPES.MACHINE_ADDED),
+    passports_exported: countRealType(EVENT_TYPES.PASSPORT_EXPORTED),
+    maintenance_registered: countRealType(EVENT_TYPES.MAINTENANCE_ADDED),
+    reminders_created: countRealType(EVENT_TYPES.MAINTENANCE_PLAN_CREATED),
+    calendar_exports: countRealType(EVENT_TYPES.MACHINEGARAGE_CALENDAR_EXPORT),
+    parts_clicks: countRealType(EVENT_TYPES.MACHINEGARAGE_PARTS_CLICK),
+    affiliate_clicks: countRealType(EVENT_TYPES.MACHINEGARAGE_AFFILIATE_CLICK)
+  };
+
   const hasConfirmedReport = ledgerSummary.reports_imported > 0;
   const summary = {
     schema_version: 'wave9a-analytics-summary-v3',
@@ -1215,6 +1242,7 @@ function summarizeAggregatedTelemetry(blocks, options = {}) {
       direct_product_clicks: byTimeWindow.all_time.direct_product_clicks
     },
     passport_usage: passportUsage,
+    machinegarage_usage: machinegarageUsage,
     by_page_type: pageTypeStats,
     by_model_ctr: byModelCtr,
     by_time_window: byTimeWindow,

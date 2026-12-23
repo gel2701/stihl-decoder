@@ -1430,7 +1430,12 @@ export function generateReminderIcs({ modelName, dueDate, type, label, uidOverri
   const dtstamp = dtstampOverride || (now.toISOString().replace(/[-:]/g, '').split('.')[0] + 'Z');
   const uid = uidOverride || ('rem_' + Date.now().toString(36) + '_' + Math.random().toString(36).substring(2, 9) + '@stihldecoder.nl');
   const summary = escapeIcsText(`Onderhoud STIHL ${cleanModel}`);
-  const description = escapeIcsText(label ? `Gepland: ${label}` : 'Gepland machine-onderhoud via STIHLDecoder');
+  const safeLabel = String(label || '')
+    .replace(/https?:\/\/[^\s]+/gi, '')
+    .replace(/\b(?:www\.)?(?:amazon|ebay|amzn)\.[a-z0-9.-]+[^\s]*/gi, '')
+    .replace(/\s{2,}/g, ' ')
+    .trim();
+  const description = escapeIcsText(safeLabel ? `Gepland: ${safeLabel}` : 'Gepland machine-onderhoud via STIHLDecoder');
 
   const lines = [
     'BEGIN:VCALENDAR',
