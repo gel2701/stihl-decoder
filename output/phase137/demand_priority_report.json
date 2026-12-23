@@ -1,6 +1,6 @@
 {
   "schema_version": "phase137-demand-priority-v1",
-  "generated_at": "2026-12-23T07:58:40.157Z",
+  "generated_at": "2026-12-23T08:23:10.984Z",
   "base_url": "https://www.stihldecoder.nl",
   "existing_worklist": {
     "source": "data/affiliate/needs_evidence_candidates.json",
@@ -22,7 +22,25 @@
   "user_demand": {
     "status": "NO_PRODUCTION_DEMAND_YET",
     "fetch_error": null,
-    "totals": null,
+    "totals": {
+      "events_considered": 3,
+      "deduped_signals": 0,
+      "signals_returned": 0,
+      "unique_parts": 0,
+      "unique_models": 0,
+      "save_actions": 0,
+      "watch_actions": 0,
+      "part_click_actions": 0,
+      "markets": {
+        "NL": 0,
+        "DE": 0
+      },
+      "signals_without_offer": 0,
+      "signals_with_offer": 0,
+      "signals_with_unknown_offer_state": 0,
+      "skipped_test_or_automation": 0,
+      "skipped_unknown_or_invalid": 3
+    },
     "demand_parts": 0,
     "open_worklist_parts_with_demand": 0
   },

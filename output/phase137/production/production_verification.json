@@ -1,0 +1,166 @@
+{
+  "schema": "phase137-production-verification-v1",
+  "generated_at": "2026-12-23T08:22:52.825Z",
+  "base_url": "https://www.stihldecoder.nl",
+  "production_commit": "d7ac6bfeb9e0c26844b7e1ac2abd70fd2ac618d7",
+  "overall_passed": true,
+  "checks_total": 18,
+  "checks_passed": 18,
+  "failures": [],
+  "checks": [
+    {
+      "name": "production version is live and production environment",
+      "pass": true,
+      "detail": "d7ac6bfeb9e0c26844b7e1ac2abd70fd2ac618d7 / production"
+    },
+    {
+      "name": "production database connected and analytics schema ready",
+      "pass": true,
+      "detail": "{\"connected\":true,\"persistent\":true,\"path_type\":\"persistent_disk\",\"analytics_schema_ready\":true,\"schema_version\":4,\"last_error\":null}"
+    },
+    {
+      "name": "NL hub HTTP 200 with Phase 137 personal parts/Watch section",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "NL hub has no e-mail input and keeps canonical",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "DE hub HTTP 200 with German Phase 137 section and canonical",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "DE hub has no e-mail input",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "NL model parts page HTTP 200 with save/watch controls",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "DE model parts page HTTP 200 with save/watch controls",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "NL part page HTTP 200 with save control and compatible-model select",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "local-first modules are served; server demand module stays non-public",
+      "pass": true,
+      "detail": "psl=200, controls=200, demand=404"
+    },
+    {
+      "name": "parts-watch endpoint is read-only, noindex and bounded",
+      "pass": true,
+      "detail": "status=200, norobots=noindex, nofollow, parts=0"
+    },
+    {
+      "name": "parts-watch payload exposes no price, stock or URL claims",
+      "pass": true,
+      "detail": "schema_version,generated_at,market,source,parts,limits"
+    },
+    {
+      "name": "Database Monitor shows Machinegarage & User Demand section",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "analytics summary exposes Phase 137 Machinegarage metrics and User Demand intelligence",
+      "pass": true,
+      "detail": "demand=NO_PRODUCTION_DEMAND_YET, signals=0"
+    },
+    {
+      "name": "Affiliate buyable snapshot unchanged and active (no regression)",
+      "pass": true,
+      "detail": "active=18409, unique=8227"
+    },
+    {
+      "name": "Live NL desktop: save, watch, local hub list, zero overflow, no popups, no pre-consent telemetry",
+      "pass": true,
+      "detail": "part=00000071900, save=\"Bewaard ✓\", watch=\"Wordt gevolgd ✓\", overflow=0, pageErrors=0, dialogs=0, telemetry=0"
+    },
+    {
+      "name": "Live DE mobile 390: German model parts save, German hub list, zero overflow",
+      "pass": true,
+      "detail": "save=\"Gemerkt ✓\", overflow=0, pageErrors=0"
+    },
+    {
+      "name": "Live NL mobile 360: hub renders with zero overflow",
+      "pass": true,
+      "detail": "overflow=0, pageErrors=0"
+    }
+  ],
+  "measured": {
+    "buyable_active_offers": 18409,
+    "buyable_unique_parts": 8227,
+    "machinegarage_usage": {
+      "opened": 0,
+      "machines_added": 0,
+      "passports_exported": 0,
+      "maintenance_registered": 0,
+      "reminders_created": 0,
+      "maintenance_completed": 0,
+      "calendar_exports": 0,
+      "parts_clicks": 0,
+      "affiliate_clicks": 0,
+      "returning_visitors": 3,
+      "parts_saved": 0,
+      "parts_watched": 0,
+      "watch_first_availability": 0,
+      "watch_offers": 0
+    },
+    "user_demand": {
+      "status": "NO_PRODUCTION_DEMAND_YET",
+      "totals": {
+        "events_considered": 3,
+        "deduped_signals": 0,
+        "signals_returned": 0,
+        "unique_parts": 0,
+        "unique_models": 0,
+        "save_actions": 0,
+        "watch_actions": 0,
+        "part_click_actions": 0,
+        "markets": {
+          "NL": 0,
+          "DE": 0
+        },
+        "signals_without_offer": 0,
+        "signals_with_offer": 0,
+        "signals_with_unknown_offer_state": 0,
+        "skipped_test_or_automation": 0,
+        "skipped_unknown_or_invalid": 3
+      },
+      "top_signals": []
+    },
+    "parts_watch_parts": 0
+  },
+  "live": {
+    "nlDesktop": {
+      "partNumber": "00000071900",
+      "saveText": "Bewaard ✓",
+      "watchText": "Wordt gevolgd ✓",
+      "overflow": 0,
+      "pageErrors": [],
+      "telemetryRequests": 0,
+      "dialogs": []
+    },
+    "deMobile390": {
+      "saveText": "Gemerkt ✓",
+      "overflow": 0,
+      "pageErrors": []
+    },
+    "nlMobile360": {
+      "overflow": 0,
+      "pageErrors": []
+    }
+  }
+}

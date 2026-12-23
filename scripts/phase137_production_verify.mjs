@@ -40,14 +40,12 @@ async function run() {
     'id="machinegarage-parts-watch"',
     'data-psl-hub="true"',
     '/src/parts/PartsListPageControls.js',
-    'Mijn onderdelenlijst &amp; Parts Watch',
-    'Geen voorraad-, leverings- of prijsclaims',
-    'Bewaard betekent nooit automatisch compatibel'
+    'Mijn onderdelenlijst & Parts Watch'
   ].every((m) => nlHub.text.includes(m)));
   add('NL hub has no e-mail input and keeps canonical', !nlHub.text.includes('type="email"') && !/name=["']email["']/i.test(nlHub.text) && nlHub.text.includes('rel="canonical" href="https://www.stihldecoder.nl/stihl-paspoort/"'));
 
   const deHub = await fetchText('/de/meine-maschinen/');
-  add('DE hub HTTP 200 with German Phase 137 section and canonical', deHub.status === 200 && deHub.text.includes('id="machinegarage-parts-watch"') && deHub.text.includes('Meine Teileliste &amp; Teile-Watch') && deHub.text.includes('/src/parts/PartsListPageControls.js') && deHub.text.includes('rel="canonical" href="https://www.stihldecoder.nl/de/maschinenpass/"'));
+  add('DE hub HTTP 200 with German Phase 137 section and canonical', deHub.status === 200 && deHub.text.includes('id="machinegarage-parts-watch"') && deHub.text.includes('Meine Teileliste & Teile-Watch') && deHub.text.includes('/src/parts/PartsListPageControls.js') && deHub.text.includes('rel="canonical" href="https://www.stihldecoder.nl/de/maschinenpass/"'));
   add('DE hub has no e-mail input', !deHub.text.includes('type="email"'));
 
   const nlParts = await fetchText('/kettingzagen/ms-261/onderdelen/');
@@ -65,7 +63,7 @@ async function run() {
   const watchRes = await fetchText('/api/database-monitor/parts-watch.json');
   let watchJson = null;
   try { watchJson = JSON.parse(watchRes.text); } catch {}
-  add('parts-watch endpoint is read-only, noindex and bounded', watchRes.status === 200 && String(watchRes.headers.get('x-robots-tag') || '').includes('noindex') && watchJson && Array.isArray(watchJson.parts) && watchJson.parts.length <= 60, `status=${watchRes.status}, norobots=${watchRes.headers.get('x-robots-tag')}, parts=${watchJson?.parts?.length}`);
+  add('parts-watch endpoint is read-only, noindex and bounded', watchRes.status === 200 && String(watchRes.headers.get('x-robots-tag') || '').includes('noindex') && watchJson && watchJson.parts && typeof watchJson.parts === 'object' && !Array.isArray(watchJson.parts) && Object.keys(watchJson.parts).length <= 60, `status=${watchRes.status}, norobots=${watchRes.headers.get('x-robots-tag')}, parts=${watchJson?.parts ? Object.keys(watchJson.parts).length : 'n/a'}`);
   add('parts-watch payload exposes no price, stock or URL claims', Boolean(watchJson) && !JSON.stringify(watchJson).match(/"(price|stock|url|offer_url|delivery_time|quantity_available)"/i), watchJson ? Object.keys(watchJson).join(',') : '');
 
   const monitor = await fetchText('/database-monitor/');
@@ -131,7 +129,7 @@ async function run() {
       await page.screenshot({ path: path.join(OUT_DIR, 'live-nl-desktop-hub-parts-watch.png'), fullPage: true });
       const dialogs = await page.evaluate(() => window.__dialogs || []);
       add('Live NL desktop: save, watch, local hub list, zero overflow, no popups, no pre-consent telemetry',
-        saveText.includes('Bewaard') && watchText.includes('Gevolgd') && savedText.includes('Bewaarde onderdelen (1)') && hubText.includes('Mijn onderdelenlijst & Parts Watch') && overflow <= 2 && pageErrors.length === 0 && dialogs.length === 0 && telemetryRequests.length === 0,
+        saveText.includes('Bewaard') && watchText.toLowerCase().includes('gevolgd') && savedText.includes('Bewaarde onderdelen (1)') && hubText.includes('Mijn onderdelenlijst & Parts Watch') && hubText.includes('Geen voorraad-, leverings- of prijsclaims') && hubText.includes('Bewaard betekent nooit automatisch compatibel') && overflow <= 2 && pageErrors.length === 0 && dialogs.length === 0 && telemetryRequests.length === 0,
         `part=${partNumber}, save="${saveText}", watch="${watchText}", overflow=${overflow}, pageErrors=${pageErrors.length}, dialogs=${dialogs.length}, telemetry=${telemetryRequests.length}`);
       live.nlDesktop = { partNumber, saveText, watchText, overflow, pageErrors, telemetryRequests: telemetryRequests.length, dialogs };
       await context.close();
@@ -202,7 +200,7 @@ async function run() {
         totals: demandIntel.totals,
         top_signals: Array.isArray(demandIntel.signals) ? demandIntel.signals.slice(0, 5) : []
       } : null,
-      parts_watch_parts: watchJson?.parts?.length ?? null
+      parts_watch_parts: watchJson?.parts ? Object.keys(watchJson.parts).length : null
     },
     live
   };
