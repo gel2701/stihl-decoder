@@ -5,6 +5,7 @@
  */
 
 import { injectVersionedAssetUrls } from './AssetVersion.js';
+import { injectInstructionVideoIntoHtml } from './InstructionVideo.js';
 
 export const GA_MEASUREMENT_ID = 'G-P2V0J69LDX';
 
@@ -136,7 +137,7 @@ export function installSiteAnalyticsResponseInjection(res, testMode = false) {
         : (typeof chunk === 'string' ? chunk : null);
 
       if (html !== null) {
-        chunk = injectVersionedAssetUrls(injectSiteAnalyticsIntoHtml(html, testMode));
+        chunk = injectVersionedAssetUrls(injectInstructionVideoIntoHtml(injectSiteAnalyticsIntoHtml(html, testMode)));
       }
     }
 

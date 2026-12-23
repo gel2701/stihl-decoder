@@ -12,6 +12,7 @@
 import fs from 'fs';
 import { renderGermanDocument, renderGermanBreadcrumbs, buildGermanJsonLd, renderGermanOfferBlock, resolveGermanOffers, renderHeader as renderGermanHeader, renderFooter as renderGermanFooter } from './GermanLayout.js';
 import { renderPassportHubHtml } from '../IntentPageTemplate.js';
+import { appendInstructionVideoJsonLd, getInstructionVideoForModel, renderInstructionVideoTriggerHtml } from '../InstructionVideo.js';
 import { renderPartsListButtonsHtml, PARTS_CONTROLS_SCRIPT_HTML } from '../../parts/PartsListButtons.js';
 import { renderSeoMeta } from '../SeoMeta.js';
 import { PRIMARY_ORIGIN } from '../../config.js';
@@ -893,6 +894,12 @@ export function renderGermanModelPage(model, database = {}, options = {}) {
   const partsPath = getDeModelPartsPath(model);
   const slug = getSafeModelSlug(model);
   const categorySlug = getSafeCategorySlug(model);
+  const instructionVideo = getInstructionVideoForModel(slug, { topic: 'serial-number' });
+  const instructionVideoSectionHtml = instructionVideo
+    ? `<section data-instruction-video-section="model" aria-label="Instructievideo Seriennummer" class="max-w-3xl">
+        ${renderInstructionVideoTriggerHtml({ video: instructionVideo.key, locale: 'de-DE', placement: 'model_page', variant: 'card', modelSlug: slug })}
+      </section>`
+    : '';
   // A page speaks about its own machine: HT 70 is a Hochentaster even though its
   // canonical route sits under /kettingzagen/.
   const categoryLabel = getDeModelCategoryLabel(model);
@@ -1373,6 +1380,8 @@ export function renderGermanModelPage(model, database = {}, options = {}) {
       <p class="text-2xs text-gray-500 leading-relaxed">${escapeHtml(t('footer.disclaimer'))}</p>
     </section>
 
+    ${instructionVideoSectionHtml}
+
     <section class="bg-gray-900/60 border border-gray-800 rounded-2xl p-5 space-y-3 text-xs">
       ${productionPeriod ? `<div class="space-y-1">
         <h2 class="text-base font-bold text-white">${escapeHtml(t('model.faqAgeTitle', { model: model.model_name }))}</h2>
@@ -1433,6 +1442,10 @@ export function renderGermanModelPage(model, database = {}, options = {}) {
       '@type': 'FAQPage',
       mainEntity: deFaqEntities
     });
+  }
+
+  if (instructionVideo) {
+    appendInstructionVideoJsonLd(jsonLdData, { video: instructionVideo.key, locale: 'de-DE' });
   }
 
   const indexableModel = isDeIndexableModel(model);
@@ -1975,6 +1988,9 @@ export function renderGermanDecoderPage(database = {}, { input = '' } = {}) {
         <input type="text" name="nr" value="${escapeHtml(trimmed)}" placeholder="${escapeHtml(t('decoder.placeholder'))}" inputmode="numeric" autocomplete="off" class="w-full px-3 py-3 rounded-xl bg-gray-950 border border-gray-700 text-white text-base font-mono tracking-wide focus:outline-none focus:ring-2 focus:ring-orange-500/70">
       </label>
       <button type="submit" class="px-4 py-2.5 rounded-xl bg-orange-600 hover:bg-orange-500 text-white text-sm font-bold transition">${escapeHtml(t('decoder.submit'))}</button>
+      <div class="pt-1">
+        ${renderInstructionVideoTriggerHtml({ locale: 'de-DE', placement: 'de_serial_search', variant: 'link' })}
+      </div>
       <p class="text-3xs text-gray-500 leading-relaxed">${escapeHtml(t('decoder.sourceNote'))}</p>
     </form>
 
@@ -1991,6 +2007,7 @@ export function renderGermanDecoderPage(database = {}, { input = '' } = {}) {
       { name: t('decoder.title'), path: DECODER_PATH }
     ])
   });
+  appendInstructionVideoJsonLd(jsonLdData, { locale: 'de-DE' });
 
   return renderGermanDocument({
     title: `${t('decoder.metaTitle')} | STIHLDecoder`,
@@ -2135,6 +2152,7 @@ export function renderGermanPassportPage(database = {}) {
     description: t('passport.description'),
     breadcrumbs: renderGermanBreadcrumbItems(breadcrumbItems)
   });
+  appendInstructionVideoJsonLd(jsonLdData, { locale: 'de-DE' });
   const alternates = isDeIndexApproved()
     ? { 'nl-NL': '/stihl-paspoort/', 'de-DE': path }
     : null;

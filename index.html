@@ -143,6 +143,7 @@
   }
   </script>
 
+  <!--STIHL_INSTRUCTION_VIDEO_JSONLD-->
   <script>
     window.STIHL_CLIENT_CONFIG = {
       decodeEndpoint: '/api/decode'
@@ -238,6 +239,11 @@
         <p id="search-helper-text" class="mt-2 text-center text-xs text-gray-400">
           Typ een model voor onderdelen, een onderdeelnummer voor pasvorm, of een serienummer voor machine-identificatie. Een serienummer (9 cijfers) is iets anders dan een 11-cijferig onderdeelnummer.
         </p>
+
+        <!-- Instructievideo: waar vind ik mijn serienummer? (centrale component) -->
+        <div class="mt-3 flex justify-center">
+          <div data-instruction-video-mount="serial-location-ms391-ms311" data-instruction-video-placement="home_serial_search" data-instruction-video-variant="link" data-instruction-video-locale="nl-NL"></div>
+        </div>
 
         <!-- Explicit search mode + switch suggestion -->
         <div id="search-intent-mode" class="hidden mt-2 flex flex-wrap items-center justify-center gap-2 text-2xs text-gray-300">
@@ -2152,6 +2158,11 @@
           emptyState.classList.remove('hidden');
           focusAndScrollToResult(emptyState, emptyTitle);
           return;
+        }
+
+        // Measure serial searches after a viewed instruction video without sending the serial number.
+        if (detectSearchIntent(val) === 'serial') {
+          window.stihlInstructionVideo?.notifySerialSearch?.();
         }
 
         // Immediate visible loading state (Phase 81.2)

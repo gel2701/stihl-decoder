@@ -1,0 +1,481 @@
+
+/* --------------------------------------------------------------------------
+ * Instruction video component (central: src/components/InstructionVideo.js)
+ * Vertical 9:16 facade, local lazy thumbnail and responsive modal.
+ * ------------------------------------------------------------------------ */
+
+.stihl-video-trigger-wrap {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  max-width: 100%;
+}
+
+.stihl-video-trigger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 9px 14px;
+  border-radius: 12px;
+  border: 1px solid rgba(249, 115, 22, 0.4);
+  background: rgba(249, 115, 22, 0.1);
+  color: #fdba74;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.2;
+  cursor: pointer;
+  transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease;
+}
+
+.stihl-video-trigger:hover,
+.stihl-video-trigger:focus-visible {
+  background: rgba(249, 115, 22, 0.2);
+  border-color: rgba(249, 115, 22, 0.75);
+  color: #ffedd5;
+}
+
+.stihl-video-trigger:focus-visible {
+  outline: 2px solid #fb923c;
+  outline-offset: 2px;
+}
+
+.stihl-video-trigger-wrap--inline {
+  display: flex;
+  align-items: flex-start;
+  width: 100%;
+}
+
+.stihl-video-trigger--inline {
+  width: 100%;
+  justify-content: flex-start;
+  background: rgba(38, 38, 38, 0.85);
+  border-color: rgba(64, 64, 64, 0.9);
+  color: #fed7aa;
+}
+
+.stihl-video-trigger-wrap--inline .stihl-video-trigger-note {
+  max-width: 100%;
+  text-align: left;
+}
+
+.stihl-video-trigger-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  flex: 0 0 24px;
+  border-radius: 999px;
+  background: #ea580c;
+  color: #fff;
+}
+
+.stihl-video-trigger-note {
+  display: block;
+  max-width: 340px;
+  text-align: center;
+  font-size: 11px;
+  line-height: 1.35;
+  color: #9ca3af;
+}
+
+.stihl-video-card {
+  display: flex;
+  align-items: stretch;
+  gap: 16px;
+  width: 100%;
+  padding: 14px;
+  text-align: left;
+  border-radius: 18px;
+  border: 1px solid rgba(55, 65, 81, 0.95);
+  background: rgba(17, 24, 39, 0.9);
+  color: #fff;
+  cursor: pointer;
+  transition: border-color 150ms ease, background-color 150ms ease, transform 150ms ease;
+}
+
+.stihl-video-card:hover,
+.stihl-video-card:focus-visible {
+  border-color: rgba(249, 115, 22, 0.65);
+  background: rgba(28, 25, 23, 0.95);
+}
+
+.stihl-video-card:focus-visible {
+  outline: 2px solid #fb923c;
+  outline-offset: 2px;
+}
+
+.stihl-video-card-thumb {
+  position: relative;
+  display: block;
+  flex: 0 0 108px;
+  width: 108px;
+  aspect-ratio: 9 / 16;
+  overflow: hidden;
+  border-radius: 12px;
+  background: #111827;
+  border: 1px solid rgba(63, 63, 70, 0.9);
+}
+
+.stihl-video-card-thumb img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.stihl-video-card-play {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+}
+
+.stihl-video-card-play::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.05) 0%, rgba(0, 0, 0, 0.4) 100%);
+}
+
+.stihl-video-card-play svg {
+  position: relative;
+  width: 42px;
+  height: 42px;
+  padding: 10px;
+  border-radius: 999px;
+  background: rgba(234, 88, 12, 0.95);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+}
+
+.stihl-video-card-copy {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 6px;
+  min-width: 0;
+}
+
+.stihl-video-card-eyebrow {
+  display: block;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #fb923c;
+}
+
+.stihl-video-card-title {
+  display: block;
+  font-size: 17px;
+  font-weight: 800;
+  line-height: 1.25;
+  color: #fff;
+}
+
+.stihl-video-card-scope {
+  display: block;
+  font-size: 12px;
+  line-height: 1.45;
+  color: #9ca3af;
+}
+
+.stihl-video-card-lang {
+  display: block;
+  font-size: 11px;
+  line-height: 1.4;
+  color: #fcd34d;
+}
+
+.stihl-video-card-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 2px;
+  font-size: 12px;
+  font-weight: 800;
+  color: #fdba74;
+}
+
+.stihl-video-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 120;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px;
+  background: rgba(3, 7, 18, 0.86);
+  backdrop-filter: blur(6px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.stihl-video-modal.hidden {
+  display: none;
+}
+
+.stihl-video-dialog {
+  width: min(100%, 440px);
+  max-height: calc(100dvh - 24px);
+  overflow-y: auto;
+  padding: 14px;
+  border-radius: 20px;
+  border: 1px solid rgba(63, 63, 70, 0.95);
+  background: #0f172a;
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.6);
+  color: #fff;
+}
+
+.stihl-video-dialog-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.stihl-video-dialog-heading {
+  min-width: 0;
+}
+
+.stihl-video-eyebrow {
+  margin: 0 0 3px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #fb923c;
+}
+
+.stihl-video-title {
+  margin: 0;
+  font-size: 19px;
+  line-height: 1.2;
+  font-weight: 800;
+  color: #fff;
+}
+
+.stihl-video-subtitle {
+  margin: 4px 0 0;
+  font-size: 11px;
+  line-height: 1.4;
+  color: #9ca3af;
+}
+
+.stihl-video-close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 44px;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  border: 1px solid rgba(63, 63, 70, 0.9);
+  background: #111827;
+  color: #e5e7eb;
+  cursor: pointer;
+}
+
+.stihl-video-close:hover,
+.stihl-video-close:focus-visible {
+  background: #1f2937;
+  color: #fff;
+}
+
+.stihl-video-stage {
+  position: relative;
+  width: 100%;
+  max-width: min(100%, calc(56dvh * 9 / 16));
+  aspect-ratio: 9 / 16;
+  margin: 0 auto;
+  overflow: hidden;
+  border-radius: 14px;
+  background: #020617;
+  border: 1px solid rgba(63, 63, 70, 0.8);
+}
+
+.stihl-video-poster {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: #020617;
+  color: #fff;
+  cursor: pointer;
+}
+
+.stihl-video-poster:focus-visible {
+  outline: 2px solid #fb923c;
+  outline-offset: -3px;
+}
+
+.stihl-video-poster-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.stihl-video-poster-shade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.05) 0%, rgba(0, 0, 0, 0.12) 55%, rgba(0, 0, 0, 0.62) 100%);
+}
+
+.stihl-video-play-circle {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 64px;
+  height: 64px;
+  margin: -32px 0 0 -32px;
+  border-radius: 999px;
+  background: rgba(234, 88, 12, 0.96);
+  box-shadow: 0 10px 34px rgba(0, 0, 0, 0.5);
+  transition: transform 150ms ease, background-color 150ms ease;
+}
+
+.stihl-video-poster:hover .stihl-video-play-circle,
+.stihl-video-poster:focus-visible .stihl-video-play-circle {
+  transform: scale(1.06);
+  background: #f97316;
+}
+
+.stihl-video-poster-label {
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: 12px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: rgba(2, 6, 23, 0.82);
+  font-size: 12px;
+  font-weight: 700;
+  text-align: center;
+  color: #fff;
+}
+
+.stihl-video-iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.stihl-video-consent-note {
+  margin: 10px 0 0;
+  padding: 9px 11px;
+  border-radius: 10px;
+  border: 1px solid rgba(245, 158, 11, 0.35);
+  background: rgba(120, 53, 15, 0.35);
+  font-size: 12px;
+  line-height: 1.45;
+  color: #fde68a;
+}
+
+.stihl-video-consent-note.hidden {
+  display: none;
+}
+
+.stihl-video-after {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.stihl-video-language-note {
+  margin: 0;
+  padding: 7px 10px;
+  border-radius: 9px;
+  background: rgba(120, 53, 15, 0.35);
+  border: 1px solid rgba(245, 158, 11, 0.3);
+  font-size: 11px;
+  line-height: 1.4;
+  color: #fde68a;
+}
+
+.stihl-video-scope {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.45;
+  color: #9ca3af;
+}
+
+.stihl-video-followup {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-height: 46px;
+  padding: 11px 14px;
+  border-radius: 12px;
+  background: #ea580c;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 800;
+  line-height: 1.25;
+  text-decoration: none;
+  box-shadow: 0 8px 24px rgba(234, 88, 12, 0.28);
+  transition: background-color 150ms ease;
+}
+
+.stihl-video-followup:hover,
+.stihl-video-followup:focus-visible {
+  background: #f97316;
+}
+
+.stihl-video-followup:focus-visible,
+.stihl-video-youtube-link:focus-visible {
+  outline: 2px solid #fdba74;
+  outline-offset: 2px;
+}
+
+.stihl-video-youtube-link {
+  align-self: flex-start;
+  min-height: 32px;
+  display: inline-flex;
+  align-items: center;
+  font-size: 12px;
+  font-weight: 600;
+  color: #fdba74;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+@media (max-width: 480px) {
+  .stihl-video-card {
+    gap: 12px;
+    padding: 12px;
+  }
+
+  .stihl-video-card-thumb {
+    flex-basis: 92px;
+    width: 92px;
+  }
+
+  .stihl-video-card-title {
+    font-size: 16px;
+  }
+
+  .stihl-video-dialog {
+    padding: 12px;
+    border-radius: 16px;
+  }
+
+  .stihl-video-title {
+    font-size: 18px;
+  }
+}

@@ -1,0 +1,818 @@
+/**
+ * Central STIHLDecoder instruction-video component.
+ *
+ * One registry drives every placement, modal, structured-data block and
+ * analytics event. Future videos only need one entry in INSTRUCTION_VIDEOS:
+ * link them to model slugs, part numbers and maintenance topics, then use
+ * findInstructionVideos() or renderInstructionVideoTriggerHtml().
+ *
+ * The module is browser-safe: it has no Node imports and can be served
+ * directly to the browser (see PUBLIC_EXACT_FILES in server.js).
+ *
+ * Privacy and performance:
+ * - No iframe or external player script is rendered on page load.
+ * - The thumbnail is a local lazy-loaded asset with explicit dimensions.
+ * - The YouTube privacy-enhanced player loads only after an explicit click.
+ * - If consent is "denied", the player is not loaded at all.
+ * - Analytics payloads are allowlisted and never accept serial-number fields.
+ */
+
+export const INSTRUCTION_VIDEO_MODAL_ID = 'stihl-instruction-video-modal';
+export const INSTRUCTION_VIDEO_SCRIPT_ATTR = 'data-stihl-instruction-video';
+export const INSTRUCTION_VIDEO_LOCAL_THUMBNAIL = '/src/assets/instruction-video-serial-ms391-ms311.jpg';
+export const INSTRUCTION_VIDEO_SESSION_KEY = 'stihl_instruction_video_viewed_v1';
+export const INSTRUCTION_VIDEO_SESSION_WINDOW_MS = 30 * 60 * 1000;
+export const INSTRUCTION_VIDEO_CONSENT_KEY = 'stihl_cookie_consent';
+export const INSTRUCTION_VIDEO_JSONLD_MARKER = '<!--STIHL_INSTRUCTION_VIDEO_JSONLD-->';
+export const INSTRUCTION_VIDEO_STYLESHEET_PATH = '/css/instruction-video.css';
+
+const SITE_ORIGIN = 'https://www.stihldecoder.nl';
+const DEFAULT_VIDEO_KEY = 'serial-location-ms391-ms311';
+
+/**
+ * Verified on 2026-12-23 via YouTube oEmbed and the public watch page:
+ * title, author, publish date and embeddability. Duration was not publicly
+ * exposed, so it is deliberately omitted from the VideoObject.
+ */
+export const INSTRUCTION_VIDEOS = Object.freeze({
+  [DEFAULT_VIDEO_KEY]: Object.freeze({
+    key: DEFAULT_VIDEO_KEY,
+    youtubeId: 'vzwNEZ-K9QE',
+    youtubeTitle: 'STIHLDecoder Serienummer MS391 MS311',
+    watchUrl: 'https://www.youtube.com/shorts/vzwNEZ-K9QE',
+    canonicalWatchUrl: 'https://www.youtube.com/watch?v=vzwNEZ-K9QE',
+    embedUrl: 'https://www.youtube-nocookie.com/embed/vzwNEZ-K9QE',
+    youtubeChannelUrl: 'https://www.youtube.com/@Stihldecoder',
+    uploadDate: '2026-12-21',
+    duration: null,
+    inLanguage: 'nl-NL',
+    hasDutchScreenText: true,
+    thumbnailUrl: 'https://i.ytimg.com/vi/vzwNEZ-K9QE/oar2.jpg',
+    localThumbnailPath: INSTRUCTION_VIDEO_LOCAL_THUMBNAIL,
+    thumbnailWidth: 1080,
+    thumbnailHeight: 1920,
+    aspectRatio: '9 / 16',
+    title: {
+      nl: 'Waar vind ik mijn serienummer? (STIHL MS 391 en MS 311)',
+      de: 'Wo finde ich meine Seriennummer? (STIHL MS 391 und MS 311)'
+    },
+    description: {
+      nl: 'Instructievideo van STIHLDecoder: waar staat het serienummer bij de STIHL MS 391 en MS 311? De video toont de locatie voor deze modellen; bij andere modellen kan de locatie verschillen.',
+      de: 'Instructievideo von STIHLDecoder (niederländische Bildschirmtexte): Wo befindet sich die Seriennummer bei der STIHL MS 391 und MS 311? Bei anderen Modellen kann die Position abweichen.'
+    },
+    // Scope is deliberately limited to the models confirmed in this video.
+    models: Object.freeze(['ms-391', 'ms-311']),
+    modelNames: Object.freeze(['MS 391', 'MS 311']),
+    parts: Object.freeze([]),
+    maintenance: Object.freeze([]),
+    topics: Object.freeze(['serial-number', 'machine-identification']),
+    verifiedMetadataSource: 'YouTube oEmbed en openbare watchpagina, gecontroleerd op 2026-12-23'
+  })
+});
+
+const VIDEO_COPY = Object.freeze({
+  'nl-NL': Object.freeze({
+    eyebrow: 'STIHL MS 391 · MS 311',
+    triggerLabel: 'Waar vind ik mijn serienummer?',
+    triggerAria: 'Bekijk de instructievideo: waar vind ik mijn serienummer?',
+    playLabel: 'Video afspelen',
+    playAria: 'Instructievideo afspelen: waar vind ik mijn serienummer?',
+    modalTitle: 'Waar vind ik mijn serienummer?',
+    modalSubtitle: 'Instructievideo voor de STIHL MS 391 en MS 311',
+    scopeNote: 'In de video zie je waar het serienummer bij de STIHL MS 391 en MS 311 zit. Voor andere modellen kan de locatie verschillen.',
+    languageNotice: '',
+    followUp: 'Serienummer gevonden? Zoek jouw machine op.',
+    followUpHref: '/#decoder',
+    followUpAria: 'Serienummer gevonden? Zoek jouw machine op in de serienummerzoeker.',
+    youtubeLink: 'Bekijk op YouTube',
+    youtubeLinkAria: 'Bekijk de instructievideo op YouTube in een nieuw tabblad',
+    closeLabel: 'Video sluiten',
+    consentDenied: 'De externe video is niet geladen omdat u cookies heeft geweigerd. Gebruik de YouTube-link om de video te bekijken.',
+    afterVideoLabel: 'Vervolgstap na de video'
+  }),
+  'de-DE': Object.freeze({
+    eyebrow: 'STIHL MS 391 · MS 311',
+    triggerLabel: 'Wo finde ich meine Seriennummer?',
+    triggerAria: 'Instructievideo ansehen: Wo finde ich meine Seriennummer?',
+    playLabel: 'Video abspielen',
+    playAria: 'Instructievideo abspielen: Wo finde ich meine Seriennummer?',
+    modalTitle: 'Wo finde ich meine Seriennummer?',
+    modalSubtitle: 'Instructievideo für die STIHL MS 391 und MS 311',
+    scopeNote: 'Im Video wird gezeigt, wo sich die Seriennummer bei der STIHL MS 391 und MS 311 befindet. Bei anderen Modellen kann die Position abweichen.',
+    languageNotice: 'Hinweis: Das Video enthält niederländische Bildschirmtexte.',
+    followUp: 'Seriennummer gefunden? Suche jetzt deine Maschine.',
+    followUpHref: '/de/seriennummer/',
+    followUpAria: 'Seriennummer gefunden? Suche jetzt deine Maschine im Seriennummern-Decoder.',
+    youtubeLink: 'Auf YouTube ansehen',
+    youtubeLinkAria: 'Instructievideo auf YouTube in einem neuen Tab öffnen',
+    closeLabel: 'Video schließen',
+    consentDenied: 'Das externe Video wurde nicht geladen, weil Sie Cookies abgelehnt haben. Öffnen Sie die Video-Seite über den YouTube-Link.',
+    afterVideoLabel: 'Nächster Schritt nach dem Video'
+  })
+});
+
+const SAFE_ANALYTICS_PARAM_KEYS = Object.freeze([
+  'video_id',
+  'video_key',
+  'video_placement',
+  'placement',
+  'page_path',
+  'source_page',
+  'section_context',
+  'action_context',
+  'after_video',
+  'model_slug',
+  'locale',
+  'market'
+]);
+
+const SAFE_ANALYTICS_VALUE_KEYS = new Set([
+  'video_placement',
+  'placement',
+  'section_context',
+  'action_context'
+]);
+
+function escapeHtml(value) {
+  return String(value ?? '').replace(/[&<>"']/g, (character) => ({
+    '&': '&amp;',
+    '<': '&lt;',
+    '>': '&gt;',
+    '"': '&quot;',
+    "'": '&#39;'
+  })[character]);
+}
+
+export function normalizeInstructionVideoLocale(locale) {
+  const raw = String(locale || '').trim().toLowerCase();
+  return raw.startsWith('de') ? 'de-DE' : 'nl-NL';
+}
+
+export function getInstructionVideoCopy(locale = 'nl-NL') {
+  return VIDEO_COPY[normalizeInstructionVideoLocale(locale)];
+}
+
+/**
+ * Resolve a video by registry key or YouTube ID. Returns null when unknown.
+ */
+export function getInstructionVideo(keyOrYoutubeId = DEFAULT_VIDEO_KEY) {
+  const needle = String(keyOrYoutubeId || '').trim();
+  if (!needle) return null;
+  if (INSTRUCTION_VIDEOS[needle]) return INSTRUCTION_VIDEOS[needle];
+  return Object.values(INSTRUCTION_VIDEOS).find((video) => video.youtubeId === needle) || null;
+}
+
+/**
+ * Generic registry lookup for future instruction videos. All provided
+ * criteria must match. Empty/undefined criteria are ignored.
+ *
+ * Example: findInstructionVideos({ modelSlug: 'ms-391', maintenance: 'chain-tensioning' })
+ */
+export function matchesInstructionVideo(video, { modelSlug = null, partNumber = null, maintenance = null, topic = null } = {}) {
+  if (!video || typeof video !== 'object') return false;
+  const normalizedModel = modelSlug ? String(modelSlug).trim().toLowerCase() : null;
+  const normalizedPart = partNumber ? String(partNumber).replace(/\s+/g, '').toLowerCase() : null;
+  const normalizedMaintenance = maintenance ? String(maintenance).trim().toLowerCase() : null;
+  const normalizedTopic = topic ? String(topic).trim().toLowerCase() : null;
+  const models = Array.isArray(video.models) ? video.models : [];
+  const parts = Array.isArray(video.parts) ? video.parts : [];
+  const maintenanceTopics = Array.isArray(video.maintenance) ? video.maintenance : [];
+  const topics = Array.isArray(video.topics) ? video.topics : [];
+  if (normalizedModel && !models.some((entry) => String(entry).toLowerCase() === normalizedModel)) return false;
+  if (normalizedPart && !parts.some((entry) => String(entry).replace(/\s+/g, '').toLowerCase() === normalizedPart)) return false;
+  if (normalizedMaintenance && !maintenanceTopics.some((entry) => String(entry).toLowerCase() === normalizedMaintenance)) return false;
+  if (normalizedTopic && !topics.some((entry) => String(entry).toLowerCase() === normalizedTopic)) return false;
+  return true;
+}
+
+export function findInstructionVideos(criteria = {}) {
+  return Object.values(INSTRUCTION_VIDEOS).filter((video) => matchesInstructionVideo(video, criteria));
+}
+
+export function findInstructionVideosForModel(modelSlug, { topic = null } = {}) {
+  if (!modelSlug) return [];
+  return findInstructionVideos({ modelSlug, topic });
+}
+
+export function getInstructionVideoForModel(modelSlug, options = {}) {
+  return findInstructionVideosForModel(modelSlug, options)[0] || null;
+}
+
+/**
+ * Only an explicit "denied" consent blocks the external player. Without a
+ * stored choice the click itself is the user interaction that loads it.
+ */
+export function canLoadEmbed(consent) {
+  return consent !== 'denied';
+}
+
+/**
+ * Allowlisted analytics payload. Any serial-number, query or freeform key is
+ * dropped here before data reaches GA4 or the first-party telemetry endpoint.
+ */
+export function sanitizeInstructionVideoAnalyticsParams(params = {}) {
+  const safe = {};
+  if (!params || typeof params !== 'object') return safe;
+  for (const key of SAFE_ANALYTICS_PARAM_KEYS) {
+    if (!(key in params)) continue;
+    const value = params[key];
+    if (value === undefined || value === null) continue;
+    if (key === 'after_video') {
+      if (typeof value === 'boolean') safe[key] = value;
+      continue;
+    }
+    const text = String(value).trim();
+    if (!text) continue;
+    if (SAFE_ANALYTICS_VALUE_KEYS.has(key) && !/^[a-z0-9:_-]+$/i.test(text)) {
+      safe[key] = text.toLowerCase().replace(/[^a-z0-9:_-]+/g, '_').slice(0, 64);
+      continue;
+    }
+    safe[key] = text.slice(0, 120);
+  }
+  return safe;
+}
+
+/**
+ * Convert a stored "video watched" marker into context for follow-up actions.
+ * No serial number can be present in this shape.
+ */
+export function deriveAfterVideoContext(viewState, nowMs = Date.now()) {
+  if (!viewState || typeof viewState !== 'object') return null;
+  const startedAt = Number(viewState.started_at);
+  if (!Number.isFinite(startedAt)) return null;
+  if (nowMs - startedAt < 0 || nowMs - startedAt > INSTRUCTION_VIDEO_SESSION_WINDOW_MS) return null;
+  const videoId = typeof viewState.video_id === 'string' ? viewState.video_id : null;
+  if (!videoId) return null;
+  return {
+    video_id: videoId,
+    video_key: typeof viewState.video_key === 'string' ? viewState.video_key : DEFAULT_VIDEO_KEY,
+    video_placement: typeof viewState.video_placement === 'string' ? viewState.video_placement : 'generic',
+    after_video: true
+  };
+}
+
+function buildTriggerAttributes(video, { placement, locale, modelSlug = null }) {
+  return [
+    'type="button"',
+    'data-instruction-video-open="true"',
+    `data-video-key="${escapeHtml(video.key)}"`,
+    `data-video-id="${escapeHtml(video.youtubeId)}"`,
+    `data-video-placement="${escapeHtml(placement)}"`,
+    `data-video-locale="${escapeHtml(locale)}"`,
+    modelSlug ? `data-video-model="${escapeHtml(modelSlug)}"` : '',
+    'aria-haspopup="dialog"'
+  ].filter(Boolean).join(' ');
+}
+
+/**
+ * Render the visible trigger for a placement.
+ * Variants:
+ * - "link": compact button for the serial-number search input.
+ * - "inline": compact button inside the add-machine modal.
+ * - "card": 9:16 thumbnail card for model and serial-information pages.
+ *
+ * Never renders an iframe or autoplaying element.
+ */
+export function renderInstructionVideoTriggerHtml({
+  video: videoRef = DEFAULT_VIDEO_KEY,
+  locale = 'nl-NL',
+  placement = 'generic',
+  variant = 'link',
+  modelSlug = null
+} = {}) {
+  const video = getInstructionVideo(videoRef);
+  if (!video) return '';
+  const normalizedLocale = normalizeInstructionVideoLocale(locale);
+  const copy = getInstructionVideoCopy(normalizedLocale);
+  const attrs = buildTriggerAttributes(video, { placement, locale: normalizedLocale, modelSlug });
+  const isoDate = video.uploadDate ? ` data-video-published="${escapeHtml(video.uploadDate)}"` : '';
+
+  if (variant === 'card') {
+    return `<button ${attrs} class="stihl-video-card" aria-label="${escapeHtml(copy.playAria)}"${isoDate}>
+      <span class="stihl-video-card-thumb" data-video-aspect="9:16">
+        <img src="${escapeHtml(video.localThumbnailPath)}" alt="" width="${video.thumbnailWidth}" height="${video.thumbnailHeight}" loading="lazy" decoding="async">
+        <span class="stihl-video-card-play" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
+      </span>
+      <span class="stihl-video-card-copy">
+        <span class="stihl-video-card-eyebrow">${escapeHtml(copy.eyebrow)}</span>
+        <span class="stihl-video-card-title">${escapeHtml(copy.triggerLabel)}</span>
+        <span class="stihl-video-card-scope">${escapeHtml(copy.scopeNote)}</span>
+        ${copy.languageNotice ? `<span class="stihl-video-card-lang">${escapeHtml(copy.languageNotice)}</span>` : ''}
+        <span class="stihl-video-card-cta"><svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg> ${escapeHtml(copy.playLabel)}</span>
+      </span>
+    </button>`;
+  }
+
+  const extraClass = variant === 'inline' ? ' stihl-video-trigger--inline' : '';
+  const wrapClass = variant === 'inline' ? 'stihl-video-trigger-wrap stihl-video-trigger-wrap--inline' : 'stihl-video-trigger-wrap';
+  return `<span class="${wrapClass}" data-instruction-video-trigger-wrap="true">
+      <button ${attrs} class="stihl-video-trigger${extraClass}" aria-label="${escapeHtml(copy.triggerAria)}"${isoDate}>
+        <span class="stihl-video-trigger-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
+        <span>${escapeHtml(copy.triggerLabel)}</span>
+      </button>
+      ${copy.languageNotice ? `<span class="stihl-video-trigger-note">${escapeHtml(copy.languageNotice)}</span>` : ''}
+    </span>`;
+}
+
+/**
+ * Schema.org VideoObject with only verified metadata. Duration is omitted
+ * because YouTube did not expose a verified value.
+ */
+export function renderInstructionVideoJsonLd({ video: videoRef = DEFAULT_VIDEO_KEY, locale = 'nl-NL' } = {}) {
+  const video = getInstructionVideo(videoRef);
+  if (!video) return null;
+  const normalizedLocale = normalizeInstructionVideoLocale(locale);
+  const copy = getInstructionVideoCopy(normalizedLocale);
+  const node = {
+    '@type': 'VideoObject',
+    '@id': `${SITE_ORIGIN}/#video-${video.youtubeId}`,
+    name: video.youtubeTitle,
+    description: video.description[normalizedLocale === 'de-DE' ? 'de' : 'nl'],
+    thumbnailUrl: [video.thumbnailUrl],
+    uploadDate: video.uploadDate,
+    embedUrl: video.embedUrl,
+    url: video.watchUrl,
+    sameAs: [video.canonicalWatchUrl],
+    inLanguage: video.inLanguage,
+    publisher: {
+      '@type': 'Organization',
+      name: 'STIHLDecoder',
+      url: `${SITE_ORIGIN}/`
+    },
+    isPartOf: { '@id': `${SITE_ORIGIN}/#website` },
+    about: video.modelNames.map((name) => ({ '@type': 'Thing', name: `STIHL ${name}` })),
+    potentialAction: {
+      '@type': 'WatchAction',
+      target: video.watchUrl
+    },
+    text: copy.scopeNote
+  };
+  return {
+    '@context': 'https://schema.org',
+    ...node
+  };
+}
+
+/**
+ * Append the VideoObject node to an existing JSON-LD graph. Returns the same
+ * object so callers can pass it straight to SeoMeta.
+ */
+export function appendInstructionVideoJsonLd(jsonLdData, options = {}) {
+  if (!jsonLdData || typeof jsonLdData !== 'object') return jsonLdData;
+  const node = renderInstructionVideoJsonLd(options);
+  if (!node) return jsonLdData;
+  const { '@context': _context, ...entity } = node;
+  if (!Array.isArray(jsonLdData['@graph'])) jsonLdData['@graph'] = [];
+  const alreadyPresent = jsonLdData['@graph'].some((entry) => entry && entry['@type'] === 'VideoObject' && entry['@id'] === entity['@id']);
+  if (!alreadyPresent) jsonLdData['@graph'].push(entity);
+  return jsonLdData;
+}
+
+function readHtmlAttribute(attributes, name) {
+  const match = String(attributes || '').match(new RegExp(`\\b${name}="([^"]*)"`, 'i'));
+  return match ? match[1] : null;
+}
+
+function renderJsonLdScript(videoRef, locale) {
+  const data = renderInstructionVideoJsonLd({ video: videoRef, locale });
+  if (!data) return '';
+  return `<script type="application/ld+json">\n${JSON.stringify(data, null, 2)}\n</script>`;
+}
+
+/**
+ * Server-side upgrade for static HTML (homepage):
+ * - replaces data-instruction-video-mount placeholders with the real trigger
+ * - replaces the JSON-LD marker with the VideoObject block
+ * - adds the deferred module script when a trigger is present
+ * Idempotent: calling it twice does not duplicate the script or JSON-LD.
+ */
+export function injectInstructionVideoIntoHtml(html) {
+  if (typeof html !== 'string' || !html) return html;
+  let output = html;
+
+  output = output.replace(
+    /<div\s+([^>]*data-instruction-video-mount="[^"]+"[^>]*)>\s*<\/div>/gi,
+    (match, attributes) => {
+      const videoRef = readHtmlAttribute(attributes, 'data-instruction-video-mount') || DEFAULT_VIDEO_KEY;
+      const placement = readHtmlAttribute(attributes, 'data-instruction-video-placement') || 'generic';
+      const locale = readHtmlAttribute(attributes, 'data-instruction-video-locale') || 'nl-NL';
+      const variant = readHtmlAttribute(attributes, 'data-instruction-video-variant') || 'link';
+      const modelSlug = readHtmlAttribute(attributes, 'data-instruction-video-model');
+      return renderInstructionVideoTriggerHtml({ video: videoRef, placement, locale, variant, modelSlug });
+    }
+  );
+
+  if (output.includes(INSTRUCTION_VIDEO_JSONLD_MARKER)) {
+    output = output.replace(INSTRUCTION_VIDEO_JSONLD_MARKER, renderJsonLdScript(DEFAULT_VIDEO_KEY, 'nl-NL'));
+  }
+
+  const needsAssets = output.includes('data-instruction-video-open="true"');
+  const hasScript = output.includes(`${INSTRUCTION_VIDEO_SCRIPT_ATTR}="1"`);
+  const hasStyles = output.includes('data-stihl-instruction-video-css="1"');
+  if (needsAssets) {
+    const tags = [
+      !hasStyles ? `<link rel="stylesheet" href="${INSTRUCTION_VIDEO_STYLESHEET_PATH}?v=instruction-video-1" data-stihl-instruction-video-css="1">` : '',
+      !hasScript ? `<script type="module" src="/src/components/InstructionVideo.js?v=instruction-video-1" ${INSTRUCTION_VIDEO_SCRIPT_ATTR}="1"></script>` : ''
+    ].filter(Boolean).join('\n  ');
+    if (tags) {
+      if (output.includes('</head>')) {
+        output = output.replace('</head>', `  ${tags}\n</head>`);
+      } else if (output.includes('</body>')) {
+        output = output.replace('</body>', `  ${tags}\n</body>`);
+      } else {
+        output += `\n${tags}`;
+      }
+    }
+  }
+
+  return output;
+}
+
+export function buildInstructionVideoScriptTag() {
+  return `<script type="module" src="/src/components/InstructionVideo.js?v=instruction-video-1" ${INSTRUCTION_VIDEO_SCRIPT_ATTR}="1"></script>`;
+}
+
+/* --------------------------------------------------------------------------
+ * Browser behaviour
+ * ------------------------------------------------------------------------ */
+
+function readConsent() {
+  if (typeof window === 'undefined') return null;
+  try {
+    const stored = window.localStorage.getItem(INSTRUCTION_VIDEO_CONSENT_KEY);
+    if (stored) return stored;
+  } catch {
+    // Fall through to the cookie mirror used by SiteAnalytics.js.
+  }
+  try {
+    const match = document.cookie.match(new RegExp(`(?:^|;\\s*)${INSTRUCTION_VIDEO_CONSENT_KEY}=([^;]+)`));
+    return match ? decodeURIComponent(match[1]) : null;
+  } catch {
+    return null;
+  }
+}
+
+function readViewState() {
+  if (typeof window === 'undefined') return null;
+  try {
+    const raw = window.sessionStorage.getItem(INSTRUCTION_VIDEO_SESSION_KEY);
+    return raw ? JSON.parse(raw) : null;
+  } catch {
+    return null;
+  }
+}
+
+function writeViewState(state) {
+  if (typeof window === 'undefined') return;
+  try {
+    window.sessionStorage.setItem(INSTRUCTION_VIDEO_SESSION_KEY, JSON.stringify(state));
+  } catch {
+    // Session storage may be unavailable (private mode); analytics still runs per page.
+  }
+}
+
+function pageLocale() {
+  if (typeof window === 'undefined') return 'nl-NL';
+  return window.location.pathname === '/de' || window.location.pathname.startsWith('/de/') ? 'de-DE' : 'nl-NL';
+}
+
+function isSerialLikeInput(value) {
+  const normalized = String(value || '').replace(/\s+/g, '');
+  return /^\d{7,12}$/.test(normalized);
+}
+
+function sendVideoEvent(eventName, params) {
+  if (typeof window === 'undefined') return;
+  const safe = sanitizeInstructionVideoAnalyticsParams({
+    ...params,
+    page_path: params?.page_path || window.location.pathname || '/',
+    locale: params?.locale || pageLocale(),
+    market: params?.market || (pageLocale() === 'de-DE' ? 'DE' : 'NL')
+  });
+  // Never forward anything except the allowlisted video fields.
+  if (typeof window.trackStihlEvent === 'function') {
+    window.trackStihlEvent(eventName, safe);
+  }
+}
+
+function buildModalHtml(video, locale) {
+  const copy = getInstructionVideoCopy(locale);
+  return `<div class="stihl-video-dialog" role="document">
+    <div class="stihl-video-dialog-head">
+      <div class="stihl-video-dialog-heading">
+        <p class="stihl-video-eyebrow">${escapeHtml(copy.eyebrow)}</p>
+        <h2 id="stihl-video-modal-title" class="stihl-video-title">${escapeHtml(copy.modalTitle)}</h2>
+        <p class="stihl-video-subtitle">${escapeHtml(copy.modalSubtitle)}</p>
+      </div>
+      <button type="button" class="stihl-video-close" data-video-close aria-label="${escapeHtml(copy.closeLabel)}">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+    <div class="stihl-video-stage" data-video-stage="facade" data-video-aspect="9:16" style="aspect-ratio: 9 / 16;">
+      <button type="button" class="stihl-video-poster" data-video-play aria-label="${escapeHtml(copy.playAria)}">
+        <img class="stihl-video-poster-img" src="${escapeHtml(video.localThumbnailPath)}" alt="" width="${video.thumbnailWidth}" height="${video.thumbnailHeight}" decoding="async">
+        <span class="stihl-video-poster-shade" aria-hidden="true"></span>
+        <span class="stihl-video-play-circle" aria-hidden="true"><svg viewBox="0 0 24 24" width="30" height="30" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
+        <span class="stihl-video-poster-label">${escapeHtml(copy.playLabel)}</span>
+      </button>
+    </div>
+    <p class="stihl-video-consent-note hidden" data-video-consent-note role="status">${escapeHtml(copy.consentDenied)}</p>
+    <div class="stihl-video-after">
+      ${copy.languageNotice ? `<p class="stihl-video-language-note" data-video-language-note="true">${escapeHtml(copy.languageNotice)}</p>` : ''}
+      <p class="stihl-video-scope" data-video-scope-note="true">${escapeHtml(copy.scopeNote)}</p>
+      <a class="stihl-video-followup" href="${escapeHtml(copy.followUpHref)}" data-video-followup="true" aria-label="${escapeHtml(copy.followUpAria)}">
+        <span>${escapeHtml(copy.followUp)}</span>
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+      <a class="stihl-video-youtube-link" href="${escapeHtml(video.watchUrl)}" target="_blank" rel="noopener noreferrer" aria-label="${escapeHtml(copy.youtubeLinkAria)}">${escapeHtml(copy.youtubeLink)} ↗</a>
+    </div>
+  </div>`;
+}
+
+/**
+ * Initialise modal, facade, follow-up hooks and window.stihlInstructionVideo.
+ * Safe to call multiple times and safe during SSR (no-op without window).
+ */
+export function initInstructionVideoClient() {
+  if (typeof window === 'undefined' || typeof document === 'undefined') return;
+  if (window.__stihlInstructionVideoInitialized) return;
+  window.__stihlInstructionVideoInitialized = true;
+
+  let modalEl = null;
+  let active = null;
+  let lastFocused = null;
+  let previousBodyOverflow = '';
+
+  function ensureModal() {
+    if (modalEl && modalEl.isConnected) return modalEl;
+    modalEl = document.getElementById(INSTRUCTION_VIDEO_MODAL_ID);
+    if (!modalEl) {
+      modalEl = document.createElement('div');
+      modalEl.id = INSTRUCTION_VIDEO_MODAL_ID;
+      modalEl.className = 'stihl-video-modal hidden';
+      modalEl.setAttribute('role', 'dialog');
+      modalEl.setAttribute('aria-modal', 'true');
+      modalEl.setAttribute('aria-labelledby', 'stihl-video-modal-title');
+      modalEl.setAttribute('data-instruction-video-modal', 'true');
+      document.body.appendChild(modalEl);
+    }
+    return modalEl;
+  }
+
+  function markVideoStarted(video, placement, locale) {
+    if (!active) return;
+    if (active.startTracked) return;
+    active.startTracked = true;
+    writeViewState({
+      video_id: video.youtubeId,
+      video_key: video.key,
+      video_placement: placement,
+      started_at: Date.now()
+    });
+    sendVideoEvent('instruction_video_start', {
+      video_id: video.youtubeId,
+      video_key: video.key,
+      video_placement: placement,
+      section_context: 'instruction_video_start',
+      locale,
+      model_slug: active.modelSlug || undefined
+    });
+  }
+
+  function sendYouTubeCommand(iframe, func, args = []) {
+    try {
+      iframe.contentWindow?.postMessage(JSON.stringify({ event: 'command', func, args }), 'https://www.youtube-nocookie.com');
+    } catch {
+      // The visitor can still use the native player controls.
+    }
+  }
+
+  function loadPlayer(modal, video, locale) {
+    const copy = getInstructionVideoCopy(locale);
+    const stage = modal.querySelector('[data-video-stage]');
+    if (!stage) return;
+
+    if (!canLoadEmbed(readConsent())) {
+      const notice = modal.querySelector('[data-video-consent-note]');
+      if (notice) notice.classList.remove('hidden');
+      return;
+    }
+
+    const iframe = document.createElement('iframe');
+    iframe.className = 'stihl-video-iframe';
+    iframe.title = video.youtubeTitle;
+    iframe.setAttribute('frameborder', '0');
+    iframe.setAttribute('allow', 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share');
+    iframe.setAttribute('allowfullscreen', '');
+    iframe.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
+    iframe.loading = 'eager';
+    iframe.src = `${video.embedUrl}?autoplay=0&enablejsapi=1&playsinline=1&rel=0&modestbranding=1&origin=${encodeURIComponent(window.location.origin)}`;
+
+    let playRequested = false;
+    iframe.addEventListener('load', () => {
+      if (playRequested) return;
+      playRequested = true;
+      // Explicit click already happened: ask the loaded player to start.
+      sendYouTubeCommand(iframe, 'playVideo');
+    });
+
+    stage.classList.add('is-player');
+    stage.setAttribute('data-video-stage', 'player');
+    stage.replaceChildren(iframe);
+
+    // A click on the poster is the explicit start action. The YouTube state
+    // message below is a fallback for clicks inside the native player.
+    if (active) markVideoStarted(video, active.placement, locale);
+
+    // Keep the modal restore target stable and make sure assistive tech is
+    // informed that playback was initiated by the visitor.
+    stage.setAttribute('aria-label', copy.playLabel);
+  }
+
+  function openModal(trigger) {
+    const videoRef = trigger?.getAttribute('data-video-key') || DEFAULT_VIDEO_KEY;
+    const video = getInstructionVideo(videoRef);
+    if (!video) return;
+    const locale = normalizeInstructionVideoLocale(trigger?.getAttribute('data-video-locale') || pageLocale());
+    const placement = trigger?.getAttribute('data-video-placement') || 'generic';
+    const modelSlug = trigger?.getAttribute('data-video-model') || null;
+
+    const modal = ensureModal();
+    lastFocused = trigger || document.activeElement;
+    active = { video, placement, locale, modelSlug, startTracked: false };
+    modal.innerHTML = buildModalHtml(video, locale);
+    modal.classList.remove('hidden');
+    modal.classList.add('is-open');
+    modal.setAttribute('aria-hidden', 'false');
+    previousBodyOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+
+    sendVideoEvent('instruction_video_open', {
+      video_id: video.youtubeId,
+      video_key: video.key,
+      video_placement: placement,
+      section_context: 'instruction_video_open',
+      model_slug: modelSlug || undefined,
+      locale
+    });
+
+    const playButton = modal.querySelector('[data-video-play]');
+    if (playButton) playButton.focus({ preventScroll: true });
+  }
+
+  function closeModal({ restoreFocus = true } = {}) {
+    if (!modalEl) return;
+    modalEl.classList.add('hidden');
+    modalEl.classList.remove('is-open');
+    modalEl.setAttribute('aria-hidden', 'true');
+    modalEl.innerHTML = '';
+    document.body.style.overflow = previousBodyOverflow;
+    active = null;
+    if (restoreFocus && lastFocused && typeof lastFocused.focus === 'function' && lastFocused.isConnected) {
+      lastFocused.focus({ preventScroll: true });
+    }
+    lastFocused = null;
+  }
+
+  function afterVideoContext() {
+    return deriveAfterVideoContext(readViewState(), Date.now());
+  }
+
+  function notifySerialSearch() {
+    const context = afterVideoContext();
+    if (!context) return false;
+    sendVideoEvent('serial_search_after_video', {
+      ...context,
+      section_context: 'serial_search_after_video',
+      action_context: 'after_instruction_video'
+    });
+    return true;
+  }
+
+  document.addEventListener('click', (event) => {
+    const target = event.target instanceof Element ? event.target : null;
+    if (!target) return;
+
+    const opener = target.closest('[data-instruction-video-open]');
+    if (opener) {
+      event.preventDefault();
+      openModal(opener);
+      return;
+    }
+
+    if (target.closest('[data-video-close]')) {
+      event.preventDefault();
+      closeModal();
+      return;
+    }
+
+    if (modalEl && target === modalEl) {
+      closeModal();
+      return;
+    }
+
+    const playButton = target.closest('[data-video-play]');
+    if (playButton && active) {
+      event.preventDefault();
+      loadPlayer(modalEl, active.video, active.locale);
+      return;
+    }
+
+    if (target.closest('[data-video-followup]')) {
+      // Let the link navigate or scroll, but stop playback and release scroll lock.
+      closeModal({ restoreFocus: false });
+    }
+  });
+
+  document.addEventListener('keydown', (event) => {
+    if (!modalEl || modalEl.classList.contains('hidden')) return;
+    if (event.key === 'Escape') {
+      event.preventDefault();
+      closeModal();
+      return;
+    }
+    if (event.key === 'Tab') {
+      const focusable = Array.from(modalEl.querySelectorAll('button, a[href], iframe, [tabindex]:not([tabindex="-1"])'))
+        .filter((element) => !element.disabled && element.getAttribute('aria-hidden') !== 'true');
+      if (focusable.length === 0) return;
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      }
+    }
+  });
+
+  window.addEventListener('message', (event) => {
+    if (!event.origin || !/^https:\/\/(www\.)?youtube(-nocookie)?\.com$/.test(event.origin)) return;
+    let data = event.data;
+    if (typeof data === 'string') {
+      try { data = JSON.parse(data); } catch { return; }
+    }
+    if (!data || data.event !== 'onStateChange' || data.info !== 1) return;
+    if (!active) return;
+    markVideoStarted(active.video, active.placement, active.locale);
+  });
+
+  // German decoder uses a plain GET form. Count a serial-like lookup only
+  // when the visitor watched the instruction video earlier in this session.
+  document.addEventListener('submit', (event) => {
+    const form = event.target;
+    if (!(form instanceof HTMLFormElement)) return;
+    const action = form.getAttribute('action') || '';
+    if (action === '/de/seriennummer/') {
+      const input = form.querySelector('input[name="nr"]');
+      if (input && isSerialLikeInput(input.value)) {
+        notifySerialSearch();
+      }
+    }
+  }, true);
+
+  window.stihlInstructionVideo = {
+    open(videoRef = DEFAULT_VIDEO_KEY, options = {}) {
+      const video = getInstructionVideo(videoRef);
+      if (!video) return false;
+      const locale = normalizeInstructionVideoLocale(options.locale || pageLocale());
+      const placement = options.placement || 'generic';
+      const modal = ensureModal();
+      lastFocused = document.activeElement;
+      active = { video, placement, locale, modelSlug: options.modelSlug || null, startTracked: false };
+      modal.innerHTML = buildModalHtml(video, locale);
+      modal.classList.remove('hidden');
+      modal.classList.add('is-open');
+      modal.setAttribute('aria-hidden', 'false');
+      previousBodyOverflow = document.body.style.overflow;
+      document.body.style.overflow = 'hidden';
+      sendVideoEvent('instruction_video_open', {
+        video_id: video.youtubeId,
+        video_key: video.key,
+        video_placement: placement,
+        section_context: 'instruction_video_open',
+        locale
+      });
+      modal.querySelector('[data-video-play]')?.focus({ preventScroll: true });
+      return true;
+    },
+    close() {
+      closeModal();
+    },
+    notifySerialSearch,
+    getAfterVideoContext: afterVideoContext,
+    getVideo: getInstructionVideo,
+    findInstructionVideos,
+    findInstructionVideosForModel
+  };
+}
+
+// Auto-initialise in the browser only. In Node (tests/SSR) this is a no-op.
+if (typeof window !== 'undefined' && typeof document !== 'undefined') {
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initInstructionVideoClient, { once: true });
+  } else {
+    initInstructionVideoClient();
+  }
+}

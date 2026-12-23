@@ -65,7 +65,10 @@ export const EVENT_TYPES = {
   AMAZON_VERIFIED_PRODUCT_CLICK: 'amazon_verified_product_click',
   EBAY_SEARCH_FALLBACK_CLICK: 'ebay_search_fallback_click',
   EBAY_VERIFIED_PRODUCT_CLICK: 'ebay_verified_product_click',
-  MODEL_PAGE_VIEW: 'model_page_view'
+  MODEL_PAGE_VIEW: 'model_page_view',
+  INSTRUCTION_VIDEO_OPEN: 'instruction_video_open',
+  INSTRUCTION_VIDEO_START: 'instruction_video_start',
+  SERIAL_SEARCH_AFTER_VIDEO: 'serial_search_after_video'
 };
 
 export const WHITELISTED_METADATA_KEYS = [
@@ -124,6 +127,10 @@ export const WHITELISTED_METADATA_KEYS = [
   'visitor_country',
   'visitor_country_source',
   'action_context',
+  'video_id',
+  'video_key',
+  'video_placement',
+  'after_video',
   'has_official_intervals'
 ];
 
