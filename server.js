@@ -230,6 +230,8 @@ const PUBLIC_PREFIXES = ['/css/'];
 const PUBLIC_EXACT_FILES = new Set([
   '/components/tools/GietklokHelper.js',
   '/src/components/StihlPassportGenerator.js',
+  '/src/components/InstructionVideo.js',
+  '/src/assets/instruction-video-serial-ms391-ms311.jpg',
   '/src/components/MachineDossierManager.js',
   '/src/components/AnalyticsTracker.js',
   '/src/components/SiteAnalytics.js',
@@ -785,9 +787,10 @@ const server = http.createServer(async (req, res) => {
     }
 
     const result = await handleDecodeApiV1(bodyObj, database);
+    // Privacy: never log the submitted serial number or query input.
     logStihlEvent(
       EVENT_TYPES.DECODER_USED,
-      { model: bodyObj.serialNumber || bodyObj.serial_number || bodyObj.code || null },
+      { page_path: '/api/v1/decode', action_context: 'decoder_v1' },
       req.headers['user-agent']
     );
     res.writeHead(result.statusCode, { 'Content-Type': 'application/json', 'Access-Control-Allow-Origin': '*' });
@@ -856,7 +859,8 @@ const server = http.createServer(async (req, res) => {
     const options = confirmedModel ? { confirmedModel } : {};
 
     const result = decodeStihlCode(code, database, options);
-    logStihlEvent(EVENT_TYPES.DECODER_USED, { input: code, success: result.success }, req.headers['user-agent']);
+    // Privacy: the submitted code/serial stays out of analytics metadata.
+    logStihlEvent(EVENT_TYPES.DECODER_USED, { page_path: '/api/decode', action_context: 'decoder' }, req.headers['user-agent']);
     res.writeHead(200, { 'Content-Type': 'application/json', 'Access-Control-Allow-Origin': '*' });
     res.end(JSON.stringify(result));
     return;
@@ -1654,7 +1658,10 @@ const server = http.createServer(async (req, res) => {
         EVENT_TYPES.MACHINEGARAGE_AFFILIATE_CLICK,
         EVENT_TYPES.MACHINEGARAGE_PART_SAVED,
         EVENT_TYPES.MACHINEGARAGE_PART_WATCH,
-        EVENT_TYPES.MACHINEGARAGE_WATCH_AVAILABILITY
+        EVENT_TYPES.MACHINEGARAGE_WATCH_AVAILABILITY,
+        EVENT_TYPES.INSTRUCTION_VIDEO_OPEN,
+        EVENT_TYPES.INSTRUCTION_VIDEO_START,
+        EVENT_TYPES.SERIAL_SEARCH_AFTER_VIDEO
       ]);
 
       const rawType = String(data.event_type || data.eventType || '').trim().toLowerCase();
@@ -1684,6 +1691,16 @@ const server = http.createServer(async (req, res) => {
       const cleanActionContext = typeof data.action_context === 'string'
         ? data.action_context.trim().slice(0, 64)
         : null;
+      const cleanVideoId = typeof data.video_id === 'string' && /^[a-zA-Z0-9_-]{6,32}$/.test(data.video_id.trim())
+        ? data.video_id.trim()
+        : null;
+      const cleanVideoKey = typeof data.video_key === 'string' && /^[a-z0-9-]{2,64}$/i.test(data.video_key.trim())
+        ? data.video_key.trim().toLowerCase()
+        : null;
+      const cleanVideoPlacement = typeof data.video_placement === 'string' && /^[a-z0-9_-]{2,64}$/i.test(data.video_placement.trim())
+        ? data.video_placement.trim().toLowerCase()
+        : null;
+      const afterVideo = data.after_video === true ? true : undefined;
 
       // Phase 137: deterministic event_id per day/part/model/market/action makes
       // repeated clicks or double sends collapse in the existing INSERT OR IGNORE.
@@ -1710,6 +1727,10 @@ const server = http.createServer(async (req, res) => {
         source_page: typeof data.source_page === 'string' && data.source_page.startsWith('/') ? data.source_page.slice(0, 120) : eventPagePath,
         section_context: typeof data.section_context === 'string' ? data.section_context.trim().slice(0, 64) : null,
         action_context: cleanActionContext,
+        video_id: cleanVideoId,
+        video_key: cleanVideoKey,
+        video_placement: cleanVideoPlacement,
+        after_video: afterVideo,
         event_id: deterministicEventId || undefined,
         has_official_intervals: typeof data.has_official_intervals === 'boolean' ? data.has_official_intervals : undefined,
         site_language: eventSiteLang,

@@ -7,6 +7,7 @@ import { PRIMARY_ORIGIN } from '../config.js';
 import { renderBreadcrumbsHtml } from './Breadcrumbs.js';
 import { renderSeoMeta } from './SeoMeta.js';
 import { buildStructuredData } from './StructuredData.js';
+import { appendInstructionVideoJsonLd, renderInstructionVideoTriggerHtml } from './InstructionVideo.js';
 import { getStructuredGuide } from '../content/guides/index.js';
 import { resolveGuideSource, getDeclaredSourceId } from '../guideSourceResolver.js';
 import { renderAffiliateDisclosureHtml } from '../affiliate/AffiliateDisclosure.js';
@@ -77,6 +78,15 @@ export function renderGuidePageHtml(guide, database, baseUrl = PRIMARY_ORIGIN) {
     url: canonicalUrl
   });
 
+  const serialLocationVideoHtml = isSerialLocations
+    ? `<section data-instruction-video-section="guide" aria-label="Instructievideo serienummer" class="max-w-3xl">
+        ${renderInstructionVideoTriggerHtml({ locale: 'nl-NL', placement: 'serial_location_guide', variant: 'card' })}
+      </section>`
+    : '';
+  if (isSerialLocations) {
+    appendInstructionVideoJsonLd(jsonLdData, { locale: 'nl-NL' });
+  }
+
   const seoMetaHtml = renderSeoMeta({
     title: `${guideToUse.title} | STIHLDecoder Kennisbank`,
     description: guideToUse.metaDescription || guideToUse.description,
@@ -132,6 +142,8 @@ export function renderGuidePageHtml(guide, database, baseUrl = PRIMARY_ORIGIN) {
         ${guideToUse.metaDescription || guideToUse.description}
       </p>
     </header>
+
+    ${serialLocationVideoHtml}
 
     ${isSerialLocations
       ? renderSerialLocationGuideBody()

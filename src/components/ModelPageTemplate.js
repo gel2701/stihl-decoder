@@ -5,6 +5,7 @@
 
 import fs from 'fs';
 import { buildStructuredData } from './StructuredData.js';
+import { appendInstructionVideoJsonLd, getInstructionVideoForModel, renderInstructionVideoTriggerHtml } from './InstructionVideo.js';
 import { renderSeoMeta } from './SeoMeta.js';
 import { renderBreadcrumbsHtml } from './Breadcrumbs.js';
 import { getRelatedModels, renderRelatedModelsHtml } from './RelatedModels.js';
@@ -350,6 +351,17 @@ export function renderModelPageHtml(model, database, baseUrl = PRIMARY_ORIGIN) {
     faqItems: seoProfile?.faqs || []
   });
 
+  // Instruction video only for models confirmed in the video (MS 391 and MS 311).
+  const instructionVideo = getInstructionVideoForModel(slug, { topic: 'serial-number' });
+  if (instructionVideo) {
+    appendInstructionVideoJsonLd(jsonLdData, { video: instructionVideo.key, locale: 'nl-NL' });
+  }
+  const instructionVideoSectionHtml = instructionVideo
+    ? `<section data-instruction-video-section="model" aria-label="Instructievideo serienummer" class="max-w-3xl">
+        ${renderInstructionVideoTriggerHtml({ video: instructionVideo.key, locale: 'nl-NL', placement: 'model_page', variant: 'card', modelSlug: slug })}
+      </section>`
+    : '';
+
   const metaTitle = seoProfile?.metaTitle
     || (hasParts
       ? `STIHL ${model.model_name} Serienummer Decoder, Bouwjaar, Onderdelen & Specificaties | STIHLDecoder`
@@ -575,6 +587,8 @@ export function renderModelPageHtml(model, database, baseUrl = PRIMARY_ORIGIN) {
         </div>
       </div>
     </section>
+
+    ${instructionVideoSectionHtml}
 
     ${renderModelKnowledgeBlockHtml(model, database, {
       hasParts,

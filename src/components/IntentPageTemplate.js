@@ -3,6 +3,7 @@
  */
 
 import { buildStructuredData } from './StructuredData.js';
+import { appendInstructionVideoJsonLd, renderInstructionVideoTriggerHtml } from './InstructionVideo.js';
 import { renderSeoMeta } from './SeoMeta.js';
 import { renderBreadcrumbsHtml } from './Breadcrumbs.js';
 import { getModelVerificationSummary } from '../canonicalData.js';
@@ -31,6 +32,9 @@ export function renderIntentPageHtml(intent, database, baseUrl = PRIMARY_ORIGIN)
     breadcrumbs,
     url: canonicalUrl
   });
+  if (intent.slug === 'stihl-paspoort') {
+    appendInstructionVideoJsonLd(jsonLdData, { locale: 'nl-NL' });
+  }
 
   const seoMetaHtml = renderSeoMeta({
     title: `${intent.title} | STIHLDecoder`,
@@ -598,6 +602,9 @@ ${topHeaderMarkup}
           <label for="input-serial" class="block font-bold text-neutral-300 mb-1">Serienummer (optioneel) - Je kunt dit ook later toevoegen</label>
           <input type="text" id="input-serial" maxlength="30" placeholder="bv. 184592301" class="w-full bg-neutral-950 border border-neutral-700 rounded-xl px-3 py-2.5 text-white font-mono placeholder-neutral-500 focus:outline-none focus:border-orange-500">
           <span class="block text-2xs text-neutral-400 mt-1">Blijft uitsluitend lokaal opgeslagen als gebruikersinvoer.</span>
+          <div class="mt-2" data-instruction-video-passport-add="1">
+            ${renderInstructionVideoTriggerHtml({ locale: isGermanLocale ? 'de-DE' : 'nl-NL', placement: 'passport_add_machine', variant: 'inline' })}
+          </div>
         </div>
 
         <div>
@@ -3833,12 +3840,14 @@ ${!isGermanLocale ? `        if (!IS_GERMAN_LOCALE) {
         if (saveBtn) saveBtn.textContent = '✓ Opgeslagen in Mijn Machines';
         showModelPassportMessage('Opgeslagen in Mijn Machines. U vindt de machine terug in de lijst met de knop "Paspoort bekijken".', 'ok');
         if (window.trackStihlEvent) {
-          window.trackStihlEvent('passport_saved', { placement: 'model_only' });
+          const videoContext = (typeof window !== 'undefined' && window.stihlInstructionVideo?.getAfterVideoContext?.()) || {};
+          window.trackStihlEvent('passport_saved', { placement: 'model_only', ...videoContext });
           if (!wasAlreadySaved) {
             window.trackStihlEvent('machine_added', {
               model_slug: activeModelPassport?.identity?.model_slug || null,
               action_context: 'model_only',
-              section_context: 'machinegarage'
+              section_context: 'machinegarage',
+              ...videoContext
             });
           }
         }
@@ -4626,8 +4635,9 @@ ${!isGermanLocale ? `      const detailStopHelingLink = document.getElementById(
           document.getElementById('form-add-machine').reset();
           renderDossierList();
           if (!editId) {
-            window.trackStihlEvent?.('machine_added', { model_slug: modelSlug, action_context: 'passport_hub', section_context: 'machinegarage' });
-            window.trackStihlEvent?.('passport_created', { placement: 'passport_hub', serial_present: Boolean(serial), model_slug: modelSlug, action_context: 'passport_hub', section_context: 'machinegarage' });
+            const videoContext = (typeof window !== 'undefined' && window.stihlInstructionVideo?.getAfterVideoContext?.()) || {};
+            window.trackStihlEvent?.('machine_added', { model_slug: modelSlug, action_context: 'passport_hub', section_context: 'machinegarage', ...videoContext });
+            window.trackStihlEvent?.('passport_created', { placement: 'passport_hub', serial_present: Boolean(serial), model_slug: modelSlug, action_context: 'passport_hub', section_context: 'machinegarage', ...videoContext });
           }
           if (createdDossierId) openPassportModal(createdDossierId);
         } catch (err) {
@@ -5306,8 +5316,9 @@ ${!isGermanLocale ? `      const detailStopHelingLink = document.getElementById(
             return;
           }
           finalDossierId = created.dossier_id;
-          window.trackStihlEvent?.('machine_added', { model_slug: modelSlug, action_context: 'purchase_proof_pilot' });
-          window.trackStihlEvent?.('passport_created', { model_slug: modelSlug, action_context: 'purchase_proof_pilot' });
+          const videoContext = (typeof window !== 'undefined' && window.stihlInstructionVideo?.getAfterVideoContext?.()) || {};
+          window.trackStihlEvent?.('machine_added', { model_slug: modelSlug, action_context: 'purchase_proof_pilot', ...videoContext });
+          window.trackStihlEvent?.('passport_created', { model_slug: modelSlug, action_context: 'purchase_proof_pilot', ...videoContext });
         }
 
         const effectivePurchaseDate = confirmedDate || parsed.extracted_purchase_date || null;

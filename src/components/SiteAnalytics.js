@@ -82,6 +82,12 @@
     machinegarage_part_saved: true,
     machinegarage_part_watch: true,
     machinegarage_watch_availability: true,
+    instruction_video_open: true,
+    instruction_video_start: true,
+    serial_search_after_video: true,
+    INSTRUCTION_VIDEO_OPEN: 'instruction_video_open',
+    INSTRUCTION_VIDEO_START: 'instruction_video_start',
+    SERIAL_SEARCH_AFTER_VIDEO: 'serial_search_after_video',
     MACHINE_ADDED: 'machine_added',
     PASSPORT_CREATED: 'passport_created',
     PASSPORT_EXPORTED: 'passport_exported',
@@ -108,6 +114,10 @@
         source_page: (params && params.source_page) || window.location.pathname || '/',
         section_context: params && params.section_context ? String(params.section_context).slice(0, 64) : null,
         action_context: params && params.action_context ? String(params.action_context).slice(0, 64) : null,
+        video_id: params && params.video_id ? String(params.video_id).slice(0, 32) : null,
+        video_key: params && params.video_key ? String(params.video_key).slice(0, 64) : null,
+        video_placement: params && params.video_placement ? String(params.video_placement).slice(0, 64) : null,
+        after_video: params && params.after_video === true ? true : undefined,
         has_official_intervals: params && params.has_official_intervals !== undefined ? Boolean(params.has_official_intervals) : undefined,
         visibility_state: document.visibilityState || 'visible'
       };
