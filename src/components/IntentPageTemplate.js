@@ -1711,6 +1711,29 @@ ${topHeaderMarkup}
       return modelIntelligenceCache.has(String(modelSlug || '').toLowerCase());
     }
 
+    function isGarageOfferForActiveMarket(offer) {
+      const url = String(offer?.url || '').trim();
+      if (!url) return false;
+      let host = '';
+      try {
+        host = new URL(url).hostname.toLowerCase();
+      } catch {
+        return false;
+      }
+      if (IS_GERMAN_LOCALE) return /(^|\.)amazon\.de$|(^|\.)ebay\.de$/.test(host);
+      return /(^|\.)amazon\.nl$|(^|\.)ebay\.nl$/.test(host);
+    }
+
+    function filterGarageKitsForActiveMarket(kits) {
+      return (Array.isArray(kits) ? kits : []).map((kit) => {
+        const rawOffers = Array.isArray(kit?.offers)
+          ? kit.offers
+          : (Array.isArray(kit?.available_offers) ? kit.available_offers : []);
+        const offers = rawOffers.filter(isGarageOfferForActiveMarket);
+        return { ...kit, offers, available_offers: offers };
+      });
+    }
+
     function buildGarageModelContextBySlug(dossiers) {
       const kitMap = readServiceKitMap();
       const bySlug = {};
@@ -1720,12 +1743,13 @@ ${topHeaderMarkup}
         const intel = modelIntelligenceCache.get(slug) || null;
         const mapKits = Array.isArray(kitMap[slug]) ? kitMap[slug] : [];
         const intelKits = Array.isArray(intel?.serviceKits) ? intel.serviceKits : [];
+        const rawKits = mapKits.length > 0 ? mapKits : intelKits;
         bySlug[slug] = {
           category: intel?.category || d?.identity?.category || '',
           driveClassification: intel?.driveClassification || null,
           technicalSpecs: intel?.technicalSpecs || {},
           repairIntelligence: intel?.repairIntelligence || {},
-          serviceKits: mapKits.length > 0 ? mapKits : intelKits,
+          serviceKits: filterGarageKitsForActiveMarket(rawKits),
           repairLinks: Array.isArray(intel?.repairLinks) ? intel.repairLinks : []
         };
       }
@@ -1755,7 +1779,7 @@ ${topHeaderMarkup}
     }
 
     function appendGarageOfferButton(parent, offer, part, dossier, idx) {
-      if (!offer || !offer.url) return;
+      if (!offer || !offer.url || !isGarageOfferForActiveMarket(offer)) return;
       const providerRaw = String(offer.provider || '').toLowerCase();
       const isAmz = providerRaw.includes('amazon') || String(offer.marketplace || '').toLowerCase().includes('amazon');
       const provider = isAmz ? 'amazon' : 'ebay';
