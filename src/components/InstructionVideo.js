@@ -20,6 +20,8 @@
 export const INSTRUCTION_VIDEO_MODAL_ID = 'stihl-instruction-video-modal';
 export const INSTRUCTION_VIDEO_SCRIPT_ATTR = 'data-stihl-instruction-video';
 export const INSTRUCTION_VIDEO_LOCAL_THUMBNAIL = '/src/assets/instruction-video-serial-ms391-ms311.jpg';
+export const INSTRUCTION_VIDEO_CHAIN_KEY = 'chain-selection-stihl';
+export const INSTRUCTION_VIDEO_CHAIN_LOCAL_THUMBNAIL = '/src/assets/instruction-video-chain-2sI8UYaj0Bk.jpg';
 export const INSTRUCTION_VIDEO_SESSION_KEY = 'stihl_instruction_video_viewed_v1';
 export const INSTRUCTION_VIDEO_SESSION_WINDOW_MS = 30 * 60 * 1000;
 export const INSTRUCTION_VIDEO_CONSENT_KEY = 'stihl_cookie_consent';
@@ -30,10 +32,51 @@ const SITE_ORIGIN = 'https://www.stihldecoder.nl';
 const DEFAULT_VIDEO_KEY = 'serial-location-ms391-ms311';
 
 /**
- * Verified on 2026-12-23 via YouTube oEmbed and the public watch page:
- * title, author, publish date and embeddability. Duration was not publicly
- * exposed, so it is deliberately omitted from the VideoObject.
+ * Verified on 2026-12-24 via YouTube oEmbed, the public watch page and a
+ * HEAD/GET check of the maxres thumbnail and nocookie embed. Duration was not
+ * publicly exposed, so it is deliberately omitted from the VideoObject.
  */
+const CHAIN_VIDEO_COPY = Object.freeze({
+  'nl-NL': Object.freeze({
+    eyebrow: 'STIHL kettingzagen · zaagkettingen',
+    triggerLabel: 'Welke zaagketting past op mijn machine?',
+    triggerAria: 'Bekijk de instructievideo: welke zaagketting past op mijn machine?',
+    playLabel: 'Video afspelen',
+    playAria: 'Instructievideo afspelen: welke zaagketting past op mijn STIHL kettingzaag?',
+    modalTitle: 'Welke zaagketting past op jouw STIHL kettingzaag?',
+    modalSubtitle: 'Instructievideo over kettingsteek, groefbreedte, aandrijfschakels en zaagbladlengte',
+    scopeNote: 'De video laat zien hoe je kettingsteek, groefbreedte (aandrijfschakel), aantal aandrijfschakels en zaagbladlengte afstemt op jouw machine. Voorbeeldmaten uit de video zijn niet universeel passend: controleer altijd de specificaties en handleiding van je eigen STIHL-model.',
+    languageNotice: '',
+    followUp: 'Vind de juiste zaagketting voor jouw STIHL-machine.',
+    followUpHref: '/onderdelen/?q=zaagketting&category=zaaguitrusting&machine_type=kettingzagen',
+    followUpAria: 'Vind de juiste zaagketting voor jouw STIHL-machine in de onderdelenzoeker.',
+    youtubeLink: 'Bekijk op YouTube',
+    youtubeLinkAria: 'Bekijk de instructievideo op YouTube in een nieuw tabblad',
+    closeLabel: 'Video sluiten',
+    consentDenied: 'De externe video is niet geladen omdat u cookies heeft geweigerd. Gebruik de YouTube-link om de video te bekijken.',
+    afterVideoLabel: 'Vervolgstap na de video'
+  }),
+  'de-DE': Object.freeze({
+    eyebrow: 'STIHL Motorsägen · Sägeketten',
+    triggerLabel: 'Welche Sägekette passt auf meine Maschine?',
+    triggerAria: 'Instructievideo ansehen: Welche Sägekette passt auf meine Maschine?',
+    playLabel: 'Video abspielen',
+    playAria: 'Instructievideo abspielen: Welche Sägekette passt auf deine STIHL Motorsäge?',
+    modalTitle: 'Welche Sägekette passt auf deine STIHL Motorsäge?',
+    modalSubtitle: 'Instructievideo über Kettenteilung, Nutbreite, Treibglieder und Führungsschienenlänge',
+    scopeNote: 'Das Video zeigt, wie du Kettenteilung, Nutbreite (Treibgliedstärke), Anzahl der Treibglieder und die Länge der Führungsschiene auf deine Maschine abstimmst. Die Beispielmaße im Video passen nicht universell: Prüfe immer die Spezifikationen und die Anleitung deiner eigenen STIHL-Maschine.',
+    languageNotice: 'Hinweis: Das Video enthält niederländische Bildschirmtexte.',
+    followUp: 'Finde die passende Sägekette für deine STIHL-Maschine.',
+    followUpHref: '/de/modelle/',
+    followUpAria: 'Finde die passende Sägekette für deine STIHL-Maschine auf der Ersatzteilseite.',
+    youtubeLink: 'Auf YouTube ansehen',
+    youtubeLinkAria: 'Instructievideo auf YouTube in einem neuen Tab öffnen',
+    closeLabel: 'Video schließen',
+    consentDenied: 'Das externe Video wurde nicht geladen, weil Sie Cookies abgelehnt haben. Öffnen Sie die Video-Seite über den YouTube-Link.',
+    afterVideoLabel: 'Nächster Schritt nach dem Video'
+  })
+});
+
 export const INSTRUCTION_VIDEOS = Object.freeze({
   [DEFAULT_VIDEO_KEY]: Object.freeze({
     key: DEFAULT_VIDEO_KEY,
@@ -63,10 +106,46 @@ export const INSTRUCTION_VIDEOS = Object.freeze({
     // Scope is deliberately limited to the models confirmed in this video.
     models: Object.freeze(['ms-391', 'ms-311']),
     modelNames: Object.freeze(['MS 391', 'MS 311']),
+    categories: Object.freeze([]),
     parts: Object.freeze([]),
     maintenance: Object.freeze([]),
     topics: Object.freeze(['serial-number', 'machine-identification']),
     verifiedMetadataSource: 'YouTube oEmbed en openbare watchpagina, gecontroleerd op 2026-12-23'
+  }),
+  [INSTRUCTION_VIDEO_CHAIN_KEY]: Object.freeze({
+    key: INSTRUCTION_VIDEO_CHAIN_KEY,
+    youtubeId: '2sI8UYaj0Bk',
+    youtubeTitle: 'STIHLDecoder Juiste zaagketting kiezen',
+    watchUrl: 'https://www.youtube.com/watch?v=2sI8UYaj0Bk',
+    canonicalWatchUrl: 'https://www.youtube.com/watch?v=2sI8UYaj0Bk',
+    embedUrl: 'https://www.youtube-nocookie.com/embed/2sI8UYaj0Bk',
+    youtubeChannelUrl: 'https://www.youtube.com/@Stihldecoder',
+    uploadDate: '2026-12-23',
+    duration: null,
+    inLanguage: 'nl-NL',
+    hasDutchScreenText: true,
+    thumbnailUrl: 'https://i.ytimg.com/vi/2sI8UYaj0Bk/maxresdefault.jpg',
+    localThumbnailPath: INSTRUCTION_VIDEO_CHAIN_LOCAL_THUMBNAIL,
+    thumbnailWidth: 1280,
+    thumbnailHeight: 720,
+    aspectRatio: '16 / 9',
+    title: {
+      nl: 'Welke zaagketting past op jouw STIHL kettingzaag?',
+      de: 'Welche Sägekette passt auf deine STIHL Motorsäge?'
+    },
+    description: {
+      nl: 'Instructievideo van STIHLDecoder: hoe bepaal je welke zaagketting op je STIHL kettingzaag past? Let op kettingsteek, groefbreedte (aandrijfschakel), aantal aandrijfschakels en de lengte van je zaagblad. Raadpleeg altijd de handleiding en specificaties van je eigen machine; voorbeeldmaten in de video zijn niet universeel toepasbaar.',
+      de: 'Instructievideo von STIHLDecoder (niederländische Bildschirmtexte): Wie bestimmst du, welche Sägekette auf deine STIHL Motorsäge passt? Beachte Kettenteilung, Nutbreite (Treibgliedstärke), Anzahl der Treibglieder und die Länge der Führungsschiene. Prüfe immer die Anleitung und Spezifikationen deiner eigenen Maschine; die Beispielmaße im Video gelten nicht universell.'
+    },
+    // Applies to all chainsaws rather than a single model; pages decide placement.
+    models: Object.freeze([]),
+    modelNames: Object.freeze([]),
+    categories: Object.freeze(['kettingzagen', 'accu-kettingzagen']),
+    parts: Object.freeze([]),
+    maintenance: Object.freeze([]),
+    topics: Object.freeze(['saw-chain', 'chain-selection', 'kettingsteek', 'groefbreedte', 'aandrijfschakels', 'zaagblad']),
+    copy: CHAIN_VIDEO_COPY,
+    verifiedMetadataSource: 'YouTube oEmbed, openbare watchpagina en thumbnail/embed-controle, gecontroleerd op 2026-12-24'
   })
 });
 
@@ -148,8 +227,12 @@ export function normalizeInstructionVideoLocale(locale) {
   return raw.startsWith('de') ? 'de-DE' : 'nl-NL';
 }
 
-export function getInstructionVideoCopy(locale = 'nl-NL') {
-  return VIDEO_COPY[normalizeInstructionVideoLocale(locale)];
+export function getInstructionVideoCopy(locale = 'nl-NL', videoRef = DEFAULT_VIDEO_KEY) {
+  const normalized = normalizeInstructionVideoLocale(locale);
+  const video = getInstructionVideo(videoRef);
+  const videoCopy = video?.copy?.[normalized];
+  if (videoCopy) return Object.freeze({ ...VIDEO_COPY[normalized], ...videoCopy });
+  return VIDEO_COPY[normalized];
 }
 
 /**
@@ -168,20 +251,23 @@ export function getInstructionVideo(keyOrYoutubeId = DEFAULT_VIDEO_KEY) {
  *
  * Example: findInstructionVideos({ modelSlug: 'ms-391', maintenance: 'chain-tensioning' })
  */
-export function matchesInstructionVideo(video, { modelSlug = null, partNumber = null, maintenance = null, topic = null } = {}) {
+export function matchesInstructionVideo(video, { modelSlug = null, partNumber = null, maintenance = null, topic = null, category = null } = {}) {
   if (!video || typeof video !== 'object') return false;
   const normalizedModel = modelSlug ? String(modelSlug).trim().toLowerCase() : null;
   const normalizedPart = partNumber ? String(partNumber).replace(/\s+/g, '').toLowerCase() : null;
   const normalizedMaintenance = maintenance ? String(maintenance).trim().toLowerCase() : null;
   const normalizedTopic = topic ? String(topic).trim().toLowerCase() : null;
+  const normalizedCategory = category ? String(category).trim().toLowerCase() : null;
   const models = Array.isArray(video.models) ? video.models : [];
   const parts = Array.isArray(video.parts) ? video.parts : [];
   const maintenanceTopics = Array.isArray(video.maintenance) ? video.maintenance : [];
   const topics = Array.isArray(video.topics) ? video.topics : [];
+  const categories = Array.isArray(video.categories) ? video.categories : [];
   if (normalizedModel && !models.some((entry) => String(entry).toLowerCase() === normalizedModel)) return false;
   if (normalizedPart && !parts.some((entry) => String(entry).replace(/\s+/g, '').toLowerCase() === normalizedPart)) return false;
   if (normalizedMaintenance && !maintenanceTopics.some((entry) => String(entry).toLowerCase() === normalizedMaintenance)) return false;
   if (normalizedTopic && !topics.some((entry) => String(entry).toLowerCase() === normalizedTopic)) return false;
+  if (normalizedCategory && !categories.some((entry) => String(entry).toLowerCase() === normalizedCategory)) return false;
   return true;
 }
 
@@ -196,6 +282,23 @@ export function findInstructionVideosForModel(modelSlug, { topic = null } = {}) 
 
 export function getInstructionVideoForModel(modelSlug, options = {}) {
   return findInstructionVideosForModel(modelSlug, options)[0] || null;
+}
+
+export function isChainsawVideoModel(model) {
+  if (!model || typeof model !== 'object') return false;
+  const categorySlug = String(model.category_slug || '').trim().toLowerCase();
+  const category = String(model.category || '').trim().toLowerCase();
+  const isChainsawCategory = ['kettingzagen', 'accu-kettingzagen'].includes(categorySlug)
+    || /kettingzaag|motorsäge|motorsaege|chainsaw/.test(category);
+  if (!isChainsawCategory) return false;
+  // Pole pruners and pruning saws share the kettingzagen category slug but are
+  // not chainsaws; keep their pages free of the chainsaw chain-selection video.
+  return !/hoogsnoeier|snoeizaag|hochentaster|heckenschere|pole pruner|pruning saw/.test(category);
+}
+
+export function findInstructionVideosForCategory(categorySlug) {
+  if (!categorySlug) return [];
+  return findInstructionVideos({ category: categorySlug });
 }
 
 /**
@@ -251,7 +354,26 @@ export function deriveAfterVideoContext(viewState, nowMs = Date.now()) {
   };
 }
 
-function buildTriggerAttributes(video, { placement, locale, modelSlug = null }) {
+function isLandscapeVideo(video) {
+  return video.thumbnailWidth > video.thumbnailHeight || video.orientation === 'landscape';
+}
+
+function normalizeFollowUpHref(value) {
+  const raw = String(value || '').trim();
+  if (!raw) return null;
+  if (!(raw.startsWith('/') || raw.startsWith('#') || raw.startsWith('?'))) return null;
+  if (raw.length > 320 || /[\u0000-\u001f"'<>]/.test(raw)) return null;
+  return raw;
+}
+
+function normalizeFollowUpLabel(value) {
+  const raw = String(value || '').trim();
+  return raw ? raw.slice(0, 180) : null;
+}
+
+function buildTriggerAttributes(video, { placement, locale, modelSlug = null, followUpHref = null, followUpLabel = null }) {
+  const safeFollowUpHref = normalizeFollowUpHref(followUpHref);
+  const safeFollowUpLabel = normalizeFollowUpLabel(followUpLabel);
   return [
     'type="button"',
     'data-instruction-video-open="true"',
@@ -260,6 +382,8 @@ function buildTriggerAttributes(video, { placement, locale, modelSlug = null }) 
     `data-video-placement="${escapeHtml(placement)}"`,
     `data-video-locale="${escapeHtml(locale)}"`,
     modelSlug ? `data-video-model="${escapeHtml(modelSlug)}"` : '',
+    safeFollowUpHref ? `data-video-followup-href="${escapeHtml(safeFollowUpHref)}"` : '',
+    safeFollowUpLabel ? `data-video-followup-label="${escapeHtml(safeFollowUpLabel)}"` : '',
     'aria-haspopup="dialog"'
   ].filter(Boolean).join(' ');
 }
@@ -278,18 +402,28 @@ export function renderInstructionVideoTriggerHtml({
   locale = 'nl-NL',
   placement = 'generic',
   variant = 'link',
-  modelSlug = null
+  modelSlug = null,
+  followUpHref = null,
+  followUpLabel = null
 } = {}) {
   const video = getInstructionVideo(videoRef);
   if (!video) return '';
   const normalizedLocale = normalizeInstructionVideoLocale(locale);
-  const copy = getInstructionVideoCopy(normalizedLocale);
-  const attrs = buildTriggerAttributes(video, { placement, locale: normalizedLocale, modelSlug });
+  const copy = getInstructionVideoCopy(normalizedLocale, video.key);
+  const attrs = buildTriggerAttributes(video, {
+    placement,
+    locale: normalizedLocale,
+    modelSlug,
+    followUpHref: followUpHref || copy.followUpHref,
+    followUpLabel: followUpLabel || copy.followUp
+  });
   const isoDate = video.uploadDate ? ` data-video-published="${escapeHtml(video.uploadDate)}"` : '';
+  const landscape = isLandscapeVideo(video);
+  const aspectLabel = landscape ? '16:9' : '9:16';
 
   if (variant === 'card') {
-    return `<button ${attrs} class="stihl-video-card" aria-label="${escapeHtml(copy.playAria)}"${isoDate}>
-      <span class="stihl-video-card-thumb" data-video-aspect="9:16">
+    return `<button ${attrs} class="stihl-video-card${landscape ? ' stihl-video-card--landscape' : ''}" aria-label="${escapeHtml(copy.playAria)}"${isoDate}>
+      <span class="stihl-video-card-thumb" data-video-aspect="${aspectLabel}">
         <img src="${escapeHtml(video.localThumbnailPath)}" alt="" width="${video.thumbnailWidth}" height="${video.thumbnailHeight}" loading="lazy" decoding="async">
         <span class="stihl-video-card-play" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
       </span>
@@ -322,7 +456,7 @@ export function renderInstructionVideoJsonLd({ video: videoRef = DEFAULT_VIDEO_K
   const video = getInstructionVideo(videoRef);
   if (!video) return null;
   const normalizedLocale = normalizeInstructionVideoLocale(locale);
-  const copy = getInstructionVideoCopy(normalizedLocale);
+  const copy = getInstructionVideoCopy(normalizedLocale, video.key);
   const node = {
     '@type': 'VideoObject',
     '@id': `${SITE_ORIGIN}/#video-${video.youtubeId}`,
@@ -340,7 +474,9 @@ export function renderInstructionVideoJsonLd({ video: videoRef = DEFAULT_VIDEO_K
       url: `${SITE_ORIGIN}/`
     },
     isPartOf: { '@id': `${SITE_ORIGIN}/#website` },
-    about: video.modelNames.map((name) => ({ '@type': 'Thing', name: `STIHL ${name}` })),
+    about: video.modelNames.length > 0
+      ? video.modelNames.map((name) => ({ '@type': 'Thing', name: `STIHL ${name}` }))
+      : [{ '@type': 'Thing', name: 'STIHL kettingzagen en zaagkettingen' }],
     potentialAction: {
       '@type': 'WatchAction',
       target: video.watchUrl
@@ -362,7 +498,16 @@ export function appendInstructionVideoJsonLd(jsonLdData, options = {}) {
   const node = renderInstructionVideoJsonLd(options);
   if (!node) return jsonLdData;
   const { '@context': _context, ...entity } = node;
-  if (!Array.isArray(jsonLdData['@graph'])) jsonLdData['@graph'] = [];
+  if (!Array.isArray(jsonLdData['@graph'])) {
+    const context = jsonLdData['@context'];
+    const existing = {};
+    for (const [key, value] of Object.entries(jsonLdData)) {
+      if (key !== '@context' && key !== '@graph') existing[key] = value;
+    }
+    for (const key of Object.keys(jsonLdData)) delete jsonLdData[key];
+    if (context) jsonLdData['@context'] = context;
+    jsonLdData['@graph'] = Object.keys(existing).length > 0 ? [existing] : [];
+  }
   const alreadyPresent = jsonLdData['@graph'].some((entry) => entry && entry['@type'] === 'VideoObject' && entry['@id'] === entity['@id']);
   if (!alreadyPresent) jsonLdData['@graph'].push(entity);
   return jsonLdData;
@@ -398,7 +543,9 @@ export function injectInstructionVideoIntoHtml(html) {
       const locale = readHtmlAttribute(attributes, 'data-instruction-video-locale') || 'nl-NL';
       const variant = readHtmlAttribute(attributes, 'data-instruction-video-variant') || 'link';
       const modelSlug = readHtmlAttribute(attributes, 'data-instruction-video-model');
-      return renderInstructionVideoTriggerHtml({ video: videoRef, placement, locale, variant, modelSlug });
+      const followUpHref = readHtmlAttribute(attributes, 'data-instruction-video-followup-href');
+      const followUpLabel = readHtmlAttribute(attributes, 'data-instruction-video-followup-label');
+      return renderInstructionVideoTriggerHtml({ video: videoRef, placement, locale, variant, modelSlug, followUpHref, followUpLabel });
     }
   );
 
@@ -411,8 +558,8 @@ export function injectInstructionVideoIntoHtml(html) {
   const hasStyles = output.includes('data-stihl-instruction-video-css="1"');
   if (needsAssets) {
     const tags = [
-      !hasStyles ? `<link rel="stylesheet" href="${INSTRUCTION_VIDEO_STYLESHEET_PATH}?v=instruction-video-1" data-stihl-instruction-video-css="1">` : '',
-      !hasScript ? `<script type="module" src="/src/components/InstructionVideo.js?v=instruction-video-1" ${INSTRUCTION_VIDEO_SCRIPT_ATTR}="1"></script>` : ''
+      !hasStyles ? `<link rel="stylesheet" href="${INSTRUCTION_VIDEO_STYLESHEET_PATH}?v=instruction-video-2" data-stihl-instruction-video-css="1">` : '',
+      !hasScript ? `<script type="module" src="/src/components/InstructionVideo.js?v=instruction-video-2" ${INSTRUCTION_VIDEO_SCRIPT_ATTR}="1"></script>` : ''
     ].filter(Boolean).join('\n  ');
     if (tags) {
       if (output.includes('</head>')) {
@@ -429,7 +576,7 @@ export function injectInstructionVideoIntoHtml(html) {
 }
 
 export function buildInstructionVideoScriptTag() {
-  return `<script type="module" src="/src/components/InstructionVideo.js?v=instruction-video-1" ${INSTRUCTION_VIDEO_SCRIPT_ATTR}="1"></script>`;
+  return `<script type="module" src="/src/components/InstructionVideo.js?v=instruction-video-2" ${INSTRUCTION_VIDEO_SCRIPT_ATTR}="1"></script>`;
 }
 
 /* --------------------------------------------------------------------------
@@ -495,9 +642,13 @@ function sendVideoEvent(eventName, params) {
   }
 }
 
-function buildModalHtml(video, locale) {
-  const copy = getInstructionVideoCopy(locale);
-  return `<div class="stihl-video-dialog" role="document">
+function buildModalHtml(video, locale, options = {}) {
+  const copy = getInstructionVideoCopy(locale, video.key);
+  const landscape = isLandscapeVideo(video);
+  const aspectLabel = landscape ? '16:9' : '9:16';
+  const followUpHref = normalizeFollowUpHref(options.followUpHref) || copy.followUpHref;
+  const followUpLabel = normalizeFollowUpLabel(options.followUpLabel) || copy.followUp;
+  return `<div class="stihl-video-dialog${landscape ? ' stihl-video-dialog--landscape' : ''}" role="document">
     <div class="stihl-video-dialog-head">
       <div class="stihl-video-dialog-heading">
         <p class="stihl-video-eyebrow">${escapeHtml(copy.eyebrow)}</p>
@@ -508,7 +659,7 @@ function buildModalHtml(video, locale) {
         <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M6 6l12 12M18 6L6 18"/></svg>
       </button>
     </div>
-    <div class="stihl-video-stage" data-video-stage="facade" data-video-aspect="9:16" style="aspect-ratio: 9 / 16;">
+    <div class="stihl-video-stage" data-video-stage="facade" data-video-aspect="${aspectLabel}" style="aspect-ratio: ${video.aspectRatio || '9 / 16'};">
       <button type="button" class="stihl-video-poster" data-video-play aria-label="${escapeHtml(copy.playAria)}">
         <img class="stihl-video-poster-img" src="${escapeHtml(video.localThumbnailPath)}" alt="" width="${video.thumbnailWidth}" height="${video.thumbnailHeight}" decoding="async">
         <span class="stihl-video-poster-shade" aria-hidden="true"></span>
@@ -520,8 +671,8 @@ function buildModalHtml(video, locale) {
     <div class="stihl-video-after">
       ${copy.languageNotice ? `<p class="stihl-video-language-note" data-video-language-note="true">${escapeHtml(copy.languageNotice)}</p>` : ''}
       <p class="stihl-video-scope" data-video-scope-note="true">${escapeHtml(copy.scopeNote)}</p>
-      <a class="stihl-video-followup" href="${escapeHtml(copy.followUpHref)}" data-video-followup="true" aria-label="${escapeHtml(copy.followUpAria)}">
-        <span>${escapeHtml(copy.followUp)}</span>
+      <a class="stihl-video-followup" href="${escapeHtml(followUpHref)}" data-video-followup="true" aria-label="${escapeHtml(copy.followUpAria)}">
+        <span>${escapeHtml(followUpLabel)}</span>
         <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M13 6l6 6-6 6"/></svg>
       </a>
       <a class="stihl-video-youtube-link" href="${escapeHtml(video.watchUrl)}" target="_blank" rel="noopener noreferrer" aria-label="${escapeHtml(copy.youtubeLinkAria)}">${escapeHtml(copy.youtubeLink)} ↗</a>
@@ -588,7 +739,7 @@ export function initInstructionVideoClient() {
   }
 
   function loadPlayer(modal, video, locale) {
-    const copy = getInstructionVideoCopy(locale);
+    const copy = getInstructionVideoCopy(locale, video.key);
     const stage = modal.querySelector('[data-video-stage]');
     if (!stage) return;
 
@@ -636,11 +787,13 @@ export function initInstructionVideoClient() {
     const locale = normalizeInstructionVideoLocale(trigger?.getAttribute('data-video-locale') || pageLocale());
     const placement = trigger?.getAttribute('data-video-placement') || 'generic';
     const modelSlug = trigger?.getAttribute('data-video-model') || null;
+    const followUpHref = trigger?.getAttribute('data-video-followup-href') || null;
+    const followUpLabel = trigger?.getAttribute('data-video-followup-label') || null;
 
     const modal = ensureModal();
     lastFocused = trigger || document.activeElement;
-    active = { video, placement, locale, modelSlug, startTracked: false };
-    modal.innerHTML = buildModalHtml(video, locale);
+    active = { video, placement, locale, modelSlug, followUpHref, followUpLabel, startTracked: false };
+    modal.innerHTML = buildModalHtml(video, locale, { followUpHref, followUpLabel });
     modal.classList.remove('hidden');
     modal.classList.add('is-open');
     modal.setAttribute('aria-hidden', 'false');
@@ -689,6 +842,17 @@ export function initInstructionVideoClient() {
     return true;
   }
 
+  function notifyPartSearch(actionContext = 'after_instruction_video') {
+    const context = afterVideoContext();
+    if (!context) return false;
+    sendVideoEvent('part_search_after_video', {
+      ...context,
+      section_context: 'part_search_after_video',
+      action_context: actionContext
+    });
+    return true;
+  }
+
   document.addEventListener('click', (event) => {
     const target = event.target instanceof Element ? event.target : null;
     if (!target) return;
@@ -718,9 +882,41 @@ export function initInstructionVideoClient() {
       return;
     }
 
-    if (target.closest('[data-video-followup]')) {
+    const followUpLink = target.closest('[data-video-followup]');
+    if (followUpLink) {
+      if (active) {
+        const context = {
+          video_id: active.video.youtubeId,
+          video_key: active.video.key,
+          video_placement: active.placement,
+          after_video: true,
+          model_slug: active.modelSlug || undefined,
+          locale: active.locale
+        };
+        sendVideoEvent('instruction_video_followup_click', {
+          ...context,
+          section_context: 'instruction_video_followup_click',
+          action_context: 'follow_up_cta'
+        });
+        if (active.video.key === INSTRUCTION_VIDEO_CHAIN_KEY) {
+          sendVideoEvent('part_search_after_video', {
+            ...context,
+            section_context: 'part_search_after_video',
+            action_context: 'chain_video_followup'
+          });
+        }
+      }
       // Let the link navigate or scroll, but stop playback and release scroll lock.
       closeModal({ restoreFocus: false });
+      return;
+    }
+
+    const partsLink = target.closest('a[href]');
+    if (partsLink && afterVideoContext()) {
+      const rawHref = partsLink.getAttribute('href') || '';
+      if (rawHref.startsWith('/onderdelen/') || rawHref.startsWith('/onderdelen?') || /\/ersatzteile\/?(?:$|[?#])/.test(rawHref)) {
+        notifyPartSearch('parts_link_click');
+      }
     }
   });
 
@@ -770,6 +966,9 @@ export function initInstructionVideoClient() {
         notifySerialSearch();
       }
     }
+    if (action === '/onderdelen/' || action === '/onderdelen') {
+      notifyPartSearch('parts_search_form');
+    }
   }, true);
 
   window.stihlInstructionVideo = {
@@ -778,10 +977,12 @@ export function initInstructionVideoClient() {
       if (!video) return false;
       const locale = normalizeInstructionVideoLocale(options.locale || pageLocale());
       const placement = options.placement || 'generic';
+      const followUpHref = options.followUpHref || null;
+      const followUpLabel = options.followUpLabel || null;
       const modal = ensureModal();
       lastFocused = document.activeElement;
-      active = { video, placement, locale, modelSlug: options.modelSlug || null, startTracked: false };
-      modal.innerHTML = buildModalHtml(video, locale);
+      active = { video, placement, locale, modelSlug: options.modelSlug || null, followUpHref, followUpLabel, startTracked: false };
+      modal.innerHTML = buildModalHtml(video, locale, { followUpHref, followUpLabel });
       modal.classList.remove('hidden');
       modal.classList.add('is-open');
       modal.setAttribute('aria-hidden', 'false');
@@ -792,6 +993,7 @@ export function initInstructionVideoClient() {
         video_key: video.key,
         video_placement: placement,
         section_context: 'instruction_video_open',
+        model_slug: options.modelSlug || undefined,
         locale
       });
       modal.querySelector('[data-video-play]')?.focus({ preventScroll: true });
@@ -801,10 +1003,14 @@ export function initInstructionVideoClient() {
       closeModal();
     },
     notifySerialSearch,
+    notifyPartSearch,
+    renderTrigger: renderInstructionVideoTriggerHtml,
     getAfterVideoContext: afterVideoContext,
     getVideo: getInstructionVideo,
+    getVideos: () => Object.values(INSTRUCTION_VIDEOS),
     findInstructionVideos,
-    findInstructionVideosForModel
+    findInstructionVideosForModel,
+    findInstructionVideosForCategory
   };
 }
 

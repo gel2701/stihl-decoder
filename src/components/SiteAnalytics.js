@@ -27,6 +27,27 @@
     } catch (e) {}
   }
 
+  // Shared with InstructionVideo.js: a video started in this session gives
+  // later searches and affiliate clicks a privacy-safe after-video context.
+  function activeInstructionVideoContext() {
+    try {
+      var raw = sessionStorage.getItem('stihl_instruction_video_viewed_v1');
+      if (!raw) return null;
+      var state = JSON.parse(raw);
+      var startedAt = Number(state && state.started_at);
+      if (!Number.isFinite(startedAt) || Date.now() - startedAt < 0 || Date.now() - startedAt > 30 * 60 * 1000) return null;
+      if (!state.video_id) return null;
+      return {
+        video_id: String(state.video_id).slice(0, 32),
+        video_key: state.video_key ? String(state.video_key).slice(0, 64) : null,
+        video_placement: state.video_placement ? String(state.video_placement).slice(0, 64) : null,
+        after_video: true
+      };
+    } catch (e) {
+      return null;
+    }
+  }
+
   function ensureGtag() {
     window.dataLayer = window.dataLayer || [];
     window.gtag = window.gtag || function gtag() {
@@ -84,10 +105,14 @@
     machinegarage_watch_availability: true,
     instruction_video_open: true,
     instruction_video_start: true,
+    instruction_video_followup_click: true,
     serial_search_after_video: true,
+    part_search_after_video: true,
     INSTRUCTION_VIDEO_OPEN: 'instruction_video_open',
     INSTRUCTION_VIDEO_START: 'instruction_video_start',
+    INSTRUCTION_VIDEO_FOLLOWUP_CLICK: 'instruction_video_followup_click',
     SERIAL_SEARCH_AFTER_VIDEO: 'serial_search_after_video',
+    PART_SEARCH_AFTER_VIDEO: 'part_search_after_video',
     MACHINE_ADDED: 'machine_added',
     PASSPORT_CREATED: 'passport_created',
     PASSPORT_EXPORTED: 'passport_exported',
@@ -294,14 +319,28 @@
     } catch (e) {}
   };
 
+  const VIDEO_CONTEXT_EVENT_NAMES = {
+    affiliate_click: true,
+    machinegarage_affiliate_click: true,
+    machinegarage_parts_click: true,
+    maintenance_part_click: true,
+    part_search_after_video: true,
+    instruction_video_followup_click: true
+  };
+
   window.trackStihlEvent = function trackStihlEvent(eventName, params = {}) {
+    var enrichedParams = params || {};
+    if (VIDEO_CONTEXT_EVENT_NAMES[eventName] && !enrichedParams.video_id) {
+      var videoContext = activeInstructionVideoContext();
+      if (videoContext) enrichedParams = { ...videoContext, ...enrichedParams };
+    }
     if (!testMode && getConsent() === 'granted' && typeof window.gtag === 'function') {
       window.gtag('event', eventName, {
-        ...params,
+        ...enrichedParams,
         transport_type: 'beacon'
       });
     }
-    dispatchRetentionTelemetry(eventName, params);
+    dispatchRetentionTelemetry(eventName, enrichedParams);
   };
 
   if (getConsent() === 'granted') {
@@ -364,6 +403,7 @@
         };
         marketplace = clickFields.marketplace || marketplace;
         market = marketForClick(marketplace, el);
+        var videoContext = activeInstructionVideoContext();
         var payload = JSON.stringify({
           event_id: eventId,
           provider: clickFields.provider || (data && data.provider) || 'amazon',
@@ -392,10 +432,14 @@
           is_mobile: isMobile,
           visibility_state: visibilityState,
           automation_reason: automationReason,
+          video_id: videoContext ? videoContext.video_id : null,
+          video_key: videoContext ? videoContext.video_key : null,
+          video_placement: videoContext ? videoContext.video_placement : null,
+          after_video: videoContext ? true : undefined,
           is_test: isTest ? 1 : 0
         });
         if (!isTest && !testMode && typeof window.gtag === 'function') {
-          window.gtag('event', 'affiliate_click', {
+          var affiliateGaParams = {
             event_category: 'commercial_outbound',
             provider: clickFields.provider || (data && data.provider) || 'amazon',
             offer_id: clickFields.offer_id || '',
@@ -415,7 +459,14 @@
             package_class: packageClass || '',
             revenue_status: 'OUTBOUND_CLICK_UNCONFIRMED',
             transport_type: 'beacon'
-          });
+          };
+          if (videoContext) {
+            affiliateGaParams.video_id = videoContext.video_id;
+            affiliateGaParams.video_key = videoContext.video_key;
+            affiliateGaParams.video_placement = videoContext.video_placement;
+            affiliateGaParams.after_video = true;
+          }
+          window.gtag('event', 'affiliate_click', affiliateGaParams);
         }
         if (navigator.sendBeacon) {
           navigator.sendBeacon('/api/affiliate/track', new Blob([payload], { type: 'application/json' }));

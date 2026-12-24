@@ -68,7 +68,9 @@ export const EVENT_TYPES = {
   MODEL_PAGE_VIEW: 'model_page_view',
   INSTRUCTION_VIDEO_OPEN: 'instruction_video_open',
   INSTRUCTION_VIDEO_START: 'instruction_video_start',
-  SERIAL_SEARCH_AFTER_VIDEO: 'serial_search_after_video'
+  INSTRUCTION_VIDEO_FOLLOWUP_CLICK: 'instruction_video_followup_click',
+  SERIAL_SEARCH_AFTER_VIDEO: 'serial_search_after_video',
+  PART_SEARCH_AFTER_VIDEO: 'part_search_after_video'
 };
 
 export const WHITELISTED_METADATA_KEYS = [

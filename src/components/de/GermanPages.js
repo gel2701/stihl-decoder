@@ -12,7 +12,7 @@
 import fs from 'fs';
 import { renderGermanDocument, renderGermanBreadcrumbs, buildGermanJsonLd, renderGermanOfferBlock, resolveGermanOffers, renderHeader as renderGermanHeader, renderFooter as renderGermanFooter } from './GermanLayout.js';
 import { renderPassportHubHtml } from '../IntentPageTemplate.js';
-import { appendInstructionVideoJsonLd, getInstructionVideoForModel, renderInstructionVideoTriggerHtml } from '../InstructionVideo.js';
+import { appendInstructionVideoJsonLd, getInstructionVideo, getInstructionVideoForModel, isChainsawVideoModel, renderInstructionVideoTriggerHtml } from '../InstructionVideo.js';
 import { renderPartsListButtonsHtml, PARTS_CONTROLS_SCRIPT_HTML } from '../../parts/PartsListButtons.js';
 import { renderSeoMeta } from '../SeoMeta.js';
 import { PRIMARY_ORIGIN } from '../../config.js';
@@ -906,6 +906,7 @@ export function renderGermanModelPage(model, database = {}, options = {}) {
   const isPetrol = isPetrolModel(model);
   const isBattery = isBatteryModel(model);
   const isChainsaw = categorySlug === 'kettingzagen' || categorySlug === 'accu-kettingzagen';
+  const chainInstructionVideo = isChainsawVideoModel(model) ? getInstructionVideo('chain-selection-stihl') : null;
 
   const verification = getModelVerificationSummary(model);
   const resolvedFields = resolveTechnicalFields({
@@ -1340,6 +1341,16 @@ export function renderGermanModelPage(model, database = {}, options = {}) {
     <section class="bg-gray-900 border border-gray-800 rounded-2xl p-5 space-y-3">
       <h2 class="text-lg font-bold text-white">${escapeHtml(t('model.partsTitle'))}</h2>
       <p class="text-xs text-gray-300">${escapeHtml(t('model.partsCount', { count: counts.parts, sections: counts.sections }))}</p>
+      ${chainInstructionVideo ? `<div data-instruction-video-section="model_chain_de" class="max-w-3xl pt-1">
+        ${renderInstructionVideoTriggerHtml({
+          video: chainInstructionVideo.key,
+          locale: 'de-DE',
+          placement: 'model_chain',
+          variant: 'card',
+          modelSlug: slug,
+          followUpHref: partsPath || '/de/modelle/'
+        })}
+      </div>` : ''}
       ${modelSections.length > 0 ? `
       <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-2.5 text-xs">
         ${modelSections.slice(0, 6).map(sec => `
@@ -1447,6 +1458,9 @@ export function renderGermanModelPage(model, database = {}, options = {}) {
   if (instructionVideo) {
     appendInstructionVideoJsonLd(jsonLdData, { video: instructionVideo.key, locale: 'de-DE' });
   }
+  if (chainInstructionVideo) {
+    appendInstructionVideoJsonLd(jsonLdData, { video: chainInstructionVideo.key, locale: 'de-DE' });
+  }
 
   const indexableModel = isDeIndexableModel(model);
   return renderGermanDocument({
@@ -1492,6 +1506,20 @@ export function renderGermanModelPartsPage(model, database = {}) {
     { name: `STIHL ${model.model_name}`, path: modelPath },
     { name: t('common.parts'), path }
   ];
+
+  const chainInstructionVideo = isChainsawVideoModel(model) ? getInstructionVideo('chain-selection-stihl') : null;
+  const chainInstructionVideoHtml = chainInstructionVideo
+    ? `<section data-instruction-video-section="model_parts_chain_de" aria-label="Instructievideo Sägekette wählen" class="max-w-3xl">
+        ${renderInstructionVideoTriggerHtml({
+          video: chainInstructionVideo.key,
+          locale: 'de-DE',
+          placement: 'model_parts_chain',
+          variant: 'card',
+          modelSlug: getSafeModelSlug(model),
+          followUpHref: '#de-parts-sections'
+        })}
+      </section>`
+    : '';
 
   const sectionsHtml = sections.length > 0
     ? sections.map((section, sectionIndex) => `
@@ -1563,6 +1591,8 @@ export function renderGermanModelPartsPage(model, database = {}) {
       </div>
     </section>
 
+    ${chainInstructionVideoHtml}
+
     <section class="bg-gray-900/60 border border-gray-800 rounded-2xl p-4 space-y-1 text-2xs text-gray-300">
       <p>${escapeHtml(t('parts.diagramHint'))}</p>
       <p class="text-gray-400">${escapeHtml(t('parts.oemNote'))}</p>
@@ -1571,7 +1601,9 @@ export function renderGermanModelPartsPage(model, database = {}) {
       <p class="text-gray-500 border-t border-gray-800 pt-2"><strong class="text-gray-300">${escapeHtml(t('glossary.title'))}:</strong> ${escapeHtml(t('glossary.body'))}</p>
     </section>
 
-    ${sectionsHtml}
+    <div id="de-parts-sections" class="space-y-2 scroll-mt-20">
+      ${sectionsHtml}
+    </div>
 
     ${PARTS_CONTROLS_SCRIPT_HTML}
     ${renderAffiliateDisclosureHtml({ locale: 'de-DE' })}
@@ -1583,6 +1615,9 @@ export function renderGermanModelPartsPage(model, database = {}) {
     description: t('parts.description', { model: model.model_name }),
     breadcrumbs: renderGermanBreadcrumbItems(breadcrumbItems)
   });
+  if (chainInstructionVideo) {
+    appendInstructionVideoJsonLd(jsonLdData, { video: chainInstructionVideo.key, locale: 'de-DE' });
+  }
 
   const indexableParts = isDeIndexableModel(model) && hasCatalogParts;
   return renderGermanDocument({
@@ -2153,6 +2188,7 @@ export function renderGermanPassportPage(database = {}) {
     breadcrumbs: renderGermanBreadcrumbItems(breadcrumbItems)
   });
   appendInstructionVideoJsonLd(jsonLdData, { locale: 'de-DE' });
+  appendInstructionVideoJsonLd(jsonLdData, { video: 'chain-selection-stihl', locale: 'de-DE' });
   const alternates = isDeIndexApproved()
     ? { 'nl-NL': '/stihl-paspoort/', 'de-DE': path }
     : null;

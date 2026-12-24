@@ -232,6 +232,7 @@ const PUBLIC_EXACT_FILES = new Set([
   '/src/components/StihlPassportGenerator.js',
   '/src/components/InstructionVideo.js',
   '/src/assets/instruction-video-serial-ms391-ms311.jpg',
+  '/src/assets/instruction-video-chain-2sI8UYaj0Bk.jpg',
   '/src/components/MachineDossierManager.js',
   '/src/components/AnalyticsTracker.js',
   '/src/components/SiteAnalytics.js',
@@ -1522,6 +1523,16 @@ const server = http.createServer(async (req, res) => {
         ? 'DE'
         : 'NL';
 
+      const clickVideoId = typeof data.video_id === 'string' && /^[a-zA-Z0-9_-]{6,32}$/.test(data.video_id.trim())
+        ? data.video_id.trim()
+        : null;
+      const clickVideoKey = typeof data.video_key === 'string' && /^[a-z0-9-]{2,64}$/i.test(data.video_key.trim())
+        ? data.video_key.trim().toLowerCase()
+        : null;
+      const clickVideoPlacement = typeof data.video_placement === 'string' && /^[a-z0-9_-]{2,64}$/i.test(data.video_placement.trim())
+        ? data.video_placement.trim().toLowerCase()
+        : null;
+
       const clickLogFields = {
         provider: normalizedClick.provider,
         marketplace: normalizedClick.marketplace,
@@ -1555,6 +1566,10 @@ const server = http.createServer(async (req, res) => {
         commercial_tier: data.commercial_tier || null,
         offer_reference: data.offer_reference || null,
         condition: data.condition || null,
+        video_id: clickVideoId,
+        video_key: clickVideoKey,
+        video_placement: clickVideoPlacement,
+        after_video: data.after_video === true ? true : undefined,
         automation_reason: automationReason
       };
 
@@ -1661,7 +1676,9 @@ const server = http.createServer(async (req, res) => {
         EVENT_TYPES.MACHINEGARAGE_WATCH_AVAILABILITY,
         EVENT_TYPES.INSTRUCTION_VIDEO_OPEN,
         EVENT_TYPES.INSTRUCTION_VIDEO_START,
-        EVENT_TYPES.SERIAL_SEARCH_AFTER_VIDEO
+        EVENT_TYPES.INSTRUCTION_VIDEO_FOLLOWUP_CLICK,
+        EVENT_TYPES.SERIAL_SEARCH_AFTER_VIDEO,
+        EVENT_TYPES.PART_SEARCH_AFTER_VIDEO
       ]);
 
       const rawType = String(data.event_type || data.eventType || '').trim().toLowerCase();
