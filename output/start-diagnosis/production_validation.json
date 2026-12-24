@@ -1,0 +1,411 @@
+{
+  "generated_at": "2026-12-24T19:49:45.515Z",
+  "base": "https://www.stihldecoder.nl",
+  "expected_commit": "a130c0a64d382be23d236eff5576d5f306a389ac",
+  "version": {
+    "repository": "https://github.com/gel2701/stihl-decoder.git",
+    "commit": "a130c0a64d382be23d236eff5576d5f306a389ac",
+    "branch": "main",
+    "environment": "production",
+    "database": {
+      "connected": true,
+      "persistent": true,
+      "path_type": "persistent_disk",
+      "analytics_schema_ready": true,
+      "schema_version": 4,
+      "last_error": null
+    },
+    "deployed_at": "2026-12-24T19:49:41.612Z"
+  },
+  "total": 75,
+  "passed": 75,
+  "failed": 0,
+  "timings_ms": {
+    "/gidsen/stihl-kettingzaag-start-niet/": 127,
+    "/de/ratgeber/stihl-motorsaege-springt-nicht-an/": 215,
+    "/gidsen/stihl-kettingzaag-start-niet/?model=ms-261&variant=MS+261+C-M&symptom=warm-no-start": 115,
+    "/de/ratgeber/stihl-motorsaege-springt-nicht-an/?modell=ms-261&variante=MS+261+C-M&symptom=not-at-all": 85,
+    "/kettingzagen/ms-261/onderdelen/?variant=MS+261+C-M": 372,
+    "/de/kettingzagen/ms-261/ersatzteile/?variant=MS+261+C-M": 282,
+    "/onderdelen/?q=kettingzaag+start+niet&model=ms-261&variant=MS+261+C-M&machine_type=kettingzagen": 286,
+    "/storingen/?model=ms-261": 329,
+    "/de/stoerungen/?modell=ms-261": 97
+  },
+  "results": [
+    {
+      "name": "version.commit matches expected production SHA",
+      "passed": true,
+      "detail": "a130c0a64d382be23d236eff5576d5f306a389ac"
+    },
+    {
+      "name": "version.environment is production",
+      "passed": true,
+      "detail": "production"
+    },
+    {
+      "name": "version.database connected/persistent/schema-ready",
+      "passed": true,
+      "detail": "{\"connected\":true,\"persistent\":true,\"path_type\":\"persistent_disk\",\"analytics_schema_ready\":true,\"schema_version\":4,\"last_error\":null}"
+    },
+    {
+      "name": "NL guide HTTP 200",
+      "passed": true,
+      "detail": "200"
+    },
+    {
+      "name": "NL guide canonical clean",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "NL guide hreflang nl-NL + de-DE",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "NL guide indexable robots",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "NL guide title/meta cover start intents",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "NL guide has TechArticle + FAQPage JSON-LD",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "NL guide has 2 VideoObjects with verified IDs/dates/no duration",
+      "passed": true,
+      "detail": "[[\"STIHLDecoder Kettingzaag start niet 6 oorzaken\",\"https://www.youtube-nocookie.com/embed/x_5tzX4gI0g\",\"2026-12-24\"],[\"STIHLDecoder Kettingzaag koud en warm starten instructie\",\"https://www.youtube-nocookie.com/embed/izA9L2ynIGw\",\"2026-12-23\"]]"
+    },
+    {
+      "name": "NL guide shows 2 consent-gated triggers (cold/warm + causes)",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "NL guide has no iframe/autoplay before consent",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "NL guide CSP allows only YouTube-nocookie frames",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "NL guide has 4 symptoms + 6 checks + safety/model boundaries",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "NL guide includes central video module + CSS once",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "NL diagnosis query HTTP 200",
+      "passed": true,
+      "detail": "200"
+    },
+    {
+      "name": "NL diagnosis keeps symptom/model/variant + clean canonical",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "NL diagnosis shows compatible part rows + ACTIVE offer buttons",
+      "passed": true,
+      "detail": "rows=13 offers=13"
+    },
+    {
+      "name": "NL offer buttons are NL-only marketplaces",
+      "passed": true,
+      "detail": "[\"amazon.nl\",\"ebay.nl\"]"
+    },
+    {
+      "name": "NL offer buttons are sponsored/nofollow/noopener",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "NL offer URLs keep NL tag/domain and no DE marketplace",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "NL diagnosis follow-up retains model + variant",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "NL diagnosis has no iframe",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "NL diagnosis inline script carries start-diagnosis + after-diagnosis analytics hooks",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "DE guide without slash redirects 301 to canonical slash",
+      "passed": true,
+      "detail": "301 https://www.stihldecoder.nl/de/ratgeber/stihl-motorsaege-springt-nicht-an/"
+    },
+    {
+      "name": "DE guide HTTP 200",
+      "passed": true,
+      "detail": "200"
+    },
+    {
+      "name": "DE guide canonical clean",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "DE guide hreflang nl-NL + de-DE",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "DE guide indexable robots",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "DE guide German title/H1/FAQ intents",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "DE guide mentions Dutch screen texts",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "DE guide has 2 VideoObjects with DE about labels/no duration",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "DE guide shows 2 consent-gated triggers + no iframe",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "DE guide has 4 symptoms + 6 checks + safety boundaries",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "DE guide CSP allows only YouTube-nocookie frames",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "DE diagnosis query HTTP 200 + selected model/symptom",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "DE diagnosis shows compatible part rows + ACTIVE offer buttons",
+      "passed": true,
+      "detail": "rows=13 offers=11"
+    },
+    {
+      "name": "DE offer buttons are DE-only marketplaces",
+      "passed": true,
+      "detail": "[\"amazon.de\",\"ebay.de\"]"
+    },
+    {
+      "name": "DE offer URLs keep DE tag/domain and no NL marketplace",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "DE diagnosis follow-up retains model + variant",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "DE diagnosis inline script carries start-diagnosis + after-diagnosis analytics hooks",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "NL petrol model page 200 + cold/warm video only",
+      "passed": true,
+      "detail": "200 keys=cold-warm-start-stihl,chain-selection-stihl"
+    },
+    {
+      "name": "NL model page retains model in video follow-up",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "DE petrol model page 200 + cold/warm video only",
+      "passed": true,
+      "detail": "200 keys=chain-selection-stihl,cold-warm-start-stihl"
+    },
+    {
+      "name": "DE model page retains model in video follow-up",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "NL model parts 200 + six-causes video only",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "NL model parts video follow-up keeps model + variant",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "DE model parts 200 + six-causes video + variant selected",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "DE model parts video follow-up keeps model + variant",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "Parts finder start context shows six-causes video card (not chain video)",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "Parts finder start context follow-up/form retain model + variant",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "Parts finder generic has no video; chain context shows only chain video",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "NL repair finder start CTA keeps model",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "NL repair finder hides start CTA for battery model",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "NL repair finder overview has generic start CTA",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "DE repair finder start CTA keeps model",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "DE repair finder hides start CTA for non-chainsaw",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "Machinegarage /stihl-paspoort/ 200 with both start videos + hide logic",
+      "passed": true,
+      "detail": "200 triggers=4"
+    },
+    {
+      "name": "Machinegarage /de/maschinenpass/ 200 with both start videos + hide logic",
+      "passed": true,
+      "detail": "200 triggers=4"
+    },
+    {
+      "name": "Machinegarage /de/meine-maschinen/ 200 with both start videos + hide logic",
+      "passed": true,
+      "detail": "200 triggers=4"
+    },
+    {
+      "name": "Battery model page shows no start videos",
+      "passed": true,
+      "detail": "/accu-kettingzagen/msa-140/"
+    },
+    {
+      "name": "Battery model page route found",
+      "passed": true,
+      "detail": "tried /accu-kettingzagen/msa-140/ and /kettingzagen/msa-140/"
+    },
+    {
+      "name": "Battery model parts page shows no start video",
+      "passed": true,
+      "detail": "200 /accu-kettingzagen/msa-140/onderdelen/"
+    },
+    {
+      "name": "Invalid symptom is escaped and ignored",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "Battery model in NL diagnosis gets no petrol parts",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "Battery model in DE diagnosis gets no petrol parts",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "Asset /css/instruction-video.css 200 text/css",
+      "passed": true,
+      "detail": "200 text/css"
+    },
+    {
+      "name": "Asset /src/components/InstructionVideo.js 200 javascript",
+      "passed": true,
+      "detail": "200 text/javascript; charset=UTF-8"
+    },
+    {
+      "name": "Asset /src/components/SiteAnalytics.js 200 javascript",
+      "passed": true,
+      "detail": "200 text/javascript; charset=UTF-8"
+    },
+    {
+      "name": "Asset /src/assets/instruction-video-cold-warm-start-izA9L2ynIGw.jpg 200 image/jpeg + bytes match local thumbnail",
+      "passed": true,
+      "detail": "200 image/jpeg live=274270 local=274270"
+    },
+    {
+      "name": "Asset /src/assets/instruction-video-start-6-causes-x_5tzX4gI0g.jpg 200 image/jpeg + bytes match local thumbnail",
+      "passed": true,
+      "detail": "200 image/jpeg live=326285 local=326285"
+    },
+    {
+      "name": "Versioned instruction-video CSS has immutable 1-year cache header",
+      "passed": true,
+      "detail": "/css/instruction-video.css?v=e8656c14f4a7 public, max-age=31536000, immutable"
+    },
+    {
+      "name": "Sitemap index points to NL + DE sitemaps",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "NL sitemap includes NL diagnosis guide and no DE URLs",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "DE sitemap includes DE diagnosis guide only under /de/",
+      "passed": true,
+      "detail": ""
+    }
+  ]
+}
