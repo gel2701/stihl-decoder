@@ -1,0 +1,271 @@
+{
+  "schema_version": "phase139-partner-access-and-demand-v1",
+  "phase": "139",
+  "generated_at": "2026-12-24T18:04:20.968Z",
+  "network_calls": 0,
+  "affiliate_links_created": 0,
+  "bol": {
+    "site_id": 1573864,
+    "env_present": {
+      "BOL_CLIENT_ID": false,
+      "BOL_SECRET": false,
+      "BOL_AFFILIATE_SITE_ID": false,
+      "BOL_SITE_ID": false,
+      "BOL_API_KEY": false,
+      "AWIN_API_TOKEN": false,
+      "AWIN_PUBLISHER_ID": false,
+      "AWIN_FEED_URL": false
+    },
+    "capabilities": {
+      "adapter": "SupplierFeedAdapter (generic CSV) + future authorized API adapter",
+      "status": "NEEDS_AUTHORIZATION",
+      "site_id": 1573864,
+      "account_status": "NIEUW",
+      "api_access_confirmed": false,
+      "feed_access_confirmed": false,
+      "authorized": false,
+      "activations_allowed_via": "EXISTING_TWO_GATE_AND_EVIDENCE_RULES"
+    },
+    "program": {
+      "id": "bol_com_site_1573864",
+      "network": "BOL",
+      "program_id": 1573864,
+      "status": "NEEDS_AUTHORIZATION",
+      "authorized": false,
+      "feed_available": null,
+      "feed_url": null,
+      "missing_authorization": [
+        "CONFIRMED_PARTNER_ACCESS",
+        "AUTHORIZED_API_OR_FEED_ACCESS",
+        "TRACKING_TEMPLATE",
+        "OWNER_ACTIVATION_CONSENT"
+      ]
+    },
+    "credentials_present": false,
+    "access_confirmed": false,
+    "pilot_candidates": 0,
+    "activations": 0,
+    "blocker": "BOL_NEEDS_AUTHORIZATION_NO_CREDENTIALS_OR_FEED"
+  },
+  "awin": {
+    "publisher_id_env_present": false,
+    "token_env_present": false,
+    "feed_url_env_present": false,
+    "simon_profi_technik": {
+      "adapter": "SupplierFeedAdapter (generic CSV)",
+      "status": "NEEDS_AUTHORIZATION",
+      "program_id": 113884,
+      "network": "AWIN",
+      "feed_available": null,
+      "authorized": false,
+      "activations_allowed_via": "EXISTING_TWO_GATE_AND_EVIDENCE_RULES"
+    },
+    "program": {
+      "id": "simon_profi_technik_awin_113884",
+      "network": "AWIN",
+      "program_id": 113884,
+      "status": "NEEDS_AUTHORIZATION",
+      "authorized": false,
+      "feed_available": null,
+      "feed_url": null,
+      "missing_authorization": [
+        "OWNER_CONTRACT_CONSENT",
+        "AWIN_PUBLISHER_ACCOUNT",
+        "AUTHORIZED_FEED_URL",
+        "PUBLISHER_DEEPLINK_TEMPLATE"
+      ]
+    },
+    "credentials_present": false,
+    "access_confirmed": false,
+    "pilot_candidates": 0,
+    "activations": 0,
+    "blocker": "AWIN_NEEDS_AUTHORIZATION_PUBLISHER_ACCOUNT_FEED_URL_DEEPLINK_TEMPLATE"
+  },
+  "supplier_programs": [
+    {
+      "id": "simon_profi_technik_adcell_12457",
+      "network": "ADCELL",
+      "program_id": 12457,
+      "merchant": "Simon Profi-Technik GmbH",
+      "status": "PROGRAM_ENDED",
+      "authorized": false,
+      "feed_available": null,
+      "feed_url": null,
+      "missing_authorization": []
+    },
+    {
+      "id": "simon_profi_technik_awin_113884",
+      "network": "AWIN",
+      "program_id": 113884,
+      "merchant": "Simon Profi-Technik GmbH",
+      "status": "NEEDS_AUTHORIZATION",
+      "authorized": false,
+      "feed_available": null,
+      "feed_url": null,
+      "missing_authorization": [
+        "OWNER_CONTRACT_CONSENT",
+        "AWIN_PUBLISHER_ACCOUNT",
+        "AUTHORIZED_FEED_URL",
+        "PUBLISHER_DEEPLINK_TEMPLATE"
+      ]
+    },
+    {
+      "id": "stihl_de_awin_20646",
+      "network": "AWIN",
+      "program_id": 20646,
+      "merchant": "STIHL DE (official STIHL online shop)",
+      "status": "FEED_AVAILABLE",
+      "authorized": false,
+      "feed_available": true,
+      "feed_url": null,
+      "missing_authorization": [
+        "OWNER_CONTRACT_CONSENT",
+        "AWIN_PUBLISHER_ACCOUNT",
+        "AUTHORIZED_FEED_URL",
+        "PUBLISHER_DEEPLINK_TEMPLATE"
+      ]
+    },
+    {
+      "id": "schweihofer_de_direct",
+      "network": "UNKNOWN",
+      "program_id": null,
+      "merchant": "Schweihofer (STIHL Fachhändler, Mertingen/Lauingen)",
+      "status": "NEEDS_EVIDENCE",
+      "authorized": false,
+      "feed_available": false,
+      "feed_url": null,
+      "missing_authorization": []
+    },
+    {
+      "id": "stegemann_de_direct",
+      "network": "UNKNOWN",
+      "program_id": null,
+      "merchant": "Stegemann (Billerbeck)",
+      "status": "NEEDS_EVIDENCE",
+      "authorized": false,
+      "feed_available": false,
+      "feed_url": null,
+      "missing_authorization": []
+    },
+    {
+      "id": "bol_com_site_1573864",
+      "network": "BOL",
+      "program_id": 1573864,
+      "merchant": "Bol.com",
+      "status": "NEEDS_AUTHORIZATION",
+      "authorized": false,
+      "feed_available": null,
+      "feed_url": null,
+      "missing_authorization": [
+        "CONFIRMED_PARTNER_ACCESS",
+        "AUTHORIZED_API_OR_FEED_ACCESS",
+        "TRACKING_TEMPLATE",
+        "OWNER_ACTIVATION_CONSENT"
+      ]
+    },
+    {
+      "id": "stihl_uk_awin_128489",
+      "network": "AWIN",
+      "program_id": 128489,
+      "merchant": "STIHL UK",
+      "status": "UNSUITABLE",
+      "authorized": false,
+      "feed_available": null,
+      "feed_url": null,
+      "missing_authorization": []
+    }
+  ],
+  "connection_plan_summary": {
+    "program_count": 7,
+    "active_authorized": 0,
+    "statuses": {
+      "PROGRAM_ENDED": 1,
+      "NEEDS_AUTHORIZATION": 2,
+      "FEED_AVAILABLE": 1,
+      "NEEDS_EVIDENCE": 2,
+      "UNSUITABLE": 1
+    }
+  },
+  "amazon_activation": {
+    "generated_at": "2026-12-24T17:57:03.110Z",
+    "queue_total": 9027,
+    "statuses": {
+      "DISCOVERED": 6828,
+      "TECHNICAL_MATCH_ACCEPTED": 0,
+      "NEEDS_EVIDENCE": 1821,
+      "READY_FOR_ACTIVATION": 0,
+      "ACTIVE": 154,
+      "ALREADY_ACTIVE": 198,
+      "REJECTED": 26,
+      "SOURCE_UNAVAILABLE": 0
+    },
+    "ready_for_activation": 0,
+    "production_activation_allowed": false,
+    "paused": false,
+    "killed": false,
+    "daily_limit": 200,
+    "daily_processed": 200,
+    "last_cycle_at": "2026-12-24T17:57:03.110Z",
+    "new_active_today": 0,
+    "new_active_7d": 0,
+    "runtime_activated_offers": 154,
+    "sources_snapshot": [
+      "EVIDENCE_ARCHIVE"
+    ]
+  },
+  "machinegarage_user_demand": {
+    "analytics_generated_at": "2026-12-24T17:57:39.503Z",
+    "status": "NO_PRODUCTION_DEMAND_YET",
+    "user_demand_totals": {
+      "events_considered": 3,
+      "deduped_signals": 0,
+      "signals_returned": 0,
+      "unique_parts": 0,
+      "unique_models": 0,
+      "save_actions": 0,
+      "watch_actions": 0,
+      "part_click_actions": 0,
+      "markets": {
+        "NL": 0,
+        "DE": 0
+      },
+      "signals_without_offer": 0,
+      "signals_with_offer": 0,
+      "signals_with_unknown_offer_state": 0,
+      "skipped_test_or_automation": 0,
+      "skipped_unknown_or_invalid": 3
+    },
+    "machinegarage_usage": {
+      "opened": 1,
+      "machines_added": 0,
+      "passports_exported": 0,
+      "maintenance_registered": 0,
+      "maintenance_completed": 0,
+      "parts_clicks": 0,
+      "affiliate_clicks": 0,
+      "returning_visitors": 5,
+      "parts_saved": 0,
+      "parts_watched": 0,
+      "watch_first_availability": 0,
+      "watch_offers": 0
+    },
+    "passport_usage": {
+      "views": 179,
+      "machines_added": 0,
+      "maintenance_part_clicks": 3,
+      "returning_visitors": 5
+    },
+    "totals": {
+      "total_events": 685582,
+      "real_production_events": 685568,
+      "test_or_bot_events": 14,
+      "real_affiliate_clicks": 2902,
+      "real_passport_views": 179
+    },
+    "affiliate_clicks_by_provider": {
+      "amazon": 2862,
+      "ebay": 40
+    },
+    "note": "Alleen consent-gated, gededupliceerde productievraag; test/bot/automatisering uitgesloten. Geen fictieve vraag of conversie."
+  }
+}

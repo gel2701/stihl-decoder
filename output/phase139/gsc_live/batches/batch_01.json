@@ -1,0 +1,3223 @@
+{
+  "schema_version": "phase131-live-batch-v1",
+  "phase": "131",
+  "batch_id": "batch_01",
+  "batch_number": 1,
+  "batch_size": 80,
+  "generated_at": "2026-12-24T18:03:34.270Z",
+  "parts_requested": 80,
+  "parts_processed": 80,
+  "skipped_complete": 0,
+  "stopped_reason": null,
+  "quota_before": {
+    "measured_at": "2026-12-24T17:58:11.484Z",
+    "source": "eBay Developer Analytics API /developer/analytics/v1_beta/rate_limit",
+    "status": "OK",
+    "http_status": 200,
+    "browse": [
+      {
+        "api": "Browse",
+        "resource": "buy.browse",
+        "count": 1490,
+        "limit": 5000,
+        "remaining": 3510,
+        "reset": "2026-12-25T08:00:00.000Z",
+        "time_window_seconds": 86400
+      },
+      {
+        "api": "Browse",
+        "resource": "buy.browse.item.bulk",
+        "count": 0,
+        "limit": 5000,
+        "remaining": 5000,
+        "reset": "2026-12-25T08:00:00.000Z",
+        "time_window_seconds": 86400
+      }
+    ],
+    "search_quota": {
+      "api": "Browse",
+      "resource": "buy.browse",
+      "count": 1490,
+      "limit": 5000,
+      "remaining": 3510,
+      "reset": "2026-12-25T08:00:00.000Z",
+      "time_window_seconds": 86400
+    },
+    "item_bulk_quota": {
+      "api": "Browse",
+      "resource": "buy.browse.item.bulk",
+      "count": 0,
+      "limit": 5000,
+      "remaining": 5000,
+      "reset": "2026-12-25T08:00:00.000Z",
+      "time_window_seconds": 86400
+    },
+    "blocked": false,
+    "resume_after": "2026-12-25T08:00:00.000Z",
+    "error": null
+  },
+  "quota_after": {
+    "measured_at": "2026-12-24T18:03:33.997Z",
+    "source": "eBay Developer Analytics API /developer/analytics/v1_beta/rate_limit",
+    "status": "OK",
+    "http_status": 200,
+    "browse": [
+      {
+        "api": "Browse",
+        "resource": "buy.browse",
+        "count": 1820,
+        "limit": 5000,
+        "remaining": 3180,
+        "reset": "2026-12-25T08:00:00.000Z",
+        "time_window_seconds": 86400
+      },
+      {
+        "api": "Browse",
+        "resource": "buy.browse.item.bulk",
+        "count": 0,
+        "limit": 5000,
+        "remaining": 5000,
+        "reset": "2026-12-25T08:00:00.000Z",
+        "time_window_seconds": 86400
+      }
+    ],
+    "search_quota": {
+      "api": "Browse",
+      "resource": "buy.browse",
+      "count": 1820,
+      "limit": 5000,
+      "remaining": 3180,
+      "reset": "2026-12-25T08:00:00.000Z",
+      "time_window_seconds": 86400
+    },
+    "item_bulk_quota": {
+      "api": "Browse",
+      "resource": "buy.browse.item.bulk",
+      "count": 0,
+      "limit": 5000,
+      "remaining": 5000,
+      "reset": "2026-12-25T08:00:00.000Z",
+      "time_window_seconds": 86400
+    },
+    "blocked": false,
+    "resume_after": "2026-12-25T08:00:00.000Z",
+    "error": null
+  },
+  "quota_remaining_before": 3510,
+  "quota_remaining_after": 3180,
+  "reserve_calls": 300,
+  "max_calls_this_invocation": 1200,
+  "usable_batch_budget": 1200,
+  "calls_this_batch": 332,
+  "decisions": {
+    "REVIEW": 22,
+    "NO_LISTING_FOUND": 51,
+    "REJECT": 4,
+    "ACCEPT": 3
+  },
+  "run_store": {
+    "path": "output/phase139/gsc_live/run_store_search.json",
+    "active_offers": 3,
+    "active_parts": 3
+  },
+  "part_results": [
+    {
+      "part_number": "11141227400",
+      "phase130_rank": 3,
+      "phase130_impressions": 381,
+      "priority_band": "A",
+      "status": "REVIEW",
+      "checkpoint_status": "COMPLETED_LIVE",
+      "complete": true,
+      "api_calls": 4,
+      "search_calls": 4,
+      "get_item_calls": 0,
+      "raw_results": 2,
+      "evidence_enriched": 0,
+      "evidence_reused": 1,
+      "active_candidates": [],
+      "review_candidates": [
+        {
+          "item_id": "v1|277545091464|0",
+          "marketplace": "EBAY_NL",
+          "title": "Stihl Fs85 Carb Screw OEM Original 1114 122 7400 3A",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [
+            "DE_AFFILIATE_URL_UNAVAILABLE"
+          ],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "shipping_nl_decision": "SHIPS_TO_NL_CONFIRMED",
+          "shipping_de_decision": "SHIPS_TO_DE_CONFIRMED",
+          "enrichment": {
+            "attempted": true,
+            "source": "REGISTRY"
+          }
+        }
+      ],
+      "rejected_count": 0,
+      "errors": []
+    },
+    {
+      "part_number": "00009890814",
+      "phase130_rank": 4,
+      "phase130_impressions": 364,
+      "priority_band": "A",
+      "status": "REVIEW",
+      "checkpoint_status": "COMPLETED_LIVE",
+      "complete": true,
+      "api_calls": 5,
+      "search_calls": 4,
+      "get_item_calls": 1,
+      "raw_results": 6,
+      "evidence_enriched": 1,
+      "evidence_reused": 1,
+      "active_candidates": [],
+      "review_candidates": [
+        {
+          "item_id": "v1|286108050262|0",
+          "marketplace": "EBAY_NL",
+          "title": "Grommet Fits Stihl MS440 MS460 044 046 Chainsaw w 0000 989 0814",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [
+            "DE_AFFILIATE_URL_UNAVAILABLE"
+          ],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "shipping_nl_decision": "SHIPS_TO_NL_CONFIRMED",
+          "shipping_de_decision": "SHIPS_TO_DE_CONFIRMED",
+          "enrichment": {
+            "attempted": true,
+            "source": "REGISTRY"
+          }
+        },
+        {
+          "item_id": "v1|164309698371|0",
+          "marketplace": "EBAY_NL",
+          "title": "5xOriginal Stihl Tülle 0000 989 0814 ",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [
+            "DE_AFFILIATE_URL_UNAVAILABLE"
+          ],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "shipping_nl_decision": "SHIPS_TO_NL_CONFIRMED",
+          "shipping_de_decision": "SHIPS_TO_DE_CONFIRMED",
+          "enrichment": {
+            "attempted": true,
+            "source": "GET_ITEM"
+          }
+        },
+        {
+          "item_id": "v1|164309698371|0",
+          "marketplace": "EBAY_DE",
+          "title": "5xOriginal Stihl Tülle 0000 989 0814 ",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "shipping_nl_decision": "SHIPS_TO_NL_CONFIRMED",
+          "shipping_de_decision": "SHIPS_TO_DE_CONFIRMED",
+          "enrichment": {
+            "attempted": false
+          }
+        }
+      ],
+      "rejected_count": 0,
+      "errors": []
+    },
+    {
+      "part_number": "11211625205",
+      "phase130_rank": 16,
+      "phase130_impressions": 293,
+      "priority_band": "A",
+      "status": "NO_LISTING_FOUND",
+      "checkpoint_status": "COMPLETED_LIVE",
+      "complete": true,
+      "api_calls": 4,
+      "search_calls": 4,
+      "get_item_calls": 0,
+      "raw_results": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "active_candidates": [],
+      "review_candidates": [],
+      "rejected_count": 0,
+      "errors": []
+    },
+    {
+      "part_number": "11321212901",
+      "phase130_rank": 18,
+      "phase130_impressions": 162,
+      "priority_band": "A",
+      "status": "NO_LISTING_FOUND",
+      "checkpoint_status": "COMPLETED_LIVE",
+      "complete": true,
+      "api_calls": 4,
+      "search_calls": 4,
+      "get_item_calls": 0,
+      "raw_results": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "active_candidates": [],
+      "review_candidates": [],
+      "rejected_count": 0,
+      "errors": []
+    },
+    {
+      "part_number": "11231226801",
+      "phase130_rank": 20,
+      "phase130_impressions": 156,
+      "priority_band": "A",
+      "status": "NO_LISTING_FOUND",
+      "checkpoint_status": "COMPLETED_LIVE",
+      "complete": true,
+      "api_calls": 4,
+      "search_calls": 4,
+      "get_item_calls": 0,
+      "raw_results": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "active_candidates": [],
+      "review_candidates": [],
+      "rejected_count": 0,
+      "errors": []
+    },
+    {
+      "part_number": "11231223900",
+      "phase130_rank": 21,
+      "phase130_impressions": 138,
+      "priority_band": "A",
+      "status": "REVIEW",
+      "checkpoint_status": "COMPLETED_LIVE",
+      "complete": true,
+      "api_calls": 4,
+      "search_calls": 4,
+      "get_item_calls": 0,
+      "raw_results": 10,
+      "evidence_enriched": 0,
+      "evidence_reused": 1,
+      "active_candidates": [],
+      "review_candidates": [
+        {
+          "item_id": "v1|168372271846|0",
+          "marketplace": "EBAY_DE",
+          "title": "VERGASEREINLASS ( 1123 122 3900 )",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION",
+            "SHIPPING_TO_NL"
+          ],
+          "shipping_nl_decision": "SHIPPING_UNKNOWN",
+          "shipping_de_decision": "SHIPS_TO_DE_CONFIRMED",
+          "enrichment": {
+            "attempted": true,
+            "source": "REGISTRY"
+          }
+        }
+      ],
+      "rejected_count": 5,
+      "errors": []
+    },
+    {
+      "part_number": "11181226700",
+      "phase130_rank": 27,
+      "phase130_impressions": 139,
+      "priority_band": "A",
+      "status": "REVIEW",
+      "checkpoint_status": "COMPLETED_LIVE",
+      "complete": true,
+      "api_calls": 4,
+      "search_calls": 4,
+      "get_item_calls": 0,
+      "raw_results": 2,
+      "evidence_enriched": 0,
+      "evidence_reused": 1,
+      "active_candidates": [],
+      "review_candidates": [
+        {
+          "item_id": "v1|298333077416|0",
+          "marketplace": "EBAY_NL",
+          "title": "Unbranded High Speed Adj Screw For Stihl 1118-122-6700",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [
+            "DE_AFFILIATE_URL_UNAVAILABLE"
+          ],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "shipping_nl_decision": "SHIPS_TO_NL_CONFIRMED",
+          "shipping_de_decision": "SHIPS_TO_DE_CONFIRMED",
+          "enrichment": {
+            "attempted": true,
+            "source": "REGISTRY"
+          }
+        }
+      ],
+      "rejected_count": 0,
+      "errors": []
+    },
+    {
+      "part_number": "11233537000",
+      "phase130_rank": 28,
+      "phase130_impressions": 138,
+      "priority_band": "A",
+      "status": "REVIEW",
+      "checkpoint_status": "COMPLETED_LIVE",
+      "complete": true,
+      "api_calls": 5,
+      "search_calls": 4,
+      "get_item_calls": 1,
+      "raw_results": 23,
+      "evidence_enriched": 1,
+      "evidence_reused": 1,
+      "active_candidates": [],
+      "review_candidates": [
+        {
+          "item_id": "v1|147714646265|0",
+          "marketplace": "EBAY_NL",
+          "title": "Stihl MS 210C/230C/250C Abdeckung Recouvrement Referenz 1123 353 7000",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [
+            "DE_AFFILIATE_URL_UNAVAILABLE"
+          ],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "shipping_nl_decision": "SHIPS_TO_NL_CONFIRMED",
+          "shipping_de_decision": "SHIPS_TO_DE_CONFIRMED",
+          "enrichment": {
+            "attempted": true,
+            "source": "REGISTRY"
+          }
+        },
+        {
+          "item_id": "v1|147700519376|0",
+          "marketplace": "EBAY_NL",
+          "title": "Stihl MS 210C/230C/250C Chainsaw Cover ReF: 1123 353 7000",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION",
+            "SHIPPING_TO_DE"
+          ],
+          "shipping_nl_decision": "SHIPS_TO_NL_CONFIRMED",
+          "shipping_de_decision": "SHIPPING_UNKNOWN",
+          "enrichment": {
+            "attempted": true,
+            "source": "GET_ITEM"
+          }
+        },
+        {
+          "item_id": "v1|147700519656|0",
+          "marketplace": "EBAY_NL",
+          "title": "Stihl MS 210C/230C/250C Abdeckung Recouvrement Referenz 1123 353 7000",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [
+            "DE_AFFILIATE_URL_UNAVAILABLE"
+          ],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "shipping_nl_decision": "SHIPS_TO_NL_CONFIRMED",
+          "shipping_de_decision": "SHIPS_TO_DE_CONFIRMED",
+          "enrichment": {
+            "attempted": false
+          }
+        },
+        {
+          "item_id": "v1|147369142701|0",
+          "marketplace": "EBAY_NL",
+          "title": "Recouvrement Tronçonneuse Stihl MS 210C/230C/250C ReF : 1123 353 7000",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [
+            "DE_AFFILIATE_URL_UNAVAILABLE"
+          ],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "shipping_nl_decision": "SHIPS_TO_NL_CONFIRMED",
+          "shipping_de_decision": "SHIPS_TO_DE_CONFIRMED",
+          "enrichment": {
+            "attempted": false
+          }
+        },
+        {
+          "item_id": "v1|147714646265|0",
+          "marketplace": "EBAY_DE",
+          "title": "Stihl MS 210C/230C/250C Abdeckung Recouvrement Referenz 1123 353 7000",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "shipping_nl_decision": "SHIPS_TO_NL_CONFIRMED",
+          "shipping_de_decision": "SHIPS_TO_DE_CONFIRMED",
+          "enrichment": {
+            "attempted": false
+          }
+        },
+        {
+          "item_id": "v1|147368741732|0",
+          "marketplace": "EBAY_DE",
+          "title": "Kettensägenabdeckung Stihl MS 210C/230C/250C Ref: 1123 353 7000",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "shipping_nl_decision": "SHIPS_TO_NL_CONFIRMED",
+          "shipping_de_decision": "SHIPS_TO_DE_CONFIRMED",
+          "enrichment": {
+            "attempted": false
+          }
+        }
+      ],
+      "rejected_count": 8,
+      "errors": []
+    },
+    {
+      "part_number": "11230847802",
+      "phase130_rank": 32,
+      "phase130_impressions": 137,
+      "priority_band": "A",
+      "status": "REVIEW",
+      "checkpoint_status": "COMPLETED_LIVE",
+      "complete": true,
+      "api_calls": 6,
+      "search_calls": 4,
+      "get_item_calls": 2,
+      "raw_results": 6,
+      "evidence_enriched": 2,
+      "evidence_reused": 0,
+      "active_candidates": [],
+      "review_candidates": [
+        {
+          "item_id": "v1|275783015582|0",
+          "marketplace": "EBAY_NL",
+          "title": "Genuine Stihl MS 250C MS250 C Chainsaw FLYWHEEL DUST SHIELD 1123 084 7802",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [
+            "DE_AFFILIATE_URL_UNAVAILABLE"
+          ],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "shipping_nl_decision": "SHIPS_TO_NL_CONFIRMED",
+          "shipping_de_decision": "SHIPS_TO_DE_CONFIRMED",
+          "enrichment": {
+            "attempted": true,
+            "source": "GET_ITEM"
+          }
+        },
+        {
+          "item_id": "v1|820514611941|0",
+          "marketplace": "EBAY_NL",
+          "title": "Genuine Stihl MS 250C MS250 C Chainsaw FLYWHEEL DUST SHIELD 1123 084 7802",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [
+            "DE_AFFILIATE_URL_UNAVAILABLE"
+          ],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "shipping_nl_decision": "SHIPS_TO_NL_CONFIRMED",
+          "shipping_de_decision": "SHIPS_TO_DE_CONFIRMED",
+          "enrichment": {
+            "attempted": true,
+            "source": "GET_ITEM"
+          }
+        },
+        {
+          "item_id": "v1|820495076059|0",
+          "marketplace": "EBAY_NL",
+          "title": "Genuine Stihl MS 250C MS250 C Chainsaw FLYWHEEL DUST SHIELD 1123 084 7802",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [
+            "DE_AFFILIATE_URL_UNAVAILABLE"
+          ],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "shipping_nl_decision": "SHIPS_TO_NL_CONFIRMED",
+          "shipping_de_decision": "SHIPS_TO_DE_CONFIRMED",
+          "enrichment": {
+            "attempted": false
+          }
+        }
+      ],
+      "rejected_count": 0,
+      "errors": []
+    },
+    {
+      "part_number": "11231223202",
+      "phase130_rank": 35,
+      "phase130_impressions": 137,
+      "priority_band": "A",
+      "status": "NO_LISTING_FOUND",
+      "checkpoint_status": "COMPLETED_LIVE",
+      "complete": true,
+      "api_calls": 4,
+      "search_calls": 4,
+      "get_item_calls": 0,
+      "raw_results": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "active_candidates": [],
+      "review_candidates": [],
+      "rejected_count": 0,
+      "errors": []
+    },
+    {
+      "part_number": "11234403002",
+      "phase130_rank": 38,
+      "phase130_impressions": 137,
+      "priority_band": "A",
+      "status": "REJECT",
+      "checkpoint_status": "COMPLETED_LIVE",
+      "complete": true,
+      "api_calls": 4,
+      "search_calls": 4,
+      "get_item_calls": 0,
+      "raw_results": 19,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "active_candidates": [],
+      "review_candidates": [],
+      "rejected_count": 14,
+      "errors": []
+    },
+    {
+      "part_number": "42411226600",
+      "phase130_rank": 45,
+      "phase130_impressions": 180,
+      "priority_band": "A",
+      "status": "NO_LISTING_FOUND",
+      "checkpoint_status": "COMPLETED_LIVE",
+      "complete": true,
+      "api_calls": 4,
+      "search_calls": 4,
+      "get_item_calls": 0,
+      "raw_results": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "active_candidates": [],
+      "review_candidates": [],
+      "rejected_count": 0,
+      "errors": []
+    },
+    {
+      "part_number": "00009970617",
+      "phase130_rank": 50,
+      "phase130_impressions": 133,
+      "priority_band": "A",
+      "status": "REVIEW",
+      "checkpoint_status": "COMPLETED_LIVE",
+      "complete": true,
+      "api_calls": 4,
+      "search_calls": 4,
+      "get_item_calls": 0,
+      "raw_results": 8,
+      "evidence_enriched": 0,
+      "evidence_reused": 2,
+      "active_candidates": [],
+      "review_candidates": [
+        {
+          "item_id": "v1|178294527296|0",
+          "marketplace": "EBAY_NL",
+          "title": "Druckfeder Original Stihl 020, MS200, MS201, MS201T, MS201TC 0000-997-0617 NEU",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [
+            "DE_AFFILIATE_URL_UNAVAILABLE"
+          ],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "shipping_nl_decision": "SHIPS_TO_NL_CONFIRMED",
+          "shipping_de_decision": "SHIPS_TO_DE_CONFIRMED",
+          "enrichment": {
+            "attempted": true,
+            "source": "REGISTRY"
+          }
+        },
+        {
+          "item_id": "v1|178294527296|0",
+          "marketplace": "EBAY_DE",
+          "title": "Druckfeder Original Stihl 020, MS200, MS201, MS201T, MS201TC 0000-997-0617 NEU",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "shipping_nl_decision": "SHIPS_TO_NL_CONFIRMED",
+          "shipping_de_decision": "SHIPS_TO_DE_CONFIRMED",
+          "enrichment": {
+            "attempted": true,
+            "source": "REGISTRY"
+          }
+        }
+      ],
+      "rejected_count": 2,
+      "errors": []
+    },
+    {
+      "part_number": "41401210800",
+      "phase130_rank": 54,
+      "phase130_impressions": 107,
+      "priority_band": "A",
+      "status": "REJECT",
+      "checkpoint_status": "COMPLETED_LIVE",
+      "complete": true,
+      "api_calls": 4,
+      "search_calls": 4,
+      "get_item_calls": 0,
+      "raw_results": 8,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "active_candidates": [],
+      "review_candidates": [],
+      "rejected_count": 6,
+      "errors": []
+    },
+    {
+      "part_number": "90764780210",
+      "phase130_rank": 62,
+      "phase130_impressions": 168,
+      "priority_band": "A",
+      "status": "NO_LISTING_FOUND",
+      "checkpoint_status": "COMPLETED_LIVE",
+      "complete": true,
+      "api_calls": 4,
+      "search_calls": 4,
+      "get_item_calls": 0,
+      "raw_results": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "active_candidates": [],
+      "review_candidates": [],
+      "rejected_count": 0,
+      "errors": []
+    },
+    {
+      "part_number": "41801218601",
+      "phase130_rank": 71,
+      "phase130_impressions": 143,
+      "priority_band": "A",
+      "status": "NO_LISTING_FOUND",
+      "checkpoint_status": "COMPLETED_LIVE",
+      "complete": true,
+      "api_calls": 4,
+      "search_calls": 4,
+      "get_item_calls": 0,
+      "raw_results": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "active_candidates": [],
+      "review_candidates": [],
+      "rejected_count": 0,
+      "errors": []
+    },
+    {
+      "part_number": "41801223601",
+      "phase130_rank": 72,
+      "phase130_impressions": 143,
+      "priority_band": "A",
+      "status": "NO_LISTING_FOUND",
+      "checkpoint_status": "COMPLETED_LIVE",
+      "complete": true,
+      "api_calls": 4,
+      "search_calls": 4,
+      "get_item_calls": 0,
+      "raw_results": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "active_candidates": [],
+      "review_candidates": [],
+      "rejected_count": 0,
+      "errors": []
+    },
+    {
+      "part_number": "41401227100",
+      "phase130_rank": 73,
+      "phase130_impressions": 64,
+      "priority_band": "A",
+      "status": "ACCEPT",
+      "checkpoint_status": "COMPLETED_LIVE",
+      "complete": true,
+      "api_calls": 5,
+      "search_calls": 4,
+      "get_item_calls": 1,
+      "raw_results": 1,
+      "evidence_enriched": 1,
+      "evidence_reused": 0,
+      "active_candidates": [
+        {
+          "part_number": "41401227100",
+          "marketplace": "EBAY_DE",
+          "marketplaceId": "EBAY_DE",
+          "vendor": "ALL",
+          "decision": "ACCEPT",
+          "status": "ACTIVE",
+          "match_type": "EXACT_MPN",
+          "match_basis": "MPN_EXACT",
+          "item_id": "v1|377758578942|0",
+          "title": "Stihl STIHL SCHRAUBE  | 4140 122 7100 | 795711577537",
+          "mpn": "4140 122 7100",
+          "brand": "Stihl",
+          "manufacturer": "",
+          "gtin": "795711577537",
+          "seller_name": "kubtec-performance*",
+          "price": 5.81,
+          "item_price": 5.81,
+          "currency": "EUR",
+          "shipping_cost": 5.9,
+          "shipping_cost_nl": null,
+          "shipping_cost_de": 5.9,
+          "ships_to_nl": false,
+          "ships_to_de": true,
+          "shipping_status": "SHIPPING_UNKNOWN",
+          "shipping_status_de": "SHIPS_TO_DE_CONFIRMED",
+          "shipping_destinations_de": [],
+          "shipping_evidence": {
+            "checked_at": "2026-12-24T17:59:24.430Z",
+            "delivery_country": "NL",
+            "confirmed": false,
+            "delivered": false,
+            "confirmed_at": null,
+            "destinations": [],
+            "explicit_destinations": [],
+            "excluded_destinations": [],
+            "browse_delivery": null,
+            "sources": [],
+            "status_source": null
+          },
+          "shipping_evidence_de": {
+            "checked_at": "2026-12-24T17:59:24.430Z",
+            "delivery_country": "DE",
+            "confirmed": true,
+            "delivered": true,
+            "confirmed_at": "2026-12-24T17:59:22.997Z",
+            "destinations": [],
+            "explicit_destinations": [],
+            "excluded_destinations": [],
+            "browse_delivery": {
+              "source": "BROWSE_DELIVERY_COUNTRY_FILTER",
+              "delivery_country": "DE",
+              "filter": "deliveryCountry:DE",
+              "marketplace": "EBAY_DE",
+              "api_status": 200,
+              "confirmed": true,
+              "confirmed_at": "2026-12-24T17:59:22.997Z",
+              "item_count": 1,
+              "queries": [
+                "4140 122 7100"
+              ],
+              "end_user_context": "affiliateCampaignId=5339245312,contextualLocation=country%3DDE%2Czip%3D10115"
+            },
+            "sources": [
+              {
+                "source": "BROWSE_DELIVERY_COUNTRY_FILTER",
+                "delivery_country": "DE",
+                "filter": "deliveryCountry:DE",
+                "marketplace": "EBAY_DE",
+                "api_status": 200,
+                "confirmed": true,
+                "confirmed_at": "2026-12-24T17:59:22.997Z",
+                "reused": true
+              }
+            ],
+            "status_source": "BROWSE_DELIVERY_COUNTRY_FILTER"
+          },
+          "last_shipping_verified_de": "2026-12-24T17:59:22.997Z",
+          "shipping_nl_decision": "SHIPPING_UNKNOWN",
+          "shipping_de_decision": "SHIPS_TO_DE_CONFIRMED",
+          "shipping_nl_evidence": {
+            "checked_at": "2026-12-24T17:59:24.430Z",
+            "delivery_country": "NL",
+            "confirmed": false,
+            "delivered": false,
+            "confirmed_at": null,
+            "destinations": [],
+            "explicit_destinations": [],
+            "excluded_destinations": [],
+            "browse_delivery": null,
+            "sources": [],
+            "status_source": null
+          },
+          "shipping_de_evidence": {
+            "checked_at": "2026-12-24T17:59:24.430Z",
+            "delivery_country": "DE",
+            "confirmed": true,
+            "delivered": true,
+            "confirmed_at": "2026-12-24T17:59:22.997Z",
+            "destinations": [],
+            "explicit_destinations": [],
+            "excluded_destinations": [],
+            "browse_delivery": {
+              "source": "BROWSE_DELIVERY_COUNTRY_FILTER",
+              "delivery_country": "DE",
+              "filter": "deliveryCountry:DE",
+              "marketplace": "EBAY_DE",
+              "api_status": 200,
+              "confirmed": true,
+              "confirmed_at": "2026-12-24T17:59:22.997Z",
+              "item_count": 1,
+              "queries": [
+                "4140 122 7100"
+              ],
+              "end_user_context": "affiliateCampaignId=5339245312,contextualLocation=country%3DDE%2Czip%3D10115"
+            },
+            "sources": [
+              {
+                "source": "BROWSE_DELIVERY_COUNTRY_FILTER",
+                "delivery_country": "DE",
+                "filter": "deliveryCountry:DE",
+                "marketplace": "EBAY_DE",
+                "api_status": 200,
+                "confirmed": true,
+                "confirmed_at": "2026-12-24T17:59:22.997Z",
+                "reused": true
+              }
+            ],
+            "status_source": "BROWSE_DELIVERY_COUNTRY_FILTER"
+          },
+          "shipping_destinations_nl": [],
+          "shipping_nl_publishable": false,
+          "shipping_de_publishable": true,
+          "condition": "Neu",
+          "item_url": "https://www.ebay.de/itm/377758578942?_skw=4140+122+7100&hash=item57f42a78fe%3Ag%3A52AAAeSwZXZrK9DQ&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+          "affiliate_url": "https://www.ebay.de/itm/377758578942?_skw=4140+122+7100&hash=item57f42a78fe%3Ag%3A52AAAeSwZXZrK9DQ&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+          "affiliate_url_de": "https://www.ebay.de/itm/377758578942?_skw=4140+122+7100&hash=item57f42a78fe%3Ag%3A52AAAeSwZXZrK9DQ&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+          "itemAffiliateWebUrl": "https://www.ebay.de/itm/377758578942?_skw=4140+122+7100&hash=item57f42a78fe%3Ag%3A52AAAeSwZXZrK9DQ&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+          "evidence": {
+            "product": {
+              "match_type": "EXACT_MPN",
+              "corroboration": [
+                {
+                  "source": "LISTING_MPN",
+                  "detail": "4140 122 7100",
+                  "matched": [
+                    "41401227100"
+                  ]
+                }
+              ],
+              "contradictory_part_numbers": []
+            },
+            "shipping": {
+              "checked_at": "2026-12-24T17:59:24.430Z",
+              "delivery_country": "NL",
+              "confirmed": false,
+              "delivered": false,
+              "confirmed_at": null,
+              "destinations": [],
+              "explicit_destinations": [],
+              "excluded_destinations": [],
+              "browse_delivery": null,
+              "sources": [],
+              "status_source": null
+            },
+            "shipping_de": {
+              "checked_at": "2026-12-24T17:59:24.430Z",
+              "delivery_country": "DE",
+              "confirmed": true,
+              "delivered": true,
+              "confirmed_at": "2026-12-24T17:59:22.997Z",
+              "destinations": [],
+              "explicit_destinations": [],
+              "excluded_destinations": [],
+              "browse_delivery": {
+                "source": "BROWSE_DELIVERY_COUNTRY_FILTER",
+                "delivery_country": "DE",
+                "filter": "deliveryCountry:DE",
+                "marketplace": "EBAY_DE",
+                "api_status": 200,
+                "confirmed": true,
+                "confirmed_at": "2026-12-24T17:59:22.997Z",
+                "item_count": 1,
+                "queries": [
+                  "4140 122 7100"
+                ],
+                "end_user_context": "affiliateCampaignId=5339245312,contextualLocation=country%3DDE%2Czip%3D10115"
+              },
+              "sources": [
+                {
+                  "source": "BROWSE_DELIVERY_COUNTRY_FILTER",
+                  "delivery_country": "DE",
+                  "filter": "deliveryCountry:DE",
+                  "marketplace": "EBAY_DE",
+                  "api_status": 200,
+                  "confirmed": true,
+                  "confirmed_at": "2026-12-24T17:59:22.997Z",
+                  "reused": true
+                }
+              ],
+              "status_source": "BROWSE_DELIVERY_COUNTRY_FILTER"
+            },
+            "affiliate": {
+              "campaign_id": "5339245312",
+              "url_source": "itemAffiliateWebUrl"
+            }
+          },
+          "evidence_gaps": [
+            "SHIPPING_TO_NL"
+          ],
+          "checked_at": "2026-12-24T17:59:24.430Z",
+          "validation_confidence": 0.98,
+          "enrichment": "GET_ITEM",
+          "source": "PHASE130_LIVE_CHECKPOINT",
+          "commercial_priority": {
+            "gsc_rank": 73,
+            "gsc_impressions": 64
+          }
+        }
+      ],
+      "review_candidates": [],
+      "rejected_count": 0,
+      "errors": []
+    },
+    {
+      "part_number": "42411402802",
+      "phase130_rank": 77,
+      "phase130_impressions": 60,
+      "priority_band": "A",
+      "status": "NO_LISTING_FOUND",
+      "checkpoint_status": "COMPLETED_LIVE",
+      "complete": true,
+      "api_calls": 4,
+      "search_calls": 4,
+      "get_item_calls": 0,
+      "raw_results": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "active_candidates": [],
+      "review_candidates": [],
+      "rejected_count": 0,
+      "errors": []
+    },
+    {
+      "part_number": "11281226703",
+      "phase130_rank": 79,
+      "phase130_impressions": 131,
+      "priority_band": "A",
+      "status": "REVIEW",
+      "checkpoint_status": "COMPLETED_LIVE",
+      "complete": true,
+      "api_calls": 4,
+      "search_calls": 4,
+      "get_item_calls": 0,
+      "raw_results": 6,
+      "evidence_enriched": 0,
+      "evidence_reused": 1,
+      "active_candidates": [],
+      "review_candidates": [
+        {
+          "item_id": "v1|387335192667|0",
+          "marketplace": "EBAY_NL",
+          "title": "Stihl OEM carburetor High Speed Adjusting Screw 1128-122-6703 #GM-P4D4",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [
+            "DE_AFFILIATE_URL_UNAVAILABLE"
+          ],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "shipping_nl_decision": "SHIPS_TO_NL_CONFIRMED",
+          "shipping_de_decision": "SHIPS_TO_DE_CONFIRMED",
+          "enrichment": {
+            "attempted": true,
+            "source": "REGISTRY"
+          }
+        }
+      ],
+      "rejected_count": 2,
+      "errors": []
+    },
+    {
+      "part_number": "11291213301",
+      "phase130_rank": 80,
+      "phase130_impressions": 75,
+      "priority_band": "A",
+      "status": "NO_LISTING_FOUND",
+      "checkpoint_status": "COMPLETED_LIVE",
+      "complete": true,
+      "api_calls": 4,
+      "search_calls": 4,
+      "get_item_calls": 0,
+      "raw_results": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "active_candidates": [],
+      "review_candidates": [],
+      "rejected_count": 0,
+      "errors": []
+    },
+    {
+      "part_number": "11291820901",
+      "phase130_rank": 82,
+      "phase130_impressions": 75,
+      "priority_band": "A",
+      "status": "NO_LISTING_FOUND",
+      "checkpoint_status": "COMPLETED_LIVE",
+      "complete": true,
+      "api_calls": 4,
+      "search_calls": 4,
+      "get_item_calls": 0,
+      "raw_results": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "active_candidates": [],
+      "review_candidates": [],
+      "rejected_count": 0,
+      "errors": []
+    },
+    {
+      "part_number": "11293513000",
+      "phase130_rank": 84,
+      "phase130_impressions": 75,
+      "priority_band": "A",
+      "status": "REVIEW",
+      "checkpoint_status": "COMPLETED_LIVE",
+      "complete": true,
+      "api_calls": 4,
+      "search_calls": 4,
+      "get_item_calls": 0,
+      "raw_results": 18,
+      "evidence_enriched": 0,
+      "evidence_reused": 1,
+      "active_candidates": [],
+      "review_candidates": [
+        {
+          "item_id": "v1|168138407262|0",
+          "marketplace": "EBAY_NL",
+          "title": "Stihl 020t Ms200t Heat Shield Foil Reflector 1129 351 3000",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [
+            "DE_AFFILIATE_URL_UNAVAILABLE"
+          ],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "shipping_nl_decision": "SHIPS_TO_NL_CONFIRMED",
+          "shipping_de_decision": "SHIPS_TO_DE_CONFIRMED",
+          "enrichment": {
+            "attempted": true,
+            "source": "REGISTRY"
+          }
+        }
+      ],
+      "rejected_count": 12,
+      "errors": []
+    },
+    {
+      "part_number": "11299671504",
+      "phase130_rank": 87,
+      "phase130_impressions": 75,
+      "priority_band": "A",
+      "status": "REVIEW",
+      "checkpoint_status": "COMPLETED_LIVE",
+      "complete": true,
+      "api_calls": 4,
+      "search_calls": 4,
+      "get_item_calls": 0,
+      "raw_results": 4,
+      "evidence_enriched": 0,
+      "evidence_reused": 1,
+      "active_candidates": [],
+      "review_candidates": [
+        {
+          "item_id": "v1|275205522777|0",
+          "marketplace": "EBAY_NL",
+          "title": "STIHL Genuine MS200 Model Plate  # 1129 967 1504",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [
+            "DE_AFFILIATE_URL_UNAVAILABLE"
+          ],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "shipping_nl_decision": "SHIPS_TO_NL_CONFIRMED",
+          "shipping_de_decision": "SHIPS_TO_DE_CONFIRMED",
+          "enrichment": {
+            "attempted": true,
+            "source": "REGISTRY"
+          }
+        }
+      ],
+      "rejected_count": 1,
+      "errors": []
+    },
+    {
+      "part_number": "11221215604",
+      "phase130_rank": 89,
+      "phase130_impressions": 138,
+      "priority_band": "A",
+      "status": "NO_LISTING_FOUND",
+      "checkpoint_status": "COMPLETED_LIVE",
+      "complete": true,
+      "api_calls": 4,
+      "search_calls": 4,
+      "get_item_calls": 0,
+      "raw_results": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "active_candidates": [],
+      "review_candidates": [],
+      "rejected_count": 0,
+      "errors": []
+    },
+    {
+      "part_number": "11286642200",
+      "phase130_rank": 91,
+      "phase130_impressions": 138,
+      "priority_band": "A",
+      "status": "REVIEW",
+      "checkpoint_status": "COMPLETED_LIVE",
+      "complete": true,
+      "api_calls": 5,
+      "search_calls": 4,
+      "get_item_calls": 1,
+      "raw_results": 10,
+      "evidence_enriched": 1,
+      "evidence_reused": 0,
+      "active_candidates": [],
+      "review_candidates": [
+        {
+          "item_id": "v1|358112366115|0",
+          "marketplace": "EBAY_NL",
+          "title": "Stihl Cover 1128 664 2200",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [
+            "DE_AFFILIATE_URL_UNAVAILABLE"
+          ],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "shipping_nl_decision": "SHIPS_TO_NL_CONFIRMED",
+          "shipping_de_decision": "SHIPS_TO_DE_CONFIRMED",
+          "enrichment": {
+            "attempted": true,
+            "source": "GET_ITEM"
+          }
+        }
+      ],
+      "rejected_count": 5,
+      "errors": []
+    },
+    {
+      "part_number": "30036506502",
+      "phase130_rank": 92,
+      "phase130_impressions": 138,
+      "priority_band": "A",
+      "status": "NO_LISTING_FOUND",
+      "checkpoint_status": "COMPLETED_LIVE",
+      "complete": true,
+      "api_calls": 4,
+      "search_calls": 4,
+      "get_item_calls": 0,
+      "raw_results": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "active_candidates": [],
+      "review_candidates": [],
+      "rejected_count": 0,
+      "errors": []
+    },
+    {
+      "part_number": "30036559200",
+      "phase130_rank": 93,
+      "phase130_impressions": 138,
+      "priority_band": "A",
+      "status": "REVIEW",
+      "checkpoint_status": "COMPLETED_LIVE",
+      "complete": true,
+      "api_calls": 5,
+      "search_calls": 4,
+      "get_item_calls": 1,
+      "raw_results": 18,
+      "evidence_enriched": 1,
+      "evidence_reused": 0,
+      "active_candidates": [],
+      "review_candidates": [
+        {
+          "item_id": "v1|146911025321|0",
+          "marketplace": "EBAY_NL",
+          "title": "Genuine OEM Stihl Spacer Washer Part# 3003 655 9200 NOS",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [
+            "DE_AFFILIATE_URL_UNAVAILABLE"
+          ],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "shipping_nl_decision": "SHIPS_TO_NL_CONFIRMED",
+          "shipping_de_decision": "SHIPS_TO_DE_CONFIRMED",
+          "enrichment": {
+            "attempted": true,
+            "source": "GET_ITEM"
+          }
+        }
+      ],
+      "rejected_count": 10,
+      "errors": []
+    },
+    {
+      "part_number": "90643411860",
+      "phase130_rank": 95,
+      "phase130_impressions": 138,
+      "priority_band": "A",
+      "status": "NO_LISTING_FOUND",
+      "checkpoint_status": "COMPLETED_LIVE",
+      "complete": true,
+      "api_calls": 4,
+      "search_calls": 4,
+      "get_item_calls": 0,
+      "raw_results": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "active_candidates": [],
+      "review_candidates": [],
+      "rejected_count": 0,
+      "errors": []
+    },
+    {
+      "part_number": "93090210110",
+      "phase130_rank": 97,
+      "phase130_impressions": 116,
+      "priority_band": "A",
+      "status": "NO_LISTING_FOUND",
+      "checkpoint_status": "COMPLETED_LIVE",
+      "complete": true,
+      "api_calls": 4,
+      "search_calls": 4,
+      "get_item_calls": 0,
+      "raw_results": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "active_candidates": [],
+      "review_candidates": [],
+      "rejected_count": 0,
+      "errors": []
+    },
+    {
+      "part_number": "41801218600",
+      "phase130_rank": 98,
+      "phase130_impressions": 142,
+      "priority_band": "A",
+      "status": "NO_LISTING_FOUND",
+      "checkpoint_status": "COMPLETED_LIVE",
+      "complete": true,
+      "api_calls": 4,
+      "search_calls": 4,
+      "get_item_calls": 0,
+      "raw_results": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "active_candidates": [],
+      "review_candidates": [],
+      "rejected_count": 0,
+      "errors": []
+    },
+    {
+      "part_number": "41801227101",
+      "phase130_rank": 100,
+      "phase130_impressions": 142,
+      "priority_band": "A",
+      "status": "NO_LISTING_FOUND",
+      "checkpoint_status": "COMPLETED_LIVE",
+      "complete": true,
+      "api_calls": 4,
+      "search_calls": 4,
+      "get_item_calls": 0,
+      "raw_results": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "active_candidates": [],
+      "review_candidates": [],
+      "rejected_count": 0,
+      "errors": []
+    },
+    {
+      "part_number": "41801210803",
+      "phase130_rank": 103,
+      "phase130_impressions": 132,
+      "priority_band": "A",
+      "status": "NO_LISTING_FOUND",
+      "checkpoint_status": "COMPLETED_LIVE",
+      "complete": true,
+      "api_calls": 4,
+      "search_calls": 4,
+      "get_item_calls": 0,
+      "raw_results": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "active_candidates": [],
+      "review_candidates": [],
+      "rejected_count": 0,
+      "errors": []
+    },
+    {
+      "part_number": "41801214802",
+      "phase130_rank": 104,
+      "phase130_impressions": 132,
+      "priority_band": "A",
+      "status": "NO_LISTING_FOUND",
+      "checkpoint_status": "COMPLETED_LIVE",
+      "complete": true,
+      "api_calls": 4,
+      "search_calls": 4,
+      "get_item_calls": 0,
+      "raw_results": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "active_candidates": [],
+      "review_candidates": [],
+      "rejected_count": 0,
+      "errors": []
+    },
+    {
+      "part_number": "41801218602",
+      "phase130_rank": 105,
+      "phase130_impressions": 132,
+      "priority_band": "A",
+      "status": "NO_LISTING_FOUND",
+      "checkpoint_status": "COMPLETED_LIVE",
+      "complete": true,
+      "api_calls": 4,
+      "search_calls": 4,
+      "get_item_calls": 0,
+      "raw_results": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "active_candidates": [],
+      "review_candidates": [],
+      "rejected_count": 0,
+      "errors": []
+    },
+    {
+      "part_number": "41801290908",
+      "phase130_rank": 107,
+      "phase130_impressions": 132,
+      "priority_band": "A",
+      "status": "NO_LISTING_FOUND",
+      "checkpoint_status": "COMPLETED_LIVE",
+      "complete": true,
+      "api_calls": 4,
+      "search_calls": 4,
+      "get_item_calls": 0,
+      "raw_results": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "active_candidates": [],
+      "review_candidates": [],
+      "rejected_count": 0,
+      "errors": []
+    },
+    {
+      "part_number": "42421227100",
+      "phase130_rank": 108,
+      "phase130_impressions": 132,
+      "priority_band": "A",
+      "status": "NO_LISTING_FOUND",
+      "checkpoint_status": "COMPLETED_LIVE",
+      "complete": true,
+      "api_calls": 4,
+      "search_calls": 4,
+      "get_item_calls": 0,
+      "raw_results": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "active_candidates": [],
+      "review_candidates": [],
+      "rejected_count": 0,
+      "errors": []
+    },
+    {
+      "part_number": "42411210800",
+      "phase130_rank": 111,
+      "phase130_impressions": 60,
+      "priority_band": "A",
+      "status": "NO_LISTING_FOUND",
+      "checkpoint_status": "COMPLETED_LIVE",
+      "complete": true,
+      "api_calls": 4,
+      "search_calls": 4,
+      "get_item_calls": 0,
+      "raw_results": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "active_candidates": [],
+      "review_candidates": [],
+      "rejected_count": 0,
+      "errors": []
+    },
+    {
+      "part_number": "42411227100",
+      "phase130_rank": 113,
+      "phase130_impressions": 60,
+      "priority_band": "A",
+      "status": "REJECT",
+      "checkpoint_status": "COMPLETED_LIVE",
+      "complete": true,
+      "api_calls": 4,
+      "search_calls": 4,
+      "get_item_calls": 0,
+      "raw_results": 4,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "active_candidates": [],
+      "review_candidates": [],
+      "rejected_count": 3,
+      "errors": []
+    },
+    {
+      "part_number": "42411400601",
+      "phase130_rank": 119,
+      "phase130_impressions": 58,
+      "priority_band": "A",
+      "status": "REVIEW",
+      "checkpoint_status": "COMPLETED_LIVE",
+      "complete": true,
+      "api_calls": 5,
+      "search_calls": 4,
+      "get_item_calls": 1,
+      "raw_results": 14,
+      "evidence_enriched": 1,
+      "evidence_reused": 1,
+      "active_candidates": [],
+      "review_candidates": [
+        {
+          "item_id": "v1|147714646367|0",
+          "marketplace": "EBAY_NL",
+          "title": "Auspuff, Gebläse Stihl Bg 56 Ref: 4241 140 0601",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [
+            "DE_AFFILIATE_URL_UNAVAILABLE"
+          ],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "shipping_nl_decision": "SHIPS_TO_NL_CONFIRMED",
+          "shipping_de_decision": "SHIPS_TO_DE_CONFIRMED",
+          "enrichment": {
+            "attempted": true,
+            "source": "REGISTRY"
+          }
+        },
+        {
+          "item_id": "v1|146569946062|0",
+          "marketplace": "EBAY_NL",
+          "title": "Échappement, Souffleur STIHL BG 56 Réf : 4241 140 0601",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION",
+            "SHIPPING_TO_DE"
+          ],
+          "shipping_nl_decision": "SHIPS_TO_NL_CONFIRMED",
+          "shipping_de_decision": "SHIPPING_UNKNOWN",
+          "enrichment": {
+            "attempted": true,
+            "source": "GET_ITEM"
+          }
+        },
+        {
+          "item_id": "v1|128031875417|0",
+          "marketplace": "EBAY_NL",
+          "title": "STIHL Muffler for BG 86. Part 4241 140 0601. See pic.",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [
+            "DE_AFFILIATE_URL_UNAVAILABLE"
+          ],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "shipping_nl_decision": "SHIPS_TO_NL_CONFIRMED",
+          "shipping_de_decision": "SHIPS_TO_DE_CONFIRMED",
+          "enrichment": {
+            "attempted": false
+          }
+        },
+        {
+          "item_id": "v1|147714646232|0",
+          "marketplace": "EBAY_NL",
+          "title": "Exhaust, STIHL BG 56 Blower Ref: 4241 140 0601",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION",
+            "SHIPPING_TO_DE"
+          ],
+          "shipping_nl_decision": "SHIPS_TO_NL_CONFIRMED",
+          "shipping_de_decision": "SHIPPING_UNKNOWN",
+          "enrichment": {
+            "attempted": false
+          }
+        },
+        {
+          "item_id": "v1|147707335434|0",
+          "marketplace": "EBAY_NL",
+          "title": "Auspuff, Gebläse Stihl Bg 56 Ref: 4241 140 0601",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION",
+            "SHIPPING_TO_DE"
+          ],
+          "shipping_nl_decision": "SHIPS_TO_NL_CONFIRMED",
+          "shipping_de_decision": "SHIPPING_UNKNOWN",
+          "enrichment": {
+            "attempted": false
+          }
+        },
+        {
+          "item_id": "v1|147714646367|0",
+          "marketplace": "EBAY_DE",
+          "title": "Auspuff, Gebläse Stihl Bg 56 Ref: 4241 140 0601",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "shipping_nl_decision": "SHIPS_TO_NL_CONFIRMED",
+          "shipping_de_decision": "SHIPS_TO_DE_CONFIRMED",
+          "enrichment": {
+            "attempted": false
+          }
+        },
+        {
+          "item_id": "v1|146403734947|0",
+          "marketplace": "EBAY_DE",
+          "title": "Auspuff, Gebläse Stihl BG 56 Ref: 4241 140 0601",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "shipping_nl_decision": "SHIPS_TO_NL_CONFIRMED",
+          "shipping_de_decision": "SHIPS_TO_DE_CONFIRMED",
+          "enrichment": {
+            "attempted": false
+          }
+        }
+      ],
+      "rejected_count": 2,
+      "errors": []
+    },
+    {
+      "part_number": "11291209701",
+      "phase130_rank": 124,
+      "phase130_impressions": 75,
+      "priority_band": "A",
+      "status": "REVIEW",
+      "checkpoint_status": "COMPLETED_LIVE",
+      "complete": true,
+      "api_calls": 4,
+      "search_calls": 4,
+      "get_item_calls": 0,
+      "raw_results": 9,
+      "evidence_enriched": 0,
+      "evidence_reused": 2,
+      "active_candidates": [],
+      "review_candidates": [
+        {
+          "item_id": "v1|178509656099|0",
+          "marketplace": "EBAY_NL",
+          "title": "Satz Pumpenkolben Original Stihl MC200, MS200, MS200T 1129-120-9701 NEU OVP",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [
+            "DE_AFFILIATE_URL_UNAVAILABLE"
+          ],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "shipping_nl_decision": "SHIPS_TO_NL_CONFIRMED",
+          "shipping_de_decision": "SHIPS_TO_DE_CONFIRMED",
+          "enrichment": {
+            "attempted": true,
+            "source": "REGISTRY"
+          }
+        },
+        {
+          "item_id": "v1|178509656099|0",
+          "marketplace": "EBAY_DE",
+          "title": "Satz Pumpenkolben Original Stihl MC200, MS200, MS200T 1129-120-9701 NEU OVP",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "shipping_nl_decision": "SHIPS_TO_NL_CONFIRMED",
+          "shipping_de_decision": "SHIPS_TO_DE_CONFIRMED",
+          "enrichment": {
+            "attempted": true,
+            "source": "REGISTRY"
+          }
+        },
+        {
+          "item_id": "v1|168370850488|0",
+          "marketplace": "EBAY_DE",
+          "title": "PUMPENKOLBEN SATZ FÜR ZAMA ( 1129 120 9701 , S053004 )",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION",
+            "SHIPPING_TO_NL"
+          ],
+          "shipping_nl_decision": "SHIPPING_UNKNOWN",
+          "shipping_de_decision": "SHIPS_TO_DE_CONFIRMED",
+          "enrichment": {
+            "attempted": false
+          }
+        }
+      ],
+      "rejected_count": 2,
+      "errors": []
+    },
+    {
+      "part_number": "11291226702",
+      "phase130_rank": 126,
+      "phase130_impressions": 75,
+      "priority_band": "A",
+      "status": "NO_LISTING_FOUND",
+      "checkpoint_status": "COMPLETED_LIVE",
+      "complete": true,
+      "api_calls": 4,
+      "search_calls": 4,
+      "get_item_calls": 0,
+      "raw_results": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "active_candidates": [],
+      "review_candidates": [],
+      "rejected_count": 0,
+      "errors": []
+    },
+    {
+      "part_number": "11291237509",
+      "phase130_rank": 128,
+      "phase130_impressions": 75,
+      "priority_band": "A",
+      "status": "REVIEW",
+      "checkpoint_status": "COMPLETED_LIVE",
+      "complete": true,
+      "api_calls": 4,
+      "search_calls": 4,
+      "get_item_calls": 0,
+      "raw_results": 4,
+      "evidence_enriched": 0,
+      "evidence_reused": 2,
+      "active_candidates": [],
+      "review_candidates": [
+        {
+          "item_id": "v1|178294538405|0",
+          "marketplace": "EBAY_NL",
+          "title": "Tuelle Gummi Original Stihl Kettensaege MS200, MS200T 1129-123-7509 NEU OVP",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [
+            "DE_AFFILIATE_URL_UNAVAILABLE"
+          ],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "shipping_nl_decision": "SHIPS_TO_NL_CONFIRMED",
+          "shipping_de_decision": "SHIPS_TO_DE_CONFIRMED",
+          "enrichment": {
+            "attempted": true,
+            "source": "REGISTRY"
+          }
+        },
+        {
+          "item_id": "v1|178294538405|0",
+          "marketplace": "EBAY_DE",
+          "title": "Tuelle Gummi Original Stihl Kettensaege MS200, MS200T 1129-123-7509 NEU OVP",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "shipping_nl_decision": "SHIPS_TO_NL_CONFIRMED",
+          "shipping_de_decision": "SHIPS_TO_DE_CONFIRMED",
+          "enrichment": {
+            "attempted": true,
+            "source": "REGISTRY"
+          }
+        }
+      ],
+      "rejected_count": 0,
+      "errors": []
+    },
+    {
+      "part_number": "11293500807",
+      "phase130_rank": 131,
+      "phase130_impressions": 75,
+      "priority_band": "A",
+      "status": "NO_LISTING_FOUND",
+      "checkpoint_status": "COMPLETED_LIVE",
+      "complete": true,
+      "api_calls": 4,
+      "search_calls": 4,
+      "get_item_calls": 0,
+      "raw_results": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "active_candidates": [],
+      "review_candidates": [],
+      "rejected_count": 0,
+      "errors": []
+    },
+    {
+      "part_number": "11293500851",
+      "phase130_rank": 132,
+      "phase130_impressions": 75,
+      "priority_band": "A",
+      "status": "REVIEW",
+      "checkpoint_status": "COMPLETED_LIVE",
+      "complete": true,
+      "api_calls": 4,
+      "search_calls": 4,
+      "get_item_calls": 0,
+      "raw_results": 2,
+      "evidence_enriched": 0,
+      "evidence_reused": 1,
+      "active_candidates": [],
+      "review_candidates": [
+        {
+          "item_id": "v1|276858837664|0",
+          "marketplace": "EBAY_NL",
+          "title": "STIHL Genuine Early Style MS200 MS200T Fuel Tank Assembly  # 1129 350 0851",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [
+            "DE_AFFILIATE_URL_UNAVAILABLE"
+          ],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "shipping_nl_decision": "SHIPS_TO_NL_CONFIRMED",
+          "shipping_de_decision": "SHIPS_TO_DE_CONFIRMED",
+          "enrichment": {
+            "attempted": true,
+            "source": "REGISTRY"
+          }
+        }
+      ],
+      "rejected_count": 0,
+      "errors": []
+    },
+    {
+      "part_number": "42381223600",
+      "phase130_rank": 144,
+      "phase130_impressions": 132,
+      "priority_band": "A",
+      "status": "NO_LISTING_FOUND",
+      "checkpoint_status": "COMPLETED_LIVE",
+      "complete": true,
+      "api_calls": 4,
+      "search_calls": 4,
+      "get_item_calls": 0,
+      "raw_results": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "active_candidates": [],
+      "review_candidates": [],
+      "rejected_count": 0,
+      "errors": []
+    },
+    {
+      "part_number": "42821226801",
+      "phase130_rank": 145,
+      "phase130_impressions": 132,
+      "priority_band": "A",
+      "status": "NO_LISTING_FOUND",
+      "checkpoint_status": "COMPLETED_LIVE",
+      "complete": true,
+      "api_calls": 4,
+      "search_calls": 4,
+      "get_item_calls": 0,
+      "raw_results": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "active_candidates": [],
+      "review_candidates": [],
+      "rejected_count": 0,
+      "errors": []
+    },
+    {
+      "part_number": "11271226701",
+      "phase130_rank": 146,
+      "phase130_impressions": 125,
+      "priority_band": "A",
+      "status": "REVIEW",
+      "checkpoint_status": "COMPLETED_LIVE",
+      "complete": true,
+      "api_calls": 5,
+      "search_calls": 4,
+      "get_item_calls": 1,
+      "raw_results": 5,
+      "evidence_enriched": 1,
+      "evidence_reused": 0,
+      "active_candidates": [],
+      "review_candidates": [
+        {
+          "item_id": "v1|405155379771|0",
+          "marketplace": "EBAY_NL",
+          "title": "stihl high speed screw 1127 122 6701",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [
+            "DE_AFFILIATE_URL_UNAVAILABLE"
+          ],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "shipping_nl_decision": "SHIPS_TO_NL_CONFIRMED",
+          "shipping_de_decision": "SHIPS_TO_DE_CONFIRMED",
+          "enrichment": {
+            "attempted": true,
+            "source": "GET_ITEM"
+          }
+        }
+      ],
+      "rejected_count": 2,
+      "errors": []
+    },
+    {
+      "part_number": "41401226800",
+      "phase130_rank": 148,
+      "phase130_impressions": 61,
+      "priority_band": "A",
+      "status": "NO_LISTING_FOUND",
+      "checkpoint_status": "COMPLETED_LIVE",
+      "complete": true,
+      "api_calls": 4,
+      "search_calls": 4,
+      "get_item_calls": 0,
+      "raw_results": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "active_candidates": [],
+      "review_candidates": [],
+      "rejected_count": 0,
+      "errors": []
+    },
+    {
+      "part_number": "42277007105",
+      "phase130_rank": 149,
+      "phase130_impressions": 60,
+      "priority_band": "A",
+      "status": "NO_LISTING_FOUND",
+      "checkpoint_status": "COMPLETED_LIVE",
+      "complete": true,
+      "api_calls": 4,
+      "search_calls": 4,
+      "get_item_calls": 0,
+      "raw_results": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "active_candidates": [],
+      "review_candidates": [],
+      "rejected_count": 0,
+      "errors": []
+    },
+    {
+      "part_number": "42277083405",
+      "phase130_rank": 150,
+      "phase130_impressions": 60,
+      "priority_band": "A",
+      "status": "ACCEPT",
+      "checkpoint_status": "COMPLETED_LIVE",
+      "complete": true,
+      "api_calls": 5,
+      "search_calls": 4,
+      "get_item_calls": 1,
+      "raw_results": 1,
+      "evidence_enriched": 1,
+      "evidence_reused": 0,
+      "active_candidates": [
+        {
+          "part_number": "42277083405",
+          "marketplace": "EBAY_DE",
+          "marketplaceId": "EBAY_DE",
+          "vendor": "ALL",
+          "decision": "ACCEPT",
+          "status": "ACTIVE",
+          "match_type": "EXACT_MPN",
+          "match_basis": "MPN_EXACT",
+          "item_id": "v1|820516639201|0",
+          "title": "Stihl ROHR  | 4227 708 3405 | 795711820435",
+          "mpn": "4227 708 3405",
+          "brand": "Stihl",
+          "manufacturer": "",
+          "gtin": "795711820435",
+          "seller_name": "kubtec-performance*",
+          "price": 28.74,
+          "item_price": 28.74,
+          "currency": "EUR",
+          "shipping_cost": 5.9,
+          "shipping_cost_nl": null,
+          "shipping_cost_de": 5.9,
+          "ships_to_nl": false,
+          "ships_to_de": true,
+          "shipping_status": "SHIPPING_UNKNOWN",
+          "shipping_status_de": "SHIPS_TO_DE_CONFIRMED",
+          "shipping_destinations_de": [],
+          "shipping_evidence": {
+            "checked_at": "2026-12-24T18:01:37.391Z",
+            "delivery_country": "NL",
+            "confirmed": false,
+            "delivered": false,
+            "confirmed_at": null,
+            "destinations": [],
+            "explicit_destinations": [],
+            "excluded_destinations": [],
+            "browse_delivery": null,
+            "sources": [],
+            "status_source": null
+          },
+          "shipping_evidence_de": {
+            "checked_at": "2026-12-24T18:01:37.391Z",
+            "delivery_country": "DE",
+            "confirmed": true,
+            "delivered": true,
+            "confirmed_at": "2026-12-24T18:01:35.966Z",
+            "destinations": [],
+            "explicit_destinations": [],
+            "excluded_destinations": [],
+            "browse_delivery": {
+              "source": "BROWSE_DELIVERY_COUNTRY_FILTER",
+              "delivery_country": "DE",
+              "filter": "deliveryCountry:DE",
+              "marketplace": "EBAY_DE",
+              "api_status": 200,
+              "confirmed": true,
+              "confirmed_at": "2026-12-24T18:01:35.966Z",
+              "item_count": 1,
+              "queries": [
+                "4227 708 3405"
+              ],
+              "end_user_context": "affiliateCampaignId=5339245312,contextualLocation=country%3DDE%2Czip%3D10115"
+            },
+            "sources": [
+              {
+                "source": "BROWSE_DELIVERY_COUNTRY_FILTER",
+                "delivery_country": "DE",
+                "filter": "deliveryCountry:DE",
+                "marketplace": "EBAY_DE",
+                "api_status": 200,
+                "confirmed": true,
+                "confirmed_at": "2026-12-24T18:01:35.966Z",
+                "reused": true
+              }
+            ],
+            "status_source": "BROWSE_DELIVERY_COUNTRY_FILTER"
+          },
+          "last_shipping_verified_de": "2026-12-24T18:01:35.966Z",
+          "shipping_nl_decision": "SHIPPING_UNKNOWN",
+          "shipping_de_decision": "SHIPS_TO_DE_CONFIRMED",
+          "shipping_nl_evidence": {
+            "checked_at": "2026-12-24T18:01:37.391Z",
+            "delivery_country": "NL",
+            "confirmed": false,
+            "delivered": false,
+            "confirmed_at": null,
+            "destinations": [],
+            "explicit_destinations": [],
+            "excluded_destinations": [],
+            "browse_delivery": null,
+            "sources": [],
+            "status_source": null
+          },
+          "shipping_de_evidence": {
+            "checked_at": "2026-12-24T18:01:37.391Z",
+            "delivery_country": "DE",
+            "confirmed": true,
+            "delivered": true,
+            "confirmed_at": "2026-12-24T18:01:35.966Z",
+            "destinations": [],
+            "explicit_destinations": [],
+            "excluded_destinations": [],
+            "browse_delivery": {
+              "source": "BROWSE_DELIVERY_COUNTRY_FILTER",
+              "delivery_country": "DE",
+              "filter": "deliveryCountry:DE",
+              "marketplace": "EBAY_DE",
+              "api_status": 200,
+              "confirmed": true,
+              "confirmed_at": "2026-12-24T18:01:35.966Z",
+              "item_count": 1,
+              "queries": [
+                "4227 708 3405"
+              ],
+              "end_user_context": "affiliateCampaignId=5339245312,contextualLocation=country%3DDE%2Czip%3D10115"
+            },
+            "sources": [
+              {
+                "source": "BROWSE_DELIVERY_COUNTRY_FILTER",
+                "delivery_country": "DE",
+                "filter": "deliveryCountry:DE",
+                "marketplace": "EBAY_DE",
+                "api_status": 200,
+                "confirmed": true,
+                "confirmed_at": "2026-12-24T18:01:35.966Z",
+                "reused": true
+              }
+            ],
+            "status_source": "BROWSE_DELIVERY_COUNTRY_FILTER"
+          },
+          "shipping_destinations_nl": [],
+          "shipping_nl_publishable": false,
+          "shipping_de_publishable": true,
+          "condition": "Neu",
+          "item_url": "https://www.ebay.de/itm/820516639201?_skw=4227+708+3405&hash=itembf0a9a51e1%3Ag%3ABiIAAeSwkHlrK85I&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+          "affiliate_url": "https://www.ebay.de/itm/820516639201?_skw=4227+708+3405&hash=itembf0a9a51e1%3Ag%3ABiIAAeSwkHlrK85I&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+          "affiliate_url_de": "https://www.ebay.de/itm/820516639201?_skw=4227+708+3405&hash=itembf0a9a51e1%3Ag%3ABiIAAeSwkHlrK85I&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+          "itemAffiliateWebUrl": "https://www.ebay.de/itm/820516639201?_skw=4227+708+3405&hash=itembf0a9a51e1%3Ag%3ABiIAAeSwkHlrK85I&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+          "evidence": {
+            "product": {
+              "match_type": "EXACT_MPN",
+              "corroboration": [
+                {
+                  "source": "LISTING_MPN",
+                  "detail": "4227 708 3405",
+                  "matched": [
+                    "42277083405"
+                  ]
+                }
+              ],
+              "contradictory_part_numbers": []
+            },
+            "shipping": {
+              "checked_at": "2026-12-24T18:01:37.391Z",
+              "delivery_country": "NL",
+              "confirmed": false,
+              "delivered": false,
+              "confirmed_at": null,
+              "destinations": [],
+              "explicit_destinations": [],
+              "excluded_destinations": [],
+              "browse_delivery": null,
+              "sources": [],
+              "status_source": null
+            },
+            "shipping_de": {
+              "checked_at": "2026-12-24T18:01:37.391Z",
+              "delivery_country": "DE",
+              "confirmed": true,
+              "delivered": true,
+              "confirmed_at": "2026-12-24T18:01:35.966Z",
+              "destinations": [],
+              "explicit_destinations": [],
+              "excluded_destinations": [],
+              "browse_delivery": {
+                "source": "BROWSE_DELIVERY_COUNTRY_FILTER",
+                "delivery_country": "DE",
+                "filter": "deliveryCountry:DE",
+                "marketplace": "EBAY_DE",
+                "api_status": 200,
+                "confirmed": true,
+                "confirmed_at": "2026-12-24T18:01:35.966Z",
+                "item_count": 1,
+                "queries": [
+                  "4227 708 3405"
+                ],
+                "end_user_context": "affiliateCampaignId=5339245312,contextualLocation=country%3DDE%2Czip%3D10115"
+              },
+              "sources": [
+                {
+                  "source": "BROWSE_DELIVERY_COUNTRY_FILTER",
+                  "delivery_country": "DE",
+                  "filter": "deliveryCountry:DE",
+                  "marketplace": "EBAY_DE",
+                  "api_status": 200,
+                  "confirmed": true,
+                  "confirmed_at": "2026-12-24T18:01:35.966Z",
+                  "reused": true
+                }
+              ],
+              "status_source": "BROWSE_DELIVERY_COUNTRY_FILTER"
+            },
+            "affiliate": {
+              "campaign_id": "5339245312",
+              "url_source": "itemAffiliateWebUrl"
+            }
+          },
+          "evidence_gaps": [
+            "SHIPPING_TO_NL"
+          ],
+          "checked_at": "2026-12-24T18:01:37.391Z",
+          "validation_confidence": 0.98,
+          "enrichment": "GET_ITEM",
+          "source": "PHASE130_LIVE_CHECKPOINT",
+          "commercial_priority": {
+            "gsc_rank": 150,
+            "gsc_impressions": 60
+          }
+        }
+      ],
+      "review_candidates": [],
+      "rejected_count": 0,
+      "errors": []
+    },
+    {
+      "part_number": "42277086905",
+      "phase130_rank": 151,
+      "phase130_impressions": 60,
+      "priority_band": "A",
+      "status": "NO_LISTING_FOUND",
+      "checkpoint_status": "COMPLETED_LIVE",
+      "complete": true,
+      "api_calls": 4,
+      "search_calls": 4,
+      "get_item_calls": 0,
+      "raw_results": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "active_candidates": [],
+      "review_candidates": [],
+      "rejected_count": 0,
+      "errors": []
+    },
+    {
+      "part_number": "42411202202",
+      "phase130_rank": 154,
+      "phase130_impressions": 60,
+      "priority_band": "A",
+      "status": "REVIEW",
+      "checkpoint_status": "COMPLETED_LIVE",
+      "complete": true,
+      "api_calls": 4,
+      "search_calls": 4,
+      "get_item_calls": 0,
+      "raw_results": 26,
+      "evidence_enriched": 0,
+      "evidence_reused": 2,
+      "active_candidates": [],
+      "review_candidates": [
+        {
+          "item_id": "v1|147663413320|0",
+          "marketplace": "EBAY_NL",
+          "title": "Original Stihl Flansch 4241 120 2202",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [
+            "DE_AFFILIATE_URL_UNAVAILABLE"
+          ],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "shipping_nl_decision": "SHIPS_TO_NL_CONFIRMED",
+          "shipping_de_decision": "SHIPS_TO_DE_CONFIRMED",
+          "enrichment": {
+            "attempted": true,
+            "source": "REGISTRY"
+          }
+        },
+        {
+          "item_id": "v1|178469739638|0",
+          "marketplace": "EBAY_NL",
+          "title": "Flansch Original Stihl BG56, BG86, SH56, SH86 4241-120-2202 NEU OVP",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [
+            "DE_AFFILIATE_URL_UNAVAILABLE"
+          ],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "shipping_nl_decision": "SHIPS_TO_NL_CONFIRMED",
+          "shipping_de_decision": "SHIPS_TO_DE_CONFIRMED",
+          "enrichment": {
+            "attempted": true,
+            "source": "REGISTRY"
+          }
+        },
+        {
+          "item_id": "v1|147663413320|0",
+          "marketplace": "EBAY_DE",
+          "title": "Original Stihl Flansch 4241 120 2202",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "shipping_nl_decision": "SHIPS_TO_NL_CONFIRMED",
+          "shipping_de_decision": "SHIPS_TO_DE_CONFIRMED",
+          "enrichment": {
+            "attempted": false
+          }
+        },
+        {
+          "item_id": "v1|178469739638|0",
+          "marketplace": "EBAY_DE",
+          "title": "Flansch Original Stihl BG56, BG86, SH56, SH86 4241-120-2202 NEU OVP",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "shipping_nl_decision": "SHIPS_TO_NL_CONFIRMED",
+          "shipping_de_decision": "SHIPS_TO_DE_CONFIRMED",
+          "enrichment": {
+            "attempted": false
+          }
+        }
+      ],
+      "rejected_count": 11,
+      "errors": []
+    },
+    {
+      "part_number": "42411226702",
+      "phase130_rank": 156,
+      "phase130_impressions": 60,
+      "priority_band": "A",
+      "status": "NO_LISTING_FOUND",
+      "checkpoint_status": "COMPLETED_LIVE",
+      "complete": true,
+      "api_calls": 4,
+      "search_calls": 4,
+      "get_item_calls": 0,
+      "raw_results": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "active_candidates": [],
+      "review_candidates": [],
+      "rejected_count": 0,
+      "errors": []
+    },
+    {
+      "part_number": "42417080100",
+      "phase130_rank": 157,
+      "phase130_impressions": 60,
+      "priority_band": "A",
+      "status": "NO_LISTING_FOUND",
+      "checkpoint_status": "COMPLETED_LIVE",
+      "complete": true,
+      "api_calls": 4,
+      "search_calls": 4,
+      "get_item_calls": 0,
+      "raw_results": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "active_candidates": [],
+      "review_candidates": [],
+      "rejected_count": 0,
+      "errors": []
+    },
+    {
+      "part_number": "30036506503",
+      "phase130_rank": 160,
+      "phase130_impressions": 112,
+      "priority_band": "A",
+      "status": "NO_LISTING_FOUND",
+      "checkpoint_status": "COMPLETED_LIVE",
+      "complete": true,
+      "api_calls": 4,
+      "search_calls": 4,
+      "get_item_calls": 0,
+      "raw_results": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "active_candidates": [],
+      "review_candidates": [],
+      "rejected_count": 0,
+      "errors": []
+    },
+    {
+      "part_number": "00009677232",
+      "phase130_rank": 162,
+      "phase130_impressions": 58,
+      "priority_band": "A",
+      "status": "NO_LISTING_FOUND",
+      "checkpoint_status": "COMPLETED_LIVE",
+      "complete": true,
+      "api_calls": 4,
+      "search_calls": 4,
+      "get_item_calls": 0,
+      "raw_results": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "active_candidates": [],
+      "review_candidates": [],
+      "rejected_count": 0,
+      "errors": []
+    },
+    {
+      "part_number": "42419671505",
+      "phase130_rank": 165,
+      "phase130_impressions": 58,
+      "priority_band": "A",
+      "status": "NO_LISTING_FOUND",
+      "checkpoint_status": "COMPLETED_LIVE",
+      "complete": true,
+      "api_calls": 4,
+      "search_calls": 4,
+      "get_item_calls": 0,
+      "raw_results": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "active_candidates": [],
+      "review_candidates": [],
+      "rejected_count": 0,
+      "errors": []
+    },
+    {
+      "part_number": "41197186310",
+      "phase130_rank": 169,
+      "phase130_impressions": 49,
+      "priority_band": "A",
+      "status": "NO_LISTING_FOUND",
+      "checkpoint_status": "COMPLETED_LIVE",
+      "complete": true,
+      "api_calls": 4,
+      "search_calls": 4,
+      "get_item_calls": 0,
+      "raw_results": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "active_candidates": [],
+      "review_candidates": [],
+      "rejected_count": 0,
+      "errors": []
+    },
+    {
+      "part_number": "42411824201",
+      "phase130_rank": 171,
+      "phase130_impressions": 132,
+      "priority_band": "A",
+      "status": "REVIEW",
+      "checkpoint_status": "COMPLETED_LIVE",
+      "complete": true,
+      "api_calls": 4,
+      "search_calls": 4,
+      "get_item_calls": 0,
+      "raw_results": 2,
+      "evidence_enriched": 0,
+      "evidence_reused": 1,
+      "active_candidates": [],
+      "review_candidates": [
+        {
+          "item_id": "v1|397625291026|0",
+          "marketplace": "EBAY_NL",
+          "title": "OEM NOS STIHL Detent Spring 4241-182-4201",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [
+            "DE_AFFILIATE_URL_UNAVAILABLE"
+          ],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "shipping_nl_decision": "SHIPS_TO_NL_CONFIRMED",
+          "shipping_de_decision": "SHIPS_TO_DE_CONFIRMED",
+          "enrichment": {
+            "attempted": true,
+            "source": "REGISTRY"
+          }
+        }
+      ],
+      "rejected_count": 0,
+      "errors": []
+    },
+    {
+      "part_number": "42821213300",
+      "phase130_rank": 172,
+      "phase130_impressions": 132,
+      "priority_band": "A",
+      "status": "NO_LISTING_FOUND",
+      "checkpoint_status": "COMPLETED_LIVE",
+      "complete": true,
+      "api_calls": 4,
+      "search_calls": 4,
+      "get_item_calls": 0,
+      "raw_results": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "active_candidates": [],
+      "review_candidates": [],
+      "rejected_count": 0,
+      "errors": []
+    },
+    {
+      "part_number": "42821213500",
+      "phase130_rank": 173,
+      "phase130_impressions": 132,
+      "priority_band": "A",
+      "status": "NO_LISTING_FOUND",
+      "checkpoint_status": "COMPLETED_LIVE",
+      "complete": true,
+      "api_calls": 4,
+      "search_calls": 4,
+      "get_item_calls": 0,
+      "raw_results": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "active_candidates": [],
+      "review_candidates": [],
+      "rejected_count": 0,
+      "errors": []
+    },
+    {
+      "part_number": "42821225000",
+      "phase130_rank": 175,
+      "phase130_impressions": 132,
+      "priority_band": "A",
+      "status": "NO_LISTING_FOUND",
+      "checkpoint_status": "COMPLETED_LIVE",
+      "complete": true,
+      "api_calls": 4,
+      "search_calls": 4,
+      "get_item_calls": 0,
+      "raw_results": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "active_candidates": [],
+      "review_candidates": [],
+      "rejected_count": 0,
+      "errors": []
+    },
+    {
+      "part_number": "42821226707",
+      "phase130_rank": 176,
+      "phase130_impressions": 132,
+      "priority_band": "A",
+      "status": "NO_LISTING_FOUND",
+      "checkpoint_status": "COMPLETED_LIVE",
+      "complete": true,
+      "api_calls": 4,
+      "search_calls": 4,
+      "get_item_calls": 0,
+      "raw_results": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "active_candidates": [],
+      "review_candidates": [],
+      "rejected_count": 0,
+      "errors": []
+    },
+    {
+      "part_number": "42827109300",
+      "phase130_rank": 179,
+      "phase130_impressions": 132,
+      "priority_band": "A",
+      "status": "REVIEW",
+      "checkpoint_status": "COMPLETED_LIVE",
+      "complete": true,
+      "api_calls": 4,
+      "search_calls": 4,
+      "get_item_calls": 0,
+      "raw_results": 2,
+      "evidence_enriched": 0,
+      "evidence_reused": 1,
+      "active_candidates": [],
+      "review_candidates": [
+        {
+          "item_id": "v1|178258116418|0",
+          "marketplace": "EBAY_NL",
+          "title": "STIHL Wing Screw 4282-710-9300",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [
+            "DE_AFFILIATE_URL_UNAVAILABLE"
+          ],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "shipping_nl_decision": "SHIPS_TO_NL_CONFIRMED",
+          "shipping_de_decision": "SHIPS_TO_DE_CONFIRMED",
+          "enrichment": {
+            "attempted": true,
+            "source": "REGISTRY"
+          }
+        }
+      ],
+      "rejected_count": 0,
+      "errors": []
+    },
+    {
+      "part_number": "42827900301",
+      "phase130_rank": 180,
+      "phase130_impressions": 132,
+      "priority_band": "A",
+      "status": "REVIEW",
+      "checkpoint_status": "COMPLETED_LIVE",
+      "complete": true,
+      "api_calls": 4,
+      "search_calls": 4,
+      "get_item_calls": 0,
+      "raw_results": 20,
+      "evidence_enriched": 0,
+      "evidence_reused": 2,
+      "active_candidates": [],
+      "review_candidates": [
+        {
+          "item_id": "v1|920146806351|0",
+          "marketplace": "EBAY_NL",
+          "title": "For STIHL BR500 BR600 BR700X BR800X Control Handle Housing 4282 790 0301",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [
+            "DE_AFFILIATE_URL_UNAVAILABLE"
+          ],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "shipping_nl_decision": "SHIPS_TO_NL_CONFIRMED",
+          "shipping_de_decision": "SHIPS_TO_DE_CONFIRMED",
+          "enrichment": {
+            "attempted": false
+          }
+        },
+        {
+          "item_id": "v1|147680642284|0",
+          "marketplace": "EBAY_NL",
+          "title": "Fits STIHL BR500 BR600 BR700 BR800 BR800X Control Handle Housing 4282 790 0301",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [
+            "DE_AFFILIATE_URL_UNAVAILABLE"
+          ],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "shipping_nl_decision": "SHIPS_TO_NL_CONFIRMED",
+          "shipping_de_decision": "SHIPS_TO_DE_CONFIRMED",
+          "enrichment": {
+            "attempted": false
+          }
+        },
+        {
+          "item_id": "v1|840125107118|0",
+          "marketplace": "EBAY_NL",
+          "title": "Control Handle Housing 4282 790 0301 Fit For STIHL BR500 BR600 BR700 BR800X",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [
+            "DE_AFFILIATE_URL_UNAVAILABLE"
+          ],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "shipping_nl_decision": "SHIPS_TO_NL_CONFIRMED",
+          "shipping_de_decision": "SHIPS_TO_DE_CONFIRMED",
+          "enrichment": {
+            "attempted": false
+          }
+        },
+        {
+          "item_id": "v1|206305647567|0",
+          "marketplace": "EBAY_NL",
+          "title": "4282 790 0301 Control Handle Housing For STIHL BR500 BR600 BR700 BR800 BR800X",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [
+            "DE_AFFILIATE_URL_UNAVAILABLE"
+          ],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "shipping_nl_decision": "SHIPS_TO_NL_CONFIRMED",
+          "shipping_de_decision": "SHIPS_TO_DE_CONFIRMED",
+          "enrichment": {
+            "attempted": false
+          }
+        }
+      ],
+      "rejected_count": 6,
+      "errors": []
+    },
+    {
+      "part_number": "42827910900",
+      "phase130_rank": 181,
+      "phase130_impressions": 132,
+      "priority_band": "A",
+      "status": "NO_LISTING_FOUND",
+      "checkpoint_status": "COMPLETED_LIVE",
+      "complete": true,
+      "api_calls": 4,
+      "search_calls": 4,
+      "get_item_calls": 0,
+      "raw_results": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "active_candidates": [],
+      "review_candidates": [],
+      "rejected_count": 0,
+      "errors": []
+    },
+    {
+      "part_number": "42827910901",
+      "phase130_rank": 182,
+      "phase130_impressions": 132,
+      "priority_band": "A",
+      "status": "NO_LISTING_FOUND",
+      "checkpoint_status": "COMPLETED_LIVE",
+      "complete": true,
+      "api_calls": 4,
+      "search_calls": 4,
+      "get_item_calls": 0,
+      "raw_results": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "active_candidates": [],
+      "review_candidates": [],
+      "rejected_count": 0,
+      "errors": []
+    },
+    {
+      "part_number": "42827917300",
+      "phase130_rank": 183,
+      "phase130_impressions": 132,
+      "priority_band": "A",
+      "status": "NO_LISTING_FOUND",
+      "checkpoint_status": "COMPLETED_LIVE",
+      "complete": true,
+      "api_calls": 4,
+      "search_calls": 4,
+      "get_item_calls": 0,
+      "raw_results": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "active_candidates": [],
+      "review_candidates": [],
+      "rejected_count": 0,
+      "errors": []
+    },
+    {
+      "part_number": "41341214702",
+      "phase130_rank": 185,
+      "phase130_impressions": 131,
+      "priority_band": "A",
+      "status": "NO_LISTING_FOUND",
+      "checkpoint_status": "COMPLETED_LIVE",
+      "complete": true,
+      "api_calls": 4,
+      "search_calls": 4,
+      "get_item_calls": 0,
+      "raw_results": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "active_candidates": [],
+      "review_candidates": [],
+      "rejected_count": 0,
+      "errors": []
+    },
+    {
+      "part_number": "41341290905",
+      "phase130_rank": 186,
+      "phase130_impressions": 131,
+      "priority_band": "A",
+      "status": "NO_LISTING_FOUND",
+      "checkpoint_status": "COMPLETED_LIVE",
+      "complete": true,
+      "api_calls": 4,
+      "search_calls": 4,
+      "get_item_calls": 0,
+      "raw_results": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "active_candidates": [],
+      "review_candidates": [],
+      "rejected_count": 0,
+      "errors": []
+    },
+    {
+      "part_number": "42831207100",
+      "phase130_rank": 187,
+      "phase130_impressions": 131,
+      "priority_band": "A",
+      "status": "NO_LISTING_FOUND",
+      "checkpoint_status": "COMPLETED_LIVE",
+      "complete": true,
+      "api_calls": 4,
+      "search_calls": 4,
+      "get_item_calls": 0,
+      "raw_results": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "active_candidates": [],
+      "review_candidates": [],
+      "rejected_count": 0,
+      "errors": []
+    },
+    {
+      "part_number": "42831209700",
+      "phase130_rank": 188,
+      "phase130_impressions": 131,
+      "priority_band": "A",
+      "status": "NO_LISTING_FOUND",
+      "checkpoint_status": "COMPLETED_LIVE",
+      "complete": true,
+      "api_calls": 4,
+      "search_calls": 4,
+      "get_item_calls": 0,
+      "raw_results": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "active_candidates": [],
+      "review_candidates": [],
+      "rejected_count": 0,
+      "errors": []
+    },
+    {
+      "part_number": "42831223000",
+      "phase130_rank": 189,
+      "phase130_impressions": 131,
+      "priority_band": "A",
+      "status": "NO_LISTING_FOUND",
+      "checkpoint_status": "COMPLETED_LIVE",
+      "complete": true,
+      "api_calls": 4,
+      "search_calls": 4,
+      "get_item_calls": 0,
+      "raw_results": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "active_candidates": [],
+      "review_candidates": [],
+      "rejected_count": 0,
+      "errors": []
+    },
+    {
+      "part_number": "42831229100",
+      "phase130_rank": 190,
+      "phase130_impressions": 131,
+      "priority_band": "A",
+      "status": "NO_LISTING_FOUND",
+      "checkpoint_status": "COMPLETED_LIVE",
+      "complete": true,
+      "api_calls": 4,
+      "search_calls": 4,
+      "get_item_calls": 0,
+      "raw_results": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "active_candidates": [],
+      "review_candidates": [],
+      "rejected_count": 0,
+      "errors": []
+    },
+    {
+      "part_number": "42821824300",
+      "phase130_rank": 192,
+      "phase130_impressions": 121,
+      "priority_band": "A",
+      "status": "NO_LISTING_FOUND",
+      "checkpoint_status": "COMPLETED_LIVE",
+      "complete": true,
+      "api_calls": 4,
+      "search_calls": 4,
+      "get_item_calls": 0,
+      "raw_results": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "active_candidates": [],
+      "review_candidates": [],
+      "rejected_count": 0,
+      "errors": []
+    },
+    {
+      "part_number": "11280807500",
+      "phase130_rank": 194,
+      "phase130_impressions": 112,
+      "priority_band": "A",
+      "status": "REJECT",
+      "checkpoint_status": "COMPLETED_LIVE",
+      "complete": true,
+      "api_calls": 4,
+      "search_calls": 4,
+      "get_item_calls": 0,
+      "raw_results": 4,
+      "evidence_enriched": 0,
+      "evidence_reused": 1,
+      "active_candidates": [],
+      "review_candidates": [],
+      "rejected_count": 2,
+      "errors": []
+    },
+    {
+      "part_number": "11280848301",
+      "phase130_rank": 195,
+      "phase130_impressions": 112,
+      "priority_band": "A",
+      "status": "ACCEPT",
+      "checkpoint_status": "COMPLETED_LIVE",
+      "complete": true,
+      "api_calls": 5,
+      "search_calls": 4,
+      "get_item_calls": 1,
+      "raw_results": 1,
+      "evidence_enriched": 1,
+      "evidence_reused": 0,
+      "active_candidates": [
+        {
+          "part_number": "11280848301",
+          "marketplace": "EBAY_DE",
+          "marketplaceId": "EBAY_DE",
+          "vendor": "ALL",
+          "decision": "ACCEPT",
+          "status": "ACTIVE",
+          "match_type": "EXACT_MPN",
+          "match_basis": "MPN_EXACT",
+          "item_id": "v1|377758618537|0",
+          "title": "Stihl ABSTRAHLFOLIE HAUBE  | 1128 084 8301 | 795711504472",
+          "mpn": "1128 084 8301",
+          "brand": "Stihl",
+          "manufacturer": "",
+          "gtin": "795711504472",
+          "seller_name": "kubtec-performance*",
+          "price": 8.45,
+          "item_price": 8.45,
+          "currency": "EUR",
+          "shipping_cost": 5.9,
+          "shipping_cost_nl": null,
+          "shipping_cost_de": 5.9,
+          "ships_to_nl": false,
+          "ships_to_de": true,
+          "shipping_status": "SHIPPING_UNKNOWN",
+          "shipping_status_de": "SHIPS_TO_DE_CONFIRMED",
+          "shipping_destinations_de": [],
+          "shipping_evidence": {
+            "checked_at": "2026-12-24T18:03:25.858Z",
+            "delivery_country": "NL",
+            "confirmed": false,
+            "delivered": false,
+            "confirmed_at": null,
+            "destinations": [],
+            "explicit_destinations": [],
+            "excluded_destinations": [],
+            "browse_delivery": null,
+            "sources": [],
+            "status_source": null
+          },
+          "shipping_evidence_de": {
+            "checked_at": "2026-12-24T18:03:25.858Z",
+            "delivery_country": "DE",
+            "confirmed": true,
+            "delivered": true,
+            "confirmed_at": "2026-12-24T18:03:24.693Z",
+            "destinations": [],
+            "explicit_destinations": [],
+            "excluded_destinations": [],
+            "browse_delivery": {
+              "source": "BROWSE_DELIVERY_COUNTRY_FILTER",
+              "delivery_country": "DE",
+              "filter": "deliveryCountry:DE",
+              "marketplace": "EBAY_DE",
+              "api_status": 200,
+              "confirmed": true,
+              "confirmed_at": "2026-12-24T18:03:24.693Z",
+              "item_count": 1,
+              "queries": [
+                "1128 084 8301"
+              ],
+              "end_user_context": "affiliateCampaignId=5339245312,contextualLocation=country%3DDE%2Czip%3D10115"
+            },
+            "sources": [
+              {
+                "source": "BROWSE_DELIVERY_COUNTRY_FILTER",
+                "delivery_country": "DE",
+                "filter": "deliveryCountry:DE",
+                "marketplace": "EBAY_DE",
+                "api_status": 200,
+                "confirmed": true,
+                "confirmed_at": "2026-12-24T18:03:24.693Z",
+                "reused": true
+              }
+            ],
+            "status_source": "BROWSE_DELIVERY_COUNTRY_FILTER"
+          },
+          "last_shipping_verified_de": "2026-12-24T18:03:24.693Z",
+          "shipping_nl_decision": "SHIPPING_UNKNOWN",
+          "shipping_de_decision": "SHIPS_TO_DE_CONFIRMED",
+          "shipping_nl_evidence": {
+            "checked_at": "2026-12-24T18:03:25.858Z",
+            "delivery_country": "NL",
+            "confirmed": false,
+            "delivered": false,
+            "confirmed_at": null,
+            "destinations": [],
+            "explicit_destinations": [],
+            "excluded_destinations": [],
+            "browse_delivery": null,
+            "sources": [],
+            "status_source": null
+          },
+          "shipping_de_evidence": {
+            "checked_at": "2026-12-24T18:03:25.858Z",
+            "delivery_country": "DE",
+            "confirmed": true,
+            "delivered": true,
+            "confirmed_at": "2026-12-24T18:03:24.693Z",
+            "destinations": [],
+            "explicit_destinations": [],
+            "excluded_destinations": [],
+            "browse_delivery": {
+              "source": "BROWSE_DELIVERY_COUNTRY_FILTER",
+              "delivery_country": "DE",
+              "filter": "deliveryCountry:DE",
+              "marketplace": "EBAY_DE",
+              "api_status": 200,
+              "confirmed": true,
+              "confirmed_at": "2026-12-24T18:03:24.693Z",
+              "item_count": 1,
+              "queries": [
+                "1128 084 8301"
+              ],
+              "end_user_context": "affiliateCampaignId=5339245312,contextualLocation=country%3DDE%2Czip%3D10115"
+            },
+            "sources": [
+              {
+                "source": "BROWSE_DELIVERY_COUNTRY_FILTER",
+                "delivery_country": "DE",
+                "filter": "deliveryCountry:DE",
+                "marketplace": "EBAY_DE",
+                "api_status": 200,
+                "confirmed": true,
+                "confirmed_at": "2026-12-24T18:03:24.693Z",
+                "reused": true
+              }
+            ],
+            "status_source": "BROWSE_DELIVERY_COUNTRY_FILTER"
+          },
+          "shipping_destinations_nl": [],
+          "shipping_nl_publishable": false,
+          "shipping_de_publishable": true,
+          "condition": "Neu",
+          "item_url": "https://www.ebay.de/itm/377758618537?_skw=1128+084+8301&hash=item57f42b13a9%3Ag%3ATDcAAeSwTq1rK9S%7E&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+          "affiliate_url": "https://www.ebay.de/itm/377758618537?_skw=1128+084+8301&hash=item57f42b13a9%3Ag%3ATDcAAeSwTq1rK9S%7E&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+          "affiliate_url_de": "https://www.ebay.de/itm/377758618537?_skw=1128+084+8301&hash=item57f42b13a9%3Ag%3ATDcAAeSwTq1rK9S%7E&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+          "itemAffiliateWebUrl": "https://www.ebay.de/itm/377758618537?_skw=1128+084+8301&hash=item57f42b13a9%3Ag%3ATDcAAeSwTq1rK9S%7E&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+          "evidence": {
+            "product": {
+              "match_type": "EXACT_MPN",
+              "corroboration": [
+                {
+                  "source": "LISTING_MPN",
+                  "detail": "1128 084 8301",
+                  "matched": [
+                    "11280848301"
+                  ]
+                }
+              ],
+              "contradictory_part_numbers": []
+            },
+            "shipping": {
+              "checked_at": "2026-12-24T18:03:25.858Z",
+              "delivery_country": "NL",
+              "confirmed": false,
+              "delivered": false,
+              "confirmed_at": null,
+              "destinations": [],
+              "explicit_destinations": [],
+              "excluded_destinations": [],
+              "browse_delivery": null,
+              "sources": [],
+              "status_source": null
+            },
+            "shipping_de": {
+              "checked_at": "2026-12-24T18:03:25.858Z",
+              "delivery_country": "DE",
+              "confirmed": true,
+              "delivered": true,
+              "confirmed_at": "2026-12-24T18:03:24.693Z",
+              "destinations": [],
+              "explicit_destinations": [],
+              "excluded_destinations": [],
+              "browse_delivery": {
+                "source": "BROWSE_DELIVERY_COUNTRY_FILTER",
+                "delivery_country": "DE",
+                "filter": "deliveryCountry:DE",
+                "marketplace": "EBAY_DE",
+                "api_status": 200,
+                "confirmed": true,
+                "confirmed_at": "2026-12-24T18:03:24.693Z",
+                "item_count": 1,
+                "queries": [
+                  "1128 084 8301"
+                ],
+                "end_user_context": "affiliateCampaignId=5339245312,contextualLocation=country%3DDE%2Czip%3D10115"
+              },
+              "sources": [
+                {
+                  "source": "BROWSE_DELIVERY_COUNTRY_FILTER",
+                  "delivery_country": "DE",
+                  "filter": "deliveryCountry:DE",
+                  "marketplace": "EBAY_DE",
+                  "api_status": 200,
+                  "confirmed": true,
+                  "confirmed_at": "2026-12-24T18:03:24.693Z",
+                  "reused": true
+                }
+              ],
+              "status_source": "BROWSE_DELIVERY_COUNTRY_FILTER"
+            },
+            "affiliate": {
+              "campaign_id": "5339245312",
+              "url_source": "itemAffiliateWebUrl"
+            }
+          },
+          "evidence_gaps": [
+            "SHIPPING_TO_NL"
+          ],
+          "checked_at": "2026-12-24T18:03:25.858Z",
+          "validation_confidence": 0.98,
+          "enrichment": "GET_ITEM",
+          "source": "PHASE130_LIVE_CHECKPOINT",
+          "commercial_priority": {
+            "gsc_rank": 195,
+            "gsc_impressions": 112
+          }
+        }
+      ],
+      "review_candidates": [],
+      "rejected_count": 0,
+      "errors": []
+    },
+    {
+      "part_number": "11281215602",
+      "phase130_rank": 196,
+      "phase130_impressions": 112,
+      "priority_band": "A",
+      "status": "NO_LISTING_FOUND",
+      "checkpoint_status": "COMPLETED_LIVE",
+      "complete": true,
+      "api_calls": 4,
+      "search_calls": 4,
+      "get_item_calls": 0,
+      "raw_results": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "active_candidates": [],
+      "review_candidates": [],
+      "rejected_count": 0,
+      "errors": []
+    },
+    {
+      "part_number": "11281621000",
+      "phase130_rank": 197,
+      "phase130_impressions": 112,
+      "priority_band": "A",
+      "status": "REVIEW",
+      "checkpoint_status": "COMPLETED_LIVE",
+      "complete": true,
+      "api_calls": 5,
+      "search_calls": 4,
+      "get_item_calls": 1,
+      "raw_results": 20,
+      "evidence_enriched": 1,
+      "evidence_reused": 1,
+      "active_candidates": [],
+      "review_candidates": [
+        {
+          "item_id": "v1|287004455892|0",
+          "marketplace": "EBAY_NL",
+          "title": "Genuine STIHL 044 046 MS440 MS460 MS 440 460 CLUTCH WASHER 1128 162 1000. 1E",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [
+            "DE_AFFILIATE_URL_UNAVAILABLE"
+          ],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "shipping_nl_decision": "SHIPS_TO_NL_CONFIRMED",
+          "shipping_de_decision": "SHIPS_TO_DE_CONFIRMED",
+          "enrichment": {
+            "attempted": true,
+            "source": "REGISTRY"
+          }
+        }
+      ],
+      "rejected_count": 11,
+      "errors": []
+    }
+  ]
+}

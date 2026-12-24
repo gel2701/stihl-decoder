@@ -1,0 +1,5017 @@
+{
+  "schema_version": "phase139-production-verification-v1",
+  "phase": "139",
+  "verified_at": "2026-12-24T19:04:33.503Z",
+  "affiliate_links_opened": false,
+  "database_writes": 0,
+  "overall_passed": true,
+  "failures": [],
+  "productie": {
+    "version_status": 200,
+    "commit": "feaf399ca4ef585303e7a703f8a5a87f7bacb3e2",
+    "environment": "production",
+    "deployed_at": "2026-12-24T19:04:09.525Z",
+    "database_connected": true,
+    "persistent": true,
+    "baseline_commit": "cebed8d0c053bdef9166ab89c4e1d4827e4ab0bd"
+  },
+  "kpi_after": {
+    "active_offers_total": 18877,
+    "amazon_active_offers_count": 3600,
+    "ebay_active_offers_count": 15277,
+    "unique_parts_count": 8426,
+    "nl_unique_parts_count": 7731,
+    "de_unique_parts_count": 4517
+  },
+  "before_after_delta": {
+    "active_offers_total": {
+      "before": 18788,
+      "after": 18877,
+      "delta": 89
+    },
+    "amazon_active_offers": {
+      "before": 3600,
+      "after": 3600,
+      "delta": 0
+    },
+    "ebay_active_offers": {
+      "before": 15188,
+      "after": 15277,
+      "delta": 89
+    },
+    "unique_buyable_parts": {
+      "before": 8373,
+      "after": 8426,
+      "delta": 53
+    },
+    "nl_unique_parts": {
+      "before": 7719,
+      "after": 7731,
+      "delta": 12
+    },
+    "de_unique_parts": {
+      "before": 4466,
+      "after": 4517,
+      "delta": 51
+    },
+    "both_markets_parts": {
+      "before": 3812,
+      "after": 3822
+    },
+    "nl_only_parts": {
+      "before": 3907,
+      "after": 3909
+    },
+    "de_only_parts": {
+      "before": 654,
+      "after": 695
+    },
+    "gsc_top500_without_buy_link": {
+      "before": 319,
+      "after": 315,
+      "delta": -4
+    },
+    "indexable_seo_parts": {
+      "before": 3843,
+      "after": 3843
+    }
+  },
+  "reference_gsc": {
+    "before_snapshot": 319,
+    "after_snapshot": 315
+  },
+  "sitemap_read_only": {
+    "nl": {
+      "status": 200,
+      "unique_parts": 3843
+    },
+    "de": {
+      "status": 200,
+      "unique_parts": 2394
+    }
+  },
+  "baseline_preservation": {
+    "baseline_buyable_parts": 8373,
+    "preserved": 8373,
+    "missing": 0
+  },
+  "imported_offers": {
+    "imported_rows": 89,
+    "archive_active_before": 12709,
+    "receipts_read": [
+      "ebay_import_receipt_exp1.json",
+      "ebay_import_receipt_exp2.json",
+      "ebay_import_receipt_exp3.json",
+      "ebay_import_receipt_gsc.json",
+      "ebay_import_receipt_recovery.json"
+    ],
+    "archive_active_after": 12794,
+    "tracking_checks_passed": 89,
+    "tracking_checks_failed": 0,
+    "no_confirmed_delivery_market": 0
+  },
+  "tracking_checks": [
+    {
+      "part_number": "47755100300",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|377758555773|0",
+      "archive_present": true,
+      "status_active": true,
+      "host_correct": true,
+      "tracking_correct": true,
+      "campaign_correct": true,
+      "passed": true
+    },
+    {
+      "part_number": "47775100301",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|375691552107|0",
+      "archive_present": true,
+      "status_active": true,
+      "host_correct": true,
+      "tracking_correct": true,
+      "campaign_correct": true,
+      "passed": true
+    },
+    {
+      "part_number": "48127909106",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|356116767139|0",
+      "archive_present": true,
+      "status_active": true,
+      "host_correct": true,
+      "tracking_correct": true,
+      "campaign_correct": true,
+      "passed": true
+    },
+    {
+      "part_number": "48514352100",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|356177529259|0",
+      "archive_present": true,
+      "status_active": true,
+      "host_correct": true,
+      "tracking_correct": true,
+      "campaign_correct": true,
+      "passed": true
+    },
+    {
+      "part_number": "48600071001",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|375691543452|0",
+      "archive_present": true,
+      "status_active": true,
+      "host_correct": true,
+      "tracking_correct": true,
+      "campaign_correct": true,
+      "passed": true
+    },
+    {
+      "part_number": "48607302704",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|356160135440|0",
+      "archive_present": true,
+      "status_active": true,
+      "host_correct": true,
+      "tracking_correct": true,
+      "campaign_correct": true,
+      "passed": true
+    },
+    {
+      "part_number": "48637108100",
+      "marketplace": "EBAY_NL",
+      "item_id": "v1|276417419402|0",
+      "archive_present": true,
+      "status_active": true,
+      "host_correct": true,
+      "tracking_correct": true,
+      "campaign_correct": true,
+      "passed": true
+    },
+    {
+      "part_number": "48637108120",
+      "marketplace": "EBAY_NL",
+      "item_id": "v1|138026402362|0",
+      "archive_present": true,
+      "status_active": true,
+      "host_correct": true,
+      "tracking_correct": true,
+      "campaign_correct": true,
+      "passed": true
+    },
+    {
+      "part_number": "48690842600",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|356606911507|0",
+      "archive_present": true,
+      "status_active": true,
+      "host_correct": true,
+      "tracking_correct": true,
+      "campaign_correct": true,
+      "passed": true
+    },
+    {
+      "part_number": "49015009031",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|356116756886|0",
+      "archive_present": true,
+      "status_active": true,
+      "host_correct": true,
+      "tracking_correct": true,
+      "campaign_correct": true,
+      "passed": true
+    },
+    {
+      "part_number": "49505100300",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|375691533211|0",
+      "archive_present": true,
+      "status_active": true,
+      "host_correct": true,
+      "tracking_correct": true,
+      "campaign_correct": true,
+      "passed": true
+    },
+    {
+      "part_number": "61267042111",
+      "marketplace": "EBAY_NL",
+      "item_id": "v1|155078596958|0",
+      "archive_present": true,
+      "status_active": true,
+      "host_correct": true,
+      "tracking_correct": true,
+      "campaign_correct": true,
+      "passed": true
+    },
+    {
+      "part_number": "61701624100",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|356639811934|0",
+      "archive_present": true,
+      "status_active": true,
+      "host_correct": true,
+      "tracking_correct": true,
+      "campaign_correct": true,
+      "passed": true
+    },
+    {
+      "part_number": "61701627900",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|375704001072|0",
+      "archive_present": true,
+      "status_active": true,
+      "host_correct": true,
+      "tracking_correct": true,
+      "campaign_correct": true,
+      "passed": true
+    },
+    {
+      "part_number": "61707026900",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|356278469594|0",
+      "archive_present": true,
+      "status_active": true,
+      "host_correct": true,
+      "tracking_correct": true,
+      "campaign_correct": true,
+      "passed": true
+    },
+    {
+      "part_number": "61707648420",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|376022288481|0",
+      "archive_present": true,
+      "status_active": true,
+      "host_correct": true,
+      "tracking_correct": true,
+      "campaign_correct": true,
+      "passed": true
+    },
+    {
+      "part_number": "62267115020",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|356116737968|0",
+      "archive_present": true,
+      "status_active": true,
+      "host_correct": true,
+      "tracking_correct": true,
+      "campaign_correct": true,
+      "passed": true
+    },
+    {
+      "part_number": "62907042110",
+      "marketplace": "EBAY_NL",
+      "item_id": "v1|373496093801|0",
+      "archive_present": true,
+      "status_active": true,
+      "host_correct": true,
+      "tracking_correct": true,
+      "campaign_correct": true,
+      "passed": true
+    },
+    {
+      "part_number": "62907042111",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|375691513905|0",
+      "archive_present": true,
+      "status_active": true,
+      "host_correct": true,
+      "tracking_correct": true,
+      "campaign_correct": true,
+      "passed": true
+    },
+    {
+      "part_number": "63207640900",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|356116703811|0",
+      "archive_present": true,
+      "status_active": true,
+      "host_correct": true,
+      "tracking_correct": true,
+      "campaign_correct": true,
+      "passed": true
+    },
+    {
+      "part_number": "63387002700",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|376025550267|0",
+      "archive_present": true,
+      "status_active": true,
+      "host_correct": true,
+      "tracking_correct": true,
+      "campaign_correct": true,
+      "passed": true
+    },
+    {
+      "part_number": "63387002701",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|356116705076|0",
+      "archive_present": true,
+      "status_active": true,
+      "host_correct": true,
+      "tracking_correct": true,
+      "campaign_correct": true,
+      "passed": true
+    },
+    {
+      "part_number": "63507080310",
+      "marketplace": "EBAY_NL",
+      "item_id": "v1|126331327794|0",
+      "archive_present": true,
+      "status_active": true,
+      "host_correct": true,
+      "tracking_correct": true,
+      "campaign_correct": true,
+      "passed": true
+    },
+    {
+      "part_number": "63567062401",
+      "marketplace": "EBAY_NL",
+      "item_id": "v1|128265094198|0",
+      "archive_present": true,
+      "status_active": true,
+      "host_correct": true,
+      "tracking_correct": true,
+      "campaign_correct": true,
+      "passed": true
+    },
+    {
+      "part_number": "63567089300",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|375691480069|0",
+      "archive_present": true,
+      "status_active": true,
+      "host_correct": true,
+      "tracking_correct": true,
+      "campaign_correct": true,
+      "passed": true
+    },
+    {
+      "part_number": "63587002500",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|155356895296|0",
+      "archive_present": true,
+      "status_active": true,
+      "host_correct": true,
+      "tracking_correct": true,
+      "campaign_correct": true,
+      "passed": true
+    },
+    {
+      "part_number": "63587042100",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|375691481107|0",
+      "archive_present": true,
+      "status_active": true,
+      "host_correct": true,
+      "tracking_correct": true,
+      "campaign_correct": true,
+      "passed": true
+    },
+    {
+      "part_number": "63787042101",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|376022267871|0",
+      "archive_present": true,
+      "status_active": true,
+      "host_correct": true,
+      "tracking_correct": true,
+      "campaign_correct": true,
+      "passed": true
+    },
+    {
+      "part_number": "63787068101",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|820516083089|0",
+      "archive_present": true,
+      "status_active": true,
+      "host_correct": true,
+      "tracking_correct": true,
+      "campaign_correct": true,
+      "passed": true
+    },
+    {
+      "part_number": "63837042100",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|357647850997|0",
+      "archive_present": true,
+      "status_active": true,
+      "host_correct": true,
+      "tracking_correct": true,
+      "campaign_correct": true,
+      "passed": true
+    },
+    {
+      "part_number": "64600071011",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|356606795677|0",
+      "archive_present": true,
+      "status_active": true,
+      "host_correct": true,
+      "tracking_correct": true,
+      "campaign_correct": true,
+      "passed": true
+    },
+    {
+      "part_number": "92964211627",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|297411090178|0",
+      "archive_present": true,
+      "status_active": true,
+      "host_correct": true,
+      "tracking_correct": true,
+      "campaign_correct": true,
+      "passed": true
+    },
+    {
+      "part_number": "93306300540",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|306351766718|0",
+      "archive_present": true,
+      "status_active": true,
+      "host_correct": true,
+      "tracking_correct": true,
+      "campaign_correct": true,
+      "passed": true
+    },
+    {
+      "part_number": "95030030216",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|297411061147|0",
+      "archive_present": true,
+      "status_active": true,
+      "host_correct": true,
+      "tracking_correct": true,
+      "campaign_correct": true,
+      "passed": true
+    },
+    {
+      "part_number": "95030034951",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|297411061831|0",
+      "archive_present": true,
+      "status_active": true,
+      "host_correct": true,
+      "tracking_correct": true,
+      "campaign_correct": true,
+      "passed": true
+    },
+    {
+      "part_number": "95030035551",
+      "marketplace": "EBAY_NL",
+      "item_id": "v1|277557708238|0",
+      "archive_present": true,
+      "status_active": true,
+      "host_correct": true,
+      "tracking_correct": true,
+      "campaign_correct": true,
+      "passed": true
+    },
+    {
+      "part_number": "96459453076",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|306351724606|0",
+      "archive_present": true,
+      "status_active": true,
+      "host_correct": true,
+      "tracking_correct": true,
+      "campaign_correct": true,
+      "passed": true
+    },
+    {
+      "part_number": "96459457540",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|297411044120|0",
+      "archive_present": true,
+      "status_active": true,
+      "host_correct": true,
+      "tracking_correct": true,
+      "campaign_correct": true,
+      "passed": true
+    },
+    {
+      "part_number": "96459518960",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|297410998448|0",
+      "archive_present": true,
+      "status_active": true,
+      "host_correct": true,
+      "tracking_correct": true,
+      "campaign_correct": true,
+      "passed": true
+    },
+    {
+      "part_number": "99910030648",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|306351701436|0",
+      "archive_present": true,
+      "status_active": true,
+      "host_correct": true,
+      "tracking_correct": true,
+      "campaign_correct": true,
+      "passed": true
+    },
+    {
+      "part_number": "11081200613",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|355482046296|0",
+      "archive_present": true,
+      "status_active": true,
+      "host_correct": true,
+      "tracking_correct": true,
+      "campaign_correct": true,
+      "passed": true
+    },
+    {
+      "part_number": "11081291112",
+      "marketplace": "EBAY_NL",
+      "item_id": "v1|155067081698|0",
+      "archive_present": true,
+      "status_active": true,
+      "host_correct": true,
+      "tracking_correct": true,
+      "campaign_correct": true,
+      "passed": true
+    },
+    {
+      "part_number": "11086491100",
+      "marketplace": "EBAY_NL",
+      "item_id": "v1|376863459131|0",
+      "archive_present": true,
+      "status_active": true,
+      "host_correct": true,
+      "tracking_correct": true,
+      "campaign_correct": true,
+      "passed": true
+    },
+    {
+      "part_number": "11156640501",
+      "marketplace": "EBAY_NL",
+      "item_id": "v1|257853752218|0",
+      "archive_present": true,
+      "status_active": true,
+      "host_correct": true,
+      "tracking_correct": true,
+      "campaign_correct": true,
+      "passed": true
+    },
+    {
+      "part_number": "11191212900",
+      "marketplace": "EBAY_NL",
+      "item_id": "v1|134429652340|0",
+      "archive_present": true,
+      "status_active": true,
+      "host_correct": true,
+      "tracking_correct": true,
+      "campaign_correct": true,
+      "passed": true
+    },
+    {
+      "part_number": "41401227100",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|377758578942|0",
+      "archive_present": true,
+      "status_active": true,
+      "host_correct": true,
+      "tracking_correct": true,
+      "campaign_correct": true,
+      "passed": true
+    },
+    {
+      "part_number": "42277083405",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|820516639201|0",
+      "archive_present": true,
+      "status_active": true,
+      "host_correct": true,
+      "tracking_correct": true,
+      "campaign_correct": true,
+      "passed": true
+    },
+    {
+      "part_number": "11280848301",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|377758618537|0",
+      "archive_present": true,
+      "status_active": true,
+      "host_correct": true,
+      "tracking_correct": true,
+      "campaign_correct": true,
+      "passed": true
+    },
+    {
+      "part_number": "41471202201",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|377758579168|0",
+      "archive_present": true,
+      "status_active": true,
+      "host_correct": true,
+      "tracking_correct": true,
+      "campaign_correct": true,
+      "passed": true
+    },
+    {
+      "part_number": "11191291100",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|375691818467|0",
+      "archive_present": true,
+      "status_active": true,
+      "host_correct": true,
+      "tracking_correct": true,
+      "campaign_correct": true,
+      "passed": true
+    },
+    {
+      "part_number": "11221412000",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|155445270592|0",
+      "archive_present": true,
+      "status_active": true,
+      "host_correct": true,
+      "tracking_correct": true,
+      "campaign_correct": true,
+      "passed": true
+    },
+    {
+      "part_number": "11226640509",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|155445359872|0",
+      "archive_present": true,
+      "status_active": true,
+      "host_correct": true,
+      "tracking_correct": true,
+      "campaign_correct": true,
+      "passed": true
+    },
+    {
+      "part_number": "48637108120",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|138026402362|0",
+      "archive_present": true,
+      "status_active": true,
+      "host_correct": true,
+      "tracking_correct": true,
+      "campaign_correct": true,
+      "passed": true
+    },
+    {
+      "part_number": "48637108120",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|267814191026|0",
+      "archive_present": true,
+      "status_active": true,
+      "host_correct": true,
+      "tracking_correct": true,
+      "campaign_correct": true,
+      "passed": true
+    },
+    {
+      "part_number": "48637108120",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|287598169938|0",
+      "archive_present": true,
+      "status_active": true,
+      "host_correct": true,
+      "tracking_correct": true,
+      "campaign_correct": true,
+      "passed": true
+    },
+    {
+      "part_number": "48637108120",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|375691529992|0",
+      "archive_present": true,
+      "status_active": true,
+      "host_correct": true,
+      "tracking_correct": true,
+      "campaign_correct": true,
+      "passed": true
+    },
+    {
+      "part_number": "61267042111",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|155078596958|0",
+      "archive_present": true,
+      "status_active": true,
+      "host_correct": true,
+      "tracking_correct": true,
+      "campaign_correct": true,
+      "passed": true
+    },
+    {
+      "part_number": "61267042111",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|123967244324|0",
+      "archive_present": true,
+      "status_active": true,
+      "host_correct": true,
+      "tracking_correct": true,
+      "campaign_correct": true,
+      "passed": true
+    },
+    {
+      "part_number": "61267042111",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|152822946599|0",
+      "archive_present": true,
+      "status_active": true,
+      "host_correct": true,
+      "tracking_correct": true,
+      "campaign_correct": true,
+      "passed": true
+    },
+    {
+      "part_number": "61267042111",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|263534792871|0",
+      "archive_present": true,
+      "status_active": true,
+      "host_correct": true,
+      "tracking_correct": true,
+      "campaign_correct": true,
+      "passed": true
+    },
+    {
+      "part_number": "61267042111",
+      "marketplace": "EBAY_NL",
+      "item_id": "v1|123967244324|0",
+      "archive_present": true,
+      "status_active": true,
+      "host_correct": true,
+      "tracking_correct": true,
+      "campaign_correct": true,
+      "passed": true
+    },
+    {
+      "part_number": "61267042111",
+      "marketplace": "EBAY_NL",
+      "item_id": "v1|152822946599|0",
+      "archive_present": true,
+      "status_active": true,
+      "host_correct": true,
+      "tracking_correct": true,
+      "campaign_correct": true,
+      "passed": true
+    },
+    {
+      "part_number": "61267042111",
+      "marketplace": "EBAY_NL",
+      "item_id": "v1|262847633718|0",
+      "archive_present": true,
+      "status_active": true,
+      "host_correct": true,
+      "tracking_correct": true,
+      "campaign_correct": true,
+      "passed": true
+    },
+    {
+      "part_number": "61267042111",
+      "marketplace": "EBAY_NL",
+      "item_id": "v1|960274215710|0",
+      "archive_present": true,
+      "status_active": true,
+      "host_correct": true,
+      "tracking_correct": true,
+      "campaign_correct": true,
+      "passed": true
+    },
+    {
+      "part_number": "62907042110",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|373496093801|0",
+      "archive_present": true,
+      "status_active": true,
+      "host_correct": true,
+      "tracking_correct": true,
+      "campaign_correct": true,
+      "passed": true
+    },
+    {
+      "part_number": "62907042110",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|113954182315|0",
+      "archive_present": true,
+      "status_active": true,
+      "host_correct": true,
+      "tracking_correct": true,
+      "campaign_correct": true,
+      "passed": true
+    },
+    {
+      "part_number": "62907042110",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|356116740476|0",
+      "archive_present": true,
+      "status_active": true,
+      "host_correct": true,
+      "tracking_correct": true,
+      "campaign_correct": true,
+      "passed": true
+    },
+    {
+      "part_number": "62907042110",
+      "marketplace": "EBAY_NL",
+      "item_id": "v1|113954182315|0",
+      "archive_present": true,
+      "status_active": true,
+      "host_correct": true,
+      "tracking_correct": true,
+      "campaign_correct": true,
+      "passed": true
+    },
+    {
+      "part_number": "63507080310",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|126331327794|0",
+      "archive_present": true,
+      "status_active": true,
+      "host_correct": true,
+      "tracking_correct": true,
+      "campaign_correct": true,
+      "passed": true
+    },
+    {
+      "part_number": "63507080310",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|375691497361|0",
+      "archive_present": true,
+      "status_active": true,
+      "host_correct": true,
+      "tracking_correct": true,
+      "campaign_correct": true,
+      "passed": true
+    },
+    {
+      "part_number": "63567062401",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|128265094198|0",
+      "archive_present": true,
+      "status_active": true,
+      "host_correct": true,
+      "tracking_correct": true,
+      "campaign_correct": true,
+      "passed": true
+    },
+    {
+      "part_number": "93816512640",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|306351743475|0",
+      "archive_present": true,
+      "status_active": true,
+      "host_correct": true,
+      "tracking_correct": true,
+      "campaign_correct": true,
+      "passed": true
+    },
+    {
+      "part_number": "93816512640",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|356116631488|0",
+      "archive_present": true,
+      "status_active": true,
+      "host_correct": true,
+      "tracking_correct": true,
+      "campaign_correct": true,
+      "passed": true
+    },
+    {
+      "part_number": "95030035551",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|277557708238|0",
+      "archive_present": true,
+      "status_active": true,
+      "host_correct": true,
+      "tracking_correct": true,
+      "campaign_correct": true,
+      "passed": true
+    },
+    {
+      "part_number": "11086491100",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|166353908530|0",
+      "archive_present": true,
+      "status_active": true,
+      "host_correct": true,
+      "tracking_correct": true,
+      "campaign_correct": true,
+      "passed": true
+    },
+    {
+      "part_number": "11086491100",
+      "marketplace": "EBAY_NL",
+      "item_id": "v1|222680132629|0",
+      "archive_present": true,
+      "status_active": true,
+      "host_correct": true,
+      "tracking_correct": true,
+      "campaign_correct": true,
+      "passed": true
+    },
+    {
+      "part_number": "11191212900",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|296687531498|0",
+      "archive_present": true,
+      "status_active": true,
+      "host_correct": true,
+      "tracking_correct": true,
+      "campaign_correct": true,
+      "passed": true
+    },
+    {
+      "part_number": "11191212900",
+      "marketplace": "EBAY_NL",
+      "item_id": "v1|232296940585|0",
+      "archive_present": true,
+      "status_active": true,
+      "host_correct": true,
+      "tracking_correct": true,
+      "campaign_correct": true,
+      "passed": true
+    },
+    {
+      "part_number": "48637108100",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|155066260630|0",
+      "archive_present": true,
+      "status_active": true,
+      "host_correct": true,
+      "tracking_correct": true,
+      "campaign_correct": true,
+      "passed": true
+    },
+    {
+      "part_number": "48637108100",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|356116753894|0",
+      "archive_present": true,
+      "status_active": true,
+      "host_correct": true,
+      "tracking_correct": true,
+      "campaign_correct": true,
+      "passed": true
+    },
+    {
+      "part_number": "61701627900",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|356134026032|0",
+      "archive_present": true,
+      "status_active": true,
+      "host_correct": true,
+      "tracking_correct": true,
+      "campaign_correct": true,
+      "passed": true
+    },
+    {
+      "part_number": "92964211627",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|375691442163|0",
+      "archive_present": true,
+      "status_active": true,
+      "host_correct": true,
+      "tracking_correct": true,
+      "campaign_correct": true,
+      "passed": true
+    },
+    {
+      "part_number": "93306300540",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|356116629593|0",
+      "archive_present": true,
+      "status_active": true,
+      "host_correct": true,
+      "tracking_correct": true,
+      "campaign_correct": true,
+      "passed": true
+    },
+    {
+      "part_number": "95030030216",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|375691426943|0",
+      "archive_present": true,
+      "status_active": true,
+      "host_correct": true,
+      "tracking_correct": true,
+      "campaign_correct": true,
+      "passed": true
+    },
+    {
+      "part_number": "95030034951",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|356370594306|0",
+      "archive_present": true,
+      "status_active": true,
+      "host_correct": true,
+      "tracking_correct": true,
+      "campaign_correct": true,
+      "passed": true
+    },
+    {
+      "part_number": "96459453076",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|356251965118|0",
+      "archive_present": true,
+      "status_active": true,
+      "host_correct": true,
+      "tracking_correct": true,
+      "campaign_correct": true,
+      "passed": true
+    },
+    {
+      "part_number": "96459457540",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|375687890566|0",
+      "archive_present": true,
+      "status_active": true,
+      "host_correct": true,
+      "tracking_correct": true,
+      "campaign_correct": true,
+      "passed": true
+    },
+    {
+      "part_number": "96459518960",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|376022242391|0",
+      "archive_present": true,
+      "status_active": true,
+      "host_correct": true,
+      "tracking_correct": true,
+      "campaign_correct": true,
+      "passed": true
+    },
+    {
+      "part_number": "99910030648",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|356111753669|0",
+      "archive_present": true,
+      "status_active": true,
+      "host_correct": true,
+      "tracking_correct": true,
+      "campaign_correct": true,
+      "passed": true
+    }
+  ],
+  "page_check_summary": {
+    "total_pages": 63,
+    "passed_pages": 63,
+    "failed_pages": 0,
+    "expected_items_total": 100,
+    "expected_items_visible": 98,
+    "expected_items_covered": 100,
+    "expected_items_suppressed_commercial_duplicate": 1,
+    "expected_items_suppressed_alternative_display_cap": 1,
+    "expected_items_not_publishable": 0,
+    "total_ebay_anchors": 124,
+    "wrong_host_links": 0,
+    "invalid_tracking_links": 0,
+    "missing_badge_links": 0,
+    "non_deliverable_links": 0,
+    "commercial_duplicate_pairs_displayed": 0
+  },
+  "page_checks": [
+    {
+      "url": "https://www.stihldecoder.nl/de/ersatzteil/11081200613/",
+      "part_number": "11081200613",
+      "delivery_country": "DE",
+      "status": 200,
+      "ms": 403,
+      "bytes": 22515,
+      "item_link_count": 1,
+      "unique_displayed_item_ids": [
+        "355482046296"
+      ],
+      "displayed_links": [
+        {
+          "item_numeric": "355482046296",
+          "host": "ebay.de",
+          "host_correct": true,
+          "tracking_correct": true,
+          "badge_present": true,
+          "archive_known": true,
+          "deliverable_for_page": true
+        }
+      ],
+      "expected_items": [
+        {
+          "part_number": "11081200613",
+          "marketplace": "EBAY_DE",
+          "item_id": "v1|355482046296|0",
+          "item_numeric": "355482046296",
+          "seller_name": "nfks3736",
+          "archive_item_id": "v1|355482046296|0",
+          "visible": true,
+          "suppressed_as_commercial_duplicate": false,
+          "suppressed_as_alternative_display_cap": false,
+          "is_primary": true
+        }
+      ],
+      "all_expected_items_visible": true,
+      "all_expected_items_covered": true,
+      "commercial_duplicate_pairs_displayed": 0,
+      "robots": "noindex, follow",
+      "in_nl_sitemap": false,
+      "in_de_sitemap": false,
+      "passed": true,
+      "failure_reasons": []
+    },
+    {
+      "url": "https://www.stihldecoder.nl/de/ersatzteil/11086491100/",
+      "part_number": "11086491100",
+      "delivery_country": "DE",
+      "status": 200,
+      "ms": 108,
+      "bytes": 22515,
+      "item_link_count": 1,
+      "unique_displayed_item_ids": [
+        "166353908530"
+      ],
+      "displayed_links": [
+        {
+          "item_numeric": "166353908530",
+          "host": "ebay.de",
+          "host_correct": true,
+          "tracking_correct": true,
+          "badge_present": true,
+          "archive_known": true,
+          "deliverable_for_page": true
+        }
+      ],
+      "expected_items": [
+        {
+          "part_number": "11086491100",
+          "marketplace": "EBAY_DE",
+          "item_id": "v1|166353908530|0",
+          "item_numeric": "166353908530",
+          "seller_name": "hamohg",
+          "archive_item_id": "v1|166353908530|0",
+          "visible": true,
+          "suppressed_as_commercial_duplicate": false,
+          "suppressed_as_alternative_display_cap": false,
+          "is_primary": true
+        }
+      ],
+      "all_expected_items_visible": true,
+      "all_expected_items_covered": true,
+      "commercial_duplicate_pairs_displayed": 0,
+      "robots": "noindex, follow",
+      "in_nl_sitemap": false,
+      "in_de_sitemap": false,
+      "passed": true,
+      "failure_reasons": []
+    },
+    {
+      "url": "https://www.stihldecoder.nl/de/ersatzteil/11191212900/",
+      "part_number": "11191212900",
+      "delivery_country": "DE",
+      "status": 200,
+      "ms": 114,
+      "bytes": 23866,
+      "item_link_count": 1,
+      "unique_displayed_item_ids": [
+        "296687531498"
+      ],
+      "displayed_links": [
+        {
+          "item_numeric": "296687531498",
+          "host": "ebay.de",
+          "host_correct": true,
+          "tracking_correct": true,
+          "badge_present": true,
+          "archive_known": true,
+          "deliverable_for_page": true
+        }
+      ],
+      "expected_items": [
+        {
+          "part_number": "11191212900",
+          "marketplace": "EBAY_DE",
+          "item_id": "v1|296687531498|0",
+          "item_numeric": "296687531498",
+          "seller_name": "msg-parts",
+          "archive_item_id": "v1|296687531498|0",
+          "visible": true,
+          "suppressed_as_commercial_duplicate": false,
+          "suppressed_as_alternative_display_cap": false,
+          "is_primary": true
+        }
+      ],
+      "all_expected_items_visible": true,
+      "all_expected_items_covered": true,
+      "commercial_duplicate_pairs_displayed": 0,
+      "robots": "noindex, follow",
+      "in_nl_sitemap": false,
+      "in_de_sitemap": false,
+      "passed": true,
+      "failure_reasons": []
+    },
+    {
+      "url": "https://www.stihldecoder.nl/de/ersatzteil/11191291100/",
+      "part_number": "11191291100",
+      "delivery_country": "DE",
+      "status": 200,
+      "ms": 149,
+      "bytes": 23856,
+      "item_link_count": 1,
+      "unique_displayed_item_ids": [
+        "375691818467"
+      ],
+      "displayed_links": [
+        {
+          "item_numeric": "375691818467",
+          "host": "ebay.de",
+          "host_correct": true,
+          "tracking_correct": true,
+          "badge_present": true,
+          "archive_known": true,
+          "deliverable_for_page": true
+        }
+      ],
+      "expected_items": [
+        {
+          "part_number": "11191291100",
+          "marketplace": "EBAY_DE",
+          "item_id": "v1|375691818467|0",
+          "item_numeric": "375691818467",
+          "seller_name": "kubtec-performance*",
+          "archive_item_id": "v1|375691818467|0",
+          "visible": true,
+          "suppressed_as_commercial_duplicate": false,
+          "suppressed_as_alternative_display_cap": false,
+          "is_primary": true
+        }
+      ],
+      "all_expected_items_visible": true,
+      "all_expected_items_covered": true,
+      "commercial_duplicate_pairs_displayed": 0,
+      "robots": "noindex, follow",
+      "in_nl_sitemap": false,
+      "in_de_sitemap": false,
+      "passed": true,
+      "failure_reasons": []
+    },
+    {
+      "url": "https://www.stihldecoder.nl/de/ersatzteil/11221412000/",
+      "part_number": "11221412000",
+      "delivery_country": "DE",
+      "status": 200,
+      "ms": 131,
+      "bytes": 23808,
+      "item_link_count": 1,
+      "unique_displayed_item_ids": [
+        "155445270592"
+      ],
+      "displayed_links": [
+        {
+          "item_numeric": "155445270592",
+          "host": "ebay.de",
+          "host_correct": true,
+          "tracking_correct": true,
+          "badge_present": true,
+          "archive_known": true,
+          "deliverable_for_page": true
+        }
+      ],
+      "expected_items": [
+        {
+          "part_number": "11221412000",
+          "marketplace": "EBAY_DE",
+          "item_id": "v1|155445270592|0",
+          "item_numeric": "155445270592",
+          "seller_name": "hamohg",
+          "archive_item_id": "v1|155445270592|0",
+          "visible": true,
+          "suppressed_as_commercial_duplicate": false,
+          "suppressed_as_alternative_display_cap": false,
+          "is_primary": true
+        }
+      ],
+      "all_expected_items_visible": true,
+      "all_expected_items_covered": true,
+      "commercial_duplicate_pairs_displayed": 0,
+      "robots": "noindex, follow",
+      "in_nl_sitemap": false,
+      "in_de_sitemap": false,
+      "passed": true,
+      "failure_reasons": []
+    },
+    {
+      "url": "https://www.stihldecoder.nl/de/ersatzteil/11226640509/",
+      "part_number": "11226640509",
+      "delivery_country": "DE",
+      "status": 200,
+      "ms": 132,
+      "bytes": 23856,
+      "item_link_count": 1,
+      "unique_displayed_item_ids": [
+        "155445359872"
+      ],
+      "displayed_links": [
+        {
+          "item_numeric": "155445359872",
+          "host": "ebay.de",
+          "host_correct": true,
+          "tracking_correct": true,
+          "badge_present": true,
+          "archive_known": true,
+          "deliverable_for_page": true
+        }
+      ],
+      "expected_items": [
+        {
+          "part_number": "11226640509",
+          "marketplace": "EBAY_DE",
+          "item_id": "v1|155445359872|0",
+          "item_numeric": "155445359872",
+          "seller_name": "hamohg",
+          "archive_item_id": "v1|155445359872|0",
+          "visible": true,
+          "suppressed_as_commercial_duplicate": false,
+          "suppressed_as_alternative_display_cap": false,
+          "is_primary": true
+        }
+      ],
+      "all_expected_items_visible": true,
+      "all_expected_items_covered": true,
+      "commercial_duplicate_pairs_displayed": 0,
+      "robots": "noindex, follow",
+      "in_nl_sitemap": false,
+      "in_de_sitemap": false,
+      "passed": true,
+      "failure_reasons": []
+    },
+    {
+      "url": "https://www.stihldecoder.nl/de/ersatzteil/11280848301/",
+      "part_number": "11280848301",
+      "delivery_country": "DE",
+      "status": 200,
+      "ms": 142,
+      "bytes": 25274,
+      "item_link_count": 1,
+      "unique_displayed_item_ids": [
+        "377758618537"
+      ],
+      "displayed_links": [
+        {
+          "item_numeric": "377758618537",
+          "host": "ebay.de",
+          "host_correct": true,
+          "tracking_correct": true,
+          "badge_present": true,
+          "archive_known": true,
+          "deliverable_for_page": true
+        }
+      ],
+      "expected_items": [
+        {
+          "part_number": "11280848301",
+          "marketplace": "EBAY_DE",
+          "item_id": "v1|377758618537|0",
+          "item_numeric": "377758618537",
+          "seller_name": "kubtec-performance*",
+          "archive_item_id": "v1|377758618537|0",
+          "visible": true,
+          "suppressed_as_commercial_duplicate": false,
+          "suppressed_as_alternative_display_cap": false,
+          "is_primary": true
+        }
+      ],
+      "all_expected_items_visible": true,
+      "all_expected_items_covered": true,
+      "commercial_duplicate_pairs_displayed": 0,
+      "robots": "noindex, follow",
+      "in_nl_sitemap": false,
+      "in_de_sitemap": false,
+      "passed": true,
+      "failure_reasons": []
+    },
+    {
+      "url": "https://www.stihldecoder.nl/de/ersatzteil/41401227100/",
+      "part_number": "41401227100",
+      "delivery_country": "DE",
+      "status": 200,
+      "ms": 130,
+      "bytes": 38358,
+      "item_link_count": 1,
+      "unique_displayed_item_ids": [
+        "377758578942"
+      ],
+      "displayed_links": [
+        {
+          "item_numeric": "377758578942",
+          "host": "ebay.de",
+          "host_correct": true,
+          "tracking_correct": true,
+          "badge_present": true,
+          "archive_known": true,
+          "deliverable_for_page": true
+        }
+      ],
+      "expected_items": [
+        {
+          "part_number": "41401227100",
+          "marketplace": "EBAY_DE",
+          "item_id": "v1|377758578942|0",
+          "item_numeric": "377758578942",
+          "seller_name": "kubtec-performance*",
+          "archive_item_id": "v1|377758578942|0",
+          "visible": true,
+          "suppressed_as_commercial_duplicate": false,
+          "suppressed_as_alternative_display_cap": false,
+          "is_primary": true
+        }
+      ],
+      "all_expected_items_visible": true,
+      "all_expected_items_covered": true,
+      "commercial_duplicate_pairs_displayed": 0,
+      "robots": "noindex, follow",
+      "in_nl_sitemap": false,
+      "in_de_sitemap": false,
+      "passed": true,
+      "failure_reasons": []
+    },
+    {
+      "url": "https://www.stihldecoder.nl/de/ersatzteil/41471202201/",
+      "part_number": "41471202201",
+      "delivery_country": "DE",
+      "status": 200,
+      "ms": 121,
+      "bytes": 25673,
+      "item_link_count": 1,
+      "unique_displayed_item_ids": [
+        "377758579168"
+      ],
+      "displayed_links": [
+        {
+          "item_numeric": "377758579168",
+          "host": "ebay.de",
+          "host_correct": true,
+          "tracking_correct": true,
+          "badge_present": true,
+          "archive_known": true,
+          "deliverable_for_page": true
+        }
+      ],
+      "expected_items": [
+        {
+          "part_number": "41471202201",
+          "marketplace": "EBAY_DE",
+          "item_id": "v1|377758579168|0",
+          "item_numeric": "377758579168",
+          "seller_name": "kubtec-performance*",
+          "archive_item_id": "v1|377758579168|0",
+          "visible": true,
+          "suppressed_as_commercial_duplicate": false,
+          "suppressed_as_alternative_display_cap": false,
+          "is_primary": true
+        }
+      ],
+      "all_expected_items_visible": true,
+      "all_expected_items_covered": true,
+      "commercial_duplicate_pairs_displayed": 0,
+      "robots": "noindex, follow",
+      "in_nl_sitemap": false,
+      "in_de_sitemap": false,
+      "passed": true,
+      "failure_reasons": []
+    },
+    {
+      "url": "https://www.stihldecoder.nl/de/ersatzteil/42277083405/",
+      "part_number": "42277083405",
+      "delivery_country": "DE",
+      "status": 200,
+      "ms": 132,
+      "bytes": 29171,
+      "item_link_count": 1,
+      "unique_displayed_item_ids": [
+        "820516639201"
+      ],
+      "displayed_links": [
+        {
+          "item_numeric": "820516639201",
+          "host": "ebay.de",
+          "host_correct": true,
+          "tracking_correct": true,
+          "badge_present": true,
+          "archive_known": true,
+          "deliverable_for_page": true
+        }
+      ],
+      "expected_items": [
+        {
+          "part_number": "42277083405",
+          "marketplace": "EBAY_DE",
+          "item_id": "v1|820516639201|0",
+          "item_numeric": "820516639201",
+          "seller_name": "kubtec-performance*",
+          "archive_item_id": "v1|820516639201|0",
+          "visible": true,
+          "suppressed_as_commercial_duplicate": false,
+          "suppressed_as_alternative_display_cap": false,
+          "is_primary": true
+        }
+      ],
+      "all_expected_items_visible": true,
+      "all_expected_items_covered": true,
+      "commercial_duplicate_pairs_displayed": 0,
+      "robots": "noindex, follow",
+      "in_nl_sitemap": false,
+      "in_de_sitemap": false,
+      "passed": true,
+      "failure_reasons": []
+    },
+    {
+      "url": "https://www.stihldecoder.nl/de/ersatzteil/47755100300/",
+      "part_number": "47755100300",
+      "delivery_country": "DE",
+      "status": 200,
+      "ms": 1252,
+      "bytes": 22585,
+      "item_link_count": 1,
+      "unique_displayed_item_ids": [
+        "377758555773"
+      ],
+      "displayed_links": [
+        {
+          "item_numeric": "377758555773",
+          "host": "ebay.de",
+          "host_correct": true,
+          "tracking_correct": true,
+          "badge_present": true,
+          "archive_known": true,
+          "deliverable_for_page": true
+        }
+      ],
+      "expected_items": [
+        {
+          "part_number": "47755100300",
+          "marketplace": "EBAY_DE",
+          "item_id": "v1|377758555773|0",
+          "item_numeric": "377758555773",
+          "seller_name": "kubtec-performance*",
+          "archive_item_id": "v1|377758555773|0",
+          "visible": true,
+          "suppressed_as_commercial_duplicate": false,
+          "suppressed_as_alternative_display_cap": false,
+          "is_primary": true
+        }
+      ],
+      "all_expected_items_visible": true,
+      "all_expected_items_covered": true,
+      "commercial_duplicate_pairs_displayed": 0,
+      "robots": "noindex, follow",
+      "in_nl_sitemap": false,
+      "in_de_sitemap": false,
+      "passed": true,
+      "failure_reasons": []
+    },
+    {
+      "url": "https://www.stihldecoder.nl/de/ersatzteil/47775100301/",
+      "part_number": "47775100301",
+      "delivery_country": "DE",
+      "status": 200,
+      "ms": 1261,
+      "bytes": 22698,
+      "item_link_count": 1,
+      "unique_displayed_item_ids": [
+        "375691552107"
+      ],
+      "displayed_links": [
+        {
+          "item_numeric": "375691552107",
+          "host": "ebay.de",
+          "host_correct": true,
+          "tracking_correct": true,
+          "badge_present": true,
+          "archive_known": true,
+          "deliverable_for_page": true
+        }
+      ],
+      "expected_items": [
+        {
+          "part_number": "47775100301",
+          "marketplace": "EBAY_DE",
+          "item_id": "v1|375691552107|0",
+          "item_numeric": "375691552107",
+          "seller_name": "kubtec-performance*",
+          "archive_item_id": "v1|375691552107|0",
+          "visible": true,
+          "suppressed_as_commercial_duplicate": false,
+          "suppressed_as_alternative_display_cap": false,
+          "is_primary": true
+        }
+      ],
+      "all_expected_items_visible": true,
+      "all_expected_items_covered": true,
+      "commercial_duplicate_pairs_displayed": 0,
+      "robots": "noindex, follow",
+      "in_nl_sitemap": false,
+      "in_de_sitemap": false,
+      "passed": true,
+      "failure_reasons": []
+    },
+    {
+      "url": "https://www.stihldecoder.nl/de/ersatzteil/48127909106/",
+      "part_number": "48127909106",
+      "delivery_country": "DE",
+      "status": 200,
+      "ms": 1273,
+      "bytes": 24361,
+      "item_link_count": 1,
+      "unique_displayed_item_ids": [
+        "356116767139"
+      ],
+      "displayed_links": [
+        {
+          "item_numeric": "356116767139",
+          "host": "ebay.de",
+          "host_correct": true,
+          "tracking_correct": true,
+          "badge_present": true,
+          "archive_known": true,
+          "deliverable_for_page": true
+        }
+      ],
+      "expected_items": [
+        {
+          "part_number": "48127909106",
+          "marketplace": "EBAY_DE",
+          "item_id": "v1|356116767139|0",
+          "item_numeric": "356116767139",
+          "seller_name": "kubtec-performance*",
+          "archive_item_id": "v1|356116767139|0",
+          "visible": true,
+          "suppressed_as_commercial_duplicate": false,
+          "suppressed_as_alternative_display_cap": false,
+          "is_primary": true
+        }
+      ],
+      "all_expected_items_visible": true,
+      "all_expected_items_covered": true,
+      "commercial_duplicate_pairs_displayed": 0,
+      "robots": "noindex, follow",
+      "in_nl_sitemap": false,
+      "in_de_sitemap": false,
+      "passed": true,
+      "failure_reasons": []
+    },
+    {
+      "url": "https://www.stihldecoder.nl/de/ersatzteil/48514352100/",
+      "part_number": "48514352100",
+      "delivery_country": "DE",
+      "status": 200,
+      "ms": 1280,
+      "bytes": 24361,
+      "item_link_count": 1,
+      "unique_displayed_item_ids": [
+        "356177529259"
+      ],
+      "displayed_links": [
+        {
+          "item_numeric": "356177529259",
+          "host": "ebay.de",
+          "host_correct": true,
+          "tracking_correct": true,
+          "badge_present": true,
+          "archive_known": true,
+          "deliverable_for_page": true
+        }
+      ],
+      "expected_items": [
+        {
+          "part_number": "48514352100",
+          "marketplace": "EBAY_DE",
+          "item_id": "v1|356177529259|0",
+          "item_numeric": "356177529259",
+          "seller_name": "kubtec-performance*",
+          "archive_item_id": "v1|356177529259|0",
+          "visible": true,
+          "suppressed_as_commercial_duplicate": false,
+          "suppressed_as_alternative_display_cap": false,
+          "is_primary": true
+        }
+      ],
+      "all_expected_items_visible": true,
+      "all_expected_items_covered": true,
+      "commercial_duplicate_pairs_displayed": 0,
+      "robots": "noindex, follow",
+      "in_nl_sitemap": false,
+      "in_de_sitemap": false,
+      "passed": true,
+      "failure_reasons": []
+    },
+    {
+      "url": "https://www.stihldecoder.nl/de/ersatzteil/48600071001/",
+      "part_number": "48600071001",
+      "delivery_country": "DE",
+      "status": 200,
+      "ms": 141,
+      "bytes": 22556,
+      "item_link_count": 1,
+      "unique_displayed_item_ids": [
+        "375691543452"
+      ],
+      "displayed_links": [
+        {
+          "item_numeric": "375691543452",
+          "host": "ebay.de",
+          "host_correct": true,
+          "tracking_correct": true,
+          "badge_present": true,
+          "archive_known": true,
+          "deliverable_for_page": true
+        }
+      ],
+      "expected_items": [
+        {
+          "part_number": "48600071001",
+          "marketplace": "EBAY_DE",
+          "item_id": "v1|375691543452|0",
+          "item_numeric": "375691543452",
+          "seller_name": "kubtec-performance*",
+          "archive_item_id": "v1|375691543452|0",
+          "visible": true,
+          "suppressed_as_commercial_duplicate": false,
+          "suppressed_as_alternative_display_cap": false,
+          "is_primary": true
+        }
+      ],
+      "all_expected_items_visible": true,
+      "all_expected_items_covered": true,
+      "commercial_duplicate_pairs_displayed": 0,
+      "robots": "noindex, follow",
+      "in_nl_sitemap": false,
+      "in_de_sitemap": false,
+      "passed": true,
+      "failure_reasons": []
+    },
+    {
+      "url": "https://www.stihldecoder.nl/de/ersatzteil/48607302704/",
+      "part_number": "48607302704",
+      "delivery_country": "DE",
+      "status": 200,
+      "ms": 137,
+      "bytes": 22551,
+      "item_link_count": 1,
+      "unique_displayed_item_ids": [
+        "356160135440"
+      ],
+      "displayed_links": [
+        {
+          "item_numeric": "356160135440",
+          "host": "ebay.de",
+          "host_correct": true,
+          "tracking_correct": true,
+          "badge_present": true,
+          "archive_known": true,
+          "deliverable_for_page": true
+        }
+      ],
+      "expected_items": [
+        {
+          "part_number": "48607302704",
+          "marketplace": "EBAY_DE",
+          "item_id": "v1|356160135440|0",
+          "item_numeric": "356160135440",
+          "seller_name": "kubtec-performance*",
+          "archive_item_id": "v1|356160135440|0",
+          "visible": true,
+          "suppressed_as_commercial_duplicate": false,
+          "suppressed_as_alternative_display_cap": false,
+          "is_primary": true
+        }
+      ],
+      "all_expected_items_visible": true,
+      "all_expected_items_covered": true,
+      "commercial_duplicate_pairs_displayed": 0,
+      "robots": "noindex, follow",
+      "in_nl_sitemap": false,
+      "in_de_sitemap": false,
+      "passed": true,
+      "failure_reasons": []
+    },
+    {
+      "url": "https://www.stihldecoder.nl/de/ersatzteil/48637108100/",
+      "part_number": "48637108100",
+      "delivery_country": "DE",
+      "status": 200,
+      "ms": 115,
+      "bytes": 26103,
+      "item_link_count": 2,
+      "unique_displayed_item_ids": [
+        "155066260630",
+        "356116753894"
+      ],
+      "displayed_links": [
+        {
+          "item_numeric": "155066260630",
+          "host": "ebay.de",
+          "host_correct": true,
+          "tracking_correct": true,
+          "badge_present": true,
+          "archive_known": true,
+          "deliverable_for_page": true
+        },
+        {
+          "item_numeric": "356116753894",
+          "host": "ebay.de",
+          "host_correct": true,
+          "tracking_correct": true,
+          "badge_present": true,
+          "archive_known": true,
+          "deliverable_for_page": true
+        }
+      ],
+      "expected_items": [
+        {
+          "part_number": "48637108100",
+          "marketplace": "EBAY_DE",
+          "item_id": "v1|155066260630|0",
+          "item_numeric": "155066260630",
+          "seller_name": "hamohg",
+          "archive_item_id": "v1|155066260630|0",
+          "visible": true,
+          "suppressed_as_commercial_duplicate": false,
+          "suppressed_as_alternative_display_cap": false,
+          "is_primary": true
+        },
+        {
+          "part_number": "48637108100",
+          "marketplace": "EBAY_DE",
+          "item_id": "v1|356116753894|0",
+          "item_numeric": "356116753894",
+          "seller_name": "kubtec-performance*",
+          "archive_item_id": "v1|356116753894|0",
+          "visible": true,
+          "suppressed_as_commercial_duplicate": false,
+          "suppressed_as_alternative_display_cap": false,
+          "is_primary": false
+        }
+      ],
+      "all_expected_items_visible": true,
+      "all_expected_items_covered": true,
+      "commercial_duplicate_pairs_displayed": 0,
+      "robots": "noindex, follow",
+      "in_nl_sitemap": false,
+      "in_de_sitemap": false,
+      "passed": true,
+      "failure_reasons": []
+    },
+    {
+      "url": "https://www.stihldecoder.nl/de/ersatzteil/48637108120/",
+      "part_number": "48637108120",
+      "delivery_country": "DE",
+      "status": 200,
+      "ms": 111,
+      "bytes": 30131,
+      "item_link_count": 4,
+      "unique_displayed_item_ids": [
+        "138026402362",
+        "267814191026",
+        "287598169938",
+        "375691529992"
+      ],
+      "displayed_links": [
+        {
+          "item_numeric": "138026402362",
+          "host": "ebay.de",
+          "host_correct": true,
+          "tracking_correct": true,
+          "badge_present": true,
+          "archive_known": true,
+          "deliverable_for_page": true
+        },
+        {
+          "item_numeric": "267814191026",
+          "host": "ebay.de",
+          "host_correct": true,
+          "tracking_correct": true,
+          "badge_present": true,
+          "archive_known": true,
+          "deliverable_for_page": true
+        },
+        {
+          "item_numeric": "287598169938",
+          "host": "ebay.de",
+          "host_correct": true,
+          "tracking_correct": true,
+          "badge_present": true,
+          "archive_known": true,
+          "deliverable_for_page": true
+        },
+        {
+          "item_numeric": "375691529992",
+          "host": "ebay.de",
+          "host_correct": true,
+          "tracking_correct": true,
+          "badge_present": true,
+          "archive_known": true,
+          "deliverable_for_page": true
+        }
+      ],
+      "expected_items": [
+        {
+          "part_number": "48637108120",
+          "marketplace": "EBAY_DE",
+          "item_id": "v1|138026402362|0",
+          "item_numeric": "138026402362",
+          "seller_name": "die-moped-metzger",
+          "archive_item_id": "v1|138026402362|0",
+          "visible": true,
+          "suppressed_as_commercial_duplicate": false,
+          "suppressed_as_alternative_display_cap": false,
+          "is_primary": true
+        },
+        {
+          "part_number": "48637108120",
+          "marketplace": "EBAY_DE",
+          "item_id": "v1|267814191026|0",
+          "item_numeric": "267814191026",
+          "seller_name": "massiv-moebel-versand-de",
+          "archive_item_id": "v1|267814191026|0",
+          "visible": true,
+          "suppressed_as_commercial_duplicate": false,
+          "suppressed_as_alternative_display_cap": false,
+          "is_primary": false
+        },
+        {
+          "part_number": "48637108120",
+          "marketplace": "EBAY_DE",
+          "item_id": "v1|287598169938|0",
+          "item_numeric": "287598169938",
+          "seller_name": "handelshaus-buerg",
+          "archive_item_id": "v1|287598169938|0",
+          "visible": true,
+          "suppressed_as_commercial_duplicate": false,
+          "suppressed_as_alternative_display_cap": false,
+          "is_primary": false
+        },
+        {
+          "part_number": "48637108120",
+          "marketplace": "EBAY_DE",
+          "item_id": "v1|375691529992|0",
+          "item_numeric": "375691529992",
+          "seller_name": "kubtec-performance*",
+          "archive_item_id": "v1|375691529992|0",
+          "visible": true,
+          "suppressed_as_commercial_duplicate": false,
+          "suppressed_as_alternative_display_cap": false,
+          "is_primary": false
+        }
+      ],
+      "all_expected_items_visible": true,
+      "all_expected_items_covered": true,
+      "commercial_duplicate_pairs_displayed": 0,
+      "robots": "noindex, follow",
+      "in_nl_sitemap": false,
+      "in_de_sitemap": false,
+      "passed": true,
+      "failure_reasons": []
+    },
+    {
+      "url": "https://www.stihldecoder.nl/de/ersatzteil/48690842600/",
+      "part_number": "48690842600",
+      "delivery_country": "DE",
+      "status": 200,
+      "ms": 1136,
+      "bytes": 23854,
+      "item_link_count": 1,
+      "unique_displayed_item_ids": [
+        "356606911507"
+      ],
+      "displayed_links": [
+        {
+          "item_numeric": "356606911507",
+          "host": "ebay.de",
+          "host_correct": true,
+          "tracking_correct": true,
+          "badge_present": true,
+          "archive_known": true,
+          "deliverable_for_page": true
+        }
+      ],
+      "expected_items": [
+        {
+          "part_number": "48690842600",
+          "marketplace": "EBAY_DE",
+          "item_id": "v1|356606911507|0",
+          "item_numeric": "356606911507",
+          "seller_name": "kubtec-performance*",
+          "archive_item_id": "v1|356606911507|0",
+          "visible": true,
+          "suppressed_as_commercial_duplicate": false,
+          "suppressed_as_alternative_display_cap": false,
+          "is_primary": true
+        }
+      ],
+      "all_expected_items_visible": true,
+      "all_expected_items_covered": true,
+      "commercial_duplicate_pairs_displayed": 0,
+      "robots": "noindex, follow",
+      "in_nl_sitemap": false,
+      "in_de_sitemap": false,
+      "passed": true,
+      "failure_reasons": []
+    },
+    {
+      "url": "https://www.stihldecoder.nl/de/ersatzteil/49015009031/",
+      "part_number": "49015009031",
+      "delivery_country": "DE",
+      "status": 200,
+      "ms": 1161,
+      "bytes": 22658,
+      "item_link_count": 1,
+      "unique_displayed_item_ids": [
+        "356116756886"
+      ],
+      "displayed_links": [
+        {
+          "item_numeric": "356116756886",
+          "host": "ebay.de",
+          "host_correct": true,
+          "tracking_correct": true,
+          "badge_present": true,
+          "archive_known": true,
+          "deliverable_for_page": true
+        }
+      ],
+      "expected_items": [
+        {
+          "part_number": "49015009031",
+          "marketplace": "EBAY_DE",
+          "item_id": "v1|356116756886|0",
+          "item_numeric": "356116756886",
+          "seller_name": "kubtec-performance*",
+          "archive_item_id": "v1|356116756886|0",
+          "visible": true,
+          "suppressed_as_commercial_duplicate": false,
+          "suppressed_as_alternative_display_cap": false,
+          "is_primary": true
+        }
+      ],
+      "all_expected_items_visible": true,
+      "all_expected_items_covered": true,
+      "commercial_duplicate_pairs_displayed": 0,
+      "robots": "noindex, follow",
+      "in_nl_sitemap": false,
+      "in_de_sitemap": false,
+      "passed": true,
+      "failure_reasons": []
+    },
+    {
+      "url": "https://www.stihldecoder.nl/de/ersatzteil/49505100300/",
+      "part_number": "49505100300",
+      "delivery_country": "DE",
+      "status": 200,
+      "ms": 156,
+      "bytes": 22587,
+      "item_link_count": 1,
+      "unique_displayed_item_ids": [
+        "375691533211"
+      ],
+      "displayed_links": [
+        {
+          "item_numeric": "375691533211",
+          "host": "ebay.de",
+          "host_correct": true,
+          "tracking_correct": true,
+          "badge_present": true,
+          "archive_known": true,
+          "deliverable_for_page": true
+        }
+      ],
+      "expected_items": [
+        {
+          "part_number": "49505100300",
+          "marketplace": "EBAY_DE",
+          "item_id": "v1|375691533211|0",
+          "item_numeric": "375691533211",
+          "seller_name": "kubtec-performance*",
+          "archive_item_id": "v1|375691533211|0",
+          "visible": true,
+          "suppressed_as_commercial_duplicate": false,
+          "suppressed_as_alternative_display_cap": false,
+          "is_primary": true
+        }
+      ],
+      "all_expected_items_visible": true,
+      "all_expected_items_covered": true,
+      "commercial_duplicate_pairs_displayed": 0,
+      "robots": "noindex, follow",
+      "in_nl_sitemap": false,
+      "in_de_sitemap": false,
+      "passed": true,
+      "failure_reasons": []
+    },
+    {
+      "url": "https://www.stihldecoder.nl/de/ersatzteil/61267042111/",
+      "part_number": "61267042111",
+      "delivery_country": "DE",
+      "status": 200,
+      "ms": 163,
+      "bytes": 25101,
+      "item_link_count": 2,
+      "unique_displayed_item_ids": [
+        "155078596958",
+        "123967244324"
+      ],
+      "displayed_links": [
+        {
+          "item_numeric": "155078596958",
+          "host": "ebay.de",
+          "host_correct": true,
+          "tracking_correct": true,
+          "badge_present": true,
+          "archive_known": true,
+          "deliverable_for_page": true
+        },
+        {
+          "item_numeric": "123967244324",
+          "host": "ebay.de",
+          "host_correct": true,
+          "tracking_correct": true,
+          "badge_present": true,
+          "archive_known": true,
+          "deliverable_for_page": true
+        }
+      ],
+      "expected_items": [
+        {
+          "part_number": "61267042111",
+          "marketplace": "EBAY_DE",
+          "item_id": "v1|155078596958|0",
+          "item_numeric": "155078596958",
+          "seller_name": "mowerbeltsdirect",
+          "archive_item_id": "v1|155078596958|0",
+          "visible": true,
+          "suppressed_as_commercial_duplicate": false,
+          "suppressed_as_alternative_display_cap": false,
+          "is_primary": true
+        },
+        {
+          "part_number": "61267042111",
+          "marketplace": "EBAY_DE",
+          "item_id": "v1|123967244324|0",
+          "item_numeric": "123967244324",
+          "seller_name": "top-industrieteile",
+          "archive_item_id": "v1|123967244324|0",
+          "visible": true,
+          "suppressed_as_commercial_duplicate": false,
+          "suppressed_as_alternative_display_cap": false,
+          "is_primary": false
+        }
+      ],
+      "all_expected_items_visible": true,
+      "all_expected_items_covered": true,
+      "commercial_duplicate_pairs_displayed": 0,
+      "robots": "noindex, follow",
+      "in_nl_sitemap": false,
+      "in_de_sitemap": false,
+      "passed": true,
+      "failure_reasons": []
+    },
+    {
+      "url": "https://www.stihldecoder.nl/de/ersatzteil/61701624100/",
+      "part_number": "61701624100",
+      "delivery_country": "DE",
+      "status": 200,
+      "ms": 142,
+      "bytes": 22571,
+      "item_link_count": 1,
+      "unique_displayed_item_ids": [
+        "356639811934"
+      ],
+      "displayed_links": [
+        {
+          "item_numeric": "356639811934",
+          "host": "ebay.de",
+          "host_correct": true,
+          "tracking_correct": true,
+          "badge_present": true,
+          "archive_known": true,
+          "deliverable_for_page": true
+        }
+      ],
+      "expected_items": [
+        {
+          "part_number": "61701624100",
+          "marketplace": "EBAY_DE",
+          "item_id": "v1|356639811934|0",
+          "item_numeric": "356639811934",
+          "seller_name": "kubtec-performance*",
+          "archive_item_id": "v1|356639811934|0",
+          "visible": true,
+          "suppressed_as_commercial_duplicate": false,
+          "suppressed_as_alternative_display_cap": false,
+          "is_primary": true
+        }
+      ],
+      "all_expected_items_visible": true,
+      "all_expected_items_covered": true,
+      "commercial_duplicate_pairs_displayed": 0,
+      "robots": "noindex, follow",
+      "in_nl_sitemap": false,
+      "in_de_sitemap": false,
+      "passed": true,
+      "failure_reasons": []
+    },
+    {
+      "url": "https://www.stihldecoder.nl/de/ersatzteil/61701627900/",
+      "part_number": "61701627900",
+      "delivery_country": "DE",
+      "status": 200,
+      "ms": 144,
+      "bytes": 22587,
+      "item_link_count": 1,
+      "unique_displayed_item_ids": [
+        "375704001072"
+      ],
+      "displayed_links": [
+        {
+          "item_numeric": "375704001072",
+          "host": "ebay.de",
+          "host_correct": true,
+          "tracking_correct": true,
+          "badge_present": true,
+          "archive_known": true,
+          "deliverable_for_page": true
+        }
+      ],
+      "expected_items": [
+        {
+          "part_number": "61701627900",
+          "marketplace": "EBAY_DE",
+          "item_id": "v1|375704001072|0",
+          "item_numeric": "375704001072",
+          "seller_name": "kubtec-performance*",
+          "archive_item_id": "v1|375704001072|0",
+          "visible": true,
+          "suppressed_as_commercial_duplicate": false,
+          "suppressed_as_alternative_display_cap": false,
+          "is_primary": true
+        },
+        {
+          "part_number": "61701627900",
+          "marketplace": "EBAY_DE",
+          "item_id": "v1|356134026032|0",
+          "item_numeric": "356134026032",
+          "seller_name": "kubtec-performance*",
+          "archive_item_id": "v1|356134026032|0",
+          "visible": false,
+          "suppressed_as_commercial_duplicate": true,
+          "suppressed_as_alternative_display_cap": false,
+          "is_primary": false
+        }
+      ],
+      "all_expected_items_visible": false,
+      "all_expected_items_covered": true,
+      "commercial_duplicate_pairs_displayed": 0,
+      "robots": "noindex, follow",
+      "in_nl_sitemap": false,
+      "in_de_sitemap": false,
+      "passed": true,
+      "failure_reasons": []
+    },
+    {
+      "url": "https://www.stihldecoder.nl/de/ersatzteil/61707026900/",
+      "part_number": "61707026900",
+      "delivery_country": "DE",
+      "status": 200,
+      "ms": 114,
+      "bytes": 22597,
+      "item_link_count": 1,
+      "unique_displayed_item_ids": [
+        "356278469594"
+      ],
+      "displayed_links": [
+        {
+          "item_numeric": "356278469594",
+          "host": "ebay.de",
+          "host_correct": true,
+          "tracking_correct": true,
+          "badge_present": true,
+          "archive_known": true,
+          "deliverable_for_page": true
+        }
+      ],
+      "expected_items": [
+        {
+          "part_number": "61707026900",
+          "marketplace": "EBAY_DE",
+          "item_id": "v1|356278469594|0",
+          "item_numeric": "356278469594",
+          "seller_name": "kubtec-performance*",
+          "archive_item_id": "v1|356278469594|0",
+          "visible": true,
+          "suppressed_as_commercial_duplicate": false,
+          "suppressed_as_alternative_display_cap": false,
+          "is_primary": true
+        }
+      ],
+      "all_expected_items_visible": true,
+      "all_expected_items_covered": true,
+      "commercial_duplicate_pairs_displayed": 0,
+      "robots": "noindex, follow",
+      "in_nl_sitemap": false,
+      "in_de_sitemap": false,
+      "passed": true,
+      "failure_reasons": []
+    },
+    {
+      "url": "https://www.stihldecoder.nl/de/ersatzteil/61707648420/",
+      "part_number": "61707648420",
+      "delivery_country": "DE",
+      "status": 200,
+      "ms": 127,
+      "bytes": 22628,
+      "item_link_count": 1,
+      "unique_displayed_item_ids": [
+        "376022288481"
+      ],
+      "displayed_links": [
+        {
+          "item_numeric": "376022288481",
+          "host": "ebay.de",
+          "host_correct": true,
+          "tracking_correct": true,
+          "badge_present": true,
+          "archive_known": true,
+          "deliverable_for_page": true
+        }
+      ],
+      "expected_items": [
+        {
+          "part_number": "61707648420",
+          "marketplace": "EBAY_DE",
+          "item_id": "v1|376022288481|0",
+          "item_numeric": "376022288481",
+          "seller_name": "kubtec-performance*",
+          "archive_item_id": "v1|376022288481|0",
+          "visible": true,
+          "suppressed_as_commercial_duplicate": false,
+          "suppressed_as_alternative_display_cap": false,
+          "is_primary": true
+        }
+      ],
+      "all_expected_items_visible": true,
+      "all_expected_items_covered": true,
+      "commercial_duplicate_pairs_displayed": 0,
+      "robots": "noindex, follow",
+      "in_nl_sitemap": false,
+      "in_de_sitemap": false,
+      "passed": true,
+      "failure_reasons": []
+    },
+    {
+      "url": "https://www.stihldecoder.nl/de/ersatzteil/62267115020/",
+      "part_number": "62267115020",
+      "delivery_country": "DE",
+      "status": 200,
+      "ms": 112,
+      "bytes": 22609,
+      "item_link_count": 1,
+      "unique_displayed_item_ids": [
+        "356116737968"
+      ],
+      "displayed_links": [
+        {
+          "item_numeric": "356116737968",
+          "host": "ebay.de",
+          "host_correct": true,
+          "tracking_correct": true,
+          "badge_present": true,
+          "archive_known": true,
+          "deliverable_for_page": true
+        }
+      ],
+      "expected_items": [
+        {
+          "part_number": "62267115020",
+          "marketplace": "EBAY_DE",
+          "item_id": "v1|356116737968|0",
+          "item_numeric": "356116737968",
+          "seller_name": "kubtec-performance*",
+          "archive_item_id": "v1|356116737968|0",
+          "visible": true,
+          "suppressed_as_commercial_duplicate": false,
+          "suppressed_as_alternative_display_cap": false,
+          "is_primary": true
+        }
+      ],
+      "all_expected_items_visible": true,
+      "all_expected_items_covered": true,
+      "commercial_duplicate_pairs_displayed": 0,
+      "robots": "noindex, follow",
+      "in_nl_sitemap": false,
+      "in_de_sitemap": false,
+      "passed": true,
+      "failure_reasons": []
+    },
+    {
+      "url": "https://www.stihldecoder.nl/de/ersatzteil/62907042110/",
+      "part_number": "62907042110",
+      "delivery_country": "DE",
+      "status": 200,
+      "ms": 107,
+      "bytes": 27106,
+      "item_link_count": 3,
+      "unique_displayed_item_ids": [
+        "373496093801",
+        "113954182315",
+        "356116740476"
+      ],
+      "displayed_links": [
+        {
+          "item_numeric": "373496093801",
+          "host": "ebay.de",
+          "host_correct": true,
+          "tracking_correct": true,
+          "badge_present": true,
+          "archive_known": true,
+          "deliverable_for_page": true
+        },
+        {
+          "item_numeric": "113954182315",
+          "host": "ebay.de",
+          "host_correct": true,
+          "tracking_correct": true,
+          "badge_present": true,
+          "archive_known": true,
+          "deliverable_for_page": true
+        },
+        {
+          "item_numeric": "356116740476",
+          "host": "ebay.de",
+          "host_correct": true,
+          "tracking_correct": true,
+          "badge_present": true,
+          "archive_known": true,
+          "deliverable_for_page": true
+        }
+      ],
+      "expected_items": [
+        {
+          "part_number": "62907042110",
+          "marketplace": "EBAY_DE",
+          "item_id": "v1|373496093801|0",
+          "item_numeric": "373496093801",
+          "seller_name": "maxdeal73",
+          "archive_item_id": "v1|373496093801|0",
+          "visible": true,
+          "suppressed_as_commercial_duplicate": false,
+          "suppressed_as_alternative_display_cap": false,
+          "is_primary": true
+        },
+        {
+          "part_number": "62907042110",
+          "marketplace": "EBAY_DE",
+          "item_id": "v1|113954182315|0",
+          "item_numeric": "113954182315",
+          "seller_name": "top-industrieteile",
+          "archive_item_id": "v1|113954182315|0",
+          "visible": true,
+          "suppressed_as_commercial_duplicate": false,
+          "suppressed_as_alternative_display_cap": false,
+          "is_primary": false
+        },
+        {
+          "part_number": "62907042110",
+          "marketplace": "EBAY_DE",
+          "item_id": "v1|356116740476|0",
+          "item_numeric": "356116740476",
+          "seller_name": "kubtec-performance*",
+          "archive_item_id": "v1|356116740476|0",
+          "visible": true,
+          "suppressed_as_commercial_duplicate": false,
+          "suppressed_as_alternative_display_cap": false,
+          "is_primary": false
+        }
+      ],
+      "all_expected_items_visible": true,
+      "all_expected_items_covered": true,
+      "commercial_duplicate_pairs_displayed": 0,
+      "robots": "noindex, follow",
+      "in_nl_sitemap": false,
+      "in_de_sitemap": false,
+      "passed": true,
+      "failure_reasons": []
+    },
+    {
+      "url": "https://www.stihldecoder.nl/de/ersatzteil/62907042111/",
+      "part_number": "62907042111",
+      "delivery_country": "DE",
+      "status": 200,
+      "ms": 139,
+      "bytes": 22611,
+      "item_link_count": 1,
+      "unique_displayed_item_ids": [
+        "375691513905"
+      ],
+      "displayed_links": [
+        {
+          "item_numeric": "375691513905",
+          "host": "ebay.de",
+          "host_correct": true,
+          "tracking_correct": true,
+          "badge_present": true,
+          "archive_known": true,
+          "deliverable_for_page": true
+        }
+      ],
+      "expected_items": [
+        {
+          "part_number": "62907042111",
+          "marketplace": "EBAY_DE",
+          "item_id": "v1|375691513905|0",
+          "item_numeric": "375691513905",
+          "seller_name": "kubtec-performance*",
+          "archive_item_id": "v1|375691513905|0",
+          "visible": true,
+          "suppressed_as_commercial_duplicate": false,
+          "suppressed_as_alternative_display_cap": false,
+          "is_primary": true
+        }
+      ],
+      "all_expected_items_visible": true,
+      "all_expected_items_covered": true,
+      "commercial_duplicate_pairs_displayed": 0,
+      "robots": "noindex, follow",
+      "in_nl_sitemap": false,
+      "in_de_sitemap": false,
+      "passed": true,
+      "failure_reasons": []
+    },
+    {
+      "url": "https://www.stihldecoder.nl/de/ersatzteil/63207640900/",
+      "part_number": "63207640900",
+      "delivery_country": "DE",
+      "status": 200,
+      "ms": 139,
+      "bytes": 22539,
+      "item_link_count": 1,
+      "unique_displayed_item_ids": [
+        "356116703811"
+      ],
+      "displayed_links": [
+        {
+          "item_numeric": "356116703811",
+          "host": "ebay.de",
+          "host_correct": true,
+          "tracking_correct": true,
+          "badge_present": true,
+          "archive_known": true,
+          "deliverable_for_page": true
+        }
+      ],
+      "expected_items": [
+        {
+          "part_number": "63207640900",
+          "marketplace": "EBAY_DE",
+          "item_id": "v1|356116703811|0",
+          "item_numeric": "356116703811",
+          "seller_name": "kubtec-performance*",
+          "archive_item_id": "v1|356116703811|0",
+          "visible": true,
+          "suppressed_as_commercial_duplicate": false,
+          "suppressed_as_alternative_display_cap": false,
+          "is_primary": true
+        }
+      ],
+      "all_expected_items_visible": true,
+      "all_expected_items_covered": true,
+      "commercial_duplicate_pairs_displayed": 0,
+      "robots": "noindex, follow",
+      "in_nl_sitemap": false,
+      "in_de_sitemap": false,
+      "passed": true,
+      "failure_reasons": []
+    },
+    {
+      "url": "https://www.stihldecoder.nl/de/ersatzteil/63387002700/",
+      "part_number": "63387002700",
+      "delivery_country": "DE",
+      "status": 200,
+      "ms": 117,
+      "bytes": 22575,
+      "item_link_count": 1,
+      "unique_displayed_item_ids": [
+        "376025550267"
+      ],
+      "displayed_links": [
+        {
+          "item_numeric": "376025550267",
+          "host": "ebay.de",
+          "host_correct": true,
+          "tracking_correct": true,
+          "badge_present": true,
+          "archive_known": true,
+          "deliverable_for_page": true
+        }
+      ],
+      "expected_items": [
+        {
+          "part_number": "63387002700",
+          "marketplace": "EBAY_DE",
+          "item_id": "v1|376025550267|0",
+          "item_numeric": "376025550267",
+          "seller_name": "kubtec-performance*",
+          "archive_item_id": "v1|376025550267|0",
+          "visible": true,
+          "suppressed_as_commercial_duplicate": false,
+          "suppressed_as_alternative_display_cap": false,
+          "is_primary": true
+        }
+      ],
+      "all_expected_items_visible": true,
+      "all_expected_items_covered": true,
+      "commercial_duplicate_pairs_displayed": 0,
+      "robots": "noindex, follow",
+      "in_nl_sitemap": false,
+      "in_de_sitemap": false,
+      "passed": true,
+      "failure_reasons": []
+    },
+    {
+      "url": "https://www.stihldecoder.nl/de/ersatzteil/63387002701/",
+      "part_number": "63387002701",
+      "delivery_country": "DE",
+      "status": 200,
+      "ms": 110,
+      "bytes": 22467,
+      "item_link_count": 1,
+      "unique_displayed_item_ids": [
+        "356116705076"
+      ],
+      "displayed_links": [
+        {
+          "item_numeric": "356116705076",
+          "host": "ebay.de",
+          "host_correct": true,
+          "tracking_correct": true,
+          "badge_present": true,
+          "archive_known": true,
+          "deliverable_for_page": true
+        }
+      ],
+      "expected_items": [
+        {
+          "part_number": "63387002701",
+          "marketplace": "EBAY_DE",
+          "item_id": "v1|356116705076|0",
+          "item_numeric": "356116705076",
+          "seller_name": "kubtec-performance*",
+          "archive_item_id": "v1|356116705076|0",
+          "visible": true,
+          "suppressed_as_commercial_duplicate": false,
+          "suppressed_as_alternative_display_cap": false,
+          "is_primary": true
+        }
+      ],
+      "all_expected_items_visible": true,
+      "all_expected_items_covered": true,
+      "commercial_duplicate_pairs_displayed": 0,
+      "robots": "noindex, follow",
+      "in_nl_sitemap": false,
+      "in_de_sitemap": false,
+      "passed": true,
+      "failure_reasons": []
+    },
+    {
+      "url": "https://www.stihldecoder.nl/de/ersatzteil/63507080310/",
+      "part_number": "63507080310",
+      "delivery_country": "DE",
+      "status": 200,
+      "ms": 121,
+      "bytes": 25043,
+      "item_link_count": 2,
+      "unique_displayed_item_ids": [
+        "126331327794",
+        "375691497361"
+      ],
+      "displayed_links": [
+        {
+          "item_numeric": "126331327794",
+          "host": "ebay.de",
+          "host_correct": true,
+          "tracking_correct": true,
+          "badge_present": true,
+          "archive_known": true,
+          "deliverable_for_page": true
+        },
+        {
+          "item_numeric": "375691497361",
+          "host": "ebay.de",
+          "host_correct": true,
+          "tracking_correct": true,
+          "badge_present": true,
+          "archive_known": true,
+          "deliverable_for_page": true
+        }
+      ],
+      "expected_items": [
+        {
+          "part_number": "63507080310",
+          "marketplace": "EBAY_DE",
+          "item_id": "v1|126331327794|0",
+          "item_numeric": "126331327794",
+          "seller_name": "compro-vendo-on-line",
+          "archive_item_id": "v1|126331327794|0",
+          "visible": true,
+          "suppressed_as_commercial_duplicate": false,
+          "suppressed_as_alternative_display_cap": false,
+          "is_primary": true
+        },
+        {
+          "part_number": "63507080310",
+          "marketplace": "EBAY_DE",
+          "item_id": "v1|375691497361|0",
+          "item_numeric": "375691497361",
+          "seller_name": "kubtec-performance*",
+          "archive_item_id": "v1|375691497361|0",
+          "visible": true,
+          "suppressed_as_commercial_duplicate": false,
+          "suppressed_as_alternative_display_cap": false,
+          "is_primary": false
+        }
+      ],
+      "all_expected_items_visible": true,
+      "all_expected_items_covered": true,
+      "commercial_duplicate_pairs_displayed": 0,
+      "robots": "noindex, follow",
+      "in_nl_sitemap": false,
+      "in_de_sitemap": false,
+      "passed": true,
+      "failure_reasons": []
+    },
+    {
+      "url": "https://www.stihldecoder.nl/de/ersatzteil/63567062401/",
+      "part_number": "63567062401",
+      "delivery_country": "DE",
+      "status": 200,
+      "ms": 114,
+      "bytes": 22465,
+      "item_link_count": 1,
+      "unique_displayed_item_ids": [
+        "128265094198"
+      ],
+      "displayed_links": [
+        {
+          "item_numeric": "128265094198",
+          "host": "ebay.de",
+          "host_correct": true,
+          "tracking_correct": true,
+          "badge_present": true,
+          "archive_known": true,
+          "deliverable_for_page": true
+        }
+      ],
+      "expected_items": [
+        {
+          "part_number": "63567062401",
+          "marketplace": "EBAY_DE",
+          "item_id": "v1|128265094198|0",
+          "item_numeric": "128265094198",
+          "seller_name": "die-moped-metzger",
+          "archive_item_id": "v1|128265094198|0",
+          "visible": true,
+          "suppressed_as_commercial_duplicate": false,
+          "suppressed_as_alternative_display_cap": false,
+          "is_primary": true
+        }
+      ],
+      "all_expected_items_visible": true,
+      "all_expected_items_covered": true,
+      "commercial_duplicate_pairs_displayed": 0,
+      "robots": "noindex, follow",
+      "in_nl_sitemap": false,
+      "in_de_sitemap": false,
+      "passed": true,
+      "failure_reasons": []
+    },
+    {
+      "url": "https://www.stihldecoder.nl/de/ersatzteil/63567089300/",
+      "part_number": "63567089300",
+      "delivery_country": "DE",
+      "status": 200,
+      "ms": 131,
+      "bytes": 22491,
+      "item_link_count": 1,
+      "unique_displayed_item_ids": [
+        "375691480069"
+      ],
+      "displayed_links": [
+        {
+          "item_numeric": "375691480069",
+          "host": "ebay.de",
+          "host_correct": true,
+          "tracking_correct": true,
+          "badge_present": true,
+          "archive_known": true,
+          "deliverable_for_page": true
+        }
+      ],
+      "expected_items": [
+        {
+          "part_number": "63567089300",
+          "marketplace": "EBAY_DE",
+          "item_id": "v1|375691480069|0",
+          "item_numeric": "375691480069",
+          "seller_name": "kubtec-performance*",
+          "archive_item_id": "v1|375691480069|0",
+          "visible": true,
+          "suppressed_as_commercial_duplicate": false,
+          "suppressed_as_alternative_display_cap": false,
+          "is_primary": true
+        }
+      ],
+      "all_expected_items_visible": true,
+      "all_expected_items_covered": true,
+      "commercial_duplicate_pairs_displayed": 0,
+      "robots": "noindex, follow",
+      "in_nl_sitemap": false,
+      "in_de_sitemap": false,
+      "passed": true,
+      "failure_reasons": []
+    },
+    {
+      "url": "https://www.stihldecoder.nl/de/ersatzteil/63587002500/",
+      "part_number": "63587002500",
+      "delivery_country": "DE",
+      "status": 200,
+      "ms": 138,
+      "bytes": 22670,
+      "item_link_count": 1,
+      "unique_displayed_item_ids": [
+        "155356895296"
+      ],
+      "displayed_links": [
+        {
+          "item_numeric": "155356895296",
+          "host": "ebay.de",
+          "host_correct": true,
+          "tracking_correct": true,
+          "badge_present": true,
+          "archive_known": true,
+          "deliverable_for_page": true
+        }
+      ],
+      "expected_items": [
+        {
+          "part_number": "63587002500",
+          "marketplace": "EBAY_DE",
+          "item_id": "v1|155356895296|0",
+          "item_numeric": "155356895296",
+          "seller_name": "hamohg",
+          "archive_item_id": "v1|155356895296|0",
+          "visible": true,
+          "suppressed_as_commercial_duplicate": false,
+          "suppressed_as_alternative_display_cap": false,
+          "is_primary": true
+        }
+      ],
+      "all_expected_items_visible": true,
+      "all_expected_items_covered": true,
+      "commercial_duplicate_pairs_displayed": 0,
+      "robots": "noindex, follow",
+      "in_nl_sitemap": false,
+      "in_de_sitemap": false,
+      "passed": true,
+      "failure_reasons": []
+    },
+    {
+      "url": "https://www.stihldecoder.nl/de/ersatzteil/63587042100/",
+      "part_number": "63587042100",
+      "delivery_country": "DE",
+      "status": 200,
+      "ms": 131,
+      "bytes": 22609,
+      "item_link_count": 1,
+      "unique_displayed_item_ids": [
+        "375691481107"
+      ],
+      "displayed_links": [
+        {
+          "item_numeric": "375691481107",
+          "host": "ebay.de",
+          "host_correct": true,
+          "tracking_correct": true,
+          "badge_present": true,
+          "archive_known": true,
+          "deliverable_for_page": true
+        }
+      ],
+      "expected_items": [
+        {
+          "part_number": "63587042100",
+          "marketplace": "EBAY_DE",
+          "item_id": "v1|375691481107|0",
+          "item_numeric": "375691481107",
+          "seller_name": "kubtec-performance*",
+          "archive_item_id": "v1|375691481107|0",
+          "visible": true,
+          "suppressed_as_commercial_duplicate": false,
+          "suppressed_as_alternative_display_cap": false,
+          "is_primary": true
+        }
+      ],
+      "all_expected_items_visible": true,
+      "all_expected_items_covered": true,
+      "commercial_duplicate_pairs_displayed": 0,
+      "robots": "noindex, follow",
+      "in_nl_sitemap": false,
+      "in_de_sitemap": false,
+      "passed": true,
+      "failure_reasons": []
+    },
+    {
+      "url": "https://www.stihldecoder.nl/de/ersatzteil/63787042101/",
+      "part_number": "63787042101",
+      "delivery_country": "DE",
+      "status": 200,
+      "ms": 141,
+      "bytes": 22611,
+      "item_link_count": 1,
+      "unique_displayed_item_ids": [
+        "376022267871"
+      ],
+      "displayed_links": [
+        {
+          "item_numeric": "376022267871",
+          "host": "ebay.de",
+          "host_correct": true,
+          "tracking_correct": true,
+          "badge_present": true,
+          "archive_known": true,
+          "deliverable_for_page": true
+        }
+      ],
+      "expected_items": [
+        {
+          "part_number": "63787042101",
+          "marketplace": "EBAY_DE",
+          "item_id": "v1|376022267871|0",
+          "item_numeric": "376022267871",
+          "seller_name": "kubtec-performance*",
+          "archive_item_id": "v1|376022267871|0",
+          "visible": true,
+          "suppressed_as_commercial_duplicate": false,
+          "suppressed_as_alternative_display_cap": false,
+          "is_primary": true
+        }
+      ],
+      "all_expected_items_visible": true,
+      "all_expected_items_covered": true,
+      "commercial_duplicate_pairs_displayed": 0,
+      "robots": "noindex, follow",
+      "in_nl_sitemap": false,
+      "in_de_sitemap": false,
+      "passed": true,
+      "failure_reasons": []
+    },
+    {
+      "url": "https://www.stihldecoder.nl/de/ersatzteil/63787068101/",
+      "part_number": "63787068101",
+      "delivery_country": "DE",
+      "status": 200,
+      "ms": 130,
+      "bytes": 22479,
+      "item_link_count": 1,
+      "unique_displayed_item_ids": [
+        "820516083089"
+      ],
+      "displayed_links": [
+        {
+          "item_numeric": "820516083089",
+          "host": "ebay.de",
+          "host_correct": true,
+          "tracking_correct": true,
+          "badge_present": true,
+          "archive_known": true,
+          "deliverable_for_page": true
+        }
+      ],
+      "expected_items": [
+        {
+          "part_number": "63787068101",
+          "marketplace": "EBAY_DE",
+          "item_id": "v1|820516083089|0",
+          "item_numeric": "820516083089",
+          "seller_name": "kubtec-performance*",
+          "archive_item_id": "v1|820516083089|0",
+          "visible": true,
+          "suppressed_as_commercial_duplicate": false,
+          "suppressed_as_alternative_display_cap": false,
+          "is_primary": true
+        }
+      ],
+      "all_expected_items_visible": true,
+      "all_expected_items_covered": true,
+      "commercial_duplicate_pairs_displayed": 0,
+      "robots": "noindex, follow",
+      "in_nl_sitemap": false,
+      "in_de_sitemap": false,
+      "passed": true,
+      "failure_reasons": []
+    },
+    {
+      "url": "https://www.stihldecoder.nl/de/ersatzteil/63837042100/",
+      "part_number": "63837042100",
+      "delivery_country": "DE",
+      "status": 200,
+      "ms": 119,
+      "bytes": 22609,
+      "item_link_count": 1,
+      "unique_displayed_item_ids": [
+        "357647850997"
+      ],
+      "displayed_links": [
+        {
+          "item_numeric": "357647850997",
+          "host": "ebay.de",
+          "host_correct": true,
+          "tracking_correct": true,
+          "badge_present": true,
+          "archive_known": true,
+          "deliverable_for_page": true
+        }
+      ],
+      "expected_items": [
+        {
+          "part_number": "63837042100",
+          "marketplace": "EBAY_DE",
+          "item_id": "v1|357647850997|0",
+          "item_numeric": "357647850997",
+          "seller_name": "kubtec-performance*",
+          "archive_item_id": "v1|357647850997|0",
+          "visible": true,
+          "suppressed_as_commercial_duplicate": false,
+          "suppressed_as_alternative_display_cap": false,
+          "is_primary": true
+        }
+      ],
+      "all_expected_items_visible": true,
+      "all_expected_items_covered": true,
+      "commercial_duplicate_pairs_displayed": 0,
+      "robots": "noindex, follow",
+      "in_nl_sitemap": false,
+      "in_de_sitemap": false,
+      "passed": true,
+      "failure_reasons": []
+    },
+    {
+      "url": "https://www.stihldecoder.nl/de/ersatzteil/64600071011/",
+      "part_number": "64600071011",
+      "delivery_country": "DE",
+      "status": 200,
+      "ms": 133,
+      "bytes": 23951,
+      "item_link_count": 1,
+      "unique_displayed_item_ids": [
+        "356606795677"
+      ],
+      "displayed_links": [
+        {
+          "item_numeric": "356606795677",
+          "host": "ebay.de",
+          "host_correct": true,
+          "tracking_correct": true,
+          "badge_present": true,
+          "archive_known": true,
+          "deliverable_for_page": true
+        }
+      ],
+      "expected_items": [
+        {
+          "part_number": "64600071011",
+          "marketplace": "EBAY_DE",
+          "item_id": "v1|356606795677|0",
+          "item_numeric": "356606795677",
+          "seller_name": "kubtec-performance*",
+          "archive_item_id": "v1|356606795677|0",
+          "visible": true,
+          "suppressed_as_commercial_duplicate": false,
+          "suppressed_as_alternative_display_cap": false,
+          "is_primary": true
+        }
+      ],
+      "all_expected_items_visible": true,
+      "all_expected_items_covered": true,
+      "commercial_duplicate_pairs_displayed": 0,
+      "robots": "noindex, follow",
+      "in_nl_sitemap": false,
+      "in_de_sitemap": false,
+      "passed": true,
+      "failure_reasons": []
+    },
+    {
+      "url": "https://www.stihldecoder.nl/de/ersatzteil/92964211627/",
+      "part_number": "92964211627",
+      "delivery_country": "DE",
+      "status": 200,
+      "ms": 113,
+      "bytes": 24687,
+      "item_link_count": 2,
+      "unique_displayed_item_ids": [
+        "297411090178",
+        "375691442163"
+      ],
+      "displayed_links": [
+        {
+          "item_numeric": "297411090178",
+          "host": "ebay.de",
+          "host_correct": true,
+          "tracking_correct": true,
+          "badge_present": true,
+          "archive_known": true,
+          "deliverable_for_page": true
+        },
+        {
+          "item_numeric": "375691442163",
+          "host": "ebay.de",
+          "host_correct": true,
+          "tracking_correct": true,
+          "badge_present": true,
+          "archive_known": true,
+          "deliverable_for_page": true
+        }
+      ],
+      "expected_items": [
+        {
+          "part_number": "92964211627",
+          "marketplace": "EBAY_DE",
+          "item_id": "v1|297411090178|0",
+          "item_numeric": "297411090178",
+          "seller_name": "schlepper-teile-shop",
+          "archive_item_id": "v1|297411090178|0",
+          "visible": true,
+          "suppressed_as_commercial_duplicate": false,
+          "suppressed_as_alternative_display_cap": false,
+          "is_primary": true
+        },
+        {
+          "part_number": "92964211627",
+          "marketplace": "EBAY_DE",
+          "item_id": "v1|375691442163|0",
+          "item_numeric": "375691442163",
+          "seller_name": "kubtec-performance*",
+          "archive_item_id": "v1|375691442163|0",
+          "visible": true,
+          "suppressed_as_commercial_duplicate": false,
+          "suppressed_as_alternative_display_cap": false,
+          "is_primary": false
+        }
+      ],
+      "all_expected_items_visible": true,
+      "all_expected_items_covered": true,
+      "commercial_duplicate_pairs_displayed": 0,
+      "robots": "noindex, follow",
+      "in_nl_sitemap": false,
+      "in_de_sitemap": false,
+      "passed": true,
+      "failure_reasons": []
+    },
+    {
+      "url": "https://www.stihldecoder.nl/de/ersatzteil/93306300540/",
+      "part_number": "93306300540",
+      "delivery_country": "DE",
+      "status": 200,
+      "ms": 128,
+      "bytes": 24757,
+      "item_link_count": 2,
+      "unique_displayed_item_ids": [
+        "306351766718",
+        "356116629593"
+      ],
+      "displayed_links": [
+        {
+          "item_numeric": "306351766718",
+          "host": "ebay.de",
+          "host_correct": true,
+          "tracking_correct": true,
+          "badge_present": true,
+          "archive_known": true,
+          "deliverable_for_page": true
+        },
+        {
+          "item_numeric": "356116629593",
+          "host": "ebay.de",
+          "host_correct": true,
+          "tracking_correct": true,
+          "badge_present": true,
+          "archive_known": true,
+          "deliverable_for_page": true
+        }
+      ],
+      "expected_items": [
+        {
+          "part_number": "93306300540",
+          "marketplace": "EBAY_DE",
+          "item_id": "v1|306351766718|0",
+          "item_numeric": "306351766718",
+          "seller_name": "schlepper-teile-shop",
+          "archive_item_id": "v1|306351766718|0",
+          "visible": true,
+          "suppressed_as_commercial_duplicate": false,
+          "suppressed_as_alternative_display_cap": false,
+          "is_primary": true
+        },
+        {
+          "part_number": "93306300540",
+          "marketplace": "EBAY_DE",
+          "item_id": "v1|356116629593|0",
+          "item_numeric": "356116629593",
+          "seller_name": "kubtec-performance*",
+          "archive_item_id": "v1|356116629593|0",
+          "visible": true,
+          "suppressed_as_commercial_duplicate": false,
+          "suppressed_as_alternative_display_cap": false,
+          "is_primary": false
+        }
+      ],
+      "all_expected_items_visible": true,
+      "all_expected_items_covered": true,
+      "commercial_duplicate_pairs_displayed": 0,
+      "robots": "noindex, follow",
+      "in_nl_sitemap": false,
+      "in_de_sitemap": false,
+      "passed": true,
+      "failure_reasons": []
+    },
+    {
+      "url": "https://www.stihldecoder.nl/de/ersatzteil/93816512640/",
+      "part_number": "93816512640",
+      "delivery_country": "DE",
+      "status": 200,
+      "ms": 246,
+      "bytes": 26464,
+      "item_link_count": 2,
+      "unique_displayed_item_ids": [
+        "306351743475",
+        "356116631488"
+      ],
+      "displayed_links": [
+        {
+          "item_numeric": "306351743475",
+          "host": "ebay.de",
+          "host_correct": true,
+          "tracking_correct": true,
+          "badge_present": true,
+          "archive_known": true,
+          "deliverable_for_page": true
+        },
+        {
+          "item_numeric": "356116631488",
+          "host": "ebay.de",
+          "host_correct": true,
+          "tracking_correct": true,
+          "badge_present": true,
+          "archive_known": true,
+          "deliverable_for_page": true
+        }
+      ],
+      "expected_items": [
+        {
+          "part_number": "93816512640",
+          "marketplace": "EBAY_DE",
+          "item_id": "v1|306351743475|0",
+          "item_numeric": "306351743475",
+          "seller_name": "schlepper-teile-shop",
+          "archive_item_id": "v1|306351743475|0",
+          "visible": true,
+          "suppressed_as_commercial_duplicate": false,
+          "suppressed_as_alternative_display_cap": false,
+          "is_primary": true
+        },
+        {
+          "part_number": "93816512640",
+          "marketplace": "EBAY_DE",
+          "item_id": "v1|356116631488|0",
+          "item_numeric": "356116631488",
+          "seller_name": "kubtec-performance*",
+          "archive_item_id": "v1|356116631488|0",
+          "visible": true,
+          "suppressed_as_commercial_duplicate": false,
+          "suppressed_as_alternative_display_cap": false,
+          "is_primary": false
+        }
+      ],
+      "all_expected_items_visible": true,
+      "all_expected_items_covered": true,
+      "commercial_duplicate_pairs_displayed": 0,
+      "robots": "noindex, follow",
+      "in_nl_sitemap": false,
+      "in_de_sitemap": false,
+      "passed": true,
+      "failure_reasons": []
+    },
+    {
+      "url": "https://www.stihldecoder.nl/de/ersatzteil/95030030216/",
+      "part_number": "95030030216",
+      "delivery_country": "DE",
+      "status": 200,
+      "ms": 139,
+      "bytes": 26022,
+      "item_link_count": 2,
+      "unique_displayed_item_ids": [
+        "297411061147",
+        "375691426943"
+      ],
+      "displayed_links": [
+        {
+          "item_numeric": "297411061147",
+          "host": "ebay.de",
+          "host_correct": true,
+          "tracking_correct": true,
+          "badge_present": true,
+          "archive_known": true,
+          "deliverable_for_page": true
+        },
+        {
+          "item_numeric": "375691426943",
+          "host": "ebay.de",
+          "host_correct": true,
+          "tracking_correct": true,
+          "badge_present": true,
+          "archive_known": true,
+          "deliverable_for_page": true
+        }
+      ],
+      "expected_items": [
+        {
+          "part_number": "95030030216",
+          "marketplace": "EBAY_DE",
+          "item_id": "v1|297411061147|0",
+          "item_numeric": "297411061147",
+          "seller_name": "schlepper-teile-shop",
+          "archive_item_id": "v1|297411061147|0",
+          "visible": true,
+          "suppressed_as_commercial_duplicate": false,
+          "suppressed_as_alternative_display_cap": false,
+          "is_primary": true
+        },
+        {
+          "part_number": "95030030216",
+          "marketplace": "EBAY_DE",
+          "item_id": "v1|375691426943|0",
+          "item_numeric": "375691426943",
+          "seller_name": "kubtec-performance*",
+          "archive_item_id": "v1|375691426943|0",
+          "visible": true,
+          "suppressed_as_commercial_duplicate": false,
+          "suppressed_as_alternative_display_cap": false,
+          "is_primary": false
+        }
+      ],
+      "all_expected_items_visible": true,
+      "all_expected_items_covered": true,
+      "commercial_duplicate_pairs_displayed": 0,
+      "robots": "noindex, follow",
+      "in_nl_sitemap": false,
+      "in_de_sitemap": false,
+      "passed": true,
+      "failure_reasons": []
+    },
+    {
+      "url": "https://www.stihldecoder.nl/de/ersatzteil/95030034951/",
+      "part_number": "95030034951",
+      "delivery_country": "DE",
+      "status": 200,
+      "ms": 112,
+      "bytes": 26475,
+      "item_link_count": 2,
+      "unique_displayed_item_ids": [
+        "297411061831",
+        "356370594306"
+      ],
+      "displayed_links": [
+        {
+          "item_numeric": "297411061831",
+          "host": "ebay.de",
+          "host_correct": true,
+          "tracking_correct": true,
+          "badge_present": true,
+          "archive_known": true,
+          "deliverable_for_page": true
+        },
+        {
+          "item_numeric": "356370594306",
+          "host": "ebay.de",
+          "host_correct": true,
+          "tracking_correct": true,
+          "badge_present": true,
+          "archive_known": true,
+          "deliverable_for_page": true
+        }
+      ],
+      "expected_items": [
+        {
+          "part_number": "95030034951",
+          "marketplace": "EBAY_DE",
+          "item_id": "v1|297411061831|0",
+          "item_numeric": "297411061831",
+          "seller_name": "schlepper-teile-shop",
+          "archive_item_id": "v1|297411061831|0",
+          "visible": true,
+          "suppressed_as_commercial_duplicate": false,
+          "suppressed_as_alternative_display_cap": false,
+          "is_primary": true
+        },
+        {
+          "part_number": "95030034951",
+          "marketplace": "EBAY_DE",
+          "item_id": "v1|356370594306|0",
+          "item_numeric": "356370594306",
+          "seller_name": "kubtec-performance*",
+          "archive_item_id": "v1|356370594306|0",
+          "visible": true,
+          "suppressed_as_commercial_duplicate": false,
+          "suppressed_as_alternative_display_cap": false,
+          "is_primary": false
+        }
+      ],
+      "all_expected_items_visible": true,
+      "all_expected_items_covered": true,
+      "commercial_duplicate_pairs_displayed": 0,
+      "robots": "noindex, follow",
+      "in_nl_sitemap": false,
+      "in_de_sitemap": false,
+      "passed": true,
+      "failure_reasons": []
+    },
+    {
+      "url": "https://www.stihldecoder.nl/de/ersatzteil/95030035551/",
+      "part_number": "95030035551",
+      "delivery_country": "DE",
+      "status": 200,
+      "ms": 133,
+      "bytes": 22748,
+      "item_link_count": 1,
+      "unique_displayed_item_ids": [
+        "277557708238"
+      ],
+      "displayed_links": [
+        {
+          "item_numeric": "277557708238",
+          "host": "ebay.de",
+          "host_correct": true,
+          "tracking_correct": true,
+          "badge_present": true,
+          "archive_known": true,
+          "deliverable_for_page": true
+        }
+      ],
+      "expected_items": [
+        {
+          "part_number": "95030035551",
+          "marketplace": "EBAY_DE",
+          "item_id": "v1|277557708238|0",
+          "item_numeric": "277557708238",
+          "seller_name": "yorkshiregardenservices",
+          "archive_item_id": "v1|277557708238|0",
+          "visible": true,
+          "suppressed_as_commercial_duplicate": false,
+          "suppressed_as_alternative_display_cap": false,
+          "is_primary": true
+        }
+      ],
+      "all_expected_items_visible": true,
+      "all_expected_items_covered": true,
+      "commercial_duplicate_pairs_displayed": 0,
+      "robots": "noindex, follow",
+      "in_nl_sitemap": false,
+      "in_de_sitemap": false,
+      "passed": true,
+      "failure_reasons": []
+    },
+    {
+      "url": "https://www.stihldecoder.nl/de/ersatzteil/96459453076/",
+      "part_number": "96459453076",
+      "delivery_country": "DE",
+      "status": 200,
+      "ms": 126,
+      "bytes": 24649,
+      "item_link_count": 2,
+      "unique_displayed_item_ids": [
+        "306351724606",
+        "356251965118"
+      ],
+      "displayed_links": [
+        {
+          "item_numeric": "306351724606",
+          "host": "ebay.de",
+          "host_correct": true,
+          "tracking_correct": true,
+          "badge_present": true,
+          "archive_known": true,
+          "deliverable_for_page": true
+        },
+        {
+          "item_numeric": "356251965118",
+          "host": "ebay.de",
+          "host_correct": true,
+          "tracking_correct": true,
+          "badge_present": true,
+          "archive_known": true,
+          "deliverable_for_page": true
+        }
+      ],
+      "expected_items": [
+        {
+          "part_number": "96459453076",
+          "marketplace": "EBAY_DE",
+          "item_id": "v1|306351724606|0",
+          "item_numeric": "306351724606",
+          "seller_name": "schlepper-teile-shop",
+          "archive_item_id": "v1|306351724606|0",
+          "visible": true,
+          "suppressed_as_commercial_duplicate": false,
+          "suppressed_as_alternative_display_cap": false,
+          "is_primary": true
+        },
+        {
+          "part_number": "96459453076",
+          "marketplace": "EBAY_DE",
+          "item_id": "v1|356251965118|0",
+          "item_numeric": "356251965118",
+          "seller_name": "kubtec-performance*",
+          "archive_item_id": "v1|356251965118|0",
+          "visible": true,
+          "suppressed_as_commercial_duplicate": false,
+          "suppressed_as_alternative_display_cap": false,
+          "is_primary": false
+        }
+      ],
+      "all_expected_items_visible": true,
+      "all_expected_items_covered": true,
+      "commercial_duplicate_pairs_displayed": 0,
+      "robots": "noindex, follow",
+      "in_nl_sitemap": false,
+      "in_de_sitemap": false,
+      "passed": true,
+      "failure_reasons": []
+    },
+    {
+      "url": "https://www.stihldecoder.nl/de/ersatzteil/96459457540/",
+      "part_number": "96459457540",
+      "delivery_country": "DE",
+      "status": 200,
+      "ms": 173,
+      "bytes": 24615,
+      "item_link_count": 2,
+      "unique_displayed_item_ids": [
+        "297411044120",
+        "375687890566"
+      ],
+      "displayed_links": [
+        {
+          "item_numeric": "297411044120",
+          "host": "ebay.de",
+          "host_correct": true,
+          "tracking_correct": true,
+          "badge_present": true,
+          "archive_known": true,
+          "deliverable_for_page": true
+        },
+        {
+          "item_numeric": "375687890566",
+          "host": "ebay.de",
+          "host_correct": true,
+          "tracking_correct": true,
+          "badge_present": true,
+          "archive_known": true,
+          "deliverable_for_page": true
+        }
+      ],
+      "expected_items": [
+        {
+          "part_number": "96459457540",
+          "marketplace": "EBAY_DE",
+          "item_id": "v1|297411044120|0",
+          "item_numeric": "297411044120",
+          "seller_name": "schlepper-teile-shop",
+          "archive_item_id": "v1|297411044120|0",
+          "visible": true,
+          "suppressed_as_commercial_duplicate": false,
+          "suppressed_as_alternative_display_cap": false,
+          "is_primary": true
+        },
+        {
+          "part_number": "96459457540",
+          "marketplace": "EBAY_DE",
+          "item_id": "v1|375687890566|0",
+          "item_numeric": "375687890566",
+          "seller_name": "kubtec-performance*",
+          "archive_item_id": "v1|375687890566|0",
+          "visible": true,
+          "suppressed_as_commercial_duplicate": false,
+          "suppressed_as_alternative_display_cap": false,
+          "is_primary": false
+        }
+      ],
+      "all_expected_items_visible": true,
+      "all_expected_items_covered": true,
+      "commercial_duplicate_pairs_displayed": 0,
+      "robots": "noindex, follow",
+      "in_nl_sitemap": false,
+      "in_de_sitemap": false,
+      "passed": true,
+      "failure_reasons": []
+    },
+    {
+      "url": "https://www.stihldecoder.nl/de/ersatzteil/96459518960/",
+      "part_number": "96459518960",
+      "delivery_country": "DE",
+      "status": 200,
+      "ms": 114,
+      "bytes": 26427,
+      "item_link_count": 2,
+      "unique_displayed_item_ids": [
+        "297410998448",
+        "376022242391"
+      ],
+      "displayed_links": [
+        {
+          "item_numeric": "297410998448",
+          "host": "ebay.de",
+          "host_correct": true,
+          "tracking_correct": true,
+          "badge_present": true,
+          "archive_known": true,
+          "deliverable_for_page": true
+        },
+        {
+          "item_numeric": "376022242391",
+          "host": "ebay.de",
+          "host_correct": true,
+          "tracking_correct": true,
+          "badge_present": true,
+          "archive_known": true,
+          "deliverable_for_page": true
+        }
+      ],
+      "expected_items": [
+        {
+          "part_number": "96459518960",
+          "marketplace": "EBAY_DE",
+          "item_id": "v1|297410998448|0",
+          "item_numeric": "297410998448",
+          "seller_name": "schlepper-teile-shop",
+          "archive_item_id": "v1|297410998448|0",
+          "visible": true,
+          "suppressed_as_commercial_duplicate": false,
+          "suppressed_as_alternative_display_cap": false,
+          "is_primary": true
+        },
+        {
+          "part_number": "96459518960",
+          "marketplace": "EBAY_DE",
+          "item_id": "v1|376022242391|0",
+          "item_numeric": "376022242391",
+          "seller_name": "kubtec-performance*",
+          "archive_item_id": "v1|376022242391|0",
+          "visible": true,
+          "suppressed_as_commercial_duplicate": false,
+          "suppressed_as_alternative_display_cap": false,
+          "is_primary": false
+        }
+      ],
+      "all_expected_items_visible": true,
+      "all_expected_items_covered": true,
+      "commercial_duplicate_pairs_displayed": 0,
+      "robots": "noindex, follow",
+      "in_nl_sitemap": false,
+      "in_de_sitemap": false,
+      "passed": true,
+      "failure_reasons": []
+    },
+    {
+      "url": "https://www.stihldecoder.nl/de/ersatzteil/99910030648/",
+      "part_number": "99910030648",
+      "delivery_country": "DE",
+      "status": 200,
+      "ms": 178,
+      "bytes": 24676,
+      "item_link_count": 2,
+      "unique_displayed_item_ids": [
+        "306351701436",
+        "356111753669"
+      ],
+      "displayed_links": [
+        {
+          "item_numeric": "306351701436",
+          "host": "ebay.de",
+          "host_correct": true,
+          "tracking_correct": true,
+          "badge_present": true,
+          "archive_known": true,
+          "deliverable_for_page": true
+        },
+        {
+          "item_numeric": "356111753669",
+          "host": "ebay.de",
+          "host_correct": true,
+          "tracking_correct": true,
+          "badge_present": true,
+          "archive_known": true,
+          "deliverable_for_page": true
+        }
+      ],
+      "expected_items": [
+        {
+          "part_number": "99910030648",
+          "marketplace": "EBAY_DE",
+          "item_id": "v1|306351701436|0",
+          "item_numeric": "306351701436",
+          "seller_name": "schlepper-teile-shop",
+          "archive_item_id": "v1|306351701436|0",
+          "visible": true,
+          "suppressed_as_commercial_duplicate": false,
+          "suppressed_as_alternative_display_cap": false,
+          "is_primary": true
+        },
+        {
+          "part_number": "99910030648",
+          "marketplace": "EBAY_DE",
+          "item_id": "v1|356111753669|0",
+          "item_numeric": "356111753669",
+          "seller_name": "kubtec-performance*",
+          "archive_item_id": "v1|356111753669|0",
+          "visible": true,
+          "suppressed_as_commercial_duplicate": false,
+          "suppressed_as_alternative_display_cap": false,
+          "is_primary": false
+        }
+      ],
+      "all_expected_items_visible": true,
+      "all_expected_items_covered": true,
+      "commercial_duplicate_pairs_displayed": 0,
+      "robots": "noindex, follow",
+      "in_nl_sitemap": false,
+      "in_de_sitemap": false,
+      "passed": true,
+      "failure_reasons": []
+    },
+    {
+      "url": "https://www.stihldecoder.nl/onderdeelnummer/11081200613/",
+      "part_number": "11081200613",
+      "delivery_country": "NL",
+      "status": 200,
+      "ms": 156,
+      "bytes": 49689,
+      "item_link_count": 2,
+      "unique_displayed_item_ids": [
+        "355482046296"
+      ],
+      "displayed_links": [
+        {
+          "item_numeric": "355482046296",
+          "host": "ebay.de",
+          "host_correct": true,
+          "tracking_correct": true,
+          "badge_present": true,
+          "archive_known": true,
+          "deliverable_for_page": true
+        },
+        {
+          "item_numeric": "355482046296",
+          "host": "ebay.de",
+          "host_correct": true,
+          "tracking_correct": true,
+          "badge_present": true,
+          "archive_known": true,
+          "deliverable_for_page": true
+        }
+      ],
+      "expected_items": [
+        {
+          "part_number": "11081200613",
+          "marketplace": "EBAY_DE",
+          "item_id": "v1|355482046296|0",
+          "item_numeric": "355482046296",
+          "seller_name": "nfks3736",
+          "archive_item_id": "v1|355482046296|0",
+          "visible": true,
+          "suppressed_as_commercial_duplicate": false,
+          "suppressed_as_alternative_display_cap": false,
+          "is_primary": true
+        }
+      ],
+      "all_expected_items_visible": true,
+      "all_expected_items_covered": true,
+      "commercial_duplicate_pairs_displayed": 0,
+      "robots": "noindex, follow",
+      "in_nl_sitemap": false,
+      "in_de_sitemap": false,
+      "passed": true,
+      "failure_reasons": []
+    },
+    {
+      "url": "https://www.stihldecoder.nl/onderdeelnummer/11081291112/",
+      "part_number": "11081291112",
+      "delivery_country": "NL",
+      "status": 200,
+      "ms": 128,
+      "bytes": 49441,
+      "item_link_count": 2,
+      "unique_displayed_item_ids": [
+        "155067081698"
+      ],
+      "displayed_links": [
+        {
+          "item_numeric": "155067081698",
+          "host": "ebay.nl",
+          "host_correct": true,
+          "tracking_correct": true,
+          "badge_present": true,
+          "archive_known": true,
+          "deliverable_for_page": true
+        },
+        {
+          "item_numeric": "155067081698",
+          "host": "ebay.nl",
+          "host_correct": true,
+          "tracking_correct": true,
+          "badge_present": true,
+          "archive_known": true,
+          "deliverable_for_page": true
+        }
+      ],
+      "expected_items": [
+        {
+          "part_number": "11081291112",
+          "marketplace": "EBAY_NL",
+          "item_id": "v1|155067081698|0",
+          "item_numeric": "155067081698",
+          "seller_name": "g_burky",
+          "archive_item_id": "v1|155067081698|0",
+          "visible": true,
+          "suppressed_as_commercial_duplicate": false,
+          "suppressed_as_alternative_display_cap": false,
+          "is_primary": true
+        }
+      ],
+      "all_expected_items_visible": true,
+      "all_expected_items_covered": true,
+      "commercial_duplicate_pairs_displayed": 0,
+      "robots": "noindex, follow",
+      "in_nl_sitemap": false,
+      "in_de_sitemap": false,
+      "passed": true,
+      "failure_reasons": []
+    },
+    {
+      "url": "https://www.stihldecoder.nl/onderdeelnummer/11086491100/",
+      "part_number": "11086491100",
+      "delivery_country": "NL",
+      "status": 200,
+      "ms": 150,
+      "bytes": 57210,
+      "item_link_count": 4,
+      "unique_displayed_item_ids": [
+        "376863459131",
+        "222680132629"
+      ],
+      "displayed_links": [
+        {
+          "item_numeric": "376863459131",
+          "host": "ebay.nl",
+          "host_correct": true,
+          "tracking_correct": true,
+          "badge_present": true,
+          "archive_known": true,
+          "deliverable_for_page": true
+        },
+        {
+          "item_numeric": "222680132629",
+          "host": "ebay.nl",
+          "host_correct": true,
+          "tracking_correct": true,
+          "badge_present": true,
+          "archive_known": true,
+          "deliverable_for_page": true
+        },
+        {
+          "item_numeric": "376863459131",
+          "host": "ebay.nl",
+          "host_correct": true,
+          "tracking_correct": true,
+          "badge_present": true,
+          "archive_known": true,
+          "deliverable_for_page": true
+        },
+        {
+          "item_numeric": "222680132629",
+          "host": "ebay.nl",
+          "host_correct": true,
+          "tracking_correct": true,
+          "badge_present": true,
+          "archive_known": true,
+          "deliverable_for_page": true
+        }
+      ],
+      "expected_items": [
+        {
+          "part_number": "11086491100",
+          "marketplace": "EBAY_NL",
+          "item_id": "v1|376863459131|0",
+          "item_numeric": "376863459131",
+          "seller_name": "myparts.gr_1",
+          "archive_item_id": "v1|376863459131|0",
+          "visible": true,
+          "suppressed_as_commercial_duplicate": false,
+          "suppressed_as_alternative_display_cap": false,
+          "is_primary": true
+        },
+        {
+          "part_number": "11086491100",
+          "marketplace": "EBAY_NL",
+          "item_id": "v1|222680132629|0",
+          "item_numeric": "222680132629",
+          "seller_name": "today0",
+          "archive_item_id": "v1|222680132629|0",
+          "visible": true,
+          "suppressed_as_commercial_duplicate": false,
+          "suppressed_as_alternative_display_cap": false,
+          "is_primary": false
+        }
+      ],
+      "all_expected_items_visible": true,
+      "all_expected_items_covered": true,
+      "commercial_duplicate_pairs_displayed": 0,
+      "robots": "noindex, follow",
+      "in_nl_sitemap": false,
+      "in_de_sitemap": false,
+      "passed": true,
+      "failure_reasons": []
+    },
+    {
+      "url": "https://www.stihldecoder.nl/onderdeelnummer/11156640501/",
+      "part_number": "11156640501",
+      "delivery_country": "NL",
+      "status": 200,
+      "ms": 159,
+      "bytes": 50366,
+      "item_link_count": 2,
+      "unique_displayed_item_ids": [
+        "257853752218"
+      ],
+      "displayed_links": [
+        {
+          "item_numeric": "257853752218",
+          "host": "ebay.nl",
+          "host_correct": true,
+          "tracking_correct": true,
+          "badge_present": true,
+          "archive_known": true,
+          "deliverable_for_page": true
+        },
+        {
+          "item_numeric": "257853752218",
+          "host": "ebay.nl",
+          "host_correct": true,
+          "tracking_correct": true,
+          "badge_present": true,
+          "archive_known": true,
+          "deliverable_for_page": true
+        }
+      ],
+      "expected_items": [
+        {
+          "part_number": "11156640501",
+          "marketplace": "EBAY_NL",
+          "item_id": "v1|257853752218|0",
+          "item_numeric": "257853752218",
+          "seller_name": "dons-small-engines",
+          "archive_item_id": "v1|257853752218|0",
+          "visible": true,
+          "suppressed_as_commercial_duplicate": false,
+          "suppressed_as_alternative_display_cap": false,
+          "is_primary": true
+        }
+      ],
+      "all_expected_items_visible": true,
+      "all_expected_items_covered": true,
+      "commercial_duplicate_pairs_displayed": 0,
+      "robots": "noindex, follow",
+      "in_nl_sitemap": false,
+      "in_de_sitemap": false,
+      "passed": true,
+      "failure_reasons": []
+    },
+    {
+      "url": "https://www.stihldecoder.nl/onderdeelnummer/11191212900/",
+      "part_number": "11191212900",
+      "delivery_country": "NL",
+      "status": 200,
+      "ms": 140,
+      "bytes": 65723,
+      "item_link_count": 6,
+      "unique_displayed_item_ids": [
+        "134429652340",
+        "232296940585",
+        "296687531498"
+      ],
+      "displayed_links": [
+        {
+          "item_numeric": "134429652340",
+          "host": "ebay.nl",
+          "host_correct": true,
+          "tracking_correct": true,
+          "badge_present": true,
+          "archive_known": true,
+          "deliverable_for_page": true
+        },
+        {
+          "item_numeric": "232296940585",
+          "host": "ebay.nl",
+          "host_correct": true,
+          "tracking_correct": true,
+          "badge_present": true,
+          "archive_known": true,
+          "deliverable_for_page": true
+        },
+        {
+          "item_numeric": "296687531498",
+          "host": "ebay.de",
+          "host_correct": true,
+          "tracking_correct": true,
+          "badge_present": true,
+          "archive_known": true,
+          "deliverable_for_page": true
+        },
+        {
+          "item_numeric": "134429652340",
+          "host": "ebay.nl",
+          "host_correct": true,
+          "tracking_correct": true,
+          "badge_present": true,
+          "archive_known": true,
+          "deliverable_for_page": true
+        },
+        {
+          "item_numeric": "232296940585",
+          "host": "ebay.nl",
+          "host_correct": true,
+          "tracking_correct": true,
+          "badge_present": true,
+          "archive_known": true,
+          "deliverable_for_page": true
+        },
+        {
+          "item_numeric": "296687531498",
+          "host": "ebay.de",
+          "host_correct": true,
+          "tracking_correct": true,
+          "badge_present": true,
+          "archive_known": true,
+          "deliverable_for_page": true
+        }
+      ],
+      "expected_items": [
+        {
+          "part_number": "11191212900",
+          "marketplace": "EBAY_NL",
+          "item_id": "v1|134429652340|0",
+          "item_numeric": "134429652340",
+          "seller_name": "seattlemower",
+          "archive_item_id": "v1|134429652340|0",
+          "visible": true,
+          "suppressed_as_commercial_duplicate": false,
+          "suppressed_as_alternative_display_cap": false,
+          "is_primary": true
+        },
+        {
+          "part_number": "11191212900",
+          "marketplace": "EBAY_DE",
+          "item_id": "v1|296687531498|0",
+          "item_numeric": "296687531498",
+          "seller_name": "msg-parts",
+          "archive_item_id": "v1|296687531498|0",
+          "visible": true,
+          "suppressed_as_commercial_duplicate": false,
+          "suppressed_as_alternative_display_cap": false,
+          "is_primary": false
+        },
+        {
+          "part_number": "11191212900",
+          "marketplace": "EBAY_NL",
+          "item_id": "v1|232296940585|0",
+          "item_numeric": "232296940585",
+          "seller_name": "miguel0808",
+          "archive_item_id": "v1|232296940585|0",
+          "visible": true,
+          "suppressed_as_commercial_duplicate": false,
+          "suppressed_as_alternative_display_cap": false,
+          "is_primary": false
+        }
+      ],
+      "all_expected_items_visible": true,
+      "all_expected_items_covered": true,
+      "commercial_duplicate_pairs_displayed": 0,
+      "robots": "noindex, follow",
+      "in_nl_sitemap": false,
+      "in_de_sitemap": false,
+      "passed": true,
+      "failure_reasons": []
+    },
+    {
+      "url": "https://www.stihldecoder.nl/onderdeelnummer/48637108100/",
+      "part_number": "48637108100",
+      "delivery_country": "NL",
+      "status": 200,
+      "ms": 1348,
+      "bytes": 52765,
+      "item_link_count": 2,
+      "unique_displayed_item_ids": [
+        "276417419402"
+      ],
+      "displayed_links": [
+        {
+          "item_numeric": "276417419402",
+          "host": "ebay.nl",
+          "host_correct": true,
+          "tracking_correct": true,
+          "badge_present": true,
+          "archive_known": true,
+          "deliverable_for_page": true
+        },
+        {
+          "item_numeric": "276417419402",
+          "host": "ebay.nl",
+          "host_correct": true,
+          "tracking_correct": true,
+          "badge_present": true,
+          "archive_known": true,
+          "deliverable_for_page": true
+        }
+      ],
+      "expected_items": [
+        {
+          "part_number": "48637108100",
+          "marketplace": "EBAY_NL",
+          "item_id": "v1|276417419402|0",
+          "item_numeric": "276417419402",
+          "seller_name": "newgardenstore",
+          "archive_item_id": "v1|276417419402|0",
+          "visible": true,
+          "suppressed_as_commercial_duplicate": false,
+          "suppressed_as_alternative_display_cap": false,
+          "is_primary": true
+        }
+      ],
+      "all_expected_items_visible": true,
+      "all_expected_items_covered": true,
+      "commercial_duplicate_pairs_displayed": 0,
+      "robots": "noindex, follow",
+      "in_nl_sitemap": false,
+      "in_de_sitemap": false,
+      "passed": true,
+      "failure_reasons": []
+    },
+    {
+      "url": "https://www.stihldecoder.nl/onderdeelnummer/48637108120/",
+      "part_number": "48637108120",
+      "delivery_country": "NL",
+      "status": 200,
+      "ms": 1245,
+      "bytes": 67072,
+      "item_link_count": 6,
+      "unique_displayed_item_ids": [
+        "138026402362",
+        "267814191026"
+      ],
+      "displayed_links": [
+        {
+          "item_numeric": "138026402362",
+          "host": "ebay.nl",
+          "host_correct": true,
+          "tracking_correct": true,
+          "badge_present": true,
+          "archive_known": true,
+          "deliverable_for_page": true
+        },
+        {
+          "item_numeric": "138026402362",
+          "host": "ebay.de",
+          "host_correct": true,
+          "tracking_correct": true,
+          "badge_present": true,
+          "archive_known": true,
+          "deliverable_for_page": true
+        },
+        {
+          "item_numeric": "267814191026",
+          "host": "ebay.de",
+          "host_correct": true,
+          "tracking_correct": true,
+          "badge_present": true,
+          "archive_known": true,
+          "deliverable_for_page": true
+        },
+        {
+          "item_numeric": "138026402362",
+          "host": "ebay.nl",
+          "host_correct": true,
+          "tracking_correct": true,
+          "badge_present": true,
+          "archive_known": true,
+          "deliverable_for_page": true
+        },
+        {
+          "item_numeric": "138026402362",
+          "host": "ebay.de",
+          "host_correct": true,
+          "tracking_correct": true,
+          "badge_present": true,
+          "archive_known": true,
+          "deliverable_for_page": true
+        },
+        {
+          "item_numeric": "267814191026",
+          "host": "ebay.de",
+          "host_correct": true,
+          "tracking_correct": true,
+          "badge_present": true,
+          "archive_known": true,
+          "deliverable_for_page": true
+        }
+      ],
+      "expected_items": [
+        {
+          "part_number": "48637108120",
+          "marketplace": "EBAY_NL",
+          "item_id": "v1|138026402362|0",
+          "item_numeric": "138026402362",
+          "seller_name": "die-moped-metzger",
+          "archive_item_id": "v1|138026402362|0",
+          "visible": true,
+          "suppressed_as_commercial_duplicate": false,
+          "suppressed_as_alternative_display_cap": false,
+          "is_primary": true
+        },
+        {
+          "part_number": "48637108120",
+          "marketplace": "EBAY_DE",
+          "item_id": "v1|138026402362|0",
+          "item_numeric": "138026402362",
+          "seller_name": "die-moped-metzger",
+          "archive_item_id": "v1|138026402362|0",
+          "visible": true,
+          "suppressed_as_commercial_duplicate": false,
+          "suppressed_as_alternative_display_cap": false,
+          "is_primary": true
+        },
+        {
+          "part_number": "48637108120",
+          "marketplace": "EBAY_DE",
+          "item_id": "v1|267814191026|0",
+          "item_numeric": "267814191026",
+          "seller_name": "massiv-moebel-versand-de",
+          "archive_item_id": "v1|267814191026|0",
+          "visible": true,
+          "suppressed_as_commercial_duplicate": false,
+          "suppressed_as_alternative_display_cap": false,
+          "is_primary": false
+        }
+      ],
+      "all_expected_items_visible": true,
+      "all_expected_items_covered": true,
+      "commercial_duplicate_pairs_displayed": 0,
+      "robots": "noindex, follow",
+      "in_nl_sitemap": false,
+      "in_de_sitemap": false,
+      "passed": true,
+      "failure_reasons": []
+    },
+    {
+      "url": "https://www.stihldecoder.nl/onderdeelnummer/61267042111/",
+      "part_number": "61267042111",
+      "delivery_country": "NL",
+      "status": 200,
+      "ms": 169,
+      "bytes": 100798,
+      "item_link_count": 12,
+      "unique_displayed_item_ids": [
+        "155078596958",
+        "123967244324",
+        "152822946599",
+        "262847633718",
+        "263534792871"
+      ],
+      "displayed_links": [
+        {
+          "item_numeric": "155078596958",
+          "host": "ebay.nl",
+          "host_correct": true,
+          "tracking_correct": true,
+          "badge_present": true,
+          "archive_known": true,
+          "deliverable_for_page": true
+        },
+        {
+          "item_numeric": "123967244324",
+          "host": "ebay.nl",
+          "host_correct": true,
+          "tracking_correct": true,
+          "badge_present": true,
+          "archive_known": true,
+          "deliverable_for_page": true
+        },
+        {
+          "item_numeric": "152822946599",
+          "host": "ebay.nl",
+          "host_correct": true,
+          "tracking_correct": true,
+          "badge_present": true,
+          "archive_known": true,
+          "deliverable_for_page": true
+        },
+        {
+          "item_numeric": "262847633718",
+          "host": "ebay.nl",
+          "host_correct": true,
+          "tracking_correct": true,
+          "badge_present": true,
+          "archive_known": true,
+          "deliverable_for_page": true
+        },
+        {
+          "item_numeric": "155078596958",
+          "host": "ebay.nl",
+          "host_correct": true,
+          "tracking_correct": true,
+          "badge_present": true,
+          "archive_known": true,
+          "deliverable_for_page": true
+        },
+        {
+          "item_numeric": "123967244324",
+          "host": "ebay.nl",
+          "host_correct": true,
+          "tracking_correct": true,
+          "badge_present": true,
+          "archive_known": true,
+          "deliverable_for_page": true
+        },
+        {
+          "item_numeric": "152822946599",
+          "host": "ebay.nl",
+          "host_correct": true,
+          "tracking_correct": true,
+          "badge_present": true,
+          "archive_known": true,
+          "deliverable_for_page": true
+        },
+        {
+          "item_numeric": "262847633718",
+          "host": "ebay.nl",
+          "host_correct": true,
+          "tracking_correct": true,
+          "badge_present": true,
+          "archive_known": true,
+          "deliverable_for_page": true
+        },
+        {
+          "item_numeric": "155078596958",
+          "host": "ebay.de",
+          "host_correct": true,
+          "tracking_correct": true,
+          "badge_present": true,
+          "archive_known": true,
+          "deliverable_for_page": true
+        },
+        {
+          "item_numeric": "123967244324",
+          "host": "ebay.de",
+          "host_correct": true,
+          "tracking_correct": true,
+          "badge_present": true,
+          "archive_known": true,
+          "deliverable_for_page": true
+        },
+        {
+          "item_numeric": "152822946599",
+          "host": "ebay.de",
+          "host_correct": true,
+          "tracking_correct": true,
+          "badge_present": true,
+          "archive_known": true,
+          "deliverable_for_page": true
+        },
+        {
+          "item_numeric": "263534792871",
+          "host": "ebay.de",
+          "host_correct": true,
+          "tracking_correct": true,
+          "badge_present": true,
+          "archive_known": true,
+          "deliverable_for_page": true
+        }
+      ],
+      "expected_items": [
+        {
+          "part_number": "61267042111",
+          "marketplace": "EBAY_NL",
+          "item_id": "v1|155078596958|0",
+          "item_numeric": "155078596958",
+          "seller_name": "mowerbeltsdirect",
+          "archive_item_id": "v1|155078596958|0",
+          "visible": true,
+          "suppressed_as_commercial_duplicate": false,
+          "suppressed_as_alternative_display_cap": false,
+          "is_primary": true
+        },
+        {
+          "part_number": "61267042111",
+          "marketplace": "EBAY_DE",
+          "item_id": "v1|155078596958|0",
+          "item_numeric": "155078596958",
+          "seller_name": "mowerbeltsdirect",
+          "archive_item_id": "v1|155078596958|0",
+          "visible": true,
+          "suppressed_as_commercial_duplicate": false,
+          "suppressed_as_alternative_display_cap": false,
+          "is_primary": true
+        },
+        {
+          "part_number": "61267042111",
+          "marketplace": "EBAY_DE",
+          "item_id": "v1|123967244324|0",
+          "item_numeric": "123967244324",
+          "seller_name": "top-industrieteile",
+          "archive_item_id": "v1|123967244324|0",
+          "visible": true,
+          "suppressed_as_commercial_duplicate": false,
+          "suppressed_as_alternative_display_cap": false,
+          "is_primary": false
+        },
+        {
+          "part_number": "61267042111",
+          "marketplace": "EBAY_DE",
+          "item_id": "v1|152822946599|0",
+          "item_numeric": "152822946599",
+          "seller_name": "mgz-mietpark",
+          "archive_item_id": "v1|152822946599|0",
+          "visible": true,
+          "suppressed_as_commercial_duplicate": false,
+          "suppressed_as_alternative_display_cap": false,
+          "is_primary": false
+        },
+        {
+          "part_number": "61267042111",
+          "marketplace": "EBAY_DE",
+          "item_id": "v1|263534792871|0",
+          "item_numeric": "263534792871",
+          "seller_name": "newgardenstore",
+          "archive_item_id": "v1|263534792871|0",
+          "visible": true,
+          "suppressed_as_commercial_duplicate": false,
+          "suppressed_as_alternative_display_cap": false,
+          "is_primary": false
+        },
+        {
+          "part_number": "61267042111",
+          "marketplace": "EBAY_NL",
+          "item_id": "v1|123967244324|0",
+          "item_numeric": "123967244324",
+          "seller_name": "top-industrieteile",
+          "archive_item_id": "v1|123967244324|0",
+          "visible": true,
+          "suppressed_as_commercial_duplicate": false,
+          "suppressed_as_alternative_display_cap": false,
+          "is_primary": false
+        },
+        {
+          "part_number": "61267042111",
+          "marketplace": "EBAY_NL",
+          "item_id": "v1|152822946599|0",
+          "item_numeric": "152822946599",
+          "seller_name": "mgz-mietpark",
+          "archive_item_id": "v1|152822946599|0",
+          "visible": true,
+          "suppressed_as_commercial_duplicate": false,
+          "suppressed_as_alternative_display_cap": false,
+          "is_primary": false
+        },
+        {
+          "part_number": "61267042111",
+          "marketplace": "EBAY_NL",
+          "item_id": "v1|262847633718|0",
+          "item_numeric": "262847633718",
+          "seller_name": "newgardenstore",
+          "archive_item_id": "v1|262847633718|0",
+          "visible": true,
+          "suppressed_as_commercial_duplicate": false,
+          "suppressed_as_alternative_display_cap": false,
+          "is_primary": false
+        },
+        {
+          "part_number": "61267042111",
+          "marketplace": "EBAY_NL",
+          "item_id": "v1|960274215710|0",
+          "item_numeric": "960274215710",
+          "seller_name": "mowerbeltsdirect",
+          "archive_item_id": "v1|960274215710|0",
+          "visible": false,
+          "suppressed_as_commercial_duplicate": false,
+          "suppressed_as_alternative_display_cap": true,
+          "is_primary": false
+        }
+      ],
+      "all_expected_items_visible": false,
+      "all_expected_items_covered": true,
+      "commercial_duplicate_pairs_displayed": 0,
+      "robots": "noindex, follow",
+      "in_nl_sitemap": false,
+      "in_de_sitemap": false,
+      "passed": true,
+      "failure_reasons": []
+    },
+    {
+      "url": "https://www.stihldecoder.nl/onderdeelnummer/62907042110/",
+      "part_number": "62907042110",
+      "delivery_country": "NL",
+      "status": 200,
+      "ms": 137,
+      "bytes": 75453,
+      "item_link_count": 8,
+      "unique_displayed_item_ids": [
+        "373496093801",
+        "113954182315"
+      ],
+      "displayed_links": [
+        {
+          "item_numeric": "373496093801",
+          "host": "ebay.nl",
+          "host_correct": true,
+          "tracking_correct": true,
+          "badge_present": true,
+          "archive_known": true,
+          "deliverable_for_page": true
+        },
+        {
+          "item_numeric": "113954182315",
+          "host": "ebay.nl",
+          "host_correct": true,
+          "tracking_correct": true,
+          "badge_present": true,
+          "archive_known": true,
+          "deliverable_for_page": true
+        },
+        {
+          "item_numeric": "373496093801",
+          "host": "ebay.de",
+          "host_correct": true,
+          "tracking_correct": true,
+          "badge_present": true,
+          "archive_known": true,
+          "deliverable_for_page": true
+        },
+        {
+          "item_numeric": "113954182315",
+          "host": "ebay.de",
+          "host_correct": true,
+          "tracking_correct": true,
+          "badge_present": true,
+          "archive_known": true,
+          "deliverable_for_page": true
+        },
+        {
+          "item_numeric": "373496093801",
+          "host": "ebay.nl",
+          "host_correct": true,
+          "tracking_correct": true,
+          "badge_present": true,
+          "archive_known": true,
+          "deliverable_for_page": true
+        },
+        {
+          "item_numeric": "113954182315",
+          "host": "ebay.nl",
+          "host_correct": true,
+          "tracking_correct": true,
+          "badge_present": true,
+          "archive_known": true,
+          "deliverable_for_page": true
+        },
+        {
+          "item_numeric": "373496093801",
+          "host": "ebay.de",
+          "host_correct": true,
+          "tracking_correct": true,
+          "badge_present": true,
+          "archive_known": true,
+          "deliverable_for_page": true
+        },
+        {
+          "item_numeric": "113954182315",
+          "host": "ebay.de",
+          "host_correct": true,
+          "tracking_correct": true,
+          "badge_present": true,
+          "archive_known": true,
+          "deliverable_for_page": true
+        }
+      ],
+      "expected_items": [
+        {
+          "part_number": "62907042110",
+          "marketplace": "EBAY_NL",
+          "item_id": "v1|373496093801|0",
+          "item_numeric": "373496093801",
+          "seller_name": "maxdeal73",
+          "archive_item_id": "v1|373496093801|0",
+          "visible": true,
+          "suppressed_as_commercial_duplicate": false,
+          "suppressed_as_alternative_display_cap": false,
+          "is_primary": true
+        },
+        {
+          "part_number": "62907042110",
+          "marketplace": "EBAY_DE",
+          "item_id": "v1|373496093801|0",
+          "item_numeric": "373496093801",
+          "seller_name": "maxdeal73",
+          "archive_item_id": "v1|373496093801|0",
+          "visible": true,
+          "suppressed_as_commercial_duplicate": false,
+          "suppressed_as_alternative_display_cap": false,
+          "is_primary": true
+        },
+        {
+          "part_number": "62907042110",
+          "marketplace": "EBAY_DE",
+          "item_id": "v1|113954182315|0",
+          "item_numeric": "113954182315",
+          "seller_name": "top-industrieteile",
+          "archive_item_id": "v1|113954182315|0",
+          "visible": true,
+          "suppressed_as_commercial_duplicate": false,
+          "suppressed_as_alternative_display_cap": false,
+          "is_primary": false
+        },
+        {
+          "part_number": "62907042110",
+          "marketplace": "EBAY_NL",
+          "item_id": "v1|113954182315|0",
+          "item_numeric": "113954182315",
+          "seller_name": "top-industrieteile",
+          "archive_item_id": "v1|113954182315|0",
+          "visible": true,
+          "suppressed_as_commercial_duplicate": false,
+          "suppressed_as_alternative_display_cap": false,
+          "is_primary": false
+        }
+      ],
+      "all_expected_items_visible": true,
+      "all_expected_items_covered": true,
+      "commercial_duplicate_pairs_displayed": 0,
+      "robots": "noindex, follow",
+      "in_nl_sitemap": false,
+      "in_de_sitemap": false,
+      "passed": true,
+      "failure_reasons": []
+    },
+    {
+      "url": "https://www.stihldecoder.nl/onderdeelnummer/63507080310/",
+      "part_number": "63507080310",
+      "delivery_country": "NL",
+      "status": 200,
+      "ms": 151,
+      "bytes": 61606,
+      "item_link_count": 4,
+      "unique_displayed_item_ids": [
+        "126331327794"
+      ],
+      "displayed_links": [
+        {
+          "item_numeric": "126331327794",
+          "host": "ebay.nl",
+          "host_correct": true,
+          "tracking_correct": true,
+          "badge_present": true,
+          "archive_known": true,
+          "deliverable_for_page": true
+        },
+        {
+          "item_numeric": "126331327794",
+          "host": "ebay.de",
+          "host_correct": true,
+          "tracking_correct": true,
+          "badge_present": true,
+          "archive_known": true,
+          "deliverable_for_page": true
+        },
+        {
+          "item_numeric": "126331327794",
+          "host": "ebay.nl",
+          "host_correct": true,
+          "tracking_correct": true,
+          "badge_present": true,
+          "archive_known": true,
+          "deliverable_for_page": true
+        },
+        {
+          "item_numeric": "126331327794",
+          "host": "ebay.de",
+          "host_correct": true,
+          "tracking_correct": true,
+          "badge_present": true,
+          "archive_known": true,
+          "deliverable_for_page": true
+        }
+      ],
+      "expected_items": [
+        {
+          "part_number": "63507080310",
+          "marketplace": "EBAY_NL",
+          "item_id": "v1|126331327794|0",
+          "item_numeric": "126331327794",
+          "seller_name": "compro-vendo-on-line",
+          "archive_item_id": "v1|126331327794|0",
+          "visible": true,
+          "suppressed_as_commercial_duplicate": false,
+          "suppressed_as_alternative_display_cap": false,
+          "is_primary": true
+        },
+        {
+          "part_number": "63507080310",
+          "marketplace": "EBAY_DE",
+          "item_id": "v1|126331327794|0",
+          "item_numeric": "126331327794",
+          "seller_name": "compro-vendo-on-line",
+          "archive_item_id": "v1|126331327794|0",
+          "visible": true,
+          "suppressed_as_commercial_duplicate": false,
+          "suppressed_as_alternative_display_cap": false,
+          "is_primary": true
+        }
+      ],
+      "all_expected_items_visible": true,
+      "all_expected_items_covered": true,
+      "commercial_duplicate_pairs_displayed": 0,
+      "robots": "noindex, follow",
+      "in_nl_sitemap": false,
+      "in_de_sitemap": false,
+      "passed": true,
+      "failure_reasons": []
+    },
+    {
+      "url": "https://www.stihldecoder.nl/onderdeelnummer/63567062401/",
+      "part_number": "63567062401",
+      "delivery_country": "NL",
+      "status": 200,
+      "ms": 170,
+      "bytes": 58507,
+      "item_link_count": 4,
+      "unique_displayed_item_ids": [
+        "128265094198"
+      ],
+      "displayed_links": [
+        {
+          "item_numeric": "128265094198",
+          "host": "ebay.nl",
+          "host_correct": true,
+          "tracking_correct": true,
+          "badge_present": true,
+          "archive_known": true,
+          "deliverable_for_page": true
+        },
+        {
+          "item_numeric": "128265094198",
+          "host": "ebay.de",
+          "host_correct": true,
+          "tracking_correct": true,
+          "badge_present": true,
+          "archive_known": true,
+          "deliverable_for_page": true
+        },
+        {
+          "item_numeric": "128265094198",
+          "host": "ebay.nl",
+          "host_correct": true,
+          "tracking_correct": true,
+          "badge_present": true,
+          "archive_known": true,
+          "deliverable_for_page": true
+        },
+        {
+          "item_numeric": "128265094198",
+          "host": "ebay.de",
+          "host_correct": true,
+          "tracking_correct": true,
+          "badge_present": true,
+          "archive_known": true,
+          "deliverable_for_page": true
+        }
+      ],
+      "expected_items": [
+        {
+          "part_number": "63567062401",
+          "marketplace": "EBAY_NL",
+          "item_id": "v1|128265094198|0",
+          "item_numeric": "128265094198",
+          "seller_name": "die-moped-metzger",
+          "archive_item_id": "v1|128265094198|0",
+          "visible": true,
+          "suppressed_as_commercial_duplicate": false,
+          "suppressed_as_alternative_display_cap": false,
+          "is_primary": true
+        },
+        {
+          "part_number": "63567062401",
+          "marketplace": "EBAY_DE",
+          "item_id": "v1|128265094198|0",
+          "item_numeric": "128265094198",
+          "seller_name": "die-moped-metzger",
+          "archive_item_id": "v1|128265094198|0",
+          "visible": true,
+          "suppressed_as_commercial_duplicate": false,
+          "suppressed_as_alternative_display_cap": false,
+          "is_primary": true
+        }
+      ],
+      "all_expected_items_visible": true,
+      "all_expected_items_covered": true,
+      "commercial_duplicate_pairs_displayed": 0,
+      "robots": "noindex, follow",
+      "in_nl_sitemap": false,
+      "in_de_sitemap": false,
+      "passed": true,
+      "failure_reasons": []
+    },
+    {
+      "url": "https://www.stihldecoder.nl/onderdeelnummer/95030035551/",
+      "part_number": "95030035551",
+      "delivery_country": "NL",
+      "status": 200,
+      "ms": 144,
+      "bytes": 58314,
+      "item_link_count": 4,
+      "unique_displayed_item_ids": [
+        "277557708238"
+      ],
+      "displayed_links": [
+        {
+          "item_numeric": "277557708238",
+          "host": "ebay.nl",
+          "host_correct": true,
+          "tracking_correct": true,
+          "badge_present": true,
+          "archive_known": true,
+          "deliverable_for_page": true
+        },
+        {
+          "item_numeric": "277557708238",
+          "host": "ebay.de",
+          "host_correct": true,
+          "tracking_correct": true,
+          "badge_present": true,
+          "archive_known": true,
+          "deliverable_for_page": true
+        },
+        {
+          "item_numeric": "277557708238",
+          "host": "ebay.nl",
+          "host_correct": true,
+          "tracking_correct": true,
+          "badge_present": true,
+          "archive_known": true,
+          "deliverable_for_page": true
+        },
+        {
+          "item_numeric": "277557708238",
+          "host": "ebay.de",
+          "host_correct": true,
+          "tracking_correct": true,
+          "badge_present": true,
+          "archive_known": true,
+          "deliverable_for_page": true
+        }
+      ],
+      "expected_items": [
+        {
+          "part_number": "95030035551",
+          "marketplace": "EBAY_NL",
+          "item_id": "v1|277557708238|0",
+          "item_numeric": "277557708238",
+          "seller_name": "yorkshiregardenservices",
+          "archive_item_id": "v1|277557708238|0",
+          "visible": true,
+          "suppressed_as_commercial_duplicate": false,
+          "suppressed_as_alternative_display_cap": false,
+          "is_primary": true
+        },
+        {
+          "part_number": "95030035551",
+          "marketplace": "EBAY_DE",
+          "item_id": "v1|277557708238|0",
+          "item_numeric": "277557708238",
+          "seller_name": "yorkshiregardenservices",
+          "archive_item_id": "v1|277557708238|0",
+          "visible": true,
+          "suppressed_as_commercial_duplicate": false,
+          "suppressed_as_alternative_display_cap": false,
+          "is_primary": true
+        }
+      ],
+      "all_expected_items_visible": true,
+      "all_expected_items_covered": true,
+      "commercial_duplicate_pairs_displayed": 0,
+      "robots": "noindex, follow",
+      "in_nl_sitemap": false,
+      "in_de_sitemap": false,
+      "passed": true,
+      "failure_reasons": []
+    }
+  ],
+  "gsc_proven_replacement_check": {
+    "part_number": "11281621000",
+    "replacement_part_number": "11281621001",
+    "status": 200,
+    "verified_replacement_offers": 4,
+    "replacement_part_mentioned": true,
+    "passed": true
+  },
+  "gsc_parts_newly_buyable": [
+    {
+      "rank": 73,
+      "part_number": "41401227100"
+    },
+    {
+      "rank": 150,
+      "part_number": "42277083405"
+    },
+    {
+      "rank": 195,
+      "part_number": "11280848301"
+    },
+    {
+      "rank": 480,
+      "part_number": "41471202201"
+    }
+  ],
+  "amazon_continuous": {
+    "skipped": false,
+    "http_status": 200,
+    "generated_at": "2026-12-24T18:57:03.112Z",
+    "production_activation_allowed": false,
+    "paused": false,
+    "killed": false,
+    "daily_limit": 200,
+    "daily_processed": 200,
+    "last_cycle_at": "2026-12-24T18:57:03.112Z",
+    "last_cycle_reason": "DAILY_LIMIT_REACHED",
+    "queue_total": 9027,
+    "statuses": {
+      "DISCOVERED": 6828,
+      "TECHNICAL_MATCH_ACCEPTED": 0,
+      "NEEDS_EVIDENCE": 1821,
+      "READY_FOR_ACTIVATION": 0,
+      "ACTIVE": 154,
+      "ALREADY_ACTIVE": 198,
+      "REJECTED": 26,
+      "SOURCE_UNAVAILABLE": 0
+    },
+    "scheduler_enabled": true
+  }
+}

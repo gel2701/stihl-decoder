@@ -1,0 +1,175 @@
+{
+  "part_number": "00009302242",
+  "planned_at": "2026-12-24T17:57:35.180Z",
+  "plan": [
+    "0000 930 2242"
+  ],
+  "marketplaces": {
+    "EBAY_NL:NL": {
+      "planned_queries": [
+        {
+          "query": "0000 930 2242",
+          "status": "DONE",
+          "attempts": 1,
+          "last_attempt_at": "2026-12-24T18:07:00.149Z",
+          "completed_at": "2026-12-24T18:07:01.183Z"
+        }
+      ],
+      "answered_queries": [
+        "0000 930 2242"
+      ],
+      "open_queries": 0,
+      "api_calls": 1,
+      "raw_results": 1,
+      "client_passed": 1,
+      "client_rejected": 0,
+      "client_rejection_reasons": {},
+      "rejected_items": [],
+      "items_seen": 0,
+      "errors": [],
+      "last_error": null,
+      "last_attempt_at": "2026-12-24T18:07:00.149Z"
+    },
+    "EBAY_NL:DE": {
+      "planned_queries": [
+        {
+          "query": "0000 930 2242",
+          "status": "DONE",
+          "attempts": 1,
+          "last_attempt_at": "2026-12-24T18:07:01.183Z",
+          "completed_at": "2026-12-24T18:07:02.319Z"
+        }
+      ],
+      "answered_queries": [
+        "0000 930 2242"
+      ],
+      "open_queries": 0,
+      "api_calls": 1,
+      "raw_results": 1,
+      "client_passed": 1,
+      "client_rejected": 0,
+      "client_rejection_reasons": {},
+      "rejected_items": [],
+      "items_seen": 0,
+      "errors": [],
+      "last_error": null,
+      "last_attempt_at": "2026-12-24T18:07:01.183Z"
+    },
+    "EBAY_DE:DE": {
+      "planned_queries": [
+        {
+          "query": "0000 930 2242",
+          "status": "DONE",
+          "attempts": 1,
+          "last_attempt_at": "2026-12-24T18:07:02.319Z",
+          "completed_at": "2026-12-24T18:07:03.224Z"
+        }
+      ],
+      "answered_queries": [
+        "0000 930 2242"
+      ],
+      "open_queries": 0,
+      "api_calls": 1,
+      "raw_results": 1,
+      "client_passed": 1,
+      "client_rejected": 0,
+      "client_rejection_reasons": {},
+      "rejected_items": [],
+      "items_seen": 0,
+      "errors": [],
+      "last_error": null,
+      "last_attempt_at": "2026-12-24T18:07:02.319Z"
+    },
+    "EBAY_DE:NL": {
+      "planned_queries": [
+        {
+          "query": "0000 930 2242",
+          "status": "DONE",
+          "attempts": 1,
+          "last_attempt_at": "2026-12-24T18:07:03.224Z",
+          "completed_at": "2026-12-24T18:07:04.321Z"
+        }
+      ],
+      "answered_queries": [
+        "0000 930 2242"
+      ],
+      "open_queries": 0,
+      "api_calls": 1,
+      "raw_results": 1,
+      "client_passed": 1,
+      "client_rejected": 0,
+      "client_rejection_reasons": {},
+      "rejected_items": [],
+      "items_seen": 0,
+      "errors": [],
+      "last_error": null,
+      "last_attempt_at": "2026-12-24T18:07:03.224Z"
+    }
+  },
+  "candidates": {
+    "active": [],
+    "review": [],
+    "rejected": [
+      {
+        "part_number": "00009302242",
+        "marketplace": "EBAY_NL",
+        "vendor": "ALL",
+        "item_id": "v1|227245073894|0",
+        "title": "5x MAHLE / KNECHT Ölfilter OX 41D Oil Filter",
+        "mpn": "",
+        "reason": "validation_failed",
+        "primary_reason": "PART_NUMBER_MISMATCH",
+        "reason_codes": [
+          "PART_NUMBER_MISMATCH"
+        ],
+        "match_type": "CONTRADICTORY_MATCH",
+        "status": "REJECTED"
+      },
+      {
+        "part_number": "00009302242",
+        "marketplace": "EBAY_DE",
+        "vendor": "ALL",
+        "item_id": "v1|227245073894|0",
+        "title": "5x MAHLE / KNECHT Ölfilter OX 41D Oil Filter",
+        "mpn": "",
+        "reason": "validation_failed",
+        "primary_reason": "PART_NUMBER_MISMATCH",
+        "reason_codes": [
+          "PART_NUMBER_MISMATCH"
+        ],
+        "match_type": "CONTRADICTORY_MATCH",
+        "status": "REJECTED"
+      }
+    ]
+  },
+  "complete": true,
+  "decision": "REJECT",
+  "phase130_rank": 327,
+  "phase130_impressions": 34,
+  "phase130_clicks": 0,
+  "phase130_priority_band": "A",
+  "phase130_focus_model": null,
+  "phase130_rationale": "GSC top-500 demand without a production buy link (rank 327, 34 impressions); fresh new-listing re-check after previous NO_LISTING_FOUND",
+  "phase130_selected_at": "2026-12-24T17:57:35.180Z",
+  "phase139_gsc_recheck": true,
+  "phase139_previous_decision": "NO_LISTING_FOUND",
+  "status": "COMPLETED_LIVE",
+  "mode": "exact",
+  "updated_at": "2026-12-24T18:07:04.322Z",
+  "phase130_batch_id": "batch_02",
+  "phase130_live_updated_at": "2026-12-24T18:07:04.322Z",
+  "phase130_live": {
+    "timestamp": "2026-12-24T18:07:04.322Z",
+    "batch_id": "batch_02",
+    "api_calls_this_attempt": 4,
+    "search_calls": 4,
+    "get_item_calls": 0,
+    "total_calls": 4,
+    "raw_results": 4,
+    "client_passed": 4,
+    "client_rejected": 0,
+    "evidence_enriched": 0,
+    "evidence_reused": 0,
+    "errors": []
+  }
+}
