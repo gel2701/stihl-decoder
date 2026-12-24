@@ -71,15 +71,21 @@ try {
 const exec = report?.execution && typeof report.execution === 'object' ? report.execution : {};
 const telemetry = exec.api_telemetry && typeof exec.api_telemetry === 'object' ? exec.api_telemetry : {};
 const telemetryScore = [numeric(telemetry.search_calls), numeric(telemetry.get_item_calls), numeric(telemetry.get_items_calls)];
-const telemetrySum = telemetryScore.every(value => value === null)
-  ? null
-  : telemetryScore.reduce((sum, value) => sum + (value ?? 0), 0);
+// Wave 10J: a partially written report must not turn unknown API usage into a
+// lower number (or zero). Only a complete telemetry triple is a known sum.
+const telemetrySum = telemetryScore.every(value => value !== null)
+  ? telemetryScore.reduce((sum, value) => sum + value, 0)
+  : null;
 const browseQuotaCalls = numeric(telemetry.browse_quota_calls);
 const reportApiCalls = numeric(exec.api_calls);
+// A report that carries telemetry keys but an incomplete triple has unknown
+// usage; the placeholder execution.api_calls (often 0) must not mask it.
+const telemetryDeclared = Boolean(exec.api_telemetry && typeof exec.api_telemetry === 'object'
+  && Object.keys(exec.api_telemetry).length > 0);
 const liveApiCalls = numeric(argValue('live-api-calls'))
   ?? browseQuotaCalls
   ?? telemetrySum
-  ?? reportApiCalls;
+  ?? (telemetryDeclared ? null : reportApiCalls);
 
 const reportBefore = numeric(report?.ebay_before?.total);
 const reportAfter = numeric(report?.ebay_after?.total);

@@ -1,0 +1,42 @@
+{
+  "schema_version": "wave10j-api-usage-v1",
+  "generated_at": "2026-12-24T23:47:27.327Z",
+  "window_2026_12_25": {
+    "live_api_calls": null,
+    "status": "PENDING_NOT_YET_OBSERVABLE",
+    "note": "Nog geen run; onbekend blijft null, niet 0."
+  },
+  "recovery_publication": {
+    "live_api_calls": 0,
+    "status": "PLANNED_ZERO_LIVE_API_RECOVERY",
+    "note": "De recovery-dispatch gebruikt mode RECOVERY/skip_live_api en verbruikt geen eBay Browse-calls."
+  },
+  "failed_runs_17_to_24_december": {
+    "live_api_calls_each": null,
+    "source": "EBAY_DAILY_RUN_OUTCOME.json in de oorspronkelijke artefacten",
+    "note": "Alle acht runs faalden vóór ledger-persist; partieel/onbekend verbruik blijft null."
+  },
+  "historical_runs_14_to_16_december": [
+    {
+      "window_start_utc": "2026-12-14T08:00:00.000Z",
+      "run_id": "49471812522",
+      "live_api_calls": 206
+    },
+    {
+      "window_start_utc": "2026-12-15T08:00:00.000Z",
+      "run_id": "49531941434",
+      "live_api_calls": 200
+    },
+    {
+      "window_start_utc": "2026-12-16T08:00:00.000Z",
+      "run_id": "49762441046",
+      "live_api_calls": 200
+    }
+  ],
+  "limits": {
+    "daily_quota": 5000,
+    "safety_reserve": 400,
+    "batch_maximum": 1400,
+    "unchanged": true
+  }
+}

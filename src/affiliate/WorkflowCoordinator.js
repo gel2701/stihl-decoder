@@ -372,18 +372,9 @@ export function evaluateDailyRunGuard({
     return { ...base, should_run: true, mode: 'COMMERCIAL', reason: 'FORCE_RUN_ENABLED' };
   }
 
-  // An audit never spends quota, so it is always allowed and never blocks a
-  // later commercial batch.
-  if (skipLiveApi || auditOnly) {
-    return {
-      ...base,
-      should_run: true,
-      mode: 'AUDIT',
-      skip_live_api: true,
-      reason: 'AUDIT_ONLY_NO_COMMERCIAL_CREDIT'
-    };
-  }
-
+  // Wave 10J: explicit artifact recovery always wins over an audit flag. A
+  // recovery never spends live API quota, even when the dispatcher also sets
+  // skip_live_api, so existing results can be restored without a new batch.
   const explicitRecovery = String(recoverRunIds || '').trim();
   if (explicitRecovery) {
     return {
@@ -393,6 +384,18 @@ export function evaluateDailyRunGuard({
       skip_live_api: true,
       recover_run_ids: explicitRecovery.split(',').map(id => id.trim()).filter(Boolean),
       reason: 'RECOVERY_ONLY_NO_LIVE_API'
+    };
+  }
+
+  // An audit never spends quota, so it is always allowed and never blocks a
+  // later commercial batch.
+  if (skipLiveApi || auditOnly) {
+    return {
+      ...base,
+      should_run: true,
+      mode: 'AUDIT',
+      skip_live_api: true,
+      reason: 'AUDIT_ONLY_NO_COMMERCIAL_CREDIT'
     };
   }
 
