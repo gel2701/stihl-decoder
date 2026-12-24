@@ -4,6 +4,7 @@
 **Agent:** Agent 2 (Wave 10I)
 **Branch:** `freebuff/wave10i-commercial-acceptance` vanaf `main` `4aa2cdd246274d3c7dc75b15159a6e8072b82453`
 **Status:** root cause van de falende autonome dagrun gevonden en verholpen; 24 niet-gepubliceerde eBay.de-aanbiedingen bewaard; 500 Amazon-kandidaten afgestemd en aan Agent 1 aangeboden; productie groei tot nu toe volledig van Agent 1.
+**Release:** PR #497 (head `3fb9e6cc2be0de3fa2b23bf1fcfac65392e13a77`), CI 10/10 groen, squash `93e51317dd927b835efac8210c9d836435e8017f`; productie live 2026-12-24T22:44:54Z, verificatie 22:45:12Z `overall_passed: true`.
 
 ## 1. Samenvatting en eerlijke status
 
@@ -164,6 +165,12 @@ De volledige groei sinds 16-12 is dus toe te schrijven aan Agent 1. De Wave 10I-
 
 ### 6.3 Bewijs, checks en open punten
 
-- **Artefacten:** `output/wave10i/wave10i_dayrun_measurement.json`, `output/wave10i/wave10i_lost_offers_preserved.json`, `output/wave10i/wave10i_amazon_handoff_500.json`, `output/wave10i/wave10i_production_snapshot.json`.
+- **Artefacten:** `output/wave10i/wave10i_dayrun_measurement.json`, `output/wave10i/wave10i_lost_offers_preserved.json`, `output/wave10i/wave10i_amazon_handoff_500.json`, `output/wave10i/wave10i_production_snapshot.json`, `output/wave10i/wave10i_production_verification.json`.
 - **Lokale checks:** `node --check scripts/dual_market_affiliate_expansion.mjs` en `node --check tests/wave10i_commercial_production_acceptance.test.js` groen; `tests/wave10i_commercial_production_acceptance.test.js` **7/7**; `tests/wave10h_live_commercial_acceleration.test.js`, `tests/wave10g_commercial_growth.test.js`, `tests/wave10f_dispatcher_acceptance.test.js`, `tests/dual_market_expansion.test.js`, `tests/de2_de_activation.test.js` groen; `npm run test:gate` groen (exit 0); `git diff --check` groen. `tests/ci_sharding_and_seed_cache.test.js` faalt lokaal op de seed-cacheverwachting omdat de SQLite-seed in deze sandbox ontbreekt; dit is niet door deze wijziging veroorzaakt.
 - **Open punten / blokkades:** (1) productiebewijs van de fix volgt uit de volgende autonome run (25-12 08:00–08:30Z) — geen run geforceerd; (2) Render-dispatcher blijft uit (`DISPATCHER_DISABLED`, B10) en GitHub-cron loopt vertraagd; (3) 61 READY-rijen vragen overlaycontrole door Agent 1 vóór activatie, 147 NEEDS-rijen (56 onderdelen) wachten op bewijs voor eerste Amazon-dekking; (4) 24 verloren `EBAY_DE`-offers blijven bewijs tot een volgende live run of Agent 1 ze valideert; 8 onderdelen daarvan hebben nog geen DE-dekking.
+
+### 6.4 Release en productievalidatie
+
+- **PR #497** (`Wave 10I: Commercial Production Acceptance`), head `3fb9e6cc2be0de3fa2b23bf1fcfac65392e13a77`; CI 10/10 groene checks (`quality-gate`, 6× `node-contract-shard`, `node-contract-tests`, `trust-audit`, `browser-e2e`); squash-merge `93e51317dd927b835efac8210c9d836435e8017f`.
+- **Productie** om 2026-12-24T22:44:54Z live op `93e51317`; `/api/version` bevestigt commit `93e51317dd927b835efac8210c9d836435e8017f`, environment `production`, database connected/persistent.
+- **Productievalidatie 22:45:12Z** (`output/wave10i/wave10i_production_verification.json`): `overall_passed: true`, 13/13 checks, 0 failures. Coverage/buyable ongewijzigd: 18.877 ACTIVE (Amazon 3.600 / eBay 15.277), 8.426 unieke koopbare onderdelen, NL 7.731 / DE 4.517, beide 3.822, NL-only 3.909, DE-only 695; Amazon registry 3.579 + overlay 154; GSC-prioriteitsmodellen 20/20 buyable; dispatcher `DISABLED (DISPATCHER_DISABLED)`; `/database-monitor/`, `/onderdeelnummer/00008933706/` en `/de/ersatzteil/00008933706/` HTTP 200. Geen baselineverlies; geen affiliatelinks geopend; geen testevents naar productieanalytics.
