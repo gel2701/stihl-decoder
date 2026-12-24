@@ -443,6 +443,14 @@
         var marketplace = (data && data.marketplace) || 'amazon.nl';
         var market = marketForClick(marketplace, el);
         var locale = localeForPage();
+        var trafficSource = (data && data.traffic_source) || (function () {
+          try {
+            var utm = new URLSearchParams(window.location.search).get('utm_source');
+            if (utm) return String(utm).toLowerCase().replace(/[^a-z0-9_-]+/g, '-').slice(0, 32);
+            return /youtube\.com|youtu\.be/i.test(document.referrer || '') ? 'youtube' : 'internal';
+          } catch (e) { return 'internal'; }
+        })();
+        var videoTopic = (data && data.video_topic) || null;
         var buttonType = linkType === 'DIRECT_OFFER' ? 'BUY_DIRECT' : 'SEARCH_FALLBACK';
         var partNumber = (data && data.part_number) || '';
         var isGenuineOem = (data && typeof data.is_genuine_oem === 'boolean') ? data.is_genuine_oem : (data && data.condition === 'ORIGINAL' ? true : null);
@@ -459,6 +467,7 @@
         marketplace = clickFields.marketplace || marketplace;
         market = marketForClick(marketplace, el);
         var videoContext = activeInstructionVideoContext();
+        if (!videoTopic && videoContext) videoTopic = videoContext.video_topic || null;
         var diagnosisContext = activeStartDiagnosisContext();
         var afterDiagnosis = Boolean((data && data.after_diagnosis === true) || diagnosisContext);
         var diagnosisSymptom = (data && data.diagnosis_symptom) || (diagnosisContext && diagnosisContext.diagnosis_symptom) || null;
@@ -497,6 +506,10 @@
           video_id: videoContext ? videoContext.video_id : null,
           video_key: videoContext ? videoContext.video_key : null,
           video_placement: videoContext ? videoContext.video_placement : null,
+          video_topic: videoTopic,
+          product_id: (data && data.product_id) || (partNumber ? 'stihl:' + String(partNumber).replace(/[^0-9]/g, '') : null),
+          delivery_market: market,
+          traffic_source: trafficSource,
           after_video: videoContext ? true : undefined,
           after_diagnosis: afterDiagnosis ? true : undefined,
           diagnosis_symptom: diagnosisSymptom,
@@ -526,6 +539,10 @@
             is_genuine_oem: isGenuineOem,
             package_class: packageClass || '',
             revenue_status: 'OUTBOUND_CLICK_UNCONFIRMED',
+            video_topic: videoTopic || '',
+            product_id: (data && data.product_id) || (partNumber ? 'stihl:' + String(partNumber).replace(/[^0-9]/g, '') : ''),
+            delivery_market: market,
+            traffic_source: trafficSource,
             transport_type: 'beacon'
           };
           if (videoContext) {

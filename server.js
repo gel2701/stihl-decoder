@@ -140,6 +140,13 @@ import { AUTHORITY_PAGES, renderAuthorityPageHtml } from './src/components/Autho
 import { generateLlmsTxt } from './src/components/LlmsTxtGenerator.js';
 import { collectDatabaseMonitorStats, collectBuyablePartsSnapshot, collectPartsWatchSnapshot, buildBuyableMarketSets, DATABASE_MONITOR_PATH } from './src/databaseMonitor.js';
 import { renderDatabaseMonitorHtml } from './src/components/DatabaseMonitorTemplate.js';
+import { buildVideoCommerceDashboard } from './src/video/VideoCommerceDashboard.js';
+import {
+  VIDEO_COMMERCE_DASHBOARD_PATH,
+  buildVideoCommerceCsv,
+  renderVideoCommerceAuthGateHtml,
+  renderVideoCommerceDashboardHtml
+} from './src/components/VideoCommerceDashboardTemplate.js';
 import { buildStructuredData } from './src/components/StructuredData.js';
 // Phase DE-1: German preview pages under /de/ (same data layer, German market).
 import {
@@ -1561,6 +1568,18 @@ const server = http.createServer(async (req, res) => {
       const clickVideoPlacement = typeof data.video_placement === 'string' && /^[a-z0-9_-]{2,64}$/i.test(data.video_placement.trim())
         ? data.video_placement.trim().toLowerCase()
         : null;
+      const clickVideoTopic = typeof data.video_topic === 'string' && /^[a-z0-9-]{2,64}$/i.test(data.video_topic.trim())
+        ? data.video_topic.trim().toLowerCase()
+        : null;
+      const clickProductId = typeof data.product_id === 'string' && /^stihl:\d{11}$/.test(data.product_id.trim())
+        ? data.product_id.trim()
+        : null;
+      const clickDeliveryMarket = ['NL', 'DE'].includes(String(data.delivery_market || '').toUpperCase())
+        ? String(data.delivery_market).toUpperCase()
+        : (data.market === 'DE' ? 'DE' : 'NL');
+      const clickTrafficSource = typeof data.traffic_source === 'string' && /^[a-z0-9_-]{2,32}$/i.test(data.traffic_source.trim())
+        ? data.traffic_source.trim().toLowerCase()
+        : 'internal';
       const clickModelSlug = typeof data.model_slug === 'string' && /^[a-z0-9-]{2,64}$/i.test(data.model_slug.trim())
         ? data.model_slug.trim().toLowerCase()
         : null;
@@ -1617,6 +1636,10 @@ const server = http.createServer(async (req, res) => {
         video_id: clickVideoId,
         video_key: clickVideoKey,
         video_placement: clickVideoPlacement,
+        video_topic: clickVideoTopic,
+        product_id: clickProductId || (normalizedClick.part_number ? `stihl:${normalizedClick.part_number}` : null),
+        delivery_market: clickDeliveryMarket,
+        traffic_source: clickTrafficSource,
         after_video: data.after_video === true ? true : undefined,
         after_diagnosis: data.after_diagnosis === true ? true : undefined,
         diagnosis_symptom: clickDiagnosisSymptom,
@@ -1776,6 +1799,18 @@ const server = http.createServer(async (req, res) => {
       const cleanVideoPlacement = typeof data.video_placement === 'string' && /^[a-z0-9_-]{2,64}$/i.test(data.video_placement.trim())
         ? data.video_placement.trim().toLowerCase()
         : null;
+      const cleanVideoTopic = typeof data.video_topic === 'string' && /^[a-z0-9-]{2,64}$/i.test(data.video_topic.trim())
+        ? data.video_topic.trim().toLowerCase()
+        : null;
+      const cleanProductId = typeof data.product_id === 'string' && /^stihl:\d{11}$/.test(data.product_id.trim())
+        ? data.product_id.trim()
+        : null;
+      const cleanDeliveryMarket = ['NL', 'DE'].includes(String(data.delivery_market || '').toUpperCase())
+        ? String(data.delivery_market).toUpperCase()
+        : (eventSiteLang === 'de-DE' ? 'DE' : 'NL');
+      const cleanTrafficSource = typeof data.traffic_source === 'string' && /^[a-z0-9_-]{2,32}$/i.test(data.traffic_source.trim())
+        ? data.traffic_source.trim().toLowerCase()
+        : 'internal';
       const afterVideo = data.after_video === true ? true : undefined;
       const cleanDiagnosisSymptom = typeof data.diagnosis_symptom === 'string' && /^[a-z0-9-]{2,64}$/i.test(data.diagnosis_symptom.trim())
         ? data.diagnosis_symptom.trim().toLowerCase()
@@ -1822,6 +1857,10 @@ const server = http.createServer(async (req, res) => {
         video_id: cleanVideoId,
         video_key: cleanVideoKey,
         video_placement: cleanVideoPlacement,
+        video_topic: cleanVideoTopic,
+        product_id: cleanProductId || (cleanPartNum ? `stihl:${cleanPartNum}` : null),
+        delivery_market: cleanDeliveryMarket,
+        traffic_source: cleanTrafficSource,
         after_video: afterVideo,
         after_diagnosis: afterDiagnosis,
         diagnosis_symptom: cleanDiagnosisSymptom,
@@ -2567,6 +2606,84 @@ const server = http.createServer(async (req, res) => {
 
     res.writeHead(405, noStoreHeaders);
     res.end(JSON.stringify({ error: 'Methode niet toegestaan.' }));
+    return;
+  }
+
+  // 9f. Protected Video Commerce Dashboard (admin key, fail-closed, noindex).
+  if (
+    normalizedInternalPath === VIDEO_COMMERCE_DASHBOARD_PATH ||
+    normalizedInternalPath === '/api/admin/video-commerce/data' ||
+    normalizedInternalPath === '/api/admin/video-commerce/export.json'
+  ) {
+    const expectedKey = process.env.INTERNAL_DASHBOARD_KEY || process.env.ADMIN_AUDIT_KEY || process.env.ADMIN_KEY || '';
+    const authHeader = req.headers['authorization'] || '';
+    const bearerKey = authHeader.startsWith('Bearer ') ? authHeader.slice(7).trim() : null;
+    const headerKey = req.headers['x-admin-key'] || req.headers['x-dashboard-key'] || null;
+    const queryKey = urlObj.searchParams.get('key');
+    const providedKey = headerKey || bearerKey || queryKey || '';
+    const isApiRoute = normalizedInternalPath.startsWith('/api/');
+    const noStoreHeaders = {
+      'X-Robots-Tag': 'noindex, nofollow',
+      'Cache-Control': 'no-store, no-cache, must-revalidate'
+    };
+    if (!expectedKey) {
+      res.writeHead(503, {
+        ...noStoreHeaders,
+        'Content-Type': isApiRoute ? 'application/json; charset=UTF-8' : 'text/html; charset=UTF-8'
+      });
+      res.end(isApiRoute
+        ? JSON.stringify({ error: 'Beheerderstoegang tot video commerce is niet geconfigureerd op deze server.' })
+        : renderVideoCommerceAuthGateHtml({ statusCode: 503, message: 'Beheerderstoegang tot video commerce is niet geconfigureerd op deze server.' }));
+      return;
+    }
+    if (!providedKey || !timingSafeEqual(providedKey, expectedKey)) {
+      res.writeHead(401, {
+        ...noStoreHeaders,
+        'Content-Type': isApiRoute ? 'application/json; charset=UTF-8' : 'text/html; charset=UTF-8'
+      });
+      res.end(isApiRoute
+        ? JSON.stringify({ error: 'Geen toegang tot video commerce. Ongeldige of ontbrekende beheerderssleutel.' })
+        : renderVideoCommerceAuthGateHtml({ statusCode: 401, message: 'Beheerdersauthenticatie vereist voor het Video Commerce Dashboard.' }));
+      return;
+    }
+    if (req.method !== 'GET') {
+      res.writeHead(405, { ...noStoreHeaders, 'Content-Type': 'application/json; charset=UTF-8' });
+      res.end(JSON.stringify({ error: 'Methode niet toegestaan.' }));
+      return;
+    }
+    const dashboard = await buildVideoCommerceDashboard();
+    if (normalizedInternalPath === VIDEO_COMMERCE_DASHBOARD_PATH) {
+      res.writeHead(200, { ...noStoreHeaders, 'Content-Type': 'text/html; charset=UTF-8' });
+      res.end(renderVideoCommerceDashboardHtml(dashboard, { keyParam: queryKey || '' }));
+      return;
+    }
+    if (normalizedInternalPath === '/api/admin/video-commerce/export.json' && String(urlObj.searchParams.get('format') || 'json').toLowerCase() === 'csv') {
+      res.writeHead(200, {
+        ...noStoreHeaders,
+        'Content-Type': 'text/csv; charset=UTF-8',
+        'Content-Disposition': 'attachment; filename="video-commerce.csv"'
+      });
+      res.end(buildVideoCommerceCsv(dashboard));
+      return;
+    }
+    res.writeHead(200, { ...noStoreHeaders, 'Content-Type': 'application/json; charset=UTF-8' });
+    res.end(JSON.stringify({
+      generated_at: dashboard.generatedAt,
+      summary: dashboard.summary,
+      totals: dashboard.totals,
+      videos: dashboard.videos.map((video) => ({
+        video_key: video.video_key,
+        youtube_id: video.youtube_id,
+        registered: video.video?.registered === true,
+        video: video.video,
+        products: video.products,
+        missing_offers: video.missing_offers,
+        descriptions: video.descriptions,
+        monitor: video.monitor,
+        analytics: video.analytics
+      })),
+      snapshot: dashboard.snapshot
+    }, null, 2));
     return;
   }
 
