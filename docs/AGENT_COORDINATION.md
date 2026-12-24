@@ -74,7 +74,7 @@ wijzigt niet de regels van de ander.
 
 | **Onderhoudsproducten kettingzaag** | Agent onderhoudsproducten (ChatGPT) | **gemerged, productie gevalideerd (PR #496, 4aa2cdd)** | Branch `feature/cleaning-maintenance-products`, basis `9498d63e`. Drie afzonderlijke producten tonen op NL/DE kettingzaagmodelpagina’s. Alleen bestaande toegelaten koopaanbiedingen tonen; nieuwe artikelen buiten de canonieke catalogus en Amazon-kandidaten zonder productieactivatie worden als overdracht geregistreerd. Geen wijziging aan canonieke aantallen, affiliate-engines of productie-aanbodregisters. |
 
-| **Onderhoud & accessoires — aparte catalogus** | Agent onderhoudsproducten (ChatGPT) | **PR #499, eerste CI 10/10 groen; HEAD na #498** | Eigenaar akkoord, branch `feature/maintenance-accessories-catalog-v2` vanaf `93e51317`, bijgewerkt met `0483b677` na docs-merge #498. Centrale accessoirecatalogus, NL/DE zoekpagina en navigatie; twee nieuwe productidentiteiten met onafhankelijk GTIN-bewijs, vier kandidaten en acht markt-zoekopdrachten als NEEDS_EVIDENCE bewaard. Geen gewijzigde gate, fitment, offerregister of geforceerde live batch. Lokaal 8/8 onderhoudstests, 7/7 quality gate, 8/8 DE-pariteit en CI run 51680868622 10/10 groen op eerste head 8ea124b2; hercontrole op bijgewerkte head. |
+| **Onderhoud & accessoires — aparte catalogus** | Agent onderhoudsproducten (ChatGPT) | **PR #499 gemerged; catalogus live geverifieerd** | Squash en productiecommit `cd1ac825`; CI run 51681861397 10/10 groen. NL/DE catalogus, zoekfunctie, modelkaarten en navigatie live gecontroleerd. 18.877 ACTIVE (Amazon 3.600 / eBay 15.277); alle 8.426 koopbare onderdelen en marktleveringsrecords ongewijzigd (NL 7.731 / DE 4.517). Vier kandidaten en acht markt-zoekopdrachten NEEDS_EVIDENCE; 0 nieuwe ACTIVE, 0 Browse-calls. Twee nieuwe productidentiteiten bevestigd, geen ongetoetste kooplinks. DE4 61/62, Duitse sitemap HTTP 200 en valide maar GET 4.633 ms > 4.000 ms; hermeting 3.939–4.349 ms, performance-aandachtspunt blijft. Zie `MAINTENANCE_ACCESSORIES_CATALOG_REPORT.md`. |
 
 ## 4. Actuele branches en PR's
 
@@ -126,6 +126,8 @@ Fase 133 PR #470 (squash `7ccb5607274cca4487e5d9abdbfa6fd1efab228a`), PR #471 (s
 (`automation/dual-market-*`, `automation/de-evidence-refresh`, `automation/affiliate-growth`)
 worden door workflows gemaakt en vallen buiten de agentcoördinatie; een agent merget die alleen
 via het releaseprotocol.
+
+- 2026-12-24 23:00Z — PR #499 (Onderhoud & accessoires): head `1f01889df153e445220ebf25ac5d93b75a4f18f8`, CI run `51681861397` 10/10, squash `cd1ac8253c10ca74c68f990e537ad5265d155f26`, Render live deploy `dep-dcmq7fs9v7es73bj9l80`, productiecommit geverifieerd met database connected. 6 catalogus-/model-/zoekroutes en 3 navigatiechecks geslaagd, NL/DE, noindex/follow, alleen bestaande centrale eBay-aanbieding 00008819400. Baseline 18.877 ACTIVE en alle 8.426 koopbare onderdelen plus delivery records behouden; 0 nieuwe ACTIVE en 0 Browse-calls. DE4 61/62 (uitsluitend Duitse sitemap-latency, 4.633 ms; geldig XML, HTTP 200; herchecks 3.939–4.349 ms). Rapport `MAINTENANCE_ACCESSORIES_CATALOG_REPORT.md`; releasebewijs PR-comment 8048955912.
 
 ## 5. Bestanden per agent
 
