@@ -7,6 +7,7 @@ import fs from 'fs';
 import { buildStructuredData } from './StructuredData.js';
 import { appendInstructionVideoJsonLd, getInstructionVideo, getInstructionVideoForModel, isChainsawVideoModel, isPetrolChainsawForStartVideo, INSTRUCTION_VIDEO_COLD_WARM_START_KEY, renderInstructionVideoTriggerHtml } from './InstructionVideo.js';
 import { renderSeoMeta } from './SeoMeta.js';
+import { renderCleaningMaintenanceProductsHtml } from './CleaningMaintenanceProducts.js';
 import { renderBreadcrumbsHtml } from './Breadcrumbs.js';
 import { getRelatedModels, renderRelatedModelsHtml } from './RelatedModels.js';
 import { getModelVerificationSummary } from '../canonicalData.js';
@@ -1120,6 +1121,8 @@ export function renderModelPageHtml(model, database, baseUrl = PRIMARY_ORIGIN) {
         </div>
       </section>
     ` : ''}
+
+    ${renderCleaningMaintenanceProductsHtml(model, { locale: 'nl-NL', modelSlug: slug })}
 
     ${hasParts && modelSections.length > 0 ? `
     <!-- Canonical Model Parts & Diagram Sections Preview -->

@@ -12,6 +12,7 @@
 import fs from 'fs';
 import { renderGermanDocument, renderGermanBreadcrumbs, buildGermanJsonLd, renderGermanOfferBlock, resolveGermanOffers, renderHeader as renderGermanHeader, renderFooter as renderGermanFooter } from './GermanLayout.js';
 import { renderPassportHubHtml } from '../IntentPageTemplate.js';
+import { renderCleaningMaintenanceProductsHtml } from '../CleaningMaintenanceProducts.js';
 import { appendInstructionVideoJsonLd, getInstructionVideo, getInstructionVideoForModel, isChainsawVideoModel, isPetrolChainsawForStartVideo, INSTRUCTION_VIDEO_COLD_WARM_START_KEY, INSTRUCTION_VIDEO_START_CAUSES_KEY, renderInstructionVideoTriggerHtml } from '../InstructionVideo.js';
 import { renderPartsListButtonsHtml, PARTS_CONTROLS_SCRIPT_HTML } from '../../parts/PartsListButtons.js';
 import { renderSeoMeta } from '../SeoMeta.js';
@@ -1408,6 +1409,8 @@ export function renderGermanModelPage(model, database = {}, options = {}) {
       </dl>
       <p class="text-2xs text-gray-500 leading-relaxed">${escapeHtml(t('footer.disclaimer'))}</p>
     </section>
+
+    ${renderCleaningMaintenanceProductsHtml(model, { locale: 'de-DE', modelSlug: slug })}
 
     ${instructionVideoSectionHtml}
     ${startInstructionVideoSectionHtml}
