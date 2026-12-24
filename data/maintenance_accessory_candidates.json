@@ -1,0 +1,113 @@
+{
+  "schema_version": 1,
+  "status": "NEEDS_EVIDENCE",
+  "note": "Catalog admission and seller identity observation are not ACTIVE offer evidence. Never publish candidates directly. Preserve NL and DE independently.",
+  "candidates": [
+    {
+      "part_number": "07825168607",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|356730871118|0",
+      "status": "NEEDS_EVIDENCE",
+      "delivery_nl": "SHIPPING_UNKNOWN",
+      "delivery_de": "SHIPPING_UNKNOWN",
+      "next_evidence_step": "Read exact item under both destination contexts; package must be accepted by existing engine. Known kit, do not bypass bundle rules."
+    },
+    {
+      "part_number": "07825168004",
+      "marketplace": "EBAY_NL",
+      "item_id": "v1|306839310286|0",
+      "status": "NEEDS_EVIDENCE",
+      "delivery_nl": "SHIPPING_UNKNOWN",
+      "delivery_de": "SHIPPING_UNKNOWN",
+      "next_evidence_step": "GetItem exact product, MPN, GTIN, size and independently verify NL and DE shipping."
+    },
+    {
+      "part_number": "00008819400",
+      "marketplace": "amazon.nl",
+      "asin": "B00PCDHH1A",
+      "status": "NEEDS_EVIDENCE",
+      "delivery_nl": "SHIPPING_UNKNOWN",
+      "next_evidence_step": "Controlled dated listing capture, exact regular variant, route A/B, Two-Gate and existing release authorization.",
+      "supplemental_evidence": {
+        "observation_date": "2026-12-24",
+        "observed_asin_source": "https://moebel.ladendirekt.de/produkte/reinigungsprodukt-stihl-00008819400-8ef01dfb",
+        "observed_mpn": "07825168001",
+        "observed_gtin": "0795711132170",
+        "possible_supersession_source": "https://www.mdp-mechanik.at/onlineshopneu/de/04-verbrauchsartikel/reinigungsmittel/",
+        "manufacturer_source_nl": "https://www.stihl.nl/nl/ap/varioclean-speciaal-reinigingsmiddel-1036",
+        "manufacturer_source_de": "https://www.stihl.de/de/ap/varioclean-1071?aID=07825168001",
+        "status": "NEEDS_EVIDENCE",
+        "note": "Third-party source connects ASIN to newer MPN, a retailer explicitly indicates replacement; independent manufacturer confirms current 500 ml article. Do not equate part numbers or activate until canonical supersession/Route A or B and marketplace delivery established."
+      }
+    },
+    {
+      "part_number": "00008819400",
+      "marketplace": "amazon.de",
+      "asin": "B00PCDHH1A",
+      "status": "NEEDS_EVIDENCE",
+      "delivery_de": "SHIPPING_UNKNOWN",
+      "next_evidence_step": "Independent marketplace-specific controlled capture and DE delivery; route A/B, Two-Gate and existing release authorization.",
+      "supplemental_evidence": {
+        "observation_date": "2026-12-24",
+        "observed_asin_source": "https://moebel.ladendirekt.de/produkte/reinigungsprodukt-stihl-00008819400-8ef01dfb",
+        "observed_mpn": "07825168001",
+        "observed_gtin": "0795711132170",
+        "possible_supersession_source": "https://www.mdp-mechanik.at/onlineshopneu/de/04-verbrauchsartikel/reinigungsmittel/",
+        "manufacturer_source_nl": "https://www.stihl.nl/nl/ap/varioclean-speciaal-reinigingsmiddel-1036",
+        "manufacturer_source_de": "https://www.stihl.de/de/ap/varioclean-1071?aID=07825168001",
+        "status": "NEEDS_EVIDENCE",
+        "note": "Third-party source connects ASIN to newer MPN, a retailer explicitly indicates replacement; independent manufacturer confirms current 500 ml article. Do not equate part numbers or activate until canonical supersession/Route A or B and marketplace delivery established."
+      }
+    }
+  ],
+  "discovery_queue": [
+    {
+      "part_number": "07825168607",
+      "marketplace": "EBAY_NL",
+      "delivery_market": "NL",
+      "status": "NEEDS_EVIDENCE"
+    },
+    {
+      "part_number": "07825168607",
+      "marketplace": "EBAY_DE",
+      "delivery_market": "DE",
+      "status": "NEEDS_EVIDENCE"
+    },
+    {
+      "part_number": "07825168004",
+      "marketplace": "EBAY_NL",
+      "delivery_market": "NL",
+      "status": "NEEDS_EVIDENCE"
+    },
+    {
+      "part_number": "07825168004",
+      "marketplace": "EBAY_DE",
+      "delivery_market": "DE",
+      "status": "NEEDS_EVIDENCE"
+    },
+    {
+      "part_number": "07825168607",
+      "marketplace": "amazon.nl",
+      "delivery_market": "NL",
+      "status": "NEEDS_EVIDENCE"
+    },
+    {
+      "part_number": "07825168607",
+      "marketplace": "amazon.de",
+      "delivery_market": "DE",
+      "status": "NEEDS_EVIDENCE"
+    },
+    {
+      "part_number": "07825168004",
+      "marketplace": "amazon.nl",
+      "delivery_market": "NL",
+      "status": "NEEDS_EVIDENCE"
+    },
+    {
+      "part_number": "07825168004",
+      "marketplace": "amazon.de",
+      "delivery_market": "DE",
+      "status": "NEEDS_EVIDENCE"
+    }
+  ]
+}
