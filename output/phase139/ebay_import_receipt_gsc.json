@@ -1,0 +1,134 @@
+{
+  "schema_version": "phase134-live-import-receipt-v1",
+  "phase": "134",
+  "generated_at": "2026-12-24T18:46:38.563Z",
+  "archive_path": "/workspace/chats/f66d1327ee9bdec16062e2d7/data/affiliate/ebay_offers.json",
+  "source_store_path": "/workspace/chats/f66d1327ee9bdec16062e2d7/output/phase139/gsc_live/run_store_search.json",
+  "campaign_id": "5339245312",
+  "production_baseline": {
+    "directly_buyable_parts": 8373
+  },
+  "counts": {
+    "measured_offers": 4,
+    "already_active": 0,
+    "part_already_buyable": 0,
+    "extra_offer_visible": 0,
+    "extra_offer_slot_filled": 0,
+    "ready_to_activate": 4,
+    "needs_evidence": 0,
+    "rejected": 0
+  },
+  "duplicate_offers_skipped": 0,
+  "duplicate_offers": [],
+  "import": {
+    "records_selected": 4,
+    "unique_parts_selected": 4,
+    "expected_new_production_parts": 4,
+    "extra_offers_on_buyable_parts": 0,
+    "extra_offers_nl": 0,
+    "extra_offers_de": 0,
+    "applied": true,
+    "added": 4,
+    "updated": 0,
+    "rejected_by_gate": 0,
+    "conflicts": 0,
+    "verified_active_before": 12705,
+    "verified_active_after": 12709,
+    "verified": true
+  },
+  "archive": {
+    "active_before": 12705,
+    "active_after": 12709,
+    "nl_before": 7406,
+    "nl_after": 7406,
+    "de_before": 5299,
+    "de_after": 5303
+  },
+  "classifications": [
+    {
+      "part_number": "41401227100",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|377758578942|0",
+      "classification": "READY_TO_ACTIVATE",
+      "reason": null
+    },
+    {
+      "part_number": "42277083405",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|820516639201|0",
+      "classification": "READY_TO_ACTIVATE",
+      "reason": null
+    },
+    {
+      "part_number": "11280848301",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|377758618537|0",
+      "classification": "READY_TO_ACTIVATE",
+      "reason": null
+    },
+    {
+      "part_number": "41471202201",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|377758579168|0",
+      "classification": "READY_TO_ACTIVATE",
+      "reason": null
+    }
+  ],
+  "imported": [
+    {
+      "part_number": "41401227100",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|377758578942|0",
+      "affiliate_url": "https://www.ebay.de/itm/377758578942?_skw=4140+122+7100&hash=item57f42a78fe%3Ag%3A52AAAeSwZXZrK9DQ&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+      "seller_name": "kubtec-performance*",
+      "brand": "Stihl",
+      "new_part": true
+    },
+    {
+      "part_number": "42277083405",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|820516639201|0",
+      "affiliate_url": "https://www.ebay.de/itm/820516639201?_skw=4227+708+3405&hash=itembf0a9a51e1%3Ag%3ABiIAAeSwkHlrK85I&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+      "seller_name": "kubtec-performance*",
+      "brand": "Stihl",
+      "new_part": true
+    },
+    {
+      "part_number": "11280848301",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|377758618537|0",
+      "affiliate_url": "https://www.ebay.de/itm/377758618537?_skw=1128+084+8301&hash=item57f42b13a9%3Ag%3ATDcAAeSwTq1rK9S%7E&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+      "seller_name": "kubtec-performance*",
+      "brand": "Stihl",
+      "new_part": true
+    },
+    {
+      "part_number": "41471202201",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|377758579168|0",
+      "affiliate_url": "https://www.ebay.de/itm/377758579168?_skw=4147+120+2201&hash=item57f42a79e0%3Ag%3AlRoAAeSwgOdrK9Dc&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+      "seller_name": "kubtec-performance*",
+      "brand": "Stihl",
+      "new_part": true
+    }
+  ],
+  "archive_before_import": {
+    "active": 12705,
+    "nl": 7406,
+    "de": 5299,
+    "active_parts": 5304
+  },
+  "archive_after": {
+    "active": 12709,
+    "nl": 7406,
+    "de": 5303,
+    "active_parts": 5308
+  },
+  "production_before_import": {
+    "production_commit_at_import": "cebed8d0c053bdef9166ab89c4e1d4827e4ab0bd",
+    "snapshot_generated_at": "2026-12-24T18:46:35.964Z",
+    "snapshot_directly_buyable_parts": 8373,
+    "snapshot_marketplaces_for_measured_parts": {},
+    "snapshot_delivery_markets_for_measured_parts": {}
+  }
+}

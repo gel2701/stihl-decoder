@@ -1,0 +1,6801 @@
+{
+  "schema_version": "phase139-gsc-priority-selection-v1",
+  "phase": "139",
+  "generated_at": "2026-12-24T17:57:35.183Z",
+  "inputs": {
+    "analysis": "output/phase139/gsc_workstock_analysis.json",
+    "buyable": "output/phase139/buyable_before.json",
+    "priority": "output/phase119/gsc_priority.json"
+  },
+  "selection_policy": "GSC top-500 parts without a production buy link whose prior checkpoint is REVIEW or NO_LISTING_FOUND; exact formatted OEM number on both marketplaces and both delivery countries; immutable new checkpoints; REJECT conflicts excluded.",
+  "decisions_selected": [
+    "REVIEW",
+    "NO_LISTING_FOUND"
+  ],
+  "selected_count": 163,
+  "skipped": {
+    "already_buyable": 0,
+    "decision_not_selected": 156,
+    "missing_checkpoint": 0
+  },
+  "checkpoint_dir": "output/phase139/gsc_checkpoints",
+  "checkpoint_files_count": 163,
+  "selected": [
+    {
+      "part_number": "11141227400",
+      "part_name": "Stihl Screw",
+      "part_name_normalized": "Schroef",
+      "gsc_rank": 3,
+      "gsc_impressions": 381,
+      "gsc_clicks": 3,
+      "gsc_average_position": 8.713910761154855,
+      "gsc_queries": 80,
+      "model_families": [
+        "017",
+        "021",
+        "026",
+        "051",
+        "BG 72",
+        "FS 106",
+        "FS 36",
+        "FS 66",
+        "FS 72",
+        "FS 80",
+        "FS 90",
+        "HS 80",
+        "MS 210",
+        "MS 230",
+        "MS 250",
+        "MS 260",
+        "MS 290",
+        "MS 361",
+        "MS 390",
+        "MS 440",
+        "MS 460",
+        "MS 461",
+        "MS 880",
+        "SR 420"
+      ],
+      "models": [
+        "017",
+        "021",
+        "026",
+        "051",
+        "BG 72",
+        "FS 106",
+        "FS 36",
+        "FS 66",
+        "FS 72",
+        "FS 80",
+        "FS 90",
+        "HS 80",
+        "MS 210",
+        "MS 230",
+        "MS 250",
+        "MS 260",
+        "MS 290 Farm Boss",
+        "MS 361",
+        "MS 390",
+        "MS 440",
+        "MS 460 / 046 Magnum",
+        "MS 461",
+        "MS 880",
+        "SR 420",
+        "MS 290",
+        "MS 460"
+      ],
+      "priority_band": "A",
+      "focus_model": null,
+      "commercial_relevance": "HIGH",
+      "rationale": "GSC top-500 demand without a production buy link (rank 3, 381 impressions); fresh new-listing re-check after previous REVIEW",
+      "previous_checkpoint": {
+        "dir": "output/phase129/live_checkpoints",
+        "decision": "REVIEW",
+        "updated_at": "2026-12-20T17:23:03.563Z",
+        "plans": [
+          "1114 122 7400"
+        ]
+      },
+      "checkpoint_parts": {
+        "description": "Stihl Screw Schroef",
+        "category": "",
+        "models": [
+          "017",
+          "021",
+          "026",
+          "051",
+          "BG 72",
+          "FS 106",
+          "FS 36",
+          "FS 66",
+          "FS 72",
+          "FS 80",
+          "FS 90",
+          "HS 80",
+          "MS 210",
+          "MS 230",
+          "MS 250",
+          "MS 260",
+          "MS 290 Farm Boss",
+          "MS 361",
+          "MS 390",
+          "MS 440",
+          "MS 460 / 046 Magnum",
+          "MS 461",
+          "MS 880",
+          "SR 420",
+          "MS 290",
+          "MS 460"
+        ]
+      }
+    },
+    {
+      "part_number": "00009890814",
+      "part_name": "Stihl Grommet",
+      "part_name_normalized": "Doorvoertule",
+      "gsc_rank": 4,
+      "gsc_impressions": 364,
+      "gsc_clicks": 3,
+      "gsc_average_position": 8.604395604395604,
+      "gsc_queries": 54,
+      "model_families": [
+        "MS 200",
+        "MS 210",
+        "MS 230",
+        "MS 250",
+        "MS 290",
+        "MS 390",
+        "MS 440",
+        "MS 460",
+        "MS 461"
+      ],
+      "models": [
+        "MS 200 / 020 T",
+        "MS 200 T",
+        "MS 210",
+        "MS 230",
+        "MS 250",
+        "MS 290 Farm Boss",
+        "MS 390",
+        "MS 440",
+        "MS 460 / 046 Magnum",
+        "MS 461",
+        "MS 200",
+        "MS 290",
+        "MS 460"
+      ],
+      "priority_band": "A",
+      "focus_model": null,
+      "commercial_relevance": "HIGH",
+      "rationale": "GSC top-500 demand without a production buy link (rank 4, 364 impressions); fresh new-listing re-check after previous REVIEW",
+      "previous_checkpoint": {
+        "dir": "output/phase129/live_checkpoints",
+        "decision": "REVIEW",
+        "updated_at": "2026-12-20T17:23:07.516Z",
+        "plans": [
+          "0000 989 0814"
+        ]
+      },
+      "checkpoint_parts": {
+        "description": "Stihl Grommet Doorvoertule",
+        "category": "",
+        "models": [
+          "MS 200 / 020 T",
+          "MS 200 T",
+          "MS 210",
+          "MS 230",
+          "MS 250",
+          "MS 290 Farm Boss",
+          "MS 390",
+          "MS 440",
+          "MS 460 / 046 Magnum",
+          "MS 461",
+          "MS 200",
+          "MS 290",
+          "MS 460"
+        ]
+      }
+    },
+    {
+      "part_number": "11211625205",
+      "part_name": "Stihl Bolt",
+      "part_name_normalized": "Bout",
+      "gsc_rank": 16,
+      "gsc_impressions": 293,
+      "gsc_clicks": 0,
+      "gsc_average_position": 10.61433447098976,
+      "gsc_queries": 58,
+      "model_families": [
+        "026",
+        "MS 260",
+        "MS 261",
+        "MS 340",
+        "MS 361",
+        "MS 362",
+        "MS 440",
+        "MS 460",
+        "MS 461",
+        "MS 880"
+      ],
+      "models": [
+        "026",
+        "MS 260",
+        "MS 261",
+        "MS 261 C-M",
+        "MS 340",
+        "MS 361",
+        "MS 362",
+        "MS 362 C-M",
+        "MS 440",
+        "MS 460 / 046 Magnum",
+        "MS 461",
+        "MS 880",
+        "MS 460"
+      ],
+      "priority_band": "A",
+      "focus_model": null,
+      "commercial_relevance": "HIGH",
+      "rationale": "GSC top-500 demand without a production buy link (rank 16, 293 impressions); fresh new-listing re-check after previous NO_LISTING_FOUND",
+      "previous_checkpoint": {
+        "dir": "output/phase129/live_checkpoints",
+        "decision": "NO_LISTING_FOUND",
+        "updated_at": "2026-12-20T17:23:47.698Z",
+        "plans": [
+          "1121 162 5205"
+        ]
+      },
+      "checkpoint_parts": {
+        "description": "Stihl Bolt Bout",
+        "category": "",
+        "models": [
+          "026",
+          "MS 260",
+          "MS 261",
+          "MS 261 C-M",
+          "MS 340",
+          "MS 361",
+          "MS 362",
+          "MS 362 C-M",
+          "MS 440",
+          "MS 460 / 046 Magnum",
+          "MS 461",
+          "MS 880",
+          "MS 460"
+        ]
+      }
+    },
+    {
+      "part_number": "11321212901",
+      "part_name": "Stihl Choke Shutter",
+      "part_name_normalized": "Chokeklep",
+      "gsc_rank": 18,
+      "gsc_impressions": 162,
+      "gsc_clicks": 2,
+      "gsc_average_position": 8.925925925925926,
+      "gsc_queries": 32,
+      "model_families": [
+        "017",
+        "MS 170",
+        "MS 180",
+        "MS 210",
+        "MS 230",
+        "MS 250"
+      ],
+      "models": [
+        "017",
+        "MS 170",
+        "MS 180",
+        "MS 210",
+        "MS 230",
+        "MS 250"
+      ],
+      "priority_band": "A",
+      "focus_model": null,
+      "commercial_relevance": "HIGH",
+      "rationale": "GSC top-500 demand without a production buy link (rank 18, 162 impressions); fresh new-listing re-check after previous NO_LISTING_FOUND",
+      "previous_checkpoint": {
+        "dir": "output/phase129/live_checkpoints",
+        "decision": "NO_LISTING_FOUND",
+        "updated_at": "2026-12-20T17:23:57.778Z",
+        "plans": [
+          "1132 121 2901"
+        ]
+      },
+      "checkpoint_parts": {
+        "description": "Stihl Choke Shutter Chokeklep",
+        "category": "",
+        "models": [
+          "017",
+          "MS 170",
+          "MS 180",
+          "MS 210",
+          "MS 230",
+          "MS 250"
+        ]
+      }
+    },
+    {
+      "part_number": "11231226801",
+      "part_name": "Stihl Low Speed Screw",
+      "part_name_normalized": "L-stelschroef (stationair)",
+      "gsc_rank": 20,
+      "gsc_impressions": 156,
+      "gsc_clicks": 2,
+      "gsc_average_position": 8.307692307692308,
+      "gsc_queries": 27,
+      "model_families": [
+        "021",
+        "FS 80",
+        "MS 210",
+        "MS 230",
+        "MS 250"
+      ],
+      "models": [
+        "021",
+        "FS 80",
+        "MS 210",
+        "MS 230",
+        "MS 250"
+      ],
+      "priority_band": "A",
+      "focus_model": null,
+      "commercial_relevance": "HIGH",
+      "rationale": "GSC top-500 demand without a production buy link (rank 20, 156 impressions); fresh new-listing re-check after previous NO_LISTING_FOUND",
+      "previous_checkpoint": {
+        "dir": "output/phase129/live_checkpoints",
+        "decision": "NO_LISTING_FOUND",
+        "updated_at": "2026-12-20T17:24:12.566Z",
+        "plans": [
+          "1123 122 6801"
+        ]
+      },
+      "checkpoint_parts": {
+        "description": "Stihl Low Speed Screw L-stelschroef (stationair)",
+        "category": "",
+        "models": [
+          "021",
+          "FS 80",
+          "MS 210",
+          "MS 230",
+          "MS 250"
+        ]
+      }
+    },
+    {
+      "part_number": "11231223900",
+      "part_name": "Stihl Elbow Connector",
+      "part_name_normalized": "Kniekoppeling",
+      "gsc_rank": 21,
+      "gsc_impressions": 138,
+      "gsc_clicks": 2,
+      "gsc_average_position": 8.08695652173913,
+      "gsc_queries": 20,
+      "model_families": [
+        "021",
+        "MS 210",
+        "MS 230",
+        "MS 250"
+      ],
+      "models": [
+        "021",
+        "MS 210",
+        "MS 230",
+        "MS 250"
+      ],
+      "priority_band": "A",
+      "focus_model": null,
+      "commercial_relevance": "HIGH",
+      "rationale": "GSC top-500 demand without a production buy link (rank 21, 138 impressions); fresh new-listing re-check after previous REVIEW",
+      "previous_checkpoint": {
+        "dir": "output/phase129/live_checkpoints",
+        "decision": "REVIEW",
+        "updated_at": "2026-12-20T17:24:16.977Z",
+        "plans": [
+          "1123 122 3900"
+        ]
+      },
+      "checkpoint_parts": {
+        "description": "Stihl Elbow Connector Kniekoppeling",
+        "category": "",
+        "models": [
+          "021",
+          "MS 210",
+          "MS 230",
+          "MS 250"
+        ]
+      }
+    },
+    {
+      "part_number": "11181226700",
+      "part_name": "Stihl High Speed Screw",
+      "part_name_normalized": "H-stelschroef (volgas)",
+      "gsc_rank": 27,
+      "gsc_impressions": 139,
+      "gsc_clicks": 2,
+      "gsc_average_position": 8.035971223021583,
+      "gsc_queries": 21,
+      "model_families": [
+        "021",
+        "026",
+        "MS 210",
+        "MS 230",
+        "MS 250"
+      ],
+      "models": [
+        "021",
+        "026",
+        "MS 210",
+        "MS 230",
+        "MS 250"
+      ],
+      "priority_band": "A",
+      "focus_model": null,
+      "commercial_relevance": "HIGH",
+      "rationale": "GSC top-500 demand without a production buy link (rank 27, 139 impressions); fresh new-listing re-check after previous REVIEW",
+      "previous_checkpoint": {
+        "dir": "output/phase129/live_checkpoints",
+        "decision": "REVIEW",
+        "updated_at": "2026-12-20T17:24:41.114Z",
+        "plans": [
+          "1118 122 6700"
+        ]
+      },
+      "checkpoint_parts": {
+        "description": "Stihl High Speed Screw H-stelschroef (volgas)",
+        "category": "",
+        "models": [
+          "021",
+          "026",
+          "MS 210",
+          "MS 230",
+          "MS 250"
+        ]
+      }
+    },
+    {
+      "part_number": "11233537000",
+      "part_name": "Stihl Cover",
+      "part_name_normalized": "Kap",
+      "gsc_rank": 28,
+      "gsc_impressions": 138,
+      "gsc_clicks": 2,
+      "gsc_average_position": 8.08695652173913,
+      "gsc_queries": 20,
+      "model_families": [
+        "021",
+        "MS 210",
+        "MS 230",
+        "MS 250"
+      ],
+      "models": [
+        "021",
+        "MS 210",
+        "MS 230",
+        "MS 250"
+      ],
+      "priority_band": "A",
+      "focus_model": null,
+      "commercial_relevance": "HIGH",
+      "rationale": "GSC top-500 demand without a production buy link (rank 28, 138 impressions); fresh new-listing re-check after previous REVIEW",
+      "previous_checkpoint": {
+        "dir": "output/phase129/live_checkpoints",
+        "decision": "REVIEW",
+        "updated_at": "2026-12-20T17:24:44.599Z",
+        "plans": [
+          "1123 353 7000"
+        ]
+      },
+      "checkpoint_parts": {
+        "description": "Stihl Cover Kap",
+        "category": "",
+        "models": [
+          "021",
+          "MS 210",
+          "MS 230",
+          "MS 250"
+        ]
+      }
+    },
+    {
+      "part_number": "11230847802",
+      "part_name": "Stihl Segment",
+      "part_name_normalized": "Segment",
+      "gsc_rank": 32,
+      "gsc_impressions": 137,
+      "gsc_clicks": 2,
+      "gsc_average_position": 8.102189781021897,
+      "gsc_queries": 19,
+      "model_families": [
+        "MS 210",
+        "MS 230",
+        "MS 250"
+      ],
+      "models": [
+        "MS 210",
+        "MS 230",
+        "MS 250"
+      ],
+      "priority_band": "A",
+      "focus_model": null,
+      "commercial_relevance": "HIGH",
+      "rationale": "GSC top-500 demand without a production buy link (rank 32, 137 impressions); fresh new-listing re-check after previous REVIEW",
+      "previous_checkpoint": {
+        "dir": "output/phase129/live_checkpoints",
+        "decision": "REVIEW",
+        "updated_at": "2026-12-20T17:25:00.997Z",
+        "plans": [
+          "1123 084 7802"
+        ]
+      },
+      "checkpoint_parts": {
+        "description": "Stihl Segment Segment",
+        "category": "",
+        "models": [
+          "MS 210",
+          "MS 230",
+          "MS 250"
+        ]
+      }
+    },
+    {
+      "part_number": "11231223202",
+      "part_name": "Stihl Torsion Spring",
+      "part_name_normalized": "Torsieveer",
+      "gsc_rank": 35,
+      "gsc_impressions": 137,
+      "gsc_clicks": 2,
+      "gsc_average_position": 8.102189781021897,
+      "gsc_queries": 19,
+      "model_families": [
+        "MS 210",
+        "MS 230",
+        "MS 250"
+      ],
+      "models": [
+        "MS 210",
+        "MS 230",
+        "MS 250"
+      ],
+      "priority_band": "A",
+      "focus_model": null,
+      "commercial_relevance": "HIGH",
+      "rationale": "GSC top-500 demand without a production buy link (rank 35, 137 impressions); fresh new-listing re-check after previous NO_LISTING_FOUND",
+      "previous_checkpoint": {
+        "dir": "output/phase129/live_checkpoints",
+        "decision": "NO_LISTING_FOUND",
+        "updated_at": "2026-12-20T17:25:17.330Z",
+        "plans": [
+          "1123 122 3202"
+        ]
+      },
+      "checkpoint_parts": {
+        "description": "Stihl Torsion Spring Torsieveer",
+        "category": "",
+        "models": [
+          "MS 210",
+          "MS 230",
+          "MS 250"
+        ]
+      }
+    },
+    {
+      "part_number": "11234403002",
+      "part_name": "Stihl Wiring Harness",
+      "part_name_normalized": "Kabelboom",
+      "gsc_rank": 38,
+      "gsc_impressions": 137,
+      "gsc_clicks": 2,
+      "gsc_average_position": 8.102189781021897,
+      "gsc_queries": 19,
+      "model_families": [
+        "MS 210",
+        "MS 230",
+        "MS 250"
+      ],
+      "models": [
+        "MS 210",
+        "MS 230",
+        "MS 250"
+      ],
+      "priority_band": "A",
+      "focus_model": null,
+      "commercial_relevance": "HIGH",
+      "rationale": "GSC top-500 demand without a production buy link (rank 38, 137 impressions); fresh new-listing re-check after previous REVIEW",
+      "previous_checkpoint": {
+        "dir": "output/phase130/live_checkpoints",
+        "decision": "REVIEW",
+        "updated_at": "2026-12-20T18:21:07.516Z",
+        "plans": [
+          "1123 440 3002"
+        ]
+      },
+      "checkpoint_parts": {
+        "description": "Stihl Wiring Harness Kabelboom",
+        "category": "",
+        "models": [
+          "MS 210",
+          "MS 230",
+          "MS 250"
+        ]
+      }
+    },
+    {
+      "part_number": "42411226600",
+      "part_name": "[NO LONGER AVAILABLE] Stihl Collar Screw",
+      "part_name_normalized": "Kraagschroef",
+      "gsc_rank": 45,
+      "gsc_impressions": 180,
+      "gsc_clicks": 1,
+      "gsc_average_position": 10.5,
+      "gsc_queries": 54,
+      "model_families": [
+        "BG 86",
+        "MS 201",
+        "MS 261",
+        "SH 86"
+      ],
+      "models": [
+        "BG 86",
+        "MS 201 TC-M",
+        "MS 261",
+        "MS 261 C-M",
+        "SH 86",
+        "MS 201"
+      ],
+      "priority_band": "A",
+      "focus_model": null,
+      "commercial_relevance": "HIGH",
+      "rationale": "GSC top-500 demand without a production buy link (rank 45, 180 impressions); fresh new-listing re-check after previous NO_LISTING_FOUND",
+      "previous_checkpoint": {
+        "dir": "output/phase129/live_checkpoints",
+        "decision": "NO_LISTING_FOUND",
+        "updated_at": "2026-12-20T17:25:45.781Z",
+        "plans": [
+          "4241 122 6600"
+        ]
+      },
+      "checkpoint_parts": {
+        "description": "[NO LONGER AVAILABLE] Stihl Collar Screw Kraagschroef",
+        "category": "",
+        "models": [
+          "BG 86",
+          "MS 201 TC-M",
+          "MS 261",
+          "MS 261 C-M",
+          "SH 86",
+          "MS 201"
+        ]
+      }
+    },
+    {
+      "part_number": "00009970617",
+      "part_name": "Stihl Helical Spring",
+      "part_name_normalized": "Spiraalveer",
+      "gsc_rank": 50,
+      "gsc_impressions": 133,
+      "gsc_clicks": 1,
+      "gsc_average_position": 8.93233082706767,
+      "gsc_queries": 38,
+      "model_families": [
+        "MS 200",
+        "MS 201"
+      ],
+      "models": [
+        "MS 200 / 020 T",
+        "MS 200 T",
+        "MS 201 TC-M",
+        "MS 200",
+        "MS 201"
+      ],
+      "priority_band": "A",
+      "focus_model": null,
+      "commercial_relevance": "HIGH",
+      "rationale": "GSC top-500 demand without a production buy link (rank 50, 133 impressions); fresh new-listing re-check after previous REVIEW",
+      "previous_checkpoint": {
+        "dir": "output/phase130/live_checkpoints",
+        "decision": "REVIEW",
+        "updated_at": "2026-12-20T18:21:31.498Z",
+        "plans": [
+          "0000 997 0617"
+        ]
+      },
+      "checkpoint_parts": {
+        "description": "Stihl Helical Spring Spiraalveer",
+        "category": "",
+        "models": [
+          "MS 200 / 020 T",
+          "MS 200 T",
+          "MS 201 TC-M",
+          "MS 200",
+          "MS 201"
+        ]
+      }
+    },
+    {
+      "part_number": "41401210800",
+      "part_name": "Stihl End Cover",
+      "part_name_normalized": "Einddeksel",
+      "gsc_rank": 54,
+      "gsc_impressions": 107,
+      "gsc_clicks": 1,
+      "gsc_average_position": 7.682242990654205,
+      "gsc_queries": 36,
+      "model_families": [
+        "BG 86",
+        "BT 130",
+        "BT 45",
+        "FS 100",
+        "FS 80",
+        "FS 90",
+        "HL 45",
+        "HS 81",
+        "HT 75",
+        "KM 111",
+        "SH 86"
+      ],
+      "models": [
+        "BG 86",
+        "BT 130",
+        "BT 45",
+        "FS 100",
+        "FS 100 RX",
+        "FS 80",
+        "FS 90",
+        "HL 45",
+        "HS 81",
+        "HT 75",
+        "KM 111",
+        "SH 86"
+      ],
+      "priority_band": "A",
+      "focus_model": null,
+      "commercial_relevance": "HIGH",
+      "rationale": "GSC top-500 demand without a production buy link (rank 54, 107 impressions); fresh new-listing re-check after previous REVIEW",
+      "previous_checkpoint": {
+        "dir": "output/phase129/live_checkpoints",
+        "decision": "REVIEW",
+        "updated_at": "2026-12-20T17:25:49.781Z",
+        "plans": [
+          "4140 121 0800"
+        ]
+      },
+      "checkpoint_parts": {
+        "description": "Stihl End Cover Einddeksel",
+        "category": "",
+        "models": [
+          "BG 86",
+          "BT 130",
+          "BT 45",
+          "FS 100",
+          "FS 100 RX",
+          "FS 80",
+          "FS 90",
+          "HL 45",
+          "HS 81",
+          "HT 75",
+          "KM 111",
+          "SH 86"
+        ]
+      }
+    },
+    {
+      "part_number": "90764780210",
+      "part_name": "Stihl Self-Tapping Screw Is-A2,5X16",
+      "part_name_normalized": "Zelftappende schroef IS-A2,5x16",
+      "gsc_rank": 62,
+      "gsc_impressions": 168,
+      "gsc_clicks": 0,
+      "gsc_average_position": 12.279761904761905,
+      "gsc_queries": 50,
+      "model_families": [
+        "FS 460",
+        "MS 201",
+        "MS 261",
+        "MS 362"
+      ],
+      "models": [
+        "FS 460 C-EM",
+        "MS 201 TC-M",
+        "MS 261",
+        "MS 261 C-M",
+        "MS 362",
+        "MS 362 C-M",
+        "FS 460",
+        "MS 201"
+      ],
+      "priority_band": "A",
+      "focus_model": null,
+      "commercial_relevance": "HIGH",
+      "rationale": "GSC top-500 demand without a production buy link (rank 62, 168 impressions); fresh new-listing re-check after previous NO_LISTING_FOUND",
+      "previous_checkpoint": {
+        "dir": "output/phase130/live_checkpoints",
+        "decision": "NO_LISTING_FOUND",
+        "updated_at": "2026-12-20T18:22:07.488Z",
+        "plans": [
+          "9076 478 0210"
+        ]
+      },
+      "checkpoint_parts": {
+        "description": "Stihl Self-Tapping Screw Is-A2,5X16 Zelftappende schroef IS-A2,5x16",
+        "category": "",
+        "models": [
+          "FS 460 C-EM",
+          "MS 201 TC-M",
+          "MS 261",
+          "MS 261 C-M",
+          "MS 362",
+          "MS 362 C-M",
+          "FS 460",
+          "MS 201"
+        ]
+      }
+    },
+    {
+      "part_number": "41801218601",
+      "part_name": "Stihl Washer",
+      "part_name_normalized": "Sluitring",
+      "gsc_rank": 71,
+      "gsc_impressions": 143,
+      "gsc_clicks": 0,
+      "gsc_average_position": 12.566433566433567,
+      "gsc_queries": 30,
+      "model_families": [
+        "BR 500",
+        "BR 550",
+        "BR 600",
+        "BT 130",
+        "FS 100",
+        "FS 90",
+        "KM 111"
+      ],
+      "models": [
+        "BR 500",
+        "BR 550",
+        "BR 600",
+        "BT 130",
+        "FS 100",
+        "FS 100 RX",
+        "FS 90",
+        "KM 111"
+      ],
+      "priority_band": "A",
+      "focus_model": null,
+      "commercial_relevance": "HIGH",
+      "rationale": "GSC top-500 demand without a production buy link (rank 71, 143 impressions); fresh new-listing re-check after previous NO_LISTING_FOUND",
+      "previous_checkpoint": {
+        "dir": "output/phase129/live_checkpoints",
+        "decision": "NO_LISTING_FOUND",
+        "updated_at": "2026-12-20T17:25:53.682Z",
+        "plans": [
+          "4180 121 8601"
+        ]
+      },
+      "checkpoint_parts": {
+        "description": "Stihl Washer Sluitring",
+        "category": "",
+        "models": [
+          "BR 500",
+          "BR 550",
+          "BR 600",
+          "BT 130",
+          "FS 100",
+          "FS 100 RX",
+          "FS 90",
+          "KM 111"
+        ]
+      }
+    },
+    {
+      "part_number": "41801223601",
+      "part_name": "Stihl Sealing Ring",
+      "part_name_normalized": "Afdichtring",
+      "gsc_rank": 72,
+      "gsc_impressions": 143,
+      "gsc_clicks": 0,
+      "gsc_average_position": 12.566433566433567,
+      "gsc_queries": 30,
+      "model_families": [
+        "BR 500",
+        "BR 550",
+        "BR 600",
+        "BT 130",
+        "FS 100",
+        "FS 90",
+        "KM 111"
+      ],
+      "models": [
+        "BR 500",
+        "BR 550",
+        "BR 600",
+        "BT 130",
+        "FS 100",
+        "FS 100 RX",
+        "FS 90",
+        "KM 111"
+      ],
+      "priority_band": "A",
+      "focus_model": null,
+      "commercial_relevance": "HIGH",
+      "rationale": "GSC top-500 demand without a production buy link (rank 72, 143 impressions); fresh new-listing re-check after previous NO_LISTING_FOUND",
+      "previous_checkpoint": {
+        "dir": "output/phase129/live_checkpoints",
+        "decision": "NO_LISTING_FOUND",
+        "updated_at": "2026-12-20T17:25:57.650Z",
+        "plans": [
+          "4180 122 3601"
+        ]
+      },
+      "checkpoint_parts": {
+        "description": "Stihl Sealing Ring Afdichtring",
+        "category": "",
+        "models": [
+          "BR 500",
+          "BR 550",
+          "BR 600",
+          "BT 130",
+          "FS 100",
+          "FS 100 RX",
+          "FS 90",
+          "KM 111"
+        ]
+      }
+    },
+    {
+      "part_number": "41401227100",
+      "part_name": "Stihl Screw",
+      "part_name_normalized": "Schroef",
+      "gsc_rank": 73,
+      "gsc_impressions": 64,
+      "gsc_clicks": 1,
+      "gsc_average_position": 6.375,
+      "gsc_queries": 17,
+      "model_families": [
+        "BG 86",
+        "BT 130",
+        "FS 460",
+        "HS 81",
+        "KM 111",
+        "SH 86"
+      ],
+      "models": [
+        "BG 86",
+        "BT 130",
+        "FS 460 C-EM",
+        "HS 81",
+        "KM 111",
+        "SH 86",
+        "FS 460"
+      ],
+      "priority_band": "A",
+      "focus_model": null,
+      "commercial_relevance": "HIGH",
+      "rationale": "GSC top-500 demand without a production buy link (rank 73, 64 impressions); fresh new-listing re-check after previous REVIEW",
+      "previous_checkpoint": {
+        "dir": "output/phase130/live_checkpoints",
+        "decision": "REVIEW",
+        "updated_at": "2026-12-20T18:22:44.127Z",
+        "plans": [
+          "4140 122 7100"
+        ]
+      },
+      "checkpoint_parts": {
+        "description": "Stihl Screw Schroef",
+        "category": "",
+        "models": [
+          "BG 86",
+          "BT 130",
+          "FS 460 C-EM",
+          "HS 81",
+          "KM 111",
+          "SH 86",
+          "FS 460"
+        ]
+      }
+    },
+    {
+      "part_number": "42411402802",
+      "part_name": "Stihl Filter Housing",
+      "part_name_normalized": "Filterhuis",
+      "gsc_rank": 77,
+      "gsc_impressions": 60,
+      "gsc_clicks": 1,
+      "gsc_average_position": 6.416666666666667,
+      "gsc_queries": 13,
+      "model_families": [
+        "BG 86",
+        "SH 86"
+      ],
+      "models": [
+        "BG 86",
+        "SH 86"
+      ],
+      "priority_band": "A",
+      "focus_model": null,
+      "commercial_relevance": "HIGH",
+      "rationale": "GSC top-500 demand without a production buy link (rank 77, 60 impressions); fresh new-listing re-check after previous NO_LISTING_FOUND",
+      "previous_checkpoint": {
+        "dir": "output/phase130/live_checkpoints",
+        "decision": "NO_LISTING_FOUND",
+        "updated_at": "2026-12-20T18:23:00.489Z",
+        "plans": [
+          "4241 140 2802"
+        ]
+      },
+      "checkpoint_parts": {
+        "description": "Stihl Filter Housing Filterhuis",
+        "category": "",
+        "models": [
+          "BG 86",
+          "SH 86"
+        ]
+      }
+    },
+    {
+      "part_number": "11281226703",
+      "part_name": "Stihl High Speed Screw",
+      "part_name_normalized": "H-stelschroef (volgas)",
+      "gsc_rank": 79,
+      "gsc_impressions": 131,
+      "gsc_clicks": 0,
+      "gsc_average_position": 9.099236641221374,
+      "gsc_queries": 17,
+      "model_families": [
+        "MS 290",
+        "MS 361",
+        "MS 390",
+        "MS 440",
+        "MS 460"
+      ],
+      "models": [
+        "MS 290 Farm Boss",
+        "MS 361",
+        "MS 390",
+        "MS 440",
+        "MS 460 / 046 Magnum",
+        "MS 290",
+        "MS 460"
+      ],
+      "priority_band": "A",
+      "focus_model": null,
+      "commercial_relevance": "HIGH",
+      "rationale": "GSC top-500 demand without a production buy link (rank 79, 131 impressions); fresh new-listing re-check after previous REVIEW",
+      "previous_checkpoint": {
+        "dir": "output/phase130/live_checkpoints",
+        "decision": "REVIEW",
+        "updated_at": "2026-12-20T18:23:08.419Z",
+        "plans": [
+          "1128 122 6703"
+        ]
+      },
+      "checkpoint_parts": {
+        "description": "Stihl High Speed Screw H-stelschroef (volgas)",
+        "category": "",
+        "models": [
+          "MS 290 Farm Boss",
+          "MS 361",
+          "MS 390",
+          "MS 440",
+          "MS 460 / 046 Magnum",
+          "MS 290",
+          "MS 460"
+        ]
+      }
+    },
+    {
+      "part_number": "11291213301",
+      "part_name": "Stihl Throttle Shutter",
+      "part_name_normalized": "Gasklep",
+      "gsc_rank": 80,
+      "gsc_impressions": 75,
+      "gsc_clicks": 1,
+      "gsc_average_position": 7.973333333333334,
+      "gsc_queries": 16,
+      "model_families": [
+        "MS 200"
+      ],
+      "models": [
+        "MS 200 / 020 T",
+        "MS 200 T",
+        "MS 200"
+      ],
+      "priority_band": "A",
+      "focus_model": null,
+      "commercial_relevance": "HIGH",
+      "rationale": "GSC top-500 demand without a production buy link (rank 80, 75 impressions); fresh new-listing re-check after previous NO_LISTING_FOUND",
+      "previous_checkpoint": {
+        "dir": "output/phase130/live_checkpoints",
+        "decision": "NO_LISTING_FOUND",
+        "updated_at": "2026-12-20T18:23:12.464Z",
+        "plans": [
+          "1129 121 3301"
+        ]
+      },
+      "checkpoint_parts": {
+        "description": "Stihl Throttle Shutter Gasklep",
+        "category": "",
+        "models": [
+          "MS 200 / 020 T",
+          "MS 200 T",
+          "MS 200"
+        ]
+      }
+    },
+    {
+      "part_number": "11291820901",
+      "part_name": "Stihl Switch Shaft",
+      "part_name_normalized": "Schakelas",
+      "gsc_rank": 82,
+      "gsc_impressions": 75,
+      "gsc_clicks": 1,
+      "gsc_average_position": 7.973333333333334,
+      "gsc_queries": 16,
+      "model_families": [
+        "MS 200"
+      ],
+      "models": [
+        "MS 200 / 020 T",
+        "MS 200 T",
+        "MS 200"
+      ],
+      "priority_band": "A",
+      "focus_model": null,
+      "commercial_relevance": "HIGH",
+      "rationale": "GSC top-500 demand without a production buy link (rank 82, 75 impressions); fresh new-listing re-check after previous NO_LISTING_FOUND",
+      "previous_checkpoint": {
+        "dir": "output/phase130/live_checkpoints",
+        "decision": "NO_LISTING_FOUND",
+        "updated_at": "2026-12-20T18:23:20.428Z",
+        "plans": [
+          "1129 182 0901"
+        ]
+      },
+      "checkpoint_parts": {
+        "description": "Stihl Switch Shaft Schakelas",
+        "category": "",
+        "models": [
+          "MS 200 / 020 T",
+          "MS 200 T",
+          "MS 200"
+        ]
+      }
+    },
+    {
+      "part_number": "11293513000",
+      "part_name": "Stihl Reflector Foil",
+      "part_name_normalized": "Reflectiefolie",
+      "gsc_rank": 84,
+      "gsc_impressions": 75,
+      "gsc_clicks": 1,
+      "gsc_average_position": 7.973333333333334,
+      "gsc_queries": 16,
+      "model_families": [
+        "MS 200"
+      ],
+      "models": [
+        "MS 200 / 020 T",
+        "MS 200 T",
+        "MS 200"
+      ],
+      "priority_band": "A",
+      "focus_model": null,
+      "commercial_relevance": "HIGH",
+      "rationale": "GSC top-500 demand without a production buy link (rank 84, 75 impressions); fresh new-listing re-check after previous REVIEW",
+      "previous_checkpoint": {
+        "dir": "output/phase130/live_checkpoints",
+        "decision": "REVIEW",
+        "updated_at": "2026-12-20T18:23:28.670Z",
+        "plans": [
+          "1129 351 3000"
+        ]
+      },
+      "checkpoint_parts": {
+        "description": "Stihl Reflector Foil Reflectiefolie",
+        "category": "",
+        "models": [
+          "MS 200 / 020 T",
+          "MS 200 T",
+          "MS 200"
+        ]
+      }
+    },
+    {
+      "part_number": "11299671504",
+      "part_name": "Stihl Model Plate Ms 200",
+      "part_name_normalized": "Typeplaatje Ms 200",
+      "gsc_rank": 87,
+      "gsc_impressions": 75,
+      "gsc_clicks": 1,
+      "gsc_average_position": 7.973333333333334,
+      "gsc_queries": 16,
+      "model_families": [
+        "MS 200"
+      ],
+      "models": [
+        "MS 200 / 020 T",
+        "MS 200 T",
+        "MS 200"
+      ],
+      "priority_band": "A",
+      "focus_model": null,
+      "commercial_relevance": "HIGH",
+      "rationale": "GSC top-500 demand without a production buy link (rank 87, 75 impressions); fresh new-listing re-check after previous REVIEW",
+      "previous_checkpoint": {
+        "dir": "output/phase130/live_checkpoints",
+        "decision": "REVIEW",
+        "updated_at": "2026-12-20T18:23:40.797Z",
+        "plans": [
+          "1129 967 1504"
+        ]
+      },
+      "checkpoint_parts": {
+        "description": "Stihl Model Plate Ms 200 Typeplaatje Ms 200",
+        "category": "",
+        "models": [
+          "MS 200 / 020 T",
+          "MS 200 T",
+          "MS 200"
+        ]
+      }
+    },
+    {
+      "part_number": "11221215604",
+      "part_name": "Stihl Fixed Jet 0.64",
+      "part_name_normalized": "Vaste sproeier 0.64",
+      "gsc_rank": 89,
+      "gsc_impressions": 138,
+      "gsc_clicks": 0,
+      "gsc_average_position": 9.5,
+      "gsc_queries": 14,
+      "model_families": [
+        "MS 440",
+        "MS 461"
+      ],
+      "models": [
+        "MS 440",
+        "MS 461"
+      ],
+      "priority_band": "A",
+      "focus_model": null,
+      "commercial_relevance": "HIGH",
+      "rationale": "GSC top-500 demand without a production buy link (rank 89, 138 impressions); fresh new-listing re-check after previous NO_LISTING_FOUND",
+      "previous_checkpoint": {
+        "dir": "output/phase130/live_checkpoints",
+        "decision": "NO_LISTING_FOUND",
+        "updated_at": "2026-12-20T18:23:50.287Z",
+        "plans": [
+          "1122 121 5604"
+        ]
+      },
+      "checkpoint_parts": {
+        "description": "Stihl Fixed Jet 0.64 Vaste sproeier 0.64",
+        "category": "",
+        "models": [
+          "MS 440",
+          "MS 461"
+        ]
+      }
+    },
+    {
+      "part_number": "11286642200",
+      "part_name": "Stihl Cover",
+      "part_name_normalized": "Kap",
+      "gsc_rank": 91,
+      "gsc_impressions": 138,
+      "gsc_clicks": 0,
+      "gsc_average_position": 9.5,
+      "gsc_queries": 14,
+      "model_families": [
+        "MS 440",
+        "MS 461"
+      ],
+      "models": [
+        "MS 440",
+        "MS 461"
+      ],
+      "priority_band": "A",
+      "focus_model": null,
+      "commercial_relevance": "HIGH",
+      "rationale": "GSC top-500 demand without a production buy link (rank 91, 138 impressions); fresh new-listing re-check after previous REVIEW",
+      "previous_checkpoint": {
+        "dir": "output/phase130/live_checkpoints",
+        "decision": "REVIEW",
+        "updated_at": "2026-12-20T18:23:58.162Z",
+        "plans": [
+          "1128 664 2200"
+        ]
+      },
+      "checkpoint_parts": {
+        "description": "Stihl Cover Kap",
+        "category": "",
+        "models": [
+          "MS 440",
+          "MS 461"
+        ]
+      }
+    },
+    {
+      "part_number": "30036506502",
+      "part_name": "Stihl Depth Limiter Kit",
+      "part_name_normalized": "Depth Limiter Kit",
+      "gsc_rank": 92,
+      "gsc_impressions": 138,
+      "gsc_clicks": 0,
+      "gsc_average_position": 9.5,
+      "gsc_queries": 14,
+      "model_families": [
+        "MS 440",
+        "MS 461"
+      ],
+      "models": [
+        "MS 440",
+        "MS 461"
+      ],
+      "priority_band": "A",
+      "focus_model": null,
+      "commercial_relevance": "HIGH",
+      "rationale": "GSC top-500 demand without a production buy link (rank 92, 138 impressions); fresh new-listing re-check after previous NO_LISTING_FOUND",
+      "previous_checkpoint": {
+        "dir": "output/phase130/live_checkpoints",
+        "decision": "NO_LISTING_FOUND",
+        "updated_at": "2026-12-20T18:24:02.074Z",
+        "plans": [
+          "3003 650 6502"
+        ]
+      },
+      "checkpoint_parts": {
+        "description": "Stihl Depth Limiter Kit Depth Limiter Kit",
+        "category": "",
+        "models": [
+          "MS 440",
+          "MS 461"
+        ]
+      }
+    },
+    {
+      "part_number": "30036559200",
+      "part_name": "Stihl Spacer Washer",
+      "part_name_normalized": "Afstandsring",
+      "gsc_rank": 93,
+      "gsc_impressions": 138,
+      "gsc_clicks": 0,
+      "gsc_average_position": 9.5,
+      "gsc_queries": 14,
+      "model_families": [
+        "MS 440",
+        "MS 461"
+      ],
+      "models": [
+        "MS 440",
+        "MS 461"
+      ],
+      "priority_band": "A",
+      "focus_model": null,
+      "commercial_relevance": "HIGH",
+      "rationale": "GSC top-500 demand without a production buy link (rank 93, 138 impressions); fresh new-listing re-check after previous REVIEW",
+      "previous_checkpoint": {
+        "dir": "output/phase130/live_checkpoints",
+        "decision": "REVIEW",
+        "updated_at": "2026-12-20T18:24:06.166Z",
+        "plans": [
+          "3003 655 9200"
+        ]
+      },
+      "checkpoint_parts": {
+        "description": "Stihl Spacer Washer Afstandsring",
+        "category": "",
+        "models": [
+          "MS 440",
+          "MS 461"
+        ]
+      }
+    },
+    {
+      "part_number": "90643411860",
+      "part_name": "Stihl Countersunk Screw Din7991-M8X30-10.9",
+      "part_name_normalized": "Verzonken schroef DIN 7991-M8x30-10.9",
+      "gsc_rank": 95,
+      "gsc_impressions": 138,
+      "gsc_clicks": 0,
+      "gsc_average_position": 9.5,
+      "gsc_queries": 14,
+      "model_families": [
+        "MS 440",
+        "MS 461"
+      ],
+      "models": [
+        "MS 440",
+        "MS 461"
+      ],
+      "priority_band": "A",
+      "focus_model": null,
+      "commercial_relevance": "HIGH",
+      "rationale": "GSC top-500 demand without a production buy link (rank 95, 138 impressions); fresh new-listing re-check after previous NO_LISTING_FOUND",
+      "previous_checkpoint": {
+        "dir": "output/phase130/live_checkpoints",
+        "decision": "NO_LISTING_FOUND",
+        "updated_at": "2026-12-20T18:24:15.658Z",
+        "plans": [
+          "9064 341 1860"
+        ]
+      },
+      "checkpoint_parts": {
+        "description": "Stihl Countersunk Screw Din7991-M8X30-10.9 Verzonken schroef DIN 7991-M8x30-10.9",
+        "category": "",
+        "models": [
+          "MS 440",
+          "MS 461"
+        ]
+      }
+    },
+    {
+      "part_number": "93090210110",
+      "part_name": "Stihl Washer Din7349-5.3",
+      "part_name_normalized": "Sluitring DIN 7349-5.3",
+      "gsc_rank": 97,
+      "gsc_impressions": 116,
+      "gsc_clicks": 0,
+      "gsc_average_position": 9.086206896551724,
+      "gsc_queries": 14,
+      "model_families": [
+        "FS 460",
+        "HSE 81",
+        "MS 440",
+        "MS 460"
+      ],
+      "models": [
+        "FS 460 C-EM",
+        "HSE 81",
+        "MS 440",
+        "MS 460 / 046 Magnum",
+        "FS 460",
+        "MS 460"
+      ],
+      "priority_band": "A",
+      "focus_model": null,
+      "commercial_relevance": "HIGH",
+      "rationale": "GSC top-500 demand without a production buy link (rank 97, 116 impressions); fresh new-listing re-check after previous NO_LISTING_FOUND",
+      "previous_checkpoint": {
+        "dir": "output/phase130/live_checkpoints",
+        "decision": "NO_LISTING_FOUND",
+        "updated_at": "2026-12-20T18:24:23.746Z",
+        "plans": [
+          "9309 021 0110"
+        ]
+      },
+      "checkpoint_parts": {
+        "description": "Stihl Washer Din7349-5.3 Sluitring DIN 7349-5.3",
+        "category": "",
+        "models": [
+          "FS 460 C-EM",
+          "HSE 81",
+          "MS 440",
+          "MS 460 / 046 Magnum",
+          "FS 460",
+          "MS 460"
+        ]
+      }
+    },
+    {
+      "part_number": "41801218600",
+      "part_name": "Stihl Washer",
+      "part_name_normalized": "Sluitring",
+      "gsc_rank": 98,
+      "gsc_impressions": 142,
+      "gsc_clicks": 0,
+      "gsc_average_position": 12.591549295774648,
+      "gsc_queries": 29,
+      "model_families": [
+        "BR 500",
+        "BR 550",
+        "BR 600",
+        "BT 130",
+        "FS 100",
+        "FS 90"
+      ],
+      "models": [
+        "BR 500",
+        "BR 550",
+        "BR 600",
+        "BT 130",
+        "FS 100",
+        "FS 100 RX",
+        "FS 90"
+      ],
+      "priority_band": "A",
+      "focus_model": null,
+      "commercial_relevance": "HIGH",
+      "rationale": "GSC top-500 demand without a production buy link (rank 98, 142 impressions); fresh new-listing re-check after previous NO_LISTING_FOUND",
+      "previous_checkpoint": {
+        "dir": "output/phase129/live_checkpoints",
+        "decision": "NO_LISTING_FOUND",
+        "updated_at": "2026-12-20T17:26:01.717Z",
+        "plans": [
+          "4180 121 8600"
+        ]
+      },
+      "checkpoint_parts": {
+        "description": "Stihl Washer Sluitring",
+        "category": "",
+        "models": [
+          "BR 500",
+          "BR 550",
+          "BR 600",
+          "BT 130",
+          "FS 100",
+          "FS 100 RX",
+          "FS 90"
+        ]
+      }
+    },
+    {
+      "part_number": "41801227101",
+      "part_name": "Stihl Screw",
+      "part_name_normalized": "Schroef",
+      "gsc_rank": 100,
+      "gsc_impressions": 142,
+      "gsc_clicks": 0,
+      "gsc_average_position": 12.591549295774648,
+      "gsc_queries": 29,
+      "model_families": [
+        "BR 500",
+        "BR 550",
+        "BR 600",
+        "BT 130",
+        "FS 100",
+        "FS 90"
+      ],
+      "models": [
+        "BR 500",
+        "BR 550",
+        "BR 600",
+        "BT 130",
+        "FS 100",
+        "FS 100 RX",
+        "FS 90"
+      ],
+      "priority_band": "A",
+      "focus_model": null,
+      "commercial_relevance": "HIGH",
+      "rationale": "GSC top-500 demand without a production buy link (rank 100, 142 impressions); fresh new-listing re-check after previous NO_LISTING_FOUND",
+      "previous_checkpoint": {
+        "dir": "output/phase130/live_checkpoints",
+        "decision": "NO_LISTING_FOUND",
+        "updated_at": "2026-12-20T18:24:27.891Z",
+        "plans": [
+          "4180 122 7101"
+        ]
+      },
+      "checkpoint_parts": {
+        "description": "Stihl Screw Schroef",
+        "category": "",
+        "models": [
+          "BR 500",
+          "BR 550",
+          "BR 600",
+          "BT 130",
+          "FS 100",
+          "FS 100 RX",
+          "FS 90"
+        ]
+      }
+    },
+    {
+      "part_number": "41801210803",
+      "part_name": "Stihl End Cover",
+      "part_name_normalized": "Einddeksel",
+      "gsc_rank": 103,
+      "gsc_impressions": 132,
+      "gsc_clicks": 0,
+      "gsc_average_position": 12.583333333333334,
+      "gsc_queries": 24,
+      "model_families": [
+        "BR 500",
+        "BR 600",
+        "BR 800",
+        "KM 111"
+      ],
+      "models": [
+        "BR 500",
+        "BR 600",
+        "BR 800",
+        "KM 111"
+      ],
+      "priority_band": "A",
+      "focus_model": null,
+      "commercial_relevance": "HIGH",
+      "rationale": "GSC top-500 demand without a production buy link (rank 103, 132 impressions); fresh new-listing re-check after previous REVIEW",
+      "previous_checkpoint": {
+        "dir": "output/phase130/live_checkpoints",
+        "decision": "REVIEW",
+        "updated_at": "2026-12-20T18:24:39.717Z",
+        "plans": [
+          "4180 121 0803"
+        ]
+      },
+      "checkpoint_parts": {
+        "description": "Stihl End Cover Einddeksel",
+        "category": "",
+        "models": [
+          "BR 500",
+          "BR 600",
+          "BR 800",
+          "KM 111"
+        ]
+      }
+    },
+    {
+      "part_number": "41801214802",
+      "part_name": "Stihl Pump Diaphragm",
+      "part_name_normalized": "Pompmembraan",
+      "gsc_rank": 104,
+      "gsc_impressions": 132,
+      "gsc_clicks": 0,
+      "gsc_average_position": 12.583333333333334,
+      "gsc_queries": 24,
+      "model_families": [
+        "BR 500",
+        "BR 600",
+        "BR 800",
+        "KM 111"
+      ],
+      "models": [
+        "BR 500",
+        "BR 600",
+        "BR 800",
+        "KM 111"
+      ],
+      "priority_band": "A",
+      "focus_model": null,
+      "commercial_relevance": "HIGH",
+      "rationale": "GSC top-500 demand without a production buy link (rank 104, 132 impressions); fresh new-listing re-check after previous NO_LISTING_FOUND",
+      "previous_checkpoint": {
+        "dir": "output/phase130/live_checkpoints",
+        "decision": "NO_LISTING_FOUND",
+        "updated_at": "2026-12-20T18:24:43.809Z",
+        "plans": [
+          "4180 121 4802"
+        ]
+      },
+      "checkpoint_parts": {
+        "description": "Stihl Pump Diaphragm Pompmembraan",
+        "category": "",
+        "models": [
+          "BR 500",
+          "BR 600",
+          "BR 800",
+          "KM 111"
+        ]
+      }
+    },
+    {
+      "part_number": "41801218602",
+      "part_name": "Stihl Washer",
+      "part_name_normalized": "Sluitring",
+      "gsc_rank": 105,
+      "gsc_impressions": 132,
+      "gsc_clicks": 0,
+      "gsc_average_position": 12.583333333333334,
+      "gsc_queries": 24,
+      "model_families": [
+        "BR 500",
+        "BR 600",
+        "BR 800",
+        "KM 111"
+      ],
+      "models": [
+        "BR 500",
+        "BR 600",
+        "BR 800",
+        "KM 111"
+      ],
+      "priority_band": "A",
+      "focus_model": null,
+      "commercial_relevance": "HIGH",
+      "rationale": "GSC top-500 demand without a production buy link (rank 105, 132 impressions); fresh new-listing re-check after previous NO_LISTING_FOUND",
+      "previous_checkpoint": {
+        "dir": "output/phase130/live_checkpoints",
+        "decision": "NO_LISTING_FOUND",
+        "updated_at": "2026-12-20T18:24:47.839Z",
+        "plans": [
+          "4180 121 8602"
+        ]
+      },
+      "checkpoint_parts": {
+        "description": "Stihl Washer Sluitring",
+        "category": "",
+        "models": [
+          "BR 500",
+          "BR 600",
+          "BR 800",
+          "KM 111"
+        ]
+      }
+    },
+    {
+      "part_number": "41801290908",
+      "part_name": "Stihl Gasket",
+      "part_name_normalized": "Pakking",
+      "gsc_rank": 107,
+      "gsc_impressions": 132,
+      "gsc_clicks": 0,
+      "gsc_average_position": 12.583333333333334,
+      "gsc_queries": 24,
+      "model_families": [
+        "BR 500",
+        "BR 600",
+        "BR 800",
+        "KM 111"
+      ],
+      "models": [
+        "BR 500",
+        "BR 600",
+        "BR 800",
+        "KM 111"
+      ],
+      "priority_band": "A",
+      "focus_model": null,
+      "commercial_relevance": "HIGH",
+      "rationale": "GSC top-500 demand without a production buy link (rank 107, 132 impressions); fresh new-listing re-check after previous NO_LISTING_FOUND",
+      "previous_checkpoint": {
+        "dir": "output/phase130/live_checkpoints",
+        "decision": "NO_LISTING_FOUND",
+        "updated_at": "2026-12-20T18:24:55.783Z",
+        "plans": [
+          "4180 129 0908"
+        ]
+      },
+      "checkpoint_parts": {
+        "description": "Stihl Gasket Pakking",
+        "category": "",
+        "models": [
+          "BR 500",
+          "BR 600",
+          "BR 800",
+          "KM 111"
+        ]
+      }
+    },
+    {
+      "part_number": "42421227100",
+      "part_name": "Stihl Screw",
+      "part_name_normalized": "Schroef",
+      "gsc_rank": 108,
+      "gsc_impressions": 132,
+      "gsc_clicks": 0,
+      "gsc_average_position": 12.583333333333334,
+      "gsc_queries": 24,
+      "model_families": [
+        "BR 500",
+        "BR 600",
+        "BR 800",
+        "KM 111"
+      ],
+      "models": [
+        "BR 500",
+        "BR 600",
+        "BR 800",
+        "KM 111"
+      ],
+      "priority_band": "A",
+      "focus_model": null,
+      "commercial_relevance": "HIGH",
+      "rationale": "GSC top-500 demand without a production buy link (rank 108, 132 impressions); fresh new-listing re-check after previous REVIEW",
+      "previous_checkpoint": {
+        "dir": "output/phase130/live_checkpoints",
+        "decision": "REVIEW",
+        "updated_at": "2026-12-20T18:24:59.768Z",
+        "plans": [
+          "4242 122 7100"
+        ]
+      },
+      "checkpoint_parts": {
+        "description": "Stihl Screw Schroef",
+        "category": "",
+        "models": [
+          "BR 500",
+          "BR 600",
+          "BR 800",
+          "KM 111"
+        ]
+      }
+    },
+    {
+      "part_number": "42411210800",
+      "part_name": "Stihl End Cover",
+      "part_name_normalized": "Einddeksel",
+      "gsc_rank": 111,
+      "gsc_impressions": 60,
+      "gsc_clicks": 1,
+      "gsc_average_position": 6.416666666666667,
+      "gsc_queries": 13,
+      "model_families": [
+        "BG 86",
+        "SH 86"
+      ],
+      "models": [
+        "BG 86",
+        "SH 86"
+      ],
+      "priority_band": "A",
+      "focus_model": null,
+      "commercial_relevance": "HIGH",
+      "rationale": "GSC top-500 demand without a production buy link (rank 111, 60 impressions); fresh new-listing re-check after previous REVIEW",
+      "previous_checkpoint": {
+        "dir": "output/phase130/live_checkpoints",
+        "decision": "REVIEW",
+        "updated_at": "2026-12-20T18:25:07.975Z",
+        "plans": [
+          "4241 121 0800"
+        ]
+      },
+      "checkpoint_parts": {
+        "description": "Stihl End Cover Einddeksel",
+        "category": "",
+        "models": [
+          "BG 86",
+          "SH 86"
+        ]
+      }
+    },
+    {
+      "part_number": "42411227100",
+      "part_name": "Stihl Screw",
+      "part_name_normalized": "Schroef",
+      "gsc_rank": 113,
+      "gsc_impressions": 60,
+      "gsc_clicks": 1,
+      "gsc_average_position": 6.416666666666667,
+      "gsc_queries": 13,
+      "model_families": [
+        "BG 86",
+        "SH 86"
+      ],
+      "models": [
+        "BG 86",
+        "SH 86"
+      ],
+      "priority_band": "A",
+      "focus_model": null,
+      "commercial_relevance": "HIGH",
+      "rationale": "GSC top-500 demand without a production buy link (rank 113, 60 impressions); fresh new-listing re-check after previous REVIEW",
+      "previous_checkpoint": {
+        "dir": "output/phase130/live_checkpoints",
+        "decision": "REVIEW",
+        "updated_at": "2026-12-20T18:25:15.895Z",
+        "plans": [
+          "4241 122 7100"
+        ]
+      },
+      "checkpoint_parts": {
+        "description": "Stihl Screw Schroef",
+        "category": "",
+        "models": [
+          "BG 86",
+          "SH 86"
+        ]
+      }
+    },
+    {
+      "part_number": "42411400601",
+      "part_name": "Stihl Muffler",
+      "part_name_normalized": "Uitlaat",
+      "gsc_rank": 119,
+      "gsc_impressions": 58,
+      "gsc_clicks": 1,
+      "gsc_average_position": 6.206896551724138,
+      "gsc_queries": 12,
+      "model_families": [
+        "BG 86"
+      ],
+      "models": [
+        "BG 86"
+      ],
+      "priority_band": "A",
+      "focus_model": null,
+      "commercial_relevance": "HIGH",
+      "rationale": "GSC top-500 demand without a production buy link (rank 119, 58 impressions); fresh new-listing re-check after previous REVIEW",
+      "previous_checkpoint": {
+        "dir": "output/phase130/live_checkpoints",
+        "decision": "REVIEW",
+        "updated_at": "2026-12-20T18:25:39.997Z",
+        "plans": [
+          "4241 140 0601"
+        ]
+      },
+      "checkpoint_parts": {
+        "description": "Stihl Muffler Uitlaat",
+        "category": "",
+        "models": [
+          "BG 86"
+        ]
+      }
+    },
+    {
+      "part_number": "11291209701",
+      "part_name": "Stihl Pump Piston Kit",
+      "part_name_normalized": "Pompzuigerset",
+      "gsc_rank": 124,
+      "gsc_impressions": 75,
+      "gsc_clicks": 1,
+      "gsc_average_position": 7.973333333333334,
+      "gsc_queries": 16,
+      "model_families": [
+        "MS 200"
+      ],
+      "models": [
+        "MS 200 / 020 T",
+        "MS 200 T",
+        "MS 200"
+      ],
+      "priority_band": "A",
+      "focus_model": null,
+      "commercial_relevance": "HIGH",
+      "rationale": "GSC top-500 demand without a production buy link (rank 124, 75 impressions); fresh new-listing re-check after previous REVIEW",
+      "previous_checkpoint": {
+        "dir": "output/phase130/live_checkpoints",
+        "decision": "REVIEW",
+        "updated_at": "2026-12-20T18:26:00.379Z",
+        "plans": [
+          "1129 120 9701"
+        ]
+      },
+      "checkpoint_parts": {
+        "description": "Stihl Pump Piston Kit Pompzuigerset",
+        "category": "",
+        "models": [
+          "MS 200 / 020 T",
+          "MS 200 T",
+          "MS 200"
+        ]
+      }
+    },
+    {
+      "part_number": "11291226702",
+      "part_name": "Stihl High Speed Screw",
+      "part_name_normalized": "H-stelschroef (volgas)",
+      "gsc_rank": 126,
+      "gsc_impressions": 75,
+      "gsc_clicks": 1,
+      "gsc_average_position": 7.973333333333334,
+      "gsc_queries": 16,
+      "model_families": [
+        "MS 200"
+      ],
+      "models": [
+        "MS 200 / 020 T",
+        "MS 200 T",
+        "MS 200"
+      ],
+      "priority_band": "A",
+      "focus_model": null,
+      "commercial_relevance": "HIGH",
+      "rationale": "GSC top-500 demand without a production buy link (rank 126, 75 impressions); fresh new-listing re-check after previous NO_LISTING_FOUND",
+      "previous_checkpoint": {
+        "dir": "output/phase130/live_checkpoints",
+        "decision": "NO_LISTING_FOUND",
+        "updated_at": "2026-12-20T18:26:08.422Z",
+        "plans": [
+          "1129 122 6702"
+        ]
+      },
+      "checkpoint_parts": {
+        "description": "Stihl High Speed Screw H-stelschroef (volgas)",
+        "category": "",
+        "models": [
+          "MS 200 / 020 T",
+          "MS 200 T",
+          "MS 200"
+        ]
+      }
+    },
+    {
+      "part_number": "11291237509",
+      "part_name": "Stihl Grommet",
+      "part_name_normalized": "Doorvoertule",
+      "gsc_rank": 128,
+      "gsc_impressions": 75,
+      "gsc_clicks": 1,
+      "gsc_average_position": 7.973333333333334,
+      "gsc_queries": 16,
+      "model_families": [
+        "MS 200"
+      ],
+      "models": [
+        "MS 200 / 020 T",
+        "MS 200 T",
+        "MS 200"
+      ],
+      "priority_band": "A",
+      "focus_model": null,
+      "commercial_relevance": "HIGH",
+      "rationale": "GSC top-500 demand without a production buy link (rank 128, 75 impressions); fresh new-listing re-check after previous REVIEW",
+      "previous_checkpoint": {
+        "dir": "output/phase130/live_checkpoints",
+        "decision": "REVIEW",
+        "updated_at": "2026-12-20T18:26:16.977Z",
+        "plans": [
+          "1129 123 7509"
+        ]
+      },
+      "checkpoint_parts": {
+        "description": "Stihl Grommet Doorvoertule",
+        "category": "",
+        "models": [
+          "MS 200 / 020 T",
+          "MS 200 T",
+          "MS 200"
+        ]
+      }
+    },
+    {
+      "part_number": "11293500807",
+      "part_name": "Stihl Tank Housing",
+      "part_name_normalized": "Tankbehuizing",
+      "gsc_rank": 131,
+      "gsc_impressions": 75,
+      "gsc_clicks": 1,
+      "gsc_average_position": 7.973333333333334,
+      "gsc_queries": 16,
+      "model_families": [
+        "MS 200"
+      ],
+      "models": [
+        "MS 200 / 020 T",
+        "MS 200 T",
+        "MS 200"
+      ],
+      "priority_band": "A",
+      "focus_model": null,
+      "commercial_relevance": "HIGH",
+      "rationale": "GSC top-500 demand without a production buy link (rank 131, 75 impressions); fresh new-listing re-check after previous NO_LISTING_FOUND",
+      "previous_checkpoint": {
+        "dir": "output/phase130/live_checkpoints",
+        "decision": "NO_LISTING_FOUND",
+        "updated_at": "2026-12-20T18:26:28.549Z",
+        "plans": [
+          "1129 350 0807"
+        ]
+      },
+      "checkpoint_parts": {
+        "description": "Stihl Tank Housing Tankbehuizing",
+        "category": "",
+        "models": [
+          "MS 200 / 020 T",
+          "MS 200 T",
+          "MS 200"
+        ]
+      }
+    },
+    {
+      "part_number": "11293500851",
+      "part_name": "Stihl Tank Housing",
+      "part_name_normalized": "Tankbehuizing",
+      "gsc_rank": 132,
+      "gsc_impressions": 75,
+      "gsc_clicks": 1,
+      "gsc_average_position": 7.973333333333334,
+      "gsc_queries": 16,
+      "model_families": [
+        "MS 200"
+      ],
+      "models": [
+        "MS 200 / 020 T",
+        "MS 200 T",
+        "MS 200"
+      ],
+      "priority_band": "A",
+      "focus_model": null,
+      "commercial_relevance": "HIGH",
+      "rationale": "GSC top-500 demand without a production buy link (rank 132, 75 impressions); fresh new-listing re-check after previous REVIEW",
+      "previous_checkpoint": {
+        "dir": "output/phase130/live_checkpoints",
+        "decision": "REVIEW",
+        "updated_at": "2026-12-20T18:26:32.618Z",
+        "plans": [
+          "1129 350 0851"
+        ]
+      },
+      "checkpoint_parts": {
+        "description": "Stihl Tank Housing Tankbehuizing",
+        "category": "",
+        "models": [
+          "MS 200 / 020 T",
+          "MS 200 T",
+          "MS 200"
+        ]
+      }
+    },
+    {
+      "part_number": "42381223600",
+      "part_name": "Stihl Sealing Ring",
+      "part_name_normalized": "Afdichtring",
+      "gsc_rank": 144,
+      "gsc_impressions": 132,
+      "gsc_clicks": 0,
+      "gsc_average_position": 12.545454545454545,
+      "gsc_queries": 24,
+      "model_families": [
+        "BR 500",
+        "BR 550",
+        "BR 600",
+        "BR 800"
+      ],
+      "models": [
+        "BR 500",
+        "BR 550",
+        "BR 600",
+        "BR 800"
+      ],
+      "priority_band": "A",
+      "focus_model": null,
+      "commercial_relevance": "HIGH",
+      "rationale": "GSC top-500 demand without a production buy link (rank 144, 132 impressions); fresh new-listing re-check after previous NO_LISTING_FOUND",
+      "previous_checkpoint": {
+        "dir": "output/phase130/live_checkpoints",
+        "decision": "NO_LISTING_FOUND",
+        "updated_at": "2026-12-20T18:27:12.587Z",
+        "plans": [
+          "4238 122 3600"
+        ]
+      },
+      "checkpoint_parts": {
+        "description": "Stihl Sealing Ring Afdichtring",
+        "category": "",
+        "models": [
+          "BR 500",
+          "BR 550",
+          "BR 600",
+          "BR 800"
+        ]
+      }
+    },
+    {
+      "part_number": "42821226801",
+      "part_name": "Stihl Low Speed Screw",
+      "part_name_normalized": "L-stelschroef (stationair)",
+      "gsc_rank": 145,
+      "gsc_impressions": 132,
+      "gsc_clicks": 0,
+      "gsc_average_position": 12.545454545454545,
+      "gsc_queries": 24,
+      "model_families": [
+        "BR 500",
+        "BR 600",
+        "BR 800",
+        "BT 130"
+      ],
+      "models": [
+        "BR 500",
+        "BR 600",
+        "BR 800",
+        "BT 130"
+      ],
+      "priority_band": "A",
+      "focus_model": null,
+      "commercial_relevance": "HIGH",
+      "rationale": "GSC top-500 demand without a production buy link (rank 145, 132 impressions); fresh new-listing re-check after previous NO_LISTING_FOUND",
+      "previous_checkpoint": {
+        "dir": "output/phase130/live_checkpoints",
+        "decision": "NO_LISTING_FOUND",
+        "updated_at": "2026-12-20T18:27:16.622Z",
+        "plans": [
+          "4282 122 6801"
+        ]
+      },
+      "checkpoint_parts": {
+        "description": "Stihl Low Speed Screw L-stelschroef (stationair)",
+        "category": "",
+        "models": [
+          "BR 500",
+          "BR 600",
+          "BR 800",
+          "BT 130"
+        ]
+      }
+    },
+    {
+      "part_number": "11271226701",
+      "part_name": "Stihl High Speed Screw",
+      "part_name_normalized": "H-stelschroef (volgas)",
+      "gsc_rank": 146,
+      "gsc_impressions": 125,
+      "gsc_clicks": 0,
+      "gsc_average_position": 9.12,
+      "gsc_queries": 15,
+      "model_families": [
+        "MS 290",
+        "MS 390",
+        "MS 440",
+        "MS 460"
+      ],
+      "models": [
+        "MS 290 Farm Boss",
+        "MS 390",
+        "MS 440",
+        "MS 460 / 046 Magnum",
+        "MS 290",
+        "MS 460"
+      ],
+      "priority_band": "A",
+      "focus_model": null,
+      "commercial_relevance": "HIGH",
+      "rationale": "GSC top-500 demand without a production buy link (rank 146, 125 impressions); fresh new-listing re-check after previous REVIEW",
+      "previous_checkpoint": {
+        "dir": "output/phase130/live_checkpoints",
+        "decision": "REVIEW",
+        "updated_at": "2026-12-20T18:27:20.631Z",
+        "plans": [
+          "1127 122 6701"
+        ]
+      },
+      "checkpoint_parts": {
+        "description": "Stihl High Speed Screw H-stelschroef (volgas)",
+        "category": "",
+        "models": [
+          "MS 290 Farm Boss",
+          "MS 390",
+          "MS 440",
+          "MS 460 / 046 Magnum",
+          "MS 290",
+          "MS 460"
+        ]
+      }
+    },
+    {
+      "part_number": "41401226800",
+      "part_name": "Stihl Low Speed Screw",
+      "part_name_normalized": "L-stelschroef (stationair)",
+      "gsc_rank": 148,
+      "gsc_impressions": 61,
+      "gsc_clicks": 1,
+      "gsc_average_position": 6.327868852459017,
+      "gsc_queries": 14,
+      "model_families": [
+        "BG 86",
+        "HL 45",
+        "SH 86"
+      ],
+      "models": [
+        "BG 86",
+        "HL 45",
+        "SH 86"
+      ],
+      "priority_band": "A",
+      "focus_model": null,
+      "commercial_relevance": "HIGH",
+      "rationale": "GSC top-500 demand without a production buy link (rank 148, 61 impressions); fresh new-listing re-check after previous NO_LISTING_FOUND",
+      "previous_checkpoint": {
+        "dir": "output/phase130/live_checkpoints",
+        "decision": "NO_LISTING_FOUND",
+        "updated_at": "2026-12-20T18:27:28.927Z",
+        "plans": [
+          "4140 122 6800"
+        ]
+      },
+      "checkpoint_parts": {
+        "description": "Stihl Low Speed Screw L-stelschroef (stationair)",
+        "category": "",
+        "models": [
+          "BG 86",
+          "HL 45",
+          "SH 86"
+        ]
+      }
+    },
+    {
+      "part_number": "42277007105",
+      "part_name": "Stihl Hose Clip",
+      "part_name_normalized": "Slangklem",
+      "gsc_rank": 149,
+      "gsc_impressions": 60,
+      "gsc_clicks": 1,
+      "gsc_average_position": 6.416666666666667,
+      "gsc_queries": 13,
+      "model_families": [
+        "BG 86",
+        "SH 86"
+      ],
+      "models": [
+        "BG 86",
+        "SH 86"
+      ],
+      "priority_band": "A",
+      "focus_model": null,
+      "commercial_relevance": "HIGH",
+      "rationale": "GSC top-500 demand without a production buy link (rank 149, 60 impressions); fresh new-listing re-check after previous NO_LISTING_FOUND",
+      "previous_checkpoint": {
+        "dir": "output/phase130/live_checkpoints",
+        "decision": "NO_LISTING_FOUND",
+        "updated_at": "2026-12-20T18:27:33.520Z",
+        "plans": [
+          "4227 700 7105"
+        ]
+      },
+      "checkpoint_parts": {
+        "description": "Stihl Hose Clip Slangklem",
+        "category": "",
+        "models": [
+          "BG 86",
+          "SH 86"
+        ]
+      }
+    },
+    {
+      "part_number": "42277083405",
+      "part_name": "Stihl Tube Cleaning Kit for SH56 BG56 BG66 BG86 SH86 SHE71 Blowers",
+      "part_name_normalized": "Buisreinigingsset",
+      "gsc_rank": 150,
+      "gsc_impressions": 60,
+      "gsc_clicks": 1,
+      "gsc_average_position": 6.416666666666667,
+      "gsc_queries": 13,
+      "model_families": [
+        "BG 86",
+        "SH 86"
+      ],
+      "models": [
+        "BG 86",
+        "SH 86"
+      ],
+      "priority_band": "A",
+      "focus_model": null,
+      "commercial_relevance": "HIGH",
+      "rationale": "GSC top-500 demand without a production buy link (rank 150, 60 impressions); fresh new-listing re-check after previous NO_LISTING_FOUND",
+      "previous_checkpoint": {
+        "dir": "output/phase130/live_checkpoints",
+        "decision": "NO_LISTING_FOUND",
+        "updated_at": "2026-12-20T18:27:37.487Z",
+        "plans": [
+          "4227 708 3405"
+        ]
+      },
+      "checkpoint_parts": {
+        "description": "Stihl Tube Cleaning Kit for SH56 BG56 BG66 BG86 SH86 SHE71 Blowers Buisreinigingsset",
+        "category": "",
+        "models": [
+          "BG 86",
+          "SH 86"
+        ]
+      }
+    },
+    {
+      "part_number": "42277086905",
+      "part_name": "Stihl 42277086905 Elbow BG45, BG46, BG65 Blower Parts  BG56, BG56C Blower Parts  Stihl BGE71, BGE81 Parts  BE55, BGE60 /",
+      "part_name_normalized": "Kniekoppeling BG45, BG46, BG65",
+      "gsc_rank": 151,
+      "gsc_impressions": 60,
+      "gsc_clicks": 1,
+      "gsc_average_position": 6.416666666666667,
+      "gsc_queries": 13,
+      "model_families": [
+        "BG 86",
+        "SH 86"
+      ],
+      "models": [
+        "BG 86",
+        "SH 86"
+      ],
+      "priority_band": "A",
+      "focus_model": null,
+      "commercial_relevance": "HIGH",
+      "rationale": "GSC top-500 demand without a production buy link (rank 151, 60 impressions); fresh new-listing re-check after previous NO_LISTING_FOUND",
+      "previous_checkpoint": {
+        "dir": "output/phase130/live_checkpoints",
+        "decision": "NO_LISTING_FOUND",
+        "updated_at": "2026-12-20T18:27:41.510Z",
+        "plans": [
+          "4227 708 6905"
+        ]
+      },
+      "checkpoint_parts": {
+        "description": "Stihl 42277086905 Elbow BG45, BG46, BG65 Blower Parts  BG56, BG56C Blower Parts  Stihl BGE71, BGE81 Parts  BE55, BGE60 / Kniekoppeling BG45, BG46, BG65",
+        "category": "",
+        "models": [
+          "BG 86",
+          "SH 86"
+        ]
+      }
+    },
+    {
+      "part_number": "42411202202",
+      "part_name": "Stihl 42411202202 Flange for SH86-D BG86 BG86-D BG86C-E BG86C-E D",
+      "part_name_normalized": "Flens",
+      "gsc_rank": 154,
+      "gsc_impressions": 60,
+      "gsc_clicks": 1,
+      "gsc_average_position": 6.416666666666667,
+      "gsc_queries": 13,
+      "model_families": [
+        "BG 86",
+        "SH 86"
+      ],
+      "models": [
+        "BG 86",
+        "SH 86"
+      ],
+      "priority_band": "A",
+      "focus_model": null,
+      "commercial_relevance": "HIGH",
+      "rationale": "GSC top-500 demand without a production buy link (rank 154, 60 impressions); fresh new-listing re-check after previous REVIEW",
+      "previous_checkpoint": {
+        "dir": "output/phase130/live_checkpoints",
+        "decision": "REVIEW",
+        "updated_at": "2026-12-20T18:27:54.652Z",
+        "plans": [
+          "4241 120 2202"
+        ]
+      },
+      "checkpoint_parts": {
+        "description": "Stihl 42411202202 Flange for SH86-D BG86 BG86-D BG86C-E BG86C-E D Flens",
+        "category": "",
+        "models": [
+          "BG 86",
+          "SH 86"
+        ]
+      }
+    },
+    {
+      "part_number": "42411226702",
+      "part_name": "Stihl High Speed Screw",
+      "part_name_normalized": "H-stelschroef (volgas)",
+      "gsc_rank": 156,
+      "gsc_impressions": 60,
+      "gsc_clicks": 1,
+      "gsc_average_position": 6.416666666666667,
+      "gsc_queries": 13,
+      "model_families": [
+        "BG 86",
+        "SH 86"
+      ],
+      "models": [
+        "BG 86",
+        "SH 86"
+      ],
+      "priority_band": "A",
+      "focus_model": null,
+      "commercial_relevance": "HIGH",
+      "rationale": "GSC top-500 demand without a production buy link (rank 156, 60 impressions); fresh new-listing re-check after previous NO_LISTING_FOUND",
+      "previous_checkpoint": {
+        "dir": "output/phase130/live_checkpoints",
+        "decision": "NO_LISTING_FOUND",
+        "updated_at": "2026-12-20T18:28:02.187Z",
+        "plans": [
+          "4241 122 6702"
+        ]
+      },
+      "checkpoint_parts": {
+        "description": "Stihl High Speed Screw H-stelschroef (volgas)",
+        "category": "",
+        "models": [
+          "BG 86",
+          "SH 86"
+        ]
+      }
+    },
+    {
+      "part_number": "42417080100",
+      "part_name": "Stihl Adaptor",
+      "part_name_normalized": "Adapter",
+      "gsc_rank": 157,
+      "gsc_impressions": 60,
+      "gsc_clicks": 1,
+      "gsc_average_position": 6.416666666666667,
+      "gsc_queries": 13,
+      "model_families": [
+        "BG 86",
+        "SH 86"
+      ],
+      "models": [
+        "BG 86",
+        "SH 86"
+      ],
+      "priority_band": "A",
+      "focus_model": null,
+      "commercial_relevance": "HIGH",
+      "rationale": "GSC top-500 demand without a production buy link (rank 157, 60 impressions); fresh new-listing re-check after previous NO_LISTING_FOUND",
+      "previous_checkpoint": {
+        "dir": "output/phase130/live_checkpoints",
+        "decision": "NO_LISTING_FOUND",
+        "updated_at": "2026-12-20T18:28:06.231Z",
+        "plans": [
+          "4241 708 0100"
+        ]
+      },
+      "checkpoint_parts": {
+        "description": "Stihl Adaptor Adapter",
+        "category": "",
+        "models": [
+          "BG 86",
+          "SH 86"
+        ]
+      }
+    },
+    {
+      "part_number": "30036506503",
+      "part_name": "Stihl Depth Limiter Kit",
+      "part_name_normalized": "Depth Limiter Kit",
+      "gsc_rank": 160,
+      "gsc_impressions": 112,
+      "gsc_clicks": 0,
+      "gsc_average_position": 9.196428571428571,
+      "gsc_queries": 11,
+      "model_families": [
+        "MS 440",
+        "MS 460"
+      ],
+      "models": [
+        "MS 440",
+        "MS 460 / 046 Magnum",
+        "MS 460"
+      ],
+      "priority_band": "A",
+      "focus_model": null,
+      "commercial_relevance": "HIGH",
+      "rationale": "GSC top-500 demand without a production buy link (rank 160, 112 impressions); fresh new-listing re-check after previous NO_LISTING_FOUND",
+      "previous_checkpoint": {
+        "dir": "output/phase130/live_checkpoints",
+        "decision": "NO_LISTING_FOUND",
+        "updated_at": "2026-12-20T18:28:18.374Z",
+        "plans": [
+          "3003 650 6503"
+        ]
+      },
+      "checkpoint_parts": {
+        "description": "Stihl Depth Limiter Kit Depth Limiter Kit",
+        "category": "",
+        "models": [
+          "MS 440",
+          "MS 460 / 046 Magnum",
+          "MS 460"
+        ]
+      }
+    },
+    {
+      "part_number": "00009677232",
+      "part_name": "Stihl Warning Pictogram Bg",
+      "part_name_normalized": "Waarschuwingspictogram Bg",
+      "gsc_rank": 162,
+      "gsc_impressions": 58,
+      "gsc_clicks": 1,
+      "gsc_average_position": 6.206896551724138,
+      "gsc_queries": 12,
+      "model_families": [
+        "BG 86"
+      ],
+      "models": [
+        "BG 86"
+      ],
+      "priority_band": "A",
+      "focus_model": null,
+      "commercial_relevance": "HIGH",
+      "rationale": "GSC top-500 demand without a production buy link (rank 162, 58 impressions); fresh new-listing re-check after previous NO_LISTING_FOUND",
+      "previous_checkpoint": {
+        "dir": "output/phase130/live_checkpoints",
+        "decision": "NO_LISTING_FOUND",
+        "updated_at": "2026-12-20T18:28:26.434Z",
+        "plans": [
+          "0000 967 7232"
+        ]
+      },
+      "checkpoint_parts": {
+        "description": "Stihl Warning Pictogram Bg Waarschuwingspictogram Bg",
+        "category": "",
+        "models": [
+          "BG 86"
+        ]
+      }
+    },
+    {
+      "part_number": "42419671505",
+      "part_name": "Stihl Model Plate Bg 86 C",
+      "part_name_normalized": "Typeplaatje Bg 86 C",
+      "gsc_rank": 165,
+      "gsc_impressions": 58,
+      "gsc_clicks": 1,
+      "gsc_average_position": 6.206896551724138,
+      "gsc_queries": 12,
+      "model_families": [
+        "BG 86"
+      ],
+      "models": [
+        "BG 86"
+      ],
+      "priority_band": "A",
+      "focus_model": null,
+      "commercial_relevance": "HIGH",
+      "rationale": "GSC top-500 demand without a production buy link (rank 165, 58 impressions); fresh new-listing re-check after previous NO_LISTING_FOUND",
+      "previous_checkpoint": {
+        "dir": "output/phase130/live_checkpoints",
+        "decision": "NO_LISTING_FOUND",
+        "updated_at": "2026-12-20T18:28:38.590Z",
+        "plans": [
+          "4241 967 1505"
+        ]
+      },
+      "checkpoint_parts": {
+        "description": "Stihl Model Plate Bg 86 C Typeplaatje Bg 86 C",
+        "category": "",
+        "models": [
+          "BG 86"
+        ]
+      }
+    },
+    {
+      "part_number": "41197186310",
+      "part_name": "Stihl Slide",
+      "part_name_normalized": "Schuif",
+      "gsc_rank": 169,
+      "gsc_impressions": 49,
+      "gsc_clicks": 1,
+      "gsc_average_position": 9.326530612244898,
+      "gsc_queries": 25,
+      "model_families": [
+        "FS 100",
+        "FS 106",
+        "FS 25",
+        "FS 300",
+        "FS 36",
+        "FS 72",
+        "FS 80",
+        "FS 90",
+        "KM 111"
+      ],
+      "models": [
+        "FS 100",
+        "FS 100 RX",
+        "FS 106",
+        "FS 25",
+        "FS 300",
+        "FS 36",
+        "FS 72",
+        "FS 80",
+        "FS 90",
+        "KM 111"
+      ],
+      "priority_band": "A",
+      "focus_model": null,
+      "commercial_relevance": "HIGH",
+      "rationale": "GSC top-500 demand without a production buy link (rank 169, 49 impressions); fresh new-listing re-check after previous NO_LISTING_FOUND",
+      "previous_checkpoint": {
+        "dir": "output/phase130/live_checkpoints",
+        "decision": "NO_LISTING_FOUND",
+        "updated_at": "2026-12-20T18:28:54.474Z",
+        "plans": [
+          "4119 718 6310"
+        ]
+      },
+      "checkpoint_parts": {
+        "description": "Stihl Slide Schuif",
+        "category": "",
+        "models": [
+          "FS 100",
+          "FS 100 RX",
+          "FS 106",
+          "FS 25",
+          "FS 300",
+          "FS 36",
+          "FS 72",
+          "FS 80",
+          "FS 90",
+          "KM 111"
+        ]
+      }
+    },
+    {
+      "part_number": "42411824201",
+      "part_name": "Stihl Detent Spring",
+      "part_name_normalized": "Vergrendelveer",
+      "gsc_rank": 171,
+      "gsc_impressions": 132,
+      "gsc_clicks": 0,
+      "gsc_average_position": 12.545454545454545,
+      "gsc_queries": 24,
+      "model_families": [
+        "BR 500",
+        "BR 550",
+        "BR 600",
+        "BR 800"
+      ],
+      "models": [
+        "BR 500",
+        "BR 550",
+        "BR 600",
+        "BR 800"
+      ],
+      "priority_band": "A",
+      "focus_model": null,
+      "commercial_relevance": "HIGH",
+      "rationale": "GSC top-500 demand without a production buy link (rank 171, 132 impressions); fresh new-listing re-check after previous REVIEW",
+      "previous_checkpoint": {
+        "dir": "output/phase130/live_checkpoints",
+        "decision": "REVIEW",
+        "updated_at": "2026-12-20T18:29:02.841Z",
+        "plans": [
+          "4241 182 4201"
+        ]
+      },
+      "checkpoint_parts": {
+        "description": "Stihl Detent Spring Vergrendelveer",
+        "category": "",
+        "models": [
+          "BR 500",
+          "BR 550",
+          "BR 600",
+          "BR 800"
+        ]
+      }
+    },
+    {
+      "part_number": "42821213300",
+      "part_name": "Stihl Throttle Shutter",
+      "part_name_normalized": "Gasklep",
+      "gsc_rank": 172,
+      "gsc_impressions": 132,
+      "gsc_clicks": 0,
+      "gsc_average_position": 12.545454545454545,
+      "gsc_queries": 24,
+      "model_families": [
+        "BR 500",
+        "BR 550",
+        "BR 600",
+        "BR 800"
+      ],
+      "models": [
+        "BR 500",
+        "BR 550",
+        "BR 600",
+        "BR 800"
+      ],
+      "priority_band": "A",
+      "focus_model": null,
+      "commercial_relevance": "HIGH",
+      "rationale": "GSC top-500 demand without a production buy link (rank 172, 132 impressions); fresh new-listing re-check after previous NO_LISTING_FOUND",
+      "previous_checkpoint": {
+        "dir": "output/phase130/live_checkpoints",
+        "decision": "NO_LISTING_FOUND",
+        "updated_at": "2026-12-20T18:29:06.430Z",
+        "plans": [
+          "4282 121 3300"
+        ]
+      },
+      "checkpoint_parts": {
+        "description": "Stihl Throttle Shutter Gasklep",
+        "category": "",
+        "models": [
+          "BR 500",
+          "BR 550",
+          "BR 600",
+          "BR 800"
+        ]
+      }
+    },
+    {
+      "part_number": "42821213500",
+      "part_name": "Stihl Throttle Lever",
+      "part_name_normalized": "Gashevel",
+      "gsc_rank": 173,
+      "gsc_impressions": 132,
+      "gsc_clicks": 0,
+      "gsc_average_position": 12.545454545454545,
+      "gsc_queries": 24,
+      "model_families": [
+        "BR 500",
+        "BR 550",
+        "BR 600",
+        "BR 800"
+      ],
+      "models": [
+        "BR 500",
+        "BR 550",
+        "BR 600",
+        "BR 800"
+      ],
+      "priority_band": "A",
+      "focus_model": null,
+      "commercial_relevance": "HIGH",
+      "rationale": "GSC top-500 demand without a production buy link (rank 173, 132 impressions); fresh new-listing re-check after previous NO_LISTING_FOUND",
+      "previous_checkpoint": {
+        "dir": "output/phase130/live_checkpoints",
+        "decision": "NO_LISTING_FOUND",
+        "updated_at": "2026-12-20T18:29:10.465Z",
+        "plans": [
+          "4282 121 3500"
+        ]
+      },
+      "checkpoint_parts": {
+        "description": "Stihl Throttle Lever Gashevel",
+        "category": "",
+        "models": [
+          "BR 500",
+          "BR 550",
+          "BR 600",
+          "BR 800"
+        ]
+      }
+    },
+    {
+      "part_number": "42821225000",
+      "part_name": "Stihl Spacer Sleeve",
+      "part_name_normalized": "Afstandshuls",
+      "gsc_rank": 175,
+      "gsc_impressions": 132,
+      "gsc_clicks": 0,
+      "gsc_average_position": 12.545454545454545,
+      "gsc_queries": 24,
+      "model_families": [
+        "BR 500",
+        "BR 550",
+        "BR 600",
+        "BR 800"
+      ],
+      "models": [
+        "BR 500",
+        "BR 550",
+        "BR 600",
+        "BR 800"
+      ],
+      "priority_band": "A",
+      "focus_model": null,
+      "commercial_relevance": "HIGH",
+      "rationale": "GSC top-500 demand without a production buy link (rank 175, 132 impressions); fresh new-listing re-check after previous NO_LISTING_FOUND",
+      "previous_checkpoint": {
+        "dir": "output/phase130/live_checkpoints",
+        "decision": "NO_LISTING_FOUND",
+        "updated_at": "2026-12-20T18:29:18.427Z",
+        "plans": [
+          "4282 122 5000"
+        ]
+      },
+      "checkpoint_parts": {
+        "description": "Stihl Spacer Sleeve Afstandshuls",
+        "category": "",
+        "models": [
+          "BR 500",
+          "BR 550",
+          "BR 600",
+          "BR 800"
+        ]
+      }
+    },
+    {
+      "part_number": "42821226707",
+      "part_name": "Stihl High Speed Screw",
+      "part_name_normalized": "H-stelschroef (volgas)",
+      "gsc_rank": 176,
+      "gsc_impressions": 132,
+      "gsc_clicks": 0,
+      "gsc_average_position": 12.545454545454545,
+      "gsc_queries": 24,
+      "model_families": [
+        "BR 500",
+        "BR 550",
+        "BR 600",
+        "BR 800"
+      ],
+      "models": [
+        "BR 500",
+        "BR 550",
+        "BR 600",
+        "BR 800"
+      ],
+      "priority_band": "A",
+      "focus_model": null,
+      "commercial_relevance": "HIGH",
+      "rationale": "GSC top-500 demand without a production buy link (rank 176, 132 impressions); fresh new-listing re-check after previous NO_LISTING_FOUND",
+      "previous_checkpoint": {
+        "dir": "output/phase130/live_checkpoints",
+        "decision": "NO_LISTING_FOUND",
+        "updated_at": "2026-12-20T18:29:22.444Z",
+        "plans": [
+          "4282 122 6707"
+        ]
+      },
+      "checkpoint_parts": {
+        "description": "Stihl High Speed Screw H-stelschroef (volgas)",
+        "category": "",
+        "models": [
+          "BR 500",
+          "BR 550",
+          "BR 600",
+          "BR 800"
+        ]
+      }
+    },
+    {
+      "part_number": "42827109300",
+      "part_name": "Stihl Wing Screw",
+      "part_name_normalized": "Vleugelschroef",
+      "gsc_rank": 179,
+      "gsc_impressions": 132,
+      "gsc_clicks": 0,
+      "gsc_average_position": 12.545454545454545,
+      "gsc_queries": 24,
+      "model_families": [
+        "BR 500",
+        "BR 550",
+        "BR 600",
+        "BR 800"
+      ],
+      "models": [
+        "BR 500",
+        "BR 550",
+        "BR 600",
+        "BR 800"
+      ],
+      "priority_band": "A",
+      "focus_model": null,
+      "commercial_relevance": "HIGH",
+      "rationale": "GSC top-500 demand without a production buy link (rank 179, 132 impressions); fresh new-listing re-check after previous REVIEW",
+      "previous_checkpoint": {
+        "dir": "output/phase130/live_checkpoints",
+        "decision": "REVIEW",
+        "updated_at": "2026-12-20T18:29:35.027Z",
+        "plans": [
+          "4282 710 9300"
+        ]
+      },
+      "checkpoint_parts": {
+        "description": "Stihl Wing Screw Vleugelschroef",
+        "category": "",
+        "models": [
+          "BR 500",
+          "BR 550",
+          "BR 600",
+          "BR 800"
+        ]
+      }
+    },
+    {
+      "part_number": "42827900301",
+      "part_name": "Stihl Handle",
+      "part_name_normalized": "Handgreep",
+      "gsc_rank": 180,
+      "gsc_impressions": 132,
+      "gsc_clicks": 0,
+      "gsc_average_position": 12.545454545454545,
+      "gsc_queries": 24,
+      "model_families": [
+        "BR 500",
+        "BR 550",
+        "BR 600",
+        "BR 800"
+      ],
+      "models": [
+        "BR 500",
+        "BR 550",
+        "BR 600",
+        "BR 800"
+      ],
+      "priority_band": "A",
+      "focus_model": null,
+      "commercial_relevance": "HIGH",
+      "rationale": "GSC top-500 demand without a production buy link (rank 180, 132 impressions); fresh new-listing re-check after previous REVIEW",
+      "previous_checkpoint": {
+        "dir": "output/phase130/live_checkpoints",
+        "decision": "REVIEW",
+        "updated_at": "2026-12-20T18:29:39.286Z",
+        "plans": [
+          "4282 790 0301"
+        ]
+      },
+      "checkpoint_parts": {
+        "description": "Stihl Handle Handgreep",
+        "category": "",
+        "models": [
+          "BR 500",
+          "BR 550",
+          "BR 600",
+          "BR 800"
+        ]
+      }
+    },
+    {
+      "part_number": "42827910900",
+      "part_name": "Stihl Clamp",
+      "part_name_normalized": "Klem",
+      "gsc_rank": 181,
+      "gsc_impressions": 132,
+      "gsc_clicks": 0,
+      "gsc_average_position": 12.545454545454545,
+      "gsc_queries": 24,
+      "model_families": [
+        "BR 500",
+        "BR 550",
+        "BR 600",
+        "BR 800"
+      ],
+      "models": [
+        "BR 500",
+        "BR 550",
+        "BR 600",
+        "BR 800"
+      ],
+      "priority_band": "A",
+      "focus_model": null,
+      "commercial_relevance": "HIGH",
+      "rationale": "GSC top-500 demand without a production buy link (rank 181, 132 impressions); fresh new-listing re-check after previous NO_LISTING_FOUND",
+      "previous_checkpoint": {
+        "dir": "output/phase130/live_checkpoints",
+        "decision": "NO_LISTING_FOUND",
+        "updated_at": "2026-12-20T18:29:42.750Z",
+        "plans": [
+          "4282 791 0900"
+        ]
+      },
+      "checkpoint_parts": {
+        "description": "Stihl Clamp Klem",
+        "category": "",
+        "models": [
+          "BR 500",
+          "BR 550",
+          "BR 600",
+          "BR 800"
+        ]
+      }
+    },
+    {
+      "part_number": "42827910901",
+      "part_name": "Stihl Clamp",
+      "part_name_normalized": "Klem",
+      "gsc_rank": 182,
+      "gsc_impressions": 132,
+      "gsc_clicks": 0,
+      "gsc_average_position": 12.545454545454545,
+      "gsc_queries": 24,
+      "model_families": [
+        "BR 500",
+        "BR 550",
+        "BR 600",
+        "BR 800"
+      ],
+      "models": [
+        "BR 500",
+        "BR 550",
+        "BR 600",
+        "BR 800"
+      ],
+      "priority_band": "A",
+      "focus_model": null,
+      "commercial_relevance": "HIGH",
+      "rationale": "GSC top-500 demand without a production buy link (rank 182, 132 impressions); fresh new-listing re-check after previous NO_LISTING_FOUND",
+      "previous_checkpoint": {
+        "dir": "output/phase130/live_checkpoints",
+        "decision": "NO_LISTING_FOUND",
+        "updated_at": "2026-12-20T18:29:46.707Z",
+        "plans": [
+          "4282 791 0901"
+        ]
+      },
+      "checkpoint_parts": {
+        "description": "Stihl Clamp Klem",
+        "category": "",
+        "models": [
+          "BR 500",
+          "BR 550",
+          "BR 600",
+          "BR 800"
+        ]
+      }
+    },
+    {
+      "part_number": "42827917300",
+      "part_name": "Stihl Plug",
+      "part_name_normalized": "Afsluitstop",
+      "gsc_rank": 183,
+      "gsc_impressions": 132,
+      "gsc_clicks": 0,
+      "gsc_average_position": 12.545454545454545,
+      "gsc_queries": 24,
+      "model_families": [
+        "BR 500",
+        "BR 550",
+        "BR 600",
+        "BR 800"
+      ],
+      "models": [
+        "BR 500",
+        "BR 550",
+        "BR 600",
+        "BR 800"
+      ],
+      "priority_band": "A",
+      "focus_model": null,
+      "commercial_relevance": "HIGH",
+      "rationale": "GSC top-500 demand without a production buy link (rank 183, 132 impressions); fresh new-listing re-check after previous NO_LISTING_FOUND",
+      "previous_checkpoint": {
+        "dir": "output/phase130/live_checkpoints",
+        "decision": "NO_LISTING_FOUND",
+        "updated_at": "2026-12-20T18:29:50.718Z",
+        "plans": [
+          "4282 791 7300"
+        ]
+      },
+      "checkpoint_parts": {
+        "description": "Stihl Plug Afsluitstop",
+        "category": "",
+        "models": [
+          "BR 500",
+          "BR 550",
+          "BR 600",
+          "BR 800"
+        ]
+      }
+    },
+    {
+      "part_number": "41341214702",
+      "part_name": "Stihl Metering Diaphragm",
+      "part_name_normalized": "Regelmembraan",
+      "gsc_rank": 185,
+      "gsc_impressions": 131,
+      "gsc_clicks": 0,
+      "gsc_average_position": 12.610687022900763,
+      "gsc_queries": 23,
+      "model_families": [
+        "BR 500",
+        "BR 600",
+        "BR 800"
+      ],
+      "models": [
+        "BR 500",
+        "BR 600",
+        "BR 800"
+      ],
+      "priority_band": "A",
+      "focus_model": null,
+      "commercial_relevance": "HIGH",
+      "rationale": "GSC top-500 demand without a production buy link (rank 185, 131 impressions); fresh new-listing re-check after previous NO_LISTING_FOUND",
+      "previous_checkpoint": {
+        "dir": "output/phase130/live_checkpoints",
+        "decision": "NO_LISTING_FOUND",
+        "updated_at": "2026-12-20T18:29:58.859Z",
+        "plans": [
+          "4134 121 4702"
+        ]
+      },
+      "checkpoint_parts": {
+        "description": "Stihl Metering Diaphragm Regelmembraan",
+        "category": "",
+        "models": [
+          "BR 500",
+          "BR 600",
+          "BR 800"
+        ]
+      }
+    },
+    {
+      "part_number": "41341290905",
+      "part_name": "Stihl Gasket",
+      "part_name_normalized": "Pakking",
+      "gsc_rank": 186,
+      "gsc_impressions": 131,
+      "gsc_clicks": 0,
+      "gsc_average_position": 12.610687022900763,
+      "gsc_queries": 23,
+      "model_families": [
+        "BR 500",
+        "BR 600",
+        "BR 800"
+      ],
+      "models": [
+        "BR 500",
+        "BR 600",
+        "BR 800"
+      ],
+      "priority_band": "A",
+      "focus_model": null,
+      "commercial_relevance": "HIGH",
+      "rationale": "GSC top-500 demand without a production buy link (rank 186, 131 impressions); fresh new-listing re-check after previous NO_LISTING_FOUND",
+      "previous_checkpoint": {
+        "dir": "output/phase130/live_checkpoints",
+        "decision": "NO_LISTING_FOUND",
+        "updated_at": "2026-12-20T18:30:02.945Z",
+        "plans": [
+          "4134 129 0905"
+        ]
+      },
+      "checkpoint_parts": {
+        "description": "Stihl Gasket Pakking",
+        "category": "",
+        "models": [
+          "BR 500",
+          "BR 600",
+          "BR 800"
+        ]
+      }
+    },
+    {
+      "part_number": "42831207100",
+      "part_name": "Stihl Throttle Shaft With Lever",
+      "part_name_normalized": "Gasklepas met hevel",
+      "gsc_rank": 187,
+      "gsc_impressions": 131,
+      "gsc_clicks": 0,
+      "gsc_average_position": 12.610687022900763,
+      "gsc_queries": 23,
+      "model_families": [
+        "BR 500",
+        "BR 600",
+        "BR 800"
+      ],
+      "models": [
+        "BR 500",
+        "BR 600",
+        "BR 800"
+      ],
+      "priority_band": "A",
+      "focus_model": null,
+      "commercial_relevance": "HIGH",
+      "rationale": "GSC top-500 demand without a production buy link (rank 187, 131 impressions); fresh new-listing re-check after previous NO_LISTING_FOUND",
+      "previous_checkpoint": {
+        "dir": "output/phase130/live_checkpoints",
+        "decision": "NO_LISTING_FOUND",
+        "updated_at": "2026-12-20T18:30:06.850Z",
+        "plans": [
+          "4283 120 7100"
+        ]
+      },
+      "checkpoint_parts": {
+        "description": "Stihl Throttle Shaft With Lever Gasklepas met hevel",
+        "category": "",
+        "models": [
+          "BR 500",
+          "BR 600",
+          "BR 800"
+        ]
+      }
+    },
+    {
+      "part_number": "42831209700",
+      "part_name": "Stihl Pump Piston Kit",
+      "part_name_normalized": "Pompzuigerset",
+      "gsc_rank": 188,
+      "gsc_impressions": 131,
+      "gsc_clicks": 0,
+      "gsc_average_position": 12.610687022900763,
+      "gsc_queries": 23,
+      "model_families": [
+        "BR 500",
+        "BR 600",
+        "BR 800"
+      ],
+      "models": [
+        "BR 500",
+        "BR 600",
+        "BR 800"
+      ],
+      "priority_band": "A",
+      "focus_model": null,
+      "commercial_relevance": "HIGH",
+      "rationale": "GSC top-500 demand without a production buy link (rank 188, 131 impressions); fresh new-listing re-check after previous NO_LISTING_FOUND",
+      "previous_checkpoint": {
+        "dir": "output/phase130/live_checkpoints",
+        "decision": "NO_LISTING_FOUND",
+        "updated_at": "2026-12-20T18:30:10.721Z",
+        "plans": [
+          "4283 120 9700"
+        ]
+      },
+      "checkpoint_parts": {
+        "description": "Stihl Pump Piston Kit Pompzuigerset",
+        "category": "",
+        "models": [
+          "BR 500",
+          "BR 600",
+          "BR 800"
+        ]
+      }
+    },
+    {
+      "part_number": "42831223000",
+      "part_name": "Stihl Spring",
+      "part_name_normalized": "Veer",
+      "gsc_rank": 189,
+      "gsc_impressions": 131,
+      "gsc_clicks": 0,
+      "gsc_average_position": 12.610687022900763,
+      "gsc_queries": 23,
+      "model_families": [
+        "BR 500",
+        "BR 600",
+        "BR 800"
+      ],
+      "models": [
+        "BR 500",
+        "BR 600",
+        "BR 800"
+      ],
+      "priority_band": "A",
+      "focus_model": null,
+      "commercial_relevance": "HIGH",
+      "rationale": "GSC top-500 demand without a production buy link (rank 189, 131 impressions); fresh new-listing re-check after previous NO_LISTING_FOUND",
+      "previous_checkpoint": {
+        "dir": "output/phase130/live_checkpoints",
+        "decision": "NO_LISTING_FOUND",
+        "updated_at": "2026-12-20T18:30:14.710Z",
+        "plans": [
+          "4283 122 3000"
+        ]
+      },
+      "checkpoint_parts": {
+        "description": "Stihl Spring Veer",
+        "category": "",
+        "models": [
+          "BR 500",
+          "BR 600",
+          "BR 800"
+        ]
+      }
+    },
+    {
+      "part_number": "42831229100",
+      "part_name": "Stihl Bushing",
+      "part_name_normalized": "Bus",
+      "gsc_rank": 190,
+      "gsc_impressions": 131,
+      "gsc_clicks": 0,
+      "gsc_average_position": 12.610687022900763,
+      "gsc_queries": 23,
+      "model_families": [
+        "BR 500",
+        "BR 600",
+        "BR 800"
+      ],
+      "models": [
+        "BR 500",
+        "BR 600",
+        "BR 800"
+      ],
+      "priority_band": "A",
+      "focus_model": null,
+      "commercial_relevance": "HIGH",
+      "rationale": "GSC top-500 demand without a production buy link (rank 190, 131 impressions); fresh new-listing re-check after previous NO_LISTING_FOUND",
+      "previous_checkpoint": {
+        "dir": "output/phase130/live_checkpoints",
+        "decision": "NO_LISTING_FOUND",
+        "updated_at": "2026-12-20T18:30:18.722Z",
+        "plans": [
+          "4283 122 9100"
+        ]
+      },
+      "checkpoint_parts": {
+        "description": "Stihl Bushing Bus",
+        "category": "",
+        "models": [
+          "BR 500",
+          "BR 600",
+          "BR 800"
+        ]
+      }
+    },
+    {
+      "part_number": "42821824300",
+      "part_name": "Stihl Cam",
+      "part_name_normalized": "Nok",
+      "gsc_rank": 192,
+      "gsc_impressions": 121,
+      "gsc_clicks": 0,
+      "gsc_average_position": 13.016528925619834,
+      "gsc_queries": 19,
+      "model_families": [
+        "BR 500",
+        "BR 550",
+        "BR 600"
+      ],
+      "models": [
+        "BR 500",
+        "BR 550",
+        "BR 600"
+      ],
+      "priority_band": "A",
+      "focus_model": null,
+      "commercial_relevance": "HIGH",
+      "rationale": "GSC top-500 demand without a production buy link (rank 192, 121 impressions); fresh new-listing re-check after previous NO_LISTING_FOUND",
+      "previous_checkpoint": {
+        "dir": "output/phase130/live_checkpoints",
+        "decision": "NO_LISTING_FOUND",
+        "updated_at": "2026-12-20T18:30:26.904Z",
+        "plans": [
+          "4282 182 4300"
+        ]
+      },
+      "checkpoint_parts": {
+        "description": "Stihl Cam Nok",
+        "category": "",
+        "models": [
+          "BR 500",
+          "BR 550",
+          "BR 600"
+        ]
+      }
+    },
+    {
+      "part_number": "11280807500",
+      "part_name": "Stihl Cover Plate",
+      "part_name_normalized": "Afdekplaat",
+      "gsc_rank": 194,
+      "gsc_impressions": 112,
+      "gsc_clicks": 0,
+      "gsc_average_position": 9.196428571428571,
+      "gsc_queries": 11,
+      "model_families": [
+        "MS 440",
+        "MS 460"
+      ],
+      "models": [
+        "MS 440",
+        "MS 460 / 046 Magnum",
+        "MS 460"
+      ],
+      "priority_band": "A",
+      "focus_model": null,
+      "commercial_relevance": "HIGH",
+      "rationale": "GSC top-500 demand without a production buy link (rank 194, 112 impressions); fresh new-listing re-check after previous REVIEW",
+      "previous_checkpoint": {
+        "dir": "output/phase130/live_checkpoints",
+        "decision": "REVIEW",
+        "updated_at": "2026-12-20T18:30:35.249Z",
+        "plans": [
+          "1128 080 7500"
+        ]
+      },
+      "checkpoint_parts": {
+        "description": "Stihl Cover Plate Afdekplaat",
+        "category": "",
+        "models": [
+          "MS 440",
+          "MS 460 / 046 Magnum",
+          "MS 460"
+        ]
+      }
+    },
+    {
+      "part_number": "11280848301",
+      "part_name": "Stihl Reflector Foil",
+      "part_name_normalized": "Reflectiefolie",
+      "gsc_rank": 195,
+      "gsc_impressions": 112,
+      "gsc_clicks": 0,
+      "gsc_average_position": 9.196428571428571,
+      "gsc_queries": 11,
+      "model_families": [
+        "MS 440",
+        "MS 460"
+      ],
+      "models": [
+        "MS 440",
+        "MS 460 / 046 Magnum",
+        "MS 460"
+      ],
+      "priority_band": "A",
+      "focus_model": null,
+      "commercial_relevance": "HIGH",
+      "rationale": "GSC top-500 demand without a production buy link (rank 195, 112 impressions); fresh new-listing re-check after previous NO_LISTING_FOUND",
+      "previous_checkpoint": {
+        "dir": "output/phase130/live_checkpoints",
+        "decision": "NO_LISTING_FOUND",
+        "updated_at": "2026-12-20T18:30:38.752Z",
+        "plans": [
+          "1128 084 8301"
+        ]
+      },
+      "checkpoint_parts": {
+        "description": "Stihl Reflector Foil Reflectiefolie",
+        "category": "",
+        "models": [
+          "MS 440",
+          "MS 460 / 046 Magnum",
+          "MS 460"
+        ]
+      }
+    },
+    {
+      "part_number": "11281215602",
+      "part_name": "Stihl Fixed Jet 0.70",
+      "part_name_normalized": "Vaste sproeier 0.70",
+      "gsc_rank": 196,
+      "gsc_impressions": 112,
+      "gsc_clicks": 0,
+      "gsc_average_position": 9.196428571428571,
+      "gsc_queries": 11,
+      "model_families": [
+        "MS 440",
+        "MS 460"
+      ],
+      "models": [
+        "MS 440",
+        "MS 460 / 046 Magnum",
+        "MS 460"
+      ],
+      "priority_band": "A",
+      "focus_model": null,
+      "commercial_relevance": "HIGH",
+      "rationale": "GSC top-500 demand without a production buy link (rank 196, 112 impressions); fresh new-listing re-check after previous NO_LISTING_FOUND",
+      "previous_checkpoint": {
+        "dir": "output/phase130/live_checkpoints",
+        "decision": "NO_LISTING_FOUND",
+        "updated_at": "2026-12-20T18:30:42.737Z",
+        "plans": [
+          "1128 121 5602"
+        ]
+      },
+      "checkpoint_parts": {
+        "description": "Stihl Fixed Jet 0.70 Vaste sproeier 0.70",
+        "category": "",
+        "models": [
+          "MS 440",
+          "MS 460 / 046 Magnum",
+          "MS 460"
+        ]
+      }
+    },
+    {
+      "part_number": "11281621000",
+      "part_name": "Stihl Cover Washer 43Mm / 1 3/4\"",
+      "part_name_normalized": "Afdekring 43 mm / 1 3/4\"",
+      "gsc_rank": 197,
+      "gsc_impressions": 112,
+      "gsc_clicks": 0,
+      "gsc_average_position": 9.196428571428571,
+      "gsc_queries": 11,
+      "model_families": [
+        "MS 440",
+        "MS 460"
+      ],
+      "models": [
+        "MS 440",
+        "MS 460 / 046 Magnum",
+        "MS 460"
+      ],
+      "priority_band": "A",
+      "focus_model": null,
+      "commercial_relevance": "HIGH",
+      "rationale": "GSC top-500 demand without a production buy link (rank 197, 112 impressions); fresh new-listing re-check after previous REVIEW",
+      "previous_checkpoint": {
+        "dir": "output/phase130/live_checkpoints",
+        "decision": "REVIEW",
+        "updated_at": "2026-12-20T18:30:46.734Z",
+        "plans": [
+          "1128 162 1000"
+        ]
+      },
+      "checkpoint_parts": {
+        "description": "Stihl Cover Washer 43Mm / 1 3/4\" Afdekring 43 mm / 1 3/4\"",
+        "category": "",
+        "models": [
+          "MS 440",
+          "MS 460 / 046 Magnum",
+          "MS 460"
+        ]
+      }
+    },
+    {
+      "part_number": "41167924300",
+      "part_name": "Stihl Clamping Wire",
+      "part_name_normalized": "Klembeugel",
+      "gsc_rank": 203,
+      "gsc_impressions": 47,
+      "gsc_clicks": 1,
+      "gsc_average_position": 9.319148936170214,
+      "gsc_queries": 23,
+      "model_families": [
+        "FS 100",
+        "FS 106",
+        "FS 25",
+        "FS 300",
+        "FS 460",
+        "FS 80",
+        "FS 90"
+      ],
+      "models": [
+        "FS 100",
+        "FS 100 RX",
+        "FS 106",
+        "FS 25",
+        "FS 300",
+        "FS 460 C-EM",
+        "FS 80",
+        "FS 90",
+        "FS 460"
+      ],
+      "priority_band": "A",
+      "focus_model": null,
+      "commercial_relevance": "HIGH",
+      "rationale": "GSC top-500 demand without a production buy link (rank 203, 47 impressions); fresh new-listing re-check after previous NO_LISTING_FOUND",
+      "previous_checkpoint": {
+        "dir": "output/phase130/live_checkpoints",
+        "decision": "NO_LISTING_FOUND",
+        "updated_at": "2026-12-20T18:31:10.681Z",
+        "plans": [
+          "4116 792 4300"
+        ]
+      },
+      "checkpoint_parts": {
+        "description": "Stihl Clamping Wire Klembeugel",
+        "category": "",
+        "models": [
+          "FS 100",
+          "FS 100 RX",
+          "FS 106",
+          "FS 25",
+          "FS 300",
+          "FS 460 C-EM",
+          "FS 80",
+          "FS 90",
+          "FS 460"
+        ]
+      }
+    },
+    {
+      "part_number": "41801227100",
+      "part_name": "Stihl Screw",
+      "part_name_normalized": "Schroef",
+      "gsc_rank": 204,
+      "gsc_impressions": 121,
+      "gsc_clicks": 0,
+      "gsc_average_position": 13.016528925619834,
+      "gsc_queries": 19,
+      "model_families": [
+        "BR 500",
+        "BR 550",
+        "BR 600"
+      ],
+      "models": [
+        "BR 500",
+        "BR 550",
+        "BR 600"
+      ],
+      "priority_band": "A",
+      "focus_model": null,
+      "commercial_relevance": "HIGH",
+      "rationale": "GSC top-500 demand without a production buy link (rank 204, 121 impressions); fresh new-listing re-check after previous REVIEW",
+      "previous_checkpoint": {
+        "dir": "output/phase130/live_checkpoints",
+        "decision": "REVIEW",
+        "updated_at": "2026-12-20T18:31:15.684Z",
+        "plans": [
+          "4180 122 7100"
+        ]
+      },
+      "checkpoint_parts": {
+        "description": "Stihl Screw Schroef",
+        "category": "",
+        "models": [
+          "BR 500",
+          "BR 550",
+          "BR 600"
+        ]
+      }
+    },
+    {
+      "part_number": "42821226800",
+      "part_name": "Stihl Low Speed Screw",
+      "part_name_normalized": "L-stelschroef (stationair)",
+      "gsc_rank": 206,
+      "gsc_impressions": 121,
+      "gsc_clicks": 0,
+      "gsc_average_position": 13.016528925619834,
+      "gsc_queries": 19,
+      "model_families": [
+        "BR 500",
+        "BR 550",
+        "BR 600"
+      ],
+      "models": [
+        "BR 500",
+        "BR 550",
+        "BR 600"
+      ],
+      "priority_band": "A",
+      "focus_model": null,
+      "commercial_relevance": "HIGH",
+      "rationale": "GSC top-500 demand without a production buy link (rank 206, 121 impressions); fresh new-listing re-check after previous NO_LISTING_FOUND",
+      "previous_checkpoint": {
+        "dir": "output/phase130/live_checkpoints",
+        "decision": "NO_LISTING_FOUND",
+        "updated_at": "2026-12-20T18:31:23.109Z",
+        "plans": [
+          "4282 122 6800"
+        ]
+      },
+      "checkpoint_parts": {
+        "description": "Stihl Low Speed Screw L-stelschroef (stationair)",
+        "category": "",
+        "models": [
+          "BR 500",
+          "BR 550",
+          "BR 600"
+        ]
+      }
+    },
+    {
+      "part_number": "42821412900",
+      "part_name": "Stihl Cover",
+      "part_name_normalized": "Kap",
+      "gsc_rank": 207,
+      "gsc_impressions": 121,
+      "gsc_clicks": 0,
+      "gsc_average_position": 13.016528925619834,
+      "gsc_queries": 19,
+      "model_families": [
+        "BR 500",
+        "BR 550",
+        "BR 600"
+      ],
+      "models": [
+        "BR 500",
+        "BR 550",
+        "BR 600"
+      ],
+      "priority_band": "A",
+      "focus_model": null,
+      "commercial_relevance": "HIGH",
+      "rationale": "GSC top-500 demand without a production buy link (rank 207, 121 impressions); fresh new-listing re-check after previous REVIEW",
+      "previous_checkpoint": {
+        "dir": "output/phase130/live_checkpoints",
+        "decision": "REVIEW",
+        "updated_at": "2026-12-20T18:31:27.911Z",
+        "plans": [
+          "4282 141 2900"
+        ]
+      },
+      "checkpoint_parts": {
+        "description": "Stihl Cover Kap",
+        "category": "",
+        "models": [
+          "BR 500",
+          "BR 550",
+          "BR 600"
+        ]
+      }
+    },
+    {
+      "part_number": "42821827801",
+      "part_name": "Stihl Sleeve",
+      "part_name_normalized": "Huls",
+      "gsc_rank": 209,
+      "gsc_impressions": 121,
+      "gsc_clicks": 0,
+      "gsc_average_position": 13.016528925619834,
+      "gsc_queries": 19,
+      "model_families": [
+        "BR 500",
+        "BR 550",
+        "BR 600"
+      ],
+      "models": [
+        "BR 500",
+        "BR 550",
+        "BR 600"
+      ],
+      "priority_band": "A",
+      "focus_model": null,
+      "commercial_relevance": "HIGH",
+      "rationale": "GSC top-500 demand without a production buy link (rank 209, 121 impressions); fresh new-listing re-check after previous REVIEW",
+      "previous_checkpoint": {
+        "dir": "output/phase130/live_checkpoints",
+        "decision": "REVIEW",
+        "updated_at": "2026-12-20T18:31:35.747Z",
+        "plans": [
+          "4282 182 7801"
+        ]
+      },
+      "checkpoint_parts": {
+        "description": "Stihl Sleeve Huls",
+        "category": "",
+        "models": [
+          "BR 500",
+          "BR 550",
+          "BR 600"
+        ]
+      }
+    },
+    {
+      "part_number": "42827900302",
+      "part_name": "Stihl Handle",
+      "part_name_normalized": "Handgreep",
+      "gsc_rank": 216,
+      "gsc_impressions": 121,
+      "gsc_clicks": 0,
+      "gsc_average_position": 13.016528925619834,
+      "gsc_queries": 19,
+      "model_families": [
+        "BR 500",
+        "BR 550",
+        "BR 600"
+      ],
+      "models": [
+        "BR 500",
+        "BR 550",
+        "BR 600"
+      ],
+      "priority_band": "A",
+      "focus_model": null,
+      "commercial_relevance": "HIGH",
+      "rationale": "GSC top-500 demand without a production buy link (rank 216, 121 impressions); fresh new-listing re-check after previous REVIEW",
+      "previous_checkpoint": {
+        "dir": "output/phase130/live_checkpoints",
+        "decision": "REVIEW",
+        "updated_at": "2026-12-20T18:31:55.652Z",
+        "plans": [
+          "4282 790 0302"
+        ]
+      },
+      "checkpoint_parts": {
+        "description": "Stihl Handle Handgreep",
+        "category": "",
+        "models": [
+          "BR 500",
+          "BR 550",
+          "BR 600"
+        ]
+      }
+    },
+    {
+      "part_number": "96459458645",
+      "part_name": "Stihl O-Ring A 85.32X3.53",
+      "part_name_normalized": "O-Ring A 85.32x3.53",
+      "gsc_rank": 217,
+      "gsc_impressions": 121,
+      "gsc_clicks": 0,
+      "gsc_average_position": 13.016528925619834,
+      "gsc_queries": 19,
+      "model_families": [
+        "BR 500",
+        "BR 550",
+        "BR 600"
+      ],
+      "models": [
+        "BR 500",
+        "BR 550",
+        "BR 600"
+      ],
+      "priority_band": "A",
+      "focus_model": null,
+      "commercial_relevance": "HIGH",
+      "rationale": "GSC top-500 demand without a production buy link (rank 217, 121 impressions); fresh new-listing re-check after previous NO_LISTING_FOUND",
+      "previous_checkpoint": {
+        "dir": "output/phase130/live_checkpoints",
+        "decision": "NO_LISTING_FOUND",
+        "updated_at": "2026-12-20T18:31:59.400Z",
+        "plans": [
+          "9645 945 8645"
+        ]
+      },
+      "checkpoint_parts": {
+        "description": "Stihl O-Ring A 85.32X3.53 O-Ring A 85.32x3.53",
+        "category": "",
+        "models": [
+          "BR 500",
+          "BR 550",
+          "BR 600"
+        ]
+      }
+    },
+    {
+      "part_number": "41197924305",
+      "part_name": "Stihl Clamping Wire",
+      "part_name_normalized": "Klembeugel",
+      "gsc_rank": 218,
+      "gsc_impressions": 44,
+      "gsc_clicks": 1,
+      "gsc_average_position": 9.409090909090908,
+      "gsc_queries": 21,
+      "model_families": [
+        "FS 100",
+        "FS 106",
+        "FS 25",
+        "FS 460",
+        "FS 66",
+        "FS 80",
+        "FS 90"
+      ],
+      "models": [
+        "FS 100",
+        "FS 100 RX",
+        "FS 106",
+        "FS 25",
+        "FS 460 C-EM",
+        "FS 66",
+        "FS 80",
+        "FS 90",
+        "FS 460"
+      ],
+      "priority_band": "A",
+      "focus_model": null,
+      "commercial_relevance": "HIGH",
+      "rationale": "GSC top-500 demand without a production buy link (rank 218, 44 impressions); fresh new-listing re-check after previous NO_LISTING_FOUND",
+      "previous_checkpoint": {
+        "dir": "output/phase130/live_checkpoints",
+        "decision": "NO_LISTING_FOUND",
+        "updated_at": "2026-12-20T18:32:03.436Z",
+        "plans": [
+          "4119 792 4305"
+        ]
+      },
+      "checkpoint_parts": {
+        "description": "Stihl Clamping Wire Klembeugel",
+        "category": "",
+        "models": [
+          "FS 100",
+          "FS 100 RX",
+          "FS 106",
+          "FS 25",
+          "FS 460 C-EM",
+          "FS 66",
+          "FS 80",
+          "FS 90",
+          "FS 460"
+        ]
+      }
+    },
+    {
+      "part_number": "42820300411",
+      "part_name": "Stihl Crankshaft",
+      "part_name_normalized": "Krukas",
+      "gsc_rank": 219,
+      "gsc_impressions": 120,
+      "gsc_clicks": 0,
+      "gsc_average_position": 13.091666666666667,
+      "gsc_queries": 18,
+      "model_families": [
+        "BR 500",
+        "BR 600"
+      ],
+      "models": [
+        "BR 500",
+        "BR 600"
+      ],
+      "priority_band": "A",
+      "focus_model": null,
+      "commercial_relevance": "HIGH",
+      "rationale": "GSC top-500 demand without a production buy link (rank 219, 120 impressions); fresh new-listing re-check after previous NO_LISTING_FOUND",
+      "previous_checkpoint": {
+        "dir": "output/phase130/live_checkpoints",
+        "decision": "NO_LISTING_FOUND",
+        "updated_at": "2026-12-20T18:32:07.433Z",
+        "plans": [
+          "4282 030 0411"
+        ]
+      },
+      "checkpoint_parts": {
+        "description": "Stihl Crankshaft Krukas",
+        "category": "",
+        "models": [
+          "BR 500",
+          "BR 600"
+        ]
+      }
+    },
+    {
+      "part_number": "90223190340",
+      "part_name": "Stihl Spline Screw Is-M3X8-8.8",
+      "part_name_normalized": "Torx-schroef IS-M3x8-8.8",
+      "gsc_rank": 221,
+      "gsc_impressions": 106,
+      "gsc_clicks": 0,
+      "gsc_average_position": 10.830188679245284,
+      "gsc_queries": 31,
+      "model_families": [
+        "FS 460",
+        "MS 201",
+        "MS 362"
+      ],
+      "models": [
+        "FS 460 C-EM",
+        "MS 201 TC-M",
+        "MS 362",
+        "MS 362 C-M",
+        "FS 460",
+        "MS 201"
+      ],
+      "priority_band": "A",
+      "focus_model": null,
+      "commercial_relevance": "HIGH",
+      "rationale": "GSC top-500 demand without a production buy link (rank 221, 106 impressions); fresh new-listing re-check after previous NO_LISTING_FOUND",
+      "previous_checkpoint": {
+        "dir": "output/phase130/live_checkpoints",
+        "decision": "NO_LISTING_FOUND",
+        "updated_at": "2026-12-20T18:32:15.316Z",
+        "plans": [
+          "9022 319 0340"
+        ]
+      },
+      "checkpoint_parts": {
+        "description": "Stihl Spline Screw Is-M3X8-8.8 Torx-schroef IS-M3x8-8.8",
+        "category": "",
+        "models": [
+          "FS 460 C-EM",
+          "MS 201 TC-M",
+          "MS 362",
+          "MS 362 C-M",
+          "FS 460",
+          "MS 201"
+        ]
+      }
+    },
+    {
+      "part_number": "00009677251",
+      "part_name": "Stihl Warning Pictogram Qs",
+      "part_name_normalized": "Waarschuwingspictogram QS",
+      "gsc_rank": 226,
+      "gsc_impressions": 109,
+      "gsc_clicks": 0,
+      "gsc_average_position": 13.46788990825688,
+      "gsc_queries": 27,
+      "model_families": [
+        "MS 261",
+        "MS 362"
+      ],
+      "models": [
+        "MS 261",
+        "MS 261 C-M",
+        "MS 362",
+        "MS 362 C-M"
+      ],
+      "priority_band": "A",
+      "focus_model": null,
+      "commercial_relevance": "HIGH",
+      "rationale": "GSC top-500 demand without a production buy link (rank 226, 109 impressions); fresh new-listing re-check after previous NO_LISTING_FOUND",
+      "previous_checkpoint": {
+        "dir": "output/phase130/live_checkpoints",
+        "decision": "NO_LISTING_FOUND",
+        "updated_at": "2026-12-20T18:32:35.376Z",
+        "plans": [
+          "0000 967 7251"
+        ]
+      },
+      "checkpoint_parts": {
+        "description": "Stihl Warning Pictogram Qs Waarschuwingspictogram QS",
+        "category": "",
+        "models": [
+          "MS 261",
+          "MS 261 C-M",
+          "MS 362",
+          "MS 362 C-M"
+        ]
+      }
+    },
+    {
+      "part_number": "90225001051",
+      "part_name": "Stihl Spline Screw Is-M5X27",
+      "part_name_normalized": "Torx-schroef IS-M5x27",
+      "gsc_rank": 229,
+      "gsc_impressions": 109,
+      "gsc_clicks": 0,
+      "gsc_average_position": 13.46788990825688,
+      "gsc_queries": 27,
+      "model_families": [
+        "MS 261",
+        "MS 362"
+      ],
+      "models": [
+        "MS 261",
+        "MS 261 C-M",
+        "MS 362",
+        "MS 362 C-M"
+      ],
+      "priority_band": "A",
+      "focus_model": null,
+      "commercial_relevance": "HIGH",
+      "rationale": "GSC top-500 demand without a production buy link (rank 229, 109 impressions); fresh new-listing re-check after previous REVIEW",
+      "previous_checkpoint": {
+        "dir": "output/phase130/live_checkpoints",
+        "decision": "REVIEW",
+        "updated_at": "2026-12-20T18:32:47.454Z",
+        "plans": [
+          "9022 500 1051"
+        ]
+      },
+      "checkpoint_parts": {
+        "description": "Stihl Spline Screw Is-M5X27 Torx-schroef IS-M5x27",
+        "category": "",
+        "models": [
+          "MS 261",
+          "MS 261 C-M",
+          "MS 362",
+          "MS 362 C-M"
+        ]
+      }
+    },
+    {
+      "part_number": "42241227801",
+      "part_name": "Stihl Oval Head Screw",
+      "part_name_normalized": "Lenskopschroef",
+      "gsc_rank": 236,
+      "gsc_impressions": 109,
+      "gsc_clicks": 0,
+      "gsc_average_position": 10.091743119266056,
+      "gsc_queries": 22,
+      "model_families": [
+        "MS 362",
+        "MS 461",
+        "MS 880"
+      ],
+      "models": [
+        "MS 362",
+        "MS 362 C-M",
+        "MS 461",
+        "MS 880"
+      ],
+      "priority_band": "A",
+      "focus_model": null,
+      "commercial_relevance": "MEDIUM",
+      "rationale": "GSC top-500 demand without a production buy link (rank 236, 109 impressions); fresh new-listing re-check after previous NO_LISTING_FOUND",
+      "previous_checkpoint": {
+        "dir": "output/phase129/live_checkpoints",
+        "decision": "NO_LISTING_FOUND",
+        "updated_at": "2026-12-20T17:25:37.402Z",
+        "plans": [
+          "4224 122 7801"
+        ]
+      },
+      "checkpoint_parts": {
+        "description": "Stihl Oval Head Screw Lenskopschroef",
+        "category": "",
+        "models": [
+          "MS 362",
+          "MS 362 C-M",
+          "MS 461",
+          "MS 880"
+        ]
+      }
+    },
+    {
+      "part_number": "11459671502",
+      "part_name": "Stihl Model Plate Ms 201 Tc",
+      "part_name_normalized": "Typeplaatje Ms 201 Tc",
+      "gsc_rank": 242,
+      "gsc_impressions": 58,
+      "gsc_clicks": 0,
+      "gsc_average_position": 10.172413793103448,
+      "gsc_queries": 22,
+      "model_families": [
+        "MS 201"
+      ],
+      "models": [
+        "MS 201 TC-M",
+        "MS 201"
+      ],
+      "priority_band": "A",
+      "focus_model": null,
+      "commercial_relevance": "HIGH",
+      "rationale": "GSC top-500 demand without a production buy link (rank 242, 58 impressions); fresh new-listing re-check after previous REVIEW",
+      "previous_checkpoint": {
+        "dir": "output/phase130/live_checkpoints",
+        "decision": "REVIEW",
+        "updated_at": "2026-12-20T18:33:33.512Z",
+        "plans": [
+          "1145 967 1502"
+        ]
+      },
+      "checkpoint_parts": {
+        "description": "Stihl Model Plate Ms 201 Tc Typeplaatje Ms 201 Tc",
+        "category": "",
+        "models": [
+          "MS 201 TC-M",
+          "MS 201"
+        ]
+      }
+    },
+    {
+      "part_number": "11216419400",
+      "part_name": "Stihl Bearing Bushing",
+      "part_name_normalized": "Lagerbus",
+      "gsc_rank": 245,
+      "gsc_impressions": 77,
+      "gsc_clicks": 0,
+      "gsc_average_position": 13.376623376623376,
+      "gsc_queries": 25,
+      "model_families": [
+        "026",
+        "MS 260",
+        "MS 261",
+        "MS 290",
+        "MS 390"
+      ],
+      "models": [
+        "026",
+        "MS 260",
+        "MS 261",
+        "MS 261 C-M",
+        "MS 290 Farm Boss",
+        "MS 390",
+        "MS 290"
+      ],
+      "priority_band": "A",
+      "focus_model": null,
+      "commercial_relevance": "HIGH",
+      "rationale": "GSC top-500 demand without a production buy link (rank 245, 77 impressions); fresh new-listing re-check after previous REVIEW",
+      "previous_checkpoint": {
+        "dir": "output/phase130/live_checkpoints",
+        "decision": "REVIEW",
+        "updated_at": "2026-12-20T18:33:45.463Z",
+        "plans": [
+          "1121 641 9400"
+        ]
+      },
+      "checkpoint_parts": {
+        "description": "Stihl Bearing Bushing Lagerbus",
+        "category": "",
+        "models": [
+          "026",
+          "MS 260",
+          "MS 261",
+          "MS 261 C-M",
+          "MS 290 Farm Boss",
+          "MS 390",
+          "MS 290"
+        ]
+      }
+    },
+    {
+      "part_number": "42821209701",
+      "part_name": "Stihl Pump Piston Kit",
+      "part_name_normalized": "Pompzuigerset",
+      "gsc_rank": 247,
+      "gsc_impressions": 90,
+      "gsc_clicks": 0,
+      "gsc_average_position": 14.333333333333334,
+      "gsc_queries": 15,
+      "model_families": [
+        "BR 550",
+        "BR 600"
+      ],
+      "models": [
+        "BR 550",
+        "BR 600"
+      ],
+      "priority_band": "A",
+      "focus_model": null,
+      "commercial_relevance": "HIGH",
+      "rationale": "GSC top-500 demand without a production buy link (rank 247, 90 impressions); fresh new-listing re-check after previous NO_LISTING_FOUND",
+      "previous_checkpoint": {
+        "dir": "output/phase130/live_checkpoints",
+        "decision": "NO_LISTING_FOUND",
+        "updated_at": "2026-12-20T18:33:53.460Z",
+        "plans": [
+          "4282 120 9701"
+        ]
+      },
+      "checkpoint_parts": {
+        "description": "Stihl Pump Piston Kit Pompzuigerset",
+        "category": "",
+        "models": [
+          "BR 550",
+          "BR 600"
+        ]
+      }
+    },
+    {
+      "part_number": "42827407102",
+      "part_name": "Stihl Anti Static Wire",
+      "part_name_normalized": "Antistatische draad",
+      "gsc_rank": 248,
+      "gsc_impressions": 90,
+      "gsc_clicks": 0,
+      "gsc_average_position": 14.333333333333334,
+      "gsc_queries": 15,
+      "model_families": [
+        "BR 550",
+        "BR 600"
+      ],
+      "models": [
+        "BR 550",
+        "BR 600"
+      ],
+      "priority_band": "A",
+      "focus_model": null,
+      "commercial_relevance": "HIGH",
+      "rationale": "GSC top-500 demand without a production buy link (rank 248, 90 impressions); fresh new-listing re-check after previous NO_LISTING_FOUND",
+      "previous_checkpoint": {
+        "dir": "output/phase130/live_checkpoints",
+        "decision": "NO_LISTING_FOUND",
+        "updated_at": "2026-12-20T18:33:57.457Z",
+        "plans": [
+          "4282 740 7102"
+        ]
+      },
+      "checkpoint_parts": {
+        "description": "Stihl Anti Static Wire Antistatische draad",
+        "category": "",
+        "models": [
+          "BR 550",
+          "BR 600"
+        ]
+      }
+    },
+    {
+      "part_number": "42827407104",
+      "part_name": "Stihl Anti Static Wire",
+      "part_name_normalized": "Antistatische draad",
+      "gsc_rank": 249,
+      "gsc_impressions": 90,
+      "gsc_clicks": 0,
+      "gsc_average_position": 14.333333333333334,
+      "gsc_queries": 15,
+      "model_families": [
+        "BR 550",
+        "BR 600"
+      ],
+      "models": [
+        "BR 550",
+        "BR 600"
+      ],
+      "priority_band": "A",
+      "focus_model": null,
+      "commercial_relevance": "HIGH",
+      "rationale": "GSC top-500 demand without a production buy link (rank 249, 90 impressions); fresh new-listing re-check after previous NO_LISTING_FOUND",
+      "previous_checkpoint": {
+        "dir": "output/phase130/live_checkpoints",
+        "decision": "NO_LISTING_FOUND",
+        "updated_at": "2026-12-20T18:34:01.476Z",
+        "plans": [
+          "4282 740 7104"
+        ]
+      },
+      "checkpoint_parts": {
+        "description": "Stihl Anti Static Wire Antistatische draad",
+        "category": "",
+        "models": [
+          "BR 550",
+          "BR 600"
+        ]
+      }
+    },
+    {
+      "part_number": "00009677307",
+      "part_name": "Stihl Warning Pictogram Laser 2-In-1",
+      "part_name_normalized": "Waarschuwingspictogram LASER 2-In-1",
+      "gsc_rank": 254,
+      "gsc_impressions": 88,
+      "gsc_clicks": 0,
+      "gsc_average_position": 14.125,
+      "gsc_queries": 33,
+      "model_families": [
+        "MS 170",
+        "MS 180",
+        "MS 211",
+        "MS 260",
+        "MS 261",
+        "MS 290"
+      ],
+      "models": [
+        "MS 170",
+        "MS 180",
+        "MS 211",
+        "MS 260",
+        "MS 261",
+        "MS 261 C-M",
+        "MS 290 Farm Boss",
+        "MS 290"
+      ],
+      "priority_band": "A",
+      "focus_model": null,
+      "commercial_relevance": "HIGH",
+      "rationale": "GSC top-500 demand without a production buy link (rank 254, 88 impressions); fresh new-listing re-check after previous NO_LISTING_FOUND",
+      "previous_checkpoint": {
+        "dir": "output/phase130/live_checkpoints",
+        "decision": "NO_LISTING_FOUND",
+        "updated_at": "2026-12-20T18:34:17.626Z",
+        "plans": [
+          "0000 967 7307"
+        ]
+      },
+      "checkpoint_parts": {
+        "description": "Stihl Warning Pictogram Laser 2-In-1 Waarschuwingspictogram LASER 2-In-1",
+        "category": "",
+        "models": [
+          "MS 170",
+          "MS 180",
+          "MS 211",
+          "MS 260",
+          "MS 261",
+          "MS 261 C-M",
+          "MS 290 Farm Boss",
+          "MS 290"
+        ]
+      }
+    },
+    {
+      "part_number": "42821226701",
+      "part_name": "Stihl High Speed Screw",
+      "part_name_normalized": "H-stelschroef (volgas)",
+      "gsc_rank": 255,
+      "gsc_impressions": 89,
+      "gsc_clicks": 0,
+      "gsc_average_position": 14.44943820224719,
+      "gsc_queries": 14,
+      "model_families": [
+        "BR 600"
+      ],
+      "models": [
+        "BR 600"
+      ],
+      "priority_band": "A",
+      "focus_model": null,
+      "commercial_relevance": "HIGH",
+      "rationale": "GSC top-500 demand without a production buy link (rank 255, 89 impressions); fresh new-listing re-check after previous NO_LISTING_FOUND",
+      "previous_checkpoint": {
+        "dir": "output/phase130/live_checkpoints",
+        "decision": "NO_LISTING_FOUND",
+        "updated_at": "2026-12-20T18:34:21.603Z",
+        "plans": [
+          "4282 122 6701"
+        ]
+      },
+      "checkpoint_parts": {
+        "description": "Stihl High Speed Screw H-stelschroef (volgas)",
+        "category": "",
+        "models": [
+          "BR 600"
+        ]
+      }
+    },
+    {
+      "part_number": "42821226706",
+      "part_name": "Stihl High Speed Screw",
+      "part_name_normalized": "H-stelschroef (volgas)",
+      "gsc_rank": 256,
+      "gsc_impressions": 89,
+      "gsc_clicks": 0,
+      "gsc_average_position": 14.44943820224719,
+      "gsc_queries": 14,
+      "model_families": [
+        "BR 600"
+      ],
+      "models": [
+        "BR 600"
+      ],
+      "priority_band": "A",
+      "focus_model": null,
+      "commercial_relevance": "HIGH",
+      "rationale": "GSC top-500 demand without a production buy link (rank 256, 89 impressions); fresh new-listing re-check after previous NO_LISTING_FOUND",
+      "previous_checkpoint": {
+        "dir": "output/phase130/live_checkpoints",
+        "decision": "NO_LISTING_FOUND",
+        "updated_at": "2026-12-20T18:34:25.592Z",
+        "plans": [
+          "4282 122 6706"
+        ]
+      },
+      "checkpoint_parts": {
+        "description": "Stihl High Speed Screw H-stelschroef (volgas)",
+        "category": "",
+        "models": [
+          "BR 600"
+        ]
+      }
+    },
+    {
+      "part_number": "11450071601",
+      "part_name": "Stihl Set Of Gaskets",
+      "part_name_normalized": "Pakkingset",
+      "gsc_rank": 257,
+      "gsc_impressions": 58,
+      "gsc_clicks": 0,
+      "gsc_average_position": 10.172413793103448,
+      "gsc_queries": 22,
+      "model_families": [
+        "MS 201"
+      ],
+      "models": [
+        "MS 201 TC-M",
+        "MS 201"
+      ],
+      "priority_band": "A",
+      "focus_model": null,
+      "commercial_relevance": "HIGH",
+      "rationale": "GSC top-500 demand without a production buy link (rank 257, 58 impressions); fresh new-listing re-check after previous REVIEW",
+      "previous_checkpoint": {
+        "dir": "output/phase130/live_checkpoints",
+        "decision": "REVIEW",
+        "updated_at": "2026-12-20T18:34:30.371Z",
+        "plans": [
+          "1145 007 1601"
+        ]
+      },
+      "checkpoint_parts": {
+        "description": "Stihl Set Of Gaskets Pakkingset",
+        "category": "",
+        "models": [
+          "MS 201 TC-M",
+          "MS 201"
+        ]
+      }
+    },
+    {
+      "part_number": "11451226700",
+      "part_name": "Stihl High Speed Screw",
+      "part_name_normalized": "H-stelschroef (volgas)",
+      "gsc_rank": 263,
+      "gsc_impressions": 58,
+      "gsc_clicks": 0,
+      "gsc_average_position": 10.172413793103448,
+      "gsc_queries": 22,
+      "model_families": [
+        "MS 201"
+      ],
+      "models": [
+        "MS 201 TC-M",
+        "MS 201"
+      ],
+      "priority_band": "A",
+      "focus_model": null,
+      "commercial_relevance": "HIGH",
+      "rationale": "GSC top-500 demand without a production buy link (rank 263, 58 impressions); fresh new-listing re-check after previous NO_LISTING_FOUND",
+      "previous_checkpoint": {
+        "dir": "output/phase130/live_checkpoints",
+        "decision": "NO_LISTING_FOUND",
+        "updated_at": "2026-12-20T18:34:54.996Z",
+        "plans": [
+          "1145 122 6700"
+        ]
+      },
+      "checkpoint_parts": {
+        "description": "Stihl High Speed Screw H-stelschroef (volgas)",
+        "category": "",
+        "models": [
+          "MS 201 TC-M",
+          "MS 201"
+        ]
+      }
+    },
+    {
+      "part_number": "11451821505",
+      "part_name": "Stihl Throttle Rod",
+      "part_name_normalized": "Gasstang",
+      "gsc_rank": 266,
+      "gsc_impressions": 58,
+      "gsc_clicks": 0,
+      "gsc_average_position": 10.172413793103448,
+      "gsc_queries": 22,
+      "model_families": [
+        "MS 201"
+      ],
+      "models": [
+        "MS 201 TC-M",
+        "MS 201"
+      ],
+      "priority_band": "A",
+      "focus_model": null,
+      "commercial_relevance": "HIGH",
+      "rationale": "GSC top-500 demand without a production buy link (rank 266, 58 impressions); fresh new-listing re-check after previous NO_LISTING_FOUND",
+      "previous_checkpoint": {
+        "dir": "output/phase130/live_checkpoints",
+        "decision": "NO_LISTING_FOUND",
+        "updated_at": "2026-12-20T18:35:09.543Z",
+        "plans": [
+          "1145 182 1505"
+        ]
+      },
+      "checkpoint_parts": {
+        "description": "Stihl Throttle Rod Gasstang",
+        "category": "",
+        "models": [
+          "MS 201 TC-M",
+          "MS 201"
+        ]
+      }
+    },
+    {
+      "part_number": "11457910601",
+      "part_name": "Stihl Handle Moulding",
+      "part_name_normalized": "Handgreep-schaaldeel",
+      "gsc_rank": 268,
+      "gsc_impressions": 58,
+      "gsc_clicks": 0,
+      "gsc_average_position": 10.172413793103448,
+      "gsc_queries": 22,
+      "model_families": [
+        "MS 201"
+      ],
+      "models": [
+        "MS 201 TC-M",
+        "MS 201"
+      ],
+      "priority_band": "A",
+      "focus_model": null,
+      "commercial_relevance": "HIGH",
+      "rationale": "GSC top-500 demand without a production buy link (rank 268, 58 impressions); fresh new-listing re-check after previous NO_LISTING_FOUND",
+      "previous_checkpoint": {
+        "dir": "output/phase130/live_checkpoints",
+        "decision": "NO_LISTING_FOUND",
+        "updated_at": "2026-12-20T18:35:17.506Z",
+        "plans": [
+          "1145 791 0601"
+        ]
+      },
+      "checkpoint_parts": {
+        "description": "Stihl Handle Moulding Handgreep-schaaldeel",
+        "category": "",
+        "models": [
+          "MS 201 TC-M",
+          "MS 201"
+        ]
+      }
+    },
+    {
+      "part_number": "11459671501",
+      "part_name": "Stihl Model Plate Ms 201",
+      "part_name_normalized": "Typeplaatje Ms 201",
+      "gsc_rank": 269,
+      "gsc_impressions": 58,
+      "gsc_clicks": 0,
+      "gsc_average_position": 10.172413793103448,
+      "gsc_queries": 22,
+      "model_families": [
+        "MS 201"
+      ],
+      "models": [
+        "MS 201 TC-M",
+        "MS 201"
+      ],
+      "priority_band": "A",
+      "focus_model": null,
+      "commercial_relevance": "HIGH",
+      "rationale": "GSC top-500 demand without a production buy link (rank 269, 58 impressions); fresh new-listing re-check after previous NO_LISTING_FOUND",
+      "previous_checkpoint": {
+        "dir": "output/phase130/live_checkpoints",
+        "decision": "NO_LISTING_FOUND",
+        "updated_at": "2026-12-20T18:35:21.507Z",
+        "plans": [
+          "1145 967 1501"
+        ]
+      },
+      "checkpoint_parts": {
+        "description": "Stihl Model Plate Ms 201 Typeplaatje Ms 201",
+        "category": "",
+        "models": [
+          "MS 201 TC-M",
+          "MS 201"
+        ]
+      }
+    },
+    {
+      "part_number": "90394750656",
+      "part_name": "Stihl Screw M4X9.6",
+      "part_name_normalized": "Schroef M4x9.6",
+      "gsc_rank": 274,
+      "gsc_impressions": 61,
+      "gsc_clicks": 0,
+      "gsc_average_position": 10.065573770491802,
+      "gsc_queries": 25,
+      "model_families": [
+        "MS 150",
+        "MS 201"
+      ],
+      "models": [
+        "MS 150",
+        "MS 201 TC-M",
+        "MS 201"
+      ],
+      "priority_band": "A",
+      "focus_model": null,
+      "commercial_relevance": "HIGH",
+      "rationale": "GSC top-500 demand without a production buy link (rank 274, 61 impressions); fresh new-listing re-check after previous NO_LISTING_FOUND",
+      "previous_checkpoint": {
+        "dir": "output/phase130/live_checkpoints",
+        "decision": "NO_LISTING_FOUND",
+        "updated_at": "2026-12-20T18:35:41.463Z",
+        "plans": [
+          "9039 475 0656"
+        ]
+      },
+      "checkpoint_parts": {
+        "description": "Stihl Screw M4X9.6 Schroef M4x9.6",
+        "category": "",
+        "models": [
+          "MS 150",
+          "MS 201 TC-M",
+          "MS 201"
+        ]
+      }
+    },
+    {
+      "part_number": "11414001202",
+      "part_name": "Stihl Flywheel",
+      "part_name_normalized": "Vliegwiel",
+      "gsc_rank": 278,
+      "gsc_impressions": 62,
+      "gsc_clicks": 0,
+      "gsc_average_position": 14.758064516129032,
+      "gsc_queries": 19,
+      "model_families": [
+        "MS 261"
+      ],
+      "models": [
+        "MS 261",
+        "MS 261 C-M"
+      ],
+      "priority_band": "A",
+      "focus_model": null,
+      "commercial_relevance": "HIGH",
+      "rationale": "GSC top-500 demand without a production buy link (rank 278, 62 impressions); fresh new-listing re-check after previous REVIEW",
+      "previous_checkpoint": {
+        "dir": "output/phase130/live_checkpoints",
+        "decision": "REVIEW",
+        "updated_at": "2026-12-20T18:35:53.958Z",
+        "plans": [
+          "1141 400 1202"
+        ]
+      },
+      "checkpoint_parts": {
+        "description": "Stihl Flywheel Vliegwiel",
+        "category": "",
+        "models": [
+          "MS 261",
+          "MS 261 C-M"
+        ]
+      }
+    },
+    {
+      "part_number": "00009885218",
+      "part_name": "Stihl Impulse Nipple",
+      "part_name_normalized": "Impulse Nipple",
+      "gsc_rank": 282,
+      "gsc_impressions": 58,
+      "gsc_clicks": 0,
+      "gsc_average_position": 10.172413793103448,
+      "gsc_queries": 22,
+      "model_families": [
+        "MS 201"
+      ],
+      "models": [
+        "MS 201 TC-M",
+        "MS 201"
+      ],
+      "priority_band": "A",
+      "focus_model": null,
+      "commercial_relevance": "HIGH",
+      "rationale": "GSC top-500 demand without a production buy link (rank 282, 58 impressions); fresh new-listing re-check after previous NO_LISTING_FOUND",
+      "previous_checkpoint": {
+        "dir": "output/phase130/live_checkpoints",
+        "decision": "NO_LISTING_FOUND",
+        "updated_at": "2026-12-20T18:36:09.778Z",
+        "plans": [
+          "0000 988 5218"
+        ]
+      },
+      "checkpoint_parts": {
+        "description": "Stihl Impulse Nipple Impulse Nipple",
+        "category": "",
+        "models": [
+          "MS 201 TC-M",
+          "MS 201"
+        ]
+      }
+    },
+    {
+      "part_number": "11450202603",
+      "part_name": "Stihl Crankcase Fan Side",
+      "part_name_normalized": "Carter (ventilatorzijde)",
+      "gsc_rank": 284,
+      "gsc_impressions": 58,
+      "gsc_clicks": 0,
+      "gsc_average_position": 10.172413793103448,
+      "gsc_queries": 22,
+      "model_families": [
+        "MS 201"
+      ],
+      "models": [
+        "MS 201 TC-M",
+        "MS 201"
+      ],
+      "priority_band": "A",
+      "focus_model": null,
+      "commercial_relevance": "HIGH",
+      "rationale": "GSC top-500 demand without a production buy link (rank 284, 58 impressions); fresh new-listing re-check after previous REVIEW",
+      "previous_checkpoint": {
+        "dir": "output/phase130/live_checkpoints",
+        "decision": "REVIEW",
+        "updated_at": "2026-12-20T18:36:18.090Z",
+        "plans": [
+          "1145 020 2603"
+        ]
+      },
+      "checkpoint_parts": {
+        "description": "Stihl Crankcase Fan Side Carter (ventilatorzijde)",
+        "category": "",
+        "models": [
+          "MS 201 TC-M",
+          "MS 201"
+        ]
+      }
+    },
+    {
+      "part_number": "11450343001",
+      "part_name": "Stihl Piston Ring � 40X1.2Mm",
+      "part_name_normalized": "Zuigerveer Ø 40x1.2 mm",
+      "gsc_rank": 285,
+      "gsc_impressions": 58,
+      "gsc_clicks": 0,
+      "gsc_average_position": 10.172413793103448,
+      "gsc_queries": 22,
+      "model_families": [
+        "MS 201"
+      ],
+      "models": [
+        "MS 201 TC-M",
+        "MS 201"
+      ],
+      "priority_band": "A",
+      "focus_model": null,
+      "commercial_relevance": "HIGH",
+      "rationale": "GSC top-500 demand without a production buy link (rank 285, 58 impressions); fresh new-listing re-check after previous REVIEW",
+      "previous_checkpoint": {
+        "dir": "output/phase130/live_checkpoints",
+        "decision": "REVIEW",
+        "updated_at": "2026-12-20T18:36:21.866Z",
+        "plans": [
+          "1145 034 3001"
+        ]
+      },
+      "checkpoint_parts": {
+        "description": "Stihl Piston Ring � 40X1.2Mm Zuigerveer Ø 40x1.2 mm",
+        "category": "",
+        "models": [
+          "MS 201 TC-M",
+          "MS 201"
+        ]
+      }
+    },
+    {
+      "part_number": "11451216601",
+      "part_name": "Stihl Lever",
+      "part_name_normalized": "Hendel",
+      "gsc_rank": 291,
+      "gsc_impressions": 58,
+      "gsc_clicks": 0,
+      "gsc_average_position": 10.172413793103448,
+      "gsc_queries": 22,
+      "model_families": [
+        "MS 201"
+      ],
+      "models": [
+        "MS 201 TC-M",
+        "MS 201"
+      ],
+      "priority_band": "A",
+      "focus_model": null,
+      "commercial_relevance": "HIGH",
+      "rationale": "GSC top-500 demand without a production buy link (rank 291, 58 impressions); fresh new-listing re-check after previous NO_LISTING_FOUND",
+      "previous_checkpoint": {
+        "dir": "output/phase130/live_checkpoints",
+        "decision": "NO_LISTING_FOUND",
+        "updated_at": "2026-12-20T18:36:45.761Z",
+        "plans": [
+          "1145 121 6601"
+        ]
+      },
+      "checkpoint_parts": {
+        "description": "Stihl Lever Hendel",
+        "category": "",
+        "models": [
+          "MS 201 TC-M",
+          "MS 201"
+        ]
+      }
+    },
+    {
+      "part_number": "11451216603",
+      "part_name": "Stihl Lever",
+      "part_name_normalized": "Hendel",
+      "gsc_rank": 293,
+      "gsc_impressions": 58,
+      "gsc_clicks": 0,
+      "gsc_average_position": 10.172413793103448,
+      "gsc_queries": 22,
+      "model_families": [
+        "MS 201"
+      ],
+      "models": [
+        "MS 201 TC-M",
+        "MS 201"
+      ],
+      "priority_band": "A",
+      "focus_model": null,
+      "commercial_relevance": "HIGH",
+      "rationale": "GSC top-500 demand without a production buy link (rank 293, 58 impressions); fresh new-listing re-check after previous NO_LISTING_FOUND",
+      "previous_checkpoint": {
+        "dir": "output/phase130/live_checkpoints",
+        "decision": "NO_LISTING_FOUND",
+        "updated_at": "2026-12-20T18:36:53.805Z",
+        "plans": [
+          "1145 121 6603"
+        ]
+      },
+      "checkpoint_parts": {
+        "description": "Stihl Lever Hendel",
+        "category": "",
+        "models": [
+          "MS 201 TC-M",
+          "MS 201"
+        ]
+      }
+    },
+    {
+      "part_number": "11451223202",
+      "part_name": "Stihl Torsion Spring",
+      "part_name_normalized": "Torsieveer",
+      "gsc_rank": 296,
+      "gsc_impressions": 58,
+      "gsc_clicks": 0,
+      "gsc_average_position": 10.172413793103448,
+      "gsc_queries": 22,
+      "model_families": [
+        "MS 201"
+      ],
+      "models": [
+        "MS 201 TC-M",
+        "MS 201"
+      ],
+      "priority_band": "A",
+      "focus_model": null,
+      "commercial_relevance": "HIGH",
+      "rationale": "GSC top-500 demand without a production buy link (rank 296, 58 impressions); fresh new-listing re-check after previous NO_LISTING_FOUND",
+      "previous_checkpoint": {
+        "dir": "output/phase130/live_checkpoints",
+        "decision": "NO_LISTING_FOUND",
+        "updated_at": "2026-12-20T18:37:05.717Z",
+        "plans": [
+          "1145 122 3202"
+        ]
+      },
+      "checkpoint_parts": {
+        "description": "Stihl Torsion Spring Torsieveer",
+        "category": "",
+        "models": [
+          "MS 201 TC-M",
+          "MS 201"
+        ]
+      }
+    },
+    {
+      "part_number": "11451410901",
+      "part_name": "Stihl Air Filter Base",
+      "part_name_normalized": "Luchtfiltervoet",
+      "gsc_rank": 301,
+      "gsc_impressions": 58,
+      "gsc_clicks": 0,
+      "gsc_average_position": 10.172413793103448,
+      "gsc_queries": 22,
+      "model_families": [
+        "MS 201"
+      ],
+      "models": [
+        "MS 201 TC-M",
+        "MS 201"
+      ],
+      "priority_band": "A",
+      "focus_model": null,
+      "commercial_relevance": "HIGH",
+      "rationale": "GSC top-500 demand without a production buy link (rank 301, 58 impressions); fresh new-listing re-check after previous REVIEW",
+      "previous_checkpoint": {
+        "dir": "output/phase130/live_checkpoints",
+        "decision": "REVIEW",
+        "updated_at": "2026-12-20T18:37:26.082Z",
+        "plans": [
+          "1145 141 0901"
+        ]
+      },
+      "checkpoint_parts": {
+        "description": "Stihl Air Filter Base Luchtfiltervoet",
+        "category": "",
+        "models": [
+          "MS 201 TC-M",
+          "MS 201"
+        ]
+      }
+    },
+    {
+      "part_number": "11456474800",
+      "part_name": "Stihl Control Bolt",
+      "part_name_normalized": "Bedieningsbout",
+      "gsc_rank": 311,
+      "gsc_impressions": 58,
+      "gsc_clicks": 0,
+      "gsc_average_position": 10.172413793103448,
+      "gsc_queries": 22,
+      "model_families": [
+        "MS 201"
+      ],
+      "models": [
+        "MS 201 TC-M",
+        "MS 201"
+      ],
+      "priority_band": "A",
+      "focus_model": null,
+      "commercial_relevance": "HIGH",
+      "rationale": "GSC top-500 demand without a production buy link (rank 311, 58 impressions); fresh new-listing re-check after previous REVIEW",
+      "previous_checkpoint": {
+        "dir": "output/phase130/live_checkpoints",
+        "decision": "REVIEW",
+        "updated_at": "2026-12-20T18:38:02.209Z",
+        "plans": [
+          "1145 647 4800"
+        ]
+      },
+      "checkpoint_parts": {
+        "description": "Stihl Control Bolt Bedieningsbout",
+        "category": "",
+        "models": [
+          "MS 201 TC-M",
+          "MS 201"
+        ]
+      }
+    },
+    {
+      "part_number": "11457908101",
+      "part_name": "Stihl Retainer",
+      "part_name_normalized": "Houder",
+      "gsc_rank": 314,
+      "gsc_impressions": 58,
+      "gsc_clicks": 0,
+      "gsc_average_position": 10.172413793103448,
+      "gsc_queries": 22,
+      "model_families": [
+        "MS 201"
+      ],
+      "models": [
+        "MS 201 TC-M",
+        "MS 201"
+      ],
+      "priority_band": "A",
+      "focus_model": null,
+      "commercial_relevance": "HIGH",
+      "rationale": "GSC top-500 demand without a production buy link (rank 314, 58 impressions); fresh new-listing re-check after previous NO_LISTING_FOUND",
+      "previous_checkpoint": {
+        "dir": "output/phase130/live_checkpoints",
+        "decision": "NO_LISTING_FOUND",
+        "updated_at": "2026-12-20T18:38:13.850Z",
+        "plans": [
+          "1145 790 8101"
+        ]
+      },
+      "checkpoint_parts": {
+        "description": "Stihl Retainer Houder",
+        "category": "",
+        "models": [
+          "MS 201 TC-M",
+          "MS 201"
+        ]
+      }
+    },
+    {
+      "part_number": "11457915901",
+      "part_name": "Stihl Stop Buffer",
+      "part_name_normalized": "Aanslagbuffer",
+      "gsc_rank": 316,
+      "gsc_impressions": 58,
+      "gsc_clicks": 0,
+      "gsc_average_position": 10.172413793103448,
+      "gsc_queries": 22,
+      "model_families": [
+        "MS 201"
+      ],
+      "models": [
+        "MS 201 TC-M",
+        "MS 201"
+      ],
+      "priority_band": "A",
+      "focus_model": null,
+      "commercial_relevance": "HIGH",
+      "rationale": "GSC top-500 demand without a production buy link (rank 316, 58 impressions); fresh new-listing re-check after previous NO_LISTING_FOUND",
+      "previous_checkpoint": {
+        "dir": "output/phase130/live_checkpoints",
+        "decision": "NO_LISTING_FOUND",
+        "updated_at": "2026-12-20T18:38:21.992Z",
+        "plans": [
+          "1145 791 5901"
+        ]
+      },
+      "checkpoint_parts": {
+        "description": "Stihl Stop Buffer Aanslagbuffer",
+        "category": "",
+        "models": [
+          "MS 201 TC-M",
+          "MS 201"
+        ]
+      }
+    },
+    {
+      "part_number": "11457915903",
+      "part_name": "Stihl Stop Buffer",
+      "part_name_normalized": "Aanslagbuffer",
+      "gsc_rank": 317,
+      "gsc_impressions": 58,
+      "gsc_clicks": 0,
+      "gsc_average_position": 10.172413793103448,
+      "gsc_queries": 22,
+      "model_families": [
+        "MS 201"
+      ],
+      "models": [
+        "MS 201 TC-M",
+        "MS 201"
+      ],
+      "priority_band": "A",
+      "focus_model": null,
+      "commercial_relevance": "HIGH",
+      "rationale": "GSC top-500 demand without a production buy link (rank 317, 58 impressions); fresh new-listing re-check after previous NO_LISTING_FOUND",
+      "previous_checkpoint": {
+        "dir": "output/phase130/live_checkpoints",
+        "decision": "NO_LISTING_FOUND",
+        "updated_at": "2026-12-20T18:38:25.906Z",
+        "plans": [
+          "1145 791 5903"
+        ]
+      },
+      "checkpoint_parts": {
+        "description": "Stihl Stop Buffer Aanslagbuffer",
+        "category": "",
+        "models": [
+          "MS 201 TC-M",
+          "MS 201"
+        ]
+      }
+    },
+    {
+      "part_number": "11459671503",
+      "part_name": "Stihl Model Plate Ms 201 C",
+      "part_name_normalized": "Typeplaatje Ms 201 C",
+      "gsc_rank": 320,
+      "gsc_impressions": 58,
+      "gsc_clicks": 0,
+      "gsc_average_position": 10.172413793103448,
+      "gsc_queries": 22,
+      "model_families": [
+        "MS 201"
+      ],
+      "models": [
+        "MS 201 TC-M",
+        "MS 201"
+      ],
+      "priority_band": "A",
+      "focus_model": null,
+      "commercial_relevance": "HIGH",
+      "rationale": "GSC top-500 demand without a production buy link (rank 320, 58 impressions); fresh new-listing re-check after previous NO_LISTING_FOUND",
+      "previous_checkpoint": {
+        "dir": "output/phase130/live_checkpoints",
+        "decision": "NO_LISTING_FOUND",
+        "updated_at": "2026-12-20T18:38:37.911Z",
+        "plans": [
+          "1145 967 1503"
+        ]
+      },
+      "checkpoint_parts": {
+        "description": "Stihl Model Plate Ms 201 C Typeplaatje Ms 201 C",
+        "category": "",
+        "models": [
+          "MS 201 TC-M",
+          "MS 201"
+        ]
+      }
+    },
+    {
+      "part_number": "00009302242",
+      "part_name": "Stihl Webbing",
+      "part_name_normalized": "Webbing",
+      "gsc_rank": 327,
+      "gsc_impressions": 34,
+      "gsc_clicks": 0,
+      "gsc_average_position": 10.558823529411764,
+      "gsc_queries": 17,
+      "model_families": [
+        "FS 25",
+        "FS 36",
+        "FS 72",
+        "FS 80",
+        "FS 90",
+        "HT 75",
+        "KM 111"
+      ],
+      "models": [
+        "FS 25",
+        "FS 36",
+        "FS 72",
+        "FS 80",
+        "FS 90",
+        "HT 75",
+        "KM 111"
+      ],
+      "priority_band": "A",
+      "focus_model": null,
+      "commercial_relevance": "HIGH",
+      "rationale": "GSC top-500 demand without a production buy link (rank 327, 34 impressions); fresh new-listing re-check after previous NO_LISTING_FOUND",
+      "previous_checkpoint": {
+        "dir": "output/phase130/live_checkpoints",
+        "decision": "NO_LISTING_FOUND",
+        "updated_at": "2026-12-20T18:38:58.732Z",
+        "plans": [
+          "0000 930 2242"
+        ]
+      },
+      "checkpoint_parts": {
+        "description": "Stihl Webbing Webbing",
+        "category": "",
+        "models": [
+          "FS 25",
+          "FS 36",
+          "FS 72",
+          "FS 80",
+          "FS 90",
+          "HT 75",
+          "KM 111"
+        ]
+      }
+    },
+    {
+      "part_number": "11410202912",
+      "part_name": "Stihl Crankcase",
+      "part_name_normalized": "Motorcarter",
+      "gsc_rank": 329,
+      "gsc_impressions": 62,
+      "gsc_clicks": 0,
+      "gsc_average_position": 14.758064516129032,
+      "gsc_queries": 19,
+      "model_families": [
+        "MS 261"
+      ],
+      "models": [
+        "MS 261",
+        "MS 261 C-M"
+      ],
+      "priority_band": "A",
+      "focus_model": null,
+      "commercial_relevance": "HIGH",
+      "rationale": "GSC top-500 demand without a production buy link (rank 329, 62 impressions); fresh new-listing re-check after previous NO_LISTING_FOUND",
+      "previous_checkpoint": {
+        "dir": "output/phase130/live_checkpoints",
+        "decision": "NO_LISTING_FOUND",
+        "updated_at": "2026-12-20T18:39:06.621Z",
+        "plans": [
+          "1141 020 2912"
+        ]
+      },
+      "checkpoint_parts": {
+        "description": "Stihl Crankcase Motorcarter",
+        "category": "",
+        "models": [
+          "MS 261",
+          "MS 261 C-M"
+        ]
+      }
+    },
+    {
+      "part_number": "11411219401",
+      "part_name": "Stihl Ring",
+      "part_name_normalized": "Ring",
+      "gsc_rank": 331,
+      "gsc_impressions": 62,
+      "gsc_clicks": 0,
+      "gsc_average_position": 14.758064516129032,
+      "gsc_queries": 19,
+      "model_families": [
+        "MS 261"
+      ],
+      "models": [
+        "MS 261",
+        "MS 261 C-M"
+      ],
+      "priority_band": "A",
+      "focus_model": null,
+      "commercial_relevance": "HIGH",
+      "rationale": "GSC top-500 demand without a production buy link (rank 331, 62 impressions); fresh new-listing re-check after previous NO_LISTING_FOUND",
+      "previous_checkpoint": {
+        "dir": "output/phase130/live_checkpoints",
+        "decision": "NO_LISTING_FOUND",
+        "updated_at": "2026-12-20T18:39:14.556Z",
+        "plans": [
+          "1141 121 9401"
+        ]
+      },
+      "checkpoint_parts": {
+        "description": "Stihl Ring Ring",
+        "category": "",
+        "models": [
+          "MS 261",
+          "MS 261 C-M"
+        ]
+      }
+    },
+    {
+      "part_number": "11411223201",
+      "part_name": "Stihl Torsion Spring",
+      "part_name_normalized": "Torsieveer",
+      "gsc_rank": 332,
+      "gsc_impressions": 62,
+      "gsc_clicks": 0,
+      "gsc_average_position": 14.758064516129032,
+      "gsc_queries": 19,
+      "model_families": [
+        "MS 261"
+      ],
+      "models": [
+        "MS 261",
+        "MS 261 C-M"
+      ],
+      "priority_band": "A",
+      "focus_model": null,
+      "commercial_relevance": "HIGH",
+      "rationale": "GSC top-500 demand without a production buy link (rank 332, 62 impressions); fresh new-listing re-check after previous NO_LISTING_FOUND",
+      "previous_checkpoint": {
+        "dir": "output/phase130/live_checkpoints",
+        "decision": "NO_LISTING_FOUND",
+        "updated_at": "2026-12-20T18:39:18.643Z",
+        "plans": [
+          "1141 122 3201"
+        ]
+      },
+      "checkpoint_parts": {
+        "description": "Stihl Torsion Spring Torsieveer",
+        "category": "",
+        "models": [
+          "MS 261",
+          "MS 261 C-M"
+        ]
+      }
+    },
+    {
+      "part_number": "11411226700",
+      "part_name": "Stihl High Speed Screw",
+      "part_name_normalized": "H-stelschroef (volgas)",
+      "gsc_rank": 334,
+      "gsc_impressions": 62,
+      "gsc_clicks": 0,
+      "gsc_average_position": 14.758064516129032,
+      "gsc_queries": 19,
+      "model_families": [
+        "MS 261"
+      ],
+      "models": [
+        "MS 261",
+        "MS 261 C-M"
+      ],
+      "priority_band": "A",
+      "focus_model": null,
+      "commercial_relevance": "HIGH",
+      "rationale": "GSC top-500 demand without a production buy link (rank 334, 62 impressions); fresh new-listing re-check after previous NO_LISTING_FOUND",
+      "previous_checkpoint": {
+        "dir": "output/phase130/live_checkpoints",
+        "decision": "NO_LISTING_FOUND",
+        "updated_at": "2026-12-20T18:39:26.648Z",
+        "plans": [
+          "1141 122 6700"
+        ]
+      },
+      "checkpoint_parts": {
+        "description": "Stihl High Speed Screw H-stelschroef (volgas)",
+        "category": "",
+        "models": [
+          "MS 261",
+          "MS 261 C-M"
+        ]
+      }
+    },
+    {
+      "part_number": "11411959004",
+      "part_name": "Stihl Washer",
+      "part_name_normalized": "Sluitring",
+      "gsc_rank": 337,
+      "gsc_impressions": 62,
+      "gsc_clicks": 0,
+      "gsc_average_position": 14.758064516129032,
+      "gsc_queries": 19,
+      "model_families": [
+        "MS 261"
+      ],
+      "models": [
+        "MS 261",
+        "MS 261 C-M"
+      ],
+      "priority_band": "A",
+      "focus_model": null,
+      "commercial_relevance": "HIGH",
+      "rationale": "GSC top-500 demand without a production buy link (rank 337, 62 impressions); fresh new-listing re-check after previous NO_LISTING_FOUND",
+      "previous_checkpoint": {
+        "dir": "output/phase130/live_checkpoints",
+        "decision": "NO_LISTING_FOUND",
+        "updated_at": "2026-12-20T18:39:38.633Z",
+        "plans": [
+          "1141 195 9004"
+        ]
+      },
+      "checkpoint_parts": {
+        "description": "Stihl Washer Sluitring",
+        "category": "",
+        "models": [
+          "MS 261",
+          "MS 261 C-M"
+        ]
+      }
+    },
+    {
+      "part_number": "11414403004",
+      "part_name": "Stihl Wiring Harness",
+      "part_name_normalized": "Kabelboom",
+      "gsc_rank": 342,
+      "gsc_impressions": 62,
+      "gsc_clicks": 0,
+      "gsc_average_position": 14.758064516129032,
+      "gsc_queries": 19,
+      "model_families": [
+        "MS 261"
+      ],
+      "models": [
+        "MS 261",
+        "MS 261 C-M"
+      ],
+      "priority_band": "A",
+      "focus_model": null,
+      "commercial_relevance": "HIGH",
+      "rationale": "GSC top-500 demand without a production buy link (rank 342, 62 impressions); fresh new-listing re-check after previous REVIEW",
+      "previous_checkpoint": {
+        "dir": "output/phase130/live_checkpoints",
+        "decision": "REVIEW",
+        "updated_at": "2026-12-20T18:39:58.607Z",
+        "plans": [
+          "1141 440 3004"
+        ]
+      },
+      "checkpoint_parts": {
+        "description": "Stihl Wiring Harness Kabelboom",
+        "category": "",
+        "models": [
+          "MS 261",
+          "MS 261 C-M"
+        ]
+      }
+    },
+    {
+      "part_number": "11419888600",
+      "part_name": "Stihl Sleeve",
+      "part_name_normalized": "Huls",
+      "gsc_rank": 345,
+      "gsc_impressions": 62,
+      "gsc_clicks": 0,
+      "gsc_average_position": 14.758064516129032,
+      "gsc_queries": 19,
+      "model_families": [
+        "MS 261"
+      ],
+      "models": [
+        "MS 261",
+        "MS 261 C-M"
+      ],
+      "priority_band": "A",
+      "focus_model": null,
+      "commercial_relevance": "HIGH",
+      "rationale": "GSC top-500 demand without a production buy link (rank 345, 62 impressions); fresh new-listing re-check after previous NO_LISTING_FOUND",
+      "previous_checkpoint": {
+        "dir": "output/phase130/live_checkpoints",
+        "decision": "NO_LISTING_FOUND",
+        "updated_at": "2026-12-20T18:40:10.583Z",
+        "plans": [
+          "1141 988 8600"
+        ]
+      },
+      "checkpoint_parts": {
+        "description": "Stihl Sleeve Huls",
+        "category": "",
+        "models": [
+          "MS 261",
+          "MS 261 C-M"
+        ]
+      }
+    },
+    {
+      "part_number": "94556210575",
+      "part_name": "Stihl Circlips 8X1.0",
+      "part_name_normalized": "Borgveer 8x1.0",
+      "gsc_rank": 347,
+      "gsc_impressions": 62,
+      "gsc_clicks": 0,
+      "gsc_average_position": 14.758064516129032,
+      "gsc_queries": 19,
+      "model_families": [
+        "MS 261"
+      ],
+      "models": [
+        "MS 261",
+        "MS 261 C-M"
+      ],
+      "priority_band": "A",
+      "focus_model": null,
+      "commercial_relevance": "HIGH",
+      "rationale": "GSC top-500 demand without a production buy link (rank 347, 62 impressions); fresh new-listing re-check after previous NO_LISTING_FOUND",
+      "previous_checkpoint": {
+        "dir": "output/phase130/live_checkpoints",
+        "decision": "NO_LISTING_FOUND",
+        "updated_at": "2026-12-20T18:40:18.852Z",
+        "plans": [
+          "9455 621 0575"
+        ]
+      },
+      "checkpoint_parts": {
+        "description": "Stihl Circlips 8X1.0 Borgveer 8x1.0",
+        "category": "",
+        "models": [
+          "MS 261",
+          "MS 261 C-M"
+        ]
+      }
+    },
+    {
+      "part_number": "41476410310",
+      "part_name": "Stihl Gear Housing",
+      "part_name_normalized": "Tandwielhuis",
+      "gsc_rank": 352,
+      "gsc_impressions": 1,
+      "gsc_clicks": 0,
+      "gsc_average_position": 5,
+      "gsc_queries": 1,
+      "model_families": [
+        "FS 460"
+      ],
+      "models": [
+        "FS 460 C-EM",
+        "FS 460"
+      ],
+      "priority_band": "A",
+      "focus_model": null,
+      "commercial_relevance": "HIGH",
+      "rationale": "GSC top-500 demand without a production buy link (rank 352, 1 impressions); fresh new-listing re-check after previous NO_LISTING_FOUND",
+      "previous_checkpoint": {
+        "dir": "output/phase130/live_checkpoints",
+        "decision": "NO_LISTING_FOUND",
+        "updated_at": "2026-12-20T18:40:38.864Z",
+        "plans": [
+          "4147 641 0310"
+        ]
+      },
+      "checkpoint_parts": {
+        "description": "Stihl Gear Housing Tandwielhuis",
+        "category": "",
+        "models": [
+          "FS 460 C-EM",
+          "FS 460"
+        ]
+      }
+    },
+    {
+      "part_number": "41191226702",
+      "part_name": "Stihl High Speed Screw",
+      "part_name_normalized": "H-stelschroef (volgas)",
+      "gsc_rank": 357,
+      "gsc_impressions": 2,
+      "gsc_clicks": 1,
+      "gsc_average_position": 3.5,
+      "gsc_queries": 2,
+      "model_families": [
+        "FS 106"
+      ],
+      "models": [
+        "FS 106"
+      ],
+      "priority_band": "A",
+      "focus_model": null,
+      "commercial_relevance": "MEDIUM",
+      "rationale": "GSC top-500 demand without a production buy link (rank 357, 2 impressions); fresh new-listing re-check after previous NO_LISTING_FOUND",
+      "previous_checkpoint": {
+        "dir": "output/phase130/live_checkpoints",
+        "decision": "NO_LISTING_FOUND",
+        "updated_at": "2026-12-20T18:41:00.393Z",
+        "plans": [
+          "4119 122 6702"
+        ]
+      },
+      "checkpoint_parts": {
+        "description": "Stihl High Speed Screw H-stelschroef (volgas)",
+        "category": "",
+        "models": [
+          "FS 106"
+        ]
+      }
+    },
+    {
+      "part_number": "41261402800",
+      "part_name": "Stihl Filter Housing",
+      "part_name_normalized": "Filterhuis",
+      "gsc_rank": 359,
+      "gsc_impressions": 2,
+      "gsc_clicks": 1,
+      "gsc_average_position": 3.5,
+      "gsc_queries": 2,
+      "model_families": [
+        "FS 106"
+      ],
+      "models": [
+        "FS 106"
+      ],
+      "priority_band": "A",
+      "focus_model": null,
+      "commercial_relevance": "MEDIUM",
+      "rationale": "GSC top-500 demand without a production buy link (rank 359, 2 impressions); fresh new-listing re-check after previous REVIEW",
+      "previous_checkpoint": {
+        "dir": "output/phase130/live_checkpoints",
+        "decision": "REVIEW",
+        "updated_at": "2026-12-20T18:41:08.086Z",
+        "plans": [
+          "4126 140 2800"
+        ]
+      },
+      "checkpoint_parts": {
+        "description": "Stihl Filter Housing Filterhuis",
+        "category": "",
+        "models": [
+          "FS 106"
+        ]
+      }
+    },
+    {
+      "part_number": "41191212901",
+      "part_name": "Stihl Choke Shutter",
+      "part_name_normalized": "Chokeklep",
+      "gsc_rank": 368,
+      "gsc_impressions": 3,
+      "gsc_clicks": 1,
+      "gsc_average_position": 4.333333333333333,
+      "gsc_queries": 3,
+      "model_families": [
+        "021",
+        "FS 106"
+      ],
+      "models": [
+        "021",
+        "FS 106"
+      ],
+      "priority_band": "A",
+      "focus_model": null,
+      "commercial_relevance": "MEDIUM",
+      "rationale": "GSC top-500 demand without a production buy link (rank 368, 3 impressions); fresh new-listing re-check after previous NO_LISTING_FOUND",
+      "previous_checkpoint": {
+        "dir": "output/phase130/live_checkpoints",
+        "decision": "NO_LISTING_FOUND",
+        "updated_at": "2026-12-20T18:41:44.218Z",
+        "plans": [
+          "4119 121 2901"
+        ]
+      },
+      "checkpoint_parts": {
+        "description": "Stihl Choke Shutter Chokeklep",
+        "category": "",
+        "models": [
+          "021",
+          "FS 106"
+        ]
+      }
+    },
+    {
+      "part_number": "00004304801",
+      "part_name": "Stihl 00004304801 Plug",
+      "part_name_normalized": "Afsluitstop",
+      "gsc_rank": 371,
+      "gsc_impressions": 48,
+      "gsc_clicks": 0,
+      "gsc_average_position": 11.625,
+      "gsc_queries": 9,
+      "model_families": [
+        "FS 460",
+        "MS 362"
+      ],
+      "models": [
+        "FS 460 C-EM",
+        "MS 362",
+        "MS 362 C-M",
+        "FS 460"
+      ],
+      "priority_band": "A",
+      "focus_model": null,
+      "commercial_relevance": "HIGH",
+      "rationale": "GSC top-500 demand without a production buy link (rank 371, 48 impressions); fresh new-listing re-check after previous REVIEW",
+      "previous_checkpoint": {
+        "dir": "output/phase130/live_checkpoints",
+        "decision": "REVIEW",
+        "updated_at": "2026-12-20T18:41:52.699Z",
+        "plans": [
+          "0000 430 4801"
+        ]
+      },
+      "checkpoint_parts": {
+        "description": "Stihl 00004304801 Plug Afsluitstop",
+        "category": "",
+        "models": [
+          "FS 460 C-EM",
+          "MS 362",
+          "MS 362 C-M",
+          "FS 460"
+        ]
+      }
+    },
+    {
+      "part_number": "11410802103",
+      "part_name": "Stihl Fan Housing With Rewind Starter",
+      "part_name_normalized": "Ventilatorhuis met handstarter",
+      "gsc_rank": 383,
+      "gsc_impressions": 62,
+      "gsc_clicks": 0,
+      "gsc_average_position": 14.758064516129032,
+      "gsc_queries": 19,
+      "model_families": [
+        "MS 261"
+      ],
+      "models": [
+        "MS 261",
+        "MS 261 C-M"
+      ],
+      "priority_band": "A",
+      "focus_model": null,
+      "commercial_relevance": "HIGH",
+      "rationale": "GSC top-500 demand without a production buy link (rank 383, 62 impressions); fresh new-listing re-check after previous REVIEW",
+      "previous_checkpoint": {
+        "dir": "output/phase130/live_checkpoints",
+        "decision": "REVIEW",
+        "updated_at": "2026-12-20T18:42:34.751Z",
+        "plans": [
+          "1141 080 2103"
+        ]
+      },
+      "checkpoint_parts": {
+        "description": "Stihl Fan Housing With Rewind Starter Ventilatorhuis met handstarter",
+        "category": "",
+        "models": [
+          "MS 261",
+          "MS 261 C-M"
+        ]
+      }
+    },
+    {
+      "part_number": "11411216600",
+      "part_name": "Stihl Lever",
+      "part_name_normalized": "Hendel",
+      "gsc_rank": 393,
+      "gsc_impressions": 62,
+      "gsc_clicks": 0,
+      "gsc_average_position": 14.758064516129032,
+      "gsc_queries": 19,
+      "model_families": [
+        "MS 261"
+      ],
+      "models": [
+        "MS 261",
+        "MS 261 C-M"
+      ],
+      "priority_band": "A",
+      "focus_model": null,
+      "commercial_relevance": "HIGH",
+      "rationale": "GSC top-500 demand without a production buy link (rank 393, 62 impressions); fresh new-listing re-check after previous NO_LISTING_FOUND",
+      "previous_checkpoint": {
+        "dir": "output/phase130/live_checkpoints",
+        "decision": "NO_LISTING_FOUND",
+        "updated_at": "2026-12-20T18:43:14.755Z",
+        "plans": [
+          "1141 121 6600"
+        ]
+      },
+      "checkpoint_parts": {
+        "description": "Stihl Lever Hendel",
+        "category": "",
+        "models": [
+          "MS 261",
+          "MS 261 C-M"
+        ]
+      }
+    },
+    {
+      "part_number": "11411223203",
+      "part_name": "Stihl Torsion Spring",
+      "part_name_normalized": "Torsieveer",
+      "gsc_rank": 395,
+      "gsc_impressions": 62,
+      "gsc_clicks": 0,
+      "gsc_average_position": 14.758064516129032,
+      "gsc_queries": 19,
+      "model_families": [
+        "MS 261"
+      ],
+      "models": [
+        "MS 261",
+        "MS 261 C-M"
+      ],
+      "priority_band": "A",
+      "focus_model": null,
+      "commercial_relevance": "HIGH",
+      "rationale": "GSC top-500 demand without a production buy link (rank 395, 62 impressions); fresh new-listing re-check after previous NO_LISTING_FOUND",
+      "previous_checkpoint": {
+        "dir": "output/phase130/live_checkpoints",
+        "decision": "NO_LISTING_FOUND",
+        "updated_at": "2026-12-20T18:43:22.683Z",
+        "plans": [
+          "1141 122 3203"
+        ]
+      },
+      "checkpoint_parts": {
+        "description": "Stihl Torsion Spring Torsieveer",
+        "category": "",
+        "models": [
+          "MS 261",
+          "MS 261 C-M"
+        ]
+      }
+    },
+    {
+      "part_number": "11411227101",
+      "part_name": "Stihl Screw",
+      "part_name_normalized": "Schroef",
+      "gsc_rank": 396,
+      "gsc_impressions": 62,
+      "gsc_clicks": 0,
+      "gsc_average_position": 14.758064516129032,
+      "gsc_queries": 19,
+      "model_families": [
+        "MS 261"
+      ],
+      "models": [
+        "MS 261",
+        "MS 261 C-M"
+      ],
+      "priority_band": "A",
+      "focus_model": null,
+      "commercial_relevance": "HIGH",
+      "rationale": "GSC top-500 demand without a production buy link (rank 396, 62 impressions); fresh new-listing re-check after previous NO_LISTING_FOUND",
+      "previous_checkpoint": {
+        "dir": "output/phase130/live_checkpoints",
+        "decision": "NO_LISTING_FOUND",
+        "updated_at": "2026-12-20T18:43:26.766Z",
+        "plans": [
+          "1141 122 7101"
+        ]
+      },
+      "checkpoint_parts": {
+        "description": "Stihl Screw Schroef",
+        "category": "",
+        "models": [
+          "MS 261",
+          "MS 261 C-M"
+        ]
+      }
+    },
+    {
+      "part_number": "11411602502",
+      "part_name": "Stihl Brake Cable",
+      "part_name_normalized": "Remkabel",
+      "gsc_rank": 398,
+      "gsc_impressions": 62,
+      "gsc_clicks": 0,
+      "gsc_average_position": 14.758064516129032,
+      "gsc_queries": 19,
+      "model_families": [
+        "MS 261"
+      ],
+      "models": [
+        "MS 261",
+        "MS 261 C-M"
+      ],
+      "priority_band": "A",
+      "focus_model": null,
+      "commercial_relevance": "HIGH",
+      "rationale": "GSC top-500 demand without a production buy link (rank 398, 62 impressions); fresh new-listing re-check after previous NO_LISTING_FOUND",
+      "previous_checkpoint": {
+        "dir": "output/phase130/live_checkpoints",
+        "decision": "NO_LISTING_FOUND",
+        "updated_at": "2026-12-20T18:43:34.790Z",
+        "plans": [
+          "1141 160 2502"
+        ]
+      },
+      "checkpoint_parts": {
+        "description": "Stihl Brake Cable Remkabel",
+        "category": "",
+        "models": [
+          "MS 261",
+          "MS 261 C-M"
+        ]
+      }
+    },
+    {
+      "part_number": "11417915100",
+      "part_name": "Stihl Handlebar Stiffener",
+      "part_name_normalized": "Handgreepversteviging",
+      "gsc_rank": 409,
+      "gsc_impressions": 62,
+      "gsc_clicks": 0,
+      "gsc_average_position": 14.758064516129032,
+      "gsc_queries": 19,
+      "model_families": [
+        "MS 261"
+      ],
+      "models": [
+        "MS 261",
+        "MS 261 C-M"
+      ],
+      "priority_band": "A",
+      "focus_model": null,
+      "commercial_relevance": "HIGH",
+      "rationale": "GSC top-500 demand without a production buy link (rank 409, 62 impressions); fresh new-listing re-check after previous NO_LISTING_FOUND",
+      "previous_checkpoint": {
+        "dir": "output/phase130/live_checkpoints",
+        "decision": "NO_LISTING_FOUND",
+        "updated_at": "2026-12-20T18:44:20.156Z",
+        "plans": [
+          "1141 791 5100"
+        ]
+      },
+      "checkpoint_parts": {
+        "description": "Stihl Handlebar Stiffener Handgreepversteviging",
+        "category": "",
+        "models": [
+          "MS 261",
+          "MS 261 C-M"
+        ]
+      }
+    },
+    {
+      "part_number": "11256419400",
+      "part_name": "Stihl Bearing Bushing",
+      "part_name_normalized": "Lagerbus",
+      "gsc_rank": 415,
+      "gsc_impressions": 81,
+      "gsc_clicks": 0,
+      "gsc_average_position": 11.012345679012345,
+      "gsc_queries": 15,
+      "model_families": [
+        "MS 361",
+        "MS 362",
+        "MS 460",
+        "MS 461"
+      ],
+      "models": [
+        "MS 361",
+        "MS 362",
+        "MS 362 C-M",
+        "MS 460 / 046 Magnum",
+        "MS 461",
+        "MS 460"
+      ],
+      "priority_band": "A",
+      "focus_model": null,
+      "commercial_relevance": "MEDIUM",
+      "rationale": "GSC top-500 demand without a production buy link (rank 415, 81 impressions); fresh new-listing re-check after previous REVIEW",
+      "previous_checkpoint": {
+        "dir": "output/phase130/live_checkpoints",
+        "decision": "REVIEW",
+        "updated_at": "2026-12-20T18:44:36.454Z",
+        "plans": [
+          "1125 641 9400"
+        ]
+      },
+      "checkpoint_parts": {
+        "description": "Stihl Bearing Bushing Lagerbus",
+        "category": "",
+        "models": [
+          "MS 361",
+          "MS 362",
+          "MS 362 C-M",
+          "MS 460 / 046 Magnum",
+          "MS 461",
+          "MS 460"
+        ]
+      }
+    },
+    {
+      "part_number": "41471229001",
+      "part_name": "Stihl E Clip",
+      "part_name_normalized": "E Clip",
+      "gsc_rank": 420,
+      "gsc_impressions": 2,
+      "gsc_clicks": 0,
+      "gsc_average_position": 7,
+      "gsc_queries": 2,
+      "model_families": [
+        "FS 460",
+        "KM 111"
+      ],
+      "models": [
+        "FS 460 C-EM",
+        "KM 111",
+        "FS 460"
+      ],
+      "priority_band": "A",
+      "focus_model": null,
+      "commercial_relevance": "HIGH",
+      "rationale": "GSC top-500 demand without a production buy link (rank 420, 2 impressions); fresh new-listing re-check after previous NO_LISTING_FOUND",
+      "previous_checkpoint": {
+        "dir": "output/phase130/live_checkpoints",
+        "decision": "NO_LISTING_FOUND",
+        "updated_at": "2026-12-20T18:44:56.386Z",
+        "plans": [
+          "4147 122 9001"
+        ]
+      },
+      "checkpoint_parts": {
+        "description": "Stihl E Clip E Clip",
+        "category": "",
+        "models": [
+          "FS 460 C-EM",
+          "KM 111",
+          "FS 460"
+        ]
+      }
+    },
+    {
+      "part_number": "41470202609",
+      "part_name": "Stihl Crankcase, Fan Side",
+      "part_name_normalized": "Carter (ventilatorzijde)",
+      "gsc_rank": 427,
+      "gsc_impressions": 1,
+      "gsc_clicks": 0,
+      "gsc_average_position": 5,
+      "gsc_queries": 1,
+      "model_families": [
+        "FS 460"
+      ],
+      "models": [
+        "FS 460 C-EM",
+        "FS 460"
+      ],
+      "priority_band": "A",
+      "focus_model": null,
+      "commercial_relevance": "HIGH",
+      "rationale": "GSC top-500 demand without a production buy link (rank 427, 1 impressions); fresh new-listing re-check after previous NO_LISTING_FOUND",
+      "previous_checkpoint": {
+        "dir": "output/phase130/live_checkpoints",
+        "decision": "NO_LISTING_FOUND",
+        "updated_at": "2026-12-20T18:45:12.577Z",
+        "plans": [
+          "4147 020 2609"
+        ]
+      },
+      "checkpoint_parts": {
+        "description": "Stihl Crankcase, Fan Side Carter (ventilatorzijde)",
+        "category": "",
+        "models": [
+          "FS 460 C-EM",
+          "FS 460"
+        ]
+      }
+    },
+    {
+      "part_number": "41264001001",
+      "part_name": "[NO LONGER AVAILABLE] Stihl Trigger Unit",
+      "part_name_normalized": "Schakeleenheid",
+      "gsc_rank": 436,
+      "gsc_impressions": 2,
+      "gsc_clicks": 1,
+      "gsc_average_position": 3.5,
+      "gsc_queries": 2,
+      "model_families": [
+        "FS 106"
+      ],
+      "models": [
+        "FS 106"
+      ],
+      "priority_band": "A",
+      "focus_model": null,
+      "commercial_relevance": "MEDIUM",
+      "rationale": "GSC top-500 demand without a production buy link (rank 436, 2 impressions); fresh new-listing re-check after previous REVIEW",
+      "previous_checkpoint": {
+        "dir": "output/phase130/live_checkpoints",
+        "decision": "REVIEW",
+        "updated_at": "2026-12-20T18:45:51.441Z",
+        "plans": [
+          "4126 400 1001"
+        ]
+      },
+      "checkpoint_parts": {
+        "description": "[NO LONGER AVAILABLE] Stihl Trigger Unit Schakeleenheid",
+        "category": "",
+        "models": [
+          "FS 106"
+        ]
+      }
+    },
+    {
+      "part_number": "41801212900",
+      "part_name": "Stihl Choke Shutter",
+      "part_name_normalized": "Chokeklep",
+      "gsc_rank": 437,
+      "gsc_impressions": 11,
+      "gsc_clicks": 0,
+      "gsc_average_position": 7.363636363636363,
+      "gsc_queries": 5,
+      "model_families": [
+        "BR 800"
+      ],
+      "models": [
+        "BR 800"
+      ],
+      "priority_band": "A",
+      "focus_model": null,
+      "commercial_relevance": "HIGH",
+      "rationale": "GSC top-500 demand without a production buy link (rank 437, 11 impressions); fresh new-listing re-check after previous NO_LISTING_FOUND",
+      "previous_checkpoint": {
+        "dir": "output/phase130/live_checkpoints",
+        "decision": "NO_LISTING_FOUND",
+        "updated_at": "2026-12-20T18:45:54.975Z",
+        "plans": [
+          "4180 121 2900"
+        ]
+      },
+      "checkpoint_parts": {
+        "description": "Stihl Choke Shutter Chokeklep",
+        "category": "",
+        "models": [
+          "BR 800"
+        ]
+      }
+    },
+    {
+      "part_number": "92122600700",
+      "part_name": "Stihl Hexagon Nut Din985-M5-8",
+      "part_name_normalized": "Zeskantmoer DIN 985-M5-8",
+      "gsc_rank": 438,
+      "gsc_impressions": 11,
+      "gsc_clicks": 0,
+      "gsc_average_position": 7.363636363636363,
+      "gsc_queries": 5,
+      "model_families": [
+        "BR 800"
+      ],
+      "models": [
+        "BR 800"
+      ],
+      "priority_band": "A",
+      "focus_model": null,
+      "commercial_relevance": "HIGH",
+      "rationale": "GSC top-500 demand without a production buy link (rank 438, 11 impressions); fresh new-listing re-check after previous REVIEW",
+      "previous_checkpoint": {
+        "dir": "output/phase130/live_checkpoints",
+        "decision": "REVIEW",
+        "updated_at": "2026-12-20T18:45:58.902Z",
+        "plans": [
+          "9212 260 0700"
+        ]
+      },
+      "checkpoint_parts": {
+        "description": "Stihl Hexagon Nut Din985-M5-8 Zeskantmoer DIN 985-M5-8",
+        "category": "",
+        "models": [
+          "BR 800"
+        ]
+      }
+    },
+    {
+      "part_number": "41801223000",
+      "part_name": "Stihl Spring",
+      "part_name_normalized": "Veer",
+      "gsc_rank": 447,
+      "gsc_impressions": 20,
+      "gsc_clicks": 0,
+      "gsc_average_position": 10.45,
+      "gsc_queries": 9,
+      "model_families": [
+        "FS 100",
+        "FS 90"
+      ],
+      "models": [
+        "FS 100",
+        "FS 100 RX",
+        "FS 90"
+      ],
+      "priority_band": "A",
+      "focus_model": null,
+      "commercial_relevance": "HIGH",
+      "rationale": "GSC top-500 demand without a production buy link (rank 447, 20 impressions); fresh new-listing re-check after previous NO_LISTING_FOUND",
+      "previous_checkpoint": {
+        "dir": "output/phase130/live_checkpoints",
+        "decision": "NO_LISTING_FOUND",
+        "updated_at": "2026-12-20T18:46:29.209Z",
+        "plans": [
+          "4180 122 3000"
+        ]
+      },
+      "checkpoint_parts": {
+        "description": "Stihl Spring Veer",
+        "category": "",
+        "models": [
+          "FS 100",
+          "FS 100 RX",
+          "FS 90"
+        ]
+      }
+    },
+    {
+      "part_number": "41801223005",
+      "part_name": "Stihl Spring",
+      "part_name_normalized": "Veer",
+      "gsc_rank": 448,
+      "gsc_impressions": 20,
+      "gsc_clicks": 0,
+      "gsc_average_position": 10.45,
+      "gsc_queries": 9,
+      "model_families": [
+        "FS 100",
+        "FS 90"
+      ],
+      "models": [
+        "FS 100",
+        "FS 100 RX",
+        "FS 90"
+      ],
+      "priority_band": "A",
+      "focus_model": null,
+      "commercial_relevance": "HIGH",
+      "rationale": "GSC top-500 demand without a production buy link (rank 448, 20 impressions); fresh new-listing re-check after previous NO_LISTING_FOUND",
+      "previous_checkpoint": {
+        "dir": "output/phase130/live_checkpoints",
+        "decision": "NO_LISTING_FOUND",
+        "updated_at": "2026-12-20T18:46:33.102Z",
+        "plans": [
+          "4180 122 3005"
+        ]
+      },
+      "checkpoint_parts": {
+        "description": "Stihl Spring Veer",
+        "category": "",
+        "models": [
+          "FS 100",
+          "FS 100 RX",
+          "FS 90"
+        ]
+      }
+    },
+    {
+      "part_number": "11301210802",
+      "part_name": "Stihl End Cover",
+      "part_name_normalized": "Einddeksel",
+      "gsc_rank": 451,
+      "gsc_impressions": 23,
+      "gsc_clicks": 0,
+      "gsc_average_position": 13.304347826086957,
+      "gsc_queries": 11,
+      "model_families": [
+        "MS 170",
+        "MS 180"
+      ],
+      "models": [
+        "MS 170",
+        "MS 180"
+      ],
+      "priority_band": "A",
+      "focus_model": null,
+      "commercial_relevance": "HIGH",
+      "rationale": "GSC top-500 demand without a production buy link (rank 451, 23 impressions); fresh new-listing re-check after previous REVIEW",
+      "previous_checkpoint": {
+        "dir": "output/phase130/live_checkpoints",
+        "decision": "REVIEW",
+        "updated_at": "2026-12-20T18:46:45.990Z",
+        "plans": [
+          "1130 121 0802"
+        ]
+      },
+      "checkpoint_parts": {
+        "description": "Stihl End Cover Einddeksel",
+        "category": "",
+        "models": [
+          "MS 170",
+          "MS 180"
+        ]
+      }
+    },
+    {
+      "part_number": "41477402500",
+      "part_name": "Stihl Hip Pad",
+      "part_name_normalized": "Heupkussen",
+      "gsc_rank": 455,
+      "gsc_impressions": 6,
+      "gsc_clicks": 0,
+      "gsc_average_position": 5.833333333333333,
+      "gsc_queries": 4,
+      "model_families": [
+        "FS 300",
+        "FS 460"
+      ],
+      "models": [
+        "FS 300",
+        "FS 460 C-EM",
+        "FS 460"
+      ],
+      "priority_band": "A",
+      "focus_model": null,
+      "commercial_relevance": "HIGH",
+      "rationale": "GSC top-500 demand without a production buy link (rank 455, 6 impressions); fresh new-listing re-check after previous NO_LISTING_FOUND",
+      "previous_checkpoint": {
+        "dir": "output/phase130/live_checkpoints",
+        "decision": "NO_LISTING_FOUND",
+        "updated_at": "2026-12-20T18:47:01.851Z",
+        "plans": [
+          "4147 740 2500"
+        ]
+      },
+      "checkpoint_parts": {
+        "description": "Stihl Hip Pad Heupkussen",
+        "category": "",
+        "models": [
+          "FS 300",
+          "FS 460 C-EM",
+          "FS 460"
+        ]
+      }
+    },
+    {
+      "part_number": "11309671508",
+      "part_name": "Stihl Model Plate Ms 170 C",
+      "part_name_normalized": "Typeplaatje Ms 170 C",
+      "gsc_rank": 458,
+      "gsc_impressions": 22,
+      "gsc_clicks": 0,
+      "gsc_average_position": 13.318181818181818,
+      "gsc_queries": 10,
+      "model_families": [
+        "MS 170"
+      ],
+      "models": [
+        "MS 170"
+      ],
+      "priority_band": "A",
+      "focus_model": null,
+      "commercial_relevance": "HIGH",
+      "rationale": "GSC top-500 demand without a production buy link (rank 458, 22 impressions); fresh new-listing re-check after previous REVIEW",
+      "previous_checkpoint": {
+        "dir": "output/phase130/live_checkpoints",
+        "decision": "REVIEW",
+        "updated_at": "2026-12-20T18:47:13.895Z",
+        "plans": [
+          "1130 967 1508"
+        ]
+      },
+      "checkpoint_parts": {
+        "description": "Stihl Model Plate Ms 170 C Typeplaatje Ms 170 C",
+        "category": "",
+        "models": [
+          "MS 170"
+        ]
+      }
+    },
+    {
+      "part_number": "00007909400",
+      "part_name": "Stihl 00007909400 Chest plate",
+      "part_name_normalized": "Borstplaat",
+      "gsc_rank": 468,
+      "gsc_impressions": 1,
+      "gsc_clicks": 0,
+      "gsc_average_position": 5,
+      "gsc_queries": 1,
+      "model_families": [
+        "FS 460"
+      ],
+      "models": [
+        "FS 460 C-EM",
+        "FS 460"
+      ],
+      "priority_band": "A",
+      "focus_model": null,
+      "commercial_relevance": "HIGH",
+      "rationale": "GSC top-500 demand without a production buy link (rank 468, 1 impressions); fresh new-listing re-check after previous NO_LISTING_FOUND",
+      "previous_checkpoint": {
+        "dir": "output/phase130/live_checkpoints",
+        "decision": "NO_LISTING_FOUND",
+        "updated_at": "2026-12-20T18:47:37.875Z",
+        "plans": [
+          "0000 790 9400"
+        ]
+      },
+      "checkpoint_parts": {
+        "description": "Stihl 00007909400 Chest plate Borstplaat",
+        "category": "",
+        "models": [
+          "FS 460 C-EM",
+          "FS 460"
+        ]
+      }
+    },
+    {
+      "part_number": "00009530808",
+      "part_name": "Stihl Stud",
+      "part_name_normalized": "Tapeind",
+      "gsc_rank": 471,
+      "gsc_impressions": 1,
+      "gsc_clicks": 0,
+      "gsc_average_position": 5,
+      "gsc_queries": 1,
+      "model_families": [
+        "FS 460"
+      ],
+      "models": [
+        "FS 460 C-EM",
+        "FS 460"
+      ],
+      "priority_band": "A",
+      "focus_model": null,
+      "commercial_relevance": "HIGH",
+      "rationale": "GSC top-500 demand without a production buy link (rank 471, 1 impressions); fresh new-listing re-check after previous REVIEW",
+      "previous_checkpoint": {
+        "dir": "output/phase130/live_checkpoints",
+        "decision": "REVIEW",
+        "updated_at": "2026-12-20T18:47:53.542Z",
+        "plans": [
+          "0000 953 0808"
+        ]
+      },
+      "checkpoint_parts": {
+        "description": "Stihl Stud Tapeind",
+        "category": "",
+        "models": [
+          "FS 460 C-EM",
+          "FS 460"
+        ]
+      }
+    },
+    {
+      "part_number": "41470071001",
+      "part_name": "Stihl 41470071001 Cover Plate Kit for FS360C FS410C Brushcutters",
+      "part_name_normalized": "Afdekplaatset",
+      "gsc_rank": 474,
+      "gsc_impressions": 1,
+      "gsc_clicks": 0,
+      "gsc_average_position": 5,
+      "gsc_queries": 1,
+      "model_families": [
+        "FS 460"
+      ],
+      "models": [
+        "FS 460 C-EM",
+        "FS 460"
+      ],
+      "priority_band": "A",
+      "focus_model": null,
+      "commercial_relevance": "HIGH",
+      "rationale": "GSC top-500 demand without a production buy link (rank 474, 1 impressions); fresh new-listing re-check after previous REVIEW",
+      "previous_checkpoint": {
+        "dir": "output/phase130/live_checkpoints",
+        "decision": "REVIEW",
+        "updated_at": "2026-12-20T18:48:06.021Z",
+        "plans": [
+          "4147 007 1001"
+        ]
+      },
+      "checkpoint_parts": {
+        "description": "Stihl 41470071001 Cover Plate Kit for FS360C FS410C Brushcutters Afdekplaatset",
+        "category": "",
+        "models": [
+          "FS 460 C-EM",
+          "FS 460"
+        ]
+      }
+    },
+    {
+      "part_number": "41471202201",
+      "part_name": "Stihl Flange",
+      "part_name_normalized": "Flens",
+      "gsc_rank": 480,
+      "gsc_impressions": 1,
+      "gsc_clicks": 0,
+      "gsc_average_position": 5,
+      "gsc_queries": 1,
+      "model_families": [
+        "FS 460"
+      ],
+      "models": [
+        "FS 460 C-EM",
+        "FS 460"
+      ],
+      "priority_band": "A",
+      "focus_model": null,
+      "commercial_relevance": "HIGH",
+      "rationale": "GSC top-500 demand without a production buy link (rank 480, 1 impressions); fresh new-listing re-check after previous REVIEW",
+      "previous_checkpoint": {
+        "dir": "output/phase130/live_checkpoints",
+        "decision": "REVIEW",
+        "updated_at": "2026-12-20T18:48:30.621Z",
+        "plans": [
+          "4147 120 2201"
+        ]
+      },
+      "checkpoint_parts": {
+        "description": "Stihl Flange Flens",
+        "category": "",
+        "models": [
+          "FS 460 C-EM",
+          "FS 460"
+        ]
+      }
+    },
+    {
+      "part_number": "41471210800",
+      "part_name": "Stihl End Cover",
+      "part_name_normalized": "Einddeksel",
+      "gsc_rank": 481,
+      "gsc_impressions": 1,
+      "gsc_clicks": 0,
+      "gsc_average_position": 5,
+      "gsc_queries": 1,
+      "model_families": [
+        "FS 460"
+      ],
+      "models": [
+        "FS 460 C-EM",
+        "FS 460"
+      ],
+      "priority_band": "A",
+      "focus_model": null,
+      "commercial_relevance": "HIGH",
+      "rationale": "GSC top-500 demand without a production buy link (rank 481, 1 impressions); fresh new-listing re-check after previous NO_LISTING_FOUND",
+      "previous_checkpoint": {
+        "dir": "output/phase130/live_checkpoints",
+        "decision": "NO_LISTING_FOUND",
+        "updated_at": "2026-12-20T18:48:34.264Z",
+        "plans": [
+          "4147 121 0800"
+        ]
+      },
+      "checkpoint_parts": {
+        "description": "Stihl End Cover Einddeksel",
+        "category": "",
+        "models": [
+          "FS 460 C-EM",
+          "FS 460"
+        ]
+      }
+    },
+    {
+      "part_number": "41471213501",
+      "part_name": "Stihl Throttle Lever",
+      "part_name_normalized": "Gashevel",
+      "gsc_rank": 483,
+      "gsc_impressions": 1,
+      "gsc_clicks": 0,
+      "gsc_average_position": 5,
+      "gsc_queries": 1,
+      "model_families": [
+        "FS 460"
+      ],
+      "models": [
+        "FS 460 C-EM",
+        "FS 460"
+      ],
+      "priority_band": "A",
+      "focus_model": null,
+      "commercial_relevance": "HIGH",
+      "rationale": "GSC top-500 demand without a production buy link (rank 483, 1 impressions); fresh new-listing re-check after previous NO_LISTING_FOUND",
+      "previous_checkpoint": {
+        "dir": "output/phase130/live_checkpoints",
+        "decision": "NO_LISTING_FOUND",
+        "updated_at": "2026-12-20T18:48:42.341Z",
+        "plans": [
+          "4147 121 3501"
+        ]
+      },
+      "checkpoint_parts": {
+        "description": "Stihl Throttle Lever Gashevel",
+        "category": "",
+        "models": [
+          "FS 460 C-EM",
+          "FS 460"
+        ]
+      }
+    },
+    {
+      "part_number": "41471216603",
+      "part_name": "Stihl Lever",
+      "part_name_normalized": "Hendel",
+      "gsc_rank": 485,
+      "gsc_impressions": 1,
+      "gsc_clicks": 0,
+      "gsc_average_position": 5,
+      "gsc_queries": 1,
+      "model_families": [
+        "FS 460"
+      ],
+      "models": [
+        "FS 460 C-EM",
+        "FS 460"
+      ],
+      "priority_band": "A",
+      "focus_model": null,
+      "commercial_relevance": "HIGH",
+      "rationale": "GSC top-500 demand without a production buy link (rank 485, 1 impressions); fresh new-listing re-check after previous NO_LISTING_FOUND",
+      "previous_checkpoint": {
+        "dir": "output/phase130/live_checkpoints",
+        "decision": "NO_LISTING_FOUND",
+        "updated_at": "2026-12-20T18:48:50.357Z",
+        "plans": [
+          "4147 121 6603"
+        ]
+      },
+      "checkpoint_parts": {
+        "description": "Stihl Lever Hendel",
+        "category": "",
+        "models": [
+          "FS 460 C-EM",
+          "FS 460"
+        ]
+      }
+    },
+    {
+      "part_number": "41471216605",
+      "part_name": "Stihl Lever",
+      "part_name_normalized": "Hendel",
+      "gsc_rank": 486,
+      "gsc_impressions": 1,
+      "gsc_clicks": 0,
+      "gsc_average_position": 5,
+      "gsc_queries": 1,
+      "model_families": [
+        "FS 460"
+      ],
+      "models": [
+        "FS 460 C-EM",
+        "FS 460"
+      ],
+      "priority_band": "A",
+      "focus_model": null,
+      "commercial_relevance": "HIGH",
+      "rationale": "GSC top-500 demand without a production buy link (rank 486, 1 impressions); fresh new-listing re-check after previous REVIEW",
+      "previous_checkpoint": {
+        "dir": "output/phase130/live_checkpoints",
+        "decision": "REVIEW",
+        "updated_at": "2026-12-20T18:48:54.967Z",
+        "plans": [
+          "4147 121 6605"
+        ]
+      },
+      "checkpoint_parts": {
+        "description": "Stihl Lever Hendel",
+        "category": "",
+        "models": [
+          "FS 460 C-EM",
+          "FS 460"
+        ]
+      }
+    },
+    {
+      "part_number": "41471227100",
+      "part_name": "Stihl Screw",
+      "part_name_normalized": "Schroef",
+      "gsc_rank": 489,
+      "gsc_impressions": 1,
+      "gsc_clicks": 0,
+      "gsc_average_position": 5,
+      "gsc_queries": 1,
+      "model_families": [
+        "FS 460"
+      ],
+      "models": [
+        "FS 460 C-EM",
+        "FS 460"
+      ],
+      "priority_band": "A",
+      "focus_model": null,
+      "commercial_relevance": "HIGH",
+      "rationale": "GSC top-500 demand without a production buy link (rank 489, 1 impressions); fresh new-listing re-check after previous NO_LISTING_FOUND",
+      "previous_checkpoint": {
+        "dir": "output/phase130/live_checkpoints",
+        "decision": "NO_LISTING_FOUND",
+        "updated_at": "2026-12-20T18:49:06.374Z",
+        "plans": [
+          "4147 122 7100"
+        ]
+      },
+      "checkpoint_parts": {
+        "description": "Stihl Screw Schroef",
+        "category": "",
+        "models": [
+          "FS 460 C-EM",
+          "FS 460"
+        ]
+      }
+    },
+    {
+      "part_number": "41471290907",
+      "part_name": "Stihl Gasket",
+      "part_name_normalized": "Pakking",
+      "gsc_rank": 491,
+      "gsc_impressions": 1,
+      "gsc_clicks": 0,
+      "gsc_average_position": 5,
+      "gsc_queries": 1,
+      "model_families": [
+        "FS 460"
+      ],
+      "models": [
+        "FS 460 C-EM",
+        "FS 460"
+      ],
+      "priority_band": "A",
+      "focus_model": null,
+      "commercial_relevance": "HIGH",
+      "rationale": "GSC top-500 demand without a production buy link (rank 491, 1 impressions); fresh new-listing re-check after previous NO_LISTING_FOUND",
+      "previous_checkpoint": {
+        "dir": "output/phase130/live_checkpoints",
+        "decision": "NO_LISTING_FOUND",
+        "updated_at": "2026-12-20T18:49:14.621Z",
+        "plans": [
+          "4147 129 0907"
+        ]
+      },
+      "checkpoint_parts": {
+        "description": "Stihl Gasket Pakking",
+        "category": "",
+        "models": [
+          "FS 460 C-EM",
+          "FS 460"
+        ]
+      }
+    },
+    {
+      "part_number": "41471824502",
+      "part_name": "Stihl Torsion Spring",
+      "part_name_normalized": "Torsieveer",
+      "gsc_rank": 497,
+      "gsc_impressions": 1,
+      "gsc_clicks": 0,
+      "gsc_average_position": 5,
+      "gsc_queries": 1,
+      "model_families": [
+        "FS 460"
+      ],
+      "models": [
+        "FS 460 C-EM",
+        "FS 460"
+      ],
+      "priority_band": "A",
+      "focus_model": null,
+      "commercial_relevance": "HIGH",
+      "rationale": "GSC top-500 demand without a production buy link (rank 497, 1 impressions); fresh new-listing re-check after previous NO_LISTING_FOUND",
+      "previous_checkpoint": {
+        "dir": "output/phase130/live_checkpoints",
+        "decision": "NO_LISTING_FOUND",
+        "updated_at": "2026-12-20T18:49:38.712Z",
+        "plans": [
+          "4147 182 4502"
+        ]
+      },
+      "checkpoint_parts": {
+        "description": "Stihl Torsion Spring Torsieveer",
+        "category": "",
+        "models": [
+          "FS 460 C-EM",
+          "FS 460"
+        ]
+      }
+    },
+    {
+      "part_number": "41474403006",
+      "part_name": "Stihl Wiring Harness",
+      "part_name_normalized": "Kabelboom",
+      "gsc_rank": 500,
+      "gsc_impressions": 1,
+      "gsc_clicks": 0,
+      "gsc_average_position": 5,
+      "gsc_queries": 1,
+      "model_families": [
+        "FS 460"
+      ],
+      "models": [
+        "FS 460 C-EM",
+        "FS 460"
+      ],
+      "priority_band": "A",
+      "focus_model": null,
+      "commercial_relevance": "HIGH",
+      "rationale": "GSC top-500 demand without a production buy link (rank 500, 1 impressions); fresh new-listing re-check after previous NO_LISTING_FOUND",
+      "previous_checkpoint": {
+        "dir": "output/phase130/live_checkpoints",
+        "decision": "NO_LISTING_FOUND",
+        "updated_at": "2026-12-20T18:49:50.997Z",
+        "plans": [
+          "4147 440 3006"
+        ]
+      },
+      "checkpoint_parts": {
+        "description": "Stihl Wiring Harness Kabelboom",
+        "category": "",
+        "models": [
+          "FS 460 C-EM",
+          "FS 460"
+        ]
+      }
+    }
+  ]
+}
