@@ -1,0 +1,1790 @@
+{
+  "schema_version": "phase139-report-metrics-v1",
+  "phase": "139",
+  "generated_at": "2026-12-24T19:04:57.604Z",
+  "attribution_note": "Baseline is de actuele productiecommit cebed8d0 (Fase 138). Alle groei hieronder is de eigen add-only import van Fase 139, gemeten tegen de productiebaseline van 18.788 ACTIVE / 8.373 unieke koopbare onderdelen. Gelijktijdige wijzigingen zijn hieronder afzonderlijk benoemd.",
+  "concurrent_changes": [],
+  "before": {
+    "production_commit": "cebed8d0c053bdef9166ab89c4e1d4827e4ab0bd",
+    "active_offers_total": 18788,
+    "amazon_active_offers": 3600,
+    "ebay_active_offers": 15188,
+    "unique_buyable_parts": 8373,
+    "nl_buyable_parts": 7719,
+    "de_buyable_parts": 4466,
+    "both_markets_parts": 3812,
+    "nl_only_parts": 3907,
+    "de_only_parts": 654,
+    "gsc_top500_without_buy_link": 319,
+    "ledger": {
+      "open": 1182,
+      "recovered": 977,
+      "rejected": 68,
+      "total": 2227,
+      "open_unique_parts": 690
+    },
+    "open_ebay_checkpoints": null,
+    "archive": {
+      "active_offers": 12705,
+      "active_parts": 5304,
+      "nl_marketplace_offers": 7406,
+      "de_marketplace_offers": 5299
+    },
+    "catalog_parts": 18480
+  },
+  "after": {
+    "production_commit": "feaf399ca4ef585303e7a703f8a5a87f7bacb3e2",
+    "active_offers_total": 18877,
+    "amazon_active_offers": 3600,
+    "ebay_active_offers": 15277,
+    "unique_buyable_parts": 8426,
+    "nl_buyable_parts": 7731,
+    "de_buyable_parts": 4517,
+    "both_markets_parts": 3822,
+    "nl_only_parts": 3909,
+    "de_only_parts": 695,
+    "gsc_top500_without_buy_link": 315,
+    "ledger": {
+      "open": 1286,
+      "recovered": 1027,
+      "rejected": 74,
+      "stale": 0,
+      "total": 2387,
+      "open_unique_parts": 723
+    },
+    "archive": {
+      "active_offers": 12794,
+      "ships_to_nl_offers": 11323,
+      "ships_to_de_offers": 5291,
+      "nl_marketplace_offers": 7424,
+      "de_marketplace_offers": 5370,
+      "active_parts": 5357
+    },
+    "indexable_seo_parts": 3843
+  },
+  "delta": {
+    "active_offers_total": 89,
+    "amazon_active_offers": 0,
+    "ebay_active_offers": 89,
+    "unique_buyable_parts": 53,
+    "nl_buyable_parts": 12,
+    "de_buyable_parts": 51,
+    "gsc_top500_without_buy_link": -4
+  },
+  "coverage_progress_towards_50_percent": {
+    "catalog_parts": 18480,
+    "target_unique_parts_50_percent": 9240,
+    "before_unique_parts": 8373,
+    "before_percent": 45.31,
+    "after_unique_parts": 8426,
+    "after_percent": 45.6,
+    "remaining_to_50_percent": 814
+  },
+  "acquisition": {
+    "gsc_priority_recheck": {
+      "calls": {
+        "search": 12,
+        "get_item": 0,
+        "get_items": 0,
+        "total": 12
+      },
+      "quota_before": 2850,
+      "quota_after": 2840,
+      "quota_reset": "2026-12-25T08:00:00.000Z",
+      "selected_count": 163,
+      "completed_checkpoints": 163,
+      "open_checkpoints": 0,
+      "decision_counts": {
+        "REVIEW": 45,
+        "NO_LISTING_FOUND": 106,
+        "REJECT": 8,
+        "ACCEPT": 4
+      },
+      "active_offers_count": 4,
+      "review_candidates_count": 94,
+      "rejected_candidates_count": 262,
+      "parts_investigated": 163,
+      "active_parts": [
+        {
+          "part_number": "41401227100",
+          "rank": 73,
+          "offers": [
+            {
+              "marketplace": "EBAY_DE",
+              "item_id": "v1|377758578942|0",
+              "match_type": "EXACT_MPN",
+              "ships_to_nl": false,
+              "ships_to_de": true
+            }
+          ]
+        },
+        {
+          "part_number": "42277083405",
+          "rank": 150,
+          "offers": [
+            {
+              "marketplace": "EBAY_DE",
+              "item_id": "v1|820516639201|0",
+              "match_type": "EXACT_MPN",
+              "ships_to_nl": false,
+              "ships_to_de": true
+            }
+          ]
+        },
+        {
+          "part_number": "11280848301",
+          "rank": 195,
+          "offers": [
+            {
+              "marketplace": "EBAY_DE",
+              "item_id": "v1|377758618537|0",
+              "match_type": "EXACT_MPN",
+              "ships_to_nl": false,
+              "ships_to_de": true
+            }
+          ]
+        },
+        {
+          "part_number": "41471202201",
+          "rank": 480,
+          "offers": [
+            {
+              "marketplace": "EBAY_DE",
+              "item_id": "v1|377758579168|0",
+              "match_type": "EXACT_MPN",
+              "ships_to_nl": false,
+              "ships_to_de": true
+            }
+          ]
+        }
+      ],
+      "batches_run": [
+        {
+          "batch_id": "batch_03",
+          "parts_processed": 3,
+          "calls_this_batch": 12,
+          "quota_remaining_after": 2840,
+          "decisions": {
+            "NO_LISTING_FOUND": 3
+          }
+        }
+      ],
+      "calls_total_all_batches": 671
+    },
+    "expansion_priority_d_part1": {
+      "calls": {
+        "search": 800,
+        "get_item": 6,
+        "get_items": 0,
+        "total": 806
+      },
+      "quota_before": 2840,
+      "quota_after": 2030,
+      "quota_reset": "2026-12-25T08:00:00.000Z",
+      "selected_count": 600,
+      "completed_checkpoints": 200,
+      "open_checkpoints": 400,
+      "decision_counts": {
+        "NO_LISTING_FOUND": 130,
+        "REJECT": 53,
+        "REVIEW": 11,
+        "ACCEPT": 6,
+        "NOT_RUN": 400
+      },
+      "active_offers_count": 6,
+      "review_candidates_count": 14,
+      "rejected_candidates_count": 467,
+      "parts_investigated": 600,
+      "active_parts": [
+        {
+          "part_number": "47755100300",
+          "rank": null,
+          "offers": [
+            {
+              "marketplace": "EBAY_DE",
+              "item_id": "v1|377758555773|0",
+              "match_type": "EXACT_MPN",
+              "ships_to_nl": false,
+              "ships_to_de": true
+            }
+          ]
+        },
+        {
+          "part_number": "47775100301",
+          "rank": null,
+          "offers": [
+            {
+              "marketplace": "EBAY_DE",
+              "item_id": "v1|375691552107|0",
+              "match_type": "EXACT_MPN",
+              "ships_to_nl": false,
+              "ships_to_de": true
+            }
+          ]
+        },
+        {
+          "part_number": "48127909106",
+          "rank": null,
+          "offers": [
+            {
+              "marketplace": "EBAY_DE",
+              "item_id": "v1|356116767139|0",
+              "match_type": "EXACT_MPN",
+              "ships_to_nl": false,
+              "ships_to_de": true
+            }
+          ]
+        },
+        {
+          "part_number": "48514352100",
+          "rank": null,
+          "offers": [
+            {
+              "marketplace": "EBAY_DE",
+              "item_id": "v1|356177529259|0",
+              "match_type": "EXACT_MPN",
+              "ships_to_nl": false,
+              "ships_to_de": true
+            }
+          ]
+        },
+        {
+          "part_number": "48600071001",
+          "rank": null,
+          "offers": [
+            {
+              "marketplace": "EBAY_DE",
+              "item_id": "v1|375691543452|0",
+              "match_type": "EXACT_MPN",
+              "ships_to_nl": false,
+              "ships_to_de": true
+            }
+          ]
+        },
+        {
+          "part_number": "48607302704",
+          "rank": null,
+          "offers": [
+            {
+              "marketplace": "EBAY_DE",
+              "item_id": "v1|356160135440|0",
+              "match_type": "EXACT_MPN",
+              "ships_to_nl": false,
+              "ships_to_de": true
+            }
+          ]
+        }
+      ],
+      "batches_run": [
+        {
+          "batch_id": "batch_01",
+          "parts_processed": 200,
+          "calls_this_batch": 806,
+          "quota_remaining_after": 2030,
+          "decisions": {
+            "NO_LISTING_FOUND": 130,
+            "REJECT": 53,
+            "REVIEW": 11,
+            "ACCEPT": 6
+          }
+        }
+      ],
+      "calls_total_all_batches": 806
+    },
+    "expansion_priority_d_part2": {
+      "calls": {
+        "search": 800,
+        "get_item": 51,
+        "get_items": 0,
+        "total": 851
+      },
+      "quota_before": 2030,
+      "quota_after": 1180,
+      "quota_reset": "2026-12-25T08:00:00.000Z",
+      "selected_count": 600,
+      "completed_checkpoints": 200,
+      "open_checkpoints": 400,
+      "decision_counts": {
+        "NOT_RUN": 400,
+        "NO_LISTING_FOUND": 105,
+        "REJECT": 43,
+        "ACCEPT": 39,
+        "REVIEW": 13
+      },
+      "active_offers_count": 39,
+      "review_candidates_count": 109,
+      "rejected_candidates_count": 632,
+      "parts_investigated": 600,
+      "active_parts": [
+        {
+          "part_number": "48637108100",
+          "rank": null,
+          "offers": [
+            {
+              "marketplace": "EBAY_NL",
+              "item_id": "v1|276417419402|0",
+              "match_type": "EXACT_MPN",
+              "ships_to_nl": true,
+              "ships_to_de": false
+            }
+          ]
+        },
+        {
+          "part_number": "48637108120",
+          "rank": null,
+          "offers": [
+            {
+              "marketplace": "EBAY_NL",
+              "item_id": "v1|138026402362|0",
+              "match_type": "EXACT_MPN",
+              "ships_to_nl": true,
+              "ships_to_de": false
+            }
+          ]
+        },
+        {
+          "part_number": "48690842600",
+          "rank": null,
+          "offers": [
+            {
+              "marketplace": "EBAY_DE",
+              "item_id": "v1|356606911507|0",
+              "match_type": "EXACT_MPN",
+              "ships_to_nl": false,
+              "ships_to_de": true
+            }
+          ]
+        },
+        {
+          "part_number": "49015009031",
+          "rank": null,
+          "offers": [
+            {
+              "marketplace": "EBAY_DE",
+              "item_id": "v1|356116756886|0",
+              "match_type": "EXACT_MPN",
+              "ships_to_nl": false,
+              "ships_to_de": true
+            }
+          ]
+        },
+        {
+          "part_number": "49505100300",
+          "rank": null,
+          "offers": [
+            {
+              "marketplace": "EBAY_DE",
+              "item_id": "v1|375691533211|0",
+              "match_type": "EXACT_MPN",
+              "ships_to_nl": false,
+              "ships_to_de": true
+            }
+          ]
+        },
+        {
+          "part_number": "61267042111",
+          "rank": null,
+          "offers": [
+            {
+              "marketplace": "EBAY_NL",
+              "item_id": "v1|155078596958|0",
+              "match_type": "EXACT_MPN",
+              "ships_to_nl": true,
+              "ships_to_de": false
+            }
+          ]
+        },
+        {
+          "part_number": "61701624100",
+          "rank": null,
+          "offers": [
+            {
+              "marketplace": "EBAY_DE",
+              "item_id": "v1|356639811934|0",
+              "match_type": "EXACT_MPN",
+              "ships_to_nl": false,
+              "ships_to_de": true
+            }
+          ]
+        },
+        {
+          "part_number": "61701627900",
+          "rank": null,
+          "offers": [
+            {
+              "marketplace": "EBAY_DE",
+              "item_id": "v1|375704001072|0",
+              "match_type": "EXACT_MPN",
+              "ships_to_nl": false,
+              "ships_to_de": true
+            }
+          ]
+        },
+        {
+          "part_number": "61707026900",
+          "rank": null,
+          "offers": [
+            {
+              "marketplace": "EBAY_DE",
+              "item_id": "v1|356278469594|0",
+              "match_type": "EXACT_MPN",
+              "ships_to_nl": false,
+              "ships_to_de": true
+            }
+          ]
+        },
+        {
+          "part_number": "61707648420",
+          "rank": null,
+          "offers": [
+            {
+              "marketplace": "EBAY_DE",
+              "item_id": "v1|376022288481|0",
+              "match_type": "EXACT_MPN",
+              "ships_to_nl": false,
+              "ships_to_de": true
+            }
+          ]
+        },
+        {
+          "part_number": "62267115020",
+          "rank": null,
+          "offers": [
+            {
+              "marketplace": "EBAY_DE",
+              "item_id": "v1|356116737968|0",
+              "match_type": "EXACT_MPN",
+              "ships_to_nl": false,
+              "ships_to_de": true
+            }
+          ]
+        },
+        {
+          "part_number": "62907042110",
+          "rank": null,
+          "offers": [
+            {
+              "marketplace": "EBAY_NL",
+              "item_id": "v1|373496093801|0",
+              "match_type": "EXACT_MPN",
+              "ships_to_nl": true,
+              "ships_to_de": false
+            }
+          ]
+        },
+        {
+          "part_number": "62907042111",
+          "rank": null,
+          "offers": [
+            {
+              "marketplace": "EBAY_DE",
+              "item_id": "v1|375691513905|0",
+              "match_type": "EXACT_MPN",
+              "ships_to_nl": false,
+              "ships_to_de": true
+            }
+          ]
+        },
+        {
+          "part_number": "63207640900",
+          "rank": null,
+          "offers": [
+            {
+              "marketplace": "EBAY_DE",
+              "item_id": "v1|356116703811|0",
+              "match_type": "EXACT_MPN",
+              "ships_to_nl": false,
+              "ships_to_de": true
+            }
+          ]
+        },
+        {
+          "part_number": "63387002700",
+          "rank": null,
+          "offers": [
+            {
+              "marketplace": "EBAY_DE",
+              "item_id": "v1|376025550267|0",
+              "match_type": "EXACT_MPN",
+              "ships_to_nl": false,
+              "ships_to_de": true
+            }
+          ]
+        },
+        {
+          "part_number": "63387002701",
+          "rank": null,
+          "offers": [
+            {
+              "marketplace": "EBAY_DE",
+              "item_id": "v1|356116705076|0",
+              "match_type": "EXACT_MPN",
+              "ships_to_nl": false,
+              "ships_to_de": true
+            }
+          ]
+        },
+        {
+          "part_number": "63507080310",
+          "rank": null,
+          "offers": [
+            {
+              "marketplace": "EBAY_NL",
+              "item_id": "v1|126331327794|0",
+              "match_type": "EXACT_PART_NUMBER_WITH_CORROBORATION",
+              "ships_to_nl": true,
+              "ships_to_de": false
+            }
+          ]
+        },
+        {
+          "part_number": "63567062401",
+          "rank": null,
+          "offers": [
+            {
+              "marketplace": "EBAY_NL",
+              "item_id": "v1|128265094198|0",
+              "match_type": "EXACT_MPN",
+              "ships_to_nl": true,
+              "ships_to_de": false
+            }
+          ]
+        },
+        {
+          "part_number": "63567089300",
+          "rank": null,
+          "offers": [
+            {
+              "marketplace": "EBAY_DE",
+              "item_id": "v1|375691480069|0",
+              "match_type": "EXACT_MPN",
+              "ships_to_nl": false,
+              "ships_to_de": true
+            }
+          ]
+        },
+        {
+          "part_number": "63587002500",
+          "rank": null,
+          "offers": [
+            {
+              "marketplace": "EBAY_DE",
+              "item_id": "v1|155356895296|0",
+              "match_type": "EXACT_MPN",
+              "ships_to_nl": false,
+              "ships_to_de": true
+            }
+          ]
+        },
+        {
+          "part_number": "63587042100",
+          "rank": null,
+          "offers": [
+            {
+              "marketplace": "EBAY_DE",
+              "item_id": "v1|375691481107|0",
+              "match_type": "EXACT_MPN",
+              "ships_to_nl": false,
+              "ships_to_de": true
+            }
+          ]
+        },
+        {
+          "part_number": "63787042101",
+          "rank": null,
+          "offers": [
+            {
+              "marketplace": "EBAY_DE",
+              "item_id": "v1|376022267871|0",
+              "match_type": "EXACT_MPN",
+              "ships_to_nl": false,
+              "ships_to_de": true
+            }
+          ]
+        },
+        {
+          "part_number": "63787068101",
+          "rank": null,
+          "offers": [
+            {
+              "marketplace": "EBAY_DE",
+              "item_id": "v1|820516083089|0",
+              "match_type": "EXACT_MPN",
+              "ships_to_nl": false,
+              "ships_to_de": true
+            }
+          ]
+        },
+        {
+          "part_number": "63837042100",
+          "rank": null,
+          "offers": [
+            {
+              "marketplace": "EBAY_DE",
+              "item_id": "v1|357647850997|0",
+              "match_type": "EXACT_MPN",
+              "ships_to_nl": false,
+              "ships_to_de": true
+            }
+          ]
+        },
+        {
+          "part_number": "64600071011",
+          "rank": null,
+          "offers": [
+            {
+              "marketplace": "EBAY_DE",
+              "item_id": "v1|356606795677|0",
+              "match_type": "EXACT_MPN",
+              "ships_to_nl": false,
+              "ships_to_de": true
+            }
+          ]
+        },
+        {
+          "part_number": "92964211627",
+          "rank": null,
+          "offers": [
+            {
+              "marketplace": "EBAY_DE",
+              "item_id": "v1|297411090178|0",
+              "match_type": "EXACT_MPN",
+              "ships_to_nl": false,
+              "ships_to_de": true
+            }
+          ]
+        },
+        {
+          "part_number": "93306300540",
+          "rank": null,
+          "offers": [
+            {
+              "marketplace": "EBAY_DE",
+              "item_id": "v1|306351766718|0",
+              "match_type": "EXACT_MPN",
+              "ships_to_nl": false,
+              "ships_to_de": true
+            }
+          ]
+        },
+        {
+          "part_number": "95030030216",
+          "rank": null,
+          "offers": [
+            {
+              "marketplace": "EBAY_DE",
+              "item_id": "v1|297411061147|0",
+              "match_type": "EXACT_MPN",
+              "ships_to_nl": false,
+              "ships_to_de": true
+            }
+          ]
+        },
+        {
+          "part_number": "95030034951",
+          "rank": null,
+          "offers": [
+            {
+              "marketplace": "EBAY_DE",
+              "item_id": "v1|297411061831|0",
+              "match_type": "EXACT_MPN",
+              "ships_to_nl": false,
+              "ships_to_de": true
+            }
+          ]
+        },
+        {
+          "part_number": "95030035551",
+          "rank": null,
+          "offers": [
+            {
+              "marketplace": "EBAY_NL",
+              "item_id": "v1|277557708238|0",
+              "match_type": "EXACT_MPN",
+              "ships_to_nl": true,
+              "ships_to_de": false
+            }
+          ]
+        },
+        {
+          "part_number": "96459453076",
+          "rank": null,
+          "offers": [
+            {
+              "marketplace": "EBAY_DE",
+              "item_id": "v1|306351724606|0",
+              "match_type": "EXACT_MPN",
+              "ships_to_nl": false,
+              "ships_to_de": true
+            }
+          ]
+        },
+        {
+          "part_number": "96459457540",
+          "rank": null,
+          "offers": [
+            {
+              "marketplace": "EBAY_DE",
+              "item_id": "v1|297411044120|0",
+              "match_type": "EXACT_MPN",
+              "ships_to_nl": false,
+              "ships_to_de": true
+            }
+          ]
+        },
+        {
+          "part_number": "96459518960",
+          "rank": null,
+          "offers": [
+            {
+              "marketplace": "EBAY_DE",
+              "item_id": "v1|297410998448|0",
+              "match_type": "EXACT_MPN",
+              "ships_to_nl": false,
+              "ships_to_de": true
+            }
+          ]
+        },
+        {
+          "part_number": "99910030648",
+          "rank": null,
+          "offers": [
+            {
+              "marketplace": "EBAY_DE",
+              "item_id": "v1|306351701436|0",
+              "match_type": "EXACT_MPN",
+              "ships_to_nl": false,
+              "ships_to_de": true
+            }
+          ]
+        },
+        {
+          "part_number": "11081200613",
+          "rank": null,
+          "offers": [
+            {
+              "marketplace": "EBAY_DE",
+              "item_id": "v1|355482046296|0",
+              "match_type": "EXACT_MPN",
+              "ships_to_nl": true,
+              "ships_to_de": true
+            }
+          ]
+        },
+        {
+          "part_number": "11081291112",
+          "rank": null,
+          "offers": [
+            {
+              "marketplace": "EBAY_NL",
+              "item_id": "v1|155067081698|0",
+              "match_type": "EXACT_MPN",
+              "ships_to_nl": true,
+              "ships_to_de": false
+            }
+          ]
+        },
+        {
+          "part_number": "11086491100",
+          "rank": null,
+          "offers": [
+            {
+              "marketplace": "EBAY_NL",
+              "item_id": "v1|376863459131|0",
+              "match_type": "EXACT_MPN",
+              "ships_to_nl": true,
+              "ships_to_de": false
+            }
+          ]
+        },
+        {
+          "part_number": "11156640501",
+          "rank": null,
+          "offers": [
+            {
+              "marketplace": "EBAY_NL",
+              "item_id": "v1|257853752218|0",
+              "match_type": "EXACT_MPN",
+              "ships_to_nl": true,
+              "ships_to_de": false
+            }
+          ]
+        },
+        {
+          "part_number": "11191212900",
+          "rank": null,
+          "offers": [
+            {
+              "marketplace": "EBAY_NL",
+              "item_id": "v1|134429652340|0",
+              "match_type": "EXACT_MPN",
+              "ships_to_nl": true,
+              "ships_to_de": false
+            }
+          ]
+        }
+      ],
+      "batches_run": [
+        {
+          "batch_id": "batch_02",
+          "parts_processed": 200,
+          "calls_this_batch": 851,
+          "quota_remaining_after": 1180,
+          "decisions": {
+            "NO_LISTING_FOUND": 105,
+            "REJECT": 43,
+            "ACCEPT": 39,
+            "REVIEW": 13
+          }
+        }
+      ],
+      "calls_total_all_batches": 851
+    },
+    "expansion_priority_d_part3": {
+      "calls": {
+        "search": 480,
+        "get_item": 0,
+        "get_items": 0,
+        "total": 480
+      },
+      "quota_before": 1180,
+      "quota_after": 700,
+      "quota_reset": "2026-12-25T08:00:00.000Z",
+      "selected_count": 600,
+      "completed_checkpoints": 120,
+      "open_checkpoints": 480,
+      "decision_counts": {
+        "NOT_RUN": 480,
+        "NO_LISTING_FOUND": 72,
+        "ACCEPT": 29,
+        "REJECT": 16,
+        "REVIEW": 3
+      },
+      "active_offers_count": 29,
+      "review_candidates_count": 48,
+      "rejected_candidates_count": 169,
+      "parts_investigated": 600,
+      "active_parts": [
+        {
+          "part_number": "61267042111",
+          "rank": null,
+          "offers": [
+            {
+              "marketplace": "EBAY_NL",
+              "item_id": "v1|155078596958|0",
+              "match_type": "EXACT_MPN",
+              "ships_to_nl": true,
+              "ships_to_de": false
+            }
+          ]
+        },
+        {
+          "part_number": "61701624100",
+          "rank": null,
+          "offers": [
+            {
+              "marketplace": "EBAY_DE",
+              "item_id": "v1|356639811934|0",
+              "match_type": "EXACT_MPN",
+              "ships_to_nl": false,
+              "ships_to_de": true
+            }
+          ]
+        },
+        {
+          "part_number": "61701627900",
+          "rank": null,
+          "offers": [
+            {
+              "marketplace": "EBAY_DE",
+              "item_id": "v1|375704001072|0",
+              "match_type": "EXACT_MPN",
+              "ships_to_nl": false,
+              "ships_to_de": true
+            }
+          ]
+        },
+        {
+          "part_number": "61707026900",
+          "rank": null,
+          "offers": [
+            {
+              "marketplace": "EBAY_DE",
+              "item_id": "v1|356278469594|0",
+              "match_type": "EXACT_MPN",
+              "ships_to_nl": false,
+              "ships_to_de": true
+            }
+          ]
+        },
+        {
+          "part_number": "61707648420",
+          "rank": null,
+          "offers": [
+            {
+              "marketplace": "EBAY_DE",
+              "item_id": "v1|376022288481|0",
+              "match_type": "EXACT_MPN",
+              "ships_to_nl": false,
+              "ships_to_de": true
+            }
+          ]
+        },
+        {
+          "part_number": "62267115020",
+          "rank": null,
+          "offers": [
+            {
+              "marketplace": "EBAY_DE",
+              "item_id": "v1|356116737968|0",
+              "match_type": "EXACT_MPN",
+              "ships_to_nl": false,
+              "ships_to_de": true
+            }
+          ]
+        },
+        {
+          "part_number": "62907042110",
+          "rank": null,
+          "offers": [
+            {
+              "marketplace": "EBAY_NL",
+              "item_id": "v1|373496093801|0",
+              "match_type": "EXACT_MPN",
+              "ships_to_nl": true,
+              "ships_to_de": false
+            }
+          ]
+        },
+        {
+          "part_number": "62907042111",
+          "rank": null,
+          "offers": [
+            {
+              "marketplace": "EBAY_DE",
+              "item_id": "v1|375691513905|0",
+              "match_type": "EXACT_MPN",
+              "ships_to_nl": false,
+              "ships_to_de": true
+            }
+          ]
+        },
+        {
+          "part_number": "63207640900",
+          "rank": null,
+          "offers": [
+            {
+              "marketplace": "EBAY_DE",
+              "item_id": "v1|356116703811|0",
+              "match_type": "EXACT_MPN",
+              "ships_to_nl": false,
+              "ships_to_de": true
+            }
+          ]
+        },
+        {
+          "part_number": "63387002700",
+          "rank": null,
+          "offers": [
+            {
+              "marketplace": "EBAY_DE",
+              "item_id": "v1|376025550267|0",
+              "match_type": "EXACT_MPN",
+              "ships_to_nl": false,
+              "ships_to_de": true
+            }
+          ]
+        },
+        {
+          "part_number": "63387002701",
+          "rank": null,
+          "offers": [
+            {
+              "marketplace": "EBAY_DE",
+              "item_id": "v1|356116705076|0",
+              "match_type": "EXACT_MPN",
+              "ships_to_nl": false,
+              "ships_to_de": true
+            }
+          ]
+        },
+        {
+          "part_number": "63507080310",
+          "rank": null,
+          "offers": [
+            {
+              "marketplace": "EBAY_NL",
+              "item_id": "v1|126331327794|0",
+              "match_type": "EXACT_PART_NUMBER_WITH_CORROBORATION",
+              "ships_to_nl": true,
+              "ships_to_de": false
+            }
+          ]
+        },
+        {
+          "part_number": "63567062401",
+          "rank": null,
+          "offers": [
+            {
+              "marketplace": "EBAY_NL",
+              "item_id": "v1|128265094198|0",
+              "match_type": "EXACT_MPN",
+              "ships_to_nl": true,
+              "ships_to_de": false
+            }
+          ]
+        },
+        {
+          "part_number": "63567089300",
+          "rank": null,
+          "offers": [
+            {
+              "marketplace": "EBAY_DE",
+              "item_id": "v1|375691480069|0",
+              "match_type": "EXACT_MPN",
+              "ships_to_nl": false,
+              "ships_to_de": true
+            }
+          ]
+        },
+        {
+          "part_number": "63587002500",
+          "rank": null,
+          "offers": [
+            {
+              "marketplace": "EBAY_DE",
+              "item_id": "v1|155356895296|0",
+              "match_type": "EXACT_MPN",
+              "ships_to_nl": false,
+              "ships_to_de": true
+            }
+          ]
+        },
+        {
+          "part_number": "63587042100",
+          "rank": null,
+          "offers": [
+            {
+              "marketplace": "EBAY_DE",
+              "item_id": "v1|375691481107|0",
+              "match_type": "EXACT_MPN",
+              "ships_to_nl": false,
+              "ships_to_de": true
+            }
+          ]
+        },
+        {
+          "part_number": "63787042101",
+          "rank": null,
+          "offers": [
+            {
+              "marketplace": "EBAY_DE",
+              "item_id": "v1|376022267871|0",
+              "match_type": "EXACT_MPN",
+              "ships_to_nl": false,
+              "ships_to_de": true
+            }
+          ]
+        },
+        {
+          "part_number": "63787068101",
+          "rank": null,
+          "offers": [
+            {
+              "marketplace": "EBAY_DE",
+              "item_id": "v1|820516083089|0",
+              "match_type": "EXACT_MPN",
+              "ships_to_nl": false,
+              "ships_to_de": true
+            }
+          ]
+        },
+        {
+          "part_number": "63837042100",
+          "rank": null,
+          "offers": [
+            {
+              "marketplace": "EBAY_DE",
+              "item_id": "v1|357647850997|0",
+              "match_type": "EXACT_MPN",
+              "ships_to_nl": false,
+              "ships_to_de": true
+            }
+          ]
+        },
+        {
+          "part_number": "64600071011",
+          "rank": null,
+          "offers": [
+            {
+              "marketplace": "EBAY_DE",
+              "item_id": "v1|356606795677|0",
+              "match_type": "EXACT_MPN",
+              "ships_to_nl": false,
+              "ships_to_de": true
+            }
+          ]
+        },
+        {
+          "part_number": "92964211627",
+          "rank": null,
+          "offers": [
+            {
+              "marketplace": "EBAY_DE",
+              "item_id": "v1|297411090178|0",
+              "match_type": "EXACT_MPN",
+              "ships_to_nl": false,
+              "ships_to_de": true
+            }
+          ]
+        },
+        {
+          "part_number": "93306300540",
+          "rank": null,
+          "offers": [
+            {
+              "marketplace": "EBAY_DE",
+              "item_id": "v1|306351766718|0",
+              "match_type": "EXACT_MPN",
+              "ships_to_nl": false,
+              "ships_to_de": true
+            }
+          ]
+        },
+        {
+          "part_number": "95030030216",
+          "rank": null,
+          "offers": [
+            {
+              "marketplace": "EBAY_DE",
+              "item_id": "v1|297411061147|0",
+              "match_type": "EXACT_MPN",
+              "ships_to_nl": false,
+              "ships_to_de": true
+            }
+          ]
+        },
+        {
+          "part_number": "95030034951",
+          "rank": null,
+          "offers": [
+            {
+              "marketplace": "EBAY_DE",
+              "item_id": "v1|297411061831|0",
+              "match_type": "EXACT_MPN",
+              "ships_to_nl": false,
+              "ships_to_de": true
+            }
+          ]
+        },
+        {
+          "part_number": "95030035551",
+          "rank": null,
+          "offers": [
+            {
+              "marketplace": "EBAY_NL",
+              "item_id": "v1|277557708238|0",
+              "match_type": "EXACT_MPN",
+              "ships_to_nl": true,
+              "ships_to_de": false
+            }
+          ]
+        },
+        {
+          "part_number": "96459453076",
+          "rank": null,
+          "offers": [
+            {
+              "marketplace": "EBAY_DE",
+              "item_id": "v1|306351724606|0",
+              "match_type": "EXACT_MPN",
+              "ships_to_nl": false,
+              "ships_to_de": true
+            }
+          ]
+        },
+        {
+          "part_number": "96459457540",
+          "rank": null,
+          "offers": [
+            {
+              "marketplace": "EBAY_DE",
+              "item_id": "v1|297411044120|0",
+              "match_type": "EXACT_MPN",
+              "ships_to_nl": false,
+              "ships_to_de": true
+            }
+          ]
+        },
+        {
+          "part_number": "96459518960",
+          "rank": null,
+          "offers": [
+            {
+              "marketplace": "EBAY_DE",
+              "item_id": "v1|297410998448|0",
+              "match_type": "EXACT_MPN",
+              "ships_to_nl": false,
+              "ships_to_de": true
+            }
+          ]
+        },
+        {
+          "part_number": "99910030648",
+          "rank": null,
+          "offers": [
+            {
+              "marketplace": "EBAY_DE",
+              "item_id": "v1|306351701436|0",
+              "match_type": "EXACT_MPN",
+              "ships_to_nl": false,
+              "ships_to_de": true
+            }
+          ]
+        }
+      ],
+      "batches_run": [
+        {
+          "batch_id": "batch_03",
+          "parts_processed": 120,
+          "calls_this_batch": 480,
+          "quota_remaining_after": 700,
+          "decisions": {
+            "NO_LISTING_FOUND": 72,
+            "ACCEPT": 29,
+            "REJECT": 16,
+            "REVIEW": 3
+          }
+        }
+      ],
+      "calls_total_all_batches": 480
+    },
+    "ledger_evidence_recovery": {
+      "input": {
+        "selection": "output/phase139/expansion_selection.json",
+        "buyable": "output/phase139/buyable_before.json",
+        "ledger": "data/affiliate/needs_evidence_candidates.json",
+        "scope": "open-all",
+        "deduped_part_marketplace_item_keys": 1342,
+        "max_get_items": 350,
+        "reserve_calls": 300,
+        "safe_get_item_budget": 350,
+        "ranking": {
+          "open_ledger_items": 1342,
+          "parts_evaluated": 739,
+          "parts_without_any_buy_option": 505,
+          "parts_without_buy_in_own_market": 625,
+          "gsc_priority_items": 172,
+          "demand_items": 0,
+          "items_with_fresh_registry_evidence": 899
+        }
+      },
+      "stats": {
+        "processed_candidates": 1342,
+        "unique_items": 1342,
+        "get_item_requests": 311,
+        "get_item_network_calls": 297,
+        "get_item_reused": 1031,
+        "deferred_get_items": 0,
+        "evidence_completed": 50,
+        "item_unavailable": 14,
+        "search_fallbacks": 0
+      },
+      "accepted_count": 50,
+      "accepted_parts": 22,
+      "accepted_by_marketplace": {
+        "EBAY_DE": 38,
+        "EBAY_NL": 12
+      },
+      "rejected_count": 6,
+      "quota_before": 700,
+      "quota_after": 390,
+      "blocker_counts": {
+        "PRODUCT_IDENTITY_EVIDENCE_MISSING": 1281,
+        "CONFLICTING_MPN": 6,
+        "SHIPPING_NOT_CONFIRMED": 4,
+        "DE_AFFILIATE_URL_UNAVAILABLE": 1
+      }
+    },
+    "target_query_form_experiment": {
+      "calls": 80,
+      "first_experiment": {
+        "parts": 10,
+        "forms": [
+          "formatted",
+          "compact",
+          "hyphen",
+          "stihlFormatted"
+        ],
+        "marketplace": "EBAY_NL",
+        "delivery_country": "NL"
+      },
+      "marginal_experiment": {
+        "parts": 10,
+        "total_marginal_unique_listings": 0
+      }
+    },
+    "calls_total_phase139": 3185,
+    "calls_breakdown": {
+      "gsc_recheck": 671,
+      "expansion1": 806,
+      "expansion2": 851,
+      "expansion3_duplicate_overlap_run": 480,
+      "ledger_recovery_get_items": 297,
+      "query_form_experiment": 80,
+      "live_search_and_get_items": 2808
+    },
+    "batch_invocation_note": "De derde expansierun is gestart met --size 120 in plaats van 200; daardoor verwerkte die run selectie-indices 240-359 opnieuw (dezelfde onderdelen als batch 2). Alle 29 ACCEPT-aanbiedingen daaruit waren al ACTIVE uit de tweede run (import: already_active 29, 0 toegevoegd). De 480 calls van die run zijn als overhead in de call- en efficiëntiecijfers meegenomen.",
+    "accept_offers_measured_total": 128,
+    "quota_start_remaining": 3590,
+    "quota_after_all": 390,
+    "quota_delta_used": 3200,
+    "non_evidence_quota_overhead": 15,
+    "quota_overhead_note": "Quotumdelta minus getelde calls (o.a. de 80 experimentcalls en afronding van de quota-snapshots); de reserve van 300 is gerespecteerd."
+  },
+  "gsc_priority": {
+    "total_top500": 500,
+    "missing_before": 319,
+    "missing_after": 315,
+    "delta": -4,
+    "newly_buyable_parts": [
+      {
+        "rank": 73,
+        "part_number": "41401227100"
+      },
+      {
+        "rank": 150,
+        "part_number": "42277083405"
+      },
+      {
+        "rank": 195,
+        "part_number": "11280848301"
+      },
+      {
+        "rank": 480,
+        "part_number": "41471202201"
+      }
+    ],
+    "analysis_summary": {
+      "gsc_priority_total": 500,
+      "gsc_missing_buy_link": 319,
+      "gsc_measurement_start": "2026-11-02",
+      "gsc_measurement_end": "2026-11-29",
+      "parts_with_checkpoint": 319,
+      "checkpoint_decision_counts": {
+        "REJECT": 156,
+        "REVIEW": 56,
+        "NO_LISTING_FOUND": 107
+      },
+      "parts_with_only_one_planned_query": 319,
+      "parts_with_untried_spelling_queries": 319,
+      "parts_with_open_ledger_items": 30,
+      "open_ledger_items_on_gsc_parts": 46,
+      "ledger_status_counts_on_gsc_parts": {
+        "OPEN": 46,
+        "REJECTED": 1
+      },
+      "parts_with_fresh_registry_evidence": 29,
+      "parts_with_stale_registry_evidence": 6,
+      "parts_with_proven_supersession": 1,
+      "parts_with_proven_replacement_buyable": 1,
+      "parts_with_archive_active_offer": 0,
+      "parts_with_amazon_active_offer": 0,
+      "parts_with_kb_records": 18,
+      "knowledge_bank_bundle_available": true,
+      "checkpoint_dirs_scanned": [
+        "output/phase129/live_checkpoints",
+        "output/phase130/live_checkpoints",
+        "output/phase130/checkpoints",
+        "output/phase131/live_checkpoints",
+        "output/phase132/checkpoints",
+        "output/phase134/live_checkpoints",
+        "output/phase138/expansion_checkpoints"
+      ]
+    },
+    "recheck_selected": 163,
+    "recheck_new_accept_parts": [
+      {
+        "part_number": "41401227100",
+        "rank": 73
+      },
+      {
+        "part_number": "42277083405",
+        "rank": 150
+      },
+      {
+        "part_number": "11280848301",
+        "rank": 195
+      },
+      {
+        "part_number": "41471202201",
+        "rank": 480
+      }
+    ],
+    "proven_supersession_part": {
+      "part_number": "11281621000",
+      "replacement_part_number": "11281621001",
+      "page_check": {
+        "part_number": "11281621000",
+        "replacement_part_number": "11281621001",
+        "status": 200,
+        "verified_replacement_offers": 4,
+        "replacement_part_mentioned": true,
+        "passed": true
+      }
+    },
+    "knowledge_bank_overlap_parts": 18,
+    "inventory_of_missing_parts": {
+      "prior_decision_counts": {
+        "REJECT": 156,
+        "REVIEW": 56,
+        "NO_LISTING_FOUND": 107
+      },
+      "proven_conflicts_not_researched": 156,
+      "review_or_no_listing_researched": 163,
+      "ledger_open_items_on_gsc_parts": 46,
+      "parts_with_proven_supersession": 1
+    }
+  },
+  "import": {
+    "receipts": [
+      {
+        "receipt": "ebay_import_receipt_exp1.json",
+        "counts": {
+          "measured_offers": 6,
+          "already_active": 0,
+          "part_already_buyable": 0,
+          "extra_offer_visible": 0,
+          "extra_offer_slot_filled": 0,
+          "ready_to_activate": 6,
+          "needs_evidence": 0,
+          "rejected": 0
+        },
+        "imported": 6,
+        "skipped_duplicates": 0,
+        "archive_after": {
+          "active": 12715,
+          "nl": 7406,
+          "de": 5309,
+          "active_parts": 5314
+        }
+      },
+      {
+        "receipt": "ebay_import_receipt_exp2.json",
+        "counts": {
+          "measured_offers": 39,
+          "already_active": 0,
+          "part_already_buyable": 0,
+          "extra_offer_visible": 0,
+          "extra_offer_slot_filled": 0,
+          "ready_to_activate": 39,
+          "needs_evidence": 0,
+          "rejected": 0
+        },
+        "imported": 39,
+        "skipped_duplicates": 0,
+        "archive_after": {
+          "active": 12754,
+          "nl": 7417,
+          "de": 5337,
+          "active_parts": 5353
+        }
+      },
+      {
+        "receipt": "ebay_import_receipt_exp3.json",
+        "counts": {
+          "measured_offers": 29,
+          "already_active": 29,
+          "part_already_buyable": 0,
+          "extra_offer_visible": 0,
+          "extra_offer_slot_filled": 0,
+          "ready_to_activate": 0,
+          "needs_evidence": 0,
+          "rejected": 0
+        },
+        "imported": null,
+        "skipped_duplicates": 0,
+        "archive_after": {
+          "active": 12754,
+          "nl": 7417,
+          "de": 5337,
+          "active_parts": 5353
+        }
+      },
+      {
+        "receipt": "ebay_import_receipt_gsc.json",
+        "counts": {
+          "measured_offers": 4,
+          "already_active": 0,
+          "part_already_buyable": 0,
+          "extra_offer_visible": 0,
+          "extra_offer_slot_filled": 0,
+          "ready_to_activate": 4,
+          "needs_evidence": 0,
+          "rejected": 0
+        },
+        "imported": 4,
+        "skipped_duplicates": 0,
+        "archive_after": {
+          "active": 12709,
+          "nl": 7406,
+          "de": 5303,
+          "active_parts": 5308
+        }
+      },
+      {
+        "receipt": "ebay_import_receipt_recovery.json",
+        "counts": {
+          "measured_offers": 50,
+          "already_active": 0,
+          "part_already_buyable": 0,
+          "extra_offer_visible": 0,
+          "extra_offer_slot_filled": 0,
+          "ready_to_activate": 50,
+          "needs_evidence": 0,
+          "rejected": 0
+        },
+        "imported": 40,
+        "skipped_duplicates": 10,
+        "archive_after": {
+          "active": 12794,
+          "nl": 7424,
+          "de": 5370,
+          "active_parts": 5357
+        }
+      }
+    ],
+    "archive_before_import": {
+      "active": 12705,
+      "nl_marketplace_offers": 7406,
+      "de_marketplace_offers": 5299,
+      "active_parts": 5304
+    },
+    "archive_after": {
+      "active_offers": 12794,
+      "ships_to_nl_offers": 11323,
+      "ships_to_de_offers": 5291,
+      "nl_marketplace_offers": 7424,
+      "de_marketplace_offers": 5370,
+      "active_parts": 5357
+    },
+    "imported_rows": 89,
+    "distinct_imported_listings": 80,
+    "new_unique_parts_against_baseline": 53,
+    "new_buyable_parts_archive_delta": 53,
+    "first_nl_parts": 12,
+    "first_de_parts": 51,
+    "first_both_parts": 10,
+    "classifications": {
+      "READY_TO_ACTIVATE": 99,
+      "ALREADY_ACTIVE": 29
+    }
+  },
+  "ledger": {
+    "before": {
+      "generated_at": "2026-12-24T17:57:36.154Z",
+      "total": 2227,
+      "counts": {
+        "RECOVERED": 977,
+        "OPEN": 1182,
+        "REJECTED": 68
+      },
+      "open_unique_parts": 690,
+      "updated_at": "2026-12-24T00:52:39.856Z"
+    },
+    "after": {
+      "open": 1286,
+      "recovered": 1027,
+      "rejected": 74,
+      "stale": 0,
+      "total": 2387,
+      "open_unique_parts": 723
+    },
+    "review_imports": [
+      {
+        "file": "review_ledger_import_exp1.json",
+        "seen_review_entries": 14,
+        "imported": 1,
+        "imported_parts": 1,
+        "merged_existing": 13,
+        "duplicates_collapsed": 0
+      },
+      {
+        "file": "review_ledger_import_exp2.json",
+        "seen_review_entries": 109,
+        "imported": 103,
+        "imported_parts": 32,
+        "merged_existing": 6,
+        "duplicates_collapsed": 0
+      },
+      {
+        "file": "review_ledger_import_gsc.json",
+        "seen_review_entries": 94,
+        "imported": 56,
+        "imported_parts": 28,
+        "merged_existing": 38,
+        "duplicates_collapsed": 0
+      }
+    ],
+    "reconcile_newly_recovered": 0,
+    "decisions_accepted_recovered": 10,
+    "decisions_rejected_applied": 6,
+    "phase139_markers": {
+      "PHASE138_EVIDENCE_ACCEPTED_inherited": 119,
+      "PHASE138_ENGINE_PROVEN_CONFLICT_inherited": 19
+    }
+  },
+  "per_unit": {
+    "productive_api_calls": 3185,
+    "quota_delta_calls": 3200,
+    "new_buyable_parts_production": 53,
+    "new_active_offers_production": 89,
+    "archive_rows_imported": 89,
+    "api_calls_per_new_buyable_part": 60.09,
+    "quota_calls_per_new_buyable_part": 60.38,
+    "live_calls_per_new_buyable_part": 52.98,
+    "api_calls_per_new_active_offer": 35.79,
+    "quota_calls_per_new_active_offer": 35.96,
+    "phase138_reference_calls_per_new_buyable_part": 21.3
+  },
+  "public_reachability": {
+    "imported_rows": 89,
+    "distinct_listings": 80,
+    "visible_distinct_listings": 78,
+    "suppressed_as_commercial_duplicate_distinct": 1,
+    "suppressed_as_alternative_display_cap_distinct": 1,
+    "unreachable_distinct_listings": 0,
+    "pages_checked": 63,
+    "pages_passed": 63,
+    "pages_failed": 0,
+    "expected_items_total": 100,
+    "expected_items_visible": 98,
+    "expected_items_covered": 100,
+    "expected_items_suppressed_commercial_duplicate": 1,
+    "expected_items_suppressed_alternative_display_cap": 1,
+    "ebay_anchors_checked": 124,
+    "wrong_host_links": 0,
+    "invalid_tracking_links": 0,
+    "missing_badge_links": 0,
+    "non_deliverable_links": 0,
+    "commercial_duplicate_pairs_displayed": 0,
+    "tracking_checks_passed": 89,
+    "tracking_checks_failed": 0,
+    "no_confirmed_delivery_market": 0,
+    "verification_overall_passed": true,
+    "verification_failures": [],
+    "verification_verified_at": "2026-12-24T19:04:33.503Z",
+    "verification_production_commit": "feaf399ca4ef585303e7a703f8a5a87f7bacb3e2",
+    "verification_deployed_at": "2026-12-24T19:04:09.525Z",
+    "affiliate_links_opened": false
+  },
+  "commercial_validation": {
+    "passed": true,
+    "imported_rows": 89,
+    "unique_parts": 53,
+    "by_marketplace": {
+      "EBAY_DE": 71,
+      "EBAY_NL": 18
+    },
+    "by_identity_match_type": {
+      "EXACT_MPN": 87,
+      "EXACT_PART_NUMBER_WITH_CORROBORATION": 2
+    },
+    "by_brand_class": {
+      "OEM_STIHL_GROUP": 47,
+      "AFTERMARKET_OR_THIRD_PARTY": 2,
+      "UNKNOWN": 40
+    },
+    "with_identity_corroboration": 89,
+    "with_confirmed_nl_delivery": 31,
+    "with_confirmed_de_delivery": 69,
+    "with_affiliate_parameters_valid": 89,
+    "failures": []
+  },
+  "partner_access_and_demand": {
+    "network_calls": 0,
+    "bol_access_confirmed": false,
+    "bol_blocker": "BOL_NEEDS_AUTHORIZATION_NO_CREDENTIALS_OR_FEED",
+    "awin_access_confirmed": false,
+    "awin_blocker": "AWIN_NEEDS_AUTHORIZATION_PUBLISHER_ACCOUNT_FEED_URL_DEEPLINK_TEMPLATE",
+    "supplier_program_statuses": {
+      "PROGRAM_ENDED": 1,
+      "NEEDS_AUTHORIZATION": 2,
+      "FEED_AVAILABLE": 1,
+      "NEEDS_EVIDENCE": 2,
+      "UNSUITABLE": 1
+    },
+    "supplier_active_authorized": 0,
+    "amazon_activation": {
+      "generated_at": "2026-12-24T17:57:03.110Z",
+      "queue_total": 9027,
+      "statuses": {
+        "DISCOVERED": 6828,
+        "TECHNICAL_MATCH_ACCEPTED": 0,
+        "NEEDS_EVIDENCE": 1821,
+        "READY_FOR_ACTIVATION": 0,
+        "ACTIVE": 154,
+        "ALREADY_ACTIVE": 198,
+        "REJECTED": 26,
+        "SOURCE_UNAVAILABLE": 0
+      },
+      "ready_for_activation": 0,
+      "production_activation_allowed": false,
+      "paused": false,
+      "killed": false,
+      "daily_limit": 200,
+      "daily_processed": 200,
+      "last_cycle_at": "2026-12-24T17:57:03.110Z",
+      "new_active_today": 0,
+      "new_active_7d": 0,
+      "runtime_activated_offers": 154,
+      "sources_snapshot": [
+        "EVIDENCE_ARCHIVE"
+      ]
+    },
+    "user_demand_status": "NO_PRODUCTION_DEMAND_YET",
+    "user_demand_totals": {
+      "events_considered": 3,
+      "deduped_signals": 0,
+      "signals_returned": 0,
+      "unique_parts": 0,
+      "unique_models": 0,
+      "save_actions": 0,
+      "watch_actions": 0,
+      "part_click_actions": 0,
+      "markets": {
+        "NL": 0,
+        "DE": 0
+      },
+      "signals_without_offer": 0,
+      "signals_with_offer": 0,
+      "signals_with_unknown_offer_state": 0,
+      "skipped_test_or_automation": 0,
+      "skipped_unknown_or_invalid": 3
+    },
+    "machinegarage_usage": {
+      "opened": 1,
+      "machines_added": 0,
+      "passports_exported": 0,
+      "maintenance_registered": 0,
+      "maintenance_completed": 0,
+      "parts_clicks": 0,
+      "affiliate_clicks": 0,
+      "returning_visitors": 5,
+      "parts_saved": 0,
+      "parts_watched": 0,
+      "watch_first_availability": 0,
+      "watch_offers": 0
+    },
+    "passport_usage": {
+      "views": 179,
+      "machines_added": 0,
+      "maintenance_part_clicks": 3,
+      "returning_visitors": 5
+    },
+    "affiliate_clicks_by_provider": {
+      "amazon": 2862,
+      "ebay": 40
+    }
+  }
+}
