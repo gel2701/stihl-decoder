@@ -54,14 +54,17 @@ export function renderModelPartsPageHtml(model, database, baseUrl = PRIMARY_ORIG
   const modelPath = getSafeModelPath(model);
 
   const requestedConfig = options.configurationKey || null;
-  const requestedVariant = options.variantKey
-    ? String(options.variantKey).toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_+|_+$/g, '')
-    : null;
+  const rawRequestedVariant = options.variantKey ? String(options.variantKey).trim() : '';
+  const normalizeVariantToken = (value) => String(value || '').toLowerCase().replace(/[^a-z0-9]+/g, '');
+  const requestedVariant = rawRequestedVariant ? normalizeVariantToken(rawRequestedVariant) : null;
   // Verified production variants (uitvoeringen) of this family, with the
-  // variant name that the variant registry itself documents.
+  // variant name that the variant registry itself documents. Accept both the
+  // registry key (e.g. c_m) and the documented display name (e.g. MS 261 C-M)
+  // so a selected variant is kept when the visitor follows a diagnosis link.
   const variantViews = PartCatalogResolver.getVerifiedVariantsForModel(model, database);
   const selectedVariant = requestedVariant
-    ? (variantViews.find((variant) => variant.variant_key === requestedVariant) || null)
+    ? (variantViews.find((variant) => normalizeVariantToken(variant.variant_key) === requestedVariant
+      || normalizeVariantToken(variant.variant_name) === requestedVariant) || null)
     : null;
   const configurations = PartCatalogResolver.getConfigurationsForModel(model, database);
   const baseSections = PartCatalogResolver.getSectionsForModel(model, null, requestedConfig, database);
