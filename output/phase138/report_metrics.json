@@ -1,0 +1,688 @@
+{
+  "schema_version": "phase138-report-metrics-v1",
+  "phase": "138",
+  "generated_at": "2026-12-24T01:33:35.712Z",
+  "attribution_note": "Baseline is de productiecommit a85136b0 (15383dce-basis, inclusief gelijktijdige PR #485/#486). Gelijktijdige PR #487 (instructievideo zaagketting) is vóór onze deploy gemerged en wijzigt geen affiliate-aanbiedingen of aantallen. Alle groei hieronder is de eigen add-only import van Fase 138, gemeten tegen de productiebaseline van 18.409 ACTIVE / 8.227 unieke koopbare onderdelen.",
+  "concurrent_changes": {
+    "phase_485_486": "Instructievideo serienummer (al in baseline a85136b0)",
+    "phase_487": "Instructievideo zaagketting (#487, 9186a69e): video-component en analytics, geen affiliate-aanbiedingen; vóór eigen deploy gemerged",
+    "own_change_commit": "eb78bdd1389a8c3a46ef7f1056f9e1dff65ff83b",
+    "own_change_files": "data/affiliate/ebay_offers.json, needs_evidence_candidates.json, ebay_evidence_registry.json + scripts/phase138_*"
+  },
+  "before": {
+    "production_commit": "15383dcebbfe8a2032f35719307f5bc63ae65d21",
+    "active_offers_total": 18409,
+    "amazon_active_offers": 3600,
+    "ebay_active_offers": 14809,
+    "unique_buyable_parts": 8227,
+    "nl_buyable_parts": 7691,
+    "de_buyable_parts": 4318,
+    "both_markets_parts": 3782,
+    "gsc_top500_without_buy_link": 319,
+    "ledger": {
+      "open": 1344,
+      "recovered": 606,
+      "rejected": 55,
+      "total": 2005,
+      "open_unique_parts": 808
+    },
+    "open_ebay_checkpoints": 202,
+    "archive": {
+      "active_offers": 12298,
+      "active_parts": 5050
+    }
+  },
+  "after": {
+    "production_commit": "0ddd4b7e2af57ca1e677220029909e83f07ade62",
+    "active_offers_total": 18788,
+    "amazon_active_offers": 3600,
+    "ebay_active_offers": 15188,
+    "unique_buyable_parts": 8373,
+    "nl_buyable_parts": 7719,
+    "de_buyable_parts": 4466,
+    "both_markets_parts": 3812,
+    "gsc_top500_without_buy_link": 319,
+    "ledger": {
+      "open": 1182,
+      "recovered": 977,
+      "rejected": 68,
+      "stale": 0,
+      "total": 2227,
+      "open_unique_parts": 690
+    },
+    "open_ebay_checkpoints": 0,
+    "archive": {
+      "active_offers": 12705,
+      "ships_to_nl_offers": 11292,
+      "ships_to_de_offers": 5222,
+      "nl_marketplace_offers": 7406,
+      "de_marketplace_offers": 5299,
+      "active_parts": 5304
+    }
+  },
+  "delta": {
+    "active_offers_total": 379,
+    "amazon_active_offers": 0,
+    "ebay_active_offers": 379,
+    "unique_buyable_parts": 146,
+    "nl_buyable_parts": 28,
+    "de_buyable_parts": 148,
+    "gsc_top500_without_buy_link": 0
+  },
+  "acquisition": {
+    "live_open_checkpoint_resume": {
+      "calls": {
+        "search": 800,
+        "get_item": 44,
+        "get_items": 0,
+        "total": 844
+      },
+      "quota_before": 3600,
+      "quota_after": 2760,
+      "quota_reset": "2026-12-24T08:00:00.000Z",
+      "selected_count": 202,
+      "completed_checkpoints": 200,
+      "open_checkpoints": 2,
+      "decision_counts": {
+        "NO_LISTING_FOUND": 97,
+        "REJECT": 48,
+        "ACCEPT": 29,
+        "REVIEW": 26,
+        "NOT_RUN": 2
+      },
+      "active_offers_count": 29,
+      "review_candidates_count": 90,
+      "rejected_candidates_count": 595,
+      "parts_investigated": 202,
+      "batches_run": [
+        {
+          "batch_id": "batch_01",
+          "parts_processed": 200,
+          "calls_this_batch": 844,
+          "quota_remaining_after": 2760,
+          "decisions": {
+            "NO_LISTING_FOUND": 97,
+            "REJECT": 48,
+            "ACCEPT": 29,
+            "REVIEW": 26
+          }
+        }
+      ]
+    },
+    "live_remaining_two_checkpoints": {
+      "calls": {
+        "search": 8,
+        "get_item": 0,
+        "get_items": 0,
+        "total": 8
+      },
+      "quota_before": 460,
+      "quota_after": 450,
+      "quota_reset": "2026-12-24T08:00:00.000Z",
+      "selected_count": 2,
+      "completed_checkpoints": 2,
+      "open_checkpoints": 0,
+      "decision_counts": {
+        "NO_LISTING_FOUND": 2
+      },
+      "active_offers_count": 0,
+      "review_candidates_count": 0,
+      "rejected_candidates_count": 0,
+      "parts_investigated": 2,
+      "batches_run": [
+        {
+          "batch_id": "batch_01",
+          "parts_processed": 2,
+          "calls_this_batch": 8,
+          "quota_remaining_after": 460,
+          "decisions": {
+            "NO_LISTING_FOUND": 2
+          }
+        }
+      ]
+    },
+    "expansion_priority_d": {
+      "calls": {
+        "search": 800,
+        "get_item": 31,
+        "get_items": 0,
+        "total": 831
+      },
+      "quota_before": 2230,
+      "quota_after": 1400,
+      "quota_reset": "2026-12-24T08:00:00.000Z",
+      "selected_count": 420,
+      "completed_checkpoints": 200,
+      "open_checkpoints": 220,
+      "decision_counts": {
+        "NO_LISTING_FOUND": 130,
+        "REJECT": 33,
+        "ACCEPT": 23,
+        "REVIEW": 14,
+        "NOT_RUN": 220
+      },
+      "active_offers_count": 23,
+      "review_candidates_count": 97,
+      "rejected_candidates_count": 465,
+      "parts_investigated": 420,
+      "batches_run": [
+        {
+          "batch_id": "batch_01",
+          "parts_processed": 200,
+          "calls_this_batch": 831,
+          "quota_remaining_after": 1400,
+          "decisions": {
+            "NO_LISTING_FOUND": 130,
+            "REJECT": 33,
+            "ACCEPT": 23,
+            "REVIEW": 14
+          }
+        }
+      ]
+    },
+    "expansion_priority_d_part2": {
+      "calls": {
+        "search": 800,
+        "get_item": 57,
+        "get_items": 0,
+        "total": 857
+      },
+      "quota_before": 1400,
+      "quota_after": 540,
+      "quota_reset": "2026-12-24T08:00:00.000Z",
+      "selected_count": 220,
+      "completed_checkpoints": 200,
+      "open_checkpoints": 20,
+      "decision_counts": {
+        "REJECT": 62,
+        "REVIEW": 26,
+        "ACCEPT": 42,
+        "NO_LISTING_FOUND": 70,
+        "NOT_RUN": 20
+      },
+      "active_offers_count": 42,
+      "review_candidates_count": 74,
+      "rejected_candidates_count": 863,
+      "parts_investigated": 220,
+      "batches_run": [
+        {
+          "batch_id": "batch_01",
+          "parts_processed": 200,
+          "calls_this_batch": 857,
+          "quota_remaining_after": 540,
+          "decisions": {
+            "REJECT": 62,
+            "REVIEW": 26,
+            "ACCEPT": 42,
+            "NO_LISTING_FOUND": 70
+          }
+        }
+      ]
+    },
+    "expansion_priority_d_part3": {
+      "calls": {
+        "search": 80,
+        "get_item": 2,
+        "get_items": 0,
+        "total": 82
+      },
+      "quota_before": 540,
+      "quota_after": 460,
+      "quota_reset": "2026-12-24T08:00:00.000Z",
+      "selected_count": 20,
+      "completed_checkpoints": 20,
+      "open_checkpoints": 0,
+      "decision_counts": {
+        "NO_LISTING_FOUND": 12,
+        "REJECT": 6,
+        "ACCEPT": 2
+      },
+      "active_offers_count": 2,
+      "review_candidates_count": 0,
+      "rejected_candidates_count": 21,
+      "parts_investigated": 20,
+      "batches_run": [
+        {
+          "batch_id": "batch_01",
+          "parts_processed": 20,
+          "calls_this_batch": 82,
+          "quota_remaining_after": 460,
+          "decisions": {
+            "NO_LISTING_FOUND": 12,
+            "REJECT": 6,
+            "ACCEPT": 2
+          }
+        }
+      ]
+    },
+    "ledger_evidence_recovery": {
+      "input": {
+        "selection": "output/phase132/phase132_batch_selection.json",
+        "buyable": "output/phase138/buyable_before.json",
+        "ledger": "data/affiliate/needs_evidence_candidates.json",
+        "scope": "open-all",
+        "deduped_part_marketplace_item_keys": 1421,
+        "max_get_items": 700,
+        "reserve_calls": 300,
+        "safe_get_item_budget": 700,
+        "ranking": {
+          "open_ledger_items": 1421,
+          "parts_evaluated": 837,
+          "parts_without_any_buy_option": 496,
+          "parts_without_buy_in_own_market": 675,
+          "gsc_priority_items": 116,
+          "demand_items": 0,
+          "items_with_fresh_registry_evidence": 1001
+        }
+      },
+      "stats": {
+        "processed_candidates": 1421,
+        "unique_items": 1421,
+        "get_item_requests": 388,
+        "get_item_network_calls": 382,
+        "get_item_reused": 1033,
+        "deferred_get_items": 0,
+        "evidence_completed": 316,
+        "item_unavailable": 6,
+        "search_fallbacks": 0
+      },
+      "accepted_count": 316,
+      "accepted_parts": 225,
+      "accepted_by_marketplace": {
+        "EBAY_DE": 230,
+        "EBAY_NL": 86
+      },
+      "rejected_count": 7,
+      "quota_before": 2750,
+      "quota_after": 2230,
+      "blocker_counts": {
+        "PRODUCT_IDENTITY_EVIDENCE_MISSING": 1096,
+        "CONFLICTING_MPN": 7,
+        "DE_AFFILIATE_URL_UNAVAILABLE": 1,
+        "SHIPPING_NOT_CONFIRMED": 1
+      }
+    },
+    "ledger_evidence_recovery_after_expansion": {
+      "stats": {
+        "processed_candidates": 1243,
+        "unique_items": 1243,
+        "get_item_requests": 118,
+        "get_item_network_calls": 108,
+        "get_item_reused": 1125,
+        "deferred_get_items": 0,
+        "evidence_completed": 55,
+        "item_unavailable": 10,
+        "search_fallbacks": 0
+      },
+      "accepted_count": 55,
+      "accepted_parts": 28,
+      "accepted_by_marketplace": {
+        "EBAY_DE": 44,
+        "EBAY_NL": 11
+      },
+      "rejected_count": 6,
+      "quota_before": 450,
+      "quota_after": 340,
+      "blocker_counts": {
+        "PRODUCT_IDENTITY_EVIDENCE_MISSING": 1180,
+        "DE_AFFILIATE_URL_UNAVAILABLE": 1,
+        "CONFLICTING_MPN": 6,
+        "SHIPPING_NOT_CONFIRMED": 1
+      }
+    },
+    "calls_total_phase138": 3112,
+    "accept_offers_measured_total": 467,
+    "quota_start_remaining": 3600,
+    "quota_after_all": 330,
+    "quota_delta_used": 3270,
+    "non_evidence_quota_overhead": 158,
+    "quota_overhead_note": "Bevat een dubbel gestarte recoverypoging (109 handmatige calls + afgebroken timeoutpoging) en snapshot-afronding; de reserve van 300 is gerespecteerd (eindstand 330 remaining)."
+  },
+  "import": {
+    "first_import": {
+      "counts": {
+        "measured_offers": 345,
+        "already_active": 0,
+        "part_already_buyable": 251,
+        "extra_offer_visible": 210,
+        "extra_offer_slot_filled": 41,
+        "ready_to_activate": 94,
+        "needs_evidence": 0,
+        "rejected": 0
+      },
+      "import": {
+        "records_selected": 291,
+        "unique_parts_selected": 232,
+        "expected_new_production_parts": 66,
+        "extra_offers_on_buyable_parts": 200,
+        "extra_offers_nl": 40,
+        "extra_offers_de": 160,
+        "applied": true,
+        "added": 291,
+        "updated": 0,
+        "rejected_by_gate": 0,
+        "conflicts": 0,
+        "verified_active_before": 12298,
+        "verified_active_after": 12589,
+        "verified": true
+      },
+      "duplicate_offers_skipped": 13
+    },
+    "expansion_import": {
+      "counts": {
+        "measured_offers": 122,
+        "already_active": 0,
+        "part_already_buyable": 0,
+        "extra_offer_visible": 0,
+        "extra_offer_slot_filled": 0,
+        "ready_to_activate": 122,
+        "needs_evidence": 0,
+        "rejected": 0
+      },
+      "import": {
+        "records_selected": 116,
+        "unique_parts_selected": 80,
+        "expected_new_production_parts": 80,
+        "extra_offers_on_buyable_parts": 0,
+        "extra_offers_nl": 0,
+        "extra_offers_de": 0,
+        "applied": true,
+        "added": 116,
+        "updated": 0,
+        "rejected_by_gate": 0,
+        "conflicts": 0,
+        "verified_active_before": 12589,
+        "verified_active_after": 12705,
+        "verified": true
+      },
+      "duplicate_offers_skipped": 6
+    },
+    "archive_before_import": {
+      "active": 12298,
+      "nl_marketplace_offers": 7339,
+      "de_marketplace_offers": 4959,
+      "active_parts": 5050
+    },
+    "archive_after": {
+      "active_offers": 12705,
+      "ships_to_nl_offers": 11292,
+      "ships_to_de_offers": 5222,
+      "nl_marketplace_offers": 7406,
+      "de_marketplace_offers": 5299,
+      "active_parts": 5304
+    },
+    "classifications": {
+      "READY_TO_ACTIVATE": 216,
+      "PART_ALREADY_BUYABLE": 251
+    },
+    "imported_rows": 407,
+    "new_unique_parts_against_baseline": 146,
+    "new_buyable_parts_archive_delta": 254,
+    "first_nl_parts": 28,
+    "first_de_parts": 148
+  },
+  "per_unit": {
+    "productive_api_calls": 3112,
+    "quota_delta_calls": 3270,
+    "new_buyable_parts_production": 146,
+    "new_active_offers_production": 379,
+    "archive_rows_imported": 407,
+    "api_calls_per_new_buyable_part": 21.32,
+    "quota_calls_per_new_buyable_part": 22.4,
+    "api_calls_per_new_active_offer": 8.21,
+    "quota_calls_per_new_active_offer": 8.63,
+    "new_active_offers_per_100_calls": 12.18,
+    "archive_rows_per_100_calls": 13.08
+  },
+  "public_reachability": {
+    "archive_rows_imported": 407,
+    "distinct_imported_listings": 385,
+    "distinct_listings_checked_on_pages": 385,
+    "publicly_visible_distinct_listings": 380,
+    "suppressed_commercial_duplicate_distinct": 3,
+    "suppressed_alternative_display_cap_distinct": 2,
+    "not_publicly_reachable_distinct": 0,
+    "production_active_offer_delta": 379,
+    "difference_production_delta_minus_visible_distinct": -1,
+    "archive_rows_not_in_production_active_delta": 28,
+    "note": "Van de 407 geïmporteerde archiefrijen zijn er 22 een tweede-marktplaatskopie van dezelfde listing (385 unieke listings). Daarvan zijn 380 op ten minste één marktpagina zichtbaar, 3 onderdrukt als commercieel duplicaat en 2 buiten de bestaande alternatieven-cap. Productie-ACTIVE steeg netto met 379: 28 archiefrijen verhoogden de teller niet (bestaande/gebundelde records in de persistente productiestore, die 2.511 ACTIVE-records buiten het repo-archief bevat); er is geen nieuwe listing onverklaard niet bereikbaar."
+  },
+  "checkpoints": {
+    "resumed_open_before": 202,
+    "resumed_completed": 200,
+    "expansion_selected": 420,
+    "expansion_completed": 420,
+    "expansion_open_after": 0,
+    "remaining_two_completed": 2,
+    "remaining_two_open_after": 0
+  },
+  "ledger": {
+    "before": {
+      "open": 1344,
+      "recovered": 606,
+      "rejected": 55,
+      "total": 2005,
+      "open_unique_parts": 808
+    },
+    "after": {
+      "open": 1182,
+      "recovered": 977,
+      "rejected": 68,
+      "stale": 0,
+      "total": 2227,
+      "open_unique_parts": 690
+    },
+    "review_ledger_import_live": {
+      "imported": 77,
+      "merged_existing": 13,
+      "imported_parts": 37,
+      "imported_by_marketplace": {
+        "EBAY_NL": 23,
+        "EBAY_DE": 54
+      }
+    },
+    "review_ledger_import_expansion": {
+      "imported": 92,
+      "merged_existing": 5,
+      "imported_parts": 19,
+      "imported_by_marketplace": {
+        "EBAY_NL": 45,
+        "EBAY_DE": 47
+      }
+    },
+    "review_ledger_import_expansion2": {
+      "imported": 53,
+      "merged_existing": 21,
+      "imported_parts": 33,
+      "imported_by_marketplace": {
+        "EBAY_NL": 22,
+        "EBAY_DE": 31
+      }
+    },
+    "review_candidates_added_total": 222,
+    "review_candidates_merged_existing_total": 39,
+    "reconcile": {
+      "first_pass_newly_recovered": 262,
+      "second_pass_newly_recovered": 0,
+      "newly_recovered_total": 262,
+      "already_recovered": 977
+    },
+    "decisions": {
+      "first_pass_accepted_recovered": 54,
+      "first_pass_rejected": 7,
+      "second_pass_accepted_recovered": 55,
+      "second_pass_rejected": 6,
+      "accepted_recovered_applied_total": 109,
+      "rejected_applied_total": 13,
+      "ledger_marker_notes": {
+        "accepted": "PHASE138_EVIDENCE_ACCEPTED",
+        "rejected": "PHASE138_ENGINE_PROVEN_CONFLICT"
+      },
+      "note": "Het laatste apply-bestand (ledger_decisions.json) is een idempotente hercontrole met 0/0; de totalen zijn geteld uit de ledger-markeringen en de eerste-pass-output."
+    }
+  },
+  "knowledge_evidence_overlap": {
+    "open_items": 1344,
+    "unique_parts": 808,
+    "parts_with_kb_part_evidence": 47,
+    "records_for_open_parts": 282,
+    "parts_with_supplemental_documentary_fitments": 5,
+    "supplemental_fitment_records": 37,
+    "listing_bound_gtin_or_alternative_facts": 0
+  },
+  "commercial_validation": {
+    "passed": true,
+    "imported_rows": 407,
+    "unique_parts": 312,
+    "by_marketplace": {
+      "EBAY_NL": 67,
+      "EBAY_DE": 340
+    },
+    "by_identity_match_type": {
+      "EXACT_MPN": 402,
+      "EXACT_PART_NUMBER_WITH_CORROBORATION": 5
+    },
+    "by_brand_class": {
+      "OEM_STIHL_GROUP": 92,
+      "OEM_CLAIMED_BY_SELLER": 1,
+      "UNKNOWN": 311,
+      "AFTERMARKET_OR_THIRD_PARTY": 3
+    },
+    "with_identity_corroboration": 407,
+    "with_confirmed_nl_delivery": 229,
+    "with_confirmed_de_delivery": 216,
+    "with_affiliate_parameters_valid": 407,
+    "with_canonical_catalog_part": 407,
+    "failures": []
+  },
+  "production_verification": {
+    "overall_passed": true,
+    "failures": [],
+    "productie": {
+      "version_status": 200,
+      "commit": "0ddd4b7e2af57ca1e677220029909e83f07ade62",
+      "environment": "production",
+      "deployed_at": "2026-12-24T01:33:14.009Z",
+      "database_connected": true,
+      "persistent": true,
+      "baseline_commit": "15383dcebbfe8a2032f35719307f5bc63ae65d21"
+    },
+    "before_after_delta": {
+      "active_offers_total": {
+        "before": 18409,
+        "after": 18788,
+        "delta": 379
+      },
+      "amazon_active_offers": {
+        "before": 3600,
+        "after": 3600,
+        "delta": 0
+      },
+      "ebay_active_offers": {
+        "before": 14809,
+        "after": 15188,
+        "delta": 379
+      },
+      "unique_buyable_parts": {
+        "before": 8227,
+        "after": 8373,
+        "delta": 146
+      },
+      "nl_unique_parts": {
+        "before": 7691,
+        "after": 7719,
+        "delta": 28
+      },
+      "de_unique_parts": {
+        "before": 4318,
+        "after": 4466,
+        "delta": 148
+      },
+      "both_markets_parts": {
+        "before": 3782,
+        "after": 3812
+      },
+      "nl_only_parts": {
+        "before": 3909,
+        "after": 3907
+      },
+      "de_only_parts": {
+        "before": 536,
+        "after": 654
+      },
+      "gsc_top500_without_buy_link": {
+        "before": 319,
+        "after": 319,
+        "delta": 0
+      },
+      "indexable_seo_parts": {
+        "before": 3843,
+        "after": 3843
+      }
+    },
+    "sitemap_read_only": {
+      "nl": {
+        "status": 200,
+        "unique_parts": 3843
+      },
+      "de": {
+        "status": 200,
+        "unique_parts": 2394
+      }
+    },
+    "baseline_preservation": {
+      "baseline_buyable_parts": 8227,
+      "preserved": 8227,
+      "missing": 0
+    },
+    "imported_offers": {
+      "imported_rows": 407,
+      "archive_active_before": 12298,
+      "archive_active_after": 12705,
+      "tracking_checks_passed": 407,
+      "tracking_checks_failed": 0,
+      "no_confirmed_delivery_market": 0
+    },
+    "page_check_summary": {
+      "total_pages": 343,
+      "passed_pages": 343,
+      "failed_pages": 0,
+      "expected_items_total": 445,
+      "expected_items_visible": 439,
+      "expected_items_covered": 445,
+      "expected_items_suppressed_commercial_duplicate": 3,
+      "expected_items_suppressed_alternative_display_cap": 3,
+      "expected_items_not_publishable": 0,
+      "total_ebay_anchors": 896,
+      "wrong_host_links": 0,
+      "invalid_tracking_links": 0,
+      "missing_badge_links": 0,
+      "non_deliverable_links": 0,
+      "commercial_duplicate_pairs_displayed": 0
+    },
+    "amazon_continuous": {
+      "skipped": false,
+      "http_status": 200,
+      "generated_at": "2026-12-24T01:22:22.581Z",
+      "production_activation_allowed": false,
+      "paused": false,
+      "killed": false,
+      "daily_limit": 200,
+      "daily_processed": 40,
+      "last_cycle_at": "2026-12-24T01:22:22.581Z",
+      "last_cycle_reason": null,
+      "queue_total": 9027,
+      "statuses": {
+        "DISCOVERED": 6988,
+        "TECHNICAL_MATCH_ACCEPTED": 0,
+        "NEEDS_EVIDENCE": 1664,
+        "READY_FOR_ACTIVATION": 0,
+        "ACTIVE": 154,
+        "ALREADY_ACTIVE": 198,
+        "REJECTED": 23,
+        "SOURCE_UNAVAILABLE": 0
+      },
+      "scheduler_enabled": true
+    }
+  }
+}

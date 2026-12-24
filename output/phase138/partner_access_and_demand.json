@@ -1,0 +1,577 @@
+{
+  "schema_version": "phase138-partner-access-and-demand-v1",
+  "phase": "138",
+  "generated_at": "2026-12-24T01:22:29.863Z",
+  "network_calls": 0,
+  "affiliate_links_created": 0,
+  "bol": {
+    "site_id": 1573864,
+    "env_present": {
+      "BOL_CLIENT_ID": false,
+      "BOL_SECRET": false,
+      "BOL_AFFILIATE_SITE_ID": false,
+      "BOL_SITE_ID": false,
+      "BOL_API_KEY": false,
+      "AWIN_API_TOKEN": false,
+      "AWIN_PUBLISHER_ID": false,
+      "AWIN_FEED_URL": false
+    },
+    "capabilities": {
+      "adapter": "SupplierFeedAdapter (generic CSV) + future authorized API adapter",
+      "status": "NEEDS_AUTHORIZATION",
+      "site_id": 1573864,
+      "account_status": "NIEUW",
+      "api_access_confirmed": false,
+      "feed_access_confirmed": false,
+      "authorized": false,
+      "activations_allowed_via": "EXISTING_TWO_GATE_AND_EVIDENCE_RULES"
+    },
+    "program": {
+      "id": "bol_com_site_1573864",
+      "network": "BOL",
+      "program_id": 1573864,
+      "status": "NEEDS_AUTHORIZATION",
+      "authorized": false,
+      "feed_available": null,
+      "feed_url": null,
+      "missing_authorization": [
+        "CONFIRMED_PARTNER_ACCESS",
+        "AUTHORIZED_API_OR_FEED_ACCESS",
+        "TRACKING_TEMPLATE",
+        "OWNER_ACTIVATION_CONSENT"
+      ]
+    },
+    "access_confirmed": false,
+    "activations": 0,
+    "blocker": "BOL_NEEDS_AUTHORIZATION_NO_CREDENTIALS_OR_FEED"
+  },
+  "awin": {
+    "publisher_id_env_present": false,
+    "token_env_present": false,
+    "simon_profi_technik": {
+      "adapter": "SupplierFeedAdapter (generic CSV)",
+      "status": "NEEDS_AUTHORIZATION",
+      "program_id": 113884,
+      "network": "AWIN",
+      "feed_available": null,
+      "authorized": false,
+      "activations_allowed_via": "EXISTING_TWO_GATE_AND_EVIDENCE_RULES"
+    },
+    "program": {
+      "id": "simon_profi_technik_awin_113884",
+      "network": "AWIN",
+      "program_id": 113884,
+      "status": "NEEDS_AUTHORIZATION",
+      "authorized": false,
+      "feed_available": null,
+      "feed_url": null,
+      "missing_authorization": [
+        "OWNER_CONTRACT_CONSENT",
+        "AWIN_PUBLISHER_ACCOUNT",
+        "AUTHORIZED_FEED_URL",
+        "PUBLISHER_DEEPLINK_TEMPLATE"
+      ]
+    },
+    "access_confirmed": false,
+    "pilot_candidates": 0,
+    "activations": 0,
+    "blocker": "AWIN_NEEDS_AUTHORIZATION_PUBLISHER_ACCOUNT_FEED_URL_DEEPLINK_TEMPLATE"
+  },
+  "supplier_programs": [
+    {
+      "id": "simon_profi_technik_adcell_12457",
+      "network": "ADCELL",
+      "program_id": 12457,
+      "status": "PROGRAM_ENDED",
+      "authorized": false,
+      "feed_url": null,
+      "missing_authorization": []
+    },
+    {
+      "id": "simon_profi_technik_awin_113884",
+      "network": "AWIN",
+      "program_id": 113884,
+      "status": "NEEDS_AUTHORIZATION",
+      "authorized": false,
+      "feed_available": null,
+      "feed_url": null,
+      "missing_authorization": [
+        "OWNER_CONTRACT_CONSENT",
+        "AWIN_PUBLISHER_ACCOUNT",
+        "AUTHORIZED_FEED_URL",
+        "PUBLISHER_DEEPLINK_TEMPLATE"
+      ]
+    },
+    {
+      "id": "stihl_de_awin_20646",
+      "network": "AWIN",
+      "program_id": 20646,
+      "status": "FEED_AVAILABLE",
+      "authorized": false,
+      "feed_available": true,
+      "feed_url": null,
+      "missing_authorization": [
+        "OWNER_CONTRACT_CONSENT",
+        "AWIN_PUBLISHER_ACCOUNT",
+        "AUTHORIZED_FEED_URL",
+        "PUBLISHER_DEEPLINK_TEMPLATE"
+      ]
+    },
+    {
+      "id": "schweihofer_de_direct",
+      "network": "UNKNOWN",
+      "program_id": null,
+      "status": "NEEDS_EVIDENCE",
+      "authorized": false,
+      "feed_available": false,
+      "feed_url": null,
+      "missing_authorization": []
+    },
+    {
+      "id": "stegemann_de_direct",
+      "network": "UNKNOWN",
+      "program_id": null,
+      "status": "NEEDS_EVIDENCE",
+      "authorized": false,
+      "feed_available": false,
+      "feed_url": null,
+      "missing_authorization": []
+    },
+    {
+      "id": "bol_com_site_1573864",
+      "network": "BOL",
+      "program_id": 1573864,
+      "status": "NEEDS_AUTHORIZATION",
+      "authorized": false,
+      "feed_available": null,
+      "feed_url": null,
+      "missing_authorization": [
+        "CONFIRMED_PARTNER_ACCESS",
+        "AUTHORIZED_API_OR_FEED_ACCESS",
+        "TRACKING_TEMPLATE",
+        "OWNER_ACTIVATION_CONSENT"
+      ]
+    },
+    {
+      "id": "stihl_uk_awin_128489",
+      "network": "AWIN",
+      "program_id": 128489,
+      "status": "UNSUITABLE",
+      "authorized": false,
+      "feed_url": null,
+      "missing_authorization": []
+    }
+  ],
+  "connection_plan_summary": {
+    "type": "array",
+    "count": 7,
+    "keys": null
+  },
+  "machinegarage_user_demand": {
+    "source_generated_at": "2026-12-23T23:56:30.232Z",
+    "machinegarage_usage": {
+      "opened": 0,
+      "machines_added": 0,
+      "passports_exported": 0,
+      "maintenance_registered": 0,
+      "reminders_created": 0,
+      "maintenance_completed": 0,
+      "calendar_exports": 0,
+      "parts_clicks": 0,
+      "affiliate_clicks": 0,
+      "returning_visitors": 4,
+      "parts_saved": 0,
+      "parts_watched": 0,
+      "watch_first_availability": 0,
+      "watch_offers": 0
+    },
+    "user_demand_intelligence": {
+      "schema_version": "phase137-user-demand-v1",
+      "status": "NO_PRODUCTION_DEMAND_YET",
+      "source": "consent_gated_machinegarage_telemetry_is_test_0",
+      "generated_at": "2026-12-23T23:56:35.687Z",
+      "totals": {
+        "events_considered": 3,
+        "deduped_signals": 0,
+        "signals_returned": 0,
+        "unique_parts": 0,
+        "unique_models": 0,
+        "save_actions": 0,
+        "watch_actions": 0,
+        "part_click_actions": 0,
+        "markets": {
+          "NL": 0,
+          "DE": 0
+        },
+        "signals_without_offer": 0,
+        "signals_with_offer": 0,
+        "signals_with_unknown_offer_state": 0,
+        "skipped_test_or_automation": 0,
+        "skipped_unknown_or_invalid": 3
+      },
+      "signals": [],
+      "by_part": {},
+      "demand_related_activations": {
+        "status": "NOT_MEASURED",
+        "count": null,
+        "note": "Gebruikersvraag wordt pas aan activaties gekoppeld wanneer een bestaande prioriteitsrun een geverifieerde vraag heeft gebruikt en de activatie aantoonbaar daaruit volgt."
+      },
+      "privacy": {
+        "collected_fields": [
+          "canonical_part_number",
+          "model_slug",
+          "market",
+          "action_counts",
+          "unique_days",
+          "has_existing_offer"
+        ],
+        "excluded_fields": [
+          "serial_number",
+          "notes",
+          "dossier_content",
+          "email",
+          "documents",
+          "purchase_history"
+        ],
+        "test_and_bot_events_excluded": true,
+        "same_day_duplicates_removed": true,
+        "consent_gated": true
+      }
+    },
+    "passport_usage": {
+      "views": 159,
+      "started": 0,
+      "created": 0,
+      "exported": 0,
+      "machines_added": 0,
+      "maintenance_added": 0,
+      "maintenance_plans_created": 0,
+      "maintenance_completed": 0,
+      "repair_histories_saved": 0,
+      "maintenance_part_clicks": 3,
+      "returning_visitors": 4
+    },
+    "real_clicks": {
+      "by_provider": {
+        "amazon": 2861,
+        "ebay": 40
+      },
+      "by_marketplace": {
+        "amazon.nl": 2819,
+        "amazon.de": 36,
+        "ebay.nl": 26,
+        "ebay.de": 14,
+        "www.amazon.nl": 6
+      },
+      "by_link_type": {
+        "UNKNOWN": 2805,
+        "DIRECT_OFFER": 84,
+        "SEARCH_FALLBACK": 12
+      },
+      "by_offer_position": {
+        "1": 43,
+        "2": 15,
+        "3": 6,
+        "unspecified": 2837
+      },
+      "by_oem_status": {
+        "UNKNOWN": 2901
+      },
+      "top_models": [
+        {
+          "key": "br_500",
+          "count": 146
+        },
+        {
+          "key": "044",
+          "count": 138
+        },
+        {
+          "key": "017",
+          "count": 138
+        },
+        {
+          "key": "009",
+          "count": 136
+        },
+        {
+          "key": "024",
+          "count": 128
+        },
+        {
+          "key": "ts_410",
+          "count": 119
+        },
+        {
+          "key": "ms_231",
+          "count": 99
+        },
+        {
+          "key": "034",
+          "count": 83
+        },
+        {
+          "key": "bg_56",
+          "count": 75
+        },
+        {
+          "key": "bt_120",
+          "count": 71
+        },
+        {
+          "key": "084",
+          "count": 70
+        },
+        {
+          "key": "ms_162",
+          "count": 69
+        },
+        {
+          "key": "br_340",
+          "count": 68
+        },
+        {
+          "key": "fc_55",
+          "count": 59
+        },
+        {
+          "key": "br_320",
+          "count": 44
+        }
+      ],
+      "top_parts": [
+        {
+          "key": "00004007000",
+          "count": 9
+        },
+        {
+          "key": "11290071062",
+          "count": 5
+        },
+        {
+          "key": "00001958200",
+          "count": 5
+        },
+        {
+          "key": "11211201617",
+          "count": 5
+        },
+        {
+          "key": "11231201612",
+          "count": 5
+        },
+        {
+          "key": "11231602050",
+          "count": 4
+        },
+        {
+          "key": "56050071028",
+          "count": 4
+        },
+        {
+          "key": "42821200611",
+          "count": 4
+        },
+        {
+          "key": "00003503504",
+          "count": 4
+        },
+        {
+          "key": "00003503500",
+          "count": 3
+        },
+        {
+          "key": "90744783025",
+          "count": 3
+        },
+        {
+          "key": "96390031230",
+          "count": 3
+        },
+        {
+          "key": "11171824500",
+          "count": 3
+        },
+        {
+          "key": "11181953500",
+          "count": 3
+        },
+        {
+          "key": "11309671500",
+          "count": 3
+        }
+      ],
+      "top_pages": [
+        {
+          "key": "/",
+          "count": 2787
+        },
+        {
+          "key": "/kettingzagen/ms-250/onderdelen/",
+          "count": 21
+        },
+        {
+          "key": "/bladblazers/br-600/onderdelen/",
+          "count": 7
+        },
+        {
+          "key": "/kettingzagen/ms-261/onderdelen/",
+          "count": 6
+        },
+        {
+          "key": "/onderdeelnummer/11231201612/",
+          "count": 5
+        },
+        {
+          "key": "/onderdelen/",
+          "count": 5
+        },
+        {
+          "key": "/kettingzagen/ms-260/onderdelen/",
+          "count": 5
+        },
+        {
+          "key": "/de/kettingzagen/e-10/",
+          "count": 3
+        },
+        {
+          "key": "/storingen/",
+          "count": 3
+        },
+        {
+          "key": "/de/bladblazers/sha-56/ersatzteile/",
+          "count": 3
+        },
+        {
+          "key": "/de/kettingzagen/044/",
+          "count": 3
+        },
+        {
+          "key": "/kettingzagen/070/onderdelen/",
+          "count": 3
+        },
+        {
+          "key": "/onderdeelnummer/00003503504/",
+          "count": 3
+        },
+        {
+          "key": "/onderdeelnummer/11171824500/",
+          "count": 2
+        },
+        {
+          "key": "/onderdeelnummer/11309671500/",
+          "count": 2
+        }
+      ],
+      "top_pages_with_ctr": [
+        {
+          "page_path": "/",
+          "market": "NL",
+          "views": 0,
+          "clicks": 2787,
+          "ctr_pct": null
+        },
+        {
+          "page_path": "/kettingzagen/ms-250/onderdelen/",
+          "market": "NL",
+          "views": 25,
+          "clicks": 21,
+          "ctr_pct": 84
+        },
+        {
+          "page_path": "/bladblazers/br-600/onderdelen/",
+          "market": "NL",
+          "views": 20,
+          "clicks": 7,
+          "ctr_pct": 35
+        },
+        {
+          "page_path": "/kettingzagen/ms-261/onderdelen/",
+          "market": "NL",
+          "views": 92,
+          "clicks": 6,
+          "ctr_pct": 6.52
+        },
+        {
+          "page_path": "/kettingzagen/ms-260/onderdelen/",
+          "market": "NL",
+          "views": 70,
+          "clicks": 5,
+          "ctr_pct": 7.14
+        },
+        {
+          "page_path": "/onderdeelnummer/11231201612/",
+          "market": "NL",
+          "views": 34,
+          "clicks": 5,
+          "ctr_pct": 14.71
+        },
+        {
+          "page_path": "/onderdelen/",
+          "market": "NL",
+          "views": 0,
+          "clicks": 5,
+          "ctr_pct": null
+        },
+        {
+          "page_path": "/de/kettingzagen/044/",
+          "market": "DE",
+          "views": 195,
+          "clicks": 3,
+          "ctr_pct": 1.54
+        },
+        {
+          "page_path": "/onderdeelnummer/00003503504/",
+          "market": "NL",
+          "views": 25,
+          "clicks": 3,
+          "ctr_pct": 12
+        },
+        {
+          "page_path": "/de/kettingzagen/e-10/",
+          "market": "DE",
+          "views": 17,
+          "clicks": 3,
+          "ctr_pct": 17.65
+        },
+        {
+          "page_path": "/de/bladblazers/sha-56/ersatzteile/",
+          "market": "DE",
+          "views": 11,
+          "clicks": 3,
+          "ctr_pct": 27.27
+        },
+        {
+          "page_path": "/kettingzagen/070/onderdelen/",
+          "market": "NL",
+          "views": 8,
+          "clicks": 3,
+          "ctr_pct": 37.5
+        },
+        {
+          "page_path": "/storingen/",
+          "market": "NL",
+          "views": 0,
+          "clicks": 3,
+          "ctr_pct": null
+        },
+        {
+          "page_path": "/onderdeelnummer/42821200611/",
+          "market": "NL",
+          "views": 34,
+          "clicks": 2,
+          "ctr_pct": 5.88
+        },
+        {
+          "page_path": "/kettingzagen/ms-180/onderdelen/",
+          "market": "NL",
+          "views": 33,
+          "clicks": 2,
+          "ctr_pct": 6.06
+        }
+      ]
+    },
+    "status": "NO_PRODUCTION_DEMAND_YET",
+    "frontend_change_needed": false
+  }
+}
