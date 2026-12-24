@@ -1,0 +1,63 @@
+{
+  "schema_version": "phase138-knowledge-evidence-overlap-v1",
+  "phase": "138",
+  "generated_at": "2026-12-24T00:01:10.639Z",
+  "network_calls": 0,
+  "gates_relaxed": false,
+  "knowledge_bank": {
+    "access": "READY_LOCAL_DERIVED_BUNDLE",
+    "bundle": "output/phase132/kb_bundle",
+    "part_evidence_records": 4749,
+    "unique_parts": 1109,
+    "fact_types": {
+      "OEM_PART_NUMBER": 4107,
+      "MODEL_COMPATIBILITY": 642
+    }
+  },
+  "open_ledger": {
+    "open_items": 1344,
+    "unique_parts": 808,
+    "parts_with_kb_part_evidence": 47,
+    "records_for_open_parts": 282,
+    "parts_with_supplemental_documentary_fitments": 5,
+    "supplemental_fitment_records": 37,
+    "listing_bound_gtin_or_alternative_facts": 0
+  },
+  "policy": {
+    "state_changes": 0,
+    "new_reliable_listing_evidence_records": 0,
+    "note": "De kennisbank bevat OEM-/model-feiten zonder listing-gebonden GTIN of alternatief; zonder listing-identiteit of marktverzendbewijs is geen ACCEPT mogelijk. Ontbrekend bewijs blijft NEEDS_EVIDENCE."
+  },
+  "sample_open_part_evidence": [
+    {
+      "part_number": "49015003605",
+      "fact_type": "OEM_PART_NUMBER",
+      "proof_status": "UNVERIFIED_SOURCE_FACT",
+      "source_type": "KNOWLEDGE_GRAPH"
+    },
+    {
+      "part_number": "41334001301",
+      "fact_type": "OEM_PART_NUMBER",
+      "proof_status": "UNVERIFIED_SOURCE_FACT",
+      "source_type": "KNOWLEDGE_GRAPH"
+    },
+    {
+      "part_number": "42821900303",
+      "fact_type": "OEM_PART_NUMBER",
+      "proof_status": "UNVERIFIED_SOURCE_FACT",
+      "source_type": "KNOWLEDGE_GRAPH"
+    },
+    {
+      "part_number": "41441901111",
+      "fact_type": "OEM_PART_NUMBER",
+      "proof_status": "UNVERIFIED_SOURCE_FACT",
+      "source_type": "KNOWLEDGE_GRAPH"
+    },
+    {
+      "part_number": "42414051000",
+      "fact_type": "OEM_PART_NUMBER",
+      "proof_status": "UNVERIFIED_SOURCE_FACT",
+      "source_type": "KNOWLEDGE_GRAPH"
+    }
+  ]
+}
