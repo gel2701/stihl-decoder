@@ -1,0 +1,119 @@
+{
+ "schema_version": "wave10i-production-verification-v1",
+ "phase": "Wave 10I",
+ "checked_at": "2026-12-24T22:45:12.331Z",
+ "version": {
+  "repository": "https://github.com/gel2701/stihl-decoder.git",
+  "commit": "93e51317dd927b835efac8210c9d836435e8017f",
+  "branch": "main",
+  "environment": "production",
+  "database": {
+   "connected": true,
+   "persistent": true,
+   "path_type": "persistent_disk",
+   "analytics_schema_ready": true,
+   "schema_version": 4,
+   "last_error": null
+  },
+  "deployed_at": "2026-12-24T22:44:54.623Z"
+ },
+ "expected_counts": {
+  "total": 18877,
+  "amazon": 3600,
+  "ebay": 15277,
+  "unique": 8426,
+  "nl": 7731,
+  "de": 4517,
+  "both": 3822,
+  "nl_only": 3909,
+  "de_only": 695
+ },
+ "observed_counts": {
+  "total": 18877,
+  "amazon": 3600,
+  "ebay": 15277,
+  "unique": 8426,
+  "nl": 7731,
+  "de": 4517,
+  "both": 3822,
+  "nl_only": 3909,
+  "de_only": 695
+ },
+ "amazon": {
+  "registry_offers": 3579,
+  "overlay_offers": 154,
+  "overlay_rejected": 0
+ },
+ "ebay": {
+  "store_active_offers": 15277,
+  "published_direct_offers": 13808
+ },
+ "dispatcher": {
+  "enabled": false,
+  "disabled_reason": "DISPATCHER_DISABLED",
+  "interval_minutes": 30,
+  "token_status": null,
+  "last_tick_at": null,
+  "last_check_status": null,
+  "next_check_at": null,
+  "last_error_category": null,
+  "last_error_at": null,
+  "last_attempt_at": null,
+  "last_attempt_kind": null,
+  "last_attempt_status": null,
+  "last_attempt_reason": null,
+  "last_dispatch_at": null,
+  "reconciled_run_id": null,
+  "quota_window_start_utc": "2026-12-24T08:00:00.000Z",
+  "window_outcome": null,
+  "window_state": null,
+  "window_reason": null,
+  "recovery_status": "NOT_REQUIRED",
+  "commercial_dispatches_this_window": 0,
+  "recovery_dispatches_this_window": 0,
+  "commercial_attempts_this_window": 0,
+  "recovery_attempts_this_window": 0,
+  "failed_dispatch_attempts_this_window": 0,
+  "uncertain_dispatch_attempts_this_window": 0,
+  "cooldown_minutes": 15,
+  "last_successful_commercial_batch": {
+   "recorded_at": "2026-12-16T09:22:55.417Z",
+   "window_start_utc": "2026-12-16T08:00:00.000Z",
+   "outcome": "COMMERCIAL_RUN_COMPLETED_NO_NEW_OFFERS",
+   "live_api_calls": 200,
+   "new_active_offers": 0,
+   "first_nl_buyable_parts_added": 0,
+   "first_de_buyable_parts_added": 0
+  }
+ },
+ "gsc_priority_coverage": {
+  "total": 20,
+  "with_buy_option": 20
+ },
+ "buyable_snapshot": {
+  "unique_parts_count": 8426,
+  "nl_unique_parts_count": 7731,
+  "de_unique_parts_count": 4517
+ },
+ "http_checks": {
+  "database_monitor": "200",
+  "part_page_nl": "200",
+  "part_page_de": "200"
+ },
+ "checks": {
+  "commit_match": true,
+  "environment_production": true,
+  "database_connected": true,
+  "database_persistent": true,
+  "baseline_preserved": true,
+  "amazon_registry": true,
+  "amazon_overlay": true,
+  "dispatcher_disabled": true,
+  "gsc_priority_buyable": true,
+  "buyable_counts": true,
+  "database_monitor_http": true,
+  "part_page_nl_http": true,
+  "part_page_de_http": true
+ },
+ "overall_passed": true
+}
