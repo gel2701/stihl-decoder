@@ -476,9 +476,12 @@ test('video placement scope and variant retention in direct renders', () => {
 
   const variantEntry = PartCatalogResolver.getVerifiedVariantsForModel(ms261, database).find((entry) => entry.variant_key === 'c_m');
   assert.ok(variantEntry, 'MS 261 C-M variant must be documented');
-  const nlParts = renderModelPartsPageHtml(ms261, database, 'https://www.stihldecoder.nl', { variant: variantEntry.variant_key });
+  const nlParts = renderModelPartsPageHtml(ms261, database, 'https://www.stihldecoder.nl', { variantKey: variantEntry.variant_key });
   assert.equal(countMatches(nlParts, /data-video-key="start-causes-stihl"/g), 1);
   assert.ok(nlParts.includes(`variant=${encodeURIComponent(variantEntry.variant_name)}`) || nlParts.includes(`variant=${variantEntry.variant_key}`));
+  const nlPartsByVariantName = renderModelPartsPageHtml(ms261, database, 'https://www.stihldecoder.nl', { variantKey: 'MS 261 C-M' });
+  assert.ok(nlPartsByVariantName.includes('MS 261 C-M</strong>'), 'documented variant display name must select the verified variant');
+  assert.ok(/data-video-followup-href="\/gidsen\/stihl-kettingzaag-start-niet\/\?model=ms-261&amp;variant=MS\+261\+C-M#diagnose"/.test(nlPartsByVariantName), 'video follow-up must keep the variant display name');
   const deParts = renderGermanModelPartsPage(ms261, database, { variant: variantEntry.variant_key });
   assert.equal(countMatches(deParts, /data-video-key="start-causes-stihl"/g), 1);
   assert.ok(deParts.includes('data-de-variant-selected="c_m"'));
@@ -587,6 +590,11 @@ test('HTTP routes: diagnosis pages, variants, placements, sitemap, analytics and
     assert.equal(nlPartsVariant.status, 200);
     assert.equal(countMatches(nlPartsVariant.text, /data-video-key="start-causes-stihl"/g), 1);
     assert.ok(nlPartsVariant.text.includes(`variant=${encodeURIComponent(ms260Variant.variant_name)}`) || nlPartsVariant.text.includes(`variant=${encodeURIComponent(ms260Variant.variant_key)}`));
+
+    const nlPartsVariantName = await httpRequest(baseUrl, '/kettingzagen/ms-261/onderdelen/?variant=MS+261+C-M');
+    assert.equal(nlPartsVariantName.status, 200);
+    assert.ok(nlPartsVariantName.text.includes('MS 261 C-M</strong>'), 'variant display name in URL must select the verified variant');
+    assert.ok(/data-video-followup-href="\/gidsen\/stihl-kettingzaag-start-niet\/\?model=ms-261&amp;variant=MS\+261\+C-M#diagnose"/.test(nlPartsVariantName.text), 'NL model parts HTTP page must keep variant in the start-video follow-up');
 
     const partsStart = await httpRequest(baseUrl, '/onderdelen/?q=bougie&model=ms-261&variant=MS+261+C-M');
     assert.equal(partsStart.status, 200);
