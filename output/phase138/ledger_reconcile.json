@@ -1,0 +1,22 @@
+{
+  "schema_version": "phase130-ledger-reconcile-v1",
+  "phase": "130",
+  "generated_at": "2026-12-24T00:52:39.111Z",
+  "inputs": {
+    "ledger": "data/affiliate/needs_evidence_candidates.json",
+    "archive": "data/affiliate/ebay_offers.json",
+    "archive_active_offers": 12705,
+    "import_receipt": "output/phase138/ebay_import_receipt_expansion.json"
+  },
+  "newly_recovered": 0,
+  "newly_recovered_rows": [],
+  "already_recovered": 977,
+  "ledger_after": {
+    "open": 1182,
+    "recovered": 977,
+    "rejected": 68,
+    "stale": 0,
+    "total": 2227,
+    "last_batch": "phase130_ledger_reconcile"
+  }
+}

@@ -1,0 +1,124 @@
+{
+  "schema_version": "phase138-remaining-selection-v1",
+  "phase": "138",
+  "generated_at": "2026-12-24T00:23:35.672Z",
+  "source_selection": "output/phase132/growth_selection.json",
+  "inputs": {
+    "buyable_snapshot": "output/phase132/buyable_before.json",
+    "buyable_snapshot_generated_at": "2026-12-20T22:47:30.060Z",
+    "gsc_priority": "output/phase119/gsc_priority.json",
+    "open_checkpoints_resumed": 14,
+    "new_selection": 1000
+  },
+  "baseline": {
+    "active_offers_total": 18142,
+    "amazon_active_offers": 3600,
+    "ebay_active_offers": 14542,
+    "unique_buyable_parts": 8022,
+    "nl_unique_parts": 7670,
+    "de_unique_parts": 4129,
+    "both_markets_parts": 3777,
+    "nl_only_parts": 3893,
+    "de_only_parts": 352,
+    "gsc_priority_candidates": 500,
+    "gsc_priority_without_buy_link": 319
+  },
+  "selection_policy": {
+    "priority_a": "All remaining uninvestigated GSC top-500 parts without a production buy link.",
+    "priority_d_max": 700,
+    "priority_d_per_model": 70,
+    "priority_d_target_parts": 1000,
+    "requested_models": [
+      "ms_210",
+      "ms_261",
+      "ms_362",
+      "ms_440",
+      "ms_461",
+      "ms_500i",
+      "ms_660",
+      "ms_880",
+      "bg_86",
+      "br_500",
+      "br_600",
+      "fs_240",
+      "fs_460"
+    ],
+    "extra_models": [],
+    "exclusion": "Production-buyable parts and existing Phase 129–131 checkpoints are excluded. No ACTIVE offer is rechecked or removed.",
+    "live_search_plan": "One exact formatted part-number query on EBAY_NL:NL, EBAY_NL:DE, EBAY_DE:DE and EBAY_DE:NL; enrichment through the existing getItem evidence registry; ACCEPT only becomes ACTIVE through the existing importer.",
+    "resumed_open_checkpoints": "14 open Phase 130 Priority D checkpoints from output/phase131/open_checkpoints_14.json, copied unchanged to output/phase132/checkpoints.",
+    "target_queue_parts": 1014,
+    "note": "Last 2 of the 202 open Phase 132/134 checkpoints (runner batch size cap 200).",
+    "source_selection": "output/phase132/phase132_batch_selection.json"
+  },
+  "selected_count": 2,
+  "resume_open_count": 14,
+  "new_selection_count": 1000,
+  "priority_a_count": 0,
+  "priority_d_count": 1014,
+  "priority_d_requested_models_count": 57,
+  "priority_d_fallback_count": 943,
+  "selected": [
+    {
+      "part_number": "47437642350",
+      "part_name": "Stihl Set Of Needle Bearings for RE142, RE162 Cold Pressure Washers - 4743 764 2350",
+      "part_name_normalized": "Set naaldlager",
+      "gsc_rank": null,
+      "gsc_impressions": null,
+      "gsc_clicks": null,
+      "gsc_average_position": null,
+      "gsc_queries": null,
+      "model_families": [],
+      "models": [
+        "re_143",
+        "re_142",
+        "re_162"
+      ],
+      "priority_band": "D",
+      "focus_model": "re_143",
+      "commercial_relevance": null,
+      "rationale": "Phase 132 expanded STIHL model-fitment queue (RE_143); maintenance/wear part; fits 3 STIHL models",
+      "checkpoint_parts": {
+        "description": "Stihl Set Of Needle Bearings for RE142, RE162 Cold Pressure Washers - 4743 764 2350 Set naaldlager",
+        "category": "",
+        "models": [
+          "re_143",
+          "re_142",
+          "re_162"
+        ]
+      }
+    },
+    {
+      "part_number": "47475110300",
+      "part_name": "Stihl Piston",
+      "part_name_normalized": "Zuiger",
+      "gsc_rank": null,
+      "gsc_impressions": null,
+      "gsc_clicks": null,
+      "gsc_average_position": null,
+      "gsc_queries": null,
+      "model_families": [],
+      "models": [
+        "re_551",
+        "re_581",
+        "re_661"
+      ],
+      "priority_band": "D",
+      "focus_model": "re_551",
+      "commercial_relevance": null,
+      "rationale": "Phase 132 expanded STIHL model-fitment queue (RE_551); maintenance/wear part; fits 3 STIHL models",
+      "checkpoint_parts": {
+        "description": "Stihl Piston Zuiger",
+        "category": "",
+        "models": [
+          "re_551",
+          "re_581",
+          "re_661"
+        ]
+      }
+    }
+  ],
+  "checkpoint_dir": "output/phase132/checkpoints",
+  "checkpoint_files_count": 1014,
+  "open_checkpoint_count": 202
+}

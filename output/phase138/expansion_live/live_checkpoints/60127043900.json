@@ -1,0 +1,175 @@
+{
+  "part_number": "60127043900",
+  "planned_at": "2026-12-24T00:01:09.604Z",
+  "plan": [
+    "6012 704 3900"
+  ],
+  "marketplaces": {
+    "EBAY_NL:NL": {
+      "planned_queries": [
+        {
+          "query": "6012 704 3900",
+          "status": "DONE",
+          "attempts": 1,
+          "last_attempt_at": "2026-12-24T00:21:16.234Z",
+          "completed_at": "2026-12-24T00:21:17.022Z"
+        }
+      ],
+      "answered_queries": [
+        "6012 704 3900"
+      ],
+      "open_queries": 0,
+      "api_calls": 1,
+      "raw_results": 1,
+      "client_passed": 1,
+      "client_rejected": 0,
+      "client_rejection_reasons": {},
+      "rejected_items": [],
+      "items_seen": 0,
+      "errors": [],
+      "last_error": null,
+      "last_attempt_at": "2026-12-24T00:21:16.234Z"
+    },
+    "EBAY_NL:DE": {
+      "planned_queries": [
+        {
+          "query": "6012 704 3900",
+          "status": "DONE",
+          "attempts": 1,
+          "last_attempt_at": "2026-12-24T00:21:17.022Z",
+          "completed_at": "2026-12-24T00:21:17.971Z"
+        }
+      ],
+      "answered_queries": [
+        "6012 704 3900"
+      ],
+      "open_queries": 0,
+      "api_calls": 1,
+      "raw_results": 1,
+      "client_passed": 1,
+      "client_rejected": 0,
+      "client_rejection_reasons": {},
+      "rejected_items": [],
+      "items_seen": 0,
+      "errors": [],
+      "last_error": null,
+      "last_attempt_at": "2026-12-24T00:21:17.022Z"
+    },
+    "EBAY_DE:DE": {
+      "planned_queries": [
+        {
+          "query": "6012 704 3900",
+          "status": "DONE",
+          "attempts": 1,
+          "last_attempt_at": "2026-12-24T00:21:17.971Z",
+          "completed_at": "2026-12-24T00:21:19.107Z"
+        }
+      ],
+      "answered_queries": [
+        "6012 704 3900"
+      ],
+      "open_queries": 0,
+      "api_calls": 1,
+      "raw_results": 1,
+      "client_passed": 1,
+      "client_rejected": 0,
+      "client_rejection_reasons": {},
+      "rejected_items": [],
+      "items_seen": 0,
+      "errors": [],
+      "last_error": null,
+      "last_attempt_at": "2026-12-24T00:21:17.971Z"
+    },
+    "EBAY_DE:NL": {
+      "planned_queries": [
+        {
+          "query": "6012 704 3900",
+          "status": "DONE",
+          "attempts": 1,
+          "last_attempt_at": "2026-12-24T00:21:19.107Z",
+          "completed_at": "2026-12-24T00:21:20.205Z"
+        }
+      ],
+      "answered_queries": [
+        "6012 704 3900"
+      ],
+      "open_queries": 0,
+      "api_calls": 1,
+      "raw_results": 1,
+      "client_passed": 1,
+      "client_rejected": 0,
+      "client_rejection_reasons": {},
+      "rejected_items": [],
+      "items_seen": 0,
+      "errors": [],
+      "last_error": null,
+      "last_attempt_at": "2026-12-24T00:21:19.107Z"
+    }
+  },
+  "candidates": {
+    "active": [],
+    "review": [],
+    "rejected": [
+      {
+        "part_number": "60127043900",
+        "marketplace": "EBAY_NL",
+        "vendor": "ALL",
+        "item_id": "v1|157429406142|0",
+        "title": "BREMSBELAGSATZ SCHEIBENBREMSE GDB3220 FÜR MITSUBISHI STORM/SUV/L200 STRADA 2.8L",
+        "mpn": "",
+        "reason": "validation_failed",
+        "primary_reason": "PART_NUMBER_MISMATCH",
+        "reason_codes": [
+          "PART_NUMBER_MISMATCH"
+        ],
+        "match_type": "CONTRADICTORY_MATCH",
+        "status": "REJECTED"
+      },
+      {
+        "part_number": "60127043900",
+        "marketplace": "EBAY_DE",
+        "vendor": "ALL",
+        "item_id": "v1|157429406142|0",
+        "title": "BREMSBELAGSATZ SCHEIBENBREMSE GDB3220 FÜR MITSUBISHI STORM/SUV/L200 STRADA 2.8L",
+        "mpn": "",
+        "reason": "validation_failed",
+        "primary_reason": "PART_NUMBER_MISMATCH",
+        "reason_codes": [
+          "PART_NUMBER_MISMATCH"
+        ],
+        "match_type": "CONTRADICTORY_MATCH",
+        "status": "REJECTED"
+      }
+    ]
+  },
+  "complete": true,
+  "decision": "REJECT",
+  "phase130_rank": null,
+  "phase130_impressions": null,
+  "phase130_clicks": null,
+  "phase130_priority_band": "D",
+  "phase130_focus_model": "gh_460_0",
+  "phase130_rationale": "Phase 132 expanded STIHL model-fitment queue (GH_460_0); maintenance/wear part; fits 3 STIHL models",
+  "phase130_selected_at": "2026-12-24T00:01:09.604Z",
+  "phase132_rank": null,
+  "phase132_priority_band": "D",
+  "status": "COMPLETED_LIVE",
+  "mode": "exact",
+  "updated_at": "2026-12-24T00:21:20.206Z",
+  "phase130_batch_id": "batch_01",
+  "phase130_live_updated_at": "2026-12-24T00:21:20.206Z",
+  "phase130_live": {
+    "timestamp": "2026-12-24T00:21:20.206Z",
+    "batch_id": "batch_01",
+    "api_calls_this_attempt": 4,
+    "search_calls": 4,
+    "get_item_calls": 0,
+    "total_calls": 4,
+    "raw_results": 4,
+    "client_passed": 4,
+    "client_rejected": 0,
+    "evidence_enriched": 0,
+    "evidence_reused": 0,
+    "errors": []
+  }
+}

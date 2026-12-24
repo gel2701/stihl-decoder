@@ -1,0 +1,450 @@
+{
+  "schema_version": "phase132-live-acquisition-v1",
+  "phase": "132",
+  "generated_at": "2026-12-24T00:50:15.114Z",
+  "started_at": "2026-12-24T00:48:54.627Z",
+  "finished_at": "2026-12-24T00:50:15.114Z",
+  "campaign_id": "5339245312",
+  "selection": "output/phase138/expansion_selection3.json",
+  "max_enrichments_per_part": 1,
+  "max_calls_this_invocation": 240,
+  "reserve_calls": 300,
+  "calls_this_invocation": {
+    "search": 80,
+    "get_item": 2,
+    "get_items": 0,
+    "total": 82
+  },
+  "quota_before": {
+    "measured_at": "2026-12-24T00:48:54.066Z",
+    "source": "eBay Developer Analytics API /developer/analytics/v1_beta/rate_limit",
+    "status": "OK",
+    "http_status": 200,
+    "browse": [
+      {
+        "api": "Browse",
+        "resource": "buy.browse",
+        "count": 4460,
+        "limit": 5000,
+        "remaining": 540,
+        "reset": "2026-12-24T08:00:00.000Z",
+        "time_window_seconds": 86400
+      },
+      {
+        "api": "Browse",
+        "resource": "buy.browse.item.bulk",
+        "count": 0,
+        "limit": 5000,
+        "remaining": 5000,
+        "reset": "2026-12-24T08:00:00.000Z",
+        "time_window_seconds": 86400
+      }
+    ],
+    "search_quota": {
+      "api": "Browse",
+      "resource": "buy.browse",
+      "count": 4460,
+      "limit": 5000,
+      "remaining": 540,
+      "reset": "2026-12-24T08:00:00.000Z",
+      "time_window_seconds": 86400
+    },
+    "item_bulk_quota": {
+      "api": "Browse",
+      "resource": "buy.browse.item.bulk",
+      "count": 0,
+      "limit": 5000,
+      "remaining": 5000,
+      "reset": "2026-12-24T08:00:00.000Z",
+      "time_window_seconds": 86400
+    },
+    "blocked": false,
+    "resume_after": "2026-12-24T08:00:00.000Z",
+    "error": null
+  },
+  "quota_after": {
+    "measured_at": "2026-12-24T00:50:14.802Z",
+    "source": "eBay Developer Analytics API /developer/analytics/v1_beta/rate_limit",
+    "status": "OK",
+    "http_status": 200,
+    "browse": [
+      {
+        "api": "Browse",
+        "resource": "buy.browse",
+        "count": 4540,
+        "limit": 5000,
+        "remaining": 460,
+        "reset": "2026-12-24T08:00:00.000Z",
+        "time_window_seconds": 86400
+      },
+      {
+        "api": "Browse",
+        "resource": "buy.browse.item.bulk",
+        "count": 0,
+        "limit": 5000,
+        "remaining": 5000,
+        "reset": "2026-12-24T08:00:00.000Z",
+        "time_window_seconds": 86400
+      }
+    ],
+    "search_quota": {
+      "api": "Browse",
+      "resource": "buy.browse",
+      "count": 4540,
+      "limit": 5000,
+      "remaining": 460,
+      "reset": "2026-12-24T08:00:00.000Z",
+      "time_window_seconds": 86400
+    },
+    "item_bulk_quota": {
+      "api": "Browse",
+      "resource": "buy.browse.item.bulk",
+      "count": 0,
+      "limit": 5000,
+      "remaining": 5000,
+      "reset": "2026-12-24T08:00:00.000Z",
+      "time_window_seconds": 86400
+    },
+    "blocked": false,
+    "resume_after": "2026-12-24T08:00:00.000Z",
+    "error": null
+  },
+  "selected_count": 20,
+  "completed_checkpoints": 20,
+  "open_checkpoints": 0,
+  "decision_counts": {
+    "NO_LISTING_FOUND": 12,
+    "REJECT": 6,
+    "ACCEPT": 2
+  },
+  "active_offers_count": 2,
+  "review_candidates_count": 0,
+  "rejected_candidates_count": 21,
+  "run_store": {
+    "path": "output/phase138/expansion_live3/run_store_search.json",
+    "active_offers": 2,
+    "active_parts": 2
+  },
+  "parts": [
+    {
+      "part_number": "47575100200",
+      "phase130_rank": null,
+      "phase130_impressions": null,
+      "priority_band": "D",
+      "decision": "NO_LISTING_FOUND",
+      "status": "COMPLETED_LIVE",
+      "complete": true,
+      "live_updated_at": null,
+      "active": 0,
+      "review": 0,
+      "rejected": 0,
+      "active_offers": []
+    },
+    {
+      "part_number": "47575100300",
+      "phase130_rank": null,
+      "phase130_impressions": null,
+      "priority_band": "D",
+      "decision": "NO_LISTING_FOUND",
+      "status": "COMPLETED_LIVE",
+      "complete": true,
+      "live_updated_at": null,
+      "active": 0,
+      "review": 0,
+      "rejected": 0,
+      "active_offers": []
+    },
+    {
+      "part_number": "47575100301",
+      "phase130_rank": null,
+      "phase130_impressions": null,
+      "priority_band": "D",
+      "decision": "NO_LISTING_FOUND",
+      "status": "COMPLETED_LIVE",
+      "complete": true,
+      "live_updated_at": null,
+      "active": 0,
+      "review": 0,
+      "rejected": 0,
+      "active_offers": []
+    },
+    {
+      "part_number": "47575100500",
+      "phase130_rank": null,
+      "phase130_impressions": null,
+      "priority_band": "D",
+      "decision": "REJECT",
+      "status": "COMPLETED_LIVE",
+      "complete": true,
+      "live_updated_at": null,
+      "active": 0,
+      "review": 0,
+      "rejected": 2,
+      "active_offers": []
+    },
+    {
+      "part_number": "47575110400",
+      "phase130_rank": null,
+      "phase130_impressions": null,
+      "priority_band": "D",
+      "decision": "REJECT",
+      "status": "COMPLETED_LIVE",
+      "complete": true,
+      "live_updated_at": null,
+      "active": 0,
+      "review": 0,
+      "rejected": 3,
+      "active_offers": []
+    },
+    {
+      "part_number": "47576021100",
+      "phase130_rank": null,
+      "phase130_impressions": null,
+      "priority_band": "D",
+      "decision": "NO_LISTING_FOUND",
+      "status": "COMPLETED_LIVE",
+      "complete": true,
+      "live_updated_at": null,
+      "active": 0,
+      "review": 0,
+      "rejected": 0,
+      "active_offers": []
+    },
+    {
+      "part_number": "47576080900",
+      "phase130_rank": null,
+      "phase130_impressions": null,
+      "priority_band": "D",
+      "decision": "NO_LISTING_FOUND",
+      "status": "COMPLETED_LIVE",
+      "complete": true,
+      "live_updated_at": null,
+      "active": 0,
+      "review": 0,
+      "rejected": 0,
+      "active_offers": []
+    },
+    {
+      "part_number": "47576090200",
+      "phase130_rank": null,
+      "phase130_impressions": null,
+      "priority_band": "D",
+      "decision": "NO_LISTING_FOUND",
+      "status": "COMPLETED_LIVE",
+      "complete": true,
+      "live_updated_at": null,
+      "active": 0,
+      "review": 0,
+      "rejected": 0,
+      "active_offers": []
+    },
+    {
+      "part_number": "47577006250",
+      "phase130_rank": null,
+      "phase130_impressions": null,
+      "priority_band": "D",
+      "decision": "REJECT",
+      "status": "COMPLETED_LIVE",
+      "complete": true,
+      "live_updated_at": null,
+      "active": 0,
+      "review": 0,
+      "rejected": 3,
+      "active_offers": []
+    },
+    {
+      "part_number": "47577011200",
+      "phase130_rank": null,
+      "phase130_impressions": null,
+      "priority_band": "D",
+      "decision": "NO_LISTING_FOUND",
+      "status": "COMPLETED_LIVE",
+      "complete": true,
+      "live_updated_at": null,
+      "active": 0,
+      "review": 0,
+      "rejected": 0,
+      "active_offers": []
+    },
+    {
+      "part_number": "47577092100",
+      "phase130_rank": null,
+      "phase130_impressions": null,
+      "priority_band": "D",
+      "decision": "NO_LISTING_FOUND",
+      "status": "COMPLETED_LIVE",
+      "complete": true,
+      "live_updated_at": null,
+      "active": 0,
+      "review": 0,
+      "rejected": 0,
+      "active_offers": []
+    },
+    {
+      "part_number": "47577607050",
+      "phase130_rank": null,
+      "phase130_impressions": null,
+      "priority_band": "D",
+      "decision": "NO_LISTING_FOUND",
+      "status": "COMPLETED_LIVE",
+      "complete": true,
+      "live_updated_at": null,
+      "active": 0,
+      "review": 0,
+      "rejected": 0,
+      "active_offers": []
+    },
+    {
+      "part_number": "47577642350",
+      "phase130_rank": null,
+      "phase130_impressions": null,
+      "priority_band": "D",
+      "decision": "NO_LISTING_FOUND",
+      "status": "COMPLETED_LIVE",
+      "complete": true,
+      "live_updated_at": null,
+      "active": 0,
+      "review": 0,
+      "rejected": 0,
+      "active_offers": []
+    },
+    {
+      "part_number": "47580071000",
+      "phase130_rank": null,
+      "phase130_impressions": null,
+      "priority_band": "D",
+      "decision": "ACCEPT",
+      "status": "COMPLETED_LIVE",
+      "complete": true,
+      "live_updated_at": null,
+      "active": 1,
+      "review": 0,
+      "rejected": 0,
+      "active_offers": [
+        {
+          "part_number": "47580071000",
+          "marketplace": "EBAY_DE",
+          "item_id": "v1|356606908226|0",
+          "title": "STIHL DICHTUNGSSATZ 4758 007 1000 | 795711623739",
+          "match_type": "EXACT_MPN",
+          "mpn": "4758 007 1000",
+          "price": 16.62,
+          "ships_to_nl": false,
+          "ships_to_de": true
+        }
+      ]
+    },
+    {
+      "part_number": "47587607900",
+      "phase130_rank": null,
+      "phase130_impressions": null,
+      "priority_band": "D",
+      "decision": "NO_LISTING_FOUND",
+      "status": "COMPLETED_LIVE",
+      "complete": true,
+      "live_updated_at": null,
+      "active": 0,
+      "review": 0,
+      "rejected": 0,
+      "active_offers": []
+    },
+    {
+      "part_number": "47687907402",
+      "phase130_rank": null,
+      "phase130_impressions": null,
+      "priority_band": "D",
+      "decision": "ACCEPT",
+      "status": "COMPLETED_LIVE",
+      "complete": true,
+      "live_updated_at": null,
+      "active": 1,
+      "review": 0,
+      "rejected": 0,
+      "active_offers": [
+        {
+          "part_number": "47687907402",
+          "marketplace": "EBAY_DE",
+          "item_id": "v1|356116806236|0",
+          "title": "STIHL KURBEL 4768 790 7402 | 886661368426",
+          "match_type": "EXACT_MPN",
+          "mpn": "4768 790 7402",
+          "price": 59.31,
+          "ships_to_nl": false,
+          "ships_to_de": true
+        }
+      ]
+    },
+    {
+      "part_number": "47700071002",
+      "phase130_rank": null,
+      "phase130_impressions": null,
+      "priority_band": "D",
+      "decision": "REJECT",
+      "status": "COMPLETED_LIVE",
+      "complete": true,
+      "live_updated_at": null,
+      "active": 0,
+      "review": 0,
+      "rejected": 6,
+      "active_offers": []
+    },
+    {
+      "part_number": "47700071050",
+      "phase130_rank": null,
+      "phase130_impressions": null,
+      "priority_band": "D",
+      "decision": "REJECT",
+      "status": "COMPLETED_LIVE",
+      "complete": true,
+      "live_updated_at": null,
+      "active": 0,
+      "review": 0,
+      "rejected": 5,
+      "active_offers": []
+    },
+    {
+      "part_number": "47704370100",
+      "phase130_rank": null,
+      "phase130_impressions": null,
+      "priority_band": "D",
+      "decision": "NO_LISTING_FOUND",
+      "status": "COMPLETED_LIVE",
+      "complete": true,
+      "live_updated_at": null,
+      "active": 0,
+      "review": 0,
+      "rejected": 0,
+      "active_offers": []
+    },
+    {
+      "part_number": "47705101000",
+      "phase130_rank": null,
+      "phase130_impressions": null,
+      "priority_band": "D",
+      "decision": "REJECT",
+      "status": "COMPLETED_LIVE",
+      "complete": true,
+      "live_updated_at": null,
+      "active": 0,
+      "review": 0,
+      "rejected": 2,
+      "active_offers": []
+    }
+  ],
+  "batches_run": [
+    {
+      "batch_id": "batch_01",
+      "parts_requested": 20,
+      "parts_processed": 20,
+      "skipped_complete": 0,
+      "stopped_reason": null,
+      "calls_this_batch": 82,
+      "quota_remaining_after": 460,
+      "decisions": {
+        "NO_LISTING_FOUND": 12,
+        "REJECT": 6,
+        "ACCEPT": 2
+      }
+    }
+  ]
+}

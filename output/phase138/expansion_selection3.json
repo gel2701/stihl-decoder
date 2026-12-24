@@ -1,0 +1,744 @@
+{
+  "schema_version": "phase138-expansion-selection-part3-v1",
+  "phase": "132",
+  "generated_at": "2026-12-24T00:48:53.961Z",
+  "inputs": {
+    "gsc_priority": "output/phase119/gsc_priority.json",
+    "gsc_measurement_start": "2026-11-02",
+    "gsc_measurement_end": "2026-11-29",
+    "buyable_snapshot": "output/phase138/buyable_before.json",
+    "buyable_snapshot_generated_at": "2026-12-23T23:53:44.076Z",
+    "phase129_completed_excluded": 44,
+    "phase130_existing_excluded": 644,
+    "all_existing_checkpoints_excluded": 1735,
+    "model_fitments_shards": 8
+  },
+  "baseline": {
+    "active_offers_total": 18409,
+    "amazon_active_offers": 3600,
+    "ebay_active_offers": 14809,
+    "unique_buyable_parts": 8227,
+    "nl_unique_parts": 7691,
+    "de_unique_parts": 4318,
+    "both_markets_parts": 3782,
+    "nl_only_parts": 3909,
+    "de_only_parts": 536,
+    "gsc_priority_candidates": 500,
+    "gsc_priority_without_buy_link": 319
+  },
+  "selection_policy": {
+    "priority_a": "All remaining uninvestigated GSC top-500 parts without a production buy link.",
+    "priority_d_max": 420,
+    "priority_d_per_model": 36,
+    "priority_d_target_parts": 420,
+    "requested_models": [
+      "ms_210",
+      "ms_261",
+      "ms_362",
+      "ms_440",
+      "ms_461",
+      "ms_500i",
+      "ms_660",
+      "ms_880",
+      "bg_86",
+      "br_500",
+      "br_600",
+      "fs_240",
+      "fs_460"
+    ],
+    "extra_models": [],
+    "exclusion": "Production-buyable parts and existing Phase 129–131 checkpoints are excluded. No ACTIVE offer is rechecked or removed.",
+    "live_search_plan": "One exact formatted part-number query on EBAY_NL:NL, EBAY_NL:DE, EBAY_DE:DE and EBAY_DE:NL; enrichment through the existing getItem evidence registry; ACCEPT only becomes ACTIVE through the existing importer."
+  },
+  "selected_count": 20,
+  "priority_a_count": 0,
+  "priority_d_count": 420,
+  "priority_d_requested_models_count": 0,
+  "priority_d_fallback_count": 420,
+  "priority_d_by_model": {
+    "re_551": 17,
+    "re_128": 9,
+    "re_143": 3,
+    "re_129": 8,
+    "hse_71": 3,
+    "fsa_57": 1,
+    "tsa_230": 2,
+    "hsa_94": 5,
+    "re_110": 1,
+    "re_120": 1,
+    "usg_sharpeners": 1,
+    "ghe_355_0": 1,
+    "gh_460_0": 7,
+    "mb_555": 1,
+    "mt_785": 1,
+    "mt_585": 1,
+    "mr_4082_2": 7,
+    "rt_5097_0": 1,
+    "mt_4112_1": 1,
+    "mt_4097_1": 1,
+    "mt_5097_0": 14,
+    "mt_6112_1": 2,
+    "mt_6127_1": 2,
+    "vh_440": 1,
+    "hb_445_0": 2,
+    "mh_600_1": 1,
+    "lb_540": 14,
+    "rmi_422_1": 3,
+    "mi_632_1": 4,
+    "rma_339_0": 3,
+    "ma_443_1": 1,
+    "mb_443_0": 2,
+    "rma_448_2": 3,
+    "me_443_1": 2,
+    "rma_443_0": 1,
+    "mb_248_3": 1,
+    "mb_2_2": 3,
+    "mb_448_1": 3,
+    "mb_3": 7,
+    "mb_655_3": 10,
+    "rm_655_0": 1,
+    "mb_755_0": 1,
+    "mb_650_0": 1,
+    "rm_756_0": 3,
+    "mb_4_0": 5,
+    "rga_140": 6,
+    "se_100": 1,
+    "bt_131": 1,
+    "ts_350": 3,
+    "056": 1,
+    "ts_440": 1,
+    "msa_300": 1,
+    "hs_85": 1,
+    "bt_360": 4,
+    "re_271": 17,
+    "re_440": 1,
+    "imow_3_0_evo": 1,
+    "sr_200": 4,
+    "ts_710": 1,
+    "ms_162": 3,
+    "hta_160_0": 2,
+    "fsa_120_0": 1,
+    "ms_360": 1,
+    "090": 6,
+    "ms_260": 2,
+    "hsa_100_0": 1,
+    "mt_6127_0": 1,
+    "mb_756_0": 1,
+    "gb_370": 1,
+    "08": 1,
+    "051": 3,
+    "038": 1,
+    "024": 5,
+    "064": 1,
+    "034": 1,
+    "ms_180": 1,
+    "ms_280": 6,
+    "ms_361": 2,
+    "ms_462": 6,
+    "ms_193": 1,
+    "ms_181": 1,
+    "ms_311": 4,
+    "ms_251": 8,
+    "ms_661": 1,
+    "ms_151": 11,
+    "ms_182": 6,
+    "e_160": 1,
+    "mse_210": 12,
+    "msa_200": 1,
+    "msa_160": 2,
+    "hta_85": 1,
+    "msa_120": 2,
+    "fs_360": 1,
+    "fs_550": 3,
+    "fs_65": 9,
+    "fs_86": 1,
+    "fs_55": 3,
+    "mm_55": 4,
+    "fs_56": 1,
+    "fs_94": 2,
+    "fr_460": 2,
+    "fs_410": 1,
+    "fs_561": 1,
+    "fs_560": 1,
+    "hl_92": 1,
+    "km_94": 2,
+    "hs_81": 4,
+    "km_110_r": 1,
+    "fc_110": 1,
+    "ht_135": 1,
+    "ts_700": 8,
+    "ts_420": 1,
+    "ts_800": 2,
+    "hs_80": 3,
+    "hl_km_0": 1,
+    "fr_85": 1,
+    "sh_85": 1,
+    "hs_82": 1,
+    "hs_86": 1,
+    "ts_410": 2,
+    "hs_46": 14,
+    "hl_94": 1,
+    "sr_450": 2,
+    "ts_480i": 3,
+    "sg_71": 13,
+    "sg_31": 1,
+    "bt_130": 1,
+    "fsa_30_0": 1,
+    "hsa_56": 1,
+    "hsa_50_0": 1,
+    "bf": 1,
+    "bf_power_tool_attachments": 1,
+    "se_201": 3,
+    "se_202": 1,
+    "se_120": 3,
+    "re_270": 1,
+    "re_115": 1,
+    "se_121": 1,
+    "re_142": 6,
+    "se_61_e": 2
+  },
+  "selected": [
+    {
+      "part_number": "47575100200",
+      "part_name": "Stihl Non-Return Valve",
+      "part_name_normalized": "Terugslagklep",
+      "gsc_rank": null,
+      "gsc_impressions": null,
+      "gsc_clicks": null,
+      "gsc_average_position": null,
+      "gsc_queries": null,
+      "model_families": [],
+      "models": [
+        "re_271",
+        "re_281"
+      ],
+      "priority_band": "D",
+      "focus_model": "re_271",
+      "commercial_relevance": null,
+      "rationale": "Phase 132 expanded STIHL model-fitment queue (RE_271); maintenance/wear part; fits 2 STIHL models",
+      "checkpoint_parts": {
+        "description": "Stihl Non-Return Valve Terugslagklep",
+        "category": "",
+        "models": [
+          "re_271",
+          "re_281"
+        ]
+      }
+    },
+    {
+      "part_number": "47575100300",
+      "part_name": "Stihl Control Piston",
+      "part_name_normalized": "Regelzuiger",
+      "gsc_rank": null,
+      "gsc_impressions": null,
+      "gsc_clicks": null,
+      "gsc_average_position": null,
+      "gsc_queries": null,
+      "model_families": [],
+      "models": [
+        "re_271",
+        "re_281"
+      ],
+      "priority_band": "D",
+      "focus_model": "re_271",
+      "commercial_relevance": null,
+      "rationale": "Phase 132 expanded STIHL model-fitment queue (RE_271); maintenance/wear part; fits 2 STIHL models",
+      "checkpoint_parts": {
+        "description": "Stihl Control Piston Regelzuiger",
+        "category": "",
+        "models": [
+          "re_271",
+          "re_281"
+        ]
+      }
+    },
+    {
+      "part_number": "47575100301",
+      "part_name": "Stihl Control Piston",
+      "part_name_normalized": "Regelzuiger",
+      "gsc_rank": null,
+      "gsc_impressions": null,
+      "gsc_clicks": null,
+      "gsc_average_position": null,
+      "gsc_queries": null,
+      "model_families": [],
+      "models": [
+        "re_271",
+        "re_281"
+      ],
+      "priority_band": "D",
+      "focus_model": "re_271",
+      "commercial_relevance": null,
+      "rationale": "Phase 132 expanded STIHL model-fitment queue (RE_271); maintenance/wear part; fits 2 STIHL models",
+      "checkpoint_parts": {
+        "description": "Stihl Control Piston Regelzuiger",
+        "category": "",
+        "models": [
+          "re_271",
+          "re_281"
+        ]
+      }
+    },
+    {
+      "part_number": "47575100500",
+      "part_name": "Stihl Valve Seat Insert",
+      "part_name_normalized": "Klepzitting-inzetstuk",
+      "gsc_rank": null,
+      "gsc_impressions": null,
+      "gsc_clicks": null,
+      "gsc_average_position": null,
+      "gsc_queries": null,
+      "model_families": [],
+      "models": [
+        "re_271",
+        "re_281"
+      ],
+      "priority_band": "D",
+      "focus_model": "re_271",
+      "commercial_relevance": null,
+      "rationale": "Phase 132 expanded STIHL model-fitment queue (RE_271); maintenance/wear part; fits 2 STIHL models",
+      "checkpoint_parts": {
+        "description": "Stihl Valve Seat Insert Klepzitting-inzetstuk",
+        "category": "",
+        "models": [
+          "re_271",
+          "re_281"
+        ]
+      }
+    },
+    {
+      "part_number": "47575110400",
+      "part_name": "Stihl Piston Guide",
+      "part_name_normalized": "Zuigergeleiding",
+      "gsc_rank": null,
+      "gsc_impressions": null,
+      "gsc_clicks": null,
+      "gsc_average_position": null,
+      "gsc_queries": null,
+      "model_families": [],
+      "models": [
+        "re_271",
+        "re_281"
+      ],
+      "priority_band": "D",
+      "focus_model": "re_271",
+      "commercial_relevance": null,
+      "rationale": "Phase 132 expanded STIHL model-fitment queue (RE_271); maintenance/wear part; fits 2 STIHL models",
+      "checkpoint_parts": {
+        "description": "Stihl Piston Guide Zuigergeleiding",
+        "category": "",
+        "models": [
+          "re_271",
+          "re_281"
+        ]
+      }
+    },
+    {
+      "part_number": "47576021100",
+      "part_name": "Stihl Bearing Cover",
+      "part_name_normalized": "Lagerdeksel",
+      "gsc_rank": null,
+      "gsc_impressions": null,
+      "gsc_clicks": null,
+      "gsc_average_position": null,
+      "gsc_queries": null,
+      "model_families": [],
+      "models": [
+        "re_271",
+        "re_281"
+      ],
+      "priority_band": "D",
+      "focus_model": "re_271",
+      "commercial_relevance": null,
+      "rationale": "Phase 132 expanded STIHL model-fitment queue (RE_271); maintenance/wear part; fits 2 STIHL models",
+      "checkpoint_parts": {
+        "description": "Stihl Bearing Cover Lagerdeksel",
+        "category": "",
+        "models": [
+          "re_271",
+          "re_281"
+        ]
+      }
+    },
+    {
+      "part_number": "47576080900",
+      "part_name": "Stihl Spring Washer",
+      "part_name_normalized": "Veerring",
+      "gsc_rank": null,
+      "gsc_impressions": null,
+      "gsc_clicks": null,
+      "gsc_average_position": null,
+      "gsc_queries": null,
+      "model_families": [],
+      "models": [
+        "re_271",
+        "re_281"
+      ],
+      "priority_band": "D",
+      "focus_model": "re_271",
+      "commercial_relevance": null,
+      "rationale": "Phase 132 expanded STIHL model-fitment queue (RE_271); maintenance/wear part; fits 2 STIHL models",
+      "checkpoint_parts": {
+        "description": "Stihl Spring Washer Veerring",
+        "category": "",
+        "models": [
+          "re_271",
+          "re_281"
+        ]
+      }
+    },
+    {
+      "part_number": "47576090200",
+      "part_name": "Stihl Sealing Ring",
+      "part_name_normalized": "Afdichtring",
+      "gsc_rank": null,
+      "gsc_impressions": null,
+      "gsc_clicks": null,
+      "gsc_average_position": null,
+      "gsc_queries": null,
+      "model_families": [],
+      "models": [
+        "re_271",
+        "re_281"
+      ],
+      "priority_band": "D",
+      "focus_model": "re_271",
+      "commercial_relevance": null,
+      "rationale": "Phase 132 expanded STIHL model-fitment queue (RE_271); maintenance/wear part; fits 2 STIHL models",
+      "checkpoint_parts": {
+        "description": "Stihl Sealing Ring Afdichtring",
+        "category": "",
+        "models": [
+          "re_271",
+          "re_281"
+        ]
+      }
+    },
+    {
+      "part_number": "47577006250",
+      "part_name": "Stihl Set Of Valves",
+      "part_name_normalized": "Set klep",
+      "gsc_rank": null,
+      "gsc_impressions": null,
+      "gsc_clicks": null,
+      "gsc_average_position": null,
+      "gsc_queries": null,
+      "model_families": [],
+      "models": [
+        "re_271",
+        "re_281"
+      ],
+      "priority_band": "D",
+      "focus_model": "re_271",
+      "commercial_relevance": null,
+      "rationale": "Phase 132 expanded STIHL model-fitment queue (RE_271); maintenance/wear part; fits 2 STIHL models",
+      "checkpoint_parts": {
+        "description": "Stihl Set Of Valves Set klep",
+        "category": "",
+        "models": [
+          "re_271",
+          "re_281"
+        ]
+      }
+    },
+    {
+      "part_number": "47577011200",
+      "part_name": "Stihl Valve Block",
+      "part_name_normalized": "Ventielblok",
+      "gsc_rank": null,
+      "gsc_impressions": null,
+      "gsc_clicks": null,
+      "gsc_average_position": null,
+      "gsc_queries": null,
+      "model_families": [],
+      "models": [
+        "re_271",
+        "re_281"
+      ],
+      "priority_band": "D",
+      "focus_model": "re_271",
+      "commercial_relevance": null,
+      "rationale": "Phase 132 expanded STIHL model-fitment queue (RE_271); maintenance/wear part; fits 2 STIHL models",
+      "checkpoint_parts": {
+        "description": "Stihl Valve Block Ventielblok",
+        "category": "",
+        "models": [
+          "re_271",
+          "re_281"
+        ]
+      }
+    },
+    {
+      "part_number": "47577092100",
+      "part_name": "Stihl Oil Seal",
+      "part_name_normalized": "Keerring",
+      "gsc_rank": null,
+      "gsc_impressions": null,
+      "gsc_clicks": null,
+      "gsc_average_position": null,
+      "gsc_queries": null,
+      "model_families": [],
+      "models": [
+        "re_271",
+        "re_281"
+      ],
+      "priority_band": "D",
+      "focus_model": "re_271",
+      "commercial_relevance": null,
+      "rationale": "Phase 132 expanded STIHL model-fitment queue (RE_271); maintenance/wear part; fits 2 STIHL models",
+      "checkpoint_parts": {
+        "description": "Stihl Oil Seal Keerring",
+        "category": "",
+        "models": [
+          "re_271",
+          "re_281"
+        ]
+      }
+    },
+    {
+      "part_number": "47577607050",
+      "part_name": "Stihl Set Of Pistons Ceramic",
+      "part_name_normalized": "Set Of Pistons Ceramic",
+      "gsc_rank": null,
+      "gsc_impressions": null,
+      "gsc_clicks": null,
+      "gsc_average_position": null,
+      "gsc_queries": null,
+      "model_families": [],
+      "models": [
+        "re_271",
+        "re_281"
+      ],
+      "priority_band": "D",
+      "focus_model": "re_271",
+      "commercial_relevance": null,
+      "rationale": "Phase 132 expanded STIHL model-fitment queue (RE_271); maintenance/wear part; fits 2 STIHL models",
+      "checkpoint_parts": {
+        "description": "Stihl Set Of Pistons Ceramic Set Of Pistons Ceramic",
+        "category": "",
+        "models": [
+          "re_271",
+          "re_281"
+        ]
+      }
+    },
+    {
+      "part_number": "47577642350",
+      "part_name": "Stihl Set Of Needle Bearings",
+      "part_name_normalized": "Set naaldlager",
+      "gsc_rank": null,
+      "gsc_impressions": null,
+      "gsc_clicks": null,
+      "gsc_average_position": null,
+      "gsc_queries": null,
+      "model_families": [],
+      "models": [
+        "re_271",
+        "re_281"
+      ],
+      "priority_band": "D",
+      "focus_model": "re_271",
+      "commercial_relevance": null,
+      "rationale": "Phase 132 expanded STIHL model-fitment queue (RE_271); maintenance/wear part; fits 2 STIHL models",
+      "checkpoint_parts": {
+        "description": "Stihl Set Of Needle Bearings Set naaldlager",
+        "category": "",
+        "models": [
+          "re_271",
+          "re_281"
+        ]
+      }
+    },
+    {
+      "part_number": "47580071000",
+      "part_name": "Set Of Gaskets",
+      "part_name_normalized": "Pakkingset",
+      "gsc_rank": null,
+      "gsc_impressions": null,
+      "gsc_clicks": null,
+      "gsc_average_position": null,
+      "gsc_queries": null,
+      "model_families": [],
+      "models": [
+        "se_61_e",
+        "se_61"
+      ],
+      "priority_band": "D",
+      "focus_model": "se_61_e",
+      "commercial_relevance": null,
+      "rationale": "Phase 132 expanded STIHL model-fitment queue (SE_61_E); maintenance/wear part; fits 2 STIHL models",
+      "checkpoint_parts": {
+        "description": "Set Of Gaskets Pakkingset",
+        "category": "",
+        "models": [
+          "se_61_e",
+          "se_61"
+        ]
+      }
+    },
+    {
+      "part_number": "47587607900",
+      "part_name": "Filter Basket",
+      "part_name_normalized": "Filterkorf",
+      "gsc_rank": null,
+      "gsc_impressions": null,
+      "gsc_clicks": null,
+      "gsc_average_position": null,
+      "gsc_queries": null,
+      "model_families": [],
+      "models": [
+        "se_61_e",
+        "se_61"
+      ],
+      "priority_band": "D",
+      "focus_model": "se_61_e",
+      "commercial_relevance": null,
+      "rationale": "Phase 132 expanded STIHL model-fitment queue (SE_61_E); maintenance/wear part; fits 2 STIHL models",
+      "checkpoint_parts": {
+        "description": "Filter Basket Filterkorf",
+        "category": "",
+        "models": [
+          "se_61_e",
+          "se_61"
+        ]
+      }
+    },
+    {
+      "part_number": "47687907402",
+      "part_name": "Stihl Crank",
+      "part_name_normalized": "Krukasarm",
+      "gsc_rank": null,
+      "gsc_impressions": null,
+      "gsc_clicks": null,
+      "gsc_average_position": null,
+      "gsc_queries": null,
+      "model_families": [],
+      "models": [
+        "re_143",
+        "re_163"
+      ],
+      "priority_band": "D",
+      "focus_model": "re_143",
+      "commercial_relevance": null,
+      "rationale": "Phase 132 expanded STIHL model-fitment queue (RE_143); maintenance/wear part; fits 2 STIHL models",
+      "checkpoint_parts": {
+        "description": "Stihl Crank Krukasarm",
+        "category": "",
+        "models": [
+          "re_143",
+          "re_163"
+        ]
+      }
+    },
+    {
+      "part_number": "47700071002",
+      "part_name": "Stihl Set Of Gaskets Fuel Tank",
+      "part_name_normalized": "Pakkingset brandstoftank",
+      "gsc_rank": null,
+      "gsc_impressions": null,
+      "gsc_clicks": null,
+      "gsc_average_position": null,
+      "gsc_queries": null,
+      "model_families": [],
+      "models": [
+        "re_551",
+        "re_581"
+      ],
+      "priority_band": "D",
+      "focus_model": "re_551",
+      "commercial_relevance": null,
+      "rationale": "Phase 132 expanded STIHL model-fitment queue (RE_551); maintenance/wear part; fits 2 STIHL models",
+      "checkpoint_parts": {
+        "description": "Stihl Set Of Gaskets Fuel Tank Pakkingset brandstoftank",
+        "category": "",
+        "models": [
+          "re_551",
+          "re_581"
+        ]
+      }
+    },
+    {
+      "part_number": "47700071050",
+      "part_name": "Stihl Set Of Oil Seals",
+      "part_name_normalized": "Set keerringen",
+      "gsc_rank": null,
+      "gsc_impressions": null,
+      "gsc_clicks": null,
+      "gsc_average_position": null,
+      "gsc_queries": null,
+      "model_families": [],
+      "models": [
+        "re_551",
+        "re_581"
+      ],
+      "priority_band": "D",
+      "focus_model": "re_551",
+      "commercial_relevance": null,
+      "rationale": "Phase 132 expanded STIHL model-fitment queue (RE_551); maintenance/wear part; fits 2 STIHL models",
+      "checkpoint_parts": {
+        "description": "Stihl Set Of Oil Seals Set keerringen",
+        "category": "",
+        "models": [
+          "re_551",
+          "re_581"
+        ]
+      }
+    },
+    {
+      "part_number": "47704370100",
+      "part_name": "Stihl Miniature Fuse 2 A",
+      "part_name_normalized": "Fijnzekering 2 A",
+      "gsc_rank": null,
+      "gsc_impressions": null,
+      "gsc_clicks": null,
+      "gsc_average_position": null,
+      "gsc_queries": null,
+      "model_families": [],
+      "models": [
+        "re_551",
+        "re_581"
+      ],
+      "priority_band": "D",
+      "focus_model": "re_551",
+      "commercial_relevance": null,
+      "rationale": "Phase 132 expanded STIHL model-fitment queue (RE_551); maintenance/wear part; fits 2 STIHL models",
+      "checkpoint_parts": {
+        "description": "Stihl Miniature Fuse 2 A Fijnzekering 2 A",
+        "category": "",
+        "models": [
+          "re_551",
+          "re_581"
+        ]
+      }
+    },
+    {
+      "part_number": "47705101000",
+      "part_name": "Stihl Regulation Valve Block",
+      "part_name_normalized": "Regelkleppenblok",
+      "gsc_rank": null,
+      "gsc_impressions": null,
+      "gsc_clicks": null,
+      "gsc_average_position": null,
+      "gsc_queries": null,
+      "model_families": [],
+      "models": [
+        "re_551",
+        "re_581"
+      ],
+      "priority_band": "D",
+      "focus_model": "re_551",
+      "commercial_relevance": null,
+      "rationale": "Phase 132 expanded STIHL model-fitment queue (RE_551); maintenance/wear part; fits 2 STIHL models",
+      "checkpoint_parts": {
+        "description": "Stihl Regulation Valve Block Regelkleppenblok",
+        "category": "",
+        "models": [
+          "re_551",
+          "re_581"
+        ]
+      }
+    }
+  ],
+  "checkpoint_dir": "output/phase138/expansion_checkpoints",
+  "checkpoint_files_count": 420
+}
