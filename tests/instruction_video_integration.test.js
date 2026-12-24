@@ -12,6 +12,7 @@ import {
   canLoadEmbed,
   deriveAfterVideoContext,
   findInstructionVideos,
+  findInstructionVideosForCategory,
   findInstructionVideosForModel,
   getInstructionVideo,
   getInstructionVideoCopy,
@@ -92,6 +93,50 @@ test('InstructionVideo registry: verified metadata and strict model scope', () =
   assert.equal(getInstructionVideo('does-not-exist'), null);
 });
 
+test('InstructionVideo registry: horizontal chain-selection video with verified 16:9 metadata', () => {
+  const video = getInstructionVideo('2sI8UYaj0Bk');
+  assert.ok(video, 'Chain video must resolve by YouTube ID');
+  assert.equal(video.key, 'chain-selection-stihl');
+  assert.equal(video.youtubeId, '2sI8UYaj0Bk');
+  assert.equal(video.youtubeTitle, 'STIHLDecoder Juiste zaagketting kiezen');
+  assert.equal(video.uploadDate, '2026-12-23');
+  assert.equal(video.watchUrl, 'https://www.youtube.com/watch?v=2sI8UYaj0Bk');
+  assert.equal(video.canonicalWatchUrl, 'https://www.youtube.com/watch?v=2sI8UYaj0Bk');
+  assert.equal(video.embedUrl, 'https://www.youtube-nocookie.com/embed/2sI8UYaj0Bk');
+  assert.equal(video.thumbnailUrl, 'https://i.ytimg.com/vi/2sI8UYaj0Bk/maxresdefault.jpg');
+  assert.equal(video.localThumbnailPath, '/src/assets/instruction-video-chain-2sI8UYaj0Bk.jpg');
+  assert.ok(fs.existsSync(path.join(rootDir, video.localThumbnailPath)), 'Local chain thumbnail asset must exist');
+  assert.equal(video.thumbnailWidth, 1280);
+  assert.equal(video.thumbnailHeight, 720);
+  assert.equal(video.thumbnailWidth / video.thumbnailHeight, 16 / 9, 'Thumbnail must keep 16:9 ratio');
+  assert.equal(video.aspectRatio, '16 / 9');
+  assert.equal(video.duration, null, 'Unverified duration must stay omitted');
+  assert.equal(video.inLanguage, 'nl-NL');
+  assert.equal(video.hasDutchScreenText, true);
+  assert.deepEqual([...video.models], [], 'Chain video is not limited to one model in model lookup');
+  assert.ok(video.categories.includes('kettingzagen'));
+  assert.ok(video.topics.includes('chain-selection'));
+  assert.ok(getInstructionVideo('2sI8UYaj0Bk'));
+  assert.ok(findInstructionVideosForCategory('kettingzagen').some((entry) => entry.key === 'chain-selection-stihl'));
+  assert.ok(findInstructionVideos({ category: 'accu-kettingzagen' }).some((entry) => entry.key === 'chain-selection-stihl'));
+  assert.ok(findInstructionVideosForModel('ms-260').every((entry) => entry.key === 'serial-location-ms391-ms311' ? false : true));
+  assert.equal(findInstructionVideosForModel('ms-260').some((entry) => entry.key === 'chain-selection-stihl'), false, 'Model lookup stays limited to explicitly confirmed models');
+
+  const nlCopy = getInstructionVideoCopy('nl-NL', video.key);
+  assert.equal(nlCopy.triggerLabel, 'Welke zaagketting past op mijn machine?');
+  assert.equal(nlCopy.followUp, 'Vind de juiste zaagketting voor jouw STIHL-machine.');
+  assert.match(nlCopy.scopeNote, /niet universeel passend/i);
+  assert.match(nlCopy.scopeNote, /kettingsteek/i);
+  assert.match(nlCopy.scopeNote, /groefbreedte/i);
+  assert.match(nlCopy.scopeNote, /aandrijfschakel/i);
+  assert.match(nlCopy.scopeNote, /zaagblad/i);
+  const deCopy = getInstructionVideoCopy('de-DE', video.key);
+  assert.equal(deCopy.triggerLabel, 'Welche Sägekette passt auf meine Maschine?');
+  assert.equal(deCopy.followUp, 'Finde die passende Sägekette für deine STIHL-Maschine.');
+  assert.match(deCopy.languageNotice, /niederländische Bildschirmtexte/);
+  assert.match(deCopy.scopeNote, /nicht universell/i);
+});
+
 test('InstructionVideo registry: future matching by model, part and maintenance', () => {
   assert.equal(findInstructionVideosForModel('ms-391').length, 1);
   assert.equal(findInstructionVideosForModel('MS-311').length, 1);
@@ -143,6 +188,35 @@ test('InstructionVideo triggers: NL/DE copy, vertical card, lazy facade and no a
   assert.ok(card.includes('data-video-model="ms-391"'));
   assert.ok(card.includes('Voor andere modellen kan de locatie verschillen.'));
   assert.ok(!card.includes('<iframe'));
+
+  const chainCard = renderInstructionVideoTriggerHtml({
+    video: 'chain-selection-stihl',
+    locale: 'nl-NL',
+    placement: 'model_chain',
+    variant: 'card',
+    modelSlug: 'ms-260',
+    followUpHref: '/onderdelen/?q=zaagketting&category=zaaguitrusting#parts-results'
+  });
+  assert.ok(chainCard.includes('stihl-video-card--landscape'));
+  assert.ok(chainCard.includes('data-video-aspect="16:9"'));
+  assert.ok(chainCard.includes('width="1280" height="720"'));
+  assert.ok(chainCard.includes('loading="lazy"'));
+  assert.ok(chainCard.includes('Welke zaagketting past op mijn machine?'));
+  assert.ok(chainCard.includes('data-video-model="ms-260"'));
+  assert.ok(chainCard.includes('data-video-followup-label="Vind de juiste zaagketting voor jouw STIHL-machine."'));
+  assert.ok(chainCard.includes('data-video-followup-href="/onderdelen/?q=zaagketting&amp;category=zaaguitrusting#parts-results"'));
+  assert.ok(chainCard.includes('niet universeel passend'));
+  assert.ok(!chainCard.includes('<iframe'));
+  assert.ok(!/autoplay\s*=\s*["']?1/i.test(chainCard));
+
+  const chainDe = renderInstructionVideoTriggerHtml({ video: 'chain-selection-stihl', locale: 'de-DE', placement: 'model_chain', variant: 'card' });
+  assert.ok(chainDe.includes('Welche Sägekette passt auf meine Maschine?'));
+  assert.ok(chainDe.includes('Hinweis: Das Video enthält niederländische Bildschirmtexte.'));
+  assert.ok(chainDe.includes('data-video-followup-label="Finde die passende Sägekette für deine STIHL-Maschine."'));
+  assert.ok(chainDe.includes('data-video-aspect="16:9"'));
+
+  const rejectedHref = renderInstructionVideoTriggerHtml({ video: 'chain-selection-stihl', placement: 'model_chain', variant: 'card', followUpHref: 'javascript:alert(1)' });
+  assert.ok(!rejectedHref.includes('javascript:'), 'Unsafe follow-up href must be rejected');
 });
 
 test('InstructionVideo structured data: VideoObject with verified metadata only', () => {
@@ -167,10 +241,48 @@ test('InstructionVideo structured data: VideoObject with verified metadata only'
   assert.equal(graph['@graph'].length, 1, 'Appending twice must not duplicate the VideoObject');
 });
 
+test('InstructionVideo chain structured data: verified horizontal VideoObject and NL/DE descriptions', () => {
+  const chain = renderInstructionVideoJsonLd({ video: 'chain-selection-stihl', locale: 'nl-NL' });
+  assert.equal(chain['@type'], 'VideoObject');
+  assert.equal(chain.name, 'STIHLDecoder Juiste zaagketting kiezen');
+  assert.deepEqual(chain.thumbnailUrl, ['https://i.ytimg.com/vi/2sI8UYaj0Bk/maxresdefault.jpg']);
+  assert.equal(chain.uploadDate, '2026-12-23');
+  assert.equal(chain.embedUrl, 'https://www.youtube-nocookie.com/embed/2sI8UYaj0Bk');
+  assert.equal(chain.url, 'https://www.youtube.com/watch?v=2sI8UYaj0Bk');
+  assert.equal(chain.inLanguage, 'nl-NL');
+  assert.equal(chain.duration, undefined, 'No unverified duration in structured data');
+  assert.match(chain.description, /kettingsteek/i);
+  assert.match(chain.description, /groefbreedte/i);
+  assert.match(chain.description, /niet universeel toepasbaar/i);
+  assert.deepEqual(chain.about.map((entry) => entry.name), ['STIHL kettingzagen en zaagkettingen']);
+  assert.notEqual(chain['@id'], renderInstructionVideoJsonLd({ locale: 'nl-NL' })['@id'], 'Each video needs a unique @id');
+
+  const chainDe = renderInstructionVideoJsonLd({ video: 'chain-selection-stihl', locale: 'de-DE' });
+  assert.match(chainDe.description, /niederländische Bildschirmtexte/);
+  assert.match(chainDe.description, /nicht universell/);
+  assert.equal(chainDe.uploadDate, '2026-12-23');
+
+  const graph = { '@context': 'https://schema.org', '@graph': [] };
+  appendInstructionVideoJsonLd(graph, { locale: 'de-DE' });
+  appendInstructionVideoJsonLd(graph, { video: 'chain-selection-stihl', locale: 'de-DE' });
+  appendInstructionVideoJsonLd(graph, { video: 'chain-selection-stihl', locale: 'de-DE' });
+  assert.equal(graph['@graph'].length, 2, 'Both distinct videos must be present once');
+  assert.equal(new Set(graph['@graph'].map((entry) => entry['@id'])).size, 2);
+
+  const plain = { '@context': 'https://schema.org', '@type': 'WebPage', name: 'Onderdelen', url: 'https://www.stihldecoder.nl/onderdelen/' };
+  appendInstructionVideoJsonLd(plain, { video: 'chain-selection-stihl', locale: 'nl-NL' });
+  assert.equal(plain['@type'], undefined, 'Plain JSON-LD is moved into an @graph when a VideoObject is added');
+  assert.equal(plain['@graph'].length, 2);
+  assert.equal(plain['@graph'][0]['@type'], 'WebPage');
+  assert.equal(plain['@graph'][1]['@type'], 'VideoObject');
+});
+
 test('InstructionVideo analytics: allowlist strips serial numbers and supports after-video context', () => {
   assert.equal(EVENT_TYPES.INSTRUCTION_VIDEO_OPEN, 'instruction_video_open');
   assert.equal(EVENT_TYPES.INSTRUCTION_VIDEO_START, 'instruction_video_start');
+  assert.equal(EVENT_TYPES.INSTRUCTION_VIDEO_FOLLOWUP_CLICK, 'instruction_video_followup_click');
   assert.equal(EVENT_TYPES.SERIAL_SEARCH_AFTER_VIDEO, 'serial_search_after_video');
+  assert.equal(EVENT_TYPES.PART_SEARCH_AFTER_VIDEO, 'part_search_after_video');
   for (const key of ['video_id', 'video_key', 'video_placement', 'after_video']) {
     assert.ok(WHITELISTED_METADATA_KEYS.includes(key), `${key} must be whitelisted`);
   }
@@ -230,6 +342,8 @@ test('InstructionVideo consent and lazy loading contract', () => {
   assert.ok(source.includes('if (!canLoadEmbed('), 'Player loader must check consent');
   assert.ok(source.includes('window.trackStihlEvent(eventName, safe)'));
   assert.ok(source.includes('serial_search_after_video'));
+  assert.ok(source.includes('part_search_after_video'));
+  assert.ok(source.includes('instruction_video_followup_click'));
   assert.ok(source.includes('getAfterVideoContext'));
 });
 
@@ -271,28 +385,70 @@ test('HTTP pages: every required placement appears once, NL and DE, with working
     const model = modelFor(slug);
     assert.ok(model, `${slug} must exist in the canonical database`);
     const nl = renderModelPageHtml(model, database);
-    assert.equal(countMatches(nl, /data-instruction-video-open="true"/g), 1, `NL ${slug} must show the video once`);
+    assert.equal(countMatches(nl, /data-instruction-video-open="true"/g), 2, `NL ${slug} must show serial + chain video once each`);
+    assert.equal(countMatches(nl, /data-video-key="serial-location-ms391-ms311"/g), 1);
+    assert.equal(countMatches(nl, /data-video-key="chain-selection-stihl"/g), 1);
     assert.ok(nl.includes('data-video-placement="model_page"'));
+    assert.ok(nl.includes('data-video-placement="model_chain"'));
     assert.ok(nl.includes('Voor andere modellen kan de locatie verschillen.'));
-    assert.equal(extractVideoObjects(nl).length, 1);
+    assert.ok(nl.includes('Welke zaagketting past op mijn machine?'));
+    const nlVideos = extractVideoObjects(nl);
+    assert.equal(nlVideos.length, 2);
+    assert.deepEqual(new Set(nlVideos.map((video) => video.name)), new Set(['STIHLDecoder Serienummer MS391 MS311', 'STIHLDecoder Juiste zaagketting kiezen']));
+    assert.equal(new Set(nlVideos.map((video) => video['@id'])).size, 2);
     assert.ok(!nl.includes('<iframe'));
 
     const de = renderGermanModelPage(model, database);
-    assert.equal(countMatches(de, /data-instruction-video-open="true"/g), 1, `DE ${slug} must show the video once`);
+    assert.equal(countMatches(de, /data-instruction-video-open="true"/g), 2, `DE ${slug} must show serial + chain video once each`);
+    assert.equal(countMatches(de, /data-video-key="serial-location-ms391-ms311"/g), 1);
+    assert.equal(countMatches(de, /data-video-key="chain-selection-stihl"/g), 1);
     assert.ok(de.includes('Wo finde ich meine Seriennummer?'));
+    assert.ok(de.includes('Welche Sägekette passt auf meine Maschine?'));
+    assert.ok(de.includes('data-video-placement="model_chain"'));
     assert.ok(de.includes('Hinweis: Das Video enthält niederländische Bildschirmtexte.'));
     assert.ok(!de.includes('/stihl-paspoort/'), 'DE model page must not contain NL passport links');
-    assert.equal(extractVideoObjects(de).length, 1);
+    assert.equal(extractVideoObjects(de).length, 2);
     assert.ok(!de.includes('<iframe'));
   }
 
   const nlOther = renderModelPageHtml(modelFor('ms-260'), database);
-  assert.equal(countMatches(nlOther, /data-instruction-video-open="true"/g), 0, 'MS 260 must not show the MS 391/MS 311 video');
-  assert.equal(extractVideoObjects(nlOther).length, 0);
+  assert.equal(countMatches(nlOther, /data-instruction-video-open="true"/g), 1, 'MS 260 must show only the chain video');
+  assert.equal(countMatches(nlOther, /data-video-key="serial-location-ms391-ms311"/g), 0, 'MS 260 must not show the serial video');
+  assert.equal(countMatches(nlOther, /data-video-key="chain-selection-stihl"/g), 1);
+  assert.ok(nlOther.includes('Welke zaagketting past op mijn machine?'));
+  const nlOtherVideos = extractVideoObjects(nlOther);
+  assert.equal(nlOtherVideos.length, 1);
+  assert.equal(nlOtherVideos[0].name, 'STIHLDecoder Juiste zaagketting kiezen');
+  assert.equal(nlOtherVideos[0].uploadDate, '2026-12-23');
 
   const deOther = renderGermanModelPage(modelFor('ms-260'), database);
-  assert.equal(countMatches(deOther, /data-instruction-video-open="true"/g), 0, 'DE MS 260 must not show the video');
-  assert.equal(extractVideoObjects(deOther).length, 0);
+  assert.equal(countMatches(deOther, /data-instruction-video-open="true"/g), 1, 'DE MS 260 must show only the chain video');
+  assert.equal(countMatches(deOther, /data-video-key="serial-location-ms391-ms311"/g), 0, 'DE MS 260 must not show the serial video');
+  assert.ok(deOther.includes('Welche Sägekette passt auf meine Maschine?'));
+  assert.ok(deOther.includes('Hinweis: Das Video enthält niederländische Bildschirmtexte.'));
+  assert.equal(extractVideoObjects(deOther).length, 1);
+
+  const nonChainsaw = renderModelPageHtml(modelFor('fs-38'), database);
+  assert.equal(countMatches(nonChainsaw, /data-instruction-video-open="true"/g), 0, 'Non-chainsaw model must not show chain video');
+  assert.equal(extractVideoObjects(nonChainsaw).length, 0);
+  const polePruner = renderModelPageHtml(modelFor('ht-56'), database);
+  assert.equal(countMatches(polePruner, /data-instruction-video-open="true"/g), 0, 'Pole pruner must not show the chainsaw chain video');
+  assert.equal(extractVideoObjects(polePruner).length, 0);
+  const pruningSaw = renderModelPageHtml(modelFor('gta-26'), database);
+  assert.equal(countMatches(pruningSaw, /data-instruction-video-open="true"/g), 0, 'Pruning saw must not show the chainsaw chain video');
+  assert.equal(extractVideoObjects(pruningSaw).length, 0);
+
+  const { renderModelPartsPageHtml } = await import('../src/components/ModelPartsPageTemplate.js');
+  const nlParts = renderModelPartsPageHtml(modelFor('ms-260'), database);
+  assert.equal(countMatches(nlParts, /data-instruction-video-open="true"/g), 1);
+  assert.ok(nlParts.includes('data-video-placement="model_parts_chain"'));
+  assert.ok(nlParts.includes('data-video-key="chain-selection-stihl"'));
+  assert.ok(nlParts.includes('data-video-followup-href="#chain-parts"') || /data-video-followup-href="#section-\d+"/.test(nlParts));
+  assert.equal(extractVideoObjects(nlParts).length, 1);
+  assert.ok(!nlParts.includes('<iframe'));
+  const nonChainsawParts = renderModelPartsPageHtml(modelFor('fs-38'), database);
+  assert.equal(countMatches(nonChainsawParts, /data-instruction-video-open="true"/g), 0);
+  assert.equal(extractVideoObjects(nonChainsawParts).length, 0);
 
   const deDecoder = renderGermanDecoderPage(database);
   assert.equal(countMatches(deDecoder, /data-instruction-video-open="true"/g), 1);
@@ -301,10 +457,15 @@ test('HTTP pages: every required placement appears once, NL and DE, with working
   assert.equal(extractVideoObjects(deDecoder).length, 1);
 
   const dePassport = renderGermanPassportPage(database);
-  assert.equal(countMatches(dePassport, /data-instruction-video-open="true"/g), 1);
+  assert.equal(countMatches(dePassport, /data-instruction-video-open="true"/g), 2, 'DE passport shows serial + chain video once each');
+  assert.equal(countMatches(dePassport, /data-video-key="serial-location-ms391-ms311"/g), 1);
+  assert.equal(countMatches(dePassport, /data-video-key="chain-selection-stihl"/g), 1);
   assert.ok(dePassport.includes('data-video-placement="passport_add_machine"'));
+  assert.ok(dePassport.includes('data-video-placement="machinegarage_chain"'));
+  assert.ok(dePassport.includes('Welche Sägekette passt auf meine Maschine?'));
   assert.ok(dePassport.includes('niederländische Bildschirmtexte'));
-  assert.equal(extractVideoObjects(dePassport).length, 1);
+  assert.equal(extractVideoObjects(dePassport).length, 2);
+  assert.equal(new Set(extractVideoObjects(dePassport).map((video) => video['@id'])).size, 2);
   assert.ok(!dePassport.includes('/stihl-paspoort/#maak='));
 
   const { server } = await import('../server.js');
@@ -315,26 +476,40 @@ test('HTTP pages: every required placement appears once, NL and DE, with working
   const baseUrl = `http://127.0.0.1:${addr.port}`;
 
   try {
+    const serialName = 'STIHLDecoder Serienummer MS391 MS311';
+    const chainName = 'STIHLDecoder Juiste zaagketting kiezen';
     const pageExpectations = [
-      ['/', { placement: 'home_serial_search', label: 'Waar vind ik mijn serienummer?' }],
-      ['/de/seriennummer/', { placement: 'de_serial_search', label: 'Wo finde ich meine Seriennummer?', de: true }],
-      ['/stihl-paspoort/', { placement: 'passport_add_machine', label: 'Waar vind ik mijn serienummer?' }],
-      ['/de/maschinenpass/', { placement: 'passport_add_machine', label: 'Wo finde ich meine Seriennummer?', de: true }],
-      ['/de/meine-maschinen/', { placement: 'passport_add_machine', label: 'Wo finde ich meine Seriennummer?', de: true }],
-      ['/kettingzagen/ms-391/', { placement: 'model_page', label: 'Waar vind ik mijn serienummer?' }],
-      ['/kettingzagen/ms-311/', { placement: 'model_page', label: 'Waar vind ik mijn serienummer?' }],
-      ['/de/kettingzagen/ms-391/', { placement: 'model_page', label: 'Wo finde ich meine Seriennummer?', de: true }],
-      ['/de/kettingzagen/ms-311/', { placement: 'model_page', label: 'Wo finde ich meine Seriennummer?', de: true }],
-      ['/gidsen/serienummer-locaties/', { placement: 'serial_location_guide', label: 'Waar vind ik mijn serienummer?' }]
+      { route: '/', videos: ['serial'], serialPlacement: 'home_serial_search', serialLabel: 'Waar vind ik mijn serienummer?' },
+      { route: '/de/seriennummer/', videos: ['serial'], de: true, serialPlacement: 'de_serial_search', serialLabel: 'Wo finde ich meine Seriennummer?' },
+      { route: '/stihl-paspoort/', videos: ['serial', 'chain'], serialPlacement: 'passport_add_machine', serialLabel: 'Waar vind ik mijn serienummer?', chainPlacement: 'machinegarage_chain', chainLabel: 'Welke zaagketting past op mijn machine?' },
+      { route: '/de/maschinenpass/', videos: ['serial', 'chain'], de: true, serialPlacement: 'passport_add_machine', serialLabel: 'Wo finde ich meine Seriennummer?', chainPlacement: 'machinegarage_chain', chainLabel: 'Welche Sägekette passt auf meine Maschine?' },
+      { route: '/de/meine-maschinen/', videos: ['serial', 'chain'], de: true, serialPlacement: 'passport_add_machine', serialLabel: 'Wo finde ich meine Seriennummer?', chainPlacement: 'machinegarage_chain', chainLabel: 'Welche Sägekette passt auf meine Maschine?' },
+      { route: '/kettingzagen/ms-391/', videos: ['serial', 'chain'], serialPlacement: 'model_page', serialLabel: 'Waar vind ik mijn serienummer?', chainPlacement: 'model_chain', chainLabel: 'Welke zaagketting past op mijn machine?' },
+      { route: '/kettingzagen/ms-311/', videos: ['serial', 'chain'], serialPlacement: 'model_page', serialLabel: 'Waar vind ik mijn serienummer?', chainPlacement: 'model_chain', chainLabel: 'Welke zaagketting past op mijn machine?' },
+      { route: '/de/kettingzagen/ms-391/', videos: ['serial', 'chain'], de: true, serialPlacement: 'model_page', serialLabel: 'Wo finde ich meine Seriennummer?', chainPlacement: 'model_chain', chainLabel: 'Welche Sägekette passt auf meine Maschine?' },
+      { route: '/de/kettingzagen/ms-311/', videos: ['serial', 'chain'], de: true, serialPlacement: 'model_page', serialLabel: 'Wo finde ich meine Seriennummer?', chainPlacement: 'model_chain', chainLabel: 'Welche Sägekette passt auf meine Maschine?' },
+      { route: '/gidsen/serienummer-locaties/', videos: ['serial'], serialPlacement: 'serial_location_guide', serialLabel: 'Waar vind ik mijn serienummer?' }
     ];
 
-    for (const [route, expected] of pageExpectations) {
+    for (const expected of pageExpectations) {
+      const { route } = expected;
       const response = await httpRequest(baseUrl, route);
       assert.equal(response.status, 200, `${route} must return 200`);
       const html = response.text;
-      assert.equal(countMatches(html, /data-instruction-video-open="true"/g), 1, `${route} must contain exactly one video trigger`);
-      assert.ok(html.includes(`data-video-placement="${expected.placement}"`), `${route} placement mismatch`);
-      assert.ok(html.includes(expected.label), `${route} missing visible trigger label`);
+      assert.equal(countMatches(html, /data-instruction-video-open="true"/g), expected.videos.length, `${route} must contain one trigger per expected video`);
+      assert.equal(countMatches(html, /data-video-key="serial-location-ms391-ms311"/g), expected.videos.includes('serial') ? 1 : 0);
+      assert.equal(countMatches(html, /data-video-key="chain-selection-stihl"/g), expected.videos.includes('chain') ? 1 : 0);
+      if (expected.videos.includes('serial')) {
+        assert.ok(html.includes(`data-video-placement="${expected.serialPlacement}"`), `${route} serial placement mismatch`);
+        assert.ok(html.includes(expected.serialLabel), `${route} missing visible serial trigger label`);
+      }
+      if (expected.videos.includes('chain')) {
+        assert.ok(html.includes(`data-video-placement="${expected.chainPlacement}"`), `${route} chain placement mismatch`);
+        assert.ok(html.includes(expected.chainLabel), `${route} missing visible chain trigger label`);
+        assert.ok(html.includes('Vind de juiste zaagketting voor jouw STIHL-machine.') || html.includes('Finde die passende Sägekette für deine STIHL-Maschine.'));
+        assert.ok(html.includes('data-video-aspect="16:9"'), `${route} chain trigger must render 16:9 facade`);
+        assert.ok(html.includes('width="1280" height="720"'), `${route} chain thumbnail must keep explicit dimensions`);
+      }
       assert.ok(html.includes('src="/src/components/InstructionVideo.js'), `${route} missing central module script`);
       assert.ok(countMatches(html, /data-stihl-instruction-video="1"/g) === 1, `${route} module script must be included once`);
       assert.ok(html.includes('href="/css/instruction-video.css'), `${route} missing central video stylesheet`);
@@ -346,20 +521,82 @@ test('HTTP pages: every required placement appears once, NL and DE, with working
         assert.ok(html.includes('Hinweis: Das Video enthält niederländische Bildschirmtexte.'), `${route} missing DE screen-text notice`);
       }
       const videoObjects = extractVideoObjects(html);
-      assert.equal(videoObjects.length, 1, `${route} must include exactly one VideoObject`);
-      assert.equal(videoObjects[0].name, 'STIHLDecoder Serienummer MS391 MS311');
-      assert.equal(videoObjects[0].uploadDate, '2026-12-21');
-      assert.equal(videoObjects[0].embedUrl, 'https://www.youtube-nocookie.com/embed/vzwNEZ-K9QE');
-      assert.equal(videoObjects[0].inLanguage, 'nl-NL');
-      assert.ok(!JSON.stringify(videoObjects[0]).includes('"duration"'));
+      assert.equal(videoObjects.length, expected.videos.length, `${route} VideoObject count mismatch`);
+      assert.equal(new Set(videoObjects.map((video) => video['@id'])).size, expected.videos.length, `${route} VideoObject @id must be unique`);
+      const names = videoObjects.map((video) => video.name);
+      if (expected.videos.includes('serial')) {
+        const serialVideo = videoObjects.find((video) => video.name === serialName);
+        assert.ok(serialVideo, `${route} missing serial VideoObject`);
+        assert.equal(serialVideo.uploadDate, '2026-12-21');
+        assert.equal(serialVideo.embedUrl, 'https://www.youtube-nocookie.com/embed/vzwNEZ-K9QE');
+        assert.equal(serialVideo.inLanguage, 'nl-NL');
+        assert.ok(!JSON.stringify(serialVideo).includes('"duration"'));
+      }
+      if (expected.videos.includes('chain')) {
+        const chainVideo = videoObjects.find((video) => video.name === chainName);
+        assert.ok(chainVideo, `${route} missing chain VideoObject`);
+        assert.equal(chainVideo.uploadDate, '2026-12-23');
+        assert.equal(chainVideo.embedUrl, 'https://www.youtube-nocookie.com/embed/2sI8UYaj0Bk');
+        assert.deepEqual(chainVideo.thumbnailUrl, ['https://i.ytimg.com/vi/2sI8UYaj0Bk/maxresdefault.jpg']);
+        assert.equal(chainVideo.inLanguage, 'nl-NL');
+        assert.ok(!JSON.stringify(chainVideo).includes('"duration"'));
+      }
+      assert.equal(names.length, expected.videos.length);
     }
 
-    for (const route of ['/kettingzagen/ms-260/', '/de/kettingzagen/ms-260/']) {
+    const chainOnlyExpectations = [
+      { route: '/kettingzagen/ms-260/', placement: 'model_chain', label: 'Welke zaagketting past op mijn machine?' },
+      { route: '/de/kettingzagen/ms-260/', de: true, placement: 'model_chain', label: 'Welche Sägekette passt auf meine Maschine?' },
+      { route: '/kettingzagen/ms-260/onderdelen/', placement: 'model_parts_chain', label: 'Welke zaagketting past op mijn machine?' },
+      { route: '/de/kettingzagen/ms-260/ersatzteile/', de: true, placement: 'model_parts_chain', label: 'Welche Sägekette passt auf meine Maschine?' },
+      { route: '/onderdelen/?q=zaagketting&category=zaaguitrusting&machine_type=kettingzagen', placement: 'parts_chain_finder', label: 'Welke zaagketting past op mijn machine?' }
+    ];
+    for (const expected of chainOnlyExpectations) {
+      const { route } = expected;
       const response = await httpRequest(baseUrl, route);
       assert.equal(response.status, 200, `${route} must return 200`);
-      assert.equal(countMatches(response.text, /data-instruction-video-open="true"/g), 0, `${route} must not show the video`);
+      const html = response.text;
+      assert.equal(countMatches(html, /data-instruction-video-open="true"/g), 1, `${route} must show the chain video once`);
+      assert.equal(countMatches(html, /data-video-key="serial-location-ms391-ms311"/g), 0, `${route} must not show the serial video`);
+      assert.equal(countMatches(html, /data-video-key="chain-selection-stihl"/g), 1, `${route} must show the chain video trigger once`);
+      assert.ok(html.includes(`data-video-placement="${expected.placement}"`), `${route} chain placement mismatch`);
+      assert.ok(html.includes(expected.label), `${route} missing chain trigger label`);
+      assert.ok(html.includes('data-video-aspect="16:9"'), `${route} chain trigger must be 16:9`);
+      assert.ok(html.includes('data-video-followup-href='), `${route} missing follow-up href`);
+      assert.ok(!html.includes('<iframe'), `${route} must not render an iframe on load`);
+      if (expected.de) {
+        assert.ok(html.includes('niederländische Bildschirmtexte'), `${route} missing DE screen-text notice`);
+        assert.ok(html.includes('Finde die passende Sägekette für deine STIHL-Maschine.'), `${route} missing DE follow-up copy`);
+      } else {
+        assert.ok(html.includes('Vind de juiste zaagketting voor jouw STIHL-machine.'), `${route} missing NL follow-up copy`);
+      }
+      const videos = extractVideoObjects(html);
+      assert.equal(videos.length, 1, `${route} must include exactly one VideoObject`);
+      assert.equal(videos[0].name, chainName);
+      assert.equal(videos[0].uploadDate, '2026-12-23');
+      assert.equal(videos[0].embedUrl, 'https://www.youtube-nocookie.com/embed/2sI8UYaj0Bk');
+    }
+
+    for (const route of ['/onderdelen/', '/onderdelen/?q=bougie', '/bosmaaiers/fs-38/']) {
+      const response = await httpRequest(baseUrl, route);
+      assert.equal(response.status, 200, `${route} must return 200`);
+      assert.equal(countMatches(response.text, /data-instruction-video-open="true"/g), 0, `${route} must not show the chain video`);
       assert.equal(extractVideoObjects(response.text).length, 0, `${route} must not expose VideoObject`);
     }
+
+    const partsChainHtml = (await httpRequest(baseUrl, '/onderdelen/?q=zaagketting&category=zaaguitrusting&machine_type=kettingzagen')).text;
+    assert.ok(partsChainHtml.includes('data-instruction-video-section="parts_chain_finder"'));
+    assert.ok(partsChainHtml.includes('data-video-followup-href="/onderdelen/?q=zaagketting&amp;category=zaaguitrusting&amp;machine_type=kettingzagen#parts-results"'));
+    assert.ok(partsChainHtml.includes('Vind de juiste zaagketting voor jouw STIHL-machine.'));
+    assert.ok(partsChainHtml.includes('niet universeel passend'));
+    assert.ok(partsChainHtml.includes('after_video: videoContext ? true : undefined'), 'Parts search affiliate clicks must carry after-video context');
+    const modelPartsSource = fs.readFileSync(path.join(rootDir, 'src/components/ModelPartsPageTemplate.js'), 'utf8');
+    assert.ok(modelPartsSource.includes('after_video: videoContext ? true : undefined'), 'Model parts affiliate clicks must carry after-video context');
+    assert.ok(modelPartsSource.includes('...(videoContext ? videoContext : {})'));
+    const genericPartsHtml = (await httpRequest(baseUrl, '/onderdelen/')).text;
+    assert.ok(genericPartsHtml.includes('Zaagkettingen & Zaagbladen'));
+    assert.ok(genericPartsHtml.includes('category=zaaguitrusting'));
+    assert.ok(!genericPartsHtml.includes('data-instruction-video-open="true"'));
 
     const moduleResponse = await httpRequest(baseUrl, '/src/components/InstructionVideo.js');
     assert.equal(moduleResponse.status, 200);
@@ -370,13 +607,20 @@ test('HTTP pages: every required placement appears once, NL and DE, with working
     assert.equal(thumbnailResponse.status, 200);
     assert.ok(String(thumbnailResponse.headers['content-type']).includes('image/jpeg'));
 
+    const chainThumbnailResponse = await httpRequest(baseUrl, '/src/assets/instruction-video-chain-2sI8UYaj0Bk.jpg');
+    assert.equal(chainThumbnailResponse.status, 200);
+    assert.ok(String(chainThumbnailResponse.headers['content-type']).includes('image/jpeg'));
+
     const cssResponse = await httpRequest(baseUrl, '/css/instruction-video.css');
     assert.equal(cssResponse.status, 200);
     assert.ok(String(cssResponse.headers['content-type']).includes('text/css'));
     assert.ok(cssResponse.text.includes('.stihl-video-modal'));
     assert.ok(cssResponse.text.includes('aspect-ratio: 9 / 16'));
+    assert.ok(cssResponse.text.includes('aspect-ratio: 16 / 9'));
+    assert.ok(cssResponse.text.includes('.stihl-video-card--landscape'));
+    assert.ok(cssResponse.text.includes('.stihl-video-dialog--landscape'));
 
-    const newEvents = ['instruction_video_open', 'instruction_video_start', 'serial_search_after_video'];
+    const newEvents = ['instruction_video_open', 'instruction_video_start', 'instruction_video_followup_click', 'serial_search_after_video', 'part_search_after_video'];
     for (const eventType of newEvents) {
       const denied = await httpRequest(baseUrl, '/api/telemetry/event', {
         method: 'POST',
@@ -411,7 +655,10 @@ test('HTTP pages: every required placement appears once, NL and DE, with working
     const serverSource = fs.readFileSync(path.join(rootDir, 'server.js'), 'utf8');
     assert.ok(serverSource.includes('EVENT_TYPES.INSTRUCTION_VIDEO_OPEN'));
     assert.ok(serverSource.includes('EVENT_TYPES.INSTRUCTION_VIDEO_START'));
+    assert.ok(serverSource.includes('EVENT_TYPES.INSTRUCTION_VIDEO_FOLLOWUP_CLICK'));
     assert.ok(serverSource.includes('EVENT_TYPES.SERIAL_SEARCH_AFTER_VIDEO'));
+    assert.ok(serverSource.includes('EVENT_TYPES.PART_SEARCH_AFTER_VIDEO'));
+    assert.ok(serverSource.includes('instruction-video-chain-2sI8UYaj0Bk.jpg'));
     assert.ok(serverSource.includes('video_id: cleanVideoId'));
     assert.ok(serverSource.includes('video_placement: cleanVideoPlacement'));
     assert.ok(serverSource.includes('after_video: afterVideo'));
@@ -421,7 +668,18 @@ test('HTTP pages: every required placement appears once, NL and DE, with working
     const analyticsSource = fs.readFileSync(path.join(rootDir, 'src/components/SiteAnalytics.js'), 'utf8');
     assert.ok(analyticsSource.includes('instruction_video_open: true'));
     assert.ok(analyticsSource.includes('instruction_video_start: true'));
+    assert.ok(analyticsSource.includes('instruction_video_followup_click: true'));
     assert.ok(analyticsSource.includes('serial_search_after_video: true'));
+    assert.ok(analyticsSource.includes('part_search_after_video: true'));
+    assert.ok(analyticsSource.includes('activeInstructionVideoContext'));
+    assert.ok(analyticsSource.includes('after_video: videoContext ? true : undefined'));
+
+    const intentSource = fs.readFileSync(path.join(rootDir, 'src/components/IntentPageTemplate.js'), 'utf8');
+    assert.ok(intentSource.includes('data-machinegarage-chain-video="true"'));
+    assert.ok(intentSource.includes('machinegarage_chain'));
+    assert.ok(intentSource.includes('renderMachinegarageChainVideo'));
+    assert.ok(intentSource.includes('buildGarageChainFollowUpHref'));
+    assert.ok(intentSource.includes('?variant='));
 
     const passportSource = fs.readFileSync(path.join(rootDir, 'src/components/IntentPageTemplate.js'), 'utf8');
     assert.ok(passportSource.includes("action_context: 'passport_hub', section_context: 'machinegarage', ...videoContext"));

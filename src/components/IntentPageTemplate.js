@@ -34,6 +34,7 @@ export function renderIntentPageHtml(intent, database, baseUrl = PRIMARY_ORIGIN)
   });
   if (intent.slug === 'stihl-paspoort') {
     appendInstructionVideoJsonLd(jsonLdData, { locale: 'nl-NL' });
+    appendInstructionVideoJsonLd(jsonLdData, { video: 'chain-selection-stihl', locale: 'nl-NL' });
   }
 
   const seoMetaHtml = renderSeoMeta({
@@ -413,6 +414,21 @@ ${topHeaderMarkup}
         <div class="space-y-0.5">
           <span class="text-2xs font-mono font-bold uppercase tracking-wider text-orange-400">${isGermanLocale ? 'Teile & Wartung' : 'Onderdelen & onderhoud'}</span>
           <h2 class="text-xl font-extrabold text-white">${isGermanLocale ? 'Meine Teileliste & Teile-Watch' : 'Mijn onderdelenlijst & Parts Watch'}</h2>
+        </div>
+      </div>
+      <div data-machinegarage-chain-video="true" class="rounded-2xl border border-neutral-800 bg-neutral-950/70 p-3 space-y-2">
+        <div class="flex flex-col gap-1">
+          <span class="text-2xs font-mono font-bold uppercase tracking-wider text-orange-400">${isGermanLocale ? 'Sägekette wählen' : 'Zaagketting kiezen'}</span>
+          <div data-machinegarage-chain-machine-picker="true"></div>
+        </div>
+        <div data-machinegarage-chain-video-slot="true">
+          ${renderInstructionVideoTriggerHtml({
+            video: 'chain-selection-stihl',
+            locale: isGermanLocale ? 'de-DE' : 'nl-NL',
+            placement: 'machinegarage_chain',
+            variant: 'card',
+            followUpHref: isGermanLocale ? '/de/modelle/' : '/onderdelen/?q=zaagketting&category=zaaguitrusting&machine_type=kettingzagen'
+          })}
         </div>
       </div>
       <div id="machinegarage-parts-watch-body" data-psl-hub="true" class="space-y-3 text-xs text-neutral-400">${isGermanLocale ? 'Lokale Teileliste wird geladen...' : 'Lokale onderdelenlijst wordt geladen...'}</div>
@@ -1984,6 +2000,79 @@ ${topHeaderMarkup}
       return block;
     }
 
+    function isChainsawGarageDossier(d) {
+      const catSlug = String(d?.identity?.category_slug || '').toLowerCase();
+      const catLabel = String(d?.identity?.category || '').toLowerCase();
+      if (/hoogsnoeier|snoeizaag|hochentaster|heckenschere|pole pruner|pruning saw/.test(catLabel)) return false;
+      if (/kettingzaag|motorsäge|motorsaege|chainsaw/.test(catLabel)) return true;
+      return catSlug === 'kettingzagen' || catSlug === 'accu-kettingzagen';
+    }
+
+    function buildGarageChainFollowUpHref(dossier) {
+      const fallback = IS_GERMAN_LOCALE
+        ? '/de/modelle/'
+        : '/onderdelen/?q=zaagketting&category=zaaguitrusting&machine_type=kettingzagen';
+      if (!dossier) return fallback;
+      const slug = dossier.identity?.model_slug || '';
+      const partsHref = buildModelPartsHref(slug, dossier.identity?.category_slug || 'kettingzagen');
+      if (!partsHref) return fallback;
+      const variant = String(dossier.identity?.variant || '').trim();
+      return variant ? partsHref + '?variant=' + encodeURIComponent(variant) : partsHref;
+    }
+
+    function applyGarageChainVideoDossier(trigger, dossier) {
+      if (!trigger) return;
+      trigger.setAttribute('data-video-followup-href', buildGarageChainFollowUpHref(dossier));
+      if (dossier && dossier.identity?.model_slug) {
+        trigger.setAttribute('data-video-model', String(dossier.identity.model_slug));
+      } else {
+        trigger.removeAttribute('data-video-model');
+      }
+    }
+
+    // One shared chain-video trigger on the passport hub. When the visitor owns
+    // chainsaw dossiers it follows the selected machine and variant; otherwise it
+    // keeps the generic chain-finder follow-up.
+    function renderMachinegarageChainVideo(dossiers) {
+      const host = document.querySelector('[data-machinegarage-chain-video="true"]');
+      if (!host) return;
+      const trigger = host.querySelector('[data-machinegarage-chain-video-slot="true"] button[data-instruction-video-open]');
+      if (!trigger) return;
+      const chainDossiers = (Array.isArray(dossiers) ? dossiers : []).filter(isChainsawGarageDossier);
+      const picker = host.querySelector('[data-machinegarage-chain-machine-picker="true"]');
+      const previousId = picker?.querySelector('select')?.value || '';
+      if (picker) picker.replaceChildren();
+      let selected = chainDossiers[0] || null;
+      if (picker && chainDossiers.length > 1) {
+        const label = document.createElement('label');
+        label.className = 'text-2xs text-neutral-400 flex items-center gap-2';
+        label.textContent = IS_GERMAN_LOCALE ? 'Maschine: ' : 'Machine: ';
+        const select = document.createElement('select');
+        select.dataset.machinegarageChainSelect = 'true';
+        select.className = 'min-h-[36px] max-w-full rounded-lg bg-neutral-950 border border-neutral-700 px-2 py-1 text-2xs text-neutral-100';
+        chainDossiers.forEach((d) => {
+          const opt = document.createElement('option');
+          const id = d.dossier_id || '';
+          opt.value = id;
+          const modelLabel = d.identity?.nickname
+            ? d.identity.nickname + ' · STIHL ' + (d.identity.model_name || '')
+            : 'STIHL ' + (d.identity?.model_name || '');
+          const variantLabel = d.identity?.variant ? ' (' + d.identity.variant + ')' : '';
+          opt.textContent = (modelLabel + variantLabel).trim();
+          if (previousId && id === previousId) selected = d;
+          select.appendChild(opt);
+        });
+        if (selected) select.value = selected.dossier_id || '';
+        select.addEventListener('change', () => {
+          const next = chainDossiers.find((d) => (d.dossier_id || '') === select.value) || chainDossiers[0] || null;
+          applyGarageChainVideoDossier(trigger, next);
+        });
+        label.appendChild(select);
+        picker.appendChild(label);
+      }
+      applyGarageChainVideoDossier(trigger, selected);
+    }
+
     function downloadGarageCalendar(dossier) {
       if (!dossier) return;
       const context = buildGarageModelContextBySlug([dossier]);
@@ -2034,6 +2123,7 @@ ${topHeaderMarkup}
         container.appendChild(title);
         container.appendChild(desc);
         container.appendChild(actions);
+        renderMachinegarageChainVideo([]);
         return;
       }
       const summary = garage.summary || {};
@@ -2119,6 +2209,7 @@ ${topHeaderMarkup}
       notice.className = 'text-3xs text-neutral-500 leading-relaxed pt-1';
       notice.textContent = GARAGE_TXT.officialNotice;
       container.appendChild(notice);
+      renderMachinegarageChainVideo(Array.isArray(dossiers) ? dossiers : []);
     }
 
     async function fetchModelIntelligence(modelSlug) {

@@ -1,7 +1,8 @@
 
 /* --------------------------------------------------------------------------
  * Instruction video component (central: src/components/InstructionVideo.js)
- * Vertical 9:16 facade, local lazy thumbnail and responsive modal.
+ * Vertical 9:16 and horizontal 16:9 facades, local lazy thumbnail and
+ * responsive modal. Player only loads after an explicit click.
  * ------------------------------------------------------------------------ */
 
 .stihl-video-trigger-wrap {
@@ -120,6 +121,22 @@
   border: 1px solid rgba(63, 63, 70, 0.9);
 }
 
+.stihl-video-card--landscape {
+  align-items: center;
+}
+
+.stihl-video-card--landscape .stihl-video-card-thumb {
+  flex: 0 0 200px;
+  width: 200px;
+  aspect-ratio: 16 / 9;
+}
+
+.stihl-video-card--landscape .stihl-video-card-play svg {
+  width: 40px;
+  height: 40px;
+  padding: 9px;
+}
+
 .stihl-video-card-thumb img {
   display: block;
   width: 100%;
@@ -230,6 +247,15 @@
   background: #0f172a;
   box-shadow: 0 24px 70px rgba(0, 0, 0, 0.6);
   color: #fff;
+}
+
+.stihl-video-dialog--landscape {
+  width: min(100%, 760px);
+}
+
+.stihl-video-dialog--landscape .stihl-video-stage {
+  max-width: 100%;
+  aspect-ratio: 16 / 9;
 }
 
 .stihl-video-dialog-head {
@@ -464,6 +490,16 @@
   .stihl-video-card-thumb {
     flex-basis: 92px;
     width: 92px;
+  }
+
+  .stihl-video-card--landscape {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .stihl-video-card--landscape .stihl-video-card-thumb {
+    flex-basis: auto;
+    width: 100%;
   }
 
   .stihl-video-card-title {
