@@ -24,6 +24,7 @@ import { DATABASE_MONITOR_PATH } from '../config.js';
 import { isDeIndexApproved, getDeIndexableModels, getDeModelPath, getDeModelPartsPath, getDePartPath, APPROVED_LINKED_INDEXABLE_SLUGS } from '../i18n/dePublication.js';
 import { getDeIndexablePartNumbers } from './de/dePartIndexation.js';
 import { getAllRepairAuthorityEntries } from '../repair/RepairAuthorityCatalog.js';
+import { DE_START_GUIDE_PATH } from '../content/guides/de/startGuide.js';
 
 // AI-crawlers die expliciet bevestigd mogen crawlen. De privéroutes blijven
 // ook voor deze groepen geblokkeerd, zodat een expliciete allow geen
@@ -161,6 +162,7 @@ function buildSitemapEntries(baseUrl = PRIMARY_ORIGIN, database = {}) {
     getAllRepairAuthorityEntries().forEach((entry) => {
       add({ loc: `${baseUrl}${entry.dePath}`, priority: '0.75', changefreq: 'monthly' }, 'de');
     });
+    add({ loc: `${baseUrl}${DE_START_GUIDE_PATH}`, priority: '0.8', changefreq: 'monthly', lastmod: '2026-12-24' }, 'de');
   }
 
   // Central NL Repair Symptom Finder (Wave 9B) & 15 High-Intent Repair Authority Pages (Wave 9C)

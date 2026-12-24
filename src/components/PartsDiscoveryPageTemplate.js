@@ -25,7 +25,7 @@ import { getSafeModelPath, getSafeModelPartsPath } from '../publicationRules.js'
 import { isPartIndexable, getIndexablePartEntry } from '../seo/PartIndexationRegistry.js';
 import { getPartAffiliateOffers } from '../search/IntelligentPartsSearchEngine.js';
 import { renderMultiMarketplaceButtonsHtml } from './MarketplaceButtons.js';
-import { appendInstructionVideoJsonLd, getInstructionVideoCopy, renderInstructionVideoTriggerHtml } from './InstructionVideo.js';
+import { appendInstructionVideoJsonLd, getInstructionVideoCopy, INSTRUCTION_VIDEO_START_CAUSES_KEY, renderInstructionVideoTriggerHtml } from './InstructionVideo.js';
 import {
   searchIntelligentParts,
   checkPartSupersession,
@@ -66,16 +66,22 @@ export function renderPartsDiscoveryPageHtml(query = '', database = {}, baseUrl 
     machine_type: options.machine_type || 'all',
     category: options.category || 'all',
     model: options.model || 'all',
+    variant: String(options.variant || '').replace(/[^a-zA-Z0-9 ._+()\/-]/g, '').replace(/\s+/g, ' ').trim().slice(0, 40) || 'all',
     compatibility: options.compatibility || 'all',
     has_direct_link: Boolean(options.has_direct_link)
   };
+  const selectedVariantParam = filterOptions.variant !== 'all' ? filterOptions.variant : '';
 
   const page = Math.max(1, parseInt(options.page || '1', 10) || 1);
 
   // The chain-selection video is only shown in a saw-chain/bar context so it
   // never crowds generic part-number lookups for other equipment.
   const chainPartsContextPattern = /zaagketting|zaagblad|kettingsteek|aandrijfschakel|groefbreedte|kettingscherp|kettingzaag|saw chain|guide bar|sägekette|kettenteilung/i;
-  const showChainInstructionVideo = filterOptions.category === 'zaaguitrusting' || chainPartsContextPattern.test(rawQuery);
+  // Start-problem searches get the six-causes video; a start-related query wins
+  // over the broader "kettingzaag" chain keyword (e.g. "kettingzaag start niet").
+  const startPartsContextPattern = /start(?:probleem|problemen|t niet|t slecht)?|springt niet|springt nicht|slaat af|slaat direct af|geen benzine|geen vonk|verzopen|ontsteking|ontstekingsmodule|bougie|brandstoffilter|brandstofslang|brandstofpomp|luchtfilter|carburateur|stationair|zündkerze|zündung|vergaser|kraftstoff|luftfilter|säuft ab|abgesoffen/i;
+  const showStartInstructionVideo = filterOptions.category === 'ontsteking' || filterOptions.category === 'carburateur' || filterOptions.category === 'filters' || startPartsContextPattern.test(rawQuery);
+  const showChainInstructionVideo = !showStartInstructionVideo && (filterOptions.category === 'zaaguitrusting' || chainPartsContextPattern.test(rawQuery));
   const chainVideoKey = 'chain-selection-stihl';
   const chainVideoCopy = getInstructionVideoCopy('nl-NL', chainVideoKey);
   const chainFollowUpParams = new URLSearchParams();
@@ -83,9 +89,16 @@ export function renderPartsDiscoveryPageHtml(query = '', database = {}, baseUrl 
   chainFollowUpParams.set('category', filterOptions.category && filterOptions.category !== 'all' ? filterOptions.category : 'zaaguitrusting');
   if (filterOptions.machine_type && filterOptions.machine_type !== 'all') chainFollowUpParams.set('machine_type', filterOptions.machine_type);
   if (filterOptions.model && filterOptions.model !== 'all') chainFollowUpParams.set('model', filterOptions.model);
+  if (selectedVariantParam) chainFollowUpParams.set('variant', selectedVariantParam);
   if (filterOptions.compatibility && filterOptions.compatibility !== 'all') chainFollowUpParams.set('compatibility', filterOptions.compatibility);
   if (filterOptions.has_direct_link) chainFollowUpParams.set('has_direct_link', 'true');
   const chainFollowUpHref = `/onderdelen/?${chainFollowUpParams.toString()}#parts-results`;
+  const startVideoKey = INSTRUCTION_VIDEO_START_CAUSES_KEY;
+  const startVideoCopy = getInstructionVideoCopy('nl-NL', startVideoKey);
+  const startFollowUpParams = new URLSearchParams();
+  if (filterOptions.model && filterOptions.model !== 'all') startFollowUpParams.set('model', filterOptions.model);
+  if (selectedVariantParam) startFollowUpParams.set('variant', selectedVariantParam);
+  const startFollowUpHref = `/gidsen/stihl-kettingzaag-start-niet/${startFollowUpParams.toString() ? `?${startFollowUpParams.toString()}` : ''}#diagnose`;
 
   // Analyze query type
   const normPartNo = PartNormalizer.normalizePartNumber(rawQuery);
@@ -169,6 +182,9 @@ export function renderPartsDiscoveryPageHtml(query = '', database = {}, baseUrl 
   };
   if (showChainInstructionVideo) {
     appendInstructionVideoJsonLd(jsonLdData, { video: chainVideoKey, locale: 'nl-NL' });
+  }
+  if (showStartInstructionVideo) {
+    appendInstructionVideoJsonLd(jsonLdData, { video: startVideoKey, locale: 'nl-NL' });
   }
 
   const seoMetaHtml = renderSeoMeta({
@@ -279,6 +295,7 @@ export function renderPartsDiscoveryPageHtml(query = '', database = {}, baseUrl 
         <input type="hidden" name="machine_type" id="filter-machine-type" value="${filterOptions.machine_type}">
         <input type="hidden" name="category" id="filter-category" value="${filterOptions.category}">
         <input type="hidden" name="compatibility" id="filter-compatibility" value="${filterOptions.compatibility}">
+        ${selectedVariantParam ? `<input type="hidden" name="variant" value="${escapePartsHtml(selectedVariantParam)}">` : ''}
       </form>
 
       <div class="flex flex-wrap items-center justify-center gap-2 text-2xs text-gray-400 pt-1">
@@ -304,6 +321,20 @@ export function renderPartsDiscoveryPageHtml(query = '', database = {}, baseUrl 
         variant: 'card',
         followUpHref: chainFollowUpHref,
         followUpLabel: chainVideoCopy.followUp
+      })}
+    </section>
+    ` : ''}
+    ${showStartInstructionVideo ? `
+    <!-- Start-problem instruction video (only in start-problem context) -->
+    <section data-instruction-video-section="parts_start_finder" class="max-w-3xl mx-auto w-full" aria-label="Instructievideo 6 oorzaken bij startproblemen">
+      ${renderInstructionVideoTriggerHtml({
+        video: startVideoKey,
+        locale: 'nl-NL',
+        placement: 'parts_start_finder',
+        variant: 'card',
+        modelSlug: filterOptions.model && filterOptions.model !== 'all' ? filterOptions.model : null,
+        followUpHref: startFollowUpHref,
+        followUpLabel: startVideoCopy.followUp
       })}
     </section>
     ` : ''}

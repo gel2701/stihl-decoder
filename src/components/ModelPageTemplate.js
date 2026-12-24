@@ -5,7 +5,7 @@
 
 import fs from 'fs';
 import { buildStructuredData } from './StructuredData.js';
-import { appendInstructionVideoJsonLd, getInstructionVideo, getInstructionVideoForModel, isChainsawVideoModel, renderInstructionVideoTriggerHtml } from './InstructionVideo.js';
+import { appendInstructionVideoJsonLd, getInstructionVideo, getInstructionVideoForModel, isChainsawVideoModel, isPetrolChainsawForStartVideo, INSTRUCTION_VIDEO_COLD_WARM_START_KEY, renderInstructionVideoTriggerHtml } from './InstructionVideo.js';
 import { renderSeoMeta } from './SeoMeta.js';
 import { renderBreadcrumbsHtml } from './Breadcrumbs.js';
 import { getRelatedModels, renderRelatedModelsHtml } from './RelatedModels.js';
@@ -387,6 +387,24 @@ export function renderModelPageHtml(model, database, baseUrl = PRIMARY_ORIGIN) {
         })}
       </div>`
     : '';
+  // Cold/warm start video for petrol chainsaws only; battery/electric saws are excluded.
+  const startInstructionVideo = isPetrolChainsawForStartVideo(model) ? getInstructionVideo(INSTRUCTION_VIDEO_COLD_WARM_START_KEY) : null;
+  if (startInstructionVideo) {
+    appendInstructionVideoJsonLd(jsonLdData, { video: startInstructionVideo.key, locale: 'nl-NL' });
+  }
+  const startFollowUpHref = `/gidsen/stihl-kettingzaag-start-niet/?model=${encodeURIComponent(slug)}#diagnose`;
+  const startInstructionVideoSectionHtml = startInstructionVideo
+    ? `<section data-instruction-video-section="model_start" aria-label="Instructievideo koud en warm starten" class="max-w-3xl">
+        ${renderInstructionVideoTriggerHtml({
+          video: startInstructionVideo.key,
+          locale: 'nl-NL',
+          placement: 'model_start',
+          variant: 'inline',
+          modelSlug: slug,
+          followUpHref: startFollowUpHref
+        })}
+      </section>`
+    : '';
   const chainVideoInPartsPreview = Boolean(chainInstructionVideoSectionHtml && hasParts && modelSections.length > 0);
 
   const metaTitle = seoProfile?.metaTitle
@@ -616,6 +634,7 @@ export function renderModelPageHtml(model, database, baseUrl = PRIMARY_ORIGIN) {
     </section>
 
     ${instructionVideoSectionHtml}
+    ${startInstructionVideoSectionHtml}
     ${!chainVideoInPartsPreview ? chainInstructionVideoSectionHtml : ''}
 
     ${renderModelKnowledgeBlockHtml(model, database, {

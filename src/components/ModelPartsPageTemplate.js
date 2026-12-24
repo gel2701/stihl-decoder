@@ -25,7 +25,7 @@ import { renderMultiMarketplaceButtonsHtml } from './MarketplaceButtons.js';
 import { getDeModelPartsPath, isDeIndexApproved, isDeIndexableModel } from '../i18n/dePublication.js';
 import { renderDiagramAvailabilityNoticeHtml } from './DiagramAvailabilityNotice.js';
 import { renderPartsListButtonsHtml, PARTS_CONTROLS_SCRIPT_HTML } from '../parts/PartsListButtons.js';
-import { appendInstructionVideoJsonLd, getInstructionVideo, isChainsawVideoModel, renderInstructionVideoTriggerHtml } from './InstructionVideo.js';
+import { appendInstructionVideoJsonLd, getInstructionVideo, isChainsawVideoModel, isPetrolChainsawForStartVideo, INSTRUCTION_VIDEO_START_CAUSES_KEY, renderInstructionVideoTriggerHtml } from './InstructionVideo.js';
 
 function renderSafeTechnicalValue(model, field, database, formatter) {
   const state = getPublicTechnicalDisplayState(model.slug || model.model_name, field, database);
@@ -128,6 +128,30 @@ export function renderModelPartsPageHtml(model, database, baseUrl = PRIMARY_ORIG
           variant: 'card',
           modelSlug: slug,
           followUpHref: chainFollowUpHref
+        })}
+      </section>`
+    : '';
+
+  // Start-problem video for petrol chainsaws only; the follow-up keeps the
+  // selected model and documented variant when the visitor opens the diagnosis.
+  const startInstructionVideo = isPetrolChainsawForStartVideo(model) ? getInstructionVideo(INSTRUCTION_VIDEO_START_CAUSES_KEY) : null;
+  if (startInstructionVideo) {
+    appendInstructionVideoJsonLd(jsonLdData, { video: startInstructionVideo.key, locale: 'nl-NL' });
+  }
+  const startFollowUpParams = new URLSearchParams();
+  startFollowUpParams.set('model', slug);
+  const startVariantLabel = selectedVariant?.variant_name || selectedVariant?.variant_key || '';
+  if (startVariantLabel) startFollowUpParams.set('variant', startVariantLabel);
+  const startFollowUpHref = `/gidsen/stihl-kettingzaag-start-niet/?${startFollowUpParams.toString()}#diagnose`;
+  const startInstructionVideoSectionHtml = startInstructionVideo
+    ? `<section data-instruction-video-section="model_parts_start" aria-label="Instructievideo 6 oorzaken bij startproblemen" class="max-w-3xl">
+        ${renderInstructionVideoTriggerHtml({
+          video: startInstructionVideo.key,
+          locale: 'nl-NL',
+          placement: 'model_parts_start',
+          variant: 'inline',
+          modelSlug: slug,
+          followUpHref: startFollowUpHref
         })}
       </section>`
     : '';
@@ -488,6 +512,8 @@ export function renderModelPartsPageHtml(model, database, baseUrl = PRIMARY_ORIG
     ${configTabsHtml}
 
     ${catalogSectionsHtml}
+
+    ${startInstructionVideoSectionHtml}
 
     <!-- Essential Parts Grid -->
     <section class="space-y-4">

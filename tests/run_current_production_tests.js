@@ -223,7 +223,8 @@ export const currentProductionSuites = [
   'tests/phase135_clarity_ux.test.js',
   'tests/phase136_machinegarage.test.js',
   'tests/phase137_smart_maintenance.test.js',
-  'tests/instruction_video_integration.test.js'
+  'tests/instruction_video_integration.test.js',
+  'tests/start_diagnosis_integration.test.js'
 ];
 
 export const SUITE_DURATION_HINTS_MS = {

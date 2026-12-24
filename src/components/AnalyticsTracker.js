@@ -70,7 +70,12 @@ export const EVENT_TYPES = {
   INSTRUCTION_VIDEO_START: 'instruction_video_start',
   INSTRUCTION_VIDEO_FOLLOWUP_CLICK: 'instruction_video_followup_click',
   SERIAL_SEARCH_AFTER_VIDEO: 'serial_search_after_video',
-  PART_SEARCH_AFTER_VIDEO: 'part_search_after_video'
+  PART_SEARCH_AFTER_VIDEO: 'part_search_after_video',
+  START_DIAGNOSIS_STARTED: 'start_diagnosis_started',
+  START_DIAGNOSIS_SYMPTOM_SELECTED: 'start_diagnosis_symptom_selected',
+  START_DIAGNOSIS_CAUSE_SELECTED: 'start_diagnosis_cause_selected',
+  START_DIAGNOSIS_MACHINE_SELECTED: 'start_diagnosis_machine_selected',
+  START_DIAGNOSIS_PART_SEARCH: 'start_diagnosis_part_search'
 };
 
 export const WHITELISTED_METADATA_KEYS = [
@@ -133,7 +138,13 @@ export const WHITELISTED_METADATA_KEYS = [
   'video_key',
   'video_placement',
   'after_video',
-  'has_official_intervals'
+  'has_official_intervals',
+  'diagnosis_symptom',
+  'diagnosis_cause',
+  'diagnosis_part_group',
+  'after_diagnosis',
+  'variant',
+  'engine_technology'
 ];
 
 const BOT_USER_AGENTS_REGEX = /googlebot|bingbot|yandexbot|ahrefsbot|semrushbot|baiduspider|playwright|headlesschrome|internal-test|lighthouse/i;

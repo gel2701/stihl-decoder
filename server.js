@@ -152,6 +152,7 @@ import {
   renderGermanNotFoundPage
 } from './src/components/de/GermanPages.js';
 import { renderGermanImprintPage, renderGermanPrivacyPage } from './src/components/de/GermanLegalPages.js';
+import { renderGermanStartGuidePageHtml } from './src/components/de/ChainsawStartGuidePage.js';
 import { isDePublishedModel, isDeIndexApproved } from './src/i18n/dePublication.js';
 import { validateFeedbackSubmission, saveFeedbackEntry } from './src/feedback/FeedbackStore.js';
 
@@ -233,6 +234,8 @@ const PUBLIC_EXACT_FILES = new Set([
   '/src/components/InstructionVideo.js',
   '/src/assets/instruction-video-serial-ms391-ms311.jpg',
   '/src/assets/instruction-video-chain-2sI8UYaj0Bk.jpg',
+  '/src/assets/instruction-video-start-6-causes-x_5tzX4gI0g.jpg',
+  '/src/assets/instruction-video-cold-warm-start-izA9L2ynIGw.jpg',
   '/src/components/MachineDossierManager.js',
   '/src/components/AnalyticsTracker.js',
   '/src/components/SiteAnalytics.js',
@@ -614,7 +617,8 @@ const server = http.createServer(async (req, res) => {
     // Canonical trailing-slash form for the fixed German entry points.
     if (pathname === '/de/modelle' || pathname === '/de/seriennummer' || pathname === '/de/maschinenpass' ||
         pathname === '/de/meine-maschinen' || pathname === '/de/rechtliches' ||
-        pathname === '/de/impressum' || pathname === '/de/datenschutz' || pathname === '/de/stoerungen') {
+        pathname === '/de/impressum' || pathname === '/de/datenschutz' || pathname === '/de/stoerungen' ||
+        pathname === '/de/ratgeber/stihl-motorsaege-springt-nicht-an') {
       res.writeHead(301, { Location: `${PRIMARY_ORIGIN}${pathname}/` });
       res.end();
       return;
@@ -634,6 +638,15 @@ const server = http.createServer(async (req, res) => {
         origin: PRIMARY_ORIGIN,
         modelQuery: urlObj.searchParams.get('modell') || urlObj.searchParams.get('model') || '',
         symptomQuery: urlObj.searchParams.get('symptom') || ''
+      }));
+      return;
+    }
+
+    if (pathname === '/de/ratgeber/stihl-motorsaege-springt-nicht-an/') {
+      sendGermanHtml(renderGermanStartGuidePageHtml(database, PRIMARY_ORIGIN, {
+        modelSlug: urlObj.searchParams.get('modell') || urlObj.searchParams.get('model') || '',
+        variant: urlObj.searchParams.get('variante') || urlObj.searchParams.get('variant') || '',
+        symptom: urlObj.searchParams.get('symptom') || ''
       }));
       return;
     }
@@ -762,7 +775,9 @@ const server = http.createServer(async (req, res) => {
             visitor_country: visitorGeoParts.country,
             visitor_country_source: visitorGeoParts.source
           }, req.headers['user-agent']);
-          sendGermanHtml(renderGermanModelPartsPage(germanModel, database));
+          sendGermanHtml(renderGermanModelPartsPage(germanModel, database, {
+            variant: urlObj.searchParams.get('variant') || urlObj.searchParams.get('variante') || ''
+          }));
           return;
         }
       }
@@ -1532,6 +1547,24 @@ const server = http.createServer(async (req, res) => {
       const clickVideoPlacement = typeof data.video_placement === 'string' && /^[a-z0-9_-]{2,64}$/i.test(data.video_placement.trim())
         ? data.video_placement.trim().toLowerCase()
         : null;
+      const clickModelSlug = typeof data.model_slug === 'string' && /^[a-z0-9-]{2,64}$/i.test(data.model_slug.trim())
+        ? data.model_slug.trim().toLowerCase()
+        : null;
+      const clickDiagnosisSymptom = typeof data.diagnosis_symptom === 'string' && /^[a-z0-9-]{2,64}$/i.test(data.diagnosis_symptom.trim())
+        ? data.diagnosis_symptom.trim().toLowerCase()
+        : null;
+      const clickDiagnosisCause = typeof data.diagnosis_cause === 'string' && /^[a-z0-9-]{2,64}$/i.test(data.diagnosis_cause.trim())
+        ? data.diagnosis_cause.trim().toLowerCase()
+        : null;
+      const clickDiagnosisPartGroup = typeof data.diagnosis_part_group === 'string' && /^[a-z0-9_-]{2,64}$/i.test(data.diagnosis_part_group.trim())
+        ? data.diagnosis_part_group.trim().toLowerCase()
+        : null;
+      const clickDiagnosisVariant = typeof data.variant === 'string'
+        ? data.variant.replace(/[^a-zA-Z0-9 ._+()\/-]/g, '').replace(/\s+/g, ' ').trim().slice(0, 40) || null
+        : null;
+      const clickDiagnosisEngineTech = ['PETROL_2STROKE', 'M_TRONIC', 'INJECTION'].includes(String(data.engine_technology || '').toUpperCase())
+        ? String(data.engine_technology).toUpperCase()
+        : null;
 
       const clickLogFields = {
         provider: normalizedClick.provider,
@@ -1551,6 +1584,7 @@ const server = http.createServer(async (req, res) => {
         destination_url: data.destination_url || null,
         part_number: normalizedClick.part_number,
         model: normalizedClick.model,
+        model_slug: clickModelSlug,
         offer_id: normalizedClick.offer_id,
         placement: normalizedClick.placement,
         product_class: normalizedClick.product_class,
@@ -1570,6 +1604,12 @@ const server = http.createServer(async (req, res) => {
         video_key: clickVideoKey,
         video_placement: clickVideoPlacement,
         after_video: data.after_video === true ? true : undefined,
+        after_diagnosis: data.after_diagnosis === true ? true : undefined,
+        diagnosis_symptom: clickDiagnosisSymptom,
+        diagnosis_cause: clickDiagnosisCause,
+        diagnosis_part_group: clickDiagnosisPartGroup,
+        variant: clickDiagnosisVariant,
+        engine_technology: clickDiagnosisEngineTech,
         automation_reason: automationReason
       };
 
@@ -1678,7 +1718,12 @@ const server = http.createServer(async (req, res) => {
         EVENT_TYPES.INSTRUCTION_VIDEO_START,
         EVENT_TYPES.INSTRUCTION_VIDEO_FOLLOWUP_CLICK,
         EVENT_TYPES.SERIAL_SEARCH_AFTER_VIDEO,
-        EVENT_TYPES.PART_SEARCH_AFTER_VIDEO
+        EVENT_TYPES.PART_SEARCH_AFTER_VIDEO,
+        EVENT_TYPES.START_DIAGNOSIS_STARTED,
+        EVENT_TYPES.START_DIAGNOSIS_SYMPTOM_SELECTED,
+        EVENT_TYPES.START_DIAGNOSIS_CAUSE_SELECTED,
+        EVENT_TYPES.START_DIAGNOSIS_MACHINE_SELECTED,
+        EVENT_TYPES.START_DIAGNOSIS_PART_SEARCH
       ]);
 
       const rawType = String(data.event_type || data.eventType || '').trim().toLowerCase();
@@ -1718,6 +1763,22 @@ const server = http.createServer(async (req, res) => {
         ? data.video_placement.trim().toLowerCase()
         : null;
       const afterVideo = data.after_video === true ? true : undefined;
+      const cleanDiagnosisSymptom = typeof data.diagnosis_symptom === 'string' && /^[a-z0-9-]{2,64}$/i.test(data.diagnosis_symptom.trim())
+        ? data.diagnosis_symptom.trim().toLowerCase()
+        : null;
+      const cleanDiagnosisCause = typeof data.diagnosis_cause === 'string' && /^[a-z0-9-]{2,64}$/i.test(data.diagnosis_cause.trim())
+        ? data.diagnosis_cause.trim().toLowerCase()
+        : null;
+      const cleanDiagnosisPartGroup = typeof data.diagnosis_part_group === 'string' && /^[a-z0-9_-]{2,64}$/i.test(data.diagnosis_part_group.trim())
+        ? data.diagnosis_part_group.trim().toLowerCase()
+        : null;
+      const cleanDiagnosisVariant = typeof data.variant === 'string'
+        ? data.variant.replace(/[^a-zA-Z0-9 ._+()\/-]/g, '').replace(/\s+/g, ' ').trim().slice(0, 40) || null
+        : null;
+      const cleanDiagnosisEngineTech = ['PETROL_2STROKE', 'M_TRONIC', 'INJECTION'].includes(String(data.engine_technology || '').toUpperCase())
+        ? String(data.engine_technology).toUpperCase()
+        : null;
+      const afterDiagnosis = data.after_diagnosis === true ? true : undefined;
 
       // Phase 137: deterministic event_id per day/part/model/market/action makes
       // repeated clicks or double sends collapse in the existing INSERT OR IGNORE.
@@ -1748,6 +1809,12 @@ const server = http.createServer(async (req, res) => {
         video_key: cleanVideoKey,
         video_placement: cleanVideoPlacement,
         after_video: afterVideo,
+        after_diagnosis: afterDiagnosis,
+        diagnosis_symptom: cleanDiagnosisSymptom,
+        diagnosis_cause: cleanDiagnosisCause,
+        diagnosis_part_group: cleanDiagnosisPartGroup,
+        variant: cleanDiagnosisVariant,
+        engine_technology: cleanDiagnosisEngineTech,
         event_id: deterministicEventId || undefined,
         has_official_intervals: typeof data.has_official_intervals === 'boolean' ? data.has_official_intervals : undefined,
         site_language: eventSiteLang,
@@ -1933,6 +2000,7 @@ const server = http.createServer(async (req, res) => {
         category: urlObj.searchParams.get('category') || 'all',
         machine_type: urlObj.searchParams.get('machine_type') || 'all',
         model: urlObj.searchParams.get('model') || 'all',
+        variant: urlObj.searchParams.get('variant') || urlObj.searchParams.get('variante') || '',
         compatibility: urlObj.searchParams.get('compatibility') || 'all',
         has_direct_link: urlObj.searchParams.get('has_direct_link') === 'true',
         page: parseInt(urlObj.searchParams.get('page') || '1', 10) || 1
@@ -2531,7 +2599,11 @@ const server = http.createServer(async (req, res) => {
       const guides = database.guides || [];
       const guide = guides.find(g => g.slug === guideSlug);
       if (guide) {
-        const html = renderGuidePageHtml(guide, database, PRIMARY_ORIGIN);
+        const html = renderGuidePageHtml(guide, database, PRIMARY_ORIGIN, {
+          modelSlug: urlObj.searchParams.get('model') || urlObj.searchParams.get('modell') || '',
+          variant: urlObj.searchParams.get('variant') || urlObj.searchParams.get('variante') || '',
+          symptom: urlObj.searchParams.get('symptom') || ''
+        });
         res.writeHead(200, { 'Content-Type': 'text/html; charset=UTF-8' });
         res.end(html);
         return;

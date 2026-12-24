@@ -5,10 +5,10 @@
 
 export const stihlKettingzaagStartNietGuide = {
   slug: 'stihl-kettingzaag-start-niet',
-  title: 'STIHL Kettingzaag Start Niet? Oorzaken & Veilig Stappenplan voor Diagnose',
+  title: 'STIHL Kettingzaag Start Niet? Oorzaken, Diagnose & Oplossingen',
   shortTitle: 'Kettingzaag Start Niet',
-  metaDescription: 'Start uw STIHL kettingzaag niet of is de motor verzopen? Bekijk de veilige inspectieprincipes en gedocumenteerde fabrieksrichtlijnen voor startprocedure, brandstof en bougie.',
-  lastReviewed: '2026-09-28',
+  metaDescription: 'STIHL kettingzaag start niet, warm of koud, of slaat direct af? Gebruik de interactieve diagnosehulp met zes veilige controles: brandstof, luchtfilter, bougie, uitlaat, compressie en brandstoftoevoer.',
+  lastReviewed: '2026-12-24',
   publicationStatus: 'PUBLISHED',
   publicationEligible: true,
   categoryScope: 'kettingzagen',
@@ -531,11 +531,32 @@ export const stihlKettingzaagStartNietGuide = {
       question: 'Heeft een STIHL kettingzaag met M-Tronic dezelfde carburateurschroeven?',
       answer: 'Nee. STIHL kettingzagen met M-Tronic (C-M modellen) hebben een elektronisch motormanagement en geen handmatige H- en L-stelschroeven op de carburateur. Bij hardnekkige start- of regelproblemen op M-Tronic machines is dealerdiagnose met het voor deze generatie voorgeschreven diagnosesysteem aangewezen.',
       sourceRefs: ['src-0458-573-8621-d-mtronic', 'src-0458-133-3021-carburetor']
+    },
+    {
+      question: 'Waarom start mijn STIHL kettingzaag niet koud?',
+      answer: 'Controleer eerst of de stopknop niet op 0 staat en volg daarna de koudstartprocedure uit de handleiding van jouw model. Gebruik verse brandstof met de voorgeschreven mengverhouding, controleer het luchtfilter en verwijder een natte of beschadigde bougie. Blijf niet herhaald doortrekken op choke nadat de motor al een eerste ontsteking gaf.',
+      sourceRefs: ['src-0458-133-3021-start', 'src-0458-133-3021-fuel', 'src-0458-207-8321-b']
+    },
+    {
+      question: 'Waarom krijgt mijn STIHL kettingzaag geen benzine en hoe controleer ik de brandstoftoevoer?',
+      answer: 'Controleer eerst of er verse brandstof in de tank zit en of de tankdop en ontluchting volgens de handleiding correct zijn geplaatst. Een verstopte brandstoffilter of aanzuigkop, poreuze brandstofslangen of een carburateurprobleem kunnen de toevoer belemmeren. Draai niet blind aan de carburateur en laat brandstoflekkage direct door de dealer verhelpen.',
+      sourceRefs: ['src-0458-133-3021-fuel', 'src-0458-133-3021-carburetor']
+    },
+    {
+      question: 'Wat moet ik doen als mijn STIHL kettingzaag geen vonk heeft?',
+      answer: 'Controleer de bougie op nattigheid, roet, verbrande of beschadigde elektroden en vervang deze door exact het voorgeschreven type uit de handleiding. Voer nooit een vonktest uit met een losse bougie tegen het motorhuis. Blijft vonk uit met een nieuwe, correcte bougie, laat dan bougiedop, kabelboom en ontstekingsmodule door de dealer controleren.',
+      sourceRefs: ['src-0458-133-3021-start', 'src-0458-573-8621-d']
+    },
+    {
+      question: 'Mijn STIHL kettingzaag start wel, maar slaat direct af. Hoe controleer ik de stationairloop?',
+      answer: 'Controleer of de combihendel niet op choke blijft staan, of het luchtfilter schoon is en of de stationairloop volgens de handleiding is ingesteld. Blijft de motor direct afslaan of draait de ketting stationair mee, stop dan en laat de dealer de brandstoftoevoer en koppeling controleren.',
+      sourceRefs: ['src-0458-133-3021-start', 'src-0458-133-3021-carburetor', 'src-0458-207-8321-b']
     }
   ],
 
   relevantLinks: [
     { href: '/kettingzagen/', label: 'STIHL Kettingzagen Overzicht' },
+    { href: '/storingen/', label: 'Storingen & Startproblemen bij STIHL' },
     { href: '/gidsen/serienummer-locaties/', label: 'Serienummer Locaties Gids' },
     { href: '/onderdeelnummer/', label: 'STIHL Onderdeelnummers & Series' },
     { href: '/stihl-paspoort/', label: 'STIHL Machinepaspoort (Mijn STIHL)' }

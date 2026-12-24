@@ -22,6 +22,10 @@ export const INSTRUCTION_VIDEO_SCRIPT_ATTR = 'data-stihl-instruction-video';
 export const INSTRUCTION_VIDEO_LOCAL_THUMBNAIL = '/src/assets/instruction-video-serial-ms391-ms311.jpg';
 export const INSTRUCTION_VIDEO_CHAIN_KEY = 'chain-selection-stihl';
 export const INSTRUCTION_VIDEO_CHAIN_LOCAL_THUMBNAIL = '/src/assets/instruction-video-chain-2sI8UYaj0Bk.jpg';
+export const INSTRUCTION_VIDEO_START_CAUSES_KEY = 'start-causes-stihl';
+export const INSTRUCTION_VIDEO_START_CAUSES_LOCAL_THUMBNAIL = '/src/assets/instruction-video-start-6-causes-x_5tzX4gI0g.jpg';
+export const INSTRUCTION_VIDEO_COLD_WARM_START_KEY = 'cold-warm-start-stihl';
+export const INSTRUCTION_VIDEO_COLD_WARM_START_LOCAL_THUMBNAIL = '/src/assets/instruction-video-cold-warm-start-izA9L2ynIGw.jpg';
 export const INSTRUCTION_VIDEO_SESSION_KEY = 'stihl_instruction_video_viewed_v1';
 export const INSTRUCTION_VIDEO_SESSION_WINDOW_MS = 30 * 60 * 1000;
 export const INSTRUCTION_VIDEO_CONSENT_KEY = 'stihl_cookie_consent';
@@ -69,6 +73,88 @@ const CHAIN_VIDEO_COPY = Object.freeze({
     followUp: 'Finde die passende Sägekette für deine STIHL-Maschine.',
     followUpHref: '/de/modelle/',
     followUpAria: 'Finde die passende Sägekette für deine STIHL-Maschine auf der Ersatzteilseite.',
+    youtubeLink: 'Auf YouTube ansehen',
+    youtubeLinkAria: 'Instructievideo auf YouTube in einem neuen Tab öffnen',
+    closeLabel: 'Video schließen',
+    consentDenied: 'Das externe Video wurde nicht geladen, weil Sie Cookies abgelehnt haben. Öffnen Sie die Video-Seite über den YouTube-Link.',
+    afterVideoLabel: 'Nächster Schritt nach dem Video'
+  })
+});
+
+const START_CAUSES_COPY = Object.freeze({
+  'nl-NL': Object.freeze({
+    eyebrow: 'STIHL kettingzagen · startproblemen',
+    triggerLabel: 'Video: 6 oorzaken bij startproblemen',
+    triggerAria: 'Bekijk de instructievideo: 6 oorzaken bij startproblemen van een STIHL kettingzaag',
+    playLabel: 'Video afspelen',
+    playAria: 'Instructievideo afspelen: 6 oorzaken bij startproblemen van een STIHL kettingzaag',
+    modalTitle: 'Kettingzaag start niet? De 6 oorzaken',
+    modalSubtitle: 'Instructievideo over brandstof, luchtfilter, bougie, uitlaat, compressie en brandstoftoevoer',
+    scopeNote: 'De video noemt zes veelvoorkomende oorzaken van startproblemen. Gebruik de diagnosehulp en de handleiding van jouw model voor de veilige controle; de video vervangt geen modelgerichte handleiding.',
+    languageNotice: '',
+    followUp: 'Open de diagnosehulp: kettingzaag start niet',
+    followUpHref: '/gidsen/stihl-kettingzaag-start-niet/#diagnose',
+    followUpAria: 'Open de diagnosehulp: kettingzaag start niet',
+    youtubeLink: 'Bekijk op YouTube',
+    youtubeLinkAria: 'Bekijk de instructievideo op YouTube in een nieuw tabblad',
+    closeLabel: 'Video sluiten',
+    consentDenied: 'De externe video is niet geladen omdat u cookies heeft geweigerd. Gebruik de YouTube-link om de video te bekijken.',
+    afterVideoLabel: 'Vervolgstap na de video'
+  }),
+  'de-DE': Object.freeze({
+    eyebrow: 'STIHL Motorsägen · Startprobleme',
+    triggerLabel: 'Video: 6 Ursachen bei Startproblemen',
+    triggerAria: 'Instructievideo ansehen: 6 Ursachen bei Startproblemen einer STIHL Motorsäge',
+    playLabel: 'Video abspielen',
+    playAria: 'Instructievideo abspielen: 6 Ursachen bei Startproblemen einer STIHL Motorsäge',
+    modalTitle: 'Motorsäge springt nicht an? Die 6 Ursachen',
+    modalSubtitle: 'Instructievideo über Kraftstoff, Luftfilter, Zündkerze, Auspuff, Kompression und Kraftstoffzufuhr',
+    scopeNote: 'Das Video nennt sechs häufige Ursachen für Startprobleme (niederländische Bildschirmtexte). Nutze die Diagnosehilfe und die Anleitung deines Modells für die sichere Prüfung; das Video ersetzt keine modellspezifische Anleitung.',
+    languageNotice: 'Hinweis: Das Video enthält niederländische Bildschirmtexte.',
+    followUp: 'Zur Diagnosehilfe: Motorsäge springt nicht an',
+    followUpHref: '/de/ratgeber/stihl-motorsaege-springt-nicht-an/#diagnose',
+    followUpAria: 'Zur Diagnosehilfe: Motorsäge springt nicht an',
+    youtubeLink: 'Auf YouTube ansehen',
+    youtubeLinkAria: 'Instructievideo auf YouTube in einem neuen Tab öffnen',
+    closeLabel: 'Video schließen',
+    consentDenied: 'Das externe Video wurde nicht geladen, weil Sie Cookies abgelehnt haben. Öffnen Sie die Video-Seite über den YouTube-Link.',
+    afterVideoLabel: 'Nächster Schritt nach dem Video'
+  })
+});
+
+const COLD_WARM_START_COPY = Object.freeze({
+  'nl-NL': Object.freeze({
+    eyebrow: 'STIHL kettingzagen · koud & warm starten',
+    triggerLabel: 'Video: koud en warm starten',
+    triggerAria: 'Bekijk de instructievideo: koud en warm starten van een STIHL kettingzaag',
+    playLabel: 'Video afspelen',
+    playAria: 'Instructievideo afspelen: koud en warm starten van een STIHL kettingzaag',
+    modalTitle: 'Kettingzaag koud en warm starten',
+    modalSubtitle: 'Instructievideo over de koude start, de warme start en veelvoorkomende bedieningsfouten',
+    scopeNote: 'De video laat de koude en warme startprocedure zien. De juiste stand van choke, startknop en decompressieklep verschilt per STIHL-model en generatie: controleer altijd de handleiding van jouw machine.',
+    languageNotice: '',
+    followUp: 'Open de diagnosehulp: kettingzaag start niet',
+    followUpHref: '/gidsen/stihl-kettingzaag-start-niet/#diagnose',
+    followUpAria: 'Open de diagnosehulp: kettingzaag start niet',
+    youtubeLink: 'Bekijk op YouTube',
+    youtubeLinkAria: 'Bekijk de instructievideo op YouTube in een nieuw tabblad',
+    closeLabel: 'Video sluiten',
+    consentDenied: 'De externe video is niet geladen omdat u cookies heeft geweigerd. Gebruik de YouTube-link om de video te bekijken.',
+    afterVideoLabel: 'Vervolgstap na de video'
+  }),
+  'de-DE': Object.freeze({
+    eyebrow: 'STIHL Motorsägen · Kalt- & Warmstart',
+    triggerLabel: 'Video: Kalt- und Warmstart',
+    triggerAria: 'Instructievideo ansehen: Kalt- und Warmstart einer STIHL Motorsäge',
+    playLabel: 'Video abspielen',
+    playAria: 'Instructievideo abspielen: Kalt- und Warmstart einer STIHL Motorsäge',
+    modalTitle: 'Motorsäge kalt und warm starten',
+    modalSubtitle: 'Instructievideo über den Kaltstart, den Warmstart und häufige Bedienfehler',
+    scopeNote: 'Das Video zeigt den Kalt- und Warmstartvorgang (niederländische Bildschirmtexte). Die richtige Stellung von Choke, Stoppschalter und Dekompressionsventil unterscheidet sich je nach STIHL-Modell und Generation: Prüfe immer die Anleitung deiner Maschine.',
+    languageNotice: 'Hinweis: Das Video enthält niederländische Bildschirmtexte.',
+    followUp: 'Zur Diagnosehilfe: Motorsäge springt nicht an',
+    followUpHref: '/de/ratgeber/stihl-motorsaege-springt-nicht-an/#diagnose',
+    followUpAria: 'Zur Diagnosehilfe: Motorsäge springt nicht an',
     youtubeLink: 'Auf YouTube ansehen',
     youtubeLinkAria: 'Instructievideo auf YouTube in einem neuen Tab öffnen',
     closeLabel: 'Video schließen',
@@ -146,6 +232,82 @@ export const INSTRUCTION_VIDEOS = Object.freeze({
     topics: Object.freeze(['saw-chain', 'chain-selection', 'kettingsteek', 'groefbreedte', 'aandrijfschakels', 'zaagblad']),
     copy: CHAIN_VIDEO_COPY,
     verifiedMetadataSource: 'YouTube oEmbed, openbare watchpagina en thumbnail/embed-controle, gecontroleerd op 2026-12-24'
+  }),
+  [INSTRUCTION_VIDEO_START_CAUSES_KEY]: Object.freeze({
+    key: INSTRUCTION_VIDEO_START_CAUSES_KEY,
+    youtubeId: 'x_5tzX4gI0g',
+    youtubeTitle: 'STIHLDecoder Kettingzaag start niet 6 oorzaken',
+    watchUrl: 'https://www.youtube.com/watch?v=x_5tzX4gI0g',
+    canonicalWatchUrl: 'https://www.youtube.com/watch?v=x_5tzX4gI0g',
+    embedUrl: 'https://www.youtube-nocookie.com/embed/x_5tzX4gI0g',
+    youtubeChannelUrl: 'https://www.youtube.com/@Stihldecoder',
+    uploadDate: '2026-12-24',
+    duration: null,
+    inLanguage: 'nl-NL',
+    hasDutchScreenText: true,
+    thumbnailUrl: 'https://i.ytimg.com/vi/x_5tzX4gI0g/maxresdefault.jpg',
+    localThumbnailPath: INSTRUCTION_VIDEO_START_CAUSES_LOCAL_THUMBNAIL,
+    thumbnailWidth: 1280,
+    thumbnailHeight: 720,
+    aspectRatio: '16 / 9',
+    title: {
+      nl: 'Kettingzaag start niet? De 6 oorzaken',
+      de: 'Motorsäge springt nicht an? Die 6 Ursachen'
+    },
+    description: {
+      nl: 'Instructievideo van STIHLDecoder: zes veelvoorkomende oorzaken waarom een STIHL kettingzaag niet start, van brandstof en luchtfilter tot bougie, uitlaat, compressie en brandstoftoevoer.',
+      de: 'Instructievideo von STIHLDecoder (niederländische Bildschirmtexte): sechs häufige Ursachen, warum eine STIHL Motorsäge nicht anspringt, von Kraftstoff und Luftfilter bis Zündkerze, Auspuff, Kompression und Kraftstoffzufuhr.'
+    },
+    models: Object.freeze([]),
+    modelNames: Object.freeze([]),
+    categories: Object.freeze(['kettingzagen']),
+    parts: Object.freeze([]),
+    maintenance: Object.freeze([]),
+    topics: Object.freeze(['start-problems', 'troubleshooting', 'fuel', 'ignition', 'compression']),
+    about: Object.freeze({
+      nl: Object.freeze(['STIHL kettingzaag start niet', 'Kettingzaag startproblemen', 'Kettingzaag onderhoud en reparatie']),
+      de: Object.freeze(['STIHL Motorsäge springt nicht an', 'Startprobleme bei Motorsägen', 'Motorsägen-Wartung und -Reparatur'])
+    }),
+    copy: START_CAUSES_COPY,
+    verifiedMetadataSource: 'YouTube oEmbed, openbare watchpagina, embed en thumbnail-controle, gecontroleerd op 2026-12-24; duur niet publiek beschikbaar'
+  }),
+  [INSTRUCTION_VIDEO_COLD_WARM_START_KEY]: Object.freeze({
+    key: INSTRUCTION_VIDEO_COLD_WARM_START_KEY,
+    youtubeId: 'izA9L2ynIGw',
+    youtubeTitle: 'STIHLDecoder Kettingzaag koud en warm starten instructie',
+    watchUrl: 'https://www.youtube.com/watch?v=izA9L2ynIGw',
+    canonicalWatchUrl: 'https://www.youtube.com/watch?v=izA9L2ynIGw',
+    embedUrl: 'https://www.youtube-nocookie.com/embed/izA9L2ynIGw',
+    youtubeChannelUrl: 'https://www.youtube.com/@Stihldecoder',
+    uploadDate: '2026-12-23',
+    duration: null,
+    inLanguage: 'nl-NL',
+    hasDutchScreenText: true,
+    thumbnailUrl: 'https://i.ytimg.com/vi/izA9L2ynIGw/maxresdefault.jpg',
+    localThumbnailPath: INSTRUCTION_VIDEO_COLD_WARM_START_LOCAL_THUMBNAIL,
+    thumbnailWidth: 1280,
+    thumbnailHeight: 720,
+    aspectRatio: '16 / 9',
+    title: {
+      nl: 'Kettingzaag koud en warm starten',
+      de: 'Motorsäge kalt und warm starten'
+    },
+    description: {
+      nl: 'Instructievideo van STIHLDecoder: hoe start je een STIHL kettingzaag koud en warm? Let op de startprocedure, choke en het verschil per model en generatie.',
+      de: 'Instructievideo von STIHLDecoder (niederländische Bildschirmtexte): Wie startest du eine STIHL Motorsäge kalt und warm? Beachte den Startvorgang, den Choke und die Unterschiede je nach Modell und Generation.'
+    },
+    models: Object.freeze([]),
+    modelNames: Object.freeze([]),
+    categories: Object.freeze(['kettingzagen']),
+    parts: Object.freeze([]),
+    maintenance: Object.freeze([]),
+    topics: Object.freeze(['cold-start', 'warm-start', 'starting-procedure', 'choke']),
+    about: Object.freeze({
+      nl: Object.freeze(['STIHL kettingzaag koud starten', 'STIHL kettingzaag warm starten', 'Startprocedure kettingzaag']),
+      de: Object.freeze(['STIHL Motorsäge kalt starten', 'STIHL Motorsäge warm starten', 'Startvorgang Motorsäge'])
+    }),
+    copy: COLD_WARM_START_COPY,
+    verifiedMetadataSource: 'YouTube oEmbed, openbare watchpagina, embed en thumbnail-controle, gecontroleerd op 2026-12-24; duur niet publiek beschikbaar'
   })
 });
 
@@ -294,6 +456,20 @@ export function isChainsawVideoModel(model) {
   // Pole pruners and pruning saws share the kettingzagen category slug but are
   // not chainsaws; keep their pages free of the chainsaw chain-selection video.
   return !/hoogsnoeier|snoeizaag|hochentaster|heckenschere|pole pruner|pruning saw/.test(category);
+}
+
+export function isPetrolChainsawForStartVideo(model) {
+  if (!isChainsawVideoModel(model)) return false;
+  const categorySlug = String(model.category_slug || '').trim().toLowerCase();
+  const category = String(model.category || '').trim().toLowerCase();
+  const fuel = String(model.fuel_type || model.fuel || model.drive_type || '').trim().toLowerCase();
+  const name = String(model.model_name || model.name || '').trim().toLowerCase();
+  if (categorySlug === 'accu-kettingzagen' || categorySlug === 'elektrische-kettingzagen') return false;
+  if (/battery|accu|electric|elektro|akku/.test(fuel)) return false;
+  if (/accu|batterij|elektro|electric|akku/.test(category)) return false;
+  if (/^\s*(?:msa|mse|e)\s*\d/i.test(name)) return false;
+  if (/\b(?:akku|accu|batterij|battery|elektro|electric)\b/.test(name)) return false;
+  return true;
 }
 
 export function findInstructionVideosForCategory(categorySlug) {
@@ -474,9 +650,19 @@ export function renderInstructionVideoJsonLd({ video: videoRef = DEFAULT_VIDEO_K
       url: `${SITE_ORIGIN}/`
     },
     isPartOf: { '@id': `${SITE_ORIGIN}/#website` },
-    about: video.modelNames.length > 0
-      ? video.modelNames.map((name) => ({ '@type': 'Thing', name: `STIHL ${name}` }))
-      : [{ '@type': 'Thing', name: 'STIHL kettingzagen en zaagkettingen' }],
+    about: (() => {
+      const localeKey = normalizedLocale === 'de-DE' ? 'de' : 'nl';
+      if (video.about && typeof video.about === 'object' && !Array.isArray(video.about)) {
+        const names = Array.isArray(video.about[localeKey]) ? video.about[localeKey] : (Array.isArray(video.about.nl) ? video.about.nl : []);
+        if (names.length > 0) return names.map((name) => ({ '@type': 'Thing', name }));
+      }
+      if (Array.isArray(video.about) && video.about.length > 0) {
+        return video.about.map((name) => ({ '@type': 'Thing', name }));
+      }
+      return video.modelNames.length > 0
+        ? video.modelNames.map((name) => ({ '@type': 'Thing', name: `STIHL ${name}` }))
+        : [{ '@type': 'Thing', name: 'STIHL kettingzagen en zaagkettingen' }];
+    })(),
     potentialAction: {
       '@type': 'WatchAction',
       target: video.watchUrl
@@ -558,8 +744,8 @@ export function injectInstructionVideoIntoHtml(html) {
   const hasStyles = output.includes('data-stihl-instruction-video-css="1"');
   if (needsAssets) {
     const tags = [
-      !hasStyles ? `<link rel="stylesheet" href="${INSTRUCTION_VIDEO_STYLESHEET_PATH}?v=instruction-video-2" data-stihl-instruction-video-css="1">` : '',
-      !hasScript ? `<script type="module" src="/src/components/InstructionVideo.js?v=instruction-video-2" ${INSTRUCTION_VIDEO_SCRIPT_ATTR}="1"></script>` : ''
+      !hasStyles ? `<link rel="stylesheet" href="${INSTRUCTION_VIDEO_STYLESHEET_PATH}?v=instruction-video-3" data-stihl-instruction-video-css="1">` : '',
+      !hasScript ? `<script type="module" src="/src/components/InstructionVideo.js?v=instruction-video-3" ${INSTRUCTION_VIDEO_SCRIPT_ATTR}="1"></script>` : ''
     ].filter(Boolean).join('\n  ');
     if (tags) {
       if (output.includes('</head>')) {
@@ -576,7 +762,7 @@ export function injectInstructionVideoIntoHtml(html) {
 }
 
 export function buildInstructionVideoScriptTag() {
-  return `<script type="module" src="/src/components/InstructionVideo.js?v=instruction-video-2" ${INSTRUCTION_VIDEO_SCRIPT_ATTR}="1"></script>`;
+  return `<script type="module" src="/src/components/InstructionVideo.js?v=instruction-video-3" ${INSTRUCTION_VIDEO_SCRIPT_ATTR}="1"></script>`;
 }
 
 /* --------------------------------------------------------------------------
