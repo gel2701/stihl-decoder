@@ -1,0 +1,132 @@
+{
+  "schema_version": "phase130-review-ledger-import-v1",
+  "phase": "130",
+  "generated_at": "2026-12-24T18:47:59.330Z",
+  "inputs": {
+    "checkpoints": "output/phase139/expansion_live/live_checkpoints",
+    "checkpoint_files": 200,
+    "ledger": "data/affiliate/needs_evidence_candidates.json"
+  },
+  "seen_review_entries": 14,
+  "imported": 1,
+  "merged_existing": 13,
+  "duplicates_collapsed": 0,
+  "imported_parts": 1,
+  "imported_by_marketplace": {
+    "EBAY_NL": 1
+  },
+  "imported_rows": [
+    {
+      "key": "EBAY_NL|v1|197197515788|0|48114403026",
+      "part_number": "48114403026",
+      "marketplace": "EBAY_NL",
+      "item_id": "v1|197197515788|0",
+      "evidence_strategy": "STORED_EVIDENCE"
+    }
+  ],
+  "merged_existing_rows": [
+    {
+      "key": "EBAY_NL|v1|277591499488|0|11191214701",
+      "part_number": "11191214701",
+      "marketplace": "EBAY_NL",
+      "item_id": "v1|277591499488|0",
+      "status": "OPEN"
+    },
+    {
+      "key": "EBAY_NL|v1|168167005193|0|11221401900",
+      "part_number": "11221401900",
+      "marketplace": "EBAY_NL",
+      "item_id": "v1|168167005193|0",
+      "status": "OPEN"
+    },
+    {
+      "key": "EBAY_NL|v1|366036229921|0|11371605502",
+      "part_number": "11371605502",
+      "marketplace": "EBAY_NL",
+      "item_id": "v1|366036229921|0",
+      "status": "OPEN"
+    },
+    {
+      "key": "EBAY_NL|v1|158020401024|0|11487911705",
+      "part_number": "11487911705",
+      "marketplace": "EBAY_NL",
+      "item_id": "v1|158020401024|0",
+      "status": "OPEN"
+    },
+    {
+      "key": "EBAY_NL|v1|317078341516|0|41401207102",
+      "part_number": "41401207102",
+      "marketplace": "EBAY_NL",
+      "item_id": "v1|317078341516|0",
+      "status": "OPEN"
+    },
+    {
+      "key": "EBAY_DE|v1|168902110510|0|41480302003",
+      "part_number": "41480302003",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|168902110510|0",
+      "status": "OPEN"
+    },
+    {
+      "key": "EBAY_DE|v1|168902109992|0|41480302003",
+      "part_number": "41480302003",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|168902109992|0",
+      "status": "OPEN"
+    },
+    {
+      "key": "EBAY_DE|v1|168902109946|0|41480302003",
+      "part_number": "41480302003",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|168902109946|0",
+      "status": "OPEN"
+    },
+    {
+      "key": "EBAY_NL|v1|177646362250|0|42441402809",
+      "part_number": "42441402809",
+      "marketplace": "EBAY_NL",
+      "item_id": "v1|177646362250|0",
+      "status": "REJECTED"
+    },
+    {
+      "key": "EBAY_DE|v1|356763417372|0|61707648410",
+      "part_number": "61707648410",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|356763417372|0",
+      "status": "OPEN"
+    },
+    {
+      "key": "EBAY_DE|v1|267767605375|0|63387002722",
+      "part_number": "63387002722",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|267767605375|0",
+      "status": "OPEN"
+    },
+    {
+      "key": "EBAY_NL|v1|335261275046|0|63757601310",
+      "part_number": "63757601310",
+      "marketplace": "EBAY_NL",
+      "item_id": "v1|335261275046|0",
+      "status": "OPEN"
+    },
+    {
+      "key": "EBAY_DE|v1|335261275046|0|63757601310",
+      "part_number": "63757601310",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|335261275046|0",
+      "status": "OPEN"
+    }
+  ],
+  "duplicates_collapsed_rows": [],
+  "ledger_after": {
+    "stats": {
+      "open": 1239,
+      "recovered": 977,
+      "rejected": 68,
+      "stale": 0,
+      "total": 2284,
+      "last_batch": "phase139_expansion1"
+    },
+    "item_count": 2284
+  }
+}

@@ -1,0 +1,861 @@
+{
+  "schema_version": "phase134-live-import-receipt-v1",
+  "phase": "134",
+  "generated_at": "2026-12-24T18:52:43.226Z",
+  "archive_path": "/workspace/chats/f66d1327ee9bdec16062e2d7/data/affiliate/ebay_offers.json",
+  "source_store_path": "/workspace/chats/f66d1327ee9bdec16062e2d7/output/phase139/recovery/run_store_search.json",
+  "campaign_id": "5339245312",
+  "production_baseline": {
+    "directly_buyable_parts": 8373
+  },
+  "counts": {
+    "measured_offers": 50,
+    "already_active": 0,
+    "part_already_buyable": 0,
+    "extra_offer_visible": 0,
+    "extra_offer_slot_filled": 0,
+    "ready_to_activate": 50,
+    "needs_evidence": 0,
+    "rejected": 0
+  },
+  "duplicate_offers_skipped": 10,
+  "duplicate_offers": [
+    {
+      "part_number": "61267042111",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|152822946608|0",
+      "duplicate_of": "v1|152822946599|0",
+      "source": "READY_TO_ACTIVATE",
+      "reason": "SAME_SELLER_SAME_PRODUCT"
+    },
+    {
+      "part_number": "61267042111",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|162797515831|0",
+      "duplicate_of": "v1|152822946599|0",
+      "source": "READY_TO_ACTIVATE",
+      "reason": "SAME_SELLER_SAME_PRODUCT"
+    },
+    {
+      "part_number": "61267042111",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|162797515834|0",
+      "duplicate_of": "v1|152822946599|0",
+      "source": "READY_TO_ACTIVATE",
+      "reason": "SAME_SELLER_SAME_PRODUCT"
+    },
+    {
+      "part_number": "61267042111",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|274505841616|0",
+      "duplicate_of": "v1|263534792871|0",
+      "source": "READY_TO_ACTIVATE",
+      "reason": "SAME_SELLER_SAME_PRODUCT"
+    },
+    {
+      "part_number": "61267042111",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|960274215710|0",
+      "duplicate_of": "v1|155078596958|0",
+      "source": "READY_TO_ACTIVATE",
+      "reason": "SAME_SELLER_SAME_PRODUCT"
+    },
+    {
+      "part_number": "61267042111",
+      "marketplace": "EBAY_NL",
+      "item_id": "v1|152822946608|0",
+      "duplicate_of": "v1|152822946599|0",
+      "source": "READY_TO_ACTIVATE",
+      "reason": "SAME_SELLER_SAME_PRODUCT"
+    },
+    {
+      "part_number": "61267042111",
+      "marketplace": "EBAY_NL",
+      "item_id": "v1|162797515831|0",
+      "duplicate_of": "v1|152822946599|0",
+      "source": "READY_TO_ACTIVATE",
+      "reason": "SAME_SELLER_SAME_PRODUCT"
+    },
+    {
+      "part_number": "61267042111",
+      "marketplace": "EBAY_NL",
+      "item_id": "v1|274505841616|0",
+      "duplicate_of": "v1|262847633718|0",
+      "source": "READY_TO_ACTIVATE",
+      "reason": "SAME_SELLER_SAME_PRODUCT"
+    },
+    {
+      "part_number": "61267042111",
+      "marketplace": "EBAY_NL",
+      "item_id": "v1|960282221079|0",
+      "duplicate_of": "v1|960274215710|0",
+      "source": "READY_TO_ACTIVATE",
+      "reason": "SAME_SELLER_SAME_PRODUCT"
+    },
+    {
+      "part_number": "61267042111",
+      "marketplace": "EBAY_NL",
+      "item_id": "v1|960328406367|0",
+      "duplicate_of": "v1|960274215710|0",
+      "source": "READY_TO_ACTIVATE",
+      "reason": "SAME_SELLER_SAME_PRODUCT"
+    }
+  ],
+  "import": {
+    "records_selected": 40,
+    "unique_parts_selected": 22,
+    "expected_new_production_parts": 22,
+    "extra_offers_on_buyable_parts": 0,
+    "extra_offers_nl": 0,
+    "extra_offers_de": 0,
+    "applied": true,
+    "added": 40,
+    "updated": 0,
+    "rejected_by_gate": 0,
+    "conflicts": 0,
+    "verified_active_before": 12754,
+    "verified_active_after": 12794,
+    "verified": true
+  },
+  "archive": {
+    "active_before": 12754,
+    "active_after": 12794,
+    "nl_before": 7417,
+    "nl_after": 7424,
+    "de_before": 5337,
+    "de_after": 5370
+  },
+  "classifications": [
+    {
+      "part_number": "11191291100",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|375691818467|0",
+      "classification": "READY_TO_ACTIVATE",
+      "reason": null
+    },
+    {
+      "part_number": "11221412000",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|155445270592|0",
+      "classification": "READY_TO_ACTIVATE",
+      "reason": null
+    },
+    {
+      "part_number": "11226640509",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|155445359872|0",
+      "classification": "READY_TO_ACTIVATE",
+      "reason": null
+    },
+    {
+      "part_number": "48637108120",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|138026402362|0",
+      "classification": "READY_TO_ACTIVATE",
+      "reason": null
+    },
+    {
+      "part_number": "48637108120",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|267814191026|0",
+      "classification": "READY_TO_ACTIVATE",
+      "reason": null
+    },
+    {
+      "part_number": "48637108120",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|287598169938|0",
+      "classification": "READY_TO_ACTIVATE",
+      "reason": null
+    },
+    {
+      "part_number": "48637108120",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|375691529992|0",
+      "classification": "READY_TO_ACTIVATE",
+      "reason": null
+    },
+    {
+      "part_number": "61267042111",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|155078596958|0",
+      "classification": "READY_TO_ACTIVATE",
+      "reason": null
+    },
+    {
+      "part_number": "61267042111",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|123967244324|0",
+      "classification": "READY_TO_ACTIVATE",
+      "reason": null
+    },
+    {
+      "part_number": "61267042111",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|152822946599|0",
+      "classification": "READY_TO_ACTIVATE",
+      "reason": null
+    },
+    {
+      "part_number": "61267042111",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|152822946608|0",
+      "classification": "READY_TO_ACTIVATE",
+      "reason": null
+    },
+    {
+      "part_number": "61267042111",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|162797515831|0",
+      "classification": "READY_TO_ACTIVATE",
+      "reason": null
+    },
+    {
+      "part_number": "61267042111",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|162797515834|0",
+      "classification": "READY_TO_ACTIVATE",
+      "reason": null
+    },
+    {
+      "part_number": "61267042111",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|263534792871|0",
+      "classification": "READY_TO_ACTIVATE",
+      "reason": null
+    },
+    {
+      "part_number": "61267042111",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|274505841616|0",
+      "classification": "READY_TO_ACTIVATE",
+      "reason": null
+    },
+    {
+      "part_number": "61267042111",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|960274215710|0",
+      "classification": "READY_TO_ACTIVATE",
+      "reason": null
+    },
+    {
+      "part_number": "61267042111",
+      "marketplace": "EBAY_NL",
+      "item_id": "v1|123967244324|0",
+      "classification": "READY_TO_ACTIVATE",
+      "reason": null
+    },
+    {
+      "part_number": "61267042111",
+      "marketplace": "EBAY_NL",
+      "item_id": "v1|152822946599|0",
+      "classification": "READY_TO_ACTIVATE",
+      "reason": null
+    },
+    {
+      "part_number": "61267042111",
+      "marketplace": "EBAY_NL",
+      "item_id": "v1|152822946608|0",
+      "classification": "READY_TO_ACTIVATE",
+      "reason": null
+    },
+    {
+      "part_number": "61267042111",
+      "marketplace": "EBAY_NL",
+      "item_id": "v1|162797515831|0",
+      "classification": "READY_TO_ACTIVATE",
+      "reason": null
+    },
+    {
+      "part_number": "61267042111",
+      "marketplace": "EBAY_NL",
+      "item_id": "v1|262847633718|0",
+      "classification": "READY_TO_ACTIVATE",
+      "reason": null
+    },
+    {
+      "part_number": "61267042111",
+      "marketplace": "EBAY_NL",
+      "item_id": "v1|274505841616|0",
+      "classification": "READY_TO_ACTIVATE",
+      "reason": null
+    },
+    {
+      "part_number": "61267042111",
+      "marketplace": "EBAY_NL",
+      "item_id": "v1|960274215710|0",
+      "classification": "READY_TO_ACTIVATE",
+      "reason": null
+    },
+    {
+      "part_number": "61267042111",
+      "marketplace": "EBAY_NL",
+      "item_id": "v1|960282221079|0",
+      "classification": "READY_TO_ACTIVATE",
+      "reason": null
+    },
+    {
+      "part_number": "61267042111",
+      "marketplace": "EBAY_NL",
+      "item_id": "v1|960328406367|0",
+      "classification": "READY_TO_ACTIVATE",
+      "reason": null
+    },
+    {
+      "part_number": "62907042110",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|373496093801|0",
+      "classification": "READY_TO_ACTIVATE",
+      "reason": null
+    },
+    {
+      "part_number": "62907042110",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|113954182315|0",
+      "classification": "READY_TO_ACTIVATE",
+      "reason": null
+    },
+    {
+      "part_number": "62907042110",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|356116740476|0",
+      "classification": "READY_TO_ACTIVATE",
+      "reason": null
+    },
+    {
+      "part_number": "62907042110",
+      "marketplace": "EBAY_NL",
+      "item_id": "v1|113954182315|0",
+      "classification": "READY_TO_ACTIVATE",
+      "reason": null
+    },
+    {
+      "part_number": "63507080310",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|126331327794|0",
+      "classification": "READY_TO_ACTIVATE",
+      "reason": null
+    },
+    {
+      "part_number": "63507080310",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|375691497361|0",
+      "classification": "READY_TO_ACTIVATE",
+      "reason": null
+    },
+    {
+      "part_number": "63567062401",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|128265094198|0",
+      "classification": "READY_TO_ACTIVATE",
+      "reason": null
+    },
+    {
+      "part_number": "93816512640",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|306351743475|0",
+      "classification": "READY_TO_ACTIVATE",
+      "reason": null
+    },
+    {
+      "part_number": "93816512640",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|356116631488|0",
+      "classification": "READY_TO_ACTIVATE",
+      "reason": null
+    },
+    {
+      "part_number": "95030035551",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|277557708238|0",
+      "classification": "READY_TO_ACTIVATE",
+      "reason": null
+    },
+    {
+      "part_number": "11086491100",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|166353908530|0",
+      "classification": "READY_TO_ACTIVATE",
+      "reason": null
+    },
+    {
+      "part_number": "11086491100",
+      "marketplace": "EBAY_NL",
+      "item_id": "v1|222680132629|0",
+      "classification": "READY_TO_ACTIVATE",
+      "reason": null
+    },
+    {
+      "part_number": "11191212900",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|296687531498|0",
+      "classification": "READY_TO_ACTIVATE",
+      "reason": null
+    },
+    {
+      "part_number": "11191212900",
+      "marketplace": "EBAY_NL",
+      "item_id": "v1|232296940585|0",
+      "classification": "READY_TO_ACTIVATE",
+      "reason": null
+    },
+    {
+      "part_number": "48637108100",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|155066260630|0",
+      "classification": "READY_TO_ACTIVATE",
+      "reason": null
+    },
+    {
+      "part_number": "48637108100",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|356116753894|0",
+      "classification": "READY_TO_ACTIVATE",
+      "reason": null
+    },
+    {
+      "part_number": "61701627900",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|356134026032|0",
+      "classification": "READY_TO_ACTIVATE",
+      "reason": null
+    },
+    {
+      "part_number": "92964211627",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|375691442163|0",
+      "classification": "READY_TO_ACTIVATE",
+      "reason": null
+    },
+    {
+      "part_number": "93306300540",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|356116629593|0",
+      "classification": "READY_TO_ACTIVATE",
+      "reason": null
+    },
+    {
+      "part_number": "95030030216",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|375691426943|0",
+      "classification": "READY_TO_ACTIVATE",
+      "reason": null
+    },
+    {
+      "part_number": "95030034951",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|356370594306|0",
+      "classification": "READY_TO_ACTIVATE",
+      "reason": null
+    },
+    {
+      "part_number": "96459453076",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|356251965118|0",
+      "classification": "READY_TO_ACTIVATE",
+      "reason": null
+    },
+    {
+      "part_number": "96459457540",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|375687890566|0",
+      "classification": "READY_TO_ACTIVATE",
+      "reason": null
+    },
+    {
+      "part_number": "96459518960",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|376022242391|0",
+      "classification": "READY_TO_ACTIVATE",
+      "reason": null
+    },
+    {
+      "part_number": "99910030648",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|356111753669|0",
+      "classification": "READY_TO_ACTIVATE",
+      "reason": null
+    }
+  ],
+  "imported": [
+    {
+      "part_number": "11191291100",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|375691818467|0",
+      "affiliate_url": "https://www.ebay.de/itm/375691818467?_skw=1119+129+1100&hash=item5778fa35e3%3Ag%3Al3wAAeSwfM5oJYkB&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+      "seller_name": "kubtec-performance*",
+      "brand": null,
+      "new_part": true
+    },
+    {
+      "part_number": "11221412000",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|155445270592|0",
+      "affiliate_url": "https://www.ebay.de/itm/155445270592?_skw=1122+141+2000&hash=item2431429840%3Ag%3An2YAAOSwmWhkCXhQ&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+      "seller_name": "hamohg",
+      "brand": null,
+      "new_part": true
+    },
+    {
+      "part_number": "11226640509",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|155445359872|0",
+      "affiliate_url": "https://www.ebay.de/itm/155445359872?_skw=1122+664+0509&hash=item243143f500%3Ag%3AxUYAAOSwxPZkCY7E&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+      "seller_name": "hamohg",
+      "brand": null,
+      "new_part": true
+    },
+    {
+      "part_number": "48637108120",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|138026402362|0",
+      "affiliate_url": "https://www.ebay.de/itm/138026402362?_skw=4863+710+8120&hash=item202303c23a%3Ag%3AxkQAAeSwuCFrK94u&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+      "seller_name": "die-moped-metzger",
+      "brand": null,
+      "new_part": true
+    },
+    {
+      "part_number": "48637108120",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|267814191026|0",
+      "affiliate_url": "https://www.ebay.de/itm/267814191026?_skw=4863+710+8120&hash=item3e5af83fb2%3Ag%3A9k4AAeSw6qVq0Jhw&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+      "seller_name": "massiv-moebel-versand-de",
+      "brand": null,
+      "new_part": true
+    },
+    {
+      "part_number": "48637108120",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|287598169938|0",
+      "affiliate_url": "https://www.ebay.de/itm/287598169938?_skw=4863+710+8120&hash=item42f62fcf52%3Ag%3AdcYAAeSwkxFqsAS8&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+      "seller_name": "handelshaus-buerg",
+      "brand": null,
+      "new_part": true
+    },
+    {
+      "part_number": "48637108120",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|375691529992|0",
+      "affiliate_url": "https://www.ebay.de/itm/375691529992?_skw=4863+710+8120&hash=item5778f5cf08%3Ag%3AQMIAAeSw7kVoJY8U&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+      "seller_name": "kubtec-performance*",
+      "brand": null,
+      "new_part": true
+    },
+    {
+      "part_number": "61267042111",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|155078596958|0",
+      "affiliate_url": "https://www.ebay.de/itm/155078596958?_skw=6126+704+2111&hash=item241b67995e%3Ag%3AaOoAAOSws6ZaL6xH&amdata=enc%3AAQAMAAAA8DjpraP0y%2FlFjxwOn%2FEnhiKVx6%2BUK1RM4aT5PBZa4C8YwlTx5Gq5zPYU3oPUYzcgOtpNDZIpsAc5YZx9ERRZRU1W6gPRJdKJ9wdM7uDifcCq6Uy0ZCTrRx2Jbd%2BYxD1%2F5P9lOrxk3dBV8XgNOc%2Fzrwlyo9Rg2bG9kbjhUH7DaK9BbNHOo4sV5x5akZx2kr1wzYMuZQQDaJUdokC1rbozcjFX6SAfZLAEfwSaufoqfs8O4cO4PqyOxDwtfgD0JyNZ%2BqF%2FS10hzLvTc6A%2FcqoG6rkz%2FocxTu35VY9xQFiAZ31RIvBW2934pmuCzaE2D3KZyg%3D%3D&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+      "seller_name": "mowerbeltsdirect",
+      "brand": null,
+      "new_part": true
+    },
+    {
+      "part_number": "61267042111",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|123967244324|0",
+      "affiliate_url": "https://www.ebay.de/itm/123967244324?_skw=6126+704+2111&hash=item1cdd060824%3Ag%3AdJ8AAOSwFRxnVelL&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+      "seller_name": "top-industrieteile",
+      "brand": null,
+      "new_part": true
+    },
+    {
+      "part_number": "61267042111",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|152822946599|0",
+      "affiliate_url": "https://www.ebay.de/itm/152822946599?_skw=6126+704+2111&hash=item2394f51b27%3Ag%3AoSAAAOSwPKlf74C4&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+      "seller_name": "mgz-mietpark",
+      "brand": null,
+      "new_part": true
+    },
+    {
+      "part_number": "61267042111",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|263534792871|0",
+      "affiliate_url": "https://www.ebay.de/itm/263534792871?_skw=6126+704+2111&hash=item3d5be5d0a7%3Ag%3Av%7EEAAeSwW-pq4CEf&amdata=enc%3AAQAMAAAA8DjpraP0y%2FlFjxwOn%2FEnhiJkqy1Cwwt6ydzwP8oRF2HWW6WFiJFfv7yljjckPvGUU3c0duL0zD2zJ4IPYPrDw%2BafomSgRMO5xAsmgdFB4yBoJ3XR7HM23kpof6qxarLP%2Fwj1zisvpyiexyMtN7GFXU4PojzgVvZMZtWgaEQt1Td9HfZZ5VYXU4LaXSHuxQdy91UnUXiK1bf9I8GmAysLbTgAq7MvaJkfdCt%2FqiI8Kw5HpfQSir%2BhRJz%2FLB7OpAEeRIZYzOzYhJ%2F0XhcbK%2FgafDStlBkkVyN7fcnOG2uVXR9EwwC7a--C0HrGiwvn2heyOw%3D%3D&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+      "seller_name": "newgardenstore",
+      "brand": null,
+      "new_part": true
+    },
+    {
+      "part_number": "61267042111",
+      "marketplace": "EBAY_NL",
+      "item_id": "v1|123967244324|0",
+      "affiliate_url": "https://www.ebay.nl/itm/123967244324?_skw=6126+704+2111&hash=item1cdd060824%3Ag%3AdJ8AAOSwFRxnVelL&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049",
+      "seller_name": "top-industrieteile",
+      "brand": null,
+      "new_part": true
+    },
+    {
+      "part_number": "61267042111",
+      "marketplace": "EBAY_NL",
+      "item_id": "v1|152822946599|0",
+      "affiliate_url": "https://www.ebay.nl/itm/152822946599?_skw=6126+704+2111&hash=item2394f51b27%3Ag%3AoSAAAOSwPKlf74C4&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049",
+      "seller_name": "mgz-mietpark",
+      "brand": null,
+      "new_part": true
+    },
+    {
+      "part_number": "61267042111",
+      "marketplace": "EBAY_NL",
+      "item_id": "v1|262847633718|0",
+      "affiliate_url": "https://www.ebay.nl/itm/262847633718?_skw=6126+704+2111&hash=item3d32f09936%3Ag%3Av%7EEAAeSwW-pq4CEf&amdata=enc%3AAQAMAAAA8DjpraP0y%2FlFjxwOn%2FEnhiKaUV1OgvTgYH%2BYlO9Cl%2BxW9Qnr7c%2Fi7QsMZAqOelyxefOkh7SX%2F6Ts7igFajXWOtE8M0h%2BxcjBGOJForCewEzL2jkVRj3g4AxD5SG8DRSOcbwUYFEGf7LD1WJW%2BFDRcK6%2FdtyevkAV0JcKtfyPHOZ1vbOtL0iIDrIpP4xE2Y7%2FFKgfl0utIWVLL6J6EGV1PexsVQRr8VgIXwtHwWd2o%2FRTLsXX06M7quIoUjuLOF1SdVv%2Bdtvq1r%2FDMalSj7mOCwJWxF%2F2a0CAgSS39WDGgRJnfckGvDvzFw43NS9V5CKTZg%3D%3D&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049",
+      "seller_name": "newgardenstore",
+      "brand": null,
+      "new_part": true
+    },
+    {
+      "part_number": "61267042111",
+      "marketplace": "EBAY_NL",
+      "item_id": "v1|960274215710|0",
+      "affiliate_url": "https://www.ebay.nl/itm/960274215710?_skw=6126+704+2111&hash=itemdf94cdb31e%3Ag%3AaOoAAOSws6ZaL6xH&amdata=enc%3AAQAMAAAA8DjpraP0y%2FlFjxwOn%2FEnhiLqDkGWNGAUlYnP3bogyb55ZNhaXx5JOklSGQ9fqCqSpUYoNnW1jFohap82CM9fdPbaeLuD4%2FqbIO3j0GPZfKEBq%2B8xXY4vsnrtl5Bp79mUTY70Og%2BWNh9VrLCfJKXHhp01FGTxaX%2B2VhLXPDFCW6URJqdzbH2uX2cXiMh6Y1ElGpq%2BVcgPw33cw5MxdWckg%2F11HryMo5i90pF9kLuPpuj2pKQSMikL0SjV8iOgNw7IJ9MJRQkR5O54GHiY2Ki24EsX%2BhpVHJ2ulIoHf7aZLNekUjwxavKd5crXcviRq4oufg%3D%3D&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049",
+      "seller_name": "mowerbeltsdirect",
+      "brand": null,
+      "new_part": true
+    },
+    {
+      "part_number": "62907042110",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|373496093801|0",
+      "affiliate_url": "https://www.ebay.de/itm/373496093801?_skw=6290+704+2110&hash=item56f61a1c69%3Ag%3AAKwAAOSwu51gTKjH&amdata=enc%3AAQAMAAAA8DjpraP0y%2FlFjxwOn%2FEnhiKwYYSqAC9XQduKUz8gsh3RrApRqZZ3QysfKs1CIBXMPagFLtVrgggTCemepXh2zY3gKqfFwl4jmsnVJz6R06FT4MeF0zFF7VnadySro69QmHFe546sTg0iXSi6qcl5B7KefYX23yByjYj7KWloourP6xzEEY0uChyvT06BbdAVaIc3Uf1M%2Fi0pkPKZYHU7DPNZzSLu%2B0f8gPsde6S6rEkqfxb3VtlL22e1q2%2BTqaZo7be768WT1NNA7E31XOm1KzMEZhK9HPQiL8Enz%2B4iLKKWPQep097RMTWeNG1dSqSPCA%3D%3D&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+      "seller_name": "maxdeal73",
+      "brand": null,
+      "new_part": true
+    },
+    {
+      "part_number": "62907042110",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|113954182315|0",
+      "affiliate_url": "https://www.ebay.de/itm/113954182315?_skw=6290+704+2110&hash=item1a8832d4ab%3Ag%3A8IkAAOSw0phnUFxk&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+      "seller_name": "top-industrieteile",
+      "brand": null,
+      "new_part": true
+    },
+    {
+      "part_number": "62907042110",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|356116740476|0",
+      "affiliate_url": "https://www.ebay.de/itm/356116740476?_skw=6290+704+2110&hash=item52ea36397c%3Ag%3AFHsAAeSwpuZoJYz3&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+      "seller_name": "kubtec-performance*",
+      "brand": null,
+      "new_part": true
+    },
+    {
+      "part_number": "62907042110",
+      "marketplace": "EBAY_NL",
+      "item_id": "v1|113954182315|0",
+      "affiliate_url": "https://www.ebay.nl/itm/113954182315?_skw=6290+704+2110&hash=item1a8832d4ab%3Ag%3A8IkAAOSw0phnUFxk&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049",
+      "seller_name": "top-industrieteile",
+      "brand": null,
+      "new_part": true
+    },
+    {
+      "part_number": "63507080310",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|126331327794|0",
+      "affiliate_url": "https://www.ebay.de/itm/126331327794?_skw=6350+708+0310&hash=item1d69ef1532%3Ag%3AkgYAAOSw-qxlzHEr&amdata=enc%3AAQAMAAAA8DjpraP0y%2FlFjxwOn%2FEnhiK157fxNCtoAxYNmAwtOKs%2FR3Orgn78Dwb5Ya8ec287JCOU7DbtYPEequtQjZm6ZhPgOqEZ9cFAlQwJspJiojwvOodQ5cBMQhhMbhfAHdhnvwSHhoZ7tZvmAda%2Bac--mu6irBexVal46MEIT%2FCTAvzoK9Td7bFvHk3tQ171%2BXkp1NqqP9PmTr2U5PG2QJBoqBSoW8HlcDyl2poOYa7RD6k6hWXfn9HQL4%2BP8XiyizXc%2FxQ4RqnZVN9Rk8ERhi2ZZh4wK8L%2BNL4hwu259PR01q06SNeGodV7nYoW%2Bc34T%2BLxbg%3D%3D&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+      "seller_name": "compro-vendo-on-line",
+      "brand": null,
+      "new_part": true
+    },
+    {
+      "part_number": "63507080310",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|375691497361|0",
+      "affiliate_url": "https://www.ebay.de/itm/375691497361?_skw=6350+708+0310&hash=item5778f54f91%3Ag%3AX8UAAeSwlEtoJbWk&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+      "seller_name": "kubtec-performance*",
+      "brand": null,
+      "new_part": true
+    },
+    {
+      "part_number": "63567062401",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|128265094198|0",
+      "affiliate_url": "https://www.ebay.de/itm/128265094198?_skw=6356+706+2401&hash=item1ddd320436%3Ag%3AxT8AAeSw2ehrKq5C&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+      "seller_name": "die-moped-metzger",
+      "brand": null,
+      "new_part": true
+    },
+    {
+      "part_number": "93816512640",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|306351743475|0",
+      "affiliate_url": "https://www.ebay.de/itm/306351743475?_skw=9381+651+2640&hash=item4753fca1f3%3Ag%3As78AAeSwNnBoTWq9&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+      "seller_name": "schlepper-teile-shop",
+      "brand": null,
+      "new_part": true
+    },
+    {
+      "part_number": "93816512640",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|356116631488|0",
+      "affiliate_url": "https://www.ebay.de/itm/356116631488?_skw=9381+651+2640&hash=item52ea348fc0%3Ag%3ADAcAAeSwQV1oJbT2&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+      "seller_name": "kubtec-performance*",
+      "brand": null,
+      "new_part": true
+    },
+    {
+      "part_number": "95030035551",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|277557708238|0",
+      "affiliate_url": "https://www.ebay.de/itm/277557708238?_skw=9503+003+5551&hash=item409fba85ce%3Ag%3ArjAAAeSw58JpMxol&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+      "seller_name": "yorkshiregardenservices",
+      "brand": null,
+      "new_part": true
+    },
+    {
+      "part_number": "11086491100",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|166353908530|0",
+      "affiliate_url": "https://www.ebay.de/itm/166353908530?_skw=1108+649+1100&hash=item26bb773332%3Ag%3A6qcAAOSw3gtlFlN2&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+      "seller_name": "hamohg",
+      "brand": null,
+      "new_part": true
+    },
+    {
+      "part_number": "11086491100",
+      "marketplace": "EBAY_NL",
+      "item_id": "v1|222680132629|0",
+      "affiliate_url": "https://www.ebay.nl/itm/222680132629?_skw=1108+649+1100&hash=item33d8c52c15%3Ag%3AjZkAAOSwRLZT%7ERs9&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049",
+      "seller_name": "today0",
+      "brand": null,
+      "new_part": true
+    },
+    {
+      "part_number": "11191212900",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|296687531498|0",
+      "affiliate_url": "https://www.ebay.de/itm/296687531498?_skw=1119+121+2900&hash=item4513f475ea%3Ag%3AutQAAOSwoelnYrOW&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+      "seller_name": "msg-parts",
+      "brand": null,
+      "new_part": true
+    },
+    {
+      "part_number": "11191212900",
+      "marketplace": "EBAY_NL",
+      "item_id": "v1|232296940585|0",
+      "affiliate_url": "https://www.ebay.nl/itm/232296940585?_skw=1119+121+2900&hash=item3615fa0429%3Ag%3AJfQAAOSwpP9Y6Tli&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049",
+      "seller_name": "miguel0808",
+      "brand": null,
+      "new_part": true
+    },
+    {
+      "part_number": "48637108100",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|155066260630|0",
+      "affiliate_url": "https://www.ebay.de/itm/155066260630?_skw=4863+710+8100&hash=item241aab5c96%3Ag%3ArosAAOSwXVNixYE%7E&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+      "seller_name": "hamohg",
+      "brand": null,
+      "new_part": true
+    },
+    {
+      "part_number": "48637108100",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|356116753894|0",
+      "affiliate_url": "https://www.ebay.de/itm/356116753894?_skw=4863+710+8100&hash=item52ea366de6%3Ag%3AppQAAeSwN2FoJY9C&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+      "seller_name": "kubtec-performance*",
+      "brand": null,
+      "new_part": true
+    },
+    {
+      "part_number": "61701627900",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|356134026032|0",
+      "affiliate_url": "https://www.ebay.de/itm/356134026032?_skw=6170+162+7900&hash=item52eb3dfb30%3Ag%3A4PMAAeSwc91oJbhr&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+      "seller_name": "kubtec-performance*",
+      "brand": null,
+      "new_part": true
+    },
+    {
+      "part_number": "92964211627",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|375691442163|0",
+      "affiliate_url": "https://www.ebay.de/itm/375691442163?_skw=9296+421+1627&hash=item5778f477f3%3Ag%3AjGcAAeSw4JJoJbO9&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+      "seller_name": "kubtec-performance*",
+      "brand": null,
+      "new_part": true
+    },
+    {
+      "part_number": "93306300540",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|356116629593|0",
+      "affiliate_url": "https://www.ebay.de/itm/356116629593?_skw=9330+630+0540&hash=item52ea348859%3Ag%3APJcAAeSwY7VoJbPz&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+      "seller_name": "kubtec-performance*",
+      "brand": null,
+      "new_part": true
+    },
+    {
+      "part_number": "95030030216",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|375691426943|0",
+      "affiliate_url": "https://www.ebay.de/itm/375691426943?_skw=9503+003+0216&hash=item5778f43c7f%3Ag%3AzbIAAeSwBQpoJbJJ&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+      "seller_name": "kubtec-performance*",
+      "brand": null,
+      "new_part": true
+    },
+    {
+      "part_number": "95030034951",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|356370594306|0",
+      "affiliate_url": "https://www.ebay.de/itm/356370594306?_skw=9503+003+4951&hash=item52f957ba02%3Ag%3AK5cAAeSwSPRoJat1&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+      "seller_name": "kubtec-performance*",
+      "brand": null,
+      "new_part": true
+    },
+    {
+      "part_number": "96459453076",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|356251965118|0",
+      "affiliate_url": "https://www.ebay.de/itm/356251965118?_skw=9645+945+3076&hash=item52f24596be%3Ag%3AOvEAAeSwZS1oJaw%7E&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+      "seller_name": "kubtec-performance*",
+      "brand": null,
+      "new_part": true
+    },
+    {
+      "part_number": "96459457540",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|375687890566|0",
+      "affiliate_url": "https://www.ebay.de/itm/375687890566?_skw=9645+945+7540&hash=item5778be4686%3Ag%3ALbIAAeSwMtloJbTS&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+      "seller_name": "kubtec-performance*",
+      "brand": null,
+      "new_part": true
+    },
+    {
+      "part_number": "96459518960",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|376022242391|0",
+      "affiliate_url": "https://www.ebay.de/itm/376022242391?_skw=9645+951+8960&hash=item578cac1457%3Ag%3A9KAAAeSwGqNoJaCm&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+      "seller_name": "kubtec-performance*",
+      "brand": null,
+      "new_part": true
+    },
+    {
+      "part_number": "99910030648",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|356111753669|0",
+      "affiliate_url": "https://www.ebay.de/itm/356111753669?_skw=9991+003+0648&hash=item52e9ea21c5%3Ag%3A8GgAAeSwpxhoJbYC&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+      "seller_name": "kubtec-performance*",
+      "brand": null,
+      "new_part": true
+    }
+  ],
+  "archive_before_import": {
+    "active": 12754,
+    "nl": 7417,
+    "de": 5337,
+    "active_parts": 5353
+  },
+  "archive_after": {
+    "active": 12794,
+    "nl": 7424,
+    "de": 5370,
+    "active_parts": 5357
+  },
+  "production_before_import": {
+    "production_commit_at_import": "cebed8d0c053bdef9166ab89c4e1d4827e4ab0bd",
+    "snapshot_generated_at": "2026-12-24T18:52:40.812Z",
+    "snapshot_directly_buyable_parts": 8373,
+    "snapshot_marketplaces_for_measured_parts": {},
+    "snapshot_delivery_markets_for_measured_parts": {}
+  }
+}
