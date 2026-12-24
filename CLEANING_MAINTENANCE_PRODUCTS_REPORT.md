@@ -60,3 +60,11 @@ MS 260/MS 391 NL en DE ieder drie producten en één bestaande directe eBay-rout
 FS 38, HT 56, GTA 26 NL/DE nul productkaarten. Geen affiliatebestemming geopend.
 Lokale Playwright-browser kan niet starten omdat de chromium-binary ontbreekt;
 gerichte E2E-spec toegevoegd voor CI. Geen lokale browser-QA-success claim.
+
+Eerste CI-run 51662075721: browser-e2e 109/109 groen (inclusief vier nieuwe
+productkaartcontroles, desktop/mobiel NL/DE), trust-audit en quality-gate groen.
+Shard 6 meldde een ongecontroleerde letterlijke Amazon-/dp/-URL in de nieuwe
+unit-testfixture. Die input is vervangen door een synthetische, niet bestaande URL;
+de bestaande veiligheidsscan is ongewijzigd. De vijf eigen tests en de exacte
+statische scan uit Phase56B Test 11 opnieuw lokaal groen. De gehele Phase56B-suite
+kan lokaal niet starten vanwege ontbrekende better-sqlite3; hercontrole in CI.

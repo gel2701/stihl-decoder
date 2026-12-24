@@ -24,14 +24,14 @@ test('German copy and German delivery market; no marketplace search fallback', (
   const html = renderCleaningMaintenanceProductsHtml(saw, {
     locale: 'de-DE', resolveOffers: (...args) => {
       calls.push(args);
-      return { direct_offers: [{is_direct: true, is_verified: false, url: 'https://www.amazon.de/dp/B00PCDHH1A'}], search_offers: [{url: 'https://www.amazon.de/s?k=VarioClean'}] };
+      return { direct_offers: [{is_direct: true, is_verified: false, url: 'https://example.invalid/unverified-offer'}], search_offers: [{url: 'https://example.invalid/search-fallback'}] };
     }
   });
   assert.deepEqual(calls.map(c => [c[0], c[2].market]), [['00008819400', 'DE']]);
   assert.match(html, /Reinigung & Pflege der Motorsäge/);
   assert.match(html, /stihl\.de\/de\/ap\/varioclean-eco-164070\?aID=07825168004/);
   assert.match(html, /\/de\/ersatzteil\/00008819400\//);
-  assert.doesNotMatch(html, /amazon\.de\/(?:dp|s)/);
+  assert.doesNotMatch(html, /example\.invalid/);
 });
 
 test('Existing verified direct offers use shared attribution, standard disclosure and only the intended article', () => {
