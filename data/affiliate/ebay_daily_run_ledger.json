@@ -1,6 +1,6 @@
 {
   "schema_version": "wave10b-ebay-daily-run-ledger-v1",
-  "updated_at": "2026-12-24T08:43:52.861Z",
+  "updated_at": "2026-12-24T23:59:24.644Z",
   "note": "Durable outcome per eBay quota window. A commercial day run is only complete on COMMERCIAL_RUN_COMPLETED or COMMERCIAL_RUN_COMPLETED_NO_NEW_OFFERS.",
   "records": [
     {
@@ -263,6 +263,30 @@
       "publication_status": "NOT_PUBLISHED",
       "mode": "COMMERCIAL",
       "reason": "FAILED_BEFORE_PUBLICATION",
+      "branch": "main",
+      "pr_number": null,
+      "event_name": "workflow_dispatch"
+    },
+    {
+      "window_start_utc": "2026-12-24T08:00:00.000Z",
+      "run_id": "51690205322",
+      "outcome": "RECOVERY_ONLY",
+      "recorded_at": "2026-12-24T23:59:24.644Z",
+      "updated_at": "2026-12-24T23:59:24.644Z",
+      "live_api_calls": 0,
+      "active_offers_before": null,
+      "active_offers_after": null,
+      "new_active_offers": null,
+      "first_nl_buyable_parts_added": null,
+      "first_de_buyable_parts_added": null,
+      "first_any_buyable_parts_added": null,
+      "shipping_proof_improvements": null,
+      "shipping_confirmations_nl_to_de": null,
+      "shipping_confirmations_de_to_nl": null,
+      "discovery_status": "NOT_RUN",
+      "publication_status": "PENDING",
+      "mode": "RECOVERY",
+      "reason": "RECOVERY_ONLY_NO_LIVE_API",
       "branch": "main",
       "pr_number": null,
       "event_name": "workflow_dispatch"
