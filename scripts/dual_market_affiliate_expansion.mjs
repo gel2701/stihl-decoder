@@ -44,6 +44,7 @@ import {
   COMMERCIAL_QUEUE_NAMES,
   COMMERCIAL_QUEUE_WEIGHTS,
   DEFAULT_COVERAGE_COOLDOWN_DAYS,
+  isCoverageFresh,
   accumulateRoutePerformance,
   buildCommercialSearchQueues,
   computeMeasuredRouteWeights,

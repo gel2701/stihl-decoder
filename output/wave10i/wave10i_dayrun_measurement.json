@@ -1,0 +1,178 @@
+{
+ "schema_version": "wave10i-dayrun-measurement-v1",
+ "phase": "Wave 10I",
+ "generated_at": "2026-12-24T22:32:21.676Z",
+ "window_start_utc": "2026-12-17T08:00:00.000Z",
+ "target_schedule": "08:30 UTC (GitHub cron 30 8 * * *; extra crons 11:42 en 14:47 UTC)",
+ "trigger": {
+  "scheduled_0830_run_observed": false,
+  "scheduled_run_note": "GitHub-cron liep vertraagd; er was geen run om 08:30 UTC.",
+  "earlier_watchdog_run_id": 50003086043,
+  "earlier_watchdog_note": "07:42Z: WINDOW_COMMERCIAL_COMPLETED, should_dispatch=false (venster 16-12).",
+  "watchdog_run_id": 50082497937,
+  "watchdog_job_id": 154406803925,
+  "watchdog_decision_at": "2026-12-17T15:00:17Z",
+  "watchdog_should_dispatch": true,
+  "dispatch_reason": "NO_RUN_IN_WINDOW",
+  "dispatched_run_id": 50082599021,
+  "run_id": 50082599021,
+  "run_number": 21,
+  "job_id": 154407157230,
+  "event": "workflow_dispatch",
+  "head_branch": "main",
+  "head_sha": "e561fdf0",
+  "started_at": "2026-12-17T15:00:20Z",
+  "artifact_report_id": 17130661500,
+  "artifact_release_id": 17131121061
+ },
+ "execution": {
+  "successful": false,
+  "failed_at": "2026-12-17T15:03:35Z",
+  "conclusion": "failure",
+  "failed_step": 10,
+  "skipped": [
+   "PR",
+   "CI",
+   "merge",
+   "deploy (stap 17)"
+  ],
+  "error_type": "ReferenceError",
+  "error_message": "isCoverageFresh is not defined",
+  "stack": [
+   "ReferenceError: isCoverageFresh is not defined",
+   "at runNlQueuePhase (file:///.../scripts/dual_market_affiliate_expansion.mjs:1177:7)",
+   "at runQueuePhase (file:///.../scripts/dual_market_affiliate_expansion.mjs:1679:13)",
+   "at main (file:///.../scripts/dual_market_affiliate_expansion.mjs:1698:11)"
+  ],
+  "root_cause": "Wave 10H voegde isCoverageFresh-aanroepen toe (cooldowncontrole in seller-/queue-fasen) maar de bestaande import uit ../src/affiliate/CommercialSearchQueues.js bevatte isCoverageFresh niet. CommercialSearchQueues.js exporteert de functie wel.",
+  "ledger_artifact": {
+   "artifact_file": "EBAY_DAILY_RUN_OUTCOME.json",
+   "outcome": "FAILED",
+   "reason": "FAILED_BEFORE_PUBLICATION",
+   "live_api_calls": null,
+   "records_in_ledger": 4,
+   "run_id": 50082599021,
+   "window_start_utc": "2026-12-17T08:00:00.000Z"
+  },
+  "main_ledger": {
+   "path": "data/affiliate/ebay_daily_run_ledger.json",
+   "records_on_main": 3,
+   "latest_record_date": "2026-12-16",
+   "failed_run_committed": false
+  },
+  "automatic_pr_ci_merge_deploy": {
+   "pr": false,
+   "ci": false,
+   "merge": false,
+   "deploy": false
+  }
+ },
+ "follow_up_runs": {
+  "no_double_or_forced_batch": true,
+  "skipped_runs": [
+   50086465192,
+   50112375974,
+   50136758060
+  ],
+  "skipped_reason": "GUARD_RUN_FAILED_WITHOUT_LEDGER (0 calls, 0 artefacten, geen PR)",
+  "later_same_failure_runs": [
+   50265779220,
+   50477106541,
+   50636552915,
+   50762641525,
+   51099797347,
+   51288684707,
+   51547521458
+  ],
+  "later_failure_note": "Zelfde ReferenceError iedere dag 18-24 december; run 51547521458 (24-12 08:39:30Z, job 159311236009) bevestigt dezelfde stack. Watchdog-run 51547447936 (job 159310982479) dispatching NO_RUN_IN_WINDOW.",
+  "skipped_note": "Vervolgruns op 17-12 werden idempotent overgeslagen; Wave 10I heeft geen extra of geforceerde batch gestart."
+ },
+ "metrics": {
+  "api_calls_per_queue": "NIET MEETBAAR: de run crashte in runNlQueuePhase vóór de queue-fasen en vóór ledger-persist; live_api_calls=null en er is geen queue-zoekhistorie weggeschreven.",
+  "api_calls_before_crash_upper_bound": 210,
+  "api_calls_before_crash_note": "Seller-sweep (10%) + direct-DE (5%) van batchmaximum 1.400 = maximaal 210 calls; de queue-fasen (NO_BUY_LINK/NO_DE_LINK/NO_NL_LINK/CANDIDATE_MISSING_EVIDENCE/EXTRA_OFFER) zijn niet bereikt.",
+  "quota_timeline": {
+   "phase124_end_2026_12_17T09_09Z_remaining": 2830,
+   "phase125_measurement_2026_12_18T01_41Z_remaining": 2500,
+   "delta": 330,
+   "note": "Quotumdelta 330 is niet exact toe te wijzen aan run 50082599021; live_api_calls is niet vastgelegd. Niet claimen als exact verbruik."
+  },
+  "published_new_active_offers": 0,
+  "failed_run_artifact_new_active_offers": 24,
+  "published_new_unique_buyable_parts": 0,
+  "published_first_nl_links": 0,
+  "published_first_de_links": 0,
+  "extra_gsc_model_coverage": 0,
+  "calls_per_new_buy_opportunity": "NIET MEETBAAR: 0 gepubliceerd en calls niet vastgelegd.",
+  "automatic_pr_ci_merge_deploy": {
+   "pr": false,
+   "ci": false,
+   "merge": false,
+   "deploy": false
+  },
+  "visible_buy_links_from_run": 0,
+  "visible_buy_links_note": "Geen enkele aanbieding uit run 50082599021 bereikte publicatie; 24 nieuwe ACTIVE EBAY_DE-aanbiedingen bestaan alleen in het artefact."
+ },
+ "artifact_analysis": {
+  "before_count": 11285,
+  "after_count": 11309,
+  "added": 24,
+  "changed": 636,
+  "removed": 0,
+  "added_parts": 23,
+  "added_by_marketplace": {
+   "EBAY_DE": 24
+  },
+  "added_by_status": {
+   "ACTIVE": 24
+  },
+  "changed_top_fields": {
+   "updated_at": 636,
+   "shipping_evidence_de": 615,
+   "last_shipping_verified_de": 615,
+   "shipping_cost_de": 257,
+   "affiliate_url_de": 66,
+   "ships_to_de": 32,
+   "shipping_destinations_de": 32,
+   "shipping_status_de": 22,
+   "de_activation": 21
+  },
+  "changed_marketplaces": {
+   "EBAY_NL": 615,
+   "EBAY_DE": 21
+  },
+  "coverage_artifact_identical_to_main": true,
+  "preserved_in": "output/wave10i/wave10i_lost_offers_preserved.json"
+ },
+ "fix": {
+  "status": "geïmplementeerd in Wave 10I; productiebewijs volgt na merge/deploy en de volgende autonome run",
+  "file": "scripts/dual_market_affiliate_expansion.mjs",
+  "symbol": "isCoverageFresh",
+  "imported_from": "../src/affiliate/CommercialSearchQueues.js",
+  "change": "isCoverageFresh toegevoegd aan het bestaande importblok uit CommercialSearchQueues.js.",
+  "call_sites": [
+   {
+    "line": 662,
+    "code": "return isCoverageFresh(history.last_attempt_at, { now: Date.now() });"
+   },
+   {
+    "line": 1069,
+    "code": "if (isCoverageFresh(coverage[cooldownKey]?.[pn], { now }) || searchHistoryFresh(queueName, pn)) continue;"
+   },
+   {
+    "line": 1178,
+    "code": "if (needNl && (isCoverageFresh(coverage[cooldownKey]?.[pn], { now }) || searchHistoryFresh(queueName, pn))) needNl = false;"
+   },
+   {
+    "line": 1179,
+    "code": "if (needDe && (isCoverageFresh(coverage.covered_de_parts?.[pn], { now }) || searchHistoryFresh(queueName, pn))) needDe = false;"
+   },
+   {
+    "line": 1413,
+    "code": "if (isCoverageFresh(coverage.covered_candidate_parts?.[pn], { now }) || searchHistoryFresh(queueName, pn)) continue;"
+   }
+  ],
+  "regression_test": "tests/wave10i_commercial_production_acceptance.test.js",
+  "ci_registration": "tests/run_current_production_tests.js (voorheen werden wave10*-tests niet door de CI-shards uitgevoerd)"
+ }
+}
