@@ -5,7 +5,7 @@
 
 import fs from 'fs';
 import { buildStructuredData } from './StructuredData.js';
-import { appendInstructionVideoJsonLd, getInstructionVideoForModel, renderInstructionVideoTriggerHtml } from './InstructionVideo.js';
+import { appendInstructionVideoJsonLd, getInstructionVideo, getInstructionVideoForModel, isChainsawVideoModel, renderInstructionVideoTriggerHtml } from './InstructionVideo.js';
 import { renderSeoMeta } from './SeoMeta.js';
 import { renderBreadcrumbsHtml } from './Breadcrumbs.js';
 import { getRelatedModels, renderRelatedModelsHtml } from './RelatedModels.js';
@@ -362,6 +362,33 @@ export function renderModelPageHtml(model, database, baseUrl = PRIMARY_ORIGIN) {
       </section>`
     : '';
 
+  // Chain-selection video for every chainsaw model, placed at the chain parts
+  // shortcuts below the parts preview (or as fallback when no preview exists).
+  const isChainsawModel = isChainsawVideoModel(model);
+  const chainInstructionVideo = isChainsawModel ? getInstructionVideo('chain-selection-stihl') : null;
+  if (chainInstructionVideo) {
+    appendInstructionVideoJsonLd(jsonLdData, { video: chainInstructionVideo.key, locale: 'nl-NL' });
+  }
+  const chainFollowUpQuery = new URLSearchParams({
+    q: 'zaagketting',
+    category: 'zaaguitrusting',
+    machine_type: 'kettingzagen',
+    model: slug
+  });
+  const chainInstructionVideoSectionHtml = chainInstructionVideo
+    ? `<div data-instruction-video-section="model_chain" class="max-w-3xl pt-1" aria-label="Instructievideo zaagketting kiezen">
+        ${renderInstructionVideoTriggerHtml({
+          video: chainInstructionVideo.key,
+          locale: 'nl-NL',
+          placement: 'model_chain',
+          variant: 'card',
+          modelSlug: slug,
+          followUpHref: `/onderdelen/?${chainFollowUpQuery.toString()}#parts-results`
+        })}
+      </div>`
+    : '';
+  const chainVideoInPartsPreview = Boolean(chainInstructionVideoSectionHtml && hasParts && modelSections.length > 0);
+
   const metaTitle = seoProfile?.metaTitle
     || (hasParts
       ? `STIHL ${model.model_name} Serienummer Decoder, Bouwjaar, Onderdelen & Specificaties | STIHLDecoder`
@@ -589,6 +616,7 @@ export function renderModelPageHtml(model, database, baseUrl = PRIMARY_ORIGIN) {
     </section>
 
     ${instructionVideoSectionHtml}
+    ${!chainVideoInPartsPreview ? chainInstructionVideoSectionHtml : ''}
 
     ${renderModelKnowledgeBlockHtml(model, database, {
       hasParts,
@@ -1089,6 +1117,8 @@ export function renderModelPageHtml(model, database, baseUrl = PRIMARY_ORIGIN) {
       </div>
 
       ${renderDiagramAvailabilityNoticeHtml()}
+
+      ${chainVideoInPartsPreview ? chainInstructionVideoSectionHtml : ''}
 
       <!-- Quick Maintenance Parts Shortcuts (Phase 56F) -->
       <div class="bg-gray-950/60 p-3.5 rounded-xl border border-gray-800/80 space-y-2">

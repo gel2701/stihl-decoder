@@ -25,6 +25,7 @@ import { getSafeModelPath, getSafeModelPartsPath } from '../publicationRules.js'
 import { isPartIndexable, getIndexablePartEntry } from '../seo/PartIndexationRegistry.js';
 import { getPartAffiliateOffers } from '../search/IntelligentPartsSearchEngine.js';
 import { renderMultiMarketplaceButtonsHtml } from './MarketplaceButtons.js';
+import { appendInstructionVideoJsonLd, getInstructionVideoCopy, renderInstructionVideoTriggerHtml } from './InstructionVideo.js';
 import {
   searchIntelligentParts,
   checkPartSupersession,
@@ -70,6 +71,21 @@ export function renderPartsDiscoveryPageHtml(query = '', database = {}, baseUrl 
   };
 
   const page = Math.max(1, parseInt(options.page || '1', 10) || 1);
+
+  // The chain-selection video is only shown in a saw-chain/bar context so it
+  // never crowds generic part-number lookups for other equipment.
+  const chainPartsContextPattern = /zaagketting|zaagblad|kettingsteek|aandrijfschakel|groefbreedte|kettingscherp|kettingzaag|saw chain|guide bar|sägekette|kettenteilung/i;
+  const showChainInstructionVideo = filterOptions.category === 'zaaguitrusting' || chainPartsContextPattern.test(rawQuery);
+  const chainVideoKey = 'chain-selection-stihl';
+  const chainVideoCopy = getInstructionVideoCopy('nl-NL', chainVideoKey);
+  const chainFollowUpParams = new URLSearchParams();
+  chainFollowUpParams.set('q', rawQuery || 'zaagketting');
+  chainFollowUpParams.set('category', filterOptions.category && filterOptions.category !== 'all' ? filterOptions.category : 'zaaguitrusting');
+  if (filterOptions.machine_type && filterOptions.machine_type !== 'all') chainFollowUpParams.set('machine_type', filterOptions.machine_type);
+  if (filterOptions.model && filterOptions.model !== 'all') chainFollowUpParams.set('model', filterOptions.model);
+  if (filterOptions.compatibility && filterOptions.compatibility !== 'all') chainFollowUpParams.set('compatibility', filterOptions.compatibility);
+  if (filterOptions.has_direct_link) chainFollowUpParams.set('has_direct_link', 'true');
+  const chainFollowUpHref = `/onderdelen/?${chainFollowUpParams.toString()}#parts-results`;
 
   // Analyze query type
   const normPartNo = PartNormalizer.normalizePartNumber(rawQuery);
@@ -151,6 +167,9 @@ export function renderPartsDiscoveryPageHtml(query = '', database = {}, baseUrl 
     url: canonicalUrl,
     inLanguage: 'nl-NL'
   };
+  if (showChainInstructionVideo) {
+    appendInstructionVideoJsonLd(jsonLdData, { video: chainVideoKey, locale: 'nl-NL' });
+  }
 
   const seoMetaHtml = renderSeoMeta({
     title: pageTitle,
@@ -163,6 +182,7 @@ export function renderPartsDiscoveryPageHtml(query = '', database = {}, baseUrl 
 
   // Curated maintenance categories
   const categoriesList = [
+    { name: 'Zaagkettingen & Zaagbladen', icon: '⛓️', q: 'zaagketting', catId: 'zaaguitrusting', extraQuery: '&machine_type=kettingzagen', desc: 'Zaagkettingen, zaagbladen en aandrijfonderdelen voor STIHL kettingzagen — met video-uitleg over kettingsteek en groefbreedte.' },
     { name: 'Bougies & Ontsteking', icon: '⚡', q: 'bougie', catId: 'ontsteking', desc: 'Bougies, ontstekingsmodules, bougiekappen en kabels' },
     { name: 'Lucht- & Brandstoffilters', icon: '💨', q: 'filter', catId: 'filters', desc: 'Luchtfilters, aanzuigkoppen, viltfilters en brandstoffilters' },
     { name: 'Carburateurs & Membranen', icon: '🎛️', q: 'carburateur', catId: 'carburateur', desc: 'Complete carburateurs, membraansets en pakkingen' },
@@ -274,6 +294,20 @@ export function renderPartsDiscoveryPageHtml(query = '', database = {}, baseUrl 
       </div>
     </header>
 
+    ${showChainInstructionVideo ? `
+    <!-- Chain-selection instruction video (only in saw-chain context) -->
+    <section data-instruction-video-section="parts_chain_finder" class="max-w-3xl mx-auto w-full" aria-label="Instructievideo zaagketting kiezen">
+      ${renderInstructionVideoTriggerHtml({
+        video: chainVideoKey,
+        locale: 'nl-NL',
+        placement: 'parts_chain_finder',
+        variant: 'card',
+        followUpHref: chainFollowUpHref,
+        followUpLabel: chainVideoCopy.followUp
+      })}
+    </section>
+    ` : ''}
+
     ${supersessionNotice ? `
     <!-- Supersession Alert Banner (Phase 5) -->
     <aside aria-label="Onderdeelvervanging" class="bg-amber-950/40 border-2 border-amber-500/50 rounded-2xl p-5 space-y-2.5 shadow-xl">
@@ -312,7 +346,7 @@ export function renderPartsDiscoveryPageHtml(query = '', database = {}, baseUrl 
 
     ${searched ? `
     <!-- Search Results Section -->
-    <section class="space-y-6">
+    <section id="parts-results" class="space-y-6">
 
       ${exactMatchResult ? `
       <!-- Exact Part Number Match Banner -->
@@ -703,7 +737,7 @@ export function renderPartsDiscoveryPageHtml(query = '', database = {}, baseUrl 
         <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3">
           ${categoriesList.map(cat => `
             <a
-              href="/onderdelen/?q=${encodeURIComponent(cat.q)}&category=${cat.catId}"
+              href="/onderdelen/?q=${encodeURIComponent(cat.q)}&category=${cat.catId}${cat.extraQuery || ''}"
               class="bg-gray-900/80 p-4 rounded-xl border border-gray-800 hover:border-orange-500/50 hover:bg-gray-900 transition block space-y-1.5 group min-h-[44px]"
             >
               <div class="flex items-center justify-between">
@@ -839,6 +873,24 @@ export function renderPartsDiscoveryPageHtml(query = '', database = {}, baseUrl 
           var productClass = (data && data.product_class) || null;
           var pageType = (data && data.page_type) || 'search';
           var eventId = 'aff_' + Date.now() + '_' + Math.random().toString(36).substr(2, 6);
+          var videoContext = null;
+          try {
+            var rawVideoState = sessionStorage.getItem('stihl_instruction_video_viewed_v1');
+            if (rawVideoState) {
+              var videoState = JSON.parse(rawVideoState);
+              var videoStartedAt = Number(videoState && videoState.started_at);
+              if (videoState && videoState.video_id && Number.isFinite(videoStartedAt) && Date.now() - videoStartedAt >= 0 && Date.now() - videoStartedAt <= 30 * 60 * 1000) {
+                videoContext = {
+                  video_id: String(videoState.video_id).slice(0, 32),
+                  video_key: videoState.video_key ? String(videoState.video_key).slice(0, 64) : null,
+                  video_placement: videoState.video_placement ? String(videoState.video_placement).slice(0, 64) : null,
+                  after_video: true
+                };
+              }
+            }
+          } catch (e) {
+            videoContext = null;
+          }
           var payload = JSON.stringify({
             event_id: eventId,
             provider: data.provider || 'amazon',
@@ -864,6 +916,10 @@ export function renderPartsDiscoveryPageHtml(query = '', database = {}, baseUrl 
             page_type: pageType,
             visibility_state: visibilityState,
             automation_reason: automationReason,
+            video_id: videoContext ? videoContext.video_id : null,
+            video_key: videoContext ? videoContext.video_key : null,
+            video_placement: videoContext ? videoContext.video_placement : null,
+            after_video: videoContext ? true : undefined,
             is_test: isTest ? 1 : 0
           });
           if (!isTest && window.__stihlTestMode !== true && typeof window.gtag === 'function') {
@@ -879,6 +935,7 @@ export function renderPartsDiscoveryPageHtml(query = '', database = {}, baseUrl 
               is_genuine_oem: isGenuineOem,
               package_class: packageClass || '',
               revenue_status: 'OUTBOUND_CLICK_UNCONFIRMED',
+              ...(videoContext ? videoContext : {}),
               transport_type: 'beacon'
             });
           }

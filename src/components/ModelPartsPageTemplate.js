@@ -25,6 +25,7 @@ import { renderMultiMarketplaceButtonsHtml } from './MarketplaceButtons.js';
 import { getDeModelPartsPath, isDeIndexApproved, isDeIndexableModel } from '../i18n/dePublication.js';
 import { renderDiagramAvailabilityNoticeHtml } from './DiagramAvailabilityNotice.js';
 import { renderPartsListButtonsHtml, PARTS_CONTROLS_SCRIPT_HTML } from '../parts/PartsListButtons.js';
+import { appendInstructionVideoJsonLd, getInstructionVideo, isChainsawVideoModel, renderInstructionVideoTriggerHtml } from './InstructionVideo.js';
 
 function renderSafeTechnicalValue(model, field, database, formatter) {
   const state = getPublicTechnicalDisplayState(model.slug || model.model_name, field, database);
@@ -108,6 +109,28 @@ export function renderModelPartsPageHtml(model, database, baseUrl = PRIMARY_ORIG
     breadcrumbs,
     url: canonicalUrl
   });
+
+  // Chain-selection video for chainsaw parts pages. The follow-up keeps the
+  // selected model and variant by pointing to the chain section on this page.
+  const isChainsawForVideo = isChainsawVideoModel(model);
+  const chainInstructionVideo = isChainsawForVideo ? getInstructionVideo('chain-selection-stihl') : null;
+  if (chainInstructionVideo) {
+    appendInstructionVideoJsonLd(jsonLdData, { video: chainInstructionVideo.key, locale: 'nl-NL' });
+  }
+  const chainSectionIndex = sections.findIndex((section) => /ketting|zaagblad|saw chain|guide bar|schneid|kette/i.test(String(section?.section_name || section?.name || '')));
+  const chainFollowUpHref = chainSectionIndex >= 0 ? `#section-${chainSectionIndex}` : '#chain-parts';
+  const chainInstructionVideoSectionHtml = chainInstructionVideo
+    ? `<section data-instruction-video-section="model_parts_chain" aria-label="Instructievideo zaagketting kiezen" class="max-w-3xl">
+        ${renderInstructionVideoTriggerHtml({
+          video: chainInstructionVideo.key,
+          locale: 'nl-NL',
+          placement: 'model_parts_chain',
+          variant: 'card',
+          modelSlug: slug,
+          followUpHref: chainFollowUpHref
+        })}
+      </section>`
+    : '';
 
   // The German parts page only exists for pilot models; hreflang stays closed
   // until German indexation is approved. The German alternate is the real
@@ -290,7 +313,7 @@ export function renderModelPartsPageHtml(model, database, baseUrl = PRIMARY_ORIG
   ` : '';
 
   const catalogSectionsHtml = sections.length > 0 ? `
-    <section class="space-y-6">
+    <section id="chain-parts" class="space-y-6">
       ${maintenanceHighlightHtml}
       ${sectionNavPillsHtml}
       ${renderDiagramAvailabilityNoticeHtml()}
@@ -459,6 +482,8 @@ export function renderModelPartsPageHtml(model, database, baseUrl = PRIMARY_ORIG
         <a href="/stihl-paspoort/#add=${encodeURIComponent(slug)}" class="text-gray-300 hover:text-white hover:underline">➕ Voeg toe aan Mijn Machinegarage →</a>
       </div>
     </header>
+
+    ${chainInstructionVideoSectionHtml}
 
     ${configTabsHtml}
 
@@ -681,6 +706,24 @@ export function renderModelPartsPageHtml(model, database, baseUrl = PRIMARY_ORIG
           var productClass = (data && data.product_class) || null;
           var pageType = (data && data.page_type) || 'search';
           var eventId = 'aff_' + Date.now() + '_' + Math.random().toString(36).substr(2, 6);
+          var videoContext = null;
+          try {
+            var rawVideoState = sessionStorage.getItem('stihl_instruction_video_viewed_v1');
+            if (rawVideoState) {
+              var videoState = JSON.parse(rawVideoState);
+              var videoStartedAt = Number(videoState && videoState.started_at);
+              if (videoState && videoState.video_id && Number.isFinite(videoStartedAt) && Date.now() - videoStartedAt >= 0 && Date.now() - videoStartedAt <= 30 * 60 * 1000) {
+                videoContext = {
+                  video_id: String(videoState.video_id).slice(0, 32),
+                  video_key: videoState.video_key ? String(videoState.video_key).slice(0, 64) : null,
+                  video_placement: videoState.video_placement ? String(videoState.video_placement).slice(0, 64) : null,
+                  after_video: true
+                };
+              }
+            }
+          } catch (e) {
+            videoContext = null;
+          }
           var payload = JSON.stringify({
             event_id: eventId,
             provider: data.provider || 'amazon',
@@ -707,6 +750,10 @@ export function renderModelPartsPageHtml(model, database, baseUrl = PRIMARY_ORIG
             offer_reference: offerReference,
             visibility_state: visibilityState,
             automation_reason: automationReason,
+            video_id: videoContext ? videoContext.video_id : null,
+            video_key: videoContext ? videoContext.video_key : null,
+            video_placement: videoContext ? videoContext.video_placement : null,
+            after_video: videoContext ? true : undefined,
             is_test: isTest ? 1 : 0
           });
           if (!isTest && window.__stihlTestMode !== true && typeof window.gtag === 'function') {
@@ -722,6 +769,7 @@ export function renderModelPartsPageHtml(model, database, baseUrl = PRIMARY_ORIG
               is_genuine_oem: isGenuineOem,
               package_class: packageClass || '',
               revenue_status: 'OUTBOUND_CLICK_UNCONFIRMED',
+              ...(videoContext ? videoContext : {}),
               transport_type: 'beacon'
             });
           }
