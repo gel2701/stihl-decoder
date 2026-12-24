@@ -225,7 +225,8 @@ export const currentProductionSuites = [
   'tests/phase137_smart_maintenance.test.js',
   'tests/instruction_video_integration.test.js',
   'tests/cleaning_maintenance_products.test.js',
-  'tests/start_diagnosis_integration.test.js'
+  'tests/start_diagnosis_integration.test.js',
+  'tests/wave10i_commercial_production_acceptance.test.js'
 ];
 
 export const SUITE_DURATION_HINTS_MS = {
