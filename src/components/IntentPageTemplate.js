@@ -3,7 +3,7 @@
  */
 
 import { buildStructuredData } from './StructuredData.js';
-import { appendInstructionVideoJsonLd, renderInstructionVideoTriggerHtml } from './InstructionVideo.js';
+import { appendInstructionVideoJsonLd, renderInstructionVideoTriggerHtml, INSTRUCTION_VIDEO_COLD_WARM_START_KEY, INSTRUCTION_VIDEO_START_CAUSES_KEY } from './InstructionVideo.js';
 import { renderSeoMeta } from './SeoMeta.js';
 import { renderBreadcrumbsHtml } from './Breadcrumbs.js';
 import { getModelVerificationSummary } from '../canonicalData.js';
@@ -35,6 +35,8 @@ export function renderIntentPageHtml(intent, database, baseUrl = PRIMARY_ORIGIN)
   if (intent.slug === 'stihl-paspoort') {
     appendInstructionVideoJsonLd(jsonLdData, { locale: 'nl-NL' });
     appendInstructionVideoJsonLd(jsonLdData, { video: 'chain-selection-stihl', locale: 'nl-NL' });
+    appendInstructionVideoJsonLd(jsonLdData, { video: INSTRUCTION_VIDEO_COLD_WARM_START_KEY, locale: 'nl-NL' });
+    appendInstructionVideoJsonLd(jsonLdData, { video: INSTRUCTION_VIDEO_START_CAUSES_KEY, locale: 'nl-NL' });
   }
 
   const seoMetaHtml = renderSeoMeta({
@@ -428,6 +430,28 @@ ${topHeaderMarkup}
             placement: 'machinegarage_chain',
             variant: 'card',
             followUpHref: isGermanLocale ? '/de/modelle/' : '/onderdelen/?q=zaagketting&category=zaaguitrusting&machine_type=kettingzagen'
+          })}
+        </div>
+      </div>
+      <div data-machinegarage-start-video="true" class="rounded-2xl border border-neutral-800 bg-neutral-950/70 p-3 space-y-2">
+        <div class="flex flex-col gap-1">
+          <span class="text-2xs font-mono font-bold uppercase tracking-wider text-orange-400">${isGermanLocale ? 'Startprobleme diagnostizieren' : 'Startproblemen diagnosticeren'}</span>
+          <div data-machinegarage-start-machine-picker="true"></div>
+        </div>
+        <div data-machinegarage-start-video-slot="true" class="flex flex-wrap items-start gap-2">
+          ${renderInstructionVideoTriggerHtml({
+            video: INSTRUCTION_VIDEO_COLD_WARM_START_KEY,
+            locale: isGermanLocale ? 'de-DE' : 'nl-NL',
+            placement: 'machinegarage_start',
+            variant: 'link',
+            followUpHref: isGermanLocale ? '/de/ratgeber/stihl-motorsaege-springt-nicht-an/#diagnose' : '/gidsen/stihl-kettingzaag-start-niet/#diagnose'
+          })}
+          ${renderInstructionVideoTriggerHtml({
+            video: INSTRUCTION_VIDEO_START_CAUSES_KEY,
+            locale: isGermanLocale ? 'de-DE' : 'nl-NL',
+            placement: 'machinegarage_start',
+            variant: 'link',
+            followUpHref: isGermanLocale ? '/de/ratgeber/stihl-motorsaege-springt-nicht-an/#diagnose' : '/gidsen/stihl-kettingzaag-start-niet/#diagnose'
           })}
         </div>
       </div>
@@ -2073,6 +2097,87 @@ ${topHeaderMarkup}
       applyGarageChainVideoDossier(trigger, selected);
     }
 
+    function isPetrolChainsawGarageDossier(d) {
+      if (!isChainsawGarageDossier(d)) return false;
+      const catSlug = String(d?.identity?.category_slug || '').toLowerCase();
+      const catLabel = String(d?.identity?.category || '').toLowerCase();
+      const modelName = String(d?.identity?.model_name || '').toLowerCase().trim();
+      if (catSlug === 'accu-kettingzagen' || /accu|akku|batter|elektro|electric/.test(catLabel)) return false;
+      if (/^(msa|mse|e)[ ]*[0-9]/i.test(modelName)) return false;
+      return true;
+    }
+
+    function buildGarageStartFollowUpHref(dossier) {
+      const base = IS_GERMAN_LOCALE
+        ? '/de/ratgeber/stihl-motorsaege-springt-nicht-an/'
+        : '/gidsen/stihl-kettingzaag-start-niet/';
+      const slug = String(dossier?.identity?.model_slug || '').trim();
+      if (!slug) return base + '#diagnose';
+      let href = base + '?' + (IS_GERMAN_LOCALE ? 'modell=' : 'model=') + encodeURIComponent(slug);
+      const variant = String(dossier?.identity?.variant || '').trim();
+      if (variant) href += '&' + (IS_GERMAN_LOCALE ? 'variante=' : 'variant=') + encodeURIComponent(variant);
+      return href + '#diagnose';
+    }
+
+    function applyGarageStartVideoDossier(trigger, dossier) {
+      if (!trigger) return;
+      trigger.setAttribute('data-video-followup-href', buildGarageStartFollowUpHref(dossier));
+      if (dossier && dossier.identity?.model_slug) {
+        trigger.setAttribute('data-video-model', String(dossier.identity.model_slug));
+      } else {
+        trigger.removeAttribute('data-video-model');
+      }
+    }
+
+    // Start videos are compact link triggers. The block stays hidden when the
+    // garage only contains battery/electric or non-chainsaw machines.
+    function renderMachinegarageStartVideo(dossiers) {
+      const host = document.querySelector('[data-machinegarage-start-video="true"]');
+      if (!host) return;
+      const all = Array.isArray(dossiers) ? dossiers : [];
+      const petrolDossiers = all.filter(isPetrolChainsawGarageDossier);
+      if (all.length > 0 && petrolDossiers.length === 0) {
+        host.classList.add('hidden');
+        host.setAttribute('data-machinegarage-start-hidden', 'true');
+        return;
+      }
+      host.classList.remove('hidden');
+      host.removeAttribute('data-machinegarage-start-hidden');
+      const picker = host.querySelector('[data-machinegarage-start-machine-picker="true"]');
+      const triggers = host.querySelectorAll('[data-machinegarage-start-video-slot="true"] button[data-instruction-video-open]');
+      const previousId = picker?.querySelector('select')?.value || '';
+      if (picker) picker.replaceChildren();
+      let selected = petrolDossiers[0] || null;
+      if (picker && petrolDossiers.length > 1) {
+        const label = document.createElement('label');
+        label.className = 'text-2xs text-neutral-400 flex items-center gap-2';
+        label.textContent = IS_GERMAN_LOCALE ? 'Maschine: ' : 'Machine: ';
+        const select = document.createElement('select');
+        select.dataset.machinegarageStartSelect = 'true';
+        select.className = 'min-h-[36px] max-w-full rounded-lg bg-neutral-950 border border-neutral-700 px-2 py-1 text-2xs text-neutral-100';
+        petrolDossiers.forEach((d) => {
+          const opt = document.createElement('option');
+          const id = d.dossier_id || '';
+          opt.value = id;
+          const modelLabel = d.identity?.nickname
+            ? d.identity.nickname + ' · STIHL ' + (d.identity.model_name || '')
+            : 'STIHL ' + (d.identity?.model_name || '');
+          const variantLabel = d.identity?.variant ? ' (' + d.identity.variant + ')' : '';
+          opt.textContent = (modelLabel + variantLabel).trim();
+          if (previousId && id === previousId) selected = d;
+          select.appendChild(opt);
+        });
+        if (selected) select.value = selected.dossier_id || '';
+        select.addEventListener('change', () => {
+          const next = petrolDossiers.find((d) => (d.dossier_id || '') === select.value) || petrolDossiers[0] || null;
+          triggers.forEach((trigger) => applyGarageStartVideoDossier(trigger, next));
+        });
+        label.appendChild(select);
+        picker.appendChild(label);
+      }
+      triggers.forEach((trigger) => applyGarageStartVideoDossier(trigger, selected));
+    }
+
     function downloadGarageCalendar(dossier) {
       if (!dossier) return;
       const context = buildGarageModelContextBySlug([dossier]);
@@ -2124,6 +2229,7 @@ ${topHeaderMarkup}
         container.appendChild(desc);
         container.appendChild(actions);
         renderMachinegarageChainVideo([]);
+        renderMachinegarageStartVideo([]);
         return;
       }
       const summary = garage.summary || {};
@@ -2210,6 +2316,7 @@ ${topHeaderMarkup}
       notice.textContent = GARAGE_TXT.officialNotice;
       container.appendChild(notice);
       renderMachinegarageChainVideo(Array.isArray(dossiers) ? dossiers : []);
+      renderMachinegarageStartVideo(Array.isArray(dossiers) ? dossiers : []);
     }
 
     async function fetchModelIntelligence(modelSlug) {

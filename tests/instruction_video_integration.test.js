@@ -385,48 +385,64 @@ test('HTTP pages: every required placement appears once, NL and DE, with working
     const model = modelFor(slug);
     assert.ok(model, `${slug} must exist in the canonical database`);
     const nl = renderModelPageHtml(model, database);
-    assert.equal(countMatches(nl, /data-instruction-video-open="true"/g), 2, `NL ${slug} must show serial + chain video once each`);
+    assert.equal(countMatches(nl, /data-instruction-video-open="true"/g), 3, `NL ${slug} must show serial + chain + cold/warm video once each`);
     assert.equal(countMatches(nl, /data-video-key="serial-location-ms391-ms311"/g), 1);
     assert.equal(countMatches(nl, /data-video-key="chain-selection-stihl"/g), 1);
+    assert.equal(countMatches(nl, /data-video-key="cold-warm-start-stihl"/g), 1);
+    assert.equal(countMatches(nl, /data-video-key="start-causes-stihl"/g), 0, 'Model page uses the compact cold/warm video only');
     assert.ok(nl.includes('data-video-placement="model_page"'));
     assert.ok(nl.includes('data-video-placement="model_chain"'));
+    assert.ok(nl.includes('data-video-placement="model_start"'));
+    assert.ok(nl.includes('Video: koud en warm starten'));
     assert.ok(nl.includes('Voor andere modellen kan de locatie verschillen.'));
     assert.ok(nl.includes('Welke zaagketting past op mijn machine?'));
     const nlVideos = extractVideoObjects(nl);
-    assert.equal(nlVideos.length, 2);
-    assert.deepEqual(new Set(nlVideos.map((video) => video.name)), new Set(['STIHLDecoder Serienummer MS391 MS311', 'STIHLDecoder Juiste zaagketting kiezen']));
-    assert.equal(new Set(nlVideos.map((video) => video['@id'])).size, 2);
+    assert.equal(nlVideos.length, 3);
+    assert.deepEqual(new Set(nlVideos.map((video) => video.name)), new Set(['STIHLDecoder Serienummer MS391 MS311', 'STIHLDecoder Juiste zaagketting kiezen', 'STIHLDecoder Kettingzaag koud en warm starten instructie']));
+    assert.equal(new Set(nlVideos.map((video) => video['@id'])).size, 3);
     assert.ok(!nl.includes('<iframe'));
 
     const de = renderGermanModelPage(model, database);
-    assert.equal(countMatches(de, /data-instruction-video-open="true"/g), 2, `DE ${slug} must show serial + chain video once each`);
+    assert.equal(countMatches(de, /data-instruction-video-open="true"/g), 3, `DE ${slug} must show serial + chain + cold/warm video once each`);
     assert.equal(countMatches(de, /data-video-key="serial-location-ms391-ms311"/g), 1);
     assert.equal(countMatches(de, /data-video-key="chain-selection-stihl"/g), 1);
+    assert.equal(countMatches(de, /data-video-key="cold-warm-start-stihl"/g), 1);
+    assert.equal(countMatches(de, /data-video-key="start-causes-stihl"/g), 0);
     assert.ok(de.includes('Wo finde ich meine Seriennummer?'));
     assert.ok(de.includes('Welche Sägekette passt auf meine Maschine?'));
+    assert.ok(de.includes('Video: Kalt- und Warmstart'));
     assert.ok(de.includes('data-video-placement="model_chain"'));
+    assert.ok(de.includes('data-video-placement="model_start"'));
     assert.ok(de.includes('Hinweis: Das Video enthält niederländische Bildschirmtexte.'));
     assert.ok(!de.includes('/stihl-paspoort/'), 'DE model page must not contain NL passport links');
-    assert.equal(extractVideoObjects(de).length, 2);
+    assert.equal(extractVideoObjects(de).length, 3);
     assert.ok(!de.includes('<iframe'));
   }
 
   const nlOther = renderModelPageHtml(modelFor('ms-260'), database);
-  assert.equal(countMatches(nlOther, /data-instruction-video-open="true"/g), 1, 'MS 260 must show only the chain video');
+  assert.equal(countMatches(nlOther, /data-instruction-video-open="true"/g), 2, 'MS 260 must show the chain + cold/warm video');
   assert.equal(countMatches(nlOther, /data-video-key="serial-location-ms391-ms311"/g), 0, 'MS 260 must not show the serial video');
   assert.equal(countMatches(nlOther, /data-video-key="chain-selection-stihl"/g), 1);
+  assert.equal(countMatches(nlOther, /data-video-key="cold-warm-start-stihl"/g), 1);
+  assert.ok(nlOther.includes('data-video-placement="model_start"'));
   assert.ok(nlOther.includes('Welke zaagketting past op mijn machine?'));
   const nlOtherVideos = extractVideoObjects(nlOther);
-  assert.equal(nlOtherVideos.length, 1);
-  assert.equal(nlOtherVideos[0].name, 'STIHLDecoder Juiste zaagketting kiezen');
-  assert.equal(nlOtherVideos[0].uploadDate, '2026-12-23');
+  assert.equal(nlOtherVideos.length, 2);
+  const nlOtherChain = nlOtherVideos.find((video) => video.name === 'STIHLDecoder Juiste zaagketting kiezen');
+  assert.ok(nlOtherChain, 'MS 260 must keep the chain VideoObject');
+  assert.equal(nlOtherChain.uploadDate, '2026-12-23');
+  const nlOtherCold = nlOtherVideos.find((video) => video.name === 'STIHLDecoder Kettingzaag koud en warm starten instructie');
+  assert.ok(nlOtherCold, 'MS 260 must include the cold/warm VideoObject');
+  assert.equal(nlOtherCold.uploadDate, '2026-12-23');
 
   const deOther = renderGermanModelPage(modelFor('ms-260'), database);
-  assert.equal(countMatches(deOther, /data-instruction-video-open="true"/g), 1, 'DE MS 260 must show only the chain video');
+  assert.equal(countMatches(deOther, /data-instruction-video-open="true"/g), 2, 'DE MS 260 must show the chain + cold/warm video');
   assert.equal(countMatches(deOther, /data-video-key="serial-location-ms391-ms311"/g), 0, 'DE MS 260 must not show the serial video');
+  assert.equal(countMatches(deOther, /data-video-key="cold-warm-start-stihl"/g), 1);
+  assert.ok(deOther.includes('data-video-placement="model_start"'));
   assert.ok(deOther.includes('Welche Sägekette passt auf meine Maschine?'));
   assert.ok(deOther.includes('Hinweis: Das Video enthält niederländische Bildschirmtexte.'));
-  assert.equal(extractVideoObjects(deOther).length, 1);
+  assert.equal(extractVideoObjects(deOther).length, 2);
 
   const nonChainsaw = renderModelPageHtml(modelFor('fs-38'), database);
   assert.equal(countMatches(nonChainsaw, /data-instruction-video-open="true"/g), 0, 'Non-chainsaw model must not show chain video');
@@ -440,11 +456,15 @@ test('HTTP pages: every required placement appears once, NL and DE, with working
 
   const { renderModelPartsPageHtml } = await import('../src/components/ModelPartsPageTemplate.js');
   const nlParts = renderModelPartsPageHtml(modelFor('ms-260'), database);
-  assert.equal(countMatches(nlParts, /data-instruction-video-open="true"/g), 1);
+  assert.equal(countMatches(nlParts, /data-instruction-video-open="true"/g), 2);
   assert.ok(nlParts.includes('data-video-placement="model_parts_chain"'));
+  assert.ok(nlParts.includes('data-video-placement="model_parts_start"'));
   assert.ok(nlParts.includes('data-video-key="chain-selection-stihl"'));
+  assert.equal(countMatches(nlParts, /data-video-key="start-causes-stihl"/g), 1);
+  assert.ok(nlParts.includes('Video: 6 oorzaken bij startproblemen'));
   assert.ok(nlParts.includes('data-video-followup-href="#chain-parts"') || /data-video-followup-href="#section-\d+"/.test(nlParts));
-  assert.equal(extractVideoObjects(nlParts).length, 1);
+  assert.ok(nlParts.includes('data-video-followup-href="/gidsen/stihl-kettingzaag-start-niet/?model=ms-260#diagnose"'), 'Model parts start video must keep the selected model');
+  assert.equal(extractVideoObjects(nlParts).length, 2);
   assert.ok(!nlParts.includes('<iframe'));
   const nonChainsawParts = renderModelPartsPageHtml(modelFor('fs-38'), database);
   assert.equal(countMatches(nonChainsawParts, /data-instruction-video-open="true"/g), 0);
@@ -457,15 +477,20 @@ test('HTTP pages: every required placement appears once, NL and DE, with working
   assert.equal(extractVideoObjects(deDecoder).length, 1);
 
   const dePassport = renderGermanPassportPage(database);
-  assert.equal(countMatches(dePassport, /data-instruction-video-open="true"/g), 2, 'DE passport shows serial + chain video once each');
+  assert.equal(countMatches(dePassport, /data-instruction-video-open="true"/g), 4, 'DE passport shows serial + chain + both start video triggers once each');
   assert.equal(countMatches(dePassport, /data-video-key="serial-location-ms391-ms311"/g), 1);
   assert.equal(countMatches(dePassport, /data-video-key="chain-selection-stihl"/g), 1);
+  assert.equal(countMatches(dePassport, /data-video-key="start-causes-stihl"/g), 1);
+  assert.equal(countMatches(dePassport, /data-video-key="cold-warm-start-stihl"/g), 1);
   assert.ok(dePassport.includes('data-video-placement="passport_add_machine"'));
   assert.ok(dePassport.includes('data-video-placement="machinegarage_chain"'));
+  assert.equal(countMatches(dePassport, /data-video-placement="machinegarage_start"/g), 2);
+  assert.ok(dePassport.includes('Video: 6 Ursachen bei Startproblemen'));
+  assert.ok(dePassport.includes('Video: Kalt- und Warmstart'));
   assert.ok(dePassport.includes('Welche Sägekette passt auf meine Maschine?'));
   assert.ok(dePassport.includes('niederländische Bildschirmtexte'));
-  assert.equal(extractVideoObjects(dePassport).length, 2);
-  assert.equal(new Set(extractVideoObjects(dePassport).map((video) => video['@id'])).size, 2);
+  assert.equal(extractVideoObjects(dePassport).length, 4);
+  assert.equal(new Set(extractVideoObjects(dePassport).map((video) => video['@id'])).size, 4);
   assert.ok(!dePassport.includes('/stihl-paspoort/#maak='));
 
   const { server } = await import('../server.js');
@@ -478,16 +503,18 @@ test('HTTP pages: every required placement appears once, NL and DE, with working
   try {
     const serialName = 'STIHLDecoder Serienummer MS391 MS311';
     const chainName = 'STIHLDecoder Juiste zaagketting kiezen';
+    const startCausesName = 'STIHLDecoder Kettingzaag start niet 6 oorzaken';
+    const coldWarmName = 'STIHLDecoder Kettingzaag koud en warm starten instructie';
     const pageExpectations = [
       { route: '/', videos: ['serial'], serialPlacement: 'home_serial_search', serialLabel: 'Waar vind ik mijn serienummer?' },
       { route: '/de/seriennummer/', videos: ['serial'], de: true, serialPlacement: 'de_serial_search', serialLabel: 'Wo finde ich meine Seriennummer?' },
-      { route: '/stihl-paspoort/', videos: ['serial', 'chain'], serialPlacement: 'passport_add_machine', serialLabel: 'Waar vind ik mijn serienummer?', chainPlacement: 'machinegarage_chain', chainLabel: 'Welke zaagketting past op mijn machine?' },
-      { route: '/de/maschinenpass/', videos: ['serial', 'chain'], de: true, serialPlacement: 'passport_add_machine', serialLabel: 'Wo finde ich meine Seriennummer?', chainPlacement: 'machinegarage_chain', chainLabel: 'Welche Sägekette passt auf meine Maschine?' },
-      { route: '/de/meine-maschinen/', videos: ['serial', 'chain'], de: true, serialPlacement: 'passport_add_machine', serialLabel: 'Wo finde ich meine Seriennummer?', chainPlacement: 'machinegarage_chain', chainLabel: 'Welche Sägekette passt auf meine Maschine?' },
-      { route: '/kettingzagen/ms-391/', videos: ['serial', 'chain'], serialPlacement: 'model_page', serialLabel: 'Waar vind ik mijn serienummer?', chainPlacement: 'model_chain', chainLabel: 'Welke zaagketting past op mijn machine?' },
-      { route: '/kettingzagen/ms-311/', videos: ['serial', 'chain'], serialPlacement: 'model_page', serialLabel: 'Waar vind ik mijn serienummer?', chainPlacement: 'model_chain', chainLabel: 'Welke zaagketting past op mijn machine?' },
-      { route: '/de/kettingzagen/ms-391/', videos: ['serial', 'chain'], de: true, serialPlacement: 'model_page', serialLabel: 'Wo finde ich meine Seriennummer?', chainPlacement: 'model_chain', chainLabel: 'Welche Sägekette passt auf meine Maschine?' },
-      { route: '/de/kettingzagen/ms-311/', videos: ['serial', 'chain'], de: true, serialPlacement: 'model_page', serialLabel: 'Wo finde ich meine Seriennummer?', chainPlacement: 'model_chain', chainLabel: 'Welche Sägekette passt auf meine Maschine?' },
+      { route: '/stihl-paspoort/', videos: ['serial', 'chain', 'startCauses', 'coldWarm'], serialPlacement: 'passport_add_machine', serialLabel: 'Waar vind ik mijn serienummer?', chainPlacement: 'machinegarage_chain', chainLabel: 'Welke zaagketting past op mijn machine?', startPlacement: 'machinegarage_start', startCausesLabel: 'Video: 6 oorzaken bij startproblemen', coldWarmLabel: 'Video: koud en warm starten' },
+      { route: '/de/maschinenpass/', videos: ['serial', 'chain', 'startCauses', 'coldWarm'], de: true, serialPlacement: 'passport_add_machine', serialLabel: 'Wo finde ich meine Seriennummer?', chainPlacement: 'machinegarage_chain', chainLabel: 'Welche Sägekette passt auf meine Maschine?', startPlacement: 'machinegarage_start', startCausesLabel: 'Video: 6 Ursachen bei Startproblemen', coldWarmLabel: 'Video: Kalt- und Warmstart' },
+      { route: '/de/meine-maschinen/', videos: ['serial', 'chain', 'startCauses', 'coldWarm'], de: true, serialPlacement: 'passport_add_machine', serialLabel: 'Wo finde ich meine Seriennummer?', chainPlacement: 'machinegarage_chain', chainLabel: 'Welche Sägekette passt auf meine Maschine?', startPlacement: 'machinegarage_start', startCausesLabel: 'Video: 6 Ursachen bei Startproblemen', coldWarmLabel: 'Video: Kalt- und Warmstart' },
+      { route: '/kettingzagen/ms-391/', videos: ['serial', 'chain', 'coldWarm'], serialPlacement: 'model_page', serialLabel: 'Waar vind ik mijn serienummer?', chainPlacement: 'model_chain', chainLabel: 'Welke zaagketting past op mijn machine?', startPlacement: 'model_start', coldWarmLabel: 'Video: koud en warm starten' },
+      { route: '/kettingzagen/ms-311/', videos: ['serial', 'chain', 'coldWarm'], serialPlacement: 'model_page', serialLabel: 'Waar vind ik mijn serienummer?', chainPlacement: 'model_chain', chainLabel: 'Welke zaagketting past op mijn machine?', startPlacement: 'model_start', coldWarmLabel: 'Video: koud en warm starten' },
+      { route: '/de/kettingzagen/ms-391/', videos: ['serial', 'chain', 'coldWarm'], de: true, serialPlacement: 'model_page', serialLabel: 'Wo finde ich meine Seriennummer?', chainPlacement: 'model_chain', chainLabel: 'Welche Sägekette passt auf meine Maschine?', startPlacement: 'model_start', coldWarmLabel: 'Video: Kalt- und Warmstart' },
+      { route: '/de/kettingzagen/ms-311/', videos: ['serial', 'chain', 'coldWarm'], de: true, serialPlacement: 'model_page', serialLabel: 'Wo finde ich meine Seriennummer?', chainPlacement: 'model_chain', chainLabel: 'Welche Sägekette passt auf meine Maschine?', startPlacement: 'model_start', coldWarmLabel: 'Video: Kalt- und Warmstart' },
       { route: '/gidsen/serienummer-locaties/', videos: ['serial'], serialPlacement: 'serial_location_guide', serialLabel: 'Waar vind ik mijn serienummer?' }
     ];
 
@@ -499,6 +526,8 @@ test('HTTP pages: every required placement appears once, NL and DE, with working
       assert.equal(countMatches(html, /data-instruction-video-open="true"/g), expected.videos.length, `${route} must contain one trigger per expected video`);
       assert.equal(countMatches(html, /data-video-key="serial-location-ms391-ms311"/g), expected.videos.includes('serial') ? 1 : 0);
       assert.equal(countMatches(html, /data-video-key="chain-selection-stihl"/g), expected.videos.includes('chain') ? 1 : 0);
+      assert.equal(countMatches(html, /data-video-key="start-causes-stihl"/g), expected.videos.includes('startCauses') ? 1 : 0);
+      assert.equal(countMatches(html, /data-video-key="cold-warm-start-stihl"/g), expected.videos.includes('coldWarm') ? 1 : 0);
       if (expected.videos.includes('serial')) {
         assert.ok(html.includes(`data-video-placement="${expected.serialPlacement}"`), `${route} serial placement mismatch`);
         assert.ok(html.includes(expected.serialLabel), `${route} missing visible serial trigger label`);
@@ -509,6 +538,15 @@ test('HTTP pages: every required placement appears once, NL and DE, with working
         assert.ok(html.includes('Vind de juiste zaagketting voor jouw STIHL-machine.') || html.includes('Finde die passende Sägekette für deine STIHL-Maschine.'));
         assert.ok(html.includes('data-video-aspect="16:9"'), `${route} chain trigger must render 16:9 facade`);
         assert.ok(html.includes('width="1280" height="720"'), `${route} chain thumbnail must keep explicit dimensions`);
+      }
+      if (expected.videos.includes('startCauses') || expected.videos.includes('coldWarm')) {
+        assert.ok(html.includes(`data-video-placement="${expected.startPlacement}"`), `${route} start video placement mismatch`);
+      }
+      if (expected.videos.includes('startCauses')) {
+        assert.ok(html.includes(expected.startCausesLabel), `${route} missing visible start causes trigger label`);
+      }
+      if (expected.videos.includes('coldWarm')) {
+        assert.ok(html.includes(expected.coldWarmLabel), `${route} missing visible cold/warm trigger label`);
       }
       assert.ok(html.includes('src="/src/components/InstructionVideo.js'), `${route} missing central module script`);
       assert.ok(countMatches(html, /data-stihl-instruction-video="1"/g) === 1, `${route} module script must be included once`);
@@ -541,22 +579,40 @@ test('HTTP pages: every required placement appears once, NL and DE, with working
         assert.equal(chainVideo.inLanguage, 'nl-NL');
         assert.ok(!JSON.stringify(chainVideo).includes('"duration"'));
       }
+      if (expected.videos.includes('startCauses')) {
+        const startVideo = videoObjects.find((video) => video.name === startCausesName);
+        assert.ok(startVideo, `${route} missing start causes VideoObject`);
+        assert.equal(startVideo.uploadDate, '2026-12-24');
+        assert.equal(startVideo.embedUrl, 'https://www.youtube-nocookie.com/embed/x_5tzX4gI0g');
+        assert.deepEqual(startVideo.thumbnailUrl, ['https://i.ytimg.com/vi/x_5tzX4gI0g/maxresdefault.jpg']);
+        assert.equal(startVideo.inLanguage, 'nl-NL');
+        assert.ok(!JSON.stringify(startVideo).includes('"duration"'));
+      }
+      if (expected.videos.includes('coldWarm')) {
+        const coldVideo = videoObjects.find((video) => video.name === coldWarmName);
+        assert.ok(coldVideo, `${route} missing cold/warm VideoObject`);
+        assert.equal(coldVideo.uploadDate, '2026-12-23');
+        assert.equal(coldVideo.embedUrl, 'https://www.youtube-nocookie.com/embed/izA9L2ynIGw');
+        assert.deepEqual(coldVideo.thumbnailUrl, ['https://i.ytimg.com/vi/izA9L2ynIGw/maxresdefault.jpg']);
+        assert.equal(coldVideo.inLanguage, 'nl-NL');
+        assert.ok(!JSON.stringify(coldVideo).includes('"duration"'));
+      }
       assert.equal(names.length, expected.videos.length);
     }
 
-    const chainOnlyExpectations = [
-      { route: '/kettingzagen/ms-260/', placement: 'model_chain', label: 'Welke zaagketting past op mijn machine?' },
-      { route: '/de/kettingzagen/ms-260/', de: true, placement: 'model_chain', label: 'Welche Sägekette passt auf meine Maschine?' },
-      { route: '/kettingzagen/ms-260/onderdelen/', placement: 'model_parts_chain', label: 'Welke zaagketting past op mijn machine?' },
-      { route: '/de/kettingzagen/ms-260/ersatzteile/', de: true, placement: 'model_parts_chain', label: 'Welche Sägekette passt auf meine Maschine?' },
-      { route: '/onderdelen/?q=zaagketting&category=zaaguitrusting&machine_type=kettingzagen', placement: 'parts_chain_finder', label: 'Welke zaagketting past op mijn machine?' }
+    const chainContextExpectations = [
+      { route: '/kettingzagen/ms-260/', videos: 2, placement: 'model_chain', label: 'Welke zaagketting past op mijn machine?', startKey: 'cold-warm-start-stihl', startPlacement: 'model_start', startLabel: 'Video: koud en warm starten' },
+      { route: '/de/kettingzagen/ms-260/', de: true, videos: 2, placement: 'model_chain', label: 'Welche Sägekette passt auf meine Maschine?', startKey: 'cold-warm-start-stihl', startPlacement: 'model_start', startLabel: 'Video: Kalt- und Warmstart' },
+      { route: '/kettingzagen/ms-260/onderdelen/', videos: 2, placement: 'model_parts_chain', label: 'Welke zaagketting past op mijn machine?', startKey: 'start-causes-stihl', startPlacement: 'model_parts_start', startLabel: 'Video: 6 oorzaken bij startproblemen' },
+      { route: '/de/kettingzagen/ms-260/ersatzteile/', de: true, videos: 2, placement: 'model_parts_chain', label: 'Welche Sägekette passt auf meine Maschine?', startKey: 'start-causes-stihl', startPlacement: 'model_parts_start', startLabel: 'Video: 6 Ursachen bei Startproblemen' },
+      { route: '/onderdelen/?q=zaagketting&category=zaaguitrusting&machine_type=kettingzagen', videos: 1, placement: 'parts_chain_finder', label: 'Welke zaagketting past op mijn machine?' }
     ];
-    for (const expected of chainOnlyExpectations) {
+    for (const expected of chainContextExpectations) {
       const { route } = expected;
       const response = await httpRequest(baseUrl, route);
       assert.equal(response.status, 200, `${route} must return 200`);
       const html = response.text;
-      assert.equal(countMatches(html, /data-instruction-video-open="true"/g), 1, `${route} must show the chain video once`);
+      assert.equal(countMatches(html, /data-instruction-video-open="true"/g), expected.videos, `${route} must show the expected contextual videos once each`);
       assert.equal(countMatches(html, /data-video-key="serial-location-ms391-ms311"/g), 0, `${route} must not show the serial video`);
       assert.equal(countMatches(html, /data-video-key="chain-selection-stihl"/g), 1, `${route} must show the chain video trigger once`);
       assert.ok(html.includes(`data-video-placement="${expected.placement}"`), `${route} chain placement mismatch`);
@@ -564,6 +620,12 @@ test('HTTP pages: every required placement appears once, NL and DE, with working
       assert.ok(html.includes('data-video-aspect="16:9"'), `${route} chain trigger must be 16:9`);
       assert.ok(html.includes('data-video-followup-href='), `${route} missing follow-up href`);
       assert.ok(!html.includes('<iframe'), `${route} must not render an iframe on load`);
+      if (expected.startKey) {
+        assert.equal(countMatches(html, new RegExp(`data-video-key="${expected.startKey}"`, 'g')), 1, `${route} must show the contextual start video once`);
+        assert.equal(countMatches(html, /data-video-key="start-causes-stihl"/g) + countMatches(html, /data-video-key="cold-warm-start-stihl"/g), 1, `${route} must not stack both start videos`);
+        assert.ok(html.includes(`data-video-placement="${expected.startPlacement}"`), `${route} start video placement mismatch`);
+        assert.ok(html.includes(expected.startLabel), `${route} missing start trigger label`);
+      }
       if (expected.de) {
         assert.ok(html.includes('niederländische Bildschirmtexte'), `${route} missing DE screen-text notice`);
         assert.ok(html.includes('Finde die passende Sägekette für deine STIHL-Maschine.'), `${route} missing DE follow-up copy`);
@@ -571,18 +633,29 @@ test('HTTP pages: every required placement appears once, NL and DE, with working
         assert.ok(html.includes('Vind de juiste zaagketting voor jouw STIHL-machine.'), `${route} missing NL follow-up copy`);
       }
       const videos = extractVideoObjects(html);
-      assert.equal(videos.length, 1, `${route} must include exactly one VideoObject`);
-      assert.equal(videos[0].name, chainName);
-      assert.equal(videos[0].uploadDate, '2026-12-23');
-      assert.equal(videos[0].embedUrl, 'https://www.youtube-nocookie.com/embed/2sI8UYaj0Bk');
+      assert.equal(videos.length, expected.videos, `${route} VideoObject count mismatch`);
+      const chainVideoObject = videos.find((video) => video.name === chainName);
+      assert.ok(chainVideoObject, `${route} missing chain VideoObject`);
+      assert.equal(chainVideoObject.uploadDate, '2026-12-23');
+      assert.equal(chainVideoObject.embedUrl, 'https://www.youtube-nocookie.com/embed/2sI8UYaj0Bk');
     }
 
-    for (const route of ['/onderdelen/', '/onderdelen/?q=bougie', '/bosmaaiers/fs-38/']) {
+    for (const route of ['/onderdelen/', '/bosmaaiers/fs-38/']) {
       const response = await httpRequest(baseUrl, route);
       assert.equal(response.status, 200, `${route} must return 200`);
-      assert.equal(countMatches(response.text, /data-instruction-video-open="true"/g), 0, `${route} must not show the chain video`);
+      assert.equal(countMatches(response.text, /data-instruction-video-open="true"/g), 0, `${route} must not show any instruction video`);
       assert.equal(extractVideoObjects(response.text).length, 0, `${route} must not expose VideoObject`);
     }
+
+    const bougieHtmlResponse = await httpRequest(baseUrl, '/onderdelen/?q=bougie');
+    assert.equal(bougieHtmlResponse.status, 200);
+    assert.equal(countMatches(bougieHtmlResponse.text, /data-instruction-video-open="true"/g), 1, 'Start-related parts search shows the start causes video');
+    assert.equal(countMatches(bougieHtmlResponse.text, /data-video-key="start-causes-stihl"/g), 1);
+    assert.equal(countMatches(bougieHtmlResponse.text, /data-video-key="chain-selection-stihl"/g), 0, 'Start context suppresses the chain video');
+    assert.ok(bougieHtmlResponse.text.includes('data-video-placement="parts_start_finder"'));
+    assert.ok(bougieHtmlResponse.text.includes('Video: 6 oorzaken bij startproblemen'));
+    assert.equal(extractVideoObjects(bougieHtmlResponse.text).length, 1);
+    assert.ok(!bougieHtmlResponse.text.includes('<iframe'));
 
     const partsChainHtml = (await httpRequest(baseUrl, '/onderdelen/?q=zaagketting&category=zaaguitrusting&machine_type=kettingzagen')).text;
     assert.ok(partsChainHtml.includes('data-instruction-video-section="parts_chain_finder"'));
@@ -610,6 +683,12 @@ test('HTTP pages: every required placement appears once, NL and DE, with working
     const chainThumbnailResponse = await httpRequest(baseUrl, '/src/assets/instruction-video-chain-2sI8UYaj0Bk.jpg');
     assert.equal(chainThumbnailResponse.status, 200);
     assert.ok(String(chainThumbnailResponse.headers['content-type']).includes('image/jpeg'));
+
+    for (const thumbnail of ['instruction-video-start-6-causes-x_5tzX4gI0g.jpg', 'instruction-video-cold-warm-start-izA9L2ynIGw.jpg']) {
+      const response = await httpRequest(baseUrl, `/src/assets/${thumbnail}`);
+      assert.equal(response.status, 200, `${thumbnail} must be served`);
+      assert.ok(String(response.headers['content-type']).includes('image/jpeg'));
+    }
 
     const cssResponse = await httpRequest(baseUrl, '/css/instruction-video.css');
     assert.equal(cssResponse.status, 200);

@@ -7,7 +7,14 @@ import { PRIMARY_ORIGIN } from '../config.js';
 import { renderBreadcrumbsHtml } from './Breadcrumbs.js';
 import { renderSeoMeta } from './SeoMeta.js';
 import { buildStructuredData } from './StructuredData.js';
-import { appendInstructionVideoJsonLd, renderInstructionVideoTriggerHtml } from './InstructionVideo.js';
+import {
+  appendInstructionVideoJsonLd,
+  renderInstructionVideoTriggerHtml,
+  INSTRUCTION_VIDEO_START_CAUSES_KEY,
+  INSTRUCTION_VIDEO_COLD_WARM_START_KEY
+} from './InstructionVideo.js';
+import { renderChainsawStartDiagnosisHtml } from './ChainsawStartDiagnosis.js';
+import { isDeIndexApproved } from '../i18n/dePublication.js';
 import { getStructuredGuide } from '../content/guides/index.js';
 import { resolveGuideSource, getDeclaredSourceId } from '../guideSourceResolver.js';
 import { renderAffiliateDisclosureHtml } from '../affiliate/AffiliateDisclosure.js';
@@ -59,9 +66,10 @@ export function formatLocator(locator) {
   return String(locator);
 }
 
-export function renderGuidePageHtml(guide, database, baseUrl = PRIMARY_ORIGIN) {
+export function renderGuidePageHtml(guide, database, baseUrl = PRIMARY_ORIGIN, options = {}) {
   const canonicalUrl = `${baseUrl}/gidsen/${guide.slug}/`;
   const isSerialLocations = guide.slug === 'serienummer-locaties';
+  const isStartGuide = guide.slug === 'stihl-kettingzaag-start-niet';
   const structuredGuide = getStructuredGuide(guide.slug);
   const guideToUse = structuredGuide ? { ...guide, ...structuredGuide } : guide;
 
@@ -86,13 +94,33 @@ export function renderGuidePageHtml(guide, database, baseUrl = PRIMARY_ORIGIN) {
   if (isSerialLocations) {
     appendInstructionVideoJsonLd(jsonLdData, { locale: 'nl-NL' });
   }
+  if (isStartGuide) {
+    appendInstructionVideoJsonLd(jsonLdData, { video: INSTRUCTION_VIDEO_START_CAUSES_KEY, locale: 'nl-NL' });
+    appendInstructionVideoJsonLd(jsonLdData, { video: INSTRUCTION_VIDEO_COLD_WARM_START_KEY, locale: 'nl-NL' });
+  }
+
+  const diagnosisHtml = isStartGuide
+    ? renderChainsawStartDiagnosisHtml({
+      locale: 'nl-NL',
+      database,
+      pagePath: `/gidsen/${guide.slug}/`,
+      modelSlug: options.modelSlug || options.model || '',
+      variant: options.variant || '',
+      symptom: options.symptom || ''
+    })
+    : '';
+
+  const alternates = isStartGuide && isDeIndexApproved()
+    ? { 'nl-NL': `/gidsen/${guide.slug}/`, 'de-DE': '/de/ratgeber/stihl-motorsaege-springt-nicht-an/' }
+    : null;
 
   const seoMetaHtml = renderSeoMeta({
     title: `${guideToUse.title} | STIHLDecoder Kennisbank`,
     description: guideToUse.metaDescription || guideToUse.description,
     canonicalUrl,
     ogType: 'article',
-    jsonLdData
+    jsonLdData,
+    alternates
   });
 
   const breadcrumbsHtml = renderBreadcrumbsHtml(breadcrumbs);
@@ -148,7 +176,7 @@ export function renderGuidePageHtml(guide, database, baseUrl = PRIMARY_ORIGIN) {
     ${isSerialLocations
       ? renderSerialLocationGuideBody()
       : ((structuredGuide || guideToUse.generationModelData || guideToUse.directAnswer || guideToUse.startProcedures || guideToUse.distinctionFramework || guideToUse.resultCategories || guideToUse.sources)
-        ? renderStructuredGuideBody(guideToUse)
+        ? renderStructuredGuideBody(guideToUse, { diagnosisHtml })
         : `
         <article class="bg-gray-900 border border-gray-800 rounded-2xl p-6 sm:p-8 space-y-4">
           <p class="text-sm text-gray-300 leading-relaxed">${guide.description}</p>
@@ -198,8 +226,11 @@ export function renderGuidePageHtml(guide, database, baseUrl = PRIMARY_ORIGIN) {
 </html>`;
 }
 
-function renderStructuredGuideBody(guide) {
+function renderStructuredGuideBody(guide, { diagnosisHtml = '' } = {}) {
   const tocItems = [];
+  if (diagnosisHtml) {
+    tocItems.push({ href: '#diagnose', label: 'Interactieve Diagnosehulp' });
+  }
   if (guide.warnings && guide.warnings.length > 0) {
     tocItems.push({ href: '#veiligheid', label: 'Veiligheid & Voorzorgsmaatregelen' });
   }
@@ -256,6 +287,8 @@ function renderStructuredGuideBody(guide) {
           </p>
         </section>
       ` : ''}
+
+      ${diagnosisHtml || ''}
 
       <!-- 2. Table of Contents -->
       ${tocItems.length > 0 ? `

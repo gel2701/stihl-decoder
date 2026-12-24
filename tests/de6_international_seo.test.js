@@ -136,7 +136,7 @@ test('the German sitemap holds only German indexable URLs and covers every index
 
   const indexableModels = getDeIndexableModels(database);
   const indexableParts = getDeIndexablePartNumbers(database);
-  const expected = [`${BASE}/de/`, `${BASE}/de/stoerungen/`, `${BASE}/de/impressum/`, `${BASE}/de/datenschutz/`];
+  const expected = [`${BASE}/de/`, `${BASE}/de/stoerungen/`, `${BASE}/de/impressum/`, `${BASE}/de/datenschutz/`, `${BASE}/de/ratgeber/stihl-motorsaege-springt-nicht-an/`];
   for (const model of indexableModels) {
     expected.push(`${BASE}${getDeModelPath(model)}`);
     if (PartCatalogResolver.hasPartsForModel(model, database)) {

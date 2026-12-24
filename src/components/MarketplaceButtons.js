@@ -133,7 +133,20 @@ function renderSingleButton(offer, ctx, tier = 'primary', offerPosition = 1) {
     const placementProp = `, placement: '${escapeJsStr(placement)}'`;
     const productClassProp = `, product_class: ${productClass ? `'${escapeJsStr(productClass)}'` : 'null'}`;
     const pageTypeProp = `, page_type: ${pageType ? `'${escapeJsStr(pageType)}'` : 'null'}`;
-    onclickAttr = `if(window.handleAffiliateClick){window.handleAffiliateClick(this, event, {provider: '${escapeJsStr(provider)}', marketplace: '${escapeJsStr(marketplace)}', part_number: '${escapeJsStr(partNumber)}', offer_type: '${escapeJsStr(offerType)}', link_type: '${isDirect ? 'DIRECT_OFFER' : 'SEARCH_FALLBACK'}', offer_position: ${posNum}, asin_if_known: '${escapeJsStr(offer.asin || '')}', product_verified: ${isDirect}, page_path: window.location.pathname, section_context: '${escapeJsStr(sectionContext)}'${modelProp}${oemProp}${offerIdProp}${placementProp}${productClassProp}${pageTypeProp}});} `;
+    const modelSlugProp = ctx.modelSlug ? `, model_slug: '${escapeJsStr(ctx.modelSlug)}'` : '';
+    let diagnosisProps = '';
+    const diagnosisContext = ctx.diagnosisContext && typeof ctx.diagnosisContext === 'object' ? ctx.diagnosisContext : null;
+    if (diagnosisContext) {
+      const diagnosisFields = [];
+      if (diagnosisContext.after_diagnosis === true) diagnosisFields.push('after_diagnosis: true');
+      if (diagnosisContext.diagnosis_symptom) diagnosisFields.push(`diagnosis_symptom: '${escapeJsStr(diagnosisContext.diagnosis_symptom)}'`);
+      if (diagnosisContext.diagnosis_cause) diagnosisFields.push(`diagnosis_cause: '${escapeJsStr(diagnosisContext.diagnosis_cause)}'`);
+      if (diagnosisContext.diagnosis_part_group) diagnosisFields.push(`diagnosis_part_group: '${escapeJsStr(diagnosisContext.diagnosis_part_group)}'`);
+      if (diagnosisContext.variant) diagnosisFields.push(`variant: '${escapeJsStr(diagnosisContext.variant)}'`);
+      if (diagnosisContext.engine_technology) diagnosisFields.push(`engine_technology: '${escapeJsStr(diagnosisContext.engine_technology)}'`);
+      if (diagnosisFields.length > 0) diagnosisProps = `, ${diagnosisFields.join(', ')}`;
+    }
+    onclickAttr = `if(window.handleAffiliateClick){window.handleAffiliateClick(this, event, {provider: '${escapeJsStr(provider)}', marketplace: '${escapeJsStr(marketplace)}', part_number: '${escapeJsStr(partNumber)}', offer_type: '${escapeJsStr(offerType)}', link_type: '${isDirect ? 'DIRECT_OFFER' : 'SEARCH_FALLBACK'}', offer_position: ${posNum}, asin_if_known: '${escapeJsStr(offer.asin || '')}', product_verified: ${isDirect}, page_path: window.location.pathname, section_context: '${escapeJsStr(sectionContext)}'${modelProp}${oemProp}${offerIdProp}${placementProp}${productClassProp}${pageTypeProp}${modelSlugProp}${diagnosisProps}});} `;
   }
 
   // Touch target: every buy/search button is at least 44 px high, so the parts

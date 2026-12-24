@@ -48,6 +48,34 @@
     }
   }
 
+  // Diagnosis context from the interactive start helper. Used only for coarse
+  // non-personal attribution on later searches and affiliate clicks.
+  function activeStartDiagnosisContext() {
+    try {
+      var raw = sessionStorage.getItem('stihl_start_diagnosis_v1');
+      if (!raw) return null;
+      var state = JSON.parse(raw);
+      var startedAt = Number(state && state.started_at);
+      if (!Number.isFinite(startedAt) || Date.now() - startedAt < 0 || Date.now() - startedAt > 30 * 60 * 1000) return null;
+      var clean = function (value, max) {
+        var text = String(value || '').trim();
+        return /^[a-z0-9:_ .+()\/-]+$/i.test(text) ? text.slice(0, max) : null;
+      };
+      var engine = String(state.engine_technology || '').toUpperCase();
+      return {
+        model_slug: state.model_slug ? String(state.model_slug).slice(0, 64) : null,
+        variant: state.variant ? clean(state.variant, 40) : null,
+        diagnosis_symptom: state.diagnosis_symptom ? String(state.diagnosis_symptom).slice(0, 64) : null,
+        diagnosis_cause: state.diagnosis_cause ? String(state.diagnosis_cause).slice(0, 64) : null,
+        diagnosis_part_group: state.diagnosis_part_group ? String(state.diagnosis_part_group).slice(0, 64) : null,
+        engine_technology: ['PETROL_2STROKE', 'M_TRONIC', 'INJECTION'].indexOf(engine) >= 0 ? engine : null,
+        after_diagnosis: true
+      };
+    } catch (e) {
+      return null;
+    }
+  }
+
   function ensureGtag() {
     window.dataLayer = window.dataLayer || [];
     window.gtag = window.gtag || function gtag() {
@@ -108,11 +136,21 @@
     instruction_video_followup_click: true,
     serial_search_after_video: true,
     part_search_after_video: true,
+    start_diagnosis_started: true,
+    start_diagnosis_symptom_selected: true,
+    start_diagnosis_cause_selected: true,
+    start_diagnosis_machine_selected: true,
+    start_diagnosis_part_search: true,
     INSTRUCTION_VIDEO_OPEN: 'instruction_video_open',
     INSTRUCTION_VIDEO_START: 'instruction_video_start',
     INSTRUCTION_VIDEO_FOLLOWUP_CLICK: 'instruction_video_followup_click',
     SERIAL_SEARCH_AFTER_VIDEO: 'serial_search_after_video',
     PART_SEARCH_AFTER_VIDEO: 'part_search_after_video',
+    START_DIAGNOSIS_STARTED: 'start_diagnosis_started',
+    START_DIAGNOSIS_SYMPTOM_SELECTED: 'start_diagnosis_symptom_selected',
+    START_DIAGNOSIS_CAUSE_SELECTED: 'start_diagnosis_cause_selected',
+    START_DIAGNOSIS_MACHINE_SELECTED: 'start_diagnosis_machine_selected',
+    START_DIAGNOSIS_PART_SEARCH: 'start_diagnosis_part_search',
     MACHINE_ADDED: 'machine_added',
     PASSPORT_CREATED: 'passport_created',
     PASSPORT_EXPORTED: 'passport_exported',
@@ -143,6 +181,12 @@
         video_key: params && params.video_key ? String(params.video_key).slice(0, 64) : null,
         video_placement: params && params.video_placement ? String(params.video_placement).slice(0, 64) : null,
         after_video: params && params.after_video === true ? true : undefined,
+        diagnosis_symptom: params && params.diagnosis_symptom ? String(params.diagnosis_symptom).slice(0, 64) : null,
+        diagnosis_cause: params && params.diagnosis_cause ? String(params.diagnosis_cause).slice(0, 64) : null,
+        diagnosis_part_group: params && params.diagnosis_part_group ? String(params.diagnosis_part_group).slice(0, 64) : null,
+        after_diagnosis: params && params.after_diagnosis === true ? true : undefined,
+        variant: params && params.variant ? String(params.variant).slice(0, 40) : null,
+        engine_technology: params && params.engine_technology ? String(params.engine_technology).slice(0, 24) : null,
         has_official_intervals: params && params.has_official_intervals !== undefined ? Boolean(params.has_official_intervals) : undefined,
         visibility_state: document.visibilityState || 'visible'
       };
@@ -240,7 +284,7 @@
     if (pageType !== 'part_detail' && pageType !== 'repair' && pageType !== 'search') {
       var path = String(window.location.pathname || '');
       if (path.indexOf('/onderdeelnummer/') === 0 || path.indexOf('/de/ersatzteilnummer/') === 0) pageType = 'part_detail';
-      else if (path.indexOf('/reparatie/') === 0 || path.indexOf('/reparatur/') === 0 || path.indexOf('/storingen/') === 0 || path.indexOf('/gids/') === 0 || path.indexOf('/de/ratgeber/') === 0) pageType = 'repair';
+      else if (path.indexOf('/reparatie/') === 0 || path.indexOf('/reparatur/') === 0 || path.indexOf('/storingen/') === 0 || path.indexOf('/gids/') === 0 || path.indexOf('/gidsen/') === 0 || path.indexOf('/de/ratgeber/') === 0) pageType = 'repair';
       else pageType = 'search';
     }
     var offerId = info.offer_id || dataset.offerId || info.asin_if_known || '';
@@ -268,6 +312,16 @@
     var marketplace = (data && data.marketplace) || (el && el.dataset && el.dataset.marketplace) || 'amazon.nl';
     var linkType = (data && data.link_type) || ((data && data.offer_type === 'SEARCH_LINK') ? 'SEARCH_FALLBACK' : 'DIRECT_OFFER');
     var fields = window.stihlAffiliateClickFields ? window.stihlAffiliateClickFields(data, el) : {};
+    var diagnosis = activeStartDiagnosisContext() || {};
+    var diagnosisParams = {};
+    if ((data && data.after_diagnosis === true) || activeStartDiagnosisContext()) {
+      diagnosisParams.after_diagnosis = true;
+      if ((data && data.diagnosis_symptom) || diagnosis.diagnosis_symptom) diagnosisParams.diagnosis_symptom = (data && data.diagnosis_symptom) || diagnosis.diagnosis_symptom;
+      if ((data && data.diagnosis_cause) || diagnosis.diagnosis_cause) diagnosisParams.diagnosis_cause = (data && data.diagnosis_cause) || diagnosis.diagnosis_cause;
+      if ((data && data.diagnosis_part_group) || diagnosis.diagnosis_part_group) diagnosisParams.diagnosis_part_group = (data && data.diagnosis_part_group) || diagnosis.diagnosis_part_group;
+      if ((data && data.variant) || diagnosis.variant) diagnosisParams.variant = (data && data.variant) || diagnosis.variant;
+      if ((data && data.engine_technology) || diagnosis.engine_technology) diagnosisParams.engine_technology = (data && data.engine_technology) || diagnosis.engine_technology;
+    }
     return {
       market: marketForClick(marketplace, el),
       locale: localeForPage(),
@@ -278,7 +332,8 @@
       placement: fields.placement || 'primary',
       product_class: fields.product_class || '',
       page_type: fields.page_type || 'search',
-      model: fields.model || (data && data.model) || ''
+      model: fields.model || (data && data.model) || '',
+      ...diagnosisParams
     };
   };
 
@@ -404,13 +459,20 @@
         marketplace = clickFields.marketplace || marketplace;
         market = marketForClick(marketplace, el);
         var videoContext = activeInstructionVideoContext();
+        var diagnosisContext = activeStartDiagnosisContext();
+        var afterDiagnosis = Boolean((data && data.after_diagnosis === true) || diagnosisContext);
+        var diagnosisSymptom = (data && data.diagnosis_symptom) || (diagnosisContext && diagnosisContext.diagnosis_symptom) || null;
+        var diagnosisCause = (data && data.diagnosis_cause) || (diagnosisContext && diagnosisContext.diagnosis_cause) || null;
+        var diagnosisPartGroup = (data && data.diagnosis_part_group) || (diagnosisContext && diagnosisContext.diagnosis_part_group) || null;
+        var diagnosisVariant = (data && data.variant) || (diagnosisContext && diagnosisContext.variant) || null;
+        var diagnosisEngineTech = (data && data.engine_technology) || (diagnosisContext && diagnosisContext.engine_technology) || null;
         var payload = JSON.stringify({
           event_id: eventId,
           provider: clickFields.provider || (data && data.provider) || 'amazon',
           marketplace: marketplace,
           part_number: partNumber,
           model: clickFields.model || modelName,
-          model_slug: (data && data.model_slug) || null,
+          model_slug: (data && data.model_slug) || (diagnosisContext && diagnosisContext.model_slug) || null,
           section_context: sectionContext,
           wave_identifier: (data && data.wave_identifier) || null,
           offer_type: (data && data.offer_type) || 'MANUAL_ASIN',
@@ -436,6 +498,12 @@
           video_key: videoContext ? videoContext.video_key : null,
           video_placement: videoContext ? videoContext.video_placement : null,
           after_video: videoContext ? true : undefined,
+          after_diagnosis: afterDiagnosis ? true : undefined,
+          diagnosis_symptom: diagnosisSymptom,
+          diagnosis_cause: diagnosisCause,
+          diagnosis_part_group: diagnosisPartGroup,
+          variant: diagnosisVariant,
+          engine_technology: diagnosisEngineTech,
           is_test: isTest ? 1 : 0
         });
         if (!isTest && !testMode && typeof window.gtag === 'function') {
@@ -465,6 +533,14 @@
             affiliateGaParams.video_key = videoContext.video_key;
             affiliateGaParams.video_placement = videoContext.video_placement;
             affiliateGaParams.after_video = true;
+          }
+          if (afterDiagnosis) {
+            affiliateGaParams.after_diagnosis = true;
+            if (diagnosisSymptom) affiliateGaParams.diagnosis_symptom = diagnosisSymptom;
+            if (diagnosisCause) affiliateGaParams.diagnosis_cause = diagnosisCause;
+            if (diagnosisPartGroup) affiliateGaParams.diagnosis_part_group = diagnosisPartGroup;
+            if (diagnosisVariant) affiliateGaParams.variant = diagnosisVariant;
+            if (diagnosisEngineTech) affiliateGaParams.engine_technology = diagnosisEngineTech;
           }
           window.gtag('event', 'affiliate_click', affiliateGaParams);
         }

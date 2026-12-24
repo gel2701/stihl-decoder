@@ -12,7 +12,7 @@
 import fs from 'fs';
 import { renderGermanDocument, renderGermanBreadcrumbs, buildGermanJsonLd, renderGermanOfferBlock, resolveGermanOffers, renderHeader as renderGermanHeader, renderFooter as renderGermanFooter } from './GermanLayout.js';
 import { renderPassportHubHtml } from '../IntentPageTemplate.js';
-import { appendInstructionVideoJsonLd, getInstructionVideo, getInstructionVideoForModel, isChainsawVideoModel, renderInstructionVideoTriggerHtml } from '../InstructionVideo.js';
+import { appendInstructionVideoJsonLd, getInstructionVideo, getInstructionVideoForModel, isChainsawVideoModel, isPetrolChainsawForStartVideo, INSTRUCTION_VIDEO_COLD_WARM_START_KEY, INSTRUCTION_VIDEO_START_CAUSES_KEY, renderInstructionVideoTriggerHtml } from '../InstructionVideo.js';
 import { renderPartsListButtonsHtml, PARTS_CONTROLS_SCRIPT_HTML } from '../../parts/PartsListButtons.js';
 import { renderSeoMeta } from '../SeoMeta.js';
 import { PRIMARY_ORIGIN } from '../../config.js';
@@ -390,8 +390,13 @@ function findModelForCompatEntry(entry, database = {}) {
   }) || null;
 }
 
-function resolveGermanSectionsForModel(model, database) {
-  let sections = PartCatalogResolver.getSectionsForModel(model, null, null, database);
+function resolveGermanSectionsForModel(model, database, variantKey = null) {
+  let sections = variantKey
+    ? PartCatalogResolver.getSectionsForModel(model, variantKey, null, database)
+    : PartCatalogResolver.getSectionsForModel(model, null, null, database);
+  if (sections.length === 0 && variantKey) {
+    sections = PartCatalogResolver.getSectionsForModel(model, null, null, database);
+  }
   if (sections.length === 0) {
     const configs = PartCatalogResolver.getConfigurationsForModel(model, database);
     if (configs.length > 0 && configs[0].configuration_key) {
@@ -907,6 +912,19 @@ export function renderGermanModelPage(model, database = {}, options = {}) {
   const isBattery = isBatteryModel(model);
   const isChainsaw = categorySlug === 'kettingzagen' || categorySlug === 'accu-kettingzagen';
   const chainInstructionVideo = isChainsawVideoModel(model) ? getInstructionVideo('chain-selection-stihl') : null;
+  const startInstructionVideo = isPetrolChainsawForStartVideo(model) ? getInstructionVideo(INSTRUCTION_VIDEO_COLD_WARM_START_KEY) : null;
+  const startInstructionVideoSectionHtml = startInstructionVideo
+    ? `<section data-instruction-video-section="model_start_de" aria-label="Instructievideo Kalt- und Warmstart" class="max-w-3xl">
+        ${renderInstructionVideoTriggerHtml({
+          video: startInstructionVideo.key,
+          locale: 'de-DE',
+          placement: 'model_start',
+          variant: 'inline',
+          modelSlug: slug,
+          followUpHref: `/de/ratgeber/stihl-motorsaege-springt-nicht-an/?modell=${encodeURIComponent(slug)}#diagnose`
+        })}
+      </section>`
+    : '';
 
   const verification = getModelVerificationSummary(model);
   const resolvedFields = resolveTechnicalFields({
@@ -1392,6 +1410,7 @@ export function renderGermanModelPage(model, database = {}, options = {}) {
     </section>
 
     ${instructionVideoSectionHtml}
+    ${startInstructionVideoSectionHtml}
 
     <section class="bg-gray-900/60 border border-gray-800 rounded-2xl p-5 space-y-3 text-xs">
       ${productionPeriod ? `<div class="space-y-1">
@@ -1461,6 +1480,9 @@ export function renderGermanModelPage(model, database = {}, options = {}) {
   if (chainInstructionVideo) {
     appendInstructionVideoJsonLd(jsonLdData, { video: chainInstructionVideo.key, locale: 'de-DE' });
   }
+  if (startInstructionVideo) {
+    appendInstructionVideoJsonLd(jsonLdData, { video: startInstructionVideo.key, locale: 'de-DE' });
+  }
 
   const indexableModel = isDeIndexableModel(model);
   return renderGermanDocument({
@@ -1492,12 +1514,27 @@ function getPartDiagramPosition(part) {
  * @param {Object} database
  * @returns {string}
  */
-export function renderGermanModelPartsPage(model, database = {}) {
+export function renderGermanModelPartsPage(model, database = {}, options = {}) {
   const path = getDeModelPartsPath(model);
   const modelPath = getDeModelPath(model);
   const categorySlug = getSafeCategorySlug(model);
-  const sections = resolveGermanSectionsForModel(model, database);
+  const requestedVariant = String(options.variant || '').trim().slice(0, 40);
+  const variantKey = (value) => String(value || '').toLowerCase().replace(/[^a-z0-9]+/g, '');
+  const variantViews = PartCatalogResolver.getVerifiedVariantsForModel(model, database) || [];
+  const selectedVariant = requestedVariant
+    ? (variantViews.find((variant) => variantKey(variant.variant_key) === variantKey(requestedVariant) || variantKey(variant.variant_name) === variantKey(requestedVariant)) || null)
+    : null;
+  const sections = resolveGermanSectionsForModel(model, database, selectedVariant?.variant_key || null);
   const totalParts = sections.reduce((total, section) => total + (section.parts || []).length, 0);
+  const selectedVariantLabel = selectedVariant?.variant_name || selectedVariant?.variant_key || requestedVariant;
+  const variantNoticeHtml = requestedVariant
+    ? `<div class="rounded-2xl border ${selectedVariant ? 'border-orange-500/40 bg-orange-950/20 text-orange-100' : 'border-amber-500/40 bg-amber-950/20 text-amber-100'} p-4 text-xs space-y-2" data-de-variant-selected="${escapeHtml(selectedVariant?.variant_key || requestedVariant)}"${selectedVariant ? '' : ' data-de-variant-unmatched="true"'}>
+        <p>${selectedVariant
+          ? `Diese Ersatzteile sind für die Ausführung <strong class="text-white">${escapeHtml(selectedVariantLabel)}</strong> dokumentiert. Prüfe Typenschild oder Seriennummer deiner Maschine vor der Bestellung.`
+          : `Die Ausführung <strong class="text-white">${escapeHtml(requestedVariant)}</strong> wurde nicht als separate Katalogvariante gefunden. Die Teile unten gelten für das Basismodell; prüfe dein Typenschild.`}</p>
+        <a href="${escapeHtml(path)}" class="inline-flex items-center text-orange-300 hover:underline">Alle Varianten dieser Modellseite anzeigen →</a>
+      </div>`
+    : '';
   const hasCatalogParts = totalParts > 0 || PartCatalogResolver.hasPartsForModel(model, database);
 
   const breadcrumbItems = [
@@ -1517,6 +1554,19 @@ export function renderGermanModelPartsPage(model, database = {}) {
           variant: 'card',
           modelSlug: getSafeModelSlug(model),
           followUpHref: '#de-parts-sections'
+        })}
+      </section>`
+    : '';
+  const startInstructionVideo = isPetrolChainsawForStartVideo(model) ? getInstructionVideo(INSTRUCTION_VIDEO_START_CAUSES_KEY) : null;
+  const startInstructionVideoHtml = startInstructionVideo
+    ? `<section data-instruction-video-section="model_parts_start_de" aria-label="Instructievideo 6 Ursachen bei Startproblemen" class="max-w-3xl">
+        ${renderInstructionVideoTriggerHtml({
+          video: startInstructionVideo.key,
+          locale: 'de-DE',
+          placement: 'model_parts_start',
+          variant: 'inline',
+          modelSlug: getSafeModelSlug(model),
+          followUpHref: `/de/ratgeber/stihl-motorsaege-springt-nicht-an/?modell=${encodeURIComponent(getSafeModelSlug(model))}${requestedVariant ? `&variante=${encodeURIComponent(selectedVariantLabel)}` : ''}#diagnose`
         })}
       </section>`
     : '';
@@ -1592,6 +1642,7 @@ export function renderGermanModelPartsPage(model, database = {}) {
     </section>
 
     ${chainInstructionVideoHtml}
+    ${variantNoticeHtml}
 
     <section class="bg-gray-900/60 border border-gray-800 rounded-2xl p-4 space-y-1 text-2xs text-gray-300">
       <p>${escapeHtml(t('parts.diagramHint'))}</p>
@@ -1600,6 +1651,8 @@ export function renderGermanModelPartsPage(model, database = {}) {
       <p class="text-amber-300/90" data-psl-compat-note="true">Ein gemerktes Teil ist nie automatisch kompatibel; maßgeblich sind die belegten Fitments. Merken und Beobachten bleibt lokal auf diesem Gerät.</p>
       <p class="text-gray-500 border-t border-gray-800 pt-2"><strong class="text-gray-300">${escapeHtml(t('glossary.title'))}:</strong> ${escapeHtml(t('glossary.body'))}</p>
     </section>
+
+    ${startInstructionVideoHtml}
 
     <div id="de-parts-sections" class="space-y-2 scroll-mt-20">
       ${sectionsHtml}
@@ -1617,6 +1670,9 @@ export function renderGermanModelPartsPage(model, database = {}) {
   });
   if (chainInstructionVideo) {
     appendInstructionVideoJsonLd(jsonLdData, { video: chainInstructionVideo.key, locale: 'de-DE' });
+  }
+  if (startInstructionVideo) {
+    appendInstructionVideoJsonLd(jsonLdData, { video: startInstructionVideo.key, locale: 'de-DE' });
   }
 
   const indexableParts = isDeIndexableModel(model) && hasCatalogParts;
@@ -2189,6 +2245,8 @@ export function renderGermanPassportPage(database = {}) {
   });
   appendInstructionVideoJsonLd(jsonLdData, { locale: 'de-DE' });
   appendInstructionVideoJsonLd(jsonLdData, { video: 'chain-selection-stihl', locale: 'de-DE' });
+  appendInstructionVideoJsonLd(jsonLdData, { video: INSTRUCTION_VIDEO_COLD_WARM_START_KEY, locale: 'de-DE' });
+  appendInstructionVideoJsonLd(jsonLdData, { video: INSTRUCTION_VIDEO_START_CAUSES_KEY, locale: 'de-DE' });
   const alternates = isDeIndexApproved()
     ? { 'nl-NL': '/stihl-paspoort/', 'de-DE': path }
     : null;

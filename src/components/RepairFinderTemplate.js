@@ -28,6 +28,7 @@ import { getSafeCategorySlug, getSafeModelPath, getSafeModelPartsPath } from '..
 import { resolveRepairDriveProfile, REPAIR_DRIVE_PROFILES } from '../driveClassification.js';
 import { getDeModelPath, getDeModelPartsPath, isDePublishedModel } from '../i18n/dePublication.js';
 import { getAllRepairAuthorityEntries, getRepairAuthorityEntriesForModel } from '../repair/RepairAuthorityCatalog.js';
+import { isPetrolChainsawForStartVideo } from './InstructionVideo.js';
 
 function escapeHtml(value) {
   return String(value ?? '')
@@ -230,6 +231,21 @@ export function renderRepairFinderHtml(database = {}, {
   const driveBadgeLabel = driveInfo
     ? (isGerman ? driveInfo.label_de : driveInfo.label_nl)
     : (isGerman ? 'Unbekannter Antrieb' : 'Onbekende aandrijving');
+
+  const startDiagnosisBase = isGerman ? '/de/ratgeber/stihl-motorsaege-springt-nicht-an/' : '/gidsen/stihl-kettingzaag-start-niet/';
+  const showStartDiagnosisCta = Boolean(selectedModel && isPetrolChainsawForStartVideo(selectedModel));
+  const startDiagnosisCtaHtml = showStartDiagnosisCta
+    ? `<div class="bg-gray-900/70 border border-orange-500/35 rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3 text-xs" data-start-diagnosis-cta="true">
+        <div class="space-y-1">
+          <span class="text-2xs uppercase tracking-wide font-bold text-orange-400">${isGerman ? 'Startdiagnose' : 'Startdiagnose'}</span>
+          <p class="text-gray-200 leading-relaxed">${isGerman
+            ? `Passende, nachweislich kompatible Teile und sichere Prüfschritte für STIHL ${escapeHtml(selectedModel.model_name)} in der interaktiven Diagnosehilfe.`
+            : `Bijpassende, aantoonbaar compatibele onderdelen en veilige controles voor STIHL ${escapeHtml(selectedModel.model_name)} in de interactieve diagnosehulp.`}</p>
+        </div>
+        <a href="${startDiagnosisBase}?${isGerman ? 'modell' : 'model'}=${encodeURIComponent(selectedSlug)}#diagnose" class="inline-flex items-center justify-center min-h-[44px] px-4 py-2.5 rounded-xl bg-orange-600 hover:bg-orange-500 text-white font-bold whitespace-nowrap transition">${isGerman ? 'Diagnosehilfe öffnen →' : 'Open de diagnosehulp →'}</a>
+      </div>`
+    : '';
+  const startDiagnosisOverviewLink = `<a href="${startDiagnosisBase}#diagnose" class="inline-flex items-center gap-2 rounded-xl border border-orange-500/30 bg-orange-950/20 px-4 py-3 text-xs font-bold text-orange-300 hover:border-orange-500/60 hover:underline" data-start-diagnosis-cta="overview">${isGerman ? 'Motorsäge springt nicht an? Zur interaktiven Startdiagnose →' : 'Kettingzaag start niet? Naar de interactieve startdiagnose →'}</a>`;
 
   const guidedTriagePayload = selectedModel && filteredSymptoms.length > 0
     ? filteredSymptoms.map((s) => ({
@@ -695,6 +711,8 @@ export function renderRepairFinderHtml(database = {}, {
           </div>
         </section>
 
+        <div class="flex justify-center">${startDiagnosisOverviewLink}</div>
+
         <section class="bg-gray-900/60 border border-gray-800 rounded-2xl p-5 space-y-4 text-xs" data-repair-authority-hub="wave9c">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <h2 class="text-lg font-bold text-white">${isGerman ? '15 kuratierte STIHL Reparatur-Ratgeber' : '15 uitgebreide STIHL reparatiegidsen'}</h2>
@@ -769,6 +787,7 @@ export function renderRepairFinderHtml(database = {}, {
       </div>
     </section>
 
+    ${startDiagnosisCtaHtml}
     ${diagnosticsBlock}
   `;
 
