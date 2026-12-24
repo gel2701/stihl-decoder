@@ -20,3 +20,24 @@ for (const [prefix, title] of [['', 'Kettingzaag reinigen & onderhouden'], ['/de
     });
   }
 }
+
+for (const [path, title, button] of [
+  ['/onderhoud-accessoires/', 'STIHL Onderhoud & accessoires', 'Zoeken'],
+  ['/de/pflege-zubehoer/', 'STIHL Pflege & Zubehör', 'Suchen']
+]) {
+  test(`Maintenance accessories catalog ${path} exact search and mobile layout`, async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    const res = await page.goto(path);
+    expect(res.status()).toBe(200);
+    expect(res.headers()['x-robots-tag']).toContain('noindex');
+    await expect(page.getByRole('heading', { name: title, exact: true })).toBeVisible();
+    await expect(page.locator('[data-cleaning-product]')).toHaveCount(3);
+    await expect(page.locator('#product-07825168607 a[rel*="sponsored"]')).toHaveCount(0);
+    await page.locator('#accessory-query').fill('0782 516 8004');
+    await page.getByRole('button', { name: button, exact: true }).click();
+    await expect(page.locator('[data-cleaning-product]')).toHaveCount(1);
+    await expect(page.locator('#product-07825168004')).toBeVisible();
+    await expect(page.locator('#product-07825168004 a[rel*="sponsored"]')).toHaveCount(0);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1)).toBe(true);
+  });
+}

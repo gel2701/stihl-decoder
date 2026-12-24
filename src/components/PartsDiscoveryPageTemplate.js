@@ -24,6 +24,7 @@ import { PRIMARY_ORIGIN } from '../config.js';
 import { getSafeModelPath, getSafeModelPartsPath } from '../publicationRules.js';
 import { isPartIndexable, getIndexablePartEntry } from '../seo/PartIndexationRegistry.js';
 import { getPartAffiliateOffers } from '../search/IntelligentPartsSearchEngine.js';
+import { findMaintenanceAccessory, ACCESSORIES_NL_PATH } from '../maintenance/AccessoryCatalog.js';
 import { renderMultiMarketplaceButtonsHtml } from './MarketplaceButtons.js';
 import { appendInstructionVideoJsonLd, getInstructionVideoCopy, INSTRUCTION_VIDEO_START_CAUSES_KEY, renderInstructionVideoTriggerHtml } from './InstructionVideo.js';
 import {
@@ -54,6 +55,7 @@ function formatPublicSectionName(sectionName, fallback = 'Algemeen') {
 export function renderPartsDiscoveryPageHtml(query = '', database = {}, baseUrl = PRIMARY_ORIGIN, options = {}) {
   const rawQuery = (typeof query === 'string' ? query : '').trim();
   const canonicalUrl = `${baseUrl}/onderdelen/`;
+  const accessoryMatch = /^[\d\s.-]+$/.test(rawQuery) ? findMaintenanceAccessory(rawQuery) : null;
 
   const breadcrumbs = [
     { name: 'Home', url: '/' },
@@ -265,6 +267,10 @@ export function renderPartsDiscoveryPageHtml(query = '', database = {}, baseUrl 
       <p class="text-sm text-gray-300 leading-relaxed">
         Zoek direct in de canonieke STIHL-onderdelencatalogus. Ondersteunt 11-cijferige onderdeelnummers (compact of met spaties), modelnamen, categorieën en technische componenten.
       </p>
+
+      <a href="/onderhoud-accessoires/" class="inline-flex min-h-[44px] items-center text-orange-300 font-semibold text-sm hover:underline">Onderhoud &amp; accessoires →</a>
+
+      ${accessoryMatch && !accessoryMatch.canonicalPart ? `<p class="text-sm text-gray-200 rounded-xl bg-gray-900 border border-gray-700 p-3">Dit artikel staat in de aparte onderhoudscatalogus. <a class="text-orange-300 font-semibold underline" href="${ACCESSORIES_NL_PATH}?q=${accessoryMatch.partNumber}#product-${accessoryMatch.partNumber}">${escapePartsHtml(accessoryMatch.name)} bekijken</a>.</p>` : ''}
 
       <!-- Search Form -->
       <form action="/onderdelen/" method="GET" class="pt-2" id="parts-search-form">
