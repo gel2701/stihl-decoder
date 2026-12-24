@@ -38,6 +38,11 @@ const PHASE130_LIVE_DIR = path.resolve(projectRoot, argValue('phase130-checkpoin
 const PHASE130_SOURCE_DIR = path.resolve(projectRoot, argValue('phase130-source-checkpoints', 'output/phase130/checkpoints'));
 const PHASE131_LIVE_DIR = path.resolve(projectRoot, argValue('phase131-checkpoints', 'output/phase131/live_checkpoints'));
 const PHASE132_LIVE_DIR = path.join(projectRoot, 'output', 'phase132', 'live_checkpoints');
+// Phase 138: additional checkpoint directories whose parts already have a
+// valid investigation result and must never be re-searched.
+const EXTRA_CHECKPOINT_DIRS = String(argValue('extra-checkpoints', ''))
+  .split(',').map(value => value.trim()).filter(Boolean)
+  .map(value => path.resolve(projectRoot, value));
 const MAX_D = Math.max(0, Number(argValue('max-d', '700')) || 700);
 const PER_MODEL = Math.max(0, Number(argValue('per-model', '70')) || 70);
 const CORE_REQUESTED_MODELS = ['ms_210', 'ms_261', 'ms_362', 'ms_440', 'ms_461', 'ms_500i', 'ms_660', 'ms_880', 'bg_86', 'br_500', 'br_600', 'fs_240', 'fs_460'];
@@ -99,7 +104,7 @@ if (fs.existsSync(PHASE129_LIVE_DIR)) {
 // Existing Phase 130 source checkpoints and Phase 130–131 live checkpoints
 // already contain a valid investigation result (completed or resumable open).
 const existingAnyCheckpoint = new Set([...existingPhase129Complete, ...existingPhase130]);
-for (const dir of [PHASE130_SOURCE_DIR, PHASE131_LIVE_DIR, PHASE132_LIVE_DIR]) {
+for (const dir of [PHASE130_SOURCE_DIR, PHASE131_LIVE_DIR, PHASE132_LIVE_DIR, ...EXTRA_CHECKPOINT_DIRS]) {
   if (!fs.existsSync(dir)) continue;
   for (const fileName of fs.readdirSync(dir)) {
     if (fileName.endsWith('.json')) existingAnyCheckpoint.add(norm(fileName.replace(/\.json$/, '')));

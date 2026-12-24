@@ -1,0 +1,161 @@
+{
+  "part_number": "42247068804",
+  "planned_at": "2026-12-24T00:01:09.621Z",
+  "plan": [
+    "4224 706 8804"
+  ],
+  "marketplaces": {
+    "EBAY_NL:NL": {
+      "planned_queries": [
+        {
+          "query": "4224 706 8804",
+          "status": "DONE",
+          "attempts": 1,
+          "last_attempt_at": "2026-12-24T00:43:05.922Z",
+          "completed_at": "2026-12-24T00:43:06.849Z"
+        }
+      ],
+      "answered_queries": [
+        "4224 706 8804"
+      ],
+      "open_queries": 0,
+      "api_calls": 1,
+      "raw_results": 1,
+      "client_passed": 1,
+      "client_rejected": 0,
+      "client_rejection_reasons": {},
+      "rejected_items": [],
+      "items_seen": 0,
+      "errors": [],
+      "last_error": null,
+      "last_attempt_at": "2026-12-24T00:43:05.922Z"
+    },
+    "EBAY_NL:DE": {
+      "planned_queries": [
+        {
+          "query": "4224 706 8804",
+          "status": "DONE",
+          "attempts": 1,
+          "last_attempt_at": "2026-12-24T00:43:06.849Z",
+          "completed_at": "2026-12-24T00:43:07.824Z"
+        }
+      ],
+      "answered_queries": [
+        "4224 706 8804"
+      ],
+      "open_queries": 0,
+      "api_calls": 1,
+      "raw_results": 1,
+      "client_passed": 1,
+      "client_rejected": 0,
+      "client_rejection_reasons": {},
+      "rejected_items": [],
+      "items_seen": 0,
+      "errors": [],
+      "last_error": null,
+      "last_attempt_at": "2026-12-24T00:43:06.849Z"
+    },
+    "EBAY_DE:DE": {
+      "planned_queries": [
+        {
+          "query": "4224 706 8804",
+          "status": "DONE",
+          "attempts": 1,
+          "last_attempt_at": "2026-12-24T00:43:07.824Z",
+          "completed_at": "2026-12-24T00:43:08.858Z"
+        }
+      ],
+      "answered_queries": [
+        "4224 706 8804"
+      ],
+      "open_queries": 0,
+      "api_calls": 1,
+      "raw_results": 0,
+      "client_passed": 0,
+      "client_rejected": 0,
+      "client_rejection_reasons": {},
+      "rejected_items": [],
+      "items_seen": 0,
+      "errors": [],
+      "last_error": null,
+      "last_attempt_at": "2026-12-24T00:43:07.824Z"
+    },
+    "EBAY_DE:NL": {
+      "planned_queries": [
+        {
+          "query": "4224 706 8804",
+          "status": "DONE",
+          "attempts": 1,
+          "last_attempt_at": "2026-12-24T00:43:08.858Z",
+          "completed_at": "2026-12-24T00:43:09.942Z"
+        }
+      ],
+      "answered_queries": [
+        "4224 706 8804"
+      ],
+      "open_queries": 0,
+      "api_calls": 1,
+      "raw_results": 0,
+      "client_passed": 0,
+      "client_rejected": 0,
+      "client_rejection_reasons": {},
+      "rejected_items": [],
+      "items_seen": 0,
+      "errors": [],
+      "last_error": null,
+      "last_attempt_at": "2026-12-24T00:43:08.858Z"
+    }
+  },
+  "candidates": {
+    "active": [],
+    "review": [],
+    "rejected": [
+      {
+        "part_number": "42247068804",
+        "marketplace": "EBAY_NL",
+        "vendor": "ALL",
+        "item_id": "v1|227009806041|0",
+        "title": "OEM Rubber Ring Stihl TS800 Disc Cutter - 4224 706 8804",
+        "mpn": "4224 706 8801",
+        "reason": "validation_failed",
+        "primary_reason": "CONFLICTING_MPN",
+        "reason_codes": [
+          "CONFLICTING_MPN",
+          "CONTRADICTORY_MATCH"
+        ],
+        "match_type": "CONTRADICTORY_MATCH",
+        "status": "REJECTED"
+      }
+    ]
+  },
+  "complete": true,
+  "decision": "REJECT",
+  "phase130_rank": null,
+  "phase130_impressions": null,
+  "phase130_clicks": null,
+  "phase130_priority_band": "D",
+  "phase130_focus_model": "ts_800",
+  "phase130_rationale": "Phase 132 expanded STIHL model-fitment queue (TS_800); maintenance/wear part; fits 2 STIHL models",
+  "phase130_selected_at": "2026-12-24T00:01:09.621Z",
+  "phase132_rank": null,
+  "phase132_priority_band": "D",
+  "status": "COMPLETED_LIVE",
+  "mode": "exact",
+  "updated_at": "2026-12-24T00:43:10.318Z",
+  "phase130_batch_id": "batch_01",
+  "phase130_live_updated_at": "2026-12-24T00:43:10.318Z",
+  "phase130_live": {
+    "timestamp": "2026-12-24T00:43:10.318Z",
+    "batch_id": "batch_01",
+    "api_calls_this_attempt": 4,
+    "search_calls": 4,
+    "get_item_calls": 1,
+    "total_calls": 5,
+    "raw_results": 2,
+    "client_passed": 2,
+    "client_rejected": 0,
+    "evidence_enriched": 1,
+    "evidence_reused": 0,
+    "errors": []
+  }
+}
