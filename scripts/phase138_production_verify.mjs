@@ -12,6 +12,10 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { sameCommercialEbayOffer } from '../src/affiliate/EbayOfferStore.js';
+import { selectPublishableEbayOffer } from '../src/affiliate/EbayAffiliateProvider.js';
+import { consolidateOffersForDisplay } from '../src/search/IntelligentPartsSearchEngine.js';
+
+process.env.EBAY_EPN_CAMPAIGN_ID ||= '5339245312';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
@@ -179,6 +183,20 @@ async function main() {
   async function checkTask(task) {
     const res = await fetchTextTimed(task.url);
     const html = res.text;
+    const marketCode = task.deliveryCountry;
+    const marketLocale = marketCode === 'DE' ? 'de-DE' : 'nl-NL';
+    // Project the stored archive through the same production publication and
+    // display-consolidation functions the page uses. This explains a hidden
+    // expected item by existing rules only (never relaxes a gate).
+    const projectedByNumeric = new Map();
+    for (const raw of archiveOffers) {
+      if (norm(raw.part_number) !== task.part || !confirmedDelivery(raw, marketCode)) continue;
+      const published = selectPublishableEbayOffer(raw, task.part, { market: marketCode });
+      if (published) projectedByNumeric.set(numericItem(raw.item_id), published);
+    }
+    const publishableForMarket = [...projectedByNumeric.values()];
+    const consolidatedProjection = consolidateOffersForDisplay(publishableForMarket, { locale: marketLocale });
+    const projectedAlternativeCount = (consolidatedProjection.alternative_offers || []).length;
     const anchors = [...html.matchAll(/<a\b[^>]*\bhref="([^"]+)"[^>]*>/gi)].map((m) => ({ href: m[1].replace(/&amp;/g, '&'), tag: m[0] }));
     const ebayAnchors = anchors.filter((a) => /https:\/\/www\.ebay\.(?:nl|de)\/itm\//i.test(a.href));
     const displayed = [];
@@ -203,18 +221,29 @@ async function main() {
     const numericSet = new Set(displayed.map((link) => link.item_numeric));
     const uniqueDisplayedLinks = [...new Map(displayed.map((link) => [link.item_numeric, link])).values()];
     const renderedSellers = new Set([...html.matchAll(/Verk(?:oper|\u00e4ufer):\s*([^<\n]+)/gi)].map((m) => m[1].trim().toLowerCase()).filter(Boolean));
+    // Existing display rule: one primary button plus at most three compact
+    // alternatives on the page. A visible page with four eBay links is full.
+    const atAlternativeDisplayCap = displayed.length >= 4 || projectedAlternativeCount > 3;
     const expectedVisible = task.expected.map((exp) => {
       const visible = numericSet.has(exp.item_numeric);
-      const expectedOffers = archiveByPartItem.get(`${task.part}|${exp.item_numeric}`) || [];
-      const sameSellerOnPage = !visible && Boolean(String(exp.seller_name || '').trim()) && renderedSellers.has(String(exp.seller_name || '').trim().toLowerCase()) && displayed.length > 0;
+      const projected = projectedByNumeric.get(exp.item_numeric) || null;
       let suppressedCommercialDuplicate = false;
-      if (!visible) {
+      if (!visible && projected) {
         for (const displayedId of numericSet) {
-          const displayedOffers = archiveByPartItem.get(`${task.part}|${displayedId}`) || [];
-          if (expectedOffers.some((a) => displayedOffers.some((b) => sameCommercialEbayOffer(a, b)))) { suppressedCommercialDuplicate = true; break; }
+          const displayedProjected = projectedByNumeric.get(displayedId);
+          if (displayedProjected && sameCommercialEbayOffer(projected, displayedProjected)) { suppressedCommercialDuplicate = true; break; }
         }
       }
-      return { ...exp, visible, suppressed_as_same_seller_equivalent: sameSellerOnPage, suppressed_as_commercial_duplicate: suppressedCommercialDuplicate, is_primary: displayed[0]?.item_numeric === exp.item_numeric };
+      const publishable = Boolean(projected);
+      const suppressedAlternativeDisplayCap = !visible && !suppressedCommercialDuplicate && publishable && atAlternativeDisplayCap;
+      const notPublishable = !visible && !suppressedCommercialDuplicate && !suppressedAlternativeDisplayCap && !publishable;
+      return {
+        ...exp, visible,
+        suppressed_as_commercial_duplicate: suppressedCommercialDuplicate,
+        suppressed_as_alternative_display_cap: suppressedAlternativeDisplayCap,
+        _not_publishable: notPublishable,
+        is_primary: displayed[0]?.item_numeric === exp.item_numeric
+      };
     });
     let commercialDuplicatePairs = 0;
     for (let i = 0; i < uniqueDisplayedLinks.length; i += 1) {
@@ -227,7 +256,8 @@ async function main() {
     const robotsMatch = html.match(/<meta[^>]+name="robots"[^>]+content="([^"]+)"/i);
     const failureReasons = [];
     if (res.status !== 200) failureReasons.push(`HTTP_${res.status}`);
-    if (expectedVisible.some((e) => !e.visible && !e.suppressed_as_same_seller_equivalent && !e.suppressed_as_commercial_duplicate)) failureReasons.push('EXPECTED_ITEM_NOT_VISIBLE');
+    if (expectedVisible.some((e) => e._not_publishable)) failureReasons.push('EXPECTED_ITEM_NOT_PUBLISHABLE');
+    if (expectedVisible.some((e) => !e.visible && !e.suppressed_as_commercial_duplicate && !e.suppressed_as_alternative_display_cap && !e._not_publishable)) failureReasons.push('EXPECTED_ITEM_NOT_VISIBLE');
     if (displayed.some((l) => !l.host_correct)) failureReasons.push('HOST_MISMATCH');
     if (displayed.some((l) => !l.tracking_correct)) failureReasons.push('TRACKING_INVALID');
     if (displayed.some((l) => !l.badge_present)) failureReasons.push('MARKETPLACE_BADGE_MISSING');
@@ -239,9 +269,9 @@ async function main() {
       status: res.status, ms: res.ms, bytes: res.bytes,
       item_link_count: displayed.length, unique_displayed_item_ids: [...numericSet],
       displayed_links: displayed.map(({ _archive_candidates, ...l }) => l),
-      expected_items: expectedVisible,
+      expected_items: expectedVisible.map(({ _not_publishable, ...e }) => e),
       all_expected_items_visible: expectedVisible.every((e) => e.visible),
-      all_expected_items_covered: expectedVisible.every((e) => e.visible || e.suppressed_as_same_seller_equivalent || e.suppressed_as_commercial_duplicate),
+      all_expected_items_covered: expectedVisible.every((e) => e.visible || e.suppressed_as_commercial_duplicate || e.suppressed_as_alternative_display_cap),
       commercial_duplicate_pairs_displayed: commercialDuplicatePairs,
       robots: robotsMatch ? robotsMatch[1] : null,
       in_nl_sitemap: nlParts.has(task.part), in_de_sitemap: deParts.has(task.part),
@@ -288,7 +318,11 @@ async function main() {
     failed_pages: pageFailures.length,
     expected_items_total: pageChecks.reduce((n, r) => n + r.expected_items.length, 0),
     expected_items_visible: pageChecks.reduce((n, r) => n + r.expected_items.filter((e) => e.visible).length, 0),
-    expected_items_covered: pageChecks.reduce((n, r) => n + r.expected_items.filter((e) => e.visible || e.suppressed_as_same_seller_equivalent || e.suppressed_as_commercial_duplicate).length, 0),
+    expected_items_covered: pageChecks.reduce((n, r) => n + r.expected_items.filter((e) => e.visible || e.suppressed_as_commercial_duplicate || e.suppressed_as_alternative_display_cap).length, 0),
+    expected_items_suppressed_commercial_duplicate: pageChecks.reduce((n, r) => n + r.expected_items.filter((e) => e.suppressed_as_commercial_duplicate).length, 0),
+    expected_items_suppressed_alternative_display_cap: pageChecks.reduce((n, r) => n + r.expected_items.filter((e) => e.suppressed_as_alternative_display_cap).length, 0),
+    expected_items_not_publishable: pageChecks.reduce((n, r) => n + r.expected_items.length, 0)
+      - pageChecks.reduce((n, r) => n + r.expected_items.filter((e) => e.visible || e.suppressed_as_commercial_duplicate || e.suppressed_as_alternative_display_cap).length, 0),
     total_ebay_anchors: pageChecks.reduce((n, r) => n + r.item_link_count, 0),
     wrong_host_links: pageChecks.reduce((n, r) => n + r.displayed_links.filter((l) => !l.host_correct).length, 0),
     invalid_tracking_links: pageChecks.reduce((n, r) => n + r.displayed_links.filter((l) => !l.tracking_correct).length, 0),
