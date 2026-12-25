@@ -113,11 +113,15 @@ test('Wave 10L: run 51758446258 is registered as PUBLISHED (PR #509) and blocks 
   assert.equal(record.recorded_at, '2026-12-25T09:06:55.452Z', 'the original execution timestamp is preserved');
   assert.ok(Date.parse(record.updated_at) > Date.parse(record.recorded_at));
 
+  // EBAY_DAILY_RUN_OUTCOME.json is the latest-run mirror and is overwritten by
+  // the next legitimate daily run. Assert only internal consistency with the
+  // immutable ledger; the historical assertions above stay on the ledger.
   const outcomeDoc = JSON.parse(fs.readFileSync(path.join(root, 'output/dual-market/EBAY_DAILY_RUN_OUTCOME.json'), 'utf8'));
-  assert.equal(outcomeDoc.record.run_id, RUN_ID);
-  assert.equal(outcomeDoc.record.outcome, 'COMMERCIAL_RUN_COMPLETED');
-  assert.equal(outcomeDoc.record.publication_status, 'PUBLISHED');
-  assert.equal(outcomeDoc.record.pr_number, 509);
+  const mirrored = ledger.records.find(entry => String(entry.run_id) === String(outcomeDoc.record.run_id));
+  assert.ok(mirrored, 'EBAY_DAILY_RUN_OUTCOME.json must mirror a record that exists in the ledger');
+  assert.equal(outcomeDoc.record.outcome, mirrored.outcome);
+  assert.equal(outcomeDoc.record.publication_status, mirrored.publication_status);
+  assert.equal(outcomeDoc.record.pr_number, mirrored.pr_number);
 
   const failed = ledger.records.find(entry => String(entry.run_id) === '51547521458');
   assert.equal(failed.outcome, 'FAILED');
