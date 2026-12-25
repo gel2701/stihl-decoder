@@ -16,6 +16,8 @@ import { renderCleaningMaintenanceProductsHtml } from '../CleaningMaintenancePro
 import { appendInstructionVideoJsonLd, getInstructionVideo, getInstructionVideoForModel, isChainsawVideoModel, isPetrolChainsawForStartVideo, INSTRUCTION_VIDEO_COLD_WARM_START_KEY, INSTRUCTION_VIDEO_START_CAUSES_KEY, renderInstructionVideoTriggerHtml } from '../InstructionVideo.js';
 import { renderPartsListButtonsHtml, PARTS_CONTROLS_SCRIPT_HTML } from '../../parts/PartsListButtons.js';
 import { renderSeoMeta } from '../SeoMeta.js';
+import { renderOfficialManualsSection } from '../OfficialManuals.js';
+import { formatOfficialManualFieldValue } from '../../officialManualLabels.js';
 import { PRIMARY_ORIGIN } from '../../config.js';
 import { escapeHtml, translate } from '../../i18n/index.js';
 import { collectGermanPilotStats } from '../../i18n/dePilotStats.js';
@@ -494,14 +496,32 @@ function buildGermanSpecRows(model, database, precomputedPublicFields = null) {
     add('carb_l_setting', 'model.carbL');
     add('carb_la_setting', 'model.carbLA');
     add('fuel_tank_l', 'model.fuelTank', (value, unit) => `${value} ${unit || 'l'}`);
+    add('fuel_tank_ml', 'model.fuelTank', (value) => `${value} ml`);
     add('oil_mix_ratio', 'model.oilMix');
     add('starter_rope_spec', 'model.starterRope');
   }
   if (isChainsaw) {
     add('oil_tank_l', 'model.oilTank', (value, unit) => `${value} ${unit || 'l'}`);
+    add('oil_tank_ml', 'model.oilTank', (value) => `${value} ml`);
     add('oil_pump_feed_rate', 'model.oilPump');
     add('chain_pitch', 'model.chainPitch');
     add('chain_gauge_mm', 'model.chainGauge', (value, unit) => `${value} ${unit || 'mm'}`);
+  }
+  add('drive_source', 'model.driveSource', (value) => formatOfficialManualFieldValue('drive_source', value, 'de'));
+  add('drive_mechanism', 'model.driveMechanism', (value) => formatOfficialManualFieldValue('drive_mechanism', value, 'de'));
+  add('engine_type', 'model.engineType', (value) => formatOfficialManualFieldValue('engine_type', value, 'de'));
+  if (isPetrol) {
+    add('engine_configuration', 'model.engineConfiguration', (value) => formatOfficialManualFieldValue('engine_configuration', value, 'de'));
+    add('fuel_min_octane_ron', 'model.fuelMinOctane', (value) => formatOfficialManualFieldValue('fuel_min_octane_ron', value, 'de'));
+    add('fuel_max_ethanol_percent', 'model.fuelMaxEthanol', (value) => formatOfficialManualFieldValue('fuel_max_ethanol_percent', value, 'de'));
+  }
+  if (isChainsaw) add('guide_bar_lengths_cm', 'model.guideBarLengths', (value) => formatOfficialManualFieldValue('guide_bar_lengths_cm', value, 'de'));
+  if (categorySlug === 'heggenscharen' || categorySlug === 'heggensnoeiers' || String(model.category || '').toLowerCase().includes('hegg')) {
+    add('blade_length_mm', 'model.bladeLength', (value) => formatOfficialManualFieldValue('blade_length_mm', value, 'de'));
+  }
+  if (categorySlug === 'bladblazers' || categorySlug === 'nevelspuiten') {
+    add('air_velocity_m_s', 'model.airVelocity', (value) => formatOfficialManualFieldValue('air_velocity_m_s', value, 'de'));
+    add('air_flow_m3_h', 'model.airFlow', (value) => formatOfficialManualFieldValue('air_flow_m3_h', value, 'de'));
   }
   if (isBattery) add('battery_system', 'model.batterySystem');
   if (isBattery || !isPetrol) add('voltage_v', 'model.voltage', (value, unit) => `${value} ${unit || 'V'}`);
@@ -526,12 +546,23 @@ function renderSpecCards(rows) {
   if (rows.length === 0) {
     return `<p class="text-xs text-gray-400">${escapeHtml(t('model.noSpecs'))}</p>`;
   }
-  return `<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 text-xs">${rows.map(row => `
+  return `<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 text-xs">${rows.map(row => {
+    const metaParts = [
+      row.state?.sourceDocumentTitle,
+      row.state?.sourceDocumentId,
+      row.state?.sourcePages && row.state.sourcePages.length > 1
+        ? `S. ${row.state.sourcePages[0]}–${row.state.sourcePages[row.state.sourcePages.length - 1]}`
+        : (row.state?.sourcePage ? `S. ${row.state.sourcePage}` : null),
+      row.state?.sourceRevision ? `Rev. ${row.state.sourceRevision}` : null,
+      row.state?.sourceLanguage ? `Sprache ${String(row.state.sourceLanguage).toUpperCase()}` : null
+    ].filter(Boolean);
+    return `
     <div class="bg-gray-900/60 p-4 rounded-xl border border-gray-800 space-y-1">
       <span class="text-gray-400 block">${escapeHtml(row.label)}:</span>
       <span class="text-sm font-bold text-white">${escapeHtml(row.value)}</span>
-      ${row.state?.sourceDocumentTitle ? `<p class="text-3xs text-gray-400 pt-1 border-t border-gray-800/70">${escapeHtml(getDePublicStatusLabel(row.state.evidence_status))} · ${escapeHtml(row.state.sourceDocumentTitle)}</p>` : ''}
-    </div>`).join('')}</div>`;
+      ${metaParts.length > 0 ? `<p class="text-3xs text-gray-400 pt-1 border-t border-gray-800/70">${row.state?.evidence_status ? `${escapeHtml(getDePublicStatusLabel(row.state.evidence_status))} · ` : ''}${escapeHtml(metaParts.join(' · '))}</p>` : ''}
+    </div>`;
+  }).join('')}</div>`;
 }
 
 function renderGermanConflictCards(model, publicFields = {}) {
@@ -1097,6 +1128,8 @@ export function renderGermanModelPage(model, database = {}, options = {}) {
       <p class="text-2xs text-gray-500 leading-relaxed">${escapeHtml(t('model.specsSourceNote'))}</p>
       ${productionPeriod ? `<p class="text-xs text-gray-400">${escapeHtml(t('model.productionPeriod'))}: <span class="text-gray-200 font-semibold">${escapeHtml(productionPeriod)}</span></p>` : ''}
     </section>
+
+    ${renderOfficialManualsSection({ model, database, locale: 'de' })}
 
     ${buyable.length > 0 ? `
     <section class="bg-gray-900 border border-orange-500/30 rounded-2xl p-5 space-y-3" data-de-model-buyable="${buyable.length}">

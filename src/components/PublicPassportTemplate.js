@@ -11,6 +11,7 @@ import { getPublicEvidenceFactsForModel, buildPublicTechnicalSpecs } from '../pu
 import { getSafeModelPath, getSafeModelPartsPath, getSafeCategorySlug, getFuelDriveLabel } from '../publicationRules.js';
 import { PartCatalogResolver } from '../parts/PartCatalogResolver.js';
 import { buildModelRecommendations, renderPassportRecommendationSlotsHtml } from '../modelRecommendations.js';
+import { formatOfficialManualValueWithUnit } from '../officialManualLabels.js';
 
 function escapeHtml(str) {
   return String(str ?? '')
@@ -194,6 +195,22 @@ export function renderPublicPassportHtml(record, database = {}, baseUrl = 'https
   if (resolvedSeriesCode) specItems.push(['Typeserie', `${resolvedSeriesCode}`]);
   if (techSpecs.chain_pitch) specItems.push(['Kettingsteek', `${techSpecs.chain_pitch}`]);
   if (techSpecs.battery_system) specItems.push(['Accusysteem', `${techSpecs.battery_system}${techSpecs.voltage_v ? ` (${techSpecs.voltage_v}V)` : ''}`]);
+  for (const [field, label] of [
+    ['fuel_tank_ml', 'Brandstoftank'],
+    ['oil_tank_ml', 'Kettingolietank'],
+    ['drive_source', 'Aandrijvingsbron (officiële handleiding)'],
+    ['drive_mechanism', 'Aandrijvingsmechanisme'],
+    ['engine_type', 'Motortype'],
+    ['engine_configuration', 'Motorconfiguratie'],
+    ['guide_bar_lengths_cm', 'Zaagbladlengtes'],
+    ['blade_length_mm', 'Snijgarnituurlengte'],
+    ['air_velocity_m_s', 'Luchtsnelheid'],
+    ['air_flow_m3_h', 'Luchtdoorzet']
+  ]) {
+    if (techSpecs[field] === undefined || techSpecs[field] === null || techSpecs[field] === '') continue;
+    const formatted = formatOfficialManualValueWithUnit(field, techSpecs[field], field === 'fuel_tank_ml' || field === 'oil_tank_ml' ? 'ml' : null, 'nl');
+    if (formatted) specItems.push([label, formatted]);
+  }
 
   const passportSeoMeta = renderSeoMeta({
     title: `STIHL ${modelTitle} — Gedeeld Machinepaspoort | STIHLDecoder`,
