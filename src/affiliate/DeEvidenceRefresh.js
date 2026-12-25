@@ -518,6 +518,10 @@ export function mergeNewerGermanEvidence(baseOffers, incomingOffers) {
 
   for (const offer of incoming) {
     if (!offer || typeof offer !== 'object') continue;
+    // Wave 10M: only EBAY_DE records may carry German delivery proof. Older
+    // refresh branches also contained touched EBAY_NL records with stale
+    // German fields; those are never adopted (nor do they change NL facts).
+    if (String(offer.marketplace || offer.marketplace_id || '').toUpperCase() !== DE_MARKETPLACE) continue;
     const itemId = String(offer.item_id || '');
     const part = toPartKey(offer.part_number);
     if (!itemId || !part) continue;
@@ -535,6 +539,10 @@ export function mergeNewerGermanEvidence(baseOffers, incomingOffers) {
 
   const offers = base.map((offer) => {
     if (!offer || typeof offer !== 'object') return offer;
+    if (String(offer.marketplace || offer.marketplace_id || '').toUpperCase() !== DE_MARKETPLACE) {
+      unknown += 1;
+      return offer;
+    }
     const key = germanEvidenceKey(offer);
     const candidate = best.get(key);
     if (!candidate) {

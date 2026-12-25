@@ -233,7 +233,8 @@ export const currentProductionSuites = [
   'tests/wave10j_recovery_safety.test.js',
   'tests/wave10k_quota_guard.test.js',
   'tests/serial1_official_range_integration.test.js',
-  'tests/wave10l_measured_commercial_scaling.test.js'
+  'tests/wave10l_measured_commercial_scaling.test.js',
+  'tests/wave10m_commercial_coverage_acceleration.test.js'
 ];
 
 export const SUITE_DURATION_HINTS_MS = {

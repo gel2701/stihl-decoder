@@ -55,6 +55,8 @@ const rootDir = path.resolve(__dirname, '..');
 
 export const DEFAULT_STORE_PATH = path.join(rootDir, 'data', 'affiliate', 'ebay_offers.json');
 export const REFRESH_REPORT_PATH = path.join(rootDir, 'data', 'affiliate', 'de4c_refresh_report.json');
+export const RETRY_DEFER_DAYS = 3;
+const RETRY_DEFER_MS = RETRY_DEFER_DAYS * 24 * 60 * 60 * 1000;
 
 function positiveInt(value, fallback = null) {
   const number = Number(value);
@@ -80,7 +82,10 @@ export function parseArgs(argv = []) {
     perDay: 'auto',
     queriesPerPart: MAX_QUERIES_PER_PART,
     delayMs: positiveInt(process.env.DE_REFRESH_DELAY_MS, 0) ?? 0,
-    partNumbers: []
+    partNumbers: [],
+    previousReportPath: process.env.DE_REFRESH_PREVIOUS_REPORT
+      ? path.resolve(process.env.DE_REFRESH_PREVIOUS_REPORT)
+      : null
   };
   for (const raw of argv) {
     if (raw === '--apply') args.apply = true;
@@ -100,6 +105,9 @@ export function parseArgs(argv = []) {
     else if (raw.startsWith('--part=')) {
       const part = toPartKey(raw.slice('--part='.length));
       if (part) args.partNumbers.push(part);
+    }
+    else if (raw.startsWith('--previous-report=')) {
+      args.previousReportPath = path.resolve(raw.slice('--previous-report='.length));
     }
   }
   return args;
@@ -167,43 +175,84 @@ export function buildRefreshQueryPlan(offers, maxQueries = MAX_QUERIES_PER_PART)
       ? offer.shipping_evidence_de.query.trim()
       : ''))
     .filter(Boolean);
+  // Wave 10M: offers that were originally proven by a seller-scoped sweep
+  // carry `deliveryCountry:DE,sellers:{name}` in their evidence filter. The
+  // refresh must repeat that seller filter; without it the listing is drowned
+  // out (for example 649 STIHL items for one seller) and never returns.
+  const sellerScoped = extractSellerScopedEvidence(list);
+  const titleQuery = part ? buildDeTitleQuery(first.title, part) : '';
 
   const byStrategy = {
-    previous: original,
-    part: formatted ? [formatted] : [],
-    gtin: gtinValid ? [gtin] : [],
-    'stihl-part': part ? [`STIHL ${part}`] : [],
-    dashed: dashed ? [dashed] : [],
-    title: part ? [buildDeTitleQuery(first.title, part)].filter(Boolean) : [],
-    'part-raw': part ? [part] : []
+    previous: original.map(query => ({ query })),
+    'seller-part': sellerScoped && (formatted || part) ? [{ query: formatted || part, seller: sellerScoped.seller }] : [],
+    'seller-previous': sellerScoped
+      ? sellerScoped.queries.slice(0, 2).map(query => ({ query, seller: sellerScoped.seller }))
+      : [],
+    part: formatted ? [{ query: formatted }] : [],
+    gtin: gtinValid ? [{ query: gtin }] : [],
+    'stihl-part': part ? [{ query: `STIHL ${part}` }] : [],
+    'seller-title': sellerScoped && titleQuery ? [{ query: titleQuery, seller: sellerScoped.seller }] : [],
+    dashed: dashed ? [{ query: dashed }] : [],
+    title: titleQuery ? [{ query: titleQuery }] : [],
+    'part-raw': part ? [{ query: part }] : []
   };
 
   const ordered = [];
   const seen = new Set();
   for (const strategy of REFRESH_QUERY_STRATEGIES) {
     for (const raw of byStrategy[strategy] || []) {
-      const query = String(raw || '').trim();
-      const key = query.toLowerCase();
+      const item = raw && typeof raw === 'object' ? raw : { query: raw };
+      const query = String(item.query || '').trim();
+      const seller = item.seller ? String(item.seller).trim() : null;
+      const key = `${seller || ''}|${query.toLowerCase()}`;
       if (!query || seen.has(key)) continue;
       seen.add(key);
-      ordered.push({ strategy, query });
+      ordered.push(seller ? { strategy, query, seller } : { strategy, query });
     }
   }
 
   const limit = Math.max(1, Math.min(MAX_QUERIES_PER_PART, Math.floor(Number(maxQueries) || MAX_QUERIES_PER_PART)));
-  return selectRefreshQueries(ordered, limit);
+  const mandatory = sellerScoped ? ['seller-part', 'part', 'gtin', 'title'] : MANDATORY_REFRESH_STRATEGIES;
+  return selectRefreshQueries(ordered, limit, mandatory);
+}
+
+/**
+ * Finds the seller filter of the offer evidence, when present.
+ * @param {Array<Object>} offers
+ * @returns {{seller: string, queries: string[], offer_count: number}|null}
+ */
+export function extractSellerScopedEvidence(offers) {
+  const counts = new Map();
+  for (const offer of (Array.isArray(offers) ? offers : [])) {
+    const evidence = offer && offer.shipping_evidence_de;
+    if (!evidence || typeof evidence !== 'object') continue;
+    const match = /sellers:\{([^}]+)\}/.exec(String(evidence.filter || ''));
+    const seller = match ? match[1].trim() : '';
+    if (!seller) continue;
+    const existing = counts.get(seller) || { seller, queries: [], offer_count: 0 };
+    existing.offer_count += 1;
+    const query = String(evidence.query || '').trim();
+    if (query && !existing.queries.includes(query)) existing.queries.push(query);
+    counts.set(seller, existing);
+  }
+  const list = [...counts.values()].sort((a, b) => b.offer_count - a.offer_count || a.seller.localeCompare(b.seller));
+  return list[0] || null;
 }
 
 /**
  * The variants in descending order of yield. `previous` is the query that
  * already returned a listing of this part; the part, GTIN and title variants
- * identify the part itself; the remaining rungs are alternate spellings.
+ * identify the part itself; the seller-scoped variants repeat a proven seller
+ * filter; the remaining rungs are alternate spellings.
  */
 export const REFRESH_QUERY_STRATEGIES = Object.freeze([
   'previous',
+  'seller-part',
+  'seller-previous',
   'part',
   'gtin',
   'stihl-part',
+  'seller-title',
   'dashed',
   'title',
   'part-raw'
@@ -230,11 +279,12 @@ export const MANDATORY_REFRESH_STRATEGIES = Object.freeze(['part', 'gtin', 'titl
  * @param {number} limit
  * @returns {Array<{ strategy: string, query: string }>}
  */
-export function selectRefreshQueries(ordered, limit) {
+export function selectRefreshQueries(ordered, limit, mandatoryStrategies = MANDATORY_REFRESH_STRATEGIES) {
   const list = Array.isArray(ordered) ? ordered.slice() : [];
   const cap = Math.max(1, Math.min(MAX_QUERIES_PER_PART, Math.floor(Number(limit) || MAX_QUERIES_PER_PART)));
   const selected = list.slice(0, cap);
-  const isMandatory = entry => MANDATORY_REFRESH_STRATEGIES.includes(entry.strategy);
+  const mandatory = Array.isArray(mandatoryStrategies) ? mandatoryStrategies : MANDATORY_REFRESH_STRATEGIES;
+  const isMandatory = entry => mandatory.includes(entry.strategy);
   const missing = list.slice(cap).filter(isMandatory);
 
   for (let index = selected.length - 1; index >= 0 && missing.length > 0; index -= 1) {
@@ -285,12 +335,47 @@ export async function runGermanEvidenceRefresh(options = {}) {
   }
 
   const summaryBefore = summarizeGermanEvidence(doc.offers, { now, windowDays });
+  const previousReport = options.previousReport && typeof options.previousReport === 'object'
+    ? options.previousReport
+    : null;
+  const previousRetryState = previousReport && previousReport.retry_state && typeof previousReport.retry_state === 'object'
+    ? previousReport.retry_state
+    : {};
   const plan = planGermanEvidenceRefresh(doc.offers, {
     now,
     windowDays,
     maxParts: options.maxParts ?? null,
     partNumbers: options.partNumbers || []
   });
+  // Wave 10M: a part that returned no listing after all query variants was
+  // retried every single day and consumed the full budget. Defer those parts
+  // for three days via the durable retry_state in the previous refresh report
+  // (the offer records themselves stay untouched).
+  const dueTotalBeforeDeferral = plan.verify.length;
+  const deferredParts = [];
+  if (Object.keys(previousRetryState).length > 0) {
+    plan.verify = plan.verify.filter((entry) => {
+      const state = previousRetryState[entry.part_number];
+      const until = Date.parse(state && state.defer_until ? state.defer_until : '');
+      if (Number.isFinite(until) && until > now) {
+        deferredParts.push(entry.part_number);
+        return false;
+      }
+      return true;
+    });
+  }
+  plan.parts_due_total = dueTotalBeforeDeferral;
+  plan.parts_deferred = deferredParts.length;
+  plan.parts_due = plan.verify.length;
+  plan.offers_due = plan.verify.reduce((sum, entry) => sum + (Array.isArray(entry.offers) ? entry.offers.length : 0), 0);
+  const carryPreviousRetryState = () => {
+    const carried = {};
+    for (const [part, state] of Object.entries(previousRetryState)) {
+      const until = Date.parse(state && state.defer_until ? state.defer_until : '');
+      if (Number.isFinite(until) && until > now) carried[part] = state;
+    }
+    return carried;
+  };
   // The backlog is spread over the days that are left before the earliest
   // proof expires, so a daily run clears the 30-day cliff instead of facing it.
   let capacity = planGermanRefreshCapacity(plan, {
@@ -317,6 +402,8 @@ export async function runGermanEvidenceRefresh(options = {}) {
     plan: {
       parts_total: plan.parts_total,
       parts_due: plan.parts_due,
+      parts_due_total: plan.parts_due_total ?? plan.parts_due,
+      parts_deferred: plan.parts_deferred || 0,
       parts_reused: plan.parts_fresh,
       offers_due: plan.offers_due,
       parts_planned: capacity.parts_planned,
@@ -331,6 +418,7 @@ export async function runGermanEvidenceRefresh(options = {}) {
       api_errors: 0,
       rate_limited: false
     },
+    retry_state: carryPreviousRetryState(),
     parts: [],
     notes: []
   };
@@ -338,6 +426,9 @@ export async function runGermanEvidenceRefresh(options = {}) {
   const finish = (status) => {
     report.status = status;
     if (status === 'NO_WORK') report.notes.push('Geen enkel Duits bewijs is aan verversing toe; niets aangepast.');
+    if (report.plan.parts_deferred > 0) {
+      report.notes.push(`${report.plan.parts_deferred} onderdeel(en) zonder teruggeziene aanbieding zijn ${RETRY_DEFER_DAYS} dagen uitgesteld via retry_state; hun oude bewijs blijft ongewijzigd en verlopen bewijs blijft verlopen.`);
+    }
     if (status === 'BLOCKED_NO_CREDENTIALS') {
       report.notes.push('Geen eBay-API-toegang: bestaand bewijs blijft ongewijzigd en verlopen bewijs wordt niet als actueel gepresenteerd.');
     }
@@ -420,6 +511,7 @@ export async function runGermanEvidenceRefresh(options = {}) {
       german_buy_links: entry.german_buy_links ?? entry.offers.length,
       queries: [],
       query_strategies: [],
+      query_details: [],
       outcome: 'NOT_CHECKED',
       items_refreshed: 0,
       items_not_returned: entry.offers.length,
@@ -433,17 +525,20 @@ export async function runGermanEvidenceRefresh(options = {}) {
     // work for a part with several listings and nothing is counted twice.
     let outstanding = entry.offers.slice();
 
-    for (const query of queries) {
+    for (const queryEntry of queryPlan) {
+      const query = queryEntry.query;
       if (budgetUsed >= budget.limit || outstanding.length === 0) break;
       if (delayMs > 0 && report.results.api_calls > 0) await sleep(delayMs);
       budgetUsed += 1;
       report.results.api_calls += 1;
       partResult.queries.push(query);
+      partResult.query_details.push({ query, strategy: queryEntry.strategy, seller: queryEntry.seller || null });
       const answer = await client.searchPartSummariesForDelivery({
         partNumber: entry.part_number,
         country: 'DE',
         marketplace: 'EBAY_DE',
         query,
+        seller: queryEntry.seller || 'ALL',
         limit: 100
       });
 
@@ -485,6 +580,20 @@ export async function runGermanEvidenceRefresh(options = {}) {
     if (partResult.items_refreshed > 0) report.results.parts_refreshed += 1;
     report.plan.parts_checked += 1;
     report.parts.push(partResult);
+    const previousRetry = previousRetryState[partResult.part_number] || null;
+    if (partResult.items_not_returned > 0 && (partResult.outcome === 'NOT_RETURNED' || partResult.outcome === 'PARTIAL')) {
+      report.retry_state[partResult.part_number] = {
+        failures: Math.max(0, Number(previousRetry && previousRetry.failures) || 0) + 1,
+        defer_until: new Date(now + RETRY_DEFER_MS).toISOString(),
+        last_attempt_at: new Date(now).toISOString(),
+        last_outcome: partResult.outcome,
+        queries_tried: partResult.queries.length,
+        seller_scoped: partResult.query_details.some(detail => Boolean(detail.seller)),
+        items_not_returned: partResult.items_not_returned
+      };
+    } else if (partResult.outcome !== 'API_ERROR' && partResult.outcome !== 'RATE_LIMITED') {
+      delete report.retry_state[partResult.part_number];
+    }
     if (stoppedByRateLimit) break;
   }
   report.plan.parts_remaining = Math.max(0, plan.parts_due - report.results.parts_refreshed);
@@ -531,6 +640,17 @@ async function main() {
   const args = parseArgs(process.argv.slice(2));
   if (process.env.EBAY_ENABLED !== 'false') process.env.EBAY_ENABLED = 'true';
 
+  let previousReport = null;
+  if (args.previousReportPath) {
+    try {
+      if (fs.existsSync(args.previousReportPath)) {
+        previousReport = JSON.parse(fs.readFileSync(args.previousReportPath, 'utf8'));
+      }
+    } catch (error) {
+      console.error(`DE-4C previous report ignored: ${error.message}`);
+    }
+  }
+
   let report;
   try {
     report = await runGermanEvidenceRefresh({
@@ -543,7 +663,8 @@ async function main() {
       queriesPerPart: args.queriesPerPart,
       delayMs: args.delayMs,
       partNumbers: args.partNumbers,
-      reportPath: args.reportPath
+      reportPath: args.reportPath,
+      previousReport
     });
   } catch (error) {
     console.error(`DE-4C evidence refresh: ${error.message}`);

@@ -46,7 +46,7 @@ on:
       budget:
         description: 'Maximaal aantal eBay Browse-calls in deze run'
         required: false
-        default: '1200'
+        default: '1800'
       per_day:
         description: "'auto' spreidt de achterstand over de resterende dagen; 'all' ververser alles wat due is"
         required: false
@@ -75,7 +75,7 @@ jobs:
       EBAY_CLIENT_SECRET: ${{ secrets.EBAY_CLIENT_SECRET }}
       EBAY_EPN_CAMPAIGN_ID: ${{ secrets.EBAY_EPN_CAMPAIGN_ID }}
       DE_REFRESH_WINDOW_DAYS: ${{ github.event.inputs.window_days || '28' }}
-      DE_REFRESH_MAX_API_CALLS: ${{ github.event.inputs.budget || '1200' }}
+      DE_REFRESH_MAX_API_CALLS: ${{ github.event.inputs.budget || '1800' }}
       DE_REFRESH_PER_DAY: ${{ github.event.inputs.per_day || 'auto' }}
       DE_REFRESH_QUERIES_PER_PART: ${{ github.event.inputs.queries_per_part || '6' }}
       DE_REFRESH_DELAY_MS: '200'
@@ -105,19 +105,29 @@ jobs:
             node scripts/de4e_carry_over_evidence.mjs \
               --from="$RUNNER_TEMP/open-refresh-store.json" \
               --apply
+            if git show FETCH_HEAD:data/affiliate/de4c_refresh_report.json > "$RUNNER_TEMP/previous-refresh-report.json" 2>/dev/null; then
+              echo 'Vorig verversingsrapport gevonden; retry_state wordt meegenomen.'
+            else
+              rm -f "$RUNNER_TEMP/previous-refresh-report.json"
+            fi
           else
             echo 'Geen openstaande verversingsbranch; niets over te dragen.'
           fi
 
       - name: Refresh the German delivery evidence
         run: |
-          node scripts/de4c_refresh_de_evidence.mjs \
-            --apply \
-            --window-days="$DE_REFRESH_WINDOW_DAYS" \
-            --budget="$DE_REFRESH_MAX_API_CALLS" \
-            --per-day="$DE_REFRESH_PER_DAY" \
-            --queries-per-part="$DE_REFRESH_QUERIES_PER_PART" \
+          args=(
+            --apply
+            --window-days="$DE_REFRESH_WINDOW_DAYS"
+            --budget="$DE_REFRESH_MAX_API_CALLS"
+            --per-day="$DE_REFRESH_PER_DAY"
+            --queries-per-part="$DE_REFRESH_QUERIES_PER_PART"
             --delay-ms="$DE_REFRESH_DELAY_MS"
+          )
+          if [ -f "$RUNNER_TEMP/previous-refresh-report.json" ]; then
+            args+=(--previous-report="$RUNNER_TEMP/previous-refresh-report.json")
+          fi
+          node scripts/de4c_refresh_de_evidence.mjs "${args[@]}"
 
       - name: Audit the committed evidence
         run: node scripts/de4c_evidence_audit.mjs
@@ -136,7 +146,9 @@ jobs:
             'usable_after: ' + r.evidence_after.usable + '/' + r.evidence_after.total,
             'next_expiry_after: ' + r.evidence_after.next_expiry,
             'parts_planned: ' + r.plan.parts_planned,
+            'parts_deferred: ' + (r.plan.parts_deferred || 0),
             'parts_remaining: ' + r.plan.parts_remaining,
+            'retry_state_parts: ' + Object.keys(r.retry_state || {}).length,
             'parts_per_day_required: ' + r.capacity.parts_per_day_required,
             'parts_per_day_sustainable: ' + r.capacity.parts_per_day_sustainable,
             'days_left: ' + r.capacity.days_left,
@@ -166,8 +178,11 @@ jobs:
             exit 1
           }
 
-          if git diff --quiet -- data/affiliate/ebay_offers.json; then
-            echo 'Geen nieuw bewijs in deze run; er is geen PR nodig.' | tee -a "$GITHUB_STEP_SUMMARY"
+          # Wave 10M: a fruitless run changes no offer record, but its report
+          # holds the new three-day retry_state. Commit report-only changes too,
+          # otherwise the next run loads the old report and retries at once.
+          if git diff --quiet -- data/affiliate/ebay_offers.json data/affiliate/de4c_refresh_report.json; then
+            echo 'Geen nieuw bewijs of retry_state in deze run; er is geen PR nodig.' | tee -a "$GITHUB_STEP_SUMMARY"
             exit 0
           fi
 
