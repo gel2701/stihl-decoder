@@ -719,6 +719,7 @@ export function collectDatabaseMonitorStats(database = {}, options = {}) {
   // publication gate below is the exact function the eBay provider uses, so this
   // number equals what a visitor can really click.
   const ebayPublishedRows = [];
+  let ebayPublishedCountryUnionParts = null;
   if (ebayActiveRows) {
     const seenPublished = new Set();
     const pubApiClient = new EbayBrowseApiClient({
@@ -734,6 +735,18 @@ export function collectDatabaseMonitorStats(database = {}, options = {}) {
       seenPublished.add(key);
       ebayPublishedRows.push(offer);
     }
+    // Wave 10L: publication is market-specific. An offer that is only proven
+    // and published for Germany (DE) is a real direct buy link, not a
+    // discrepancy against the dual-market union. Count the union of the NL and
+    // DE publication gates here so the published count is measured on the same
+    // country basis as country_union_unique_parts.
+    ebayPublishedCountryUnionParts = new Set();
+    for (const marketCode of ['NL', 'DE']) {
+      for (const offer of selectPublishableMarketEbayRows(ebayActiveRows, marketCode, { apiClient: pubApiClient })) {
+        const pn = normalizePartKey(offer.part_number);
+        if (pn) ebayPublishedCountryUnionParts.add(pn);
+      }
+    }
   }
   const ebayPublishedOffers = ebayActiveRows ? ebayPublishedRows.length : null;
   const ebayPublishedMarketplaceCounts = ebayActiveRows
@@ -742,9 +755,9 @@ export function collectDatabaseMonitorStats(database = {}, options = {}) {
   const ebayPublishedUniqueParts = ebayActiveRows
     ? new Set(ebayPublishedRows.map((offer) => normalizePartKey(offer.part_number)))
     : null;
-  const publishedBuyableParts = amazonActiveUniqueParts && ebayPublishedUniqueParts
-    ? new Set([...amazonActiveUniqueParts, ...ebayPublishedUniqueParts])
-    : (amazonActiveUniqueParts || ebayPublishedUniqueParts || null);
+  const publishedBuyableParts = amazonActiveUniqueParts && ebayPublishedCountryUnionParts
+    ? new Set([...amazonActiveUniqueParts, ...ebayPublishedCountryUnionParts])
+    : (amazonActiveUniqueParts || ebayPublishedCountryUnionParts || null);
 
   let uniquePartsWithBuyOption = null;
   if (amazonActiveUniqueParts && ebayActiveUniqueParts) {

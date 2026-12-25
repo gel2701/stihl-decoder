@@ -1,0 +1,78 @@
+{
+  "schema_version": "wave10l-production-baseline-v1",
+  "captured_at": "2026-12-25T15:51:51.020Z",
+  "production_commit": "95d4604c23f12130e7878bb91a3ef96c3e4ee47c",
+  "deployed_at": "2026-12-25T15:49:12.431Z",
+  "environment": "production",
+  "database": {
+    "connected": true,
+    "persistent": true,
+    "path_type": "persistent_disk",
+    "analytics_schema_ready": true,
+    "schema_version": 4,
+    "last_error": null
+  },
+  "buyable_generated_at": "2026-12-25T15:49:12.039Z",
+  "active_offers_total": 19023,
+  "ebay_active_offers": 15423,
+  "amazon_active_offers": 3600,
+  "unique_buyable_parts": 8436,
+  "ebay_unique_parts": 7135,
+  "amazon_unique_parts": 2180,
+  "nl_buyable_parts": 7733,
+  "de_buyable_parts": 4647,
+  "both_markets_parts": 3944,
+  "nl_only_parts": 3789,
+  "de_only_parts": 703,
+  "ebay_store_path_type": "PERSISTENT_STORE",
+  "market_breakdown": {
+    "nl": {
+      "unique_parts": 7733,
+      "amazon_unique_parts": 2180,
+      "amazon_offers": 3596,
+      "ebay_unique_parts": 6353,
+      "ebay_offers": 13684
+    },
+    "de": {
+      "unique_parts": 4647,
+      "amazon_unique_parts": 1672,
+      "amazon_offers": 1678,
+      "ebay_unique_parts": 3262,
+      "ebay_offers": 4704
+    },
+    "overlap": {
+      "country_union_unique_parts": 8436,
+      "both_countries_unique_parts": 3944,
+      "nl_only_unique_parts": 3789,
+      "de_only_unique_parts": 703
+    },
+    "cross_border": {
+      "ebay_nl_confirmed_to_de": 838,
+      "ebay_de_confirmed_to_nl": 4616,
+      "ebay_dual_market_offers": 3974,
+      "ebay_cross_market_projected_offers": 425,
+      "amazon_de_confirmed_to_nl": 1958,
+      "amazon_dual_market_offers": 2129
+    }
+  },
+  "combined_coverage_before_fix": {
+    "store_unique_parts_with_buy_option": 8436,
+    "published_unique_parts_with_buy_option": 7733,
+    "country_union_unique_parts": 8436,
+    "discrepancy_parts": 703
+  },
+  "coverage_window_outcome_before_fix": "RELEASE_PENDING",
+  "delta_vs_wave10k_baseline": {
+    "baseline_captured_at": "2026-12-25T00:40:46.113Z",
+    "active_offers_total": 119,
+    "ebay_active_offers": 119,
+    "amazon_active_offers": 0,
+    "unique_buyable_parts": 10,
+    "ebay_unique_parts": 14,
+    "nl_buyable_parts": 2,
+    "de_buyable_parts": 106,
+    "both_markets_parts": 98,
+    "nl_only_parts": -96,
+    "de_only_parts": 8
+  }
+}
