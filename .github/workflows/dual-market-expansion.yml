@@ -171,6 +171,10 @@ jobs:
               --base=data/affiliate/ebay_offers.json \
               --incoming="$INCOMING" \
               --out=data/affiliate/ebay_offers.json
+            OUTCOME_FILE=$(find "$DEST" -type f -name 'EBAY_DAILY_RUN_OUTCOME.json' | head -n 1 || true)
+            if [ -n "$OUTCOME_FILE" ] && [ -f "$OUTCOME_FILE" ]; then
+              node scripts/import_failed_ebay_run_outcomes.mjs "$OUTCOME_FILE"
+            fi
           done
 
       - name: Run Dual Market Affiliate Expansion (NL 1017AB + DE 10115)
@@ -282,6 +286,7 @@ jobs:
             output/dual-market/DAILY_COMMERCIAL_REPORT.md
             output/dual-market/COMMERCIAL_SEARCH_QUEUES.json
             output/dual-market/coverage.json
+            output/dual-market/EBAY_DAILY_RUN_OUTCOME.json
             data/affiliate/ebay_offers.json
           retention-days: 14
 

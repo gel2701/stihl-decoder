@@ -193,9 +193,13 @@ export class EbayBrowseApiClient {
     this.bulkToken = this.mockToken;
     this.bulkTokenExpiry = this.mockToken ? Infinity : 0;
     this.bulkTokenError = null;
-    this.tokenEndpoint = 'https://api.ebay.com/identity/v1/oauth2/token';
-    this.browseApiEndpoint = 'https://api.ebay.com/buy/browse/v1/item_summary/search';
-    this.itemDetailEndpoint = 'https://api.ebay.com/buy/browse/v1/item';
+    // Wave 10J: optional endpoint overrides let the regression test exercise
+    // the real request/parse paths against a local simulated eBay API without
+    // spending live quota. Production keeps the official endpoints by default.
+    this.tokenEndpoint = options.tokenEndpoint ?? process.env.EBAY_OAUTH_TOKEN_ENDPOINT ?? 'https://api.ebay.com/identity/v1/oauth2/token';
+    this.browseApiEndpoint = options.browseApiEndpoint ?? process.env.EBAY_BROWSE_API_ENDPOINT ?? 'https://api.ebay.com/buy/browse/v1/item_summary/search';
+    this.itemDetailEndpoint = options.itemDetailEndpoint ?? process.env.EBAY_ITEM_ENDPOINT ?? 'https://api.ebay.com/buy/browse/v1/item';
+    this.rateLimitEndpoint = options.rateLimitEndpoint ?? process.env.EBAY_RATE_LIMIT_ENDPOINT ?? 'https://api.ebay.com/developer/analytics/v1_beta/rate_limit/';
     this.cachedAccessToken = this.mockToken;
     this.tokenExpiry = this.mockToken ? Infinity : 0;
     this.lastQueryAt = 0;
@@ -987,7 +991,7 @@ export class EbayBrowseApiClient {
     if (!token) return { ...base, error: this.lastAuthError || 'OAuth token unavailable.' };
     try {
       this.countHttp('rate_limit');
-      const response = await this.fetchFn('https://api.ebay.com/developer/analytics/v1_beta/rate_limit/', {
+      const response = await this.fetchFn(this.rateLimitEndpoint, {
         headers: { Authorization: `Bearer ${token}` }
       });
       base.http_status = Number(response.status) || null;

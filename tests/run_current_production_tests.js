@@ -226,7 +226,11 @@ export const currentProductionSuites = [
   'tests/instruction_video_integration.test.js',
   'tests/cleaning_maintenance_products.test.js',
   'tests/start_diagnosis_integration.test.js',
-  'tests/wave10i_commercial_production_acceptance.test.js'
+  'tests/official_stihl_manuals.test.js',
+  'tests/wave10i_commercial_production_acceptance.test.js',
+  'tests/wave10j_queues_simulated.test.js',
+  'tests/wave10j_recovery_safety.test.js',
+  'tests/wave10k_quota_guard.test.js'
 ];
 
 export const SUITE_DURATION_HINTS_MS = {

@@ -281,6 +281,36 @@ const CONFLICT_FIELDS = new Set(['match_type', 'mpn', 'gtin', 'title']);
 const isEmptyValue = (value) =>
   value === undefined || value === null || value === '' || (Array.isArray(value) && value.length === 0);
 
+// Wave 10J: a later batch may be older than the stored state when a failed run
+// artifact is recovered or when parallel branches touch the same offer. Keep
+// the newest valid evidence per country; never downgrade a confirmed market
+// with older proof or overwrite a newer observation with stale listing data.
+const parseOfferTimestamp = (value) => {
+  const parsed = Date.parse(String(value || ''));
+  return Number.isFinite(parsed) ? parsed : null;
+};
+const nlOfferConfirmed = (offer) => Boolean(offer && (offer.ships_to_nl === true || offer.shipping_status === SHIPPING_STATUS.CONFIRMED));
+const deOfferConfirmed = (offer) => Boolean(offer && (offer.ships_to_de === true || String(offer.shipping_status_de || '') === DE_SHIPPING_STATUS.CONFIRMED));
+const nlOfferEvidenceTs = (offer) => parseOfferTimestamp(offer?.last_shipping_verified_nl)
+  ?? parseOfferTimestamp(offer?.shipping_evidence?.confirmed_at)
+  ?? parseOfferTimestamp(offer?.shipping_evidence?.checked_at);
+const deOfferEvidenceTs = (offer) => parseOfferTimestamp(offer?.last_shipping_verified_de)
+  ?? parseOfferTimestamp(offer?.shipping_evidence_de?.confirmed_at)
+  ?? parseOfferTimestamp(offer?.shipping_evidence_de?.checked_at);
+const NL_MARKET_FIELDS = new Set([
+  'ships_to_nl', 'shipping_status', 'shipping_evidence', 'shipping_cost_nl',
+  'shipping_destinations_nl', 'last_shipping_verified_nl', 'affiliate_url_nl'
+]);
+const DE_MARKET_FIELDS = new Set([
+  'ships_to_de', 'shipping_status_de', 'shipping_evidence_de', 'shipping_cost_de',
+  'shipping_destinations_de', 'last_shipping_verified_de', 'affiliate_url_de', 'de_activation'
+]);
+const OBSERVATION_FIELDS = new Set([
+  'item_price', 'title', 'mpn', 'gtin', 'brand', 'seller_name', 'condition',
+  'package_class', 'product_evidence', 'affiliate_url', 'item_url',
+  'itemAffiliateWebUrl', 'cross_market_source_marketplace'
+]);
+
 const isSameEvidence = (left, right) => {
   try {
     return JSON.stringify(left) === JSON.stringify(right);
@@ -312,11 +342,40 @@ export function mergeEbayOfferRecord(previous, incoming, now = new Date().toISOS
   }
 
   const record = { ...previous };
+  const previousNlConfirmed = nlOfferConfirmed(previous);
+  const incomingNlConfirmed = nlOfferConfirmed(incoming);
+  const previousDeConfirmed = deOfferConfirmed(previous);
+  const incomingDeConfirmed = deOfferConfirmed(incoming);
+  const previousNlTs = nlOfferEvidenceTs(previous);
+  const incomingNlTs = nlOfferEvidenceTs(incoming);
+  const previousDeTs = deOfferEvidenceTs(previous);
+  const incomingDeTs = deOfferEvidenceTs(incoming);
+  const protectNl = previousNlConfirmed && (
+    !incomingNlConfirmed
+    || (previousNlTs !== null && (incomingNlTs === null || incomingNlTs < previousNlTs))
+  );
+  const protectDe = previousDeConfirmed && (
+    !incomingDeConfirmed
+    || (previousDeTs !== null && (incomingDeTs === null || incomingDeTs < previousDeTs))
+  );
+  const previousCheckedTs = parseOfferTimestamp(previous.checked_at);
+  const incomingCheckedTs = parseOfferTimestamp(incoming.checked_at);
+  const staleObservation = previousCheckedTs !== null
+    && incomingCheckedTs !== null
+    && incomingCheckedTs < previousCheckedTs;
   for (const [field, value] of Object.entries(incoming)) {
     if (field === 'related_part_numbers') continue;
     if (field === 'first_seen_at') continue;
     if (isEmptyValue(value)) continue;
     const stored = previous[field];
+    if (field === 'checked_at') {
+      if (previousCheckedTs !== null && incomingCheckedTs !== null && incomingCheckedTs <= previousCheckedTs) continue;
+      record[field] = value;
+      continue;
+    }
+    if (protectNl && NL_MARKET_FIELDS.has(field)) continue;
+    if (protectDe && DE_MARKET_FIELDS.has(field)) continue;
+    if (staleObservation && OBSERVATION_FIELDS.has(field) && !isEmptyValue(stored)) continue;
     if ((field === 'ships_to_nl' || field === 'ships_to_de') && stored === true && value === false) {
       continue;
     }
@@ -340,6 +399,15 @@ export function mergeEbayOfferRecord(previous, incoming, now = new Date().toISOS
         // earlier unconfirmed/negative observation; never keep the weaker proof.
         record[field] = value;
         continue;
+      }
+      if (incomingConfirmed && storedConfirmed) {
+        const storedTs = parseOfferTimestamp(stored.confirmed_at || stored.checked_at || stored.verified_at);
+        const incomingTs = parseOfferTimestamp(value.confirmed_at || value.checked_at || value.verified_at);
+        if (incomingTs !== null && (storedTs === null || incomingTs > storedTs)) {
+          // Both proofs are confirmed: the newest valid proof wins.
+          record[field] = value;
+          continue;
+        }
       }
       // Different, both non-empty evidence objects: keep the stored proof and log it.
       conflicts.push({ field, stored, incoming: value, at: now });

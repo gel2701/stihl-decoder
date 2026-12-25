@@ -12,6 +12,7 @@ import { decodeStihlVariant } from '../VariantIntelligence.js';
 import { SERVICE_KITS_REGISTRY } from '../data/serviceKitsRegistry.js';
 import { isPublicDisplayEligibleFact, getPublicEvidenceFactsForModel, buildPublicEvidenceFields } from '../publicEvidence.js';
 import { renderQrSvg, drawQrToCanvas } from '../utils/qrCode.js';
+import { formatOfficialManualValueWithUnit } from '../officialManualLabels.js';
 
 function compactText(value, fallback = 'Niet vastgesteld') {
   const text = String(value || '').trim();
@@ -103,6 +104,22 @@ export function buildSafePassportSpecRows(data = {}) {
   addRow(isDe ? 'Drehmoment Polrad' : 'Aandraaimoment vliegwiel', specs.torque_flywheel_nm, 'Nm', 'torque_flywheel_nm');
   addRow(isDe ? 'Drehmoment Kupplung' : 'Aandraaimoment koppeling', specs.torque_clutch_nm, 'Nm', 'torque_clutch_nm');
   addRow(isDe ? 'Ölpumpen-Fördermenge' : 'Oliepompopbrengst', specs.oil_pump_feed_rate, null, 'oil_pump_feed_rate');
+  const locale = isDe ? 'de' : 'nl';
+  const addManualRow = (field, labelNl, labelDe) => {
+    if (specs[field] === undefined || specs[field] === null || specs[field] === '') return;
+    const formatted = formatOfficialManualValueWithUnit(field, specs[field], null, locale);
+    if (formatted != null && formatted !== '') addRow(isDe ? labelDe : labelNl, formatted, null, field);
+  };
+  addManualRow('drive_source', 'Aandrijvingsbron (officiële handleiding)', 'Antriebsquelle (offizielle Anleitung)');
+  addManualRow('drive_mechanism', 'Aandrijvingsmechanisme', 'Antriebsmechanismus');
+  addManualRow('engine_type', 'Motortype', 'Motortyp');
+  addManualRow('engine_configuration', 'Motorconfiguratie', 'Motorkonfiguration');
+  addManualRow('fuel_min_octane_ron', 'Minimaal octaangetal', 'Mindestoktanzahl');
+  addManualRow('fuel_max_ethanol_percent', 'Maximaal ethanolgehalte', 'Maximaler Ethanolanteil');
+  addManualRow('guide_bar_lengths_cm', 'Zaagbladlengtes', 'Schienenlängen');
+  addManualRow('blade_length_mm', 'Snijgarnituurlengte', 'Messerschnittlänge');
+  addManualRow('air_velocity_m_s', 'Luchtsnelheid', 'Luftgeschwindigkeit');
+  addManualRow('air_flow_m3_h', 'Luchtdoorzet', 'Luftdurchsatz');
 
   return rows;
 }

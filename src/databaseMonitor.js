@@ -816,6 +816,21 @@ export function collectCommercialHealthSnapshot({
     : (windowRecord?.outcome || null);
   const windowRecords = dailyRunLedger.records.filter(record => record && record.window_start_utc === quotaWindowStartUtc);
   const countOutcome = outcome => windowRecords.filter(record => record.outcome === outcome).length;
+  // Wave 10J: failed daily runs must stay visible in the Database Monitor even
+  // when their outcome was imported later from a recovery artifact.
+  const failedRunRecords = dailyRunLedger.records
+    .filter(record => record && record.outcome === EBAY_DAILY_RUN_OUTCOMES.FAILED)
+    .sort((a, b) => Date.parse(b.recorded_at || '') - Date.parse(a.recorded_at || ''));
+  const recentFailedRuns = failedRunRecords.slice(0, 12).map(record => ({
+    run_id: record.run_id ?? null,
+    window_start_utc: record.window_start_utc || null,
+    recorded_at: record.recorded_at || null,
+    reason: record.reason || null,
+    live_api_calls: record.live_api_calls ?? null,
+    discovery_status: record.discovery_status || null,
+    publication_status: record.publication_status || null,
+    event_name: record.event_name || null
+  }));
   const dualReport = readJsonFile('output/dual-market/DUAL_MARKET_REPORT.json');
   const amazonStatus = readAbsJsonSafe(amazonStatusPath);
   const resolvedOverlayOffers = Array.isArray(overlayOffers)
@@ -884,6 +899,21 @@ export function collectCommercialHealthSnapshot({
       message: `De commerciële eBay-batch van ${windowRecord.recorded_at || quotaWindowStartUtc} wacht nog op publicatie; de volgende run herstelt dit zonder nieuwe API-calls.`
     });
   }
+  if (windowRecord && windowRecord.outcome === EBAY_DAILY_RUN_OUTCOMES.FAILED) {
+    alerts.push({
+      engine: 'ebay_daily',
+      severity: 'warning',
+      code: 'EBAY_DAILY_RUN_FAILED',
+      message: `De commerciële eBay-dagrun van ${String(windowRecord.window_start_utc || quotaWindowStartUtc).slice(0, 10)} is mislukt (${windowRecord.reason || 'onbekende reden'}); API-verbruik: ${windowRecord.live_api_calls == null ? 'onbekend (null)' : windowRecord.live_api_calls}.`
+    });
+  } else if (failedRunRecords.length > 0) {
+    alerts.push({
+      engine: 'ebay_daily',
+      severity: 'info',
+      code: 'EBAY_DAILY_FAILED_RUNS_IN_LEDGER',
+      message: `${failedRunRecords.length} mislukte dagrun(s) in het ledger; laatste: ${String(failedRunRecords[0].window_start_utc || '').slice(0, 10)} (run ${failedRunRecords[0].run_id || 'onbekend'}).`
+    });
+  }
   if (!dispatcher.enabled) {
     alerts.push({
       engine: 'ebay_dispatcher',
@@ -950,6 +980,9 @@ export function collectCommercialHealthSnapshot({
         release_pending: countOutcome(EBAY_DAILY_RUN_OUTCOMES.RELEASE_PENDING),
         publication_failed: countOutcome(EBAY_DAILY_RUN_OUTCOMES.PUBLICATION_FAILED)
       },
+      failed_runs_total: failedRunRecords.length,
+      last_failed_run: recentFailedRuns[0] || null,
+      recent_failed_runs: recentFailedRuns,
       new_active_offers_last_run: windowRecord?.new_active_offers ?? null,
       budget_status: dualReport?.execution?.budget_plan?.status || null,
       quota_remaining: dualReport?.execution?.quota_after?.remaining ?? null,

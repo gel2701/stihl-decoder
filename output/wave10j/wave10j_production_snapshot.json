@@ -1,0 +1,426 @@
+{
+  "schema_version": "wave10j-production-snapshot-v2",
+  "generated_at": "2026-12-25T00:09:34.122Z",
+  "source": "https://www.stihldecoder.nl/api/version + /api/database-monitor/buyable-parts.json + /api/database-monitor/coverage.json + productpagina’s + /database-monitor/",
+  "before_recovery_publication": {
+    "measured_at": "2026-12-24T23:46Z",
+    "commit": "cd1ac8253c10ca74c68f990e537ad5265d155f26",
+    "buyable": {
+      "active_offers_total": 18877,
+      "amazon_active_offers_count": 3600,
+      "ebay_active_offers_count": 15277,
+      "unique_parts_count": 8426,
+      "nl_unique_parts_count": 7731,
+      "de_unique_parts_count": 4517,
+      "both_markets_parts_count": 3822,
+      "nl_only_parts_count": 3909,
+      "de_only_parts_count": 695,
+      "generatedAt": "2026-12-24T23:46:10.824Z"
+    },
+    "markets": {
+      "nl": {
+        "unique_parts": 7731,
+        "amazon_unique_parts": 2180,
+        "amazon_offers": 3596,
+        "ebay_unique_parts": 6351,
+        "ebay_offers": 13694
+      },
+      "de": {
+        "unique_parts": 4517,
+        "amazon_unique_parts": 1672,
+        "amazon_offers": 1678,
+        "ebay_unique_parts": 3124,
+        "ebay_offers": 4534
+      },
+      "overlap": {
+        "country_union_unique_parts": 8426,
+        "both_countries_unique_parts": 3822,
+        "nl_only_unique_parts": 3909,
+        "de_only_unique_parts": 695
+      },
+      "cross_border": {
+        "ebay_nl_confirmed_to_de": 757,
+        "ebay_de_confirmed_to_nl": 4589,
+        "ebay_dual_market_offers": 3840,
+        "ebay_cross_market_projected_offers": 381,
+        "amazon_de_confirmed_to_nl": 1958,
+        "amazon_dual_market_offers": 2129
+      }
+    },
+    "ebay_monitor": {
+      "last_run_at": "2026-12-16T22:46:39.279Z",
+      "age_hours": 193,
+      "quota_window_start_utc": "2026-12-24T08:00:00.000Z",
+      "window_outcome": null,
+      "window_recorded_at": null,
+      "commercial_run_completed": false,
+      "publication_pending": false,
+      "publication_landed": false,
+      "window_outcomes": {
+        "commercial_completed": 0,
+        "commercial_completed_no_new_offers": 0,
+        "audit_only": 0,
+        "recovery_only": 0,
+        "skipped": 0,
+        "failed": 0,
+        "release_pending": 0,
+        "publication_failed": 0
+      },
+      "new_active_offers_last_run": null,
+      "budget_status": null,
+      "quota_remaining": null,
+      "quota_limit": null,
+      "first_de_buyable_parts_added_last_run": 0,
+      "first_nl_buyable_parts_added_last_run": 0,
+      "active_offers_total": 15277,
+      "new_active_today": 261,
+      "new_active_7d": 959
+    }
+  },
+  "after_recovery_publication": {
+    "measured_at": "2026-12-25T00:06:50.955Z",
+    "version": {
+      "repository": "https://github.com/gel2701/stihl-decoder.git",
+      "commit": "ef37c8bcfc58bfbc55dd4ddbecf67c90c0913914",
+      "branch": "main",
+      "environment": "production",
+      "database": {
+        "connected": true,
+        "persistent": true,
+        "path_type": "persistent_disk",
+        "analytics_schema_ready": true,
+        "schema_version": 4,
+        "last_error": null
+      },
+      "deployed_at": "2026-12-24T23:58:16.785Z"
+    },
+    "buyable": {
+      "active_offers_total": 18904,
+      "amazon_active_offers_count": 3600,
+      "ebay_active_offers_count": 15304,
+      "unique_parts_count": 8426,
+      "nl_unique_parts_count": 7731,
+      "de_unique_parts_count": 4541,
+      "both_markets_parts_count": 3846,
+      "nl_only_parts_count": 3885,
+      "de_only_parts_count": 695,
+      "generatedAt": "2026-12-25T00:06:50.955Z"
+    },
+    "delta_vs_before": {
+      "active_offers_total": 27,
+      "ebay_active_offers_count": 27,
+      "amazon_active_offers_count": 0,
+      "unique_parts_count": 0,
+      "nl_unique_parts_count": 0,
+      "de_unique_parts_count": 24,
+      "both_markets_parts_count": 24,
+      "nl_only_parts_count": -24,
+      "de_only_parts_count": 0
+    },
+    "ebay_coverage": {
+      "store_active_offers": 15304,
+      "store_unique_parts": 7121,
+      "published_direct_offers": 13835,
+      "published_unique_parts": 6351,
+      "marketplaces": {
+        "EBAY_NL": 9237,
+        "EBAY_DE": 4598
+      }
+    },
+    "ebay_monitor": {
+      "failed_runs_total": 8,
+      "last_failed_run": {
+        "run_id": "51547521458",
+        "window_start_utc": "2026-12-24T08:00:00.000Z",
+        "recorded_at": "2026-12-24T08:43:52.861Z",
+        "reason": "FAILED_BEFORE_PUBLICATION",
+        "live_api_calls": null,
+        "discovery_status": "FAILED",
+        "publication_status": "NOT_PUBLISHED",
+        "event_name": "workflow_dispatch"
+      },
+      "window_outcome": "FAILED",
+      "commercial_run_completed": false,
+      "new_active_offers_last_run": null,
+      "recent_failed_runs": [
+        {
+          "run_id": "51547521458",
+          "window_start_utc": "2026-12-24T08:00:00.000Z",
+          "recorded_at": "2026-12-24T08:43:52.861Z",
+          "reason": "FAILED_BEFORE_PUBLICATION",
+          "live_api_calls": null,
+          "discovery_status": "FAILED",
+          "publication_status": "NOT_PUBLISHED",
+          "event_name": "workflow_dispatch"
+        },
+        {
+          "run_id": "51288684707",
+          "window_start_utc": "2026-12-23T08:00:00.000Z",
+          "recorded_at": "2026-12-23T08:43:10.254Z",
+          "reason": "FAILED_BEFORE_PUBLICATION",
+          "live_api_calls": null,
+          "discovery_status": "FAILED",
+          "publication_status": "NOT_PUBLISHED",
+          "event_name": "workflow_dispatch"
+        },
+        {
+          "run_id": "51099797347",
+          "window_start_utc": "2026-12-22T08:00:00.000Z",
+          "recorded_at": "2026-12-22T15:49:15.246Z",
+          "reason": "FAILED_BEFORE_PUBLICATION",
+          "live_api_calls": null,
+          "discovery_status": "FAILED",
+          "publication_status": "NOT_PUBLISHED",
+          "event_name": "workflow_dispatch"
+        },
+        {
+          "run_id": "50762641525",
+          "window_start_utc": "2026-12-21T08:00:00.000Z",
+          "recorded_at": "2026-12-21T08:47:19.143Z",
+          "reason": "FAILED_BEFORE_PUBLICATION",
+          "live_api_calls": null,
+          "discovery_status": "FAILED",
+          "publication_status": "NOT_PUBLISHED",
+          "event_name": "workflow_dispatch"
+        },
+        {
+          "run_id": "50636552915",
+          "window_start_utc": "2026-12-20T08:00:00.000Z",
+          "recorded_at": "2026-12-20T14:23:46.619Z",
+          "reason": "FAILED_BEFORE_PUBLICATION",
+          "live_api_calls": null,
+          "discovery_status": "FAILED",
+          "publication_status": "NOT_PUBLISHED",
+          "event_name": "workflow_dispatch"
+        },
+        {
+          "run_id": "50477106541",
+          "window_start_utc": "2026-12-19T08:00:00.000Z",
+          "recorded_at": "2026-12-19T10:40:22.603Z",
+          "reason": "FAILED_BEFORE_PUBLICATION",
+          "live_api_calls": null,
+          "discovery_status": "FAILED",
+          "publication_status": "NOT_PUBLISHED",
+          "event_name": "workflow_dispatch"
+        },
+        {
+          "run_id": "50265779220",
+          "window_start_utc": "2026-12-18T08:00:00.000Z",
+          "recorded_at": "2026-12-18T09:27:16.097Z",
+          "reason": "FAILED_BEFORE_PUBLICATION",
+          "live_api_calls": null,
+          "discovery_status": "FAILED",
+          "publication_status": "NOT_PUBLISHED",
+          "event_name": "workflow_dispatch"
+        },
+        {
+          "run_id": "50082599021",
+          "window_start_utc": "2026-12-17T08:00:00.000Z",
+          "recorded_at": "2026-12-17T15:03:35.834Z",
+          "reason": "FAILED_BEFORE_PUBLICATION",
+          "live_api_calls": null,
+          "discovery_status": "FAILED",
+          "publication_status": "NOT_PUBLISHED",
+          "event_name": "workflow_dispatch"
+        }
+      ]
+    },
+    "markets": {
+      "nl": {
+        "unique_parts": 7731,
+        "amazon_unique_parts": 2180,
+        "amazon_offers": 3596,
+        "ebay_unique_parts": 6351,
+        "ebay_offers": 13682
+      },
+      "de": {
+        "unique_parts": 4541,
+        "amazon_unique_parts": 1672,
+        "amazon_offers": 1678,
+        "ebay_unique_parts": 3150,
+        "ebay_offers": 4576
+      },
+      "overlap": {
+        "country_union_unique_parts": 8426,
+        "both_countries_unique_parts": 3846,
+        "nl_only_unique_parts": 3885,
+        "de_only_unique_parts": 695
+      },
+      "cross_border": {
+        "ebay_nl_confirmed_to_de": 838,
+        "ebay_de_confirmed_to_nl": 4616,
+        "ebay_dual_market_offers": 3963,
+        "ebay_cross_market_projected_offers": 425,
+        "amazon_de_confirmed_to_nl": 1958,
+        "amazon_dual_market_offers": 2129
+      }
+    },
+    "gsc_priority_coverage": {
+      "total": 20,
+      "with_page": 20,
+      "with_parts": 20,
+      "with_buy_option": 20
+    },
+    "priority_8_pages": [
+      {
+        "part_number": "00008933706",
+        "nl_page_http": 200,
+        "de_page_http": 200,
+        "de_page_url": "https://www.stihldecoder.nl/de/ersatzteil/00008933706/",
+        "nl_page_ebay_links": 2,
+        "de_page_ebay_de_links": 1,
+        "de_buyable": true,
+        "marketplace_by_part": [
+          "ebay.de",
+          "ebay.nl"
+        ],
+        "delivery_markets_by_part": [
+          "nl",
+          "de"
+        ]
+      },
+      {
+        "part_number": "11460302002",
+        "nl_page_http": 200,
+        "de_page_http": 200,
+        "de_page_url": "https://www.stihldecoder.nl/de/ersatzteil/11460302002/",
+        "nl_page_ebay_links": 2,
+        "de_page_ebay_de_links": 1,
+        "de_buyable": true,
+        "marketplace_by_part": [
+          "ebay.de",
+          "ebay.nl"
+        ],
+        "delivery_markets_by_part": [
+          "nl",
+          "de"
+        ]
+      },
+      {
+        "part_number": "96400031600",
+        "nl_page_http": 200,
+        "de_page_http": 200,
+        "de_page_url": "https://www.stihldecoder.nl/de/ersatzteil/96400031600/",
+        "nl_page_ebay_links": 9,
+        "de_page_ebay_de_links": 1,
+        "de_buyable": true,
+        "marketplace_by_part": [
+          "amazon.nl",
+          "ebay.de",
+          "ebay.nl"
+        ],
+        "delivery_markets_by_part": [
+          "nl",
+          "de"
+        ]
+      },
+      {
+        "part_number": "11191628915",
+        "nl_page_http": 200,
+        "de_page_http": 200,
+        "de_page_url": "https://www.stihldecoder.nl/de/ersatzteil/11191628915/",
+        "nl_page_ebay_links": 4,
+        "de_page_ebay_de_links": 1,
+        "de_buyable": true,
+        "marketplace_by_part": [
+          "ebay.de",
+          "ebay.nl"
+        ],
+        "delivery_markets_by_part": [
+          "nl",
+          "de"
+        ]
+      },
+      {
+        "part_number": "92272160600",
+        "nl_page_http": 200,
+        "de_page_http": 200,
+        "de_page_url": "https://www.stihldecoder.nl/de/ersatzteil/92272160600/",
+        "nl_page_ebay_links": 2,
+        "de_page_ebay_de_links": 1,
+        "de_buyable": true,
+        "marketplace_by_part": [
+          "ebay.de",
+          "ebay.nl"
+        ],
+        "delivery_markets_by_part": [
+          "nl",
+          "de"
+        ]
+      },
+      {
+        "part_number": "00009975523",
+        "nl_page_http": 200,
+        "de_page_http": 200,
+        "de_page_url": "https://www.stihldecoder.nl/de/ersatzteil/00009975523/",
+        "nl_page_ebay_links": 2,
+        "de_page_ebay_de_links": 1,
+        "de_buyable": true,
+        "marketplace_by_part": [
+          "ebay.de",
+          "ebay.nl"
+        ],
+        "delivery_markets_by_part": [
+          "nl",
+          "de"
+        ]
+      },
+      {
+        "part_number": "00007047400",
+        "nl_page_http": 200,
+        "de_page_http": 200,
+        "de_page_url": "https://www.stihldecoder.nl/de/ersatzteil/00007047400/",
+        "nl_page_ebay_links": 2,
+        "de_page_ebay_de_links": 1,
+        "de_buyable": true,
+        "marketplace_by_part": [
+          "ebay.de",
+          "ebay.nl"
+        ],
+        "delivery_markets_by_part": [
+          "nl",
+          "de"
+        ]
+      },
+      {
+        "part_number": "11060291210",
+        "nl_page_http": 200,
+        "de_page_http": 200,
+        "de_page_url": "https://www.stihldecoder.nl/de/ersatzteil/11060291210/",
+        "nl_page_ebay_links": 2,
+        "de_page_ebay_de_links": 1,
+        "de_buyable": true,
+        "marketplace_by_part": [
+          "ebay.de",
+          "ebay.nl"
+        ],
+        "delivery_markets_by_part": [
+          "nl",
+          "de"
+        ]
+      }
+    ],
+    "database_monitor": {
+      "http": 200,
+      "alert": "EBAY_DAILY_RUN_FAILED",
+      "failed_runs_in_ledger": 8,
+      "last_failed_run_id": "51547521458",
+      "last_failed_api_usage": "onbekend (null)",
+      "window_outcome": "FAILED"
+    }
+  },
+  "repo_store_recovery_verification": {
+    "pr_head": "043dae6f926e86bce3aae4f0e8fa247a35e00f35",
+    "offers_before": 12794,
+    "offers_after": 12821,
+    "added": 27,
+    "removed": 0,
+    "changed": 845,
+    "de_evidence_losses": 0,
+    "nl_evidence_losses": 0,
+    "priority_8_all_de_buyable": true,
+    "ledger_records": 12,
+    "ledger_failed_records": 8
+  },
+  "note": "Productie is na de recovery-publicatie gemeten. De 24 nieuw DE-koopbare productie-onderdelen waren al NL-koopbaar; het aantal unieke koopbare onderdelen blijft daarom 8.426 (0 nieuwe unieke koopbare onderdelen op productieniveau). De repo-vergelijking toont +11 DE-koopbare onderdelen; de productie-persistent-store had al meer archiefaanbiedingen."
+}

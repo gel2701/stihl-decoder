@@ -28,6 +28,7 @@ import {
 import { resolveMachineClassification } from './driveClassification.js';
 import { resolveModelRelationship } from './modelRelationships.js';
 import { VERIFIED_TECH_SPECS_REGISTRY } from './data/verifiedTechSpecsRegistry.js';
+import { OFFICIAL_MANUAL_ENRICHMENT } from './data/officialManualsEnrichment.js';
 
 export const RESOLUTION_TIERS = Object.freeze({
   EXACT_VARIANT_VERIFIED: 'EXACT_VARIANT_VERIFIED',
@@ -56,6 +57,7 @@ export const EVIDENCE_CATEGORIES = Object.freeze({
 export const OFFICIAL_PRIMARY_TIERS = new Set([
   'OFFICIAL_WORKSHOP_MANUAL',
   'OFFICIAL_INSTRUCTION_MANUAL',
+  'OFFICIAL_STIHL_MANUAL',
   'OFFICIAL_SCS_PRUFDATEN',
   'OFFICIAL_PRODUCT_PAGE'
 ]);
@@ -117,7 +119,17 @@ export const TECHNICAL_SPEC_KEYS = Object.freeze([
   'torque_flywheel_nm',
   'torque_clutch_nm',
   'torque_cylinder_nm',
-  'oil_pump_feed_rate'
+  'oil_pump_feed_rate',
+  'drive_source',
+  'drive_mechanism',
+  'engine_type',
+  'engine_configuration',
+  'fuel_min_octane_ron',
+  'fuel_max_ethanol_percent',
+  'guide_bar_lengths_cm',
+  'blade_length_mm',
+  'air_velocity_m_s',
+  'air_flow_m3_h'
 ]);
 
 const COMBUSTION_ONLY_FIELDS = new Set([
@@ -142,12 +154,36 @@ const COMBUSTION_ONLY_FIELDS = new Set([
   'torque_flywheel_nm',
   'torque_clutch_nm',
   'torque_cylinder_nm',
-  'oil_pump_feed_rate'
+  'oil_pump_feed_rate',
+  'engine_configuration',
+  'fuel_min_octane_ron',
+  'fuel_max_ethanol_percent'
 ]);
 
 const BATTERY_ONLY_FIELDS = new Set(['battery_system']);
 const ELECTRIC_OR_BATTERY_VOLTAGE = new Set(['voltage_v']);
-const CHAINSAW_ONLY_FIELDS = new Set(['chain_pitch', 'chain_gauge_mm', 'oil_tank_ml', 'oil_tank_l', 'oil_pump_feed_rate']);
+const CHAINSAW_ONLY_FIELDS = new Set(['chain_pitch', 'chain_gauge_mm', 'oil_tank_ml', 'oil_tank_l', 'oil_pump_feed_rate', 'guide_bar_lengths_cm']);
+const HEDGE_TRIMMER_ONLY_FIELDS = new Set(['blade_length_mm']);
+const BLOWER_ONLY_FIELDS = new Set(['air_velocity_m_s', 'air_flow_m3_h']);
+
+const MANUAL_MODELS_BY_SLUG = OFFICIAL_MANUAL_ENRICHMENT?.models || {};
+const MANUAL_MODELS_BY_KEY = new Map();
+for (const entry of Object.values(MANUAL_MODELS_BY_SLUG)) {
+  const key = normalizeCompactKey(entry.canonical_model_name || entry.canonical_model_slug || '');
+  if (key) MANUAL_MODELS_BY_KEY.set(key, entry);
+}
+
+function getOfficialManualEntry({ variantName, baseModelName, slug, baseModelObj }) {
+  const candidates = [slug, baseModelObj?.slug, variantName, baseModelName, baseModelObj?.model_name].filter(Boolean);
+  for (const candidate of candidates) {
+    const idKey = String(candidate).trim().toLowerCase();
+    if (MANUAL_MODELS_BY_SLUG[idKey]) return MANUAL_MODELS_BY_SLUG[idKey];
+    const compact = normalizeCompactKey(candidate);
+    if (MANUAL_MODELS_BY_SLUG[compact]) return MANUAL_MODELS_BY_SLUG[compact];
+    if (MANUAL_MODELS_BY_KEY.has(compact)) return MANUAL_MODELS_BY_KEY.get(compact);
+  }
+  return null;
+}
 
 function normalizeKey(value) {
   return String(value || '')
@@ -327,6 +363,18 @@ export function isFieldApplicableToMachine(field, { category = '', driveClassifi
       driveClassification?.machine_type === 'POLE_PRUNER';
     if (!allowsChain) return false;
   }
+  if (HEDGE_TRIMMER_ONLY_FIELDS.has(field)) {
+    const allowsHedge = catLower.includes('heggenschaar') || catLower.includes('heggensnoeier') ||
+      catLower.includes('hedge trimmer') || catLower.includes('hedge') ||
+      driveClassification?.machine_type === 'HEDGE_TRIMMER';
+    if (!allowsHedge) return false;
+  }
+  if (BLOWER_ONLY_FIELDS.has(field)) {
+    const allowsBlower = catLower.includes('bladblazer') || catLower.includes('nevelspuit') ||
+      catLower.includes('blower') || catLower.includes('sprayer') ||
+      driveClassification?.machine_type === 'BLOWER' || driveClassification?.machine_type === 'SPRAYER_BLOWER';
+    if (!allowsBlower) return false;
+  }
 
   return true;
 }
@@ -385,6 +433,9 @@ export function resolveTechnicalFields(context = {}, database = null, options = 
 
   const seriesRelationship = baseModelName ? resolveModelRelationship(baseModelName) : null;
   const regEntry = isGateBlocked || !hasPublicEvidence ? null : findRegistryEntry(variantName, baseModelName, modelSlug, database);
+  const manualEntry = isGateBlocked || !hasPublicEvidence || options.includeOfficialManuals === false
+    ? null
+    : getOfficialManualEntry({ variantName, baseModelName, slug: modelSlug, baseModelObj });
   const revisionState = resolveApplicableRevisions(regEntry, {
     variantName,
     baseModelName,
@@ -488,7 +539,11 @@ export function resolveTechnicalFields(context = {}, database = null, options = 
       single_value_eligible: true,
       display_eligible: true,
       sourceDocumentId: prov.documentNumber || prov.seriesCode || null,
-      sourceDocumentTitle: prov.source || null
+      sourceDocumentTitle: prov.source || null,
+      sourcePage: prov.pdfPage || null,
+      sourcePages: Array.isArray(prov.pdfPages) && prov.pdfPages.length > 0 ? prov.pdfPages : (prov.pdfPage ? [prov.pdfPage] : null),
+      sourceLanguage: prov.documentLanguage || null,
+      sourceRevision: prov.documentRevision || null
     };
     const factObj = {
       field,
@@ -503,7 +558,9 @@ export function resolveTechnicalFields(context = {}, database = null, options = 
       conflict_status: 'CLEAR',
       source_document_id: prov.documentNumber || null,
       source_document_title: prov.source || (isSecondaryArchive ? 'Onafhankelijk historisch archief / secundaire bron' : 'Officiële STIHL-bron'),
-      printed_page: null
+      printed_page: prov.pdfPage || null,
+      document_language: prov.documentLanguage || null,
+      document_revision: prov.documentRevision || null
     };
     const existingIdx = resolvedPublicFacts.findIndex((f) => f?.field === field);
     if (existingIdx >= 0) resolvedPublicFacts[existingIdx] = factObj;
@@ -595,7 +652,7 @@ function mapEvidenceTierToResolutionTier(evTier) {
     if (peField && peField.single_value_eligible !== false && peField.value != null && peField.value !== '') {
       const flatPref = flattenValue(peField.value);
       if (flatPref != null && flatPref !== '') {
-        const peTierStr = peField.evidence_status || peField.public_evidence_status || peField.evidence_tier || null;
+        const peTierStr = peField.evidence_tier || peField.evidence_status || peField.public_evidence_status || null;
         const mappedPeTier = mapEvidenceTierToResolutionTier(peTierStr);
         technicalSpecs[field] = flatPref;
         fieldProvenance[field] = {
@@ -649,6 +706,28 @@ function mapEvidenceTierToResolutionTier(evTier) {
       continue;
     }
 
+    // Tier 2c: Official STIHL manual enrichment (Fase HANDLEIDINGEN-1).
+    // Only reached when no higher/equal existing source filled this field, so
+    // reliable existing facts are never overwritten. Values carry a direct PDF
+    // page reference and document revision from the official manual.
+    const manualField = options.includeOfficialManuals === false ? null : manualEntry?.fields?.[field];
+    if (manualField && manualField.value !== undefined && manualField.value !== null && manualField.value !== '') {
+      recordProvenanceFact(field, manualField.value, {
+        tier: RESOLUTION_TIERS.BASE_MODEL_VERIFIED,
+        evidenceTier: 'OFFICIAL_STIHL_MANUAL',
+        sourceClassification: SOURCE_CLASSIFICATIONS.OFFICIAL_MANUFACTURER_DIRECT,
+        source: manualField.document_title || 'Officiële STIHL-handleiding',
+        documentNumber: manualField.document_id || null,
+        locator: `${manualField.document_title || 'Officiële STIHL-handleiding'} — PDF p. ${manualField.pdf_page}`,
+        locatorUrl: manualField.document_url || null,
+        pdfPage: manualField.pdf_page || null,
+        pdfPages: manualField.pdf_pages || (manualField.pdf_page ? [manualField.pdf_page] : null),
+        documentLanguage: manualField.document_language || null,
+        documentRevision: manualField.document_revision || null
+      });
+      continue;
+    }
+
     // Tier 3: Per-field verified DB fields ONLY (no blind inheritance via generic model provenance!)
     const dbRawVal = baseModelObj?.[field];
     const fvEntry = baseModelObj?.field_verification?.[field];
@@ -690,16 +769,24 @@ function mapEvidenceTierToResolutionTier(evTier) {
     }
   }
 
+  const proofEvTier = (p) => p?.evidenceTier || p?.evidence_tier || null;
+  const nonManualProvenance = Object.values(fieldProvenance).filter((p) => proofEvTier(p) !== 'OFFICIAL_STIHL_MANUAL');
+  const hasExistingDirectOfficialProof = nonManualProvenance.some((p) => p?.evidenceStatus === 'OFFICIAL_DOCUMENTED' || p?.evidenceStatus === 'CANONICAL_VERIFIED' || p?.tier === RESOLUTION_TIERS.EXACT_VARIANT_VERIFIED || p?.tier === RESOLUTION_TIERS.BASE_MODEL_VERIFIED);
+  const hasExistingNonOfficialProof = nonManualProvenance.some((p) => p?.evidenceStatus === 'OFFICIAL_THIRD_PARTY_HOSTED_MANUAL' || p?.evidenceStatus === 'INDEPENDENT_HISTORICAL_ARCHIVE' || p?.evidenceStatus === 'RELIABLE_SECONDARY_SOURCE' || p?.evidenceStatus === 'COMMERCIAL_SUPPLIER' || p?.tier === RESOLUTION_TIERS.OFFICIAL_THIRD_PARTY_HOSTED || p?.tier === RESOLUTION_TIERS.SECONDARY_ARCHIVE_SUPPORTED);
+  const preserveExistingNonOfficialSummary = !hasExistingDirectOfficialProof && hasExistingNonOfficialProof;
   const tiersUsed = new Set(Object.values(fieldProvenance).map((p) => p.tier));
-  const resolutionTier = tiersUsed.has(RESOLUTION_TIERS.EXACT_VARIANT_VERIFIED)
+  const summaryTiersUsed = preserveExistingNonOfficialSummary
+    ? new Set(nonManualProvenance.map((p) => p.tier))
+    : tiersUsed;
+  const resolutionTier = summaryTiersUsed.has(RESOLUTION_TIERS.EXACT_VARIANT_VERIFIED)
     ? RESOLUTION_TIERS.EXACT_VARIANT_VERIFIED
-    : tiersUsed.has(RESOLUTION_TIERS.BASE_MODEL_VERIFIED)
+    : summaryTiersUsed.has(RESOLUTION_TIERS.BASE_MODEL_VERIFIED)
       ? RESOLUTION_TIERS.BASE_MODEL_VERIFIED
-      : tiersUsed.has(RESOLUTION_TIERS.OFFICIAL_THIRD_PARTY_HOSTED)
+      : summaryTiersUsed.has(RESOLUTION_TIERS.OFFICIAL_THIRD_PARTY_HOSTED)
         ? RESOLUTION_TIERS.OFFICIAL_THIRD_PARTY_HOSTED
-        : tiersUsed.has(RESOLUTION_TIERS.SERIES_VERIFIED)
+        : summaryTiersUsed.has(RESOLUTION_TIERS.SERIES_VERIFIED)
           ? RESOLUTION_TIERS.SERIES_VERIFIED
-          : tiersUsed.has(RESOLUTION_TIERS.SECONDARY_ARCHIVE_SUPPORTED)
+          : summaryTiersUsed.has(RESOLUTION_TIERS.SECONDARY_ARCHIVE_SUPPORTED)
             ? RESOLUTION_TIERS.SECONDARY_ARCHIVE_SUPPORTED
             : (driveClassification?.drive_type && driveClassification.drive_type !== 'UNKNOWN'
               ? RESOLUTION_TIERS.CLASSIFICATION_RULES
@@ -722,8 +809,16 @@ function mapEvidenceTierToResolutionTier(evTier) {
     }
   }
 
+  const manualFieldEntries = manualEntry?.fields ? Object.values(manualEntry.fields) : [];
+  for (const ev of manualFieldEntries) {
+    if (ev.document_title) docTitles.add(ev.document_title);
+    if (ev.document_title && ev.pdf_page) docLocators.add(`${ev.document_title} — PDF p. ${ev.pdf_page}`);
+    if (!primaryDocId && ev.document_id) primaryDocId = ev.document_id;
+  }
+  const hasManualOfficialDoc = manualFieldEntries.length > 0;
+
   const provEntries = regEntry ? Object.values(regEntry.provenance || regEntry.fields || {}).filter((p) => p && typeof p === 'object') : [];
-  const hasDirectOfficialRegDoc = provEntries.some((p) => p.evidence_tier && OFFICIAL_PRIMARY_TIERS.has(p.evidence_tier));
+  const hasDirectOfficialRegDoc = provEntries.some((p) => p.evidence_tier && OFFICIAL_PRIMARY_TIERS.has(p.evidence_tier)) || (hasManualOfficialDoc && !preserveExistingNonOfficialSummary);
   const hasThirdPartyHostedRegDoc = provEntries.some((p) => p.evidence_tier && OFFICIAL_THIRD_PARTY_HOSTED_TIERS.has(p.evidence_tier));
   const hasSecondaryArchiveRegDoc = provEntries.some((p) => p.evidence_tier && SECONDARY_ARCHIVE_TIERS.has(p.evidence_tier));
 
@@ -749,7 +844,7 @@ function mapEvidenceTierToResolutionTier(evTier) {
     resolvedBadgeLabel = 'Bronverschil gevonden';
     resolvedSummaryLabel = publicSourceSummary?.summaryLabel || 'Meerdere gedocumenteerde waarden gevonden';
     resolvedSourceClass = SOURCE_CLASSIFICATIONS.OFFICIAL_MANUFACTURER_DIRECT;
-  } else if (directOfficialCount > 0 || publicSourceSummary?.primaryStatus === 'CANONICAL_VERIFIED' || publicSourceSummary?.primaryStatus === 'OFFICIAL_DOCUMENTED' || hasDirectOfficialRegDoc || revisionState.selectedRevision) {
+  } else if ((!preserveExistingNonOfficialSummary && (directOfficialCount > 0 || hasDirectOfficialRegDoc)) || publicSourceSummary?.primaryStatus === 'CANONICAL_VERIFIED' || publicSourceSummary?.primaryStatus === 'OFFICIAL_DOCUMENTED' || revisionState.selectedRevision) {
     resolvedPrimaryStatus = publicSourceSummary?.primaryStatus === 'CANONICAL_VERIFIED' ? 'CANONICAL_VERIFIED' : 'OFFICIAL_DOCUMENTED';
     resolvedBadgeLabel = resolvedPrimaryStatus === 'CANONICAL_VERIFIED' ? 'Meerdere bronnen bevestigd' : 'Officiële STIHL-bron';
     resolvedSummaryLabel = publicSourceSummary?.display_fact_count

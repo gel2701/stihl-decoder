@@ -1,0 +1,239 @@
+{
+  "schema_version": "wave10k-commercial-optimization-v1",
+  "generated_at": "2026-12-25T00:40:46.113Z",
+  "starting_point": "Current production coverage snapshot at 2026-12-25T00:38:59.972Z (commit fce9ca3e)",
+  "priorities": [
+    {
+      "rank": 1,
+      "label": "Zonder enige koopmogelijkheid",
+      "count": 10054,
+      "queue": "NO_BUY_LINK",
+      "basis": "catalog parts minus unique buyable parts in production"
+    },
+    {
+      "rank": 2,
+      "label": "GSC-prioriteit zonder kooplink",
+      "count": 315,
+      "total": 500,
+      "queue": "NO_BUY_LINK (rank first via gsc_tier)"
+    },
+    {
+      "rank": 3,
+      "label": "Ontbrekende NL- of DE-dekking",
+      "missing_nl": 695,
+      "missing_de": 3885,
+      "queues": [
+        "NO_DE_LINK",
+        "NO_NL_LINK"
+      ]
+    },
+    {
+      "rank": 4,
+      "label": "Onderhouds- en reparatieonderdelen",
+      "queues": "ranked first inside each queue by maintenance/repair section after GSC tier",
+      "counts_by_queue": {
+        "NO_BUY_LINK": {
+          "maintenance": 134,
+          "repair": 321
+        },
+        "NO_NL_LINK": {
+          "maintenance": 6,
+          "repair": 43
+        },
+        "NO_DE_LINK": {
+          "maintenance": 62,
+          "repair": 234
+        },
+        "CANDIDATE_MISSING_EVIDENCE": {
+          "maintenance": 8,
+          "repair": 34
+        },
+        "EXTRA_OFFER": {
+          "maintenance": 109,
+          "repair": 296
+        }
+      }
+    },
+    {
+      "rank": 5,
+      "label": "Extra aanbiedingen",
+      "count": 3846,
+      "queue": "EXTRA_OFFER"
+    }
+  ],
+  "queues": {
+    "NO_BUY_LINK": {
+      "queued_total": 10054,
+      "gsc_priority_parts": 556,
+      "maintenance_parts": 134,
+      "repair_parts": 321,
+      "top_10_parts": [
+        "42410074100",
+        "11453500812",
+        "11293500807",
+        "41801202601",
+        "11231215602",
+        "42411210800",
+        "42821226801",
+        "41801210803",
+        "41801214802",
+        "41801218602"
+      ],
+      "included": 5000
+    },
+    "NO_NL_LINK": {
+      "queued_total": 695,
+      "gsc_priority_parts": 177,
+      "maintenance_parts": 6,
+      "repair_parts": 43,
+      "top_10_parts": [
+        "93080210180",
+        "92910210121",
+        "11237901004",
+        "42411214800",
+        "11411290900",
+        "41801223001",
+        "42411214702",
+        "90744782967",
+        "00009302281",
+        "41401227100"
+      ],
+      "included": 695
+    },
+    "NO_DE_LINK": {
+      "queued_total": 3885,
+      "gsc_priority_parts": 791,
+      "maintenance_parts": 62,
+      "repair_parts": 234,
+      "top_10_parts": [
+        "41341237500",
+        "92102610700",
+        "90754784159",
+        "11293500853",
+        "11230802115",
+        "11237901022",
+        "42820200203",
+        "42820212503",
+        "11230212500",
+        "42827901700"
+      ],
+      "included": 3885
+    },
+    "CANDIDATE_MISSING_EVIDENCE": {
+      "queued_total": 723,
+      "gsc_priority_parts": 124,
+      "maintenance_parts": 8,
+      "repair_parts": 34,
+      "top_10_parts": [
+        "11411201600",
+        "11237901004",
+        "41801223001",
+        "41401226200",
+        "90223710710",
+        "00001227101",
+        "41401210800",
+        "00003503522",
+        "11293500851",
+        "11299671504"
+      ],
+      "included": 723
+    },
+    "EXTRA_OFFER": {
+      "queued_total": 3846,
+      "gsc_priority_parts": 1572,
+      "maintenance_parts": 109,
+      "repair_parts": 296,
+      "top_10_parts": [
+        "11400074101",
+        "11296401702",
+        "11226480403",
+        "11411201600",
+        "07819579000",
+        "11256401701",
+        "90744784135",
+        "11236403200",
+        "11250848900",
+        "00009302803"
+      ],
+      "included": 3846
+    }
+  },
+  "limits": {
+    "quota_window_calls": 5000,
+    "safety_reserve_calls": 400,
+    "max_batch_calls": 1400
+  },
+  "weights_before": {
+    "seller_sweeps": 0.1,
+    "direct_de_verification": 0.05,
+    "NO_BUY_LINK": 0.4,
+    "NO_DE_LINK": 0.25,
+    "NO_NL_LINK": 0.05,
+    "CANDIDATE_MISSING_EVIDENCE": 0.1,
+    "EXTRA_OFFER": 0.05
+  },
+  "weights_after": {
+    "seller_sweeps": 0.05,
+    "direct_de_verification": 0.05,
+    "NO_BUY_LINK": 0.5,
+    "NO_DE_LINK": 0.25,
+    "NO_NL_LINK": 0.05,
+    "CANDIDATE_MISSING_EVIDENCE": 0.05,
+    "EXTRA_OFFER": 0.05
+  },
+  "budget_1400_before": {
+    "seller_sweeps": 140,
+    "direct_de_verification": 70,
+    "NO_BUY_LINK": 560,
+    "NO_DE_LINK": 350,
+    "NO_NL_LINK": 70,
+    "CANDIDATE_MISSING_EVIDENCE": 140,
+    "EXTRA_OFFER": 70
+  },
+  "budget_1400_after": {
+    "seller_sweeps": 70,
+    "direct_de_verification": 70,
+    "NO_BUY_LINK": 700,
+    "NO_DE_LINK": 350,
+    "NO_NL_LINK": 70,
+    "CANDIDATE_MISSING_EVIDENCE": 70,
+    "EXTRA_OFFER": 70
+  },
+  "proven_yield_basis": {
+    "measured_route_performance_available": false,
+    "note": "De mislukte dagruns 17-24 december hebben coverage.json nooit gecommit; de laatste gecommitte coverage (16-12) bevat geen route_performance. De bestaande computeMeasuredRouteWeights() gebruikt daarom de prior en schuift vanaf de eerste succesvolle run automatisch naar gemeten NL/DE-eerste-links per call (prior 0,03, prior_calls 200, exploratievloer 0,02).",
+    "observed_artifacts_17_24_dec": {
+      "failed_runs": 8,
+      "raw_new_offers": 169,
+      "unique_recovered_new_offers": 27,
+      "unique_recovered_new_offers_marketplace": "EBAY_DE",
+      "new_ebay_nl_offers": 0,
+      "new_de_buyable_parts": 11,
+      "new_unique_buyable_parts": 0,
+      "calls_per_offer": null,
+      "source": "output/wave10j/wave10j_lost_offers_recovery.json + WAVE10J report"
+    },
+    "change_rationale": "NO_BUY_LINK krijgt 70 calls meer uit seller_sweeps (70 minder) en CANDIDATE_MISSING_EVIDENCE (70 minder). Bewijs: alle 27 uniek herstelde nieuwe aanbiedingen uit de acht mislukte runs zijn EBAY_DE en 0 zijn nieuw EBAY_NL; seller sweeps leverden versere DE-bewijsvoering op bestaande aanbiedingen maar geen nieuwe eerste NL-links. CANDIDATE_MISSING_EVIDENCE werkt op de gedeelde needs-evidence-ledger van Agent 1; minder gewicht daarop beperkt overlap.",
+    "caveat": "De acht runs hebben live_api_calls: null; er is daarom geen calls-per-link rendement per route berekend en geen extra live batch gestart."
+  },
+  "agent1_overlap_avoidance": {
+    "agent1_owner": "Amazon-matching, Two-Gate en Amazon-activatie blijven volledig bij Agent 1.",
+    "agent2_scope": "Alleen eBay-dagrun en eBay-wachtrijen; geen mutatie van Amazon-register, Amazon-matching of Agent 1-releases.",
+    "amazon_handover_parts": 56,
+    "amazon_handover_no_buy_parts": 14,
+    "overlap_with_open_ebay_candidate_queue": 8,
+    "overlap_part_numbers": [
+      "11224402201",
+      "36860000056",
+      "41401290904",
+      "42441202300",
+      "48117003401",
+      "49505100301",
+      "95030030510",
+      "61517042130"
+    ],
+    "policy": "De 56 overgedragen Amazon-onderdelen worden niet als Amazon-activatie door Agent 2 behandeld; de gedeelde needs-evidence-route krijgt minder budget (0,10 -> 0,05) om dubbele bewijsuitgaven met Agent 1 te beperken. De eBay NO_BUY/NO_DE-wachtrijen blijven eBay-specifiek en raken geen Agent 1-bestanden."
+  },
+  "no_new_infrastructure": true,
+  "queues_runtime_limit": 5000
+}

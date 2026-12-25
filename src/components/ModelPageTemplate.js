@@ -29,6 +29,8 @@ import { PartNameNormalizer } from '../parts/PartNameNormalizer.js';
 import { renderDiagramAvailabilityNoticeHtml } from './DiagramAvailabilityNotice.js';
 import { renderModelKnowledgeBlockHtml } from './ModelKnowledgeBlock.js';
 import { renderModelSearchIntentBlockHtml } from './ModelSearchIntentBlock.js';
+import { renderOfficialManualsSection } from './OfficialManuals.js';
+import { OFFICIAL_MANUAL_FIELD_LABELS, formatOfficialManualValueWithUnit } from '../officialManualLabels.js';
 import { buildModelSeoProfile } from '../seo/ModelSeoProfile.js';
 import { renderPartsListButtonsHtml, PARTS_CONTROLS_SCRIPT_HTML } from '../parts/PartsListButtons.js';
 import { buildAlternatePaths } from '../i18n/locales.js';
@@ -167,7 +169,15 @@ function renderSingleValueField(label, publicField, fallbackMarkup = '') {
       publicField.evidence_status === 'RELIABLE_SECONDARY_SOURCE' ||
       publicField.evidence_status === 'COMMERCIAL_SUPPLIER';
     const isThirdPartyOfficial = publicField.evidence_status === 'OFFICIAL_THIRD_PARTY_HOSTED_MANUAL';
-    const metaParts = [publicField.sourceDocumentTitle, publicField.sourceDocumentId].filter(Boolean);
+    const metaParts = [
+      publicField.sourceDocumentTitle,
+      publicField.sourceDocumentId,
+      publicField.sourcePages && publicField.sourcePages.length > 1
+        ? `p. ${publicField.sourcePages[0]}–${publicField.sourcePages[publicField.sourcePages.length - 1]}`
+        : (publicField.sourcePage ? `p. ${publicField.sourcePage}` : null),
+      publicField.sourceRevision ? `rev. ${publicField.sourceRevision}` : null,
+      publicField.sourceLanguage ? `taal ${String(publicField.sourceLanguage).toUpperCase()}` : null
+    ].filter(Boolean);
     const provenanceHtml = (isSecondary || isThirdPartyOfficial || metaParts.length > 0)
       ? `<p class="text-2xs ${isSecondary ? 'text-amber-300/90' : 'text-gray-400'} pt-1 border-t border-gray-800/70">${statusLabel ? `${statusLabel} · ` : ''}${metaParts.join(' · ')}</p>`
       : '';
@@ -436,6 +446,16 @@ export function renderModelPageHtml(model, database, baseUrl = PRIMARY_ORIGIN) {
   const isBattery = isBatteryModel(model);
   const isChainsaw = categorySlug === 'kettingzagen' || categorySlug === 'accu-kettingzagen';
   const isBrushcutter = categorySlug === 'bosmaaiers' || model.category === 'Bosmaaier' || (Boolean(model.model_name) && model.model_name.startsWith('FS'));
+  const renderManualValueField = (field) => {
+    const pf = publicFields[field];
+    if (!pf) return '';
+    const label = OFFICIAL_MANUAL_FIELD_LABELS.nl[field] || field;
+    if (pf.evidence_status === 'OFFICIAL_CONFLICTED') return renderSingleValueField(label, pf);
+    if (!pf.single_value_eligible) return '';
+    const formatted = formatOfficialManualValueWithUnit(field, pf.value, pf.unit, 'nl');
+    if (formatted == null || formatted === '') return '';
+    return renderSingleValueField(label, { ...pf, value: formatted, unit: null });
+  };
   const fuelDriveLabel = getFuelDriveLabel(model);
   const valuationState = getValuationPublicationState(model);
 
@@ -736,6 +756,16 @@ export function renderModelPageHtml(model, database, baseUrl = PRIMARY_ORIGIN) {
         ${(categorySlug === 'bladblazers' || categorySlug === 'nevelspuiten') ? renderSingleValueField('Blaaskracht', publicFields.blowing_force_n ? { ...publicFields.blowing_force_n, unit: 'N' } : null) : ''}
         ${isChainsaw ? renderSingleValueField('Kettingsteek', publicFields.chain_pitch) : ''}
         ${isChainsaw ? renderSingleValueField('Groefbreedte (aandrijfschakel)', publicFields.chain_gauge_mm ? { ...publicFields.chain_gauge_mm, unit: 'mm' } : null) : ''}
+        ${renderManualValueField('drive_source')}
+        ${renderManualValueField('drive_mechanism')}
+        ${renderManualValueField('engine_type')}
+        ${renderManualValueField('engine_configuration')}
+        ${renderManualValueField('fuel_min_octane_ron')}
+        ${renderManualValueField('fuel_max_ethanol_percent')}
+        ${renderManualValueField('guide_bar_lengths_cm')}
+        ${renderManualValueField('blade_length_mm')}
+        ${renderManualValueField('air_velocity_m_s')}
+        ${renderManualValueField('air_flow_m3_h')}
       </div>
 
       ${(() => {
@@ -1035,6 +1065,8 @@ export function renderModelPageHtml(model, database, baseUrl = PRIMARY_ORIGIN) {
         `;
       })()}
     </section>
+
+    ${renderOfficialManualsSection({ model, database, locale: 'nl' })}
 
     ${model.basic_classification ? `
     <section class="bg-gray-900/60 border border-gray-800 rounded-2xl p-5 space-y-3">
