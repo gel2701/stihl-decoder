@@ -60,7 +60,7 @@ test('Phase 53A - Test 2: Anchor Format & Invariants (Historical 9 Digits, Suppo
   for (const anchor of anchorsDoc.anchors) {
     assert.match(anchor.serial_number, /^\d{8,10}$/, `Anchor ${anchor.serial_number} must be 8 to 10 digits`);
     assert.ok(anchor.model_name && anchor.model_name.trim().length > 0, `Anchor ${anchor.serial_number} must have non-empty model_name`);
-    assert.strictEqual(anchor.source, 'MY_STIHL', `Anchor ${anchor.serial_number} source must be MY_STIHL`);
+    assert.ok(['MY_STIHL', 'STIHL_PRODUCT_API'].includes(anchor.source), `Anchor ${anchor.serial_number} source must be MY_STIHL or STIHL_PRODUCT_API`);
     assert.strictEqual(anchor.verification_status, 'OFFICIAL_STIHL_LOOKUP', `Anchor ${anchor.serial_number} verification_status must be OFFICIAL_STIHL_LOOKUP`);
     assert.match(anchor.verification_date, /^\d{4}-\d{2}-\d{2}$/, `Anchor ${anchor.serial_number} verification_date must be YYYY-MM-DD`);
     assert.ok(!serialSet.has(anchor.serial_number), `Duplicate serial number detected: ${anchor.serial_number}`);
