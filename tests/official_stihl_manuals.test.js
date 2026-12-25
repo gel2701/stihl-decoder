@@ -51,8 +51,10 @@ test('CSV import keeps exact counts, languages, categories and document URLs', (
   assert.equal(importReport.counts.unique_documents, 879);
   assert.equal(Object.keys(OFFICIAL_MANUALS_REGISTRY.machines).length, 762);
   assert.equal(Object.keys(OFFICIAL_MANUALS_REGISTRY.documents).length, 879);
-  assert.equal(importReport.counts.canonical_models_matched, 237);
-  assert.equal(importReport.counts.registry_only_machines, 525);
+  assert.equal(importReport.counts.canonical_models_matched, 259);
+  assert.equal(importReport.counts.registry_only_machines, 503);
+  assert.equal(importReport.counts.unique_canonical_model_pages, 249);
+  assert.equal(importReport.counts.phase2_links_added, 22);
   for (const machine of Object.values(OFFICIAL_MANUALS_REGISTRY.machines)) {
     assert.ok(machine.model_name, 'original model name/uitvoering is kept');
     assert.ok(machine.normalized_key, 'normalized match key is kept');
@@ -124,9 +126,9 @@ test('one PDF can support multiple models while duplicates are removed', () => {
 });
 
 test('registry keeps models without a public model page', () => {
-  assert.equal(importReport.counts.registry_only_machines, 525);
+  assert.equal(importReport.counts.registry_only_machines, 503);
   const only = Object.values(OFFICIAL_MANUALS_REGISTRY.machines).filter((machine) => !machine.canonical_model_slug);
-  assert.equal(only.length, 525);
+  assert.equal(only.length, 503);
   assert.ok(only.some((machine) => machine.links.some((link) => link.language === 'nl')));
 });
 
@@ -253,12 +255,13 @@ test('manual evidence adds page-referenced rows to the machine passport', () => 
 });
 
 test('extraction report covers all matched models with explicit page evidence status', () => {
-  assert.equal(extractionReport.document_status.ok, 189);
+  assert.equal(extractionReport.document_status.ok, 399);
   assert.equal(extractionReport.document_status.failed, 0);
-  assert.equal(extractionReport.canonical_models_linked, 237);
-  assert.equal(Object.keys(OFFICIAL_MANUAL_ENRICHMENT.models).length, 237);
+  assert.equal(extractionReport.canonical_models_linked, 259);
+  assert.equal(extractionReport.unique_canonical_model_pages, 249);
+  assert.equal(Object.keys(OFFICIAL_MANUAL_ENRICHMENT.models).length, 249);
   const statuses = new Set(Object.values(OFFICIAL_MANUAL_ENRICHMENT.models).map((entry) => entry.extraction_status));
-  assert.deepEqual([...statuses].sort(), ['CONFLICT_ONLY', 'ENRICHED', 'NEEDS_EVIDENCE', 'PARTIAL']);
+  assert.deepEqual([...statuses].sort(), ['ENRICHED', 'NEEDS_EVIDENCE', 'PARTIAL']);
   for (const [slug, entry] of Object.entries(OFFICIAL_MANUAL_ENRICHMENT.models)) {
     assert.ok(entry.canonical_model_id, `canonical model id for ${slug}`);
     for (const [field, evidence] of Object.entries(entry.fields || {})) {
@@ -273,6 +276,126 @@ test('extraction report covers all matched models with explicit page evidence st
     for (const conflict of entry.conflicts || []) {
       assert.equal(conflict.status, 'CONFLICT_NOT_OVERWRITTEN');
       assert.notEqual(conflict.evidence_type, 'OFFICIAL_STIHL_MANUAL');
+      assert.ok(conflict.reason_code, `${slug}.${conflict.field} has an explicit reason code`);
+      assert.ok(conflict.reason, `${slug}.${conflict.field} has an explicit reason`);
+    }
+    for (const correction of Object.values(entry.corrections || {})) {
+      assert.ok(correction.pdf_page >= 1, `${slug} correction has a page reference`);
+      assert.equal(correction.evidence_type, 'OFFICIAL_STIHL_MANUAL');
+      assert.ok(correction.correction_reason_code, `${slug} correction has a reason code`);
     }
   }
+});
+
+test('phase-2 links stay strict: 22 safe additions, no variant/generation aliases and no new pages', () => {
+  const linkReport = readJson('data/official_manual_model_links_report.json');
+  assert.equal(linkReport.phase1_linked_models, 237);
+  assert.equal(linkReport.linked_in_phase2, 22);
+  assert.equal(linkReport.canonical_models_after_phase2, 259);
+  assert.equal(linkReport.registry_only_after_phase2, 503);
+  assert.equal(linkReport.new_pages_published, 0);
+  const reportAdditions = new Set(linkReport.added.map((item) => `${item.source_machine_name}->${item.canonical_model_slug}`));
+  for (const page of Object.values(OFFICIAL_MANUALS_REGISTRY.model_pages)) {
+    for (const match of page.link_matches || []) {
+      if (match.added_in_phase === 'HANDLEIDINGEN-2') {
+        assert.ok(reportAdditions.has(`${match.source_machine_name}->${page.canonical_model_slug}`), `phase-2 match ${match.source_machine_name} is reported`);
+        assert.ok(['SERIES_CODE_MATCH', 'SERIES_CODE_TITLE_MATCH', 'GENERATION_ZERO'].includes(match.rule));
+      }
+    }
+  }
+  for (const machine of Object.values(OFFICIAL_MANUALS_REGISTRY.machines)) {
+    if (machine.linked_in_phase === 'HANDLEIDINGEN-2') {
+      assert.ok(['SERIES_CODE_MATCH', 'SERIES_CODE_TITLE_MATCH', 'GENERATION_ZERO'].includes(machine.link_rule));
+      assert.equal(machine.registry_only, false);
+    }
+  }
+});
+
+test('proven corrections are applied only through page-referenced manual corrections', () => {
+  const correctionCases = [
+    ['br-380', 'weight_kg', 9.1],
+    ['fs-40', 'electrode_gap_mm', 0.5],
+    ['fs-96', 'displacement_cc', 31.7],
+    ['mm-55', 'power_kw', 0.75],
+    ['ms-461', 'chain_pitch', '3/8"']
+  ];
+  for (const [slug, field, expected] of correctionCases) {
+    const entry = OFFICIAL_MANUAL_ENRICHMENT.models[slug];
+    assert.ok(entry?.corrections?.[field], `${slug}.${field} has a correction entry`);
+    const model = findModel(slug);
+    const resolved = resolveTechnicalFields({ exactModelObj: model, model_slug: slug, model: model.model_name, baseModel: model.model_name, resolvedModel: model.model_name, identityStatus: 'MODEL_CONFIRMED', category: model.category }, db);
+    assert.equal(resolved.technicalSpecs[field], expected, `${slug}.${field} is corrected`);
+    assert.equal(resolved.fieldProvenance[field]?.evidenceTier, 'OFFICIAL_STIHL_MANUAL');
+    assert.equal(resolved.fieldProvenance[field]?.evidenceStatus, 'OFFICIAL_DOCUMENTED');
+    assert.equal(resolved.publicEvidenceFields[field]?.sourcePage, entry.corrections[field].pdf_page);
+    const baseline = resolveTechnicalFields({ exactModelObj: model, model_slug: slug, model: model.model_name, baseModel: model.model_name, resolvedModel: model.model_name, identityStatus: 'MODEL_CONFIRMED', category: model.category }, db, { includeOfficialManuals: false });
+    assert.notEqual(baseline.technicalSpecs[field], expected, `${slug}.${field} baseline differed before correction`);
+  }
+  assert.ok(!OFFICIAL_MANUAL_ENRICHMENT.models['ms-400'].corrections.displacement_cc, 'ambiguous MS 400 revision values are not forced as corrections');
+  for (const field of ['displacement_cc', 'power_kw', 'power_hp', 'weight_kg']) {
+    const conflict = OFFICIAL_MANUAL_ENRICHMENT.models['ms-400'].conflicts.find((c) => c.field === field);
+    assert.equal(conflict?.reason_code, 'MULTIPLE_OFFICIAL_REVISIONS', `${field} keeps multiple revisions`);
+    assert.equal(conflict?.status, 'CONFLICT_NOT_OVERWRITTEN');
+  }
+  const ms400 = findModel('ms-400');
+  const ms400resolved = resolveTechnicalFields({ exactModelObj: ms400, model_slug: 'ms-400', model: ms400.model_name, baseModel: ms400.model_name, resolvedModel: ms400.model_name, identityStatus: 'MODEL_CONFIRMED', category: ms400.category }, db);
+  assert.equal(ms400resolved.technicalSpecs.displacement_cc, undefined, 'MS 400 keeps both generation options without a single value');
+  assert.equal(ms400resolved.technicalSpecs.power_kw, undefined, 'MS 400 keeps both power options without a single value');
+  const fs131 = OFFICIAL_MANUAL_ENRICHMENT.models['fs-131'].corrections.spark_plug;
+  assert.ok(fs131.value.includes('NGK CMR 6 H') && fs131.value.includes('BOSCH USR 4AC'));
+  const fs131resolved = resolveTechnicalFields({ exactModelObj: findModel('fs-131'), model_slug: 'fs-131', model: 'FS 131', baseModel: 'FS 131', resolvedModel: 'FS 131', identityStatus: 'MODEL_CONFIRMED', category: findModel('fs-131').category }, db);
+  assert.ok(fs131resolved.technicalSpecs.spark_plug.includes('BOSCH USR 4AC'));
+});
+
+test('remaining conflicts keep the existing value and carry a field-specific reason', () => {
+  assert.equal(extractionReport.conflicts_total, 68);
+  assert.equal(extractionReport.corrections_total, 6);
+  assert.equal(extractionReport.phase1_reference.old_conflicts_total, 104);
+  assert.equal(extractionReport.phase1_conflicts_resolved_total, 68);
+  assert.equal(extractionReport.phase1_conflicts_remaining_total, 36);
+  assert.equal(extractionReport.phase1_conflicts_resolved_total + extractionReport.phase1_conflicts_remaining_total, 104);
+  const sparkConflicts = Object.entries(OFFICIAL_MANUAL_ENRICHMENT.models)
+    .flatMap(([slug, entry]) => (entry.conflicts || []).filter((c) => c.field === 'spark_plug').map((c) => ({ slug, c })));
+  assert.deepEqual(sparkConflicts.map((x) => x.slug).sort(), ['fs-91', 'fs-96', 'km-130', 'ms-311']);
+  for (const { slug, c } of sparkConflicts) {
+    assert.equal(c.status, 'CONFLICT_NOT_OVERWRITTEN');
+    assert.ok(c.reason_code && c.reason);
+    const model = findModel(slug);
+    const resolved = resolveTechnicalFields({ exactModelObj: model, model_slug: slug, model: model.model_name, baseModel: model.model_name, resolvedModel: model.model_name, identityStatus: 'MODEL_CONFIRMED', category: model.category }, db);
+    assert.equal(resolved.technicalSpecs.spark_plug, resolveTechnicalFields({ exactModelObj: model, model_slug: slug, model: model.model_name, baseModel: model.model_name, resolvedModel: model.model_name, identityStatus: 'MODEL_CONFIRMED', category: model.category }, db, { includeOfficialManuals: false }).technicalSpecs.spark_plug, `${slug} baseline remains`);
+  }
+});
+
+test('machine passport shows three evidence classes and never lets a manual verify serial, year or ownership', () => {
+  const model = findModel('ms-461');
+  for (const locale of ['nl', 'de']) {
+    const vm = buildPassportViewModel({ model: model.model_name, model_slug: model.slug, resolvedModel: model.model_name, exactModel: model.model_name, identityStatus: 'MODEL_CONFIRMED', category: model.category, locale }, db);
+    assert.ok(vm.evidenceClassSummary, 'evidenceClassSummary exists');
+    assert.equal(vm.evidenceClassSummary.official_verified.labelNl, 'Officieel geverifieerd');
+    assert.equal(vm.evidenceClassSummary.other_reliable_evidence.labelNl, 'Ander betrouwbaar bewijs');
+    assert.equal(vm.evidenceClassSummary.not_established.labelNl, 'Niet vastgesteld');
+    assert.equal(vm.evidenceClassSummary.other_reliable_evidence.labelDe, 'Andere zuverlässige Quelle');
+    assert.ok(vm.evidenceClassSummary.other_reliable_evidence.items.some((item) => /handleiding|Anleitung/i.test(item)));
+    assert.ok(vm.evidenceClassSummary.not_established.items.some((item) => /Productiejaar|Baujahr/i.test(item)));
+    assert.ok(vm.evidenceClassSummary.not_established.items.some((item) => /Eigendom|Eigentum/i.test(item)));
+    assert.ok(vm.evidenceClassSummary.not_established.items.some((item) => /Serien/i.test(item)));
+    assert.ok(!vm.evidenceClassSummary.official_verified.items.some((item) => /handleiding|Anleitung/i.test(item)));
+    assert.ok(vm.evidenceClassSummary.manualVerificationNote.includes(locale === 'de' ? 'Seriennummer' : 'serienummer'));
+    const vmVerifiedYear = buildPassportViewModel({ model: model.model_name, model_slug: model.slug, resolvedModel: model.model_name, exactModel: model.model_name, identityStatus: 'MODEL_CONFIRMED', category: model.category, locale, verified_build_year: 2015 }, db);
+    assert.ok(vmVerifiedYear.evidenceClassSummary.official_verified.items.some((item) => /2015/.test(item)), 'verified build year is in the official evidence class');
+    assert.ok(!vmVerifiedYear.evidenceClassSummary.not_established.items.some((item) => /Productiejaar|Baujahr:/i.test(item)), 'verified build year is not listed as not established');
+    assert.ok(vmVerifiedYear.evidenceClassSummary.not_established.items.some((item) => /Eigendom|Eigentum/i.test(item)), 'ownership remains not established');
+  }
+});
+
+test('ambiguous multi-variant weight rows are withheld instead of leaking a wrong model weight', () => {
+  const entry = OFFICIAL_MANUAL_ENRICHMENT.models['hl-145'];
+  assert.ok(!entry.fields.weight_kg, 'hl-145 weight is not published');
+  assert.ok(entry.needs_evidence.includes('weight_kg'), 'hl-145 weight remains NEEDS_EVIDENCE');
+  assert.ok(entry.withheld_fields?.some((w) => w.field === 'weight_kg' && w.reason_code === 'AMBIGUOUS_VARIANT_WEIGHT_MULTIPLE_VALUES'));
+  assert.ok(extractionReport.withheld_ambiguous_observations?.some((w) => w.slug === 'hl-145' && w.field === 'weight_kg'));
+  const model = findModel('hl-145');
+  const resolved = resolveTechnicalFields({ exactModelObj: model, model_slug: 'hl-145', model: model.model_name, baseModel: model.model_name, resolvedModel: model.model_name, identityStatus: 'MODEL_CONFIRMED', category: model.category }, db);
+  assert.notEqual(resolved.technicalSpecs.weight_kg, 1.4);
+  assert.equal(resolved.technicalSpecs.weight_kg ?? null, null);
 });

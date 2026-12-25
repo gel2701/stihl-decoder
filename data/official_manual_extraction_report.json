@@ -1,129 +1,354 @@
 {
-  "schema": "official-stihl-manual-extraction-report-v1",
-  "generated_at": "2026-12-25T00:19:16.544Z",
-  "extraction_documents_seen": 189,
+  "schema": "official-stihl-manual-extraction-report-v2",
+  "generated_at": "2026-12-25T18:59:10.409Z",
+  "extraction_documents_seen": 399,
   "document_status": {
-    "ok": 189,
+    "ok": 399,
     "failed": 0,
     "no_models": 0
   },
   "model_status": {
-    "NEEDS_EVIDENCE": 68,
-    "PARTIAL": 141,
-    "CONFLICT_ONLY": 2,
-    "ENRICHED": 26
+    "NEEDS_EVIDENCE": 48,
+    "PARTIAL": 163,
+    "ENRICHED": 38
   },
-  "fields_added_total": 846,
+  "fields_added_total": 1150,
   "fields_added_by_field": {
-    "fuel_tank_ml": 65,
-    "oil_mix_ratio": 99,
-    "electrode_gap_mm": 40,
-    "chain_pitch": 7,
-    "drive_source": 152,
-    "engine_type": 129,
-    "guide_bar_lengths_cm": 11,
-    "engine_configuration": 72,
-    "fuel_min_octane_ron": 99,
-    "air_velocity_m_s": 15,
-    "weight_kg": 12,
-    "drive_mechanism": 66,
+    "weight_kg": 18,
+    "fuel_tank_ml": 81,
+    "oil_tank_ml": 31,
+    "engine_type": 167,
+    "engine_configuration": 100,
+    "drive_source": 199,
+    "drive_mechanism": 108,
+    "oil_mix_ratio": 118,
+    "electrode_gap_mm": 42,
+    "guide_bar_lengths_cm": 23,
+    "chain_pitch": 26,
+    "fuel_min_octane_ron": 127,
+    "power_hp": 6,
+    "air_velocity_m_s": 17,
     "air_flow_m3_h": 6,
-    "spark_plug": 36,
-    "idle_speed_rpm": 8,
-    "oil_tank_ml": 29
+    "blowing_force_n": 3,
+    "spark_plug": 38,
+    "idle_speed_rpm": 13,
+    "power_kw": 1,
+    "chain_gauge_mm": 26
   },
-  "resolved_existing_missing_total": 296,
-  "resolved_new_missing_total": 550,
-  "conflicts_total": 104,
+  "resolved_existing_missing_total": 368,
+  "resolved_new_missing_total": 782,
+  "conflicts_total": 68,
   "conflicts_by_field": {
-    "displacement_cc": 4,
-    "weight_kg": 37,
-    "spark_plug": 55,
-    "fuel_tank_ml": 1,
-    "power_kw": 3,
-    "idle_speed_rpm": 3,
-    "chain_pitch": 1
+    "power_kw": 8,
+    "power_hp": 13,
+    "displacement_cc": 3,
+    "weight_kg": 36,
+    "spark_plug": 4,
+    "fuel_tank_ml": 2,
+    "idle_speed_rpm": 2
   },
-  "corroborations_total": 448,
+  "conflicts_by_reason": {
+    "MEASUREMENT_STANDARD_OR_REVISION_DIFFERENCE": 19,
+    "MULTIPLE_OFFICIAL_REVISIONS": 6,
+    "MEASUREMENT_OR_EQUIPMENT_DEFINITION": 35,
+    "MULTIPLE_APPROVED_SPARK_PLUG_OPTIONS_UNRESOLVED": 2,
+    "OFFICIAL_SOURCES_DISAGREE_ON_SPARK_PLUG": 2,
+    "ROUNDING_OR_REVISION_DIFFERENCE": 2,
+    "REVISION_OR_SOURCE_DIFFERENCE": 2
+  },
+  "resolved_conflicts_total": 80,
+  "resolved_by_status": {
+    "RESOLVED_APPROVED_OPTIONS": 44,
+    "RESOLVED_V2_CORROBORATED": 16,
+    "RESOLVED_CORRECTED": 6,
+    "RESOLVED_V2_EXTRACTION_CORRECTION": 13,
+    "RESOLVED_EXTRACTION_ERROR": 1
+  },
+  "resolved_by_field": {
+    "spark_plug": 60,
+    "weight_kg": 8,
+    "displacement_cc": 3,
+    "fuel_tank_ml": 1,
+    "power_kw": 2,
+    "idle_speed_rpm": 1,
+    "chain_pitch": 4,
+    "electrode_gap_mm": 1
+  },
+  "corrections_total": 6,
+  "corrections_by_field": {
+    "weight_kg": 1,
+    "spark_plug": 1,
+    "displacement_cc": 1,
+    "power_kw": 1,
+    "chain_pitch": 1,
+    "electrode_gap_mm": 1
+  },
+  "phase1_reference": {
+    "old_conflicts_total": 104,
+    "old_conflicts_by_field": {
+      "displacement_cc": 4,
+      "weight_kg": 37,
+      "spark_plug": 55,
+      "fuel_tank_ml": 1,
+      "power_kw": 3,
+      "idle_speed_rpm": 3,
+      "chain_pitch": 1
+    },
+    "old_core_missing_after": 1036,
+    "old_complete_core_after": 17,
+    "old_models": 237
+  },
+  "phase1_conflicts_resolved_total": 68,
+  "phase1_conflicts_remaining_total": 36,
+  "corroborations_total": 618,
   "corroborations_by_field": {
-    "weight_kg": 65,
-    "displacement_cc": 77,
-    "fuel_tank_ml": 47,
-    "electrode_gap_mm": 84,
-    "idle_speed_rpm": 53,
-    "power_kw": 60,
-    "spark_plug": 20,
-    "oil_mix_ratio": 25,
-    "oil_tank_ml": 13,
-    "chain_pitch": 4
+    "displacement_cc": 100,
+    "electrode_gap_mm": 99,
+    "spark_plug": 42,
+    "weight_kg": 68,
+    "idle_speed_rpm": 60,
+    "fuel_tank_ml": 42,
+    "power_kw": 74,
+    "blowing_force_n": 11,
+    "power_hp": 61,
+    "oil_mix_ratio": 26,
+    "oil_tank_ml": 11,
+    "chain_gauge_mm": 14,
+    "chain_pitch": 10
   },
   "drive_source_summary": {
     "existing_unknown_before": 0,
-    "manual_added": 152,
-    "corroborated_existing": 0,
+    "manual_added": 0,
+    "corroborated_existing": 199,
     "conflicts": 0
   },
   "drive_mechanism_summary": {
-    "added": 66,
-    "models_with_existing_missing_before": 237,
+    "added": 108,
+    "models_with_existing_missing_before": 249,
     "conflicts": 0
   },
   "needs_evidence_models": 211,
   "needs_evidence_by_field": {
-    "technical_data_section": 68,
-    "drive_mechanism": 103,
-    "power_kw": 2,
-    "weight_kg": 13,
-    "drive_source": 17,
-    "chain_pitch": 30,
-    "guide_bar_lengths_cm": 52,
-    "fuel_tank_ml": 7
+    "technical_data_section": 59,
+    "power_kw": 11,
+    "drive_mechanism": 91,
+    "weight_kg": 24,
+    "air_velocity_m_s": 9,
+    "chain_pitch": 42,
+    "idle_speed_rpm": 27,
+    "drive_source": 4,
+    "fuel_tank_ml": 6,
+    "spark_plug": 8,
+    "engine_type": 13,
+    "guide_bar_lengths_cm": 46,
+    "air_flow_m3_h": 3
   },
   "link_availability": {
-    "total": 530,
-    "ok": 530,
+    "total": 578,
+    "ok": 578,
     "failed": 0,
     "pending": 0,
     "by_language": {
       "nl": {
-        "total": 216,
-        "ok": 216,
+        "total": 235,
+        "ok": 235,
         "failed": 0,
         "pending": 0
       },
       "de": {
-        "total": 200,
-        "ok": 200,
+        "total": 219,
+        "ok": 219,
         "failed": 0,
         "pending": 0
       },
       "en": {
-        "total": 114,
-        "ok": 114,
+        "total": 124,
+        "ok": 124,
         "failed": 0,
         "pending": 0
       }
     }
   },
   "document_revision": {
-    "stated": 103,
-    "not_stated": 86
+    "stated": 262,
+    "not_stated": 137
   },
   "priority_progress": {
     "existing_core_fields": {
-      "before_missing": 1332,
-      "after_missing": 1036,
-      "resolved": 296
+      "before_missing": 1420,
+      "after_missing": 1051,
+      "resolved": 369
     },
     "new_technical_fields": {
-      "before_missing": 2370,
-      "after_missing": 1820,
-      "resolved": 550
+      "before_missing": 3036,
+      "after_missing": 2254,
+      "resolved": 782
     },
     "all_fields": {
-      "before_missing": 3702,
-      "after_missing": 2856,
-      "resolved": 846
+      "before_missing": 4456,
+      "after_missing": 3305,
+      "resolved": 1151
+    },
+    "by_field": {
+      "displacement_cc": {
+        "category": "existing",
+        "before_missing": 77,
+        "after_missing": 77,
+        "resolved": 0
+      },
+      "power_kw": {
+        "category": "existing",
+        "before_missing": 33,
+        "after_missing": 32,
+        "resolved": 1
+      },
+      "weight_kg": {
+        "category": "existing",
+        "before_missing": 79,
+        "after_missing": 61,
+        "resolved": 18
+      },
+      "fuel_tank_ml": {
+        "category": "existing",
+        "before_missing": 183,
+        "after_missing": 102,
+        "resolved": 81
+      },
+      "oil_tank_ml": {
+        "category": "existing",
+        "before_missing": 220,
+        "after_missing": 189,
+        "resolved": 31
+      },
+      "oil_mix_ratio": {
+        "category": "existing",
+        "before_missing": 223,
+        "after_missing": 105,
+        "resolved": 118
+      },
+      "spark_plug": {
+        "category": "existing",
+        "before_missing": 129,
+        "after_missing": 90,
+        "resolved": 39
+      },
+      "electrode_gap_mm": {
+        "category": "existing",
+        "before_missing": 132,
+        "after_missing": 90,
+        "resolved": 42
+      },
+      "idle_speed_rpm": {
+        "category": "existing",
+        "before_missing": 126,
+        "after_missing": 113,
+        "resolved": 13
+      },
+      "chain_pitch": {
+        "category": "existing",
+        "before_missing": 218,
+        "after_missing": 192,
+        "resolved": 26
+      },
+      "drive_source": {
+        "category": "new",
+        "before_missing": 249,
+        "after_missing": 50,
+        "resolved": 199
+      },
+      "drive_mechanism": {
+        "category": "new",
+        "before_missing": 249,
+        "after_missing": 141,
+        "resolved": 108
+      },
+      "engine_type": {
+        "category": "new",
+        "before_missing": 249,
+        "after_missing": 82,
+        "resolved": 167
+      },
+      "engine_configuration": {
+        "category": "new",
+        "before_missing": 249,
+        "after_missing": 149,
+        "resolved": 100
+      },
+      "fuel_min_octane_ron": {
+        "category": "new",
+        "before_missing": 249,
+        "after_missing": 122,
+        "resolved": 127
+      },
+      "fuel_max_ethanol_percent": {
+        "category": "new",
+        "before_missing": 249,
+        "after_missing": 249,
+        "resolved": 0
+      },
+      "guide_bar_lengths_cm": {
+        "category": "new",
+        "before_missing": 249,
+        "after_missing": 226,
+        "resolved": 23
+      },
+      "blade_length_mm": {
+        "category": "new",
+        "before_missing": 249,
+        "after_missing": 249,
+        "resolved": 0
+      },
+      "air_velocity_m_s": {
+        "category": "new",
+        "before_missing": 249,
+        "after_missing": 232,
+        "resolved": 17
+      },
+      "air_flow_m3_h": {
+        "category": "new",
+        "before_missing": 249,
+        "after_missing": 243,
+        "resolved": 6
+      },
+      "power_hp": {
+        "category": "new",
+        "before_missing": 84,
+        "after_missing": 78,
+        "resolved": 6
+      },
+      "chain_gauge_mm": {
+        "category": "new",
+        "before_missing": 229,
+        "after_missing": 203,
+        "resolved": 26
+      },
+      "blowing_force_n": {
+        "category": "new",
+        "before_missing": 233,
+        "after_missing": 230,
+        "resolved": 3
+      }
+    },
+    "models_complete_core_before": 9,
+    "models_complete_core_after": 23
+  },
+  "legacy_phase1_page_progress": {
+    "scope": "phase1_237_pages",
+    "page_count": 237,
+    "existing_core_fields": {
+      "before_missing": 1332,
+      "after_missing": 979,
+      "resolved": 353
+    },
+    "new_technical_fields": {
+      "before_missing": 2884,
+      "after_missing": 2137,
+      "resolved": 747
+    },
+    "all_fields": {
+      "before_missing": 4216,
+      "after_missing": 3116,
+      "resolved": 1100
     },
     "by_field": {
       "displacement_cc": {
@@ -135,86 +360,86 @@
       "power_kw": {
         "category": "existing",
         "before_missing": 32,
-        "after_missing": 32,
-        "resolved": 0
+        "after_missing": 31,
+        "resolved": 1
       },
       "weight_kg": {
         "category": "existing",
         "before_missing": 72,
-        "after_missing": 60,
-        "resolved": 12
+        "after_missing": 57,
+        "resolved": 15
       },
       "fuel_tank_ml": {
         "category": "existing",
         "before_missing": 172,
-        "after_missing": 107,
-        "resolved": 65
+        "after_missing": 95,
+        "resolved": 77
       },
       "oil_tank_ml": {
         "category": "existing",
         "before_missing": 208,
-        "after_missing": 179,
-        "resolved": 29
+        "after_missing": 178,
+        "resolved": 30
       },
       "oil_mix_ratio": {
         "category": "existing",
         "before_missing": 211,
-        "after_missing": 112,
-        "resolved": 99
+        "after_missing": 97,
+        "resolved": 114
       },
       "spark_plug": {
         "category": "existing",
         "before_missing": 119,
-        "after_missing": 83,
-        "resolved": 36
+        "after_missing": 82,
+        "resolved": 37
       },
       "electrode_gap_mm": {
         "category": "existing",
         "before_missing": 124,
-        "after_missing": 84,
-        "resolved": 40
+        "after_missing": 83,
+        "resolved": 41
       },
       "idle_speed_rpm": {
         "category": "existing",
         "before_missing": 117,
-        "after_missing": 109,
-        "resolved": 8
+        "after_missing": 104,
+        "resolved": 13
       },
       "chain_pitch": {
         "category": "existing",
         "before_missing": 207,
-        "after_missing": 200,
-        "resolved": 7
+        "after_missing": 182,
+        "resolved": 25
       },
       "drive_source": {
         "category": "new",
         "before_missing": 237,
-        "after_missing": 85,
-        "resolved": 152
+        "after_missing": 49,
+        "resolved": 188
       },
       "drive_mechanism": {
         "category": "new",
         "before_missing": 237,
-        "after_missing": 171,
-        "resolved": 66
+        "after_missing": 137,
+        "resolved": 100
       },
       "engine_type": {
         "category": "new",
         "before_missing": 237,
-        "after_missing": 108,
-        "resolved": 129
+        "after_missing": 75,
+        "resolved": 162
       },
       "engine_configuration": {
         "category": "new",
         "before_missing": 237,
-        "after_missing": 165,
-        "resolved": 72
+        "after_missing": 140,
+        "resolved": 97
       },
       "fuel_min_octane_ron": {
         "category": "new",
         "before_missing": 237,
-        "after_missing": 138,
-        "resolved": 99
+        "after_missing": 114,
+        "resolved": 123
       },
       "fuel_max_ethanol_percent": {
         "category": "new",
@@ -225,8 +450,8 @@
       "guide_bar_lengths_cm": {
         "category": "new",
         "before_missing": 237,
-        "after_missing": 226,
-        "resolved": 11
+        "after_missing": 216,
+        "resolved": 21
       },
       "blade_length_mm": {
         "category": "new",
@@ -237,49 +462,89 @@
       "air_velocity_m_s": {
         "category": "new",
         "before_missing": 237,
-        "after_missing": 222,
-        "resolved": 15
+        "after_missing": 221,
+        "resolved": 16
       },
       "air_flow_m3_h": {
         "category": "new",
         "before_missing": 237,
         "after_missing": 231,
         "resolved": 6
+      },
+      "power_hp": {
+        "category": "new",
+        "before_missing": 75,
+        "after_missing": 69,
+        "resolved": 6
+      },
+      "chain_gauge_mm": {
+        "category": "new",
+        "before_missing": 217,
+        "after_missing": 192,
+        "resolved": 25
+      },
+      "blowing_force_n": {
+        "category": "new",
+        "before_missing": 222,
+        "after_missing": 219,
+        "resolved": 3
       }
     },
     "models_complete_core_before": 9,
-    "models_complete_core_after": 17
+    "models_complete_core_after": 23
   },
-  "models_enriched": 161,
-  "models_with_conflicts": 78,
+  "models_enriched": 201,
+  "models_with_conflicts": 51,
+  "models_with_corrections": 6,
+  "models_with_resolved_conflicts": 70,
   "models_with_remaining_needs_evidence": 211,
+  "withheld_ambiguous_observations": [
+    {
+      "slug": "hl-145",
+      "field": "weight_kg",
+      "candidate_values": [
+        1.4,
+        1.8,
+        1.9
+      ],
+      "value_from_extractor": 1.4,
+      "document_id": "STIHL-DVS_STIHL-ZBA-ZBA-0458-401-9421-D_ZBA_02_01",
+      "pdf_page": 17,
+      "language": "de",
+      "raw_value": "HL 0° 500 mm: 1,4 kg HL 145° 500 mm: 1,8 kg HL 145° 600 mm: 1,9 kg 16.3 Schall- und Vibrationswerte Zur Ermittlung der Schall‑ und Vibrationswerte werden bei Motorgeräten mit Anbauwerkzeug HL die Betriebszustände Leerlauf und nominelle Höch",
+      "reason_code": "AMBIGUOUS_VARIANT_WEIGHT_MULTIPLE_VALUES",
+      "reason": "De tabelrij noemt gewichten voor HL 0° 500 mm (1,4 kg), HL 145° 500 mm (1,8 kg) en HL 145° 600 mm (1,9 kg). De HL 145-maat is niet eenduidig; de extractor koos ten onrechte 1,4 kg. Gewicht niet gepubliceerd."
+    }
+  ],
+  "warnings": [],
   "registry_links": {
-    "total": 530,
-    "ok": 530,
+    "total": 578,
+    "ok": 578,
     "failed": 0,
     "pending": 0,
     "by_language": {
       "nl": {
-        "total": 216,
-        "ok": 216,
+        "total": 235,
+        "ok": 235,
         "failed": 0,
         "pending": 0
       },
       "de": {
-        "total": 200,
-        "ok": 200,
+        "total": 219,
+        "ok": 219,
         "failed": 0,
         "pending": 0
       },
       "en": {
-        "total": 114,
-        "ok": 114,
+        "total": 124,
+        "ok": 124,
         "failed": 0,
         "pending": 0
       }
     }
   },
   "unique_documents": 879,
-  "canonical_models_linked": 237,
-  "registry_only_machines": 525
+  "canonical_models_linked": 259,
+  "unique_canonical_model_pages": 249,
+  "registry_only_machines": 503
 }

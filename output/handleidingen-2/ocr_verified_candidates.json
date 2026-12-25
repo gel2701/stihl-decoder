@@ -1,0 +1,152 @@
+{
+  "schema": "official-stihl-manual-ocr-verified-candidates-v1",
+  "generated_at": "2026-12-25T18:28:23.797Z",
+  "policy": "Gerichte OCR alleen op image-only scans. Elke waarde is na OCR gecontroleerd op de gerenderde originele pagina. Kandidaten worden NIET automatisch als officiële verrijking gepubliceerd.",
+  "published_to_enrichment": false,
+  "review_status": "VISUALLY_VERIFIED_CANDIDATE_NOT_PUBLISHED",
+  "ocr_engine": "tesseract.js 7 (eng model) voor het vinden van de technische pagina; daarna visuele controle van de PNG-pagina",
+  "candidates": [
+    {
+      "slug": "e-10",
+      "model_name": "E 10",
+      "document_id": "STIHL-Legacy-L000011910",
+      "document_title": "STIHL-Legacy-L000011910",
+      "language": "nl",
+      "pdf_page": 16,
+      "printed_page": 15,
+      "source_url": "https://ssc.stihl.com/tsa/techdoc-documents-legacy/Legacy%2FL000011910.pdf",
+      "verified_fields": {
+        "power_kw": 1.1,
+        "voltage_v": 230,
+        "weight_kg": 4.1,
+        "oil_tank_ml": 230,
+        "chain_pitch": "3/8\"",
+        "chain_gauge_mm": 1.6,
+        "guide_bar_lengths_cm": [
+          30,
+          35,
+          40
+        ],
+        "drive_source": "MAINS_ELECTRIC",
+        "engine_type": "ELECTRIC"
+      },
+      "notes": "Technische gegevens p.15: universeelmotor 1,1 kW; netspanning 115/220/240 V; gewicht met 30 cm snijgarnituur 4,1 kg; olietank 0,23 l (230 cm³); zaagkettingen 9,32 mm (3/8\"); snijlengten 30/35/40 cm. Netvoeding (geen accu) en universeelmotor zijn expliciet vermeld.",
+      "ocr_misreads_corrected_by_visual_check": [
+        "1,1 kW door OCR als \"11 kw\"",
+        "4,1 kg door OCR als \"41kg\"",
+        "230 cm3 door OCR als \"230 cm?\""
+      ]
+    },
+    {
+      "slug": "fs-60",
+      "model_name": "FS 60",
+      "document_id": "STIHL-Legacy-L000007036",
+      "document_title": "STIHL-Legacy-L000007036",
+      "language": "de",
+      "pdf_page": 21,
+      "printed_page": 20,
+      "source_url": "https://ssc.stihl.com/tsa/techdoc-documents-legacy/Legacy%2FL000007036.pdf",
+      "verified_fields": {
+        "displacement_cc": 19.8,
+        "power_kw": 0.66,
+        "fuel_tank_ml": 450,
+        "oil_mix_ratio": "1:25",
+        "spark_plug": "NGK BMR-6 A",
+        "electrode_gap_range_mm": "0.6-0.7",
+        "weight_kg": 5.8,
+        "engine_type": "TWO_STROKE",
+        "engine_configuration": "SINGLE_CYLINDER",
+        "drive_source": "PETROL"
+      },
+      "notes": "Technische Daten p.20: Einzylinder-Zweitaktmotor 19,8 cm³; Leistung 0,66 kW (0,9 PS) bei 7000/min; Zündkerze NGK BMR-6 A; Elektrodenabstand 0,6...0,7 mm; Kraftstofftank 0,45 l; Mischungsverhältnis 1:25; Gewicht mit Mähkopf Polycut 5,8 kg. Gewicht is niet zonder maaikop; alleen met Polycut.",
+      "ocr_misreads_corrected_by_visual_check": [
+        "0,45 l door OCR als \"0,451\"",
+        "0,6...0,7 mm door OCR als \"0,6...0,7\" zonder context"
+      ]
+    },
+    {
+      "slug": "bg-60",
+      "model_name": "BG 60",
+      "document_id": "STIHL-Legacy-L000006763",
+      "document_title": "STIHL-Legacy-L000006763",
+      "language": "de",
+      "pdf_page": 23,
+      "printed_page": 22,
+      "source_url": "https://ssc.stihl.com/tsa/techdoc-documents-legacy/Legacy%2FL000006763.pdf",
+      "verified_fields": {
+        "displacement_cc": 19.8,
+        "power_kw": 0.63,
+        "air_flow_m3_h": 620,
+        "fuel_tank_ml": 500,
+        "spark_plug": "NGK BMR-6 A",
+        "electrode_gap_range_mm": "0.6-0.7",
+        "weight_kg": 4,
+        "engine_type": "TWO_STROKE",
+        "engine_configuration": "SINGLE_CYLINDER",
+        "drive_source": "PETROL"
+      },
+      "notes": "Technische Daten p.22: Einzylinder-Zweitaktmotor 19,8 cm³; Leistung 0,63 kW (0,85 PS) bei 6500/min; Luftleistung 620 m³/h bei 6300/min; Gewicht 4,0 kg ohne Blasrohr; Zündkerze NGK BMR-6 A; Elektrodenabstand 0,6...0,7 mm; Kraftstofftank 0,5 l; Mischung 1:40 (STIHL) / 1:25 (overige).",
+      "ocr_misreads_corrected_by_visual_check": [
+        "0,5 l door OCR als \"0,51\"",
+        "0,6...0,7 mm door OCR als \"06....07mm\""
+      ]
+    },
+    {
+      "slug": "bg-61",
+      "model_name": "BG 61",
+      "document_id": "STIHL-Legacy-L000011874",
+      "document_title": "STIHL-Legacy-L000011874",
+      "language": "nl",
+      "pdf_page": 23,
+      "printed_page": 22,
+      "source_url": "https://ssc.stihl.com/tsa/techdoc-documents-legacy/Legacy%2FL000011874.pdf",
+      "verified_fields": {
+        "displacement_cc": 19.8,
+        "air_flow_m3_h": 650,
+        "fuel_tank_ml": 500,
+        "spark_plug": "NGK BMR-6 A",
+        "electrode_gap_mm": 0.6,
+        "weight_kg": 4,
+        "oil_mix_ratio": "1:40",
+        "engine_type": "TWO_STROKE",
+        "engine_configuration": "SINGLE_CYLINDER",
+        "drive_source": "PETROL"
+      },
+      "notes": "Technische gegevens p.22: ééncilinder-tweetaktmotor 19,8 cm³; luchtopbrengst 650 m³/h bij 6600/min; gewicht 4,0 kg zonder blaaspijp; bougie NGK BMR-6 A; elektrodenafstand 0,6 mm; benzinetank 0,5 l; mengverhouding 1:40 bij STIHL-olie, 1:25 bij overige oliën. Vermogen staat niet op deze pagina.",
+      "ocr_misreads_corrected_by_visual_check": [
+        "650 m3/h door OCR als \"650 cm?¥h\"",
+        "0,5 l door OCR als \"0,51\""
+      ]
+    },
+    {
+      "slug": "hs-76",
+      "model_name": "HS 76",
+      "document_id": "STIHL-Legacy-L000012067",
+      "document_title": "STIHL-Legacy-L000012067",
+      "language": "nl",
+      "pdf_page": 21,
+      "printed_page": 20,
+      "source_url": "https://ssc.stihl.com/tsa/techdoc-documents-legacy/Legacy%2FL000012067.pdf",
+      "verified_fields": {
+        "displacement_cc": 23.9,
+        "fuel_tank_ml": 370,
+        "spark_plug": "Bosch WSR 6 F / NGK BPMR 7 A",
+        "electrode_gap_mm": 0.5,
+        "max_speed_rpm": 7500,
+        "weight_variants_kg": {
+          "HS 76/600": 5.2,
+          "HS 76/750": 5.4
+        },
+        "engine_type": "TWO_STROKE",
+        "engine_configuration": "SINGLE_CYLINDER",
+        "drive_source": "PETROL"
+      },
+      "notes": "Technische gegevens p.20: ééncilinder tweetaktmotor 23,9 cm³; boring 33 mm; slag 28 mm; bougie Bosch WSR 6 F of NGK BPMR 7 A (warmtegraad 200); elektrodenafstand 0,5 mm; benzinetank 0,37 l (370 cm³); gewicht apparaat compleet HS 76/600 = 5,2 kg en HS 76/750 = 5,4 kg (uitvoeringsafhankelijk, daarom geen enkele gewichtswaarde).",
+      "ocr_misreads_corrected_by_visual_check": [
+        "23,9 cm3 door OCR als \"239 cm\"",
+        "0,37 l door OCR als \"0,37 1\"",
+        "HS 76/600 en HS 76/750 gewichten gecontroleerd op pagina"
+      ]
+    }
+  ]
+}
