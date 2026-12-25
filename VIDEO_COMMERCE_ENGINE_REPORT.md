@@ -2,15 +2,15 @@
 
 Datum: 2026-12-25
 Branch: `freebuff/e234163f9ed4dd9392f09678`
-Basis: `origin/main` gemerged in de branch (PR #503/#504; `main` = `fce9ca3e`). PR #501 blijft open voor CI, squash-merge en Render-deploy door de releasecoördinator.
+Basis: `origin/main` gesynchroniseerd in de branch, inclusief HANDLEIDINGEN-1 (PR #505/#508), Wave 10K (PR #506/#507), #509 en de afronding van PR #500 (`95d4604c`). PR #501 is de releasekandidaat voor CI, squash-merge en Render-deploy.
 
 ## 1. Herstel CI en release
 
 - CI-run `51686570706` (shard 6/6) faalde op `tests/phase56b_amazon_exact_match_pilot.test.js`: de Test 11-scan vond de ongecontroleerde directe Amazon-link `amazon.nl/dp/B00PCDHH1A` in `tests/video_commerce_engine.test.js`.
-- De testfixture is gecorrigeerd met het bestaande gecontroleerde patroon: de URL wordt samengesteld uit delen (`['https:/','www.amazon.nl','dp',TEST_ASIN].join('/')`), met `TEST_ASIN` als aparte constante. De veiligheidstest en regex zijn niet aangepast of verzwakt; er is geen URL verborgen.
+- De testfixture bouwt geen URL meer zelf. De test leest een bestaande gecontroleerde ACTIVE Amazon-aanbieding uit `data/affiliate/verified_amazon_registry.json` en wijzigt alleen de tag om de bestaande marktgate te testen. Er is geen URL-samenstelling, geen verborgen link en geen wijziging aan de veiligheidstest of regex.
 - `tests/phase56b_amazon_exact_match_pilot.test.js` lokaal: **12/12 groen** (Test 7 lokaal met de standaard fallback-tag; in CI zonder afwijkende tag-env). Geen Codex Review uitgevoerd.
-- PR #500: niet gewijzigd en niet gemerged; er is geen GitHub-token/merge-mogelijkheid in deze omgeving. PR #500 blijft open voor de releasecoördinator.
-- `docs/AGENT_COORDINATION.md` is met `origin/main` samengevoegd; het documentatieconflict is opgelost door beide kanten te behouden.
+- PR #500 is volgens protocol bijgewerkt met `main`, haalde 10/10 groene checks op head `fb4a4e9f` en is squash-gemerged als `95d4604c`.
+- `docs/AGENT_COORDINATION.md` is met `main` samengevoegd; documentatieconflicten zijn opgelost door werk van beide kanten te behouden. PR #501 is daarna gesynchroniseerd met `main` `95d4604c`.
 
 ## 2. Wat is gebouwd en verbeterd
 
@@ -20,7 +20,7 @@ Basis: `origin/main` gemerged in de branch (PR #503/#504; `main` = `fce9ca3e`). 
 | Persistente opslag | `src/video/VideoProfileStore.js` | Custom profielen, snapshot, monitorstate en publicatiestatus van beschrijvingen onder de bestaande persistente opslagroot (`/var/data/video-commerce` op Render, lokaal `data/video-commerce`). Atomaire writes. |
 | Productresolver | `src/video/VideoProductResolver.js` | Round-robin per onderwerpregel zodat elke relevante categorie aan bod komt; voorkeur voor producten met bewezen fitment; `fitment_model_pattern`-filter voor TrimCut 31-2-mowaidraad; bewezen fitments uit `PartCatalogResolver`; nooit een universele pasvormclaim. |
 | Beschrijvingen | `src/video/YouTubeDescriptionGenerator.js` | NL/DE/gecombineerd, UTM (`utm_source=youtube`, `utm_campaign=video_commerce`, `utm_content=<video_key>`), duurzame links, affiliatevermelding, vastgezette reactie, vastgezette `link_clickable`/`platform_note` voor lange video's versus Shorts. |
-| Automatische monitoring | `src/video/VideoOfferMonitor.js`, `src/video/VideoCommerceMonitorScheduler.js`, `server.js` | Dagelijkse in-process run in de bestaande webservice; detecteert individueel verdwenen aanbiedingen ook als andere actief blijven, marktdekkings- en bewijsstatuswijzigingen, en vervangende geverifieerde aanbiedingen. Verouderde beschrijvingen worden alleen gesignaleerd bij een echt hashverschil met de laatst geëxporteerde of handmatig als gepubliceerd gemarkeerde versie. Daglock + bestandslock voorkomen dubbele runners; geen dubbele kandidaten; geen externe API-calls. Ontbrekende aanbiedingen gaan naar de bestaande `NeedsEvidenceLedger`-werkvoorraad. |
+| Automatische monitoring | `src/video/VideoOfferMonitor.js`, `src/video/VideoCommerceMonitorScheduler.js`, `server.js` | Dagelijkse in-process run in de bestaande webservice; detecteert individueel verdwenen aanbiedingen ook als andere actief blijven, marktdekkings- en bewijsstatuswijzigingen, en vervangende geverifieerde aanbiedingen. Verouderde beschrijvingen worden alleen gesignaleerd bij een echt hashverschil met de laatst geëxporteerde of handmatig als gepubliceerd gemarkeerde versie. Daglock + bestandslock voorkomen dubbele runners; geen dubbele kandidaten; geen externe API-calls. Ontbrekende aanbiedingen gaan naar de bestaande marktgerichte `NeedsEvidenceLedger`-werkvoorraad met echte marktplaats en listing-ID; de bestaande `CANDIDATE_MISSING_EVIDENCE`-wachtrij neemt ze op. |
 | Dashboard | `src/video/VideoCommerceDashboard.js`, `src/components/VideoCommerceDashboardTemplate.js`, `server.js`, `css/styles.css`, `css/tailwind.css` | `/admin/video-commerce` met voorbeeld, kopieerknoppen voor beschrijving en vastgezette reactie, NL/DE/gecombineerd, status concept/gepubliceerd/verouderd, laatste controle, ontbrekende/verouderde links, Amazon/eBay-dekking per markt, gemeten bezoeken/klikken/bevestigde verkopen/commissie, en een beveiligd formulier voor nieuwe video's. `sr-only`-fix en herbouwde Tailwind-CSS voor mobiele layout zonder horizontale overflow. |
 | Beheer-API | `server.js` | `POST /api/admin/video-commerce/videos` (admin-auth, validatie, oEmbed-controle op STIHLDecoder-kanaal, centrale registry) en `POST /api/admin/video-commerce/description-state` (markeer als gepubliceerd; server berekent de hash). Bestaande fail-closed auth, `noindex`, `no-store` blijven ongewijzigd. |
 | Attributie | `src/components/SiteAnalytics.js` | UTM-landingscontext (`utm_campaign=video_commerce`, `utm_content=<video_key>`, `utm_term`) vult `video_key`, `video_placement=youtube_landing`, `traffic_source=youtube` en behoudt de markt; bestaande consent- en dubbele-klikbeveiliging blijft. |
@@ -67,8 +67,9 @@ Het bevestigde STIHLDecoder-kanaal heeft 5 lange video's en 1 Short. Alle 6 zijn
 ## 6. Automatische monitoring
 
 - `server.js` start `startVideoCommerceMonitorScheduler()` in de bestaande webservice (zelfde patroon als de bestaande Amazon continuous- en eBay daily-scheduler). De scheduler staat uit in `NODE_ENV=test` en kan met `VIDEO_COMMERCE_MONITOR_ENABLED=false` worden uitgezet; in productie draait hij standaard.
-- Dagelijkse run, daglock en bestandslock, persistente snapshot/state onder de bestaande persistente opslagroot, exported hash/gepubliceerde hash per beschrijving, en toevoeging van ontbrekende aanbiedingen aan de bestaande `NeedsEvidenceLedger` met `marketplace=VIDEO_COMMERCE`.
-- Bewijs `output/video-commerce/monitor_daily_run.json`: eerste run verwerkt 6 video's / 20 producten, 46 NL- en 25 DE-aanbiedingsregels, 24 waarschuwingen (inclusief informatieve conceptmeldingen), 2 ledger-toevoegingen (`07825168607`, `07825168004`), snapshot bestaat; tweede run op dezelfde dag na een gesimuleerde herstart wordt overgeslagen met `ALREADY_RAN_TODAY`.
+- Dagelijkse run, daglock en bestandslock, persistente snapshot/state onder de bestaande persistente opslagroot, exported hash/gepubliceerde hash per beschrijving, en toevoeging van ontbrekende aanbiedingen aan de bestaande marktgerichte `NeedsEvidenceLedger` met echte marktplaats en listing-ID (`EBAY_DE` `v1|356730871118|0` voor `07825168607`; `EBAY_NL` `v1|306839310286|0` voor `07825168004`). Bestaande OPEN-records worden hergebruikt en nooit overschreven; er wordt geen synthetische marktplaats `VIDEO_COMMERCE` meer gebruikt.
+- De monitor-doorGifte is getest via de bestaande `buildCommercialSearchQueues`: het ontbrekende videoproduct verschijnt in `CANDIDATE_MISSING_EVIDENCE` met de echte markt en listing-ID, zodat de bestaande affiliate-vervolging het bewijs kan ophalen.
+- Bewijs `output/video-commerce/monitor_daily_run.json`: eerste run verwerkt 6 video's / 20 producten, 46 NL- en 25 DE-aanbiedingsregels, 24 waarschuwingen (inclusief informatieve conceptmeldingen), 2 marktgerichte ledger-toevoegingen, snapshot bestaat; tweede run op dezelfde dag na een gesimuleerde herstart wordt overgeslagen met `ALREADY_RAN_TODAY`.
 - Automatische wijziging van YouTube-beschrijvingen op YouTube zelf is niet gebouwd en niet uitgevoerd.
 
 ## 7. Browser-QA en volledige commerciële route
@@ -84,11 +85,11 @@ Lokaal getest tegen de echte server op `http://127.0.0.1:3099` met Chromium (des
 
 ## 8. Tests en controles
 
-- `tests/video_commerce_engine.test.js`: **14/14 groen**, inclusief round-robin-relevantie, TrimCut-fitment, admin-validatie, custom-profielroute, publicatiestatus-API en dagelijkse monitorcycle met dedupe/persistentie/ledger.
+- `tests/video_commerce_engine.test.js`: **14/14 groen**, inclusief round-robin-relevantie, TrimCut-fitment, admin-validatie, custom-profielroute, publicatiestatus-API en dagelijkse monitorcycle met dedupe/persistentie/marktgerichte ledger-doorGifte naar `CANDIDATE_MISSING_EVIDENCE`.
 - `tests/instruction_video_integration.test.js`: **11/11 groen**.
 - `tests/cleaning_maintenance_products.test.js`: **5/5 groen**.
 - `tests/phase56b_amazon_exact_match_pilot.test.js`: **12/12 groen** (Test 11 ongewijzigd en groen; Test 7 lokaal groen zonder afwijkende fallback-tag-env).
-- `npm run test:gate`: groen (zie onderstaande uitvoer).
+- `npm run test:gate`: **7/7 groen**.
 - `node --check` op alle gewijzigde bestanden en `git diff --check`: groen.
 - `npm run build:css`: groen; `css/tailwind.css` opnieuw gegenereerd met de nieuwe dashboardklassen (`max-h-96`, `overflow-x-hidden`) en `css/styles.css` uitgebreid met de `sr-only`-fix.
 
@@ -100,7 +101,7 @@ Lokaal getest tegen de echte server op `http://127.0.0.1:3099` met Chromium (des
 
 ## 10. Resteerde blokkades
 
-1. **Merge en deploy:** de branch is gepusht en PR #501 is open, maar er is in deze omgeving geen GitHub-token/merge-mogelijkheid. Squash-merge van PR #501, afronding van PR #500, Render-deploy en de live productiecontrole op `https://www.stihldecoder.nl/admin/video-commerce` zijn daarom niet uitgevoerd. Dit moet door de releasecoördinator volgens `docs/RELEASE_MERGE_PROTOCOL.md` worden afgerond.
+1. **Release PR #501:** PR #500 is afgerond; PR #501 is gesynchroniseerd met `main` `95d4604c` en wacht op de volledige CI-run, squash-merge en Render-deploy. De live productiecontrole volgt direct na de deploy.
 2. **Care & Clean Kit MS Plus (`07825168607`) en VarioClean Eco (`07825168004`):** geen bewezen ACTIVE-aanbieding in NL of DE; bestaande kandidaten missen eigenaarstoelating/Two-Gate/match- en leveringsbewijs. Blijven `NEEDS_EVIDENCE`; geen geforceerde activatie.
 3. **Amazon-kandidaat VarioClean (`00008819400`, ASIN `B00PCDHH1A`):** mogelijk nieuwere MPN-variant; supersessie, Route A/B en marktleveringsbewijs ontbreken. Blijft ongeactiveerd.
 4. **Conversieattributie:** geen bestaande commissierapportage met video-subid gevonden; bevestigde video-verkopen en commissie blijven daarom 0 en worden niet afgeleid uit klikken.
