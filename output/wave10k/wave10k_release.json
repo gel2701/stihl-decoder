@@ -1,0 +1,68 @@
+{
+  "schema_version": "wave10k-release-verification-v1",
+  "generated_at": "2026-12-25T00:56:00.000Z",
+  "agent": "Agent 2 (Wave 10K)",
+  "branch": "freebuff/wave10k-autonomous-growth",
+  "pull_request": 506,
+  "head_sha": "cb8d542e9c84e71bf6f7475c61626eec5984ca9c",
+  "ci": {
+    "workflow_run_id": 51696230551,
+    "workflow": "CI",
+    "event": "pull_request",
+    "head_sha": "cb8d542e9c84e71bf6f7475c61626eec5984ca9c",
+    "status": "completed",
+    "conclusion": "success",
+    "jobs_passed": 10,
+    "jobs_total": 10,
+    "jobs": [
+      "quality-gate",
+      "browser-e2e",
+      "trust-audit",
+      "node-contract-shard (1/6)",
+      "node-contract-shard (2/6)",
+      "node-contract-shard (3/6)",
+      "node-contract-shard (4/6)",
+      "node-contract-shard (5/6)",
+      "node-contract-shard (6/6)",
+      "node-contract-tests"
+    ]
+  },
+  "merge": {
+    "method": "squash",
+    "merge_commit_sha": "0eb627ea04c1fb85ac4d760bd088d52260e305cd",
+    "merged_at_utc": "2026-12-25T00:50:00.000Z",
+    "pr_merge_state_before_merge": "clean"
+  },
+  "deployment": {
+    "production_commit": "0eb627ea04c1fb85ac4d760bd088d52260e305cd",
+    "deployed_at": "2026-12-25T00:53:53.855Z",
+    "environment": "production",
+    "branch": "main",
+    "database_connected": true,
+    "database_persistent": true,
+    "version_checked_at": "2026-12-25T00:53:56.711Z"
+  },
+  "production_after_release": {
+    "buyable_generated_at": "2026-12-25T00:53:56.711Z",
+    "coverage_generated_at": "2026-12-25T00:54:13.981Z",
+    "active_offers_total": 18904,
+    "ebay_active_offers": 15304,
+    "amazon_active_offers": 3600,
+    "unique_buyable_parts": 8426,
+    "nl_buyable_parts": 7731,
+    "de_buyable_parts": 4541,
+    "dispatcher_enabled": false,
+    "dispatcher_disabled_reason": "DISPATCHER_DISABLED",
+    "ebay_window_outcome": "FAILED",
+    "failed_daily_runs_total": 8,
+    "baseline_preserved": true,
+    "new_commercial_growth_from_release": 0
+  },
+  "dayrun_25dec": {
+    "status": "PENDING_NOT_YET_OBSERVABLE",
+    "checked_at": "2026-12-25T00:55:00.000Z",
+    "latest_run_id": 51690205322,
+    "latest_run_mode": "RECOVERY",
+    "duplicate_or_forced_commercial_batch_started": false
+  }
+}
