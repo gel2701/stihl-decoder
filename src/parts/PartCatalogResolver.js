@@ -18,6 +18,7 @@ const defaultConfigurationsPath = path.resolve(__dirname, '..', '..', 'data', 'p
 const defaultSupersessionsPath = path.resolve(__dirname, '..', '..', 'data', 'parts_supersessions.json');
 const defaultFitmentModelIndexPath = path.resolve(__dirname, '..', '..', 'data', 'fitment_model_index.json');
 const defaultVariantsPath = path.resolve(__dirname, '..', '..', 'data', 'parts_model_variants.json');
+const defaultSerial2AssocPath = path.resolve(__dirname, '..', '..', 'data', 'serial2_model_part_associations.json');
 
 /**
  * Lightweight precomputed index of canonical model IDs with verified renderable catalog parts or configurations.
@@ -28,13 +29,14 @@ export const RENDERABLE_CATALOG_MODELS = new Set([
   "bg_56", "bg_66", "bg_86", "bge_71",
   "br_420", "br_500", "br_550", "br_600", "br_700",
   "fr_410",
-  "fs_100", "fs_120", "fs_131", "fs_200", "fs_350", "fs_38", "fs_410", "fs_460", "fs_490", "fs_55", "fs_80", "fs_85",
+  "fs_100", "fs_120", "fs_131", "fs_200", "fs_251", "fs_350", "fs_38", "fs_410", "fs_460", "fs_490", "fs_55", "fs_80", "fs_85",
   "fsa_135", "fsa_45", "fse_60",
-  "hla_56", "hla_66", "hs_45", "hse_52",
+  "hla_56", "hla_66", "hos", "hs_45", "hse_52",
   "ms_162", "ms_170", "ms_172", "ms_180", "ms_182", "ms_200", "ms_201", "ms_210", "ms_212", "ms_230", "ms_250", "ms_251", "ms_260", "ms_261", "ms_270", "ms_280", "ms_290", "ms_310", "ms_311", "ms_340", "ms_341", "ms_360", "ms_361", "ms_362", "ms_390", "ms_440", "ms_441", "ms_460", "ms_461", "ms_462", "ms_661", "msa_190",
   "sh_56", "sh_86", "sha_56",
   "sr_430", "sr_450",
-  "ts_410", "ts_420", "tsa_230"
+  "ts_410", "ts_420", "tsa_230",
+  "ap_300_s", "ar_3000_l", "usg"
 ]);
 
 try {
@@ -48,6 +50,27 @@ try {
   }
 } catch (_) {
   // Fallback safely to static seed set
+}
+
+let cachedSerial2Associations = null;
+function loadSerial2Associations() {
+  if (cachedSerial2Associations !== null) return cachedSerial2Associations;
+  cachedSerial2Associations = new Map();
+  try {
+    if (fs.existsSync(defaultSerial2AssocPath)) {
+      const doc = JSON.parse(fs.readFileSync(defaultSerial2AssocPath, 'utf8'));
+      const modelsObj = doc?.models || {};
+      for (const [key, list] of Object.entries(modelsObj)) {
+        if (Array.isArray(list) && list.length > 0) {
+          cachedSerial2Associations.set(key, list);
+          RENDERABLE_CATALOG_MODELS.add(key);
+        }
+      }
+    }
+  } catch (_) {
+    cachedSerial2Associations = new Map();
+  }
+  return cachedSerial2Associations;
 }
 
 let cachedPartsCatalog = null;
@@ -270,6 +293,13 @@ function loadDefaultPartsData() {
         cachedFitmentsByModelMap.set(mKey, []);
       }
       cachedFitmentsByModelMap.get(mKey).push(f);
+    }
+
+    const serial2Map = loadSerial2Associations();
+    for (const [mKey, list] of serial2Map) {
+      if (!cachedFitmentsByModelMap.has(mKey) || cachedFitmentsByModelMap.get(mKey).length === 0) {
+        cachedFitmentsByModelMap.set(mKey, list);
+      }
     }
   }
 }
@@ -1074,12 +1104,13 @@ export class PartCatalogResolver {
     const hasFitments = (key) => {
       if (!key) return false;
       if (database && Array.isArray(database.model_part_fitments)) {
-        return database.model_part_fitments.some(f => f.canonical_model_id === key);
+        if (database.model_part_fitments.some(f => f.canonical_model_id === key)) return true;
+        return loadSerial2Associations().has(key);
       }
       if (cachedFitmentsByModelMap) {
-        return cachedFitmentsByModelMap.has(key);
+        if (cachedFitmentsByModelMap.has(key)) return true;
       }
-      return RENDERABLE_CATALOG_MODELS.has(key);
+      return RENDERABLE_CATALOG_MODELS.has(key) || loadSerial2Associations().has(key);
     };
 
     // A composed variant id (e.g. ms_201_t) is not a fitment store of its own;
@@ -1113,6 +1144,9 @@ export class PartCatalogResolver {
     const directBaseFamily = resolveBaseFamily(directNorm);
     if (directBaseFamily) return directBaseFamily;
     if (hasFitments(directNorm)) return directNorm;
+    if (directNorm.startsWith('stihl_') && hasFitments(directNorm.slice(6))) {
+      return directNorm.slice(6);
+    }
 
     // Check composite names with slash, e.g. "MS 200 / 020 T" -> "MS 200"
     if (String(modelInput).includes('/')) {
@@ -1282,7 +1316,10 @@ export class PartCatalogResolver {
 
     if (database && Array.isArray(database.parts) && Array.isArray(database.model_part_fitments)) {
       const partsMap = new Map(database.parts.map(p => [p.part_number, p]));
-      const allModelFitments = database.model_part_fitments.filter(f => f.canonical_model_id === normId);
+      let allModelFitments = database.model_part_fitments.filter(f => f.canonical_model_id === normId);
+      if (allModelFitments.length === 0) {
+        allModelFitments = loadSerial2Associations().get(normId) || [];
+      }
       const matchingFitments = resolveFitments(allModelFitments);
 
       return matchingFitments.map(f => {

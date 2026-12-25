@@ -69,7 +69,9 @@ export function renderCategoryPageHtml(categorySlug, database, baseUrl = PRIMARY
     'heggenscharen': 'STIHL Heggenscharen',
     'accu-kettingzagen': 'STIHL Accu Kettingzagen',
     'doorslijpers': 'STIHL Doorslijpers',
-    'nevelspuiten': 'STIHL Nevelspuiten'
+    'nevelspuiten': 'STIHL Nevelspuiten',
+    'accus': "STIHL Accu's",
+    'toebehoren': 'STIHL Toebehoren & Slijpmachines'
   };
 
   const categoryTitle = categoryNames[categorySlug] || `STIHL ${categorySlug}`;

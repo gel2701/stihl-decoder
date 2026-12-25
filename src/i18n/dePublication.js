@@ -310,6 +310,8 @@ export const DE_CATEGORY_SLUGS = Object.freeze([
   'heggenscharen',
   'doorslijpers',
   'nevelspuiten',
+  'accus',
+  'toebehoren',
   'accu-kettingzagen'
 ]);
 
@@ -320,6 +322,8 @@ const DE_CATEGORY_FALLBACK_LABELS = Object.freeze({
   'heggenscharen': 'Heckenscheren',
   'doorslijpers': 'Trennschleifer',
   'nevelspuiten': 'Sprühgeräte',
+  'accus': 'Akkus',
+  'toebehoren': 'Zubehör & Schärfgeräte',
   'accu-kettingzagen': 'Akku-Motorsägen'
 });
 
