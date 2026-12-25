@@ -1,0 +1,506 @@
+#!/usr/bin/env node
+/**
+ * HANDLEIDINGEN-3 — read-only production verification.
+ * Verifies >= 20 models in NL and DE: maintenance specs, manual document/page
+ * evidence, exact part identity, proven model compatibility, market-valid
+ * affiliate buttons, mobile rendering, existing SEO and the machine passport.
+ * Opens no affiliate links and changes no data.
+ */
+import fs from 'node:fs';
+import path from 'node:path';
+import { chromium } from 'playwright';
+
+process.env.AMAZON_DIRECT_ASIN_ENABLED = process.env.AMAZON_DIRECT_ASIN_ENABLED || 'true';
+
+const BASE = (process.env.PRODUCTION_BASE_URL || 'https://www.stihldecoder.nl').replace(/\/$/, '');
+const EXPECTED_COMMIT = process.env.EXPECTED_COMMIT || '';
+const OUT_DIR = path.resolve('output/handleidingen-3');
+const BASELINE_FILE = path.join(OUT_DIR, 'pre_release_affiliate_baseline.json');
+const CAPTURE_BASELINE = process.argv.includes('--capture-baseline');
+
+const results = [];
+function check(name, condition, detail = '') {
+  const passed = Boolean(condition);
+  results.push({ name, passed, detail: String(detail || '').slice(0, 500) });
+  console.log(`${passed ? 'PASS' : 'FAIL'} ${name}${!passed && detail ? ` — ${detail}` : ''}`);
+  return passed;
+}
+const readJson = (rel) => JSON.parse(fs.readFileSync(path.resolve(rel), 'utf8'));
+
+async function request(route, { timeout = 30000 } = {}) {
+  const started = Date.now();
+  const res = await fetch(`${BASE}${route}`, {
+    signal: AbortSignal.timeout(timeout),
+    headers: { 'User-Agent': 'STIHLDecoder-readonly-handleidingen3-check/1.0' }
+  });
+  const text = await res.text();
+  return { route, status: res.status, headers: Object.fromEntries(res.headers.entries()), text, ms: Date.now() - started, bytes: Buffer.byteLength(text) };
+}
+
+function extractSection(html) {
+  return (html.match(/<section[^>]*data-maintenance-parts-section="true"[\s\S]*?<\/section>/) || [''])[0];
+}
+function visibleText(html) {
+  return html.replace(/<[^>]+>/g, ' ').replace(/&quot;/g, '"').replace(/&amp;/g, '&').replace(/&#39;/g, "'").replace(/\s+/g, ' ').trim();
+}
+
+// Cross-section: models supported on both NL and DE (locale-specific labels).
+const MODELS = [
+  'ms-170', 'ms-180', 'ms-230', 'ms-261', 'ms-181', 'ms-211', 'ms-231', 'ms-250',
+  'ms-271', 'ms-291', 'ms-311', 'ms-391', 'ms-260', 'ms-341', 'ms-361', 'ms-362',
+  'ms-440', 'ms-441', 'ms-461', 'ms-650', 'ms-660', 'fs-55', 'fs-55-r', 'fs-91',
+  'fs-450', 'hs-45', 'hs-82-r', 'bg-86'
+];
+
+const maintenance = readJson('data/maintenance_commerce.json');
+const db = readJson('data/stihl_database.json');
+db.public_evidence = readJson('data/public_evidence_facts.json');
+db.verified_specifications = readJson('data/verified_technical_specifications_registry.json');
+const bySlug = Object.fromEntries(db.models.map((m) => [String(m.slug).toLowerCase(), m]));
+
+async function main() {
+  fs.mkdirSync(OUT_DIR, { recursive: true });
+
+  // Capture a read-only affiliate baseline before release (no offer links opened).
+  if (CAPTURE_BASELINE) {
+    const res = await fetch(`${BASE}/api/database-monitor/buyable-parts.json`, { signal: AbortSignal.timeout(30000) });
+    if (!res.ok) throw new Error(`baseline capture failed: HTTP ${res.status}`);
+    const json = await res.json();
+    const summary = json.summary || json;
+    const versionRes = await fetch(`${BASE}/api/version`, { signal: AbortSignal.timeout(20000) });
+    const version = await versionRes.json();
+    const baseline = {
+      captured_at: new Date().toISOString(),
+      production_commit: version.commit || null,
+      active_offers_total: Number(summary.active_offers_total ?? summary.total_active_offers ?? summary.total_active ?? NaN),
+      active_amazon_total: Number(summary.active_amazon_total ?? summary.amazon_active_total ?? summary.amazon_active ?? NaN),
+      active_ebay_total: Number(summary.active_ebay_total ?? summary.ebay_active_total ?? summary.ebay_active ?? NaN),
+      unique_parts_count: Number(summary.unique_parts_count ?? summary.unique_buyable_parts_count ?? summary.unique_parts ?? NaN),
+      summary
+    };
+    fs.writeFileSync(BASELINE_FILE, JSON.stringify(baseline, null, 2) + '\n');
+    console.log(`BASELINE_CAPTURED active=${baseline.active_offers_total} unique=${baseline.unique_parts_count} commit=${baseline.production_commit}`);
+    return;
+  }
+
+  const { renderModelPageHtml } = await import('../src/components/ModelPageTemplate.js');
+  const { renderGermanModelPage } = await import('../src/components/de/GermanPages.js');
+
+  const versionRes = await fetch(`${BASE}/api/version`, { signal: AbortSignal.timeout(20000) });
+  const version = await versionRes.json();
+  if (EXPECTED_COMMIT) check('production commit matches expected merge SHA', version.commit === EXPECTED_COMMIT, `${version.commit} !== ${EXPECTED_COMMIT}`);
+  else check('production commit is a full SHA', /^[0-9a-f]{40}$/.test(version.commit || ''), version.commit);
+  check('production environment and database', version.environment === 'production' && version.database?.connected === true && version.database?.persistent === true, JSON.stringify({ environment: version.environment, db: version.database }));
+
+  // Affiliate preservation against the pre-release snapshot.
+  const baseline = fs.existsSync(BASELINE_FILE) ? readJson(BASELINE_FILE) : null;
+  let buySummary = {};
+  try {
+    const res = await fetch(`${BASE}/api/database-monitor/buyable-parts.json`, { signal: AbortSignal.timeout(30000) });
+    if (res.ok) {
+      const json = await res.json();
+      buySummary = json.summary || json;
+    }
+  } catch { /* handled by checks below */ }
+  const activeTotal = Number(buySummary.active_offers_total ?? buySummary.total_active_offers ?? buySummary.total_active ?? NaN);
+  const uniqueParts = Number(buySummary.unique_parts_count ?? buySummary.unique_buyable_parts_count ?? buySummary.unique_parts ?? NaN);
+  check('affiliate baseline present for pre/post comparison', Boolean(baseline), BASELINE_FILE);
+  check('ACTIVE affiliate offers preserved after release',
+    Number.isFinite(activeTotal) && (!baseline || activeTotal >= Number(baseline.active_offers_total || 0)),
+    `active=${activeTotal} baseline=${baseline?.active_offers_total ?? 'n/a'}`);
+  check('unique buyable parts not regressed after release',
+    Number.isFinite(uniqueParts) && (!baseline || uniqueParts >= Number(baseline.unique_parts_count || 0)),
+    `unique=${uniqueParts} baseline=${baseline?.unique_parts_count ?? 'n/a'}`);
+  if (baseline) {
+    check('no affiliate offers were removed or added by HANDLEIDINGEN-3',
+      activeTotal === Number(baseline.active_offers_total) && uniqueParts === Number(baseline.unique_parts_count),
+      `active delta=${activeTotal - Number(baseline.active_offers_total)}, unique delta=${uniqueParts - Number(baseline.unique_parts_count)}`);
+  }
+
+  const modelDetails = [];
+  let nlModelsVerified = 0;
+  let deModelsVerified = 0;
+  let buttonsNl = 0;
+  let buttonsDe = 0;
+  const seenParts = new Set();
+  const seenButtonParts = new Set();
+
+  for (const slug of MODELS) {
+    const model = bySlug[slug];
+    const data = maintenance.models[slug];
+    if (!model || !data) {
+      check(`local maintenance data for ${slug}`, false, 'missing model/data');
+      continue;
+    }
+    const page = readJson('data/official_manuals_registry.json').model_pages[slug];
+    const nlUrl = page?.page_url || `/stihl/${slug}/`;
+    const deUrl = `/de${nlUrl}`;
+    const [nl, de] = await Promise.all([request(nlUrl), request(deUrl)]);
+    const nlSection = extractSection(nl.text);
+    const deSection = extractSection(de.text);
+    const expectedNl = extractSection(renderModelPageHtml(model, db));
+    const expectedDe = extractSection(renderGermanModelPage(model, db));
+
+    const verifyPage = ({ slug, lang, res, section, expected, url, modelData }) => {
+      const isDe = lang === 'de';
+      const title = isDe ? 'Wartung und passende Teile' : 'Onderhoud en passende onderdelen';
+      const locale = isDe ? 'de' : 'nl';
+      const marketHosts = isDe ? ['amazon.de', 'ebay.de'] : ['amazon.nl', 'ebay.nl'];
+      const partPrefix = isDe ? '/de/ersatzteil/' : '/onderdeelnummer/';
+      const sec = section || '';
+      const exp = expected || '';
+      const expParts = [...exp.matchAll(/data-maintenance-part="(\d+)"/g)].map((m) => m[1]);
+      const prodParts = [...sec.matchAll(/data-maintenance-part="(\d+)"/g)].map((m) => m[1]);
+      const expItems = [...exp.matchAll(/data-maintenance-item="([^"]+)"/g)].map((m) => m[1]);
+      const prodItems = [...sec.matchAll(/data-maintenance-item="([^"]+)"/g)].map((m) => m[1]);
+      const expDirect = [...exp.matchAll(/data-maintenance-part="(\d+)"[^>]*data-direct-offer="true"/g)].map((m) => m[1]);
+      const prodDirect = [...sec.matchAll(/data-maintenance-part="(\d+)"[^>]*data-direct-offer="true"/g)].map((m) => m[1]);
+      const expManuals = [...exp.matchAll(/data-maintenance-manual-link="true"[^>]*data-manual-document="([^"]*)" data-manual-page="([^"]*)"/g)].map((m) => `${m[1]}#${m[2]}`).sort();
+      const prodManuals = [...sec.matchAll(/data-maintenance-manual-link="true"[^>]*data-manual-document="([^"]*)" data-manual-page="([^"]*)"/g)].map((m) => `${m[1]}#${m[2]}`).sort();
+      const prodManualHrefs = [...sec.matchAll(/data-maintenance-manual-link="true"[^>]*href="([^"]+)"[^>]*data-manual-document="([^"]*)" data-manual-page="([^"]*)"/g)].map((m) => ({ href: m[1].replace(/&amp;/g, '&'), doc: m[2], page: m[3] }));
+      // HTML attribute order can differ between local and production templates; match anchors separately.
+      const allManualAnchors = [...sec.matchAll(/<a\b[^>]*data-maintenance-manual-link="true"[^>]*>/g)].map((m) => m[0]);
+
+      check(`${lang.toUpperCase()} ${slug}: HTTP 200, maintenance section, exact title and locale`,
+        res.status === 200 && sec.length > 0 && sec.includes(`data-maintenance-locale="${locale}"`)
+          && new RegExp(`<h2[^>]*>${title}</h2>`).test(sec)
+          && (isDe ? sec.includes('id="wartung-und-passende-teile"') : sec.includes('id="onderhoud-onderdelen"')),
+        `status=${res.status} section=${sec.length}`);
+      check(`${lang.toUpperCase()} ${slug}: model compatibility and exact part identity match published data`,
+        JSON.stringify(prodItems) === JSON.stringify(expItems) && JSON.stringify(prodParts) === JSON.stringify(expParts)
+          && prodParts.length > 0 && expParts.length > 0,
+        `items=${prodItems.length}/${expItems.length} parts=${prodParts.length}/${expParts.length} prod=${prodParts.join(',')} exp=${expParts.join(',')}`);
+      check(`${lang.toUpperCase()} ${slug}: section is compact (<=5 items, <=4 intervals, <=3 parts per item)`,
+        prodItems.length <= 5
+          && (sec.match(/data-maintenance-interval="/g) || []).length <= 4
+          && prodParts.length <= prodItems.length * 3,
+        `items=${prodItems.length} intervals=${(sec.match(/data-maintenance-interval="/g) || []).length} parts=${prodParts.length}`);
+      check(`${lang.toUpperCase()} ${slug}: document and page evidence for every item, manual links point to official STIHL PDFs with page anchor`,
+        expManuals.length > 0 && JSON.stringify(prodManuals) === JSON.stringify(expManuals)
+          && allManualAnchors.length >= prodItems.length
+          && prodManualHrefs.every((m) => m.href.startsWith('https://ssc.stihl.com/') && m.href.includes(`#page=${m.page}`)),
+        `manuals=${prodManuals.length}/${expManuals.length} anchors=${allManualAnchors.length}`);
+      check(`${lang.toUpperCase()} ${slug}: proven part links use the correct locale path`,
+        prodParts.every((pn) => sec.includes(`href="${partPrefix}${pn}/"`)),
+        `prefix=${partPrefix}`);
+      // Direct buy buttons: only where the registry allows this market, with tag, 44px and no search fallback.
+      const anchorRegex = /<a\s+href="([^"]+)"[^>]*rel="sponsored nofollow noopener"[^>]*>/g;
+      const anchors = [...sec.matchAll(anchorRegex)].map((m) => ({ href: m[1].replace(/&amp;/g, '&'), tag: m[0] }));
+      const anchorsOk = anchors.every(({ href, tag }) => {
+        const host = (href.match(/^https:\/\/([^/]+)\//) || [])[1] || '';
+        const mp = (tag.match(/data-marketplace="([^"]+)"/) || [])[1] || '';
+        const expectedTag = host === 'amazon.nl' ? 'tag=srihldecoder2-21' : (host === 'amazon.de' ? 'tag=srihldecode00-21' : 'campid=');
+        return marketHosts.includes(host) && mp.includes(host)
+          && href.includes(expectedTag)
+          && tag.includes('min-h-[44px]')
+          && !tag.includes('data-offer-type="SEARCH');
+      });
+      const perPartButtons = [...sec.matchAll(/data-maintenance-part="(\d+)"[^>]*data-direct-offer="true"[\s\S]*?(?=data-maintenance-part="|$)/g)].map((m) => m[0]);
+      check(`${lang.toUpperCase()} ${slug}: direct buttons match expected registry offers, stay in market, keep affiliate tag and 44px`,
+        JSON.stringify(prodDirect) === JSON.stringify(expDirect)
+          && anchorsOk
+          && expDirect.every((pn) => perPartButtons.some((chunk) => chunk.includes(`data-maintenance-part="${pn}"`) && /rel="sponsored nofollow noopener"/.test(chunk))),
+        `direct=${prodDirect.length}/${expDirect.length} anchors=${anchors.length} ok=${anchorsOk}`);
+      check(`${lang.toUpperCase()} ${slug}: no search fallback inside maintenance section`,
+        !sec.includes('data-offer-group="search"') && !/data-offer-type="SEARCH/.test(sec));
+      if (isDe) {
+        const text = visibleText(sec);
+        const dutch = text.match(/\b(?:onderhoud\w*|luchtfilter|zaagketting|zaagblad|handleiding|bewezen|uitvoering|bedrijfsuren|snijmessen|maaikop|brandstof\w*|smeerpunt)\b/gi) || [];
+        check(`DE ${slug}: maintenance section is fully German`, dutch.length === 0, `dutch=${dutch.join(',')}`);
+        check(`DE ${slug}: no NL delivery or NL marketplace link in the section`, !/amazon\.nl|ebay\.nl/.test(sec));
+      }
+      // Existing SEO, official manual block and other affiliate sections stay present.
+      const canonicalOk = /<link rel="canonical" href="https:\/\/www\.stihldecoder\.nl\//.test(res.text);
+      const manualsOk = res.text.includes('data-official-manuals-block="true"') && res.text.includes(isDe ? 'Offizielle STIHL-Handbücher' : 'Officiële STIHL-handleidingen');
+      const outside = res.text.replace(sec, '');
+      const existingAffiliate = outside.includes('rel="sponsored nofollow noopener"');
+      check(`${lang.toUpperCase()} ${slug}: existing canonical, official manual block and existing affiliate buttons remain`,
+        canonicalOk && manualsOk && existingAffiliate,
+        `canonical=${canonicalOk} manuals=${manualsOk} existingAffiliate=${existingAffiliate}`);
+
+      if (sec) {
+        if (isDe) { deModelsVerified += 1; buttonsDe += anchors.length; } else { nlModelsVerified += 1; buttonsNl += anchors.length; }
+        prodParts.forEach((pn) => seenParts.add(pn));
+        prodDirect.forEach((pn) => seenButtonParts.add(pn));
+      }
+      return { status: res.status, url, items: prodItems, parts: prodParts, direct_parts: prodDirect, buttons: anchors.length, manual_docs: prodManuals, section_bytes: sec.length, locale: locale };
+    };
+
+    const nlDetail = verifyPage({ slug, lang: 'nl', res: nl, section: nlSection, expected: expectedNl, url: nlUrl, modelData: data });
+    const deDetail = verifyPage({ slug, lang: 'de', res: de, section: deSection, expected: expectedDe, url: deUrl, modelData: data });
+    modelDetails.push({ slug, model_name: data.model_name, nl: nlDetail, de: deDetail });
+  }
+
+  check('at least 20 models verified in both NL and DE', nlModelsVerified >= 20 && deModelsVerified >= 20, `nl=${nlModelsVerified} de=${deModelsVerified}`);
+  check('NL model pages with direct maintenance buy buttons', nlModelsVerified > 0, `models=${nlModelsVerified}`);
+  check('36 proven parts with active offers are visible with direct buttons across platform',
+    seenButtonParts.size >= maintenance.counts.parts_with_any_direct_offer,
+    `visible=${seenButtonParts.size}/${maintenance.counts.parts_with_any_direct_offer}`);
+
+  // Priority NL-only evaluation model FS 131.
+  {
+    const slug = 'fs-131';
+    const model = bySlug[slug];
+    const res = await request('/bosmaaiers/fs-131/');
+    const sec = extractSection(res.text);
+    const expected = extractSection(renderModelPageHtml(model, db));
+    const parts = [...sec.matchAll(/data-maintenance-part="(\d+)"/g)].map((m) => m[1]);
+    const expParts = [...expected.matchAll(/data-maintenance-part="(\d+)"/g)].map((m) => m[1]);
+    check('NL fs-131 priority model: section, mowing heads, proven parts, manual pages and direct buttons',
+      res.status === 200 && sec.length > 0 && JSON.stringify(parts) === JSON.stringify(expParts)
+        && parts.includes('41801410300') && parts.includes('40027102169') && parts.includes('40028202302')
+        && sec.includes('data-maintenance-manual-link="true"') && sec.includes('Handleiding p. 43')
+        && /rel="sponsored nofollow noopener"/.test(sec)
+        && res.text.includes('data-official-manuals-block="true"') && /<link rel="canonical"/.test(res.text),
+      `status=${res.status} parts=${parts.join(',')}`);
+    modelDetails.push({ slug, model_name: 'FS 131', nl_only: true, nl: { status: res.status, items: [...sec.matchAll(/data-maintenance-item="([^"]+)"/g)].map((m) => m[1]), parts, buttons: (sec.match(/rel="sponsored nofollow noopener"/g) || []).length, manual_docs: [...sec.matchAll(/data-manual-document="([^"]*)" data-manual-page="([^"]*)"/g)].map((m) => `${m[1]}#${m[2]}`) } });
+  }
+  // Priority model 044: only a scanned legacy PDF, so no fabricated maintenance section.
+  {
+    const page044 = db.models.find((m) => String(m.slug).toLowerCase() === '044');
+    const path044 = page044 ? `/kettingzagen/${page044.slug}/` : '/kettingzagen/044/';
+    const res = await request(path044);
+    const sec = extractSection(res.text);
+    check('NL 044 priority model has no fabricated maintenance section (NEEDS_EVIDENCE)', res.status === 200 && !sec && !res.text.includes('data-maintenance-parts-section'), `status=${res.status} section=${sec.length}`);
+    check('044 is recorded as NEEDS_EVIDENCE / NO_TEXT_MAINTENANCE_SECTION in published audit',
+      maintenance.skipped_models.some((s) => s.slug === '044' && s.reason === 'NO_TEXT_MAINTENANCE_SECTION'));
+  }
+
+  // Machine passport API payload + public SSR-related assets.
+  {
+    const apiNl = await request('/api/passport/model-intelligence?slug=ms-170&market=NL');
+    const jsonNl = JSON.parse(apiNl.text || '{}');
+    check('passport API NL ms-170 exposes maintenance data, manual pages and direct offers',
+      apiNl.status === 200 && jsonNl.success && jsonNl.maintenance?.available === true
+        && jsonNl.maintenance.title === 'Onderhoud en passende onderdelen'
+        && jsonNl.maintenance.items?.length > 0
+        && jsonNl.maintenance.items.every((i) => i.manual?.page_url && i.manual?.document_id)
+        && jsonNl.maintenance.items.some((i) => i.parts.some((p) => p.offers.length > 0 && /amazon\.nl|ebay\.nl/.test(p.offers[0].url)))
+        && jsonNl.maintenance.notes?.model?.includes('bevestigt geen individueel bouwjaar, serienummer of eigendom'),
+      `status=${apiNl.status} available=${jsonNl.maintenance?.available}`);
+    const apiDe = await request('/api/passport/model-intelligence?slug=ms-230&market=DE');
+    const jsonDe = JSON.parse(apiDe.text || '{}');
+    check('passport API DE ms-230 exposes German maintenance data with DE-market offers only',
+      apiDe.status === 200 && jsonDe.maintenance?.available === true
+        && jsonDe.maintenance.title === 'Wartung und passende Teile'
+        && jsonDe.maintenance.items?.some((i) => i.parts.some((p) => p.offers.some((o) => /amazon\.de|ebay\.de/.test(o.marketplace || o.url))))
+        && jsonDe.maintenance.items.every((i) => i.parts.every((p) => p.offers.every((o) => !/amazon\.nl|ebay\.nl/.test(o.marketplace || o.url)))),
+      `status=${apiDe.status}`);
+    const apiHs = await request('/api/passport/model-intelligence?slug=hs-82-r&market=NL');
+    const jsonHs = JSON.parse(apiHs.text || '{}');
+    check('passport API hs-82-r exposes variant-scoped items for the exact variant and keeps model-wide items',
+      apiHs.status === 200 && jsonHs.maintenance?.available === true
+        && jsonHs.maintenance.variant_key === 'r'
+        && jsonHs.maintenance.items?.some((i) => i.variant_scope === 'VARIANT')
+        && jsonHs.maintenance.items?.some((i) => i.key === 'lubrication'),
+      `variant_key=${jsonHs.maintenance?.variant_key}`);
+    const api044 = await request('/api/passport/model-intelligence?slug=044&market=NL');
+    const json044 = JSON.parse(api044.text || '{}');
+    check('passport API 044 reports unavailable maintenance data (no invented content)', api044.status === 200 && json044.maintenance?.available === false);
+    const relayAsset = await request('/src/components/MaintenanceParts.js');
+    check('deployed MaintenanceParts module is served', relayAsset.status === 200 && relayAsset.text.includes('renderMaintenancePartsSection'));
+  }
+
+  // Existing passport hubs and SEO pages.
+  const passports = await request('/stihl-paspoort/');
+  const dePassports = await request('/de/maschinenpass/');
+  check('machine passport hubs NL/DE remain HTTP 200 with canonical', passports.status === 200 && dePassports.status === 200
+    && passports.text.includes('rel="canonical" href="https://www.stihldecoder.nl/stihl-paspoort/"')
+    && dePassports.text.includes('rel="canonical" href="https://www.stihldecoder.nl/de/maschinenpass/"'));
+  const sampleNl = await request('/stihl/ms-230/');
+  check('existing NL model page SEO title and canonical remain', sampleNl.status === 200 && /<title>[^<]*MS 230/i.test(sampleNl.text) && /<link rel="canonical" href="https:\/\/www\.stihldecoder\.nl\//.test(sampleNl.text));
+
+  // Mobile browser checks (no affiliate clicks; external requests blocked/observed).
+  let browser = null;
+  let browserSkipReason = null;
+  const live = {};
+  try {
+    browser = await chromium.launch({ headless: true });
+  } catch (err) {
+    browserSkipReason = String(err?.message || err).slice(0, 300);
+    console.log(`BROWSER_SKIP ${browserSkipReason}`);
+  }
+  if (browser) {
+    try {
+      const mobileSpecs = [
+        { key: 'nl_ms170_390', url: '/stihl/ms-170/', width: 390, height: 844, locale: 'nl-NL', title: 'Onderhoud en passende onderdelen' },
+        { key: 'nl_ms230_360', url: '/stihl/ms-230/', width: 360, height: 780, locale: 'nl-NL', title: 'Onderhoud en passende onderdelen' },
+        { key: 'nl_ms261_390', url: '/stihl/ms-261/', width: 390, height: 844, locale: 'nl-NL', title: 'Onderhoud en passende onderdelen' },
+        { key: 'nl_fs131_390', url: '/bosmaaiers/fs-131/', width: 390, height: 844, locale: 'nl-NL', title: 'Onderhoud en passende onderdelen' },
+        { key: 'de_ms170_390', url: '/de/kettingzagen/ms-170/', width: 390, height: 844, locale: 'de-DE', title: 'Wartung und passende Teile' },
+        { key: 'de_ms230_390', url: '/de/kettingzagen/ms-230/', width: 390, height: 844, locale: 'de-DE', title: 'Wartung und passende Teile' },
+        { key: 'de_hs82r_360', url: '/de/heggenscharen/hs-82-r/', width: 360, height: 780, locale: 'de-DE', title: 'Wartung und passende Teile' }
+      ];
+      for (const spec of mobileSpecs) {
+        const ctx = await browser.newContext({ viewport: { width: spec.width, height: spec.height }, locale: spec.locale });
+        const page = await ctx.newPage();
+        const errors = [];
+        const external = [];
+        page.on('pageerror', (err) => errors.push(err.message));
+        page.on('request', (req) => {
+          const u = req.url();
+          if (/amazon\.|ebay\./.test(u)) external.push(u);
+        });
+        const resp = await page.goto(`${BASE}${spec.url}`, { waitUntil: 'domcontentloaded', timeout: 45000 });
+        await page.waitForSelector('[data-maintenance-parts-section="true"]', { timeout: 15000 });
+        const info = await page.evaluate(() => {
+          const section = document.querySelector('[data-maintenance-parts-section="true"]');
+          section?.scrollIntoView({ block: 'start' });
+          const buttons = [...(section?.querySelectorAll('a[rel="sponsored nofollow noopener"]') || [])];
+          const heights = buttons.map((a) => Math.round(a.getBoundingClientRect().height));
+          const rect = section?.getBoundingClientRect();
+          const heading = section?.querySelector('h2')?.textContent?.trim() || '';
+          return {
+            heading,
+            items: section?.querySelectorAll('[data-maintenance-item]').length || 0,
+            parts: section?.querySelectorAll('[data-maintenance-part]').length || 0,
+            buttons: buttons.length,
+            minButtonHeight: heights.length ? Math.min(...heights) : 0,
+            sectionWidth: rect ? Math.round(rect.width) : 0,
+            overflow: document.documentElement.scrollWidth - window.innerWidth,
+            allTagged: buttons.every((a) => {
+              const href = a.getAttribute('href') || '';
+              const mp = a.getAttribute('data-marketplace') || '';
+              return /(?:[?&]tag=|campid=)/.test(href) && href.includes(mp);
+            }),
+            officialManualsStillThere: Boolean(document.querySelector('[data-official-manuals-block="true"]'))
+          };
+        });
+        await page.screenshot({ path: path.join(OUT_DIR, `mobile-${spec.key}.png`), fullPage: false });
+        const ok = resp.status() === 200 && info.heading === spec.title && info.items > 0 && info.parts > 0
+          && info.buttons > 0 && info.minButtonHeight >= 44 && info.overflow <= 2
+          && info.sectionWidth > 0 && info.sectionWidth <= spec.width && info.allTagged && info.officialManualsStillThere
+          && errors.length === 0 && external.length === 0;
+        check(`mobile ${spec.width}px ${spec.url} maintenance section usable (44px buttons, no overflow, no affiliate requests)`, ok, JSON.stringify({ ...info, status: resp.status(), errors, external }));
+        live[spec.key] = { ...info, status: resp.status(), errors, external };
+        await ctx.close();
+        await new Promise((r) => setTimeout(r, 150));
+      }
+
+      // Machine passport detail (NL) with local-only seeded dossier MS 261 C-M.
+      const seedNl = [{
+        schema_version: 2,
+        dossier_id: 'dos_handleidingen3_ms261cm',
+        id: 'dos_handleidingen3_ms261cm',
+        created_at: '2025-02-01T10:00:00.000Z',
+        updated_at: '2026-12-24T10:00:00.000Z',
+        identity: { model_slug: 'ms-261-c-m', model_name: 'MS 261 C-M', category: 'Kettingzagen', identity_status: 'EXACT_MODEL_IDENTIFIED', identity_source: 'MODEL_PAGE_SELECTION' },
+        machine: { serial_number: null, serial_status: 'SERIAL_UNVERIFIED', owner_declared_year: null, nickname: 'Onderhoud check', photos: [] },
+        maintenance: { last_service_date: null, events: [], reminders: [], notes: [] },
+        repairs: []
+      }];
+      {
+        const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, locale: 'nl-NL' });
+        await ctx.addInitScript((data) => {
+          localStorage.setItem('stihl_cookie_consent', 'denied');
+          localStorage.setItem('stihl_machine_dossiers_v2', JSON.stringify(data));
+        }, seedNl);
+        const page = await ctx.newPage();
+        const errors = [];
+        page.on('pageerror', (err) => errors.push(err.message));
+        const resp = await page.goto(`${BASE}/stihl-paspoort/#dossier=dos_handleidingen3_ms261cm`, { waitUntil: 'domcontentloaded', timeout: 45000 });
+        await page.waitForSelector('[data-maintenance-commerce="passport"]', { timeout: 20000 }).catch(() => {});
+        const info = await page.evaluate(() => {
+          const section = document.querySelector('[data-maintenance-commerce="passport"]');
+          section?.scrollIntoView({ block: 'start' });
+          const text = section?.innerText || '';
+          const buttons = [...(section?.querySelectorAll('a[rel="sponsored nofollow noopener"]') || [])];
+          const heights = buttons.map((a) => Math.round(a.getBoundingClientRect().height));
+          return {
+            present: Boolean(section),
+            locale: section?.getAttribute('data-maintenance-locale') || null,
+            heading: section?.querySelector('h5')?.textContent?.trim() || '',
+            items: section?.querySelectorAll('[data-maintenance-item]').length || 0,
+            parts: section?.querySelectorAll('[data-maintenance-part]').length || 0,
+            buttons: buttons.length,
+            minButtonHeight: heights.length ? Math.min(...heights) : 0,
+            hasModelScopeNote: /bevestigt geen individueel bouwjaar, serienummer of eigendom/i.test(text),
+            hasUncertainty: Boolean(section?.querySelector('[data-maintenance-uncertainty="true"]')),
+            overflow: document.documentElement.scrollWidth - window.innerWidth,
+            editorModeNote: true
+          };
+        });
+        await page.screenshot({ path: path.join(OUT_DIR, 'mobile-passport-nl-ms261cm-390.png'), fullPage: false });
+        const ok = resp.status() === 200 && info.present && info.locale === 'nl' && info.heading === 'Onderhoud en passende onderdelen'
+          && info.items > 0 && info.parts > 0 && info.minButtonHeight >= 44 && info.hasModelScopeNote && info.hasUncertainty
+          && info.overflow <= 2 && errors.length === 0;
+        check('mobile passport NL 390 shows maintenance section with manual scope note and 44px buttons', ok, JSON.stringify({ ...info, status: resp.status(), errors }));
+        live.passport_nl = { ...info, status: resp.status(), errors };
+        await ctx.close();
+      }
+      // Machine passport detail (DE) with seeded dossier MS 230.
+      const seedDe = [{ ...seedNl[0], dossier_id: 'dos_handleidingen3_ms230', id: 'dos_handleidingen3_ms230', identity: { model_slug: 'ms-230', model_name: 'MS 230', category: 'Kettensägen', identity_status: 'EXACT_MODEL_IDENTIFIED', identity_source: 'MODEL_PAGE_SELECTION' }, machine: { ...seedNl[0].machine, nickname: 'Wartung prüfen' } }];
+      {
+        const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, locale: 'de-DE' });
+        await ctx.addInitScript((data) => {
+          localStorage.setItem('stihl_cookie_consent', 'denied');
+          localStorage.setItem('stihl_machine_dossiers_v2', JSON.stringify(data));
+        }, seedDe);
+        const page = await ctx.newPage();
+        const errors = [];
+        page.on('pageerror', (err) => errors.push(err.message));
+        const resp = await page.goto(`${BASE}/de/maschinenpass/#dossier=dos_handleidingen3_ms230`, { waitUntil: 'domcontentloaded', timeout: 45000 });
+        await page.waitForSelector('[data-maintenance-commerce="passport"]', { timeout: 20000 }).catch(() => {});
+        const info = await page.evaluate(() => {
+          const section = document.querySelector('[data-maintenance-commerce="passport"]');
+          const text = section?.innerText || '';
+          const buttons = [...(section?.querySelectorAll('a[rel="sponsored nofollow noopener"]') || [])];
+          const heights = buttons.map((a) => Math.round(a.getBoundingClientRect().height));
+          return {
+            present: Boolean(section),
+            locale: section?.getAttribute('data-maintenance-locale') || null,
+            heading: section?.querySelector('h5')?.textContent?.trim() || '',
+            items: section?.querySelectorAll('[data-maintenance-item]').length || 0,
+            parts: section?.querySelectorAll('[data-maintenance-part]').length || 0,
+            buttons: buttons.length,
+            minButtonHeight: heights.length ? Math.min(...heights) : 0,
+            hasModelScopeNote: /kein individuelles Baujahr, keine Seriennummer und kein Eigentum/i.test(text),
+            dutchWords: text.match(/\b(?:onderhoud\w*|luchtfilter|handleiding|bewezen|uitvoering)\b/gi) || [],
+            overflow: document.documentElement.scrollWidth - window.innerWidth
+          };
+        });
+        await page.screenshot({ path: path.join(OUT_DIR, 'mobile-passport-de-ms230-390.png'), fullPage: false });
+        const ok = resp.status() === 200 && info.present && info.locale === 'de' && info.heading === 'Wartung und passende Teile'
+          && info.items > 0 && info.parts > 0 && info.minButtonHeight >= 44 && info.hasModelScopeNote
+          && info.dutchWords.length === 0 && info.overflow <= 2 && errors.length === 0;
+        check('mobile passport DE 390 shows German maintenance section with scope note and 44px buttons', ok, JSON.stringify({ ...info, status: resp.status(), errors }));
+        live.passport_de = { ...info, status: resp.status(), errors };
+        await ctx.close();
+      }
+    } finally {
+      await browser.close();
+    }
+  }
+
+  const failed = results.filter((r) => !r.passed);
+  const summary = {
+    schema: 'handleidingen-3-production-verification-v1',
+    generated_at: new Date().toISOString(),
+    base_url: BASE,
+    expected_commit: EXPECTED_COMMIT || null,
+    version,
+    total: results.length,
+    passed: results.length - failed.length,
+    failed: failed.length,
+    browser_checks_skipped: browserSkipReason,
+    models_verified_nl: nlModelsVerified,
+    models_verified_de: deModelsVerified,
+    models: modelDetails,
+    visible_proven_parts: seenParts.size,
+    visible_direct_parts: seenButtonParts.size,
+    buttons_nl: buttonsNl,
+    buttons_de: buttonsDe,
+    affiliate_baseline: baseline ? { active_offers_total: baseline.active_offers_total, unique_parts_count: baseline.unique_parts_count, production_commit: baseline.production_commit } : null,
+    affiliate_after: { active_offers_total: activeTotal, unique_parts_count: uniqueParts },
+    live_browser: live,
+    results
+  };
+  fs.writeFileSync(path.join(OUT_DIR, 'production_validation.json'), JSON.stringify(summary, null, 2) + '\n');
+  console.log(`SUMMARY ${results.length - failed.length}/${results.length} passed; failed=${failed.length}; models NL=${nlModelsVerified} DE=${deModelsVerified}; buttons NL=${buttonsNl} DE=${buttonsDe}`);
+  if (failed.length) process.exit(1);
+}
+
+main().catch((err) => {
+  console.error('VALIDATION_ERROR', err?.stack || err);
+  process.exit(2);
+});

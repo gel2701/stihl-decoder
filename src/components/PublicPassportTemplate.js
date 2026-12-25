@@ -12,6 +12,7 @@ import { getSafeModelPath, getSafeModelPartsPath, getSafeCategorySlug, getFuelDr
 import { PartCatalogResolver } from '../parts/PartCatalogResolver.js';
 import { buildModelRecommendations, renderPassportRecommendationSlotsHtml } from '../modelRecommendations.js';
 import { formatOfficialManualValueWithUnit } from '../officialManualLabels.js';
+import { renderMaintenancePartsSection } from './MaintenanceParts.js';
 
 function escapeHtml(str) {
   return String(str ?? '')
@@ -347,6 +348,17 @@ export function renderPublicPassportHtml(record, database = {}, baseUrl = 'https
         </div>
       ` : ''}
     </section>
+
+    ${renderMaintenancePartsSection({
+      model: matchedModel || { slug: data.model_slug, model_name: data.model_name },
+      database,
+      locale: 'nl-NL',
+      slug: data.model_slug,
+      variant: data.variant,
+      variantUnconfirmed: Boolean(data.variant_unconfirmed),
+      mode: 'passport',
+      headingLevel: 'h2'
+    })}
 
     ${data.photos && data.photos.length > 0 ? `
     <section class="bg-gray-900 border border-gray-800 rounded-2xl p-6 space-y-3">
