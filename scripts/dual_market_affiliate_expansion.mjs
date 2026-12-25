@@ -276,7 +276,18 @@ function buildTrustedSellerIndex(offers) {
 
 async function fetchProductionUserDemand() {
   try {
-    const url = new URL('/api/database-monitor/analytics-summary.json', PRODUCTION_BUYABLE_URL).toString();
+    // First-party demand is only read from the production host (or an explicit
+    // analytics URL). Local/mock snapshot endpoints in tests never see an extra
+    // request, so the simulated-API contract stays local-only.
+    const buyableUrl = new URL(PRODUCTION_BUYABLE_URL);
+    let url;
+    if (process.env.PRODUCTION_ANALYTICS_URL) {
+      url = process.env.PRODUCTION_ANALYTICS_URL;
+    } else if (/(^|\.)stihldecoder\.nl$/i.test(buyableUrl.hostname)) {
+      url = new URL('/api/database-monitor/analytics-summary.json', buyableUrl).toString();
+    } else {
+      return { map: new Map(), status: 'NOT_CONFIGURED', demand_parts: 0, error: null };
+    }
     const response = await fetch(url, {
       headers: { Accept: 'application/json', 'User-Agent': 'stihldecoder-wave10m-demand/1.0' },
       signal: typeof AbortSignal?.timeout === 'function' ? AbortSignal.timeout(5000) : undefined
