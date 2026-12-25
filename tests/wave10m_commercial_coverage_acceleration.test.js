@@ -166,6 +166,36 @@ test('Wave 10M: queues carry the new demand/maintenance/checkpoint metadata', ()
   assert.deepEqual(NO_BUY_LINK_MARKET_ORDER, ['DE', 'NL']);
 });
 
+test('Wave 10M: exhausted NO_BUY_LINK query plans are excluded before the queue limit', () => {
+  const otherPn = '11251224201';
+  const meta = new Map([
+    [PN, { part_name: 'Onderhoudsset 36', part_name_normalized: 'Onderhoudsset 36', part_name_de: 'Wartungsset 36' }],
+    [otherPn, { part_name: 'Zündkerze', part_name_normalized: 'Bougie', part_name_de: 'Zündkerze' }]
+  ]);
+  const metaPn = meta.get(PN);
+  const attempted = [];
+  for (const market of ['DE', 'NL']) {
+    const all = buildNoBuyLinkQueryPlan({ partNumber: PN, market, meta: metaPn, history: null, maxQueries: 6 });
+    for (const entry of all) attempted.push({ query: entry.query, market });
+  }
+  const queues = buildCommercialSearchQueues({
+    catalogPartNumbers: [PN, otherPn],
+    ebayOffers: [],
+    amazonOffers: [],
+    candidateRecords: [],
+    partMeta: meta,
+    coverage: {
+      covered_de_parts: {}, covered_nl_parts: {}, covered_seller_pages: {},
+      search_history: { NO_BUY_LINK: { [PN]: { attempts: attempted.length, query_attempts: attempted } } }
+    },
+    limitPerQueue: 1,
+    now: NOW
+  });
+  assert.equal(queues.queues.NO_BUY_LINK.length, 1, 'the queue limit must be filled by a part with unused queries');
+  assert.equal(queues.queues.NO_BUY_LINK[0].part_number, otherPn);
+  assert.equal(queues.skipped_exhausted_by_query_plan.NO_BUY_LINK, 1);
+});
+
 test('Wave 10M: NO_BUY_LINK phase is DE-first, skips NL after DE activation and records query history', () => {
   const source = fs.readFileSync(path.join(root, 'scripts/dual_market_affiliate_expansion.mjs'), 'utf8');
   assert.ok(source.includes('const runNoBuyLinkPhase = async'));
@@ -349,6 +379,8 @@ test('Wave 10M: workflow default budget is 1800 and passes the previous refresh 
   assert.ok(workflow.includes("DE_REFRESH_MAX_API_CALLS: ${{ github.event.inputs.budget || '1800' }}"));
   assert.ok(workflow.includes('--previous-report='));
   assert.ok(workflow.includes('previous-refresh-report.json'));
+  assert.ok(workflow.includes('git diff --quiet -- data/affiliate/ebay_offers.json data/affiliate/de4c_refresh_report.json'),
+    'report-only retry_state changes must still be committed and carried forward');
 });
 
 // ------------------------------------------------------- Amazon evidence pack

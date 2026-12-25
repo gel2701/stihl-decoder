@@ -422,11 +422,24 @@ export function buildCommercialSearchQueues({
 
   const queues = Object.fromEntries(COMMERCIAL_QUEUE_NAMES.map(name => [name, []]));
   const skippedByCooldown = Object.fromEntries(COMMERCIAL_QUEUE_NAMES.map(name => [name, 0]));
+  const skippedExhaustedByQueryPlan = Object.fromEntries(COMMERCIAL_QUEUE_NAMES.map(name => [name, 0]));
   const totals = Object.fromEntries(COMMERCIAL_QUEUE_NAMES.map(name => [name, 0]));
 
   const push = (queueName, pn) => {
     const meta = infoForPart(pn, partMeta);
     const history = searchHistory?.[queueName]?.[pn] || null;
+    // Wave 10M: a NO_BUY_LINK part whose query variants are exhausted for both
+    // markets must not permanently occupy a queue slot before truncation.
+    if (queueName === 'NO_BUY_LINK'
+      && Array.isArray(history?.query_attempts)
+      && history.query_attempts.length > 0) {
+      const hasUnusedPlan = NO_BUY_LINK_MARKET_ORDER.some(market =>
+        buildNoBuyLinkQueryPlan({ partNumber: pn, meta, market, history }).length > 0);
+      if (!hasUnusedPlan) {
+        skippedExhaustedByQueryPlan.NO_BUY_LINK += 1;
+        return;
+      }
+    }
     const entry = {
       part_number: pn,
       rank: commercialPartRank(pn, meta),
@@ -528,6 +541,7 @@ export function buildCommercialSearchQueues({
     cooldown_days: cooldownDays,
     queue_totals: totals,
     skipped_recently_covered: skippedByCooldown,
+    skipped_exhausted_by_query_plan: skippedExhaustedByQueryPlan,
     production_coverage: {
       reliable: productionReliable,
       nl_parts: productionNlParts.size,

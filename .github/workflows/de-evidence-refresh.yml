@@ -178,8 +178,11 @@ jobs:
             exit 1
           }
 
-          if git diff --quiet -- data/affiliate/ebay_offers.json; then
-            echo 'Geen nieuw bewijs in deze run; er is geen PR nodig.' | tee -a "$GITHUB_STEP_SUMMARY"
+          # Wave 10M: a fruitless run changes no offer record, but its report
+          # holds the new three-day retry_state. Commit report-only changes too,
+          # otherwise the next run loads the old report and retries at once.
+          if git diff --quiet -- data/affiliate/ebay_offers.json data/affiliate/de4c_refresh_report.json; then
+            echo 'Geen nieuw bewijs of retry_state in deze run; er is geen PR nodig.' | tee -a "$GITHUB_STEP_SUMMARY"
             exit 0
           fi
 
