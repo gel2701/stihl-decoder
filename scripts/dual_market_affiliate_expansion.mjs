@@ -43,6 +43,8 @@ import { buildQueueRankMap, sortByFirstBuyRank } from '../src/affiliate/GrowthPr
 import {
   COMMERCIAL_QUEUE_NAMES,
   COMMERCIAL_QUEUE_WEIGHTS,
+  NO_BUY_LINK_MINIMUM_SHARE,
+  NO_BUY_LINK_ESTIMATED_CALLS_PER_PART,
   DEFAULT_COVERAGE_COOLDOWN_DAYS,
   isCoverageFresh,
   accumulateRoutePerformance,
@@ -643,9 +645,26 @@ async function main() {
   // Wave 10H: baseline weights are only the prior. Measured route performance
   // from earlier runs shifts the budget toward routes that actually create new
   // NL/DE buy links, with a floor so every route stays explorable.
+  // Wave 10L: when enough NO_BUY_LINK candidates remain, at least 40% of the
+  // batch budget goes to that route even if the German gap route performs
+  // better; a measured DE win must not crowd out parts without any buy link.
+  const noBuyLinkCandidatesRemaining = () => Math.max(
+    0,
+    (commercialQueues.queues.NO_BUY_LINK?.length || 0) - (queueCursors.NO_BUY_LINK || 0)
+  );
+  const noBuyLinkFloorRequiredCandidates = Math.max(
+    1,
+    Math.ceil((Math.max(0, effectiveBudget) * NO_BUY_LINK_MINIMUM_SHARE) / NO_BUY_LINK_ESTIMATED_CALLS_PER_PART)
+  );
+  const routeWeightFloorOptions = () => ({
+    minimumRouteShares: { NO_BUY_LINK: NO_BUY_LINK_MINIMUM_SHARE },
+    availableCandidates: { NO_BUY_LINK: noBuyLinkCandidatesRemaining() },
+    minimumShareCandidateRequirements: { NO_BUY_LINK: noBuyLinkFloorRequiredCandidates }
+  });
   const routeWeightPlan = computeMeasuredRouteWeights({
     baselineWeights: COMMERCIAL_QUEUE_WEIGHTS,
-    routePerformance: coverage.route_performance || {}
+    routePerformance: coverage.route_performance || {},
+    ...routeWeightFloorOptions()
   });
   const phaseWeights = routeWeightPlan.weights;
   report.execution.route_weights = routeWeightPlan;
@@ -1788,7 +1807,8 @@ async function main() {
   report.execution.route_performance = coverage.route_performance;
   report.execution.route_weights_next = computeMeasuredRouteWeights({
     baselineWeights: COMMERCIAL_QUEUE_WEIGHTS,
-    routePerformance: coverage.route_performance
+    routePerformance: coverage.route_performance,
+    ...routeWeightFloorOptions()
   });
   report.execution.search_history = {
     queues: Object.keys(coverage.search_history || {}).length,

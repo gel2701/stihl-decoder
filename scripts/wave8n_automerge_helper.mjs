@@ -230,7 +230,9 @@ async function main() {
               if (covRes.ok) {
                 const cov = await covRes.json();
                 liveCoverage = {
-                  combined_unique_parts: cov?.combined?.published_unique_parts_with_buy_option ?? null,
+                  combined_unique_parts: cov?.combined?.published_unique_parts_with_buy_option
+                    ?? cov?.combined?.store_unique_parts_with_buy_option
+                    ?? null,
                   country_union_unique_parts: cov?.combined?.country_union_unique_parts ?? cov?.markets?.overlap?.country_union_unique_parts ?? null,
                   discrepancy_parts: cov?.combined?.discrepancy_parts ?? null,
                   nl_unique_parts: cov?.markets?.nl?.unique_parts ?? null,
