@@ -202,14 +202,14 @@ export function renderVideoCommerceDashboardHtml(dashboard, { keyParam = '' } = 
     const staleDescriptions = (monitor.description_warnings || []).filter((warning) => warning.type === 'DESCRIPTION_STALE').length;
     const missingLinks = (resolved.missing_offers || []).length + products.filter((product) => product.offer_status !== 'ACTIVE').length;
     return `<section class="min-w-0 rounded-2xl border border-gray-800 bg-gray-900/60 p-4 space-y-4" data-video-commerce-card="${escapeHtml(video.video_key)}">
-      <header class="flex flex-wrap items-start justify-between gap-2">
-        <div class="min-w-0 flex-1">
+      <header class="flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between">
+        <div class="w-full min-w-0 sm:flex-1">
           <h2 class="text-lg font-bold text-white break-words">${escapeHtml(video.video?.title?.nl || video.video_key)}</h2>
           <p class="text-2xs text-gray-400 font-mono break-all">${escapeHtml(video.video_key)} · YouTube: ${video.youtube_id ? `<a class="text-orange-300 underline" href="https://www.youtube.com/watch?v=${escapeHtml(video.youtube_id)}" target="_blank" rel="noopener noreferrer">${escapeHtml(video.youtube_id)}</a>` : '<span class="text-amber-300">nog geen geregistreerde video</span>'}</p>
           <p class="text-2xs text-gray-400">Onderwerp: ${escapeHtml(video.video?.topic || '')} · Onderhoudshandeling: ${escapeHtml(video.video?.maintenance_action || '–')} · Laatste commerciële verificatie: ${escapeHtml(formatDate(video.video?.last_commercial_verification_date))}</p>
           <p class="text-2xs ${video.video?.is_short ? 'text-amber-300' : 'text-gray-400'}">${video.video?.is_short ? 'Short: beschrijving/reacties niet klikbaar op YouTube.' : 'Lange video: klikbare beschrijving bij advanced features.'} Talen: ${escapeHtml((video.video?.translations || []).join(', ') || '–')} · Geregistreerd: ${video.video?.registered ? 'ja' : 'nee'}</p>
         </div>
-        <div class="text-right text-2xs" data-video-analytics>
+        <div class="w-full text-left text-2xs sm:w-auto sm:text-right" data-video-analytics>
           <p>Laatste controle: <strong data-video-last-checked>${escapeHtml(monitor.last_checked_at || 'Nog niet uitgevoerd')}</strong></p>
           <p>Bezoeken: <strong data-video-visits>${escapeHtml(analytics.measured_visits ?? 0)}</strong></p>
           <p>Affiliateklikken: <strong data-video-clicks>${escapeHtml(analytics.measured_affiliate_clicks ?? 0)}</strong></p>
