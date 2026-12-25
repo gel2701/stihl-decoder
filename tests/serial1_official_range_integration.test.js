@@ -75,9 +75,9 @@ test('SERIAL-1 data import: counts, required fields, leading zeros, audit and ar
   assert.equal(stats.total_individual_official_anchors_after_import, 48652);
   assert.equal(stats.existing_anchors_inside_ranges, 16368);
   assert.equal(stats.existing_anchors_outside_ranges, 510);
-  assert.equal(stats.linked_canonical_model_count, 111);
+  assert.equal(stats.linked_canonical_model_count, 119);
   assert.equal(stats.source_variant_count, 100);
-  assert.equal(stats.range_only_model_count, 10);
+  assert.equal(stats.range_only_model_count, 0);
   assert.equal(stats.conflicts_total, 2);
   assert.equal(stats.conflicts_resolved, 2);
   assert.equal(stats.conflicts_remaining, 0);
@@ -144,7 +144,7 @@ test('SERIAL-1 data import: counts, required fields, leading zeros, audit and ar
     assert.equal(leadingZeroRow.serial_start, '010000000');
     assert.equal(leadingZeroRow.serial_end, '010000000');
     assert.equal(sqlite.prepare("SELECT COUNT(*) AS c FROM official_serial_ranges WHERE canonical_model_linked = 0").get().c, ranges.filter((r) => !r.canonical_model_linked).length);
-    assert.equal(sqlite.prepare('SELECT COUNT(*) AS c FROM models').get().c, 507);
+    assert.equal(sqlite.prepare('SELECT COUNT(*) AS c FROM models').get().c, 515);
   } finally {
     sqlite.close();
   }
@@ -295,7 +295,7 @@ test('SERIAL-1 boundaries: just outside a range and between ranges give no Level
   assert.equal(OfficialSerialRangeResolver.resolve('161130194', db), null);
 });
 
-test('SERIAL-1 range-only models are suggested honestly without parts or EXACT claims', () => {
+test('SERIAL-1/2 USG range suggestion links canonically without EXACT claims before confirmation', () => {
   // Observed USG control points are Level-A anchors and keep priority.
   for (const serial of ['010215889', '010216250']) {
     const exact = decodeStihlCode(serial, db);
@@ -318,12 +318,8 @@ test('SERIAL-1 range-only models are suggested honestly without parts or EXACT c
     assert.equal(res.officialAnchor, null);
     assert.equal(res.serialResolution.level, 'SUPPORTED_SERIAL_RANGE_SUGGESTION');
     assert.equal(res.canonicalPartsPath, null);
-    assert.deepEqual(res.modelAssist.candidates, []);
-    assert.equal(res.modelAssist.available, false);
-    assert.equal(res.modelAssist.rangeOnlyModel, true);
-    assert.equal(res.modelAssist.rangeOnlyModelName, 'USG');
-    assert.equal(res.supportedRange.canonicalModelLinked, false);
-    assert.equal(res.supportedRange.canonicalModelId, 'stihl_range_usg');
+    assert.equal(res.supportedRange.canonicalModelLinked, true);
+    assert.equal(res.supportedRange.canonicalModelId, 'stihl_usg');
     assert.equal(res.estimatedYears, null);
     assert.ok(!/^Exact/i.test(res.confidenceLabel));
   }
@@ -499,7 +495,7 @@ test('SERIAL-1 NL/DE parity: German decoder confirms range suggestions and opens
   assert.ok(htmlDeVariantConfirmed.includes('/de/kettingzagen/ms-440/ersatzteile/'));
 
   const htmlDeRangeOnly = renderGermanDecoderPage(db, { input: '010215891' });
-  assert.ok(htmlDeRangeOnly.includes('data-de-range-only-model="true"'));
+  assert.ok(htmlDeRangeOnly.includes('data-de-range-suggestion="true"'));
   assert.ok(htmlDeRangeOnly.includes('USG'));
 });
 
@@ -514,9 +510,9 @@ test('SERIAL-1 Database Monitor: separate proof statistics, no double count and 
   assert.equal(coverage.supported_serial_ranges, 1124);
   assert.equal(coverage.unique_serials_in_supported_ranges, 275171);
   assert.equal(coverage.covered_models, 183);
-  assert.equal(coverage.covered_canonical_models, 111);
+  assert.equal(coverage.covered_canonical_models, 119);
   assert.equal(coverage.covered_variants, 100);
-  assert.equal(coverage.range_only_models, 10);
+  assert.equal(coverage.range_only_models, 0);
   assert.equal(coverage.conflicts_total, 2);
   assert.equal(coverage.resolved_conflicts, 2);
   assert.equal(coverage.remaining_conflicts, 0);

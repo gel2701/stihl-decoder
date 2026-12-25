@@ -165,7 +165,7 @@ test('Wave 8N §5: 18 direct-verified linked models promoted symmetrically in NL
   }
 
   const deIndexable = getDeIndexableModels(database);
-  assert.equal(deIndexable.length, 504, '507 total - 3 non-direct linked models = 504 indexable models');
+  assert.equal(deIndexable.length, 512, '515 total - 3 non-direct linked models = 512 indexable models');
 
   const prevDe = process.env.DE_INDEX_APPROVED;
   process.env.DE_INDEX_APPROVED = 'true';

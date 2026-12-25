@@ -23,7 +23,7 @@ test.describe('Full International Machine & Serial Database Parity (NL <-> DE)',
   test('German catalog includes previously excluded MS 150 and links Maschinenpass in header', async ({ page }) => {
     const res = await page.goto('/de/');
     expect(res.status()).toBe(200);
-    await expect(page.locator('[data-de-pilot-models]')).toContainText('507');
+    await expect(page.locator('[data-de-pilot-models]')).toContainText('515');
     await expect(page.locator('header nav a[href="/de/maschinenpass/"]')).toBeVisible();
 
     const ms150Res = await page.goto('/de/kettingzagen/ms-150/');

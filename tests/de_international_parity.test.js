@@ -80,10 +80,10 @@ test('all canonical NL machine models are published in German with matching slug
   }
 });
 
-test('publication (507) is separated from Google indexation (EVIDENCE_STORE_LINKED exclusion)', () => {
+test('publication (515) is separated from Google indexation (EVIDENCE_STORE_LINKED exclusion)', () => {
   const published = getDePublishedModels(database);
   const indexable = getDeIndexableModels(database);
-  assert.equal(published.length, 507);
+  assert.equal(published.length, 515);
   assert.ok(indexable.length < published.length, 'unapproved EVIDENCE_STORE_LINKED records stay out of indexable set');
 
   const deSitemap = generateDeSitemapXml(BASE, database);
@@ -224,10 +224,10 @@ test('German Machine Passport & Meine Maschinen parity (without serial, with ser
   assert.equal(dePdf.includes('StopHeling'), false);
 });
 
-test('German homepage exposes navigation to /de/maschinenpass/ and full 507 catalog', () => {
+test('German homepage exposes navigation to /de/maschinenpass/ and full 515 catalog', () => {
   const homeHtml = renderGermanHomePage(database);
   assert.ok(homeHtml.includes('href="/de/maschinenpass/"'));
-  assert.ok(homeHtml.includes('data-de-pilot-models="507"'));
+  assert.ok(homeHtml.includes('data-de-pilot-models="515"'));
   const ms150 = database.models.find(m => m.slug === 'ms-150');
   if (ms150) {
     assert.ok(homeHtml.includes(getDeModelPath(ms150)));

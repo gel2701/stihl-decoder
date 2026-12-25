@@ -289,6 +289,11 @@ function recreateSqliteDatabase(database) {
         canonical_model_id VARCHAR(50),
         category VARCHAR(50),
         drive_type VARCHAR(50),
+        material_number VARCHAR(100),
+        canonical_model_mapping VARCHAR(60),
+        official_base_model VARCHAR(100),
+        variant VARCHAR(100),
+        variant_unconfirmed BOOLEAN DEFAULT FALSE,
         source VARCHAR(50) NOT NULL,
         source_url TEXT,
         verification_date VARCHAR(30),
@@ -499,7 +504,7 @@ function recreateSqliteDatabase(database) {
     const plantStmt = db.prepare(`INSERT INTO plants VALUES (?, ?, ?, ?, ?)`);
     const modelStmt = db.prepare(`INSERT INTO models VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`);
     const rangeStmt = db.prepare(`INSERT INTO model_serial_ranges (model_id, plant_code, serial_start, serial_end, year_start, year_end, generation_name, technical_changes, confidence_level, range_evidence_class, range_semantic_level, range_display_name, candidate_model_ids) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`);
-    const anchorStmt = db.prepare(`INSERT INTO official_serial_anchors VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`);
+    const anchorStmt = db.prepare(`INSERT INTO official_serial_anchors VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`);
     const aliasStmt = db.prepare(`INSERT INTO official_serial_input_aliases VALUES (?, ?, ?, ?, ?, ?, ?, ?)`);
     const officialRangeStmt = db.prepare(`INSERT INTO official_serial_ranges (range_id, canonical_model_id, canonical_model_linked, canonical_model_mapping, canonical_model_name, official_model_name, official_base_model, variant, variant_unconfirmed, material_number, category, source_category, serial_start, serial_end, serial_start_num, serial_end_num, serial_count, anchor_serial, positive_control_points, positive_control_serials, boundary_method, evidence_status, evidence_level, source, source_url, source_batch, evidence_date, individual_official_verification, suggestion_only, conflict_flags) VALUES (${Array(30).fill('?').join(', ')})`);
     const officialRangeConflictStmt = db.prepare(`INSERT INTO official_serial_range_conflicts VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`);
@@ -539,7 +544,24 @@ function recreateSqliteDatabase(database) {
         officialAnchors = database.official_serial_anchors;
       }
       for (const a of officialAnchors) {
-        anchorStmt.run(a.serial_number, a.model_name, a.canonical_model_id || null, a.category || null, a.drive_type || null, a.source, a.source_url || null, a.verification_date || a.verified_at || null, a.verification_method || null, a.evidence_type || null, a.verification_status);
+        anchorStmt.run(
+          a.serial_number,
+          a.model_name,
+          a.canonical_model_id || null,
+          a.category || null,
+          a.drive_type || null,
+          a.material_number || null,
+          a.canonical_model_mapping || null,
+          a.official_base_model || null,
+          a.variant || null,
+          a.variant_unconfirmed ? 1 : 0,
+          a.source,
+          a.source_url || null,
+          a.verification_date || a.verified_at || null,
+          a.verification_method || null,
+          a.evidence_type || null,
+          a.verification_status
+        );
       }
 
       const officialAliasesPath = path.join(__dirname, 'official_serial_input_aliases.json');
