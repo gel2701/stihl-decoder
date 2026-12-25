@@ -25,6 +25,8 @@
  */
 
 /** The workflow that performs the real daily commercial expansion. */
+import { evaluateWindowCommercialFailures } from './DailyRunLedger.js';
+
 export const EBAY_DAILY_WORKFLOW_FILE = 'dual-market-expansion.yml';
 
 /** eBay Browse quota resets at 08:00 UTC. The primary slot is 08:30 UTC. */
@@ -329,6 +331,7 @@ export function evaluateDispatchWatchdog({
     last_run_in_window: inWindow.length > 0 ? inWindow[0].run : null,
     ledger_outcome: null,
     ledger_recorded_at: null,
+    ledger_failed_records: [],
     dispatch_attempts: {
       commercial: counters.commercial_attempts,
       recovery: counters.recovery_attempts,
@@ -377,6 +380,16 @@ export function evaluateDispatchWatchdog({
   const intentRecords = windowRecords.filter(record => (COMPLETED_COMMERCIAL_OUTCOMES.has(record.outcome) || PENDING_PUBLICATION_OUTCOMES.has(record.outcome)));
   const lastIntent = intentRecords.length > 0 ? intentRecords[intentRecords.length - 1] : null;
   const lastRecord = windowRecords.length > 0 ? windowRecords[windowRecords.length - 1] : null;
+  // Wave 10K: inspect every commercial FAILED record in this window. A later
+  // RECOVERY_ONLY/AUDIT_ONLY record must never hide an earlier failed batch.
+  const failureEvaluation = evaluateWindowCommercialFailures(windowRecords, windowStartUtc);
+  const failedRecordSummary = failureEvaluation.records.map(record => ({
+    run_id: record.run_id ?? null,
+    outcome: record.outcome,
+    recorded_at: record.recorded_at || null,
+    live_api_calls: record.live_api_calls ?? null,
+    mode: record.mode ?? null
+  }));
 
   if (completedRecords.length > 0) {
     const completed = completedRecords[completedRecords.length - 1];
@@ -416,24 +429,34 @@ export function evaluateDispatchWatchdog({
     };
   }
 
-  if (lastRecord && lastRecord.outcome === 'FAILED') {
+  if (failureEvaluation.classification !== 'NONE') {
+    const failedRecord = failureEvaluation.record;
     const failedBase = {
       ...base,
-      ledger_outcome: lastRecord.outcome,
-      ledger_recorded_at: lastRecord.recorded_at || null
+      ledger_outcome: failedRecord.outcome,
+      ledger_recorded_at: failedRecord.recorded_at || null,
+      ledger_failed_records: failedRecordSummary
     };
-    const calls = lastRecord.live_api_calls;
-    if (calls === 0 || calls === '0') {
-      return commercialDispatch({
-        ...failedBase,
-        window_state: 'FAILED_BEFORE_API',
-        reason: DISPATCH_REASONS.FAILED_BEFORE_API_RETRY
-      });
-    }
-    if (Number.isFinite(Number(calls)) && calls !== null && Number(calls) > 0) {
+    if (failureEvaluation.classification === 'AFTER_API') {
       return { ...failedBase, window_state: 'FAILED_AFTER_API', reason: DISPATCH_REASONS.FAILED_AFTER_API_USE };
     }
-    return { ...failedBase, window_state: 'FAILED_UNKNOWN_API', reason: DISPATCH_REASONS.FAILED_WITHOUT_API_EVIDENCE };
+    if (failureEvaluation.classification === 'UNKNOWN_API') {
+      return { ...failedBase, window_state: 'FAILED_UNKNOWN_API', reason: DISPATCH_REASONS.FAILED_WITHOUT_API_EVIDENCE };
+    }
+    if (failureEvaluation.counts.before_api >= MAX_COMMERCIAL_DISPATCHES_PER_WINDOW) {
+      return {
+        ...failedBase,
+        window_state: 'FAILED_BEFORE_API',
+        should_dispatch: false,
+        dispatch_kind: null,
+        reason: DISPATCH_REASONS.DISPATCH_LIMIT_REACHED
+      };
+    }
+    return commercialDispatch({
+      ...failedBase,
+      window_state: 'FAILED_BEFORE_API',
+      reason: DISPATCH_REASONS.FAILED_BEFORE_API_RETRY
+    });
   }
 
   if (lastRecord) {

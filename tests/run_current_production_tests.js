@@ -229,7 +229,8 @@ export const currentProductionSuites = [
   'tests/official_stihl_manuals.test.js',
   'tests/wave10i_commercial_production_acceptance.test.js',
   'tests/wave10j_queues_simulated.test.js',
-  'tests/wave10j_recovery_safety.test.js'
+  'tests/wave10j_recovery_safety.test.js',
+  'tests/wave10k_quota_guard.test.js'
 ];
 
 export const SUITE_DURATION_HINTS_MS = {

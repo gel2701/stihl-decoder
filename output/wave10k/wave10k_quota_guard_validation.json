@@ -1,0 +1,47 @@
+{
+  "schema_version": "wave10k-quota-guard-validation-v1",
+  "generated_at": "2026-12-25T00:40:46.113Z",
+  "regression_test": "tests/wave10k_quota_guard.test.js",
+  "regression_tests_passed": 8,
+  "regression_tests_basis": "actual 24 December ledger",
+  "recovery_record_correction": {
+    "run_id": "51690205322",
+    "outcome": "RECOVERY_ONLY",
+    "mode": "RECOVERY",
+    "live_api_calls": 0,
+    "publication_status": "PUBLISHED",
+    "pr_number": 503,
+    "branch": "automation/dual-market-53",
+    "recorded_at": "2026-12-24T23:59:24.644Z",
+    "updated_at": "2026-12-25T00:31:00.000Z",
+    "corrected_without_new_recovery_run": true
+  },
+  "failed_commercial_records_24dec": [
+    {
+      "run_id": "51547521458",
+      "live_api_calls": null,
+      "mode": "COMMERCIAL",
+      "reason": "FAILED_BEFORE_PUBLICATION"
+    }
+  ],
+  "policy": {
+    "evaluates_all_commercial_failures_in_window": true,
+    "non_commercial_modes_do_not_mask": [
+      "AUDIT",
+      "RECOVERY",
+      "PUBLICATION_RECOVERY"
+    ],
+    "positive_or_unknown_usage_blocks": true,
+    "before_api_only_bounded_retry": "max 1 retry per window",
+    "watchdog_unknown_reason": "FAILED_WITHOUT_API_EVIDENCE",
+    "guard_unknown_reason": "GUARD_FAILED_WITHOUT_API_EVIDENCE",
+    "guard_positive_reason": "GUARD_FAILED_AFTER_API_USE",
+    "guard_retry_exhausted_reason": "GUARD_FAILED_RETRY_EXHAUSTED"
+  },
+  "source_files": [
+    "src/affiliate/DailyRunLedger.js",
+    "src/affiliate/EbayDispatchWatchdog.js",
+    "src/affiliate/WorkflowCoordinator.js",
+    "data/affiliate/ebay_daily_run_ledger.json"
+  ]
+}

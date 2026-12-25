@@ -1,0 +1,340 @@
+{
+  "schema_version": "wave10k-production-baseline-v1",
+  "captured_at": "2026-12-25T00:40:46.113Z",
+  "production_commit": "fce9ca3ed596458c92a12879798807814cae379b",
+  "deployed_at": "2026-12-25T00:39:02.233Z",
+  "buyable_generated_at": "2026-12-25T00:38:59.972Z",
+  "coverage_generated_at": "2026-12-25T00:39:00.472Z",
+  "active_offers_total": 18904,
+  "ebay_active_offers": 15304,
+  "amazon_active_offers": 3600,
+  "unique_buyable_parts": 8426,
+  "ebay_unique_parts": 7121,
+  "amazon_unique_parts": 2180,
+  "nl_buyable_parts": 7731,
+  "de_buyable_parts": 4541,
+  "both_markets_parts": 3846,
+  "nl_only_parts": 3885,
+  "de_only_parts": 695,
+  "ebay_marketplaces": {
+    "EBAY_NL": 9237,
+    "EBAY_DE": 4598
+  },
+  "amazon_marketplaces": {
+    "amazon.nl": 1638,
+    "amazon.de": 1962
+  },
+  "gsc_priority_coverage": {
+    "total": 20,
+    "with_page": 20,
+    "with_parts": 20,
+    "with_buy_option": 20,
+    "models": [
+      {
+        "model": "BG 86",
+        "tier": "P1",
+        "page": true,
+        "parts": 169,
+        "buyable_parts": 152
+      },
+      {
+        "model": "MS 201",
+        "tier": "P1",
+        "page": true,
+        "parts": 303,
+        "buyable_parts": 238
+      },
+      {
+        "model": "MS 200",
+        "tier": "P1",
+        "page": true,
+        "parts": 260,
+        "buyable_parts": 237
+      },
+      {
+        "model": "BR 600",
+        "tier": "P1",
+        "page": true,
+        "parts": 239,
+        "buyable_parts": 188
+      },
+      {
+        "model": "MS 210",
+        "tier": "P1",
+        "page": true,
+        "parts": 276,
+        "buyable_parts": 250
+      },
+      {
+        "model": "MS 440",
+        "tier": "P1",
+        "page": true,
+        "parts": 277,
+        "buyable_parts": 249
+      },
+      {
+        "model": "MS 261",
+        "tier": "P1",
+        "page": true,
+        "parts": 358,
+        "buyable_parts": 298
+      },
+      {
+        "model": "BR 500",
+        "tier": "P2",
+        "page": true,
+        "parts": 242,
+        "buyable_parts": 187
+      },
+      {
+        "model": "MS 880",
+        "tier": "P2",
+        "page": true,
+        "parts": 276,
+        "buyable_parts": 220
+      },
+      {
+        "model": "MS 362",
+        "tier": "P2",
+        "page": true,
+        "parts": 389,
+        "buyable_parts": 306
+      },
+      {
+        "model": "MS 170",
+        "tier": "P2",
+        "page": true,
+        "parts": 248,
+        "buyable_parts": 215
+      },
+      {
+        "model": "MS 461",
+        "tier": "P2",
+        "page": true,
+        "parts": 263,
+        "buyable_parts": 234
+      },
+      {
+        "model": "FS 80",
+        "tier": "P2",
+        "page": true,
+        "parts": 424,
+        "buyable_parts": 388
+      },
+      {
+        "model": "BR 800",
+        "tier": "P2",
+        "page": true,
+        "parts": 182,
+        "buyable_parts": 137
+      },
+      {
+        "model": "FS 100",
+        "tier": "P3",
+        "page": true,
+        "parts": 252,
+        "buyable_parts": 234
+      },
+      {
+        "model": "MS 390",
+        "tier": "P3",
+        "page": true,
+        "parts": 213,
+        "buyable_parts": 198
+      },
+      {
+        "model": "MS 250",
+        "tier": "P3",
+        "page": true,
+        "parts": 276,
+        "buyable_parts": 255
+      },
+      {
+        "model": "FS 90",
+        "tier": "P3",
+        "page": true,
+        "parts": 412,
+        "buyable_parts": 360
+      },
+      {
+        "model": "MS 181",
+        "tier": "P3",
+        "page": true,
+        "parts": 242,
+        "buyable_parts": 215
+      },
+      {
+        "model": "MS 361",
+        "tier": "P3",
+        "page": true,
+        "parts": 278,
+        "buyable_parts": 246
+      }
+    ]
+  },
+  "gsc_priority_parts_without_buy_link": 315,
+  "gsc_priority_total": 500,
+  "catalog_parts": 18480,
+  "parts_without_any_buy_option": 10054,
+  "dispatcher": {
+    "enabled": false,
+    "disabled_reason": "DISPATCHER_DISABLED",
+    "interval_minutes": 30,
+    "token_status": null,
+    "last_tick_at": null,
+    "last_check_status": null,
+    "next_check_at": null,
+    "last_error_category": null,
+    "last_error_at": null,
+    "last_attempt_at": null,
+    "last_attempt_kind": null,
+    "last_attempt_status": null,
+    "last_attempt_reason": null,
+    "last_dispatch_at": null,
+    "reconciled_run_id": null,
+    "quota_window_start_utc": "2026-12-24T08:00:00.000Z",
+    "window_outcome": "RECOVERY_ONLY",
+    "window_state": null,
+    "window_reason": null,
+    "recovery_status": "NOT_REQUIRED",
+    "commercial_dispatches_this_window": 0,
+    "recovery_dispatches_this_window": 0,
+    "commercial_attempts_this_window": 0,
+    "recovery_attempts_this_window": 0,
+    "failed_dispatch_attempts_this_window": 0,
+    "uncertain_dispatch_attempts_this_window": 0,
+    "cooldown_minutes": 15,
+    "last_successful_commercial_batch": {
+      "recorded_at": "2026-12-16T09:22:55.417Z",
+      "window_start_utc": "2026-12-16T08:00:00.000Z",
+      "outcome": "COMMERCIAL_RUN_COMPLETED_NO_NEW_OFFERS",
+      "live_api_calls": 200,
+      "new_active_offers": 0,
+      "first_nl_buyable_parts_added": 0,
+      "first_de_buyable_parts_added": 0
+    }
+  },
+  "ebay_daily": {
+    "last_run_at": "2026-12-25T00:06:12.107Z",
+    "age_hours": 0.5,
+    "quota_window_start_utc": "2026-12-24T08:00:00.000Z",
+    "window_outcome": "FAILED",
+    "window_recorded_at": "2026-12-24T08:43:52.861Z",
+    "commercial_run_completed": false,
+    "publication_pending": false,
+    "publication_landed": false,
+    "window_outcomes": {
+      "commercial_completed": 0,
+      "commercial_completed_no_new_offers": 0,
+      "audit_only": 0,
+      "recovery_only": 1,
+      "skipped": 0,
+      "failed": 1,
+      "release_pending": 0,
+      "publication_failed": 0
+    },
+    "failed_runs_total": 8,
+    "last_failed_run": {
+      "run_id": "51547521458",
+      "window_start_utc": "2026-12-24T08:00:00.000Z",
+      "recorded_at": "2026-12-24T08:43:52.861Z",
+      "reason": "FAILED_BEFORE_PUBLICATION",
+      "live_api_calls": null,
+      "discovery_status": "FAILED",
+      "publication_status": "NOT_PUBLISHED",
+      "event_name": "workflow_dispatch"
+    },
+    "recent_failed_runs": [
+      {
+        "run_id": "51547521458",
+        "window_start_utc": "2026-12-24T08:00:00.000Z",
+        "recorded_at": "2026-12-24T08:43:52.861Z",
+        "reason": "FAILED_BEFORE_PUBLICATION",
+        "live_api_calls": null,
+        "discovery_status": "FAILED",
+        "publication_status": "NOT_PUBLISHED",
+        "event_name": "workflow_dispatch"
+      },
+      {
+        "run_id": "51288684707",
+        "window_start_utc": "2026-12-23T08:00:00.000Z",
+        "recorded_at": "2026-12-23T08:43:10.254Z",
+        "reason": "FAILED_BEFORE_PUBLICATION",
+        "live_api_calls": null,
+        "discovery_status": "FAILED",
+        "publication_status": "NOT_PUBLISHED",
+        "event_name": "workflow_dispatch"
+      },
+      {
+        "run_id": "51099797347",
+        "window_start_utc": "2026-12-22T08:00:00.000Z",
+        "recorded_at": "2026-12-22T15:49:15.246Z",
+        "reason": "FAILED_BEFORE_PUBLICATION",
+        "live_api_calls": null,
+        "discovery_status": "FAILED",
+        "publication_status": "NOT_PUBLISHED",
+        "event_name": "workflow_dispatch"
+      },
+      {
+        "run_id": "50762641525",
+        "window_start_utc": "2026-12-21T08:00:00.000Z",
+        "recorded_at": "2026-12-21T08:47:19.143Z",
+        "reason": "FAILED_BEFORE_PUBLICATION",
+        "live_api_calls": null,
+        "discovery_status": "FAILED",
+        "publication_status": "NOT_PUBLISHED",
+        "event_name": "workflow_dispatch"
+      },
+      {
+        "run_id": "50636552915",
+        "window_start_utc": "2026-12-20T08:00:00.000Z",
+        "recorded_at": "2026-12-20T14:23:46.619Z",
+        "reason": "FAILED_BEFORE_PUBLICATION",
+        "live_api_calls": null,
+        "discovery_status": "FAILED",
+        "publication_status": "NOT_PUBLISHED",
+        "event_name": "workflow_dispatch"
+      },
+      {
+        "run_id": "50477106541",
+        "window_start_utc": "2026-12-19T08:00:00.000Z",
+        "recorded_at": "2026-12-19T10:40:22.603Z",
+        "reason": "FAILED_BEFORE_PUBLICATION",
+        "live_api_calls": null,
+        "discovery_status": "FAILED",
+        "publication_status": "NOT_PUBLISHED",
+        "event_name": "workflow_dispatch"
+      },
+      {
+        "run_id": "50265779220",
+        "window_start_utc": "2026-12-18T08:00:00.000Z",
+        "recorded_at": "2026-12-18T09:27:16.097Z",
+        "reason": "FAILED_BEFORE_PUBLICATION",
+        "live_api_calls": null,
+        "discovery_status": "FAILED",
+        "publication_status": "NOT_PUBLISHED",
+        "event_name": "workflow_dispatch"
+      },
+      {
+        "run_id": "50082599021",
+        "window_start_utc": "2026-12-17T08:00:00.000Z",
+        "recorded_at": "2026-12-17T15:03:35.834Z",
+        "reason": "FAILED_BEFORE_PUBLICATION",
+        "live_api_calls": null,
+        "discovery_status": "FAILED",
+        "publication_status": "NOT_PUBLISHED",
+        "event_name": "workflow_dispatch"
+      }
+    ],
+    "new_active_offers_last_run": null,
+    "budget_status": null,
+    "quota_remaining": null,
+    "quota_limit": null,
+    "first_de_buyable_parts_added_last_run": null,
+    "first_nl_buyable_parts_added_last_run": null,
+    "active_offers_total": 15304,
+    "new_active_today": 0,
+    "new_active_7d": 1688
+  },
+  "alerts": []
+}
