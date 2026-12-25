@@ -1,6 +1,6 @@
 # Wave 10M — Commercial Coverage Acceleration
 
-**Status:** implementatie en offline validatie afgerond; de autonome dagrun van 26-12 08:30 UTC en de volgende geplande DE-refresh zijn nog niet uitgevoerd in dit venster. Live commerciële groei in deze wave is daarom **0**; de primaire maatstaf blijft de eerstvolgende echte productierun.
+**Status:** geïmplementeerd, gevalideerd, gemerged (PR #516, squash `709be59757f41b0c930e5f4331f8182a5b165380`) en live op productie sinds 2026-12-25T17:56:35Z. De autonome dagrun van 26-12 08:30 UTC en de volgende geplande DE-refresh zijn nog niet uitgevoerd in dit venster. Live commerciële groei in deze wave is daarom **0**; de primaire maatstaf blijft de eerstvolgende echte productierun.
 
 ## 1. Samenvatting
 
@@ -45,10 +45,11 @@ Bron: `https://www.stihldecoder.nl/api/database-monitor/buyable-parts.json` en `
 - `src/affiliate/CommercialSearchQueues.js`:
   - `buildNoBuyLinkQueryPlan({partNumber, meta, market, history, maxQueries=2})` met strategievolgorde `checkpoint-untried`, `supersession`, `gtin` (alleen geldige GS1-checkdigit), `formatted`, `compact`, `stihl-compact`, `dashed`, `title-words` (DE-naam voor DE, NL/EN-naam voor NL).
   - Geen enkele poging wordt voor dezelfde markt herhaald; een markt met uitgeputte varianten levert een leeg plan en wordt overgeslagen. DE-pogingen blokkeren NL niet.
+  - Onderdelen die voor beide markten uitgeput zijn, worden vóór de queue-limiet van 5.000 gefilterd (`skipped_exhausted_by_query_plan`), zodat zij geen queue-slot bezet houden.
   - `isMaintenanceOrWearName`, `commercialPartRank` met `demand_tier` (GSC-deelvraag/impressies → onderhoud/slijtage op naam of sectie → GSC-modeltier → rest), werkstockrang, impressies en gebruikersvraag.
   - Queue-entries bevatten `gsc_impressions`, `gsc_checkpoint`, `untried_queries`, `maintenance_wear`, `open_candidate_count/gtins`, `supersession_targets`, `kb_records` en `user_demand_score`.
 - `scripts/dual_market_affiliate_expansion.mjs`:
-  - Laadt workstock/checkpoint, catalogusnamen (NL/DE/EN), kennisbank-supplement, open-kandidaat-GTIN's, bewezen supersessies, optionele productie-demand en een betrouwbaarheidsindex van verkopers.
+  - Laadt workstock/checkpoint, catalogusnamen (NL/DE/EN), kennisbank-supplement, open-kandidaat-GTIN's, bewezen supersessies, optionele productie-demand en een betrouwbaarheidsindex van verkopers. De demand-fetch draait alleen op de productiehost (of expliciete `PRODUCTION_ANALYTICS_URL`); lokale/mock-snapshots doen geen extra request.
   - `runNoBuyLinkPhase`: DE eerst, NL overslaan na DE-activatie, max 2 queries per markt, queries in `search_history.query_attempts`, trust-first ordening van resultaten (betrouwbare verkoper, daarna titel/MPN-relevantie), bestaande activatie- en enrichmentpaden ongewijzigd.
   - Top-up: `topupOrder = [...queuePhaseOrder]` (vaste prioriteit in plaats van gemeten yield).
 - Ongewijzigd: `NO_BUY_LINK_MINIMUM_SHARE=0.40`, 560 calls/280 kandidaten bij 1.400 budget, `NO_BUY_LINK_ESTIMATED_CALLS_PER_MARKET`-cap 2, quotum 5.000/reserve 400/batch 1.400, alle matching- en activatiegates.
@@ -79,7 +80,7 @@ Dry-run met de nieuwe code op de actuele data:
 - Implementatie:
   - `scripts/de4c_refresh_de_evidence.mjs`: `--previous-report`; `retry_state` in het rapport (niet op aanbiedingsrecords); onderdelen met `NOT_RETURNED`/`PARTIAL` worden 3 dagen uitgesteld en overgeslagen zolang `defer_until > now`; succes wist de retry-entry; `API_ERROR`/`RATE_LIMITED` deferren niet. `extractSellerScopedEvidence` + seller-gebonden queries (`seller-part`, `seller-previous`, `seller-title`) binnen de cap van 6, met `seller` mee naar de Browse-client.
   - `src/affiliate/DeEvidenceRefresh.js`: `mergeNewerGermanEvidence` neemt alleen `EBAY_DE`-records over; `EBAY_NL`-records worden nooit overgenomen of aangepast.
-  - Workflow: standaardbudget **1.800** (was 1.200), leest het vorige rapport van de open refreshbranch en geeft `--previous-report` mee, meldt `parts_deferred` en `retry_state_parts`. `DE_REFRESH_AUTO_MERGE` blijft de expliciete opt-in.
+  - Workflow: standaardbudget **1.800** (was 1.200), leest het vorige rapport van de open refreshbranch en geeft `--previous-report` mee, meldt `parts_deferred` en `retry_state_parts`. `DE_REFRESH_AUTO_MERGE` blijft de expliciete opt-in. Een run zonder aanbiedingswijzigingen commit toch een gewijzigd refreshrapport (`retry_state`), zodat de deferral ook bij een vruchteloze run behouden blijft.
   - Geen bewijsdatum wordt verlengd zonder daadwerkelijk HTTP 200 `deliveryCountry:DE`-antwoord dat de listing teruggeeft; aanbiedingsvelden blijven ongewijzigd (`DE_EVIDENCE_FIELDS`).
 - Quotumafstemming: dagrun max 1.400 + refresh 1.800 = 3.200 < 4.600 bruikbare ruimte; beide gebruiken dezelfde concurrency-groep `affiliate-ebay-quota-shared`.
 - Projectie (geen live meting): de 200 niet-teruggeziene onderdelen van 25-12 zouden met de nieuwe deferral in de volgende run geen 1.181 calls meer kosten; 3 dagen deferral voorkomt herhaling zolang geen nieuw bewijs of nieuwe strategie beschikbaar is.
@@ -116,7 +117,8 @@ De dagrun leverde daarnaast 127 nieuwe netto ACTIVE-aanbiedingen (waarvan 106 ee
 - `node --check` op alle gewijzigde JS/MJS-bestanden: groen.
 - `git diff --check`: groen (vóór commit gecontroleerd).
 - Gerichte suites:
-  - `tests/wave10m_commercial_coverage_acceleration.test.js`: **12/12**.
+  - `tests/wave10m_commercial_coverage_acceleration.test.js`: **13/13**.
+  - `tests/wave10j_queues_simulated.test.js`: 2/2 (alleen lokale mock-endpoints; geen analytics-request).
   - `tests/wave10l_measured_commercial_scaling.test.js`: 4/4.
   - `tests/de4c_german_durability.test.js`: 32/32.
   - `tests/wave10g_commercial_growth.test.js`: 6/6.
@@ -124,7 +126,7 @@ De dagrun leverde daarnaast 127 nieuwe netto ACTIVE-aanbiedingen (waarvan 106 ee
   - `tests/wave10k_quota_guard.test.js`: 8/8.
 - `npm run test:gate`: **7/7** groen (affiliate-consistentie 0 overtredingen, GTIN/Twee-Gate-gates groen).
 - Dry-run `node scripts/dual_market_affiliate_expansion.mjs --dry-run`: exit 0, `PLAN_AND_AUDIT_ONLY`, 0 eBay-calls; gegenereerde queue-preview vastgelegd.
-- Volledige GitHub CI en productievalidatie: zie release-sectie na merge (10/10 CI vereist; geen Codex Review aangevraagd).
+- Volledige GitHub CI op head `f969f5db`: run `51824346454`, **10/10 groen**; na merge op `main` `709be597` eveneens 10/10 groen. Geen Codex Review aangevraagd; de automatisch verschenen Codex-botbevindingen (2× P2) zijn verholpen (uitgeputte NO_BUY-plannen vóór limiet filteren; rapport-only `retry_state` committen).
 
 ## 8. Bestanden
 
@@ -140,3 +142,12 @@ De dagrun leverde daarnaast 127 nieuwe netto ACTIVE-aanbiedingen (waarvan 106 ee
 2. Meet na die run de nieuwe NO_BUY_LINK-yield (nieuwe unieke koopbare per call) en de eerste GSC-/onderhoudsonderdelen.
 3. Laat de volgende geplande DE-refresh vanaf `main` de schone `EBAY_DE`-branch schrijven en meet `items_refreshed`, `items_not_returned`, `parts_deferred` en `retry_state`; merge PR #265 niet.
 4. Agent 1: gebruik het Amazon-bewijspakket voor de 14 onderdelen en meet nieuwe Amazon-activaties per markt; Agent 2 muteert Amazon niet.
+
+## 10. Release- en productievalidatie
+
+- **PR:** #516, head `f969f5dbbbaaf3576f4e93038e1c32f639b70e1e`, CI run `51824346454` 10/10 groen, squash-merge `709be59757f41b0c930e5f4331f8182a5b165380` om 2026-12-25T17:54:06Z.
+- **Render-productie:** `/api/version` = `709be59757f41b0c930e5f4331f8182a5b165380`, environment `production`, branch `main`, database connected/persistent (schema 4), live waargenomen om **2026-12-25T17:56:35Z**.
+- **Productiebuyable 17:56:47Z:** **19.023 ACTIVE** (eBay 15.423 / Amazon 3.600), **8.436 unieke koopbare onderdelen**, NL 7.733 / DE 4.647, beide 3.944, NL-only 3.789, DE-only 703, eBay-uniek 7.135, Amazon-uniek 2.180; coverage `discrepancy_parts: 0`, published = country union; GSC-prioriteit 20/20 buyable. **Delta t.o.v. baseline = 0** op alle velden; bestaande aanbiedingen exact behouden.
+- **Geen dubbele batch:** ledger blijft 13 records, laatst `51758446258` (25-12 08:00Z, `COMMERCIAL_RUN_COMPLETED` / `PUBLISHED` / PR #509, 1.341 calls, 127 ACTIVE, 10 nieuwe unieke). De geplande run `51825315351` om 17:56:05Z op `709be597` eindigde `success` met alleen setup + idempotente dagrun-guard; alle commerciële stappen zijn `skipped`, **0 API-calls**. Dagrun 26-12 08:30 UTC is nog niet gestart.
+- **DE-verificatie:** `de4_production_verification` 52/62 (exit 2; overige fouten zijn bestaande DE-sitemap/robots- en `DE_INDEX_APPROVED=false`-gates, niet door Wave 10M veroorzaakt); `de3_launch_readiness` exit 2 met alleen de bestaande `evidence.de_refresh_runway` (10 dagen) en `DE_INDEX_APPROVED=false`.
+- **Bewijs:** `output/wave10m/wave10m_release.json`.
