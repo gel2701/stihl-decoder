@@ -1,0 +1,175 @@
+{
+  "models": 249,
+  "models_enriched": 201,
+  "model_status": {
+    "NEEDS_EVIDENCE": 48,
+    "PARTIAL": 163,
+    "ENRICHED": 38
+  },
+  "fields_added_total": 1151,
+  "fields_added_by_field": {
+    "weight_kg": 19,
+    "fuel_tank_ml": 81,
+    "oil_tank_ml": 31,
+    "engine_type": 167,
+    "engine_configuration": 100,
+    "drive_source": 199,
+    "drive_mechanism": 108,
+    "oil_mix_ratio": 118,
+    "electrode_gap_mm": 42,
+    "guide_bar_lengths_cm": 23,
+    "chain_pitch": 26,
+    "fuel_min_octane_ron": 127,
+    "power_hp": 6,
+    "air_velocity_m_s": 17,
+    "air_flow_m3_h": 6,
+    "blowing_force_n": 3,
+    "spark_plug": 38,
+    "idle_speed_rpm": 13,
+    "power_kw": 1,
+    "chain_gauge_mm": 26
+  },
+  "corrections_total": 13,
+  "corrections_by_field": {
+    "weight_kg": 2,
+    "displacement_cc": 5,
+    "spark_plug": 1,
+    "power_kw": 2,
+    "power_hp": 1,
+    "chain_pitch": 1,
+    "electrode_gap_mm": 1
+  },
+  "conflicts_total": 64,
+  "conflicts_by_field": {
+    "power_kw": 7,
+    "power_hp": 12,
+    "displacement_cc": 2,
+    "weight_kg": 35,
+    "spark_plug": 4,
+    "fuel_tank_ml": 2,
+    "idle_speed_rpm": 2
+  },
+  "conflicts_by_reason": {
+    "MEASUREMENT_STANDARD_OR_REVISION_DIFFERENCE": 19,
+    "MULTIPLE_OFFICIAL_REVISIONS": 2,
+    "MEASUREMENT_OR_EQUIPMENT_DEFINITION": 35,
+    "MULTIPLE_APPROVED_SPARK_PLUG_OPTIONS_UNRESOLVED": 2,
+    "OFFICIAL_SOURCES_DISAGREE_ON_SPARK_PLUG": 2,
+    "ROUNDING_OR_REVISION_DIFFERENCE": 2,
+    "REVISION_OR_SOURCE_DIFFERENCE": 2
+  },
+  "resolved_conflicts_total": 85,
+  "resolved_by_status": {
+    "RESOLVED_APPROVED_OPTIONS": 44,
+    "RESOLVED_V2_CORROBORATED": 14,
+    "RESOLVED_CORRECTED": 13,
+    "RESOLVED_V2_EXTRACTION_CORRECTION": 13,
+    "RESOLVED_EXTRACTION_ERROR": 1
+  },
+  "resolved_by_field": {
+    "spark_plug": 60,
+    "weight_kg": 9,
+    "displacement_cc": 5,
+    "fuel_tank_ml": 1,
+    "power_kw": 3,
+    "idle_speed_rpm": 1,
+    "chain_pitch": 4,
+    "power_hp": 1,
+    "electrode_gap_mm": 1
+  },
+  "phase1_reference": {
+    "old_conflicts_total": 104,
+    "old_conflicts_by_field": {
+      "displacement_cc": 4,
+      "weight_kg": 37,
+      "spark_plug": 55,
+      "fuel_tank_ml": 1,
+      "power_kw": 3,
+      "idle_speed_rpm": 3,
+      "chain_pitch": 1
+    },
+    "old_core_missing_after": 1036,
+    "old_complete_core_after": 17,
+    "old_models": 237
+  },
+  "phase1_conflicts_resolved_total": 71,
+  "phase1_conflicts_remaining_total": 33,
+  "corroborations_total": 615,
+  "drive_source_summary": {
+    "existing_unknown_before": 0,
+    "manual_added": 0,
+    "corroborated_existing": 199,
+    "conflicts": 0
+  },
+  "drive_mechanism_summary": {
+    "added": 108,
+    "models_with_existing_missing_before": 249,
+    "conflicts": 0
+  },
+  "priority_progress": {
+    "existing_core_fields": {
+      "before_missing": 1420,
+      "after_missing": 1047,
+      "resolved": 373
+    },
+    "new_technical_fields": {
+      "before_missing": 3036,
+      "after_missing": 2253,
+      "resolved": 783
+    },
+    "all_fields": {
+      "before_missing": 4456,
+      "after_missing": 3300,
+      "resolved": 1156
+    },
+    "models_complete_core_before": 9,
+    "models_complete_core_after": 23
+  },
+  "legacy_phase1_page_progress": {
+    "existing_core_fields": {
+      "before_missing": 1332,
+      "after_missing": 975,
+      "resolved": 357
+    },
+    "new_technical_fields": {
+      "before_missing": 2884,
+      "after_missing": 2136,
+      "resolved": 748
+    },
+    "all_fields": {
+      "before_missing": 4216,
+      "after_missing": 3111,
+      "resolved": 1105
+    },
+    "models_complete_core_before": 9,
+    "models_complete_core_after": 23
+  },
+  "link_availability": {
+    "total": 578,
+    "ok": 578,
+    "failed": 0,
+    "pending": 0,
+    "by_language": {
+      "nl": {
+        "total": 235,
+        "ok": 235,
+        "failed": 0,
+        "pending": 0
+      },
+      "de": {
+        "total": 219,
+        "ok": 219,
+        "failed": 0,
+        "pending": 0
+      },
+      "en": {
+        "total": 124,
+        "ok": 124,
+        "failed": 0,
+        "pending": 0
+      }
+    }
+  },
+  "warnings": [],
+  "warning_count": 0
+}

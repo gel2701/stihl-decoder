@@ -572,6 +572,33 @@ export function resolveTechnicalFields(context = {}, database = null, options = 
       continue;
     }
 
+    // Tier 0: Proven field correction from an official model-bound STIHL
+    // manual (Fase HANDLEIDINGEN-2). Only a small, explicitly reasoned list of
+    // corrections is published; it overrides a stale/conflicting baseline for
+    // this single field while keeping the original page evidence.
+    const manualCorrection = options.includeOfficialManuals === false ? null : manualEntry?.corrections?.[field];
+    if (manualCorrection && manualCorrection.value !== undefined && manualCorrection.value !== null && manualCorrection.value !== '') {
+      recordProvenanceFact(field, manualCorrection.value, {
+        tier: RESOLUTION_TIERS.BASE_MODEL_VERIFIED,
+        evidenceTier: 'OFFICIAL_STIHL_MANUAL',
+        sourceClassification: SOURCE_CLASSIFICATIONS.OFFICIAL_MANUFACTURER_DIRECT,
+        source: manualCorrection.document_title || 'Officiële STIHL-handleiding',
+        documentNumber: manualCorrection.document_id || null,
+        locator: `${manualCorrection.document_title || 'Officiële STIHL-handleiding'} — PDF p. ${manualCorrection.pdf_page}`,
+        locatorUrl: manualCorrection.document_url || null,
+        pdfPage: manualCorrection.pdf_page || null,
+        pdfPages: manualCorrection.pdf_pages || (manualCorrection.pdf_page ? [manualCorrection.pdf_page] : null),
+        documentLanguage: manualCorrection.document_language || null,
+        documentRevision: manualCorrection.document_revision || null,
+        correctionStatus: 'RESOLVED_CORRECTED',
+        correctionReasonCode: manualCorrection.correction_reason_code || null,
+        correctionReason: manualCorrection.correction_reason || null,
+        correctionPreviousValue: manualCorrection.previous_value ?? null,
+        correctionPreviousSource: manualCorrection.previous_source || null
+      });
+      continue;
+    }
+
     const peField = suppressedFields.has(field) ? null : peFields[field];
     const isConflictedInPe = Boolean(peField && peField.evidence_status === 'OFFICIAL_CONFLICTED');
 

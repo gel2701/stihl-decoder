@@ -1,0 +1,183 @@
+{
+  "schema": "handleidingen-2-conflict-summary-v1",
+  "generated_at": "2026-12-25T18:29:06.296Z",
+  "total_remaining": 64,
+  "remaining_by_field": {
+    "power_kw": {
+      "count": 7,
+      "models": [
+        "036",
+        "bg-72",
+        "fs-260",
+        "ms-231",
+        "ms-271",
+        "ms-311",
+        "sr-420"
+      ],
+      "reasons": {
+        "MEASUREMENT_STANDARD_OR_REVISION_DIFFERENCE": 7
+      }
+    },
+    "power_hp": {
+      "count": 12,
+      "models": [
+        "036",
+        "fs-260",
+        "fs-550",
+        "gs-461",
+        "mm-55",
+        "ms-200-t",
+        "ms-231",
+        "ms-261",
+        "ms-261-c-m",
+        "ms-271",
+        "ms-311",
+        "sr-420"
+      ],
+      "reasons": {
+        "MEASUREMENT_STANDARD_OR_REVISION_DIFFERENCE": 12
+      }
+    },
+    "displacement_cc": {
+      "count": 2,
+      "models": [
+        "056",
+        "ms-260"
+      ],
+      "reasons": {
+        "MULTIPLE_OFFICIAL_REVISIONS": 2
+      }
+    },
+    "weight_kg": {
+      "count": 35,
+      "models": [
+        "056",
+        "088",
+        "bga-45",
+        "br-420",
+        "br-700",
+        "bt-360",
+        "fr-350",
+        "fs-131",
+        "fs-240",
+        "fs-260",
+        "fs-261",
+        "fs-91",
+        "fsa-135",
+        "fse-60",
+        "gs-461",
+        "hla-135",
+        "hla-65",
+        "hla-85",
+        "hsa-86",
+        "hse-42",
+        "ht-75",
+        "km-130",
+        "km-131",
+        "km-55",
+        "ms-311",
+        "ms-391",
+        "ms-881",
+        "msa-200-c-b",
+        "msa-220-c-b",
+        "mse-141-c-q",
+        "sh-56",
+        "sh-86",
+        "sr-200",
+        "sr-420",
+        "ts-700"
+      ],
+      "reasons": {
+        "MEASUREMENT_OR_EQUIPMENT_DEFINITION": 35
+      }
+    },
+    "spark_plug": {
+      "count": 4,
+      "models": [
+        "fs-91",
+        "fs-96",
+        "km-130",
+        "ms-311"
+      ],
+      "reasons": {
+        "MULTIPLE_APPROVED_SPARK_PLUG_OPTIONS_UNRESOLVED": 2,
+        "OFFICIAL_SOURCES_DISAGREE_ON_SPARK_PLUG": 2
+      }
+    },
+    "fuel_tank_ml": {
+      "count": 2,
+      "models": [
+        "hl-45",
+        "ts-460"
+      ],
+      "reasons": {
+        "ROUNDING_OR_REVISION_DIFFERENCE": 2
+      }
+    },
+    "idle_speed_rpm": {
+      "count": 2,
+      "models": [
+        "ms-381",
+        "sr-430"
+      ],
+      "reasons": {
+        "REVISION_OR_SOURCE_DIFFERENCE": 2
+      }
+    }
+  },
+  "remaining_by_reason": {
+    "MEASUREMENT_STANDARD_OR_REVISION_DIFFERENCE": 19,
+    "MULTIPLE_OFFICIAL_REVISIONS": 2,
+    "MEASUREMENT_OR_EQUIPMENT_DEFINITION": 35,
+    "MULTIPLE_APPROVED_SPARK_PLUG_OPTIONS_UNRESOLVED": 2,
+    "OFFICIAL_SOURCES_DISAGREE_ON_SPARK_PLUG": 2,
+    "ROUNDING_OR_REVISION_DIFFERENCE": 2,
+    "REVISION_OR_SOURCE_DIFFERENCE": 2
+  },
+  "phase1_reference": {
+    "old_conflicts_total": 104,
+    "old_conflicts_by_field": {
+      "displacement_cc": 4,
+      "weight_kg": 37,
+      "spark_plug": 55,
+      "fuel_tank_ml": 1,
+      "power_kw": 3,
+      "idle_speed_rpm": 3,
+      "chain_pitch": 1
+    },
+    "old_core_missing_after": 1036,
+    "old_complete_core_after": 17,
+    "old_models": 237
+  },
+  "phase1_conflicts_total": 104,
+  "phase1_conflicts_resolved": 71,
+  "phase1_conflicts_remaining": 33,
+  "resolved_conflicts_total": 85,
+  "resolved_by_status": {
+    "RESOLVED_APPROVED_OPTIONS": 44,
+    "RESOLVED_V2_CORROBORATED": 14,
+    "RESOLVED_CORRECTED": 13,
+    "RESOLVED_V2_EXTRACTION_CORRECTION": 13,
+    "RESOLVED_EXTRACTION_ERROR": 1
+  },
+  "resolved_by_field": {
+    "spark_plug": 60,
+    "weight_kg": 9,
+    "displacement_cc": 5,
+    "fuel_tank_ml": 1,
+    "power_kw": 3,
+    "idle_speed_rpm": 1,
+    "chain_pitch": 4,
+    "power_hp": 1,
+    "electrode_gap_mm": 1
+  },
+  "corrections": {
+    "weight_kg": 2,
+    "displacement_cc": 5,
+    "spark_plug": 1,
+    "power_kw": 2,
+    "power_hp": 1,
+    "chain_pitch": 1,
+    "electrode_gap_mm": 1
+  }
+}

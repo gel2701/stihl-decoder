@@ -46,7 +46,8 @@ function getFactSourceTag(field, data = {}) {
 
   const meta = fact.meta || fact;
   const rawDocId = meta.sourceDocumentId || meta.source_document_id || fact.source_document_id;
-  const docId = rawDocId && /_body$/i.test(String(rawDocId)) ? (isDe ? 'SCS Technischer Datensatz' : 'SCS Technische Dataset') : rawDocId;
+  const rawDisplayDocId = rawDocId && /_body$/i.test(String(rawDocId)) ? (isDe ? 'SCS Technischer Datensatz' : 'SCS Technische Dataset') : rawDocId;
+  const docId = rawDisplayDocId ? String(rawDisplayDocId).replace(/^STIHL-/, '') : rawDisplayDocId;
   const edition = meta.sourceEdition || meta.source_edition || fact.source_edition;
   const printedPage = meta.printedPage || meta.printed_page || fact.printed_page;
   const pagePrefix = isDe ? 'S.' : 'p.';
@@ -96,6 +97,8 @@ export function buildSafePassportSpecRows(data = {}) {
     const chainTag = getFactSourceTag('chain_pitch', data);
     const chainSuffix = chainTag ? ` ${chainTag}` : '';
     rows.push(`${isDe ? 'Kettenteilung' : 'Kettingsteek'}: ${specs.chain_pitch} @ ${specs.chain_gauge_mm} mm${chainSuffix}`.trim());
+  } else if (specs.chain_gauge_mm) {
+    addRow(isDe ? 'Treibergliedstärke' : 'Aandrijfschakeldikte', specs.chain_gauge_mm, 'mm', 'chain_gauge_mm');
   }
   addRow(isDe ? 'Akkusystem' : 'Accusysteem', specs.battery_system ? `${specs.battery_system}${specs.voltage_v ? ` (${specs.voltage_v}V)` : ''}` : (specs.voltage_v ? `${specs.voltage_v}V` : null), null, 'battery_system');
   addRow(isDe ? 'Vergaser' : 'Carburateur', specs.carburetor_type, null, 'carburetor_type');
@@ -120,6 +123,7 @@ export function buildSafePassportSpecRows(data = {}) {
   addManualRow('blade_length_mm', 'Snijgarnituurlengte', 'Messerschnittlänge');
   addManualRow('air_velocity_m_s', 'Luchtsnelheid', 'Luftgeschwindigkeit');
   addManualRow('air_flow_m3_h', 'Luchtdoorzet', 'Luftdurchsatz');
+  addRow(isDe ? 'Blaskraft' : 'Blaaskracht', specs.blowing_force_n, 'N', 'blowing_force_n');
 
   return rows;
 }
@@ -584,6 +588,64 @@ export function buildPassportViewModel(data = {}, databaseOrResult = null) {
     stopHelingCheckedByUser: Boolean(theftCheck?.userSelfReported || data.stopHelingCheckedByUser)
   }, centralResolved);
 
+  // Explicit three-way evidence distinction for the machine passport.
+  // An official manual proves only model/technical data; it never verifies the
+  // serial number, production year or ownership.
+  const manualFieldCount = Object.values(evidenceFields || {}).filter((f) => (f?.evidence_tier || '') === 'OFFICIAL_STIHL_MANUAL').length;
+  const serialVerified = Boolean(evidenceStatuses.serialVerification?.verified);
+  const identifiedModelCode = evidenceStatuses.modelIdentification?.code || '';
+  const modelRecognizedInDocs = ['EXACT_MODEL_IDENTIFIED', 'MODEL_CONFIRMED'].includes(identifiedModelCode);
+  const modelEvidenceText = modelRecognizedInDocs
+    ? (isDe ? 'Modell aus offizieller Modell-/Dokumentationszuordnung erkannt' : 'Model uit officiële model-/documentatiekoppeling herkend')
+    : identifiedModelCode === 'USER_CONFIRMED_MODEL'
+      ? (isDe ? 'Modell vom Benutzer gewählt (nicht extern verifiziert)' : 'Model door gebruiker gekozen (niet extern geverifieerd)')
+      : identifiedModelCode === 'PROBABLE_MODEL_SERIES'
+        ? (isDe ? 'Wahrscheinliche Modellreihe (abgeleitet, nicht bestätigt)' : 'Waarschijnlijke modelreeks (afgeleid, niet bevestigd)')
+        : (isDe ? 'Modell nicht festgestellt' : 'Model niet vastgesteld');
+  const technicalEvidenceText = hasTechnicalSpecs
+    ? (specSourceKind === 'SECONDARY_ARCHIVE'
+      ? (isDe ? 'Technische Daten aus unabhängigem historischem Archiv (keine offizielle STIHL-Quelle)' : 'Technische gegevens uit onafhankelijk historisch archief (geen officiële STIHL-bron)')
+      : specSourceKind === 'THIRD_PARTY_OFFICIAL'
+        ? (isDe ? 'Technische Daten aus offizieller STIHL-Anleitung (externes Dokumentarchiv)' : 'Technische gegevens uit officiële STIHL-handleiding (extern documentarchief)')
+        : (isDe ? 'Technische Daten aus offizieller Modell-, Katalog- oder Anleitungsdokumentation' : 'Technische gegevens uit officiële model-, catalogus- of handleidingdocumentatie'))
+    : (isDe ? 'Keine technischen Daten dokumentiert' : 'Geen technische gegevens gedocumenteerd');
+  const officialVerifiedItems = [];
+  const otherReliableItems = [];
+  const notEstablishedItems = [];
+  if (serialVerified) officialVerifiedItems.push(isDe ? 'Seriennummer und Modellausführung direkt von STIHL bestätigt' : 'Serienummer en modeluitvoering direct door STIHL bevestigd');
+  else if (modelRecognizedInDocs) otherReliableItems.push(modelEvidenceText);
+  else notEstablishedItems.push(modelEvidenceText);
+  if (evidenceStatuses.factoryLocation?.code === 'ESTABLISHED') officialVerifiedItems.push(isDe ? 'Fabrikstandort individuell bestätigt' : 'Fabriekslocatie individueel bevestigd');
+  otherReliableItems.push(technicalEvidenceText);
+  if (manualFieldCount > 0) otherReliableItems.push(isDe ? `${manualFieldCount} Felder mit Seitenangabe aus offizieller STIHL-Anleitung` : `${manualFieldCount} velden met paginabron uit officiële STIHL-handleiding`);
+  if (!serialVerified) notEstablishedItems.push(isDe ? 'Seriennummer: kein offizieller Modellnachweis' : 'Serienummer: geen officiële modelkoppeling');
+  notEstablishedItems.push(isDe ? 'Baujahr: nicht durch Anleitung oder Seriennummer bestätigt' : 'Productiejaar: niet door handleiding of serienummer bevestigd');
+  if (buildYear && buildYearSource !== 'OFFICIAL_VERIFIED') notEstablishedItems.push(isDe ? `Baujahresquelle: ${buildYearSourceLabel}` : `Bouwjaarbron: ${buildYearSourceLabel}`);
+  notEstablishedItems.push(isDe ? 'Eigentum: nicht durch Dokumentation bestätigt' : 'Eigendom: niet door documentatie bevestigd');
+  const evidenceClassSummary = {
+    official_verified: {
+      labelNl: 'Officieel geverifieerd',
+      labelDe: 'Offiziell bestätigt',
+      items: officialVerifiedItems,
+      emptyLabel: isDe ? 'Keine direkte offizielle Seriennummern- oder Standortbestätigung' : 'Geen directe officiële serienummer- of locatiebevestiging'
+    },
+    other_reliable_evidence: {
+      labelNl: 'Ander betrouwbaar bewijs',
+      labelDe: 'Andere zuverlässige Quelle',
+      items: otherReliableItems,
+      emptyLabel: isDe ? 'Keine Dokumentation verknüpft' : 'Geen documentatie gekoppeld'
+    },
+    not_established: {
+      labelNl: 'Niet vastgesteld',
+      labelDe: 'Nicht festgestellt',
+      items: notEstablishedItems,
+      emptyLabel: ''
+    },
+    manualVerificationNote: isDe
+      ? 'Hinweis: Eine offizielle STIHL-Anleitung belegt nur Modell- und technische Angaben. Sie bestätigt nie Seriennummer, Baujahr oder Eigentum.'
+      : 'Let op: een officiële STIHL-handleiding bevestigt alleen model- en technische gegevens. Zij verifieert nooit serienummer, productiejaar of eigendom.'
+  };
+
   // Canonical Model / Share QR URL: points to public shareable passport URL if created, else canonical model page.
   // CRITICAL PRIVACY GATE: NEVER include raw serial numbers or PII in QR URLs!
   const safeCatSlug = catSlug || 'kettingzagen';
@@ -664,6 +726,7 @@ export function buildPassportViewModel(data = {}, databaseOrResult = null) {
       disclaimer: 'Een negatieve zoekuitslag is geen garantie dat de machine niet gestolen is.'
     },
     evidenceStatuses,
+    evidenceClassSummary,
     publicUrl,
     canonicalPublicModelUrl,
     qrTargetUrl,
@@ -1028,6 +1091,17 @@ export function renderStihlPassportHtml(data, databaseOrResult = null, options =
             ${hasTechnicalSpecs
               ? `<div class="space-y-1 mt-1">${technicalSpecRows.map((row) => `<span class="text-sm font-bold text-orange-300 font-mono block">${row}</span>`).join('')}</div>`
               : `<span class="text-sm font-semibold text-neutral-300">${identityExplanation}</span>`}
+            ${passport.evidenceClassSummary ? `
+              <div class="mt-3 grid grid-cols-1 sm:grid-cols-3 gap-2" data-passport-evidence-classes="true">
+                ${[['official_verified', 'border-emerald-700/40 bg-emerald-950/20 text-emerald-200'], ['other_reliable_evidence', 'border-sky-700/40 bg-sky-950/20 text-sky-200'], ['not_established', 'border-neutral-700 bg-neutral-900 text-neutral-300']].map(([key, cls]) => {
+                  const bucket = passport.evidenceClassSummary[key];
+                  const title = isDe ? bucket.labelDe : bucket.labelNl;
+                  const items = (bucket.items && bucket.items.length) ? bucket.items : (bucket.emptyLabel ? [bucket.emptyLabel] : []);
+                  return `<div class="rounded-lg border ${cls} p-2.5" data-passport-evidence-class="${key}"><span class="text-2xs font-bold block mb-1">${title}</span>${items.map((item) => `<span class="block text-2xs text-neutral-300">• ${item}</span>`).join('')}</div>`;
+                }).join('')}
+              </div>
+              <p class="text-3xs text-neutral-400 mt-1.5" data-passport-manual-scope-note="true">${passport.evidenceClassSummary.manualVerificationNote}</p>
+            ` : ''}
             ${passport.revisionAmbiguity ? `
               <div class="mt-2 p-2.5 rounded-lg bg-amber-950/30 border border-amber-500/30 text-2xs text-amber-200 space-y-1">
                 <span class="font-bold block">${isDe ? 'Mehrere offizielle Motorrevisionen dokumentiert:' : 'Meerdere officiële motorrevisies gedocumenteerd:'}</span>

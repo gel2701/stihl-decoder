@@ -1,9 +1,10 @@
 #!/usr/bin/env node
 /**
- * Read-only production verification for Fase HANDLEIDINGEN-1:
- * official STIHL manuals block, page-referenced technical enrichment and the
- * machine passport on NL and DE model pages. Opens no affiliate link and does
- * not change any data. Uses the deployed HTML plus a mobile browser smoke test.
+ * Read-only production verification for Fase HANDLEIDINGEN-2:
+ * official STIHL manuals block, page-referenced technical enrichment, proven
+ * corrections and the machine passport on NL and DE model pages. Opens no
+ * affiliate link and does not change any data. Uses the deployed HTML plus a
+ * mobile browser smoke test.
  */
 import fs from 'node:fs';
 import path from 'node:path';
@@ -11,8 +12,10 @@ import { chromium } from 'playwright';
 
 const BASE = (process.env.PRODUCTION_BASE_URL || 'https://www.stihldecoder.nl').replace(/\/$/, '');
 const EXPECTED_COMMIT = process.env.EXPECTED_COMMIT || '';
-const OUT_DIR = path.resolve('output/handleidingen-1');
-const BASELINE_FILE = path.join(OUT_DIR, 'pre_release_affiliate_baseline.json');
+const OUT_DIR = path.resolve('output/handleidingen-2');
+const BASELINE_FILE = fs.existsSync(path.join(OUT_DIR, 'pre_release_affiliate_baseline.json'))
+  ? path.join(OUT_DIR, 'pre_release_affiliate_baseline.json')
+  : path.resolve('output/handleidingen-1/pre_release_affiliate_baseline.json');
 
 const THROTTLED_ERRORS = new Set();
 const results = [];
@@ -64,7 +67,17 @@ const MODELS = [
   { slug: 'ts-420', group: 'overig' },
   { slug: 'ts-410', group: 'overig' },
   { slug: 'gs-461', group: 'overig' },
-  { slug: 'sr-430', group: 'overig' }
+  { slug: 'sr-430', group: 'overig' },
+  { slug: 'ms-400', group: 'kettingzaag' },
+  { slug: 'ms-461', group: 'kettingzaag' },
+  { slug: 'ms-261-c-m', group: 'kettingzaag' },
+  { slug: 'fs-40', group: 'bosmaaier' },
+  { slug: 'fs-96', group: 'bosmaaier' },
+  { slug: 'fr-350', group: 'overig' },
+  { slug: 'br-380', group: 'overig' },
+  { slug: 'mm-55', group: 'overig' },
+  { slug: 'bga-45', group: 'overig' },
+  { slug: 'ts-460', group: 'overig' }
 ];
 
 async function checkOfficialPdf(url) {
@@ -223,6 +236,18 @@ async function main() {
       check(`DE ${slug} technical manual evidence with page reference`, deFieldOk || de.text.includes(`S. ${manualEntries[0][1].pdf_page}`), `fields=${manualEntries.map(([f]) => f).join(',')}`);
     }
 
+    // Proven field corrections from official model-bound manuals (HANDLEIDINGEN-2).
+    const corrections = enrichment.models[slug]?.corrections || {};
+    const correctionEntries = Object.entries(corrections);
+    if (correctionEntries.length > 0) {
+      const labelNl = { displacement_cc: 'Motorinhoud', power_kw: 'Vermogen', power_hp: 'Vermogen', weight_kg: 'Gewicht', electrode_gap_mm: 'Elektrodenafstand', chain_pitch: 'Kettingsteek', spark_plug: 'Bougie' };
+      const labelDe = { displacement_cc: 'Hubraum', power_kw: 'Leistung', power_hp: 'Leistung', weight_kg: 'Gewicht', electrode_gap_mm: 'Elektrodenabstand', chain_pitch: 'Kettenteilung', spark_plug: 'Zündkerze' };
+      const nlCorrOk = correctionEntries.every(([field, c]) => nl.text.includes(labelNl[field] || field) && nl.text.includes(`p. ${c.pdf_page}`));
+      const deCorrOk = correctionEntries.every(([field, c]) => de.text.includes(labelDe[field] || field) && de.text.includes(`S. ${c.pdf_page}`));
+      check(`NL ${slug} proven corrections visible with page evidence (${correctionEntries.map(([f]) => f).join(',')})`, nlCorrOk, `pages=${correctionEntries.map(([,c]) => c.pdf_page).join(',')}`);
+      check(`DE ${slug} proven corrections visible with page evidence`, deCorrOk, `pages=${correctionEntries.map(([,c]) => c.pdf_page).join(',')}`);
+    }
+
     // Working official PDF link: one primary OK link per model, throttled and retried.
     const primary = okLinks.find((l) => l.language === 'nl') || okLinks.find((l) => l.language === 'de') || okLinks[0];
     if (primary) {
@@ -245,10 +270,11 @@ async function main() {
       has_de: hasDeOk,
       nl_status: nl.status,
       de_status: de.status,
-      manual_fields: manualEntries.map(([field, ev]) => ({ field, value: Array.isArray(ev.value) ? ev.value.join('/') : ev.value, unit: ev.unit, document_id: ev.document_id, language: ev.document_language, revision: ev.document_revision, pdf_page: ev.pdf_page, evidence_type: ev.evidence_type }))
+      manual_fields: manualEntries.map(([field, ev]) => ({ field, value: Array.isArray(ev.value) ? ev.value.join('/') : ev.value, unit: ev.unit, document_id: ev.document_id, language: ev.document_language, revision: ev.document_revision, pdf_page: ev.pdf_page, evidence_type: ev.evidence_type })),
+      corrections: correctionEntries.map(([field, c]) => ({ field, previous_value: c.previous_value, value: c.value, pdf_page: c.pdf_page, document_id: c.document_id }))
     });
   }
-  check('at least 20 models verified across categories', MODELS.length >= 20 && modelDetails.length === MODELS.length, `${modelDetails.length}/${MODELS.length}`);
+  check('at least 30 models verified across categories', MODELS.length >= 30 && modelDetails.length === MODELS.length, `${modelDetails.length}/${MODELS.length}`);
   check('working official PDF sample links', pdfLinksChecked > 0 && pdfLinksOk === pdfLinksChecked, `${pdfLinksOk}/${pdfLinksChecked}`);
 
   // Existing SEO/affiliate assets still served; no regression in buy button markup.
@@ -264,9 +290,10 @@ async function main() {
   const passportAsset = await request('/src/components/StihlPassportGenerator.js');
   const labelAsset = await request('/src/officialManualLabels.js');
   const enrichmentAsset = await request('/src/data/officialManualsEnrichment.js');
-  check('deployed passport generator + manual labels + enrichment assets served', passportAsset.status === 200 && passportAsset.text.includes('Aandrijvingsbron (officiële handleiding)') && passportAsset.text.includes('formatOfficialManualValueWithUnit')
+  check('deployed passport generator + manual labels + enrichment assets served', passportAsset.status === 200 && passportAsset.text.includes('Aandrijvingsbron (officiële handleiding)') && passportAsset.text.includes('formatOfficialManualValueWithUnit') && passportAsset.text.includes('evidenceClassSummary')
     && labelAsset.status === 200 && labelAsset.text.includes('formatOfficialManualFieldValue')
     && enrichmentAsset.status === 200 && enrichmentAsset.text.includes('OFFICIAL_MANUAL_ENRICHMENT'));
+  check('deployed enrichment is schema v2 with proven corrections', enrichmentAsset.status === 200 && enrichmentAsset.text.includes('official-stihl-manual-enrichment-v2') && enrichmentAsset.text.includes('"corrections"'));
 
   // Mobile browser checks: NL/DE model pages and machine passport.
   let browser = null;
@@ -351,6 +378,8 @@ async function main() {
         hasManualLabel: text.includes('Aandrijvingsmechanisme') || text.includes('Aandrijvingsbron (officiële handleiding)') || text.includes('Motortype'),
         hasMotorType: text.includes('Tweetaktmotor'),
         hasSourcePage: /\bp\.\s*\d+/.test(text) || /\bS\.\s*\d+/.test(text),
+        hasEvidenceClasses: Boolean(document.querySelector('[data-passport-evidence-classes="true"]')) || (text.includes('Officieel geverifieerd') && text.includes('Ander betrouwbaar bewijs') && text.includes('Niet vastgesteld')),
+        hasManualScopeNote: Boolean(document.querySelector('[data-passport-manual-scope-note="true"]')) || /handleiding bevestigt alleen model- en technische gegevens/i.test(text),
         modalHidden: modal ? modal.classList.contains('hidden') : null,
         overflow: document.documentElement.scrollWidth - window.innerWidth
       };
@@ -369,12 +398,15 @@ async function main() {
         hasManualLabel: text.includes('Aandrijvingsmechanisme') || text.includes('Aandrijvingsbron (officiële handleiding)') || text.includes('Motortype'),
         hasMotorType: text.includes('Tweetaktmotor'),
         hasSourcePage: /\bp\.\s*\d+/.test(text),
+        hasEvidenceClasses: Boolean(document.querySelector('[data-passport-evidence-classes="true"]')) || (text.includes('Officieel geverifieerd') && text.includes('Ander betrouwbaar bewijs') && text.includes('Niet vastgesteld')),
+        hasManualScopeNote: Boolean(document.querySelector('[data-passport-manual-scope-note="true"]')) || /handleiding bevestigt alleen model- en technische gegevens/i.test(text),
         overflow: document.documentElement.scrollWidth - window.innerWidth
       };
     });
     await page.screenshot({ path: path.join(OUT_DIR, 'mobile-passport-ms261cm-390.png'), fullPage: false });
     const passportOk = resp.status() === 200 && errors.length === 0 && passportAfter.hasManualLabel && passportAfter.hasMotorType;
     check('machine passport mobile 390 shows manual-enriched technical data with page evidence', passportOk, JSON.stringify({ ...passportInfo, ...passportAfter, status: resp.status(), errors }));
+    check('machine passport mobile 390 shows three evidence classes and manual scope note', Boolean(passportAfter.hasEvidenceClasses && passportAfter.hasManualScopeNote), JSON.stringify({ hasEvidenceClasses: passportAfter.hasEvidenceClasses, hasManualScopeNote: passportAfter.hasManualScopeNote }));
     live.passport = { ...passportInfo, ...passportAfter, status: resp.status(), errors };
     await ctx.close();
   } finally {
@@ -384,7 +416,7 @@ async function main() {
 
   const failed = results.filter((r) => !r.passed);
   const summary = {
-    schema: 'handleidingen-1-production-verification-v1',
+    schema: 'handleidingen-2-production-verification-v1',
     generated_at: new Date().toISOString(),
     base_url: BASE,
     expected_commit: EXPECTED_COMMIT || null,

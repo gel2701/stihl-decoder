@@ -1,6 +1,6 @@
 {
   "schema": "official-stihl-manuals-v1",
-  "generated_at": "2026-12-24T23:11:34.439Z",
+  "generated_at": "2026-12-25T18:20:05.790Z",
   "source_csv": "data/import_batches/official_manuals_2026-12-24/source/STIHL_HANDLEIDINGEN.csv",
   "source_policy": "Officiële STIHL-documenten op ssc.stihl.com; links openen de oorspronkelijke PDF rechtstreeks. PDF's worden niet herpubliceerd.",
   "csv_validation": {
@@ -33,13 +33,16 @@
     },
     "total_language_links": 1494,
     "unique_documents": 879,
-    "canonical_models_matched": 237,
-    "unique_canonical_model_pages": 237,
-    "registry_only_machines": 525,
+    "canonical_models_matched": 259,
+    "unique_canonical_model_pages": 249,
+    "registry_only_machines": 503,
     "documents_with_verified_link": 879,
     "link_status_counts": {
       "OK": 879
-    }
+    },
+    "phase2_links_added": 22,
+    "phase1_canonical_models_matched": 237,
+    "phase1_registry_only_machines": 525
   },
   "documents": {
     "STIHL-DVS_STIHL-ZBA-ZBA-0458-002-9621-B_ZBA_02_01": {
@@ -21040,12 +21043,12 @@
       "csv_category": "Kettingzagen",
       "model_name": "MS 162.0",
       "normalized_key": "MS1620",
-      "canonical_model_id": null,
-      "canonical_model_slug": null,
-      "canonical_model_name": null,
-      "page_exists": false,
-      "page_url": null,
-      "registry_only": true,
+      "canonical_model_id": "stihl_ms_162",
+      "canonical_model_slug": "ms-162",
+      "canonical_model_name": "MS 162",
+      "page_exists": true,
+      "page_url": "/kettingzagen/ms-162/",
+      "registry_only": false,
       "links": [
         {
           "language": "de",
@@ -21061,7 +21064,10 @@
           "http_status": 200,
           "checked_at": "2026-12-24T23:04:30.381Z"
         }
-      ]
+      ],
+      "linked_in_phase": "HANDLEIDINGEN-2",
+      "link_rule": "GENERATION_ZERO",
+      "link_evidence": "Basismodel MS 162; generatie .0 zonder andere generatie in CSV; titel \"MS 162.0, 172.0\"."
     },
     {
       "machine_id": "M040",
@@ -21298,12 +21304,12 @@
       "csv_category": "Kettingzagen",
       "model_name": "MS 172.0",
       "normalized_key": "MS1720",
-      "canonical_model_id": null,
-      "canonical_model_slug": null,
-      "canonical_model_name": null,
-      "page_exists": false,
-      "page_url": null,
-      "registry_only": true,
+      "canonical_model_id": "stihl_ms_172",
+      "canonical_model_slug": "ms-172",
+      "canonical_model_name": "MS 172",
+      "page_exists": true,
+      "page_url": "/kettingzagen/ms-172/",
+      "registry_only": false,
       "links": [
         {
           "language": "de",
@@ -21319,7 +21325,10 @@
           "http_status": 200,
           "checked_at": "2026-12-24T23:04:30.381Z"
         }
-      ]
+      ],
+      "linked_in_phase": "HANDLEIDINGEN-2",
+      "link_rule": "GENERATION_ZERO",
+      "link_evidence": "Basismodel MS 172; generatie .0 zonder andere generatie in CSV; titel \"MS 162.0, 172.0\"."
     },
     {
       "machine_id": "M046",
@@ -21757,12 +21766,12 @@
       "csv_category": "Kettingzagen",
       "model_name": "MS 182.0",
       "normalized_key": "MS1820",
-      "canonical_model_id": null,
-      "canonical_model_slug": null,
-      "canonical_model_name": null,
-      "page_exists": false,
-      "page_url": null,
-      "registry_only": true,
+      "canonical_model_id": "stihl_ms_182",
+      "canonical_model_slug": "ms-182",
+      "canonical_model_name": "MS 182",
+      "page_exists": true,
+      "page_url": "/kettingzagen/ms-182/",
+      "registry_only": false,
       "links": [
         {
           "language": "de",
@@ -21778,7 +21787,10 @@
           "http_status": 200,
           "checked_at": "2026-12-24T23:04:30.826Z"
         }
-      ]
+      ],
+      "linked_in_phase": "HANDLEIDINGEN-2",
+      "link_rule": "GENERATION_ZERO",
+      "link_evidence": "Basismodel MS 182; generatie .0 zonder andere generatie in CSV; titel \"MS 182.0, 212.0\"."
     },
     {
       "machine_id": "M057",
@@ -26927,12 +26939,12 @@
       "csv_category": "Kettingzagen",
       "model_name": "MSA 160.0 C-B",
       "normalized_key": "MSA1600CB",
-      "canonical_model_id": null,
-      "canonical_model_slug": null,
-      "canonical_model_name": null,
-      "page_exists": false,
-      "page_url": null,
-      "registry_only": true,
+      "canonical_model_id": "stihl_msa_160_c-b",
+      "canonical_model_slug": "msa-160-c-b",
+      "canonical_model_name": "MSA 160 C-B",
+      "page_exists": true,
+      "page_url": "/kettingzagen/msa-160-c-b/",
+      "registry_only": false,
       "links": [
         {
           "language": "nl",
@@ -26976,7 +26988,10 @@
           "http_status": 200,
           "checked_at": "2026-12-24T23:04:28.197Z"
         }
-      ]
+      ],
+      "linked_in_phase": "HANDLEIDINGEN-2",
+      "link_rule": "GENERATION_ZERO",
+      "link_evidence": "Basismodel MSA 160 C-B; generatie .0 zonder andere generatie in CSV; titel \"MSA 160.0 C, 200.0 C, 220.0 C\"."
     },
     {
       "machine_id": "M173",
@@ -27070,12 +27085,12 @@
       "csv_category": "Kettingzagen",
       "model_name": "MSA 190.0 T",
       "normalized_key": "MSA1900T",
-      "canonical_model_id": null,
-      "canonical_model_slug": null,
-      "canonical_model_name": null,
-      "page_exists": false,
-      "page_url": null,
-      "registry_only": true,
+      "canonical_model_id": "stihl_msa_190_t",
+      "canonical_model_slug": "msa-190-t",
+      "canonical_model_name": "MSA 190 T",
+      "page_exists": true,
+      "page_url": "/kettingzagen/msa-190-t/",
+      "registry_only": false,
       "links": [
         {
           "language": "nl",
@@ -27105,7 +27120,10 @@
           "http_status": 200,
           "checked_at": "2026-12-24T23:04:29.152Z"
         }
-      ]
+      ],
+      "linked_in_phase": "HANDLEIDINGEN-2",
+      "link_rule": "GENERATION_ZERO",
+      "link_evidence": "Basismodel MSA 190 T; generatie .0 zonder andere generatie in CSV; titel \"MSA 190.0 T\"."
     },
     {
       "machine_id": "M176",
@@ -27170,12 +27188,12 @@
       "csv_category": "Kettingzagen",
       "model_name": "MSA 200.0 C-B",
       "normalized_key": "MSA2000CB",
-      "canonical_model_id": null,
-      "canonical_model_slug": null,
-      "canonical_model_name": null,
-      "page_exists": false,
-      "page_url": null,
-      "registry_only": true,
+      "canonical_model_id": "stihl_msa_200_c-b",
+      "canonical_model_slug": "msa-200-c-b",
+      "canonical_model_name": "MSA 200 C-B",
+      "page_exists": true,
+      "page_url": "/kettingzagen/msa-200-c-b/",
+      "registry_only": false,
       "links": [
         {
           "language": "nl",
@@ -27219,7 +27237,10 @@
           "http_status": 200,
           "checked_at": "2026-12-24T23:04:28.197Z"
         }
-      ]
+      ],
+      "linked_in_phase": "HANDLEIDINGEN-2",
+      "link_rule": "GENERATION_ZERO",
+      "link_evidence": "Basismodel MSA 200 C-B; generatie .0 zonder andere generatie in CSV; titel \"MSA 160.0 C, 200.0 C, 220.0 C\"."
     },
     {
       "machine_id": "M178",
@@ -27270,12 +27291,12 @@
       "csv_category": "Kettingzagen",
       "model_name": "MSA 220.0 C-B",
       "normalized_key": "MSA2200CB",
-      "canonical_model_id": null,
-      "canonical_model_slug": null,
-      "canonical_model_name": null,
-      "page_exists": false,
-      "page_url": null,
-      "registry_only": true,
+      "canonical_model_id": "stihl_msa_220_c-b",
+      "canonical_model_slug": "msa-220-c-b",
+      "canonical_model_name": "MSA 220 C-B",
+      "page_exists": true,
+      "page_url": "/kettingzagen/msa-220-c-b/",
+      "registry_only": false,
       "links": [
         {
           "language": "nl",
@@ -27319,7 +27340,10 @@
           "http_status": 200,
           "checked_at": "2026-12-24T23:04:28.197Z"
         }
-      ]
+      ],
+      "linked_in_phase": "HANDLEIDINGEN-2",
+      "link_rule": "GENERATION_ZERO",
+      "link_evidence": "Basismodel MSA 220 C-B; generatie .0 zonder andere generatie in CSV; titel \"MSA 160.0 C, 200.0 C, 220.0 C\"."
     },
     {
       "machine_id": "M180",
@@ -27585,12 +27609,12 @@
       "csv_category": "Kettingzagen",
       "model_name": "MSA 300.0",
       "normalized_key": "MSA3000",
-      "canonical_model_id": null,
-      "canonical_model_slug": null,
-      "canonical_model_name": null,
-      "page_exists": false,
-      "page_url": null,
-      "registry_only": true,
+      "canonical_model_id": "stihl_msa_300",
+      "canonical_model_slug": "msa-300",
+      "canonical_model_name": "MSA 300",
+      "page_exists": true,
+      "page_url": "/kettingzagen/msa-300/",
+      "registry_only": false,
       "links": [
         {
           "language": "nl",
@@ -27620,7 +27644,10 @@
           "http_status": 200,
           "checked_at": "2026-12-24T23:04:26.764Z"
         }
-      ]
+      ],
+      "linked_in_phase": "HANDLEIDINGEN-2",
+      "link_rule": "GENERATION_ZERO",
+      "link_evidence": "Basismodel MSA 300; generatie .0 zonder andere generatie in CSV; titel \"MSA 300.0, 300.0 C\"."
     },
     {
       "machine_id": "M187",
@@ -28717,12 +28744,12 @@
       "csv_category": "Bosmaaiers & trimmers",
       "model_name": "FS 40 4144",
       "normalized_key": "FS404144",
-      "canonical_model_id": null,
-      "canonical_model_slug": null,
-      "canonical_model_name": null,
-      "page_exists": false,
-      "page_url": null,
-      "registry_only": true,
+      "canonical_model_id": "stihl_fs_40",
+      "canonical_model_slug": "fs-40",
+      "canonical_model_name": "FS 40",
+      "page_exists": true,
+      "page_url": "/bosmaaiers/fs-40/",
+      "registry_only": false,
       "links": [
         {
           "language": "nl",
@@ -28752,7 +28779,10 @@
           "http_status": 200,
           "checked_at": "2026-12-24T23:04:34.915Z"
         }
-      ]
+      ],
+      "linked_in_phase": "HANDLEIDINGEN-2",
+      "link_rule": "SERIES_CODE_MATCH",
+      "link_evidence": "Seriecode 4144; officiële titel \"FS 40, 50\"."
     },
     {
       "machine_id": "M213",
@@ -28932,12 +28962,12 @@
       "csv_category": "Bosmaaiers & trimmers",
       "model_name": "FS 50 (4144)",
       "normalized_key": "FS504144",
-      "canonical_model_id": null,
-      "canonical_model_slug": null,
-      "canonical_model_name": null,
-      "page_exists": false,
-      "page_url": null,
-      "registry_only": true,
+      "canonical_model_id": "stihl_fs_50",
+      "canonical_model_slug": "fs-50",
+      "canonical_model_name": "FS 50",
+      "page_exists": true,
+      "page_url": "/bosmaaiers/fs-50/",
+      "registry_only": false,
       "links": [
         {
           "language": "nl",
@@ -28967,7 +28997,10 @@
           "http_status": 200,
           "checked_at": "2026-12-24T23:04:34.915Z"
         }
-      ]
+      ],
+      "linked_in_phase": "HANDLEIDINGEN-2",
+      "link_rule": "SERIES_CODE_MATCH",
+      "link_evidence": "Seriecode 4144; officiële titel \"FS 40, 50\"."
     },
     {
       "machine_id": "M218",
@@ -29421,12 +29454,12 @@
       "csv_category": "Bosmaaiers & trimmers",
       "model_name": "FS 56 (4144)",
       "normalized_key": "FS564144",
-      "canonical_model_id": null,
-      "canonical_model_slug": null,
-      "canonical_model_name": null,
-      "page_exists": false,
-      "page_url": null,
-      "registry_only": true,
+      "canonical_model_id": "stihl_fs_56",
+      "canonical_model_slug": "fs-56",
+      "canonical_model_name": "FS 56",
+      "page_exists": true,
+      "page_url": "/bosmaaiers/fs-56/",
+      "registry_only": false,
       "links": [
         {
           "language": "nl",
@@ -29456,7 +29489,10 @@
           "http_status": 200,
           "checked_at": "2026-12-24T23:04:34.948Z"
         }
-      ]
+      ],
+      "linked_in_phase": "HANDLEIDINGEN-2",
+      "link_rule": "SERIES_CODE_MATCH",
+      "link_evidence": "Seriecode 4144; officiële titel \"FS 56\"."
     },
     {
       "machine_id": "M231",
@@ -29766,12 +29802,12 @@
       "csv_category": "Bosmaaiers & trimmers",
       "model_name": "FS 80 4137",
       "normalized_key": "FS804137",
-      "canonical_model_id": null,
-      "canonical_model_slug": null,
-      "canonical_model_name": null,
-      "page_exists": false,
-      "page_url": null,
-      "registry_only": true,
+      "canonical_model_id": "stihl_fs_80",
+      "canonical_model_slug": "fs-80",
+      "canonical_model_name": "FS 80",
+      "page_exists": true,
+      "page_url": "/bosmaaiers/fs-80/",
+      "registry_only": false,
       "links": [
         {
           "language": "nl",
@@ -29801,7 +29837,10 @@
           "http_status": 200,
           "checked_at": "2026-12-24T23:04:41.961Z"
         }
-      ]
+      ],
+      "linked_in_phase": "HANDLEIDINGEN-2",
+      "link_rule": "SERIES_CODE_TITLE_MATCH",
+      "link_evidence": "Seriecode 4137; officiële titel \"FS 80\"."
     },
     {
       "machine_id": "M240",
@@ -30097,12 +30136,12 @@
       "csv_category": "Bosmaaiers & trimmers",
       "model_name": "FS 90 4180",
       "normalized_key": "FS904180",
-      "canonical_model_id": null,
-      "canonical_model_slug": null,
-      "canonical_model_name": null,
-      "page_exists": false,
-      "page_url": null,
-      "registry_only": true,
+      "canonical_model_id": "stihl_fs_90",
+      "canonical_model_slug": "fs-90",
+      "canonical_model_name": "FS 90",
+      "page_exists": true,
+      "page_url": "/bosmaaiers/fs-90/",
+      "registry_only": false,
       "links": [
         {
           "language": "nl",
@@ -30146,7 +30185,10 @@
           "http_status": 200,
           "checked_at": "2026-12-24T23:04:31.579Z"
         }
-      ]
+      ],
+      "linked_in_phase": "HANDLEIDINGEN-2",
+      "link_rule": "SERIES_CODE_MATCH",
+      "link_evidence": "Seriecode 4180; officiële titel \"FS 90\"."
     },
     {
       "machine_id": "M249",
@@ -30254,12 +30296,12 @@
       "csv_category": "Bosmaaiers & trimmers",
       "model_name": "FS 91.0",
       "normalized_key": "FS910",
-      "canonical_model_id": null,
-      "canonical_model_slug": null,
-      "canonical_model_name": null,
-      "page_exists": false,
-      "page_url": null,
-      "registry_only": true,
+      "canonical_model_id": "stihl_fs_91",
+      "canonical_model_slug": "fs-91",
+      "canonical_model_name": "FS 91",
+      "page_exists": true,
+      "page_url": "/bosmaaiers/fs-91/",
+      "registry_only": false,
       "links": [
         {
           "language": "nl",
@@ -30289,7 +30331,10 @@
           "http_status": 200,
           "checked_at": "2026-12-24T23:04:32.483Z"
         }
-      ]
+      ],
+      "linked_in_phase": "HANDLEIDINGEN-2",
+      "link_rule": "GENERATION_ZERO",
+      "link_evidence": "Basismodel FS 91; generatie .0 zonder andere generatie in CSV; titel \"FS 91.0\"."
     },
     {
       "machine_id": "M252",
@@ -30857,12 +30902,12 @@
       "csv_category": "Bosmaaiers & trimmers",
       "model_name": "FS 131.0",
       "normalized_key": "FS1310",
-      "canonical_model_id": null,
-      "canonical_model_slug": null,
-      "canonical_model_name": null,
-      "page_exists": false,
-      "page_url": null,
-      "registry_only": true,
+      "canonical_model_id": "stihl_fs_131",
+      "canonical_model_slug": "fs-131",
+      "canonical_model_name": "FS 131",
+      "page_exists": true,
+      "page_url": "/bosmaaiers/fs-131/",
+      "registry_only": false,
       "links": [
         {
           "language": "nl",
@@ -30906,7 +30951,10 @@
           "http_status": 200,
           "checked_at": "2026-12-24T23:04:32.755Z"
         }
-      ]
+      ],
+      "linked_in_phase": "HANDLEIDINGEN-2",
+      "link_rule": "GENERATION_ZERO",
+      "link_evidence": "Basismodel FS 131; generatie .0 zonder andere generatie in CSV; titel \"FS 131.0, 131.0 R\"."
     },
     {
       "machine_id": "M267",
@@ -31158,12 +31206,12 @@
       "csv_category": "Bosmaaiers & trimmers",
       "model_name": "FS 240.0",
       "normalized_key": "FS2400",
-      "canonical_model_id": null,
-      "canonical_model_slug": null,
-      "canonical_model_name": null,
-      "page_exists": false,
-      "page_url": null,
-      "registry_only": true,
+      "canonical_model_id": "stihl_fs_240",
+      "canonical_model_slug": "fs-240",
+      "canonical_model_name": "FS 240",
+      "page_exists": true,
+      "page_url": "/bosmaaiers/fs-240/",
+      "registry_only": false,
       "links": [
         {
           "language": "nl",
@@ -31179,7 +31227,10 @@
           "http_status": 200,
           "checked_at": "2026-12-24T23:04:39.745Z"
         }
-      ]
+      ],
+      "linked_in_phase": "HANDLEIDINGEN-2",
+      "link_rule": "GENERATION_ZERO",
+      "link_evidence": "Basismodel FS 240; generatie .0 zonder andere generatie in CSV; titel \"FS 240.0\"."
     },
     {
       "machine_id": "M274",
@@ -31503,12 +31554,12 @@
       "csv_category": "Bosmaaiers & trimmers",
       "model_name": "FS 261.0",
       "normalized_key": "FS2610",
-      "canonical_model_id": null,
-      "canonical_model_slug": null,
-      "canonical_model_name": null,
-      "page_exists": false,
-      "page_url": null,
-      "registry_only": true,
+      "canonical_model_id": "stihl_fs_261",
+      "canonical_model_slug": "fs-261",
+      "canonical_model_name": "FS 261",
+      "page_exists": true,
+      "page_url": "/bosmaaiers/fs-261/",
+      "registry_only": false,
       "links": [
         {
           "language": "nl",
@@ -31524,7 +31575,10 @@
           "http_status": 200,
           "checked_at": "2026-12-24T23:04:39.319Z"
         }
-      ]
+      ],
+      "linked_in_phase": "HANDLEIDINGEN-2",
+      "link_rule": "GENERATION_ZERO",
+      "link_evidence": "Basismodel FS 261; generatie .0 zonder andere generatie in CSV; titel \"FS 261.0\"."
     },
     {
       "machine_id": "M283",
@@ -33952,12 +34006,12 @@
       "csv_category": "Bosmaaiers & trimmers",
       "model_name": "FSA 120.0",
       "normalized_key": "FSA1200",
-      "canonical_model_id": null,
-      "canonical_model_slug": null,
-      "canonical_model_name": null,
-      "page_exists": false,
-      "page_url": null,
-      "registry_only": true,
+      "canonical_model_id": "stihl_fsa_120",
+      "canonical_model_slug": "fsa-120",
+      "canonical_model_name": "FSA 120",
+      "page_exists": true,
+      "page_url": "/bosmaaiers/fsa-120/",
+      "registry_only": false,
       "links": [
         {
           "language": "nl",
@@ -34001,7 +34055,10 @@
           "http_status": 200,
           "checked_at": "2026-12-24T23:04:28.387Z"
         }
-      ]
+      ],
+      "linked_in_phase": "HANDLEIDINGEN-2",
+      "link_rule": "GENERATION_ZERO",
+      "link_evidence": "Basismodel FSA 120; generatie .0 zonder andere generatie in CSV; titel \"FSA 120.0\"."
     },
     {
       "machine_id": "M338",
@@ -34352,12 +34409,12 @@
       "csv_category": "Bosmaaiers & trimmers",
       "model_name": "FSA 200.0",
       "normalized_key": "FSA2000",
-      "canonical_model_id": null,
-      "canonical_model_slug": null,
-      "canonical_model_name": null,
-      "page_exists": false,
-      "page_url": null,
-      "registry_only": true,
+      "canonical_model_id": "stihl_fsa_200",
+      "canonical_model_slug": "fsa-200",
+      "canonical_model_name": "FSA 200",
+      "page_exists": true,
+      "page_url": "/bosmaaiers/fsa-200/",
+      "registry_only": false,
       "links": [
         {
           "language": "nl",
@@ -34401,7 +34458,10 @@
           "http_status": 200,
           "checked_at": "2026-12-24T23:04:28.789Z"
         }
-      ]
+      ],
+      "linked_in_phase": "HANDLEIDINGEN-2",
+      "link_rule": "GENERATION_ZERO",
+      "link_evidence": "Basismodel FSA 200; generatie .0 zonder andere generatie in CSV; titel \"FSA 200.0\"."
     },
     {
       "machine_id": "M346",
@@ -39076,12 +39136,12 @@
       "csv_category": "Heggensnoeiers & hochentasters",
       "model_name": "HTA 150.0",
       "normalized_key": "HTA1500",
-      "canonical_model_id": null,
-      "canonical_model_slug": null,
-      "canonical_model_name": null,
-      "page_exists": false,
-      "page_url": null,
-      "registry_only": true,
+      "canonical_model_id": "stihl_hta_150",
+      "canonical_model_slug": "hta-150",
+      "canonical_model_name": "HTA 150",
+      "page_exists": true,
+      "page_url": "/kettingzagen/hta-150/",
+      "registry_only": false,
       "links": [
         {
           "language": "nl",
@@ -39125,7 +39185,10 @@
           "http_status": 200,
           "checked_at": "2026-12-24T23:04:28.670Z"
         }
-      ]
+      ],
+      "linked_in_phase": "HANDLEIDINGEN-2",
+      "link_rule": "GENERATION_ZERO",
+      "link_evidence": "Basismodel HTA 150; generatie .0 zonder andere generatie in CSV; titel \"HTA 150.0, 160.0\"."
     },
     {
       "machine_id": "M450",
@@ -39133,12 +39196,12 @@
       "csv_category": "Heggensnoeiers & hochentasters",
       "model_name": "HTA 160.0",
       "normalized_key": "HTA1600",
-      "canonical_model_id": null,
-      "canonical_model_slug": null,
-      "canonical_model_name": null,
-      "page_exists": false,
-      "page_url": null,
-      "registry_only": true,
+      "canonical_model_id": "stihl_hta_160",
+      "canonical_model_slug": "hta-160",
+      "canonical_model_name": "HTA 160",
+      "page_exists": true,
+      "page_url": "/kettingzagen/hta-160/",
+      "registry_only": false,
       "links": [
         {
           "language": "nl",
@@ -39182,7 +39245,10 @@
           "http_status": 200,
           "checked_at": "2026-12-24T23:04:28.670Z"
         }
-      ]
+      ],
+      "linked_in_phase": "HANDLEIDINGEN-2",
+      "link_rule": "GENERATION_ZERO",
+      "link_evidence": "Basismodel HTA 160; generatie .0 zonder andere generatie in CSV; titel \"HTA 150.0, 160.0\"."
     },
     {
       "machine_id": "M451",
@@ -40436,12 +40502,12 @@
       "csv_category": "Bladblazers & bladzuigers",
       "model_name": "BGA 250.0",
       "normalized_key": "BGA2500",
-      "canonical_model_id": null,
-      "canonical_model_slug": null,
-      "canonical_model_name": null,
-      "page_exists": false,
-      "page_url": null,
-      "registry_only": true,
+      "canonical_model_id": "stihl_bga_250",
+      "canonical_model_slug": "bga-250",
+      "canonical_model_name": "BGA 250",
+      "page_exists": true,
+      "page_url": "/bladblazers/bga-250/",
+      "registry_only": false,
       "links": [
         {
           "language": "nl",
@@ -40471,7 +40537,10 @@
           "http_status": 200,
           "checked_at": "2026-12-24T23:04:29.139Z"
         }
-      ]
+      ],
+      "linked_in_phase": "HANDLEIDINGEN-2",
+      "link_rule": "GENERATION_ZERO",
+      "link_evidence": "Basismodel BGA 250; generatie .0 zonder andere generatie in CSV; titel \"BGA 250.0\"."
     },
     {
       "machine_id": "M480",
@@ -55224,23 +55293,25 @@
       "category_slug": "bosmaaiers",
       "page_url": "/bosmaaiers/fs-131/",
       "source_machine_names": [
-        "FS 131"
+        "FS 131",
+        "FS 131.0"
       ],
       "links": [
         {
-          "language": "nl",
-          "language_label": "Nederlands",
-          "title": "STIHL FS 131, 131 R",
-          "date": "2025-08-26",
-          "url": "https://ssc.stihl.com/tsa/techdoc-documents/DVS_STIHL%2FZBA%2FZBA%2F0458-432-9421-B_ZBA_08_01.pdf",
-          "document_id": "STIHL-DVS_STIHL-ZBA-ZBA-0458-432-9421-B_ZBA_08_01",
+          "language": "de",
+          "language_label": "Deutsch",
+          "title": "STIHL FS 131.0, 131.0 R",
+          "date": "2026-11-13",
+          "url": "https://ssc.stihl.com/tsa/techdoc-documents/DVS_STIHL%2FZBA%2FZBA%2F0458-432-0001-A_ZBA_03_01.pdf",
+          "document_id": "STIHL-DVS_STIHL-ZBA-ZBA-0458-432-0001-A_ZBA_03_01",
           "source_host": "ssc.stihl.com",
           "source_type": "OFFICIAL_STIHL_PDF",
           "preferred_for_language": true,
           "link_status": "OK",
           "http_status": 200,
-          "checked_at": "2026-12-24T23:04:32.785Z",
-          "source_model_name": "FS 131"
+          "checked_at": "2026-12-24T23:04:32.712Z",
+          "source_model_name": "FS 131.0",
+          "linked_in_phase": "HANDLEIDINGEN-2"
         },
         {
           "language": "de",
@@ -55260,6 +55331,22 @@
         {
           "language": "en",
           "language_label": "English",
+          "title": "STIHL FS 131.0, 131.0 R",
+          "date": "2026-12-17",
+          "url": "https://ssc.stihl.com/tsa/techdoc-documents/DVS_STIHL%2FZBA%2FZBA%2F0458-432-8601-A_ZBA_04_01.pdf",
+          "document_id": "STIHL-DVS_STIHL-ZBA-ZBA-0458-432-8601-A_ZBA_04_01",
+          "source_host": "ssc.stihl.com",
+          "source_type": "OFFICIAL_STIHL_PDF",
+          "preferred_for_language": true,
+          "link_status": "OK",
+          "http_status": 200,
+          "checked_at": "2026-12-24T23:04:32.755Z",
+          "source_model_name": "FS 131.0",
+          "linked_in_phase": "HANDLEIDINGEN-2"
+        },
+        {
+          "language": "en",
+          "language_label": "English",
           "title": "STIHL FS 131, 131 R",
           "date": "2025-11-19",
           "url": "https://ssc.stihl.com/tsa/techdoc-documents/DVS_STIHL%2FZBA%2FZBA%2F0458-432-8621-B_ZBA_06_01.pdf",
@@ -55271,12 +55358,52 @@
           "http_status": 200,
           "checked_at": "2026-12-24T23:04:32.768Z",
           "source_model_name": "FS 131"
+        },
+        {
+          "language": "nl",
+          "language_label": "Nederlands",
+          "title": "STIHL FS 131.0, 131.0 R",
+          "date": "2026-11-13",
+          "url": "https://ssc.stihl.com/tsa/techdoc-documents/DVS_STIHL%2FZBA%2FZBA%2F0458-432-9401-A_ZBA_03_01.pdf",
+          "document_id": "STIHL-DVS_STIHL-ZBA-ZBA-0458-432-9401-A_ZBA_03_01",
+          "source_host": "ssc.stihl.com",
+          "source_type": "OFFICIAL_STIHL_PDF",
+          "preferred_for_language": true,
+          "link_status": "OK",
+          "http_status": 200,
+          "checked_at": "2026-12-24T23:04:32.778Z",
+          "source_model_name": "FS 131.0",
+          "linked_in_phase": "HANDLEIDINGEN-2"
+        },
+        {
+          "language": "nl",
+          "language_label": "Nederlands",
+          "title": "STIHL FS 131, 131 R",
+          "date": "2025-08-26",
+          "url": "https://ssc.stihl.com/tsa/techdoc-documents/DVS_STIHL%2FZBA%2FZBA%2F0458-432-9421-B_ZBA_08_01.pdf",
+          "document_id": "STIHL-DVS_STIHL-ZBA-ZBA-0458-432-9421-B_ZBA_08_01",
+          "source_host": "ssc.stihl.com",
+          "source_type": "OFFICIAL_STIHL_PDF",
+          "preferred_for_language": true,
+          "link_status": "OK",
+          "http_status": 200,
+          "checked_at": "2026-12-24T23:04:32.785Z",
+          "source_model_name": "FS 131"
         }
       ],
       "document_ids": [
         "STIHL-DVS_STIHL-ZBA-ZBA-0458-432-9421-B_ZBA_08_01",
         "STIHL-DVS_STIHL-ZBA-ZBA-0458-432-0021-B_ZBA_07_01",
         "STIHL-DVS_STIHL-ZBA-ZBA-0458-432-8621-B_ZBA_06_01"
+      ],
+      "link_matches": [
+        {
+          "source_machine_name": "FS 131.0",
+          "rule": "GENERATION_ZERO",
+          "evidence": "Basismodel FS 131; generatie .0 zonder andere generatie in CSV; titel \"FS 131.0, 131.0 R\".",
+          "added_in_phase": "HANDLEIDINGEN-2",
+          "added_at": "2026-12-25T15:50:51.645Z"
+        }
       ]
     },
     "fs-200": {
@@ -55377,9 +55504,25 @@
       "category_slug": "bosmaaiers",
       "page_url": "/bosmaaiers/fs-240/",
       "source_machine_names": [
-        "FS 240"
+        "FS 240",
+        "FS 240.0"
       ],
       "links": [
+        {
+          "language": "en",
+          "language_label": "English",
+          "title": "STIHL FS 240",
+          "date": "2022-03-10",
+          "url": "https://ssc.stihl.com/tsa/techdoc-documents/DVS_STIHL%2FZBA%2FZBA%2F0458-860-8621-A_ZBA_03_02.pdf",
+          "document_id": "STIHL-DVS_STIHL-ZBA-ZBA-0458-860-8621-A_ZBA_03_02",
+          "source_host": "ssc.stihl.com",
+          "source_type": "OFFICIAL_STIHL_PDF",
+          "preferred_for_language": true,
+          "link_status": "OK",
+          "http_status": 200,
+          "checked_at": "2026-12-24T23:04:39.797Z",
+          "source_model_name": "FS 240"
+        },
         {
           "language": "nl",
           "language_label": "Nederlands",
@@ -55396,24 +55539,34 @@
           "source_model_name": "FS 240"
         },
         {
-          "language": "en",
-          "language_label": "English",
-          "title": "STIHL FS 240",
-          "date": "2022-03-10",
-          "url": "https://ssc.stihl.com/tsa/techdoc-documents/DVS_STIHL%2FZBA%2FZBA%2F0458-860-8621-A_ZBA_03_02.pdf",
-          "document_id": "STIHL-DVS_STIHL-ZBA-ZBA-0458-860-8621-A_ZBA_03_02",
+          "language": "nl",
+          "language_label": "Nederlands",
+          "title": "STIHL FS 240.0",
+          "date": "2026-12-17",
+          "url": "https://ssc.stihl.com/tsa/techdoc-documents/DVS_STIHL%2FZBA%2FZBA%2F0458-860-7602-A_ZBA_04_01.pdf",
+          "document_id": "STIHL-DVS_STIHL-ZBA-ZBA-0458-860-7602-A_ZBA_04_01",
           "source_host": "ssc.stihl.com",
           "source_type": "OFFICIAL_STIHL_PDF",
           "preferred_for_language": true,
           "link_status": "OK",
           "http_status": 200,
-          "checked_at": "2026-12-24T23:04:39.797Z",
-          "source_model_name": "FS 240"
+          "checked_at": "2026-12-24T23:04:39.745Z",
+          "source_model_name": "FS 240.0",
+          "linked_in_phase": "HANDLEIDINGEN-2"
         }
       ],
       "document_ids": [
         "STIHL-DVS_STIHL-ZBA-ZBA-0458-860-7601-A_ZBA_04_01",
         "STIHL-DVS_STIHL-ZBA-ZBA-0458-860-8621-A_ZBA_03_02"
+      ],
+      "link_matches": [
+        {
+          "source_machine_name": "FS 240.0",
+          "rule": "GENERATION_ZERO",
+          "evidence": "Basismodel FS 240; generatie .0 zonder andere generatie in CSV; titel \"FS 240.0\".",
+          "added_in_phase": "HANDLEIDINGEN-2",
+          "added_at": "2026-12-25T15:50:51.645Z"
+        }
       ]
     },
     "fs-250": {
@@ -55530,7 +55683,8 @@
       "category_slug": "bosmaaiers",
       "page_url": "/bosmaaiers/fs-261/",
       "source_machine_names": [
-        "FS 261"
+        "FS 261",
+        "FS 261.0"
       ],
       "links": [
         {
@@ -55547,10 +55701,35 @@
           "http_status": 200,
           "checked_at": "2026-12-24T23:04:39.291Z",
           "source_model_name": "FS 261"
+        },
+        {
+          "language": "nl",
+          "language_label": "Nederlands",
+          "title": "STIHL FS 261.0",
+          "date": "2026-07-29",
+          "url": "https://ssc.stihl.com/tsa/techdoc-documents/DVS_STIHL%2FZBA%2FZBA%2F0458-837-7602-A_ZBA_04_01.pdf",
+          "document_id": "STIHL-DVS_STIHL-ZBA-ZBA-0458-837-7602-A_ZBA_04_01",
+          "source_host": "ssc.stihl.com",
+          "source_type": "OFFICIAL_STIHL_PDF",
+          "preferred_for_language": true,
+          "link_status": "OK",
+          "http_status": 200,
+          "checked_at": "2026-12-24T23:04:39.319Z",
+          "source_model_name": "FS 261.0",
+          "linked_in_phase": "HANDLEIDINGEN-2"
         }
       ],
       "document_ids": [
         "STIHL-DVS_STIHL-ZBA-ZBA-0458-837-7601-A_ZBA_02_01"
+      ],
+      "link_matches": [
+        {
+          "source_machine_name": "FS 261.0",
+          "rule": "GENERATION_ZERO",
+          "evidence": "Basismodel FS 261; generatie .0 zonder andere generatie in CSV; titel \"FS 261.0\".",
+          "added_in_phase": "HANDLEIDINGEN-2",
+          "added_at": "2026-12-25T15:50:51.645Z"
+        }
       ]
     },
     "fs-300": {
@@ -56708,23 +56887,25 @@
       "category_slug": "bosmaaiers",
       "page_url": "/bosmaaiers/fs-91/",
       "source_machine_names": [
-        "FS 91"
+        "FS 91",
+        "FS 91.0"
       ],
       "links": [
         {
-          "language": "nl",
-          "language_label": "Nederlands",
-          "title": "STIHL FS 91, 91 R",
-          "date": "2026-05-07",
-          "url": "https://ssc.stihl.com/tsa/techdoc-documents/DVS_STIHL%2FZBA%2FZBA%2F0458-426-9421-B_ZBA_09_01.pdf",
-          "document_id": "STIHL-DVS_STIHL-ZBA-ZBA-0458-426-9421-B_ZBA_09_01",
+          "language": "en",
+          "language_label": "English",
+          "title": "STIHL FS 91.0",
+          "date": "2026-10-19",
+          "url": "https://ssc.stihl.com/tsa/techdoc-documents/DVS_STIHL%2FZBA%2FZBA%2F0458-426-8601-A_ZBA_03_01.pdf",
+          "document_id": "STIHL-DVS_STIHL-ZBA-ZBA-0458-426-8601-A_ZBA_03_01",
           "source_host": "ssc.stihl.com",
           "source_type": "OFFICIAL_STIHL_PDF",
           "preferred_for_language": true,
           "link_status": "OK",
           "http_status": 200,
-          "checked_at": "2026-12-24T23:04:32.571Z",
-          "source_model_name": "FS 91"
+          "checked_at": "2026-12-24T23:04:32.483Z",
+          "source_model_name": "FS 91.0",
+          "linked_in_phase": "HANDLEIDINGEN-2"
         },
         {
           "language": "en",
@@ -56740,11 +56921,51 @@
           "http_status": 200,
           "checked_at": "2026-12-24T23:04:32.556Z",
           "source_model_name": "FS 91"
+        },
+        {
+          "language": "nl",
+          "language_label": "Nederlands",
+          "title": "STIHL FS 91.0",
+          "date": "2026-05-07",
+          "url": "https://ssc.stihl.com/tsa/techdoc-documents/DVS_STIHL%2FZBA%2FZBA%2F0458-426-9401-A_ZBA_02_01.pdf",
+          "document_id": "STIHL-DVS_STIHL-ZBA-ZBA-0458-426-9401-A_ZBA_02_01",
+          "source_host": "ssc.stihl.com",
+          "source_type": "OFFICIAL_STIHL_PDF",
+          "preferred_for_language": true,
+          "link_status": "OK",
+          "http_status": 200,
+          "checked_at": "2026-12-24T23:04:32.567Z",
+          "source_model_name": "FS 91.0",
+          "linked_in_phase": "HANDLEIDINGEN-2"
+        },
+        {
+          "language": "nl",
+          "language_label": "Nederlands",
+          "title": "STIHL FS 91, 91 R",
+          "date": "2026-05-07",
+          "url": "https://ssc.stihl.com/tsa/techdoc-documents/DVS_STIHL%2FZBA%2FZBA%2F0458-426-9421-B_ZBA_09_01.pdf",
+          "document_id": "STIHL-DVS_STIHL-ZBA-ZBA-0458-426-9421-B_ZBA_09_01",
+          "source_host": "ssc.stihl.com",
+          "source_type": "OFFICIAL_STIHL_PDF",
+          "preferred_for_language": true,
+          "link_status": "OK",
+          "http_status": 200,
+          "checked_at": "2026-12-24T23:04:32.571Z",
+          "source_model_name": "FS 91"
         }
       ],
       "document_ids": [
         "STIHL-DVS_STIHL-ZBA-ZBA-0458-426-9421-B_ZBA_09_01",
         "STIHL-DVS_STIHL-ZBA-ZBA-0458-426-8621-B_ZBA_07_01"
+      ],
+      "link_matches": [
+        {
+          "source_machine_name": "FS 91.0",
+          "rule": "GENERATION_ZERO",
+          "evidence": "Basismodel FS 91; generatie .0 zonder andere generatie in CSV; titel \"FS 91.0\".",
+          "added_in_phase": "HANDLEIDINGEN-2",
+          "added_at": "2026-12-25T15:50:51.645Z"
+        }
       ]
     },
     "fs-96": {
@@ -59962,24 +60183,10 @@
       "category_slug": "kettingzagen",
       "page_url": "/kettingzagen/ms-162/",
       "source_machine_names": [
-        "MS 162"
+        "MS 162",
+        "MS 162.0"
       ],
       "links": [
-        {
-          "language": "nl",
-          "language_label": "Nederlands",
-          "title": "STIHL MS 162, 172",
-          "date": "2026-04-28",
-          "url": "https://ssc.stihl.com/tsa/techdoc-documents/DVS_STIHL%2FZBA%2FZBA%2F0458-200-7621-A_ZBA_05_01.pdf",
-          "document_id": "STIHL-DVS_STIHL-ZBA-ZBA-0458-200-7621-A_ZBA_05_01",
-          "source_host": "ssc.stihl.com",
-          "source_type": "OFFICIAL_STIHL_PDF",
-          "preferred_for_language": true,
-          "link_status": "OK",
-          "http_status": 200,
-          "checked_at": "2026-12-24T23:04:30.469Z",
-          "source_model_name": "MS 162"
-        },
         {
           "language": "de",
           "language_label": "Deutsch",
@@ -59996,6 +60203,22 @@
           "source_model_name": "MS 162"
         },
         {
+          "language": "de",
+          "language_label": "Deutsch",
+          "title": "STIHL MS 162.0, 172.0",
+          "date": "2026-07-21",
+          "url": "https://ssc.stihl.com/tsa/techdoc-documents/DVS_STIHL%2FZBA%2FZBA%2F0458-200-7602-A_ZBA_02_01.pdf",
+          "document_id": "STIHL-DVS_STIHL-ZBA-ZBA-0458-200-7602-A_ZBA_02_01",
+          "source_host": "ssc.stihl.com",
+          "source_type": "OFFICIAL_STIHL_PDF",
+          "preferred_for_language": true,
+          "link_status": "OK",
+          "http_status": 200,
+          "checked_at": "2026-12-24T23:04:30.381Z",
+          "source_model_name": "MS 162.0",
+          "linked_in_phase": "HANDLEIDINGEN-2"
+        },
+        {
           "language": "en",
           "language_label": "English",
           "title": "STIHL MS 162, 172",
@@ -60009,12 +60232,36 @@
           "http_status": 200,
           "checked_at": "2026-12-24T23:04:30.501Z",
           "source_model_name": "MS 162"
+        },
+        {
+          "language": "nl",
+          "language_label": "Nederlands",
+          "title": "STIHL MS 162, 172",
+          "date": "2026-04-28",
+          "url": "https://ssc.stihl.com/tsa/techdoc-documents/DVS_STIHL%2FZBA%2FZBA%2F0458-200-7621-A_ZBA_05_01.pdf",
+          "document_id": "STIHL-DVS_STIHL-ZBA-ZBA-0458-200-7621-A_ZBA_05_01",
+          "source_host": "ssc.stihl.com",
+          "source_type": "OFFICIAL_STIHL_PDF",
+          "preferred_for_language": true,
+          "link_status": "OK",
+          "http_status": 200,
+          "checked_at": "2026-12-24T23:04:30.469Z",
+          "source_model_name": "MS 162"
         }
       ],
       "document_ids": [
         "STIHL-DVS_STIHL-ZBA-ZBA-0458-200-7621-A_ZBA_05_01",
         "STIHL-DVS_STIHL-ZBA-ZBA-0458-200-7521-A_ZBA_08_01",
         "STIHL-DVS_STIHL-ZBA-ZBA-0458-200-8621-A_ZBA_03_01"
+      ],
+      "link_matches": [
+        {
+          "source_machine_name": "MS 162.0",
+          "rule": "GENERATION_ZERO",
+          "evidence": "Basismodel MS 162; generatie .0 zonder andere generatie in CSV; titel \"MS 162.0, 172.0\".",
+          "added_in_phase": "HANDLEIDINGEN-2",
+          "added_at": "2026-12-25T15:50:51.645Z"
+        }
       ]
     },
     "ms-170": {
@@ -60147,24 +60394,10 @@
       "category_slug": "kettingzagen",
       "page_url": "/kettingzagen/ms-172/",
       "source_machine_names": [
-        "MS 172"
+        "MS 172",
+        "MS 172.0"
       ],
       "links": [
-        {
-          "language": "nl",
-          "language_label": "Nederlands",
-          "title": "STIHL MS 162, 172",
-          "date": "2026-04-28",
-          "url": "https://ssc.stihl.com/tsa/techdoc-documents/DVS_STIHL%2FZBA%2FZBA%2F0458-200-7621-A_ZBA_05_01.pdf",
-          "document_id": "STIHL-DVS_STIHL-ZBA-ZBA-0458-200-7621-A_ZBA_05_01",
-          "source_host": "ssc.stihl.com",
-          "source_type": "OFFICIAL_STIHL_PDF",
-          "preferred_for_language": true,
-          "link_status": "OK",
-          "http_status": 200,
-          "checked_at": "2026-12-24T23:04:30.469Z",
-          "source_model_name": "MS 172"
-        },
         {
           "language": "de",
           "language_label": "Deutsch",
@@ -60179,11 +60412,51 @@
           "http_status": 200,
           "checked_at": "2026-12-24T23:04:30.373Z",
           "source_model_name": "MS 172"
+        },
+        {
+          "language": "de",
+          "language_label": "Deutsch",
+          "title": "STIHL MS 162.0, 172.0",
+          "date": "2026-07-21",
+          "url": "https://ssc.stihl.com/tsa/techdoc-documents/DVS_STIHL%2FZBA%2FZBA%2F0458-200-7602-A_ZBA_02_01.pdf",
+          "document_id": "STIHL-DVS_STIHL-ZBA-ZBA-0458-200-7602-A_ZBA_02_01",
+          "source_host": "ssc.stihl.com",
+          "source_type": "OFFICIAL_STIHL_PDF",
+          "preferred_for_language": true,
+          "link_status": "OK",
+          "http_status": 200,
+          "checked_at": "2026-12-24T23:04:30.381Z",
+          "source_model_name": "MS 172.0",
+          "linked_in_phase": "HANDLEIDINGEN-2"
+        },
+        {
+          "language": "nl",
+          "language_label": "Nederlands",
+          "title": "STIHL MS 162, 172",
+          "date": "2026-04-28",
+          "url": "https://ssc.stihl.com/tsa/techdoc-documents/DVS_STIHL%2FZBA%2FZBA%2F0458-200-7621-A_ZBA_05_01.pdf",
+          "document_id": "STIHL-DVS_STIHL-ZBA-ZBA-0458-200-7621-A_ZBA_05_01",
+          "source_host": "ssc.stihl.com",
+          "source_type": "OFFICIAL_STIHL_PDF",
+          "preferred_for_language": true,
+          "link_status": "OK",
+          "http_status": 200,
+          "checked_at": "2026-12-24T23:04:30.469Z",
+          "source_model_name": "MS 172"
         }
       ],
       "document_ids": [
         "STIHL-DVS_STIHL-ZBA-ZBA-0458-200-7621-A_ZBA_05_01",
         "STIHL-DVS_STIHL-ZBA-ZBA-0458-200-7521-A_ZBA_08_01"
+      ],
+      "link_matches": [
+        {
+          "source_machine_name": "MS 172.0",
+          "rule": "GENERATION_ZERO",
+          "evidence": "Basismodel MS 172; generatie .0 zonder andere generatie in CSV; titel \"MS 162.0, 172.0\".",
+          "added_in_phase": "HANDLEIDINGEN-2",
+          "added_at": "2026-12-25T15:51:13.783Z"
+        }
       ]
     },
     "ms-172-c-be": {
@@ -60330,23 +60603,25 @@
       "category_slug": "kettingzagen",
       "page_url": "/kettingzagen/ms-182/",
       "source_machine_names": [
-        "MS 182"
+        "MS 182",
+        "MS 182.0"
       ],
       "links": [
         {
-          "language": "nl",
-          "language_label": "Nederlands",
-          "title": "STIHL MS 182, 212",
-          "date": "2026-04-29",
-          "url": "https://ssc.stihl.com/tsa/techdoc-documents/DVS_STIHL%2FZBA%2FZBA%2F0458-221-7621-A_ZBA_05_01.pdf",
-          "document_id": "STIHL-DVS_STIHL-ZBA-ZBA-0458-221-7621-A_ZBA_05_01",
+          "language": "de",
+          "language_label": "Deutsch",
+          "title": "STIHL MS 182.0, 212.0",
+          "date": "2026-07-27",
+          "url": "https://ssc.stihl.com/tsa/techdoc-documents/DVS_STIHL%2FZBA%2FZBA%2F0458-221-0002-A_ZBA_02_01.pdf",
+          "document_id": "STIHL-DVS_STIHL-ZBA-ZBA-0458-221-0002-A_ZBA_02_01",
           "source_host": "ssc.stihl.com",
           "source_type": "OFFICIAL_STIHL_PDF",
           "preferred_for_language": true,
           "link_status": "OK",
           "http_status": 200,
-          "checked_at": "2026-12-24T23:04:30.937Z",
-          "source_model_name": "MS 182"
+          "checked_at": "2026-12-24T23:04:30.826Z",
+          "source_model_name": "MS 182.0",
+          "linked_in_phase": "HANDLEIDINGEN-2"
         },
         {
           "language": "de",
@@ -60377,12 +60652,36 @@
           "http_status": 200,
           "checked_at": "2026-12-24T23:04:30.942Z",
           "source_model_name": "MS 182"
+        },
+        {
+          "language": "nl",
+          "language_label": "Nederlands",
+          "title": "STIHL MS 182, 212",
+          "date": "2026-04-29",
+          "url": "https://ssc.stihl.com/tsa/techdoc-documents/DVS_STIHL%2FZBA%2FZBA%2F0458-221-7621-A_ZBA_05_01.pdf",
+          "document_id": "STIHL-DVS_STIHL-ZBA-ZBA-0458-221-7621-A_ZBA_05_01",
+          "source_host": "ssc.stihl.com",
+          "source_type": "OFFICIAL_STIHL_PDF",
+          "preferred_for_language": true,
+          "link_status": "OK",
+          "http_status": 200,
+          "checked_at": "2026-12-24T23:04:30.937Z",
+          "source_model_name": "MS 182"
         }
       ],
       "document_ids": [
         "STIHL-DVS_STIHL-ZBA-ZBA-0458-221-7621-A_ZBA_05_01",
         "STIHL-DVS_STIHL-ZBA-ZBA-0458-221-7521-A_ZBA_05_01",
         "STIHL-DVS_STIHL-ZBA-ZBA-0458-221-8621-A_ZBA_03_01"
+      ],
+      "link_matches": [
+        {
+          "source_machine_name": "MS 182.0",
+          "rule": "GENERATION_ZERO",
+          "evidence": "Basismodel MS 182; generatie .0 zonder andere generatie in CSV; titel \"MS 182.0, 212.0\".",
+          "added_in_phase": "HANDLEIDINGEN-2",
+          "added_at": "2026-12-25T15:50:51.645Z"
+        }
       ]
     },
     "ms-200-t": {
@@ -62291,23 +62590,25 @@
       "category_slug": "kettingzagen",
       "page_url": "/kettingzagen/msa-160-c-b/",
       "source_machine_names": [
-        "MSA 160 C-B"
+        "MSA 160 C-B",
+        "MSA 160.0 C-B"
       ],
       "links": [
         {
-          "language": "nl",
-          "language_label": "Nederlands",
-          "title": "STIHL MSA 160 C, 200 C",
-          "date": "2022-07-26",
-          "url": "https://ssc.stihl.com/tsa/techdoc-documents/DVS_STIHL%2FZBA%2FZBA%2F0458-701-9621-B_ZBA_03_01.pdf",
-          "document_id": "STIHL-DVS_STIHL-ZBA-ZBA-0458-701-9621-B_ZBA_03_01",
+          "language": "de",
+          "language_label": "Deutsch",
+          "title": "STIHL MSA 160.0 C, 200.0 C, 220.0 C",
+          "date": "2026-08-25",
+          "url": "https://ssc.stihl.com/tsa/techdoc-documents/DVS_STIHL%2FZBA%2FZBA%2F0458-024-9801-A_ZBA_10_01.pdf",
+          "document_id": "STIHL-DVS_STIHL-ZBA-ZBA-0458-024-9801-A_ZBA_10_01",
           "source_host": "ssc.stihl.com",
           "source_type": "OFFICIAL_STIHL_PDF",
           "preferred_for_language": true,
           "link_status": "OK",
           "http_status": 200,
-          "checked_at": "2026-12-24T23:04:36.804Z",
-          "source_model_name": "MSA 160 C-B"
+          "checked_at": "2026-12-24T23:04:28.253Z",
+          "source_model_name": "MSA 160.0 C-B",
+          "linked_in_phase": "HANDLEIDINGEN-2"
         },
         {
           "language": "de",
@@ -62327,6 +62628,22 @@
         {
           "language": "en",
           "language_label": "English",
+          "title": "STIHL MSA 160.0 C, 200.0 C, 220.0 C",
+          "date": "2025-04-03",
+          "url": "https://ssc.stihl.com/tsa/techdoc-documents/DVS_STIHL%2FZBA%2FZBA%2F0458-024-8601-A_ZBA_06_01.pdf",
+          "document_id": "STIHL-DVS_STIHL-ZBA-ZBA-0458-024-8601-A_ZBA_06_01",
+          "source_host": "ssc.stihl.com",
+          "source_type": "OFFICIAL_STIHL_PDF",
+          "preferred_for_language": true,
+          "link_status": "OK",
+          "http_status": 200,
+          "checked_at": "2026-12-24T23:04:28.197Z",
+          "source_model_name": "MSA 160.0 C-B",
+          "linked_in_phase": "HANDLEIDINGEN-2"
+        },
+        {
+          "language": "en",
+          "language_label": "English",
           "title": "STIHL MSA 160 C, 200 C",
           "date": "2022-11-09",
           "url": "https://ssc.stihl.com/tsa/techdoc-documents/DVS_STIHL%2FZBA%2FZBA%2F0458-701-8621-E_ZBA_05_02.pdf",
@@ -62338,12 +62655,52 @@
           "http_status": 200,
           "checked_at": "2026-12-24T23:04:36.766Z",
           "source_model_name": "MSA 160 C-B"
+        },
+        {
+          "language": "nl",
+          "language_label": "Nederlands",
+          "title": "STIHL MSA 160.0 C, 200.0 C, 220.0 C",
+          "date": "2026-08-20",
+          "url": "https://ssc.stihl.com/tsa/techdoc-documents/DVS_STIHL%2FZBA%2FZBA%2F0458-024-9601-A_ZBA_06_01.pdf",
+          "document_id": "STIHL-DVS_STIHL-ZBA-ZBA-0458-024-9601-A_ZBA_06_01",
+          "source_host": "ssc.stihl.com",
+          "source_type": "OFFICIAL_STIHL_PDF",
+          "preferred_for_language": true,
+          "link_status": "OK",
+          "http_status": 200,
+          "checked_at": "2026-12-24T23:04:28.218Z",
+          "source_model_name": "MSA 160.0 C-B",
+          "linked_in_phase": "HANDLEIDINGEN-2"
+        },
+        {
+          "language": "nl",
+          "language_label": "Nederlands",
+          "title": "STIHL MSA 160 C, 200 C",
+          "date": "2022-07-26",
+          "url": "https://ssc.stihl.com/tsa/techdoc-documents/DVS_STIHL%2FZBA%2FZBA%2F0458-701-9621-B_ZBA_03_01.pdf",
+          "document_id": "STIHL-DVS_STIHL-ZBA-ZBA-0458-701-9621-B_ZBA_03_01",
+          "source_host": "ssc.stihl.com",
+          "source_type": "OFFICIAL_STIHL_PDF",
+          "preferred_for_language": true,
+          "link_status": "OK",
+          "http_status": 200,
+          "checked_at": "2026-12-24T23:04:36.804Z",
+          "source_model_name": "MSA 160 C-B"
         }
       ],
       "document_ids": [
         "STIHL-DVS_STIHL-ZBA-ZBA-0458-701-9621-B_ZBA_03_01",
         "STIHL-DVS_STIHL-ZBA-ZBA-0458-701-9821-G_ZBA_05_01",
         "STIHL-DVS_STIHL-ZBA-ZBA-0458-701-8621-E_ZBA_05_02"
+      ],
+      "link_matches": [
+        {
+          "source_machine_name": "MSA 160.0 C-B",
+          "rule": "GENERATION_ZERO",
+          "evidence": "Basismodel MSA 160 C-B; generatie .0 zonder andere generatie in CSV; titel \"MSA 160.0 C, 200.0 C, 220.0 C\".",
+          "added_in_phase": "HANDLEIDINGEN-2",
+          "added_at": "2026-12-25T15:50:51.645Z"
+        }
       ]
     },
     "msa-200-c-b": {
@@ -62353,23 +62710,25 @@
       "category_slug": "kettingzagen",
       "page_url": "/kettingzagen/msa-200-c-b/",
       "source_machine_names": [
-        "MSA 200 C-B"
+        "MSA 200 C-B",
+        "MSA 200.0 C-B"
       ],
       "links": [
         {
-          "language": "nl",
-          "language_label": "Nederlands",
-          "title": "STIHL MSA 160 C, 200 C",
-          "date": "2022-07-26",
-          "url": "https://ssc.stihl.com/tsa/techdoc-documents/DVS_STIHL%2FZBA%2FZBA%2F0458-701-9621-B_ZBA_03_01.pdf",
-          "document_id": "STIHL-DVS_STIHL-ZBA-ZBA-0458-701-9621-B_ZBA_03_01",
+          "language": "de",
+          "language_label": "Deutsch",
+          "title": "STIHL MSA 160.0 C, 200.0 C, 220.0 C",
+          "date": "2026-08-25",
+          "url": "https://ssc.stihl.com/tsa/techdoc-documents/DVS_STIHL%2FZBA%2FZBA%2F0458-024-9801-A_ZBA_10_01.pdf",
+          "document_id": "STIHL-DVS_STIHL-ZBA-ZBA-0458-024-9801-A_ZBA_10_01",
           "source_host": "ssc.stihl.com",
           "source_type": "OFFICIAL_STIHL_PDF",
           "preferred_for_language": true,
           "link_status": "OK",
           "http_status": 200,
-          "checked_at": "2026-12-24T23:04:36.804Z",
-          "source_model_name": "MSA 200 C-B"
+          "checked_at": "2026-12-24T23:04:28.253Z",
+          "source_model_name": "MSA 200.0 C-B",
+          "linked_in_phase": "HANDLEIDINGEN-2"
         },
         {
           "language": "de",
@@ -62389,6 +62748,22 @@
         {
           "language": "en",
           "language_label": "English",
+          "title": "STIHL MSA 160.0 C, 200.0 C, 220.0 C",
+          "date": "2025-04-03",
+          "url": "https://ssc.stihl.com/tsa/techdoc-documents/DVS_STIHL%2FZBA%2FZBA%2F0458-024-8601-A_ZBA_06_01.pdf",
+          "document_id": "STIHL-DVS_STIHL-ZBA-ZBA-0458-024-8601-A_ZBA_06_01",
+          "source_host": "ssc.stihl.com",
+          "source_type": "OFFICIAL_STIHL_PDF",
+          "preferred_for_language": true,
+          "link_status": "OK",
+          "http_status": 200,
+          "checked_at": "2026-12-24T23:04:28.197Z",
+          "source_model_name": "MSA 200.0 C-B",
+          "linked_in_phase": "HANDLEIDINGEN-2"
+        },
+        {
+          "language": "en",
+          "language_label": "English",
           "title": "STIHL MSA 160 C, 200 C",
           "date": "2022-11-09",
           "url": "https://ssc.stihl.com/tsa/techdoc-documents/DVS_STIHL%2FZBA%2FZBA%2F0458-701-8621-E_ZBA_05_02.pdf",
@@ -62400,12 +62775,52 @@
           "http_status": 200,
           "checked_at": "2026-12-24T23:04:36.766Z",
           "source_model_name": "MSA 200 C-B"
+        },
+        {
+          "language": "nl",
+          "language_label": "Nederlands",
+          "title": "STIHL MSA 160.0 C, 200.0 C, 220.0 C",
+          "date": "2026-08-20",
+          "url": "https://ssc.stihl.com/tsa/techdoc-documents/DVS_STIHL%2FZBA%2FZBA%2F0458-024-9601-A_ZBA_06_01.pdf",
+          "document_id": "STIHL-DVS_STIHL-ZBA-ZBA-0458-024-9601-A_ZBA_06_01",
+          "source_host": "ssc.stihl.com",
+          "source_type": "OFFICIAL_STIHL_PDF",
+          "preferred_for_language": true,
+          "link_status": "OK",
+          "http_status": 200,
+          "checked_at": "2026-12-24T23:04:28.218Z",
+          "source_model_name": "MSA 200.0 C-B",
+          "linked_in_phase": "HANDLEIDINGEN-2"
+        },
+        {
+          "language": "nl",
+          "language_label": "Nederlands",
+          "title": "STIHL MSA 160 C, 200 C",
+          "date": "2022-07-26",
+          "url": "https://ssc.stihl.com/tsa/techdoc-documents/DVS_STIHL%2FZBA%2FZBA%2F0458-701-9621-B_ZBA_03_01.pdf",
+          "document_id": "STIHL-DVS_STIHL-ZBA-ZBA-0458-701-9621-B_ZBA_03_01",
+          "source_host": "ssc.stihl.com",
+          "source_type": "OFFICIAL_STIHL_PDF",
+          "preferred_for_language": true,
+          "link_status": "OK",
+          "http_status": 200,
+          "checked_at": "2026-12-24T23:04:36.804Z",
+          "source_model_name": "MSA 200 C-B"
         }
       ],
       "document_ids": [
         "STIHL-DVS_STIHL-ZBA-ZBA-0458-701-9621-B_ZBA_03_01",
         "STIHL-DVS_STIHL-ZBA-ZBA-0458-701-9821-G_ZBA_05_01",
         "STIHL-DVS_STIHL-ZBA-ZBA-0458-701-8621-E_ZBA_05_02"
+      ],
+      "link_matches": [
+        {
+          "source_machine_name": "MSA 200.0 C-B",
+          "rule": "GENERATION_ZERO",
+          "evidence": "Basismodel MSA 200 C-B; generatie .0 zonder andere generatie in CSV; titel \"MSA 160.0 C, 200.0 C, 220.0 C\".",
+          "added_in_phase": "HANDLEIDINGEN-2",
+          "added_at": "2026-12-25T15:51:13.783Z"
+        }
       ]
     },
     "msa-220-c-b": {
@@ -62415,23 +62830,25 @@
       "category_slug": "kettingzagen",
       "page_url": "/kettingzagen/msa-220-c-b/",
       "source_machine_names": [
-        "MSA 220 C-B"
+        "MSA 220 C-B",
+        "MSA 220.0 C-B"
       ],
       "links": [
         {
-          "language": "nl",
-          "language_label": "Nederlands",
-          "title": "STIHL MSA 220 C",
-          "date": "2022-07-26",
-          "url": "https://ssc.stihl.com/tsa/techdoc-documents/DVS_STIHL%2FZBA%2FZBA%2F0458-795-9621-C_ZBA_03_01.pdf",
-          "document_id": "STIHL-DVS_STIHL-ZBA-ZBA-0458-795-9621-C_ZBA_03_01",
+          "language": "de",
+          "language_label": "Deutsch",
+          "title": "STIHL MSA 160.0 C, 200.0 C, 220.0 C",
+          "date": "2026-08-25",
+          "url": "https://ssc.stihl.com/tsa/techdoc-documents/DVS_STIHL%2FZBA%2FZBA%2F0458-024-9801-A_ZBA_10_01.pdf",
+          "document_id": "STIHL-DVS_STIHL-ZBA-ZBA-0458-024-9801-A_ZBA_10_01",
           "source_host": "ssc.stihl.com",
           "source_type": "OFFICIAL_STIHL_PDF",
           "preferred_for_language": true,
           "link_status": "OK",
           "http_status": 200,
-          "checked_at": "2026-12-24T23:04:38.613Z",
-          "source_model_name": "MSA 220 C-B"
+          "checked_at": "2026-12-24T23:04:28.253Z",
+          "source_model_name": "MSA 220.0 C-B",
+          "linked_in_phase": "HANDLEIDINGEN-2"
         },
         {
           "language": "de",
@@ -62447,11 +62864,67 @@
           "http_status": 200,
           "checked_at": "2026-12-24T23:04:38.622Z",
           "source_model_name": "MSA 220 C-B"
+        },
+        {
+          "language": "en",
+          "language_label": "English",
+          "title": "STIHL MSA 160.0 C, 200.0 C, 220.0 C",
+          "date": "2025-04-03",
+          "url": "https://ssc.stihl.com/tsa/techdoc-documents/DVS_STIHL%2FZBA%2FZBA%2F0458-024-8601-A_ZBA_06_01.pdf",
+          "document_id": "STIHL-DVS_STIHL-ZBA-ZBA-0458-024-8601-A_ZBA_06_01",
+          "source_host": "ssc.stihl.com",
+          "source_type": "OFFICIAL_STIHL_PDF",
+          "preferred_for_language": true,
+          "link_status": "OK",
+          "http_status": 200,
+          "checked_at": "2026-12-24T23:04:28.197Z",
+          "source_model_name": "MSA 220.0 C-B",
+          "linked_in_phase": "HANDLEIDINGEN-2"
+        },
+        {
+          "language": "nl",
+          "language_label": "Nederlands",
+          "title": "STIHL MSA 160.0 C, 200.0 C, 220.0 C",
+          "date": "2026-08-20",
+          "url": "https://ssc.stihl.com/tsa/techdoc-documents/DVS_STIHL%2FZBA%2FZBA%2F0458-024-9601-A_ZBA_06_01.pdf",
+          "document_id": "STIHL-DVS_STIHL-ZBA-ZBA-0458-024-9601-A_ZBA_06_01",
+          "source_host": "ssc.stihl.com",
+          "source_type": "OFFICIAL_STIHL_PDF",
+          "preferred_for_language": true,
+          "link_status": "OK",
+          "http_status": 200,
+          "checked_at": "2026-12-24T23:04:28.218Z",
+          "source_model_name": "MSA 220.0 C-B",
+          "linked_in_phase": "HANDLEIDINGEN-2"
+        },
+        {
+          "language": "nl",
+          "language_label": "Nederlands",
+          "title": "STIHL MSA 220 C",
+          "date": "2022-07-26",
+          "url": "https://ssc.stihl.com/tsa/techdoc-documents/DVS_STIHL%2FZBA%2FZBA%2F0458-795-9621-C_ZBA_03_01.pdf",
+          "document_id": "STIHL-DVS_STIHL-ZBA-ZBA-0458-795-9621-C_ZBA_03_01",
+          "source_host": "ssc.stihl.com",
+          "source_type": "OFFICIAL_STIHL_PDF",
+          "preferred_for_language": true,
+          "link_status": "OK",
+          "http_status": 200,
+          "checked_at": "2026-12-24T23:04:38.613Z",
+          "source_model_name": "MSA 220 C-B"
         }
       ],
       "document_ids": [
         "STIHL-DVS_STIHL-ZBA-ZBA-0458-795-9621-C_ZBA_03_01",
         "STIHL-DVS_STIHL-ZBA-ZBA-0458-795-9821-B_ZBA_06_01"
+      ],
+      "link_matches": [
+        {
+          "source_machine_name": "MSA 220.0 C-B",
+          "rule": "GENERATION_ZERO",
+          "evidence": "Basismodel MSA 220 C-B; generatie .0 zonder andere generatie in CSV; titel \"MSA 160.0 C, 200.0 C, 220.0 C\".",
+          "added_in_phase": "HANDLEIDINGEN-2",
+          "added_at": "2026-12-25T15:51:13.783Z"
+        }
       ]
     },
     "mse-141-c-q": {
@@ -63570,6 +64043,722 @@
       "document_ids": [
         "STIHL-DVS_STIHL-ZBA-ZBA-0458-707-9621-B_ZBA_03_01"
       ]
+    },
+    "msa-190-t": {
+      "canonical_model_id": "stihl_msa_190_t",
+      "canonical_model_slug": "msa-190-t",
+      "canonical_model_name": "MSA 190 T",
+      "category_slug": "kettingzagen",
+      "page_url": "/kettingzagen/msa-190-t/",
+      "source_machine_names": [
+        "MSA 190.0 T"
+      ],
+      "link_matches": [
+        {
+          "source_machine_name": "MSA 190.0 T",
+          "rule": "GENERATION_ZERO",
+          "evidence": "Basismodel MSA 190 T; generatie .0 zonder andere generatie in CSV; titel \"MSA 190.0 T\".",
+          "added_in_phase": "HANDLEIDINGEN-2",
+          "added_at": "2026-12-25T15:50:51.645Z"
+        }
+      ],
+      "links": [
+        {
+          "language": "de",
+          "language_label": "Deutsch",
+          "title": "STIHL MSA 190.0 T",
+          "date": "2026-05-13",
+          "url": "https://ssc.stihl.com/tsa/techdoc-documents/DVS_STIHL%2FZBA%2FZBA%2F0458-061-9601-A_ZBA_03_01.pdf",
+          "document_id": "STIHL-DVS_STIHL-ZBA-ZBA-0458-061-9601-A_ZBA_03_01",
+          "source_host": "ssc.stihl.com",
+          "source_type": "OFFICIAL_STIHL_PDF",
+          "preferred_for_language": true,
+          "link_status": "OK",
+          "http_status": 200,
+          "checked_at": "2026-12-24T23:04:29.152Z",
+          "source_model_name": "MSA 190.0 T",
+          "linked_in_phase": "HANDLEIDINGEN-2"
+        },
+        {
+          "language": "nl",
+          "language_label": "Nederlands",
+          "title": "STIHL MSA 190.0 T",
+          "date": "2026-05-13",
+          "url": "https://ssc.stihl.com/tsa/techdoc-documents/DVS_STIHL%2FZBA%2FZBA%2F0458-061-9601-A_ZBA_03_01.pdf",
+          "document_id": "STIHL-DVS_STIHL-ZBA-ZBA-0458-061-9601-A_ZBA_03_01",
+          "source_host": "ssc.stihl.com",
+          "source_type": "OFFICIAL_STIHL_PDF",
+          "preferred_for_language": true,
+          "link_status": "OK",
+          "http_status": 200,
+          "checked_at": "2026-12-24T23:04:29.152Z",
+          "source_model_name": "MSA 190.0 T",
+          "linked_in_phase": "HANDLEIDINGEN-2"
+        }
+      ]
+    },
+    "msa-300": {
+      "canonical_model_id": "stihl_msa_300",
+      "canonical_model_slug": "msa-300",
+      "canonical_model_name": "MSA 300",
+      "category_slug": "kettingzagen",
+      "page_url": "/kettingzagen/msa-300/",
+      "source_machine_names": [
+        "MSA 300.0"
+      ],
+      "link_matches": [
+        {
+          "source_machine_name": "MSA 300.0",
+          "rule": "GENERATION_ZERO",
+          "evidence": "Basismodel MSA 300; generatie .0 zonder andere generatie in CSV; titel \"MSA 300.0, 300.0 C\".",
+          "added_in_phase": "HANDLEIDINGEN-2",
+          "added_at": "2026-12-25T15:50:51.645Z"
+        }
+      ],
+      "links": [
+        {
+          "language": "de",
+          "language_label": "Deutsch",
+          "title": "STIHL MSA 300.0, 300.0 C",
+          "date": "2025-07-07",
+          "url": "https://ssc.stihl.com/tsa/techdoc-documents/DVS_STIHL%2FZBA%2FZBA%2F0458-009-9802-A_ZBA_04_01.pdf",
+          "document_id": "STIHL-DVS_STIHL-ZBA-ZBA-0458-009-9802-A_ZBA_04_01",
+          "source_host": "ssc.stihl.com",
+          "source_type": "OFFICIAL_STIHL_PDF",
+          "preferred_for_language": true,
+          "link_status": "OK",
+          "http_status": 200,
+          "checked_at": "2026-12-24T23:04:26.764Z",
+          "source_model_name": "MSA 300.0",
+          "linked_in_phase": "HANDLEIDINGEN-2"
+        },
+        {
+          "language": "nl",
+          "language_label": "Nederlands",
+          "title": "STIHL MSA 300.0, 300.0 C",
+          "date": "2025-01-09",
+          "url": "https://ssc.stihl.com/tsa/techdoc-documents/DVS_STIHL%2FZBA%2FZBA%2F0458-009-9602-A_ZBA_04_01.pdf",
+          "document_id": "STIHL-DVS_STIHL-ZBA-ZBA-0458-009-9602-A_ZBA_04_01",
+          "source_host": "ssc.stihl.com",
+          "source_type": "OFFICIAL_STIHL_PDF",
+          "preferred_for_language": true,
+          "link_status": "OK",
+          "http_status": 200,
+          "checked_at": "2026-12-24T23:04:26.763Z",
+          "source_model_name": "MSA 300.0",
+          "linked_in_phase": "HANDLEIDINGEN-2"
+        }
+      ]
+    },
+    "fs-40": {
+      "canonical_model_id": "stihl_fs_40",
+      "canonical_model_slug": "fs-40",
+      "canonical_model_name": "FS 40",
+      "category_slug": "bosmaaiers",
+      "page_url": "/bosmaaiers/fs-40/",
+      "source_machine_names": [
+        "FS 40 4144"
+      ],
+      "link_matches": [
+        {
+          "source_machine_name": "FS 40 4144",
+          "rule": "SERIES_CODE_MATCH",
+          "evidence": "Seriecode 4144; officiële titel \"FS 40, 50\".",
+          "added_in_phase": "HANDLEIDINGEN-2",
+          "added_at": "2026-12-25T15:50:51.645Z"
+        }
+      ],
+      "links": [
+        {
+          "language": "de",
+          "language_label": "Deutsch",
+          "title": "STIHL FS 40, 50",
+          "date": "2025-06-06",
+          "url": "https://ssc.stihl.com/tsa/techdoc-documents/DVS_STIHL%2FZBA%2FZBA%2F0458-546-9421-E_ZBA_04_01.pdf",
+          "document_id": "STIHL-DVS_STIHL-ZBA-ZBA-0458-546-9421-E_ZBA_04_01",
+          "source_host": "ssc.stihl.com",
+          "source_type": "OFFICIAL_STIHL_PDF",
+          "preferred_for_language": true,
+          "link_status": "OK",
+          "http_status": 200,
+          "checked_at": "2026-12-24T23:04:34.915Z",
+          "source_model_name": "FS 40 4144",
+          "linked_in_phase": "HANDLEIDINGEN-2"
+        },
+        {
+          "language": "nl",
+          "language_label": "Nederlands",
+          "title": "STIHL FS 40, 50",
+          "date": "2025-06-06",
+          "url": "https://ssc.stihl.com/tsa/techdoc-documents/DVS_STIHL%2FZBA%2FZBA%2F0458-546-9421-E_ZBA_04_01.pdf",
+          "document_id": "STIHL-DVS_STIHL-ZBA-ZBA-0458-546-9421-E_ZBA_04_01",
+          "source_host": "ssc.stihl.com",
+          "source_type": "OFFICIAL_STIHL_PDF",
+          "preferred_for_language": true,
+          "link_status": "OK",
+          "http_status": 200,
+          "checked_at": "2026-12-24T23:04:34.915Z",
+          "source_model_name": "FS 40 4144",
+          "linked_in_phase": "HANDLEIDINGEN-2"
+        }
+      ]
+    },
+    "fs-50": {
+      "canonical_model_id": "stihl_fs_50",
+      "canonical_model_slug": "fs-50",
+      "canonical_model_name": "FS 50",
+      "category_slug": "bosmaaiers",
+      "page_url": "/bosmaaiers/fs-50/",
+      "source_machine_names": [
+        "FS 50 (4144)"
+      ],
+      "link_matches": [
+        {
+          "source_machine_name": "FS 50 (4144)",
+          "rule": "SERIES_CODE_MATCH",
+          "evidence": "Seriecode 4144; officiële titel \"FS 40, 50\".",
+          "added_in_phase": "HANDLEIDINGEN-2",
+          "added_at": "2026-12-25T15:50:51.645Z"
+        }
+      ],
+      "links": [
+        {
+          "language": "de",
+          "language_label": "Deutsch",
+          "title": "STIHL FS 40, 50",
+          "date": "2025-06-06",
+          "url": "https://ssc.stihl.com/tsa/techdoc-documents/DVS_STIHL%2FZBA%2FZBA%2F0458-546-9421-E_ZBA_04_01.pdf",
+          "document_id": "STIHL-DVS_STIHL-ZBA-ZBA-0458-546-9421-E_ZBA_04_01",
+          "source_host": "ssc.stihl.com",
+          "source_type": "OFFICIAL_STIHL_PDF",
+          "preferred_for_language": true,
+          "link_status": "OK",
+          "http_status": 200,
+          "checked_at": "2026-12-24T23:04:34.915Z",
+          "source_model_name": "FS 50 (4144)",
+          "linked_in_phase": "HANDLEIDINGEN-2"
+        },
+        {
+          "language": "nl",
+          "language_label": "Nederlands",
+          "title": "STIHL FS 40, 50",
+          "date": "2025-06-06",
+          "url": "https://ssc.stihl.com/tsa/techdoc-documents/DVS_STIHL%2FZBA%2FZBA%2F0458-546-9421-E_ZBA_04_01.pdf",
+          "document_id": "STIHL-DVS_STIHL-ZBA-ZBA-0458-546-9421-E_ZBA_04_01",
+          "source_host": "ssc.stihl.com",
+          "source_type": "OFFICIAL_STIHL_PDF",
+          "preferred_for_language": true,
+          "link_status": "OK",
+          "http_status": 200,
+          "checked_at": "2026-12-24T23:04:34.915Z",
+          "source_model_name": "FS 50 (4144)",
+          "linked_in_phase": "HANDLEIDINGEN-2"
+        }
+      ]
+    },
+    "fs-56": {
+      "canonical_model_id": "stihl_fs_56",
+      "canonical_model_slug": "fs-56",
+      "canonical_model_name": "FS 56",
+      "category_slug": "bosmaaiers",
+      "page_url": "/bosmaaiers/fs-56/",
+      "source_machine_names": [
+        "FS 56 (4144)"
+      ],
+      "link_matches": [
+        {
+          "source_machine_name": "FS 56 (4144)",
+          "rule": "SERIES_CODE_MATCH",
+          "evidence": "Seriecode 4144; officiële titel \"FS 56\".",
+          "added_in_phase": "HANDLEIDINGEN-2",
+          "added_at": "2026-12-25T15:50:51.645Z"
+        }
+      ],
+      "links": [
+        {
+          "language": "de",
+          "language_label": "Deutsch",
+          "title": "STIHL FS 56",
+          "date": "2026-04-30",
+          "url": "https://ssc.stihl.com/tsa/techdoc-documents/DVS_STIHL%2FZBA%2FZBA%2F0458-547-9421-E_ZBA_06_01.pdf",
+          "document_id": "STIHL-DVS_STIHL-ZBA-ZBA-0458-547-9421-E_ZBA_06_01",
+          "source_host": "ssc.stihl.com",
+          "source_type": "OFFICIAL_STIHL_PDF",
+          "preferred_for_language": true,
+          "link_status": "OK",
+          "http_status": 200,
+          "checked_at": "2026-12-24T23:04:34.948Z",
+          "source_model_name": "FS 56 (4144)",
+          "linked_in_phase": "HANDLEIDINGEN-2"
+        },
+        {
+          "language": "nl",
+          "language_label": "Nederlands",
+          "title": "STIHL FS 56",
+          "date": "2026-04-30",
+          "url": "https://ssc.stihl.com/tsa/techdoc-documents/DVS_STIHL%2FZBA%2FZBA%2F0458-547-9421-E_ZBA_06_01.pdf",
+          "document_id": "STIHL-DVS_STIHL-ZBA-ZBA-0458-547-9421-E_ZBA_06_01",
+          "source_host": "ssc.stihl.com",
+          "source_type": "OFFICIAL_STIHL_PDF",
+          "preferred_for_language": true,
+          "link_status": "OK",
+          "http_status": 200,
+          "checked_at": "2026-12-24T23:04:34.948Z",
+          "source_model_name": "FS 56 (4144)",
+          "linked_in_phase": "HANDLEIDINGEN-2"
+        }
+      ]
+    },
+    "fs-80": {
+      "canonical_model_id": "stihl_fs_80",
+      "canonical_model_slug": "fs-80",
+      "canonical_model_name": "FS 80",
+      "category_slug": "bosmaaiers",
+      "page_url": "/bosmaaiers/fs-80/",
+      "source_machine_names": [
+        "FS 80 4137"
+      ],
+      "link_matches": [
+        {
+          "source_machine_name": "FS 80 4137",
+          "rule": "SERIES_CODE_TITLE_MATCH",
+          "evidence": "Seriecode 4137; officiële titel \"FS 80\".",
+          "added_in_phase": "HANDLEIDINGEN-2",
+          "added_at": "2026-12-25T15:50:51.645Z"
+        }
+      ],
+      "links": [
+        {
+          "language": "de",
+          "language_label": "Deutsch",
+          "title": "FS 80",
+          "date": "2009-04-20",
+          "url": "https://ssc.stihl.com/tsa/techdoc-documents-legacy/Legacy%2FL000007054.pdf",
+          "document_id": "STIHL-Legacy-L000007054",
+          "source_host": "ssc.stihl.com",
+          "source_type": "OFFICIAL_STIHL_PDF",
+          "preferred_for_language": true,
+          "link_status": "OK",
+          "http_status": 200,
+          "checked_at": "2026-12-24T23:04:41.961Z",
+          "source_model_name": "FS 80 4137",
+          "linked_in_phase": "HANDLEIDINGEN-2"
+        },
+        {
+          "language": "nl",
+          "language_label": "Nederlands",
+          "title": "FS 80",
+          "date": "2008-10-14",
+          "url": "https://ssc.stihl.com/tsa/techdoc-documents-legacy/Legacy%2FL000012028.pdf",
+          "document_id": "STIHL-Legacy-L000012028",
+          "source_host": "ssc.stihl.com",
+          "source_type": "OFFICIAL_STIHL_PDF",
+          "preferred_for_language": true,
+          "link_status": "OK",
+          "http_status": 200,
+          "checked_at": "2026-12-24T23:04:42.502Z",
+          "source_model_name": "FS 80 4137",
+          "linked_in_phase": "HANDLEIDINGEN-2"
+        }
+      ]
+    },
+    "fs-90": {
+      "canonical_model_id": "stihl_fs_90",
+      "canonical_model_slug": "fs-90",
+      "canonical_model_name": "FS 90",
+      "category_slug": "bosmaaiers",
+      "page_url": "/bosmaaiers/fs-90/",
+      "source_machine_names": [
+        "FS 90 4180"
+      ],
+      "link_matches": [
+        {
+          "source_machine_name": "FS 90 4180",
+          "rule": "SERIES_CODE_MATCH",
+          "evidence": "Seriecode 4180; officiële titel \"FS 90\".",
+          "added_in_phase": "HANDLEIDINGEN-2",
+          "added_at": "2026-12-25T15:50:51.645Z"
+        }
+      ],
+      "links": [
+        {
+          "language": "de",
+          "language_label": "Deutsch",
+          "title": "STIHL FS 90",
+          "date": "2016-01-21",
+          "url": "https://ssc.stihl.com/tsa/techdoc-documents/DVS_STIHL%2FZBA%2FZBA%2F0458-260-9421-D_ZBA_04_01.pdf",
+          "document_id": "STIHL-DVS_STIHL-ZBA-ZBA-0458-260-9421-D_ZBA_04_01",
+          "source_host": "ssc.stihl.com",
+          "source_type": "OFFICIAL_STIHL_PDF",
+          "preferred_for_language": true,
+          "link_status": "OK",
+          "http_status": 200,
+          "checked_at": "2026-12-24T23:04:31.588Z",
+          "source_model_name": "FS 90 4180",
+          "linked_in_phase": "HANDLEIDINGEN-2"
+        },
+        {
+          "language": "en",
+          "language_label": "English",
+          "title": "STIHL FS 90",
+          "date": "2016-01-21",
+          "url": "https://ssc.stihl.com/tsa/techdoc-documents/DVS_STIHL%2FZBA%2FZBA%2F0458-260-8621-D_ZBA_10_01.pdf",
+          "document_id": "STIHL-DVS_STIHL-ZBA-ZBA-0458-260-8621-D_ZBA_10_01",
+          "source_host": "ssc.stihl.com",
+          "source_type": "OFFICIAL_STIHL_PDF",
+          "preferred_for_language": true,
+          "link_status": "OK",
+          "http_status": 200,
+          "checked_at": "2026-12-24T23:04:31.579Z",
+          "source_model_name": "FS 90 4180",
+          "linked_in_phase": "HANDLEIDINGEN-2"
+        },
+        {
+          "language": "nl",
+          "language_label": "Nederlands",
+          "title": "STIHL FS 90",
+          "date": "2016-01-21",
+          "url": "https://ssc.stihl.com/tsa/techdoc-documents/DVS_STIHL%2FZBA%2FZBA%2F0458-260-9421-D_ZBA_04_01.pdf",
+          "document_id": "STIHL-DVS_STIHL-ZBA-ZBA-0458-260-9421-D_ZBA_04_01",
+          "source_host": "ssc.stihl.com",
+          "source_type": "OFFICIAL_STIHL_PDF",
+          "preferred_for_language": true,
+          "link_status": "OK",
+          "http_status": 200,
+          "checked_at": "2026-12-24T23:04:31.588Z",
+          "source_model_name": "FS 90 4180",
+          "linked_in_phase": "HANDLEIDINGEN-2"
+        }
+      ]
+    },
+    "fsa-120": {
+      "canonical_model_id": "stihl_fsa_120",
+      "canonical_model_slug": "fsa-120",
+      "canonical_model_name": "FSA 120",
+      "category_slug": "bosmaaiers",
+      "page_url": "/bosmaaiers/fsa-120/",
+      "source_machine_names": [
+        "FSA 120.0"
+      ],
+      "link_matches": [
+        {
+          "source_machine_name": "FSA 120.0",
+          "rule": "GENERATION_ZERO",
+          "evidence": "Basismodel FSA 120; generatie .0 zonder andere generatie in CSV; titel \"FSA 120.0\".",
+          "added_in_phase": "HANDLEIDINGEN-2",
+          "added_at": "2026-12-25T15:50:51.645Z"
+        }
+      ],
+      "links": [
+        {
+          "language": "de",
+          "language_label": "Deutsch",
+          "title": "STIHL FSA 120.0",
+          "date": "2026-07-28",
+          "url": "https://ssc.stihl.com/tsa/techdoc-documents/DVS_STIHL%2FZBA%2FZBA%2F0458-028-9601-A_ZBA_05_01.pdf",
+          "document_id": "STIHL-DVS_STIHL-ZBA-ZBA-0458-028-9601-A_ZBA_05_01",
+          "source_host": "ssc.stihl.com",
+          "source_type": "OFFICIAL_STIHL_PDF",
+          "preferred_for_language": true,
+          "link_status": "OK",
+          "http_status": 200,
+          "checked_at": "2026-12-24T23:04:28.490Z",
+          "source_model_name": "FSA 120.0",
+          "linked_in_phase": "HANDLEIDINGEN-2"
+        },
+        {
+          "language": "en",
+          "language_label": "English",
+          "title": "STIHL FSA 120.0",
+          "date": "2025-03-04",
+          "url": "https://ssc.stihl.com/tsa/techdoc-documents/DVS_STIHL%2FZBA%2FZBA%2F0458-028-8601-A_ZBA_05_01.pdf",
+          "document_id": "STIHL-DVS_STIHL-ZBA-ZBA-0458-028-8601-A_ZBA_05_01",
+          "source_host": "ssc.stihl.com",
+          "source_type": "OFFICIAL_STIHL_PDF",
+          "preferred_for_language": true,
+          "link_status": "OK",
+          "http_status": 200,
+          "checked_at": "2026-12-24T23:04:28.387Z",
+          "source_model_name": "FSA 120.0",
+          "linked_in_phase": "HANDLEIDINGEN-2"
+        },
+        {
+          "language": "nl",
+          "language_label": "Nederlands",
+          "title": "STIHL FSA 120.0",
+          "date": "2026-07-28",
+          "url": "https://ssc.stihl.com/tsa/techdoc-documents/DVS_STIHL%2FZBA%2FZBA%2F0458-028-9601-A_ZBA_05_01.pdf",
+          "document_id": "STIHL-DVS_STIHL-ZBA-ZBA-0458-028-9601-A_ZBA_05_01",
+          "source_host": "ssc.stihl.com",
+          "source_type": "OFFICIAL_STIHL_PDF",
+          "preferred_for_language": true,
+          "link_status": "OK",
+          "http_status": 200,
+          "checked_at": "2026-12-24T23:04:28.490Z",
+          "source_model_name": "FSA 120.0",
+          "linked_in_phase": "HANDLEIDINGEN-2"
+        }
+      ]
+    },
+    "fsa-200": {
+      "canonical_model_id": "stihl_fsa_200",
+      "canonical_model_slug": "fsa-200",
+      "canonical_model_name": "FSA 200",
+      "category_slug": "bosmaaiers",
+      "page_url": "/bosmaaiers/fsa-200/",
+      "source_machine_names": [
+        "FSA 200.0"
+      ],
+      "link_matches": [
+        {
+          "source_machine_name": "FSA 200.0",
+          "rule": "GENERATION_ZERO",
+          "evidence": "Basismodel FSA 200; generatie .0 zonder andere generatie in CSV; titel \"FSA 200.0\".",
+          "added_in_phase": "HANDLEIDINGEN-2",
+          "added_at": "2026-12-25T15:50:51.645Z"
+        }
+      ],
+      "links": [
+        {
+          "language": "de",
+          "language_label": "Deutsch",
+          "title": "STIHL FSA 200.0",
+          "date": "2026-11-20",
+          "url": "https://ssc.stihl.com/tsa/techdoc-documents/DVS_STIHL%2FZBA%2FZBA%2F0458-040-9601-A_ZBA_04_01.pdf",
+          "document_id": "STIHL-DVS_STIHL-ZBA-ZBA-0458-040-9601-A_ZBA_04_01",
+          "source_host": "ssc.stihl.com",
+          "source_type": "OFFICIAL_STIHL_PDF",
+          "preferred_for_language": true,
+          "link_status": "OK",
+          "http_status": 200,
+          "checked_at": "2026-12-24T23:04:28.800Z",
+          "source_model_name": "FSA 200.0",
+          "linked_in_phase": "HANDLEIDINGEN-2"
+        },
+        {
+          "language": "en",
+          "language_label": "English",
+          "title": "STIHL FSA 200.0",
+          "date": "2026-11-20",
+          "url": "https://ssc.stihl.com/tsa/techdoc-documents/DVS_STIHL%2FZBA%2FZBA%2F0458-040-8601-A_ZBA_05_01.pdf",
+          "document_id": "STIHL-DVS_STIHL-ZBA-ZBA-0458-040-8601-A_ZBA_05_01",
+          "source_host": "ssc.stihl.com",
+          "source_type": "OFFICIAL_STIHL_PDF",
+          "preferred_for_language": true,
+          "link_status": "OK",
+          "http_status": 200,
+          "checked_at": "2026-12-24T23:04:28.789Z",
+          "source_model_name": "FSA 200.0",
+          "linked_in_phase": "HANDLEIDINGEN-2"
+        },
+        {
+          "language": "nl",
+          "language_label": "Nederlands",
+          "title": "STIHL FSA 200.0",
+          "date": "2026-11-20",
+          "url": "https://ssc.stihl.com/tsa/techdoc-documents/DVS_STIHL%2FZBA%2FZBA%2F0458-040-9601-A_ZBA_04_01.pdf",
+          "document_id": "STIHL-DVS_STIHL-ZBA-ZBA-0458-040-9601-A_ZBA_04_01",
+          "source_host": "ssc.stihl.com",
+          "source_type": "OFFICIAL_STIHL_PDF",
+          "preferred_for_language": true,
+          "link_status": "OK",
+          "http_status": 200,
+          "checked_at": "2026-12-24T23:04:28.800Z",
+          "source_model_name": "FSA 200.0",
+          "linked_in_phase": "HANDLEIDINGEN-2"
+        }
+      ]
+    },
+    "hta-150": {
+      "canonical_model_id": "stihl_hta_150",
+      "canonical_model_slug": "hta-150",
+      "canonical_model_name": "HTA 150",
+      "category_slug": "kettingzagen",
+      "page_url": "/kettingzagen/hta-150/",
+      "source_machine_names": [
+        "HTA 150.0"
+      ],
+      "link_matches": [
+        {
+          "source_machine_name": "HTA 150.0",
+          "rule": "GENERATION_ZERO",
+          "evidence": "Basismodel HTA 150; generatie .0 zonder andere generatie in CSV; titel \"HTA 150.0, 160.0\".",
+          "added_in_phase": "HANDLEIDINGEN-2",
+          "added_at": "2026-12-25T15:50:51.645Z"
+        }
+      ],
+      "links": [
+        {
+          "language": "de",
+          "language_label": "Deutsch",
+          "title": "STIHL HTA 150.0, 160.0",
+          "date": "2025-09-23",
+          "url": "https://ssc.stihl.com/tsa/techdoc-documents/DVS_STIHL%2FZBA%2FZBA%2F0458-038-9602-A_ZBA_03_01.pdf",
+          "document_id": "STIHL-DVS_STIHL-ZBA-ZBA-0458-038-9602-A_ZBA_03_01",
+          "source_host": "ssc.stihl.com",
+          "source_type": "OFFICIAL_STIHL_PDF",
+          "preferred_for_language": true,
+          "link_status": "OK",
+          "http_status": 200,
+          "checked_at": "2026-12-24T23:04:28.676Z",
+          "source_model_name": "HTA 150.0",
+          "linked_in_phase": "HANDLEIDINGEN-2"
+        },
+        {
+          "language": "en",
+          "language_label": "English",
+          "title": "STIHL HTA 150.0, 160.0",
+          "date": "2025-04-14",
+          "url": "https://ssc.stihl.com/tsa/techdoc-documents/DVS_STIHL%2FZBA%2FZBA%2F0458-038-8601-A_ZBA_03_01.pdf",
+          "document_id": "STIHL-DVS_STIHL-ZBA-ZBA-0458-038-8601-A_ZBA_03_01",
+          "source_host": "ssc.stihl.com",
+          "source_type": "OFFICIAL_STIHL_PDF",
+          "preferred_for_language": true,
+          "link_status": "OK",
+          "http_status": 200,
+          "checked_at": "2026-12-24T23:04:28.670Z",
+          "source_model_name": "HTA 150.0",
+          "linked_in_phase": "HANDLEIDINGEN-2"
+        },
+        {
+          "language": "nl",
+          "language_label": "Nederlands",
+          "title": "STIHL HTA 150.0, 160.0",
+          "date": "2023-07-25",
+          "url": "https://ssc.stihl.com/tsa/techdoc-documents/DVS_STIHL%2FZBA%2FZBA%2F0458-038-9601-A_ZBA_01_01.pdf",
+          "document_id": "STIHL-DVS_STIHL-ZBA-ZBA-0458-038-9601-A_ZBA_01_01",
+          "source_host": "ssc.stihl.com",
+          "source_type": "OFFICIAL_STIHL_PDF",
+          "preferred_for_language": true,
+          "link_status": "OK",
+          "http_status": 200,
+          "checked_at": "2026-12-24T23:04:28.673Z",
+          "source_model_name": "HTA 150.0",
+          "linked_in_phase": "HANDLEIDINGEN-2"
+        }
+      ]
+    },
+    "bga-250": {
+      "canonical_model_id": "stihl_bga_250",
+      "canonical_model_slug": "bga-250",
+      "canonical_model_name": "BGA 250",
+      "category_slug": "bladblazers",
+      "page_url": "/bladblazers/bga-250/",
+      "source_machine_names": [
+        "BGA 250.0"
+      ],
+      "link_matches": [
+        {
+          "source_machine_name": "BGA 250.0",
+          "rule": "GENERATION_ZERO",
+          "evidence": "Basismodel BGA 250; generatie .0 zonder andere generatie in CSV; titel \"BGA 250.0\".",
+          "added_in_phase": "HANDLEIDINGEN-2",
+          "added_at": "2026-12-25T15:50:51.645Z"
+        }
+      ],
+      "links": [
+        {
+          "language": "de",
+          "language_label": "Deutsch",
+          "title": "STIHL BGA 250.0",
+          "date": "2026-05-19",
+          "url": "https://ssc.stihl.com/tsa/techdoc-documents/DVS_STIHL%2FZBA%2FZBA%2F0458-056-9801-A_ZBA_05_01.pdf",
+          "document_id": "STIHL-DVS_STIHL-ZBA-ZBA-0458-056-9801-A_ZBA_05_01",
+          "source_host": "ssc.stihl.com",
+          "source_type": "OFFICIAL_STIHL_PDF",
+          "preferred_for_language": true,
+          "link_status": "OK",
+          "http_status": 200,
+          "checked_at": "2026-12-24T23:04:29.139Z",
+          "source_model_name": "BGA 250.0",
+          "linked_in_phase": "HANDLEIDINGEN-2"
+        },
+        {
+          "language": "nl",
+          "language_label": "Nederlands",
+          "title": "STIHL BGA 250.0",
+          "date": "2026-05-13",
+          "url": "https://ssc.stihl.com/tsa/techdoc-documents/DVS_STIHL%2FZBA%2FZBA%2F0458-056-9601-A_ZBA_05_01.pdf",
+          "document_id": "STIHL-DVS_STIHL-ZBA-ZBA-0458-056-9601-A_ZBA_05_01",
+          "source_host": "ssc.stihl.com",
+          "source_type": "OFFICIAL_STIHL_PDF",
+          "preferred_for_language": true,
+          "link_status": "OK",
+          "http_status": 200,
+          "checked_at": "2026-12-24T23:04:29.108Z",
+          "source_model_name": "BGA 250.0",
+          "linked_in_phase": "HANDLEIDINGEN-2"
+        }
+      ]
+    },
+    "hta-160": {
+      "canonical_model_id": "stihl_hta_160",
+      "canonical_model_slug": "hta-160",
+      "canonical_model_name": "HTA 160",
+      "category_slug": "kettingzagen",
+      "page_url": "/kettingzagen/hta-160/",
+      "source_machine_names": [
+        "HTA 160.0"
+      ],
+      "link_matches": [
+        {
+          "source_machine_name": "HTA 160.0",
+          "rule": "GENERATION_ZERO",
+          "evidence": "Basismodel HTA 160; generatie .0 zonder andere generatie in CSV; titel \"HTA 150.0, 160.0\".",
+          "added_in_phase": "HANDLEIDINGEN-2",
+          "added_at": "2026-12-25T15:51:13.783Z"
+        }
+      ],
+      "links": [
+        {
+          "language": "de",
+          "language_label": "Deutsch",
+          "title": "STIHL HTA 150.0, 160.0",
+          "date": "2025-09-23",
+          "url": "https://ssc.stihl.com/tsa/techdoc-documents/DVS_STIHL%2FZBA%2FZBA%2F0458-038-9602-A_ZBA_03_01.pdf",
+          "document_id": "STIHL-DVS_STIHL-ZBA-ZBA-0458-038-9602-A_ZBA_03_01",
+          "source_host": "ssc.stihl.com",
+          "source_type": "OFFICIAL_STIHL_PDF",
+          "preferred_for_language": true,
+          "link_status": "OK",
+          "http_status": 200,
+          "checked_at": "2026-12-24T23:04:28.676Z",
+          "source_model_name": "HTA 160.0",
+          "linked_in_phase": "HANDLEIDINGEN-2"
+        },
+        {
+          "language": "en",
+          "language_label": "English",
+          "title": "STIHL HTA 150.0, 160.0",
+          "date": "2025-04-14",
+          "url": "https://ssc.stihl.com/tsa/techdoc-documents/DVS_STIHL%2FZBA%2FZBA%2F0458-038-8601-A_ZBA_03_01.pdf",
+          "document_id": "STIHL-DVS_STIHL-ZBA-ZBA-0458-038-8601-A_ZBA_03_01",
+          "source_host": "ssc.stihl.com",
+          "source_type": "OFFICIAL_STIHL_PDF",
+          "preferred_for_language": true,
+          "link_status": "OK",
+          "http_status": 200,
+          "checked_at": "2026-12-24T23:04:28.670Z",
+          "source_model_name": "HTA 160.0",
+          "linked_in_phase": "HANDLEIDINGEN-2"
+        },
+        {
+          "language": "nl",
+          "language_label": "Nederlands",
+          "title": "STIHL HTA 150.0, 160.0",
+          "date": "2025-09-23",
+          "url": "https://ssc.stihl.com/tsa/techdoc-documents/DVS_STIHL%2FZBA%2FZBA%2F0458-038-9602-A_ZBA_03_01.pdf",
+          "document_id": "STIHL-DVS_STIHL-ZBA-ZBA-0458-038-9602-A_ZBA_03_01",
+          "source_host": "ssc.stihl.com",
+          "source_type": "OFFICIAL_STIHL_PDF",
+          "preferred_for_language": true,
+          "link_status": "OK",
+          "http_status": 200,
+          "checked_at": "2026-12-24T23:04:28.676Z",
+          "source_model_name": "HTA 160.0",
+          "linked_in_phase": "HANDLEIDINGEN-2"
+        }
+      ]
     }
   },
   "registry_only_machines": [
@@ -63990,35 +65179,6 @@
       ]
     },
     {
-      "machine_id": "M039",
-      "csv_row": 40,
-      "csv_category": "Kettingzagen",
-      "model_name": "MS 162.0",
-      "normalized_key": "MS1620",
-      "canonical_model_id": null,
-      "canonical_model_slug": null,
-      "canonical_model_name": null,
-      "page_exists": false,
-      "page_url": null,
-      "registry_only": true,
-      "links": [
-        {
-          "language": "de",
-          "language_label": "Deutsch",
-          "title": "STIHL MS 162.0, 172.0",
-          "date": "2026-07-21",
-          "url": "https://ssc.stihl.com/tsa/techdoc-documents/DVS_STIHL%2FZBA%2FZBA%2F0458-200-7602-A_ZBA_02_01.pdf",
-          "document_id": "STIHL-DVS_STIHL-ZBA-ZBA-0458-200-7602-A_ZBA_02_01",
-          "source_host": "ssc.stihl.com",
-          "source_type": "OFFICIAL_STIHL_PDF",
-          "preferred_for_language": true,
-          "link_status": "OK",
-          "http_status": 200,
-          "checked_at": "2026-12-24T23:04:30.381Z"
-        }
-      ]
-    },
-    {
       "machine_id": "M040",
       "csv_row": 41,
       "csv_category": "Kettingzagen",
@@ -64087,35 +65247,6 @@
           "link_status": "OK",
           "http_status": 200,
           "checked_at": "2026-12-24T23:04:30.514Z"
-        }
-      ]
-    },
-    {
-      "machine_id": "M045",
-      "csv_row": 46,
-      "csv_category": "Kettingzagen",
-      "model_name": "MS 172.0",
-      "normalized_key": "MS1720",
-      "canonical_model_id": null,
-      "canonical_model_slug": null,
-      "canonical_model_name": null,
-      "page_exists": false,
-      "page_url": null,
-      "registry_only": true,
-      "links": [
-        {
-          "language": "de",
-          "language_label": "Deutsch",
-          "title": "STIHL MS 162.0, 172.0",
-          "date": "2026-07-21",
-          "url": "https://ssc.stihl.com/tsa/techdoc-documents/DVS_STIHL%2FZBA%2FZBA%2F0458-200-7602-A_ZBA_02_01.pdf",
-          "document_id": "STIHL-DVS_STIHL-ZBA-ZBA-0458-200-7602-A_ZBA_02_01",
-          "source_host": "ssc.stihl.com",
-          "source_type": "OFFICIAL_STIHL_PDF",
-          "preferred_for_language": true,
-          "link_status": "OK",
-          "http_status": 200,
-          "checked_at": "2026-12-24T23:04:30.381Z"
         }
       ]
     },
@@ -64360,35 +65491,6 @@
           "link_status": "OK",
           "http_status": 200,
           "checked_at": "2026-12-24T23:04:34.617Z"
-        }
-      ]
-    },
-    {
-      "machine_id": "M056",
-      "csv_row": 57,
-      "csv_category": "Kettingzagen",
-      "model_name": "MS 182.0",
-      "normalized_key": "MS1820",
-      "canonical_model_id": null,
-      "canonical_model_slug": null,
-      "canonical_model_name": null,
-      "page_exists": false,
-      "page_url": null,
-      "registry_only": true,
-      "links": [
-        {
-          "language": "de",
-          "language_label": "Deutsch",
-          "title": "STIHL MS 182.0, 212.0",
-          "date": "2026-07-27",
-          "url": "https://ssc.stihl.com/tsa/techdoc-documents/DVS_STIHL%2FZBA%2FZBA%2F0458-221-0002-A_ZBA_02_01.pdf",
-          "document_id": "STIHL-DVS_STIHL-ZBA-ZBA-0458-221-0002-A_ZBA_02_01",
-          "source_host": "ssc.stihl.com",
-          "source_type": "OFFICIAL_STIHL_PDF",
-          "preferred_for_language": true,
-          "link_status": "OK",
-          "http_status": 200,
-          "checked_at": "2026-12-24T23:04:30.826Z"
         }
       ]
     },
@@ -67705,63 +68807,6 @@
       ]
     },
     {
-      "machine_id": "M172",
-      "csv_row": 173,
-      "csv_category": "Kettingzagen",
-      "model_name": "MSA 160.0 C-B",
-      "normalized_key": "MSA1600CB",
-      "canonical_model_id": null,
-      "canonical_model_slug": null,
-      "canonical_model_name": null,
-      "page_exists": false,
-      "page_url": null,
-      "registry_only": true,
-      "links": [
-        {
-          "language": "nl",
-          "language_label": "Nederlands",
-          "title": "STIHL MSA 160.0 C, 200.0 C, 220.0 C",
-          "date": "2026-08-20",
-          "url": "https://ssc.stihl.com/tsa/techdoc-documents/DVS_STIHL%2FZBA%2FZBA%2F0458-024-9601-A_ZBA_06_01.pdf",
-          "document_id": "STIHL-DVS_STIHL-ZBA-ZBA-0458-024-9601-A_ZBA_06_01",
-          "source_host": "ssc.stihl.com",
-          "source_type": "OFFICIAL_STIHL_PDF",
-          "preferred_for_language": true,
-          "link_status": "OK",
-          "http_status": 200,
-          "checked_at": "2026-12-24T23:04:28.218Z"
-        },
-        {
-          "language": "de",
-          "language_label": "Deutsch",
-          "title": "STIHL MSA 160.0 C, 200.0 C, 220.0 C",
-          "date": "2026-08-25",
-          "url": "https://ssc.stihl.com/tsa/techdoc-documents/DVS_STIHL%2FZBA%2FZBA%2F0458-024-9801-A_ZBA_10_01.pdf",
-          "document_id": "STIHL-DVS_STIHL-ZBA-ZBA-0458-024-9801-A_ZBA_10_01",
-          "source_host": "ssc.stihl.com",
-          "source_type": "OFFICIAL_STIHL_PDF",
-          "preferred_for_language": true,
-          "link_status": "OK",
-          "http_status": 200,
-          "checked_at": "2026-12-24T23:04:28.253Z"
-        },
-        {
-          "language": "en",
-          "language_label": "English",
-          "title": "STIHL MSA 160.0 C, 200.0 C, 220.0 C",
-          "date": "2025-04-03",
-          "url": "https://ssc.stihl.com/tsa/techdoc-documents/DVS_STIHL%2FZBA%2FZBA%2F0458-024-8601-A_ZBA_06_01.pdf",
-          "document_id": "STIHL-DVS_STIHL-ZBA-ZBA-0458-024-8601-A_ZBA_06_01",
-          "source_host": "ssc.stihl.com",
-          "source_type": "OFFICIAL_STIHL_PDF",
-          "preferred_for_language": true,
-          "link_status": "OK",
-          "http_status": 200,
-          "checked_at": "2026-12-24T23:04:28.197Z"
-        }
-      ]
-    },
-    {
       "machine_id": "M173",
       "csv_row": 174,
       "csv_category": "Kettingzagen",
@@ -67844,163 +68889,6 @@
           "link_status": "OK",
           "http_status": 200,
           "checked_at": "2026-12-24T23:04:38.603Z"
-        }
-      ]
-    },
-    {
-      "machine_id": "M175",
-      "csv_row": 176,
-      "csv_category": "Kettingzagen",
-      "model_name": "MSA 190.0 T",
-      "normalized_key": "MSA1900T",
-      "canonical_model_id": null,
-      "canonical_model_slug": null,
-      "canonical_model_name": null,
-      "page_exists": false,
-      "page_url": null,
-      "registry_only": true,
-      "links": [
-        {
-          "language": "nl",
-          "language_label": "Nederlands",
-          "title": "STIHL MSA 190.0 T",
-          "date": "2026-05-13",
-          "url": "https://ssc.stihl.com/tsa/techdoc-documents/DVS_STIHL%2FZBA%2FZBA%2F0458-061-9601-A_ZBA_03_01.pdf",
-          "document_id": "STIHL-DVS_STIHL-ZBA-ZBA-0458-061-9601-A_ZBA_03_01",
-          "source_host": "ssc.stihl.com",
-          "source_type": "OFFICIAL_STIHL_PDF",
-          "preferred_for_language": true,
-          "link_status": "OK",
-          "http_status": 200,
-          "checked_at": "2026-12-24T23:04:29.152Z"
-        },
-        {
-          "language": "de",
-          "language_label": "Deutsch",
-          "title": "STIHL MSA 190.0 T",
-          "date": "2026-05-13",
-          "url": "https://ssc.stihl.com/tsa/techdoc-documents/DVS_STIHL%2FZBA%2FZBA%2F0458-061-9601-A_ZBA_03_01.pdf",
-          "document_id": "STIHL-DVS_STIHL-ZBA-ZBA-0458-061-9601-A_ZBA_03_01",
-          "source_host": "ssc.stihl.com",
-          "source_type": "OFFICIAL_STIHL_PDF",
-          "preferred_for_language": true,
-          "link_status": "OK",
-          "http_status": 200,
-          "checked_at": "2026-12-24T23:04:29.152Z"
-        }
-      ]
-    },
-    {
-      "machine_id": "M177",
-      "csv_row": 178,
-      "csv_category": "Kettingzagen",
-      "model_name": "MSA 200.0 C-B",
-      "normalized_key": "MSA2000CB",
-      "canonical_model_id": null,
-      "canonical_model_slug": null,
-      "canonical_model_name": null,
-      "page_exists": false,
-      "page_url": null,
-      "registry_only": true,
-      "links": [
-        {
-          "language": "nl",
-          "language_label": "Nederlands",
-          "title": "STIHL MSA 160.0 C, 200.0 C, 220.0 C",
-          "date": "2026-08-20",
-          "url": "https://ssc.stihl.com/tsa/techdoc-documents/DVS_STIHL%2FZBA%2FZBA%2F0458-024-9601-A_ZBA_06_01.pdf",
-          "document_id": "STIHL-DVS_STIHL-ZBA-ZBA-0458-024-9601-A_ZBA_06_01",
-          "source_host": "ssc.stihl.com",
-          "source_type": "OFFICIAL_STIHL_PDF",
-          "preferred_for_language": true,
-          "link_status": "OK",
-          "http_status": 200,
-          "checked_at": "2026-12-24T23:04:28.218Z"
-        },
-        {
-          "language": "de",
-          "language_label": "Deutsch",
-          "title": "STIHL MSA 160.0 C, 200.0 C, 220.0 C",
-          "date": "2026-08-25",
-          "url": "https://ssc.stihl.com/tsa/techdoc-documents/DVS_STIHL%2FZBA%2FZBA%2F0458-024-9801-A_ZBA_10_01.pdf",
-          "document_id": "STIHL-DVS_STIHL-ZBA-ZBA-0458-024-9801-A_ZBA_10_01",
-          "source_host": "ssc.stihl.com",
-          "source_type": "OFFICIAL_STIHL_PDF",
-          "preferred_for_language": true,
-          "link_status": "OK",
-          "http_status": 200,
-          "checked_at": "2026-12-24T23:04:28.253Z"
-        },
-        {
-          "language": "en",
-          "language_label": "English",
-          "title": "STIHL MSA 160.0 C, 200.0 C, 220.0 C",
-          "date": "2025-04-03",
-          "url": "https://ssc.stihl.com/tsa/techdoc-documents/DVS_STIHL%2FZBA%2FZBA%2F0458-024-8601-A_ZBA_06_01.pdf",
-          "document_id": "STIHL-DVS_STIHL-ZBA-ZBA-0458-024-8601-A_ZBA_06_01",
-          "source_host": "ssc.stihl.com",
-          "source_type": "OFFICIAL_STIHL_PDF",
-          "preferred_for_language": true,
-          "link_status": "OK",
-          "http_status": 200,
-          "checked_at": "2026-12-24T23:04:28.197Z"
-        }
-      ]
-    },
-    {
-      "machine_id": "M179",
-      "csv_row": 180,
-      "csv_category": "Kettingzagen",
-      "model_name": "MSA 220.0 C-B",
-      "normalized_key": "MSA2200CB",
-      "canonical_model_id": null,
-      "canonical_model_slug": null,
-      "canonical_model_name": null,
-      "page_exists": false,
-      "page_url": null,
-      "registry_only": true,
-      "links": [
-        {
-          "language": "nl",
-          "language_label": "Nederlands",
-          "title": "STIHL MSA 160.0 C, 200.0 C, 220.0 C",
-          "date": "2026-08-20",
-          "url": "https://ssc.stihl.com/tsa/techdoc-documents/DVS_STIHL%2FZBA%2FZBA%2F0458-024-9601-A_ZBA_06_01.pdf",
-          "document_id": "STIHL-DVS_STIHL-ZBA-ZBA-0458-024-9601-A_ZBA_06_01",
-          "source_host": "ssc.stihl.com",
-          "source_type": "OFFICIAL_STIHL_PDF",
-          "preferred_for_language": true,
-          "link_status": "OK",
-          "http_status": 200,
-          "checked_at": "2026-12-24T23:04:28.218Z"
-        },
-        {
-          "language": "de",
-          "language_label": "Deutsch",
-          "title": "STIHL MSA 160.0 C, 200.0 C, 220.0 C",
-          "date": "2026-08-25",
-          "url": "https://ssc.stihl.com/tsa/techdoc-documents/DVS_STIHL%2FZBA%2FZBA%2F0458-024-9801-A_ZBA_10_01.pdf",
-          "document_id": "STIHL-DVS_STIHL-ZBA-ZBA-0458-024-9801-A_ZBA_10_01",
-          "source_host": "ssc.stihl.com",
-          "source_type": "OFFICIAL_STIHL_PDF",
-          "preferred_for_language": true,
-          "link_status": "OK",
-          "http_status": 200,
-          "checked_at": "2026-12-24T23:04:28.253Z"
-        },
-        {
-          "language": "en",
-          "language_label": "English",
-          "title": "STIHL MSA 160.0 C, 200.0 C, 220.0 C",
-          "date": "2025-04-03",
-          "url": "https://ssc.stihl.com/tsa/techdoc-documents/DVS_STIHL%2FZBA%2FZBA%2F0458-024-8601-A_ZBA_06_01.pdf",
-          "document_id": "STIHL-DVS_STIHL-ZBA-ZBA-0458-024-8601-A_ZBA_06_01",
-          "source_host": "ssc.stihl.com",
-          "source_type": "OFFICIAL_STIHL_PDF",
-          "preferred_for_language": true,
-          "link_status": "OK",
-          "http_status": 200,
-          "checked_at": "2026-12-24T23:04:28.197Z"
         }
       ]
     },
@@ -68259,49 +69147,6 @@
           "link_status": "OK",
           "http_status": 200,
           "checked_at": "2026-12-24T23:04:29.701Z"
-        }
-      ]
-    },
-    {
-      "machine_id": "M186",
-      "csv_row": 187,
-      "csv_category": "Kettingzagen",
-      "model_name": "MSA 300.0",
-      "normalized_key": "MSA3000",
-      "canonical_model_id": null,
-      "canonical_model_slug": null,
-      "canonical_model_name": null,
-      "page_exists": false,
-      "page_url": null,
-      "registry_only": true,
-      "links": [
-        {
-          "language": "nl",
-          "language_label": "Nederlands",
-          "title": "STIHL MSA 300.0, 300.0 C",
-          "date": "2025-01-09",
-          "url": "https://ssc.stihl.com/tsa/techdoc-documents/DVS_STIHL%2FZBA%2FZBA%2F0458-009-9602-A_ZBA_04_01.pdf",
-          "document_id": "STIHL-DVS_STIHL-ZBA-ZBA-0458-009-9602-A_ZBA_04_01",
-          "source_host": "ssc.stihl.com",
-          "source_type": "OFFICIAL_STIHL_PDF",
-          "preferred_for_language": true,
-          "link_status": "OK",
-          "http_status": 200,
-          "checked_at": "2026-12-24T23:04:26.763Z"
-        },
-        {
-          "language": "de",
-          "language_label": "Deutsch",
-          "title": "STIHL MSA 300.0, 300.0 C",
-          "date": "2025-07-07",
-          "url": "https://ssc.stihl.com/tsa/techdoc-documents/DVS_STIHL%2FZBA%2FZBA%2F0458-009-9802-A_ZBA_04_01.pdf",
-          "document_id": "STIHL-DVS_STIHL-ZBA-ZBA-0458-009-9802-A_ZBA_04_01",
-          "source_host": "ssc.stihl.com",
-          "source_type": "OFFICIAL_STIHL_PDF",
-          "preferred_for_language": true,
-          "link_status": "OK",
-          "http_status": 200,
-          "checked_at": "2026-12-24T23:04:26.764Z"
         }
       ]
     },
@@ -69038,49 +69883,6 @@
       ]
     },
     {
-      "machine_id": "M212",
-      "csv_row": 213,
-      "csv_category": "Bosmaaiers & trimmers",
-      "model_name": "FS 40 4144",
-      "normalized_key": "FS404144",
-      "canonical_model_id": null,
-      "canonical_model_slug": null,
-      "canonical_model_name": null,
-      "page_exists": false,
-      "page_url": null,
-      "registry_only": true,
-      "links": [
-        {
-          "language": "nl",
-          "language_label": "Nederlands",
-          "title": "STIHL FS 40, 50",
-          "date": "2025-06-06",
-          "url": "https://ssc.stihl.com/tsa/techdoc-documents/DVS_STIHL%2FZBA%2FZBA%2F0458-546-9421-E_ZBA_04_01.pdf",
-          "document_id": "STIHL-DVS_STIHL-ZBA-ZBA-0458-546-9421-E_ZBA_04_01",
-          "source_host": "ssc.stihl.com",
-          "source_type": "OFFICIAL_STIHL_PDF",
-          "preferred_for_language": true,
-          "link_status": "OK",
-          "http_status": 200,
-          "checked_at": "2026-12-24T23:04:34.915Z"
-        },
-        {
-          "language": "de",
-          "language_label": "Deutsch",
-          "title": "STIHL FS 40, 50",
-          "date": "2025-06-06",
-          "url": "https://ssc.stihl.com/tsa/techdoc-documents/DVS_STIHL%2FZBA%2FZBA%2F0458-546-9421-E_ZBA_04_01.pdf",
-          "document_id": "STIHL-DVS_STIHL-ZBA-ZBA-0458-546-9421-E_ZBA_04_01",
-          "source_host": "ssc.stihl.com",
-          "source_type": "OFFICIAL_STIHL_PDF",
-          "preferred_for_language": true,
-          "link_status": "OK",
-          "http_status": 200,
-          "checked_at": "2026-12-24T23:04:34.915Z"
-        }
-      ]
-    },
-    {
       "machine_id": "M215",
       "csv_row": 216,
       "csv_category": "Bosmaaiers & trimmers",
@@ -69135,49 +69937,6 @@
           "link_status": "OK",
           "http_status": 200,
           "checked_at": "2026-12-24T23:04:31.052Z"
-        }
-      ]
-    },
-    {
-      "machine_id": "M217",
-      "csv_row": 218,
-      "csv_category": "Bosmaaiers & trimmers",
-      "model_name": "FS 50 (4144)",
-      "normalized_key": "FS504144",
-      "canonical_model_id": null,
-      "canonical_model_slug": null,
-      "canonical_model_name": null,
-      "page_exists": false,
-      "page_url": null,
-      "registry_only": true,
-      "links": [
-        {
-          "language": "nl",
-          "language_label": "Nederlands",
-          "title": "STIHL FS 40, 50",
-          "date": "2025-06-06",
-          "url": "https://ssc.stihl.com/tsa/techdoc-documents/DVS_STIHL%2FZBA%2FZBA%2F0458-546-9421-E_ZBA_04_01.pdf",
-          "document_id": "STIHL-DVS_STIHL-ZBA-ZBA-0458-546-9421-E_ZBA_04_01",
-          "source_host": "ssc.stihl.com",
-          "source_type": "OFFICIAL_STIHL_PDF",
-          "preferred_for_language": true,
-          "link_status": "OK",
-          "http_status": 200,
-          "checked_at": "2026-12-24T23:04:34.915Z"
-        },
-        {
-          "language": "de",
-          "language_label": "Deutsch",
-          "title": "STIHL FS 40, 50",
-          "date": "2025-06-06",
-          "url": "https://ssc.stihl.com/tsa/techdoc-documents/DVS_STIHL%2FZBA%2FZBA%2F0458-546-9421-E_ZBA_04_01.pdf",
-          "document_id": "STIHL-DVS_STIHL-ZBA-ZBA-0458-546-9421-E_ZBA_04_01",
-          "source_host": "ssc.stihl.com",
-          "source_type": "OFFICIAL_STIHL_PDF",
-          "preferred_for_language": true,
-          "link_status": "OK",
-          "http_status": 200,
-          "checked_at": "2026-12-24T23:04:34.915Z"
         }
       ]
     },
@@ -69485,49 +70244,6 @@
       ]
     },
     {
-      "machine_id": "M230",
-      "csv_row": 231,
-      "csv_category": "Bosmaaiers & trimmers",
-      "model_name": "FS 56 (4144)",
-      "normalized_key": "FS564144",
-      "canonical_model_id": null,
-      "canonical_model_slug": null,
-      "canonical_model_name": null,
-      "page_exists": false,
-      "page_url": null,
-      "registry_only": true,
-      "links": [
-        {
-          "language": "nl",
-          "language_label": "Nederlands",
-          "title": "STIHL FS 56",
-          "date": "2026-04-30",
-          "url": "https://ssc.stihl.com/tsa/techdoc-documents/DVS_STIHL%2FZBA%2FZBA%2F0458-547-9421-E_ZBA_06_01.pdf",
-          "document_id": "STIHL-DVS_STIHL-ZBA-ZBA-0458-547-9421-E_ZBA_06_01",
-          "source_host": "ssc.stihl.com",
-          "source_type": "OFFICIAL_STIHL_PDF",
-          "preferred_for_language": true,
-          "link_status": "OK",
-          "http_status": 200,
-          "checked_at": "2026-12-24T23:04:34.948Z"
-        },
-        {
-          "language": "de",
-          "language_label": "Deutsch",
-          "title": "STIHL FS 56",
-          "date": "2026-04-30",
-          "url": "https://ssc.stihl.com/tsa/techdoc-documents/DVS_STIHL%2FZBA%2FZBA%2F0458-547-9421-E_ZBA_06_01.pdf",
-          "document_id": "STIHL-DVS_STIHL-ZBA-ZBA-0458-547-9421-E_ZBA_06_01",
-          "source_host": "ssc.stihl.com",
-          "source_type": "OFFICIAL_STIHL_PDF",
-          "preferred_for_language": true,
-          "link_status": "OK",
-          "http_status": 200,
-          "checked_at": "2026-12-24T23:04:34.948Z"
-        }
-      ]
-    },
-    {
       "machine_id": "M231",
       "csv_row": 232,
       "csv_category": "Bosmaaiers & trimmers",
@@ -69700,49 +70416,6 @@
       ]
     },
     {
-      "machine_id": "M239",
-      "csv_row": 240,
-      "csv_category": "Bosmaaiers & trimmers",
-      "model_name": "FS 80 4137",
-      "normalized_key": "FS804137",
-      "canonical_model_id": null,
-      "canonical_model_slug": null,
-      "canonical_model_name": null,
-      "page_exists": false,
-      "page_url": null,
-      "registry_only": true,
-      "links": [
-        {
-          "language": "nl",
-          "language_label": "Nederlands",
-          "title": "FS 80",
-          "date": "2008-10-14",
-          "url": "https://ssc.stihl.com/tsa/techdoc-documents-legacy/Legacy%2FL000012028.pdf",
-          "document_id": "STIHL-Legacy-L000012028",
-          "source_host": "ssc.stihl.com",
-          "source_type": "OFFICIAL_STIHL_PDF",
-          "preferred_for_language": true,
-          "link_status": "OK",
-          "http_status": 200,
-          "checked_at": "2026-12-24T23:04:42.502Z"
-        },
-        {
-          "language": "de",
-          "language_label": "Deutsch",
-          "title": "FS 80",
-          "date": "2009-04-20",
-          "url": "https://ssc.stihl.com/tsa/techdoc-documents-legacy/Legacy%2FL000007054.pdf",
-          "document_id": "STIHL-Legacy-L000007054",
-          "source_host": "ssc.stihl.com",
-          "source_type": "OFFICIAL_STIHL_PDF",
-          "preferred_for_language": true,
-          "link_status": "OK",
-          "http_status": 200,
-          "checked_at": "2026-12-24T23:04:41.961Z"
-        }
-      ]
-    },
-    {
       "machine_id": "M242",
       "csv_row": 243,
       "csv_category": "Bosmaaiers & trimmers",
@@ -69844,63 +70517,6 @@
       ]
     },
     {
-      "machine_id": "M248",
-      "csv_row": 249,
-      "csv_category": "Bosmaaiers & trimmers",
-      "model_name": "FS 90 4180",
-      "normalized_key": "FS904180",
-      "canonical_model_id": null,
-      "canonical_model_slug": null,
-      "canonical_model_name": null,
-      "page_exists": false,
-      "page_url": null,
-      "registry_only": true,
-      "links": [
-        {
-          "language": "nl",
-          "language_label": "Nederlands",
-          "title": "STIHL FS 90",
-          "date": "2016-01-21",
-          "url": "https://ssc.stihl.com/tsa/techdoc-documents/DVS_STIHL%2FZBA%2FZBA%2F0458-260-9421-D_ZBA_04_01.pdf",
-          "document_id": "STIHL-DVS_STIHL-ZBA-ZBA-0458-260-9421-D_ZBA_04_01",
-          "source_host": "ssc.stihl.com",
-          "source_type": "OFFICIAL_STIHL_PDF",
-          "preferred_for_language": true,
-          "link_status": "OK",
-          "http_status": 200,
-          "checked_at": "2026-12-24T23:04:31.588Z"
-        },
-        {
-          "language": "de",
-          "language_label": "Deutsch",
-          "title": "STIHL FS 90",
-          "date": "2016-01-21",
-          "url": "https://ssc.stihl.com/tsa/techdoc-documents/DVS_STIHL%2FZBA%2FZBA%2F0458-260-9421-D_ZBA_04_01.pdf",
-          "document_id": "STIHL-DVS_STIHL-ZBA-ZBA-0458-260-9421-D_ZBA_04_01",
-          "source_host": "ssc.stihl.com",
-          "source_type": "OFFICIAL_STIHL_PDF",
-          "preferred_for_language": true,
-          "link_status": "OK",
-          "http_status": 200,
-          "checked_at": "2026-12-24T23:04:31.588Z"
-        },
-        {
-          "language": "en",
-          "language_label": "English",
-          "title": "STIHL FS 90",
-          "date": "2016-01-21",
-          "url": "https://ssc.stihl.com/tsa/techdoc-documents/DVS_STIHL%2FZBA%2FZBA%2F0458-260-8621-D_ZBA_10_01.pdf",
-          "document_id": "STIHL-DVS_STIHL-ZBA-ZBA-0458-260-8621-D_ZBA_10_01",
-          "source_host": "ssc.stihl.com",
-          "source_type": "OFFICIAL_STIHL_PDF",
-          "preferred_for_language": true,
-          "link_status": "OK",
-          "http_status": 200,
-          "checked_at": "2026-12-24T23:04:31.579Z"
-        }
-      ]
-    },
-    {
       "machine_id": "M249",
       "csv_row": 250,
       "csv_category": "Bosmaaiers & trimmers",
@@ -69954,49 +70570,6 @@
           "link_status": "OK",
           "http_status": 200,
           "checked_at": "2026-12-24T23:04:31.579Z"
-        }
-      ]
-    },
-    {
-      "machine_id": "M251",
-      "csv_row": 252,
-      "csv_category": "Bosmaaiers & trimmers",
-      "model_name": "FS 91.0",
-      "normalized_key": "FS910",
-      "canonical_model_id": null,
-      "canonical_model_slug": null,
-      "canonical_model_name": null,
-      "page_exists": false,
-      "page_url": null,
-      "registry_only": true,
-      "links": [
-        {
-          "language": "nl",
-          "language_label": "Nederlands",
-          "title": "STIHL FS 91.0",
-          "date": "2026-05-07",
-          "url": "https://ssc.stihl.com/tsa/techdoc-documents/DVS_STIHL%2FZBA%2FZBA%2F0458-426-9401-A_ZBA_02_01.pdf",
-          "document_id": "STIHL-DVS_STIHL-ZBA-ZBA-0458-426-9401-A_ZBA_02_01",
-          "source_host": "ssc.stihl.com",
-          "source_type": "OFFICIAL_STIHL_PDF",
-          "preferred_for_language": true,
-          "link_status": "OK",
-          "http_status": 200,
-          "checked_at": "2026-12-24T23:04:32.567Z"
-        },
-        {
-          "language": "en",
-          "language_label": "English",
-          "title": "STIHL FS 91.0",
-          "date": "2026-10-19",
-          "url": "https://ssc.stihl.com/tsa/techdoc-documents/DVS_STIHL%2FZBA%2FZBA%2F0458-426-8601-A_ZBA_03_01.pdf",
-          "document_id": "STIHL-DVS_STIHL-ZBA-ZBA-0458-426-8601-A_ZBA_03_01",
-          "source_host": "ssc.stihl.com",
-          "source_type": "OFFICIAL_STIHL_PDF",
-          "preferred_for_language": true,
-          "link_status": "OK",
-          "http_status": 200,
-          "checked_at": "2026-12-24T23:04:32.483Z"
         }
       ]
     },
@@ -70275,63 +70848,6 @@
       ]
     },
     {
-      "machine_id": "M266",
-      "csv_row": 267,
-      "csv_category": "Bosmaaiers & trimmers",
-      "model_name": "FS 131.0",
-      "normalized_key": "FS1310",
-      "canonical_model_id": null,
-      "canonical_model_slug": null,
-      "canonical_model_name": null,
-      "page_exists": false,
-      "page_url": null,
-      "registry_only": true,
-      "links": [
-        {
-          "language": "nl",
-          "language_label": "Nederlands",
-          "title": "STIHL FS 131.0, 131.0 R",
-          "date": "2026-11-13",
-          "url": "https://ssc.stihl.com/tsa/techdoc-documents/DVS_STIHL%2FZBA%2FZBA%2F0458-432-9401-A_ZBA_03_01.pdf",
-          "document_id": "STIHL-DVS_STIHL-ZBA-ZBA-0458-432-9401-A_ZBA_03_01",
-          "source_host": "ssc.stihl.com",
-          "source_type": "OFFICIAL_STIHL_PDF",
-          "preferred_for_language": true,
-          "link_status": "OK",
-          "http_status": 200,
-          "checked_at": "2026-12-24T23:04:32.778Z"
-        },
-        {
-          "language": "de",
-          "language_label": "Deutsch",
-          "title": "STIHL FS 131.0, 131.0 R",
-          "date": "2026-11-13",
-          "url": "https://ssc.stihl.com/tsa/techdoc-documents/DVS_STIHL%2FZBA%2FZBA%2F0458-432-0001-A_ZBA_03_01.pdf",
-          "document_id": "STIHL-DVS_STIHL-ZBA-ZBA-0458-432-0001-A_ZBA_03_01",
-          "source_host": "ssc.stihl.com",
-          "source_type": "OFFICIAL_STIHL_PDF",
-          "preferred_for_language": true,
-          "link_status": "OK",
-          "http_status": 200,
-          "checked_at": "2026-12-24T23:04:32.712Z"
-        },
-        {
-          "language": "en",
-          "language_label": "English",
-          "title": "STIHL FS 131.0, 131.0 R",
-          "date": "2026-12-17",
-          "url": "https://ssc.stihl.com/tsa/techdoc-documents/DVS_STIHL%2FZBA%2FZBA%2F0458-432-8601-A_ZBA_04_01.pdf",
-          "document_id": "STIHL-DVS_STIHL-ZBA-ZBA-0458-432-8601-A_ZBA_04_01",
-          "source_host": "ssc.stihl.com",
-          "source_type": "OFFICIAL_STIHL_PDF",
-          "preferred_for_language": true,
-          "link_status": "OK",
-          "http_status": 200,
-          "checked_at": "2026-12-24T23:04:32.755Z"
-        }
-      ]
-    },
-    {
       "machine_id": "M267",
       "csv_row": 268,
       "csv_category": "Bosmaaiers & trimmers",
@@ -70443,35 +70959,6 @@
           "link_status": "OK",
           "http_status": 200,
           "checked_at": "2026-12-24T23:04:31.368Z"
-        }
-      ]
-    },
-    {
-      "machine_id": "M273",
-      "csv_row": 274,
-      "csv_category": "Bosmaaiers & trimmers",
-      "model_name": "FS 240.0",
-      "normalized_key": "FS2400",
-      "canonical_model_id": null,
-      "canonical_model_slug": null,
-      "canonical_model_name": null,
-      "page_exists": false,
-      "page_url": null,
-      "registry_only": true,
-      "links": [
-        {
-          "language": "nl",
-          "language_label": "Nederlands",
-          "title": "STIHL FS 240.0",
-          "date": "2026-12-17",
-          "url": "https://ssc.stihl.com/tsa/techdoc-documents/DVS_STIHL%2FZBA%2FZBA%2F0458-860-7602-A_ZBA_04_01.pdf",
-          "document_id": "STIHL-DVS_STIHL-ZBA-ZBA-0458-860-7602-A_ZBA_04_01",
-          "source_host": "ssc.stihl.com",
-          "source_type": "OFFICIAL_STIHL_PDF",
-          "preferred_for_language": true,
-          "link_status": "OK",
-          "http_status": 200,
-          "checked_at": "2026-12-24T23:04:39.745Z"
         }
       ]
     },
@@ -70659,35 +71146,6 @@
           "link_status": "OK",
           "http_status": 200,
           "checked_at": "2026-12-24T23:04:37.574Z"
-        }
-      ]
-    },
-    {
-      "machine_id": "M282",
-      "csv_row": 283,
-      "csv_category": "Bosmaaiers & trimmers",
-      "model_name": "FS 261.0",
-      "normalized_key": "FS2610",
-      "canonical_model_id": null,
-      "canonical_model_slug": null,
-      "canonical_model_name": null,
-      "page_exists": false,
-      "page_url": null,
-      "registry_only": true,
-      "links": [
-        {
-          "language": "nl",
-          "language_label": "Nederlands",
-          "title": "STIHL FS 261.0",
-          "date": "2026-07-29",
-          "url": "https://ssc.stihl.com/tsa/techdoc-documents/DVS_STIHL%2FZBA%2FZBA%2F0458-837-7602-A_ZBA_04_01.pdf",
-          "document_id": "STIHL-DVS_STIHL-ZBA-ZBA-0458-837-7602-A_ZBA_04_01",
-          "source_host": "ssc.stihl.com",
-          "source_type": "OFFICIAL_STIHL_PDF",
-          "preferred_for_language": true,
-          "link_status": "OK",
-          "http_status": 200,
-          "checked_at": "2026-12-24T23:04:39.319Z"
         }
       ]
     },
@@ -72512,63 +72970,6 @@
       ]
     },
     {
-      "machine_id": "M337",
-      "csv_row": 338,
-      "csv_category": "Bosmaaiers & trimmers",
-      "model_name": "FSA 120.0",
-      "normalized_key": "FSA1200",
-      "canonical_model_id": null,
-      "canonical_model_slug": null,
-      "canonical_model_name": null,
-      "page_exists": false,
-      "page_url": null,
-      "registry_only": true,
-      "links": [
-        {
-          "language": "nl",
-          "language_label": "Nederlands",
-          "title": "STIHL FSA 120.0",
-          "date": "2026-07-28",
-          "url": "https://ssc.stihl.com/tsa/techdoc-documents/DVS_STIHL%2FZBA%2FZBA%2F0458-028-9601-A_ZBA_05_01.pdf",
-          "document_id": "STIHL-DVS_STIHL-ZBA-ZBA-0458-028-9601-A_ZBA_05_01",
-          "source_host": "ssc.stihl.com",
-          "source_type": "OFFICIAL_STIHL_PDF",
-          "preferred_for_language": true,
-          "link_status": "OK",
-          "http_status": 200,
-          "checked_at": "2026-12-24T23:04:28.490Z"
-        },
-        {
-          "language": "de",
-          "language_label": "Deutsch",
-          "title": "STIHL FSA 120.0",
-          "date": "2026-07-28",
-          "url": "https://ssc.stihl.com/tsa/techdoc-documents/DVS_STIHL%2FZBA%2FZBA%2F0458-028-9601-A_ZBA_05_01.pdf",
-          "document_id": "STIHL-DVS_STIHL-ZBA-ZBA-0458-028-9601-A_ZBA_05_01",
-          "source_host": "ssc.stihl.com",
-          "source_type": "OFFICIAL_STIHL_PDF",
-          "preferred_for_language": true,
-          "link_status": "OK",
-          "http_status": 200,
-          "checked_at": "2026-12-24T23:04:28.490Z"
-        },
-        {
-          "language": "en",
-          "language_label": "English",
-          "title": "STIHL FSA 120.0",
-          "date": "2025-03-04",
-          "url": "https://ssc.stihl.com/tsa/techdoc-documents/DVS_STIHL%2FZBA%2FZBA%2F0458-028-8601-A_ZBA_05_01.pdf",
-          "document_id": "STIHL-DVS_STIHL-ZBA-ZBA-0458-028-8601-A_ZBA_05_01",
-          "source_host": "ssc.stihl.com",
-          "source_type": "OFFICIAL_STIHL_PDF",
-          "preferred_for_language": true,
-          "link_status": "OK",
-          "http_status": 200,
-          "checked_at": "2026-12-24T23:04:28.387Z"
-        }
-      ]
-    },
-    {
       "machine_id": "M338",
       "csv_row": 339,
       "csv_category": "Bosmaaiers & trimmers",
@@ -72808,63 +73209,6 @@
           "link_status": "OK",
           "http_status": 200,
           "checked_at": "2026-12-24T23:04:36.300Z"
-        }
-      ]
-    },
-    {
-      "machine_id": "M345",
-      "csv_row": 346,
-      "csv_category": "Bosmaaiers & trimmers",
-      "model_name": "FSA 200.0",
-      "normalized_key": "FSA2000",
-      "canonical_model_id": null,
-      "canonical_model_slug": null,
-      "canonical_model_name": null,
-      "page_exists": false,
-      "page_url": null,
-      "registry_only": true,
-      "links": [
-        {
-          "language": "nl",
-          "language_label": "Nederlands",
-          "title": "STIHL FSA 200.0",
-          "date": "2026-11-20",
-          "url": "https://ssc.stihl.com/tsa/techdoc-documents/DVS_STIHL%2FZBA%2FZBA%2F0458-040-9601-A_ZBA_04_01.pdf",
-          "document_id": "STIHL-DVS_STIHL-ZBA-ZBA-0458-040-9601-A_ZBA_04_01",
-          "source_host": "ssc.stihl.com",
-          "source_type": "OFFICIAL_STIHL_PDF",
-          "preferred_for_language": true,
-          "link_status": "OK",
-          "http_status": 200,
-          "checked_at": "2026-12-24T23:04:28.800Z"
-        },
-        {
-          "language": "de",
-          "language_label": "Deutsch",
-          "title": "STIHL FSA 200.0",
-          "date": "2026-11-20",
-          "url": "https://ssc.stihl.com/tsa/techdoc-documents/DVS_STIHL%2FZBA%2FZBA%2F0458-040-9601-A_ZBA_04_01.pdf",
-          "document_id": "STIHL-DVS_STIHL-ZBA-ZBA-0458-040-9601-A_ZBA_04_01",
-          "source_host": "ssc.stihl.com",
-          "source_type": "OFFICIAL_STIHL_PDF",
-          "preferred_for_language": true,
-          "link_status": "OK",
-          "http_status": 200,
-          "checked_at": "2026-12-24T23:04:28.800Z"
-        },
-        {
-          "language": "en",
-          "language_label": "English",
-          "title": "STIHL FSA 200.0",
-          "date": "2026-11-20",
-          "url": "https://ssc.stihl.com/tsa/techdoc-documents/DVS_STIHL%2FZBA%2FZBA%2F0458-040-8601-A_ZBA_05_01.pdf",
-          "document_id": "STIHL-DVS_STIHL-ZBA-ZBA-0458-040-8601-A_ZBA_05_01",
-          "source_host": "ssc.stihl.com",
-          "source_type": "OFFICIAL_STIHL_PDF",
-          "preferred_for_language": true,
-          "link_status": "OK",
-          "http_status": 200,
-          "checked_at": "2026-12-24T23:04:28.789Z"
         }
       ]
     },
@@ -75090,120 +75434,6 @@
       ]
     },
     {
-      "machine_id": "M449",
-      "csv_row": 450,
-      "csv_category": "Heggensnoeiers & hochentasters",
-      "model_name": "HTA 150.0",
-      "normalized_key": "HTA1500",
-      "canonical_model_id": null,
-      "canonical_model_slug": null,
-      "canonical_model_name": null,
-      "page_exists": false,
-      "page_url": null,
-      "registry_only": true,
-      "links": [
-        {
-          "language": "nl",
-          "language_label": "Nederlands",
-          "title": "STIHL HTA 150.0, 160.0",
-          "date": "2023-07-25",
-          "url": "https://ssc.stihl.com/tsa/techdoc-documents/DVS_STIHL%2FZBA%2FZBA%2F0458-038-9601-A_ZBA_01_01.pdf",
-          "document_id": "STIHL-DVS_STIHL-ZBA-ZBA-0458-038-9601-A_ZBA_01_01",
-          "source_host": "ssc.stihl.com",
-          "source_type": "OFFICIAL_STIHL_PDF",
-          "preferred_for_language": true,
-          "link_status": "OK",
-          "http_status": 200,
-          "checked_at": "2026-12-24T23:04:28.673Z"
-        },
-        {
-          "language": "de",
-          "language_label": "Deutsch",
-          "title": "STIHL HTA 150.0, 160.0",
-          "date": "2025-09-23",
-          "url": "https://ssc.stihl.com/tsa/techdoc-documents/DVS_STIHL%2FZBA%2FZBA%2F0458-038-9602-A_ZBA_03_01.pdf",
-          "document_id": "STIHL-DVS_STIHL-ZBA-ZBA-0458-038-9602-A_ZBA_03_01",
-          "source_host": "ssc.stihl.com",
-          "source_type": "OFFICIAL_STIHL_PDF",
-          "preferred_for_language": true,
-          "link_status": "OK",
-          "http_status": 200,
-          "checked_at": "2026-12-24T23:04:28.676Z"
-        },
-        {
-          "language": "en",
-          "language_label": "English",
-          "title": "STIHL HTA 150.0, 160.0",
-          "date": "2025-04-14",
-          "url": "https://ssc.stihl.com/tsa/techdoc-documents/DVS_STIHL%2FZBA%2FZBA%2F0458-038-8601-A_ZBA_03_01.pdf",
-          "document_id": "STIHL-DVS_STIHL-ZBA-ZBA-0458-038-8601-A_ZBA_03_01",
-          "source_host": "ssc.stihl.com",
-          "source_type": "OFFICIAL_STIHL_PDF",
-          "preferred_for_language": true,
-          "link_status": "OK",
-          "http_status": 200,
-          "checked_at": "2026-12-24T23:04:28.670Z"
-        }
-      ]
-    },
-    {
-      "machine_id": "M450",
-      "csv_row": 451,
-      "csv_category": "Heggensnoeiers & hochentasters",
-      "model_name": "HTA 160.0",
-      "normalized_key": "HTA1600",
-      "canonical_model_id": null,
-      "canonical_model_slug": null,
-      "canonical_model_name": null,
-      "page_exists": false,
-      "page_url": null,
-      "registry_only": true,
-      "links": [
-        {
-          "language": "nl",
-          "language_label": "Nederlands",
-          "title": "STIHL HTA 150.0, 160.0",
-          "date": "2025-09-23",
-          "url": "https://ssc.stihl.com/tsa/techdoc-documents/DVS_STIHL%2FZBA%2FZBA%2F0458-038-9602-A_ZBA_03_01.pdf",
-          "document_id": "STIHL-DVS_STIHL-ZBA-ZBA-0458-038-9602-A_ZBA_03_01",
-          "source_host": "ssc.stihl.com",
-          "source_type": "OFFICIAL_STIHL_PDF",
-          "preferred_for_language": true,
-          "link_status": "OK",
-          "http_status": 200,
-          "checked_at": "2026-12-24T23:04:28.676Z"
-        },
-        {
-          "language": "de",
-          "language_label": "Deutsch",
-          "title": "STIHL HTA 150.0, 160.0",
-          "date": "2025-09-23",
-          "url": "https://ssc.stihl.com/tsa/techdoc-documents/DVS_STIHL%2FZBA%2FZBA%2F0458-038-9602-A_ZBA_03_01.pdf",
-          "document_id": "STIHL-DVS_STIHL-ZBA-ZBA-0458-038-9602-A_ZBA_03_01",
-          "source_host": "ssc.stihl.com",
-          "source_type": "OFFICIAL_STIHL_PDF",
-          "preferred_for_language": true,
-          "link_status": "OK",
-          "http_status": 200,
-          "checked_at": "2026-12-24T23:04:28.676Z"
-        },
-        {
-          "language": "en",
-          "language_label": "English",
-          "title": "STIHL HTA 150.0, 160.0",
-          "date": "2025-04-14",
-          "url": "https://ssc.stihl.com/tsa/techdoc-documents/DVS_STIHL%2FZBA%2FZBA%2F0458-038-8601-A_ZBA_03_01.pdf",
-          "document_id": "STIHL-DVS_STIHL-ZBA-ZBA-0458-038-8601-A_ZBA_03_01",
-          "source_host": "ssc.stihl.com",
-          "source_type": "OFFICIAL_STIHL_PDF",
-          "preferred_for_language": true,
-          "link_status": "OK",
-          "http_status": 200,
-          "checked_at": "2026-12-24T23:04:28.670Z"
-        }
-      ]
-    },
-    {
       "machine_id": "M451",
       "csv_row": 452,
       "csv_category": "Heggensnoeiers & hochentasters",
@@ -75673,49 +75903,6 @@
           "link_status": "OK",
           "http_status": 200,
           "checked_at": "2026-12-24T23:04:29.144Z"
-        }
-      ]
-    },
-    {
-      "machine_id": "M479",
-      "csv_row": 480,
-      "csv_category": "Bladblazers & bladzuigers",
-      "model_name": "BGA 250.0",
-      "normalized_key": "BGA2500",
-      "canonical_model_id": null,
-      "canonical_model_slug": null,
-      "canonical_model_name": null,
-      "page_exists": false,
-      "page_url": null,
-      "registry_only": true,
-      "links": [
-        {
-          "language": "nl",
-          "language_label": "Nederlands",
-          "title": "STIHL BGA 250.0",
-          "date": "2026-05-13",
-          "url": "https://ssc.stihl.com/tsa/techdoc-documents/DVS_STIHL%2FZBA%2FZBA%2F0458-056-9601-A_ZBA_05_01.pdf",
-          "document_id": "STIHL-DVS_STIHL-ZBA-ZBA-0458-056-9601-A_ZBA_05_01",
-          "source_host": "ssc.stihl.com",
-          "source_type": "OFFICIAL_STIHL_PDF",
-          "preferred_for_language": true,
-          "link_status": "OK",
-          "http_status": 200,
-          "checked_at": "2026-12-24T23:04:29.108Z"
-        },
-        {
-          "language": "de",
-          "language_label": "Deutsch",
-          "title": "STIHL BGA 250.0",
-          "date": "2026-05-19",
-          "url": "https://ssc.stihl.com/tsa/techdoc-documents/DVS_STIHL%2FZBA%2FZBA%2F0458-056-9801-A_ZBA_05_01.pdf",
-          "document_id": "STIHL-DVS_STIHL-ZBA-ZBA-0458-056-9801-A_ZBA_05_01",
-          "source_host": "ssc.stihl.com",
-          "source_type": "OFFICIAL_STIHL_PDF",
-          "preferred_for_language": true,
-          "link_status": "OK",
-          "http_status": 200,
-          "checked_at": "2026-12-24T23:04:29.139Z"
         }
       ]
     },

@@ -318,6 +318,7 @@ export function renderPublicPassportHtml(record, database = {}, baseUrl = 'https
         </div>
       </div>
       <p class="text-[11px] text-gray-400">${escapeHtml(evidenceStatuses.stopHeling.disclaimer)} Referentie: <a href="https://www.stopheling.nl/" target="_blank" rel="noopener noreferrer" class="underline text-blue-300">https://www.stopheling.nl/</a></p>
+      <p class="text-[11px] text-gray-500" data-public-passport-manual-scope-note="true">Een officiële STIHL-handleiding bevestigt alleen model- en technische gegevens. Zij verifieert nooit serienummer, productiejaar of eigendom.</p>
     </section>
 
     <!-- Verified Factory Technical Specifications -->
