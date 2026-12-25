@@ -1,0 +1,93 @@
+{
+  "schema_version": "wave10j-recovery-publication-v1",
+  "generated_at": "2026-12-25T00:09:34.122Z",
+  "code_release": {
+    "pr": 502,
+    "head": "bddb4b13b74cff86c078544ed4132bfeafb32108",
+    "ci_run_id": 51689296795,
+    "ci_result": "10/10 SUCCESS",
+    "ci_checked_at": "2026-12-24T23:56Z",
+    "squash": "ef37c8bcfc58bfbc55dd4ddbecf67c90c0913914",
+    "merged_at": "2026-12-24T23:56:24Z",
+    "production_deployed_at": "2026-12-24T23:58:16.785Z",
+    "main_ci_run_id": 51689959922,
+    "main_ci_result": "SUCCESS",
+    "main_ci_completed_at": "2026-12-25T00:01:11Z"
+  },
+  "recovery_dispatch": {
+    "run_id": 51690205322,
+    "event": "workflow_dispatch",
+    "ref": "main",
+    "head_sha": "ef37c8bcfc58bfbc55dd4ddbecf67c90c0913914",
+    "created_at": "2026-12-24T23:58:32Z",
+    "completed_at": "2026-12-25T00:07:07Z",
+    "conclusion": "success",
+    "mode": "RECOVERY",
+    "live_api_calls": 0,
+    "recover_run_ids": [
+      "50082599021",
+      "50265779220",
+      "50477106541",
+      "50636552915",
+      "50762641525",
+      "51099797347",
+      "51288684707",
+      "51547521458"
+    ]
+  },
+  "recovery_publication": {
+    "pr": 503,
+    "head": "043dae6f926e86bce3aae4f0e8fa247a35e00f35",
+    "ci_result": "10/10 SUCCESS",
+    "merged_at": "2026-12-25T00:04:32Z",
+    "squash": "7621c2864fb6955b5d7ad76bd18fe11657bd51c9",
+    "production_deployed_at": "2026-12-25T00:06:34.404Z",
+    "files_changed": [
+      "data/affiliate/ebay_offers.json",
+      "data/affiliate/ebay_daily_run_ledger.json",
+      "output/dual-market/EBAY_DAILY_RUN_OUTCOME.json"
+    ],
+    "generated_outputs_removed": [
+      "output/dual-market/DUAL_MARKET_REPORT.json",
+      "output/dual-market/DAILY_COMMERCIAL_REPORT.md",
+      "output/dual-market/COMMERCIAL_SEARCH_QUEUES.json"
+    ],
+    "generated_outputs_note": "Oude run-gebonden rapportbestanden zijn in de recovery-PR verwijderd; de volgende commerciële dagrun genereert ze opnieuw."
+  },
+  "repo_merge_verification": {
+    "offers_before": 12794,
+    "offers_after": 12821,
+    "added_active_ebay_de": 27,
+    "unique_parts_added": 26,
+    "removed": 0,
+    "changed": 845,
+    "de_evidence_losses": 0,
+    "nl_evidence_losses": 0,
+    "priority_8_all_de_buyable": true
+  },
+  "production_after": {
+    "active_offers_total": 18904,
+    "amazon_active_offers_count": 3600,
+    "ebay_active_offers_count": 15304,
+    "unique_parts_count": 8426,
+    "nl_unique_parts_count": 7731,
+    "de_unique_parts_count": 4541,
+    "both_markets_parts_count": 3846,
+    "nl_only_parts_count": 3885,
+    "de_only_parts_count": 695,
+    "ebay_de_offers": 4598,
+    "ebay_nl_offers": 9237,
+    "ebay_published_direct_offers": 13835,
+    "new_de_buyable_parts": 24,
+    "new_unique_buyable_parts": 0,
+    "priority_8_de_pages_with_de_link": 8,
+    "database_monitor_failed_runs": 8,
+    "api_calls_recovery": 0
+  },
+  "dayrun_25dec": {
+    "status": "PENDING_NOT_YET_OBSERVABLE",
+    "checked_at": "2026-12-25T00:09:34.122Z",
+    "next_cron_utc": "2026-12-25T08:30:00.000Z",
+    "duplicate_commercial_batch_started": false
+  }
+}
