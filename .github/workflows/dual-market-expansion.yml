@@ -447,6 +447,81 @@ jobs:
             echo "No merged publication report; outcome remains pending."
           fi
 
+      # Wave 10L: the merged PR was created before publication finished, so its
+      # ledger snapshot still says RELEASE_PENDING. Persist the confirmed
+      # PUBLISHED outcome back to main through a metadata-only follow-up PR.
+      # This step never runs eBay discovery and never starts a new batch.
+      - name: Persist published run outcome to main (metadata-only)
+        if: steps.daily_guard.outputs.should_run == 'true' && steps.daily_guard.outputs.mode != 'AUDIT' && (github.event_name == 'schedule' || inputs.create_pr) && success()
+        env:
+          APP_TOKEN: ${{ steps.app_token_release.outputs.token || steps.app_token.outputs.token }}
+          PAT_TOKEN: ${{ secrets.AUTONOMOUS_PR_TOKEN }}
+          GH_TOKEN: ${{ steps.app_token_release.outputs.token || steps.app_token.outputs.token || secrets.AUTONOMOUS_PR_TOKEN || github.token }}
+        run: |
+          set -Eeuo pipefail
+          if git diff --quiet -- data/affiliate/ebay_daily_run_ledger.json output/dual-market/EBAY_DAILY_RUN_OUTCOME.json; then
+            echo "No changed publication outcome to persist."
+            exit 0
+          fi
+          node --input-type=module -e "import {loadDailyRunLedger,getDailyRunLedgerPath,COMPLETED_COMMERCIAL_OUTCOMES} from './src/affiliate/DailyRunLedger.js';const l=loadDailyRunLedger(getDailyRunLedgerPath(process.env));const ok=l.records.some(r=>COMPLETED_COMMERCIAL_OUTCOMES.includes(r.outcome)&&r.publication_status==='PUBLISHED');if(!ok){console.error('No PUBLISHED completed commercial outcome in ledger; refusing to persist.');process.exit(3);}"
+          TMP_OUT="${RUNNER_TEMP:-/tmp}/published-outcome"
+          rm -rf "$TMP_OUT"
+          mkdir -p "$TMP_OUT/data/affiliate" "$TMP_OUT/output/dual-market"
+          cp data/affiliate/ebay_daily_run_ledger.json "$TMP_OUT/data/affiliate/ebay_daily_run_ledger.json"
+          cp output/dual-market/EBAY_DAILY_RUN_OUTCOME.json "$TMP_OUT/output/dual-market/EBAY_DAILY_RUN_OUTCOME.json"
+          git checkout -- data/affiliate/ebay_daily_run_ledger.json output/dual-market/EBAY_DAILY_RUN_OUTCOME.json
+          git fetch origin main
+          BRANCH="automation/daily-run-outcome-${GITHUB_RUN_ID}"
+          git checkout -B "$BRANCH" origin/main
+          cp "$TMP_OUT/data/affiliate/ebay_daily_run_ledger.json" data/affiliate/ebay_daily_run_ledger.json
+          cp "$TMP_OUT/output/dual-market/EBAY_DAILY_RUN_OUTCOME.json" output/dual-market/EBAY_DAILY_RUN_OUTCOME.json
+          git add data/affiliate/ebay_daily_run_ledger.json output/dual-market/EBAY_DAILY_RUN_OUTCOME.json
+          if git diff --cached --quiet; then
+            echo "Publication outcome already registered on main."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "chore(ebay): vastgelegde publicatie-uitkomst dagrun ${GITHUB_RUN_ID} (#${GITHUB_RUN_NUMBER})"
+          HAS_CUSTOM_TOKEN="false"
+          if [ -n "${APP_TOKEN:-}" ] || [ -n "${PAT_TOKEN:-}" ]; then
+            HAS_CUSTOM_TOKEN="true"
+            git config --unset-all http.https://github.com/.extraheader || true
+            git remote set-url origin "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          fi
+          git push -u origin "$BRANCH" --force-with-lease
+          PR_NUMBER=$(gh pr list --repo "$GITHUB_REPOSITORY" --head "$BRANCH" --state open --json number --jq '.[0].number // empty' || true)
+          if [ -z "$PR_NUMBER" ]; then
+            PR_BODY=$(printf '%s\n' \
+              'Legt de bevestigde publicatie-uitkomst van de dagrun vast in het ledger en in EBAY_DAILY_RUN_OUTCOME.json.' \
+              '' \
+              '- Alleen metadata; geen nieuwe eBay-calls, geen nieuwe commerciële batch.' \
+              '- Bevestigd door squash-merge en productievalidatie van de eerdere dagrun-PR.' \
+              '- Geen Codex Review.')
+            PR_URL=$(gh pr create \
+              --base main \
+              --head "$BRANCH" \
+              --title "chore(ebay): publicatie-uitkomst dagrun ${GITHUB_RUN_ID} vastleggen" \
+              --body "$PR_BODY")
+            PR_NUMBER=$(echo "$PR_URL" | grep -oE '[0-9]+$' || true)
+          fi
+          [ -n "$PR_NUMBER" ] || { echo "::error::Failed to create or resolve outcome PR for $BRANCH"; exit 1; }
+          HEAD_SHA=$(git rev-parse HEAD)
+          if [ "$HAS_CUSTOM_TOKEN" != "true" ]; then
+            gh workflow run ci.yml --repo "$GITHUB_REPOSITORY" --ref "$BRANCH" || true
+          fi
+          HELPER_STATUS=0
+          node scripts/wave8n_automerge_helper.mjs \
+            --repo="$GITHUB_REPOSITORY" \
+            --pr="$PR_NUMBER" \
+            --sha="$HEAD_SHA" \
+            --auto-merge="true" \
+            --out="output/dual-market/AUTONOMOUS_LEDGER_RELEASE_REPORT.json" || HELPER_STATUS=$?
+          if [ "$HELPER_STATUS" -ne 0 ]; then
+            echo "::error::Publication outcome follow-up PR #${PR_NUMBER} was not merged cleanly."
+            exit "$HELPER_STATUS"
+          fi
+
       - name: Upload autonomous release report artifact
         if: steps.daily_guard.outputs.should_run == 'true' && always()
         uses: actions/upload-artifact@v4

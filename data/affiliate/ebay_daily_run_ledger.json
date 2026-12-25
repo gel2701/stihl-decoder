@@ -1,6 +1,6 @@
 {
   "schema_version": "wave10b-ebay-daily-run-ledger-v1",
-  "updated_at": "2026-12-25T09:06:55.452Z",
+  "updated_at": "2026-12-25T15:46:04.986Z",
   "note": "Durable outcome per eBay quota window. A commercial day run is only complete on COMMERCIAL_RUN_COMPLETED or COMMERCIAL_RUN_COMPLETED_NO_NEW_OFFERS.",
   "records": [
     {
@@ -294,9 +294,9 @@
     {
       "window_start_utc": "2026-12-25T08:00:00.000Z",
       "run_id": "51758446258",
-      "outcome": "RELEASE_PENDING",
+      "outcome": "COMMERCIAL_RUN_COMPLETED",
       "recorded_at": "2026-12-25T09:06:55.452Z",
-      "updated_at": "2026-12-25T09:06:55.452Z",
+      "updated_at": "2026-12-25T15:46:04.986Z",
       "live_api_calls": 1341,
       "active_offers_before": 12821,
       "active_offers_after": 12948,
@@ -308,11 +308,11 @@
       "shipping_confirmations_nl_to_de": 0,
       "shipping_confirmations_de_to_nl": 0,
       "discovery_status": "COMPLETED",
-      "publication_status": "PENDING",
+      "publication_status": "PUBLISHED",
       "mode": "COMMERCIAL",
-      "reason": "MISSED_OR_PENDING_DAILY_RUN",
+      "reason": "PUBLISHED",
       "branch": "main",
-      "pr_number": null,
+      "pr_number": 509,
       "event_name": "workflow_dispatch"
     }
   ]

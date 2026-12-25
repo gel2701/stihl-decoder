@@ -1,0 +1,167 @@
+{
+  "schema_version": "wave10l-amazon-alignment-v1",
+  "generated_at": "2026-12-25T15:51:51.020Z",
+  "owner": "Agent 1",
+  "handover_source": "output/wave10k/wave10k_amazon_handover.json",
+  "handover_status": "HANDED_OVER_PENDING_AGENT1_PROCESSING",
+  "alignment_confirmed_with_agent1_scope": {
+    "agent1_remains_owner": "Amazon matching, Two-Gate, Route A/B/C and Amazon production activation stay with Agent 1.",
+    "agent2_does_not_mutate_amazon": true,
+    "creators_api_required": false,
+    "creators_api_used": false,
+    "evidence_conditions_unchanged": true,
+    "route_a_b_c_unchanged": true,
+    "compatibility_first_preserved": true,
+    "activation_first_preserved": true,
+    "two_gate_preserved": true
+  },
+  "priority": {
+    "class": "WITHOUT_ANY_BUY_OPTION",
+    "rows": 28,
+    "unique_parts": 14,
+    "parts_state_in_production": [
+      {
+        "part_number": "42410074100",
+        "still_without_any_buy_option": true,
+        "marketplace_by_part": null
+      },
+      {
+        "part_number": "11480302015",
+        "still_without_any_buy_option": true,
+        "marketplace_by_part": null
+      },
+      {
+        "part_number": "42827900301",
+        "still_without_any_buy_option": true,
+        "marketplace_by_part": null
+      },
+      {
+        "part_number": "11330201200",
+        "still_without_any_buy_option": true,
+        "marketplace_by_part": null
+      },
+      {
+        "part_number": "11480201205",
+        "still_without_any_buy_option": true,
+        "marketplace_by_part": null
+      },
+      {
+        "part_number": "41470074102",
+        "still_without_any_buy_option": true,
+        "marketplace_by_part": null
+      },
+      {
+        "part_number": "42441202300",
+        "still_without_any_buy_option": true,
+        "marketplace_by_part": null
+      },
+      {
+        "part_number": "48117003401",
+        "still_without_any_buy_option": true,
+        "marketplace_by_part": null
+      },
+      {
+        "part_number": "48127106059",
+        "still_without_any_buy_option": true,
+        "marketplace_by_part": null
+      },
+      {
+        "part_number": "49505100301",
+        "still_without_any_buy_option": true,
+        "marketplace_by_part": null
+      },
+      {
+        "part_number": "11484007100",
+        "still_without_any_buy_option": true,
+        "marketplace_by_part": null
+      },
+      {
+        "part_number": "41281400601",
+        "still_without_any_buy_option": true,
+        "marketplace_by_part": null
+      },
+      {
+        "part_number": "61517042130",
+        "still_without_any_buy_option": true,
+        "marketplace_by_part": null
+      },
+      {
+        "part_number": "00883421006",
+        "still_without_any_buy_option": true,
+        "marketplace_by_part": null
+      }
+    ],
+    "parts_still_without_any_buy_option": 14,
+    "actual_agent1_activations_measured": 0
+  },
+  "handover_totals": {
+    "rows": 147,
+    "unique_parts": 56,
+    "without_any_buy_option": {
+      "rows": 28,
+      "unique_parts": 14,
+      "parts": [
+        "42410074100",
+        "11480302015",
+        "42827900301",
+        "11330201200",
+        "11480201205",
+        "41470074102",
+        "42441202300",
+        "48117003401",
+        "48127106059",
+        "49505100301",
+        "11484007100",
+        "41281400601",
+        "61517042130",
+        "00883421006"
+      ]
+    },
+    "without_any_buy_option_enrichment": {
+      "rows": 28,
+      "unique_parts": 14,
+      "rows_with_any_enrichment": 27,
+      "rows_with_identity_evidence": 28,
+      "rows_with_alternative_asins": 13,
+      "alternative_asins_total": 85,
+      "alternative_asins_added": 16,
+      "rows_with_delivery_nl": 16,
+      "rows_with_delivery_de": 0,
+      "rows_with_brand_evidence": 27,
+      "rows_with_verified_brand": 27,
+      "rows_with_official_documentation": 1,
+      "rows_with_fitment_models": 27,
+      "rows_with_fitment_evidence": 0,
+      "rows_with_documentary_fitments": 0,
+      "rows_with_supersessions": 0,
+      "rows_with_registry_observations": 0,
+      "rows_with_archive_recovery": 16,
+      "evidence_missing_before": {
+        "MANUFACTURER_PART_NUMBER": 28,
+        "GTIN": 25,
+        "INDEPENDENT_EVIDENCE_URL": 22,
+        "DELIVERY_NL": 12,
+        "DELIVERY_DE": 28,
+        "BRAND": 1
+      },
+      "evidence_missing_after": {
+        "MANUFACTURER_PART_NUMBER": 28,
+        "GTIN": 25,
+        "INDEPENDENT_EVIDENCE_URL": 22,
+        "DELIVERY_NL": 12,
+        "DELIVERY_DE": 28,
+        "BRAND": 1
+      }
+    }
+  },
+  "production_measurement": {
+    "amazon_active_offers_before": 3600,
+    "amazon_active_offers_after": 3600,
+    "amazon_active_offers_delta": 0,
+    "amazon_unique_parts_after": 2180,
+    "amazon_unique_parts_delta": 0,
+    "measured_amazon_activations": 0,
+    "wording": "0 measured Agent 1 Amazon activations; the handover is registered and the 14 priority parts still have no buy option. Agent 1 must process the handover; Agent 2 cannot activate Amazon links."
+  },
+  "requested_from_agent1": "Prioritise actual activation of the 28 candidate rows for the 14 parts without any buy option under the existing evidence conditions; no Creators API and no change to Two-Gate, Route A/B/C, Compatibility First or Activation First."
+}

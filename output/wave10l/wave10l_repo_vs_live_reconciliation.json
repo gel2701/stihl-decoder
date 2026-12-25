@@ -1,0 +1,102 @@
+{
+  "schema_version": "wave10l-repo-live-reconciliation-v1",
+  "generated_at": "2026-12-25T15:51:51.020Z",
+  "repository_growth": {
+    "commit_before": "1c6156c21fadd7c0df74a662dfbed91a374922c4",
+    "commit_after": "a0e3632fa2ebe5379ff81e73d6920ad59d31080e",
+    "offers_before": 12821,
+    "offers_after": 12948,
+    "net_new_rows": 127,
+    "new_row_keys": 127,
+    "removed_row_keys": 0,
+    "new_rows_by_marketplace": {
+      "EBAY_DE": 125,
+      "EBAY_NL": 2
+    },
+    "new_distinct_item_ids": 127,
+    "brand_new_item_ids": 124,
+    "cross_market_rows_on_existing_item_ids": 3,
+    "cross_market_examples": [
+      {
+        "part_number": "42827004108",
+        "marketplace": "EBAY_DE",
+        "item_id": "v1|256964798509|0"
+      },
+      {
+        "part_number": "07838302000",
+        "marketplace": "EBAY_DE",
+        "item_id": "v1|401471620584|674505124714"
+      },
+      {
+        "part_number": "11230203033",
+        "marketplace": "EBAY_DE",
+        "item_id": "v1|275964327226|0"
+      }
+    ]
+  },
+  "live_growth": {
+    "baseline_measured_at": "2026-12-25T00:40:46.113Z",
+    "baseline_commit": "fce9ca3ed596458c92a12879798807814cae379b",
+    "after_pr509_live_ebay_active": 15423,
+    "after_pr509_measured_at": "2026-12-25T15:49:12.039Z",
+    "after_pr509_commit": "95d4604c",
+    "ebay_active_before": 15304,
+    "ebay_active_delta": 119,
+    "active_offers_total_delta": 119,
+    "unique_buyable_delta": 10,
+    "first_de_links": 106,
+    "first_nl_links": 2,
+    "new_unique_buyable_parts": 10,
+    "decomposition": {
+      "new_buy_link_offers": 108,
+      "additional_offers_on_parts_with_buy_link": 11,
+      "total_live_net_new_offers": 119,
+      "new_unique_parts_included_in_108": 10
+    }
+  },
+  "explanation_repo_127_vs_live_119": {
+    "difference": 8,
+    "reason": "The committed archive is not the complete production store. Production runs from a persistent disk store that already contained more offers than the committed archive. EbayStoreBootstrap.reconcileEbayStoreFromArchive() is add-only and inserts a record only when its composite key (item_id, marketplace, part_number) is missing. Of the 127 new archive rows, 8 were already present in the persistent store, so 119 became net new live ACTIVE offers.",
+    "archive_vs_live_gap_before": 2483,
+    "archive_vs_live_gap_after": 2475,
+    "gap_change": -8,
+    "skipped_as_already_present_in_persistent_store": 8,
+    "precedent": "scripts/phase125_reconcile_phase124.mjs and PHASE125_EBAY_DUAL_MARKET_WAVE5_REPORT.md document the same persistent-store plus add-only archive reconciliation.",
+    "not_lost_or_duplicate": true
+  },
+  "coverage_703_discrepancy": {
+    "measured_before_fix": {
+      "store_unique_parts_with_buy_option": 8436,
+      "published_unique_parts_with_buy_option": 7733,
+      "country_union_unique_parts": 8436,
+      "discrepancy_parts": 703
+    },
+    "root_cause": "published_unique_parts_with_buy_option used selectPublishableEbayOffer() without a market, which defaults to the NL publication gate (confirmedToNl). That counts the NL market union (7.733) while country_union_unique_parts counts the union of NL and DE deliverable buy links (8.436). The 703-part difference is exactly the DE-only parts, and all 703 are source marketplace ebay.de only, with no Amazon link.",
+    "reproduction": {
+      "store_unique_parts_with_buy_option": 8436,
+      "published_before_fix": 7733,
+      "country_union_unique_parts": 8436,
+      "discrepancy_parts": 703,
+      "de_only_parts": 703,
+      "de_only_with_ebay_de_source": 703,
+      "de_only_with_amazon_source": 0,
+      "nl_unique_parts": 7733,
+      "de_unique_parts": 4647,
+      "both_countries_unique_parts": 3944
+    },
+    "fix": {
+      "file": "src/databaseMonitor.js",
+      "function": "collectDatabaseMonitorStats",
+      "change": "publishedBuyableParts now uses the union of publishable eBay rows for market NL and market DE (selectPublishableMarketEbayRows(..., \"NL\"/\"DE\")) plus active Amazon parts. The publication count is measured on the same country basis as country_union_unique_parts.",
+      "automerge_helper": "scripts/wave8n_automerge_helper.mjs falls back to store_unique_parts_with_buy_option if the published field is missing.",
+      "expected_after_deploy": {
+        "published_unique_parts_with_buy_option": 8436,
+        "country_union_unique_parts": 8436,
+        "discrepancy_parts": 0
+      },
+      "actual_after_deploy": null
+    },
+    "measurement_error_corrected": true,
+    "no_evidence_gate_weakened": true
+  }
+}

@@ -35,6 +35,15 @@ export const COMMERCIAL_QUEUE_WEIGHTS = Object.freeze({
   EXTRA_OFFER: 0.05
 });
 
+// Wave 10L: the successful German gap route must never crowd out the search
+// for parts without any buy link. When enough NO_BUY_LINK candidates are
+// available, this share of the batch budget is reserved for that route.
+export const NO_BUY_LINK_MINIMUM_SHARE = 0.40;
+// A NO_BUY_LINK part is searched in both markets (NL + DE), so one part costs
+// about two Browse calls. This converts the reserved share into a candidate
+// requirement before the floor is applied.
+export const NO_BUY_LINK_ESTIMATED_CALLS_PER_PART = 2;
+
 export const DEFAULT_COVERAGE_COOLDOWN_DAYS = 3;
 
 function modelKey(value) {
@@ -409,12 +418,57 @@ export function settlePhaseBudget({ plannedCalls = 0, carryBudget = 0, usedCalls
  * route performance (new NL/DE buy links per Browse call) shifts budget toward
  * routes that actually render. A floor keeps every route explorable.
  */
+/**
+ * Projects normalised raw route weights onto a simplex with lower bounds.
+ * Routes below their minimum are fixed at that minimum; the remaining share is
+ * distributed proportionally over the unconstrained routes. This keeps the
+ * measured yield ordering intact while a hard floor protects a route.
+ */
+function projectWeightsOntoMinimums(rawWeights, names, minimums) {
+  const minFor = (name) => Math.max(0, Math.min(1, Number(minimums?.[name]) || 0));
+  const rawFor = (name) => Math.max(0, Number(rawWeights?.[name]) || 0);
+  const minSum = names.reduce((sum, name) => sum + minFor(name), 0);
+  if (minSum >= 1) {
+    return Object.fromEntries(names.map(name => [name, minFor(name) / (minSum || 1)]));
+  }
+  const fixed = new Map();
+  let free = [...names];
+  let remaining = 1;
+  while (free.length > 0) {
+    const freeSum = free.reduce((sum, name) => sum + rawFor(name), 0);
+    const proposed = {};
+    for (const name of free) {
+      proposed[name] = freeSum > 0
+        ? (rawFor(name) / freeSum) * remaining
+        : remaining / free.length;
+    }
+    const below = free.filter(name => proposed[name] < minFor(name) - 1e-12);
+    if (below.length === 0) {
+      for (const name of free) fixed.set(name, proposed[name]);
+      break;
+    }
+    for (const name of below) {
+      fixed.set(name, minFor(name));
+      remaining -= minFor(name);
+    }
+    free = free.filter(name => !fixed.has(name));
+    if (remaining <= 0) {
+      return Object.fromEntries(names.map(name => [name, minFor(name) / (minSum || 1)]));
+    }
+  }
+  const total = names.reduce((sum, name) => sum + (fixed.get(name) || 0), 0) || 1;
+  return Object.fromEntries(names.map(name => [name, (fixed.get(name) || 0) / total]));
+}
+
 export function computeMeasuredRouteWeights({
   baselineWeights = COMMERCIAL_QUEUE_WEIGHTS,
   routePerformance = {},
   priorCalls = 200,
   priorYield = 0.03,
-  floor = 0.02
+  floor = 0.02,
+  minimumRouteShares = {},
+  availableCandidates = null,
+  minimumShareCandidateRequirements = {}
 } = {}) {
   const names = Object.keys(baselineWeights || {});
   const baselineSum = names.reduce((sum, name) => sum + Math.max(0, Number(baselineWeights[name]) || 0), 0);
@@ -425,6 +479,7 @@ export function computeMeasuredRouteWeights({
   const prior = Math.max(1, Number(priorCalls) || 200);
   const baselineYield = Math.max(0.001, Number(priorYield) || 0.03);
   const minShare = Math.max(0, Math.min(0.5, Number(floor) || 0));
+  const genericFloorActive = minShare > 0 && names.length * minShare < 1;
   const rawScores = {};
   const routeMetrics = {};
   let measuredRoutes = 0;
@@ -453,21 +508,46 @@ export function computeMeasuredRouteWeights({
     };
   }
   const rawSum = Object.values(rawScores).reduce((sum, value) => sum + value, 0);
-  let weights = {};
-  for (const name of names) weights[name] = rawSum > 0 ? rawScores[name] / rawSum : normalizedBaseline[name];
-  if (minShare > 0 && names.length * minShare < 1) {
-    let flooredSum = 0;
-    const floored = {};
-    for (const name of names) {
-      floored[name] = Math.max(minShare, weights[name]);
-      flooredSum += floored[name];
+  const rawWeights = {};
+  for (const name of names) rawWeights[name] = rawSum > 0 ? rawScores[name] / rawSum : normalizedBaseline[name];
+
+  const minimums = {};
+  const candidateRequirements = {};
+  for (const name of names) {
+    let minimum = genericFloorActive ? minShare : 0;
+    const specificRaw = Number(minimumRouteShares?.[name]);
+    if (Number.isFinite(specificRaw) && specificRaw > 0) {
+      const specific = Math.min(1, specificRaw);
+      const requiredRaw = Number(minimumShareCandidateRequirements?.[name]);
+      const required = Number.isFinite(requiredRaw) && requiredRaw > 0 ? requiredRaw : null;
+      const availabilityGiven = Boolean(availableCandidates)
+        && typeof availableCandidates === 'object'
+        && Object.prototype.hasOwnProperty.call(availableCandidates, name);
+      const availableRaw = availabilityGiven ? Number(availableCandidates[name]) : null;
+      const enoughCandidates = !availabilityGiven
+        ? true
+        : (Number.isFinite(availableRaw) && (required === null ? availableRaw > 0 : availableRaw >= required));
+      candidateRequirements[name] = {
+        minimum_share: Number(specific.toFixed(4)),
+        available_candidates: Number.isFinite(availableRaw) ? availableRaw : null,
+        required_candidates: required,
+        applied: enoughCandidates
+      };
+      if (enoughCandidates) minimum = Math.max(minimum, specific);
     }
-    weights = Object.fromEntries(names.map(name => [name, flooredSum > 0 ? floored[name] / flooredSum : 1 / names.length]));
+    minimums[name] = minimum;
   }
+
+  let weights = projectWeightsOntoMinimums(rawWeights, names, minimums);
   weights = Object.fromEntries(names.map(name => [name, Number(weights[name].toFixed(6))]));
   const roundedSum = Object.values(weights).reduce((sum, value) => sum + value, 0);
   if (names.length > 0 && Math.abs(roundedSum - 1) > 1e-6) {
-    weights[names[0]] = Number((weights[names[0]] + (1 - roundedSum)).toFixed(6));
+    const adjust = names.reduce((best, name) => {
+      const slack = (weights[name] ?? 0) - (minimums[name] ?? 0);
+      const bestSlack = (weights[best] ?? 0) - (minimums[best] ?? 0);
+      return slack > bestSlack ? name : best;
+    }, names[0]);
+    weights[adjust] = Number((weights[adjust] + (1 - roundedSum)).toFixed(6));
   }
   return {
     source: measuredRoutes > 0 ? 'MEASURED_WITH_PRIOR' : 'BASELINE_PRIOR',
@@ -475,6 +555,8 @@ export function computeMeasuredRouteWeights({
     prior_calls: prior,
     prior_yield: baselineYield,
     floor: minShare,
+    minimum_route_shares: Object.fromEntries(names.map(name => [name, Number((minimums[name] || 0).toFixed(4))])),
+    candidate_requirements: candidateRequirements,
     baseline_weights: normalizedBaseline,
     weights,
     route_metrics: routeMetrics
