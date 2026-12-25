@@ -143,7 +143,7 @@ test('Phase 54B: Serial result card includes parts link when model is identified
   assert.ok(indexHtml.includes('id="res-model-parts-link"'), 'Serial result parts link must exist');
 
   // Verify decoder attaches canonicalPartsPath for serial with confirmed model
-  const serialRes = decodeStihlCode('184592301', database, { confirmedModel: 'MS 261 C-M' });
+  const serialRes = decodeStihlCode('184592450', database, { confirmedModel: 'MS 261 C-M' });
   assert.equal(serialRes.success, true);
   assert.equal(serialRes.canonicalPartsPath, '/kettingzagen/ms-261-c-m/onderdelen/');
 });
