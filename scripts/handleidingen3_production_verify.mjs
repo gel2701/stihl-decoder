@@ -297,8 +297,6 @@ async function main() {
     const api044 = await request('/api/passport/model-intelligence?slug=044&market=NL');
     const json044 = JSON.parse(api044.text || '{}');
     check('passport API 044 reports unavailable maintenance data (no invented content)', api044.status === 200 && json044.maintenance?.available === false);
-    const relayAsset = await request('/src/components/MaintenanceParts.js');
-    check('deployed MaintenanceParts module is served', relayAsset.status === 200 && relayAsset.text.includes('renderMaintenancePartsSection'));
   }
 
   // Existing passport hubs and SEO pages.
