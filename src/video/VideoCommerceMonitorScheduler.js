@@ -12,6 +12,7 @@
 
 import fs from 'node:fs';
 import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 
 import { resolveAllVideoProducts } from './VideoProductResolver.js';
 import { generateYouTubeDescriptions } from './YouTubeDescriptionGenerator.js';
@@ -39,6 +40,24 @@ import { getNeedsEvidenceLedgerPath } from '../affiliate/AffiliateStoragePaths.j
 
 export const VIDEO_MONITOR_LOCK_NAME = 'video_monitor.lock';
 const LOCK_STALE_MS = 15 * 60 * 1000;
+const ROOT_DIR = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
+const DEFAULT_CANDIDATE_WORKQUEUE_PATH = path.join(ROOT_DIR, 'data', 'maintenance_accessory_candidates.json');
+
+function loadExistingCandidateWorkqueue(filePath) {
+  try {
+    const doc = JSON.parse(fs.readFileSync(filePath, 'utf8'));
+    return Array.isArray(doc?.candidates) ? doc.candidates : [];
+  } catch {
+    return [];
+  }
+}
+
+function marketFromCandidate(candidate) {
+  const raw = String(candidate?.marketplace || '').trim();
+  if (/^ebay[._](nl|de)$/i.test(raw)) return raw.toUpperCase().replace('.', '_');
+  if (/^amazon\.(nl|de)$/i.test(raw)) return raw.toLowerCase();
+  return null;
+}
 
 function dayKey(now) {
   return new Date(now).toISOString().slice(0, 10);
@@ -104,6 +123,7 @@ export async function runVideoCommerceMonitorCycle({
   monitorStatePath = env.VIDEO_COMMERCE_MONITOR_STATE_PATH || getVideoMonitorStatePath(env),
   descriptionStatePath = env.VIDEO_COMMERCE_DESCRIPTION_STATE_PATH || getVideoDescriptionStatePath(env),
   ledgerPath = env.NEEDS_EVIDENCE_LEDGER_PATH || getNeedsEvidenceLedgerPath(env),
+  candidateWorkqueuePath = env.VIDEO_COMMERCE_CANDIDATE_WORKQUEUE_PATH || DEFAULT_CANDIDATE_WORKQUEUE_PATH,
   lockPath = null,
   logger = console
 } = {}) {
@@ -157,46 +177,66 @@ export async function runVideoCommerceMonitorCycle({
     }
     saveDescriptionPublicationState(nextPublication, descriptionStatePath);
 
-    // 3. Add missing offers to the existing NEEDS_EVIDENCE workqueue. Only
-    //    video-commerce candidate rows are touched; existing records are kept.
+    // 3. Add missing offers to the existing market-oriented NEEDS_EVIDENCE
+    //    workqueue. Existing OPEN records with the same marketplace/listing are
+    //    reused, and existing records are never overwritten or downgraded.
+    const existingCandidates = loadExistingCandidateWorkqueue(candidateWorkqueuePath);
     const ledger = loadNeedsEvidenceLedger(ledgerPath);
     const beforeCount = Object.keys(ledger.items || {}).length;
     let added = 0;
+    let reused = 0;
     for (const resolved of resolvedVideos) {
       for (const missing of resolved.missing_offers || []) {
-        const listingId = `video:${resolved.video_key}`;
-        const key = needsEvidenceKey('VIDEO_COMMERCE', listingId, missing.part_number);
-        const existed = Boolean(ledger.items[key]);
-        const record = {
-          key,
-          marketplace: 'VIDEO_COMMERCE',
-          listing_id: listingId,
-          part_number: missing.part_number,
-          product_id: missing.product_id || null,
-          title: missing.product_name || '',
-          video_key: resolved.video_key,
-          missing_markets: missing.missing_markets || [],
-          status: missing.status,
-          blocking_reason: missing.status,
-          next_evidence_step: missing.next_evidence_step || null,
-          source: 'video-commerce-monitor',
-          evidence_present: [],
-          evidence_missing: ['dated_listing_evidence', 'market_delivery_evidence'],
-          original_evidence_at: startedAt,
-          last_reviewed_at: startedAt,
-          review_count: 1,
-          recovery: {
-            status: 'OPEN',
-            attempts: 0,
-            last_attempt_at: null,
-            last_decision: 'REVIEW',
-            recovered_at: null,
-            store_key: null,
-            note: missing.existing_workqueue || null
+        const candidates = existingCandidates.filter((candidate) => String(candidate.part_number || '').replace(/\D/g, '') === missing.part_number);
+        for (const candidate of candidates) {
+          const marketplace = marketFromCandidate(candidate);
+          if (!marketplace) continue;
+          const isEbay = marketplace.startsWith('EBAY_');
+          const listingId = isEbay ? String(candidate.item_id || '') : String(candidate.asin || candidate.item_id || '');
+          if (!listingId) continue;
+          const key = needsEvidenceKey(marketplace, listingId, missing.part_number);
+          if (ledger.items?.[key]) {
+            reused += 1;
+            continue;
           }
-        };
-        upsertCandidate(ledger, record);
-        if (!existed) added += 1;
+          const marketCode = marketplace === 'EBAY_DE' || marketplace === 'amazon.de' ? 'DE' : 'NL';
+          const record = {
+            key,
+            marketplace,
+            listing_id: listingId,
+            asin: isEbay ? null : listingId,
+            part_number: missing.part_number,
+            product_id: missing.product_id || null,
+            title: missing.product_name || '',
+            video_key: resolved.video_key,
+            missing_markets: missing.missing_markets || [],
+            delivery_market: marketCode,
+            marketplace_audience: marketCode,
+            status: missing.status,
+            blocking_reason: missing.status,
+            reason_codes: [missing.status],
+            next_evidence_step: candidate.next_evidence_step || missing.next_evidence_step || null,
+            source: 'video-commerce-monitor',
+            evidence_present: [],
+            evidence_missing: ['dated_listing_evidence', 'market_delivery_evidence'],
+            model_compatibility: [],
+            original_evidence_at: startedAt,
+            last_reviewed_at: startedAt,
+            review_count: 1,
+            raw_item: isEbay ? { item_id: listingId, marketplace, title: missing.product_name || '' } : null,
+            recovery: {
+              status: 'OPEN',
+              attempts: 0,
+              last_attempt_at: null,
+              last_decision: 'REVIEW',
+              recovered_at: null,
+              store_key: null,
+              note: `Existing ${marketplace} candidate ${listingId} from the market-oriented workqueue; no activation.`
+            }
+          };
+          upsertCandidate(ledger, record);
+          added += 1;
+        }
       }
     }
     if (added > 0) {
@@ -226,6 +266,7 @@ export async function runVideoCommerceMonitorCycle({
       active_offers_de: resolvedVideos.reduce((sum, video) => sum + video.primary_products.reduce((inner, product) => inner + (product.markets?.DE?.active_offers?.length || 0), 0), 0),
       missing_offers_total: resolvedVideos.reduce((sum, video) => sum + (video.missing_offers?.length || 0), 0),
       ledger_added: added,
+      ledger_reused: reused,
       ledger_total_before: beforeCount,
       snapshot_path: snapshotPath,
       videos: videosState
@@ -244,6 +285,7 @@ export async function runVideoCommerceMonitorCycle({
       missing_offers_total: nextState.missing_offers_total,
       warnings_total: nextState.warnings_total,
       ledger_added: added,
+      ledger_reused: reused,
       snapshot_path: snapshotPath,
       monitor_state_path: monitorStatePath,
       monitor

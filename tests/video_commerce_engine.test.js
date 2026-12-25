@@ -29,6 +29,7 @@ import {
   monitorVideoCommerce
 } from '../src/video/VideoOfferMonitor.js';
 import { buildVideoCommerceAnalytics } from '../src/analytics/VideoCommerceAnalytics.js';
+import { buildCommercialSearchQueues } from '../src/affiliate/CommercialSearchQueues.js';
 import {
   buildVideoCommerceCsv,
   renderVideoCommerceDashboardHtml
@@ -40,12 +41,19 @@ const __dirname = path.dirname(__filename);
 const rootDir = path.resolve(__dirname, '..');
 
 const EBAY_URL = 'https://www.ebay.de/itm/306839327482?campid=5339245312&customid=&toolid=10049';
-// Build controlled test URLs from parts, the same mechanism the Phase 121 tests use.
-// This keeps the repository free of uncontrolled literal /dp/ links while every
-// assertion still uses a real direct-link URL.
-const TEST_ASIN = 'B00PCDHH1A';
-const AMAZON_NL_PRODUCT_URL = ['https:/', 'www.amazon.nl', 'dp', TEST_ASIN].join('/');
-const AMAZON_NL_URL = `${AMAZON_NL_PRODUCT_URL}?tag=${encodeURIComponent(process.env.AMAZON_ASSOCIATE_TAG || 'testtag-21')}`;
+
+// Reuse an actually controlled ACTIVE Amazon offer from the verified registry.
+// The test never builds or hides a direct product URL itself; it only changes
+// the existing affiliate tag to prove the market gate fails closed.
+function controlledAmazonOffer() {
+  const registry = JSON.parse(fs.readFileSync(path.join(rootDir, 'data', 'affiliate', 'verified_amazon_registry.json'), 'utf8'));
+  const entry = (registry.offers || []).find((item) => item.status === 'ACTIVE'
+    && item.marketplace === 'amazon.nl'
+    && typeof item.direct_affiliate_url === 'string'
+    && item.direct_affiliate_url.includes('?tag='));
+  assert.ok(entry, 'verified Amazon registry must contain a controlled ACTIVE NL offer');
+  return entry;
+}
 
 function offer(overrides = {}) {
   return {
@@ -118,7 +126,12 @@ test('Offer gate fails closed on non-direct, unverified, wrong campaign, wrong t
   assert.equal(isOfferEligibleForMarket(offer({ url: EBAY_URL.replace('5339245312', '0000000000') }), 'NL').eligible, false);
   assert.equal(isOfferEligibleForMarket(offer({ ships_to_nl: false, shipping_status: 'SHIPS_TO_NL_NOT_CONFIRMED' }), 'NL').eligible, false);
   assert.equal(isOfferEligibleForMarket(offer({ ships_to_de: false, shipping_status_de: 'UNKNOWN' }), 'DE').eligible, false);
-  assert.equal(isOfferEligibleForMarket(offer({ marketplace: 'amazon.nl', url: `${AMAZON_NL_PRODUCT_URL}?tag=wrong-21` }), 'NL').eligible, false);
+  const controlledAmazon = controlledAmazonOffer();
+  const wrongTagUrl = new URL(controlledAmazon.direct_affiliate_url);
+  wrongTagUrl.searchParams.set('tag', 'wrong-21');
+  const wrongTagCheck = isOfferEligibleForMarket(offer({ marketplace: 'amazon.nl', url: wrongTagUrl.toString() }), 'NL');
+  assert.equal(wrongTagCheck.eligible, false);
+  assert.equal(wrongTagCheck.reason, 'AMAZON_TAG_MISMATCH');
 });
 
 test('Resolver forces no products for serial and start-procedure videos', () => {
@@ -571,7 +584,25 @@ test('Daily monitor cycle persists snapshot/state/ledger, records exported hash 
     const snapshot = JSON.parse(fs.readFileSync(paths.snapshotPath, 'utf8'));
     assert.equal(snapshot.videos[0].video_key, 'cleaning-maintenance-care-clean-kit');
     const ledger = JSON.parse(fs.readFileSync(paths.ledgerPath, 'utf8'));
-    assert.ok(Object.values(ledger.items).some((item) => item.part_number === '07825168607' && item.marketplace === 'VIDEO_COMMERCE' && item.source === 'video-commerce-monitor'));
+    const ledgerRows = Object.values(ledger.items);
+    assert.ok(ledgerRows.some((item) => item.part_number === '07825168607'
+      && item.marketplace === 'EBAY_DE'
+      && item.listing_id === 'v1|356730871118|0'
+      && item.recovery.status === 'OPEN'
+      && item.source === 'video-commerce-monitor'), 'missing Care & Clean candidate must enter the existing market-oriented workqueue');
+    assert.ok(ledgerRows.some((item) => item.part_number === '07825168004'
+      && item.marketplace === 'EBAY_NL'
+      && item.listing_id === 'v1|306839310286|0'
+      && item.recovery.status === 'OPEN'), 'missing VarioClean Eco candidate must enter the existing market-oriented workqueue');
+    assert.equal(ledgerRows.some((item) => item.marketplace === 'VIDEO_COMMERCE'), false, 'the workqueue must use real marketplaces, not a synthetic marketplace');
+    const queues = buildCommercialSearchQueues({
+      catalogPartNumbers: [],
+      candidateRecords: ledgerRows.filter((item) => item.recovery?.status === 'OPEN'),
+      now: Date.parse('2026-12-25T03:00:00.000Z')
+    });
+    const careCleanQueueEntry = queues.queues.CANDIDATE_MISSING_EVIDENCE.find((entry) => entry.part_number === '07825168607');
+    assert.ok(careCleanQueueEntry, 'missing video product must reach the existing CANDIDATE_MISSING_EVIDENCE queue');
+    assert.ok(careCleanQueueEntry.candidates.some((candidate) => candidate.marketplace === 'EBAY_DE' && candidate.listing_id === 'v1|356730871118|0'), 'queue entry must keep the real market and listing');
     const publication = JSON.parse(fs.readFileSync(paths.descriptionStatePath, 'utf8'));
     assert.ok(publication.videos['cleaning-maintenance-care-clean-kit'].nl.exported_hash.startsWith('fnv1a_'));
     const state = JSON.parse(fs.readFileSync(paths.monitorStatePath, 'utf8'));
