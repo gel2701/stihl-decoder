@@ -1,6 +1,6 @@
 {
   "schema": "official-stihl-manual-extraction-report-v2",
-  "generated_at": "2026-12-25T18:16:02.431Z",
+  "generated_at": "2026-12-25T18:37:17.412Z",
   "extraction_documents_seen": 399,
   "document_status": {
     "ok": 399,
@@ -12,9 +12,9 @@
     "PARTIAL": 163,
     "ENRICHED": 38
   },
-  "fields_added_total": 1151,
+  "fields_added_total": 1150,
   "fields_added_by_field": {
-    "weight_kg": 19,
+    "weight_kg": 18,
     "fuel_tank_ml": 81,
     "oil_tank_ml": 31,
     "engine_type": 167,
@@ -35,7 +35,7 @@
     "power_kw": 1,
     "chain_gauge_mm": 26
   },
-  "resolved_existing_missing_total": 369,
+  "resolved_existing_missing_total": 368,
   "resolved_new_missing_total": 782,
   "conflicts_total": 64,
   "conflicts_by_field": {
@@ -134,7 +134,7 @@
     "technical_data_section": 59,
     "power_kw": 11,
     "drive_mechanism": 91,
-    "weight_kg": 23,
+    "weight_kg": 24,
     "air_velocity_m_s": 9,
     "chain_pitch": 42,
     "idle_speed_rpm": 27,
@@ -178,8 +178,8 @@
   "priority_progress": {
     "existing_core_fields": {
       "before_missing": 1420,
-      "after_missing": 1047,
-      "resolved": 373
+      "after_missing": 1048,
+      "resolved": 372
     },
     "new_technical_fields": {
       "before_missing": 3036,
@@ -188,8 +188,8 @@
     },
     "all_fields": {
       "before_missing": 4456,
-      "after_missing": 3300,
-      "resolved": 1156
+      "after_missing": 3301,
+      "resolved": 1155
     },
     "by_field": {
       "displacement_cc": {
@@ -207,8 +207,8 @@
       "weight_kg": {
         "category": "existing",
         "before_missing": 79,
-        "after_missing": 59,
-        "resolved": 20
+        "after_missing": 60,
+        "resolved": 19
       },
       "fuel_tank_ml": {
         "category": "existing",
@@ -339,8 +339,8 @@
     "page_count": 237,
     "existing_core_fields": {
       "before_missing": 1332,
-      "after_missing": 975,
-      "resolved": 357
+      "after_missing": 976,
+      "resolved": 356
     },
     "new_technical_fields": {
       "before_missing": 2884,
@@ -349,8 +349,8 @@
     },
     "all_fields": {
       "before_missing": 4216,
-      "after_missing": 3111,
-      "resolved": 1105
+      "after_missing": 3112,
+      "resolved": 1104
     },
     "by_field": {
       "displacement_cc": {
@@ -368,8 +368,8 @@
       "weight_kg": {
         "category": "existing",
         "before_missing": 72,
-        "after_missing": 55,
-        "resolved": 17
+        "after_missing": 56,
+        "resolved": 16
       },
       "fuel_tank_ml": {
         "category": "existing",
@@ -500,6 +500,24 @@
   "models_with_corrections": 9,
   "models_with_resolved_conflicts": 70,
   "models_with_remaining_needs_evidence": 211,
+  "withheld_ambiguous_observations": [
+    {
+      "slug": "hl-145",
+      "field": "weight_kg",
+      "candidate_values": [
+        1.4,
+        1.8,
+        1.9
+      ],
+      "value_from_extractor": 1.4,
+      "document_id": "STIHL-DVS_STIHL-ZBA-ZBA-0458-401-9421-D_ZBA_02_01",
+      "pdf_page": 17,
+      "language": "de",
+      "raw_value": "HL 0° 500 mm: 1,4 kg HL 145° 500 mm: 1,8 kg HL 145° 600 mm: 1,9 kg 16.3 Schall- und Vibrationswerte Zur Ermittlung der Schall‑ und Vibrationswerte werden bei Motorgeräten mit Anbauwerkzeug HL die Betriebszustände Leerlauf und nominelle Höch",
+      "reason_code": "AMBIGUOUS_VARIANT_WEIGHT_MULTIPLE_VALUES",
+      "reason": "De tabelrij noemt gewichten voor HL 0° 500 mm (1,4 kg), HL 145° 500 mm (1,8 kg) en HL 145° 600 mm (1,9 kg). De HL 145-maat is niet eenduidig; de extractor koos ten onrechte 1,4 kg. Gewicht niet gepubliceerd."
+    }
+  ],
   "warnings": [],
   "registry_links": {
     "total": 578,

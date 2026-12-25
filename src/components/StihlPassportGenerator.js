@@ -612,15 +612,19 @@ export function buildPassportViewModel(data = {}, databaseOrResult = null) {
   const officialVerifiedItems = [];
   const otherReliableItems = [];
   const notEstablishedItems = [];
+  const officialBuildYearVerified = Boolean(buildYear && buildYearSource === 'OFFICIAL_VERIFIED');
   if (serialVerified) officialVerifiedItems.push(isDe ? 'Seriennummer und Modellausführung direkt von STIHL bestätigt' : 'Serienummer en modeluitvoering direct door STIHL bevestigd');
   else if (modelRecognizedInDocs) otherReliableItems.push(modelEvidenceText);
   else notEstablishedItems.push(modelEvidenceText);
   if (evidenceStatuses.factoryLocation?.code === 'ESTABLISHED') officialVerifiedItems.push(isDe ? 'Fabrikstandort individuell bestätigt' : 'Fabriekslocatie individueel bevestigd');
+  if (officialBuildYearVerified) officialVerifiedItems.push(isDe ? `Baujahr ${buildYear} offiziell bestätigt` : `Bouwjaar ${buildYear} officieel geverifieerd`);
   otherReliableItems.push(technicalEvidenceText);
   if (manualFieldCount > 0) otherReliableItems.push(isDe ? `${manualFieldCount} Felder mit Seitenangabe aus offizieller STIHL-Anleitung` : `${manualFieldCount} velden met paginabron uit officiële STIHL-handleiding`);
   if (!serialVerified) notEstablishedItems.push(isDe ? 'Seriennummer: kein offizieller Modellnachweis' : 'Serienummer: geen officiële modelkoppeling');
-  notEstablishedItems.push(isDe ? 'Baujahr: nicht durch Anleitung oder Seriennummer bestätigt' : 'Productiejaar: niet door handleiding of serienummer bevestigd');
-  if (buildYear && buildYearSource !== 'OFFICIAL_VERIFIED') notEstablishedItems.push(isDe ? `Baujahresquelle: ${buildYearSourceLabel}` : `Bouwjaarbron: ${buildYearSourceLabel}`);
+  if (!officialBuildYearVerified) {
+    notEstablishedItems.push(isDe ? 'Baujahr: nicht durch Anleitung oder Seriennummer bestätigt' : 'Productiejaar: niet door handleiding of serienummer bevestigd');
+    if (buildYear) notEstablishedItems.push(isDe ? `Baujahresquelle: ${buildYearSourceLabel}` : `Bouwjaarbron: ${buildYearSourceLabel}`);
+  }
   notEstablishedItems.push(isDe ? 'Eigentum: nicht durch Dokumentation bestätigt' : 'Eigendom: niet door documentatie bevestigd');
   const evidenceClassSummary = {
     official_verified: {

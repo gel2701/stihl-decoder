@@ -377,5 +377,21 @@ test('machine passport shows three evidence classes and never lets a manual veri
     assert.ok(vm.evidenceClassSummary.not_established.items.some((item) => /Serien/i.test(item)));
     assert.ok(!vm.evidenceClassSummary.official_verified.items.some((item) => /handleiding|Anleitung/i.test(item)));
     assert.ok(vm.evidenceClassSummary.manualVerificationNote.includes(locale === 'de' ? 'Seriennummer' : 'serienummer'));
+    const vmVerifiedYear = buildPassportViewModel({ model: model.model_name, model_slug: model.slug, resolvedModel: model.model_name, exactModel: model.model_name, identityStatus: 'MODEL_CONFIRMED', category: model.category, locale, verified_build_year: 2015 }, db);
+    assert.ok(vmVerifiedYear.evidenceClassSummary.official_verified.items.some((item) => /2015/.test(item)), 'verified build year is in the official evidence class');
+    assert.ok(!vmVerifiedYear.evidenceClassSummary.not_established.items.some((item) => /Productiejaar|Baujahr:/i.test(item)), 'verified build year is not listed as not established');
+    assert.ok(vmVerifiedYear.evidenceClassSummary.not_established.items.some((item) => /Eigendom|Eigentum/i.test(item)), 'ownership remains not established');
   }
+});
+
+test('ambiguous multi-variant weight rows are withheld instead of leaking a wrong model weight', () => {
+  const entry = OFFICIAL_MANUAL_ENRICHMENT.models['hl-145'];
+  assert.ok(!entry.fields.weight_kg, 'hl-145 weight is not published');
+  assert.ok(entry.needs_evidence.includes('weight_kg'), 'hl-145 weight remains NEEDS_EVIDENCE');
+  assert.ok(entry.withheld_fields?.some((w) => w.field === 'weight_kg' && w.reason_code === 'AMBIGUOUS_VARIANT_WEIGHT_MULTIPLE_VALUES'));
+  assert.ok(extractionReport.withheld_ambiguous_observations?.some((w) => w.slug === 'hl-145' && w.field === 'weight_kg'));
+  const model = findModel('hl-145');
+  const resolved = resolveTechnicalFields({ exactModelObj: model, model_slug: 'hl-145', model: model.model_name, baseModel: model.model_name, resolvedModel: model.model_name, identityStatus: 'MODEL_CONFIRMED', category: model.category }, db);
+  assert.notEqual(resolved.technicalSpecs.weight_kg, 1.4);
+  assert.equal(resolved.technicalSpecs.weight_kg ?? null, null);
 });

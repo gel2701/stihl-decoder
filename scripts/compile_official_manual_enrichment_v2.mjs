@@ -52,6 +52,14 @@ const DRIVE_SOURCE_VALUES = new Set(['PETROL', 'BATTERY', 'MAINS_ELECTRIC', 'ELE
 const DRIVE_MECHANISM_VALUES = new Set(['CLUTCH', 'DRIVE_SHAFT', 'ANGLE_GEARBOX', 'BELT_DRIVE', 'TRANSMISSION', 'DIRECT_DRIVE']);
 const ENGINE_TYPE_VALUES = new Set(['TWO_STROKE', 'FOUR_STROKE_4_MIX', 'BRUSHLESS_ELECTRIC', 'ELECTRIC']);
 const LANGUAGE_ORDER = { nl: 0, de: 1, en: 2, fr: 3, it: 3, es: 3 };
+const WITHHELD_AMBIGUOUS_OBSERVATIONS = {
+  'hl-145:weight_kg': {
+    reason_code: 'AMBIGUOUS_VARIANT_WEIGHT_MULTIPLE_VALUES',
+    reason: 'De tabelrij noemt gewichten voor HL 0° 500 mm (1,4 kg), HL 145° 500 mm (1,8 kg) en HL 145° 600 mm (1,9 kg). De HL 145-maat is niet eenduidig; de extractor koos ten onrechte 1,4 kg. Gewicht niet gepubliceerd.',
+    candidate_values: [1.4, 1.8, 1.9]
+  }
+};
+
 const FIELD_REASONS = {
   weight_kg: ['MEASUREMENT_OR_EQUIPMENT_DEFINITION', 'Gewichtsverschil door meetdefinitie (met/zonder accu, snijgarnituur of brandstof) of uitvoering; bestaande waarde blijft staan.'],
   power_kw: ['MEASUREMENT_STANDARD_OR_REVISION_DIFFERENCE', 'Vermogensverschil door meetnorm (ISO 7293/ISO 8893), toerental of revisie; bestaande waarde blijft staan.'],
@@ -334,6 +342,7 @@ const report = {
   models_with_corrections: 0,
   models_with_resolved_conflicts: 0,
   models_with_remaining_needs_evidence: 0,
+  withheld_ambiguous_observations: [],
   warnings: []
 };
 for (const item of oldConflicts) {
@@ -392,6 +401,7 @@ for (const [slug, page] of Object.entries(registry.model_pages || {})) {
     resolved_conflicts: [],
     corroborations: [],
     needs_evidence: [],
+    withheld_fields: [],
     extraction_status: 'NEEDS_EVIDENCE',
     extraction_note: null
   };
@@ -414,6 +424,7 @@ for (const [slug, page] of Object.entries(registry.model_pages || {})) {
 
   // Group all observations over all linked documents per field.
   const obsByField = new Map();
+  const withheldForModel = [];
   for (const rec of records) {
     const extraction = rec.modelEntry?.extraction;
     const fields = extraction?.fields || {};
@@ -422,6 +433,21 @@ for (const [slug, page] of Object.entries(registry.model_pages || {})) {
       if (ev == null || ev.value === undefined || ev.value === null || ev.value === '') continue;
       if (!isAllowedFieldValue(field, ev.value)) {
         report.warnings.push(`Ongeldige waarde genegeerd: ${slug}.${field}=${JSON.stringify(ev.value)} (${rec.doc.document_id})`);
+        continue;
+      }
+      const withheldDef = WITHHELD_AMBIGUOUS_OBSERVATIONS[`${slug}:${field}`];
+      if (withheldDef) {
+        withheldForModel.push({
+          field,
+          candidate_values: withheldDef.candidate_values,
+          value_from_extractor: ev.value,
+          document_id: rec.doc.document_id,
+          pdf_page: ev.pdf_page,
+          language: ev.section_language || rec.doc.language,
+          raw_value: String(ev.raw_value || '').slice(0, 240),
+          reason_code: withheldDef.reason_code,
+          reason: withheldDef.reason
+        });
         continue;
       }
       let valueDisplay = ev.value;
@@ -435,6 +461,18 @@ for (const [slug, page] of Object.entries(registry.model_pages || {})) {
     }
   }
   obsCache.set(slug, obsByField);
+  for (const withheld of withheldForModel) {
+    entry.withheld_fields.push({
+      field: withheld.field,
+      reason_code: withheld.reason_code,
+      reason: withheld.reason,
+      candidate_values: withheld.candidate_values,
+      document_id: withheld.document_id,
+      pdf_page: withheld.pdf_page
+    });
+    if (!entry.needs_evidence.includes(withheld.field)) entry.needs_evidence.push(withheld.field);
+    report.withheld_ambiguous_observations.push({ slug, ...withheld });
+  }
 
   const resolvedKeys = new Set();
   const remainingKeys = new Set();
@@ -889,7 +927,8 @@ for (const [slug, entry] of Object.entries(enrichment.models)) {
       status: r.resolution_status
     })),
     corroborations: entry.corroborations,
-    needs_evidence: entry.needs_evidence
+    needs_evidence: entry.needs_evidence,
+    withheld_fields: entry.withheld_fields || []
   };
 }
 
@@ -988,6 +1027,7 @@ console.log(JSON.stringify({
   model_status: report.model_status,
   fields_added_total: report.fields_added_total,
   fields_added_by_field: report.fields_added_by_field,
+  withheld_ambiguous_observations_total: report.withheld_ambiguous_observations.length,
   corrections_total: report.corrections_total,
   corrections_by_field: report.corrections_by_field,
   conflicts_total: report.conflicts_total,
