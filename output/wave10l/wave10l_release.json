@@ -1,0 +1,173 @@
+{
+  "schema_version": "wave10l-release-v1",
+  "generated_at": "2026-12-25T16:25:56.299Z",
+  "status": "VERIFIED",
+  "pr": {
+    "number": 510,
+    "title": "feat(dual-market): Wave 10L measured commercial scaling",
+    "head_sha": "ce782966f8b886582cb5dda9b80a806de6f4f95e",
+    "base_sha_before_merge": "257e9ff12600f1c428886d2efdad246fec9da812",
+    "merged": true,
+    "merged_at": "2026-12-25T16:21:00Z",
+    "merge_commit_sha": "d40520077a0f8130a6179fffa1bcea39050398d8",
+    "merge_method": "squash",
+    "url": "https://github.com/gel2701/stihl-decoder/pull/510"
+  },
+  "ci": {
+    "workflow": "CI",
+    "run_id": 51813034907,
+    "event": "pull_request",
+    "head_sha": "ce782966f8b886582cb5dda9b80a806de6f4f95e",
+    "conclusion": "success",
+    "checks": {
+      "quality-gate": "success",
+      "browser-e2e": "success",
+      "trust-audit": "success",
+      "node-contract-shard (1/6)": "success",
+      "node-contract-shard (2/6)": "success",
+      "node-contract-shard (3/6)": "success",
+      "node-contract-shard (4/6)": "success",
+      "node-contract-shard (5/6)": "success",
+      "node-contract-shard (6/6)": "success",
+      "node-contract-tests": "success"
+    },
+    "passed": 10,
+    "total": 10
+  },
+  "production": {
+    "version": {
+      "commit": "d40520077a0f8130a6179fffa1bcea39050398d8",
+      "branch": "main",
+      "environment": "production",
+      "deployed_at": "2026-12-25T16:23:07.386Z",
+      "database": {
+        "connected": true,
+        "persistent": true,
+        "path_type": "persistent_disk",
+        "analytics_schema_ready": true,
+        "schema_version": 4,
+        "last_error": null
+      }
+    },
+    "buyable": {
+      "generatedAt": "2026-12-25T16:23:10.126Z",
+      "active_offers_total": 19023,
+      "ebay_active_offers_count": 15423,
+      "amazon_active_offers_count": 3600,
+      "unique_parts_count": 8436,
+      "ebay_active_parts_count": 7135,
+      "amazon_active_parts_count": 2180,
+      "nl_unique_parts_count": 7733,
+      "de_unique_parts_count": 4647,
+      "both_markets_parts_count": 3944,
+      "nl_only_parts_count": 3789,
+      "de_only_parts_count": 703,
+      "ebay_store_path_type": "PERSISTENT_STORE"
+    },
+    "combined_coverage": {
+      "store_unique_parts_with_buy_option": 8436,
+      "published_unique_parts_with_buy_option": 8436,
+      "country_union_unique_parts": 8436,
+      "discrepancy_parts": 0
+    },
+    "window": {
+      "window_outcome": "COMMERCIAL_RUN_COMPLETED",
+      "window_recorded_at": "2026-12-25T09:06:55.452Z",
+      "commercial_run_completed": true,
+      "publication_pending": false,
+      "publication_landed": false,
+      "window_outcomes": {
+        "commercial_completed": 1,
+        "commercial_completed_no_new_offers": 0,
+        "audit_only": 0,
+        "recovery_only": 0,
+        "skipped": 0,
+        "failed": 0,
+        "release_pending": 0,
+        "publication_failed": 0
+      },
+      "failed_runs_total": 8,
+      "new_active_offers_last_run": 127,
+      "first_de_buyable_parts_added_last_run": 106,
+      "first_nl_buyable_parts_added_last_run": 2,
+      "active_offers_total": 15423,
+      "budget_status": "ALLOCATED"
+    },
+    "ledger_record": {
+      "window_start_utc": "2026-12-25T08:00:00.000Z",
+      "run_id": "51758446258",
+      "outcome": "COMMERCIAL_RUN_COMPLETED",
+      "recorded_at": "2026-12-25T09:06:55.452Z",
+      "updated_at": "2026-12-25T15:46:04.986Z",
+      "live_api_calls": 1341,
+      "active_offers_before": 12821,
+      "active_offers_after": 12948,
+      "new_active_offers": 127,
+      "first_nl_buyable_parts_added": 2,
+      "first_de_buyable_parts_added": 106,
+      "first_any_buyable_parts_added": 10,
+      "shipping_proof_improvements": 3,
+      "shipping_confirmations_nl_to_de": 0,
+      "shipping_confirmations_de_to_nl": 0,
+      "discovery_status": "COMPLETED",
+      "publication_status": "PUBLISHED",
+      "mode": "COMMERCIAL",
+      "reason": "PUBLISHED",
+      "branch": "main",
+      "pr_number": 509,
+      "event_name": "workflow_dispatch"
+    },
+    "delta_vs_baseline": {
+      "active_offers_total": 0,
+      "ebay_active_offers": 0,
+      "amazon_active_offers": 0,
+      "unique_buyable_parts": 0,
+      "nl_buyable_parts": 0,
+      "de_buyable_parts": 0,
+      "amazon_priority_parts_still_buyable": 0
+    },
+    "checks": {
+      "api_version_http_200": true,
+      "buyable_parts_http_200": true,
+      "coverage_http_200": true,
+      "coverage_discrepancy_parts": 0,
+      "published_equals_country_union": true,
+      "commercial_run_completed": true,
+      "publication_pending": false,
+      "publication_landed_note": "false is expected: this flag only marks a PENDING_PUBLICATION outcome that has now landed; the ledger record is final COMMERCIAL_RUN_COMPLETED/PUBLISHED.",
+      "de4_production_verification": {
+        "exit_code": 0,
+        "passed": 62,
+        "total": 62
+      },
+      "de3_launch_readiness": {
+        "exit_code": 2,
+        "remaining_warning": "evidence.de_refresh_runway \u2014 Eerste bewijs verloopt 2027-01-04 (nog 10 dagen; waarschuwing onder 14)",
+        "caused_by_wave10l": false
+      }
+    }
+  },
+  "no_new_commercial_batch": {
+    "started": false,
+    "scheduled_catch_up_run": {
+      "id": 51810437595,
+      "event": "schedule",
+      "started_at": "2026-12-25T15:55:00Z",
+      "conclusion": "success",
+      "head_sha": "1d2c2f9f4d1e11776ef78eb0f572c58c4aa8440c",
+      "commercial_steps_skipped": true,
+      "api_calls": 0,
+      "note": "Idempotent guard skip; only setup, guard, and skip steps ran."
+    },
+    "latest_successful_dayrun": "51758446258",
+    "amazon_active_offers_unchanged": 3600,
+    "amazon_measured_activations": 0
+  },
+  "evidence": [
+    "output/wave10l/wave10l_dayrun_51758446258.json",
+    "output/wave10l/wave10l_repo_vs_live_reconciliation.json",
+    "output/wave10l/wave10l_budget_optimization.json",
+    "output/wave10l/wave10l_amazon_alignment.json",
+    "WAVE10L_MEASURED_COMMERCIAL_SCALING_REPORT.md"
+  ]
+}

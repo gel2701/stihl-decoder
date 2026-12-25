@@ -216,9 +216,9 @@ test.describe('Wave 9F — Machine Identity, Passport Pilot 2.0, Serial Lookup &
     await page.click('#btn-close-passport');
     const ms260Card = page.locator('#dossier-grid article', { hasText: 'STIHL MS 260' });
     await ms260Card.getByRole('button', { name: /Seriennummer hinzufügen/i }).click();
-    await page.fill('#input-enrich-serial-val', '184599999');
+    await page.fill('#input-enrich-serial-val', '170000001');
     await page.click('#form-enrich-serial button[type="submit"]');
-    await expect(ms260Card).toContainText('184599999');
+    await expect(ms260Card).toContainText('170000001');
   });
 
   test('Interactive diagnosis assistant NL & DE (Desktop + Mobile) enforces drive-specific triage across Petrol, M-Tronic, Removable/Integrated Battery, and 230V Electric', async ({ page }) => {

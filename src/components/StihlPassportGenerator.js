@@ -14,6 +14,15 @@ import { isPublicDisplayEligibleFact, getPublicEvidenceFactsForModel, buildPubli
 import { renderQrSvg, drawQrToCanvas } from '../utils/qrCode.js';
 import { formatOfficialManualValueWithUnit } from '../officialManualLabels.js';
 
+function escapeHtml(value) {
+  return String(value ?? '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
 function compactText(value, fallback = 'Niet vastgesteld') {
   const text = String(value || '').trim();
   return text || fallback;
@@ -153,6 +162,11 @@ export function buildPassportViewModel(data = {}, databaseOrResult = null) {
   const confirmedModel = compactText(data.confirmedModel, '');
   const resolvedModel = compactText(data.resolvedModel, '');
   const probableModelSeries = compactText(data.probableModelSeries, '');
+  const supportedRange = data.supportedRange || data.supported_range || data.serialResolution?.supportedRange || data.identity?.serial_range_suggestion || null;
+  const isSupportedRangeSuggestion = Boolean(
+    (data.modelIdentityStatus || data.identityStatus || data.identity?.identity_status) === 'PROBABLE_MODEL_SERIES'
+    && (data.suggestionOnly || supportedRange || data.modelIdentitySource === 'OFFICIAL_STIHL_SERIAL_RANGE_SUGGESTION' || data.identitySource === 'OFFICIAL_STIHL_SERIAL_RANGE_SUGGESTION')
+  );
   const rawModel = compactText(data.model || data.modelName || data.model_name || data.identity?.model_name, '');
 
   let model = rawModel || 'STIHL Machine';
@@ -377,11 +391,19 @@ export function buildPassportViewModel(data = {}, databaseOrResult = null) {
       ? 'Technische Daten sind über das vom Benutzer gewählte Modell verknüpft.'
       : 'Technische specificaties zijn gekoppeld op basis van het door de gebruiker geselecteerde model.';
   } else if (data.probableModelSeries) {
-    identityTitle = isDe ? 'Wahrscheinliche Modellreihe' : 'Waarschijnlijke modelreeks';
-    identityLabel = isDe ? 'Hinweis aus historischer Reihe' : (data.confidenceLabel || 'Breakpoint-gebaseerde indicatie');
-    identityExplanation = isDe
-      ? 'Technische Spezifikationen werden erst verknüpft, sobald das exakte Modell bestätigt ist.'
-      : 'Technische specificaties zijn niet aan dit serienummer gekoppeld zolang het exacte model niet voldoende is bevestigd.';
+    if (isSupportedRangeSuggestion) {
+      identityTitle = isDe ? 'Unterstützte Seriennummernreihe' : 'Onderbouwde serienummerreeks';
+      identityLabel = isDe ? 'Modellvorschlag · keine individuelle STIHL-Verifizierung' : 'Modelsuggestie · geen individuele STIHL-verificatie';
+      identityExplanation = isDe
+        ? 'Vorgeschlagenes Modell auf Basis offizieller STIHL-Kontrollpunkte. Kein exaktes Baujahr und keine bestätigte Ausführung; technische Daten werden erst nach Bestätigung verknüpft.'
+        : 'Voorgesteld model op basis van officiële STIHL-controlepunten. Geen exact bouwjaar en geen bevestigde uitvoering; technische gegevens worden pas na bevestiging gekoppeld.';
+    } else {
+      identityTitle = isDe ? 'Wahrscheinliche Modellreihe' : 'Waarschijnlijke modelreeks';
+      identityLabel = isDe ? 'Hinweis aus historischer Reihe' : (data.confidenceLabel || 'Breakpoint-gebaseerde indicatie');
+      identityExplanation = isDe
+        ? 'Technische Spezifikationen werden erst verknüpft, sobald das exakte Modell bestätigt ist.'
+        : 'Technische specificaties zijn niet aan dit serienummer gekoppeld zolang het exacte model niet voldoende is bevestigd.';
+    }
   } else {
     identityTitle = isDe ? 'Seriennummern-Prüfung' : 'Serienummer validatie';
     identityLabel = isDe ? 'Hinweis aus Format- und Werkcode' : (data.confidenceLabel || 'Breakpoint-gebaseerde indicatie');
@@ -487,7 +509,11 @@ export function buildPassportViewModel(data = {}, databaseOrResult = null) {
       : 'OFFICIAL_DIRECT';
 
   // Keep identityExplanation honest and consistent with actual resolved specs & serial separation
-  if (hasRevisionAmbiguity && !hasTechnicalSpecs) {
+  if (isSupportedRangeSuggestion && !hasTechnicalSpecs) {
+    identityExplanation = isDe
+      ? 'Vorgeschlagenes Modell auf Basis offizieller STIHL-Kontrollpunkte. Kein exaktes Baujahr und keine bestätigte Ausführung; technische Daten werden erst nach Bestätigung verknüpft.'
+      : 'Voorgesteld model op basis van officiële STIHL-controlepunten. Geen exact bouwjaar en geen bevestigde uitvoering; technische gegevens worden pas na bevestiging gekoppeld.';
+  } else if (hasRevisionAmbiguity && !hasTechnicalSpecs) {
     identityExplanation = isDe
       ? 'Mehrere Motorrevisionen dokumentiert; bitte Ausführung oder Seriennummer prüfen.'
       : (centralResolved?.revisionAmbiguity?.explanation || 'Meerdere officiële motorrevisies gedocumenteerd; kies uitvoering of serienummer.');
@@ -689,6 +715,9 @@ export function buildPassportViewModel(data = {}, databaseOrResult = null) {
     officialProductName,
     exactModel: exactModel || (isOfficialAnchor ? officialProductName : null),
     probableModelSeries: probableModelSeries || null,
+    supportedRange: supportedRange || null,
+    suggestionOnly: isSupportedRangeSuggestion,
+    individualOfficialVerification: Boolean(isOfficialAnchor),
     identityStatus,
     identityTitle,
     identityLabel,
@@ -956,6 +985,14 @@ export function renderStihlPassportHtml(data, databaseOrResult = null, options =
   }
 
   const recommendationsHtml = renderPassportRecommendationSlotsHtml(recommendations);
+  const supportedRangeNoteHtml = passport.supportedRange && passport.suggestionOnly
+    ? `<div class="bg-amber-500/10 border border-amber-500/30 rounded-xl p-3 text-2xs text-amber-200 leading-relaxed space-y-1" data-passport-supported-range="true">
+        <div class="font-bold">${isDe ? 'Unterstützte Seriennummernreihe (Modellvorschlag)' : 'Onderbouwde serienummerreeks (modelsuggestie)'}</div>
+        <div>${isDe ? 'Bereich' : 'Bereik'}: ${escapeHtml(passport.supportedRange.serialStart || '')} – ${escapeHtml(passport.supportedRange.serialEnd || '')} · ${escapeHtml(String(passport.supportedRange.positiveControlPoints ?? 0))} ${isDe ? 'Kontrollpunkte' : 'controlepunten'} · ${escapeHtml(passport.supportedRange.evidenceDate || '')}</div>
+        <div>${isDe ? 'Keine individuelle STIHL-Verifizierung. Kein exaktes Baujahr aus der Reihe abgeleitet.' : 'Geen individuele STIHL-verificatie. Geen exact bouwjaar afgeleid uit de reeks.'}</div>
+      </div>`
+    : '';
+
   const theftSectionHtml = isDe
     ? `<div class="p-3 rounded-xl border border-neutral-800 bg-neutral-900/60 space-y-1.5" data-de-theft-note="true">
         <div class="flex flex-wrap items-center justify-between gap-2">
@@ -1024,6 +1061,7 @@ export function renderStihlPassportHtml(data, databaseOrResult = null, options =
       </div>
 
       ${theftSectionHtml}
+      ${supportedRangeNoteHtml}
 
       <!-- Grid with Category Specifications -->
       <div class="grid grid-cols-2 gap-3 text-xs">

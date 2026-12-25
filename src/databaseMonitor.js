@@ -78,6 +78,18 @@ const TRACKED_SOURCES = Object.freeze([
     label: 'eBay-aanbiedingen',
     file: 'data/affiliate/ebay_offers.json',
     description: 'Aanbiedingen met een bewezen matchtype en bevestigde verzending naar Nederland.'
+  },
+  {
+    id: 'official_serial_anchors',
+    label: 'Individueel officiële serienummers',
+    file: 'data/official_serial_anchors.json',
+    description: 'Aantallen individueel waargenomen officiële STIHL-productlookups (inclusief nieuwe API-ankers).'
+  },
+  {
+    id: 'official_serial_ranges',
+    label: 'Onderbouwde serienummerreeksen',
+    file: 'data/official_serial_ranges.json',
+    description: 'Afzonderlijke niveau-B reeksen met officiële controlepunten; geen individuele verificatie.'
   }
 ]);
 
@@ -87,6 +99,7 @@ let buyableSnapshotCache = null;
 let runtimeAmazonCache = null;
 let runtimeEbayRowsCache = null;
 let databaseHandle = null;
+let officialSerialCoverageCache = null;
 
 function readMtimeMs(absPath) {
   try {
@@ -388,6 +401,143 @@ function readFitmentEvidenceBreakdown() {
   }
 }
 
+function collectOfficialSerialCoverage(database = {}) {
+  const anchorsPath = path.join(ROOT_DIR, 'data', 'official_serial_anchors.json');
+  const rangesPath = path.join(ROOT_DIR, 'data', 'official_serial_ranges.json');
+  const anchorsMtime = readMtimeMs(anchorsPath);
+  const rangesMtime = readMtimeMs(rangesPath);
+  const dbAnchorsCount = Array.isArray(database?.official_serial_anchors) ? database.official_serial_anchors.length : 0;
+  const dbRangesCount = Array.isArray(database?.official_serial_ranges) ? database.official_serial_ranges.length : 0;
+  const cacheKey = `${anchorsMtime}|${rangesMtime}|${dbAnchorsCount}|${dbRangesCount}`;
+  if (officialSerialCoverageCache && officialSerialCoverageCache.key === cacheKey) {
+    return officialSerialCoverageCache.value;
+  }
+
+  const anchorsDoc = readJsonFile('data/official_serial_anchors.json');
+  const rangesDoc = readJsonFile('data/official_serial_ranges.json');
+  const anchors = (Array.isArray(database?.official_serial_anchors) && database.official_serial_anchors.length > 0)
+    ? database.official_serial_anchors
+    : (Array.isArray(anchorsDoc?.anchors) ? anchorsDoc.anchors : []);
+  const ranges = (Array.isArray(database?.official_serial_ranges) && database.official_serial_ranges.length > 0)
+    ? database.official_serial_ranges
+    : (Array.isArray(rangesDoc?.ranges) ? rangesDoc.ranges : []);
+
+  if (anchors.length === 0 && ranges.length === 0) return null;
+
+  const sortedRanges = ranges
+    .filter((r) => r && /^\d{9}$/.test(String(r.serial_start || '')) && /^\d{9}$/.test(String(r.serial_end || '')))
+    .map((r) => ({
+      start: Number(r.serial_start_num ?? r.serial_start),
+      end: Number(r.serial_end_num ?? r.serial_end),
+      count: Number(r.serial_count ?? (Number(r.serial_end) - Number(r.serial_start) + 1))
+    }))
+    .sort((a, b) => a.start - b.start);
+  const starts = sortedRanges.map((r) => r.start);
+  const insideRange = (serial) => {
+    const num = Number(serial);
+    if (!Number.isFinite(num)) return false;
+    let lo = 0;
+    let hi = starts.length - 1;
+    let idx = -1;
+    while (lo <= hi) {
+      const mid = (lo + hi) >> 1;
+      if (starts[mid] <= num) { idx = mid; lo = mid + 1; } else hi = mid - 1;
+    }
+    return idx >= 0 && num >= sortedRanges[idx].start && num <= sortedRanges[idx].end;
+  };
+
+  const uniqueRangeSerials = sortedRanges.reduce((sum, r) => sum + (Number.isFinite(r.count) ? r.count : 0), 0);
+  let anchorsInsideRanges = 0;
+  let newIndividualAnchors = 0;
+  for (const anchor of anchors) {
+    if (insideRange(anchor.serial_number)) anchorsInsideRanges++;
+    if (anchor.source === 'STIHL_PRODUCT_API' || anchor.evidence_type === 'OFFICIAL_API_LOOKUP') newIndividualAnchors++;
+  }
+  const anchorsOutsideRanges = anchors.length - anchorsInsideRanges;
+  const docStats = rangesDoc?.statistics || {};
+  const uniqueModels = new Set(ranges.map((r) => r.official_model_name).filter(Boolean));
+  const linkedModelIds = new Set(ranges.filter((r) => r.canonical_model_linked).map((r) => r.canonical_model_id).filter(Boolean));
+  const variantModels = new Set(ranges.map((r) => r.official_model_name).filter((name) => {
+    const raw = String(name || '').toUpperCase();
+    return /\s(?:[A-Z]{1,4}(?:-[A-Z0-9]+)?|\d+\.?\d*\s?[A-Z]?)$/.test(raw) && !/^(?:HOS|USG)$/.test(raw);
+  }));
+  const conflicts = Array.isArray(rangesDoc?.conflicts) ? rangesDoc.conflicts : [];
+  const resolvedConflicts = conflicts.filter((c) => c.status === 'RESOLVED').length;
+
+  let sqliteCounts = null;
+  let jsonSqliteParity = null;
+  const db = getDatabaseHandle();
+  if (db) {
+    try {
+      const sqliteAnchors = db.prepare('SELECT COUNT(*) AS c FROM official_serial_anchors').get()?.c ?? null;
+      const sqliteRanges = db.prepare('SELECT COUNT(*) AS c FROM official_serial_ranges').get()?.c ?? null;
+      const sqliteRangeSerials = db.prepare('SELECT COALESCE(SUM(serial_count), 0) AS c FROM official_serial_ranges').get()?.c ?? null;
+      sqliteCounts = {
+        anchors: sqliteAnchors,
+        ranges: sqliteRanges,
+        range_serials: sqliteRangeSerials
+      };
+      jsonSqliteParity = {
+        json_anchors: anchors.length,
+        sqlite_anchors: sqliteAnchors,
+        json_ranges: ranges.length,
+        sqlite_ranges: sqliteRanges,
+        json_range_serials: uniqueRangeSerials,
+        sqlite_range_serials: sqliteRangeSerials,
+        anchors_match: Number(sqliteAnchors) === anchors.length,
+        ranges_match: Number(sqliteRanges) === ranges.length,
+        range_serials_match: Number(sqliteRangeSerials) === uniqueRangeSerials,
+        parity: Number(sqliteAnchors) === anchors.length && Number(sqliteRanges) === ranges.length && Number(sqliteRangeSerials) === uniqueRangeSerials
+      };
+    } catch {
+      sqliteCounts = null;
+      jsonSqliteParity = null;
+    }
+  }
+
+  const value = {
+    individually_verified_serials: anchors.length,
+    existing_individual_official_anchors: anchors.length - newIndividualAnchors,
+    new_individual_official_anchors: newIndividualAnchors,
+    supported_serial_ranges: ranges.length,
+    unique_serials_in_supported_ranges: uniqueRangeSerials,
+    covered_models: uniqueModels.size || Number(docStats.source_model_count || 0),
+    covered_source_models: uniqueModels.size || Number(docStats.source_model_count || 0),
+    covered_canonical_models: linkedModelIds.size || Number(docStats.linked_canonical_model_count || 0),
+    covered_variants: Number.isFinite(Number(docStats.source_variant_count)) ? Number(docStats.source_variant_count) : variantModels.size,
+    range_only_models: Number(docStats.range_only_model_count ?? Math.max(0, uniqueModels.size - linkedModelIds.size)),
+    conflicts_total: conflicts.length || Number(docStats.conflicts_total || 0),
+    resolved_conflicts: resolvedConflicts || Number(docStats.conflicts_resolved || 0),
+    remaining_conflicts: conflicts.length
+      ? conflicts.filter((c) => c.status !== 'RESOLVED').length
+      : Number(docStats.conflicts_remaining || 0),
+    conflicts: conflicts.map((c) => ({
+      conflict_id: c.conflict_id || null,
+      conflict_type: c.conflict_type || null,
+      request_label: c.request_label || null,
+      models: Array.isArray(c.models) ? c.models : [],
+      conflicting_serials_count: Number(c.conflicting_serials_count || 0),
+      retained_model: c.retained_model || null,
+      resolution: c.resolution || null,
+      status: c.status || null,
+      residual_conflicts: Number(c.residual_conflicts || 0)
+    })),
+    new_recognition_capability_vs_production_baseline: Number(docStats.net_new_model_specific_serials_vs_production_baseline || 0),
+    new_serials_beyond_production_baseline_anchors: Number(docStats.supported_range_serials_new_beyond_baseline_anchors || 0),
+    anchors_inside_supported_ranges: anchorsInsideRanges,
+    anchors_outside_supported_ranges: anchorsOutsideRanges,
+    anchors_and_ranges_overlap_not_double_counted: anchorsInsideRanges,
+    unique_serials_identifiable_via_anchors_or_ranges: uniqueRangeSerials + anchorsOutsideRanges,
+    individual_official_verification_is_separate_from_ranges: true,
+    evidence_date: rangesDoc?.evidence_date || null,
+    batch_id: rangesDoc?.batch_id || null,
+    sqlite_counts: sqliteCounts,
+    json_sqlite_parity: jsonSqliteParity
+  };
+  officialSerialCoverageCache = { key: cacheKey, value };
+  return value;
+}
+
 function readModelPartNumbers(canonicalModelIds) {
   const db = getDatabaseHandle();
   if (!db || canonicalModelIds.length === 0) return null;
@@ -569,6 +719,7 @@ export function collectDatabaseMonitorStats(database = {}, options = {}) {
   // publication gate below is the exact function the eBay provider uses, so this
   // number equals what a visitor can really click.
   const ebayPublishedRows = [];
+  let ebayPublishedCountryUnionParts = null;
   if (ebayActiveRows) {
     const seenPublished = new Set();
     const pubApiClient = new EbayBrowseApiClient({
@@ -584,6 +735,18 @@ export function collectDatabaseMonitorStats(database = {}, options = {}) {
       seenPublished.add(key);
       ebayPublishedRows.push(offer);
     }
+    // Wave 10L: publication is market-specific. An offer that is only proven
+    // and published for Germany (DE) is a real direct buy link, not a
+    // discrepancy against the dual-market union. Count the union of the NL and
+    // DE publication gates here so the published count is measured on the same
+    // country basis as country_union_unique_parts.
+    ebayPublishedCountryUnionParts = new Set();
+    for (const marketCode of ['NL', 'DE']) {
+      for (const offer of selectPublishableMarketEbayRows(ebayActiveRows, marketCode, { apiClient: pubApiClient })) {
+        const pn = normalizePartKey(offer.part_number);
+        if (pn) ebayPublishedCountryUnionParts.add(pn);
+      }
+    }
   }
   const ebayPublishedOffers = ebayActiveRows ? ebayPublishedRows.length : null;
   const ebayPublishedMarketplaceCounts = ebayActiveRows
@@ -592,9 +755,9 @@ export function collectDatabaseMonitorStats(database = {}, options = {}) {
   const ebayPublishedUniqueParts = ebayActiveRows
     ? new Set(ebayPublishedRows.map((offer) => normalizePartKey(offer.part_number)))
     : null;
-  const publishedBuyableParts = amazonActiveUniqueParts && ebayPublishedUniqueParts
-    ? new Set([...amazonActiveUniqueParts, ...ebayPublishedUniqueParts])
-    : (amazonActiveUniqueParts || ebayPublishedUniqueParts || null);
+  const publishedBuyableParts = amazonActiveUniqueParts && ebayPublishedCountryUnionParts
+    ? new Set([...amazonActiveUniqueParts, ...ebayPublishedCountryUnionParts])
+    : (amazonActiveUniqueParts || ebayPublishedCountryUnionParts || null);
 
   let uniquePartsWithBuyOption = null;
   if (amazonActiveUniqueParts && ebayActiveUniqueParts) {
@@ -651,6 +814,9 @@ export function collectDatabaseMonitorStats(database = {}, options = {}) {
   const modelCount = Array.isArray(database?.models) ? database.models.length : null;
   if (modelCount === null) unavailable.push('Modellen');
 
+  const officialSerialCoverage = collectOfficialSerialCoverage(database);
+  if (officialSerialCoverage === null) unavailable.push('Officiële serienummerdekking');
+
   let categoryCount = null;
   try {
     const categories = getPublishedCategories();
@@ -706,6 +872,7 @@ export function collectDatabaseMonitorStats(database = {}, options = {}) {
     canonicalPartCount,
     modelPartFitmentCount,
     officiallySourcedFitmentCount: officiallySourcedFitments,
+    officialSerialCoverage,
     fitmentEvidenceBreakdown,
     indexableSeoPartCount,
     sitemapUrlCount,
@@ -1368,4 +1535,5 @@ export function resetDatabaseMonitorCache() {
     }
   }
   databaseHandle = null;
+  officialSerialCoverageCache = null;
 }

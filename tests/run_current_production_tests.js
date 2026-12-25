@@ -224,16 +224,21 @@ export const currentProductionSuites = [
   'tests/phase136_machinegarage.test.js',
   'tests/phase137_smart_maintenance.test.js',
   'tests/instruction_video_integration.test.js',
+  'tests/video_commerce_engine.test.js',
   'tests/cleaning_maintenance_products.test.js',
   'tests/start_diagnosis_integration.test.js',
   'tests/official_stihl_manuals.test.js',
   'tests/wave10i_commercial_production_acceptance.test.js',
   'tests/wave10j_queues_simulated.test.js',
   'tests/wave10j_recovery_safety.test.js',
-  'tests/wave10k_quota_guard.test.js'
+  'tests/wave10k_quota_guard.test.js',
+  'tests/serial1_official_range_integration.test.js',
+  'tests/wave10l_measured_commercial_scaling.test.js',
+  'tests/wave10m_commercial_coverage_acceleration.test.js'
 ];
 
 export const SUITE_DURATION_HINTS_MS = {
+  'tests/serial1_official_range_integration.test.js': 9000,
   'tests/phase135_clarity_ux.test.js': 3500,
   'tests/phase136_machinegarage.test.js': 6000,
   'tests/phase137_smart_maintenance.test.js': 12000,

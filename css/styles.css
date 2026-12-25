@@ -344,3 +344,13 @@ footer.text-gray-500, footer .text-gray-500 {
     scroll-behavior: auto !important;
   }
 }
+
+/* Screen-reader-only copy sources must not expand the page width; the
+   unlayered textarea width rule above otherwise overrides Tailwind's layered
+   .sr-only utility and causes horizontal overflow. */
+.sr-only {
+  width: 1px !important;
+  height: 1px !important;
+  min-height: 0 !important;
+  overflow: hidden !important;
+}

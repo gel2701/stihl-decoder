@@ -501,6 +501,31 @@ function validateV1Dossier(dossier) {
   return validateDossierSchema(dossier, DOSSIER_SCHEMA_VERSION_V1);
 }
 
+function sanitizeSerialRangeSuggestion(value) {
+  if (!value || typeof value !== 'object') return null;
+  const pick = (a, b) => (value[a] !== undefined && value[a] !== null && value[a] !== '') ? value[a] : (value[b] !== undefined && value[b] !== null && value[b] !== '' ? value[b] : null);
+  const serialStart = pick('serialStart', 'serial_start');
+  const serialEnd = pick('serialEnd', 'serial_end');
+  if (!serialStart || !serialEnd) return null;
+  return {
+    rangeId: pick('rangeId', 'range_id'),
+    officialModelName: pick('officialModelName', 'official_model_name'),
+    canonicalModelId: pick('canonicalModelId', 'canonical_model_id'),
+    canonicalModelLinked: value.canonicalModelLinked !== false && value.canonical_model_linked !== false,
+    variant: pick('variant', 'variant'),
+    variantUnconfirmed: Boolean(value.variantUnconfirmed ?? value.variant_unconfirmed),
+    serialStart: String(serialStart).slice(0, 9),
+    serialEnd: String(serialEnd).slice(0, 9),
+    positiveControlPoints: Number(value.positiveControlPoints ?? value.positive_control_points ?? 0),
+    evidenceDate: pick('evidenceDate', 'evidence_date'),
+    evidenceStatus: pick('evidenceStatus', 'evidence_status') || 'SUPPORTED_SERIAL_RANGE',
+    source: pick('source', 'source'),
+    conflictFlags: Array.isArray(value.conflictFlags) ? value.conflictFlags.slice(0, 4).map(String) : (Array.isArray(value.conflict_flags) ? value.conflict_flags.slice(0, 4).map(String) : []),
+    individualOfficialVerification: false,
+    suggestionOnly: true
+  };
+}
+
 /**
  * Creates a valid, normalized Machine Dossier object (V2 schema).
  */
@@ -549,6 +574,8 @@ export function createDossierObject({
   variant = null,
   variantUnconfirmed = false,
   variant_unconfirmed = false,
+  supportedRange = null,
+  supported_range = null,
   serialStatus = null,
   serial_status = null,
   condition = null,
@@ -600,6 +627,7 @@ export function createDossierObject({
   const fLocation = factoryLocation || factory_location || null;
   const cleanVariant = variant ? String(variant).trim().substring(0, 80) : null;
   const isVarUnconf = Boolean(variantUnconfirmed || variant_unconfirmed || idStatus === IDENTITY_STATUSES.VARIANT_UNCONFIRMED);
+  const cleanSupportedRange = sanitizeSerialRangeSuggestion(supportedRange || supported_range);
   const resolvedSerialStatus = (serialStatus || serial_status) === SERIAL_VERIFICATION_STATUSES.SERIAL_OFFICIALLY_VERIFIED
     ? SERIAL_VERIFICATION_STATUSES.SERIAL_OFFICIALLY_VERIFIED
     : SERIAL_VERIFICATION_STATUSES.SERIAL_UNVERIFIED;
@@ -678,6 +706,7 @@ export function createDossierObject({
       official_source: offSrc,
       verified_at: verDate,
       canonical_model_id: canonId,
+      serial_range_suggestion: cleanSupportedRange,
       conflict: conflict || null
     },
     machine: {
@@ -737,6 +766,7 @@ function decorateDossierAliases(d) {
   d.verified_at = d.identity.verified_at || null;
   d.official_source = d.identity.official_source || null;
   d.canonical_model_id = d.identity.canonical_model_id || null;
+  d.serial_range_suggestion = d.identity.serial_range_suggestion || null;
   d.conflict = d.identity.conflict || null;
   d.has_conflict = Boolean(d.identity.conflict && d.identity.conflict.has_conflict);
   d.serial_number = d.machine.serial_number;
@@ -1000,6 +1030,7 @@ function serializeCanonicalDossier(dossier, updatedAtIso = null) {
       official_source: dossier.identity.official_source || null,
       verified_at: dossier.identity.verified_at || null,
       canonical_model_id: dossier.identity.canonical_model_id || null,
+      serial_range_suggestion: sanitizeSerialRangeSuggestion(dossier.identity.serial_range_suggestion),
       conflict: dossier.identity.conflict || null
     },
     machine: {
@@ -1945,7 +1976,13 @@ export function enrichDossierWithSerial(dossierId, serialNumber, databaseOrResul
     target.machine.factory_country = factoryInfo.country || null;
     target.machine.factory_location = factoryInfo.location || factoryInfo.facility || null;
   }
-  // Historical range does NOT overwrite stored model!
+  // Level-B supported range is stored as suggestion metadata only. It never
+  // overwrites the confirmed model or promotes the serial to official evidence.
+  const rangeSuggestion = (decodeResult && (decodeResult.suggestionOnly || decodeResult.identityStatus === 'PROBABLE_MODEL_SERIES' || decodeResult.modelIdentityStatus === 'PROBABLE_MODEL_SERIES'))
+    ? sanitizeSerialRangeSuggestion(decodeResult.supportedRange || decodeResult.serialResolution?.supportedRange || decodeResult)
+    : null;
+  target.identity.serial_range_suggestion = rangeSuggestion;
+  // Historical and supported ranges do NOT overwrite stored model!
   target.identity.conflict = null;
   target.updated_at = new Date().toISOString();
   const saveRes = saveDossier(target, storage);

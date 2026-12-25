@@ -21,6 +21,37 @@ function formatDate(isoValue) {
   return isoValue.slice(0, 10);
 }
 
+function renderOfficialSerialCoverageSection(coverage) {
+  if (!coverage) return '';
+  const parity = coverage.json_sqlite_parity;
+  const parityLabel = parity ? (parity.parity ? 'Ja' : 'Nee') : 'Niet gemeten';
+  const rows = [
+    ['individually-verified', 'Individueel officieel geverifieerde serienummers', coverage.individually_verified_serials, 'Totaal aantal officiële ankers met een positieve productlookup (bestaand + nieuw).'],
+    ['new-individual-anchors', 'Nieuwe individuele officiële ankers', coverage.new_individual_official_anchors, 'Nieuwe positieve API-waarnemingen, additief toegevoegd zonder bestaande ankers te overschrijven.'],
+    ['existing-individual-anchors', 'Bestaande individuele officiële ankers', coverage.existing_individual_official_anchors, 'Ongewijzigde ankers uit de productiebaseline.'],
+    ['supported-ranges', 'Onderbouwde serienummerreeksen', coverage.supported_serial_ranges, 'Niveau-B reeksen, afzonderlijk bewaard van individuele officiële ankers.'],
+    ['unique-range-serials', 'Unieke serienummers binnen reeksen', coverage.unique_serials_in_supported_ranges, 'Serienummers die door een onderbouwde reeks worden gedekt.'],
+    ['covered-models', 'Gedekte modellen', coverage.covered_models, `${formatCount(coverage.covered_canonical_models)} gekoppeld aan een canoniek model, ${formatCount(coverage.covered_variants)} varianten, ${formatCount(coverage.range_only_models)} reeks-only modellen.`],
+    ['resolved-conflicts', 'Opgeloste conflicten', coverage.resolved_conflicts, 'Expliciet verwerkte model- en variantconflicten.'],
+    ['remaining-conflicts', 'Resterende conflicten', coverage.remaining_conflicts, 'Conflicten die nog niet zijn opgelost.'],
+    ['new-recognition', 'Nieuwe herkenningsmogelijkheden t.o.v. productiebaseline', coverage.new_recognition_capability_vs_production_baseline, 'Netto nieuwe model-specifieke serienummers buiten de productiebaseline.'],
+    ['overlap-not-double-counted', 'Ankers binnen reeksen (niet dubbel geteld)', coverage.anchors_and_ranges_overlap_not_double_counted, 'Individuele ankers die binnen een reeks vallen, worden niet als extra uniek serienummer geteld.'],
+    ['identifiable-union', 'Unieke herkenbare serienummers via ankers of reeksen', coverage.unique_serials_identifiable_via_anchors_or_ranges, 'Unie van onderbouwde reeksen en individuele ankers daarbuiten.'],
+    ['json-sqlite-parity', 'JSON/SQLite-pariteit', parityLabel, parity ? `Ankers ${formatCount(parity.sqlite_anchors)}, reeksen ${formatCount(parity.sqlite_ranges)}, reeksnummers ${formatCount(parity.sqlite_range_serials)}.` : 'SQLite-tellingen niet beschikbaar.']
+  ];
+  return `<section class="bg-gray-900/60 border border-gray-800 rounded-2xl p-5 space-y-4" data-database-coverage="official-serial-evidence">
+      <h2 class="text-lg font-bold text-white border-b border-gray-800 pb-2">Serienummerbewijs: officiële ankers en onderbouwde reeksen</h2>
+      <p class="text-2xs text-gray-400 leading-relaxed">Individuele officiële verificatie (niveau A) staat los van onderbouwde serienummerreeksen (niveau B). Een reeksmatch is een modelsuggestie en geen individuele STIHL-verificatie.</p>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+        ${rows.map(([key, label, value, note]) => `<div class="bg-gray-950/60 border border-gray-800 rounded-xl p-3 space-y-1" data-official-serial-metric="${key}">
+          <span class="text-2xs font-bold uppercase tracking-wide text-gray-400 block">${label}</span>
+          <span class="text-xl font-black text-white font-mono block">${typeof value === 'number' ? formatCount(value) : value}</span>
+          <span class="text-2xs text-gray-400 block leading-relaxed">${note}</span>
+        </div>`).join('')}
+      </div>
+    </section>`;
+}
+
 function buildMetricCards(stats) {
   return [
     {
@@ -228,6 +259,8 @@ export function renderDatabaseMonitorHtml(stats, baseUrl = PRIMARY_ORIGIN) {
       </div>
       ${unavailableHtml}
     </section>
+
+    ${renderOfficialSerialCoverageSection(stats?.officialSerialCoverage)}
 
     ${stats?.dualMarket ? `
     <section class="bg-gray-900/60 border border-gray-800 rounded-2xl p-5 space-y-4" data-database-coverage="dual-market">

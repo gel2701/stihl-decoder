@@ -809,14 +809,19 @@
             <div id="model-assist-buttons" class="flex flex-wrap gap-2 pt-1">
               <!-- Dynamically populated candidate buttons -->
             </div>
+            <p id="model-assist-range-note" class="hidden text-2xs text-orange-200/90 leading-relaxed"></p>
             <div id="model-assist-not-listed-wrap" class="pt-2 border-t border-orange-500/20 flex items-center justify-between">
               <button type="button" id="btn-model-not-listed" class="text-xs text-orange-400 hover:text-orange-300 font-medium underline flex items-center gap-1 cursor-pointer min-h-[44px]">
                 <span>🔍 Weet ik niet — toon alle geschikte modellen</span>
               </button>
             </div>
-            <div id="model-assist-confirmed-badge" class="hidden text-2xs text-emerald-400 font-semibold flex items-center justify-between pt-1 border-t border-orange-500/20">
-              <span>✓ Model geselecteerd: <span id="model-assist-confirmed-name" class="font-bold"></span> — specificaties ter referentie</span>
-              <button type="button" id="model-assist-reset-btn" class="text-xs text-gray-400 hover:text-white underline cursor-pointer min-h-[44px]">Kies ander model</button>
+            <div id="model-assist-confirmed-badge" class="hidden text-2xs text-emerald-400 font-semibold flex flex-col gap-2 pt-1 border-t border-orange-500/20">
+              <div class="flex items-center justify-between gap-2">
+                <span>✓ Model geselecteerd: <span id="model-assist-confirmed-name" class="font-bold"></span> — specificaties ter referentie</span>
+                <button type="button" id="model-assist-reset-btn" class="text-xs text-gray-400 hover:text-white underline cursor-pointer min-h-[44px]">Kies ander model</button>
+              </div>
+              <p id="model-assist-confirm-note" class="hidden text-2xs text-amber-300 font-medium leading-relaxed"></p>
+              <a id="model-assist-confirmed-parts-link" class="hidden self-start px-4 py-2 bg-orange-600 hover:bg-orange-500 text-white font-bold text-xs rounded-lg no-underline" href="#">⚙️ Bekijk bijbehorende onderdelen →</a>
             </div>
           </div>
 
@@ -2647,13 +2652,15 @@
         if (modelLabelEl) {
           modelLabelEl.innerText = res.modelIdentitySource === 'OFFICIAL_STIHL_LOOKUP'
             ? 'Door STIHL geïdentificeerd model:'
-            : (res.serialResolution?.rangeSemanticLevel === 'HISTORICAL_PRODUCTION_RANGE' || res.identityLabel === 'Historische serienummerreeks'
-              ? 'Historische serienummerreeks:'
-              : (res.modelIdentityStatus === 'PROBABLE_MODEL_SERIES'
-                ? 'Waarschijnlijke modelreeks:'
-                : (res.modelIdentityStatus === 'USER_CONFIRMED_MODEL'
-                  ? 'Model bevestigd door gebruiker:'
-                  : (res.modelIdentityStatus === 'EXACT_MODEL_IDENTIFIED' ? 'Geïdentificeerd model:' : 'Modelidentificatie:'))));
+            : (res.suggestionOnly || res.modelIdentitySource === 'OFFICIAL_STIHL_SERIAL_RANGE_SUGGESTION'
+              ? 'Voorgesteld model uit onderbouwde reeks:'
+              : (res.serialResolution?.rangeSemanticLevel === 'HISTORICAL_PRODUCTION_RANGE' || res.identityLabel === 'Historische serienummerreeks'
+                ? 'Historische serienummerreeks:'
+                : (res.modelIdentityStatus === 'PROBABLE_MODEL_SERIES'
+                  ? 'Waarschijnlijke modelreeks:'
+                  : (res.modelIdentityStatus === 'USER_CONFIRMED_MODEL'
+                    ? 'Model bevestigd door gebruiker:'
+                    : (res.modelIdentityStatus === 'EXACT_MODEL_IDENTIFIED' ? 'Geïdentificeerd model:' : 'Modelidentificatie:')))));
         }
 
         const serialPartsPath = res.canonicalPartsPath;
@@ -2673,12 +2680,39 @@
         const assistSeriesName = document.getElementById('model-assist-series-name');
         const assistConfirmedBadge = document.getElementById('model-assist-confirmed-badge');
         const assistConfirmedName = document.getElementById('model-assist-confirmed-name');
+        const assistRangeNote = document.getElementById('model-assist-range-note');
+        const assistConfirmNote = document.getElementById('model-assist-confirm-note');
+        const assistConfirmedPartsLink = document.getElementById('model-assist-confirmed-parts-link');
+        if (assistRangeNote) {
+          assistRangeNote.classList.add('hidden');
+          assistRangeNote.innerText = '';
+        }
+        if (assistConfirmNote) {
+          assistConfirmNote.classList.add('hidden');
+          assistConfirmNote.innerText = '';
+        }
+        if (assistConfirmedPartsLink) {
+          assistConfirmedPartsLink.classList.add('hidden');
+          assistConfirmedPartsLink.href = '#';
+          assistConfirmedPartsLink.innerText = '⚙️ Bekijk bijbehorende onderdelen →';
+        }
 
         if (res.modelIdentityStatus === 'USER_CONFIRMED_MODEL' && res.confirmedModel) {
           if (assistContainer) assistContainer.classList.remove('hidden');
           if (assistButtons) assistButtons.classList.add('hidden');
           if (assistConfirmedBadge) assistConfirmedBadge.classList.remove('hidden');
           if (assistConfirmedName) assistConfirmedName.innerText = res.confirmedModel;
+          if (res.variantNotice && assistConfirmNote) {
+            assistConfirmNote.innerText = res.variantNotice;
+            assistConfirmNote.classList.remove('hidden');
+          }
+          if (res.canonicalPartsPath && assistConfirmedPartsLink) {
+            assistConfirmedPartsLink.href = res.canonicalPartsPath;
+            assistConfirmedPartsLink.innerText = res.variantUnconfirmed
+              ? '⚙️ Bekijk onderdelen van het bevestigde basismodel →'
+              : '⚙️ Bekijk bijbehorende onderdelen →';
+            assistConfirmedPartsLink.classList.remove('hidden');
+          }
 
           // Check if outside predicted series
           const probable = res.probableModelSeries || (res.modelAssist && res.modelAssist.series);
@@ -2703,20 +2737,42 @@
           if (unverifiedWarn) unverifiedWarn.classList.add('hidden');
           if (obsCard) obsCard.classList.add('hidden');
 
+          if (assistRangeNote && res.modelAssist?.isRangeSuggestion) {
+            if (res.modelAssist.rangeOnlyModel) {
+              assistRangeNote.innerText = `Onderbouwde reeksmatch voor ${res.modelAssist.rangeOnlyModelName || 'dit model'}. Dit model ontbreekt in de canonieke onderdelen-database; er zijn geen directe onderdelen of koopopties beschikbaar.`;
+            } else {
+              assistRangeNote.innerText = 'Onderbouwde reeksmatch op basis van officiële controlepunten. Dit is geen individuele STIHL-verificatie. Bevestig het voorgestelde model om de bijbehorende onderdelen en koopmogelijkheden te openen.';
+            }
+            assistRangeNote.classList.remove('hidden');
+          }
+
           if (assistButtons) {
             if (res.modelAssist?.candidates?.length > 0) {
               assistButtons.classList.remove('hidden');
-              assistButtons.innerHTML = res.modelAssist.candidates.map((c) => `
-                <button type="button" class="model-assist-btn px-3 py-1.5 text-xs font-bold rounded-lg bg-orange-600 hover:bg-orange-500 text-white transition shadow cursor-pointer" data-slug="${c.slug}" data-name="${c.name}">
-                  ${c.name}
+              assistButtons.innerHTML = res.modelAssist.candidates.map((c) => {
+                const label = c.display_name || c.name;
+                const confirmName = c.confirm_name || c.name;
+                const variantHint = c.variant_unconfirmed
+                  ? ` title="Bevestig basismodel ${escapeHtml(confirmName)}. Voorgestelde uitvoering ${escapeHtml(label)} is niet afzonderlijk bevestigd."`
+                  : '';
+                return `
+                <button type="button" class="model-assist-btn px-3 py-1.5 text-xs font-bold rounded-lg bg-orange-600 hover:bg-orange-500 text-white transition shadow cursor-pointer" data-slug="${escapeHtml(c.slug || '')}" data-name="${escapeHtml(confirmName)}" data-confirm-name="${escapeHtml(confirmName)}" data-display-name="${escapeHtml(label)}" data-variant-unconfirmed="${c.variant_unconfirmed ? '1' : '0'}"${variantHint}>
+                  ${escapeHtml(label)}${c.variant_unconfirmed ? ' <span class="font-normal opacity-80">(uitvoering niet apart bevestigd)</span>' : ''}
                 </button>
-              `).join('');
+              `;
+              }).join('');
 
               assistButtons.querySelectorAll('.model-assist-btn').forEach((btn) => {
                 btn.addEventListener('click', async () => {
-                  const confirmedModel = btn.getAttribute('data-name');
+                  const confirmedModel = btn.getAttribute('data-confirm-name') || btn.getAttribute('data-name');
+                  const displayName = btn.getAttribute('data-display-name') || confirmedModel;
+                  const variantUnconfirmed = btn.getAttribute('data-variant-unconfirmed') === '1';
+                  let decodeUrl = `${decodeEndpoint}?code=${encodeURIComponent(currentSerial)}&confirmedModel=${encodeURIComponent(confirmedModel)}`;
+                  if (variantUnconfirmed) {
+                    decodeUrl += `&rangeVariant=${encodeURIComponent(displayName)}&rangeVariantUnconfirmed=1`;
+                  }
                   try {
-                    const response = await fetch(`${decodeEndpoint}?code=${encodeURIComponent(currentSerial)}&confirmedModel=${encodeURIComponent(confirmedModel)}`);
+                    const response = await fetch(decodeUrl);
                     const confirmedRes = await response.json();
                     renderSerialResult(confirmedRes);
                   } catch (e) {
@@ -3768,6 +3824,7 @@
               seriesCode: currentDecodeResult?.seriesCode || null,
               variant: currentDecodeResult?.enteredVariant || currentDecodeResult?.exactModel || currentDecodeResult?.variantSuffix || null,
               variant_unconfirmed: Boolean(currentDecodeResult?.variantUnconfirmed || identityStatus === 'VARIANT_UNCONFIRMED'),
+              supportedRange: currentDecodeResult?.supportedRange || null,
               serial_number: serialNumber || null,
               serial_status: (currentDecodeResult?.modelIdentitySource === 'OFFICIAL_STIHL_LOOKUP' || currentDecodeResult?.officialAnchor) ? 'SERIAL_OFFICIALLY_VERIFIED' : 'SERIAL_UNVERIFIED',
               nickname: nickname || null,

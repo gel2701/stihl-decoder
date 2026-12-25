@@ -159,9 +159,9 @@ test.describe('Full International Machine & Serial Database Parity (NL <-> DE)',
     await expect(page.locator('#metric-machines-count')).toHaveText('1');
     await page.locator('#dossier-grid button', { hasText: /Seriennummer hinzufügen/i }).first().click();
     await expect(page.locator('#modal-enrich-serial')).toBeVisible();
-    await page.fill('#input-enrich-serial-val', '184592301');
+    await page.fill('#input-enrich-serial-val', '184592450');
     await page.click('#form-enrich-serial button[type="submit"]');
-    await expect(page.locator('#dossier-grid')).toContainText('184592301');
+    await expect(page.locator('#dossier-grid')).toContainText('184592450');
   });
 
   test('German part page and mobile Maschinenpass model-only PNG/PDF export convert to parts cleanly', async ({ page }) => {

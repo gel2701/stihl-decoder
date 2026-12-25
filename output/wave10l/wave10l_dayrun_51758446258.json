@@ -1,0 +1,326 @@
+{
+  "schema_version": "wave10l-dayrun-51758446258-v1",
+  "generated_at": "2026-12-25T15:51:51.020Z",
+  "measured_from": "actual successful autonomous dayrun 51758446258 and PR #509",
+  "run": {
+    "id": 51758446258,
+    "workflow": "Dual Market Affiliate Expansion (NL + DE)",
+    "trigger": "workflow_dispatch",
+    "display_title": "Dual Market Affiliate Expansion (NL + DE)",
+    "status": "completed",
+    "conclusion": "success",
+    "started_at": "2026-12-25T08:52:43Z",
+    "completed_at": "2026-12-25T09:15:28Z",
+    "head_sha": "1c6156c21fadd7c0df74a662dfbed91a374922c4",
+    "url": "https://github.com/gel2701/stihl-decoder/actions/runs/51758446258",
+    "job": {
+      "name": "dual-market-nl-de",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-25T08:52:52Z",
+      "completed_at": "2026-12-25T09:15:27Z",
+      "steps_success": 21,
+      "steps_skipped": 3,
+      "steps_failed": []
+    }
+  },
+  "pull_request": {
+    "number": 509,
+    "title": "feat(dual-market): NL + DE international delivery expansion (#54)",
+    "state": "closed",
+    "merged_at": "2026-12-25T09:12:47Z",
+    "merge_commit_sha": "a0e3632fa2ebe5379ff81e73d6920ad59d31080e",
+    "head_sha": "e0c75cc4999303e5086b9d0496ed2313bb94bdee",
+    "base_main_sha": "1c6156c21fadd7c0df74a662dfbed91a374922c4"
+  },
+  "production_commit": "a0e3632fa2ebe5379ff81e73d6920ad59d31080e",
+  "quota_and_budget": {
+    "window_start_utc": "2026-12-25T08:00:00.000Z",
+    "limit": 5000,
+    "safety_reserve": 400,
+    "requested_budget_cap": 1400,
+    "enforced_batch_budget_cap": 1400,
+    "quota_before_remaining": 5000,
+    "quota_after_remaining": 3670,
+    "quota_count_after": 1330,
+    "quota_reset": "2026-12-26T08:00:00.000Z",
+    "api_calls": 1341,
+    "search_calls": 1029,
+    "get_item_calls": 312,
+    "oauth_calls": 2,
+    "total_http_calls": 1345,
+    "cache_hits": 59,
+    "unused_budget_calls": 59,
+    "commercial_queue_phase_calls": 959
+  },
+  "measured_growth": {
+    "live_api_calls": 1341,
+    "repository_new_offers": 127,
+    "live_net_new_offers": 119,
+    "new_unique_buyable_parts": 10,
+    "first_de_links": 106,
+    "first_nl_links": 2,
+    "first_any_buyable_parts_added": 10,
+    "shipping_proof_improvements": 3,
+    "ebay_offers_nl_new": 2,
+    "ebay_offers_de_new": 125,
+    "activated_offers_commercial_queue": 127
+  },
+  "queue_usage": {
+    "queue_totals_at_start": {
+      "NO_BUY_LINK": 10054,
+      "NO_NL_LINK": 695,
+      "NO_DE_LINK": 3885,
+      "CANDIDATE_MISSING_EVIDENCE": 723,
+      "EXTRA_OFFER": 3846
+    },
+    "queues_in_memory_included": {
+      "NO_BUY_LINK": 5000,
+      "NO_NL_LINK": 695,
+      "NO_DE_LINK": 3885,
+      "CANDIDATE_MISSING_EVIDENCE": 723,
+      "EXTRA_OFFER": 3846
+    },
+    "usage": {
+      "NO_BUY_LINK": {
+        "calls": 581,
+        "parts_attempted": 291,
+        "activated_offers": 10,
+        "first_nl_links": 2,
+        "first_de_links": 8,
+        "first_any_links": 10,
+        "enrichments": 119,
+        "queue_exhausted": false
+      },
+      "NO_NL_LINK": {
+        "calls": 52,
+        "parts_attempted": 52,
+        "activated_offers": 0,
+        "first_nl_links": 0,
+        "first_de_links": 0,
+        "first_any_links": 0,
+        "enrichments": 18,
+        "queue_exhausted": false
+      },
+      "NO_DE_LINK": {
+        "calls": 230,
+        "parts_attempted": 230,
+        "activated_offers": 95,
+        "first_nl_links": 0,
+        "first_de_links": 95,
+        "first_any_links": 0,
+        "enrichments": 120,
+        "queue_exhausted": false
+      },
+      "CANDIDATE_MISSING_EVIDENCE": {
+        "calls": 70,
+        "parts_attempted": 67,
+        "activated_offers": 0,
+        "first_nl_links": 0,
+        "first_de_links": 0,
+        "first_any_links": 0,
+        "enrichments": 0,
+        "queue_exhausted": false
+      },
+      "EXTRA_OFFER": {
+        "calls": 26,
+        "parts_attempted": 26,
+        "activated_offers": 22,
+        "first_nl_links": 0,
+        "first_de_links": 0,
+        "first_any_links": 0,
+        "enrichments": 44,
+        "queue_exhausted": false
+      }
+    },
+    "phase_calls_total": 959,
+    "route_performance": {
+      "seller_sweeps": {
+        "runs": 1,
+        "calls": 70,
+        "parts_attempted": 70,
+        "activated_offers": 0,
+        "first_nl_links": 0,
+        "first_de_links": 0,
+        "first_any_links": 0,
+        "measured_yield": 0,
+        "last_run_at": "2026-12-25T09:06:53.740Z",
+        "last_run": {
+          "calls": 70,
+          "parts_attempted": 70,
+          "activated_offers": 0,
+          "first_nl_links": 0,
+          "first_de_links": 0,
+          "first_any_links": 0
+        }
+      },
+      "direct_de_verification": {
+        "runs": 1,
+        "calls": 70,
+        "parts_attempted": 70,
+        "activated_offers": 3,
+        "first_nl_links": 0,
+        "first_de_links": 3,
+        "first_any_links": 0,
+        "measured_yield": 0.0429,
+        "last_run_at": "2026-12-25T09:06:53.740Z",
+        "last_run": {
+          "calls": 70,
+          "parts_attempted": 70,
+          "activated_offers": 3,
+          "first_nl_links": 0,
+          "first_de_links": 3,
+          "first_any_links": 0
+        }
+      },
+      "NO_BUY_LINK": {
+        "runs": 1,
+        "calls": 581,
+        "parts_attempted": 291,
+        "activated_offers": 10,
+        "first_nl_links": 2,
+        "first_de_links": 8,
+        "first_any_links": 10,
+        "measured_yield": 0.0172,
+        "last_run_at": "2026-12-25T09:06:53.740Z",
+        "last_run": {
+          "calls": 581,
+          "parts_attempted": 291,
+          "activated_offers": 10,
+          "first_nl_links": 2,
+          "first_de_links": 8,
+          "first_any_links": 10
+        }
+      },
+      "NO_NL_LINK": {
+        "runs": 1,
+        "calls": 52,
+        "parts_attempted": 52,
+        "activated_offers": 0,
+        "first_nl_links": 0,
+        "first_de_links": 0,
+        "first_any_links": 0,
+        "measured_yield": 0,
+        "last_run_at": "2026-12-25T09:06:53.740Z",
+        "last_run": {
+          "calls": 52,
+          "parts_attempted": 52,
+          "activated_offers": 0,
+          "first_nl_links": 0,
+          "first_de_links": 0,
+          "first_any_links": 0
+        }
+      },
+      "NO_DE_LINK": {
+        "runs": 1,
+        "calls": 230,
+        "parts_attempted": 230,
+        "activated_offers": 95,
+        "first_nl_links": 0,
+        "first_de_links": 95,
+        "first_any_links": 0,
+        "measured_yield": 0.413,
+        "last_run_at": "2026-12-25T09:06:53.740Z",
+        "last_run": {
+          "calls": 230,
+          "parts_attempted": 230,
+          "activated_offers": 95,
+          "first_nl_links": 0,
+          "first_de_links": 95,
+          "first_any_links": 0
+        }
+      },
+      "CANDIDATE_MISSING_EVIDENCE": {
+        "runs": 1,
+        "calls": 70,
+        "parts_attempted": 67,
+        "activated_offers": 0,
+        "first_nl_links": 0,
+        "first_de_links": 0,
+        "first_any_links": 0,
+        "measured_yield": 0,
+        "last_run_at": "2026-12-25T09:06:53.740Z",
+        "last_run": {
+          "calls": 70,
+          "parts_attempted": 67,
+          "activated_offers": 0,
+          "first_nl_links": 0,
+          "first_de_links": 0,
+          "first_any_links": 0
+        }
+      },
+      "EXTRA_OFFER": {
+        "runs": 1,
+        "calls": 26,
+        "parts_attempted": 26,
+        "activated_offers": 22,
+        "first_nl_links": 0,
+        "first_de_links": 0,
+        "first_any_links": 0,
+        "measured_yield": 0,
+        "last_run_at": "2026-12-25T09:06:53.740Z",
+        "last_run": {
+          "calls": 26,
+          "parts_attempted": 26,
+          "activated_offers": 22,
+          "first_nl_links": 0,
+          "first_de_links": 0,
+          "first_any_links": 0
+        }
+      }
+    },
+    "search_history_entries": {
+      "NO_BUY_LINK": 291,
+      "NO_DE_LINK": 230,
+      "NO_NL_LINK": 52,
+      "CANDIDATE_MISSING_EVIDENCE": 46,
+      "EXTRA_OFFER": 26
+    }
+  },
+  "ledger_correction": {
+    "before": {
+      "outcome": "RELEASE_PENDING",
+      "publication_status": "PENDING",
+      "pr_number": null,
+      "recorded_in_repo_commit": "a0e3632fa2ebe5379ff81e73d6920ad59d31080e",
+      "reason": "PR #509 was created before publication finished; its committed ledger snapshot could not contain the post-merge result."
+    },
+    "after": {
+      "window_start_utc": "2026-12-25T08:00:00.000Z",
+      "run_id": "51758446258",
+      "outcome": "COMMERCIAL_RUN_COMPLETED",
+      "recorded_at": "2026-12-25T09:06:55.452Z",
+      "updated_at": "2026-12-25T15:46:04.986Z",
+      "live_api_calls": 1341,
+      "active_offers_before": 12821,
+      "active_offers_after": 12948,
+      "new_active_offers": 127,
+      "first_nl_buyable_parts_added": 2,
+      "first_de_buyable_parts_added": 106,
+      "first_any_buyable_parts_added": 10,
+      "shipping_proof_improvements": 3,
+      "shipping_confirmations_nl_to_de": 0,
+      "shipping_confirmations_de_to_nl": 0,
+      "discovery_status": "COMPLETED",
+      "publication_status": "PUBLISHED",
+      "mode": "COMMERCIAL",
+      "reason": "PUBLISHED",
+      "branch": "main",
+      "pr_number": 509,
+      "event_name": "workflow_dispatch"
+    },
+    "corrected_without_new_commercial_batch": true,
+    "correction_method": "recordDailyRunOutcome (record_ebay_daily_run_outcome.mjs) with the confirmed PR #509 merge and production validation; numeric values preserved, recorded_at unchanged",
+    "guard_after_correction": {
+      "should_run": false,
+      "reason": "DAILY_RUN_ALREADY_COMPLETED_IN_QUOTA_WINDOW",
+      "window_outcome": "COMMERCIAL_RUN_COMPLETED",
+      "no_duplicate_batch": true
+    }
+  },
+  "duplicate_batch_check": {
+    "runs_after_51758446258_before_wave10l": 0,
+    "latest_dual_market_run_at_measurement": "51758446258",
+    "no_new_commercial_batch_started_by_wave10l": true
+  }
+}

@@ -1,0 +1,124 @@
+{
+  "generated_at": "2026-12-25T17:26:28.040Z",
+  "phase": "WAVE10M",
+  "observed_run": {
+    "run_id": "51758446258",
+    "generated_at": "2026-12-25T08:53:23.157Z",
+    "window": "2026-12-25T08:30:00Z",
+    "commercial_queue_phase_calls": 959,
+    "commercial_queue_activated_offers": 127,
+    "no_buy_link_metrics": {
+      "calls": 581,
+      "parts_attempted": 291,
+      "activated_offers": 10,
+      "first_nl_links": 2,
+      "first_de_links": 8,
+      "first_any_links": 10,
+      "enrichments": 119,
+      "queue_exhausted": false
+    },
+    "no_buy_link_route_performance": {
+      "runs": 1,
+      "calls": 581,
+      "parts_attempted": 291,
+      "activated_offers": 10,
+      "first_nl_links": 2,
+      "first_de_links": 8,
+      "first_any_links": 10,
+      "measured_yield": 0.0172,
+      "last_run_at": "2026-12-25T09:06:53.740Z",
+      "last_run": {
+        "calls": 581,
+        "parts_attempted": 291,
+        "activated_offers": 10,
+        "first_nl_links": 2,
+        "first_de_links": 8,
+        "first_any_links": 10
+      }
+    },
+    "yield_new_unique_per_call": 0.0172,
+    "new_unique_buyable_added": 10,
+    "first_nl": 2,
+    "first_de": 106
+  },
+  "diagnosis": {
+    "history_parts": 291,
+    "history_calls_spent": 581,
+    "history_two_market_attempts": 290,
+    "history_legacy_without_query_attempts": 291,
+    "history_parts_in_phase139_workstock": 254,
+    "history_parts_in_phase139_top319": 254,
+    "phase139_workstock_parts": 319,
+    "phase139_selection_parts": 163,
+    "history_maintenance_name_parts": 34,
+    "history_parts_with_phase139_checkpoint": 254,
+    "history_parts_with_untried_queries": 254,
+    "repeated_exact_formatted_query_evidence": "Alle 291 history-entries gebruikten het exact geformatteerde nummer in zowel NL als DE; 254 daarvan hadden in phase139 al dezelfde formatted query in het checkpoint (plans) staan.",
+    "open_candidate_records": 2387,
+    "open_candidate_parts": 723,
+    "open_candidates_with_gtin": 279,
+    "proven_public_supersession_relations": 11,
+    "phase139_overlap_with_same_formatted_query": 254
+  },
+  "planned_strategy_implementation": {
+    "planner": "src/affiliate/CommercialSearchQueues.js#buildNoBuyLinkQueryPlan",
+    "phase": "scripts/dual_market_affiliate_expansion.mjs#runNoBuyLinkPhase",
+    "strategy_order": [
+      "checkpoint-untried",
+      "supersession",
+      "gtin",
+      "formatted",
+      "compact",
+      "stihl-compact",
+      "dashed",
+      "title-words"
+    ],
+    "max_queries_per_market": 2,
+    "market_order": [
+      "DE",
+      "NL"
+    ],
+    "nl_skipped_after_de_activation": true,
+    "history_field": "coverage.search_history.NO_BUY_LINK[pn].query_attempts",
+    "repeat_policy": "no exact query is repeated for the same marketplace; failed parts stay out until a new strategy exists",
+    "safety": {
+      "quota": 5000,
+      "reserve": 400,
+      "max_autonomous_calls": 1400,
+      "no_buy_link_floor_share": 0.4,
+      "floor_unchanged": true,
+      "batch_guard_unchanged": true
+    },
+    "measurement_status": "NOT_YET_LIVE_MEASURED_OFFLINE_IMPLEMENTATION"
+  },
+  "offline_queue_preview": {
+    "mode": "PLAN_AND_AUDIT_ONLY",
+    "eBay_calls": 0,
+    "queue_totals": {
+      "NO_BUY_LINK": 9763,
+      "NO_NL_LINK": 643,
+      "NO_DE_LINK": 3652,
+      "CANDIDATE_MISSING_EVIDENCE": 677,
+      "EXTRA_OFFER": 3918
+    },
+    "no_buy_link": {
+      "queued": 9763,
+      "included": 5000,
+      "skipped_recently_covered": 281,
+      "gsc_priority_parts": 265,
+      "maintenance_parts": 132,
+      "repair_parts": 291,
+      "demand_parts": 62,
+      "maintenance_wear_parts": 1406,
+      "parts_with_open_candidates": 255,
+      "parts_with_untried_queries": 61
+    },
+    "production_user_demand": {
+      "status": "NOT_OBSERVABLE",
+      "demand_parts": 0,
+      "error": "The operation was aborted due to timeout"
+    },
+    "trusted_sellers": 119,
+    "note": "First-party demand-endpoint gaf een timeout; er zijn geen signalen verzonnen en de fallback is leeg."
+  }
+}
