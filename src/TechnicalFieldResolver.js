@@ -433,7 +433,7 @@ export function resolveTechnicalFields(context = {}, database = null, options = 
 
   const seriesRelationship = baseModelName ? resolveModelRelationship(baseModelName) : null;
   const regEntry = isGateBlocked || !hasPublicEvidence ? null : findRegistryEntry(variantName, baseModelName, modelSlug, database);
-  const manualEntry = isGateBlocked || options.includeOfficialManuals === false
+  const manualEntry = isGateBlocked || !hasPublicEvidence || options.includeOfficialManuals === false
     ? null
     : getOfficialManualEntry({ variantName, baseModelName, slug: modelSlug, baseModelObj });
   const revisionState = resolveApplicableRevisions(regEntry, {
@@ -652,7 +652,7 @@ function mapEvidenceTierToResolutionTier(evTier) {
     if (peField && peField.single_value_eligible !== false && peField.value != null && peField.value !== '') {
       const flatPref = flattenValue(peField.value);
       if (flatPref != null && flatPref !== '') {
-        const peTierStr = peField.evidence_status || peField.public_evidence_status || peField.evidence_tier || null;
+        const peTierStr = peField.evidence_tier || peField.evidence_status || peField.public_evidence_status || null;
         const mappedPeTier = mapEvidenceTierToResolutionTier(peTierStr);
         technicalSpecs[field] = flatPref;
         fieldProvenance[field] = {
@@ -769,16 +769,24 @@ function mapEvidenceTierToResolutionTier(evTier) {
     }
   }
 
+  const proofEvTier = (p) => p?.evidenceTier || p?.evidence_tier || null;
+  const nonManualProvenance = Object.values(fieldProvenance).filter((p) => proofEvTier(p) !== 'OFFICIAL_STIHL_MANUAL');
+  const hasExistingDirectOfficialProof = nonManualProvenance.some((p) => p?.evidenceStatus === 'OFFICIAL_DOCUMENTED' || p?.evidenceStatus === 'CANONICAL_VERIFIED' || p?.tier === RESOLUTION_TIERS.EXACT_VARIANT_VERIFIED || p?.tier === RESOLUTION_TIERS.BASE_MODEL_VERIFIED);
+  const hasExistingNonOfficialProof = nonManualProvenance.some((p) => p?.evidenceStatus === 'OFFICIAL_THIRD_PARTY_HOSTED_MANUAL' || p?.evidenceStatus === 'INDEPENDENT_HISTORICAL_ARCHIVE' || p?.evidenceStatus === 'RELIABLE_SECONDARY_SOURCE' || p?.evidenceStatus === 'COMMERCIAL_SUPPLIER' || p?.tier === RESOLUTION_TIERS.OFFICIAL_THIRD_PARTY_HOSTED || p?.tier === RESOLUTION_TIERS.SECONDARY_ARCHIVE_SUPPORTED);
+  const preserveExistingNonOfficialSummary = !hasExistingDirectOfficialProof && hasExistingNonOfficialProof;
   const tiersUsed = new Set(Object.values(fieldProvenance).map((p) => p.tier));
-  const resolutionTier = tiersUsed.has(RESOLUTION_TIERS.EXACT_VARIANT_VERIFIED)
+  const summaryTiersUsed = preserveExistingNonOfficialSummary
+    ? new Set(nonManualProvenance.map((p) => p.tier))
+    : tiersUsed;
+  const resolutionTier = summaryTiersUsed.has(RESOLUTION_TIERS.EXACT_VARIANT_VERIFIED)
     ? RESOLUTION_TIERS.EXACT_VARIANT_VERIFIED
-    : tiersUsed.has(RESOLUTION_TIERS.BASE_MODEL_VERIFIED)
+    : summaryTiersUsed.has(RESOLUTION_TIERS.BASE_MODEL_VERIFIED)
       ? RESOLUTION_TIERS.BASE_MODEL_VERIFIED
-      : tiersUsed.has(RESOLUTION_TIERS.OFFICIAL_THIRD_PARTY_HOSTED)
+      : summaryTiersUsed.has(RESOLUTION_TIERS.OFFICIAL_THIRD_PARTY_HOSTED)
         ? RESOLUTION_TIERS.OFFICIAL_THIRD_PARTY_HOSTED
-        : tiersUsed.has(RESOLUTION_TIERS.SERIES_VERIFIED)
+        : summaryTiersUsed.has(RESOLUTION_TIERS.SERIES_VERIFIED)
           ? RESOLUTION_TIERS.SERIES_VERIFIED
-          : tiersUsed.has(RESOLUTION_TIERS.SECONDARY_ARCHIVE_SUPPORTED)
+          : summaryTiersUsed.has(RESOLUTION_TIERS.SECONDARY_ARCHIVE_SUPPORTED)
             ? RESOLUTION_TIERS.SECONDARY_ARCHIVE_SUPPORTED
             : (driveClassification?.drive_type && driveClassification.drive_type !== 'UNKNOWN'
               ? RESOLUTION_TIERS.CLASSIFICATION_RULES
@@ -810,7 +818,7 @@ function mapEvidenceTierToResolutionTier(evTier) {
   const hasManualOfficialDoc = manualFieldEntries.length > 0;
 
   const provEntries = regEntry ? Object.values(regEntry.provenance || regEntry.fields || {}).filter((p) => p && typeof p === 'object') : [];
-  const hasDirectOfficialRegDoc = provEntries.some((p) => p.evidence_tier && OFFICIAL_PRIMARY_TIERS.has(p.evidence_tier)) || hasManualOfficialDoc;
+  const hasDirectOfficialRegDoc = provEntries.some((p) => p.evidence_tier && OFFICIAL_PRIMARY_TIERS.has(p.evidence_tier)) || (hasManualOfficialDoc && !preserveExistingNonOfficialSummary);
   const hasThirdPartyHostedRegDoc = provEntries.some((p) => p.evidence_tier && OFFICIAL_THIRD_PARTY_HOSTED_TIERS.has(p.evidence_tier));
   const hasSecondaryArchiveRegDoc = provEntries.some((p) => p.evidence_tier && SECONDARY_ARCHIVE_TIERS.has(p.evidence_tier));
 
@@ -836,7 +844,7 @@ function mapEvidenceTierToResolutionTier(evTier) {
     resolvedBadgeLabel = 'Bronverschil gevonden';
     resolvedSummaryLabel = publicSourceSummary?.summaryLabel || 'Meerdere gedocumenteerde waarden gevonden';
     resolvedSourceClass = SOURCE_CLASSIFICATIONS.OFFICIAL_MANUFACTURER_DIRECT;
-  } else if (directOfficialCount > 0 || publicSourceSummary?.primaryStatus === 'CANONICAL_VERIFIED' || publicSourceSummary?.primaryStatus === 'OFFICIAL_DOCUMENTED' || hasDirectOfficialRegDoc || revisionState.selectedRevision) {
+  } else if ((!preserveExistingNonOfficialSummary && (directOfficialCount > 0 || hasDirectOfficialRegDoc)) || publicSourceSummary?.primaryStatus === 'CANONICAL_VERIFIED' || publicSourceSummary?.primaryStatus === 'OFFICIAL_DOCUMENTED' || revisionState.selectedRevision) {
     resolvedPrimaryStatus = publicSourceSummary?.primaryStatus === 'CANONICAL_VERIFIED' ? 'CANONICAL_VERIFIED' : 'OFFICIAL_DOCUMENTED';
     resolvedBadgeLabel = resolvedPrimaryStatus === 'CANONICAL_VERIFIED' ? 'Meerdere bronnen bevestigd' : 'Officiële STIHL-bron';
     resolvedSummaryLabel = publicSourceSummary?.display_fact_count
@@ -886,7 +894,7 @@ function mapEvidenceTierToResolutionTier(evTier) {
         third_party_hosted_official_count: thirdPartyHostedCount,
         secondary_archive_count: historicalArchiveCount + reliableSecondaryCount,
         has_primary_document: hasVerifiedPrimaryDocument,
-        has_direct_official_document: Boolean(publicSourceSummary?.has_primary_document || revisionState.selectedRevision || hasDirectOfficialRegDoc || hasManualOfficialDoc),
+        has_direct_official_document: Boolean(publicSourceSummary?.has_primary_document || revisionState.selectedRevision || hasDirectOfficialRegDoc),
         has_third_party_hosted_official: Boolean(thirdPartyHostedCount > 0 || hasThirdPartyHostedRegDoc),
         has_secondary_archive: Boolean(historicalArchiveCount > 0 || reliableSecondaryCount > 0 || hasSecondaryArchiveRegDoc),
         source_document_id: primaryDocId,
