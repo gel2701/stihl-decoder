@@ -68,3 +68,55 @@ test('Both model-page templates render the shared section and canonical part cou
   assert.ok(parts.some(p => p.part_number === '00008819400'));
   assert.ok(!parts.some(p => ['07825168607','07825168004'].includes(p.part_number)));
 });
+
+test('Separate, searchable shared catalog: exact article identity and manufacturer corroboration', async () => {
+  const { MAINTENANCE_ACCESSORIES, findMaintenanceAccessory, searchMaintenanceAccessories } = await import('../src/maintenance/AccessoryCatalog.js');
+  const { validateGtin } = await import('../src/affiliate/GtinValidator.js');
+  const { checkHistoricalMismatch } = await import('../src/affiliate/HistoricalMismatches.js');
+  assert.equal(MAINTENANCE_ACCESSORIES.length, 3);
+  assert.equal(findMaintenanceAccessory('0782 516 8607').partNumber, '07825168607');
+  assert.deepEqual(searchMaintenanceAccessories('0782 516 8004').map(p => p.partNumber), ['07825168004']);
+  assert.deepEqual(searchMaintenanceAccessories('VarioClean Eco').map(p => p.partNumber), ['07825168607','07825168004']);
+  assert.equal(searchMaintenanceAccessories('12345678901').length, 0);
+  for (const product of MAINTENANCE_ACCESSORIES.filter(p => !p.canonicalPart)) {
+    assert.equal(product.affiliateAdmission, 'NEEDS_EVIDENCE');
+    assert.equal(validateGtin(product.gtinEvidence.gtin).valid, true);
+    assert.equal(checkHistoricalMismatch(product.partNumber, '', product.name, product.gtinEvidence.gtin).isMismatch, false);
+  }
+  const fitments = JSON.parse(fs.readFileSync(new URL('../data/model_part_fitments.json', import.meta.url), 'utf8'));
+  assert.equal(fitments.fitments_count, 181394);
+});
+
+test('NL/DE catalog pages reuse eligible offers only, maintain language parity and noindex', async () => {
+  const { renderMaintenanceAccessoriesPage } = await import('../src/components/MaintenanceAccessoriesPage.js');
+  for (const [locale, market, path, title] of [
+    ['nl-NL','NL','/onderhoud-accessoires/','STIHL Onderhoud &amp; accessoires'],
+    ['de-DE','DE','/de/pflege-zubehoer/','STIHL Pflege &amp; Zubehör']
+  ]) {
+    const calls = [];
+    const html = renderMaintenanceAccessoriesPage({ locale, resolveOffers: (...args) => { calls.push(args); return empty(); } });
+    assert.match(html, new RegExp(title));
+    assert.equal((html.match(/data-cleaning-product="/g)||[]).length, 3);
+    assert.deepEqual(calls.map(c => [c[0],c[2].market]), [['00008819400',market]]);
+    assert.ok(html.includes('https://www.stihldecoder.nl'+path));
+    assert.match(html, /name="robots" content="noindex, follow"/);
+    assert.doesNotMatch(html, /rel="alternate" hreflang=/);
+    const exact = renderMaintenanceAccessoriesPage({ locale, query: '0782 516 8004', resolveOffers: () => { throw Error('unapproved offer resolution'); } });
+    assert.equal((exact.match(/data-cleaning-product="/g)||[]).length, 1);
+    assert.match(exact, /id="product-07825168004"/);
+    const unsafe = renderMaintenanceAccessoriesPage({ locale, query: '"><script>alert(1)</script>', resolveOffers: empty });
+    assert.doesNotMatch(unsafe, /<script>alert\(1\)<\/script>/);
+    assert.equal((unsafe.match(/data-cleaning-product="/g)||[]).length, 0);
+  }
+});
+
+test('Candidate worklist preserves all earlier candidates and remains non-public, with separate delivery markets', async () => {
+  const doc = JSON.parse(fs.readFileSync(new URL('../data/maintenance_accessory_candidates.json', import.meta.url), 'utf8'));
+  assert.equal(doc.candidates.length, 4);
+  for (const row of doc.candidates) assert.equal(row.status, 'NEEDS_EVIDENCE');
+  for (const pn of ['07825168607','07825168004']) {
+    const rows = doc.discovery_queue.filter(row => row.part_number === pn);
+    assert.equal(rows.length, 4);
+    assert.deepEqual(new Set(rows.map(row => row.delivery_market)), new Set(['NL','DE']));
+  }
+});

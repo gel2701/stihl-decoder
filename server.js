@@ -26,6 +26,8 @@ import { renderCategoryPageHtml } from './src/components/CategoryPageTemplate.js
 import { renderComparisonPageHtml } from './src/components/ComparisonPageTemplate.js';
 import { renderModelPartsPageHtml } from './src/components/ModelPartsPageTemplate.js';
 import { renderPartsDiscoveryPageHtml } from './src/components/PartsDiscoveryPageTemplate.js';
+import { renderMaintenanceAccessoriesPage } from './src/components/MaintenanceAccessoriesPage.js';
+import { ACCESSORIES_NL_PATH, ACCESSORIES_DE_PATH } from './src/maintenance/AccessoryCatalog.js';
 import { renderPartDetailPageHtml } from './src/components/PartDetailPageTemplate.js';
 import { renderPrivacyPolicyHtml } from './src/components/PrivacyPolicyTemplate.js';
 import { PartCatalogResolver } from './src/parts/PartCatalogResolver.js';
@@ -588,6 +590,18 @@ const server = http.createServer(async (req, res) => {
   }
 
 
+
+  // Owner-approved separate maintenance catalog. Keep it outside the spare-parts SEO cohort.
+  if ([ACCESSORIES_NL_PATH, ACCESSORIES_DE_PATH, ACCESSORIES_NL_PATH.slice(0, -1), ACCESSORIES_DE_PATH.slice(0, -1)].includes(pathname)) {
+    if (!pathname.endsWith('/')) {
+      res.writeHead(301, { Location: `${PRIMARY_ORIGIN}${pathname}/${urlObj.search}` });
+      res.end();
+      return;
+    }
+    res.writeHead(200, { 'Content-Type': 'text/html; charset=UTF-8', 'X-Robots-Tag': 'noindex, follow' });
+    res.end(renderMaintenanceAccessoriesPage({ locale: pathname === ACCESSORIES_DE_PATH ? 'de-DE' : 'nl-NL', query: urlObj.searchParams.get('q') || '' }));
+    return;
+  }
 
   // 2c. Phase DE-1: German preview under /de/.
   //

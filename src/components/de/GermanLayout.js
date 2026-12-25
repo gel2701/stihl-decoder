@@ -114,6 +114,7 @@ export function renderHeader({ neutralPath = '/' }) {
       <nav class="flex w-full items-center gap-2 overflow-x-auto pb-1 text-xs font-medium sm:w-auto sm:flex-wrap sm:overflow-visible sm:pb-0" aria-label="Hauptnavigation">
         <a href="/de/" class="inline-flex min-h-[44px] shrink-0 items-center whitespace-nowrap px-2.5 py-1.5 rounded-lg hover:bg-gray-800 text-gray-300 hover:text-white transition">Startseite</a>
         <a href="/de/modelle/" class="inline-flex min-h-[44px] shrink-0 items-center whitespace-nowrap px-2.5 py-1.5 rounded-lg hover:bg-gray-800 text-gray-300 hover:text-white transition">Modellsuche</a>
+        <a href="/de/pflege-zubehoer/" class="inline-flex min-h-[44px] shrink-0 items-center whitespace-nowrap px-2.5 py-1.5 rounded-lg hover:bg-gray-800 text-gray-300 hover:text-white transition">Pflege &amp; Zubehör</a>
         <a href="/de/stoerungen/" class="inline-flex min-h-[44px] shrink-0 items-center whitespace-nowrap px-2.5 py-1.5 rounded-lg hover:bg-gray-800 text-gray-300 hover:text-white transition">Störungssuche</a>
         <a href="/de/seriennummer/" class="inline-flex min-h-[44px] shrink-0 items-center whitespace-nowrap px-2.5 py-1.5 rounded-lg hover:bg-gray-800 text-gray-300 hover:text-white transition">Seriennummern-Decoder</a>
         <a href="/de/maschinenpass/" class="inline-flex min-h-[44px] shrink-0 items-center whitespace-nowrap px-2.5 py-1.5 rounded-lg hover:bg-gray-800 text-gray-300 hover:text-white transition">Maschinenpass</a>

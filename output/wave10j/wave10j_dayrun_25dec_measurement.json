@@ -1,0 +1,31 @@
+{
+  "schema_version": "wave10j-dayrun-25dec-measurement-v1",
+  "generated_at": "2026-12-25T00:09:34.122Z",
+  "planned_window_start_utc": "2026-12-25T08:00:00.000Z",
+  "planned_cron_utc": "2026-12-25T08:30:00.000Z",
+  "observed_at_utc": "2026-12-25T00:09:34.122Z",
+  "status": "PENDING_NOT_YET_OBSERVABLE",
+  "run_id": null,
+  "trigger": null,
+  "successful_execution": null,
+  "queue_metrics": null,
+  "quota": null,
+  "new_buy_opportunities": null,
+  "pr_ci_merge_deploy": null,
+  "production_links": null,
+  "duplicate_commercial_batch_started": false,
+  "checks": {
+    "github_actions_latest_runs_checked_at": "2026-12-25T00:09:34.122Z",
+    "latest_dual_market_run_in_window": null,
+    "sandbox_clock_before_next_cron_utc": true,
+    "latest_dual_market_run_observed": {
+      "run_id": 51690205322,
+      "event": "workflow_dispatch",
+      "mode": "RECOVERY",
+      "created_at": "2026-12-24T23:58:32Z",
+      "conclusion": "success",
+      "note": "Dit is de handmatige herstelpublicatie, geen commerciële dagrun."
+    }
+  },
+  "note": "De volgende geplande dagrun start 2026-12-25 08:30 UTC. Op het meetmoment (2026-12-25 rond 00:10 UTC) is die nog niet uitgevoerd; de enige run sinds 24-12 is de handmatige RECOVERY-dispatch 51690205322 (0 live calls). Er is geen dubbele of geforceerde commerciële batch gestart."
+}

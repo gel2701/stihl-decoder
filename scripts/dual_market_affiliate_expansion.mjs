@@ -44,6 +44,7 @@ import {
   COMMERCIAL_QUEUE_NAMES,
   COMMERCIAL_QUEUE_WEIGHTS,
   DEFAULT_COVERAGE_COOLDOWN_DAYS,
+  isCoverageFresh,
   accumulateRoutePerformance,
   buildCommercialSearchQueues,
   computeMeasuredRouteWeights,
@@ -102,7 +103,7 @@ const AMAZON_PATH = path.join(ROOT_DIR, 'data/affiliate/verified_amazon_registry
 const CATALOG_PATH = path.join(ROOT_DIR, 'data/parts_catalog.json');
 const SUPERSESSIONS_PATH = path.join(ROOT_DIR, 'data/parts_supersessions.json');
 const FITMENTS_PATH = path.join(ROOT_DIR, 'data/model_part_fitments.json');
-const REPORT_DIR = path.join(ROOT_DIR, 'output/dual-market');
+const REPORT_DIR = process.env.DUAL_MARKET_OUTPUT_DIR || path.join(ROOT_DIR, 'output/dual-market');
 const REPORT_PATH = path.join(REPORT_DIR, 'DUAL_MARKET_REPORT.json');
 const COVERAGE_PATH = path.join(REPORT_DIR, 'coverage.json');
 const QUEUES_PATH = path.join(REPORT_DIR, 'COMMERCIAL_SEARCH_QUEUES.json');
@@ -110,6 +111,7 @@ const NEEDS_EVIDENCE_PATH = process.env.NEEDS_EVIDENCE_LEDGER_PATH || getNeedsEv
 const GSC_BASELINE_PATH = path.join(ROOT_DIR, 'data/gsc/phase104_keyword_baseline.json');
 const PRODUCTION_BUYABLE_URL = process.env.PRODUCTION_BUYABLE_URL || 'https://www.stihldecoder.nl/api/database-monitor/buyable-parts.json';
 const MAX_BATCH_BUDGET_CALLS = 1400;
+let crashCheckpoint = null;
 
 async function fetchProductionSnapshot() {
   try {
@@ -699,6 +701,52 @@ async function main() {
     return res.written;
   };
 
+  // Wave 10J: crash-safe checkpoint. Found offers/evidence and search history
+  // are written atomically so a failure in a later phase never loses work that
+  // was already found. A partial report is not written: API usage stays unknown
+  // (null) until the run completes and can account for it.
+  const persistCoverageAndQueues = () => {
+    if (dryRun) return;
+    try {
+      fs.mkdirSync(REPORT_DIR, { recursive: true });
+      const writeAtomic = (filePath, text) => {
+        const tmp = `${filePath}.${process.pid}.tmp`;
+        fs.writeFileSync(tmp, text, 'utf8');
+        fs.renameSync(tmp, filePath);
+      };
+      writeAtomic(QUEUES_PATH, `${JSON.stringify(buildQueueSnapshot(commercialQueues, report.execution.run_id), null, 2)}\n`);
+      coverage.updated_at = new Date().toISOString();
+      writeAtomic(COVERAGE_PATH, `${JSON.stringify(coverage, null, 2)}\n`);
+    } catch (error) {
+      report.execution.checkpoint_error = String(error?.message || error);
+    }
+  };
+  const checkpointState = () => {
+    if (dryRun) return;
+    try {
+      flushChanges();
+    } catch (error) {
+      report.execution.checkpoint_error = String(error?.message || error);
+    }
+    persistCoverageAndQueues();
+  };
+  let lastCheckpointAt = Date.now();
+  const maybeCheckpoint = (force = false) => {
+    if (dryRun) return;
+    const dueBySize = modified.size >= 25;
+    const dueByTime = modified.size > 0 && (Date.now() - lastCheckpointAt) >= 30000;
+    if (!force && !dueBySize && !dueByTime) return;
+    checkpointState();
+    lastCheckpointAt = Date.now();
+  };
+  crashCheckpoint = checkpointState;
+  const handleTerminationSignal = () => {
+    try { checkpointState(); } catch { /* best effort on termination */ }
+    process.exit(143);
+  };
+  process.once('SIGTERM', handleTerminationSignal);
+  process.once('SIGINT', handleTerminationSignal);
+
   const evaluateAndActivateDeCandidate = (item, pn, baseEvidence, verifiedAt, sourceTag) => {
     if (!item?.item_id || !item?.affiliate_url || !pn || !catalogParts.has(pn)) return { activated: false, decision: 'SKIP' };
     if (!validateMarketAffiliateUrl(item.affiliate_url, 'DE').valid) return { activated: false, decision: 'INVALID_URL' };
@@ -924,9 +972,9 @@ async function main() {
 
       if ((res.raw_count ?? res.items.length) < 200) break;
     }
-    if (modified.size >= 150) flushChanges();
+    maybeCheckpoint();
   }
-  flushChanges();
+  checkpointState();
   const sellerPhaseMetrics = {
     calls: currentSpend() - phaseCallStart,
     parts_attempted: report.execution.seller_sweeps,
@@ -1033,9 +1081,9 @@ async function main() {
         modified.set(k, stamped);
       }
     }
-    if (modified.size >= 150) flushChanges();
+    maybeCheckpoint();
   }
-  flushChanges();
+  checkpointState();
   const directPhaseMetrics = {
     calls: currentSpend() - phaseCallStart,
     parts_attempted: Math.max(0, report.execution.part_queries - directQueriesBefore),
@@ -1148,10 +1196,11 @@ async function main() {
         }
       }
       recordSearchHistory(queueName, pn, { market: 'DE', success: true, activated: activatedForPart });
-      if (modified.size >= 150) flushChanges();
+      maybeCheckpoint();
     }
     queueCursors[queueName] = cursor;
     if (cursor >= queue.length) metrics.queue_exhausted = true;
+    maybeCheckpoint(true);
   };
 
   const runNlQueuePhase = async (queueName, {
@@ -1392,10 +1441,11 @@ async function main() {
         coverage[cooldownKey] = coverage[cooldownKey] || {};
         coverage[cooldownKey][pn] = nlVerifiedAt || new Date().toISOString();
       }
-      if (modified.size >= 150) flushChanges();
+      maybeCheckpoint();
     }
     queueCursors[queueName] = cursor;
     if (cursor >= queue.length) metrics.queue_exhausted = true;
+    maybeCheckpoint(true);
   };
 
   const runCandidateEvidencePhase = async (queueName, { allowanceCalls } = {}) => {
@@ -1493,10 +1543,11 @@ async function main() {
         coverage.covered_candidate_parts[pn] = lastVerifiedAt;
       }
       recordSearchHistory(queueName, pn, { market: 'ANY', success: attemptedForPart, activated: candidateActivated });
-      if (modified.size >= 150) flushChanges();
+      maybeCheckpoint();
     }
     queueCursors[queueName] = cursor;
     if (cursor >= queue.length) metrics.queue_exhausted = true;
+    maybeCheckpoint(true);
   };
 
   // Legacy NL/DE gap loops are superseded by the dynamic commercial queues.
@@ -1554,7 +1605,7 @@ async function main() {
       }
     }
   }
-  flushChanges();
+  checkpointState();
 
   // Phase 2D: Target remaining NL-only gap parts (missing DE link) on EBAY_DE (deliveryCountry:DE, zip 10115)
   const deGapSet = new Set();
@@ -1662,9 +1713,9 @@ async function main() {
         }
       }
     }
-    if (modified.size >= 150) flushChanges();
+    maybeCheckpoint();
   }
-  flushChanges();
+  checkpointState();
 
   // Wave 10H — priority order: first direct buy link, first NL/DE link, then
   // candidate evidence and extra offers. Within each phase the measured route
@@ -1720,7 +1771,7 @@ async function main() {
     };
     await runQueuePhase(queueName, remaining, '_TOPUP');
   }
-  flushChanges();
+  checkpointState();
 
   // Wave 10H: persist measured route performance and search history. The next
   // run uses these measured yields instead of fixed percentages only.
@@ -1829,10 +1880,16 @@ async function main() {
     fs.writeFileSync(COVERAGE_PATH, `${JSON.stringify(coverage, null, 2)}\n`);
   }
   fs.writeFileSync(REPORT_PATH, `${JSON.stringify(report, null, 2)}\n`);
+  crashCheckpoint = null;
   console.log(JSON.stringify(report, null, 2));
 }
 
 main().catch((err) => {
   console.error(err);
+  try {
+    crashCheckpoint?.();
+  } catch (checkpointError) {
+    console.error('Crash checkpoint failed:', checkpointError?.message || checkpointError);
+  }
   process.exit(1);
 });

@@ -1,0 +1,164 @@
+{
+ "schema_version": "wave10i-production-snapshot-v1",
+ "phase": "Wave 10I",
+ "measured_at": "2026-12-24T22:32:21.676Z",
+ "production": {
+  "commit": "4aa2cdd246274d3c7dc75b15159a6e8072b82453",
+  "branch": "main",
+  "environment": "production",
+  "deployed_at": "2026-12-24T22:32:22.182Z",
+  "database": {
+   "connected": true,
+   "persistent": true,
+   "path_type": "persistent_disk",
+   "analytics_schema_ready": true,
+   "schema_version": 4,
+   "last_error": null
+  },
+  "coverage_generated_at": "2026-12-24T22:15:58.178Z"
+ },
+ "active_offers": {
+  "total": 18877,
+  "amazon": 3600,
+  "ebay": 15277,
+  "amazon_registry_offers": 3579,
+  "amazon_overlay_offers": 154,
+  "amazon_overlay_rejected": 0,
+  "amazon_overlay_duplicates": 0,
+  "ebay_published_direct_offers": 13808,
+  "amazon_unique_parts": 2180,
+  "ebay_unique_parts": 7121
+ },
+ "unique_buyable_parts": {
+  "total": 8426,
+  "published_total": 7731,
+  "nl": 7731,
+  "de": 4517,
+  "both": 3822,
+  "nl_only": 3909,
+  "de_only": 695
+ },
+ "marketplaces": {
+  "amazon.nl": 1638,
+  "amazon.de": 1962,
+  "ebay.nl": 9237,
+  "ebay.de": 4571
+ },
+ "commercial_engines": {
+  "dispatcher": {
+   "enabled": false,
+   "disabled_reason": "DISPATCHER_DISABLED",
+   "interval_minutes": 30,
+   "token_status": null,
+   "last_tick_at": null,
+   "last_check_status": null,
+   "next_check_at": null,
+   "last_error_category": null,
+   "last_error_at": null,
+   "last_attempt_at": null,
+   "last_attempt_kind": null,
+   "last_attempt_status": null,
+   "last_attempt_reason": null,
+   "last_dispatch_at": null,
+   "reconciled_run_id": null,
+   "quota_window_start_utc": "2026-12-24T08:00:00.000Z",
+   "window_outcome": null,
+   "window_state": null,
+   "window_reason": null,
+   "recovery_status": "NOT_REQUIRED",
+   "commercial_dispatches_this_window": 0,
+   "recovery_dispatches_this_window": 0,
+   "commercial_attempts_this_window": 0,
+   "recovery_attempts_this_window": 0,
+   "failed_dispatch_attempts_this_window": 0,
+   "uncertain_dispatch_attempts_this_window": 0,
+   "cooldown_minutes": 15,
+   "last_successful_commercial_batch": {
+    "recorded_at": "2026-12-16T09:22:55.417Z",
+    "window_start_utc": "2026-12-16T08:00:00.000Z",
+    "outcome": "COMMERCIAL_RUN_COMPLETED_NO_NEW_OFFERS",
+    "live_api_calls": 200,
+    "new_active_offers": 0,
+    "first_nl_buyable_parts_added": 0,
+    "first_de_buyable_parts_added": 0
+   }
+  },
+  "generated_at": "2026-12-24T22:15:58.178Z"
+ },
+ "gsc_priority_coverage": {
+  "total": 20,
+  "with_page": 20,
+  "with_parts": 20,
+  "with_buy_option": 20,
+  "note": "GSC-prioriteitsmodellen (20) zijn volledig buyable; de GSC-top500-onderdelen zonder kooplink stonden volgens Fase 139 op 315 en zijn door de gefaalde Agent 2-dagruns niet gedaald."
+ },
+ "baseline_2026_12_16": {
+  "measured_at": "2026-12-16T22:46:20.000Z",
+  "source": "WAVE10H_LIVE_COMMERCIAL_ACCELERATION_REPORT.md",
+  "active_offers": {
+   "total": 17250,
+   "ebay": 13654,
+   "amazon": 3596,
+   "amazon.nl": 1638,
+   "amazon.de": 1958
+  },
+  "unique_buyable_parts": {
+   "total": 7546,
+   "nl": 7546,
+   "de": 3755
+  }
+ },
+ "growth_since_baseline": {
+  "total_active": 1627,
+  "ebay_active": 1623,
+  "amazon_active": 4,
+  "unique_buyable_parts": 880,
+  "nl": 185,
+  "de": 762
+ },
+ "attribution": {
+  "agent1": {
+   "new_active_offers": 1627,
+   "new_ebay_active_offers": 1623,
+   "new_amazon_active_offers": 4,
+   "new_unique_buyable_parts": 880,
+   "new_nl_parts": 185,
+   "new_de_parts": 762,
+   "note": "Volledige groei sinds 2026-12-16 22:46Z is toe te schrijven aan Agent 1 (eigen live runs en eigenaarreleases in Fases 121-139)."
+  },
+  "agent2_autonomous_dayruns": {
+   "new_active_offers": 0,
+   "published_new_active_offers": 0,
+   "published_new_unique_buyable_parts": 0,
+   "new_nl_parts": 0,
+   "new_de_parts": 0,
+   "extra_gsc_model_coverage": 0,
+   "preserved_unpublished_ebay_de_offers": 24,
+   "note": "De autonome dagruns van Agent 2 (17-24 december) faalden iedere dag met ReferenceError isCoverageFresh en leverden 0 nieuwe productie-aanbiedingen of kooplinks. De 24 EBAY_DE-aanbiedingen uit de 17-12-run zijn alleen als bewijs bewaard."
+  }
+ },
+ "page_visibility_checks": [
+  {
+   "url": "https://www.stihldecoder.nl/onderdeelnummer/00008933706/",
+   "checked_at": "2026-12-24T22:32:21.676Z",
+   "http_status": 200,
+   "sponsored_links": 6,
+   "direct_item_links": [
+    "ebay.nl item 278066430095"
+   ],
+   "direct_ebay_de_links": 0,
+   "direct_amazon_item_links": 0,
+   "note": "Steekproef op een van de 8 onderdelen uit de 24 verloren offers zonder enige DE-dekking: NL-pagina toont een directe eBay.nl-kooplink en Amazon-zoekfallbacks; geen directe Amazon-kooplink."
+  },
+  {
+   "url": "https://www.stihldecoder.nl/de/ersatzteil/00008933706/",
+   "checked_at": "2026-12-24T22:32:21.676Z",
+   "http_status": 200,
+   "sponsored_links": 2,
+   "direct_item_links": [],
+   "direct_ebay_de_links": 0,
+   "direct_amazon_item_links": 0,
+   "note": "DE-pagina toont alleen zoekfallbacks (ebay.de/sch en amazon.de/s?k), geen directe kooplink; de 24 verloren EBAY_DE-offers zijn dus niet zichtbaar in productie."
+  }
+ ]
+}
