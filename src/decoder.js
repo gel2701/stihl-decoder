@@ -8,6 +8,7 @@ import { normalizeModelQuery, findModelInDatabase } from './modelNormalizer.js';
 import { findModelIdentity } from './modelIdentityIndex.js';
 import { resolveModelRelationship } from './modelRelationships.js';
 import { StihlRangeResolver } from './StihlRangeResolver.js';
+import { OfficialSerialRangeResolver } from './OfficialSerialRangeResolver.js';
 import { SerialChronologyResolver } from './SerialChronologyResolver.js';
 import { OfficialSerialAnchorResolver } from './OfficialSerialAnchorResolver.js';
 import { OfficialSerialAliasResolver } from './OfficialSerialAliasResolver.js';
@@ -102,6 +103,9 @@ function buildModelAssist(identityStatus, rangeMatch, probableModelSeries, datab
     }
   }
 
+  const isSupportedRange = rangeMatch.range_semantic_level === 'SUPPORTED_MODEL_SERIES_RANGE'
+    && rangeMatch.evidence_level === 'LEVEL_B_SUPPORTED_SERIAL_RANGE';
+
   // 2. Format valid candidates
   const validCandidates = [];
   for (const m of candidatesFound) {
@@ -111,6 +115,13 @@ function buildModelAssist(identityStatus, rangeMatch, probableModelSeries, datab
     validCandidates.push({
       slug: m.slug,
       name: m.model_name,
+      confirm_name: m.model_name,
+      display_name: isSupportedRange ? (rangeMatch.official_model_name || m.model_name) : m.model_name,
+      official_model_name: isSupportedRange ? (rangeMatch.official_model_name || null) : null,
+      suggested_variant: isSupportedRange ? (rangeMatch.variant || null) : null,
+      variant_unconfirmed: isSupportedRange ? Boolean(rangeMatch.variant_unconfirmed) : false,
+      is_range_suggestion: isSupportedRange,
+      range_id: isSupportedRange ? (rangeMatch.range_id || null) : null,
       category: cat,
       hasSpecs: Boolean(hasSpecs)
     });
@@ -122,7 +133,17 @@ function buildModelAssist(identityStatus, rangeMatch, probableModelSeries, datab
   return {
     available: validCandidates.length > 0,
     series: displaySeries,
-    candidates: validCandidates
+    candidates: validCandidates,
+    ...(isSupportedRange
+      ? {
+          isRangeSuggestion: true,
+          supportedRangeId: rangeMatch.range_id || null,
+          individualOfficialVerification: false,
+          suggestionOnly: true,
+          rangeOnlyModel: Boolean(rangeMatch.canonical_model_linked === false),
+          rangeOnlyModelName: rangeMatch.canonical_model_linked === false ? rangeMatch.official_model_name : null
+        }
+      : {})
   };
 }
 
@@ -219,9 +240,15 @@ export function decodeStihlCode(inputStr, database = {}, options = {}) {
     ? OfficialSerialAnchorResolver.resolve(officialAlias.official_serial_number, database, options)
     : null;
 
-  // Counterfeit Rule Evaluation (Only applicable to 9-digit serial numbers that are not official anchors)
+  // Counterfeit Rule Evaluation (Only applicable to 9-digit serial numbers that are
+  // not official anchors, official aliases, or covered by a supported official range).
+  // Leading-zero serials inside supported ranges are backed by positive official
+  // control points and must not be rejected by the heuristic leading-zero rule.
+  const supportedRangePrecheck = (!officialAnchor && !officialAlias && cleaned.length === 9 && /^\d{9}$/.test(cleaned))
+    ? OfficialSerialRangeResolver.resolve(cleaned, database, options)
+    : null;
   let counterfeitEvaluation = null;
-  if (!officialAnchor && !officialAlias && cleaned.length === 9 && database.counterfeit_rules && Array.isArray(database.counterfeit_rules)) {
+  if (!officialAnchor && !officialAlias && !supportedRangePrecheck && cleaned.length === 9 && database.counterfeit_rules && Array.isArray(database.counterfeit_rules)) {
     for (const rule of database.counterfeit_rules) {
       const regex = new RegExp(rule.pattern_regex, 'i');
       if (regex.test(cleaned)) {
@@ -782,7 +809,7 @@ export function analyzeSerialNumber(serialStr, database, counterfeitEvaluation, 
 
   const isAlphanumeric = Boolean(options.isAlphanumeric || !/^\d+$/.test(serialStr));
   const numericSerial = parseInt(serialStr, 10);
-  const rangeMatch = (!isAlphanumeric && /^\d{8,10}$/.test(serialStr)) ? StihlRangeResolver.resolve(numericSerial, factoryDigit, database) : null;
+  const historicalRangeMatch = (!isAlphanumeric && /^\d{8,10}$/.test(serialStr)) ? StihlRangeResolver.resolve(numericSerial, factoryDigit, database) : null;
   const officialAnchor = options.targetAnchor || ((!isAlphanumeric && /^\d{8,10}$/.test(serialStr))
     ? OfficialSerialAnchorResolver.resolve(serialStr, database, options)
     : null);
@@ -799,10 +826,27 @@ export function analyzeSerialNumber(serialStr, database, counterfeitEvaluation, 
 
   let modelData = null;
   const confirmedModelInput = options.confirmedModel || options.userConfirmedModel || null;
-  const confirmedModel = confirmedModelInput ? findModelInDatabase(confirmedModelInput, database.models || []) : null;
+  const confirmedModel = confirmedModelInput ? findModelInDatabase(confirmedModelInput, database.models || [], database.aliases) : null;
   if (confirmedModelInput && !confirmedModel) {
     return { success: false, status: 'MODEL_CONFIRMATION_REQUIRED', error: 'Het opgegeven model is niet exact herkend. Kies een model uit de lijst.' };
   }
+
+  const resolvedSupportedRange = (!isAlphanumeric && /^\d{9}$/.test(serialStr))
+    ? OfficialSerialRangeResolver.resolve(serialStr, database, options)
+    : null;
+  const supportedRangeSuggestion = (!officialAnchor && !confirmedModel) ? resolvedSupportedRange : null;
+  // Priority: official anchor > explicit user confirmation > supported range suggestion > historical production period > factory code.
+  const rangeMatch = supportedRangeSuggestion || historicalRangeMatch;
+  const isSupportedRangeMatch = Boolean(supportedRangeSuggestion && supportedRangeSuggestion.range_semantic_level === 'SUPPORTED_MODEL_SERIES_RANGE');
+
+  const rangeVariantUnconfirmed = Boolean(confirmedModel && options.rangeVariantUnconfirmed);
+  const rangeSuggestedVariant = rangeVariantUnconfirmed
+    ? String(options.rangeVariant || options.rangeSuggestedVariant || resolvedSupportedRange?.official_model_name || '').trim() || null
+    : null;
+  const serialVariantUnconfirmed = rangeVariantUnconfirmed;
+  const serialVariantNotice = serialVariantUnconfirmed
+    ? `Basismodel STIHL ${confirmedModel.model_name} bevestigd; de voorgestelde uitvoering "${rangeSuggestedVariant || 'onbekend'}" staat niet afzonderlijk bevestigd in onze documentatie. Alleen de bevestigde gegevens van het basismodel worden getoond.`
+    : null;
 
   if (officialAnchor) {
     modelData = anchorCanonicalModel || {
@@ -833,7 +877,9 @@ export function analyzeSerialNumber(serialStr, database, counterfeitEvaluation, 
     ? 'OFFICIAL_STIHL_LOOKUP'
     : (confirmedModel
       ? 'USER_INPUT'
-      : (rangeMatch ? 'SERIAL_RANGE' : 'SERIAL_FORMAT'));
+      : (isSupportedRangeMatch
+        ? 'OFFICIAL_STIHL_SERIAL_RANGE_SUGGESTION'
+        : (rangeMatch ? 'SERIAL_RANGE' : 'SERIAL_FORMAT')));
 
   const modelAssist = officialAnchor
     ? { available: false, series: null, candidates: [] }
@@ -865,7 +911,7 @@ export function analyzeSerialNumber(serialStr, database, counterfeitEvaluation, 
     ? (officialAnchor.category || (anchorCanonicalModel ? (anchorCanonicalModel.category || anchorCanonicalModel.category_slug) : 'Kettingzaag'))
     : (modelData
       ? (modelData.category || modelData.category_slug)
-      : (rangeDirectModel ? (rangeDirectModel.category || rangeDirectModel.category_slug) : (rangeMatch ? 'STIHL Machine' : 'Onbekend')));
+      : (rangeDirectModel ? (rangeDirectModel.category || rangeDirectModel.category_slug) : (rangeMatch?.category || (rangeMatch ? 'STIHL Machine' : 'Onbekend'))));
 
   const overlayModelKey = officialAnchor
     ? (anchorCanonicalModel?.slug || anchorCanonicalModel?.model_name || null)
@@ -925,19 +971,23 @@ export function analyzeSerialNumber(serialStr, database, counterfeitEvaluation, 
   const publicSourceSummary = resolvedSerialFields?.publicSourceSummary || (overlayModelKey ? buildPublicSourceSummary(overlayModelKey, database) : null);
   const sourceStatus = officialAnchor
     ? 'OFFICIAL_STIHL_LOOKUP'
-    : (isModelConfirmedOrIdentified && publicSourceSummary?.display_fact_count
-      ? publicSourceSummary.primaryStatus
-      : (verification
-        ? verification.dataStatus
-        : 'PRIMARY_SOURCE_PENDING'));
+    : (isSupportedRangeMatch
+      ? 'SUPPORTED_STIHL_SERIAL_RANGE'
+      : (isModelConfirmedOrIdentified && publicSourceSummary?.display_fact_count
+        ? publicSourceSummary.primaryStatus
+        : (verification
+          ? verification.dataStatus
+          : 'PRIMARY_SOURCE_PENDING')));
 
   const sourceStatusLabel = officialAnchor
     ? 'Bronstatus: Officiële MY STIHL productlookup'
-    : (isModelConfirmedOrIdentified && publicSourceSummary?.display_fact_count
-      ? `Bronstatus: ${publicSourceSummary.summaryLabel}`
-      : (verification
-        ? `Bronstatus: ${verification.badgeLabel}`
-        : 'Bronstatus: Nog niet betrouwbaar gedocumenteerd'));
+    : (isSupportedRangeMatch
+      ? 'Bronstatus: Onderbouwde STIHL-serienummerreeks (geen individuele STIHL-verificatie)'
+      : (isModelConfirmedOrIdentified && publicSourceSummary?.display_fact_count
+        ? `Bronstatus: ${publicSourceSummary.summaryLabel}`
+        : (verification
+          ? `Bronstatus: ${verification.badgeLabel}`
+          : 'Bronstatus: Nog niet betrouwbaar gedocumenteerd')));
 
   // Serial ranges support a production-period indication only. Technical claims
   // must come through the field-level public evidence gate, never range metadata.
@@ -947,9 +997,11 @@ export function analyzeSerialNumber(serialStr, database, counterfeitEvaluation, 
     yearRangeFormatted: estimatedYears,
     generation: rangeMatch?.generation || generation,
     confidence: officialAnchor ? 'MEDIUM' : (rangeMatch?.confidence || 'UNKNOWN'),
-    ...(identityStatus === 'PROBABLE_MODEL_SERIES'
-      ? { seriesSummary: 'Breakpoint-gebaseerde indicatie van de modelreeks; exacte technische uitvoering is niet bevestigd.' }
-      : (officialAnchor && rangeMatch ? { seriesSummary: 'Productieperiode ontleend aan historische fabrieksreeks; model officieel bevestigd door STIHL.' } : {}))
+    ...(isSupportedRangeMatch
+      ? { seriesSummary: 'Onderbouwde reeksmatch op basis van officiële controlepunten. Geen exact bouwjaar of productiekenmerken afgeleid uit de reeks; individuele uitvoering is niet bevestigd.' }
+      : (identityStatus === 'PROBABLE_MODEL_SERIES'
+        ? { seriesSummary: 'Breakpoint-gebaseerde indicatie van de modelreeks; exacte technische uitvoering is niet bevestigd.' }
+        : (officialAnchor && rangeMatch ? { seriesSummary: 'Productieperiode ontleend aan historische fabrieksreeks; model officieel bevestigd door STIHL.' } : {})))
   };
 
   const chronologyAnchors = options.anchors || database.serial_chronology_anchors || database.chronology_anchors || null;
@@ -984,11 +1036,13 @@ export function analyzeSerialNumber(serialStr, database, counterfeitEvaluation, 
     ? 'OFFICIAL_STIHL_LOOKUP'
     : (confirmedModel
       ? 'USER_CONFIRMED_MODEL'
-      : (rangeMatch?.model_id
-        ? (rangeEvidenceClass === 'PRIMARY_DOCUMENTED'
-            ? 'PRIMARY_VERIFIED_SERIAL_RANGE'
-            : (rangeSemanticLevel === 'MODEL_FAMILY_RANGE' ? 'MODEL_FAMILY_RANGE' : 'HISTORICAL_SERIAL_RANGE'))
-        : 'FORMAT_ONLY'));
+      : (isSupportedRangeMatch
+        ? 'SUPPORTED_SERIAL_RANGE_SUGGESTION'
+        : (rangeMatch?.model_id
+          ? (rangeEvidenceClass === 'PRIMARY_DOCUMENTED'
+              ? 'PRIMARY_VERIFIED_SERIAL_RANGE'
+              : (rangeSemanticLevel === 'MODEL_FAMILY_RANGE' ? 'MODEL_FAMILY_RANGE' : 'HISTORICAL_SERIAL_RANGE'))
+          : 'FORMAT_ONLY')));
 
   const serialAnchorSeriesCode = officialAnchor
     ? (resolvedSerialFields?.seriesCode || officialAnchor.series_code || anchorCanonicalModel?.series_code || null)
@@ -1047,6 +1101,9 @@ export function analyzeSerialNumber(serialStr, database, counterfeitEvaluation, 
     model: modelName,
     resolvedModel: resolvedModelName,
     confirmedModel: confirmedModel ? confirmedModel.model_name : null,
+    modelSlug: targetPartsModel?.slug || null,
+    model_slug: targetPartsModel?.slug || null,
+    categorySlug: targetPartsModel?.category_slug || null,
     exactModel,
     seriesCode: resolvedTopSeriesCode,
     canonicalModelPath: anchorCanonicalModelPath,
@@ -1075,6 +1132,8 @@ export function analyzeSerialNumber(serialStr, database, counterfeitEvaluation, 
       confidenceReason: officialAnchor
         ? 'Serienummer is geverifieerd via officiële MY STIHL productlookup.'
         : (rangeMatch?.confidence_reason || null),
+      individualOfficialVerification: Boolean(officialAnchor),
+      suggestionOnly: isSupportedRangeMatch,
       rangeEvidenceClass: rangeEvidenceClass,
       rangeSemanticLevel: rangeSemanticLevel,
       sourceStatus: officialAnchor ? 'OFFICIAL_STIHL_LOOKUP' : (rangeMatch?.source_status || (rangeMatch ? 'HISTORICAL_REPOSITORY_VERIFIED' : null)),
@@ -1125,11 +1184,13 @@ export function analyzeSerialNumber(serialStr, database, counterfeitEvaluation, 
         ? 'Geïdentificeerd model'
         : (identityStatus === 'USER_CONFIRMED_MODEL'
           ? 'Model bevestigd door gebruiker'
-          : (rangeMatch?.range_semantic_level === 'HISTORICAL_PRODUCTION_RANGE'
-            ? 'Historische serienummerreeks'
-            : (identityStatus === 'PROBABLE_MODEL_SERIES'
-              ? 'Waarschijnlijke modelreeks'
-              : 'Modelidentificatie')))),
+          : (isSupportedRangeMatch
+            ? 'Onderbouwde serienummerreeks (modelsuggestie)'
+            : (rangeMatch?.range_semantic_level === 'HISTORICAL_PRODUCTION_RANGE'
+              ? 'Historische serienummerreeks'
+              : (identityStatus === 'PROBABLE_MODEL_SERIES'
+                ? 'Waarschijnlijke modelreeks'
+                : 'Modelidentificatie'))))),
     category,
     productionPeriod,
     estimatedYears,
@@ -1141,7 +1202,9 @@ export function analyzeSerialNumber(serialStr, database, counterfeitEvaluation, 
         ? 'Exact model geïdentificeerd'
         : (identityStatus === 'USER_CONFIRMED_MODEL'
           ? 'Model door gebruiker bevestigd'
-          : (rangeMatch ? (rangeMatch.range_semantic_level === 'HISTORICAL_PRODUCTION_RANGE' ? 'Historische productieperiode-indicatie' : 'Breakpoint-gebaseerde indicatie') : 'Fabriekscode-indicatie'))),
+          : (isSupportedRangeMatch
+            ? 'Onderbouwde modelsuggestie (geen individuele STIHL-verificatie)'
+            : (rangeMatch ? (rangeMatch.range_semantic_level === 'HISTORICAL_PRODUCTION_RANGE' ? 'Historische productieperiode-indicatie' : 'Breakpoint-gebaseerde indicatie') : 'Fabriekscode-indicatie')))),
     sourceStatus,
     sourceStatusLabel,
     driveClassification,
@@ -1178,13 +1241,26 @@ export function analyzeSerialNumber(serialStr, database, counterfeitEvaluation, 
     counterfeitCheck: counterfeitEvaluation || { isCounterfeit: false, riskLevel: 'LOW', reason: 'Geen risico gedetecteerd.' },
     notes: officialAnchor
       ? `Serienummer officieel geïdentificeerd als ${officialAnchor.model_name} via officiële MY STIHL productlookup.`
-      : (!rangeMatch
+      : (isSupportedRangeMatch
+        ? `Serienummer valt binnen een onderbouwde STIHL-serienummerreeks voor ${rangeMatch.official_model_name}. Dit is een modelsuggestie op basis van officiële controlepunten en geen individuele STIHL-verificatie. Exacte uitvoering en bouwjaar zijn niet bevestigd.`
+        : (!rangeMatch
         ? 'Productieperiode nog niet uit dit serienummer afgeleid. Vul het model van het typeplaatje in voor een completer resultaat.'
         : (identityStatus === 'PROBABLE_MODEL_SERIES'
           ? (rangeMatch.range_semantic_level === 'HISTORICAL_PRODUCTION_RANGE'
             ? `Serienummer valt binnen een historische fabrieksreeks (${estimatedYears}). Exact model en uitvoering zijn nog niet definitief bevestigd.`
             : `Serienummer valt binnen een bekende reeks en geeft een breakpoint-gebaseerde indicatie (${estimatedYears}). Exact model en uitvoering zijn nog niet definitief bevestigd.`)
-          : (rangeMatch ? `Serienummer valt binnen een bekende reeks en geeft een breakpoint-gebaseerde indicatie (${estimatedYears}).` : (factoryData.country ? `Serienummerformaat gevalideerd op fabriekscode ${factoryDigit} (${factoryData.country}).` : `Serienummerformaat gevalideerd op fabriekscode ${factoryDigit}.`)))),
+          : (rangeMatch ? `Serienummer valt binnen een bekende reeks en geeft een breakpoint-gebaseerde indicatie (${estimatedYears}).` : (factoryData.country ? `Serienummerformaat gevalideerd op fabriekscode ${factoryDigit} (${factoryData.country}).` : `Serienummerformaat gevalideerd op fabriekscode ${factoryDigit}.`))))),
+    supportedRange: (!officialAnchor && resolvedSupportedRange?.supportedRange) ? resolvedSupportedRange.supportedRange : null,
+    supportedRangeMatchType: !officialAnchor ? (resolvedSupportedRange?.match_type || null) : null,
+    individualOfficialVerification: Boolean(officialAnchor),
+    suggestionOnly: isSupportedRangeMatch,
+    ...(serialVariantUnconfirmed
+      ? {
+          enteredVariant: rangeSuggestedVariant,
+          variantUnconfirmed: true,
+          variantNotice: serialVariantNotice
+        }
+      : {}),
     stopHelingUrl,
     stopHelingTip: "Controleer bij aankoop van een gebruikte machine of het serienummer als gestolen staat geregistreerd."
   };

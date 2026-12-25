@@ -99,12 +99,12 @@ test.describe('Model-only machine passport', () => {
   test('A machine with a serial number still builds a passport', async ({ page }) => {
     await page.goto('/stihl-paspoort/#add=ms-440');
     await expect(page.locator('#modal-add')).toBeVisible();
-    await page.fill('#input-serial', '184592301');
+    await page.fill('#input-serial', '184592450');
     await page.check('#check-confirm-model');
     await page.click('#form-add-machine button[type="submit"]');
     await expect(page.locator('#modal-passport')).toBeVisible();
     await expect(page.locator('#passport-preview-container')).toContainText('STIHL MS 440');
-    await expect(page.locator('#passport-preview-container')).toContainText('1 845 923 01');
+    await expect(page.locator('#passport-preview-container')).toContainText('1 845 924 50');
   });
 
   test('The existing passport action without serial stays available in Mijn Machines detail', async ({ page }) => {

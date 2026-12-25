@@ -387,7 +387,13 @@ test('Phase 53A-M1 - Test 15: Actual Recheck Queue Negative Controls Fail-Closed
     assert.strictEqual(res.officialAnchor, null, `Recheck serial ${control.serial} must NOT have officialAnchor`);
     assert.notStrictEqual(res.identityStatus, 'EXACT_MODEL_IDENTIFIED', `Recheck serial ${control.serial} must NOT have EXACT_MODEL_IDENTIFIED`);
     assert.strictEqual(res.status, 'FORMAT_VALIDATED', `Recheck serial ${control.serial} status must be FORMAT_VALIDATED`);
-    assert.strictEqual(res.model, 'Nog niet definitief bevestigd', `Recheck serial ${control.serial} must NOT have exact model`);
+    const allowedLevelBSuggestion = res.identityStatus === 'PROBABLE_MODEL_SERIES'
+      && res.identitySource === 'OFFICIAL_STIHL_SERIAL_RANGE_SUGGESTION'
+      && res.officialAnchor === null;
+    assert.ok(
+      allowedLevelBSuggestion || res.model === 'Nog niet definitief bevestigd',
+      `Recheck serial ${control.serial} must NOT have an exact model; only an explicit Level-B range suggestion without official anchor is allowed`
+    );
   }
 });
 

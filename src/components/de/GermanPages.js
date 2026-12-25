@@ -1905,10 +1905,12 @@ function renderDecoderResult(result, database) {
   let statusBadgeHtml = `<span class="px-2 py-0.5 rounded-full border border-gray-700 bg-gray-800 text-gray-300 text-3xs font-semibold">${escapeHtml(t('decoder.formatOnly'))}</span>`;
   let historicalNoticeHtml = '';
   let aliasNoticeHtml = '';
+  let supportedRangeNoticeHtml = '';
   let decoderTechPreviewHtml = '';
 
   if (result.type === 'SERIAL_NUMBER') {
-    const matchedName = result.exactModel || result.confirmedModel || result.resolvedModel || (result.identityStatus !== 'MODEL_NOT_IDENTIFIED' ? result.model : null);
+    const isRangeSuggestion = Boolean(result.suggestionOnly && result.supportedRange);
+    const matchedName = result.exactModel || result.confirmedModel || (isRangeSuggestion ? null : (result.resolvedModel || (result.identityStatus !== 'MODEL_NOT_IDENTIFIED' ? result.model : null)));
     if (result.canonicalModelPath) {
       const slugMatch = result.canonicalModelPath.split('/').filter(Boolean).pop();
       matchedModelRecord = findModelBySlug(slugMatch, database);
@@ -1925,8 +1927,33 @@ function renderDecoderResult(result, database) {
       statusBadgeHtml = `<span class="px-2 py-0.5 rounded-full border border-emerald-500/40 bg-emerald-500/15 text-emerald-300 text-3xs font-semibold" data-de-decoder-badge="official">${escapeHtml(t('decoder.badgeOfficial'))}</span>`;
     } else if (hasConfirmedOrExact) {
       statusBadgeHtml = `<span class="px-2 py-0.5 rounded-full border border-emerald-500/40 bg-emerald-500/15 text-emerald-300 text-3xs font-semibold" data-de-decoder-badge="confirmed">${escapeHtml(t('decoder.badgeConfirmed'))}</span>`;
+    } else if (isRangeSuggestion) {
+      statusBadgeHtml = `<span class="px-2 py-0.5 rounded-full border border-amber-500/40 bg-amber-500/15 text-amber-300 text-3xs font-semibold" data-de-decoder-badge="supported-range">${escapeHtml(t('decoder.badgeSupportedRange'))}</span>`;
     } else if (isHistoricalRange) {
       statusBadgeHtml = `<span class="px-2 py-0.5 rounded-full border border-amber-500/40 bg-amber-500/15 text-amber-300 text-3xs font-semibold" data-de-decoder-badge="historical">${escapeHtml(t('decoder.badgeHistorical'))}</span>`;
+    }
+
+    if (isRangeSuggestion && result.supportedRange) {
+      const candidates = Array.isArray(result.modelAssist?.candidates) ? result.modelAssist.candidates : [];
+      const confirmLinks = candidates.map((c) => {
+        const confirmName = c.confirm_name || c.name;
+        const displayName = c.display_name || c.name;
+        let href = `${DECODER_PATH}?nr=${encodeURIComponent(result.cleaned || result.inputSerial || '')}&bestaetigen=${encodeURIComponent(confirmName)}`;
+        if (c.variant_unconfirmed) {
+          href += `&ausfuehrung=${encodeURIComponent(displayName)}&ausfuehrungUnbestaetigt=1`;
+        }
+        return `<a href="${escapeHtml(href)}" class="inline-flex px-4 py-2.5 rounded-xl bg-orange-600 hover:bg-orange-500 text-white text-xs font-bold transition" data-de-confirm-model="${escapeHtml(confirmName)}" data-de-range-variant-unconfirmed="${c.variant_unconfirmed ? 'true' : 'false'}">${escapeHtml(t('decoder.confirmModel'))}: ${escapeHtml(displayName)}${c.variant_unconfirmed ? ` (${escapeHtml(t('decoder.variantUnconfirmed'))})` : ''}</a>`;
+      }).join('');
+      const rangeOnly = result.modelAssist?.rangeOnlyModel
+        ? `<p class="text-2xs text-amber-200/90" data-de-range-only-model="true">${escapeHtml(t('decoder.rangeOnlyModel', { model: result.modelAssist.rangeOnlyModelName || result.probableModelSeries || '' }))}</p>`
+        : '';
+      supportedRangeNoticeHtml = `<div class="bg-amber-500/10 border border-amber-500/30 rounded-xl p-4 space-y-2" data-de-range-suggestion="true">
+        <p class="text-2xs text-amber-200 leading-relaxed">${escapeHtml(t('decoder.supportedRangeNote'))}</p>
+        ${rangeOnly}
+        ${confirmLinks ? `<div class="flex flex-wrap gap-2">${confirmLinks}</div>` : ''}
+      </div>`;
+    } else if (result.variantUnconfirmed && result.enteredVariant) {
+      supportedRangeNoticeHtml = `<p class="text-2xs text-amber-200 bg-amber-500/10 border border-amber-500/30 rounded-xl p-3 leading-relaxed" data-de-variant-unconfirmed="true">${escapeHtml(t('decoder.confirmedVariantNotice', { variant: result.enteredVariant }))}</p>`;
     }
 
     if (result.inputAliasMatched && result.officialSerialNumber) {
@@ -1940,10 +1967,12 @@ function renderDecoderResult(result, database) {
     if (matchedName) {
       push(t('decoder.matchedModel'), `STIHL ${matchedName}`);
     } else if (result.probableModelSeries) {
-      push(t('decoder.probableSeries'), result.probableModelSeries);
+      push(isRangeSuggestion ? t('decoder.supportedRange') : t('decoder.probableSeries'), result.probableModelSeries);
     }
 
-    if (result.variantIntelligence?.suffix || (matchedName && matchedModelRecord?.model_name && matchedName !== matchedModelRecord.model_name)) {
+    if (result.variantUnconfirmed && result.enteredVariant) {
+      push(t('decoder.variantUnconfirmed'), result.enteredVariant);
+    } else if (result.variantIntelligence?.suffix || (matchedName && matchedModelRecord?.model_name && matchedName !== matchedModelRecord.model_name)) {
       const featureLabels = (result.variantIntelligence?.features || []).map(f => f.code).join(', ');
       push(t('decoder.variant'), featureLabels ? `${matchedName || result.variantIntelligence.variant_name} (${featureLabels})` : (result.variantIntelligence?.variant_name || matchedName));
     }
@@ -2073,6 +2102,7 @@ function renderDecoderResult(result, database) {
     </div>
     ${aliasNoticeHtml}
     ${historicalNoticeHtml}
+    ${supportedRangeNoticeHtml}
     <dl class="grid grid-cols-1 sm:grid-cols-2 gap-2">
       ${rows.map(row => `<div class="bg-gray-950/70 border border-gray-800 rounded-lg p-3">
         <dt class="text-2xs text-gray-400">${escapeHtml(row.label)}</dt>
@@ -2095,9 +2125,13 @@ function renderDecoderResult(result, database) {
  * @param {string} [params.input]
  * @returns {string}
  */
-export function renderGermanDecoderPage(database = {}, { input = '' } = {}) {
+export function renderGermanDecoderPage(database = {}, { input = '', confirmedModel = '', rangeVariant = '', rangeVariantUnconfirmed = false } = {}) {
   const trimmed = String(input || '').trim();
-  const result = trimmed ? decodeStihlCode(trimmed, database) : null;
+  const decodeOptions = {
+    ...(confirmedModel ? { confirmedModel: String(confirmedModel).trim() } : {}),
+    ...(confirmedModel && rangeVariantUnconfirmed ? { rangeVariant: String(rangeVariant || '').trim(), rangeVariantUnconfirmed: true } : {})
+  };
+  const result = trimmed ? decodeStihlCode(trimmed, database, decodeOptions) : null;
 
   const body = `
     <section class="space-y-3">

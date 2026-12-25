@@ -354,6 +354,7 @@ export function buildMachineGarage({
       display_name: nickname || modelName,
       identity_status: identity.identity_status || machine.identity_status || dossier.identity_status || null,
       identity_source: identity.identity_source || machine.identity_source || dossier.identity_source || null,
+      serial_range_suggestion: identity.serial_range_suggestion || machine.serial_range_suggestion || dossier.serial_range_suggestion || null,
       serial_status: machine.serial_status || dossier.serial_status || null,
       has_serial: Boolean(machine.serial_number || dossier.serial_number),
       build_year: buildYearEvidence(machine),

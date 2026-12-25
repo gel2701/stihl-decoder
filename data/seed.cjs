@@ -29,6 +29,7 @@ function collectSeedInputFiles() {
     jsonPath,
     manifestPath,
     path.join(dataDir, 'official_serial_anchors.json'),
+    path.join(dataDir, 'official_serial_ranges.json'),
     path.join(dataDir, 'official_serial_input_aliases.json'),
     path.join(dataDir, 'parts_catalog.json'),
     path.join(dataDir, 'parts_supersessions.json'),
@@ -308,6 +309,54 @@ function recreateSqliteDatabase(database) {
         FOREIGN KEY (official_serial_number) REFERENCES official_serial_anchors(serial_number)
       );
 
+      CREATE TABLE IF NOT EXISTS official_serial_ranges (
+        range_id VARCHAR(60) PRIMARY KEY,
+        canonical_model_id VARCHAR(80),
+        canonical_model_linked BOOLEAN DEFAULT FALSE,
+        canonical_model_mapping VARCHAR(60),
+        canonical_model_name VARCHAR(100),
+        official_model_name VARCHAR(100) NOT NULL,
+        official_base_model VARCHAR(100),
+        variant VARCHAR(100),
+        variant_unconfirmed BOOLEAN DEFAULT FALSE,
+        material_number VARCHAR(100),
+        category VARCHAR(80),
+        source_category VARCHAR(100),
+        serial_start CHAR(9) NOT NULL,
+        serial_end CHAR(9) NOT NULL,
+        serial_start_num BIGINT NOT NULL,
+        serial_end_num BIGINT NOT NULL,
+        serial_count INTEGER NOT NULL,
+        anchor_serial CHAR(9),
+        positive_control_points INTEGER DEFAULT 0,
+        positive_control_serials TEXT,
+        boundary_method VARCHAR(100),
+        evidence_status VARCHAR(60) NOT NULL,
+        evidence_level VARCHAR(60) NOT NULL,
+        source VARCHAR(80),
+        source_url TEXT,
+        source_batch VARCHAR(60),
+        evidence_date VARCHAR(30),
+        individual_official_verification BOOLEAN DEFAULT FALSE,
+        suggestion_only BOOLEAN DEFAULT TRUE,
+        conflict_flags TEXT
+      );
+
+      CREATE TABLE IF NOT EXISTS official_serial_range_conflicts (
+        conflict_id VARCHAR(100) PRIMARY KEY,
+        conflict_type VARCHAR(60),
+        request_label VARCHAR(150),
+        models TEXT,
+        candidate_serial_start CHAR(9),
+        candidate_serial_end CHAR(9),
+        conflicting_serials_count INTEGER DEFAULT 0,
+        conflicting_positive_serials TEXT,
+        retained_model VARCHAR(100),
+        resolution VARCHAR(100),
+        status VARCHAR(40),
+        residual_conflicts INTEGER DEFAULT 0
+      );
+
       CREATE TABLE IF NOT EXISTS parts (
         part_number VARCHAR(20) PRIMARY KEY,
         part_number_display VARCHAR(30),
@@ -452,6 +501,8 @@ function recreateSqliteDatabase(database) {
     const rangeStmt = db.prepare(`INSERT INTO model_serial_ranges (model_id, plant_code, serial_start, serial_end, year_start, year_end, generation_name, technical_changes, confidence_level, range_evidence_class, range_semantic_level, range_display_name, candidate_model_ids) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`);
     const anchorStmt = db.prepare(`INSERT INTO official_serial_anchors VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`);
     const aliasStmt = db.prepare(`INSERT INTO official_serial_input_aliases VALUES (?, ?, ?, ?, ?, ?, ?, ?)`);
+    const officialRangeStmt = db.prepare(`INSERT INTO official_serial_ranges (range_id, canonical_model_id, canonical_model_linked, canonical_model_mapping, canonical_model_name, official_model_name, official_base_model, variant, variant_unconfirmed, material_number, category, source_category, serial_start, serial_end, serial_start_num, serial_end_num, serial_count, anchor_serial, positive_control_points, positive_control_serials, boundary_method, evidence_status, evidence_level, source, source_url, source_batch, evidence_date, individual_official_verification, suggestion_only, conflict_flags) VALUES (${Array(30).fill('?').join(', ')})`);
+    const officialRangeConflictStmt = db.prepare(`INSERT INTO official_serial_range_conflicts VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`);
 
     const insertAllBase = db.transaction(() => {
       for (const plant of database.plants || []) {
@@ -501,6 +552,66 @@ function recreateSqliteDatabase(database) {
       }
       for (const a of officialAliases) {
         aliasStmt.run(a.input_serial, a.official_serial_number, a.alias_type, a.source, a.source_url || null, a.verification_date || null, a.verification_status, a.generic_zero_prefix_rule_allowed ? 1 : 0);
+      }
+
+      const officialRangesPath = path.join(__dirname, 'official_serial_ranges.json');
+      let officialRangesDoc = null;
+      if (fs.existsSync(officialRangesPath)) {
+        officialRangesDoc = JSON.parse(fs.readFileSync(officialRangesPath, 'utf8'));
+      } else if (Array.isArray(database.official_serial_ranges)) {
+        officialRangesDoc = { ranges: database.official_serial_ranges, conflicts: [] };
+      }
+      const officialRangeRows = Array.isArray(officialRangesDoc?.ranges) ? officialRangesDoc.ranges : [];
+      for (const r of officialRangeRows) {
+        officialRangeStmt.run(
+          r.range_id,
+          r.canonical_model_id || null,
+          r.canonical_model_linked ? 1 : 0,
+          r.canonical_model_mapping || null,
+          r.canonical_model_name || null,
+          r.official_model_name,
+          r.official_base_model || null,
+          r.variant || null,
+          r.variant_unconfirmed ? 1 : 0,
+          r.material_number || null,
+          r.category || null,
+          r.source_category || null,
+          String(r.serial_start),
+          String(r.serial_end),
+          Number(r.serial_start_num ?? r.serial_start),
+          Number(r.serial_end_num ?? r.serial_end),
+          Number(r.serial_count ?? (Number(r.serial_end) - Number(r.serial_start) + 1)),
+          r.anchor_serial || null,
+          Number(r.positive_control_points || 0),
+          Array.isArray(r.positive_control_serials) ? JSON.stringify(r.positive_control_serials) : null,
+          r.boundary_method || null,
+          r.evidence_status || 'SUPPORTED_SERIAL_RANGE',
+          r.evidence_level || 'LEVEL_B_SUPPORTED_SERIAL_RANGE',
+          r.source || null,
+          r.source_url || null,
+          r.source_batch || null,
+          r.evidence_date || null,
+          r.individual_official_verification ? 1 : 0,
+          r.suggestion_only === false ? 0 : 1,
+          Array.isArray(r.conflict_flags) ? JSON.stringify(r.conflict_flags) : null
+        );
+      }
+      const officialConflicts = Array.isArray(officialRangesDoc?.conflicts) ? officialRangesDoc.conflicts : [];
+      for (const c of officialConflicts) {
+        officialRangeConflictStmt.run(
+          c.conflict_id,
+          c.conflict_type || null,
+          c.request_label || null,
+          Array.isArray(c.models) ? JSON.stringify(c.models) : null,
+          c.candidate_interval?.serial_start || null,
+          c.candidate_interval?.serial_end || null,
+          Number(c.conflicting_serials_count || 0),
+          Array.isArray(c.conflicting_positive_serials) ? JSON.stringify(c.conflicting_positive_serials) : null,
+          c.retained_model || null,
+          c.resolution || null,
+          c.status || null,
+          Number(c.residual_conflicts || 0)
+        );
       }
     });
     insertAllBase();
@@ -715,6 +826,8 @@ function recreateSqliteDatabase(database) {
     // than maintaining them per inserted fitment/evidence row).
     db.exec(`
       CREATE INDEX idx_serial_lookup ON model_serial_ranges (plant_code, serial_start, serial_end);
+      CREATE INDEX IF NOT EXISTS idx_official_serial_ranges_lookup ON official_serial_ranges (serial_start_num, serial_end_num);
+      CREATE INDEX IF NOT EXISTS idx_official_serial_ranges_model ON official_serial_ranges (canonical_model_id);
       CREATE INDEX IF NOT EXISTS idx_fitments_part ON model_part_fitments(part_number);
       CREATE INDEX IF NOT EXISTS idx_fitments_model ON model_part_fitments(canonical_model_id);
       CREATE INDEX IF NOT EXISTS idx_fitments_model_var_cfg ON model_part_fitments(canonical_model_id, variant_key, configuration_key);

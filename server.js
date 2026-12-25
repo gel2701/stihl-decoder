@@ -45,6 +45,7 @@ import { partitionOffersForMarket, sortOffersForMarket, validateMarketAffiliateU
 import { generateSitemapXml, generateSitemapIndexXml, generateNlSitemapXml, generateDeSitemapXml, generateRobotsTxt } from './src/components/SitemapGenerator.js';
 import { generateSeoAuditReport } from './src/components/SeoAuditEngine.js';
 import { renderInternalQualityDashboardHtml } from './src/components/InternalQualityDashboardTemplate.js';
+import { getOfficialManualLinksForModel } from './src/components/OfficialManuals.js';
 import { measureCatalogCoverage } from './scripts/measure_catalog_coverage.mjs';
 import { logStihlEvent, EVENT_TYPES, getOutboundTelemetrySummary, isBotUserAgent } from './src/components/AnalyticsTracker.js';
 import { detectAutomatedClient } from './src/analytics/AffiliateClickIntegrity.js';
@@ -715,7 +716,17 @@ const server = http.createServer(async (req, res) => {
     }
 
     if (pathname === '/de/seriennummer/') {
-      sendGermanHtml(renderGermanDecoderPage(database, { input: urlObj.searchParams.get('nr') || '' }));
+      const deInput = urlObj.searchParams.get('nr') || '';
+      const deConfirmedModel = (urlObj.searchParams.get('bestaetigen') || urlObj.searchParams.get('confirmedModel') || '').trim().slice(0, 100);
+      const deRangeVariant = (urlObj.searchParams.get('ausfuehrung') || urlObj.searchParams.get('rangeVariant') || '').trim().slice(0, 100);
+      const deVariantUnconfirmed = urlObj.searchParams.get('ausfuehrungUnbestaetigt') === '1'
+        || urlObj.searchParams.get('rangeVariantUnconfirmed') === '1';
+      sendGermanHtml(renderGermanDecoderPage(database, {
+        input: deInput,
+        confirmedModel: deConfirmedModel,
+        rangeVariant: deRangeVariant,
+        rangeVariantUnconfirmed: deVariantUnconfirmed
+      }));
       return;
     }
 
@@ -908,8 +919,13 @@ const server = http.createServer(async (req, res) => {
     if (code.length > 50) code = code.substring(0, 50);
     code = code.replace(/[^a-zA-Z0-9\s\.\-_\/]/g, '');
 
-    const confirmedModel = (urlObj.searchParams.get('confirmedModel') || '').trim();
-    const options = confirmedModel ? { confirmedModel } : {};
+    const confirmedModel = (urlObj.searchParams.get('confirmedModel') || '').trim().slice(0, 100);
+    const rangeVariant = (urlObj.searchParams.get('rangeVariant') || '').trim().slice(0, 100);
+    const rangeVariantUnconfirmed = urlObj.searchParams.get('rangeVariantUnconfirmed') === '1';
+    const options = {
+      ...(confirmedModel ? { confirmedModel } : {}),
+      ...(confirmedModel && rangeVariantUnconfirmed ? { rangeVariant, rangeVariantUnconfirmed: true } : {})
+    };
 
     const result = decodeStihlCode(code, database, options);
     // Privacy: the submitted code/serial stays out of analytics metadata.
@@ -1319,6 +1335,7 @@ const server = http.createServer(async (req, res) => {
       catalog_parts: coverage.canonicalPartCount,
       model_part_fitments: coverage.modelPartFitmentCount,
       indexable_seo_parts: coverage.indexableSeoPartCount,
+      official_serial: coverage.officialSerialCoverage || null,
       amazon: {
         active_offers: coverage.activeAmazonOfferCount,
         unique_parts: coverage.amazonActiveUniquePartCount,
@@ -1988,6 +2005,27 @@ const server = http.createServer(async (req, res) => {
       path: market === 'DE' ? entry.dePath : entry.nlPath
     }));
 
+    const manualData = getOfficialManualLinksForModel(selectedModel, market === 'DE' ? 'de' : 'nl');
+    const officialManualGroups = (manualData.groups || []).map((group) => ({
+      language: group.language,
+      label: group.label,
+      links: (group.links || []).map((link) => ({
+        document_id: link.document_id || null,
+        title: link.title || '',
+        url: link.url || null,
+        language: link.language || group.language,
+        date: link.date || null,
+        link_status: link.link_status || 'PENDING'
+      }))
+    }));
+    const officialManuals = {
+      available: officialManualGroups.some((group) => group.links.some((link) => link.link_status === 'OK' && link.url)),
+      preferred_language: manualData.preferredLanguage,
+      has_preferred_language: Boolean(manualData.hasPreferred),
+      groups: officialManualGroups,
+      section_href: market === 'DE' ? `/de/modell/${selectedSlug}/#officiele-stihl-handleidingen` : `/stihl/${selectedSlug}/#officiele-stihl-handleidingen`
+    };
+
     res.writeHead(200, {
       'Content-Type': 'application/json; charset=UTF-8',
       'Cache-Control': 'public, max-age=300',
@@ -2007,6 +2045,7 @@ const server = http.createServer(async (req, res) => {
       repairSymptoms: Array.isArray(symptomDiagnostics?.symptoms) ? symptomDiagnostics.symptoms : [],
       serviceKits,
       authorityGuides,
+      officialManuals,
       modelHref: market === 'DE' ? `/de/modell/${selectedSlug}/` : `/stihl/${selectedSlug}/`,
       partsHref: market === 'DE' ? `/de/ersatzteile/${selectedSlug}/` : `/onderdelen/${selectedSlug}/`,
       repairFinderHref: market === 'DE'
