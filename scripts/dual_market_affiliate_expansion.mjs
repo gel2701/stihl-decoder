@@ -45,14 +45,17 @@ import {
   COMMERCIAL_QUEUE_WEIGHTS,
   NO_BUY_LINK_MINIMUM_SHARE,
   NO_BUY_LINK_ESTIMATED_CALLS_PER_PART,
+  NO_BUY_LINK_MAX_QUERIES_PER_MARKET,
+  NO_BUY_LINK_MARKET_ORDER,
   DEFAULT_COVERAGE_COOLDOWN_DAYS,
+  buildNoBuyLinkQueryPlan,
   isCoverageFresh,
+  isMaintenanceOrWearName,
   accumulateRoutePerformance,
   buildCommercialSearchQueues,
   computeMeasuredRouteWeights,
   nextPhaseAllowance,
   normalizeQueueSummaryForReport,
-  orderRoutesByMeasuredYield,
   settlePhaseBudget,
   modelKey
 } from '../src/affiliate/CommercialSearchQueues.js';
@@ -81,6 +84,8 @@ import {
   validateMarketAffiliateUrl
 } from '../src/affiliate/MarketContext.js';
 import { PartNormalizer } from '../src/parts/PartNormalizer.js';
+import { normalizeDemandScoreMap } from '../src/affiliate/UserDemandSignal.js';
+import { validateGtin } from '../src/affiliate/GtinValidator.js';
 import { isOfferConfirmedInMarket } from '../src/affiliate/VerifiedOfferRegistry.js';
 import { EbayHighVolumeEngine } from '../src/affiliate/EbayHighVolumeEngine.js';
 import { extractPartNumbers } from '../src/affiliate/OfferEvidenceMatcher.js';
@@ -111,6 +116,8 @@ const COVERAGE_PATH = path.join(REPORT_DIR, 'coverage.json');
 const QUEUES_PATH = path.join(REPORT_DIR, 'COMMERCIAL_SEARCH_QUEUES.json');
 const NEEDS_EVIDENCE_PATH = process.env.NEEDS_EVIDENCE_LEDGER_PATH || getNeedsEvidenceLedgerPath();
 const GSC_BASELINE_PATH = path.join(ROOT_DIR, 'data/gsc/phase104_keyword_baseline.json');
+const WORKSTOCK_ANALYSIS_PATH = path.join(ROOT_DIR, 'output/phase139/gsc_workstock_analysis.json');
+const KNOWLEDGE_SUPPLEMENTAL_PATH = path.join(ROOT_DIR, 'data/knowledge_bank_supplemental.json');
 const PRODUCTION_BUYABLE_URL = process.env.PRODUCTION_BUYABLE_URL || 'https://www.stihldecoder.nl/api/database-monitor/buyable-parts.json';
 const MAX_BATCH_BUDGET_CALLS = 1400;
 let crashCheckpoint = null;
@@ -195,6 +202,98 @@ function isMaintenanceSectionName(name) {
 
 function isRepairSectionName(name) {
   return /repair|engine|piston|carburetor|ignition|clutch|starter|handle|housing/i.test(String(name || ''));
+}
+
+/**
+ * Wave 10M: load the measured GSC part demand that already exists in the
+ * Phase 139 workstock analysis. It supplies real part-level impressions/clicks,
+ * the prior checkpoint plan (already tried) and its untried query spellings so
+ * the next run does not repeat the same exact-number query.
+ */
+function loadGscWorkstockMeta() {
+  const workstock = readJsonSafe(WORKSTOCK_ANALYSIS_PATH, { parts: [] });
+  const baseline = readJsonSafe(GSC_BASELINE_PATH, {});
+  const map = new Map();
+  for (const row of (Array.isArray(workstock?.parts) ? workstock.parts : [])) {
+    const pn = String(row?.part_number || '').replace(/[^0-9]/g, '');
+    if (!/^\d{11}$/.test(pn)) continue;
+    const checkpoint = row?.checkpoint && typeof row.checkpoint === 'object' ? row.checkpoint : null;
+    map.set(pn, {
+      rank: Math.max(0, Number(row?.rank) || 0),
+      impressions: Math.max(0, Number(row?.impressions) || 0),
+      clicks: Math.max(0, Number(row?.clicks) || 0),
+      checkpoint: checkpoint ? {
+        decision: checkpoint.decision || null,
+        complete: checkpoint.complete === true,
+        plans: Array.isArray(checkpoint.plans) ? checkpoint.plans : [],
+        untried_queries: Array.isArray(checkpoint.untried_queries) ? checkpoint.untried_queries : []
+      } : null,
+      open_ledger_items: Math.max(0, Number(row?.ledger?.open) || 0),
+      supersession: Array.isArray(row?.supersession) ? row.supersession : [],
+      knowledge_bank_records: Math.max(0, Number(row?.knowledge_bank_records) || 0)
+    });
+  }
+  for (const raw of Object.keys(baseline?.part_numbers || {})) {
+    const pn = String(raw || '').replace(/[^0-9]/g, '');
+    if (!/^\d{11}$/.test(pn)) continue;
+    if (!map.has(pn)) map.set(pn, { rank: 0, impressions: 0, clicks: 0, checkpoint: null, open_ledger_items: 0, supersession: [], knowledge_bank_records: 0 });
+    map.get(pn).exact_part = true;
+  }
+  return map;
+}
+
+function loadSupplementalKnowledgeFitments() {
+  const doc = readJsonSafe(KNOWLEDGE_SUPPLEMENTAL_PATH, {});
+  const map = new Map();
+  for (const row of (Array.isArray(doc?.supplemental_documentary_fitments) ? doc.supplemental_documentary_fitments : [])) {
+    const pn = String(row?.part_number || '').replace(/[^0-9]/g, '');
+    if (!/^\d{11}$/.test(pn)) continue;
+    if (!map.has(pn)) map.set(pn, { count: 0, models: new Set() });
+    const entry = map.get(pn);
+    entry.count += 1;
+    const model = String(row?.model_name || row?.model_id || '').trim();
+    if (model) entry.models.add(model);
+  }
+  return map;
+}
+
+function buildTrustedSellerIndex(offers) {
+  const partsBySeller = new Map();
+  for (const offer of (Array.isArray(offers) ? offers : [])) {
+    if (!offer || offer.status !== 'ACTIVE') continue;
+    const seller = String(offer.seller_name || '').trim();
+    const pn = String(offer.part_number || '').replace(/[^0-9A-Za-z]/g, '');
+    if (!seller || !pn) continue;
+    if (!partsBySeller.has(seller)) partsBySeller.set(seller, new Set());
+    partsBySeller.get(seller).add(pn);
+  }
+  const sellers = [...partsBySeller.entries()]
+    .filter(([, parts]) => parts.size >= 10)
+    .sort((a, b) => b[1].size - a[1].size || a[0].localeCompare(b[0]))
+    .map(([seller, parts]) => ({ seller, distinct_parts: parts.size }));
+  return { set: new Set(sellers.map(entry => entry.seller)), list: sellers };
+}
+
+async function fetchProductionUserDemand() {
+  try {
+    const url = new URL('/api/database-monitor/analytics-summary.json', PRODUCTION_BUYABLE_URL).toString();
+    const response = await fetch(url, {
+      headers: { Accept: 'application/json', 'User-Agent': 'stihldecoder-wave10m-demand/1.0' },
+      signal: typeof AbortSignal?.timeout === 'function' ? AbortSignal.timeout(5000) : undefined
+    });
+    if (!response.ok) return { map: new Map(), status: 'NOT_OBSERVABLE', demand_parts: 0, error: `HTTP ${response.status}` };
+    const doc = await response.json();
+    const intel = doc?.user_demand_intelligence || doc?.user_demand || null;
+    const map = normalizeDemandScoreMap(intel?.by_part || intel?.signals || []);
+    return {
+      map,
+      status: intel?.status || (map.size > 0 ? 'MEASURED_CONSENTED_ACTIONS' : 'NO_PRODUCTION_DEMAND_YET'),
+      demand_parts: map.size,
+      error: null
+    };
+  } catch (error) {
+    return { map: new Map(), status: 'NOT_OBSERVABLE', demand_parts: 0, error: String(error?.message || error) };
+  }
 }
 
 function buildQueueSnapshot(commercialQueues, runId) {
@@ -288,17 +387,37 @@ async function main() {
     if (pn) catalogParts.set(pn, part);
   }
   const modelsByPart = new Map();
+  const gscWorkstockMeta = loadGscWorkstockMeta();
+  const kbSupplemental = loadSupplementalKnowledgeFitments();
+  const productionUserDemand = await fetchProductionUserDemand();
+  const emptyPartMeta = () => ({
+    models: new Set(), sections: new Set(), gsc_models: new Set(), gsc_tier: 0,
+    maintenance: false, repair: false, part_name: '', part_name_normalized: '', part_name_de: '',
+    part_names: '', maintenance_wear: false, gsc_impressions: 0, gsc_clicks: 0,
+    gsc_workstock_rank: 0, gsc_checkpoint: null, gsc_exact_part: false,
+    untried_queries: [], user_demand_score: 0, open_candidate_count: 0,
+    open_candidate_gtins: [], supersession_targets: [], kb_records: 0
+  });
   const partMeta = new Map();
+  const ensurePartMeta = (pn) => {
+    if (!partMeta.has(pn)) partMeta.set(pn, emptyPartMeta());
+    return partMeta.get(pn);
+  };
+  for (const [pn, part] of catalogParts.entries()) {
+    const entry = ensurePartMeta(pn);
+    entry.part_name = String(part.part_name || '');
+    entry.part_name_normalized = String(part.part_name_normalized || '');
+    entry.part_name_de = String(part.part_name_de || '');
+    entry.part_names = [entry.part_name, entry.part_name_normalized, entry.part_name_de].filter(Boolean).join(' | ');
+    entry.maintenance_wear = isMaintenanceOrWearName(part);
+  }
   for (const row of fitmentRows) {
     const pn = PartNormalizer.normalizePartNumber(row?.part_number);
     if (!pn) continue;
     if (!modelsByPart.has(pn)) modelsByPart.set(pn, new Set());
     const modelName = row.model_name || row.canonical_model_id;
     if (modelName) modelsByPart.get(pn).add(String(modelName).replace(/_/g, ' ').trim().toUpperCase().replace(/\s+/g, ' '));
-    if (!partMeta.has(pn)) {
-      partMeta.set(pn, { models: new Set(), sections: new Set(), gsc_models: new Set(), gsc_tier: 0, maintenance: false, repair: false });
-    }
-    const entry = partMeta.get(pn);
+    const entry = ensurePartMeta(pn);
     if (modelName) entry.models.add(String(modelName).replace(/_/g, ' ').trim().toUpperCase().replace(/\s+/g, ' '));
     const sectionName = row.section_name || row.section_key || '';
     if (sectionName) {
@@ -312,10 +431,25 @@ async function main() {
       if (entry.gsc_tier === 0 || tier < entry.gsc_tier) entry.gsc_tier = tier;
     }
   }
-  for (const entry of partMeta.values()) {
-    entry.models = [...entry.models];
-    entry.sections = [...entry.sections];
-    entry.gsc_models = [...entry.gsc_models];
+  for (const [pn, row] of gscWorkstockMeta.entries()) {
+    const entry = ensurePartMeta(pn);
+    entry.gsc_workstock_rank = row.rank || 0;
+    entry.gsc_impressions = row.impressions || 0;
+    entry.gsc_clicks = row.clicks || 0;
+    entry.gsc_checkpoint = row.checkpoint || null;
+    entry.untried_queries = Array.isArray(row.checkpoint?.untried_queries) ? row.checkpoint.untried_queries : [];
+    if (row.exact_part === true) entry.gsc_exact_part = true;
+    if (row.knowledge_bank_records > 0) entry.kb_records = Math.max(entry.kb_records, row.knowledge_bank_records);
+  }
+  for (const [pn, kb] of kbSupplemental.entries()) {
+    const entry = ensurePartMeta(pn);
+    entry.kb_records = Math.max(entry.kb_records, kb.count);
+  }
+  for (const [rawPn, score] of productionUserDemand.map.entries()) {
+    const pn = PartNormalizer.normalizePartNumber(rawPn) || String(rawPn || '');
+    if (!pn) continue;
+    const entry = ensurePartMeta(pn);
+    entry.user_demand_score = Math.max(0, Number(score) || 0);
   }
   const needsEvidenceDoc = readJsonSafe(NEEDS_EVIDENCE_PATH, { items: {} });
   const openCandidateRecords = Object.values(needsEvidenceDoc?.items || {})
@@ -326,6 +460,26 @@ async function main() {
     if (!pn) continue;
     if (!openCandidatesByPart.has(pn)) openCandidatesByPart.set(pn, []);
     openCandidatesByPart.get(pn).push(record);
+  }
+  for (const [pn, records] of openCandidatesByPart.entries()) {
+    const entry = ensurePartMeta(pn);
+    entry.open_candidate_count = records.length;
+    const gtins = new Set(entry.open_candidate_gtins || []);
+    for (const record of records) {
+      const raw = record?.raw_item || {};
+      const values = [record?.gtin, record?.gtins, raw.gtin, raw.gtins];
+      for (const value of values) {
+        const list = Array.isArray(value) ? value : [value];
+        for (const candidate of list) {
+          const digits = String(candidate || '').replace(/\D/g, '');
+          if (!digits) continue;
+          try {
+            if (validateGtin(digits).valid === true) gtins.add(digits);
+          } catch { /* invalid GTIN is simply not a query hint */ }
+        }
+      }
+    }
+    entry.open_candidate_gtins = [...gtins].slice(0, 4);
   }
 
   const coverage = readJsonSafe(COVERAGE_PATH, {
@@ -344,6 +498,24 @@ async function main() {
   const offers = store.offers;
   const amazonOffers = readJsonSafe(AMAZON_PATH, { offers: [] })?.offers || [];
   const supersessions = readJsonSafe(SUPERSESSIONS_PATH, { relations: [] })?.relations || [];
+  for (const relation of supersessions) {
+    if (!relation || relation.provenance_status !== 'PROVENANCE_RECONFIRMED' || relation.public_active !== true) continue;
+    const from = String(relation.from_part || '').replace(/[^0-9]/g, '');
+    const to = String(relation.to_part || '').replace(/[^0-9]/g, '');
+    if (!/^\d{11}$/.test(from) || !/^\d{11}$/.test(to) || from === to) continue;
+    const fromMeta = ensurePartMeta(from);
+    if (!fromMeta.supersession_targets.includes(to)) fromMeta.supersession_targets.push(to);
+    const toMeta = ensurePartMeta(to);
+    if (!toMeta.supersession_targets.includes(from)) toMeta.supersession_targets.push(from);
+  }
+  for (const entry of partMeta.values()) {
+    entry.models = [...entry.models];
+    entry.sections = [...entry.sections];
+    entry.gsc_models = [...entry.gsc_models];
+    entry.open_candidate_gtins = [...entry.open_candidate_gtins];
+    entry.supersession_targets = [...entry.supersession_targets];
+  }
+  const trustedSellerIndex = buildTrustedSellerIndex(offers);
   const bankAccess = resolveKnowledgeBank();
   let knowledgeBankEvidence = null;
   if (bankAccess.status === 'READY') {
@@ -442,6 +614,16 @@ async function main() {
       candidate_evidence_attempts: 0,
       candidate_evidence_activated: 0,
       candidate_evidence_enrichments: 0,
+      commercial_query_strategies: {},
+      production_user_demand: {
+        status: productionUserDemand.status,
+        demand_parts: productionUserDemand.demand_parts,
+        error: productionUserDemand.error
+      },
+      trusted_sellers: {
+        count: trustedSellerIndex.list.length,
+        top: trustedSellerIndex.list.slice(0, 10)
+      },
       search_phase_budgets: {},
       commercial_search_queues: null,
       calls_per_first_de_link: null,
@@ -681,7 +863,7 @@ async function main() {
     if (Number.isFinite(nextEligible) && nextEligible > Date.now()) return true;
     return isCoverageFresh(history.last_attempt_at, { now: Date.now() });
   };
-  const recordSearchHistory = (queueName, pn, { market = 'ANY', success = false, activated = false } = {}) => {
+  const recordSearchHistory = (queueName, pn, { market = 'ANY', success = false, activated = false, query = null, strategy = null } = {}) => {
     if (!queueName || !pn) return;
     coverage.search_history = coverage.search_history || {};
     coverage.search_history[queueName] = coverage.search_history[queueName] || {};
@@ -690,6 +872,17 @@ async function main() {
     const nextEligible = new Date(at.getTime() + DEFAULT_COVERAGE_COOLDOWN_DAYS * 24 * 60 * 60 * 1000).toISOString();
     const attemptsByMarket = { ...(previous.attempts_by_market || {}) };
     attemptsByMarket[market] = (Number(attemptsByMarket[market]) || 0) + 1;
+    const previousQueryAttempts = Array.isArray(previous.query_attempts) ? previous.query_attempts : [];
+    const queryAttempts = query
+      ? [...previousQueryAttempts, {
+          query: String(query),
+          strategy: strategy || 'formatted',
+          market,
+          at: at.toISOString(),
+          success,
+          activated
+        }].slice(-60)
+      : previousQueryAttempts;
     coverage.search_history[queueName][pn] = {
       attempts: (Number(previous.attempts) || 0) + 1,
       calls_spent: (Number(previous.calls_spent) || 0) + 1,
@@ -701,7 +894,8 @@ async function main() {
       last_success_at: success ? at.toISOString() : (previous.last_success_at || null),
       next_eligible_at: nextEligible,
       last_market: market,
-      last_outcome: success ? (activated ? 'ACTIVATED' : 'NO_ACTIVATION') : 'SEARCH_FAILED'
+      last_outcome: success ? (activated ? 'ACTIVATED' : 'NO_ACTIVATION') : 'SEARCH_FAILED',
+      query_attempts: queryAttempts
     };
   };
 
@@ -1467,6 +1661,186 @@ async function main() {
     maybeCheckpoint(true);
   };
 
+  // Wave 10M — NO_BUY_LINK phase with a query plan per marketplace. DE runs
+  // before NL; NL is skipped when DE activates in the same visit. Every
+  // attempted query is stored in search_history.query_attempts so a fruitless
+  // spelling is not repeated. Historical coverage cooldown is not a blocker
+  // while unused strategy variants remain.
+  const orderItemsForActivation = (items, pn) => {
+    const rankItem = (item) => {
+      const seller = String(item?.seller_name || item?.seller?.username || item?.seller_username || '').trim();
+      const trusted = trustedSellerIndex.set.has(seller) ? 0 : 1;
+      const text = `${item?.title || ''} ${item?.mpn || ''}`.replace(/[^0-9A-Za-z]/g, '');
+      const relevant = text.includes(pn) ? 0 : 1;
+      return trusted * 2 + relevant;
+    };
+    return [...(Array.isArray(items) ? items : [])]
+      .map((item, index) => ({ item, index, rank: rankItem(item) }))
+      .sort((a, b) => a.rank - b.rank || a.index - b.index)
+      .map(row => row.item);
+  };
+
+  const runNoBuyLinkPhase = async (queueName, { allowanceCalls, sourceTag, cooldownKey } = {}) => {
+    const metrics = queueMetrics[queueName];
+    const queue = commercialQueues.queues[queueName] || [];
+    if (allowanceCalls <= 0 || rateLimited || effectiveBudget <= 0) return;
+    const phaseEnd = Math.min(effectiveBudget, currentSpend() + allowanceCalls);
+    let enrichmentsUsed = 0;
+    let cursor = queueCursors[queueName] || 0;
+    const limitPerPart = 25;
+    const recordStrategy = (market, strategy) => {
+      report.execution.commercial_query_strategies = report.execution.commercial_query_strategies || {};
+      const key = `${market}:${strategy || 'formatted'}`;
+      report.execution.commercial_query_strategies[key] = (Number(report.execution.commercial_query_strategies[key]) || 0) + 1;
+    };
+    const activatedFor = (market, pn, act) => {
+      metrics.activated_offers += 1;
+      report.execution.commercial_queue_activated_offers += 1;
+      if (market === 'DE') {
+        dePartsBefore.add(pn);
+        anyPartsBefore.add(pn);
+        if (act.wasFirstDe) {
+          metrics.first_de_links += 1;
+          report.execution.de_gap_direct_first_links_added += 1;
+        }
+        if (act.wasFirstAny) metrics.first_any_links += 1;
+      } else {
+        nlPartsBefore.add(pn);
+        anyPartsBefore.add(pn);
+        if (act.wasFirstNl) metrics.first_nl_links += 1;
+        if (act.wasFirstAny) metrics.first_any_links += 1;
+      }
+    };
+
+    while (cursor < queue.length && canSpend(phaseEnd)) {
+      const entry = queue[cursor];
+      const pn = entry.part_number;
+      cursor += 1;
+      queueCursors[queueName] = cursor;
+      let attemptedPart = false;
+      let deActivated = false;
+      for (const market of NO_BUY_LINK_MARKET_ORDER) {
+        if (!canSpend(phaseEnd) || rateLimited) break;
+        if (market === 'NL' && deActivated) break;
+        const alreadyLinked = market === 'DE'
+          ? (dePartsBefore.has(pn) || amazonDeConfirmedParts.has(pn) || productionDeParts.has(pn))
+          : (nlPartsBefore.has(pn) || amazonNlConfirmedParts.has(pn) || productionNlParts.has(pn));
+        if (alreadyLinked) continue;
+        const history = coverage.search_history?.[queueName]?.[pn] || null;
+        const plan = buildNoBuyLinkQueryPlan({ partNumber: pn, meta: entry, market, history });
+        if (!plan.length) continue;
+        const client = market === 'DE' ? clientDe : clientNl;
+        const marketplace = market === 'DE' ? 'EBAY_DE' : 'EBAY_NL';
+        for (const queryPlan of plan) {
+          if (!canSpend(phaseEnd) || rateLimited) break;
+          if (market === 'DE' && deActivated) break;
+          calls += 1;
+          report.execution.api_calls += 1;
+          if (market === 'DE') report.execution.part_queries += 1;
+          else report.execution.nl_part_queries += 1;
+          report.execution.commercial_queue_phase_calls += 1;
+          metrics.calls += 1;
+          if (!attemptedPart) {
+            metrics.parts_attempted += 1;
+            attemptedPart = true;
+          }
+          recordStrategy(market, queryPlan.strategy);
+          const res = await client.searchPartSummariesForDelivery({
+            partNumber: pn,
+            query: queryPlan.query,
+            country: market,
+            marketplace,
+            seller: 'ALL',
+            limit: limitPerPart
+          });
+          if (!res.success) {
+            recordSearchHistory(queueName, pn, {
+              market, success: false, query: queryPlan.query, strategy: queryPlan.strategy
+            });
+            if (res.rate_limited) rateLimited = true;
+            continue;
+          }
+          const verifiedAt = new Date().toISOString();
+          let evidence;
+          if (market === 'DE') {
+            coverage.covered_de_parts = coverage.covered_de_parts || {};
+            coverage.covered_de_parts[pn] = verifiedAt;
+            evidence = buildDeBrowseDeliveryEvidence({
+              marketplace: 'EBAY_DE',
+              filter: res.filter,
+              httpStatus: res.http_status,
+              applied: true,
+              itemCount: res.total,
+              query: res.query,
+              endUserContext: res.end_user_context
+            });
+          } else {
+            coverage[cooldownKey] = coverage[cooldownKey] || {};
+            coverage[cooldownKey][pn] = verifiedAt;
+            evidence = buildBrowseDeliveryEvidence({
+              marketplaceId: 'EBAY_NL',
+              filter: res.filter,
+              httpStatus: 200,
+              applied: true,
+              itemCount: res.total,
+              queries: [res.query],
+              endUserContext: res.end_user_context
+            });
+          }
+          let marketActivated = false;
+          for (const item of orderItemsForActivation(res.items, pn)) {
+            const act = market === 'DE'
+              ? evaluateAndActivateDeCandidate(item, pn, evidence, verifiedAt, sourceTag)
+              : evaluateAndActivateNlCandidate(item, pn, evidence, verifiedAt, sourceTag);
+            if (act.activated) {
+              marketActivated = true;
+              if (market === 'DE') deActivated = true;
+              activatedFor(market, pn, act);
+              break;
+            }
+            if (!marketActivated
+              && enrichmentsUsed < maxEnrichments
+              && canSpend(phaseEnd)
+              && act.decision === 'REVIEW'
+              && (act.verdict?.evidence_gaps || []).includes('LISTING_MPN')) {
+              enrichmentsUsed += 1;
+              calls += 1;
+              report.execution.api_calls += 1;
+              metrics.enrichments += 1;
+              const detail = await client.getItem(item.item_id, {
+                marketplace,
+                deliveryCountry: market,
+                fieldgroupsProduct: true
+              });
+              if (detail.success && detail.item) {
+                const enrichedItem = { ...item, item_detail: detail.item };
+                const actEnriched = market === 'DE'
+                  ? evaluateAndActivateDeCandidate(enrichedItem, pn, evidence, verifiedAt, `${sourceTag}_ENRICHED`)
+                  : evaluateAndActivateNlCandidate(enrichedItem, pn, evidence, verifiedAt, `${sourceTag}_ENRICHED`);
+                if (actEnriched.activated) {
+                  marketActivated = true;
+                  if (market === 'DE') deActivated = true;
+                  activatedFor(market, pn, actEnriched);
+                  break;
+                }
+              }
+            }
+          }
+          recordSearchHistory(queueName, pn, {
+            market, success: true, activated: marketActivated,
+            query: queryPlan.query, strategy: queryPlan.strategy
+          });
+          if (marketActivated) break;
+          maybeCheckpoint();
+        }
+      }
+      maybeCheckpoint();
+    }
+    queueCursors[queueName] = cursor;
+    if (cursor >= queue.length) metrics.queue_exhausted = true;
+    maybeCheckpoint(true);
+  };
+
   const runCandidateEvidencePhase = async (queueName, { allowanceCalls } = {}) => {
     const metrics = queueMetrics[queueName];
     const queue = commercialQueues.queues[queueName] || [];
@@ -1746,7 +2120,7 @@ async function main() {
     if (queueName === 'NO_DE_LINK') {
       await runDeQueuePhase(queueName, { allowanceCalls, sourceTag: tag, cooldownKey: 'covered_de_parts' });
     } else if (queueName === 'NO_BUY_LINK') {
-      await runNlQueuePhase(queueName, { allowanceCalls, sourceTag: tag, cooldownKey: 'covered_nl_parts', searchBothMarkets: true });
+      await runNoBuyLinkPhase(queueName, { allowanceCalls, sourceTag: tag, cooldownKey: 'covered_nl_parts' });
     } else if (queueName === 'CANDIDATE_MISSING_EVIDENCE') {
       await runCandidateEvidencePhase(queueName, { allowanceCalls });
     } else if (queueName === 'NO_NL_LINK') {
@@ -1773,8 +2147,11 @@ async function main() {
     });
   }
 
-  // Redistribute any remaining budget to the highest measured-yield non-empty route.
-  const topupOrder = orderRoutesByMeasuredYield(queuePhaseOrder, phaseWeights, queuePhaseOrder);
+  // Wave 10M: redistribute remaining budget in the owner's fixed commercial
+  // priority order, not by measured yield. Priority 1 (parts with zero buy
+  // links) always comes before extra offers, even when a later route yielded
+  // more in the previous run.
+  const topupOrder = [...queuePhaseOrder];
   report.execution.topup_order = topupOrder;
   for (const queueName of topupOrder) {
     if (currentSpend() >= effectiveBudget || rateLimited) break;

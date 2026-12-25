@@ -1,0 +1,55 @@
+{
+  "schema_version": "wave10m-production-baseline-v1",
+  "captured_at": "2026-12-25T17:23:13.038Z",
+  "phase": "WAVE10M",
+  "source": "https://www.stihldecoder.nl/api/database-monitor/buyable-parts.json",
+  "production_commit": "01674b251e0a7faf99dd8f7f2d276add8efcaf59",
+  "catalog_parts_total": 18480,
+  "totals": {
+    "active_offers": 19023,
+    "ebay_active_offers": 15423,
+    "amazon_active_offers": 3600,
+    "unique_buyable_parts": 8436,
+    "nl_buyable_parts": 7733,
+    "de_buyable_parts": 4647,
+    "both_markets_parts": 3944,
+    "nl_only_parts": 3789,
+    "de_only_parts": 703,
+    "parts_without_any_buy_link": 10044,
+    "ebay_unique_parts": 7135,
+    "amazon_unique_parts": 2180,
+    "amazon_registry_offers": 3579
+  },
+  "market_breakdown": {
+    "nl": {
+      "unique_parts": 7733,
+      "amazon_unique_parts": 2180,
+      "amazon_offers": 3596,
+      "ebay_unique_parts": 6353,
+      "ebay_offers": 13684
+    },
+    "de": {
+      "unique_parts": 4647,
+      "amazon_unique_parts": 1672,
+      "amazon_offers": 1678,
+      "ebay_unique_parts": 3262,
+      "ebay_offers": 4704
+    },
+    "overlap": {
+      "country_union_unique_parts": 8436,
+      "both_countries_unique_parts": 3944,
+      "nl_only_unique_parts": 3789,
+      "de_only_unique_parts": 703
+    },
+    "cross_border": {
+      "ebay_nl_confirmed_to_de": 838,
+      "ebay_de_confirmed_to_nl": 4616,
+      "ebay_dual_market_offers": 3974,
+      "ebay_cross_market_projected_offers": 425,
+      "amazon_de_confirmed_to_nl": 1958,
+      "amazon_dual_market_offers": 2129
+    }
+  },
+  "baseline_status": "LIVE_PRODUCTION_OBSERVED",
+  "source_of_truth_note": "Actuele productiebaseline 25-12-2026; blijft gelijk aan de laatst bekende stand in de opdracht (19.023 ACTIVE / 8.436 uniek / NL 7.733 / DE 4.647 / 10.044 zonder kooplink)."
+}

@@ -46,8 +46,138 @@ export const NO_BUY_LINK_ESTIMATED_CALLS_PER_PART = 2;
 
 export const DEFAULT_COVERAGE_COOLDOWN_DAYS = 3;
 
+// Wave 10M: extra spelling rungs per marketplace are bounded so the 40%
+// NO_BUY_LINK budget covers more distinct parts instead of one part endlessly.
+export const NO_BUY_LINK_MAX_QUERIES_PER_MARKET = 2;
+export const NO_BUY_LINK_MARKET_ORDER = Object.freeze(['DE', 'NL']);
+
+// Names that identify maintenance or wear parts. Fitment section names alone
+// miss parts such as "Onderhoudsset 36" or "Mes" that live in another section.
+export const MAINTENANCE_WEAR_NAME_PATTERN = /\b(?:onderhouds?set|wartungsset|service\s?kit|revisieset|membraanset|carburateur-?revisieset|carburetor\s?kit|bougie|bougiekap|bougiestekker|spark\s?plug|zuendkerze|zündkerze|luchtfilter|luftfilter|air\s?filter|brandstoffilter|fuel\s?filter|benzinefilter|carburateur|vergaser|carburetor|membraan|diaphragm|startkoord|startseil|starthendel|startdeksel|handstarter|startmotor|starter|ketting|kette|chain|maaimes|mowing\s?blade|mes|zuiger|piston|cilinder|cylinder|zuigerveer|piston\s?ring|keerring|oil\s?seal|krukas|crankshaft|lagers?|bearing|koppeling|clutch|kettingwiel|sprocket|ontstekings|ignition|oliepomp|oil\s?pump|demper|muffler|brandstofslang|fuel\s?hose|slang|hose|pakking|gasket|klep|valve|veer|spring|tandwiel|filter)\b/i;
+
+import { validateGtin } from './GtinValidator.js';
+
 function modelKey(value) {
   return String(value || '').replace(/_/g, ' ').trim().toUpperCase().replace(/\s+/g, '');
+}
+
+/**
+ * @param {string|Object} value part name or catalog part object
+ * @returns {boolean} true for maintenance or wear part names
+ */
+export function isMaintenanceOrWearName(value) {
+  if (value && typeof value === 'object') {
+    const text = [value.part_name, value.part_name_normalized, value.part_name_de, value.part_name_raw]
+      .filter(Boolean)
+      .join(' ');
+    return MAINTENANCE_WEAR_NAME_PATTERN.test(text);
+  }
+  return MAINTENANCE_WEAR_NAME_PATTERN.test(String(value || ''));
+}
+
+function normalizeQueryText(value) {
+  return String(value || '').trim().replace(/\s+/g, ' ').toLowerCase();
+}
+
+function validGtinDigits(raw) {
+  const digits = String(raw || '').replace(/\D/g, '');
+  if (!/^\d{8}$|^\d{12,14}$/.test(digits)) return null;
+  try {
+    return validateGtin(digits).valid === true ? digits : null;
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * Wave 10M — planned, non-repeating search queries for a part without any buy
+ * link. The plan uses existing evidence first (untried spellings from an earlier
+ * checkpoint, proven supersession numbers, a valid GTIN from a stored open
+ * candidate), then spelling variants and catalog names (NL/DE/EN). Queries that
+ * were already tried for the same marketplace are filtered out, so a fruitless
+ * query is not repeated without a demonstrably different strategy.
+ *
+ * @param {Object} input
+ * @param {string} input.partNumber 11-digit part number
+ * @param {Object} [input.meta] part metadata from the commercial queue
+ * @param {'DE'|'NL'} [input.market]
+ * @param {Object|null} [input.history] search_history entry for this queue part
+ * @param {number} [input.now]
+ * @param {number} [input.maxQueries]
+ * @returns {Array<{query: string, strategy: string}>}
+ */
+export function buildNoBuyLinkQueryPlan({
+  partNumber,
+  meta = {},
+  market = 'DE',
+  history = null,
+  now = Date.now(),
+  maxQueries = NO_BUY_LINK_MAX_QUERIES_PER_MARKET
+} = {}) {
+  const pn = String(partNumber || '').replace(/[^0-9]/g, '');
+  if (!/^\d{11}$/.test(pn)) return [];
+  const side = String(market || 'DE').toUpperCase() === 'NL' ? 'NL' : 'DE';
+  const formatted = `${pn.slice(0, 4)} ${pn.slice(4, 7)} ${pn.slice(7)}`;
+  const dashed = `${pn.slice(0, 4)}-${pn.slice(4, 7)}-${pn.slice(7)}`;
+  const checkpoint = meta.gsc_checkpoint && typeof meta.gsc_checkpoint === 'object' ? meta.gsc_checkpoint : {};
+  const attempts = Array.isArray(history?.query_attempts) ? history.query_attempts : [];
+  const attempted = new Set();
+  for (const attempt of attempts) {
+    if (!attempt || !attempt.query) continue;
+    const attemptMarket = String(attempt.market || '').toUpperCase();
+    if (attemptMarket && attemptMarket !== side) continue;
+    attempted.add(normalizeQueryText(attempt.query));
+  }
+  const legacyHistory = Boolean(history && typeof history === 'object' && !Array.isArray(history.query_attempts) && Object.keys(history).length > 0);
+  if (legacyHistory) attempted.add(normalizeQueryText(formatted));
+  if (checkpoint.complete === true && Array.isArray(checkpoint.plans)) {
+    for (const query of checkpoint.plans) attempted.add(normalizeQueryText(query));
+  }
+
+  const candidates = [];
+  const seen = new Set();
+  const add = (query, strategy) => {
+    const clean = String(query || '').trim().replace(/\s+/g, ' ');
+    const key = normalizeQueryText(clean);
+    if (!clean || seen.has(key)) return;
+    seen.add(key);
+    candidates.push({ query: clean, strategy });
+  };
+
+  if (Array.isArray(checkpoint.untried_queries)) {
+    for (const query of checkpoint.untried_queries) add(query, 'checkpoint-untried');
+  }
+  for (const rawTarget of (Array.isArray(meta.supersession_targets) ? meta.supersession_targets : [])) {
+    const target = String(rawTarget || '').replace(/[^0-9]/g, '');
+    if (!/^\d{11}$/.test(target) || target === pn) continue;
+    add(`${target.slice(0, 4)} ${target.slice(4, 7)} ${target.slice(7)}`, 'supersession');
+  }
+  for (const rawGtin of (Array.isArray(meta.open_candidate_gtins) ? meta.open_candidate_gtins : [])) {
+    const gtin = validGtinDigits(rawGtin);
+    if (gtin) add(gtin, 'gtin');
+  }
+  add(formatted, 'formatted');
+  add(pn, 'compact');
+  add(`STIHL ${pn}`, 'stihl-compact');
+  add(dashed, 'dashed');
+  const name = side === 'DE'
+    ? (meta.part_name_de || meta.part_name || meta.part_name_normalized || '')
+    : (meta.part_name_normalized || meta.part_name || meta.part_name_de || '');
+  const words = String(name || '')
+    .replace(/[^0-9A-Za-z\u00C0-\u017F]+/g, ' ')
+    .trim()
+    .split(/\s+/)
+    .filter(Boolean)
+    .slice(0, 4)
+    .join(' ');
+  if (words) add(`${words} ${pn}`, 'title-words');
+
+  // Never repeat an attempted spelling for the same marketplace, even after
+  // the cooldown. A part only returns when a new strategy exists (for example
+  // a new GTIN candidate, a proven supersession or a fresh checkpoint query).
+  const available = candidates.filter(entry => !attempted.has(normalizeQueryText(entry.query)));
+  const cap = Math.max(1, Math.min(6, Math.floor(Number(maxQueries) || NO_BUY_LINK_MAX_QUERIES_PER_MARKET)));
+  return available.slice(0, cap);
 }
 
 function normalizeSet(value) {
@@ -83,9 +213,25 @@ export function commercialPartRank(part, meta = {}) {
   const sections = Array.isArray(meta.sections)
     ? meta.sections
     : (meta.sections instanceof Set ? [...meta.sections] : []);
-  const isMaintenance = meta.maintenance === true || sections.some(s => /maintenance|service|filter|chain|lubric|oil/i.test(String(s)));
+  const nameText = meta.part_names || [meta.part_name, meta.part_name_normalized, meta.part_name_de, meta.part_name_raw]
+    .filter(Boolean)
+    .join(' ');
+  const maintenanceName = meta.maintenance_wear === true || isMaintenanceOrWearName(nameText);
+  const isMaintenance = meta.maintenance === true || maintenanceName || sections.some(s => /maintenance|service|filter|chain|lubric|oil/i.test(String(s)));
   const isRepair = meta.repair === true || sections.some(s => /repair|engine|piston|carburetor|ignition|clutch|starter|handle|housing/i.test(String(s)));
+  const impressions = Math.max(0, Number(meta.gsc_impressions) || 0);
+  const userDemand = Math.max(0, Number(meta.user_demand_score) || 0);
+  const exactPartDemand = meta.gsc_exact_part === true || impressions > 0 || userDemand > 0;
+  // Owner priority order (Wave 10M): measured demand for the part without any
+  // buy link first, then maintenance/wear first links, then GSC model reach.
+  const demandTier = exactPartDemand ? 0 : (isMaintenance ? 1 : (hasGsc ? 2 : 3));
+  const workstockRank = Number(meta.gsc_workstock_rank);
   return {
+    demand_tier: demandTier,
+    impressions: -impressions,
+    user_demand: -userDemand,
+    maintenance_rank: isMaintenance ? 0 : 1,
+    workstock_rank: Number.isFinite(workstockRank) && workstockRank > 0 ? workstockRank : 999999,
     gsc: hasGsc ? 0 : 1,
     gsc_tier: hasGsc ? gscTier : 99,
     section: isMaintenance ? 0 : (isRepair ? 1 : 2),
@@ -95,7 +241,12 @@ export function commercialPartRank(part, meta = {}) {
 }
 
 function compareRank(a, b) {
-  return (a.rank.gsc - b.rank.gsc)
+  return (a.rank.demand_tier - b.rank.demand_tier)
+    || (a.rank.impressions - b.rank.impressions)
+    || (a.rank.user_demand - b.rank.user_demand)
+    || (a.rank.maintenance_rank - b.rank.maintenance_rank)
+    || (a.rank.workstock_rank - b.rank.workstock_rank)
+    || (a.rank.gsc - b.rank.gsc)
     || (a.rank.gsc_tier - b.rank.gsc_tier)
     || (a.rank.section - b.rank.section)
     || (a.rank.models - b.rank.models)
@@ -110,8 +261,45 @@ function infoForPart(pn, partMeta) {
     sections: Array.isArray(meta.sections) ? meta.sections : (meta.sections instanceof Set ? [...meta.sections] : []),
     gsc_models: Array.isArray(meta.gsc_models) ? meta.gsc_models : [],
     gsc_tier: Number(meta.gsc_tier) || 0,
+    gsc_impressions: Math.max(0, Number(meta.gsc_impressions) || 0),
+    gsc_clicks: Math.max(0, Number(meta.gsc_clicks) || 0),
+    gsc_workstock_rank: Number(meta.gsc_workstock_rank) || 0,
+    gsc_exact_part: meta.gsc_exact_part === true,
+    gsc_checkpoint: meta.gsc_checkpoint || null,
+    untried_queries: Array.isArray(meta.untried_queries) ? meta.untried_queries : [],
+    user_demand_score: Math.max(0, Number(meta.user_demand_score) || 0),
     maintenance: meta.maintenance === true,
-    repair: meta.repair === true
+    maintenance_wear: meta.maintenance_wear === true || isMaintenanceOrWearName(meta.part_names || [meta.part_name, meta.part_name_normalized, meta.part_name_de, meta.part_name_raw].filter(Boolean).join(' ')),
+    repair: meta.repair === true,
+    part_names: meta.part_names || '',
+    part_name: meta.part_name || '',
+    part_name_normalized: meta.part_name_normalized || '',
+    part_name_de: meta.part_name_de || '',
+    open_candidate_count: Math.max(0, Number(meta.open_candidate_count) || 0),
+    open_candidate_gtins: Array.isArray(meta.open_candidate_gtins) ? meta.open_candidate_gtins : [],
+    supersession_targets: Array.isArray(meta.supersession_targets) ? meta.supersession_targets : [],
+    kb_records: Math.max(0, Number(meta.kb_records) || 0)
+  };
+}
+
+function queueMetaFields(meta) {
+  return {
+    gsc_impressions: Math.max(0, Number(meta.gsc_impressions) || 0),
+    gsc_clicks: Math.max(0, Number(meta.gsc_clicks) || 0),
+    gsc_workstock_rank: Number(meta.gsc_workstock_rank) || 0,
+    gsc_exact_part: meta.gsc_exact_part === true,
+    gsc_checkpoint: meta.gsc_checkpoint || null,
+    untried_queries: Array.isArray(meta.untried_queries) ? meta.untried_queries : [],
+    user_demand_score: Math.max(0, Number(meta.user_demand_score) || 0),
+    maintenance_wear: meta.maintenance_wear === true || isMaintenanceOrWearName(meta.part_names || [meta.part_name, meta.part_name_normalized, meta.part_name_de].filter(Boolean).join(' ')),
+    part_names: meta.part_names || '',
+    part_name: meta.part_name || '',
+    part_name_normalized: meta.part_name_normalized || '',
+    part_name_de: meta.part_name_de || '',
+    open_candidate_count: Math.max(0, Number(meta.open_candidate_count) || 0),
+    open_candidate_gtins: Array.isArray(meta.open_candidate_gtins) ? meta.open_candidate_gtins : [],
+    supersession_targets: Array.isArray(meta.supersession_targets) ? meta.supersession_targets : [],
+    kb_records: Math.max(0, Number(meta.kb_records) || 0)
   };
 }
 
@@ -248,6 +436,7 @@ export function buildCommercialSearchQueues({
       sections: meta.sections,
       maintenance: meta.maintenance,
       repair: meta.repair,
+      ...queueMetaFields(meta),
       active_offers: activeOfferCountByPart.get(pn) || 0,
       search_attempts: Number(history?.attempts) || 0,
       last_attempt_at: history?.last_attempt_at || null,
@@ -307,6 +496,7 @@ export function buildCommercialSearchQueues({
       sections: meta.sections,
       maintenance: meta.maintenance,
       repair: meta.repair,
+      ...queueMetaFields(meta),
       active_offers: activeOfferCountByPart.get(pn) || 0,
       search_attempts: Number(history?.attempts) || 0,
       last_attempt_at: history?.last_attempt_at || null,
@@ -372,6 +562,10 @@ export function summarizeQueues(queueDoc) {
       gsc_priority_parts: list.filter(entry => entry.gsc_tier > 0).length,
       maintenance_parts: list.filter(entry => entry.maintenance === true).length,
       repair_parts: list.filter(entry => entry.repair === true).length,
+      demand_parts: list.filter(entry => entry.gsc_exact_part === true || entry.gsc_impressions > 0 || entry.user_demand_score > 0).length,
+      maintenance_wear_parts: list.filter(entry => entry.maintenance_wear === true).length,
+      parts_with_open_candidates: list.filter(entry => entry.open_candidate_count > 0).length,
+      parts_with_untried_queries: list.filter(entry => Array.isArray(entry.untried_queries) && entry.untried_queries.length > 0).length,
       top_parts: list.slice(0, 25).map(entry => entry.part_number)
     };
   }

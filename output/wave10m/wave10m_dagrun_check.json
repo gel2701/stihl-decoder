@@ -1,0 +1,40 @@
+{
+  "schema_version": "wave10m-dagrun-check-v1",
+  "checked_at": "2026-12-25T17:27:16.850Z",
+  "phase": "WAVE10M",
+  "next_scheduled_daily_run_utc": "2026-12-26T08:30:00.000Z",
+  "status": "PENDING_NOT_STARTED_IN_OBSERVATION_WINDOW",
+  "checked_run_window": "2026-12-26",
+  "latest_ledger_record": {
+    "run_id": "51758446258",
+    "window_start_utc": "2026-12-25T08:00:00.000Z",
+    "outcome": "COMMERCIAL_RUN_COMPLETED",
+    "publication_status": "PUBLISHED",
+    "pr_number": 509,
+    "mode": "COMMERCIAL",
+    "live_api_calls": 1341,
+    "new_active_offers": 127,
+    "new_unique_buyable_parts_added": 10,
+    "first_nl": 2,
+    "first_de": 106,
+    "recorded_at": "2026-12-25T09:06:55.452Z"
+  },
+  "checks": {
+    "autonomous_trigger": "PENDING_SCHEDULE_0830_UTC",
+    "api_budget_guard": {
+      "quota": 5000,
+      "reserve": 400,
+      "autonomous_batch_max": 1400,
+      "duplicate_guard_active": true
+    },
+    "duplicate_commercial_batch_forced": false,
+    "new_active_offers": "NOT_YET_MEASURED_FOR_26_12",
+    "first_nl_de_links": "NOT_YET_MEASURED_FOR_26_12",
+    "new_unique_buyable": "NOT_YET_MEASURED_FOR_26_12",
+    "automatic_pr_ci_merge_deploy": "NOT_YET_MEASURED_FOR_26_12",
+    "ledger_published": "NOT_YET_MEASURED_FOR_26_12",
+    "production_links": "NOT_YET_MEASURED_FOR_26_12"
+  },
+  "forced_second_batch": false,
+  "note": "Binnen de observed window (25-12-2026) is de dagrun van 26-12 08:30 UTC nog niet gestart; er is geen tweede commerciële batch geforceerd. Offline werkzaamheden zijn uitgevoerd."
+}
