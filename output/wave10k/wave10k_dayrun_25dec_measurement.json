@@ -1,0 +1,64 @@
+{
+  "schema_version": "wave10k-dayrun-25dec-measurement-v1",
+  "generated_at": "2026-12-25T00:41:17.731Z",
+  "planned_window_start_utc": "2026-12-25T08:00:00.000Z",
+  "planned_cron_utc": "2026-12-25T08:30:00.000Z",
+  "observed_at_utc": "2026-12-25T00:41:17.731Z",
+  "status": "PENDING_NOT_YET_OBSERVABLE",
+  "run_id": null,
+  "trigger": null,
+  "successful_execution": null,
+  "queues": null,
+  "actual_ebay_api_usage": null,
+  "new_active_offers": null,
+  "first_nl_buy_links": null,
+  "first_de_buy_links": null,
+  "new_unique_buyable_parts": null,
+  "extra_gsc_coverage": null,
+  "automatic_pr_ci_merge_deploy": null,
+  "production_buy_links": null,
+  "duplicate_or_forced_commercial_batch_started": false,
+  "latest_runs_checked": [
+    {
+      "id": 51690205322,
+      "event": "workflow_dispatch",
+      "created_at": "2026-12-24T23:58:32Z",
+      "status": "completed",
+      "conclusion": "success",
+      "title": "Dual Market Affiliate Expansion (NL + DE)"
+    },
+    {
+      "id": 51659708583,
+      "event": "schedule",
+      "created_at": "2026-12-24T20:15:00Z",
+      "status": "completed",
+      "conclusion": "success",
+      "title": "Dual Market Affiliate Expansion (NL + DE)"
+    },
+    {
+      "id": 51638829160,
+      "event": "schedule",
+      "created_at": "2026-12-24T17:55:46Z",
+      "status": "completed",
+      "conclusion": "success",
+      "title": "Dual Market Affiliate Expansion (NL + DE)"
+    },
+    {
+      "id": 51618747922,
+      "event": "schedule",
+      "created_at": "2026-12-24T15:51:29Z",
+      "status": "completed",
+      "conclusion": "success",
+      "title": "Dual Market Affiliate Expansion (NL + DE)"
+    },
+    {
+      "id": 51547521458,
+      "event": "workflow_dispatch",
+      "created_at": "2026-12-24T08:39:30Z",
+      "status": "completed",
+      "conclusion": "failure",
+      "title": "Dual Market Affiliate Expansion (NL + DE)"
+    }
+  ],
+  "note": "Op het meetmoment (2026-12-25 rond 00:43 UTC) is de reguliere dagrun van 25-12 08:30 UTC nog niet uitgevoerd. De nieuwste run is de handmatige recovery-dispatch 51690205322 (0 live calls); de daarop volgende geplande runs van 24-12 zijn guard-skips zonder nieuwe commerciële batch. Geen dubbele of geforceerde batch gestart; meting volgt na 08:30 UTC."
+}

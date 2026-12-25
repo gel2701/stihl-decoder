@@ -26,12 +26,12 @@ export const COMMERCIAL_QUEUE_NAMES = Object.freeze([
 ]);
 
 export const COMMERCIAL_QUEUE_WEIGHTS = Object.freeze({
-  seller_sweeps: 0.10,
+  seller_sweeps: 0.05,
   direct_de_verification: 0.05,
-  NO_BUY_LINK: 0.40,
+  NO_BUY_LINK: 0.50,
   NO_DE_LINK: 0.25,
   NO_NL_LINK: 0.05,
-  CANDIDATE_MISSING_EVIDENCE: 0.10,
+  CANDIDATE_MISSING_EVIDENCE: 0.05,
   EXTRA_OFFER: 0.05
 });
 
