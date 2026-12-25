@@ -729,7 +729,21 @@ export function renderModelPageHtml(model, database, baseUrl = PRIMARY_ORIGIN) {
             <div class="bg-gray-900/60 p-4 rounded-xl border border-gray-800 space-y-1">
               <span class="text-gray-400 block">Bougie & Elektrodenafstand:</span>
               <span class="text-base font-bold text-white">${publicFields.spark_plug?.value || ''}${publicFields.electrode_gap_mm?.value != null ? ` (${publicFields.electrode_gap_mm.value} mm)` : ''}</span>
-              ${renderFactEvidenceLine((sparkFact?.public_evidence_status === 'OFFICIAL_CONFLICTED' || gapFact?.public_evidence_status === 'OFFICIAL_CONFLICTED') ? (sparkFact || gapFact) : (sparkFact || gapFact))}
+              ${renderFactEvidenceLine((sparkFact?.public_evidence_status === 'OFFICIAL_CONFLICTED' || gapFact?.public_evidence_status === 'OFFICIAL_CONFLICTED') ? (sparkFact || gapFact) : (sparkFact || gapFact)) || (() => {
+                const pf = [publicFields.spark_plug, publicFields.electrode_gap_mm].find((item) => item?.sourceDocumentTitle && (item.sourcePage || item.sourcePages?.length));
+                if (!pf) return '';
+                const status = pf.evidence_status ? getPublicStatusLabel(pf.evidence_status) : null;
+                const metaParts = [
+                  pf.sourceDocumentTitle,
+                  pf.sourceDocumentId,
+                  pf.sourcePages && pf.sourcePages.length > 1
+                    ? `p. ${pf.sourcePages[0]}–${pf.sourcePages[pf.sourcePages.length - 1]}`
+                    : (pf.sourcePage ? `p. ${pf.sourcePage}` : null),
+                  pf.sourceRevision ? `rev. ${pf.sourceRevision}` : null,
+                  pf.sourceLanguage ? `taal ${String(pf.sourceLanguage).toUpperCase()}` : null
+                ].filter(Boolean);
+                return `<p class="text-2xs text-gray-400 pt-1 border-t border-gray-800/70">${status ? `${status} · ` : ''}${metaParts.join(' · ')}</p>`;
+              })()}
             </div>
           ` : ''}
         ` : ''}
