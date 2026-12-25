@@ -1,9 +1,9 @@
 # Wave 10L — Measured Commercial Scaling
 
-**Datum:** 2026-12-25 (gestart 15:20 UTC, afgerond volgens releaseprotocol)
+**Datum:** 2026-12-25 (gestart 15:20 UTC, afgerond 16:25 UTC)
 **Agent:** Agent 2 (Wave 10L)
-**Branch:** `freebuff/wave10l-measured-scaling` vanaf `main` `95d4604c23f12130e7878bb91a3ef96c3e4ee47c` (docs-only PR #500 na `a0e3632f`)
-**Status:** implementatie afgerond; release-PR, CI 10/10, squash-merge en productievalidatie volgen in het releaseprotocol. Geen Codex Review.
+**Branch:** `freebuff/wave10l-measured-scaling` vanaf `main` `95d4604c23f12130e7878bb91a3ef96c3e4ee47c` (docs-only PR #500 na `a0e3632f`), bijgewerkt met `origin/main` `257e9ff1` (PR #501/#511 van Agent Video Commerce)
+**Status:** afgerond, gepubliceerd en gevalideerd: PR #510 (head `ce782966f8b886582cb5dda9b80a806de6f4f95e`, CI run `51813034907` 10/10 groen, squash `d40520077a0f8130a6179fffa1bcea39050398d8`), productie live 16:22:53Z (`/api/version` commit `d4052007`, deployed_at 16:23:07Z, production, database connected/persistent). Coverage na deploy 8.436/8.436 met discrepantie 0; venster `COMMERCIAL_RUN_COMPLETED` met `publication_pending: false`; 19.023 ACTIVE / 8.436 uniek behouden; Amazon 3.600 ongewijzigd; geen nieuwe commerciële batch. Geen Codex Review aangevraagd of als voorwaarde gebruikt; de automatische repository-bot plaatste een opmerking op PR #510, waarvan de ene inhoudelijke bevinding over de muteerbare laatste-run-spiegel is verholpen.
 
 ## 1. Samenvatting
 
@@ -163,7 +163,16 @@ Lokale controle: `node --test tests/wave10l_measured_commercial_scaling.test.js`
 
 ### 8.2 Release en productievalidatie
 
-**Status:** release-PR, CI 10/10, squash-merge en productievalidatie worden na het aanmaken van de PR in het releaseprotocol vastgelegd en bijgewerkt in de docs-release-PR. Verwachte productiecontrole na deploy: `/api/version` op de nieuwe squashcommit, 19.023 ACTIVE / 8.436 uniek behouden (geen nieuwe commerciële batch), coverage `published_unique_parts_with_buy_option` = `country_union_unique_parts` = 8.436 en `discrepancy_parts` = 0, venster `COMMERCIAL_RUN_COMPLETED` met `publication_pending: false`, Amazon 3.600 ongewijzigd.
+- **PR:** #510, head `ce782966f8b886582cb5dda9b80a806de6f4f95e`, gemerged 16:21:00Z als squash `d40520077a0f8130a6179fffa1bcea39050398d8`; basis vóór merge `257e9ff1` (main was bijgewerkt met PR #501/#511; docs-conflicten in §12 opgelost zonder andermans regels te verwijderen).
+- **CI:** run `51813034907` 10/10 groen: `quality-gate`, 6× `node-contract-shard`, `node-contract-tests`, `trust-audit`, `browser-e2e`.
+- **Productie:** `/api/version` commit `d4052007`, environment production, database connected/persistent (schema 4), deployed_at `2026-12-25T16:23:07.386Z`; live waargenomen 16:22:53Z.
+- **Data na deploy:** 19.023 ACTIVE (eBay 15.423 / Amazon 3.600), 8.436 unieke koopbare onderdelen, NL 7.733, DE 4.647, beide 3.944, NL-only 3.789, DE-only 703 — exact gelijk aan de basis (0 delta, geen nieuwe commerciële batch).
+- **Coveragefix live:** `store_unique_parts_with_buy_option` 8.436, `published_unique_parts_with_buy_option` 8.436, `country_union_unique_parts` 8.436, `discrepancy_parts` **0** (was 703).
+- **Venster live:** `window_outcome: COMMERCIAL_RUN_COMPLETED`, `commercial_run_completed: true`, `publication_pending: false`, `window_outcomes.commercial_completed: 1`, `release_pending: 0`. `publication_landed: false` is hier verwacht: die vlag markeert alleen een nog openstaande publicatie die daarna landt; het ledgerrecord staat definitief op `COMMERCIAL_RUN_COMPLETED`/`PUBLISHED`. `failed_runs_total: 8` blijft historisch zichtbaar.
+- **Amazon:** 3.600 ACTIVE ongewijzigd (2.180 unieke koopbare onderdelen); de 14 prioriteitsonderdelen zijn nog steeds 14/14 niet koopbaar; 0 gemeten Agent 1-activaties.
+- **Productiecontroles:** `de4_production_verification.mjs` 62/62 geslaagd (exit 0); `de3_launch_readiness.mjs` exit 2 met alleen de bestaande tijdwaarschuwing `evidence.de_refresh_runway` (eerste bewijs verloopt 2027-01-04, 10 dagen < 14; geen gevolg van Wave 10L). `/api/version`, `/api/database-monitor/buyable-parts.json` en `/api/database-monitor/coverage.json` gaven HTTP 200.
+- **Geen dubbele batch:** de geplande catch-up run `51810437595` (`schedule`, 15:55:00Z, conclusie `success`) werd idempotent overgeslagen: alleen de guard- en skipstappen liepen, alle commerciële stappen zijn `skipped`, 0 API-calls.
+- **Automatische botreview:** niet aangevraagd en niet als releasevoorwaarde gebruikt. De bot markeerde dat de test het historische record uit de muteerbare `EBAY_DAILY_RUN_OUTCOME.json` las; de test toetst het historische record nu uitsluitend in het ledger en controleert de spiegel alleen op consistentie met dat ledger. CI opnieuw 10/10 groen op head `ce782966`.
 
 ## 9. Bestanden
 
@@ -171,5 +180,5 @@ Lokale controle: `node --test tests/wave10l_measured_commercial_scaling.test.js`
 - **Workflow:** `.github/workflows/dual-market-expansion.yml` (metadata-only vastlegging na publicatie).
 - **Data:** `data/affiliate/ebay_daily_run_ledger.json` (record `51758446258` gecorrigeerd naar `PUBLISHED`/PR #509), `output/dual-market/EBAY_DAILY_RUN_OUTCOME.json`.
 - **Tests:** `tests/wave10l_measured_commercial_scaling.test.js`, `tests/run_current_production_tests.js`.
-- **Bewijs:** `output/wave10l/wave10l_production_baseline.json`, `wave10l_dayrun_51758446258.json`, `wave10l_repo_vs_live_reconciliation.json`, `wave10l_budget_optimization.json`, `wave10l_amazon_alignment.json`, `wave10l_release.json` (na release), dit rapport en registratie in `docs/AGENT_COORDINATION.md`.
+- **Bewijs:** `output/wave10l/wave10l_production_baseline.json`, `wave10l_dayrun_51758446258.json`, `wave10l_repo_vs_live_reconciliation.json`, `wave10l_budget_optimization.json`, `wave10l_amazon_alignment.json`, `wave10l_release.json`, dit rapport en registratie in `docs/AGENT_COORDINATION.md`.
 - **Niet gewijzigd:** `data/affiliate/ebay_offers.json`, Amazon-registers, `TwoGateVerifier`, Route A/B/C, bestaande bewijsvoorwaarden.
