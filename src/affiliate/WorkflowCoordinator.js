@@ -23,6 +23,7 @@ import {
   COMPLETED_COMMERCIAL_OUTCOMES,
   EBAY_DAILY_RUN_OUTCOMES,
   PENDING_PUBLICATION_OUTCOMES,
+  evaluateWindowCommercialFailures,
   findDailyRunOutcome,
   resolveQuotaWindowStart
 } from './DailyRunLedger.js';
@@ -338,6 +339,9 @@ export function evaluateDailyRunGuard({
 
   const ledgerRecords = (Array.isArray(ledger) ? ledger : (Array.isArray(ledger?.records) ? ledger.records : []));
   const windowRecord = findDailyRunOutcome(ledgerRecords, windowStartIso);
+  // Wave 10K: evaluate every commercial FAILED record in the window. Later
+  // audit, recovery-only or publication records never mask an earlier failure.
+  const failureEvaluation = evaluateWindowCommercialFailures(ledgerRecords, windowStartIso);
 
   const runsInWindow = (Array.isArray(runs) ? runs : []).filter((r) => {
     if (!r || typeof r !== 'object') return false;
@@ -430,6 +434,50 @@ export function evaluateDailyRunGuard({
       should_run: false,
       reason: 'DAILY_RUN_ALREADY_COMPLETED_IN_QUOTA_WINDOW',
       matching_success_run_ids: windowRecord.run_id ? [String(windowRecord.run_id)] : []
+    };
+  }
+
+  // Wave 10K: a recorded commercial FAILED outcome blocks a new batch unless
+  // the ledger proves zero API usage. Unknown or positive consumption fails closed.
+  if (failureEvaluation.classification === 'AFTER_API') {
+    return {
+      ...base,
+      should_run: false,
+      reason: 'GUARD_FAILED_AFTER_API_USE',
+      window_outcome: EBAY_DAILY_RUN_OUTCOMES.FAILED,
+      window_record: failureEvaluation.record,
+      failure_records_in_window: failureEvaluation.records
+    };
+  }
+  if (failureEvaluation.classification === 'UNKNOWN_API') {
+    return {
+      ...base,
+      should_run: false,
+      reason: 'GUARD_FAILED_WITHOUT_API_EVIDENCE',
+      window_outcome: EBAY_DAILY_RUN_OUTCOMES.FAILED,
+      window_record: failureEvaluation.record,
+      failure_records_in_window: failureEvaluation.records
+    };
+  }
+  if (failureEvaluation.classification === 'BEFORE_API') {
+    if (failureEvaluation.counts.before_api > 1) {
+      return {
+        ...base,
+        should_run: false,
+        reason: 'GUARD_FAILED_RETRY_EXHAUSTED',
+        window_outcome: EBAY_DAILY_RUN_OUTCOMES.FAILED,
+        window_record: failureEvaluation.record,
+        failure_records_in_window: failureEvaluation.records
+      };
+    }
+    return {
+      ...base,
+      should_run: true,
+      mode: 'COMMERCIAL',
+      reason: 'RETRY_FAILED_BEFORE_API',
+      window_outcome: EBAY_DAILY_RUN_OUTCOMES.FAILED,
+      window_record: failureEvaluation.record,
+      failure_records_in_window: failureEvaluation.records
     };
   }
 

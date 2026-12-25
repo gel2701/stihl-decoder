@@ -52,6 +52,7 @@ export const PENDING_PUBLICATION_OUTCOMES = Object.freeze([
 
 const VALID_OUTCOMES = new Set(Object.values(EBAY_DAILY_RUN_OUTCOMES));
 const MAX_RECORDS = 240;
+const NON_COMMERCIAL_MODES = new Set(['AUDIT', 'RECOVERY', 'PUBLICATION_RECOVERY']);
 
 /** @param {string} outcome */
 export function isValidDailyRunOutcome(outcome) {
@@ -163,6 +164,70 @@ export function findDailyRunOutcome(ledger, windowStartUtc) {
     if (diff !== 0) return diff;
     return Date.parse(b.recorded_at || '') - Date.parse(a.recorded_at || '');
   })[0];
+}
+
+/**
+ * Wave 10K: a FAILED record only blocks a commercial retry when it belongs to
+ * a commercial invocation. Audit and recovery records never spend live quota
+ * and must not be treated as a failed commercial batch.
+ */
+export function isCommercialFailureRecord(record) {
+  if (!record || record.outcome !== EBAY_DAILY_RUN_OUTCOMES.FAILED) return false;
+  const mode = String(record.mode || '').trim().toUpperCase();
+  return !NON_COMMERCIAL_MODES.has(mode);
+}
+
+/**
+ * Classify the recorded live API usage of a commercial FAILED record.
+ * Only a proven zero is safe for a bounded retry. Unknown, invalid or
+ * positive usage all fail closed.
+ */
+export function classifyFailureApiUsage(record) {
+  const raw = record?.live_api_calls;
+  if (raw === 0 || raw === '0') return 'BEFORE_API';
+  if (raw === null || raw === undefined || raw === '' || typeof raw === 'boolean') return 'UNKNOWN_API';
+  const numeric = Number(raw);
+  if (Number.isFinite(numeric) && numeric > 0) return 'AFTER_API';
+  return 'UNKNOWN_API';
+}
+
+/**
+ * Evaluate ALL commercial FAILED records in the quota window, regardless of
+ * later audit, recovery-only or recovery-publication records. The latest
+ * record must never hide an earlier failed commercial batch.
+ *
+ * @param {Array<Object>|Object} ledger
+ * @param {string} windowStartUtc
+ * @returns {{ classification: 'NONE'|'BEFORE_API'|'UNKNOWN_API'|'AFTER_API', record: Object|null, records: Array<Object>, counts: { before_api: number, unknown_api: number, after_api: number } }}
+ */
+export function evaluateWindowCommercialFailures(ledger, windowStartUtc) {
+  const window = String(windowStartUtc || '');
+  const records = window
+    ? normaliseLedger(ledger)
+      .filter(record => record && record.window_start_utc === window && isCommercialFailureRecord(record))
+      .sort((a, b) => Date.parse(a.recorded_at || '') - Date.parse(b.recorded_at || ''))
+    : [];
+  const before = [];
+  const unknown = [];
+  const after = [];
+  for (const record of records) {
+    const usage = classifyFailureApiUsage(record);
+    if (usage === 'BEFORE_API') before.push(record);
+    else if (usage === 'AFTER_API') after.push(record);
+    else unknown.push(record);
+  }
+  const classification = after.length > 0
+    ? 'AFTER_API'
+    : (unknown.length > 0 ? 'UNKNOWN_API' : (before.length > 0 ? 'BEFORE_API' : 'NONE'));
+  const record = after.length > 0
+    ? after[after.length - 1]
+    : (unknown.length > 0 ? unknown[unknown.length - 1] : (before.length > 0 ? before[before.length - 1] : null));
+  return {
+    classification,
+    record,
+    records,
+    counts: { before_api: before.length, unknown_api: unknown.length, after_api: after.length }
+  };
 }
 
 /**
