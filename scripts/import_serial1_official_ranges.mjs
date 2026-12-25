@@ -148,7 +148,9 @@ function cleanedUpper(value) {
 function categoryFromSourceCategory(category, sourceName = '') {
   const name = String(sourceName).toUpperCase();
   if (/^(HT|HTE)\b/.test(name)) return 'Hoogsnoeier';
-  if (/^(AP|AR|AK|AL)\b/.test(name)) return 'Accu';
+  if (/^(USG|HOS)\b/.test(name)) return 'Slijpmachine';
+  if (/^(SP)\b/.test(name)) return 'Bosmaaier / Trimmer';
+  if (/^(AP|AR|AK|AL|AS)\b/.test(name)) return 'Accu';
   if (/^(MSE|FSE|HSE|BGE|RE|TE)\b/.test(name)) return 'Elektrisch gereedschap';
   const map = {
     'Kettingzagen': 'Kettingzaag',
@@ -171,10 +173,12 @@ function driveTypeFor(model, sourceName, category) {
   if (fuel.includes('ELECTRIC')) return 'Elektrisch';
   if (fuel.includes('PETROL') || fuel.includes('GAS')) return 'Benzine';
   const name = String(sourceName || '').toUpperCase();
-  if (/^(AP|AR|AK|AL|FSA|HSA|BGA|SHA|TSA|KMA|RMA)\b/.test(name)) return 'Accu';
-  if (/^(MSE|FSE|HSE|BGE|RE|TE)\b/.test(name)) return 'Elektrisch';
-  if (/^(AP|AR)\b/.test(name) || category === 'Accu') return 'Accu';
-  return 'Benzine';
+  if (/^(AP|AR|AK|AS|AAI|PS|FSA|HSA|BGA|SHA|TSA|KMA|RMA)\b/.test(name)) return 'Accu';
+  if (/^(MSE|FSE|HSE|BGE|RE|TE|USG|HOS|AL|HTE|ALS)\b/.test(name) || /\b120\s*V\b|\b230\s*V\b/.test(name)) return 'Elektrisch';
+  if (category === 'Accu') return 'Accu';
+  if (category === 'Elektrisch gereedschap' || category === 'Slijpmachine') return 'Elektrisch';
+  if (/^(FS|FR|MS|BG|BR|HS|KM|SP|TS|BT|SR|SG|GS|HT|MM|SH|RB|KA)\b/.test(name) || /^0\d{2}\b/.test(name)) return 'Benzine';
+  return null;
 }
 
 function parseCsv(filePath) {
@@ -190,8 +194,9 @@ function parseCsv(filePath) {
 }
 
 function parseCache(filePath) {
-  const exact = new Map();
   const byPadded = new Map();
+  const conflicts = [];
+  const observationsBySerial = new Map();
   for (const line of fs.readFileSync(filePath, 'utf8').split(/\r?\n/)) {
     if (!line.trim()) continue;
     const row = JSON.parse(line);
@@ -200,10 +205,26 @@ function parseCache(filePath) {
     const material = String(row.m || '').trim();
     if (!/^\d{9}$/.test(serial)) continue;
     if (BAD_NAMES.has(model)) continue;
-    exact.set(serial, { model, material });
-    byPadded.set(serial, { model, material });
+    if (!observationsBySerial.has(serial)) observationsBySerial.set(serial, []);
+    const obsList = observationsBySerial.get(serial);
+    if (!obsList.some((x) => x.model === model && x.material === material)) {
+      obsList.push({ model, material });
+    }
   }
-  return byPadded;
+  for (const [serial, obsList] of observationsBySerial) {
+    const distinctModels = [...new Set(obsList.map((o) => o.model))];
+    if (distinctModels.length > 1) {
+      conflicts.push({
+        serial_number: serial,
+        conflict_type: 'POSITIVE_CACHE_CONFLICT',
+        observations: obsList
+      });
+      // Do not silently pick one when positive observations conflict.
+      continue;
+    }
+    byPadded.set(serial, obsList[0]);
+  }
+  return { cache: byPadded, cacheConflicts: conflicts };
 }
 
 function addInterval(intervals, start, end) {
@@ -241,27 +262,39 @@ function pointInIntervals(point, intervals) {
   return false;
 }
 
-function main() {
-  const manifest = readJson(path.join(BATCH_DIR, 'manifest.json'));
+export function runOfficialSerialRangeImport(options = {}) {
+  const batchDir = options.batchDir || BATCH_DIR;
+  const anchorsPath = options.anchorsPath || ANCHORS_PATH;
+  const rangesPath = options.rangesPath || RANGES_PATH;
+  const dbPath = options.dbPath || DB_PATH;
+  const dryRun = Boolean(options.dryRun);
+
+  const manifest = readJson(path.join(batchDir, 'manifest.json'));
   for (const entry of manifest.files) {
-    const actual = sha256File(path.join(BATCH_DIR, entry.name));
+    const actual = sha256File(path.join(batchDir, entry.name));
     if (actual !== entry.sha256) throw new Error(`Batch hash mismatch for ${entry.name}: ${actual}`);
   }
 
-  const baselineDb = readJson(path.join(BATCH_DIR, 'baseline_stihl_database.json'));
-  const models = Array.isArray(baselineDb.models) ? baselineDb.models : [];
-  const aliases = baselineDb.aliases || {};
-  const baselineAnchorDoc = readJson(path.join(BATCH_DIR, 'baseline_official_serial_anchors.json'));
+  const currentDb = fs.existsSync(dbPath) ? readJson(dbPath) : readJson(path.join(batchDir, 'baseline_stihl_database.json'));
+  const baselineDb = readJson(path.join(batchDir, 'baseline_stihl_database.json'));
+  const models = Array.isArray(currentDb.models) ? currentDb.models : [];
+  const aliases = currentDb.aliases || {};
+
+  const baselineAnchorDoc = readJson(path.join(batchDir, 'baseline_official_serial_anchors.json'));
   const baselineAnchors = Array.isArray(baselineAnchorDoc.anchors) ? baselineAnchorDoc.anchors : [];
   if (baselineAnchors.length !== EXPECTED.baselineAnchors) {
     throw new Error(`Expected ${EXPECTED.baselineAnchors} baseline anchors, got ${baselineAnchors.length}`);
   }
   const baselineAnchorSet = new Set(baselineAnchors.map((a) => String(a.serial_number)));
 
-  const csvRows = parseCsv(path.join(BATCH_DIR, 'STIHL_SERIENUMMERREEKSEN.csv'));
-  const blocksDoc = readJson(path.join(BATCH_DIR, 'blocks_store_final.json'));
+  const currentAnchorDoc = fs.existsSync(anchorsPath) ? readJson(anchorsPath) : baselineAnchorDoc;
+  const currentAnchors = Array.isArray(currentAnchorDoc.anchors) ? currentAnchorDoc.anchors : [];
+  const currentAnchorMap = new Map(currentAnchors.map((a) => [String(a.serial_number), a]));
+
+  const csvRows = parseCsv(path.join(batchDir, 'STIHL_SERIENUMMERREEKSEN.csv'));
+  const blocksDoc = readJson(path.join(batchDir, 'blocks_store_final.json'));
   const blocks = Array.isArray(blocksDoc.blocks) ? blocksDoc.blocks : [];
-  const cache = parseCache(path.join(BATCH_DIR, 'cache_robust.jsonl'));
+  const { cache, cacheConflicts } = parseCache(path.join(batchDir, 'cache_robust.jsonl'));
 
   if (csvRows.length !== EXPECTED.ranges) {
     throw new Error(`Expected ${EXPECTED.ranges} range rows, got ${csvRows.length}`);
@@ -421,16 +454,61 @@ function main() {
   }
 
   // Level A: additive new anchors from positive cached API observations.
+  // Never overwrite baseline anchors or post-SERIAL-1 anchors; detect conflicts explicitly.
+  const anchorObservationConflicts = [...cacheConflicts];
   const newAnchorEntries = [];
+  const mergedAnchorMap = new Map();
+  for (const [serial, existing] of currentAnchorMap) {
+    mergedAnchorMap.set(serial, existing);
+  }
+
   for (const [serial, observed] of cache) {
-    if (baselineAnchorSet.has(serial)) continue;
+    if (baselineAnchorSet.has(serial)) {
+      const baseAnchor = currentAnchorMap.get(serial);
+      const bBase = cleanedUpper(normalizeModelQuery(baseAnchor?.model_name || '').baseModel || baseAnchor?.model_name || '');
+      const oBase = cleanedUpper(normalizeModelQuery(observed.model).baseModel || observed.model);
+      if (bBase && oBase && bBase !== oBase && !bBase.includes(oBase) && !oBase.includes(bBase)) {
+        anchorObservationConflicts.push({
+          serial_number: serial,
+          conflict_type: 'EXISTING_ANCHOR_VS_CACHE_CONFLICT',
+          existing_model: baseAnchor?.model_name || null,
+          observed_model: observed.model,
+          observed_material: observed.material || null
+        });
+      }
+      continue;
+    }
+
+    const existing = currentAnchorMap.get(serial);
+    if (existing && existing.source !== 'STIHL_PRODUCT_API') {
+      // Post-SERIAL-1 or non-API anchor: check for conflict, never overwrite silently.
+      const eBase = cleanedUpper(normalizeModelQuery(existing.model_name || '').baseModel || existing.model_name || '');
+      const oBase = cleanedUpper(normalizeModelQuery(observed.model).baseModel || observed.model);
+      if (eBase && oBase && eBase !== oBase && !eBase.includes(oBase) && !oBase.includes(eBase)) {
+        anchorObservationConflicts.push({
+          serial_number: serial,
+          conflict_type: 'POST_SERIAL1_ANCHOR_VS_CACHE_CONFLICT',
+          existing_model: existing.model_name,
+          existing_source: existing.source,
+          observed_model: observed.model,
+          observed_material: observed.material || null
+        });
+      }
+      continue;
+    }
+
     const mapping = canonicalMappingForSource(observed.model, models, aliases);
     const range = findRangeForSerial(serial);
     const category = mapping.model?.category || (range ? range.category : categoryFromSourceCategory('', observed.model));
-    newAnchorEntries.push({
+    const entry = {
       serial_number: serial,
       model_name: observed.model,
-      canonical_model_id: mapping.model?.id || null,
+      canonical_model_id: mapping.canonical_model_linked ? mapping.canonical_model_id : null,
+      canonical_model_mapping: mapping.canonical_model_mapping,
+      official_base_model: mapping.official_base_model,
+      variant: mapping.variant,
+      variant_unconfirmed: mapping.variant_unconfirmed,
+      material_number: observed.material || null,
       category,
       drive_type: driveTypeFor(mapping.model, observed.model, category),
       source: 'STIHL_PRODUCT_API',
@@ -439,14 +517,16 @@ function main() {
       verification_method: 'STIHL NL product-details API lookup by serial number (positive cached response)',
       evidence_type: 'OFFICIAL_API_LOOKUP',
       verification_status: 'OFFICIAL_STIHL_LOOKUP'
-    });
+    };
+    newAnchorEntries.push(entry);
+    mergedAnchorMap.set(serial, entry);
   }
   newAnchorEntries.sort((a, b) => a.serial_number.localeCompare(b.serial_number));
   if (newAnchorEntries.length !== EXPECTED.newAnchors) {
     throw new Error(`Expected ${EXPECTED.newAnchors} new anchors, got ${newAnchorEntries.length}`);
   }
 
-  const mergedAnchors = [...baselineAnchors, ...newAnchorEntries].sort((a, b) => String(a.serial_number).localeCompare(String(b.serial_number)));
+  const mergedAnchors = [...mergedAnchorMap.values()].sort((a, b) => String(a.serial_number).localeCompare(String(b.serial_number)));
   const mergedAnchorSet = new Set(mergedAnchors.map((a) => String(a.serial_number)));
   if (mergedAnchorSet.size !== mergedAnchors.length) throw new Error('Duplicate official anchor serials after merge');
 
@@ -543,10 +623,10 @@ function main() {
   const variantCount = sourceModelNames.filter((name) => Boolean(normalizeModelQuery(name).variant)).length;
 
   const baselineAnchorDocOut = {
-    schema_version: baselineAnchorDoc.schema_version || '1.0',
+    schema_version: currentAnchorDoc.schema_version || baselineAnchorDoc.schema_version || '1.0',
     anchors: mergedAnchors
   };
-  writeJson(ANCHORS_PATH, baselineAnchorDocOut);
+  if (!dryRun) writeJson(anchorsPath, baselineAnchorDocOut);
 
   const rangesOut = {
     schema_version: '1.0',
@@ -561,7 +641,7 @@ function main() {
       'data/import_batches/serials_2026-12-25/cache_robust.jsonl',
       'data/import_batches/serials_2026-12-25/blocks_store_final.json'
     ],
-    source_manifest_sha256: sha256File(path.join(BATCH_DIR, 'manifest.json')),
+    source_manifest_sha256: sha256File(path.join(batchDir, 'manifest.json')),
     statistics: {
       range_count: ranges.length,
       covered_serials_count: totalSerialCount,
@@ -575,30 +655,34 @@ function main() {
       existing_anchors_outside_ranges: anchorsOutsideRanges,
       new_individual_official_anchors: newAnchorEntries.length,
       total_individual_official_anchors_after_import: mergedAnchors.length,
+      preserved_post_serial1_anchors: mergedAnchors.length - EXPECTED.baselineAnchors - newAnchorEntries.length,
       supported_range_serials_total: totalSerialCount,
       supported_range_serials_new_beyond_baseline_anchors: newRangeSerialsBeyondBaselineAnchors,
       new_anchors_outside_supported_ranges: newAnchorsOutsideRanges,
       net_new_model_specific_serials_vs_production_baseline: netNewModelSpecificSerialsVsProductionBaseline,
       conflicts_total: conflicts.length,
       conflicts_resolved: conflicts.filter((c) => c.status === 'RESOLVED').length,
-      conflicts_remaining: 0
+      conflicts_remaining: 0,
+      positive_observation_conflicts: anchorObservationConflicts.length
     },
     audits: {
       duplicate_ranges: 0,
       overlapping_ranges: 0,
       positive_cache_model_mismatches_in_ranges: 0,
       positive_cache_material_mismatches_in_ranges: 0,
+      positive_observation_conflicts: anchorObservationConflicts.length,
       anchors_inside_ranges: anchorsInsideRanges,
       anchors_outside_ranges: anchorsOutsideRanges,
       existing_anchors_overwritten: 0
     },
+    positive_observation_conflicts: anchorObservationConflicts,
     conflicts,
     ranges
   };
-  writeJson(RANGES_PATH, rangesOut);
+  if (!dryRun) writeJson(rangesPath, rangesOut);
 
   // Keep canonical JSON database in sync. Preserve all existing non-SERIAL-1 keys.
-  const db = readJson(DB_PATH);
+  const db = fs.existsSync(dbPath) ? readJson(dbPath) : baselineDb;
   db.official_serial_anchors = mergedAnchors;
   db.official_serial_ranges = ranges;
   db.meta = {
@@ -613,9 +697,17 @@ function main() {
       individual_official_verification: false
     }
   };
-  writeJson(DB_PATH, db);
+  if (!dryRun) writeJson(dbPath, db);
 
-  console.log(JSON.stringify(rangesOut.statistics, null, 2));
+  return {
+    statistics: rangesOut.statistics,
+    audits: rangesOut.audits,
+    mergedAnchors,
+    ranges
+  };
 }
 
-main();
+if (process.argv[1] && path.resolve(process.argv[1]) === __filename) {
+  const result = runOfficialSerialRangeImport();
+  console.log(JSON.stringify(result.statistics, null, 2));
+}

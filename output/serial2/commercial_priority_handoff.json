@@ -1,0 +1,639 @@
+{
+  "schema_version": "1.0",
+  "generated_at": "2026-12-25T22:44:35.630Z",
+  "purpose": "SERIAL-2 priority queue handoff for Agent 1 (Amazon) and Agent 2 (eBay)",
+  "policy_note": "No Creators API used; no changes to Compatibility First, Activation First, Route A/B/C or Two-Gate.",
+  "models": [
+    {
+      "canonical_model_id": "stihl_fs_251",
+      "model_name": "FS 251",
+      "prefixes": [
+        "4147"
+      ],
+      "total_catalog_parts": 290,
+      "buyable_parts_count": 132,
+      "missing_buy_link_parts_count": 158,
+      "sample_active_parts": [
+        {
+          "part_number": "41470071602",
+          "part_name": "Stihl Set Of Gaskets",
+          "amazon_active": true,
+          "ebay_active": false
+        },
+        {
+          "part_number": "41470071603",
+          "part_name": "Stihl Gasket",
+          "amazon_active": false,
+          "ebay_active": true
+        },
+        {
+          "part_number": "41470071700",
+          "part_name": "Stihl Set Of Carburettor Parts",
+          "amazon_active": true,
+          "ebay_active": false
+        },
+        {
+          "part_number": "41470071701",
+          "part_name": "Stihl Set Of Carburettor Parts",
+          "amazon_active": false,
+          "ebay_active": true
+        },
+        {
+          "part_number": "41470201203",
+          "part_name": "Stihl Cylinder And Piston 40Mm",
+          "amazon_active": false,
+          "ebay_active": true
+        },
+        {
+          "part_number": "41470201204",
+          "part_name": "Stihl Cylinder And Piston 42Mm",
+          "amazon_active": true,
+          "ebay_active": false
+        },
+        {
+          "part_number": "41470201206",
+          "part_name": "Stihl Cylinder And Piston 40Mm",
+          "amazon_active": true,
+          "ebay_active": false
+        },
+        {
+          "part_number": "41470201207",
+          "part_name": "Stihl 41470201207 Cylinder And Piston 42mm for FS410 FS411 FS260 FR410 FS261",
+          "amazon_active": true,
+          "ebay_active": false
+        },
+        {
+          "part_number": "41470201208",
+          "part_name": "Stihl 41470201208 44mm Cylinder Piston Kit For FS460 FS461 FR460",
+          "amazon_active": true,
+          "ebay_active": false
+        },
+        {
+          "part_number": "41470300403",
+          "part_name": "Stihl Crankshaft",
+          "amazon_active": true,
+          "ebay_active": false
+        }
+      ],
+      "priority_missing_parts": [
+        {
+          "part_number": "41470071001",
+          "part_name": "Stihl 41470071001 Cover Plate Kit for FS360C FS410C Brushcutters"
+        },
+        {
+          "part_number": "41470071013",
+          "part_name": "Stihl 41470071013 Cover Plate Kit for FS361.0C-EM FS240-Z FS461C-EM Clearing Saws"
+        },
+        {
+          "part_number": "41470071601",
+          "part_name": "Stihl Set Of Gaskets"
+        },
+        {
+          "part_number": "41470071801",
+          "part_name": "Stihl 41470071801 Service Kit  for FS240, FS260 Brushcutter"
+        },
+        {
+          "part_number": "41470074102",
+          "part_name": "Stihl Service Kit 41 (Fs 240,360,361,410,411,460,461)"
+        },
+        {
+          "part_number": "41470110590",
+          "part_name": "Cutaway Model Fs 460 C-Em"
+        },
+        {
+          "part_number": "41470201205",
+          "part_name": "Stihl Cylinder And Piston 44Mm"
+        },
+        {
+          "part_number": "41470202602",
+          "part_name": "Stihl Crankcase, Fan Side"
+        },
+        {
+          "part_number": "41470202606",
+          "part_name": "Stihl Crankcase, Fan Side"
+        },
+        {
+          "part_number": "41470202609",
+          "part_name": "Stihl Crankcase, Fan Side"
+        },
+        {
+          "part_number": "41470202610",
+          "part_name": "Stihl Crankcase, Fan Side"
+        },
+        {
+          "part_number": "41470202904",
+          "part_name": "Stihl Crankcase"
+        },
+        {
+          "part_number": "41470204000",
+          "part_name": "Stihl Insert"
+        },
+        {
+          "part_number": "41470292300",
+          "part_name": "Stihl Cylinder Gasket"
+        },
+        {
+          "part_number": "41470302011",
+          "part_name": "Stihl Piston 42Mm"
+        },
+        {
+          "part_number": "41470341500",
+          "part_name": "Stihl Piston Pin 11X7X24"
+        },
+        {
+          "part_number": "41470341501",
+          "part_name": "Stihl Piston Pin"
+        },
+        {
+          "part_number": "41470801612",
+          "part_name": "Stihl Shroud"
+        },
+        {
+          "part_number": "41471200621",
+          "part_name": "Stihl Carburettor 4147/21"
+        },
+        {
+          "part_number": "41471200628",
+          "part_name": "Stihl Carburettor 4147/28"
+        },
+        {
+          "part_number": "41471200629",
+          "part_name": "Stihl Carburettor 4147/29"
+        },
+        {
+          "part_number": "41471200655",
+          "part_name": "Stihl 41471200655 Carburettor 4147/55"
+        },
+        {
+          "part_number": "41471202202",
+          "part_name": "Stihl Flange"
+        },
+        {
+          "part_number": "41471210800",
+          "part_name": "Stihl End Cover"
+        },
+        {
+          "part_number": "41471212702",
+          "part_name": "Stihl 41471212702 Cap for FR410, FS260, FS261, FS240, FS460, FS360, FS361"
+        },
+        {
+          "part_number": "41471213501",
+          "part_name": "Stihl Throttle Lever"
+        },
+        {
+          "part_number": "41471214700",
+          "part_name": "Stihl Metering Diaphragm"
+        },
+        {
+          "part_number": "41471216600",
+          "part_name": "Stihl Lever"
+        },
+        {
+          "part_number": "41471216603",
+          "part_name": "Stihl Lever"
+        },
+        {
+          "part_number": "41471216604",
+          "part_name": "Stihl Lever"
+        }
+      ]
+    },
+    {
+      "canonical_model_id": "stihl_ap_300_s",
+      "model_name": "AP 300 S",
+      "prefixes": [
+        "4850"
+      ],
+      "total_catalog_parts": 18,
+      "buyable_parts_count": 3,
+      "missing_buy_link_parts_count": 15,
+      "sample_active_parts": [
+        {
+          "part_number": "48504402011",
+          "part_name": "Stihl Connecting Cable For AP System Pro Battery",
+          "amazon_active": false,
+          "ebay_active": true
+        },
+        {
+          "part_number": "48504900500",
+          "part_name": "Stihl 48504900500 Battery belt with harness",
+          "amazon_active": false,
+          "ebay_active": true
+        },
+        {
+          "part_number": "48506020900",
+          "part_name": "Stihl 48506020900 Cover for AP battery slot",
+          "amazon_active": true,
+          "ebay_active": true
+        }
+      ],
+      "priority_missing_parts": [
+        {
+          "part_number": "48500071001",
+          "part_name": "Stihl 48500071001 Weight kits for AP adapter"
+        },
+        {
+          "part_number": "48504001605",
+          "part_name": "Stihl Connecting Cable"
+        },
+        {
+          "part_number": "48504006585",
+          "part_name": "Stihl 48504006585 AP 300 S battery with STIHL connected"
+        },
+        {
+          "part_number": "48504303501",
+          "part_name": "Stihl Housing"
+        },
+        {
+          "part_number": "48504308000",
+          "part_name": "Stihl Electronic Module"
+        },
+        {
+          "part_number": "48504312500",
+          "part_name": "Stihl Cable Clamp"
+        },
+        {
+          "part_number": "48504322301",
+          "part_name": "Stihl 48504322301 Plug cover"
+        },
+        {
+          "part_number": "48504400505",
+          "part_name": "Stihl 48504400505  Adapter AP"
+        },
+        {
+          "part_number": "48504403004",
+          "part_name": "Stihl Wiring Harness"
+        },
+        {
+          "part_number": "48504405101",
+          "part_name": "Stihl 48504405101 AP holster with connecting cable"
+        },
+        {
+          "part_number": "48504900200",
+          "part_name": "Stihl Battery Belt (Belt Only)"
+        },
+        {
+          "part_number": "48504900301",
+          "part_name": "Stihl Harness For Battery Belt"
+        },
+        {
+          "part_number": "48504900400",
+          "part_name": "Stihl 48504900400 AP carrying system"
+        },
+        {
+          "part_number": "48504910101",
+          "part_name": "Stihl 48504910101 Accessory bag for battery belt"
+        },
+        {
+          "part_number": "48508400201",
+          "part_name": "Diagnostic Unit Adg 2 Gb"
+        }
+      ]
+    },
+    {
+      "canonical_model_id": "stihl_ar_3000_l",
+      "model_name": "AR 3000 L",
+      "prefixes": [
+        "4871"
+      ],
+      "total_catalog_parts": 15,
+      "buyable_parts_count": 4,
+      "missing_buy_link_parts_count": 11,
+      "sample_active_parts": [
+        {
+          "part_number": "48714402000",
+          "part_name": "Stihl 48714402000 AR L connecting cable",
+          "amazon_active": false,
+          "ebay_active": true
+        },
+        {
+          "part_number": "48714900400",
+          "part_name": "Stihl 48714900400 AR L carrying system",
+          "amazon_active": false,
+          "ebay_active": true
+        },
+        {
+          "part_number": "48714901200",
+          "part_name": "Stihl 48714901200 Shoulder strap, left",
+          "amazon_active": false,
+          "ebay_active": true
+        },
+        {
+          "part_number": "48714901300",
+          "part_name": "Stihl 48714901300 Shoulder strap, right",
+          "amazon_active": false,
+          "ebay_active": true
+        }
+      ],
+      "priority_missing_parts": [
+        {
+          "part_number": "48710071001",
+          "part_name": "Stihl 48710071001 Springs kit"
+        },
+        {
+          "part_number": "48710071002",
+          "part_name": "Stihl 48710071002 Hardware kit"
+        },
+        {
+          "part_number": "48714006510",
+          "part_name": "Stihl 48714006510 AR 2000 L battery"
+        },
+        {
+          "part_number": "48714006520",
+          "part_name": "Stihl 48714006520 AR 3000 L battery"
+        },
+        {
+          "part_number": "48714306800",
+          "part_name": "Stihl 48714306800 Clamp FS 55/FS 56 FS 130 BG55/BG56"
+        },
+        {
+          "part_number": "48714900300",
+          "part_name": "Stihl 48714900300 Lap belt"
+        },
+        {
+          "part_number": "48714901601",
+          "part_name": "Stihl 48714901601 Detent lever"
+        },
+        {
+          "part_number": "48714910800",
+          "part_name": "Stihl Belt Holder"
+        },
+        {
+          "part_number": "48714910802",
+          "part_name": "Stihl Belt Holder"
+        },
+        {
+          "part_number": "48714912600",
+          "part_name": "Stihl 48714912600 Washer"
+        },
+        {
+          "part_number": "48718200800",
+          "part_name": "Stihl Joint"
+        }
+      ]
+    },
+    {
+      "canonical_model_id": "stihl_hos",
+      "model_name": "HOS",
+      "prefixes": [
+        "5202"
+      ],
+      "total_catalog_parts": 18,
+      "buyable_parts_count": 3,
+      "missing_buy_link_parts_count": 15,
+      "sample_active_parts": [
+        {
+          "part_number": "52027508201",
+          "part_name": "Stihl Lever",
+          "amazon_active": false,
+          "ebay_active": true
+        },
+        {
+          "part_number": "52027537601",
+          "part_name": "Stihl Pin",
+          "amazon_active": false,
+          "ebay_active": true
+        },
+        {
+          "part_number": "52027579100",
+          "part_name": "Stihl Spacer",
+          "amazon_active": false,
+          "ebay_active": true
+        }
+      ],
+      "priority_missing_parts": [
+        {
+          "part_number": "52027501400",
+          "part_name": "Stihl Swivelling Support"
+        },
+        {
+          "part_number": "52027501701",
+          "part_name": "Stihl Motor Arm"
+        },
+        {
+          "part_number": "52027504700",
+          "part_name": "Stihl Guide Ledge"
+        },
+        {
+          "part_number": "52027507000",
+          "part_name": "Stihl Shaped Grinding Wheel"
+        },
+        {
+          "part_number": "52027507002",
+          "part_name": "Stihl Grinding Wheel"
+        },
+        {
+          "part_number": "52027507010",
+          "part_name": "Stihl Shaped Grinding Wheel"
+        },
+        {
+          "part_number": "52027507020",
+          "part_name": "Stihl Shaped Grinding Wheel"
+        },
+        {
+          "part_number": "52027509001",
+          "part_name": "Stihl Adjusting Screw"
+        },
+        {
+          "part_number": "52027521000",
+          "part_name": "Stihl Guide Strip"
+        },
+        {
+          "part_number": "52027521100",
+          "part_name": "Stihl Shim"
+        },
+        {
+          "part_number": "52027521201",
+          "part_name": "Stihl Clamping Bar"
+        },
+        {
+          "part_number": "52027533501",
+          "part_name": "Stihl Detent"
+        },
+        {
+          "part_number": "52027534001",
+          "part_name": "Stihl Lever"
+        },
+        {
+          "part_number": "52027579200",
+          "part_name": "Stihl Washer"
+        },
+        {
+          "part_number": "52028936000",
+          "part_name": "Stihl Dressing Stone"
+        }
+      ]
+    },
+    {
+      "canonical_model_id": "stihl_usg",
+      "model_name": "USG",
+      "prefixes": [
+        "5203",
+        "5202"
+      ],
+      "total_catalog_parts": 58,
+      "buyable_parts_count": 6,
+      "missing_buy_link_parts_count": 52,
+      "sample_active_parts": [
+        {
+          "part_number": "52027508201",
+          "part_name": "Stihl Lever",
+          "amazon_active": false,
+          "ebay_active": true
+        },
+        {
+          "part_number": "52027537601",
+          "part_name": "Stihl Pin",
+          "amazon_active": false,
+          "ebay_active": true
+        },
+        {
+          "part_number": "52027579100",
+          "part_name": "Stihl Spacer",
+          "amazon_active": false,
+          "ebay_active": true
+        },
+        {
+          "part_number": "52036060100",
+          "part_name": "Stihl Fan Shroud",
+          "amazon_active": false,
+          "ebay_active": true
+        },
+        {
+          "part_number": "52036073000",
+          "part_name": "Stihl 52036073000 Fan wheel",
+          "amazon_active": false,
+          "ebay_active": true
+        },
+        {
+          "part_number": "52037507015",
+          "part_name": "Stihl Shaped Grinding Wheel",
+          "amazon_active": false,
+          "ebay_active": true
+        }
+      ],
+      "priority_missing_parts": [
+        {
+          "part_number": "52027501400",
+          "part_name": "Stihl Swivelling Support"
+        },
+        {
+          "part_number": "52027501701",
+          "part_name": "Stihl Motor Arm"
+        },
+        {
+          "part_number": "52027504700",
+          "part_name": "Stihl Guide Ledge"
+        },
+        {
+          "part_number": "52027507000",
+          "part_name": "Stihl Shaped Grinding Wheel"
+        },
+        {
+          "part_number": "52027507002",
+          "part_name": "Stihl Grinding Wheel"
+        },
+        {
+          "part_number": "52027507010",
+          "part_name": "Stihl Shaped Grinding Wheel"
+        },
+        {
+          "part_number": "52027507020",
+          "part_name": "Stihl Shaped Grinding Wheel"
+        },
+        {
+          "part_number": "52027509001",
+          "part_name": "Stihl Adjusting Screw"
+        },
+        {
+          "part_number": "52027521000",
+          "part_name": "Stihl Guide Strip"
+        },
+        {
+          "part_number": "52027521100",
+          "part_name": "Stihl Shim"
+        },
+        {
+          "part_number": "52027521201",
+          "part_name": "Stihl Clamping Bar"
+        },
+        {
+          "part_number": "52027533501",
+          "part_name": "Stihl Detent"
+        },
+        {
+          "part_number": "52027534001",
+          "part_name": "Stihl Lever"
+        },
+        {
+          "part_number": "52027579200",
+          "part_name": "Stihl Washer"
+        },
+        {
+          "part_number": "52028936000",
+          "part_name": "Stihl Dressing Stone"
+        },
+        {
+          "part_number": "52030071003",
+          "part_name": "Stihl 52030071003 Foot-Operated Chain Holding Device"
+        },
+        {
+          "part_number": "52032000008",
+          "part_name": "Stihl Usg Chain Sharpening Kit"
+        },
+        {
+          "part_number": "52034043404",
+          "part_name": "Stihl Capacitor 230V"
+        },
+        {
+          "part_number": "52034053000",
+          "part_name": "Stihl Tubular Lamp 20 W"
+        },
+        {
+          "part_number": "52034350805",
+          "part_name": "On-Off Switch"
+        },
+        {
+          "part_number": "52034351701",
+          "part_name": "Stihl Protective Cap"
+        },
+        {
+          "part_number": "52034401800",
+          "part_name": "Socket"
+        },
+        {
+          "part_number": "52034482003",
+          "part_name": "Cable Gland"
+        },
+        {
+          "part_number": "52037501400",
+          "part_name": "Stihl 52037501400 Swivel Head For Hedge Trimmers"
+        },
+        {
+          "part_number": "52037501405",
+          "part_name": "Stihl 52037501405 Swivel Head For Scratch Sawchains"
+        },
+        {
+          "part_number": "52037501410",
+          "part_name": "Stihl Swivelling Support"
+        },
+        {
+          "part_number": "52037502800",
+          "part_name": "Stihl 52037502800 Swivel Head For Fs Circular Saw Blades"
+        },
+        {
+          "part_number": "52037504500",
+          "part_name": "Stihl Clamp"
+        },
+        {
+          "part_number": "52037504602",
+          "part_name": "Stihl Handle"
+        },
+        {
+          "part_number": "52037506100",
+          "part_name": "Stihl Clamping Lever"
+        }
+      ]
+    }
+  ]
+}

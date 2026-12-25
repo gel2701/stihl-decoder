@@ -8,6 +8,8 @@ export const CATEGORY_REGISTRY = {
   'heggenscharen': { label: 'STIHL Heggenscharen', status: 'PUBLISHED' },
   'doorslijpers': { label: 'STIHL Doorslijpers', status: 'PUBLISHED' },
   'nevelspuiten': { label: 'STIHL Nevelspuiten', status: 'PUBLISHED' },
+  'accus': { label: "STIHL Accu's", status: 'PUBLISHED' },
+  'toebehoren': { label: 'STIHL Toebehoren & Slijpmachines', status: 'PUBLISHED' },
   'accu-kettingzagen': { label: 'STIHL Accu Kettingzagen', status: 'REDIRECT', destination: '/kettingzagen/' }
 };
 

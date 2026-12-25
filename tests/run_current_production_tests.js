@@ -234,12 +234,14 @@ export const currentProductionSuites = [
   'tests/wave10j_recovery_safety.test.js',
   'tests/wave10k_quota_guard.test.js',
   'tests/serial1_official_range_integration.test.js',
+  'tests/serial2_catalog_expansion.test.js',
   'tests/wave10l_measured_commercial_scaling.test.js',
   'tests/wave10m_commercial_coverage_acceleration.test.js'
 ];
 
 export const SUITE_DURATION_HINTS_MS = {
   'tests/serial1_official_range_integration.test.js': 9000,
+  'tests/serial2_catalog_expansion.test.js': 6000,
   'tests/phase135_clarity_ux.test.js': 3500,
   'tests/phase136_machinegarage.test.js': 6000,
   'tests/phase137_smart_maintenance.test.js': 12000,
