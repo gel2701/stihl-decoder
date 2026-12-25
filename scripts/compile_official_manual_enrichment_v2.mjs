@@ -518,7 +518,7 @@ for (const [slug, page] of Object.entries(registry.model_pages || {})) {
     const singleGroup = groups.length === 1 ? groups[0] : null;
 
     // Proven correction overrides a conflicting/stale baseline with a different value.
-    if (CORRECTIONS[key] && (!base.exists || base.conflicted || !valuesEqual(field, singleGroup?.valueDisplay ?? groups[0].valueDisplay, base.value))) {
+    if (CORRECTIONS[key] && !base.conflicted && (!base.exists || !valuesEqual(field, singleGroup?.valueDisplay ?? groups[0].valueDisplay, base.value))) {
       const def = CORRECTIONS[key];
       const wantNorm = normalizeForCompare(field, def.value);
       const matching = groups.filter((g) => g.normKey === wantNorm).flatMap((g) => g.records);
@@ -634,6 +634,7 @@ for (const [slug, page] of Object.entries(registry.model_pages || {})) {
     if (base.exists) {
       if (base.conflicted) {
         const defaultReason = FIELD_REASONS[field] || ['UNRESOLVED_EXISTING_CONFLICT', 'Bestaande bron is conflictueus en de handleiding geeft geen eenduidige oplossing.'];
+        const revisionConflict = Boolean(CORRECTIONS[key]);
         pushRemaining(field, {
           conflict_type: 'EXISTING_SOURCE_CONFLICT',
           existing_value: null,
@@ -648,8 +649,10 @@ for (const [slug, page] of Object.entries(registry.model_pages || {})) {
           document_revision: best.rec.doc.document_revision || null,
           pdf_page: best.ev.pdf_page,
           raw_value: String(best.ev.raw_value || best.value || '').slice(0, 240),
-          reason_code: field === 'spark_plug' ? 'MULTIPLE_APPROVED_SPARK_PLUG_OPTIONS_UNRESOLVED' : defaultReason[0],
-          reason: field === 'spark_plug' ? 'Bestaande bron was conflictueus en de handleidingen noemen verschillende goedgekeurde bougies; geen keuze gemaakt.' : defaultReason[1]
+          reason_code: revisionConflict ? 'MULTIPLE_OFFICIAL_REVISIONS' : (field === 'spark_plug' ? 'MULTIPLE_APPROVED_SPARK_PLUG_OPTIONS_UNRESOLVED' : defaultReason[0]),
+          reason: revisionConflict
+            ? 'Bestaande bron bevat meerdere officiële generaties/revisies; de handleiding bevestigt één generatie, maar de generieke modelpagina houdt beide opties zonder keuze.'
+            : (field === 'spark_plug' ? 'Bestaande bron was conflictueus en de handleidingen noemen verschillende goedgekeurde bougies; geen keuze gemaakt.' : defaultReason[1])
         });
         continue;
       }

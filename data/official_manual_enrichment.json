@@ -1,6 +1,6 @@
 {
   "schema": "official-stihl-manual-enrichment-v2",
-  "generated_at": "2026-12-25T18:37:17.411Z",
+  "generated_at": "2026-12-25T18:59:10.408Z",
   "evidence_type": "OFFICIAL_STIHL_MANUAL",
   "source_policy": "Alleen waarden met expliciet model-/uitvoeringsbewijs en paginanummer uit een officiële STIHL-handleiding. Bestaande waarden worden alleen overschreven bij een bewezen correctie; overige conflicten blijven open met reden.",
   "models": {
@@ -11906,37 +11906,7 @@
           ]
         }
       },
-      "corrections": {
-        "displacement_cc": {
-          "value": 40.2,
-          "unit": "cm³",
-          "document_id": "STIHL-Legacy-L000016492",
-          "document_title": "FR 350, FR 450, FR 480",
-          "document_language": "nl",
-          "document_language_label": "Nederlands",
-          "document_date": "2008-04-29",
-          "document_revision": null,
-          "revision_status": "NOT_STATED_IN_PDF",
-          "pdf_page": 137,
-          "pdf_pages": [
-            137
-          ],
-          "section_language": "nl",
-          "label": "Cilinderinhoud ",
-          "raw_value": "FR 350: 40,2 cm 3 FR 450: 44,3 cm 3 FR 480: 48,7 cm 3 Cilinderboring FR 350: 40 mm FR 450: 42 mm FR 480: 44 mm Slag FR 350, 450, 480: 32 mm",
-          "evidence_type": "OFFICIAL_STIHL_MANUAL",
-          "extraction_status": "EXTRACTED_WITH_PAGE_EVIDENCE",
-          "extraction_method": "PDF_TEXT_MODEL_SCOPED",
-          "document_url": "https://ssc.stihl.com/tsa/techdoc-documents-legacy/Legacy%2FL000016492.pdf",
-          "link_status": "OK",
-          "correction_reason_code": "OFFICIAL_MANUAL_CORRECTS_TABLE_ROW",
-          "correction_reason": "Officiële FR 350/450/480-handleiding p.137 noemt 40,2 cm³; de bestaande 30,8 cm³ hoorde bij een andere tabelrij.",
-          "previous_value": 30.8,
-          "previous_source": "STIHL Service Manual RA_250_00_02_01_STIHL FS 120, 200, 300, 350, 400, 450, FR 350, 450",
-          "previous_tier": "OFFICIAL_WORKSHOP_MANUAL",
-          "previous_conflicting_values": null
-        }
-      },
+      "corrections": {},
       "conflicts": [
         {
           "field": "weight_kg",
@@ -11980,14 +11950,12 @@
             "status": "CONFLICT_NOT_OVERWRITTEN"
           },
           "conflict_type": "VALUE_MISMATCH",
-          "resolution_status": "RESOLVED_CORRECTED",
-          "reason_code": "OFFICIAL_MANUAL_CORRECTS_TABLE_ROW",
-          "reason": "Officiële FR 350/450/480-handleiding p.137 noemt 40,2 cm³; de bestaande 30,8 cm³ hoorde bij een andere tabelrij.",
+          "resolution_status": "RESOLVED_V2_CORROBORATED",
+          "reason_code": "V2_EXTRACTION_CORROBORATES_EXISTING",
+          "reason": "De vernieuwde v2-extractie bevestigt de bestaande waarde; het fase-1 conflict is daarmee opgelost.",
           "existing_value": 30.8,
-          "existing_source": "STIHL Service Manual RA_250_00_02_01_STIHL FS 120, 200, 300, 350, 400, 450, FR 350, 450",
-          "existing_tier": "OFFICIAL_WORKSHOP_MANUAL",
-          "existing_conflicting_values": null,
-          "manual_value": "40.2",
+          "existing_source": "STIHL FR 350, FR 450, FR 480 (L000016492)",
+          "manual_value": 40.2,
           "resolved_value": 40.2,
           "document_id": "STIHL-Legacy-L000016492",
           "document_title": "FR 350, FR 450, FR 480",
@@ -11995,18 +11963,21 @@
           "document_revision": null,
           "pdf_page": 137,
           "raw_value": "FR 350: 40,2 cm 3 FR 450: 44,3 cm 3 FR 480: 48,7 cm 3 Cilinderboring FR 350: 40 mm FR 450: 42 mm FR 480: 44 mm Slag FR 350, 450, 480: 32 mm",
-          "evidence": {
-            "value": 40.2,
-            "unit": "cm³",
-            "document_id": "STIHL-Legacy-L000016492",
-            "pdf_page": 137,
-            "raw_value": "FR 350: 40,2 cm 3 FR 450: 44,3 cm 3 FR 480: 48,7 cm 3 Cilinderboring FR 350: 40 mm FR 450: 42 mm FR 480: 44 mm Slag FR 350, 450, 480: 32 mm",
-            "link_status": "OK"
-          },
-          "status": "RESOLVED_CORRECTED"
+          "status": "RESOLVED_V2_CORROBORATED"
         }
       ],
       "corroborations": [
+        {
+          "field": "displacement_cc",
+          "existing_value": 40.2,
+          "existing_field": "displacement_cc",
+          "manual_value": 40.2,
+          "unit": "cm³",
+          "document_id": "STIHL-Legacy-L000016492",
+          "pdf_page": 137,
+          "reason_code": "MANUAL_CORROBORATES_EXISTING",
+          "status": "CORROBORATES_EXISTING"
+        },
         {
           "field": "fuel_tank_ml",
           "existing_value": 640,
@@ -16148,84 +16119,9 @@
           ]
         }
       },
-      "corrections": {
-        "displacement_cc": {
-          "value": 40.2,
-          "unit": "cm³",
-          "document_id": "STIHL-Legacy-L000016313",
-          "document_title": "FS 300, FS 350, FS 400, FS 450, FS 480",
-          "document_language": "nl",
-          "document_language_label": "Nederlands",
-          "document_date": "2007-11-19",
-          "document_revision": null,
-          "revision_status": "NOT_STATED_IN_PDF",
-          "pdf_page": 135,
-          "pdf_pages": [
-            135
-          ],
-          "section_language": "nl",
-          "label": "Cilinderinhoud ",
-          "raw_value": "FS 300: 30,8 cm 3 FS 350: 40,2 cm 3 FS 400: 40,2 cm 3 FS 450: 44,3 cm 3 FS 480: 48,7 cm 3 Boring FS 300: 35 mm FS 350: 40 mm FS 400: 40 mm FS 450: 42 mm FS 480: 44 mm Slag FS 300, 350, 400, 450, 480: 32 mm",
-          "evidence_type": "OFFICIAL_STIHL_MANUAL",
-          "extraction_status": "EXTRACTED_WITH_PAGE_EVIDENCE",
-          "extraction_method": "PDF_TEXT_MODEL_SCOPED",
-          "document_url": "https://ssc.stihl.com/tsa/techdoc-documents-legacy/Legacy%2FL000016313.pdf",
-          "link_status": "OK",
-          "correction_reason_code": "OFFICIAL_MANUAL_CORRECTS_TABLE_ROW",
-          "correction_reason": "Officiële FS 300/350/400/450/480-handleiding p.135 en STIHL-productgegevens noemen 40,2 cm³; 36,3 cm³ hoorde bij FS 200/360.",
-          "previous_value": 36.3,
-          "previous_source": "Modeldocumentatie",
-          "previous_tier": "OFFICIAL_DOCUMENTED",
-          "previous_conflicting_values": null
-        }
-      },
+      "corrections": {},
       "conflicts": [],
       "resolved_conflicts": [
-        {
-          "field": "displacement_cc",
-          "in_phase1": true,
-          "phase1_conflict": {
-            "field": "displacement_cc",
-            "conflict_type": "VALUE_MISMATCH",
-            "existing_value": 36.3,
-            "existing_field": "displacement_cc",
-            "existing_source": "Modeldocumentatie",
-            "manual_value": 40.2,
-            "unit": "cm³",
-            "document_id": "STIHL-Legacy-L000016313",
-            "document_title": "FS 300, FS 350, FS 400, FS 450, FS 480",
-            "document_language": "nl",
-            "document_revision": null,
-            "pdf_page": 135,
-            "raw_value": "FS 300: 30,8 cm 3 FS 350: 40,2 cm 3 FS 400: 40,2 cm 3 FS 450: 44,3 cm 3 FS 480: 48,7 cm 3 Boring FS 300: 35 mm FS 350: 40 mm FS 400: 40 mm FS 450: 42 mm FS 480: 44 mm Slag FS 300, 350, 400, 450, 480: 32 mm",
-            "status": "CONFLICT_NOT_OVERWRITTEN"
-          },
-          "conflict_type": "VALUE_MISMATCH",
-          "resolution_status": "RESOLVED_CORRECTED",
-          "reason_code": "OFFICIAL_MANUAL_CORRECTS_TABLE_ROW",
-          "reason": "Officiële FS 300/350/400/450/480-handleiding p.135 en STIHL-productgegevens noemen 40,2 cm³; 36,3 cm³ hoorde bij FS 200/360.",
-          "existing_value": 36.3,
-          "existing_source": "Modeldocumentatie",
-          "existing_tier": "OFFICIAL_DOCUMENTED",
-          "existing_conflicting_values": null,
-          "manual_value": "40.2",
-          "resolved_value": 40.2,
-          "document_id": "STIHL-Legacy-L000016313",
-          "document_title": "FS 300, FS 350, FS 400, FS 450, FS 480",
-          "document_language": "nl",
-          "document_revision": null,
-          "pdf_page": 135,
-          "raw_value": "FS 300: 30,8 cm 3 FS 350: 40,2 cm 3 FS 400: 40,2 cm 3 FS 450: 44,3 cm 3 FS 480: 48,7 cm 3 Boring FS 300: 35 mm FS 350: 40 mm FS 400: 40 mm FS 450: 42 mm FS 480: 44 mm Slag FS 300, 350, 400, 450, 480: 32 mm",
-          "evidence": {
-            "value": 40.2,
-            "unit": "cm³",
-            "document_id": "STIHL-Legacy-L000016313",
-            "pdf_page": 135,
-            "raw_value": "FS 300: 30,8 cm 3 FS 350: 40,2 cm 3 FS 400: 40,2 cm 3 FS 450: 44,3 cm 3 FS 480: 48,7 cm 3 Boring FS 300: 35 mm FS 350: 40 mm FS 400: 40 mm FS 450: 42 mm FS 480: 44 mm Slag FS 300, 350, 400, 450, 480: 32 mm",
-            "link_status": "OK"
-          },
-          "status": "RESOLVED_CORRECTED"
-        },
         {
           "field": "spark_plug",
           "in_phase1": false,
@@ -16250,9 +16146,55 @@
             "document_id": "STIHL-DVS_STIHL-ZBA-ZBA-0458-255-0021-A_ZBA_01_01",
             "pdf_page": 39
           }
+        },
+        {
+          "field": "displacement_cc",
+          "in_phase1": true,
+          "phase1_conflict": {
+            "field": "displacement_cc",
+            "conflict_type": "VALUE_MISMATCH",
+            "existing_value": 36.3,
+            "existing_field": "displacement_cc",
+            "existing_source": "Modeldocumentatie",
+            "manual_value": 40.2,
+            "unit": "cm³",
+            "document_id": "STIHL-Legacy-L000016313",
+            "document_title": "FS 300, FS 350, FS 400, FS 450, FS 480",
+            "document_language": "nl",
+            "document_revision": null,
+            "pdf_page": 135,
+            "raw_value": "FS 300: 30,8 cm 3 FS 350: 40,2 cm 3 FS 400: 40,2 cm 3 FS 450: 44,3 cm 3 FS 480: 48,7 cm 3 Boring FS 300: 35 mm FS 350: 40 mm FS 400: 40 mm FS 450: 42 mm FS 480: 44 mm Slag FS 300, 350, 400, 450, 480: 32 mm",
+            "status": "CONFLICT_NOT_OVERWRITTEN"
+          },
+          "conflict_type": "VALUE_MISMATCH",
+          "resolution_status": "RESOLVED_V2_CORROBORATED",
+          "reason_code": "V2_EXTRACTION_CORROBORATES_EXISTING",
+          "reason": "De vernieuwde v2-extractie bevestigt de bestaande waarde; het fase-1 conflict is daarmee opgelost.",
+          "existing_value": 36.3,
+          "existing_source": "Modeldocumentatie",
+          "manual_value": 40.2,
+          "resolved_value": 40.2,
+          "document_id": "STIHL-Legacy-L000016313",
+          "document_title": "FS 300, FS 350, FS 400, FS 450, FS 480",
+          "document_language": "nl",
+          "document_revision": null,
+          "pdf_page": 135,
+          "raw_value": "FS 300: 30,8 cm 3 FS 350: 40,2 cm 3 FS 400: 40,2 cm 3 FS 450: 44,3 cm 3 FS 480: 48,7 cm 3 Boring FS 300: 35 mm FS 350: 40 mm FS 400: 40 mm FS 450: 42 mm FS 480: 44 mm Slag FS 300, 350, 400, 450, 480: 32 mm",
+          "status": "RESOLVED_V2_CORROBORATED"
         }
       ],
       "corroborations": [
+        {
+          "field": "displacement_cc",
+          "existing_value": 40.2,
+          "existing_field": "displacement_cc",
+          "manual_value": 40.2,
+          "unit": "cm³",
+          "document_id": "STIHL-Legacy-L000016313",
+          "pdf_page": 135,
+          "reason_code": "MANUAL_CORROBORATES_EXISTING",
+          "status": "CORROBORATES_EXISTING"
+        },
         {
           "field": "power_kw",
           "existing_value": 1.6,
@@ -45072,277 +45014,52 @@
           ]
         }
       },
-      "corrections": {
-        "displacement_cc": {
-          "value": 66.8,
+      "corrections": {},
+      "conflicts": [
+        {
+          "field": "displacement_cc",
+          "in_phase1": true,
+          "resolution_status": "REMAINING",
+          "status": "CONFLICT_NOT_OVERWRITTEN",
+          "conflict_type": "EXISTING_SOURCE_CONFLICT",
+          "existing_value": null,
+          "existing_source": null,
+          "existing_tier": null,
+          "existing_conflicting_values": [
+            {
+              "revisionId": "ms400_gen1_66_8",
+              "label": "Eerste generatie 1140 (66,8 cm³ / 4,0 kW)",
+              "value": 66.8,
+              "sourceLabel": "STIHL Service Manual 1140 (MS 400 C-M Generatie 1)",
+              "sourceDocumentId": "STIHL Service Manual 1140",
+              "locator": "model:ms-400"
+            },
+            {
+              "revisionId": "ms400_gen2_62_6",
+              "label": "Nieuwere generatie 1140 / MS 400.1 C-M (62,6 cm³ / 3,9 kW)",
+              "value": 62.6,
+              "sourceLabel": "STIHL Officiële Productpagina (FR — MS 400 C-M)",
+              "sourceDocumentId": "stihl-fr-ms-400-cm-203063",
+              "locator": "https://www.stihl.fr/fr/p/tronconneuses-ms-400-c-m-203063"
+            }
+          ],
+          "manual_value": 66.8,
           "unit": "cm³",
           "document_id": "STIHL-DVS_STIHL-ZBA-ZBA-0458-788-7621-B_ZBA_03_01",
           "document_title": "STIHL MS 400 C-M",
           "document_language": "nl",
-          "document_language_label": "Nederlands",
-          "document_date": "2024-01-29",
-          "document_revision": "0458-788-7621-B",
-          "revision_status": "STATED_IN_PDF",
-          "pdf_page": 29,
-          "pdf_pages": [
-            29
-          ],
-          "section_language": "nl",
-          "label": "Cilinderinhoud:",
-          "raw_value": "66,8 cm³ –",
-          "evidence_type": "OFFICIAL_STIHL_MANUAL",
-          "extraction_status": "EXTRACTED_WITH_PAGE_EVIDENCE",
-          "extraction_method": "PDF_TEXT_MODEL_SCOPED",
-          "document_url": "https://ssc.stihl.com/tsa/techdoc-documents/DVS_STIHL%2FZBA%2FZBA%2F0458-788-7621-B_ZBA_03_01.pdf",
-          "link_status": "OK",
-          "correction_reason_code": "OFFICIAL_MANUAL_CONFIRMS_FIRST_GENERATION",
-          "correction_reason": "De pagina represents de MS 400 C-M (eerste generatie 1140); de officiële MS 400 C-M-handleidingen (de p.32, nl p.29) noemen 66,8 cm³. De latere MS 400.1 C-M (62,6 cm³) is een aparte generatie.",
-          "previous_value": null,
-          "previous_source": null,
-          "previous_tier": null,
-          "previous_conflicting_values": [
-            {
-              "revisionId": "ms400_gen1_66_8",
-              "label": "Eerste generatie 1140 (66,8 cm³ / 4,0 kW)",
-              "value": 66.8,
-              "sourceLabel": "STIHL Service Manual 1140 (MS 400 C-M Generatie 1)",
-              "sourceDocumentId": "STIHL Service Manual 1140",
-              "locator": "model:ms-400"
-            },
-            {
-              "revisionId": "ms400_gen2_62_6",
-              "label": "Nieuwere generatie 1140 / MS 400.1 C-M (62,6 cm³ / 3,9 kW)",
-              "value": 62.6,
-              "sourceLabel": "STIHL Officiële Productpagina (FR — MS 400 C-M)",
-              "sourceDocumentId": "stihl-fr-ms-400-cm-203063",
-              "locator": "https://www.stihl.fr/fr/p/tronconneuses-ms-400-c-m-203063"
-            }
-          ]
-        },
-        "power_kw": {
-          "value": 4,
-          "unit": "kW",
-          "document_id": "STIHL-DVS_STIHL-ZBA-ZBA-0458-788-7621-B_ZBA_03_01",
-          "document_title": "STIHL MS 400 C-M",
-          "document_language": "nl",
-          "document_language_label": "Nederlands",
-          "document_date": "2024-01-29",
-          "document_revision": "0458-788-7621-B",
-          "revision_status": "STATED_IN_PDF",
-          "pdf_page": 29,
-          "pdf_pages": [
-            29
-          ],
-          "section_language": "nl",
-          "label": "Vermogen volgens ISO 7293:",
-          "raw_value": "4,0 kW (5,4 pk) –",
-          "evidence_type": "OFFICIAL_STIHL_MANUAL",
-          "extraction_status": "EXTRACTED_WITH_PAGE_EVIDENCE",
-          "extraction_method": "PDF_TEXT_MODEL_SCOPED",
-          "document_url": "https://ssc.stihl.com/tsa/techdoc-documents/DVS_STIHL%2FZBA%2FZBA%2F0458-788-7621-B_ZBA_03_01.pdf",
-          "link_status": "OK",
-          "correction_reason_code": "OFFICIAL_MANUAL_CONFIRMS_FIRST_GENERATION",
-          "correction_reason": "Officiële MS 400 C-M-handleiding p.29/32 noemt 4,0 kW voor de eerste generatie; 3,9 kW hoort bij de MS 400.1 C-M.",
-          "previous_value": null,
-          "previous_source": null,
-          "previous_tier": null,
-          "previous_conflicting_values": [
-            {
-              "revisionId": "ms400_gen1_66_8",
-              "label": "Eerste generatie 1140 (66,8 cm³ / 4,0 kW)",
-              "value": 4,
-              "sourceLabel": "STIHL Service Manual 1140 (MS 400 C-M Generatie 1)",
-              "sourceDocumentId": "STIHL Service Manual 1140",
-              "locator": "model:ms-400"
-            },
-            {
-              "revisionId": "ms400_gen2_62_6",
-              "label": "Nieuwere generatie 1140 / MS 400.1 C-M (62,6 cm³ / 3,9 kW)",
-              "value": 3.9,
-              "sourceLabel": "STIHL Officiële Productpagina (FR — MS 400 C-M)",
-              "sourceDocumentId": "stihl-fr-ms-400-cm-203063",
-              "locator": "https://www.stihl.fr/fr/p/tronconneuses-ms-400-c-m-203063"
-            }
-          ]
-        },
-        "power_hp": {
-          "value": 5.4,
-          "unit": "PS",
-          "document_id": "STIHL-DVS_STIHL-ZBA-ZBA-0458-788-7621-B_ZBA_03_01",
-          "document_title": "STIHL MS 400 C-M",
-          "document_language": "nl",
-          "document_language_label": "Nederlands",
-          "document_date": "2024-01-29",
-          "document_revision": "0458-788-7621-B",
-          "revision_status": "STATED_IN_PDF",
-          "pdf_page": 29,
-          "pdf_pages": [
-            29
-          ],
-          "section_language": "nl",
-          "label": "Vermogen volgens ISO 7293:",
-          "raw_value": "4,0 kW (5,4 pk) –",
-          "evidence_type": "OFFICIAL_STIHL_MANUAL",
-          "extraction_status": "EXTRACTED_WITH_PAGE_EVIDENCE",
-          "extraction_method": "PDF_TEXT_MODEL_SCOPED",
-          "document_url": "https://ssc.stihl.com/tsa/techdoc-documents/DVS_STIHL%2FZBA%2FZBA%2F0458-788-7621-B_ZBA_03_01.pdf",
-          "link_status": "OK",
-          "correction_reason_code": "OFFICIAL_MANUAL_CONFIRMS_FIRST_GENERATION",
-          "correction_reason": "Officiële MS 400 C-M-handleiding p.29 noemt 4,0 kW (5,4 pk) voor de eerste generatie.",
-          "previous_value": null,
-          "previous_source": null,
-          "previous_tier": null,
-          "previous_conflicting_values": [
-            {
-              "revisionId": "ms400_gen1_66_8",
-              "label": "Eerste generatie 1140 (66,8 cm³ / 4,0 kW)",
-              "value": 5.4,
-              "sourceLabel": "STIHL Service Manual 1140 (MS 400 C-M Generatie 1)",
-              "sourceDocumentId": "STIHL Service Manual 1140",
-              "locator": "model:ms-400"
-            },
-            {
-              "revisionId": "ms400_gen2_62_6",
-              "label": "Nieuwere generatie 1140 / MS 400.1 C-M (62,6 cm³ / 3,9 kW)",
-              "value": 5.3,
-              "sourceLabel": "STIHL Officiële Productpagina (FR — MS 400 C-M)",
-              "sourceDocumentId": "stihl-fr-ms-400-cm-203063",
-              "locator": "https://www.stihl.fr/fr/p/tronconneuses-ms-400-c-m-203063"
-            }
-          ]
-        },
-        "weight_kg": {
-          "value": 5.8,
-          "unit": "kg",
-          "document_id": "STIHL-DVS_STIHL-ZBA-ZBA-0458-788-7621-B_ZBA_03_01",
-          "document_title": "STIHL MS 400 C-M",
-          "document_language": "nl",
-          "document_language_label": "Nederlands",
-          "document_date": "2024-01-29",
-          "document_revision": "0458-788-7621-B",
-          "revision_status": "STATED_IN_PDF",
-          "pdf_page": 29,
-          "pdf_pages": [
-            29
-          ],
-          "section_language": "nl",
-          "label": "Gewicht ",
-          "raw_value": "bij lege brandstoftank, lege olietank, zonder zaagblad en zonder zaagketting: 5,8 kg –",
-          "evidence_type": "OFFICIAL_STIHL_MANUAL",
-          "extraction_status": "EXTRACTED_WITH_PAGE_EVIDENCE",
-          "extraction_method": "PDF_TEXT_MODEL_SCOPED",
-          "document_url": "https://ssc.stihl.com/tsa/techdoc-documents/DVS_STIHL%2FZBA%2FZBA%2F0458-788-7621-B_ZBA_03_01.pdf",
-          "link_status": "OK",
-          "correction_reason_code": "OFFICIAL_MANUAL_CONFIRMS_FIRST_GENERATION",
-          "correction_reason": "Officiële MS 400 C-M-handleiding noemt 5,8 kg voor de eerste generatie; 5,5 kg hoort bij de MS 400.1 C-M.",
-          "previous_value": null,
-          "previous_source": null,
-          "previous_tier": null,
-          "previous_conflicting_values": [
-            {
-              "revisionId": "ms400_gen1_66_8",
-              "label": "Eerste generatie 1140 (66,8 cm³ / 4,0 kW)",
-              "value": 5.8,
-              "sourceLabel": "STIHL Service Manual 1140 (MS 400 C-M Generatie 1)",
-              "sourceDocumentId": "STIHL Service Manual 1140",
-              "locator": "model:ms-400"
-            },
-            {
-              "revisionId": "ms400_gen2_62_6",
-              "label": "Nieuwere generatie 1140 / MS 400.1 C-M (62,6 cm³ / 3,9 kW)",
-              "value": 5.5,
-              "sourceLabel": "STIHL Officiële Productpagina (FR — MS 400 C-M)",
-              "sourceDocumentId": "stihl-fr-ms-400-cm-203063",
-              "locator": "https://www.stihl.fr/fr/p/tronconneuses-ms-400-c-m-203063"
-            }
-          ]
-        }
-      },
-      "conflicts": [],
-      "resolved_conflicts": [
-        {
-          "field": "displacement_cc",
-          "in_phase1": true,
-          "phase1_conflict": {
-            "field": "displacement_cc",
-            "conflict_type": "EXISTING_SOURCE_CONFLICT",
-            "existing_value": null,
-            "existing_field": "displacement_cc",
-            "manual_value": 66.8,
-            "unit": "cm³",
-            "document_id": "STIHL-DVS_STIHL-ZBA-ZBA-0458-788-7621-B_ZBA_03_01",
-            "document_title": "STIHL MS 400 C-M",
-            "document_language": "nl",
-            "document_revision": "0458-788-7621-B",
-            "pdf_page": 29,
-            "raw_value": "66,8 cm³ –",
-            "status": "CONFLICT_NOT_OVERWRITTEN"
-          },
-          "conflict_type": "EXISTING_SOURCE_CONFLICT",
-          "resolution_status": "RESOLVED_CORRECTED",
-          "reason_code": "OFFICIAL_MANUAL_CONFIRMS_FIRST_GENERATION",
-          "reason": "De pagina represents de MS 400 C-M (eerste generatie 1140); de officiële MS 400 C-M-handleidingen (de p.32, nl p.29) noemen 66,8 cm³. De latere MS 400.1 C-M (62,6 cm³) is een aparte generatie.",
-          "existing_value": null,
-          "existing_source": null,
-          "existing_tier": null,
-          "existing_conflicting_values": [
-            {
-              "revisionId": "ms400_gen1_66_8",
-              "label": "Eerste generatie 1140 (66,8 cm³ / 4,0 kW)",
-              "value": 66.8,
-              "sourceLabel": "STIHL Service Manual 1140 (MS 400 C-M Generatie 1)",
-              "sourceDocumentId": "STIHL Service Manual 1140",
-              "locator": "model:ms-400"
-            },
-            {
-              "revisionId": "ms400_gen2_62_6",
-              "label": "Nieuwere generatie 1140 / MS 400.1 C-M (62,6 cm³ / 3,9 kW)",
-              "value": 62.6,
-              "sourceLabel": "STIHL Officiële Productpagina (FR — MS 400 C-M)",
-              "sourceDocumentId": "stihl-fr-ms-400-cm-203063",
-              "locator": "https://www.stihl.fr/fr/p/tronconneuses-ms-400-c-m-203063"
-            }
-          ],
-          "manual_value": "66.8",
-          "resolved_value": 66.8,
-          "document_id": "STIHL-DVS_STIHL-ZBA-ZBA-0458-788-7621-B_ZBA_03_01",
-          "document_title": "STIHL MS 400 C-M",
-          "document_language": "nl",
           "document_revision": "0458-788-7621-B",
           "pdf_page": 29,
           "raw_value": "66,8 cm³ –",
-          "evidence": {
-            "value": 66.8,
-            "unit": "cm³",
-            "document_id": "STIHL-DVS_STIHL-ZBA-ZBA-0458-788-7621-B_ZBA_03_01",
-            "pdf_page": 29,
-            "raw_value": "66,8 cm³ –",
-            "link_status": "OK"
-          },
-          "status": "RESOLVED_CORRECTED"
+          "reason_code": "MULTIPLE_OFFICIAL_REVISIONS",
+          "reason": "Bestaande bron bevat meerdere officiële generaties/revisies; de handleiding bevestigt één generatie, maar de generieke modelpagina houdt beide opties zonder keuze."
         },
         {
           "field": "power_kw",
           "in_phase1": true,
-          "phase1_conflict": {
-            "field": "power_kw",
-            "conflict_type": "EXISTING_SOURCE_CONFLICT",
-            "existing_value": null,
-            "existing_field": "power_kw",
-            "manual_value": 4,
-            "unit": "kW",
-            "document_id": "STIHL-DVS_STIHL-ZBA-ZBA-0458-788-7621-B_ZBA_03_01",
-            "document_title": "STIHL MS 400 C-M",
-            "document_language": "nl",
-            "document_revision": "0458-788-7621-B",
-            "pdf_page": 29,
-            "raw_value": "4,0 kW (5,4 pk) –",
-            "status": "CONFLICT_NOT_OVERWRITTEN"
-          },
+          "resolution_status": "REMAINING",
+          "status": "CONFLICT_NOT_OVERWRITTEN",
           "conflict_type": "EXISTING_SOURCE_CONFLICT",
-          "resolution_status": "RESOLVED_CORRECTED",
-          "reason_code": "OFFICIAL_MANUAL_CONFIRMS_FIRST_GENERATION",
-          "reason": "Officiële MS 400 C-M-handleiding p.29/32 noemt 4,0 kW voor de eerste generatie; 3,9 kW hoort bij de MS 400.1 C-M.",
           "existing_value": null,
           "existing_source": null,
           "existing_tier": null,
@@ -45364,32 +45081,23 @@
               "locator": "https://www.stihl.fr/fr/p/tronconneuses-ms-400-c-m-203063"
             }
           ],
-          "manual_value": "4",
-          "resolved_value": 4,
+          "manual_value": 4,
+          "unit": "kW",
           "document_id": "STIHL-DVS_STIHL-ZBA-ZBA-0458-788-7621-B_ZBA_03_01",
           "document_title": "STIHL MS 400 C-M",
           "document_language": "nl",
           "document_revision": "0458-788-7621-B",
           "pdf_page": 29,
           "raw_value": "4,0 kW (5,4 pk) –",
-          "evidence": {
-            "value": 4,
-            "unit": "kW",
-            "document_id": "STIHL-DVS_STIHL-ZBA-ZBA-0458-788-7621-B_ZBA_03_01",
-            "pdf_page": 29,
-            "raw_value": "4,0 kW (5,4 pk) –",
-            "link_status": "OK"
-          },
-          "status": "RESOLVED_CORRECTED"
+          "reason_code": "MULTIPLE_OFFICIAL_REVISIONS",
+          "reason": "Bestaande bron bevat meerdere officiële generaties/revisies; de handleiding bevestigt één generatie, maar de generieke modelpagina houdt beide opties zonder keuze."
         },
         {
           "field": "power_hp",
           "in_phase1": false,
-          "phase1_conflict": null,
+          "resolution_status": "REMAINING",
+          "status": "CONFLICT_NOT_OVERWRITTEN",
           "conflict_type": "EXISTING_SOURCE_CONFLICT",
-          "resolution_status": "RESOLVED_CORRECTED",
-          "reason_code": "OFFICIAL_MANUAL_CONFIRMS_FIRST_GENERATION",
-          "reason": "Officiële MS 400 C-M-handleiding p.29 noemt 4,0 kW (5,4 pk) voor de eerste generatie.",
           "existing_value": null,
           "existing_source": null,
           "existing_tier": null,
@@ -45411,45 +45119,23 @@
               "locator": "https://www.stihl.fr/fr/p/tronconneuses-ms-400-c-m-203063"
             }
           ],
-          "manual_value": "5.4",
-          "resolved_value": 5.4,
+          "manual_value": 5.4,
+          "unit": "PS",
           "document_id": "STIHL-DVS_STIHL-ZBA-ZBA-0458-788-7621-B_ZBA_03_01",
           "document_title": "STIHL MS 400 C-M",
           "document_language": "nl",
           "document_revision": "0458-788-7621-B",
           "pdf_page": 29,
           "raw_value": "4,0 kW (5,4 pk) –",
-          "evidence": {
-            "value": 5.4,
-            "unit": "PS",
-            "document_id": "STIHL-DVS_STIHL-ZBA-ZBA-0458-788-7621-B_ZBA_03_01",
-            "pdf_page": 29,
-            "raw_value": "4,0 kW (5,4 pk) –",
-            "link_status": "OK"
-          }
+          "reason_code": "MULTIPLE_OFFICIAL_REVISIONS",
+          "reason": "Bestaande bron bevat meerdere officiële generaties/revisies; de handleiding bevestigt één generatie, maar de generieke modelpagina houdt beide opties zonder keuze."
         },
         {
           "field": "weight_kg",
           "in_phase1": true,
-          "phase1_conflict": {
-            "field": "weight_kg",
-            "conflict_type": "EXISTING_SOURCE_CONFLICT",
-            "existing_value": null,
-            "existing_field": "weight_kg",
-            "manual_value": 5.8,
-            "unit": "kg",
-            "document_id": "STIHL-DVS_STIHL-ZBA-ZBA-0458-788-7621-B_ZBA_03_01",
-            "document_title": "STIHL MS 400 C-M",
-            "document_language": "nl",
-            "document_revision": "0458-788-7621-B",
-            "pdf_page": 29,
-            "raw_value": "bij lege brandstoftank, lege olietank, zonder zaagblad en zonder zaagketting: 5,8 kg –",
-            "status": "CONFLICT_NOT_OVERWRITTEN"
-          },
+          "resolution_status": "REMAINING",
+          "status": "CONFLICT_NOT_OVERWRITTEN",
           "conflict_type": "EXISTING_SOURCE_CONFLICT",
-          "resolution_status": "RESOLVED_CORRECTED",
-          "reason_code": "OFFICIAL_MANUAL_CONFIRMS_FIRST_GENERATION",
-          "reason": "Officiële MS 400 C-M-handleiding noemt 5,8 kg voor de eerste generatie; 5,5 kg hoort bij de MS 400.1 C-M.",
           "existing_value": null,
           "existing_source": null,
           "existing_tier": null,
@@ -45471,24 +45157,19 @@
               "locator": "https://www.stihl.fr/fr/p/tronconneuses-ms-400-c-m-203063"
             }
           ],
-          "manual_value": "5.8",
-          "resolved_value": 5.8,
+          "manual_value": 5.8,
+          "unit": "kg",
           "document_id": "STIHL-DVS_STIHL-ZBA-ZBA-0458-788-7621-B_ZBA_03_01",
           "document_title": "STIHL MS 400 C-M",
           "document_language": "nl",
           "document_revision": "0458-788-7621-B",
           "pdf_page": 29,
           "raw_value": "bij lege brandstoftank, lege olietank, zonder zaagblad en zonder zaagketting: 5,8 kg –",
-          "evidence": {
-            "value": 5.8,
-            "unit": "kg",
-            "document_id": "STIHL-DVS_STIHL-ZBA-ZBA-0458-788-7621-B_ZBA_03_01",
-            "pdf_page": 29,
-            "raw_value": "bij lege brandstoftank, lege olietank, zonder zaagblad en zonder zaagketting: 5,8 kg –",
-            "link_status": "OK"
-          },
-          "status": "RESOLVED_CORRECTED"
-        },
+          "reason_code": "MULTIPLE_OFFICIAL_REVISIONS",
+          "reason": "Bestaande bron bevat meerdere officiële generaties/revisies; de handleiding bevestigt één generatie, maar de generieke modelpagina houdt beide opties zonder keuze."
+        }
+      ],
+      "resolved_conflicts": [
         {
           "field": "spark_plug",
           "in_phase1": true,
@@ -55595,35 +55276,6 @@
         }
       },
       "corrections": {
-        "displacement_cc": {
-          "value": 27.2,
-          "unit": "cm³",
-          "document_id": "STIHL-DVS_STIHL-ZBA-ZBA-0458-546-9421-E_ZBA_04_01",
-          "document_title": "STIHL FS 40, 50",
-          "document_language": "nl",
-          "document_language_label": "Nederlands",
-          "document_date": "2025-06-06",
-          "document_revision": "0458-546-9421-E",
-          "revision_status": "STATED_IN_PDF",
-          "pdf_page": 76,
-          "pdf_pages": [
-            76
-          ],
-          "section_language": "nl",
-          "label": "Cilinderinhoud:",
-          "raw_value": "27,2 cm 3 voldoet aan de betreffende bepalingen van de richtlijnen 2011/65/EU, 2006/42/EG, 2014/30/EU en 2000/14/EG en in overeenstemming met de ten tijde van de productiedatum geldende ver‐ sies van de volgende normen is ontwikkeld en gep",
-          "evidence_type": "OFFICIAL_STIHL_MANUAL",
-          "extraction_status": "EXTRACTED_WITH_PAGE_EVIDENCE",
-          "extraction_method": "PDF_TEXT_MODEL_SCOPED",
-          "document_url": "https://ssc.stihl.com/tsa/techdoc-documents/DVS_STIHL%2FZBA%2FZBA%2F0458-546-9421-E_ZBA_04_01.pdf",
-          "link_status": "OK",
-          "correction_reason_code": "OFFICIAL_MANUAL_CORRECTS_LEGACY_MODEL_MIX",
-          "correction_reason": "Officiële FS 40/50-handleiding noemt 27,2 cm³; de bestaande 30,2 cm³ kwam uit de gezamenlijke FS 36/40-handleiding en hoort bij de FS 36.",
-          "previous_value": 30.2,
-          "previous_source": "STIHL STIHL FS 36, 40",
-          "previous_tier": "OFFICIAL_INSTRUCTION_MANUAL",
-          "previous_conflicting_values": null
-        },
         "electrode_gap_mm": {
           "value": 0.5,
           "unit": "mm",
@@ -55656,35 +55308,6 @@
       },
       "conflicts": [],
       "resolved_conflicts": [
-        {
-          "field": "displacement_cc",
-          "in_phase1": false,
-          "phase1_conflict": null,
-          "conflict_type": "VALUE_MISMATCH",
-          "resolution_status": "RESOLVED_CORRECTED",
-          "reason_code": "OFFICIAL_MANUAL_CORRECTS_LEGACY_MODEL_MIX",
-          "reason": "Officiële FS 40/50-handleiding noemt 27,2 cm³; de bestaande 30,2 cm³ kwam uit de gezamenlijke FS 36/40-handleiding en hoort bij de FS 36.",
-          "existing_value": 30.2,
-          "existing_source": "STIHL STIHL FS 36, 40",
-          "existing_tier": "OFFICIAL_INSTRUCTION_MANUAL",
-          "existing_conflicting_values": null,
-          "manual_value": "27.2",
-          "resolved_value": 27.2,
-          "document_id": "STIHL-DVS_STIHL-ZBA-ZBA-0458-546-9421-E_ZBA_04_01",
-          "document_title": "STIHL FS 40, 50",
-          "document_language": "nl",
-          "document_revision": "0458-546-9421-E",
-          "pdf_page": 76,
-          "raw_value": "27,2 cm 3 voldoet aan de betreffende bepalingen van de richtlijnen 2011/65/EU, 2006/42/EG, 2014/30/EU en 2000/14/EG en in overeenstemming met de ten tijde van de productiedatum geldende ver‐ sies van de volgende normen is ontwikkeld en gep",
-          "evidence": {
-            "value": 27.2,
-            "unit": "cm³",
-            "document_id": "STIHL-DVS_STIHL-ZBA-ZBA-0458-546-9421-E_ZBA_04_01",
-            "pdf_page": 76,
-            "raw_value": "27,2 cm 3 voldoet aan de betreffende bepalingen van de richtlijnen 2011/65/EU, 2006/42/EG, 2014/30/EU en 2000/14/EG en in overeenstemming met de ten tijde van de productiedatum geldende ver‐ sies van de volgende normen is ontwikkeld en gep",
-            "link_status": "OK"
-          }
-        },
         {
           "field": "electrode_gap_mm",
           "in_phase1": false,
@@ -55743,6 +55366,17 @@
         }
       ],
       "corroborations": [
+        {
+          "field": "displacement_cc",
+          "existing_value": 27.2,
+          "existing_field": "displacement_cc",
+          "manual_value": 27.2,
+          "unit": "cm³",
+          "document_id": "STIHL-DVS_STIHL-ZBA-ZBA-0458-546-9421-E_ZBA_04_01",
+          "pdf_page": 76,
+          "reason_code": "MANUAL_CORROBORATES_EXISTING",
+          "status": "CORROBORATES_EXISTING"
+        },
         {
           "field": "weight_kg",
           "existing_value": 4.4,

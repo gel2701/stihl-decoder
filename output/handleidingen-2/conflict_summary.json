@@ -1,10 +1,10 @@
 {
   "schema": "handleidingen-2-conflict-summary-v1",
-  "generated_at": "2026-12-25T18:29:06.296Z",
-  "total_remaining": 64,
+  "generated_at": "2026-12-25T18:54:46.993Z",
+  "total_remaining": 68,
   "remaining_by_field": {
     "power_kw": {
-      "count": 7,
+      "count": 8,
       "models": [
         "036",
         "bg-72",
@@ -12,14 +12,16 @@
         "ms-231",
         "ms-271",
         "ms-311",
+        "ms-400",
         "sr-420"
       ],
       "reasons": {
-        "MEASUREMENT_STANDARD_OR_REVISION_DIFFERENCE": 7
+        "MEASUREMENT_STANDARD_OR_REVISION_DIFFERENCE": 7,
+        "MULTIPLE_OFFICIAL_REVISIONS": 1
       }
     },
     "power_hp": {
-      "count": 12,
+      "count": 13,
       "models": [
         "036",
         "fs-260",
@@ -32,24 +34,27 @@
         "ms-261-c-m",
         "ms-271",
         "ms-311",
+        "ms-400",
         "sr-420"
       ],
       "reasons": {
-        "MEASUREMENT_STANDARD_OR_REVISION_DIFFERENCE": 12
+        "MEASUREMENT_STANDARD_OR_REVISION_DIFFERENCE": 12,
+        "MULTIPLE_OFFICIAL_REVISIONS": 1
       }
     },
     "displacement_cc": {
-      "count": 2,
+      "count": 3,
       "models": [
         "056",
-        "ms-260"
+        "ms-260",
+        "ms-400"
       ],
       "reasons": {
-        "MULTIPLE_OFFICIAL_REVISIONS": 2
+        "MULTIPLE_OFFICIAL_REVISIONS": 3
       }
     },
     "weight_kg": {
-      "count": 35,
+      "count": 36,
       "models": [
         "056",
         "088",
@@ -77,6 +82,7 @@
         "km-55",
         "ms-311",
         "ms-391",
+        "ms-400",
         "ms-881",
         "msa-200-c-b",
         "msa-220-c-b",
@@ -88,7 +94,8 @@
         "ts-700"
       ],
       "reasons": {
-        "MEASUREMENT_OR_EQUIPMENT_DEFINITION": 35
+        "MEASUREMENT_OR_EQUIPMENT_DEFINITION": 35,
+        "MULTIPLE_OFFICIAL_REVISIONS": 1
       }
     },
     "spark_plug": {
@@ -127,7 +134,7 @@
   },
   "remaining_by_reason": {
     "MEASUREMENT_STANDARD_OR_REVISION_DIFFERENCE": 19,
-    "MULTIPLE_OFFICIAL_REVISIONS": 2,
+    "MULTIPLE_OFFICIAL_REVISIONS": 6,
     "MEASUREMENT_OR_EQUIPMENT_DEFINITION": 35,
     "MULTIPLE_APPROVED_SPARK_PLUG_OPTIONS_UNRESOLVED": 2,
     "OFFICIAL_SOURCES_DISAGREE_ON_SPARK_PLUG": 2,
@@ -150,34 +157,50 @@
     "old_models": 237
   },
   "phase1_conflicts_total": 104,
-  "phase1_conflicts_resolved": 71,
-  "phase1_conflicts_remaining": 33,
-  "resolved_conflicts_total": 85,
+  "phase1_conflicts_resolved": 68,
+  "phase1_conflicts_remaining": 36,
+  "resolved_conflicts_total": 81,
   "resolved_by_status": {
     "RESOLVED_APPROVED_OPTIONS": 44,
     "RESOLVED_V2_CORROBORATED": 14,
-    "RESOLVED_CORRECTED": 13,
+    "RESOLVED_CORRECTED": 9,
     "RESOLVED_V2_EXTRACTION_CORRECTION": 13,
     "RESOLVED_EXTRACTION_ERROR": 1
   },
   "resolved_by_field": {
     "spark_plug": 60,
-    "weight_kg": 9,
-    "displacement_cc": 5,
+    "weight_kg": 8,
+    "displacement_cc": 4,
     "fuel_tank_ml": 1,
-    "power_kw": 3,
+    "power_kw": 2,
     "idle_speed_rpm": 1,
     "chain_pitch": 4,
-    "power_hp": 1,
     "electrode_gap_mm": 1
   },
   "corrections": {
-    "weight_kg": 2,
-    "displacement_cc": 5,
+    "weight_kg": 1,
+    "displacement_cc": 4,
     "spark_plug": 1,
-    "power_kw": 2,
-    "power_hp": 1,
+    "power_kw": 1,
     "chain_pitch": 1,
     "electrode_gap_mm": 1
-  }
+  },
+  "withheld_ambiguous_observations": [
+    {
+      "slug": "hl-145",
+      "field": "weight_kg",
+      "candidate_values": [
+        1.4,
+        1.8,
+        1.9
+      ],
+      "value_from_extractor": 1.4,
+      "document_id": "STIHL-DVS_STIHL-ZBA-ZBA-0458-401-9421-D_ZBA_02_01",
+      "pdf_page": 17,
+      "language": "de",
+      "raw_value": "HL 0° 500 mm: 1,4 kg HL 145° 500 mm: 1,8 kg HL 145° 600 mm: 1,9 kg 16.3 Schall- und Vibrationswerte Zur Ermittlung der Schall‑ und Vibrationswerte werden bei Motorgeräten mit Anbauwerkzeug HL die Betriebszustände Leerlauf und nominelle Höch",
+      "reason_code": "AMBIGUOUS_VARIANT_WEIGHT_MULTIPLE_VALUES",
+      "reason": "De tabelrij noemt gewichten voor HL 0° 500 mm (1,4 kg), HL 145° 500 mm (1,8 kg) en HL 145° 600 mm (1,9 kg). De HL 145-maat is niet eenduidig; de extractor koos ten onrechte 1,4 kg. Gewicht niet gepubliceerd."
+    }
+  ]
 }

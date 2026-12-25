@@ -314,15 +314,8 @@ test('phase-2 links stay strict: 22 safe additions, no variant/generation aliase
 test('proven corrections are applied only through page-referenced manual corrections', () => {
   const correctionCases = [
     ['br-380', 'weight_kg', 9.1],
-    ['fr-350', 'displacement_cc', 40.2],
-    ['fs-350', 'displacement_cc', 40.2],
-    ['fs-40', 'displacement_cc', 27.2],
     ['fs-40', 'electrode_gap_mm', 0.5],
     ['fs-96', 'displacement_cc', 31.7],
-    ['ms-400', 'displacement_cc', 66.8],
-    ['ms-400', 'power_kw', 4],
-    ['ms-400', 'power_hp', 5.4],
-    ['ms-400', 'weight_kg', 5.8],
     ['mm-55', 'power_kw', 0.75],
     ['ms-461', 'chain_pitch', '3/8"']
   ];
@@ -338,6 +331,16 @@ test('proven corrections are applied only through page-referenced manual correct
     const baseline = resolveTechnicalFields({ exactModelObj: model, model_slug: slug, model: model.model_name, baseModel: model.model_name, resolvedModel: model.model_name, identityStatus: 'MODEL_CONFIRMED', category: model.category }, db, { includeOfficialManuals: false });
     assert.notEqual(baseline.technicalSpecs[field], expected, `${slug}.${field} baseline differed before correction`);
   }
+  assert.ok(!OFFICIAL_MANUAL_ENRICHMENT.models['ms-400'].corrections.displacement_cc, 'ambiguous MS 400 revision values are not forced as corrections');
+  for (const field of ['displacement_cc', 'power_kw', 'power_hp', 'weight_kg']) {
+    const conflict = OFFICIAL_MANUAL_ENRICHMENT.models['ms-400'].conflicts.find((c) => c.field === field);
+    assert.equal(conflict?.reason_code, 'MULTIPLE_OFFICIAL_REVISIONS', `${field} keeps multiple revisions`);
+    assert.equal(conflict?.status, 'CONFLICT_NOT_OVERWRITTEN');
+  }
+  const ms400 = findModel('ms-400');
+  const ms400resolved = resolveTechnicalFields({ exactModelObj: ms400, model_slug: 'ms-400', model: ms400.model_name, baseModel: ms400.model_name, resolvedModel: ms400.model_name, identityStatus: 'MODEL_CONFIRMED', category: ms400.category }, db);
+  assert.equal(ms400resolved.technicalSpecs.displacement_cc, undefined, 'MS 400 keeps both generation options without a single value');
+  assert.equal(ms400resolved.technicalSpecs.power_kw, undefined, 'MS 400 keeps both power options without a single value');
   const fs131 = OFFICIAL_MANUAL_ENRICHMENT.models['fs-131'].corrections.spark_plug;
   assert.ok(fs131.value.includes('NGK CMR 6 H') && fs131.value.includes('BOSCH USR 4AC'));
   const fs131resolved = resolveTechnicalFields({ exactModelObj: findModel('fs-131'), model_slug: 'fs-131', model: 'FS 131', baseModel: 'FS 131', resolvedModel: 'FS 131', identityStatus: 'MODEL_CONFIRMED', category: findModel('fs-131').category }, db);
@@ -345,11 +348,12 @@ test('proven corrections are applied only through page-referenced manual correct
 });
 
 test('remaining conflicts keep the existing value and carry a field-specific reason', () => {
-  assert.equal(extractionReport.conflicts_total, 64);
-  assert.equal(extractionReport.corrections_total, 13);
+  assert.equal(extractionReport.conflicts_total, 68);
+  assert.equal(extractionReport.corrections_total, 6);
   assert.equal(extractionReport.phase1_reference.old_conflicts_total, 104);
+  assert.equal(extractionReport.phase1_conflicts_resolved_total, 68);
+  assert.equal(extractionReport.phase1_conflicts_remaining_total, 36);
   assert.equal(extractionReport.phase1_conflicts_resolved_total + extractionReport.phase1_conflicts_remaining_total, 104);
-  assert.ok(extractionReport.phase1_conflicts_resolved_total >= 70);
   const sparkConflicts = Object.entries(OFFICIAL_MANUAL_ENRICHMENT.models)
     .flatMap(([slug, entry]) => (entry.conflicts || []).filter((c) => c.field === 'spark_plug').map((c) => ({ slug, c })));
   assert.deepEqual(sparkConflicts.map((x) => x.slug).sort(), ['fs-91', 'fs-96', 'km-130', 'ms-311']);

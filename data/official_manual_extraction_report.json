@@ -1,6 +1,6 @@
 {
   "schema": "official-stihl-manual-extraction-report-v2",
-  "generated_at": "2026-12-25T18:37:17.412Z",
+  "generated_at": "2026-12-25T18:59:10.409Z",
   "extraction_documents_seen": 399,
   "document_status": {
     "ok": 399,
@@ -37,51 +37,49 @@
   },
   "resolved_existing_missing_total": 368,
   "resolved_new_missing_total": 782,
-  "conflicts_total": 64,
+  "conflicts_total": 68,
   "conflicts_by_field": {
-    "power_kw": 7,
-    "power_hp": 12,
-    "displacement_cc": 2,
-    "weight_kg": 35,
+    "power_kw": 8,
+    "power_hp": 13,
+    "displacement_cc": 3,
+    "weight_kg": 36,
     "spark_plug": 4,
     "fuel_tank_ml": 2,
     "idle_speed_rpm": 2
   },
   "conflicts_by_reason": {
     "MEASUREMENT_STANDARD_OR_REVISION_DIFFERENCE": 19,
-    "MULTIPLE_OFFICIAL_REVISIONS": 2,
+    "MULTIPLE_OFFICIAL_REVISIONS": 6,
     "MEASUREMENT_OR_EQUIPMENT_DEFINITION": 35,
     "MULTIPLE_APPROVED_SPARK_PLUG_OPTIONS_UNRESOLVED": 2,
     "OFFICIAL_SOURCES_DISAGREE_ON_SPARK_PLUG": 2,
     "ROUNDING_OR_REVISION_DIFFERENCE": 2,
     "REVISION_OR_SOURCE_DIFFERENCE": 2
   },
-  "resolved_conflicts_total": 85,
+  "resolved_conflicts_total": 80,
   "resolved_by_status": {
     "RESOLVED_APPROVED_OPTIONS": 44,
-    "RESOLVED_V2_CORROBORATED": 14,
-    "RESOLVED_CORRECTED": 13,
+    "RESOLVED_V2_CORROBORATED": 16,
+    "RESOLVED_CORRECTED": 6,
     "RESOLVED_V2_EXTRACTION_CORRECTION": 13,
     "RESOLVED_EXTRACTION_ERROR": 1
   },
   "resolved_by_field": {
     "spark_plug": 60,
-    "weight_kg": 9,
-    "displacement_cc": 5,
+    "weight_kg": 8,
+    "displacement_cc": 3,
     "fuel_tank_ml": 1,
-    "power_kw": 3,
+    "power_kw": 2,
     "idle_speed_rpm": 1,
     "chain_pitch": 4,
-    "power_hp": 1,
     "electrode_gap_mm": 1
   },
-  "corrections_total": 13,
+  "corrections_total": 6,
   "corrections_by_field": {
-    "weight_kg": 2,
-    "displacement_cc": 5,
+    "weight_kg": 1,
     "spark_plug": 1,
-    "power_kw": 2,
-    "power_hp": 1,
+    "displacement_cc": 1,
+    "power_kw": 1,
     "chain_pitch": 1,
     "electrode_gap_mm": 1
   },
@@ -100,11 +98,11 @@
     "old_complete_core_after": 17,
     "old_models": 237
   },
-  "phase1_conflicts_resolved_total": 71,
-  "phase1_conflicts_remaining_total": 33,
-  "corroborations_total": 615,
+  "phase1_conflicts_resolved_total": 68,
+  "phase1_conflicts_remaining_total": 36,
+  "corroborations_total": 618,
   "corroborations_by_field": {
-    "displacement_cc": 97,
+    "displacement_cc": 100,
     "electrode_gap_mm": 99,
     "spark_plug": 42,
     "weight_kg": 68,
@@ -178,37 +176,37 @@
   "priority_progress": {
     "existing_core_fields": {
       "before_missing": 1420,
-      "after_missing": 1048,
-      "resolved": 372
+      "after_missing": 1051,
+      "resolved": 369
     },
     "new_technical_fields": {
       "before_missing": 3036,
-      "after_missing": 2253,
-      "resolved": 783
+      "after_missing": 2254,
+      "resolved": 782
     },
     "all_fields": {
       "before_missing": 4456,
-      "after_missing": 3301,
-      "resolved": 1155
+      "after_missing": 3305,
+      "resolved": 1151
     },
     "by_field": {
       "displacement_cc": {
         "category": "existing",
         "before_missing": 77,
-        "after_missing": 76,
-        "resolved": 1
+        "after_missing": 77,
+        "resolved": 0
       },
       "power_kw": {
         "category": "existing",
         "before_missing": 33,
-        "after_missing": 31,
-        "resolved": 2
+        "after_missing": 32,
+        "resolved": 1
       },
       "weight_kg": {
         "category": "existing",
         "before_missing": 79,
-        "after_missing": 60,
-        "resolved": 19
+        "after_missing": 61,
+        "resolved": 18
       },
       "fuel_tank_ml": {
         "category": "existing",
@@ -315,8 +313,8 @@
       "power_hp": {
         "category": "new",
         "before_missing": 84,
-        "after_missing": 77,
-        "resolved": 7
+        "after_missing": 78,
+        "resolved": 6
       },
       "chain_gauge_mm": {
         "category": "new",
@@ -339,37 +337,37 @@
     "page_count": 237,
     "existing_core_fields": {
       "before_missing": 1332,
-      "after_missing": 976,
-      "resolved": 356
+      "after_missing": 979,
+      "resolved": 353
     },
     "new_technical_fields": {
       "before_missing": 2884,
-      "after_missing": 2136,
-      "resolved": 748
+      "after_missing": 2137,
+      "resolved": 747
     },
     "all_fields": {
       "before_missing": 4216,
-      "after_missing": 3112,
-      "resolved": 1104
+      "after_missing": 3116,
+      "resolved": 1100
     },
     "by_field": {
       "displacement_cc": {
         "category": "existing",
         "before_missing": 70,
-        "after_missing": 69,
-        "resolved": 1
+        "after_missing": 70,
+        "resolved": 0
       },
       "power_kw": {
         "category": "existing",
         "before_missing": 32,
-        "after_missing": 30,
-        "resolved": 2
+        "after_missing": 31,
+        "resolved": 1
       },
       "weight_kg": {
         "category": "existing",
         "before_missing": 72,
-        "after_missing": 56,
-        "resolved": 16
+        "after_missing": 57,
+        "resolved": 15
       },
       "fuel_tank_ml": {
         "category": "existing",
@@ -476,8 +474,8 @@
       "power_hp": {
         "category": "new",
         "before_missing": 75,
-        "after_missing": 68,
-        "resolved": 7
+        "after_missing": 69,
+        "resolved": 6
       },
       "chain_gauge_mm": {
         "category": "new",
@@ -496,8 +494,8 @@
     "models_complete_core_after": 23
   },
   "models_enriched": 201,
-  "models_with_conflicts": 50,
-  "models_with_corrections": 9,
+  "models_with_conflicts": 51,
+  "models_with_corrections": 6,
   "models_with_resolved_conflicts": 70,
   "models_with_remaining_needs_evidence": 211,
   "withheld_ambiguous_observations": [
