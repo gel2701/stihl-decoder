@@ -3,7 +3,7 @@
 **Datum:** 2026-12-25 (gestart 00:15 UTC, afgerond volgens releaseprotocol)
 **Agent:** Agent 2 (Wave 10K)
 **Branch:** `freebuff/wave10k-autonomous-growth` vanaf `main` `fce9ca3ed596458c92a12879798807814cae379b`
-**Status:** quotumguard hersteld en getest; herstelrecord `51690205322` gecorrigeerd naar `PUBLISHED` (PR #503) zonder nieuwe herstelrun; reguliere dagrun 25-12 08:30 UTC nog niet waarneembaar (`PENDING_NOT_YET_OBSERVABLE`); budgetverdeling geoptimaliseerd; Amazon-kandidaten uit Wave 10J overgedragen aan Agent 1 met registratie, activaties nog niet meetbaar; rapport en coördinatie bijgewerkt; geen nieuwe infrastructuur.
+**Status:** afgerond en gepubliceerd: PR #506 (head `cb8d542e9c84e71bf6f7475c61626eec5984ca9c`, CI run `51696230551` 10/10 groen, squash `0eb627ea04c1fb85ac4d760bd088d52260e305cd`), productie live 00:53:53Z (`/api/version` commit `0eb627ea`). Quotumguard hersteld en getest; herstelrecord `51690205322` gecorrigeerd naar `PUBLISHED` (PR #503) zonder nieuwe herstelrun; reguliere dagrun 25-12 08:30 UTC nog niet waarneembaar (`PENDING_NOT_YET_OBSERVABLE`); budgetverdeling geoptimaliseerd; Amazon-kandidaten uit Wave 10J overgedragen aan Agent 1 met registratie, activaties nog niet meetbaar; geen nieuwe infrastructuur.
 
 ## 1. Samenvatting
 
@@ -125,8 +125,9 @@ Laatste GitHub-runs (gecontroleerd 00:43 UTC): `51690205322` (`workflow_dispatch
 
 ## 7. Tests, release en productie
 
-- Gerichte tests: `wave10k_quota_guard` 8/8; bestaande suites `wave10f_dispatcher_acceptance`, `wave10g_commercial_growth`, `wave10h_live_commercial_acceleration`, `wave10i_commercial_production_acceptance`, `wave10j_recovery_safety` en `wave10j_queues_simulated` worden vóór de PR opnieuw gedraaid; `npm run test:gate` en verplichte CI 10/10 volgen via de PR.
-- Release: branch `freebuff/wave10k-autonomous-growth`; squash-merge volgens `docs/RELEASE_MERGE_PROTOCOL.md`; daarna productiecontrole op `/api/version`, buyable/coverage en de nieuwe commit.
+- **Lokale tests:** 53/53 gericht groen (`wave10k_quota_guard` 8/8, `wave10f_dispatcher_acceptance`, `wave10g_commercial_growth`, `wave10h_live_commercial_acceleration`, `wave10i_commercial_production_acceptance`, `wave10j_recovery_safety`, `wave10j_queues_simulated`); `npm run test:gate` 7/7 groen; `node --check` en `git diff --check` groen.
+- **Release:** PR #506 op branch `freebuff/wave10k-autonomous-growth`, head `cb8d542e9c84e71bf6f7475c61626eec5984ca9c`, CI run `51696230551` **10/10 groen** (`quality-gate`, `browser-e2e`, `trust-audit`, 6× `node-contract-shard`, `node-contract-tests`), `mergeable_state: clean`, squash-merge `0eb627ea04c1fb85ac4d760bd088d52260e305cd`.
+- **Productie:** live 00:53:53Z; `/api/version` op 00:53:56Z commit `0eb627ea`, environment production, database connected/persistent. Productie 00:53:56Z: 18.904 ACTIVE (eBay 15.304 / Amazon 3.600), 8.426 unieke koopbare onderdelen, NL 7.731, DE 4.541 — basis behouden, 0 nieuwe groei. Coverage 00:54:13Z: dispatcher `DISABLED (DISPATCHER_DISABLED)`, venster `FAILED`, 8 mislukte dagruns; geen nieuwe run sinds recovery `51690205322`. Bewijs: `output/wave10k/wave10k_release.json`.
 - **Nieuwe infrastructuur:** niet gebouwd; uitsluitend bestaande ledger-, watchdog-, coordinator-, wachtrij- en releasebestanden uitgebreid.
 
 ## 8. Open punten
@@ -142,4 +143,5 @@ Laatste GitHub-runs (gecontroleerd 00:43 UTC): `51690205322` (`workflow_dispatch
 - `output/wave10k/wave10k_amazon_handover.json`
 - `output/wave10k/wave10k_quota_guard_validation.json`
 - `output/wave10k/wave10k_dayrun_25dec_measurement.json`
+- `output/wave10k/wave10k_release.json`
 - `tests/wave10k_quota_guard.test.js`
