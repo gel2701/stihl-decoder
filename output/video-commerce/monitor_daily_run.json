@@ -1,0 +1,48 @@
+{
+  "generated_at": "2026-12-25T00:51:43.774Z",
+  "integration": "server.js starts startVideoCommerceMonitorScheduler() in the existing web service; same in-process pattern as Amazon continuous and eBay daily dispatch",
+  "first_run": {
+    "skipped": false,
+    "videos_total": 6,
+    "products_total": 20,
+    "active_offers_nl": 46,
+    "active_offers_de": 25,
+    "missing_offers_total": 2,
+    "warnings_total": 24,
+    "ledger_added": 2
+  },
+  "second_run_same_day_after_simulated_restart": {
+    "skipped": true,
+    "reason": "ALREADY_RAN_TODAY"
+  },
+  "persistent_state": {
+    "last_run_at": "2026-12-25T00:51:42.367Z",
+    "last_run_day": "2026-12-25",
+    "last_status": "SUCCESS",
+    "snapshot_path": "/tmp/tmp.nukVwHGKud/video-commerce/video_commerce_snapshot.json"
+  },
+  "snapshot_exists": true,
+  "ledger_items_added": [
+    {
+      "part_number": "07825168607",
+      "video_key": "cleaning-maintenance-care-clean-kit",
+      "missing_markets": [
+        "NL",
+        "DE"
+      ],
+      "status": "NEEDS_EVIDENCE",
+      "marketplace": "VIDEO_COMMERCE"
+    },
+    {
+      "part_number": "07825168004",
+      "video_key": "cleaning-maintenance-care-clean-kit",
+      "missing_markets": [
+        "NL",
+        "DE"
+      ],
+      "status": "NEEDS_EVIDENCE",
+      "marketplace": "VIDEO_COMMERCE"
+    }
+  ],
+  "note": "Existing offer stores are reused from data/affiliate; video-commerce snapshot/state and ledger are isolated in a temporary directory for repeatability. On Render the default root is /var/data/video-commerce."
+}

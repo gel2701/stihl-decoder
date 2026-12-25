@@ -3,24 +3,27 @@
  * JSON/CSV exports and the release report.
  */
 
-import path from 'node:path';
-
 import { resolveAllVideoProducts, findExistingWorkqueueReferences } from './VideoProductResolver.js';
 import { generateYouTubeDescriptions } from './YouTubeDescriptionGenerator.js';
 import {
-  VIDEO_COMMERCE_SNAPSHOT_RELATIVE_PATH,
   buildVideoCommerceSnapshot,
   loadVideoCommerceSnapshot,
   monitorVideoCommerce
 } from './VideoOfferMonitor.js';
 import {
+  getVideoSnapshotPath,
+  getVideoDescriptionStatePath,
+  loadDescriptionPublicationState
+} from './VideoProfileStore.js';
+import {
   buildVideoCommerceAnalytics,
   readVideoCommerceAnalyticsRows
 } from '../analytics/VideoCommerceAnalytics.js';
-import { projectRoot } from '../affiliate/AffiliateStoragePaths.js';
 
+// Persistent path: survives a Render restart/deploy (same disk as the rest of
+// the commercial state).
 export function defaultVideoCommerceSnapshotPath() {
-  return path.join(projectRoot, VIDEO_COMMERCE_SNAPSHOT_RELATIVE_PATH);
+  return getVideoSnapshotPath();
 }
 
 function flattenProducts(resolved) {
@@ -37,6 +40,8 @@ export async function buildVideoCommerceDashboard({
   db = null,
   ledgerPath = null,
   snapshotPath = defaultVideoCommerceSnapshotPath(),
+  descriptionStatePath = getVideoDescriptionStatePath(),
+  publicationState: providedPublicationState = undefined,
   previousSnapshot: providedPrevious = undefined,
   now = new Date()
 } = {}) {
@@ -54,7 +59,10 @@ export async function buildVideoCommerceDashboard({
     };
   }
 
-  const monitor = monitorVideoCommerce({ resolvedVideos, previousSnapshot, descriptionsByVideo });
+  const publicationState = providedPublicationState !== undefined
+    ? providedPublicationState
+    : loadDescriptionPublicationState(descriptionStatePath);
+  const monitor = monitorVideoCommerce({ resolvedVideos, previousSnapshot, descriptionsByVideo, publicationState });
   const monitorByKey = new Map(monitor.videos.map((entry) => [entry.video_key, entry]));
 
   const rows = Array.isArray(analyticsRows) ? analyticsRows : await readVideoCommerceAnalyticsRows({ db });
@@ -119,7 +127,10 @@ export async function buildVideoCommerceDashboard({
       warnings_total: warningsTotal
     },
     totals: analytics.totals,
-    snapshot: buildVideoCommerceSnapshot(resolvedVideos, { generatedAt: (now instanceof Date ? now : new Date(now)).toISOString() })
+    snapshot: buildVideoCommerceSnapshot(resolvedVideos, {
+      generatedAt: (now instanceof Date ? now : new Date(now)).toISOString(),
+      descriptionsByVideo
+    })
   };
 }
 

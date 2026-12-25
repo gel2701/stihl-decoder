@@ -34,6 +34,10 @@ const TOPIC_MAINTENANCE_COPY = Object.freeze({
     nl: 'De video laat zien hoe je een STIHL kettingzaag reinigt met de Care & Clean Kit MS Plus en VarioClean. Gebruik reinigingsmiddelen volgens de gebruiksaanwijzing; de Care & Clean Kit bevat VarioClean Eco, een borstel en een waszakje voor het HD2-luchtfilter.',
     de: 'Das Video zeigt, wie du eine STIHL Motorsäge mit dem Care & Clean Kit MS Plus und VarioClean reinigst. Verwende Reinigungsmittel gemäß Anleitung; das Care & Clean Kit enthält VarioClean Eco, eine Bürste und einen Waschbeutel für den HD2-Luftfilter.'
   },
+  'line-replacement': {
+    nl: 'In de video zie je stap voor stap hoe je de maaidraad vervangt bij een STIHL bosmaaier met een TrimCut 31-2 maaikop. Gebruik maaidraad met de juiste diameter en lengte voor jouw maaikop en controleer de handleiding van jouw machine; niet elke maaidraad is universeel passend.',
+    de: 'Im Video siehst du Schritt für Schritt, wie du den Mähfaden an einem STIHL Freischneider mit TrimCut 31-2 Mähkopf wechselst. Verwende Mähfaden mit dem richtigen Durchmesser und der richtigen Länge für deinen Mähkopf und prüfe die Anleitung deiner Maschine; nicht jeder Mähfaden ist universell geeignet.'
+  },
   'machine-identification': {
     nl: 'In de video zie je waar het serienummer bij de STIHL MS 391 en MS 311 zit. Voor andere modellen kan de locatie verschillen.',
     de: 'Im Video siehst du, wo sich die Seriennummer bei der STIHL MS 391 und MS 311 befindet. Bei anderen Modellen kann die Position abweichen.'
@@ -48,6 +52,7 @@ const TOPIC_HASHTAGS = Object.freeze({
   'saw-chain': ['#STIHL', '#Kettingzaag', '#Zaagketting', '#Sägekette', '#Motorsäge', '#STIHLDecoder'],
   troubleshooting: ['#STIHL', '#Kettingzaag', '#Startproblemen', '#Motorsäge', '#Reparatur', '#STIHLDecoder'],
   cleaning: ['#STIHL', '#Kettingzaag', '#Onderhoud', '#Motorsäge', '#Pflege', '#STIHLDecoder'],
+  'mowing-line': ['#STIHL', '#Bosmaaier', '#Maaidraad', '#TrimCut', '#Motorsäge', '#STIHLDecoder'],
   'machine-identification': ['#STIHL', '#Serienummer', '#MS391', '#MS311', '#Seriennummer', '#STIHLDecoder'],
   'starting-procedure': ['#STIHL', '#Kettingzaag', '#Starten', '#Motorsäge', '#Startvorgang', '#STIHLDecoder']
 });
@@ -64,6 +69,10 @@ const TOPIC_RELATED_LINKS = Object.freeze({
   cleaning: {
     nl: [{ label: 'Onderhoud & accessoires', path: '/onderhoud-accessoires/' }],
     de: [{ label: 'Pflege & Zubehör', path: '/de/pflege-zubehoer/' }]
+  },
+  'mowing-line': {
+    nl: [{ label: 'Onderdelenzoeker: maaidraad en bosmaaiers', path: '/onderdelen/?q=maaidraad' }],
+    de: [{ label: 'Ersatzteilsuche: Mähfaden', path: '/de/modelle/' }]
   },
   'machine-identification': {
     nl: [{ label: 'Serienummer zoeken', path: '/#decoder' }, { label: 'Serienummer-locaties per model', path: '/gidsen/serienummer-locaties/' }],
@@ -153,7 +162,10 @@ function renderProductForMarket(product, { videoKey, market, locale }) {
     lines.push(`  ${de ? 'Kaufmöglichkeit: noch nicht bestätigt (kein aktiver Kauf-Link)' : 'Koopmogelijkheid: nog niet bevestigd (geen actieve kooplink)'}`);
   }
   if (marketEntry?.durable_link_path) {
-    lines.push(`  ${de ? 'Productpagina met actuele aanbiedingen' : 'Productpagina met actuele aanbiedingen'}: ${withYoutubeUtm(`${YOUTUBE_SITE_ORIGIN}${marketEntry.durable_link_path}`, videoKey, { market, locale, content: `product-${product.part_number}` })}`);
+    lines.push(`  ${de ? 'Produktseite mit aktuellen Angeboten' : 'Productpagina met actuele aanbiedingen'}: ${withYoutubeUtm(`${YOUTUBE_SITE_ORIGIN}${marketEntry.durable_link_path}`, videoKey, { market, locale, content: `product-${product.part_number}` })}`);
+  }
+  if (product.compatibility) {
+    lines.push(`  ${de ? 'Kompatibilität' : 'Compatibiliteit'}: ${product.compatibility}`);
   }
   return lines.join('\n');
 }
@@ -173,6 +185,9 @@ function renderMarketSection(resolved, { market, locale, variant = 'single' }) {
   lines.push('');
   if (products.length > 0) {
     lines.push(de ? '🔧 Producten en artikelnummers uit de video:' : '🔧 Producten en artikelnummers uit de video:');
+    lines.push(de
+      ? 'Let op: een specifiek onderdeel is niet universeel passend. Controleer altijd jouw STIHL-model, uitvoering en bouwjaar.'
+      : 'Let op: een specifiek onderdeel is niet universeel passend. Controleer altijd jouw STIHL-model, uitvoering en bouwjaar.');
     for (const product of products) {
       lines.push(renderProductForMarket(product, { videoKey: resolved.video_key, market, locale }));
     }
@@ -270,6 +285,7 @@ export function generateYouTubeDescriptions(resolved, { locale = 'nl' } = {}) {
     pinnedComment = buildPinnedComment(resolved, { market: 'NL', locale: 'nl' });
   }
   const combinedHasAffiliate = nlSection.hasAffiliateLinks || deSection.hasAffiliateLinks;
+  const isShort = resolved.video?.is_short === true || /\/shorts\//.test(String(resolved.video?.youtube_url || ''));
   return {
     video_key: resolved.video_key,
     youtube_id: resolved.youtube_id,
@@ -279,6 +295,10 @@ export function generateYouTubeDescriptions(resolved, { locale = 'nl' } = {}) {
     pinned_comment: pinnedComment,
     hashtags,
     has_affiliate_links: combinedHasAffiliate,
+    link_clickable: !isShort,
+    platform_note: isShort
+      ? 'Short: externe links in de beschrijving en reacties zijn niet klikbaar op YouTube. De vastgezette reactie en duurzame link staan als tekst klaar.'
+      : 'Lange video: klikbare beschrijving vereist toegang tot YouTube advanced features.',
     description_hash: hashDescription(`${title}\n${description}`),
     generated_at: new Date().toISOString()
   };

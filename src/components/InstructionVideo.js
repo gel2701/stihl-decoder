@@ -163,6 +163,88 @@ const COLD_WARM_START_COPY = Object.freeze({
   })
 });
 
+const CLEANING_VIDEO_COPY = Object.freeze({
+  'nl-NL': Object.freeze({
+    eyebrow: 'STIHL kettingzagen · onderhoud',
+    triggerLabel: 'Video: kettingzaag schoonmaken in 7 stappen',
+    triggerAria: 'Bekijk de instructievideo: kettingzaag schoonmaken in 7 stappen met Care & Clean Kit MS Plus',
+    playLabel: 'Video afspelen',
+    playAria: 'Instructievideo afspelen: kettingzaag schoonmaken in 7 stappen',
+    modalTitle: 'Kettingzaag schoonmaken in 7 stappen',
+    modalSubtitle: 'Instructievideo over reinigen met de Care & Clean Kit MS Plus en VarioClean',
+    scopeNote: 'De video laat zien hoe je een STIHL kettingzaag in zeven stappen reinigt. Gebruik reinigingsmiddelen volgens de gebruiksaanwijzing en controleer altijd de handleiding van jouw model.',
+    languageNotice: '',
+    followUp: 'Onderhoud & accessoires voor je kettingzaag',
+    followUpHref: '/onderhoud-accessoires/',
+    followUpAria: 'Bekijk onderhoud & accessoires voor je kettingzaag',
+    youtubeLink: 'Bekijk op YouTube',
+    youtubeLinkAria: 'Bekijk de instructievideo op YouTube in een nieuw tabblad',
+    closeLabel: 'Video sluiten',
+    consentDenied: 'De externe video is niet geladen omdat u cookies heeft geweigerd. Gebruik de YouTube-link om de video te bekijken.',
+    afterVideoLabel: 'Vervolgstap na de video'
+  }),
+  'de-DE': Object.freeze({
+    eyebrow: 'STIHL Motorsägen · Pflege',
+    triggerLabel: 'Video: Motorsäge in 7 Schritten reinigen',
+    triggerAria: 'Instructievideo ansehen: Motorsäge in 7 Schritten reinigen',
+    playLabel: 'Video abspielen',
+    playAria: 'Instructievideo abspielen: Motorsäge in 7 Schritten reinigen',
+    modalTitle: 'Motorsäge in 7 Schritten reinigen',
+    modalSubtitle: 'Instructievideo über die Reinigung mit dem Care & Clean Kit MS Plus und VarioClean',
+    scopeNote: 'Das Video zeigt, wie du eine STIHL Motorsäge in sieben Schritten reinigst (niederländische Bildschirmtexte). Verwende Reinigungsmittel gemäß Anleitung und prüfe immer die Anleitung deines Modells.',
+    languageNotice: 'Hinweis: Das Video enthält niederländische Bildschirmtexte.',
+    followUp: 'Pflege & Zubehör für deine Motorsäge',
+    followUpHref: '/de/pflege-zubehoer/',
+    followUpAria: 'Pflege & Zubehör für deine Motorsäge ansehen',
+    youtubeLink: 'Auf YouTube ansehen',
+    youtubeLinkAria: 'Instructievideo auf YouTube in einem neuen Tab öffnen',
+    closeLabel: 'Video schließen',
+    consentDenied: 'Das externe Video wurde nicht geladen, weil Sie Cookies abgelehnt haben. Öffnen Sie die Video-Seite über den YouTube-Link.',
+    afterVideoLabel: 'Nächster Schritt nach dem Video'
+  })
+});
+
+const MOWING_LINE_VIDEO_COPY = Object.freeze({
+  'nl-NL': Object.freeze({
+    eyebrow: 'STIHL bosmaaiers · TrimCut 31-2',
+    triggerLabel: 'Video: maaidraad vervangen bij TrimCut 31-2',
+    triggerAria: 'Bekijk de instructievideo: maaidraad vervangen bij een TrimCut 31-2 maaikop',
+    playLabel: 'Video afspelen',
+    playAria: 'Instructievideo afspelen: maaidraad vervangen bij TrimCut 31-2',
+    modalTitle: 'Maaidraad vervangen bij TrimCut 31-2',
+    modalSubtitle: 'Instructievideo over het vervangen van maaidraad bij de STIHL TrimCut 31-2',
+    scopeNote: 'De video laat zien hoe je de maaidraad vervangt bij een STIHL bosmaaier met een TrimCut 31-2 maaikop. Controleer altijd de diameter, lengte en handleiding van jouw machine; niet elke maaidraad is universeel passend.',
+    languageNotice: '',
+    followUp: 'Bekijk maaidraad en bosmaaieronderdelen',
+    followUpHref: '/onderdelen/?q=maaidraad',
+    followUpAria: 'Bekijk maaidraad en bosmaaieronderdelen in de onderdelenzoeker',
+    youtubeLink: 'Bekijk op YouTube',
+    youtubeLinkAria: 'Bekijk de instructievideo op YouTube in een nieuw tabblad',
+    closeLabel: 'Video sluiten',
+    consentDenied: 'De externe video is niet geladen omdat u cookies heeft geweigerd. Gebruik de YouTube-link om de video te bekijken.',
+    afterVideoLabel: 'Vervolgstap na de video'
+  }),
+  'de-DE': Object.freeze({
+    eyebrow: 'STIHL Freischneider · TrimCut 31-2',
+    triggerLabel: 'Video: Mähfaden bei TrimCut 31-2 wechseln',
+    triggerAria: 'Instructievideo ansehen: Mähfaden bei TrimCut 31-2 wechseln',
+    playLabel: 'Video abspielen',
+    playAria: 'Instructievideo abspielen: Mähfaden bei TrimCut 31-2 wechseln',
+    modalTitle: 'Mähfaden bei TrimCut 31-2 wechseln',
+    modalSubtitle: 'Instructievideo über den Wechsel des Mähfadens am STIHL TrimCut 31-2',
+    scopeNote: 'Das Video zeigt, wie du den Mähfaden an einem STIHL Freischneider mit TrimCut 31-2 Mähkopf wechselst (niederländische Bildschirmtexte). Prüfe immer Durchmesser, Länge und Anleitung deiner Maschine; nicht jeder Mähfaden ist universell geeignet.',
+    languageNotice: 'Hinweis: Das Video enthält niederländische Bildschirmtexte.',
+    followUp: 'Mähfaden und Freischneider-Ersatzteile ansehen',
+    followUpHref: '/de/modelle/',
+    followUpAria: 'Mähfaden und Freischneider-Ersatzteile ansehen',
+    youtubeLink: 'Auf YouTube ansehen',
+    youtubeLinkAria: 'Instructievideo auf YouTube in einem neuen Tab öffnen',
+    closeLabel: 'Video schließen',
+    consentDenied: 'Das externe Video wurde nicht geladen, weil Sie Cookies abgelehnt haben. Öffnen Sie die Video-Seite über den YouTube-Link.',
+    afterVideoLabel: 'Nächster Schritt nach dem Video'
+  })
+});
+
 export const INSTRUCTION_VIDEOS = Object.freeze({
   [DEFAULT_VIDEO_KEY]: Object.freeze({
     key: DEFAULT_VIDEO_KEY,
@@ -308,6 +390,80 @@ export const INSTRUCTION_VIDEOS = Object.freeze({
     }),
     copy: COLD_WARM_START_COPY,
     verifiedMetadataSource: 'YouTube oEmbed, openbare watchpagina, embed en thumbnail-controle, gecontroleerd op 2026-12-24; duur niet publiek beschikbaar'
+  }),
+  'cleaning-maintenance-care-clean-kit': Object.freeze({
+    key: 'cleaning-maintenance-care-clean-kit',
+    youtubeId: 'CO6mNhjLfIM',
+    youtubeTitle: 'STIHL kettingzaag schoonmaken in 7 stappen | Care & Clean Kit MS Plus',
+    watchUrl: 'https://www.youtube.com/watch?v=CO6mNhjLfIM',
+    canonicalWatchUrl: 'https://www.youtube.com/watch?v=CO6mNhjLfIM',
+    embedUrl: 'https://www.youtube-nocookie.com/embed/CO6mNhjLfIM',
+    youtubeChannelUrl: 'https://www.youtube.com/@Stihldecoder',
+    duration: null,
+    inLanguage: 'nl-NL',
+    hasDutchScreenText: true,
+    thumbnailUrl: 'https://i.ytimg.com/vi/CO6mNhjLfIM/maxresdefault.jpg',
+    localThumbnailPath: null,
+    thumbnailWidth: 1280,
+    thumbnailHeight: 720,
+    aspectRatio: '16 / 9',
+    title: {
+      nl: 'Kettingzaag schoonmaken in 7 stappen | Care & Clean Kit MS Plus',
+      de: 'Motorsäge in 7 Schritten reinigen | Care & Clean Kit MS Plus'
+    },
+    description: {
+      nl: 'Instructievideo van STIHLDecoder: reinig je STIHL kettingzaag in zeven stappen met de Care & Clean Kit MS Plus en VarioClean.',
+      de: 'Instructievideo von STIHLDecoder (niederländische Bildschirmtexte): Reinige deine STIHL Motorsäge in sieben Schritten mit dem Care & Clean Kit MS Plus und VarioClean.'
+    },
+    models: Object.freeze([]),
+    modelNames: Object.freeze([]),
+    categories: Object.freeze(['kettingzagen']),
+    parts: Object.freeze([]),
+    maintenance: Object.freeze([]),
+    topics: Object.freeze(['cleaning', 'maintenance', 'care-clean-kit', 'varioclean']),
+    about: Object.freeze({
+      nl: Object.freeze(['STIHL kettingzaag schoonmaken', 'Care & Clean Kit MS Plus', 'VarioClean']),
+      de: Object.freeze(['STIHL Motorsäge reinigen', 'Care & Clean Kit MS Plus', 'VarioClean'])
+    }),
+    copy: CLEANING_VIDEO_COPY,
+    verifiedMetadataSource: 'YouTube oEmbed (auteur Stihldecoder) en thumbnail-controle, gecontroleerd op 2026-12-25; publicatiedatum en duur niet publiek bevestigd en daarom weggelaten'
+  }),
+  'mowing-line-trimcut-31-2': Object.freeze({
+    key: 'mowing-line-trimcut-31-2',
+    youtubeId: 'pFIZ9W1XIb4',
+    youtubeTitle: 'STIHLDecoder TrimCut 31-2 draad vervangen',
+    watchUrl: 'https://www.youtube.com/watch?v=pFIZ9W1XIb4',
+    canonicalWatchUrl: 'https://www.youtube.com/watch?v=pFIZ9W1XIb4',
+    embedUrl: 'https://www.youtube-nocookie.com/embed/pFIZ9W1XIb4',
+    youtubeChannelUrl: 'https://www.youtube.com/@Stihldecoder',
+    duration: null,
+    inLanguage: 'nl-NL',
+    hasDutchScreenText: true,
+    thumbnailUrl: 'https://i.ytimg.com/vi/pFIZ9W1XIb4/maxresdefault.jpg',
+    localThumbnailPath: null,
+    thumbnailWidth: 1280,
+    thumbnailHeight: 720,
+    aspectRatio: '16 / 9',
+    title: {
+      nl: 'Maaidraad vervangen bij TrimCut 31-2',
+      de: 'Mähfaden bei TrimCut 31-2 wechseln'
+    },
+    description: {
+      nl: 'Instructievideo van STIHLDecoder: vervang stap voor stap de maaidraad bij een STIHL bosmaaier met TrimCut 31-2 maaikop.',
+      de: 'Instructievideo von STIHLDecoder (niederländische Bildschirmtexte): Wechsle den Mähfaden an einem STIHL Freischneider mit TrimCut 31-2 Mähkopf Schritt für Schritt.'
+    },
+    models: Object.freeze(['trimcut-31-2']),
+    modelNames: Object.freeze(['TrimCut 31-2']),
+    categories: Object.freeze(['bosmaaiers']),
+    parts: Object.freeze([]),
+    maintenance: Object.freeze([]),
+    topics: Object.freeze(['mowing-line', 'line-replacement', 'trimcut-31-2']),
+    about: Object.freeze({
+      nl: Object.freeze(['TrimCut 31-2', 'Maaidraad vervangen', 'STIHL bosmaaier onderhoud']),
+      de: Object.freeze(['TrimCut 31-2', 'Mähfaden wechseln', 'STIHL Freischneider Wartung'])
+    }),
+    copy: MOWING_LINE_VIDEO_COPY,
+    verifiedMetadataSource: 'YouTube oEmbed (auteur Stihldecoder) en thumbnail-controle, gecontroleerd op 2026-12-25; publicatiedatum en duur niet publiek bevestigd en daarom weggelaten'
   })
 });
 

@@ -5,6 +5,14 @@
  * existing affiliate engine (`getPartAffiliateOffers`) for active offers per
  * delivery market. This module never builds an affiliate URL itself and never
  * activates an offer. Missing offers become NEEDS_EVIDENCE work items.
+ *
+ * Product selection is content-driven:
+ * - explicit owner-approved products come from the registry;
+ * - topic rules are evaluated round-robin so one category (for example service
+ *   kits) cannot fill all five slots and hide a relevant spark plug or chain;
+ * - model-specific candidates can require a proven fitment for the video's
+ *   machine/attachment context; a specific part is never presented as
+ *   universally fitting.
  */
 
 import {
@@ -17,6 +25,7 @@ import {
   resolveProductIdentity
 } from './VideoCommerceRegistry.js';
 import { getPartAffiliateOffers } from '../search/IntelligentPartsSearchEngine.js';
+import { PartCatalogResolver } from '../parts/PartCatalogResolver.js';
 import {
   evaluateMarketShipping,
   getAmazonTagForMarket,
@@ -33,6 +42,8 @@ const MARKETPLACE_DOMAINS_FOR_MARKET = Object.freeze({
   DE: Object.freeze(['amazon.de', 'ebay.de', 'amazon.nl', 'ebay.nl'])
 });
 
+const fitmentCache = new Map();
+
 function normalizeMarket(marketCode) {
   return String(marketCode || 'NL').trim().toUpperCase() === 'DE' ? 'DE' : 'NL';
 }
@@ -43,6 +54,37 @@ function hostnameOf(rawUrl) {
   } catch {
     return null;
   }
+}
+
+function getFitmentInfo(partNumber) {
+  if (fitmentCache.has(partNumber)) return fitmentCache.get(partNumber);
+  let models = [];
+  try {
+    if (typeof PartCatalogResolver?.getPartCompatibilitySummary === 'function') {
+      const summary = PartCatalogResolver.getPartCompatibilitySummary(partNumber);
+      const raw = Array.isArray(summary?.compatible_models) ? summary.compatible_models : [];
+      models = raw.map((model) => String(model?.model_name || model?.model_id || '')
+        .replace(/_/g, ' ').replace(/\s+/g, ' ').trim().toUpperCase())
+        .filter(Boolean);
+    }
+  } catch {
+    models = [];
+  }
+  const unique = [...new Set(models)];
+  const info = { compatible_models: unique, count: unique.length };
+  fitmentCache.set(partNumber, info);
+  return info;
+}
+
+function matchesFitmentPattern(info, pattern) {
+  if (!pattern) return true;
+  let regex;
+  try {
+    regex = new RegExp(pattern, 'i');
+  } catch {
+    return false;
+  }
+  return (info.compatible_models || []).some((model) => regex.test(model));
 }
 
 /**
@@ -132,7 +174,7 @@ export function resolveVideoProducts({
   resolveOffers = getPartAffiliateOffers,
   markets = VIDEO_MARKETS,
   maxPrimary = MAX_PRIMARY_PRODUCTS,
-  ruleLimit = 80
+  ruleLimit = 200
 } = {}) {
   const entry = getVideoCommerceEntry(videoKey);
   if (!entry) return null;
@@ -140,11 +182,19 @@ export function resolveVideoProducts({
   const products = [];
   const seenParts = new Set();
   const missingOffers = [];
+  const fitmentRules = new Set(entry.fitment_filter_rules || []);
 
   const addProduct = ({ partNumber, role, priority, source, ruleId = null, requiresActiveOffer = false }) => {
     if (!partNumber || seenParts.has(partNumber)) return false;
     const identity = resolveProductIdentity(partNumber);
     if (!identity) return false;
+
+    const fitment = getFitmentInfo(identity.part_number);
+    if (entry.fitment_model_pattern && ruleId && fitmentRules.has(ruleId)
+      && !matchesFitmentPattern(fitment, entry.fitment_model_pattern)) {
+      return false;
+    }
+
     const productMarkets = {};
     let hasAnyActiveOffer = false;
     for (const marketCode of markets) {
@@ -177,12 +227,20 @@ export function resolveVideoProducts({
         verification_status: eligibleOffers.length > 0 ? 'ACTIVE_VERIFIED' : 'NEEDS_EVIDENCE',
         blocked_reason: eligibleOffers.length > 0 ? null : (blockedReason || 'NO_ACTIVE_OFFER'),
         durable_link_path: market === 'DE' ? identity.catalog_landing_de : identity.catalog_landing_nl,
-        landing_page: identity.canonical_part
-          ? `https://www.stihldecoder.nl${market === 'DE' ? identity.catalog_landing_de : identity.catalog_landing_nl}`
-          : `https://www.stihldecoder.nl${market === 'DE' ? identity.catalog_landing_de : identity.catalog_landing_nl}`
+        landing_page: `https://www.stihldecoder.nl${market === 'DE' ? identity.catalog_landing_de : identity.catalog_landing_nl}`
       };
     }
     if (requiresActiveOffer && !hasAnyActiveOffer) return false;
+
+    const hasProvenFitment = fitment.count > 0;
+    const fitmentModelMatches = entry.fitment_model_pattern
+      ? fitment.compatible_models.filter((model) => matchesFitmentPattern({ compatible_models: [model] }, entry.fitment_model_pattern))
+      : [];
+    const compatibility = identity.source === 'maintenance-accessories-catalog'
+      ? 'Productinformatie; geen modelspecifieke fitment bewezen in de bestaande index. Controleer jouw machine en uitvoering.'
+      : (hasProvenFitment
+          ? `Bevestigde compatibiliteit met ${fitment.count} geregistreerd(e) model(len) volgens de bestaande fitmentindex; controleer jouw model en uitvoering.`
+          : 'Geen modelspecifieke fitment bewezen in de bestaande index; niet universeel passend.');
 
     const product = {
       ...identity,
@@ -190,7 +248,12 @@ export function resolveVideoProducts({
       source_rule: ruleId,
       source,
       commercial_priority: priority,
-      compatibility: identity.canonical_part ? 'Bevestigde compatibiliteit van onderdeelnummer zoals bestaand in de onderdelenindex' : 'Productinformatie; geen modelspecifieke fitment bewezen',
+      compatibility,
+      compatibility_status: hasProvenFitment ? 'PROVEN_FITMENT' : 'NO_PROVEN_FITMENT',
+      compatible_models: fitment.compatible_models.slice(0, 12),
+      fitment_model_pattern: entry.fitment_model_pattern || null,
+      fitment_model_matches: fitmentModelMatches.slice(0, 12),
+      compatible_models_count: fitment.count,
       markets: productMarkets,
       has_active_offer: hasAnyActiveOffer,
       last_commercial_verification_date: identity.last_verified || VIDEO_COMMERCE_VERIFIED_ON
@@ -240,23 +303,52 @@ export function resolveVideoProducts({
   }
 
   // 2. Topic-derived candidates from the existing part index. A candidate is
-  // only added when the existing engine returns a proven active offer.
+  // only added when the existing engine returns a proven active offer. We use a
+  // round-robin per topic rule so every relevant category is represented before
+  // a second product from the same category fills the remaining slot.
+  const queues = new Map();
   for (const ruleId of entry.topic_rules) {
-    if (products.length >= maxPrimary) break;
-    const rule = VIDEO_TOPIC_PRODUCT_RULES[ruleId];
-    if (!rule) continue;
+    if (!VIDEO_TOPIC_PRODUCT_RULES[ruleId]) continue;
     const candidates = findTopicRuleParts(ruleId, { limit: ruleLimit });
-    for (const candidate of candidates) {
+    // Prefer products with a proven fitment in the existing fitment index;
+    // within that group keep a topic-specific order (TrimCut heads first for
+    // the TrimCut video).
+    candidates.sort((a, b) => {
+      const fitA = getFitmentInfo(a.part_number).count > 0 ? 0 : 1;
+      const fitB = getFitmentInfo(b.part_number).count > 0 ? 0 : 1;
+      if (fitA !== fitB) return fitA - fitB;
+      if (ruleId === 'mowing-head') {
+        const aTrim = /trimcut/i.test(String(resolveProductIdentity(a.part_number)?.name || '')) ? 0 : 1;
+        const bTrim = /trimcut/i.test(String(resolveProductIdentity(b.part_number)?.name || '')) ? 0 : 1;
+        if (aTrim !== bTrim) return aTrim - bTrim;
+      }
+      return 0;
+    });
+    queues.set(ruleId, candidates);
+  }
+  let addedInRound = true;
+  while (products.length < maxPrimary && addedInRound && queues.size > 0) {
+    addedInRound = false;
+    for (const ruleId of entry.topic_rules) {
       if (products.length >= maxPrimary) break;
-      if (seenParts.has(candidate.part_number)) continue;
-      addProduct({
-        partNumber: candidate.part_number,
-        role: 'primary',
-        priority: candidate.commercial_priority,
-        source: 'parts-index',
-        ruleId,
-        requiresActiveOffer: true
-      });
+      const queue = queues.get(ruleId);
+      if (!queue || queue.length === 0) continue;
+      while (queue.length > 0) {
+        const candidate = queue.shift();
+        if (seenParts.has(candidate.part_number)) continue;
+        const added = addProduct({
+          partNumber: candidate.part_number,
+          role: 'primary',
+          priority: candidate.commercial_priority,
+          source: 'parts-index',
+          ruleId,
+          requiresActiveOffer: true
+        });
+        if (added) {
+          addedInRound = true;
+          break;
+        }
+      }
     }
   }
 

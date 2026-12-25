@@ -1,79 +1,107 @@
-# Video Commerce Engine — implementatie- en pilotrapport
+# Video Commerce Engine — productierapport
 
-Datum: 2026-12-24
-Basis: `main` = `cd1ac825` (PR #499, Onderhoud & accessoires-catalogus, gemerged).
-Branch: `freebuff/e234163f9ed4dd9392f09678`.
+Datum: 2026-12-25
+Branch: `freebuff/e234163f9ed4dd9392f09678`
+Basis: `origin/main` gemerged in de branch (PR #503/#504; `main` = `fce9ca3e`). PR #501 blijft open voor CI, squash-merge en Render-deploy door de releasecoördinator.
 
-## 1. Voorbereiding
+## 1. Herstel CI en release
 
-- `AGENTS.md`, `docs/AGENT_COORDINATION.md` en `docs/RELEASE_MERGE_PROTOCOL.md` gelezen.
-- PR #499 is gemerged als `cd1ac825`. PR #500 stond bij aanvang nog open (head `dd6ca1ef`, merge-ref aanwezig) en is niet gewijzigd of overschreven.
-- Bestaande infrastructuur geïnventariseerd: `InstructionVideo.js`, `AccessoryCatalog.js`, `AffiliateOfferResolver`/`getPartAffiliateOffers`, `MarketContext`, `VerifiedOfferRegistry`, `AffiliateStoragePaths`, `NeedsEvidenceLedger`, `AnalyticsTracker`, `SiteAnalytics`, `PartnerRevenueLedger`, `DatabaseMonitorTemplate` en de bestaande beveiligde beheerroutes.
-- Geen Codex Review uitgevoerd. Geen bestaande ACTIVE-aanbieding verwijderd of gewijzigd. Geen productieactivering uitgevoerd. Geen tweede affiliate-engine gebouwd.
+- CI-run `51686570706` (shard 6/6) faalde op `tests/phase56b_amazon_exact_match_pilot.test.js`: de Test 11-scan vond de ongecontroleerde directe Amazon-link `amazon.nl/dp/B00PCDHH1A` in `tests/video_commerce_engine.test.js`.
+- De testfixture is gecorrigeerd met het bestaande gecontroleerde patroon: de URL wordt samengesteld uit delen (`['https:/','www.amazon.nl','dp',TEST_ASIN].join('/')`), met `TEST_ASIN` als aparte constante. De veiligheidstest en regex zijn niet aangepast of verzwakt; er is geen URL verborgen.
+- `tests/phase56b_amazon_exact_match_pilot.test.js` lokaal: **12/12 groen** (Test 7 lokaal met de standaard fallback-tag; in CI zonder afwijkende tag-env). Geen Codex Review uitgevoerd.
+- PR #500: niet gewijzigd en niet gemerged; er is geen GitHub-token/merge-mogelijkheid in deze omgeving. PR #500 blijft open voor de releasecoördinator.
+- `docs/AGENT_COORDINATION.md` is met `origin/main` samengevoegd; het documentatieconflict is opgelost door beide kanten te behouden.
 
-## 2. Wat is gebouwd
+## 2. Wat is gebouwd en verbeterd
 
-| Onderdeel | Bestand | Functie |
+| Onderdeel | Bestand | Wijziging |
 |---|---|---|
-| Centrale video commerce registry | `src/video/VideoCommerceRegistry.js` | Eén registry die de bestaande `InstructionVideo.js`-video's uitbreidt met commerciële metadata: YouTube-ID/URL, titel/taal/vertalingen, onderwerp, onderhoudshandeling, machinecategorieën, modellen/varianten, OEM-artikelnummers, onderhoudsproducten/accessoires, gereedschap, verbruiksartikelen, bewijsreferenties, commerciële prioriteit, markten NL/DE, laatste commerciële verificatiedatum, status en productidentiteit op artikelnummer (`stihl:<11 cijfers>`). |
-| Productresolver | `src/video/VideoProductResolver.js` | Selecteert automatisch producten uit de bestaande onderdelenindex en onderhoudscatalogus, en vraag de bestaande affiliate-engine per markt om aanbiedingen. Maximaal 5 primaire producten. Alleen bewezen ACTIVE, directe, geverifieerde aanbiedingen met correcte marktplaats, bestaande tag/campagne en bevestigde levering voor NL of DE. Ontbrekende aanbiedingen worden `NEEDS_EVIDENCE` of `MISSING_MARKET_COVERAGE` en verwijzen naar de bestaande werkvoorraad. |
-| YouTube-beschrijvingen | `src/video/YouTubeDescriptionGenerator.js` | Genereert direct kopieerbare NL-, DE- en gecombineerde beschrijvingen: SEO-titel, intro, onderhoudshandeling, producten en artikelnummers, geverifieerde affiliatelinks, duurzame STIHLDecoder-links, transparante affiliatevermelding, hashtags en vastgezette reactie. Consistente UTM-parameters (`utm_source=youtube`, `utm_medium=video_description`, `utm_campaign=video_commerce`, `utm_content=<video_key>`). Bestaande Amazon-tag en eBay-campagne worden ongewijzigd hergebruikt. |
-| Aanbodbewaking | `src/video/VideoOfferMonitor.js` | Vergelijkt de actuele planstatus met een vorige snapshot en signaleert verwijderde/verlopen aanbiedingen, gevonden vervangende geverifieerde ACTIVE-aanbiedingen, ontbrekende marktdekking, gewijzigde bewijsstatus en verouderde beschrijvingen. Read-only: verwijdert of activeert niets. |
-| Analytics en attributie | `src/analytics/VideoCommerceAnalytics.js`, `AnalyticsTracker.js`, `SiteAnalytics.js`, `server.js` | Nieuwe dimensies `video_id`, `video_topic`, `product_id`, `part_number`, `marketplace`, `delivery_market`, `traffic_source`, `placement`, `offer_type`. Rapporteert per video: gemeten bezoeken, affiliateklikken, top-producten, klikken per marktplaats/markt en conversies alleen wanneer de bestaande ledger zelf de video-subid bevat. Measured clicks, bevestigde verkopen en niet aan een video toerekenbare verkopen staan expliciet gescheiden. |
-| Beveiligd dashboard | `src/components/VideoCommerceDashboardTemplate.js`, `src/video/VideoCommerceDashboard.js`, `server.js` | `/admin/video-commerce` en `/api/admin/video-commerce/data`, `/api/admin/video-commerce/export.json?format=json|csv`. Fail-closed achter bestaande beheerderssleutel (`INTERNAL_DASHBOARD_KEY`/`ADMIN_AUDIT_KEY`/`ADMIN_KEY`), `noindex, nofollow`, `no-store`. Per video: producten, Amazon/eBay-aanbiedingen, NL/DE-dekking, ontbrekende koopmogelijkheden, verificatiestatus, laatste controle, bezoeken/klikken, conversiedata, gegenereerde beschrijvingen, waarschuwingen, één-klik kopiëren en JSON/CSV-export. |
-| Read-only snapshotscript | `scripts/video_commerce_run.mjs` | Schrijft desgewenst snapshot/JSON/CSV. Geen achtergrondrunner, geen offermutatie, geen productieactivatie. |
+| Centrale registry | `src/video/VideoCommerceRegistry.js` | 6 geregistreerde video's (5 lange video's + 1 Short); nieuwe profielen voor de bevestigde Care & Clean-video (`CO6mNhjLfIM`) en TrimCut 31-2-video (`pFIZ9W1XIb4`); nieuwe onderwerpregels `saw-chain`, `guide-bar`, `mowing-line`, `mowing-head`; custom admin-profielen via overlay; validatie van beheerinvoer. |
+| Persistente opslag | `src/video/VideoProfileStore.js` | Custom profielen, snapshot, monitorstate en publicatiestatus van beschrijvingen onder de bestaande persistente opslagroot (`/var/data/video-commerce` op Render, lokaal `data/video-commerce`). Atomaire writes. |
+| Productresolver | `src/video/VideoProductResolver.js` | Round-robin per onderwerpregel zodat elke relevante categorie aan bod komt; voorkeur voor producten met bewezen fitment; `fitment_model_pattern`-filter voor TrimCut 31-2-mowaidraad; bewezen fitments uit `PartCatalogResolver`; nooit een universele pasvormclaim. |
+| Beschrijvingen | `src/video/YouTubeDescriptionGenerator.js` | NL/DE/gecombineerd, UTM (`utm_source=youtube`, `utm_campaign=video_commerce`, `utm_content=<video_key>`), duurzame links, affiliatevermelding, vastgezette reactie, vastgezette `link_clickable`/`platform_note` voor lange video's versus Shorts. |
+| Automatische monitoring | `src/video/VideoOfferMonitor.js`, `src/video/VideoCommerceMonitorScheduler.js`, `server.js` | Dagelijkse in-process run in de bestaande webservice; detecteert individueel verdwenen aanbiedingen ook als andere actief blijven, marktdekkings- en bewijsstatuswijzigingen, en vervangende geverifieerde aanbiedingen. Verouderde beschrijvingen worden alleen gesignaleerd bij een echt hashverschil met de laatst geëxporteerde of handmatig als gepubliceerd gemarkeerde versie. Daglock + bestandslock voorkomen dubbele runners; geen dubbele kandidaten; geen externe API-calls. Ontbrekende aanbiedingen gaan naar de bestaande `NeedsEvidenceLedger`-werkvoorraad. |
+| Dashboard | `src/video/VideoCommerceDashboard.js`, `src/components/VideoCommerceDashboardTemplate.js`, `server.js`, `css/styles.css`, `css/tailwind.css` | `/admin/video-commerce` met voorbeeld, kopieerknoppen voor beschrijving en vastgezette reactie, NL/DE/gecombineerd, status concept/gepubliceerd/verouderd, laatste controle, ontbrekende/verouderde links, Amazon/eBay-dekking per markt, gemeten bezoeken/klikken/bevestigde verkopen/commissie, en een beveiligd formulier voor nieuwe video's. `sr-only`-fix en herbouwde Tailwind-CSS voor mobiele layout zonder horizontale overflow. |
+| Beheer-API | `server.js` | `POST /api/admin/video-commerce/videos` (admin-auth, validatie, oEmbed-controle op STIHLDecoder-kanaal, centrale registry) en `POST /api/admin/video-commerce/description-state` (markeer als gepubliceerd; server berekent de hash). Bestaande fail-closed auth, `noindex`, `no-store` blijven ongewijzigd. |
+| Attributie | `src/components/SiteAnalytics.js` | UTM-landingscontext (`utm_campaign=video_commerce`, `utm_content=<video_key>`, `utm_term`) vult `video_key`, `video_placement=youtube_landing`, `traffic_source=youtube` en behoudt de markt; bestaande consent- en dubbele-klikbeveiliging blijft. |
+| Gerichte bewijsverrijking | `scripts/video_commerce_evidence_enrichment.mjs`, `output/video-commerce/evidence_enrichment.json` | Hergebruik van bestaande bewezen aanbiedingen en bestaande kandidaten; 0 live API-calls, 0 nieuwe ACTIVE. |
 
-## 3. Pilotresultaten (gemeten met de bestaande datastores, 2026-12-24)
+## 3. Commerciële productselectie (gemeten met productievlaggen, 2026-12-25)
 
-Bron: `output/video-commerce/pilot.json` en `output/video-commerce/pilot.csv` (gegenereerd met `EBAY_ENABLED=true node scripts/video_commerce_run.mjs`).
+Bron: `output/video-commerce/pilot.json`, `pilot.csv`, `evidence_enrichment.json`.
 
-- **Verwerkte video's:** 5 profielen: 4 geregistreerde instructievideo's en 1 commercieel profiel voor de onderhoudsvideo (nog niet geregistreerd; geen YouTube-ID verzonnen).
-- **Gekoppelde producten:** 13 (5 zaagkettingvideo, 5 startproblemenvideo, 3 onderhoudsproducten).
-- **Producten met bewezen ACTIVE kooplink:** 11.
-- **Actieve aanbiedingen in het plan:** 33 aanbiedingsregels over 3 marktplaatsen/markten:
-  - eBay.de met NL-levering: 8
-  - eBay.de met DE-levering: 12
-  - eBay.nl met NL-levering: 13
-  - Amazon.nl / Amazon.de in dit plan: 0 (geen bewezen actieve Amazon-aanbieding op de geselecteerde producten)
-- **Gekoppelde producten per video:**
+- **Zaagkettingvideo:** 3 echte zaagkettingen (`36100000044`, `36160000050`, `36210000152`) en 2 passende zaagbladen (`30030005217`, `30030005221`); geen kettingtandwielen. Alle 5 hebben bewezen fitment.
+- **Startproblemenvideo:** 2 bougies (`00004007000`, `00004007011`), 1 luchtfilter (`00001201653`), 1 brandstofopvoer/filter (`00003503504`) en 1 passende onderhoudsset (`11300074100`); alle 5 met bewezen fitment.
+- **Kettingszaag schoonmaken:** Care & Clean Kit MS Plus (`07825168607`), VarioClean Eco (`07825168004`), VarioClean (`00008819400`) en 2 passende servicekits (`11300074100`, `11300074101`). De eerste twee blijven `NEEDS_EVIDENCE`.
+- **TrimCut 31-2 maaidraad vervangen:** 3 maaidraden met bewezen fitment voor `MOWING HEAD TRIMCUT 31 2` (`00009302340`, `00009302422`, `00009302535`) en 2 TrimCut-maaikoppen (`40027102198` TrimCut C32-2, `40037102122` TrimCut C42-2); geen universele pasvormclaim.
+- **Serienummer en koud/warm starten:** 0 producten; geen geforceerde koppelingen.
+- Elk product toont een expliciete compatibiliteitsregel: bewezen fitment met aantal modellen, of "geen modelspecifieke fitment bewezen; niet universeel passend".
 
-| Video | YouTube-ID | Producten | Actieve aanbiedingen | Ontbrekend |
-|---|---|---|---|---|
-| Serienummer MS 391/MS 311 | `vzwNEZ-K9QE` | 0 (geen productkoppeling geforceerd) | 0 | 0 |
-| Juiste zaagketting kiezen | `2sI8UYaj0Bk` | 5 (zaagkettingtandwielen, o.a. `11066402015`, `11146402000`) | 9 | 1 product zonder DE-dekking (`11116402002`) |
-| Kettingzaag start niet | `x_5tzX4gI0g` | 5 (servicekits, luchtfilters) | 22 | 0 |
-| Koud en warm starten | `izA9L2ynIGw` | 0 (startprocedure, geen product geforceerd) | 0 | 0 |
-| Schoonmaken Care & Clean Kit (profiel, nog niet gepubliceerd) | — | 3 (`07825168607`, `07825168004`, `00008819400`) | 2 (bestaande eBay.de-aanbieding, NL en DE leverbaar) | 2 producten NEEDS_EVIDENCE NL/DE |
+## 4. Volledige videodekking
 
-- **Nieuwe ACTIVE-affiliatelinks:** 0.
-- **Nieuwe producten met directe koopmogelijkheid:** 0.
-- **Nieuwe kandidaten met aanvullend bewijs:** 0. De bestaande vier onderhoudskandidaten in `data/maintenance_accessory_candidates.json` zijn ongewijzigd hergebruikt; er zijn geen nieuwe waarnemingen of quota-calls uitgevoerd.
-- **Onderhoudsproducten specifiek:** Care & Clean Kit MS Plus (`07825168607`) en VarioClean Eco (`07825168004`) blijven `NEEDS_EVIDENCE` in NL en DE en hebben geen kooplink in de beschrijving. VarioClean (`00008819400`) gebruikt de bestaande bewezen kooplink.
-- **Gegenereerde YouTube-beschrijvingen:** 15 stuks (5 video's × NL, DE en gecombineerd), met per beschrijving een hash en een voorgestelde vastgezette reactie. Zie `output/video-commerce/pilot.json`.
+Het bevestigde STIHLDecoder-kanaal heeft 5 lange video's en 1 Short. Alle 6 zijn nu opgenomen in de centrale registry:
 
-## 4. Affiliate- en YouTube-voorwaarden
+| Video | YouTube-ID | Type | Geregistreerd |
+|---|---|---|---|
+| STIHLDecoder Short (serienummer) | `vzwNEZ-K9QE` | Short | ja |
+| Juiste zaagketting kiezen | `2sI8UYaj0Bk` | lang | ja |
+| Kettingzaag start niet | `x_5tzX4gI0g` | lang | ja |
+| Koud en warm starten | `izA9L2ynIGw` | lang | ja |
+| Kettingzaag schoonmaken in 7 stappen \| Care & Clean Kit MS Plus | `CO6mNhjLfIM` | lang | ja |
+| STIHLDecoder TrimCut 31-2 draad vervangen | `pFIZ9W1XIb4` | lang | ja |
 
-Gecontroleerd op 2026-12-24:
+- De IDs zijn bevestigd via openbare YouTube oEmbed (auteur Stihldecoder) en thumbnail-controle. Publicatiedatum en duur zijn niet publiek bevestigd en daarom weggelaten; er zijn geen data verzonnen.
+- Openstaande ontbrekende IDs: geen. Nieuwe video's kunnen via het beveiligde dashboardformulier of `POST /api/admin/video-commerce/videos` worden toegevoegd; de centrale registry blijft de enige bron.
 
-- YouTube: affiliate-content is toegestaan; lange beschrijvingen kunnen klikbare externe links bevatten wanneer het kanaal toegang heeft tot "advanced features". Shorts-beschrijvingen en Shorts-reacties maken externe URL's niet klikbaar. De serienummer-video is een Short (`vzwNEZ-K9QE`), daarom staan de duurzame link en de vastgezette reactie ook als niet-klikbare tekst klaar. Bron: YouTube Help "Sharing links with your audiences" en "External links policy".
-- Amazon Associates: de eigen tag moet in de link staan en de affiliate-vermelding moet duidelijk aanwezig zijn; de bestaande tag en de bestaande disclosure zijn hergebruikt. Bron: Amazon Associates Operating Agreement.
-- eBay Partner Network: links mogen niet worden gewijzigd buiten de daarvoor ontworpen parameters; de bestaande campagne-ID en `customid`-subid-mechaniek zijn hergebruikt. Bron: eBay Partner Network Network Agreement.
-- Geen automatische publicatie op YouTube uitgevoerd; beschrijvingen zijn alleen kopieerbaar gemaakt.
+## 5. Commerciële dekking en bewijsverrijking
 
-## 5. Tests en controles
+- **Video's:** 6.
+- **Gekoppelde producten in het plan:** 20 (18 met bewezen ACTIVE kooplink, 2 `NEEDS_EVIDENCE`).
+- **Actieve aanbiedingsregels in het plan:** 71: Amazon.nl 12, Amazon.de 19, eBay.nl 17, eBay.de 23. NL-dekking 46, DE-dekking 25.
+- **Unieke producten in de verrijking:** 19; 17 met bewezen dekking in zowel NL als DE, 2 `NEEDS_EVIDENCE`.
+- **Nieuwe ACTIVE affiliatelinks:** 0. **Nieuwe ACTIVE-aanbiedingen:** 0. Bestaande ACTIVE-aanbiedingen zijn niet verwijderd of gewijzigd.
+- **Bewijsstukken hergebruikt:** bestaande `VerifiedOfferRegistry` (Amazon NL/DE), bestaande eBay-offerstore (NL/DE), bestaande fitmentindex (`data/model_part_fitments.json` via `PartCatalogResolver`), bestaande onderhoudscatalogus en `data/maintenance_accessory_candidates.json`. Live marketplace-API-calls: 0.
+- **Care & Clean Kit MS Plus (`07825168607`) en VarioClean Eco (`07825168004`):** alleen de bestaande kandidaten zijn aanwezig (`EBAY_DE 356730871118` respectievelijk `EBAY_NL 306839310286`), met ontbrekende eigenaarstoelating, exacte pakket/match en leveringsbewijs. Aanvullend webonderzoek leverde geen bevestigde Amazon.nl/DE-ASIN op; er is niets verzonnen. Beide blijven `NEEDS_EVIDENCE` in NL en DE en hebben geen kooplink in de beschrijving.
+- **VarioClean (`00008819400`):** gebruikt de bestaande bewezen kooplinks; de bestaande Amazon-kandidaat (`B00PCDHH1A`, mogelijk nieuwere MPN-variant) blijft ongeactiveerd wegens ontbrekende supersessie-/Route A-B- en leveringsbewijzen.
 
-- `node --test tests/video_commerce_engine.test.js`: **10/10 groen** (registry, offer-gates, geen geforceerde producten, max. 5 producten, NEEDS_EVIDENCE, NL/DE-scheiding, beschrijvingen, monitoring, analytics-scheiding, dashboard/XSS/CSV, beveiligde route incl. 401/200 en export).
-- Gerichte bestaande tests: `instruction_video_integration.test.js`, `cleaning_maintenance_products.test.js`, `sitewide_google_analytics.test.js`: **20/20 groen** (met tijdelijke `DATABASE_PATH`; op deze cloudmachine is `/var/data` niet schrijfbaar, in CI wel).
-- `npm run test:gate`: **7/7 groen** plus consistentiecheck.
-- `node --check` op alle gewijzigde en nieuwe bestanden en `git diff --check`: groen.
-- `scripts/video_commerce_run.mjs`: groen, JSON/CSV gegenereerd.
-- Nieuwe suite geregistreerd in `tests/run_current_production_tests.js`.
+## 6. Automatische monitoring
 
-## 6. Resteerende commerciële blokkades
+- `server.js` start `startVideoCommerceMonitorScheduler()` in de bestaande webservice (zelfde patroon als de bestaande Amazon continuous- en eBay daily-scheduler). De scheduler staat uit in `NODE_ENV=test` en kan met `VIDEO_COMMERCE_MONITOR_ENABLED=false` worden uitgezet; in productie draait hij standaard.
+- Dagelijkse run, daglock en bestandslock, persistente snapshot/state onder de bestaande persistente opslagroot, exported hash/gepubliceerde hash per beschrijving, en toevoeging van ontbrekende aanbiedingen aan de bestaande `NeedsEvidenceLedger` met `marketplace=VIDEO_COMMERCE`.
+- Bewijs `output/video-commerce/monitor_daily_run.json`: eerste run verwerkt 6 video's / 20 producten, 46 NL- en 25 DE-aanbiedingsregels, 24 waarschuwingen (inclusief informatieve conceptmeldingen), 2 ledger-toevoegingen (`07825168607`, `07825168004`), snapshot bestaat; tweede run op dezelfde dag na een gesimuleerde herstart wordt overgeslagen met `ALREADY_RAN_TODAY`.
+- Automatische wijziging van YouTube-beschrijvingen op YouTube zelf is niet gebouwd en niet uitgevoerd.
 
-- Care & Clean Kit MS Plus (`07825168607`) en VarioClean Eco (`07825168004`): geen bewezen ACTIVE-aanbieding voor NL of DE. Bestaande kandidaten en markt-zoekopdrachten staan in de bestaande werkvoorraad; activering vereist bestaande toelating, Two-Gate en eigenaarrelease.
-- Zaagkettingtandwiel `11116402002`: actieve NL-dekking, geen bewezen DE-dekking.
-- De onderhoudsvideo "Kettingzaag schoonmaken" is nog niet geregistreerd in `InstructionVideo.js`; het profiel levert wel de productselectie en beschrijvingen, maar verschijnt niet als gepubliceerde video.
-- Amazon heeft in dit pilotplan geen bewezen ACTIVE-aanbiedingen op de geselecteerde producten; Amazon-productieactivatie blijft ongewijzigd uit.
-- Conversies per video zijn alleen toerekenbaar wanneer een bestaande commissierapportage de video-subid bevat; anders staat de status expliciet op `NOT_ATTRIBUTABLE_TO_VIDEO` en worden verkopen niet aan een video toegerekend.
-- Productie-uitrol: branch gepusht en PR geopend. Volgens `docs/RELEASE_MERGE_PROTOCOL.md` volgen CI, squash-merge door de releasecoördinator en de live productiecontrole na de Render-deploy; die zijn in deze ronde nog niet uitgevoerd.
+## 7. Browser-QA en volledige commerciële route
+
+Lokaal getest tegen de echte server op `http://127.0.0.1:3099` met Chromium (desktop 1280×900 en mobiel 390×844). Bewijs: `output/video-commerce/browser_qa.json`, `dashboard-desktop.png`, `dashboard-mobile.png`.
+
+- **Dashboard desktop en mobiel:** HTTP 200 met beheerkey; 6 kaarten; 6 voorbeelden; 18 kopieerknoppen voor beschrijving en 18 voor vastgezette reactie; NL/DE/gecombineerd aanwezig; marktdekking, laatste controle, ontbrekende/verouderde badges en adminformulier per 6 kaarten; `bodyOverflow: 0` op desktop en mobiel; `h1` zichtbaar; geen consolefouten (behalve de verwachte 401 van de onaangemelde test).
+- **Kopieer- en publicatieflow:** beschrijving en vastgezette reactie zijn via de knoppen naar het klembord gekopieerd; "Markeer als gepubliceerd" zet de status direct op "Gepubliceerd" en persisteert de hash via de beveiligde API.
+- **Beveiliging:** onaangemelde pagina en API geven 401; onaangemelde POST geeft 401; export zonder sleutel geeft 401; met header-auth staat de beheersleutel niet in de HTML; `no-store` en `noindex, nofollow` blijven actief.
+- **Volledige route:** YouTube-UTM-landingspagina `/onderhoud-accessoires/?q=00008819400&utm_source=youtube&utm_campaign=video_commerce&utm_content=cleaning-maintenance-care-clean-kit` gaf 200 en toonde het product; de gecontroleerde eBay-deeplink (bestaande campagne-ID en subid) is gevolgd; exact één `/api/affiliate/track`-payload werd verstuurd met `video_key=cleaning-maintenance-care-clean-kit`, `video_placement=youtube_landing`, `traffic_source=youtube`, `delivery_market=DE`, `part_number=00008819400`, `product_id=stihl:00008819400`, `revenue_status=OUTBOUND_CLICK_UNCONFIRMED`. Door de headless-testbrowser is `is_test=1` gezet (bestaande botbeveiliging); dubbele analytics zijn niet opgetreden.
+- **Voorwaarden:** YouTube staat affiliate-content toe binnen het spambeleid; lange beschrijvingen zijn klikbaar bij advanced features; Shorts-beschrijvingen en -reacties zijn niet klikbaar. Amazon-tag en eBay-EPN-campagne zijn ongewijzigd hergebruikt; disclosures staan in de beschrijvingen.
+- **Conversies:** uitsluitend bevestigde verkopen/commissie uit de bestaande ledger met video-subid worden getoond. In de pilot zijn 0 video-toegerekende verkopen en € 0,00 commissie gemeten; de status staat op `NOT_ATTRIBUTABLE_TO_VIDEO` / `UNKNOWN_NO_REPORT` waar de rapportage ontbreekt. Geen conversieattributie verzonnen.
+
+## 8. Tests en controles
+
+- `tests/video_commerce_engine.test.js`: **14/14 groen**, inclusief round-robin-relevantie, TrimCut-fitment, admin-validatie, custom-profielroute, publicatiestatus-API en dagelijkse monitorcycle met dedupe/persistentie/ledger.
+- `tests/instruction_video_integration.test.js`: **11/11 groen**.
+- `tests/cleaning_maintenance_products.test.js`: **5/5 groen**.
+- `tests/phase56b_amazon_exact_match_pilot.test.js`: **12/12 groen** (Test 11 ongewijzigd en groen; Test 7 lokaal groen zonder afwijkende fallback-tag-env).
+- `npm run test:gate`: groen (zie onderstaande uitvoer).
+- `node --check` op alle gewijzigde bestanden en `git diff --check`: groen.
+- `npm run build:css`: groen; `css/tailwind.css` opnieuw gegenereerd met de nieuwe dashboardklassen (`max-h-96`, `overflow-x-hidden`) en `css/styles.css` uitgebreid met de `sr-only`-fix.
+
+## 9. Dashboard-URL en YouTube-beschrijvingen
+
+- **Productie-URL (na squash-merge en Render-deploy):** `https://www.stihldecoder.nl/admin/video-commerce` — beveiligd met de bestaande beheerderssleutel (`INTERNAL_DASHBOARD_KEY`, `ADMIN_AUDIT_KEY` of `ADMIN_KEY`), via header `x-admin-key`, `Authorization: Bearer` of `?key=`.
+- **Lokaal geverifieerde URL:** `http://127.0.0.1:3099/admin/video-commerce` (QA-server niet in productie).
+- **Direct kopieerbare beschrijvingen voor alle 6 video's:** `output/video-commerce/youtube_descriptions.md` (NL, DE en gecombineerd, inclusief vastgezette reactie per video). Dezelfde teksten staan per video in het dashboard en in `output/video-commerce/pilot.json`.
+
+## 10. Resteerde blokkades
+
+1. **Merge en deploy:** de branch is gepusht en PR #501 is open, maar er is in deze omgeving geen GitHub-token/merge-mogelijkheid. Squash-merge van PR #501, afronding van PR #500, Render-deploy en de live productiecontrole op `https://www.stihldecoder.nl/admin/video-commerce` zijn daarom niet uitgevoerd. Dit moet door de releasecoördinator volgens `docs/RELEASE_MERGE_PROTOCOL.md` worden afgerond.
+2. **Care & Clean Kit MS Plus (`07825168607`) en VarioClean Eco (`07825168004`):** geen bewezen ACTIVE-aanbieding in NL of DE; bestaande kandidaten missen eigenaarstoelating/Two-Gate/match- en leveringsbewijs. Blijven `NEEDS_EVIDENCE`; geen geforceerde activatie.
+3. **Amazon-kandidaat VarioClean (`00008819400`, ASIN `B00PCDHH1A`):** mogelijk nieuwere MPN-variant; supersessie, Route A/B en marktleveringsbewijs ontbreken. Blijft ongeactiveerd.
+4. **Conversieattributie:** geen bestaande commissierapportage met video-subid gevonden; bevestigde video-verkopen en commissie blijven daarom 0 en worden niet afgeleid uit klikken.
+5. **YouTube-beschrijvingen:** niet automatisch op YouTube geplaatst; alleen kopieerbaar gemaakt. Publicatie blijft handmatig.

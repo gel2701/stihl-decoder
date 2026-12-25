@@ -1,0 +1,691 @@
+{
+  "schema_version": "wave10j-run-recovery-analysis-v1",
+  "generated_at": "2026-12-24T23:42:58.577Z",
+  "methodology": {
+    "baseline": "eigen uitgangssituatie per run: data/affiliate/ebay_offers.json op de head_sha van die run",
+    "artifact": "data/affiliate/ebay_offers.json uit dual-market-report-<run_id>",
+    "production_store_reference": "data/affiliate/ebay_offers.json op main cd1ac8253c10ca74c68f990e537ad5265d155f26 (12.794 ACTIVE) plus actuele productie-API",
+    "dedupe": "part_number|item_id|marketplace",
+    "evidence_rule": "nieuwste geldige bewijsvoering wint per land; nooit downgrade van nieuwere bevestiging of bewijs"
+  },
+  "main_store_reference": {
+    "count": 12794,
+    "metrics": {
+      "total": 12794,
+      "active": 12794
+    },
+    "parts": {
+      "nl": 4582,
+      "de": 3247,
+      "any": 5357,
+      "both": 1966
+    }
+  },
+  "runs": [
+    {
+      "run_id": "50082599021",
+      "window_start_utc": null,
+      "baseline_count": 11285,
+      "artifact_count": 11309,
+      "baseline_parts": {
+        "nl": 4090,
+        "de": 2519,
+        "any": 4243,
+        "both": 1864
+      },
+      "artifact_parts": {
+        "nl": 4090,
+        "de": 2527,
+        "any": 4243,
+        "both": 1875
+      },
+      "added_count": 24,
+      "added_active": 24,
+      "added_by_marketplace": {
+        "EBAY_DE": 24
+      },
+      "added_unique_parts": 23,
+      "removed_count": 0,
+      "changed_count": 636,
+      "changed_fields": {
+        "shipping_evidence_de": 615,
+        "last_shipping_verified_de": 615,
+        "shipping_cost_de": 257,
+        "affiliate_url_de": 66,
+        "ships_to_de": 32,
+        "shipping_status_de": 22,
+        "shipping_destinations_de": 32,
+        "de_activation": 21
+      },
+      "shipping": {
+        "nlNewlyConfirmed": 0,
+        "deNewlyConfirmed": 22,
+        "nlUpgradedNewer": 0,
+        "deUpgradedNewer": 593,
+        "nlDowngradeRisk": 0,
+        "deDowngradeRisk": 0,
+        "samplesDeNew": [
+          "11181490600|v1|304346065113|0|EBAY_NL",
+          "11181490600|v1|257607969628|0|EBAY_NL",
+          "11251490601|v1|236590187965|0|EBAY_NL",
+          "11216402001|v1|147597731924|0|EBAY_NL",
+          "00004051007|v1|267693068892|0|EBAY_NL"
+        ],
+        "deUpgradedSamples": [
+          {
+            "key": "00006421234|v1|136405265840|0|EBAY_NL",
+            "prev": "2026-12-13T14:29:43.296Z",
+            "art": "2026-12-17T15:01:55.787Z"
+          },
+          {
+            "key": "00006421234|v1|317981349513|0|EBAY_NL",
+            "prev": "2026-12-16T09:19:53.875Z",
+            "art": "2026-12-17T15:01:24.252Z"
+          },
+          {
+            "key": "11176403800|v1|136405267654|0|EBAY_NL",
+            "prev": "2026-12-13T14:29:43.296Z",
+            "art": "2026-12-17T15:01:55.787Z"
+          },
+          {
+            "key": "11176403800|v1|234952210222|0|EBAY_NL",
+            "prev": "2026-12-16T09:20:25.214Z",
+            "art": "2026-12-17T15:02:03.845Z"
+          },
+          {
+            "key": "00006421236|v1|317981322139|0|EBAY_NL",
+            "prev": "2026-12-16T09:19:53.875Z",
+            "art": "2026-12-17T15:01:24.252Z"
+          }
+        ]
+      }
+    },
+    {
+      "run_id": "50265779220",
+      "window_start_utc": null,
+      "baseline_count": 11379,
+      "artifact_count": 11401,
+      "baseline_parts": {
+        "nl": 4110,
+        "de": 2611,
+        "any": 4336,
+        "both": 1883
+      },
+      "artifact_parts": {
+        "nl": 4110,
+        "de": 2617,
+        "any": 4336,
+        "both": 1892
+      },
+      "added_count": 22,
+      "added_active": 22,
+      "added_by_marketplace": {
+        "EBAY_DE": 22
+      },
+      "added_unique_parts": 21,
+      "removed_count": 0,
+      "changed_count": 651,
+      "changed_fields": {
+        "shipping_evidence_de": 630,
+        "last_shipping_verified_de": 630,
+        "shipping_cost_de": 196,
+        "affiliate_url_de": 69,
+        "ships_to_de": 38,
+        "shipping_status_de": 26,
+        "shipping_destinations_de": 38,
+        "de_activation": 21
+      },
+      "shipping": {
+        "nlNewlyConfirmed": 0,
+        "deNewlyConfirmed": 26,
+        "nlUpgradedNewer": 0,
+        "deUpgradedNewer": 604,
+        "nlDowngradeRisk": 0,
+        "deDowngradeRisk": 0,
+        "samplesDeNew": [
+          "11181490600|v1|304346065113|0|EBAY_NL",
+          "11181490600|v1|257607969628|0|EBAY_NL",
+          "11216402001|v1|147597731924|0|EBAY_NL",
+          "90223411300|v1|136815807193|0|EBAY_NL",
+          "00004051007|v1|267693068892|0|EBAY_NL"
+        ],
+        "deUpgradedSamples": [
+          {
+            "key": "00006421234|v1|136405265840|0|EBAY_NL",
+            "prev": "2026-12-13T14:29:43.296Z",
+            "art": "2026-12-18T09:25:35.256Z"
+          },
+          {
+            "key": "00006421234|v1|317981349513|0|EBAY_NL",
+            "prev": "2026-12-16T09:19:53.875Z",
+            "art": "2026-12-18T09:25:03.973Z"
+          },
+          {
+            "key": "00006421234|v1|306866504895|0|EBAY_NL",
+            "prev": "2026-12-13T00:17:28.426Z",
+            "art": "2026-12-18T09:26:16.414Z"
+          },
+          {
+            "key": "11176403800|v1|136405267654|0|EBAY_NL",
+            "prev": "2026-12-13T14:29:43.296Z",
+            "art": "2026-12-18T09:25:34.164Z"
+          },
+          {
+            "key": "11176403800|v1|234952210222|0|EBAY_NL",
+            "prev": "2026-12-16T09:20:25.214Z",
+            "art": "2026-12-18T09:25:42.347Z"
+          }
+        ]
+      }
+    },
+    {
+      "run_id": "50477106541",
+      "window_start_utc": null,
+      "baseline_count": 11379,
+      "artifact_count": 11403,
+      "baseline_parts": {
+        "nl": 4110,
+        "de": 2611,
+        "any": 4336,
+        "both": 1883
+      },
+      "artifact_parts": {
+        "nl": 4110,
+        "de": 2619,
+        "any": 4336,
+        "both": 1894
+      },
+      "added_count": 24,
+      "added_active": 24,
+      "added_by_marketplace": {
+        "EBAY_DE": 24
+      },
+      "added_unique_parts": 23,
+      "removed_count": 0,
+      "changed_count": 665,
+      "changed_fields": {
+        "shipping_evidence_de": 644,
+        "last_shipping_verified_de": 644,
+        "shipping_cost_de": 278,
+        "affiliate_url_de": 93,
+        "ships_to_de": 53,
+        "shipping_status_de": 41,
+        "shipping_destinations_de": 53,
+        "affiliate_url": 5,
+        "item_url": 5,
+        "itemAffiliateWebUrl": 5,
+        "last_shipping_verified_nl": 5,
+        "affiliate_url_nl": 5,
+        "cross_market_source_marketplace": 5,
+        "de_activation": 21
+      },
+      "shipping": {
+        "nlNewlyConfirmed": 0,
+        "deNewlyConfirmed": 41,
+        "nlUpgradedNewer": 5,
+        "deUpgradedNewer": 603,
+        "nlDowngradeRisk": 0,
+        "deDowngradeRisk": 0,
+        "samplesDeNew": [
+          "00003503503|v1|198755895584|0|EBAY_NL",
+          "11181490600|v1|304346065113|0|EBAY_NL",
+          "11181490600|v1|257607969628|0|EBAY_NL",
+          "11416401700|v1|267693068660|0|EBAY_NL",
+          "11216402001|v1|147597731924|0|EBAY_NL"
+        ],
+        "deUpgradedSamples": [
+          {
+            "key": "00006421234|v1|136405265840|0|EBAY_NL",
+            "prev": "2026-12-13T14:29:43.296Z",
+            "art": "2026-12-19T10:38:40.997Z"
+          },
+          {
+            "key": "00006421234|v1|317981349513|0|EBAY_NL",
+            "prev": "2026-12-16T09:19:53.875Z",
+            "art": "2026-12-19T10:38:09.700Z"
+          },
+          {
+            "key": "00006421234|v1|306866504895|0|EBAY_NL",
+            "prev": "2026-12-13T00:17:28.426Z",
+            "art": "2026-12-19T10:39:22.555Z"
+          },
+          {
+            "key": "11176403800|v1|136405267654|0|EBAY_NL",
+            "prev": "2026-12-13T14:29:43.296Z",
+            "art": "2026-12-19T10:38:40.026Z"
+          },
+          {
+            "key": "11176403800|v1|234952210222|0|EBAY_NL",
+            "prev": "2026-12-16T09:20:25.214Z",
+            "art": "2026-12-19T10:38:48.414Z"
+          }
+        ]
+      }
+    },
+    {
+      "run_id": "50636552915",
+      "window_start_utc": null,
+      "baseline_count": 11381,
+      "artifact_count": 11401,
+      "baseline_parts": {
+        "nl": 4110,
+        "de": 2613,
+        "any": 4338,
+        "both": 1883
+      },
+      "artifact_parts": {
+        "nl": 4110,
+        "de": 2622,
+        "any": 4338,
+        "both": 1895
+      },
+      "added_count": 20,
+      "added_active": 20,
+      "added_by_marketplace": {
+        "EBAY_DE": 20
+      },
+      "added_unique_parts": 19,
+      "removed_count": 0,
+      "changed_count": 569,
+      "changed_fields": {
+        "shipping_evidence_de": 487,
+        "last_shipping_verified_de": 487,
+        "shipping_cost_de": 125,
+        "affiliate_url_de": 62,
+        "ships_to_de": 41,
+        "shipping_status_de": 34,
+        "shipping_destinations_de": 41,
+        "de_activation": 82
+      },
+      "shipping": {
+        "nlNewlyConfirmed": 0,
+        "deNewlyConfirmed": 34,
+        "nlUpgradedNewer": 0,
+        "deUpgradedNewer": 453,
+        "nlDowngradeRisk": 0,
+        "deDowngradeRisk": 0,
+        "samplesDeNew": [
+          "11181490600|v1|304346065113|0|EBAY_NL",
+          "11181490600|v1|257607969628|0|EBAY_NL",
+          "11416401700|v1|267693068660|0|EBAY_NL",
+          "11216402001|v1|147597731924|0|EBAY_NL",
+          "11471602000|v1|257553487509|0|EBAY_NL"
+        ],
+        "deUpgradedSamples": [
+          {
+            "key": "00006421234|v1|136405265840|0|EBAY_NL",
+            "prev": "2026-12-13T14:29:43.296Z",
+            "art": "2026-12-20T14:21:02.384Z"
+          },
+          {
+            "key": "00006421234|v1|317981349513|0|EBAY_NL",
+            "prev": "2026-12-16T09:19:53.875Z",
+            "art": "2026-12-20T14:20:35.232Z"
+          },
+          {
+            "key": "00006421234|v1|306866504895|0|EBAY_NL",
+            "prev": "2026-12-13T00:17:28.426Z",
+            "art": "2026-12-20T14:21:44.847Z"
+          },
+          {
+            "key": "11176403800|v1|136405267654|0|EBAY_NL",
+            "prev": "2026-12-13T14:29:43.296Z",
+            "art": "2026-12-20T14:21:02.384Z"
+          },
+          {
+            "key": "11176403800|v1|234952210222|0|EBAY_NL",
+            "prev": "2026-12-16T09:20:25.214Z",
+            "art": "2026-12-20T14:21:10.652Z"
+          }
+        ]
+      }
+    },
+    {
+      "run_id": "50762641525",
+      "window_start_utc": null,
+      "baseline_count": 12045,
+      "artifact_count": 12064,
+      "baseline_parts": {
+        "nl": 4412,
+        "de": 2843,
+        "any": 4845,
+        "both": 1907
+      },
+      "artifact_parts": {
+        "nl": 4412,
+        "de": 2854,
+        "any": 4845,
+        "both": 1920
+      },
+      "added_count": 19,
+      "added_active": 19,
+      "added_by_marketplace": {
+        "EBAY_DE": 19
+      },
+      "added_unique_parts": 18,
+      "removed_count": 0,
+      "changed_count": 585,
+      "changed_fields": {
+        "shipping_evidence_de": 503,
+        "last_shipping_verified_de": 503,
+        "shipping_cost_de": 139,
+        "affiliate_url_de": 74,
+        "ships_to_de": 55,
+        "shipping_status_de": 48,
+        "shipping_destinations_de": 55,
+        "de_activation": 82,
+        "brand": 2,
+        "shipping_cost_nl": 1,
+        "last_shipping_verified_nl": 2,
+        "affiliate_url_nl": 2,
+        "cross_market_source_marketplace": 2,
+        "item_price": 1
+      },
+      "shipping": {
+        "nlNewlyConfirmed": 0,
+        "deNewlyConfirmed": 48,
+        "nlUpgradedNewer": 2,
+        "deUpgradedNewer": 455,
+        "nlDowngradeRisk": 0,
+        "deDowngradeRisk": 0,
+        "samplesDeNew": [
+          "11181490600|v1|304346065113|0|EBAY_NL",
+          "11181490600|v1|257607969628|0|EBAY_NL",
+          "41400292300|v1|257553487661|0|EBAY_NL",
+          "11416401700|v1|267693068660|0|EBAY_NL",
+          "11236402007|v1|278066428580|0|EBAY_NL"
+        ],
+        "deUpgradedSamples": [
+          {
+            "key": "00006421234|v1|136405265840|0|EBAY_NL",
+            "prev": "2026-12-13T14:29:43.296Z",
+            "art": "2026-12-21T08:44:34.901Z"
+          },
+          {
+            "key": "00006421234|v1|317981349513|0|EBAY_NL",
+            "prev": "2026-12-16T09:19:53.875Z",
+            "art": "2026-12-21T08:44:07.516Z"
+          },
+          {
+            "key": "00006421234|v1|306866504895|0|EBAY_NL",
+            "prev": "2026-12-13T00:17:28.426Z",
+            "art": "2026-12-21T08:45:17.138Z"
+          },
+          {
+            "key": "11176403800|v1|136405267654|0|EBAY_NL",
+            "prev": "2026-12-13T14:29:43.296Z",
+            "art": "2026-12-21T08:44:34.901Z"
+          },
+          {
+            "key": "11176403800|v1|234952210222|0|EBAY_NL",
+            "prev": "2026-12-16T09:20:25.214Z",
+            "art": "2026-12-21T08:44:43.246Z"
+          }
+        ]
+      }
+    },
+    {
+      "run_id": "51099797347",
+      "window_start_utc": null,
+      "baseline_count": 12045,
+      "artifact_count": 12064,
+      "baseline_parts": {
+        "nl": 4412,
+        "de": 2843,
+        "any": 4845,
+        "both": 1907
+      },
+      "artifact_parts": {
+        "nl": 4412,
+        "de": 2853,
+        "any": 4845,
+        "both": 1920
+      },
+      "added_count": 19,
+      "added_active": 19,
+      "added_by_marketplace": {
+        "EBAY_DE": 19
+      },
+      "added_unique_parts": 18,
+      "removed_count": 0,
+      "changed_count": 581,
+      "changed_fields": {
+        "shipping_evidence_de": 499,
+        "last_shipping_verified_de": 499,
+        "affiliate_url_de": 70,
+        "shipping_cost_de": 61,
+        "ships_to_de": 52,
+        "shipping_status_de": 46,
+        "shipping_destinations_de": 52,
+        "de_activation": 82,
+        "brand": 2,
+        "shipping_cost_nl": 1,
+        "last_shipping_verified_nl": 2,
+        "affiliate_url_nl": 2,
+        "cross_market_source_marketplace": 2,
+        "item_price": 1
+      },
+      "shipping": {
+        "nlNewlyConfirmed": 0,
+        "deNewlyConfirmed": 46,
+        "nlUpgradedNewer": 2,
+        "deUpgradedNewer": 453,
+        "nlDowngradeRisk": 0,
+        "deDowngradeRisk": 0,
+        "samplesDeNew": [
+          "11181490600|v1|304346065113|0|EBAY_NL",
+          "11181490600|v1|257607969628|0|EBAY_NL",
+          "11416401700|v1|267693068660|0|EBAY_NL",
+          "11236402007|v1|278066428580|0|EBAY_NL",
+          "11216402001|v1|147597731924|0|EBAY_NL"
+        ],
+        "deUpgradedSamples": [
+          {
+            "key": "00006421234|v1|136405265840|0|EBAY_NL",
+            "prev": "2026-12-13T14:29:43.296Z",
+            "art": "2026-12-22T15:46:30.639Z"
+          },
+          {
+            "key": "00006421234|v1|317981349513|0|EBAY_NL",
+            "prev": "2026-12-16T09:19:53.875Z",
+            "art": "2026-12-22T15:46:03.277Z"
+          },
+          {
+            "key": "00006421234|v1|306866504895|0|EBAY_NL",
+            "prev": "2026-12-13T00:17:28.426Z",
+            "art": "2026-12-22T15:47:13.216Z"
+          },
+          {
+            "key": "11176403800|v1|136405267654|0|EBAY_NL",
+            "prev": "2026-12-13T14:29:43.296Z",
+            "art": "2026-12-22T15:46:30.639Z"
+          },
+          {
+            "key": "11176403800|v1|234952210222|0|EBAY_NL",
+            "prev": "2026-12-16T09:20:25.214Z",
+            "art": "2026-12-22T15:46:39.011Z"
+          }
+        ]
+      }
+    },
+    {
+      "run_id": "51288684707",
+      "window_start_utc": null,
+      "baseline_count": 12298,
+      "artifact_count": 12320,
+      "baseline_parts": {
+        "nl": 4433,
+        "de": 3048,
+        "any": 5050,
+        "both": 1928
+      },
+      "artifact_parts": {
+        "nl": 4433,
+        "de": 3058,
+        "any": 5050,
+        "both": 1941
+      },
+      "added_count": 22,
+      "added_active": 22,
+      "added_by_marketplace": {
+        "EBAY_DE": 22
+      },
+      "added_unique_parts": 21,
+      "removed_count": 0,
+      "changed_count": 596,
+      "changed_fields": {
+        "shipping_evidence_de": 516,
+        "last_shipping_verified_de": 516,
+        "shipping_cost_de": 147,
+        "affiliate_url_de": 71,
+        "ships_to_de": 53,
+        "shipping_status_de": 44,
+        "shipping_destinations_de": 53,
+        "de_activation": 80,
+        "brand": 2,
+        "shipping_cost_nl": 1,
+        "last_shipping_verified_nl": 2,
+        "affiliate_url_nl": 2,
+        "cross_market_source_marketplace": 2,
+        "item_price": 1
+      },
+      "shipping": {
+        "nlNewlyConfirmed": 0,
+        "deNewlyConfirmed": 44,
+        "nlUpgradedNewer": 2,
+        "deUpgradedNewer": 472,
+        "nlDowngradeRisk": 0,
+        "deDowngradeRisk": 0,
+        "samplesDeNew": [
+          "11181490600|v1|304346065113|0|EBAY_NL",
+          "11181490600|v1|257607969628|0|EBAY_NL",
+          "11416401700|v1|267693068660|0|EBAY_NL",
+          "11216402001|v1|147597731924|0|EBAY_NL",
+          "11471602000|v1|257553487509|0|EBAY_NL"
+        ],
+        "deUpgradedSamples": [
+          {
+            "key": "00006421234|v1|136405265840|0|EBAY_NL",
+            "prev": "2026-12-13T14:29:43.296Z",
+            "art": "2026-12-23T08:40:25.879Z"
+          },
+          {
+            "key": "00006421234|v1|317981349513|0|EBAY_NL",
+            "prev": "2026-12-16T09:19:53.875Z",
+            "art": "2026-12-23T08:39:58.424Z"
+          },
+          {
+            "key": "00006421234|v1|306866504895|0|EBAY_NL",
+            "prev": "2026-12-13T00:17:28.426Z",
+            "art": "2026-12-23T08:41:08.377Z"
+          },
+          {
+            "key": "11176403800|v1|136405267654|0|EBAY_NL",
+            "prev": "2026-12-13T14:29:43.296Z",
+            "art": "2026-12-23T08:40:25.879Z"
+          },
+          {
+            "key": "11176403800|v1|234952210222|0|EBAY_NL",
+            "prev": "2026-12-16T09:20:25.214Z",
+            "art": "2026-12-23T08:40:34.184Z"
+          }
+        ]
+      }
+    },
+    {
+      "run_id": "51547521458",
+      "window_start_utc": null,
+      "baseline_count": 12705,
+      "artifact_count": 12724,
+      "baseline_parts": {
+        "nl": 4570,
+        "de": 3194,
+        "any": 5304,
+        "both": 1955
+      },
+      "artifact_parts": {
+        "nl": 4570,
+        "de": 3204,
+        "any": 5304,
+        "both": 1969
+      },
+      "added_count": 19,
+      "added_active": 19,
+      "added_by_marketplace": {
+        "EBAY_DE": 19
+      },
+      "added_unique_parts": 18,
+      "removed_count": 0,
+      "changed_count": 588,
+      "changed_fields": {
+        "shipping_evidence_de": 506,
+        "last_shipping_verified_de": 506,
+        "shipping_cost_de": 142,
+        "affiliate_url_de": 79,
+        "ships_to_de": 60,
+        "shipping_status_de": 51,
+        "shipping_destinations_de": 60,
+        "de_activation": 82,
+        "brand": 2,
+        "shipping_cost_nl": 2,
+        "last_shipping_verified_nl": 4,
+        "affiliate_url_nl": 4,
+        "cross_market_source_marketplace": 4,
+        "item_price": 1,
+        "affiliate_url": 2,
+        "item_url": 2,
+        "itemAffiliateWebUrl": 2
+      },
+      "shipping": {
+        "nlNewlyConfirmed": 0,
+        "deNewlyConfirmed": 51,
+        "nlUpgradedNewer": 2,
+        "deUpgradedNewer": 455,
+        "nlDowngradeRisk": 2,
+        "deDowngradeRisk": 0,
+        "samplesDeNew": [
+          "11181490600|v1|304346065113|0|EBAY_NL",
+          "11181490600|v1|257607969628|0|EBAY_NL",
+          "11416401700|v1|267693068660|0|EBAY_NL",
+          "11236402007|v1|278066428580|0|EBAY_NL",
+          "11216402001|v1|147597731924|0|EBAY_NL"
+        ],
+        "deUpgradedSamples": [
+          {
+            "key": "00006421234|v1|136405265840|0|EBAY_NL",
+            "prev": "2026-12-13T14:29:43.296Z",
+            "art": "2026-12-24T08:40:59.662Z"
+          },
+          {
+            "key": "00006421234|v1|317981349513|0|EBAY_NL",
+            "prev": "2026-12-16T09:19:53.875Z",
+            "art": "2026-12-24T08:40:40.840Z"
+          },
+          {
+            "key": "00006421234|v1|306866504895|0|EBAY_NL",
+            "prev": "2026-12-13T00:17:28.426Z",
+            "art": "2026-12-24T08:41:50.428Z"
+          },
+          {
+            "key": "11176403800|v1|136405267654|0|EBAY_NL",
+            "prev": "2026-12-13T14:29:43.296Z",
+            "art": "2026-12-24T08:40:59.662Z"
+          },
+          {
+            "key": "11176403800|v1|234952210222|0|EBAY_NL",
+            "prev": "2026-12-16T09:20:25.214Z",
+            "art": "2026-12-24T08:41:17.191Z"
+          }
+        ]
+      }
+    }
+  ],
+  "run_count": 8,
+  "total_raw_added_over_runs": 169,
+  "total_changed_over_runs": 4871,
+  "failures_verified": {
+    "reason": "FAILED_BEFORE_PUBLICATION",
+    "live_api_calls": null,
+    "note": "Alle acht runs faalden vóór publicatie; API-verbruik van die runs is onbekend en als null vastgelegd, niet als 0."
+  }
+}

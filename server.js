@@ -142,6 +142,18 @@ import { collectDatabaseMonitorStats, collectBuyablePartsSnapshot, collectPartsW
 import { renderDatabaseMonitorHtml } from './src/components/DatabaseMonitorTemplate.js';
 import { buildVideoCommerceDashboard } from './src/video/VideoCommerceDashboard.js';
 import {
+  getVideoCommerceEntry,
+  listVideoCommerceEntries,
+  registerCustomVideoProfile,
+  validateVideoProfileInput
+} from './src/video/VideoCommerceRegistry.js';
+import { resolveVideoProducts } from './src/video/VideoProductResolver.js';
+import { generateYouTubeDescriptions } from './src/video/YouTubeDescriptionGenerator.js';
+import {
+  getVideoDescriptionStatePath,
+  recordDescriptionState
+} from './src/video/VideoProfileStore.js';
+import {
   VIDEO_COMMERCE_DASHBOARD_PATH,
   buildVideoCommerceCsv,
   renderVideoCommerceAuthGateHtml,
@@ -2613,7 +2625,9 @@ const server = http.createServer(async (req, res) => {
   if (
     normalizedInternalPath === VIDEO_COMMERCE_DASHBOARD_PATH ||
     normalizedInternalPath === '/api/admin/video-commerce/data' ||
-    normalizedInternalPath === '/api/admin/video-commerce/export.json'
+    normalizedInternalPath === '/api/admin/video-commerce/export.json' ||
+    normalizedInternalPath === '/api/admin/video-commerce/videos' ||
+    normalizedInternalPath === '/api/admin/video-commerce/description-state'
   ) {
     const expectedKey = process.env.INTERNAL_DASHBOARD_KEY || process.env.ADMIN_AUDIT_KEY || process.env.ADMIN_KEY || '';
     const authHeader = req.headers['authorization'] || '';
@@ -2646,6 +2660,101 @@ const server = http.createServer(async (req, res) => {
         : renderVideoCommerceAuthGateHtml({ statusCode: 401, message: 'Beheerdersauthenticatie vereist voor het Video Commerce Dashboard.' }));
       return;
     }
+    if (normalizedInternalPath === '/api/admin/video-commerce/videos') {
+      if (req.method === 'GET') {
+        res.writeHead(200, { ...noStoreHeaders, 'Content-Type': 'application/json; charset=UTF-8' });
+        res.end(JSON.stringify({ videos: listVideoCommerceEntries() }));
+        return;
+      }
+      if (req.method !== 'POST') {
+        res.writeHead(405, { ...noStoreHeaders, 'Content-Type': 'application/json; charset=UTF-8' });
+        res.end(JSON.stringify({ error: 'Methode niet toegestaan.' }));
+        return;
+      }
+      const bodyObj = await readJsonBody(req, res);
+      if (bodyObj === null) return;
+      const validation = validateVideoProfileInput(bodyObj);
+      if (!validation.valid) {
+        res.writeHead(400, { ...noStoreHeaders, 'Content-Type': 'application/json; charset=UTF-8' });
+        res.end(JSON.stringify({ ok: false, errors: validation.errors }));
+        return;
+      }
+      const existing = getVideoCommerceEntry(validation.profile.videoKey);
+      if (existing && existing.registered) {
+        res.writeHead(409, { ...noStoreHeaders, 'Content-Type': 'application/json; charset=UTF-8' });
+        res.end(JSON.stringify({ ok: false, error: 'Deze video_key bestaat al in de centrale registry.' }));
+        return;
+      }
+      // Confirm the YouTube ID and channel before registering. Can be skipped
+      // only by an explicit verify_oembed=false for offline tests.
+      if (bodyObj.verify_oembed !== false) {
+        let oembed = null;
+        try {
+          const oembedUrl = `https://www.youtube.com/oembed?url=${encodeURIComponent(`https://www.youtube.com/watch?v=${validation.profile.youtubeId}`)}&format=json`;
+          const response = await fetch(oembedUrl, { signal: AbortSignal.timeout(8000) });
+          if (response.ok) oembed = await response.json();
+        } catch {
+          oembed = null;
+        }
+        if (!oembed || !oembed.title) {
+          res.writeHead(422, { ...noStoreHeaders, 'Content-Type': 'application/json; charset=UTF-8' });
+          res.end(JSON.stringify({ ok: false, error: 'YouTube-ID niet bevestigd via openbare oEmbed-controle.' }));
+          return;
+        }
+        if (!/stihldecoder/i.test(String(oembed.author_name || ''))) {
+          res.writeHead(422, { ...noStoreHeaders, 'Content-Type': 'application/json; charset=UTF-8' });
+          res.end(JSON.stringify({ ok: false, error: 'Video hoort niet bij het bevestigde STIHLDecoder-kanaal.' }));
+          return;
+        }
+        validation.profile.verifiedMetadata = {
+          source: `YouTube oEmbed: ${oembed.title} (${oembed.author_name})`,
+          verified_on: new Date().toISOString().slice(0, 10)
+        };
+        if (!validation.profile.customTitle) {
+          validation.profile.title = { nl: validation.profile.title.nl || oembed.title, de: validation.profile.title.de || validation.profile.title.nl || oembed.title };
+        }
+      }
+      const registered = registerCustomVideoProfile(validation.profile);
+      res.writeHead(201, { ...noStoreHeaders, 'Content-Type': 'application/json; charset=UTF-8' });
+      res.end(JSON.stringify({ ok: true, video: registered }));
+      return;
+    }
+
+    if (normalizedInternalPath === '/api/admin/video-commerce/description-state') {
+      if (req.method !== 'POST') {
+        res.writeHead(405, { ...noStoreHeaders, 'Content-Type': 'application/json; charset=UTF-8' });
+        res.end(JSON.stringify({ error: 'Methode niet toegestaan.' }));
+        return;
+      }
+      const bodyObj = await readJsonBody(req, res);
+      if (bodyObj === null) return;
+      const videoKey = String(bodyObj.video_key || '').trim();
+      const locale = String(bodyObj.locale || '').trim().toLowerCase();
+      const kind = bodyObj.kind === 'exported' ? 'exported' : 'published';
+      if (!videoKey || !['nl', 'de', 'combined'].includes(locale)) {
+        res.writeHead(400, { ...noStoreHeaders, 'Content-Type': 'application/json; charset=UTF-8' });
+        res.end(JSON.stringify({ ok: false, error: 'video_key en locale (nl, de, combined) zijn verplicht.' }));
+        return;
+      }
+      const resolved = resolveVideoProducts({ videoKey });
+      if (!resolved) {
+        res.writeHead(404, { ...noStoreHeaders, 'Content-Type': 'application/json; charset=UTF-8' });
+        res.end(JSON.stringify({ ok: false, error: 'Video niet gevonden in de centrale registry.' }));
+        return;
+      }
+      const description = generateYouTubeDescriptions(resolved, { locale });
+      const state = recordDescriptionState({
+        videoKey,
+        locale,
+        hash: description.description_hash,
+        kind,
+        note: bodyObj.note ? String(bodyObj.note).slice(0, 200) : null
+      }, { filePath: getVideoDescriptionStatePath() });
+      res.writeHead(200, { ...noStoreHeaders, 'Content-Type': 'application/json; charset=UTF-8' });
+      res.end(JSON.stringify({ ok: true, video_key: videoKey, locale, kind, hash: description.description_hash, state: state.videos?.[videoKey]?.[locale] || null }));
+      return;
+    }
+
     if (req.method !== 'GET') {
       res.writeHead(405, { ...noStoreHeaders, 'Content-Type': 'application/json; charset=UTF-8' });
       res.end(JSON.stringify({ error: 'Methode niet toegestaan.' }));
@@ -3501,6 +3610,15 @@ function startEbayDailyDispatchScheduler() {
 }
 
 startEbayDailyDispatchScheduler();
+
+// Video Commerce daily monitor: runs inside this existing web service, reuses
+// the existing affiliate stores (no external API calls) and stores snapshots
+// and state on the persistent disk. Off in tests, on by default in production.
+if (process.env.NODE_ENV !== 'test') {
+  import('./src/video/VideoCommerceMonitorScheduler.js')
+    .then(({ startVideoCommerceMonitorScheduler }) => startVideoCommerceMonitorScheduler({ env: process.env }))
+    .catch(error => console.error('[video-commerce-monitor] scheduler start failed:', error.message));
+}
 
 // Clarity Data Export uses the existing Render persistent disk and token; no
 // new paid worker, browser recording access, or affiliate-engine modifications.

@@ -751,7 +751,8 @@ test('HTTP pages: every required placement appears once, NL and DE, with working
     assert.ok(analyticsSource.includes('serial_search_after_video: true'));
     assert.ok(analyticsSource.includes('part_search_after_video: true'));
     assert.ok(analyticsSource.includes('activeInstructionVideoContext'));
-    assert.ok(analyticsSource.includes('after_video: videoContext ? true : undefined'));
+    assert.ok(analyticsSource.includes("after_video: videoContext && videoContext.after_video === true ? true : undefined"))
+    assert.ok(analyticsSource.includes('landingVideoContext'), 'YouTube UTM landing context must feed affiliate click attribution');
 
     const intentSource = fs.readFileSync(path.join(rootDir, 'src/components/IntentPageTemplate.js'), 'utf8');
     assert.ok(intentSource.includes('data-machinegarage-chain-video="true"'));

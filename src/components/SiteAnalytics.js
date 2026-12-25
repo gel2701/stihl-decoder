@@ -48,6 +48,30 @@
     }
   }
 
+  // Landing context from a YouTube video description: the UTM parameters carry
+  // the video key (utm_content) and market/locale term. This keeps the video
+  // attribution and delivery market when the visitor clicks a product link.
+  function landingVideoContext() {
+    try {
+      var params = new URLSearchParams(window.location.search);
+      if (params.get('utm_campaign') !== 'video_commerce') return null;
+      var key = params.get('utm_content');
+      if (!key || !/^[a-z0-9:_-]{1,64}$/i.test(key)) return null;
+      var term = params.get('utm_term') || '';
+      var isDe = /^de-/i.test(term) || params.get('lang') === 'de' || /^\/de(\/|$)/.test(window.location.pathname || '');
+      return {
+        video_id: null,
+        video_key: String(key).slice(0, 64),
+        video_placement: 'youtube_landing',
+        video_topic: null,
+        after_video: false,
+        landing_market: isDe ? 'DE' : 'NL'
+      };
+    } catch (e) {
+      return null;
+    }
+  }
+
   // Diagnosis context from the interactive start helper. Used only for coarse
   // non-personal attribution on later searches and affiliate clicks.
   function activeStartDiagnosisContext() {
@@ -466,8 +490,17 @@
         };
         marketplace = clickFields.marketplace || marketplace;
         market = marketForClick(marketplace, el);
-        var videoContext = activeInstructionVideoContext();
+        var videoContext = activeInstructionVideoContext() || landingVideoContext();
         if (!videoTopic && videoContext) videoTopic = videoContext.video_topic || null;
+        if (!videoContext && (data && data.video_key)) {
+          videoContext = {
+            video_id: (data && data.video_id) || null,
+            video_key: String(data.video_key).slice(0, 64),
+            video_placement: (data && data.video_placement) || 'product_card',
+            video_topic: videoTopic,
+            after_video: false
+          };
+        }
         var diagnosisContext = activeStartDiagnosisContext();
         var afterDiagnosis = Boolean((data && data.after_diagnosis === true) || diagnosisContext);
         var diagnosisSymptom = (data && data.diagnosis_symptom) || (diagnosisContext && diagnosisContext.diagnosis_symptom) || null;
@@ -510,7 +543,7 @@
           product_id: (data && data.product_id) || (partNumber ? 'stihl:' + String(partNumber).replace(/[^0-9]/g, '') : null),
           delivery_market: market,
           traffic_source: trafficSource,
-          after_video: videoContext ? true : undefined,
+          after_video: videoContext && videoContext.after_video === true ? true : undefined,
           after_diagnosis: afterDiagnosis ? true : undefined,
           diagnosis_symptom: diagnosisSymptom,
           diagnosis_cause: diagnosisCause,
@@ -546,10 +579,10 @@
             transport_type: 'beacon'
           };
           if (videoContext) {
-            affiliateGaParams.video_id = videoContext.video_id;
+            if (videoContext.video_id) affiliateGaParams.video_id = videoContext.video_id;
             affiliateGaParams.video_key = videoContext.video_key;
             affiliateGaParams.video_placement = videoContext.video_placement;
-            affiliateGaParams.after_video = true;
+            if (videoContext.after_video === true) affiliateGaParams.after_video = true;
           }
           if (afterDiagnosis) {
             affiliateGaParams.after_diagnosis = true;
