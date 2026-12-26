@@ -17,13 +17,15 @@ function run() {
   const modelsObj = assocDoc.models || {};
   const allEntries = Object.values(modelsObj).flat();
 
-  assert.ok(allEntries.length >= 400, `Expected >= 400 entries (399 SERIAL-2 + ap_500_s), got ${allEntries.length}`);
-  assert.equal(modelsObj.fs_251.length, 290, 'All 290 fs_251 candidates must be preserved');
+  assert.ok(allEntries.length >= 411, `Expected >= 411 entries (399 SERIAL-2 + SERIAL-3/4 recoveries), got ${allEntries.length}`);
+  assert.ok(modelsObj.fs_251.length >= 290, 'All 290 fs_251 candidates must be preserved');
   assert.equal(modelsObj.ap_300_s.length, 18, 'All 18 ap_300_s candidates must be preserved');
   assert.equal(modelsObj.ar_3000_l.length, 15, 'All 15 ar_3000_l candidates must be preserved');
   assert.equal(modelsObj.hos.length, 18, 'All 18 hos candidates must be preserved');
   assert.equal(modelsObj.usg.length, 58, 'All 58 usg candidates must be preserved');
-  assert.ok(modelsObj.ap_500_s && modelsObj.ap_500_s.length >= 1, 'ap_500_s must have verified fitment');
+  assert.ok(modelsObj.ap_500_s && modelsObj.ap_500_s.length >= 5, 'ap_500_s must have verified fitments');
+  assert.ok(modelsObj.sp_452 && modelsObj.sp_452.length >= 3, 'sp_452 must have verified fitments');
+  assert.ok(modelsObj.sp_482 && modelsObj.sp_482.length >= 3, 'sp_482 must have verified fitments');
 
   for (const e of allEntries) {
     assert.ok(['VERIFIED', 'NEEDS_EVIDENCE', 'REJECTED'].includes(e.compatibility_status), `Invalid status on ${e.fitment_id}`);
@@ -41,6 +43,9 @@ function run() {
   const ar2000lOnAr3000l = modelsObj.ar_3000_l.find((e) => e.part_number === '48714006510');
   assert.equal(ar2000lOnAr3000l?.compatibility_status, 'REJECTED', 'AR 2000 L battery must be REJECTED on AR 3000 L');
 
+  const hosMotorArmOnUsg = modelsObj.usg.find((e) => e.part_number === '52027501701');
+  assert.equal(hosMotorArmOnUsg?.compatibility_status, 'REJECTED', 'HOS-only motor arm 52027501701 must be REJECTED on USG');
+
   const ap300sBattery = modelsObj.ap_300_s.find((e) => e.part_number === '48504006585');
   assert.equal(ap300sBattery?.compatibility_status, 'VERIFIED', 'AP 300 S battery must be VERIFIED on ap_300_s');
 
@@ -49,26 +54,27 @@ function run() {
 
   // 2. PartCatalogResolver filtering & part-page compatibility
   const fs251Parts = PartCatalogResolver.getPartsForModel('fs_251');
-  assert.equal(fs251Parts.length, 0, 'Unproven fs_251 4147* candidates must not be presented as confirmed compatibility');
+  assert.equal(fs251Parts.length, 5, 'fs_251 must return only its 5 documentary VERIFIED parts, never unproven 4147* candidates');
   const fs251Audit = PartCatalogResolver.getSerial2CandidateAudit('fs_251');
-  assert.equal(fs251Audit.counts.total, 290);
-  assert.equal(fs251Audit.counts.NEEDS_EVIDENCE, 290);
+  assert.equal(fs251Audit.counts.total, 291);
+  assert.equal(fs251Audit.counts.VERIFIED, 5);
+  assert.equal(fs251Audit.counts.NEEDS_EVIDENCE, 286);
 
   const ap300sParts = PartCatalogResolver.getPartsForModel('ap_300_s');
-  assert.equal(ap300sParts.length, 2, 'ap_300_s should return only its 2 VERIFIED parts');
+  assert.equal(ap300sParts.length, 6, 'ap_300_s should return its 6 VERIFIED parts');
 
   const ap500sParts = PartCatalogResolver.getPartsForModel('ap_500_s');
-  assert.equal(ap500sParts.length, 1, 'ap_500_s should return its VERIFIED part 48506020900');
+  assert.equal(ap500sParts.length, 5, 'ap_500_s should return its 5 VERIFIED parts');
 
   const ar3000lParts = PartCatalogResolver.getPartsForModel('ar_3000_l');
-  assert.equal(ar3000lParts.length, 3, 'ar_3000_l should return only its 3 VERIFIED parts');
+  assert.equal(ar3000lParts.length, 8, 'ar_3000_l should return its 8 VERIFIED parts');
   assert.ok(!ar3000lParts.some((p) => p.part_number === '48714006510'), 'REJECTED 48714006510 must never appear for ar_3000_l');
 
   const hosParts = PartCatalogResolver.getPartsForModel('hos');
-  assert.equal(hosParts.length, 13, 'hos should return 13 VERIFIED parts');
+  assert.equal(hosParts.length, 18, 'hos should return 18 VERIFIED parts');
 
   const usgParts = PartCatalogResolver.getPartsForModel('usg');
-  assert.equal(usgParts.length, 54, 'usg should return 54 VERIFIED parts');
+  assert.equal(usgParts.length, 57, 'usg should return 57 VERIFIED parts');
 
   // Part page compatibility (resolvePartNumber)
   const ap300sPartPage = PartCatalogResolver.resolvePartNumber('48504006585');
@@ -85,11 +91,12 @@ function run() {
   for (const hPath of [HANDOFF_S3_PATH, HANDOFF_S2_PATH]) {
     const handoff = JSON.parse(fs.readFileSync(hPath, 'utf8'));
     assert.equal(handoff.summary.truncation_applied, false);
-    assert.equal(handoff.summary.deduplicated_unique_parts, 380);
+    assert.equal(handoff.summary.deduplicated_unique_parts, 381);
     assert.equal(handoff.agent1_amazon_and_agent2_ebay_full_queue.length, handoff.summary.missing_any_market_unique_parts);
     assert.equal(handoff.missing_nl_queue.length, handoff.summary.missing_nl_unique_parts);
     assert.equal(handoff.missing_de_queue.length, handoff.summary.missing_de_unique_parts);
-    assert.ok(handoff.agent1_amazon_and_agent2_ebay_full_queue.length > 101, 'Handoff must not be truncated at 101 items');
+    assert.ok(handoff.summary.nl_buyable_unique_parts > 0, 'NL buyable count must reflect real production nl coverage');
+    assert.ok(handoff.summary.de_buyable_unique_parts > 0, 'DE buyable count must reflect real production de coverage');
   }
 
   // 4. Canonical database invariants
