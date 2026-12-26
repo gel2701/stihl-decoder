@@ -115,17 +115,17 @@ Publiek bewijs: `data/affiliate/amazon_global_earnings_audit.json` (script `scri
 
 ## 11. PR, CI, merge en productievalidatie
 
-Status bij schrijven: **in voorbereiding**. Geen Codex Review gebruikt.
+Status: **afgerond en productie gevalideerd**. Geen Codex Review gebruikt.
 
-| Stap | Status |
+| Stap | Uitkomst |
 |---|---|
-| Lokale syntaxcontroles | Uitgevoerd; zie laatste testuitkomst in de oplevering. |
-| Gerichte tests en `npm run test:gate` | Uitgevoerd vóór commit; resultaat in de oplevering. |
-| Commit en push | Wordt uitgevoerd na deze registratie. |
-| PR | Wordt aangemaakt vanaf `feat/wave10o-amazon-global-earnings`; nummer volgt in de PR- en coördinatieregistratie. |
-| CI 10/10 | Wordt afgewacht; geen merge zonder groene CI. |
-| Squash-merge | Wordt uitgevoerd na groene CI. |
-| Productievalidatie na Render-deploy | `/api/version`, coverage-API met `amazon_global_earnings`, `/database-monitor/` en live NL/DE-koopknoppen worden na deploy gecontroleerd; resultaten worden in de coördinatieregistratie en het release-log vastgelegd. |
+| Lokale syntaxcontroles | `node --check` op nieuwe/gewijzigde modules en scripts en `git diff --check`: groen. |
+| Gerichte tests en `npm run test:gate` | Wave 10O 13/13; CTA/affiliate 72/72; `test:gate` 7/7. |
+| Commit en push | Eerste commit `3fb3b7e98e70ae55a1052de8c21aa1a83f4b0e80`; daarna main-merge `44d3ae697b9f40676cd2ffca6fbe449ba70576f9` (main was bijgewerkt met PR #537). |
+| PR | [PR #538](https://github.com/gel2701/stihl-decoder/pull/538) — Wave 10O: Amazon Global Earnings & aanvullende Wave 10N-verwerking. |
+| CI 10/10 | Run `52021243002` op head `44d3ae697b9f40676cd2ffca6fbe449ba70576f9`: `quality-gate`, 6× `node-contract-shard`, `node-contract-tests`, `trust-audit`, `browser-e2e` alle groen. |
+| Squash-merge | Squash `4e792c85f3788483e6e8710a1f222baa006ca36a`. |
+| Productievalidatie na Render-deploy | Live op `4e792c85f3788483e6e8710a1f222baa006ca36a` (`deployed_at` `2026-12-26T23:04:18.851Z`; `/api/version`: production, database connected/persistent, schema 4). Coverage-API 200 met `amazon_global_earnings`: 10 landen, NL/DE-tracking-ID's, audit `MEASURED_STATIC_AUDIT_ALL_VALID` (86 links, 0 afwijkingen, 0 doorverwijzingen), omzet `NOT_AVAILABLE`. `/database-monitor/` 200 met Global Earnings-sectie, tracking-ID's, `Niet gemeten` en zonder gevoelige gegevens. Live koopknoppen: NL-page `00006421231` en DE-page `42231410300` tonen de neutrale CTA's, geen oude CTA's, bestaande tags behouden; DE-tooltip toont het winkelvoorbehoud. Productieaantallen ongewijzigd: 19.130 ACTIVE (eBay 15.530 / Amazon 3.600), 8.448 uniek, NL 7.733, DE 4.755, beide 4.040. |
 
 ## 12. Resterende eigenaaracties
 
