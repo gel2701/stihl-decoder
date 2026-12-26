@@ -118,12 +118,30 @@
     });
   }
 
-  // Microsoft Clarity is session-recording analytics: load only after explicit consent.
+  // Microsoft Clarity is session-recording analytics: load only on canonical
+  // production hosts (NL + DE pages on www.stihldecoder.nl / stihldecoder.nl)
+  // and only after explicit consent. Never load on preview/dev/test/staging
+  // domains (e.g. *.freebuff.site, *.onrender.com, localhost).
   const CLARITY_PROJECT_ID = 'zc7idfdot7';
+  const CLARITY_ALLOWED_HOSTS = {
+    'www.stihldecoder.nl': true,
+    'stihldecoder.nl': true
+  };
   let clarityLoaded = false;
+
+  function isClarityAllowedHost() {
+    try {
+      var rawHost = window.location && window.location.hostname ? String(window.location.hostname) : '';
+      var normalizedHost = rawHost.trim().toLowerCase().replace(/\.+$/, '');
+      return Object.prototype.hasOwnProperty.call(CLARITY_ALLOWED_HOSTS, normalizedHost);
+    } catch (e) {
+      return false;
+    }
+  }
 
   function loadClarityWithConsent() {
     if (testMode || clarityLoaded || getConsent() !== 'granted') return;
+    if (!isClarityAllowedHost()) return;
     if (document.querySelector('script[data-stihl-clarity]')) return;
     clarityLoaded = true;
     window.clarity = window.clarity || function() {
