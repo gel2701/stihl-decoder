@@ -29,34 +29,42 @@ const outputPath = path.join(rootDir, 'data', 'official_maintenance_extraction.j
 const cacheDir = path.join(rootDir, 'output', 'handleidingen-3', 'pdfs');
 const pagesCacheDir = path.join(rootDir, 'output', 'handleidingen-3', 'pages-cache');
 
-const TARGET_MODELS = [
-  // Priority evaluation models (044 and fs-131 included where documentation exists)
-  'ms-170', 'ms-230', 'ms-261', '044', 'fs-131', 'hs-82-r',
-  // Commercially relevant models with official manuals and proven maintenance parts
-  'ms-180', 'ms-181', 'ms-210', 'ms-211', 'ms-231', 'ms-251', 'ms-261-c-m',
-  'ms-271', 'ms-291', 'ms-311', 'ms-391', 'ms-362-c-m', 'ms-200-t', 'ms-250',
-  '017', '021', '023', '025',
-  'fs-55', 'fs-55-r', 'fs-91', 'fs-450', 'fs-100', 'fs-130', 'fs-87', 'fs-350', 'fs-480',
-  'ht-101', 'ht-131', 'ht-133', 'ht-103', 'ht-75', 'hs-45',
-  'bg-86', 'bg-56', 'br-600',
-  // DE-published models (DE-6/DE-9 batches)
-  'ms-260', 'ms-341', 'ms-361', 'ms-362', 'ms-440', 'ms-441', 'ms-461', 'ms-650', 'ms-660'
-];
+const cliArgs = process.argv.slice(2);
+function cliValue(name) {
+  const prefix = `--${name}=`;
+  const hit = cliArgs.find((a) => a.startsWith(prefix));
+  return hit ? hit.slice(prefix.length) : null;
+}
+const cliModels = cliValue('models') ? cliValue('models').split(',').map((s) => s.trim()).filter(Boolean) : null;
+const runOutputPath = cliValue('out') ? path.resolve(rootDir, cliValue('out')) : outputPath;
+const maintenanceTargets = (() => {
+  const registryDoc = JSON.parse(fs.readFileSync(registryPath, 'utf8'));
+  // All model pages that have at least one modern official STIHL document,
+  // plus the legacy-only model pages that HANDLEIDINGEN-3 evaluated. Legacy
+  // PDFs are scanned without a text layer; these stay explicitly skipped with
+  // NO_TEXT_MAINTENANCE_SECTION so NEEDS_EVIDENCE remains recorded per model.
+  const legacyReferenceTargets = new Set(['044', '017', '021', '023', '025']);
+  return Object.entries(registryDoc.model_pages || {})
+    .filter(([slug, page]) => legacyReferenceTargets.has(slug) || (page.links || []).some((l) => l && l.link_status === 'OK' && l.url
+      && !/legacy/i.test(l.document_id || '') && !/legacy/i.test(l.url)))
+    .map(([slug]) => slug);
+})();
+const TARGET_MODELS = cliModels || maintenanceTargets;
 
 const LANG_LABEL = {
   nl: 'Nederlands', de: 'Deutsch', en: 'English', fr: 'Français', it: 'Italiano', es: 'Español'
 };
 
 const HEADING_PATTERNS = {
-  nl: /Onderhouds-?\s*en\s+reinigingsvoorschriften|Onderhoudsvoorschriften|Onderhouds-?\s*en\s+reinigingsschema/i,
-  de: /Wartungs-?\s*und\s+Pflegehinweise|Wartungshinweise|Wartungs-?\s*und\s+Reinigungshinweise/i,
-  en: /Maintenance\s+and\s+Care|Maintenance\s+and\s+care/i,
+  nl: /Onderhouds-?\s*en\s+reinigingsvoorschriften|Onderhoudsvoorschriften|Onderhouds-?\s*en\s+reinigingsschema|Onderhoudsintervallen|(?:^|\n)\s*(?:\d{1,2}\s+)?Onderhoud\s*(?:\n|$)/i,
+  de: /Wartungs-?\s*und\s+Pflegehinweise|Wartungshinweise|Wartungs-?\s*und\s+Reinigungshinweise|Wartungsintervalle|(?:^|\n)\s*(?:\d{1,2}\s+)?Warten\s*(?:\n|$)/i,
+  en: /Maintenance\s+and\s+Care|Maintenance\s+and\s+care|Maintenance\s+intervals?|(?:^|\n)\s*(?:\d{1,2}\s+)?Maintenance\s*(?:\n|$)/i,
   fr: /Entretien\s+et\s+nettoyage|Instructions\s+d['’]entretien/i,
   it: /Manutenzione\s+e\s+pulizia/i,
   es: /Cuidado\s+y\s+mantenimiento/i
 };
 
-const APPROVED_HEADING = /Vrijgegeven\s+combinaties|Zul(?:ä|a)ssige\s+Kombinationen|Approved\s+combinations|Combinaisons\s+autoris(?:é|e)es|Kombinationen\s+zul(?:ä|a)ssig/i;
+const APPROVED_HEADING = /Vrijgegeven\s+combinaties|Vrijgegeven\s+aanbouwgereedschappen|Combinaties\s+van\s+snijgarnituren|Zul(?:ä|a)ssige\s+Kombinationen|Zul(?:ä|a)ssige\s+Anbauwerkzeuge|Kombinationen\s+von\s+Schneidwerkzeug|Approved\s+combinations|Combinations?\s+of\s+Cutting\s+Attachment|Approved\s+Power\s+Tool\s+Attachments|Combinaisons\s+autoris(?:é|e)es|Kombinationen\s+zul(?:ä|a)ssig/i;
 const ATTACHMENT_PAGE_FALLBACK = /(?:SuperCut|AutoCut|PolyCut|TrimCut|DuroCut|FixCut)\s+(?:C\s+)?\d{1,2}\s*[-–]\s*\d/i;
 
 const ITEM_TOPICS = [
@@ -300,6 +308,31 @@ function extractPageTasks(pages, maintenancePages, docLang) {
   return tasks;
 }
 
+function extractChainTypes(pages, docLang) {
+  const found = [];
+  const seen = new Set();
+  for (const page of pages) {
+    if (!pageMatchesLanguage(page.text, docLang)) continue;
+    const text = normalizeSpaces(page.text);
+    if (!/(?:Steek|Teilung|Pitch|Treibgliedstärke|Dikte aandrijfschakels|Drive link gauge|Groefbreedte|Groove width)/i.test(text)) continue;
+    if (!/(?:Picco|Rapid|Sägekette|Zaagketting|Saw chain)/i.test(text)) continue;
+    const re = /\b(\d{2})\s*(PMM3|RMM3|PM3|RM3|PM|RM)\b/g;
+    let m;
+    while ((m = re.exec(text))) {
+      const code = `${m[1]}${m[2].toUpperCase()}`;
+      if (seen.has(code)) continue;
+      seen.add(code);
+      found.push({
+        code,
+        display: `${m[1]} ${m[2].toUpperCase()}`,
+        page: page.pdfPage,
+        raw_text: sentenceWindow(text, m.index, m[0].length)
+      });
+    }
+  }
+  return found;
+}
+
 function extractApprovedAttachments(pages, docLang) {
   const isAttachmentHeading = (p) => APPROVED_HEADING.test(p.text) && !isTocLike(p.text) && pageMatchesLanguage(p.text, docLang);
   const selected = [];
@@ -444,6 +477,7 @@ async function main() {
       const intervals = extractIntervals(pages, maintenanceSection.pages, doc.language);
       const maintenanceTasks = extractPageTasks(pages, maintenanceSection.pages, doc.language);
       const attachments = extractApprovedAttachments(pages, doc.language);
+      const chainTypes = extractChainTypes(pages, doc.language);
 
       const technical = await extractOfficialManualData({
         pdfPath,
@@ -489,7 +523,7 @@ async function main() {
         },
         maintenance_tasks: maintenanceTasks,
         intervals,
-        approved_attachments: attachments
+        approved_attachments: { ...attachments, chain_types: chainTypes }
       };
     }
     processedDocs += 1;
@@ -507,14 +541,15 @@ async function main() {
       intervals: Object.values(models).reduce((n, m) => n + m.intervals.length, 0),
       maintenance_tasks: Object.values(models).reduce((n, m) => n + m.maintenance_tasks.length, 0),
       mowing_heads: Object.values(models).reduce((n, m) => n + m.approved_attachments.mowing_heads.length, 0),
-      cutting_blades: Object.values(models).reduce((n, m) => n + m.approved_attachments.cutting_blades.length, 0)
+      cutting_blades: Object.values(models).reduce((n, m) => n + m.approved_attachments.cutting_blades.length, 0),
+      chain_types: Object.values(models).reduce((n, m) => n + (m.approved_attachments.chain_types || []).length, 0)
     },
     documents,
     models
   };
-  fs.mkdirSync(path.dirname(outputPath), { recursive: true });
-  fs.writeFileSync(outputPath, JSON.stringify(output, null, 2) + '\n', 'utf8');
-  console.log(`[extract] wrote ${outputPath}`, JSON.stringify(output.counts));
+  fs.mkdirSync(path.dirname(runOutputPath), { recursive: true });
+  fs.writeFileSync(runOutputPath, JSON.stringify(output, null, 2) + '\n', 'utf8');
+  console.log(`[extract] wrote ${runOutputPath}`, JSON.stringify(output.counts));
 }
 
 main().catch((err) => {

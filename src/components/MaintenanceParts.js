@@ -75,6 +75,8 @@ const STRINGS = {
     manualLink: (page) => `Handleiding p. ${page}`,
     manualMeta: (title, page, rev) => `Officiële handleiding ${title} · p. ${page}${rev ? ` · rev. ${rev}` : ''}`,
     intervalsTitle: 'Onderhoudsintervallen uit de handleiding',
+    more: (count) => `Meer onderhoudsgegevens (${count})`,
+    morePartsFor: (label) => `Aanvullende onderdelen: ${label}`,
     intro: 'Onderhoudsgegevens en onderdeelnummers uit officiële STIHL-handleidingen. Een koopknop verschijnt alleen bij een bewezen passend onderdeel met een actief aanbod voor dit land.',
     modelPageLink: 'Bekijk de volledige onderhoudssectie op de modelpagina →',
     disclaimer: 'Technische gegevens uit officiële handleidingen; onderdeelnummers alleen uit bewezen model-fitments. Controleer uitvoering en serienummer op de machine.',
@@ -106,6 +108,8 @@ const STRINGS = {
     manualLink: (page) => `Anleitung S. ${page}`,
     manualMeta: (title, page, rev) => `Offizielle Anleitung ${title} · S. ${page}${rev ? ` · Rev. ${rev}` : ''}`,
     intervalsTitle: 'Wartungsintervalle aus der Anleitung',
+    more: (count) => `Weitere Wartungsdaten (${count})`,
+    morePartsFor: (label) => `Weitere Teile: ${label}`,
     intro: 'Wartungsdaten und Teilenummern aus offiziellen STIHL-Anleitungen. Ein Kaufbutton erscheint nur bei einem belegten passenden Teil mit aktivem Angebot für dieses Land.',
     modelPageLink: 'Vollständigen Wartungsbereich auf der Modellseite öffnen →',
     disclaimer: 'Technische Daten aus offiziellen Anleitungen; Teilenummern nur aus belegten Modell-Fitments. Ausführung und Seriennummer am Gerät prüfen.',
@@ -321,6 +325,17 @@ function manualLinkHtml(manual, lang, strings) {
   return `${anchor}<span class="text-gray-500"> · ${escapeHtml(meta)}</span>`;
 }
 
+function selectPrimaryParts(partsWithOffers, partsWithoutOffers) {
+  if (partsWithOffers.length > 0) {
+    const selected = partsWithOffers.slice(0, MAX_PARTS_WITH_OFFERS);
+    if (selected.length < 2) {
+      return selected.concat(partsWithoutOffers.slice(0, 2 - selected.length));
+    }
+    return selected;
+  }
+  return partsWithoutOffers.slice(0, MAX_PARTS_NO_OFFERS);
+}
+
 function buildSelectedItems(modelData, { market, variant, variantUnconfirmed, locale, maxItems = MAX_ITEMS }) {
   const lang = localeKey(locale);
   const strings = STRINGS[lang];
@@ -340,19 +355,15 @@ function buildSelectedItems(modelData, { market, variant, variantUnconfirmed, lo
       .filter((p) => p.offers.length > 0)
       .sort((a, b) => (b.offers.length - a.offers.length) || (a.partIndex - b.partIndex));
     const withoutOffers = parts.filter((p) => p.offers.length === 0).sort((a, b) => a.partIndex - b.partIndex);
-    let selectedParts;
-    if (withOffers.length > 0) {
-      selectedParts = withOffers.slice(0, MAX_PARTS_WITH_OFFERS);
-      if (selectedParts.length < 2) {
-        selectedParts = selectedParts.concat(withoutOffers.slice(0, 2 - selectedParts.length));
-      }
-    } else {
-      selectedParts = withoutOffers.slice(0, MAX_PARTS_NO_OFFERS);
-    }
+    const selectedParts = selectPrimaryParts(withOffers, withoutOffers);
+    const selectedIds = new Set(selectedParts.map((p) => p.part.part_number));
+    const extraParts = withOffers.concat(withoutOffers).filter((p) => !selectedIds.has(p.part.part_number));
     return {
       item,
       index,
       parts: selectedParts,
+      extraParts,
+      allParts: withOffers.concat(withoutOffers),
       offerCount: selectedParts.reduce((sum, p) => sum + p.offers.length, 0),
       hasProvenPart: (item.parts || []).length > 0
     };
@@ -366,20 +377,27 @@ function buildSelectedItems(modelData, { market, variant, variantUnconfirmed, lo
     return 2;
   };
   prepared.sort((a, b) => (score(a) - score(b)) || (a.index - b.index));
+  const primary = prepared.slice(0, maxItems);
+  const extraItems = prepared.slice(maxItems);
+  const toEntry = (entry, parts) => ({
+    item: entry.item,
+    parts,
+    label: itemLabelText(entry.item, lang),
+    specText: itemSpecText(entry.item, lang, strings),
+    status: entry.hasProvenPart ? 'EXPLICIT_PART_AND_MODEL' : 'SPEC_ONLY'
+  });
 
   return {
     variantCheck,
-    items: prepared.slice(0, maxItems).map((entry) => ({
-      item: entry.item,
-      parts: entry.parts,
-      label: itemLabelText(entry.item, lang),
-      specText: itemSpecText(entry.item, lang, strings),
-      status: entry.hasProvenPart ? 'EXPLICIT_PART_AND_MODEL' : 'SPEC_ONLY'
-    }))
+    items: primary.map((entry) => toEntry(entry, entry.parts)),
+    primaryPartExtras: primary
+      .filter((entry) => entry.extraParts.length > 0)
+      .map((entry) => ({ ...toEntry(entry, entry.extraParts), extraParts: true })),
+    extraItems: extraItems.map((entry) => toEntry(entry, entry.allParts))
   };
 }
 
-function selectIntervals(modelData, lang, strings) {
+function selectAllIntervals(modelData, lang, strings) {
   const seen = new Set();
   const list = [];
   for (const interval of Array.isArray(modelData?.intervals) ? modelData.intervals : []) {
@@ -398,9 +416,12 @@ function selectIntervals(modelData, lang, strings) {
       document_id: interval.manual?.document_id || null,
       revision: interval.manual?.revision || null
     });
-    if (list.length >= MAX_INTERVALS) break;
   }
   return list;
+}
+
+function selectIntervals(modelData, lang, strings) {
+  return selectAllIntervals(modelData, lang, strings).slice(0, MAX_INTERVALS);
 }
 
 /**
@@ -427,15 +448,17 @@ export function renderMaintenancePartsSection({
   const headingTag = ['h2', 'h3', 'h4'].includes(headingLevel) ? headingLevel : 'h3';
   const isPassport = mode === 'passport';
   const modelDefaultVariant = modelData.variant_key && modelData.variant_key !== 'base' ? modelData.variant_key : null;
-  const { variantCheck, items } = buildSelectedItems(modelData, {
+  const { variantCheck, items, primaryPartExtras, extraItems } = buildSelectedItems(modelData, {
     market,
     variant: isPassport ? variant : (variant || modelDefaultVariant),
     variantUnconfirmed: isPassport ? variantUnconfirmed : false,
     locale,
     maxItems
   });
-  const intervals = selectIntervals(modelData, lang, strings);
-  if (items.length === 0 && intervals.length === 0) return '';
+  const allIntervals = selectAllIntervals(modelData, lang, strings);
+  const intervals = allIntervals.slice(0, MAX_INTERVALS);
+  const extraIntervals = allIntervals.slice(MAX_INTERVALS);
+  if (items.length === 0 && intervals.length === 0 && extraItems.length === 0) return '';
 
   const sectionId = isPassport
     ? (lang === 'de' ? 'passpoort-wartung-teile' : 'paspoort-onderhoud-onderdelen')
@@ -445,20 +468,9 @@ export function renderMaintenancePartsSection({
   const modelName = modelData.model_name || model?.model_name || '';
   const modelSlugAttr = escapeAttr(modelSlug);
 
-  const itemRows = [];
-  for (const entry of items) {
-    const item = entry.item;
-    const manual = item.manual || null;
-    const badge = entry.status === 'EXPLICIT_PART_AND_MODEL'
-      ? `<span class="inline-flex items-center px-2 py-0.5 rounded border text-3xs font-bold bg-emerald-950/50 text-emerald-300 border-emerald-700/50" data-maintenance-status="EXPLICIT_PART_AND_MODEL">${escapeHtml(strings.proven)}</span>`
-      : `<span class="inline-flex items-center px-2 py-0.5 rounded border text-3xs font-bold bg-amber-950/40 text-amber-300 border-amber-700/50" data-maintenance-status="SPEC_ONLY">${escapeHtml(strings.specOnly)}</span>`;
-    const variantBadge = item.variant_scope === 'VARIANT'
-      ? `<span class="inline-flex items-center px-2 py-0.5 rounded border text-3xs font-bold bg-blue-950/40 text-blue-300 border-blue-700/50" data-maintenance-variant-scope="VARIANT">${escapeHtml(strings.variantSpecific)}</span>`
-      : '';
-
-    const partsHtml = entry.parts.length > 0 ? `
+  const renderPartRows = (parts, item) => (parts.length > 0 ? `
       <div class="mt-2 space-y-1.5" data-maintenance-parts-list="true">
-        ${entry.parts.map(({ part, offers }) => {
+        ${parts.map(({ part, offers }) => {
           const pn = part.part_number;
           const label = partLabel(part, item, lang, strings);
           const buttonsHtml = offers.length > 0
@@ -487,10 +499,20 @@ export function renderMaintenancePartsSection({
           `;
         }).join('')}
       </div>
-    ` : '';
+    ` : '');
 
-    itemRows.push(`
-      <div class="rounded-xl border border-gray-800 bg-gray-950/40 p-3 space-y-1" data-maintenance-item="${escapeAttr(item.key)}" data-maintenance-relation="${escapeAttr(entry.status)}" data-variant-scope="${escapeAttr(item.variant_scope || 'MODEL_WIDE')}">
+  const renderItemCard = (entry, extra = false) => {
+    const item = entry.item;
+    const manual = item.manual || null;
+    const badge = entry.status === 'EXPLICIT_PART_AND_MODEL'
+      ? `<span class="inline-flex items-center px-2 py-0.5 rounded border text-3xs font-bold bg-emerald-950/50 text-emerald-300 border-emerald-700/50" data-maintenance-status="EXPLICIT_PART_AND_MODEL">${escapeHtml(strings.proven)}</span>`
+      : `<span class="inline-flex items-center px-2 py-0.5 rounded border text-3xs font-bold bg-amber-950/40 text-amber-300 border-amber-700/50" data-maintenance-status="SPEC_ONLY">${escapeHtml(strings.specOnly)}</span>`;
+    const variantBadge = item.variant_scope === 'VARIANT'
+      ? `<span class="inline-flex items-center px-2 py-0.5 rounded border text-3xs font-bold bg-blue-950/40 text-blue-300 border-blue-700/50" data-maintenance-variant-scope="VARIANT">${escapeHtml(strings.variantSpecific)}</span>`
+      : '';
+    const partsHtml = renderPartRows(entry.parts, item);
+    return `
+      <div class="rounded-xl border border-gray-800 bg-gray-950/40 p-3 space-y-1" data-maintenance-item="${escapeAttr(item.key)}" data-maintenance-relation="${escapeAttr(entry.status)}" data-variant-scope="${escapeAttr(item.variant_scope || 'MODEL_WIDE')}"${extra ? ' data-maintenance-extra-item="true"' : ''}>
         <div class="flex flex-wrap items-center gap-1.5">
           <${headingTag} class="text-sm font-bold text-white mr-1">${escapeHtml(entry.label)}</${headingTag}>
           ${badge}
@@ -500,21 +522,45 @@ export function renderMaintenancePartsSection({
         ${manual ? `<p class="text-2xs text-gray-400 leading-relaxed" data-maintenance-manual="true">${manualLinkHtml(manual, lang, strings)}</p>` : ''}
         ${partsHtml}
       </div>
-    `);
-  }
+    `;
+  };
 
-  const intervalsHtml = intervals.length > 0 ? `
-    <div class="pt-2 border-t border-gray-800/80" data-maintenance-intervals="true">
-      <h4 class="text-xs font-bold text-white mb-1.5">${escapeHtml(strings.intervalsTitle)}</h4>
+  const itemRows = items.map((entry) => renderItemCard(entry, false));
+
+  const renderIntervalList = (list) => `
       <ul class="space-y-1 text-2xs text-gray-300">
-        ${intervals.map((interval) => {
+        ${list.map((interval) => {
           const link = interval.page_url
             ? `<a href="${escapeAttr(interval.page_url)}" target="_blank" rel="noopener noreferrer" class="text-orange-300 hover:underline font-semibold" data-maintenance-interval-page="${escapeAttr(interval.page ?? '')}" data-manual-document="${escapeAttr(interval.document_id || '')}">${escapeHtml(strings.manualLink(interval.page ?? '?'))} ↗</a>`
             : '';
           return `<li class="flex flex-wrap items-baseline gap-x-1.5" data-maintenance-interval="${escapeAttr(interval.task_key)}"><span class="font-semibold text-gray-200">${escapeHtml(interval.label)}:</span><span>${escapeHtml(interval.text)}</span>${link ? `<span class="text-gray-600">·</span>${link}` : ''}</li>`;
         }).join('')}
       </ul>
+  `;
+
+  const intervalsHtml = intervals.length > 0 ? `
+    <div class="pt-2 border-t border-gray-800/80" data-maintenance-intervals="true">
+      <h4 class="text-xs font-bold text-white mb-1.5">${escapeHtml(strings.intervalsTitle)}</h4>
+      ${renderIntervalList(intervals)}
     </div>
+  ` : '';
+
+  const extraPartCount = primaryPartExtras.reduce((n, entry) => n + entry.parts.length, 0);
+  const extraCount = extraPartCount + extraItems.length + extraIntervals.length;
+  const extraHtml = extraCount > 0 ? `
+    <details class="rounded-xl border border-gray-800 bg-gray-950/40 p-3" data-maintenance-more="true">
+      <summary class="min-h-[44px] flex items-center cursor-pointer text-xs font-bold text-orange-300">${escapeHtml(strings.more(extraCount))}</summary>
+      <div class="mt-2 space-y-2">
+        ${primaryPartExtras.map((entry) => `
+          <div class="rounded-xl border border-gray-800 bg-gray-950/40 p-3 space-y-1" data-maintenance-extra-parts="${escapeAttr(entry.item.key)}">
+            <p class="text-xs font-bold text-white">${escapeHtml(strings.morePartsFor(entry.label))}</p>
+            ${renderPartRows(entry.parts, entry.item)}
+          </div>
+        `).join('')}
+        ${extraItems.map((entry) => renderItemCard(entry, true)).join('')}
+        ${extraIntervals.length > 0 ? `<div class="pt-2 border-t border-gray-800/80" data-maintenance-extra-intervals="true"><h4 class="text-xs font-bold text-white mb-1.5">${escapeHtml(strings.intervalsTitle)}</h4>${renderIntervalList(extraIntervals)}</div>` : ''}
+      </div>
+    </details>
   ` : '';
 
   const uncertaintyNotes = [];
@@ -539,6 +585,7 @@ export function renderMaintenancePartsSection({
       ${uncertaintyNotes.length > 0 ? `<div class="rounded-xl border border-amber-500/30 bg-amber-950/30 px-3 py-2 text-2xs text-amber-200 space-y-0.5" data-maintenance-uncertainty="true">${uncertaintyNotes.map((n) => `<p>${escapeHtml(n)}</p>`).join('')}</div>` : ''}
       ${itemRows.length > 0 ? `<div class="space-y-2">${itemRows.join('')}</div>` : ''}
       ${intervalsHtml}
+      ${extraHtml}
       <p class="text-2xs text-gray-500 leading-relaxed" data-maintenance-disclaimer="true">${escapeHtml(strings.disclaimer)}</p>
     </section>
   `;
@@ -613,7 +660,7 @@ export function buildMaintenancePassportData({
       variantMatch: strings.variantMatch('{variant}')
     },
     model_href: MAINTENANCE_COMMERCE.models?.[modelData.model_slug || slug]
-      ? (lang === 'de' ? `/de/modell/${modelData.model_slug || slug}/` : `/stihl/${modelData.model_slug || slug}/`)
+      ? `${lang === 'de' ? '/de' : ''}/${modelData.category_slug || 'modellen'}/${modelData.model_slug || slug}/`
       : null,
     items: items.map((entry) => ({
       key: entry.item.key,
