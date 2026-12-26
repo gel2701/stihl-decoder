@@ -1379,7 +1379,12 @@ export class PartCatalogResolver {
       });
     }
 
-    const allModelFitments = cachedFitmentsByModelMap?.get(normId) || [];
+    const rawSlug = String(modelId || '').trim().toLowerCase().replace(/^stihl_/, '').replace(/[^a-z0-9]+/g, '_').replace(/^_|_$/g, '');
+    const baseFitments = cachedFitmentsByModelMap?.get(normId) || [];
+    const extraSerial2 = (rawSlug && rawSlug !== normId) ? (loadSerial2Associations().get(rawSlug) || []) : [];
+    const allModelFitments = extraSerial2.length > 0
+      ? [...baseFitments, ...extraSerial2.filter((s) => !baseFitments.some((b) => b.part_number === s.part_number))]
+      : baseFitments;
     const matchingFitments = resolveFitments(allModelFitments);
 
     return matchingFitments.map(f => {

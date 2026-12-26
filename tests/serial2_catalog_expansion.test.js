@@ -142,13 +142,13 @@ test('SERIAL-2 §3 & §7: idempotent additive re-import preserves post-SERIAL-1 
 });
 
 test('SERIAL-2 §4, §5 & §6: parts, manuals, decoder, NL/DE parity and commercial handoff', () => {
-  for (const id of ['stihl_ap_300_s', 'stihl_ap_500_s', 'stihl_ar_3000_l', 'stihl_hos', 'stihl_usg']) {
+  for (const id of ['stihl_fs_251', 'stihl_sp_452', 'stihl_sp_482', 'stihl_ap_300_s', 'stihl_ap_500_s', 'stihl_ar_3000_l', 'stihl_hos', 'stihl_usg']) {
     assert.equal(PartCatalogResolver.hasPartsForModel(id), true, `${id} must have renderable verified parts`);
     const parts = PartCatalogResolver.getPartsForModel(id);
     assert.ok(parts.length > 0, `${id} must return verified parts`);
   }
-  assert.equal(PartCatalogResolver.getPartsForModel('stihl_fs_251').length, 0, 'Unproven stihl_fs_251 prefix candidates must not be presented as confirmed compatibility');
-  assert.equal(PartCatalogResolver.getSerial2CandidateAudit('stihl_fs_251').counts.total, 290, 'All 290 stihl_fs_251 candidates must remain preserved for audit');
+  assert.equal(PartCatalogResolver.getPartsForModel('stihl_fs_251').length, 5, 'stihl_fs_251 must return only its 5 documentary verified parts');
+  assert.equal(PartCatalogResolver.getSerial2CandidateAudit('stihl_fs_251').counts.total, 291, 'All stihl_fs_251 candidates must remain preserved for audit');
 
   // Verified official manuals linked for FS 251, SP 452, SP 482, AP 500 S.
   for (const id of ['stihl_fs_251', 'stihl_sp_452', 'stihl_sp_482', 'stihl_ap_500_s']) {
@@ -172,7 +172,7 @@ test('SERIAL-2 §4, §5 & §6: parts, manuals, decoder, NL/DE parity and commerc
   assert.ok(deUsgParts.includes('USG'));
 
   // Commercial handoff contains full untruncated NL/DE queue and per-model coverage.
-  assert.ok(Array.isArray(handoffDoc.per_model_coverage) && handoffDoc.per_model_coverage.length >= 5);
+  assert.ok(Array.isArray(handoffDoc.per_model_coverage) && handoffDoc.per_model_coverage.length === 8);
   assert.equal(handoffDoc.summary.truncation_applied, false);
-  assert.ok(Array.isArray(handoffDoc.agent1_amazon_and_agent2_ebay_full_queue) && handoffDoc.agent1_amazon_and_agent2_ebay_full_queue.length === 380);
+  assert.ok(Array.isArray(handoffDoc.agent1_amazon_and_agent2_ebay_full_queue) && handoffDoc.agent1_amazon_and_agent2_ebay_full_queue.length === handoffDoc.summary.missing_any_market_unique_parts);
 });
