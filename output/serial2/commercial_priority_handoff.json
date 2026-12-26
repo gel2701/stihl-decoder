@@ -1,14 +1,14 @@
 {
   "schema_version": "2.1",
-  "generated_at": "2026-12-26T04:31:24.818Z",
+  "generated_at": "2026-12-26T20:55:57.050Z",
   "purpose": "SERIAL-4 corrected commercial priority queue for Agent 1 (Amazon) and Agent 2 (eBay) using ProductionAdmission.js",
   "policy_note": "No Creators API or eBay API calls used; Compatibility First, Activation First, Route A/B/C and Two-Gate preserved intact.",
   "production_snapshot_assessment": {
     "available": true,
     "reliable": true,
     "reasons": [],
-    "generated_at": "2026-12-26T04:29:31.715Z",
-    "age_hours": 0.03,
+    "generated_at": "2026-12-26T20:53:14.423Z",
+    "age_hours": 0.05,
     "measurement_status": "MEASURED"
   },
   "summary": {
@@ -20,12 +20,12 @@
     "production_measurement_status": "MEASURED",
     "both_markets_buyable_parts": 62,
     "nl_buyable_unique_parts": 176,
-    "de_buyable_unique_parts": 105,
+    "de_buyable_unique_parts": 106,
     "nl_only_missing_de_parts": 114,
-    "de_only_missing_nl_parts": 43,
-    "no_buy_link_anywhere_parts": 162,
+    "de_only_missing_nl_parts": 44,
+    "no_buy_link_anywhere_parts": 161,
     "missing_nl_unique_parts": 205,
-    "missing_de_unique_parts": 276,
+    "missing_de_unique_parts": 275,
     "missing_any_market_unique_parts": 319,
     "truncation_applied": false
   },
@@ -39,11 +39,11 @@
       "rejected_parts_count": 0,
       "production_measurement_status": "MEASURED",
       "nl_buyable_parts_count": 147,
-      "de_buyable_parts_count": 96,
+      "de_buyable_parts_count": 97,
       "verified_nl_buyable_count": 5,
       "verified_de_buyable_count": 4,
       "missing_nl_count": 144,
-      "missing_de_count": 195
+      "missing_de_count": 194
     },
     {
       "canonical_model_id": "stihl_ap_300_s",
@@ -3460,12 +3460,16 @@
       "part_number": "41471401004",
       "part_name": "Stihl Filter Cover",
       "production_measurement_status": "MEASURED",
-      "market_coverage_state": "NO_BUY_LINK_ANYWHERE",
-      "buyable_any": false,
+      "market_coverage_state": "DE_ONLY_MISSING_NL",
+      "buyable_any": true,
       "nl_buyable": false,
-      "de_buyable": false,
-      "delivery_markets": [],
-      "active_marketplaces": [],
+      "de_buyable": true,
+      "delivery_markets": [
+        "de"
+      ],
+      "active_marketplaces": [
+        "ebay.de"
+      ],
       "has_verified_model_relation": false,
       "model_relations": [
         {
@@ -9336,27 +9340,6 @@
       ]
     },
     {
-      "part_number": "41471401004",
-      "part_name": "Stihl Filter Cover",
-      "production_measurement_status": "MEASURED",
-      "market_coverage_state": "NO_BUY_LINK_ANYWHERE",
-      "buyable_any": false,
-      "nl_buyable": false,
-      "de_buyable": false,
-      "delivery_markets": [],
-      "active_marketplaces": [],
-      "has_verified_model_relation": false,
-      "model_relations": [
-        {
-          "canonical_model_id": "fs_251",
-          "model_name": "FS 251",
-          "variant_key": "base",
-          "compatibility_status": "NEEDS_EVIDENCE",
-          "fitment_scope": "NEEDS_EVIDENCE"
-        }
-      ]
-    },
-    {
       "part_number": "41471600500",
       "part_name": "Stihl Coupling Flange",
       "production_measurement_status": "MEASURED",
@@ -14430,6 +14413,31 @@
       ]
     },
     {
+      "part_number": "41471401004",
+      "part_name": "Stihl Filter Cover",
+      "production_measurement_status": "MEASURED",
+      "market_coverage_state": "DE_ONLY_MISSING_NL",
+      "buyable_any": true,
+      "nl_buyable": false,
+      "de_buyable": true,
+      "delivery_markets": [
+        "de"
+      ],
+      "active_marketplaces": [
+        "ebay.de"
+      ],
+      "has_verified_model_relation": false,
+      "model_relations": [
+        {
+          "canonical_model_id": "fs_251",
+          "model_name": "FS 251",
+          "variant_key": "base",
+          "compatibility_status": "NEEDS_EVIDENCE",
+          "fitment_scope": "NEEDS_EVIDENCE"
+        }
+      ]
+    },
+    {
       "part_number": "41471413200",
       "part_name": "Stihl Cooling Plate",
       "production_measurement_status": "MEASURED",
@@ -17218,12 +17226,16 @@
       "part_number": "41471401004",
       "part_name": "Stihl Filter Cover",
       "production_measurement_status": "MEASURED",
-      "market_coverage_state": "NO_BUY_LINK_ANYWHERE",
-      "buyable_any": false,
+      "market_coverage_state": "DE_ONLY_MISSING_NL",
+      "buyable_any": true,
       "nl_buyable": false,
-      "de_buyable": false,
-      "delivery_markets": [],
-      "active_marketplaces": [],
+      "de_buyable": true,
+      "delivery_markets": [
+        "de"
+      ],
+      "active_marketplaces": [
+        "ebay.de"
+      ],
       "has_verified_model_relation": false,
       "model_relations": [
         {
@@ -22581,27 +22593,6 @@
       ]
     },
     {
-      "part_number": "41471401004",
-      "part_name": "Stihl Filter Cover",
-      "production_measurement_status": "MEASURED",
-      "market_coverage_state": "NO_BUY_LINK_ANYWHERE",
-      "buyable_any": false,
-      "nl_buyable": false,
-      "de_buyable": false,
-      "delivery_markets": [],
-      "active_marketplaces": [],
-      "has_verified_model_relation": false,
-      "model_relations": [
-        {
-          "canonical_model_id": "fs_251",
-          "model_name": "FS 251",
-          "variant_key": "base",
-          "compatibility_status": "NEEDS_EVIDENCE",
-          "fitment_scope": "NEEDS_EVIDENCE"
-        }
-      ]
-    },
-    {
       "part_number": "41471402802",
       "part_name": "Stihl Filter Housing",
       "production_measurement_status": "MEASURED",
@@ -27322,7 +27313,8 @@
       ],
       "active_marketplaces": [
         "amazon.de",
-        "amazon.nl"
+        "amazon.nl",
+        "ebay.de"
       ],
       "has_verified_model_relation": false,
       "model_relations": [
