@@ -27,6 +27,10 @@ import { loadKeywordBaseline, normalizePartNumber, parseModelName } from './seo/
 import { VerifiedOfferRegistry } from './affiliate/VerifiedOfferRegistry.js';
 import { collectAmazonActiveOfferSet, resolveAmazonRegistryPath } from './affiliate/AmazonActiveOfferSet.js';
 import {
+  buildAmazonGlobalEarningsStatus,
+  loadAmazonGlobalEarningsAudit
+} from './affiliate/AmazonGlobalEarnings.js';
+import {
   getAmazonActiveOverlayPath,
   getAmazonContinuousStatusPath,
   getEbayDailyDispatcherStatePath,
@@ -899,6 +903,7 @@ export function collectDatabaseMonitorStats(database = {}, options = {}) {
     marketplaceCoverage,
     gscPriorityCoverage,
     commercialEngines,
+    amazonGlobalEarnings: buildAmazonGlobalEarningsStatus({ audit: loadAmazonGlobalEarningsAudit(), now }),
     sources: sourceRows,
     unavailable
   };

@@ -249,7 +249,7 @@ const asinOffer = asinOffers[0];
 assert.strictEqual(asinOffer.match_type, AMAZON_MATCH_TYPES.MANUAL_ASIN);
 assert.strictEqual(asinOffer.asin, 'B07TEST123');
 assert.strictEqual(asinOffer.confidence, 'HIGH');
-assert.strictEqual(asinOffer.label, 'Bekijk onderdeel op Amazon');
+assert.strictEqual(asinOffer.label, 'Bekijk op Amazon');
 assert.strictEqual(asinOffer.badge_label, 'Geverifieerd product');
 const asinParsed = new URL(asinOffer.url);
 assert.strictEqual(asinParsed.pathname, '/dp/B07TEST123');
@@ -279,7 +279,7 @@ assert.strictEqual(deOffers[0].match_type, AMAZON_MATCH_TYPES.MANUAL_ASIN);
 assert.strictEqual(deOffers[0].marketplace, 'amazon.de');
 assert.strictEqual(new URL(deOffers[0].url).hostname, 'amazon.de');
 assert.strictEqual(new URL(deOffers[0].url).searchParams.get('tag'), 'stihltest-de-21');
-assert.strictEqual(deOffers[0].label, 'Bekijk onderdeel op Amazon');
+assert.strictEqual(deOffers[0].label, 'Bekijk op Amazon');
 delete process.env.AMAZON_ASSOCIATE_TAG_DE;
 
 // When override explicitly provides its own tag, that tag must be honored

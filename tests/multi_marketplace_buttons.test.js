@@ -452,13 +452,13 @@ test('12. Affiliate clicktracking en responsieve kaartmarkup in templates', () =
     assert.ok(cardHtml.includes('data-offer-group="alternatives"'), 'Extra verified buy options render in a compact alternatives row');
     assert.ok(cardHtml.includes('data-marketplace="amazon.de"'), 'Verified Amazon.de offer stays reachable as alternative');
     assert.ok(cardHtml.includes('data-product-label="Aftermarket"'), 'Alternative keeps a separate Aftermarket product label');
-    assert.ok(cardHtml.includes('Bekijk onderdeel op Amazon'), 'Alternative direct button uses the neutral CTA');
+    assert.ok(cardHtml.includes('Bekijk op Amazon'), 'Alternative direct button uses the neutral CTA');
     assert.ok(res.direct_offers.some(o => o.marketplace === 'amazon.de'), 'Underlying Amazon.de offer stays intact in direct_offers');
     assert.ok(cardHtml.includes('data-marketplace="ebay.nl"'));
     assert.ok(cardHtml.includes('handleAffiliateClick'));
     assert.ok(cardHtml.includes('flex-wrap'));
     assert.ok(cardHtml.includes('min-h-[44px]'));
-    assert.ok(cardHtml.includes('Bekijk onderdeel op Amazon'));
+    assert.ok(cardHtml.includes('Bekijk op Amazon'));
     assert.ok(cardHtml.includes('Bekijk onderdeel op eBay'));
 
     // Also test visual separation when both direct and search offers exist
@@ -497,7 +497,7 @@ test('13. Regressie: ModelPartsPageTemplate, PartsDiscoveryPageTemplate en Direc
     const modelHtml = renderModelPartsPageHtml(model, database, PRIMARY_ORIGIN);
     assert.ok(modelHtml.includes('data-multi-marketplace-buttons="true"'));
     assert.ok(modelHtml.includes('Bekijk onderdeel op eBay') || modelHtml.includes('Zoek onderdeel op eBay'), 'Model parts page keeps eBay buy/search copy');
-    assert.ok(modelHtml.includes('Zoek onderdeel op Amazon') || modelHtml.includes('Bekijk onderdeel op Amazon'), 'Model parts page keeps Amazon buy/search copy');
+    assert.ok(modelHtml.includes('Zoek onderdeel op Amazon') || modelHtml.includes('Bekijk op Amazon'), 'Model parts page keeps Amazon buy/search copy');
 
     const discoveryHtml = renderPartsDiscoveryPageHtml('11231602050', database, PRIMARY_ORIGIN);
     assert.ok(discoveryHtml.includes('data-multi-marketplace-buttons="true"'));
@@ -590,7 +590,7 @@ test('17. UI-hiërarchie: elke geverifieerde koopknop zichtbaar, alleen zoekopti
   // Both verified marketplaces stay visible; Amazon search fallback is suppressed because Amazon has a direct offer.
   assert.ok(!multiDirect.includes('<details'), 'Consolidated UI avoids nested <details> clutter');
   assert.ok(!multiDirect.includes('Zoek onderdeel op Amazon'), 'Search fallback is omitted when provider already has direct offer');
-  assert.ok(multiDirect.includes('Bekijk onderdeel op Amazon'), 'Amazon direct button must stay visible');
+  assert.ok(multiDirect.includes('Bekijk op Amazon'), 'Amazon direct button must stay visible');
   assert.ok(multiDirect.includes('Bekijk onderdeel op eBay'), 'eBay direct button must stay visible next to Amazon');
   assert.ok(!multiDirect.includes('Meer koopopties'), 'A verified direct offer must never be collapsed');
   assert.equal((multiDirect.match(/data-offer-group="direct"/g) || []).length, 1);
@@ -633,7 +633,7 @@ test('18. Beide marketplaces met een ACTIVE direct aanbod zijn direct zichtbaar 
     const cardHtml = renderMultiMarketplaceButtonsHtml(res, { partNumber: part });
     const visible = cardHtml.split('<details')[0];
 
-    assert.ok(visible.includes('Bekijk onderdeel op Amazon'));
+    assert.ok(visible.includes('Bekijk op Amazon'));
     assert.ok(visible.includes('Bekijk onderdeel op eBay'));
     assert.ok(visible.includes('data-product-label="Aftermarket"'), 'Product label stays visible next to the neutral buttons');
     assert.equal((visible.match(/data-provider="(?:amazon|ebay)"/g) || []).length, 2);
@@ -671,7 +671,7 @@ test('19. Alleen eBay direct: eBay zichtbaar, Amazon als geconsolideerde zoekopd
     const visible = cardHtml.split('<details')[0];
 
     assert.ok(visible.includes('Bekijk onderdeel op eBay'));
-    assert.ok(!visible.includes('Bekijk onderdeel op Amazon'));
+    assert.ok(!visible.includes('Bekijk op Amazon'));
     assert.ok(cardHtml.includes('Zoek onderdeel op Amazon'));
     assert.ok(cardHtml.includes('data-offer-type="SEARCH_LINK"'), 'Search fallbacks must stay labelled as search links');
   });
@@ -693,7 +693,7 @@ test('20. Wave 6C Productieregister: 1123 120 1612 & 1123 120 1613 geconsolideer
     assert.ok(res1612.direct_offers.some(o => o.asin === 'B007TK18ZU'), 'B007TK18ZU moet actief zijn voor 1123 120 1612');
     assert.ok(!res1612.direct_offers.some(o => o.asin === 'B0DPKJSV2N'), 'B0DPKJSV2N moet geblokkeerd zijn');
     const html1612 = renderMultiMarketplaceButtonsHtml(res1612, { partNumber: '11231201612' });
-    assert.ok(html1612.includes('Bekijk onderdeel op Amazon'));
+    assert.ok(html1612.includes('Bekijk op Amazon'));
     assert.ok(html1612.includes('data-product-label="Origineel STIHL"'));
     assert.ok(html1612.includes('B007TK18ZU'));
 
@@ -704,6 +704,6 @@ test('20. Wave 6C Productieregister: 1123 120 1612 & 1123 120 1613 geconsolideer
     const html1613 = renderMultiMarketplaceButtonsHtml(res1613, { partNumber: '11231201613' });
     assert.ok(html1613.includes('data-product-label="Origineel STIHL"'), 'OEM DE label stays visible alongside NL Aftermarket');
     assert.ok(html1613.includes('data-product-label="Aftermarket"'), 'Aftermarket NL label stays visible');
-    assert.ok(html1613.includes('Bekijk onderdeel op Amazon'), 'Both direct buttons use the neutral CTA');
+    assert.ok(html1613.includes('Bekijk op Amazon'), 'Both direct buttons use the neutral CTA');
   });
 });

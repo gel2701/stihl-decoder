@@ -208,6 +208,7 @@ const PASSPORT_HUB_REPLACEMENTS = [
   ["'Gekopieerd ✓'", "'Kopiert ✓'"],
   ["'Kopieer'", "'Kopieren'"],
   ["'Dossier →'", "'Akte →'"],
+  ["'Bekijk op Amazon'", "'Bei Amazon ansehen'"],
   ["'Bekijk onderhoudsset op ' + providerLabel", "'Wartungsset bei ' + providerLabel + ' ansehen'"],
   ["'Bekijk onderdeel op ' + providerLabel", "'Teil bei ' + providerLabel + ' ansehen'"],
   ["'Voor dit model is geen officiële STIHL-onderhoudsset vastgelegd.'", "'Für dieses Modell ist noch kein offizielles STIHL-Wartungsset hinterlegt.'"],

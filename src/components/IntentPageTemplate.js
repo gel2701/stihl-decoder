@@ -3752,9 +3752,11 @@ ${!isGermanLocale ? `        if (!IS_GERMAN_LOCALE) {
         const provider = String(offer.provider || 'amazon').toLowerCase();
         const providerLabel = provider === 'ebay' ? 'eBay' : 'Amazon';
         const marketplace = offer.marketplace || (provider === 'ebay' ? 'ebay.nl' : 'amazon.nl');
-        const ctaText = offer.label || (sectionContext === 'service_kit_intelligence'
-          ? 'Bekijk onderhoudsset op ' + providerLabel
-          : 'Bekijk onderdeel op ' + providerLabel);
+        const ctaText = offer.label || (provider === 'amazon'
+          ? 'Bekijk op Amazon'
+          : (sectionContext === 'service_kit_intelligence'
+            ? 'Bekijk onderhoudsset op ' + providerLabel
+            : 'Bekijk onderdeel op ' + providerLabel));
         const link = document.createElement('a');
         link.href = offer.url;
         link.target = '_blank';

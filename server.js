@@ -1366,6 +1366,7 @@ const server = http.createServer(async (req, res) => {
       markets: coverage.dualMarket || null,
       gsc_priority_coverage: coverage.gscPriorityCoverage,
       commercial_engines: coverage.commercialEngines || null,
+      amazon_global_earnings: coverage.amazonGlobalEarnings || null,
       definitions: {
         active_offer: 'status ACTIVE in de persistente store en runtime-overlay',
         published_direct_offer: "status ACTIVE en door dezelfde publicatiepoort als de productpagina's",

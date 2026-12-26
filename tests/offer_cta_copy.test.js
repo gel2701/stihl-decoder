@@ -56,19 +56,19 @@ function directEbay(overrides = {}) {
 
 test('OfferCtaCopy: direct CTAs are neutral and exact in NL and DE', () => {
   assert.equal(directOfferCtaLabel(directEbay(), 'nl-NL'), 'Bekijk onderdeel op eBay');
-  assert.equal(directOfferCtaLabel(directAmazon(), 'nl-NL'), 'Bekijk onderdeel op Amazon');
+  assert.equal(directOfferCtaLabel(directAmazon(), 'nl-NL'), 'Bekijk op Amazon');
   assert.equal(directOfferCtaLabel(directEbay(), 'de-DE'), 'Teil bei eBay ansehen');
-  assert.equal(directOfferCtaLabel(directAmazon(), 'de-DE'), 'Teil bei Amazon ansehen');
+  assert.equal(directOfferCtaLabel(directAmazon(), 'de-DE'), 'Bei Amazon ansehen');
 
   // OEM and aftermarket share the same direct button text.
   const genuine = directAmazon({ oem_brand_classification: 'GENUINE_STIHL', brand: 'STIHL', is_genuine_oem: true });
-  assert.equal(directOfferCtaLabel(genuine, 'nl-NL'), 'Bekijk onderdeel op Amazon');
-  assert.equal(directOfferCtaLabel(genuine, 'de-DE'), 'Teil bei Amazon ansehen');
+  assert.equal(directOfferCtaLabel(genuine, 'nl-NL'), 'Bekijk op Amazon');
+  assert.equal(directOfferCtaLabel(genuine, 'de-DE'), 'Bei Amazon ansehen');
 
   // Complete maintenance sets keep a clear specific indication.
   const kit = directAmazon({ package_class: 'SERVICE_KIT' });
-  assert.equal(directOfferCtaLabel(kit, 'nl-NL'), 'Bekijk onderhoudsset op Amazon');
-  assert.equal(directOfferCtaLabel(kit, 'de-DE'), 'Wartungsset bei Amazon ansehen');
+  assert.equal(directOfferCtaLabel(kit, 'nl-NL'), 'Bekijk op Amazon');
+  assert.equal(directOfferCtaLabel(kit, 'de-DE'), 'Bei Amazon ansehen');
   assert.equal(directOfferCtaLabel(directEbay({ package_class: 'SERVICE_KIT' }), 'nl-NL'), 'Bekijk onderhoudsset op eBay');
 });
 
@@ -105,7 +105,7 @@ test('MarketplaceButtons NL: neutral direct buttons, separate product label and 
     search_offers: []
   }, { partNumber: '11231201612' });
 
-  assert.ok(html.includes('Bekijk onderdeel op Amazon'));
+  assert.ok(html.includes('Bekijk op Amazon'));
   assert.ok(html.includes('Bekijk onderdeel op eBay'));
   assert.ok(html.includes('data-product-label="Aftermarket"'));
   assert.ok(html.includes('data-product-label="Origineel STIHL"'));
@@ -150,7 +150,7 @@ test('MarketplaceButtons DE: exact German direct, service-kit and search copy pl
   }, { locale: 'de-DE', partNumber: '11231201612' });
 
   assert.ok(html.includes('Teil bei eBay ansehen'));
-  assert.ok(html.includes('Wartungsset bei Amazon ansehen'));
+  assert.ok(html.includes('Bei Amazon ansehen'));
   assert.ok(html.includes('data-product-label="Original STIHL"'));
   assert.ok(html.includes('data-product-label="Wartungsset"'));
   assert.ok(!html.includes('Bekijk '));
@@ -198,7 +198,7 @@ test('PartDetailPageTemplate NL: direct verified cards and quick-buy use new cop
     ]
   }, null, 'https://www.stihldecoder.nl');
 
-  assert.ok(html.includes('Bekijk onderdeel op Amazon'));
+  assert.ok(html.includes('Bekijk op Amazon'));
   assert.ok(html.includes('data-product-label="Aftermarket"'));
   assert.ok(html.includes('data-product-label="Origineel STIHL"'));
   assert.ok(!html.includes('Bekijk passend alternatief'));
@@ -218,7 +218,7 @@ test('VerifiedOfferRegistry taxonomy exposes neutral label and separate product 
     brand: 'STIHL',
     product_title: 'Original STIHL Luftfilter 1123 120 1612'
   });
-  assert.equal(genuine.label, 'Bekijk onderdeel op Amazon');
+  assert.equal(genuine.label, 'Bekijk op Amazon');
   assert.equal(genuine.product_label, 'Origineel STIHL');
 
   const kit = VerifiedOfferRegistry.getTaxonomyDisplayMeta({
@@ -228,7 +228,7 @@ test('VerifiedOfferRegistry taxonomy exposes neutral label and separate product 
     brand: 'STIHL',
     product_title: 'STIHL Service Kit 11'
   });
-  assert.equal(kit.label, 'Bekijk onderhoudsset op Amazon');
+  assert.equal(kit.label, 'Bekijk op Amazon');
   assert.equal(kit.product_label, 'Onderhoudsset');
 });
 
