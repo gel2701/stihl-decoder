@@ -120,7 +120,7 @@ test('127.3 part detail hides same-market search fallbacks and collapses remaini
     is_verified: true,
     match_type: 'MANUAL_ASIN',
     offer_type: 'MANUAL_ASIN',
-    cta_label: 'Bekijk onderdeel op Amazon',
+    cta_label: 'Bekijk op Amazon',
     asin: 'B001RM8J76'
   };
 

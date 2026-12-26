@@ -192,7 +192,7 @@ test('118.2 consolidation keeps one primary per slot and exposes the extra verif
     const alt = cons.alternative_offers[0];
     assert.equal(alt.asin, 'B0DEAFT001');
     assert.equal(alt.marketplace, 'amazon.de');
-    assert.equal(alt.alternative_label, 'Bekijk onderdeel op Amazon');
+    assert.equal(alt.alternative_label, 'Bekijk op Amazon');
     assert.ok(alt.url.includes('tag=srihldecode00-21'), 'Alternative keeps the Amazon.de affiliate tag');
     assert.ok(cons.direct_offers.find(o => o.asin === 'B0NLAFT001').url.includes('tag=srihldecoder2-21'));
     assert.equal(cons.suppressed_duplicate_offers, 0);
@@ -257,8 +257,8 @@ test('118.4 direct and alternative buttons use neutral NL/DE copy; packaging sta
     makeOffer({ marketplace: 'amazon.de', asin: 'B0DEORIG02', classification: 'GENUINE_STIHL', brand: 'STIHL', rawTitle: 'STIHL Original Kette' })
   ], 'nl-NL');
   assert.equal(cons.direct_offers[0].asin, 'B0NLORIG01');
-  assert.equal(cons.alternative_offers[0].alternative_label, 'Bekijk onderdeel op Amazon');
-  assert.equal(cons.alternative_offers[0].cta_label, 'Bekijk onderdeel op Amazon');
+  assert.equal(cons.alternative_offers[0].alternative_label, 'Bekijk op Amazon');
+  assert.equal(cons.alternative_offers[0].cta_label, 'Bekijk op Amazon');
 
   // NL: multipack on Amazon.de next to the same package form on Amazon.nl.
   cons = mk([
@@ -266,14 +266,14 @@ test('118.4 direct and alternative buttons use neutral NL/DE copy; packaging sta
     makeOffer({ marketplace: 'amazon.de', asin: 'B0DEMULTI2', rawTitle: 'Sägeblatt 40 cm 5er-Pack', qty: 5, packageClass: 'MULTIPACK' })
   ], 'nl-NL');
   assert.equal(cons.alternative_offers[0].package_class, 'MULTIPACK');
-  assert.equal(cons.alternative_offers[0].alternative_label, 'Bekijk onderdeel op Amazon');
+  assert.equal(cons.alternative_offers[0].alternative_label, 'Bekijk op Amazon');
 
   // NL: maintenance/service kit on Amazon.de next to the same kit on Amazon.nl.
   cons = mk([
     makeOffer({ marketplace: 'amazon.nl', asin: 'B0NLKIT0001', rawTitle: 'STIHL Service Kit 11', classification: 'GENUINE_STIHL', brand: 'STIHL', packageClass: 'SERVICE_KIT' }),
     makeOffer({ marketplace: 'amazon.de', asin: 'B0DEKIT003', rawTitle: 'STIHL Service Kit 11 DE', classification: 'GENUINE_STIHL', brand: 'STIHL', packageClass: 'SERVICE_KIT' })
   ], 'nl-NL');
-  assert.equal(cons.alternative_offers[0].alternative_label, 'Bekijk onderhoudsset op Amazon');
+  assert.equal(cons.alternative_offers[0].alternative_label, 'Bekijk op Amazon');
 
   // DE: Amazon.de primary, Amazon.nl alternative in German.
   cons = mk([
@@ -281,13 +281,13 @@ test('118.4 direct and alternative buttons use neutral NL/DE copy; packaging sta
     makeOffer({ marketplace: 'amazon.nl', asin: 'B0NLAFTNL1', rawTitle: 'Zaagblad 40 cm' })
   ], 'de-DE');
   assert.equal(cons.direct_offers[0].marketplace, 'amazon.de');
-  assert.equal(cons.alternative_offers[0].alternative_label, 'Teil bei Amazon ansehen');
+  assert.equal(cons.alternative_offers[0].alternative_label, 'Bei Amazon ansehen');
 
   const deOem = mk([
     makeOffer({ marketplace: 'amazon.de', asin: 'B0DEORIG01', classification: 'GENUINE_STIHL', brand: 'STIHL', rawTitle: 'STIHL Original' }),
     makeOffer({ marketplace: 'amazon.nl', asin: 'B0NLORIG02', classification: 'GENUINE_STIHL', brand: 'STIHL', rawTitle: 'STIHL origineel' })
   ], 'de-DE');
-  assert.equal(deOem.alternative_offers[0].alternative_label, 'Teil bei Amazon ansehen');
+  assert.equal(deOem.alternative_offers[0].alternative_label, 'Bei Amazon ansehen');
 
   for (const c of [cons, deOem]) {
     for (const o of c.alternative_offers) {
@@ -319,13 +319,13 @@ test('118.5 PartDetailPageTemplate shows the primary button, compact alternative
     const html = renderPartDetailPageHtml({ ...resolvedPart, offers: flatOffers }, database, PRIMARY_ORIGIN);
 
     assert.ok(html.includes('Direct bestellen'), 'Primary quick-buy block stays');
-    assert.ok(html.includes('Bekijk onderdeel op Amazon'), 'Primary genuine button uses the neutral CTA');
+    assert.ok(html.includes('Bekijk op Amazon'), 'Primary genuine button uses the neutral CTA');
     assert.ok(html.includes('data-product-label="Origineel STIHL"'), 'Genuine OEM classification stays visible as a product label');
     assert.ok(html.includes('data-product-label="Aftermarket"'), 'Aftermarket classification stays visible as a product label');
     assert.ok(html.includes('tag=srihldecoder2-21') && html.includes('tag=srihldecode00-21'), 'Both marketplace affiliate tags render');
 
     assert.ok(html.includes('data-offer-group="alternatives"'), 'Compact alternatives row renders in quick-buy');
-    assert.ok(html.includes('Bekijk onderdeel op Amazon'), 'Alternative direct button uses the neutral CTA');
+    assert.ok(html.includes('Bekijk op Amazon'), 'Alternative direct button uses the neutral CTA');
     assert.ok(html.includes('data-product-label="Aftermarket"'), 'Alternative direct button keeps a separate product label');
     assert.ok(html.includes('data-offer-type="ALTERNATIVE_DIRECT"'), 'Alternative link is marked for tracking');
 

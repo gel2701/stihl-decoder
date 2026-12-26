@@ -115,6 +115,7 @@ const FITMENTS_PATH = path.join(ROOT_DIR, 'data/model_part_fitments.json');
 const REPORT_DIR = process.env.DUAL_MARKET_OUTPUT_DIR || path.join(ROOT_DIR, 'output/dual-market');
 const REPORT_PATH = path.join(REPORT_DIR, 'DUAL_MARKET_REPORT.json');
 const DRY_RUN_REPORT_PATH = path.join(REPORT_DIR, 'DUAL_MARKET_DRY_RUN_REPORT.json');
+const DRY_RUN_QUEUES_PATH = path.join(REPORT_DIR, 'COMMERCIAL_SEARCH_QUEUES_DRY_RUN.json');
 const COVERAGE_PATH = path.join(REPORT_DIR, 'coverage.json');
 const QUEUES_PATH = path.join(REPORT_DIR, 'COMMERCIAL_SEARCH_QUEUES.json');
 const NEEDS_EVIDENCE_PATH = process.env.NEEDS_EVIDENCE_LEDGER_PATH || getNeedsEvidenceLedgerPath();
@@ -644,6 +645,7 @@ async function main() {
       candidate_evidence_activated: 0,
       candidate_evidence_enrichments: 0,
       commercial_query_strategies: {},
+      commercial_query_strategy_outcomes: {},
       production_user_demand: {
         status: productionUserDemand.status,
         demand_parts: productionUserDemand.demand_parts,
@@ -713,8 +715,12 @@ async function main() {
   }]));
 
   if (!live) {
+    // Wave 10O: a non-live audit/dry-run must never overwrite the live queue
+    // snapshot, coverage/search history or ledger used by the next daily run.
     fs.mkdirSync(REPORT_DIR, { recursive: true });
-    fs.writeFileSync(QUEUES_PATH, `${JSON.stringify(buildQueueSnapshot(commercialQueues, report.execution.run_id), null, 2)}\n`);
+    fs.writeFileSync(DRY_RUN_QUEUES_PATH, `${JSON.stringify(buildQueueSnapshot(commercialQueues, report.execution.run_id), null, 2)}\n`);
+    report.execution.first_buy_queue_file = 'output/dual-market/COMMERCIAL_SEARCH_QUEUES_DRY_RUN.json';
+    if (dryRun) report.execution.dry_run = true;
     fs.writeFileSync(DRY_RUN_REPORT_PATH, `${JSON.stringify(report, null, 2)}\n`);
     console.log(JSON.stringify(report, null, 2));
     return;
@@ -1719,10 +1725,26 @@ async function main() {
     const limitPerPart = 25;
     const recordStrategy = (market, strategy) => {
       report.execution.commercial_query_strategies = report.execution.commercial_query_strategies || {};
+      report.execution.commercial_query_strategy_outcomes = report.execution.commercial_query_strategy_outcomes || {};
       const key = `${market}:${strategy || 'formatted'}`;
       report.execution.commercial_query_strategies[key] = (Number(report.execution.commercial_query_strategies[key]) || 0) + 1;
+      if (!report.execution.commercial_query_strategy_outcomes[key]) {
+        report.execution.commercial_query_strategy_outcomes[key] = { calls: 0, activated_offers: 0, first_nl_links: 0, first_de_links: 0, first_any_links: 0 };
+      }
+      report.execution.commercial_query_strategy_outcomes[key].calls += 1;
     };
-    const activatedFor = (market, pn, act) => {
+    const recordStrategyOutcome = (market, strategy, act) => {
+      report.execution.commercial_query_strategy_outcomes = report.execution.commercial_query_strategy_outcomes || {};
+      const key = `${market}:${strategy || 'formatted'}`;
+      const outcome = report.execution.commercial_query_strategy_outcomes[key] || { calls: 0, activated_offers: 0, first_nl_links: 0, first_de_links: 0, first_any_links: 0 };
+      outcome.activated_offers += 1;
+      if (market === 'DE' && act?.wasFirstDe) outcome.first_de_links += 1;
+      if (market === 'NL' && act?.wasFirstNl) outcome.first_nl_links += 1;
+      if (act?.wasFirstAny) outcome.first_any_links += 1;
+      report.execution.commercial_query_strategy_outcomes[key] = outcome;
+    };
+    const activatedFor = (market, pn, act, strategy = null) => {
+      recordStrategyOutcome(market, strategy, act);
       metrics.activated_offers += 1;
       report.execution.commercial_queue_activated_offers += 1;
       if (market === 'DE') {
@@ -1824,7 +1846,7 @@ async function main() {
             if (act.activated) {
               marketActivated = true;
               if (market === 'DE') deActivated = true;
-              activatedFor(market, pn, act);
+              activatedFor(market, pn, act, queryPlan.strategy);
               break;
             }
             if (!marketActivated
@@ -1849,7 +1871,7 @@ async function main() {
                 if (actEnriched.activated) {
                   marketActivated = true;
                   if (market === 'DE') deActivated = true;
-                  activatedFor(market, pn, actEnriched);
+                  activatedFor(market, pn, actEnriched, queryPlan.strategy);
                   break;
                 }
               }

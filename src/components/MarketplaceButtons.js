@@ -115,12 +115,15 @@ function renderSingleButton(offer, ctx, tier = 'primary', offerPosition = 1) {
   // The tooltip follows the page language. A German page must never carry Dutch
   // copy, and a German direct offer must never claim Dutch delivery.
   const isGermanMarketplace = offer.marketplace === 'amazon.de' || offer.marketplace === 'ebay.de';
+  const amazonDestinationNote = isGerman
+    ? 'Amazon kann ggf. den lokalen Shop bestimmen'
+    : 'Amazon kan de uiteindelijke winkel bepalen';
   const title = isGerman
     ? (isDirect
-      ? `${label} (${isGermanMarketplace ? 'über den deutschen Marktplatz, Lieferung nach Deutschland bestätigt' : (offer.marketplace || provider)})`
+      ? `${label} (${isGermanMarketplace ? `über den deutschen Marktplatz, Lieferung nach Deutschland bestätigt; ${amazonDestinationNote}` : (offer.marketplace || provider)})`
       : `${label} — Suchanfrage (${offer.marketplace || provider} — kein vorab bestätigtes Angebot)`)
     : (isDirect
-      ? `${label} (${isGermanMarketplace ? 'via Duitse marketplace, verzending naar NL' : (offer.marketplace || provider)})`
+      ? `${label} (${isGermanMarketplace ? `via Duitse marketplace, verzending naar NL; ${amazonDestinationNote}` : (offer.marketplace || provider)})`
       : `${label} — zoekopdracht (${offer.marketplace || provider} — geen vooraf bevestigd aanbod)`);
 
   let onclickAttr = '';

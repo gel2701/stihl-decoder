@@ -693,6 +693,81 @@ export function renderDatabaseMonitorHtml(stats, baseUrl = PRIMARY_ORIGIN) {
     </section>`;
     })() : ''}
 
+    ${stats?.amazonGlobalEarnings ? (() => {
+      const age = stats.amazonGlobalEarnings;
+      const la = age.link_audit || {};
+      const markets = Array.isArray(age.markets) ? age.markets : [];
+      const tracking = age.tracking_ids || {};
+      return `
+    <section class="bg-gray-900/60 border border-gray-800 rounded-2xl p-5 space-y-3" data-database-coverage="amazon-global-earnings">
+      <div class="flex flex-wrap items-center justify-between gap-2 border-b border-gray-800 pb-2">
+        <h2 class="text-lg font-bold text-white">Amazon Global Earnings — internationale landen</h2>
+        <span class="text-2xs font-mono text-gray-400">Alleen gedocumenteerde landen · geen omzetclaim per land</span>
+      </div>
+      <p class="text-xs text-gray-300 leading-relaxed">
+        Amazon documenteert ${formatCount(age.supported_commission_countries?.length)} commissielanden. Daarvan zijn er
+        ${formatCount(age.enabled_website_languages?.length)} als website-taal ingericht (${(age.enabled_website_languages || []).join(', ')}).
+        Een commissieland is geen bewezen productmarkt of leveringsland. Een internationale doorverwijzing is geen compatibiliteits- of leveringsbewijs
+        en wordt nooit als geverifieerde aanbieding opgeslagen.
+      </p>
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
+        <div class="bg-gray-950/60 border border-gray-800 rounded-xl p-3">
+          <span class="text-2xs text-gray-400 block">Commissielanden</span>
+          <span class="text-lg font-black text-white font-mono">${formatCount(age.supported_commission_countries?.length)}</span>
+        </div>
+        <div class="bg-gray-950/60 border border-gray-800 rounded-xl p-3">
+          <span class="text-2xs text-gray-400 block">Actieve website-talen</span>
+          <span class="text-lg font-black text-white font-mono">${formatCount(age.enabled_website_languages?.length)}</span>
+          <span class="text-3xs text-gray-400 block">${(age.enabled_website_languages || []).join(' · ')}</span>
+        </div>
+        <div class="bg-gray-950/60 border border-gray-800 rounded-xl p-3">
+          <span class="text-2xs text-gray-400 block">Tracking-ID's geconfigureerd</span>
+          <span class="text-lg font-black text-white font-mono">${formatCount([tracking.NL, tracking.DE].filter((item) => item?.configured).length)} / 2</span>
+          <span class="text-3xs text-gray-400 block">NL ${tracking.NL?.tracking_id || 'ontbreekt'} · DE ${tracking.DE?.tracking_id || 'ontbreekt'}</span>
+        </div>
+        <div class="bg-gray-950/60 border border-gray-800 rounded-xl p-3">
+          <span class="text-2xs text-gray-400 block">Omzet per land</span>
+          <span class="text-lg font-black text-white font-mono">Niet gemeten</span>
+          <span class="text-3xs text-gray-400 block">Geen geautoriseerde landrapportage</span>
+        </div>
+      </div>
+      <div class="overflow-x-auto">
+        <table class="w-full text-xs text-left">
+          <thead>
+            <tr class="text-2xs uppercase tracking-wide text-gray-400">
+              <th class="pb-2 pr-3">Land</th>
+              <th class="pb-2 pr-3">Marketplace</th>
+              <th class="pb-2 pr-3">Commissieland</th>
+              <th class="pb-2 pr-3">Website-taal</th>
+              <th class="pb-2 pr-3">Tracking-ID</th>
+              <th class="pb-2 pr-3">Lokale beschikbaarheid / levering</th>
+              <th class="pb-2">Commerciële status</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${markets.map((market) => `
+            <tr class="border-t border-gray-800">
+              <td class="py-2 pr-3 text-gray-200 font-semibold">${market.country_name} (${market.country_code})</td>
+              <td class="py-2 pr-3 font-mono text-gray-300">${market.marketplace}</td>
+              <td class="py-2 pr-3 text-gray-300">${market.commission_country_supported ? 'Ja' : 'Nee'}</td>
+              <td class="py-2 pr-3 text-gray-300">${market.website_language_enabled ? market.website_language : 'Niet ingericht'}</td>
+              <td class="py-2 pr-3 font-mono text-2xs text-gray-300">${market.tracking_id_configured ? 'Geconfigureerd (inschrijving onbevestigd)' : 'Geen aparte ID'}</td>
+              <td class="py-2 pr-3 text-2xs text-gray-300">Niet bewezen</td>
+              <td class="py-2 text-2xs font-mono text-gray-300">${market.commercial_coverage === 'EXISTING_VERIFIED_MARKET_COVERAGE' ? 'Bestaande marktdekking' : 'Alleen potentieel'}</td>
+            </tr>`).join('')}
+          </tbody>
+        </table>
+      </div>
+      <div class="bg-gray-950/60 border border-gray-800 rounded-xl p-3 text-2xs text-gray-300 space-y-1" data-amazon-global-earnings-audit>
+        <div class="font-bold text-white">Bestaande linkaudit (statisch)</div>
+        <div>Status: <span class="font-mono text-white">${la.status || 'Niet gemeten'}</span> · steekproef: <span class="font-mono text-white">${formatCount(la.sample_size)}</span> · statisch geldig: <span class="font-mono text-white">${formatCount(la.static_valid_links)}</span> · afwijkingen: <span class="font-mono text-white">${formatCount(la.static_deviations)}</span></div>
+        <div>Waargenomen internationale doorverwijzingen: <span class="font-mono text-white">0</span> · bevestigde commissies: <span class="font-mono text-white">0</span>. Alleen statische URL-, tracking-ID- en ASIN-controles; geen testaankopen of kunstmatige affiliatelikliks.</div>
+        <div>Exact match-instelling per tracking-ID: <span class="font-mono text-white">${age.exact_match?.current_setting_per_tracking_id || 'Onbevestigd'}</span>. Voorkeur: Exact match indien beschikbaar; een lokaal alternatief is voor STIHL-onderdelen geen compatibiliteitsbewijs.</div>
+        <div>Mogelijke nieuwe landen: <span class="font-mono text-white">${(age.commercial_opportunities?.potential_new_countries || []).join(', ') || 'geen'}</span> · bewezen nieuwe marketplaces: <span class="font-mono text-white">0</span>.</div>
+      </div>
+    </section>`;
+    })() : ''}
+
     ${stats?.gscPriorityCoverage ? `
     <section class="bg-gray-900/60 border border-gray-800 rounded-2xl p-5 space-y-3" data-database-coverage="gsc-priority-models">
       <h2 class="text-lg font-bold text-white border-b border-gray-800 pb-2">Dekking van de GSC-prioriteitsmodellen</h2>

@@ -128,7 +128,7 @@ test('Phase 86.1 — 4. Beide geverifieerde marketplaces zijn direct zichtbaar, 
   const html = renderMultiMarketplaceButtonsHtml(multiOffer, { partNumber: '11231602050' });
   const visible = html.split('<details')[0];
 
-  assert.ok(visible.includes('Bekijk onderdeel op Amazon'));
+  assert.ok(visible.includes('Bekijk op Amazon'));
   assert.ok(visible.includes('Bekijk onderdeel op eBay'));
   assert.equal((visible.match(/min-h-\[44px\]/g) || []).length, 2, 'both direct buttons keep a 44px mobile tap target');
 

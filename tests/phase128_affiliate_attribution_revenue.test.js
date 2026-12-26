@@ -74,9 +74,9 @@ test('Phase 128 — 3. Sub-ID is deterministic, non-personal and capped at 100 c
 });
 
 test('Phase 128 — 4. Marketplace labels can name the domain and marketplace buttons stay explicit', () => {
-  assert.equal(localizeMarketplaceLabel('Bekijk onderdeel op Amazon', 'amazon.nl'), 'Bekijk onderdeel op Amazon.nl');
-  assert.equal(localizeMarketplaceLabel('Teil bei Amazon ansehen', 'amazon.de'), 'Teil bei Amazon.de ansehen');
-  assert.equal(localizeMarketplaceLabel('Bekijk onderdeel op Amazon.nl', 'amazon.nl'), 'Bekijk onderdeel op Amazon.nl');
+  assert.equal(localizeMarketplaceLabel('Bekijk op Amazon', 'amazon.nl'), 'Bekijk op Amazon.nl');
+  assert.equal(localizeMarketplaceLabel('Bei Amazon ansehen', 'amazon.de'), 'Bei Amazon.de ansehen');
+  assert.equal(localizeMarketplaceLabel('Bekijk op Amazon.nl', 'amazon.nl'), 'Bekijk op Amazon.nl');
 
   const html = renderMultiMarketplaceButtonsHtml({
     direct_offers: [{
@@ -93,7 +93,7 @@ test('Phase 128 — 4. Marketplace labels can name the domain and marketplace bu
     search_offers: []
   }, { partNumber: '11231200605', pageType: 'part_detail', locale: 'nl-NL' });
 
-  assert.ok(html.includes('Bekijk onderdeel op Amazon'), 'Neutral direct CTA is rendered');
+  assert.ok(html.includes('Bekijk op Amazon'), 'Neutral direct CTA is rendered');
   assert.ok(html.includes('data-product-label="Origineel STIHL"'), 'OEM classification stays visible as a separate product label');
   assert.ok(html.includes('data-cta-marketplace="amazon.nl"'), 'Marketplace domain is visible in the button');
   const href = html.match(/href="([^"]+)"/)?.[1]?.replace(/&amp;/g, '&');
