@@ -418,7 +418,7 @@ export class AmazonAffiliateProvider extends AffiliateProvider {
           confidence: 'HIGH',
           label: directOfferCtaLabel({ provider: 'amazon', marketplace: targetMarketplace }, 'nl-NL'),
           badge_label: 'Geverifieerd product',
-          cta_aria_label: `Bekijk onderdeel op Amazon – STIHL onderdeel ${formattedPartNumber}`,
+          cta_aria_label: `${directOfferCtaLabel({ provider: 'amazon', marketplace: targetMarketplace }, 'nl-NL')} – STIHL onderdeel ${formattedPartNumber}`,
           description: 'Voor dit onderdeel is een specifieke Amazon-productpagina gecontroleerd. Controleer vóór aankoop altijd onderdeelnummer en machine-uitvoering.',
           rel: 'sponsored nofollow noopener',
           target: '_blank'

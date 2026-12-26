@@ -63,6 +63,15 @@ export function productLabelForOffer(offer = {}, locale = 'nl-NL') {
 export function directOfferCtaLabel(offer = {}, locale = 'nl-NL') {
   const isGerman = isGermanLocale(locale);
   const provider = offerProviderCopyName(offer);
+  const isAmazon = String(offer.provider || 'amazon').toLowerCase() === 'amazon';
+  // Amazon Global Earnings can send an international visitor to a local
+  // Amazon store. A direct Amazon button therefore uses one neutral CTA that
+  // does not promise a specific part, marketplace or delivery destination.
+  // The product label (Origineel STIHL / Aftermarket / Onderhoudsset) stays
+  // visible separately.
+  if (isAmazon) {
+    return isGerman ? 'Bei Amazon ansehen' : 'Bekijk op Amazon';
+  }
   if (isServiceKitOffer(offer)) {
     return isGerman ? `Wartungsset bei ${provider} ansehen` : `Bekijk onderhoudsset op ${provider}`;
   }

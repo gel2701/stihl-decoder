@@ -239,7 +239,8 @@ export const currentProductionSuites = [
   'tests/serial4_documentary_fitment.test.js',
   'tests/wave10l_measured_commercial_scaling.test.js',
   'tests/wave10m_commercial_coverage_acceleration.test.js',
-  'tests/wave10n_priority_commercial_growth.test.js'
+  'tests/wave10n_priority_commercial_growth.test.js',
+  'tests/wave10o_amazon_global_earnings.test.js'
 ];
 
 export const SUITE_DURATION_HINTS_MS = {
@@ -248,6 +249,7 @@ export const SUITE_DURATION_HINTS_MS = {
   'tests/serial3_verified_fitment.test.js': 4000,
   'tests/serial4_documentary_fitment.test.js': 4000,
   'tests/wave10n_priority_commercial_growth.test.js': 3000,
+  'tests/wave10o_amazon_global_earnings.test.js': 4000,
   'tests/phase135_clarity_ux.test.js': 3500,
   'tests/phase136_machinegarage.test.js': 6000,
   'tests/phase137_smart_maintenance.test.js': 12000,

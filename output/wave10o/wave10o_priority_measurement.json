@@ -1,0 +1,1344 @@
+{
+  "schema_version": "wave10o-priority-measurement-v1",
+  "measured_at": "2026-12-26T22:41:31.487Z",
+  "measurement_state": "PENDING_TARGET_RUN_NOT_YET_AVAILABLE",
+  "target": {
+    "window_start_utc": "2026-12-27T08:00:00.000Z",
+    "scheduled_run_from_utc": "2026-12-27T08:30:00.000Z",
+    "note": "Niet geforceerd en geen dubbele batch gestart. Zonder ledgerrecord/report voor dit venster blijven opbrengst en strategie-uitkomsten pending."
+  },
+  "autonomous_run": {
+    "status": "PENDING_AUTONOMOUS_RUN_NOT_YET_AVAILABLE",
+    "ledger_records_for_window": [],
+    "latest_ledger_record": {
+      "window_start_utc": "2026-12-26T08:00:00.000Z",
+      "run_id": "51965766455",
+      "outcome": "COMMERCIAL_RUN_COMPLETED",
+      "recorded_at": "2026-12-26T15:26:17.556Z",
+      "updated_at": "2026-12-26T15:35:35.086Z",
+      "live_api_calls": 1396,
+      "active_offers_before": 12948,
+      "active_offers_after": 13059,
+      "new_active_offers": 111,
+      "first_nl_buyable_parts_added": 0,
+      "first_de_buyable_parts_added": 108,
+      "first_any_buyable_parts_added": 12,
+      "shipping_proof_improvements": 8,
+      "shipping_confirmations_nl_to_de": 0,
+      "shipping_confirmations_de_to_nl": 0,
+      "discovery_status": "COMPLETED",
+      "publication_status": "PUBLISHED",
+      "mode": "COMMERCIAL",
+      "reason": "PUBLISHED",
+      "branch": "main",
+      "pr_number": "533",
+      "event_name": "schedule"
+    },
+    "report": {
+      "status": "PENDING_TARGET_RUN_NOT_IN_REPORT",
+      "generated_at": "2026-12-26T15:08:18.997Z",
+      "run_id": "51965766455"
+    }
+  },
+  "reference_zero_measurement": {
+    "captured_at": "2026-12-26T22:41:31.466Z",
+    "active_offers_total": 19130,
+    "amazon_active_offers": 3600,
+    "ebay_active_offers": 15530,
+    "unique_buyable_parts": 8448,
+    "catalog_parts": 18480,
+    "amazon_unique_parts": 2180,
+    "amazon_registry_offers": 3579,
+    "amazon_overlay_offers": 154,
+    "ebay_store_unique_parts": 7163,
+    "ebay_published_direct_offers": 13837,
+    "ebay_published_unique_parts": 6353,
+    "nl_unique_parts": 7733,
+    "de_unique_parts": 4755,
+    "both_markets_unique_parts": 4040,
+    "nl_only_unique_parts": 3693,
+    "de_only_unique_parts": 715,
+    "market_breakdown": {
+      "nl": {
+        "unique_parts": 7733,
+        "amazon_unique_parts": 2180,
+        "amazon_offers": 3596,
+        "ebay_unique_parts": 6353,
+        "ebay_offers": 13684
+      },
+      "de": {
+        "unique_parts": 4755,
+        "amazon_unique_parts": 1672,
+        "amazon_offers": 1678,
+        "ebay_unique_parts": 3373,
+        "ebay_offers": 4824
+      },
+      "overlap": {
+        "country_union_unique_parts": 8448,
+        "both_countries_unique_parts": 4040,
+        "nl_only_unique_parts": 3693,
+        "de_only_unique_parts": 715
+      },
+      "cross_border": {
+        "ebay_nl_confirmed_to_de": 838,
+        "ebay_de_confirmed_to_nl": 4616,
+        "ebay_dual_market_offers": 3987,
+        "ebay_cross_market_projected_offers": 425,
+        "amazon_de_confirmed_to_nl": 1958,
+        "amazon_dual_market_offers": 2129
+      }
+    }
+  },
+  "repository_baseline": {
+    "ebay_repository_active_rows": 13059,
+    "ebay_repository_active_unique_parts": 5452,
+    "ebay_repository_total_rows": 13059,
+    "amazon_registry_offers": 3579,
+    "amazon_registry_active_offers": 3446,
+    "amazon_registry_active_nl": 1617,
+    "amazon_registry_active_de": 1829,
+    "note": "Repositorytoevoegingen zijn niet hetzelfde als netto nieuwe productieaanbiedingen of eerste kooplinks. De productie-store kan meer actieve rijen bevatten dan de gecommitte repository-baseline."
+  },
+  "current_production": {
+    "captured_at": "2026-12-26T22:41:31.466Z",
+    "active_offers_total": 19130,
+    "amazon_active_offers": 3600,
+    "ebay_active_offers": 15530,
+    "unique_buyable_parts": 8448,
+    "catalog_parts": 18480,
+    "amazon_unique_parts": 2180,
+    "amazon_registry_offers": 3579,
+    "amazon_overlay_offers": 154,
+    "ebay_store_unique_parts": 7163,
+    "ebay_published_direct_offers": 13837,
+    "ebay_published_unique_parts": 6353,
+    "nl_unique_parts": 7733,
+    "de_unique_parts": 4755,
+    "both_markets_unique_parts": 4040,
+    "nl_only_unique_parts": 3693,
+    "de_only_unique_parts": 715,
+    "market_breakdown": {
+      "nl": {
+        "unique_parts": 7733,
+        "amazon_unique_parts": 2180,
+        "amazon_offers": 3596,
+        "ebay_unique_parts": 6353,
+        "ebay_offers": 13684
+      },
+      "de": {
+        "unique_parts": 4755,
+        "amazon_unique_parts": 1672,
+        "amazon_offers": 1678,
+        "ebay_unique_parts": 3373,
+        "ebay_offers": 4824
+      },
+      "overlap": {
+        "country_union_unique_parts": 8448,
+        "both_countries_unique_parts": 4040,
+        "nl_only_unique_parts": 3693,
+        "de_only_unique_parts": 715
+      },
+      "cross_border": {
+        "ebay_nl_confirmed_to_de": 838,
+        "ebay_de_confirmed_to_nl": 4616,
+        "ebay_dual_market_offers": 3987,
+        "ebay_cross_market_projected_offers": 425,
+        "amazon_de_confirmed_to_nl": 1958,
+        "amazon_dual_market_offers": 2129
+      }
+    }
+  },
+  "distinction": {
+    "repository_additions": "Alleen een commit in data/affiliate/... is een repositorytoevoeging.",
+    "net_new_production_offers": null,
+    "production_active_offers_delta_vs_baseline": 0,
+    "production_first_links_delta": {
+      "nl_unique": 0,
+      "de_unique": 0,
+      "unique_buyable": 0
+    },
+    "status": "PENDING_TARGET_RUN"
+  },
+  "serial4_reservation_yield": {
+    "status": "PENDING_TARGET_RUN",
+    "p1": {
+      "parts": 48,
+      "parts_with_any_link_after": 0,
+      "parts_with_gained_link": 0,
+      "first_any_links": 0,
+      "first_nl_links": 0,
+      "first_de_links": 0,
+      "additional_market_links": 0,
+      "activated_parts": [],
+      "first_nl_parts": [],
+      "first_de_parts": [],
+      "additional_parts": []
+    },
+    "p2": {
+      "parts": 18,
+      "parts_with_any_link_after": 18,
+      "parts_with_gained_link": 0,
+      "first_any_links": 0,
+      "first_nl_links": 0,
+      "first_de_links": 0,
+      "additional_market_links": 0,
+      "activated_parts": [],
+      "first_nl_parts": [],
+      "first_de_parts": [],
+      "additional_parts": []
+    },
+    "combined": {
+      "parts": 66,
+      "parts_with_any_link_after": 18,
+      "parts_with_gained_link": 0,
+      "first_any_links": 0,
+      "first_nl_links": 0,
+      "first_de_links": 0,
+      "additional_market_links": 0,
+      "activated_parts": [],
+      "first_nl_parts": [],
+      "first_de_parts": [],
+      "additional_parts": []
+    },
+    "rows": [
+      {
+        "part_number": "48504006585",
+        "priority": "P1",
+        "before_markets": [],
+        "after_markets": [],
+        "gained_markets": [],
+        "net_new_market_links": 0,
+        "first_nl_link": false,
+        "first_de_link": false,
+        "first_any_link": false,
+        "additional_market_link": false
+      },
+      {
+        "part_number": "48504405101",
+        "priority": "P1",
+        "before_markets": [],
+        "after_markets": [],
+        "gained_markets": [],
+        "net_new_market_links": 0,
+        "first_nl_link": false,
+        "first_de_link": false,
+        "first_any_link": false,
+        "additional_market_link": false
+      },
+      {
+        "part_number": "48504910101",
+        "priority": "P1",
+        "before_markets": [],
+        "after_markets": [],
+        "gained_markets": [],
+        "net_new_market_links": 0,
+        "first_nl_link": false,
+        "first_de_link": false,
+        "first_any_link": false,
+        "additional_market_link": false
+      },
+      {
+        "part_number": "48710071001",
+        "priority": "P1",
+        "before_markets": [],
+        "after_markets": [],
+        "gained_markets": [],
+        "net_new_market_links": 0,
+        "first_nl_link": false,
+        "first_de_link": false,
+        "first_any_link": false,
+        "additional_market_link": false
+      },
+      {
+        "part_number": "48714006520",
+        "priority": "P1",
+        "before_markets": [],
+        "after_markets": [],
+        "gained_markets": [],
+        "net_new_market_links": 0,
+        "first_nl_link": false,
+        "first_de_link": false,
+        "first_any_link": false,
+        "additional_market_link": false
+      },
+      {
+        "part_number": "48714900300",
+        "priority": "P1",
+        "before_markets": [],
+        "after_markets": [],
+        "gained_markets": [],
+        "net_new_market_links": 0,
+        "first_nl_link": false,
+        "first_de_link": false,
+        "first_any_link": false,
+        "additional_market_link": false
+      },
+      {
+        "part_number": "48718200800",
+        "priority": "P1",
+        "before_markets": [],
+        "after_markets": [],
+        "gained_markets": [],
+        "net_new_market_links": 0,
+        "first_nl_link": false,
+        "first_de_link": false,
+        "first_any_link": false,
+        "additional_market_link": false
+      },
+      {
+        "part_number": "52027501400",
+        "priority": "P1",
+        "before_markets": [],
+        "after_markets": [],
+        "gained_markets": [],
+        "net_new_market_links": 0,
+        "first_nl_link": false,
+        "first_de_link": false,
+        "first_any_link": false,
+        "additional_market_link": false
+      },
+      {
+        "part_number": "52027501701",
+        "priority": "P1",
+        "before_markets": [],
+        "after_markets": [],
+        "gained_markets": [],
+        "net_new_market_links": 0,
+        "first_nl_link": false,
+        "first_de_link": false,
+        "first_any_link": false,
+        "additional_market_link": false
+      },
+      {
+        "part_number": "52027504700",
+        "priority": "P1",
+        "before_markets": [],
+        "after_markets": [],
+        "gained_markets": [],
+        "net_new_market_links": 0,
+        "first_nl_link": false,
+        "first_de_link": false,
+        "first_any_link": false,
+        "additional_market_link": false
+      },
+      {
+        "part_number": "52027507000",
+        "priority": "P1",
+        "before_markets": [],
+        "after_markets": [],
+        "gained_markets": [],
+        "net_new_market_links": 0,
+        "first_nl_link": false,
+        "first_de_link": false,
+        "first_any_link": false,
+        "additional_market_link": false
+      },
+      {
+        "part_number": "52027507002",
+        "priority": "P1",
+        "before_markets": [],
+        "after_markets": [],
+        "gained_markets": [],
+        "net_new_market_links": 0,
+        "first_nl_link": false,
+        "first_de_link": false,
+        "first_any_link": false,
+        "additional_market_link": false
+      },
+      {
+        "part_number": "52027507020",
+        "priority": "P1",
+        "before_markets": [],
+        "after_markets": [],
+        "gained_markets": [],
+        "net_new_market_links": 0,
+        "first_nl_link": false,
+        "first_de_link": false,
+        "first_any_link": false,
+        "additional_market_link": false
+      },
+      {
+        "part_number": "52027509001",
+        "priority": "P1",
+        "before_markets": [],
+        "after_markets": [],
+        "gained_markets": [],
+        "net_new_market_links": 0,
+        "first_nl_link": false,
+        "first_de_link": false,
+        "first_any_link": false,
+        "additional_market_link": false
+      },
+      {
+        "part_number": "52027521000",
+        "priority": "P1",
+        "before_markets": [],
+        "after_markets": [],
+        "gained_markets": [],
+        "net_new_market_links": 0,
+        "first_nl_link": false,
+        "first_de_link": false,
+        "first_any_link": false,
+        "additional_market_link": false
+      },
+      {
+        "part_number": "52027521100",
+        "priority": "P1",
+        "before_markets": [],
+        "after_markets": [],
+        "gained_markets": [],
+        "net_new_market_links": 0,
+        "first_nl_link": false,
+        "first_de_link": false,
+        "first_any_link": false,
+        "additional_market_link": false
+      },
+      {
+        "part_number": "52027521201",
+        "priority": "P1",
+        "before_markets": [],
+        "after_markets": [],
+        "gained_markets": [],
+        "net_new_market_links": 0,
+        "first_nl_link": false,
+        "first_de_link": false,
+        "first_any_link": false,
+        "additional_market_link": false
+      },
+      {
+        "part_number": "52027533501",
+        "priority": "P1",
+        "before_markets": [],
+        "after_markets": [],
+        "gained_markets": [],
+        "net_new_market_links": 0,
+        "first_nl_link": false,
+        "first_de_link": false,
+        "first_any_link": false,
+        "additional_market_link": false
+      },
+      {
+        "part_number": "52027534001",
+        "priority": "P1",
+        "before_markets": [],
+        "after_markets": [],
+        "gained_markets": [],
+        "net_new_market_links": 0,
+        "first_nl_link": false,
+        "first_de_link": false,
+        "first_any_link": false,
+        "additional_market_link": false
+      },
+      {
+        "part_number": "52032000008",
+        "priority": "P1",
+        "before_markets": [],
+        "after_markets": [],
+        "gained_markets": [],
+        "net_new_market_links": 0,
+        "first_nl_link": false,
+        "first_de_link": false,
+        "first_any_link": false,
+        "additional_market_link": false
+      },
+      {
+        "part_number": "52034043404",
+        "priority": "P1",
+        "before_markets": [],
+        "after_markets": [],
+        "gained_markets": [],
+        "net_new_market_links": 0,
+        "first_nl_link": false,
+        "first_de_link": false,
+        "first_any_link": false,
+        "additional_market_link": false
+      },
+      {
+        "part_number": "52034350805",
+        "priority": "P1",
+        "before_markets": [],
+        "after_markets": [],
+        "gained_markets": [],
+        "net_new_market_links": 0,
+        "first_nl_link": false,
+        "first_de_link": false,
+        "first_any_link": false,
+        "additional_market_link": false
+      },
+      {
+        "part_number": "52034351701",
+        "priority": "P1",
+        "before_markets": [],
+        "after_markets": [],
+        "gained_markets": [],
+        "net_new_market_links": 0,
+        "first_nl_link": false,
+        "first_de_link": false,
+        "first_any_link": false,
+        "additional_market_link": false
+      },
+      {
+        "part_number": "52034401800",
+        "priority": "P1",
+        "before_markets": [],
+        "after_markets": [],
+        "gained_markets": [],
+        "net_new_market_links": 0,
+        "first_nl_link": false,
+        "first_de_link": false,
+        "first_any_link": false,
+        "additional_market_link": false
+      },
+      {
+        "part_number": "52034482003",
+        "priority": "P1",
+        "before_markets": [],
+        "after_markets": [],
+        "gained_markets": [],
+        "net_new_market_links": 0,
+        "first_nl_link": false,
+        "first_de_link": false,
+        "first_any_link": false,
+        "additional_market_link": false
+      },
+      {
+        "part_number": "52037501400",
+        "priority": "P1",
+        "before_markets": [],
+        "after_markets": [],
+        "gained_markets": [],
+        "net_new_market_links": 0,
+        "first_nl_link": false,
+        "first_de_link": false,
+        "first_any_link": false,
+        "additional_market_link": false
+      },
+      {
+        "part_number": "52037501405",
+        "priority": "P1",
+        "before_markets": [],
+        "after_markets": [],
+        "gained_markets": [],
+        "net_new_market_links": 0,
+        "first_nl_link": false,
+        "first_de_link": false,
+        "first_any_link": false,
+        "additional_market_link": false
+      },
+      {
+        "part_number": "52037501410",
+        "priority": "P1",
+        "before_markets": [],
+        "after_markets": [],
+        "gained_markets": [],
+        "net_new_market_links": 0,
+        "first_nl_link": false,
+        "first_de_link": false,
+        "first_any_link": false,
+        "additional_market_link": false
+      },
+      {
+        "part_number": "52037502800",
+        "priority": "P1",
+        "before_markets": [],
+        "after_markets": [],
+        "gained_markets": [],
+        "net_new_market_links": 0,
+        "first_nl_link": false,
+        "first_de_link": false,
+        "first_any_link": false,
+        "additional_market_link": false
+      },
+      {
+        "part_number": "52037504500",
+        "priority": "P1",
+        "before_markets": [],
+        "after_markets": [],
+        "gained_markets": [],
+        "net_new_market_links": 0,
+        "first_nl_link": false,
+        "first_de_link": false,
+        "first_any_link": false,
+        "additional_market_link": false
+      },
+      {
+        "part_number": "52037504602",
+        "priority": "P1",
+        "before_markets": [],
+        "after_markets": [],
+        "gained_markets": [],
+        "net_new_market_links": 0,
+        "first_nl_link": false,
+        "first_de_link": false,
+        "first_any_link": false,
+        "additional_market_link": false
+      },
+      {
+        "part_number": "52037506100",
+        "priority": "P1",
+        "before_markets": [],
+        "after_markets": [],
+        "gained_markets": [],
+        "net_new_market_links": 0,
+        "first_nl_link": false,
+        "first_de_link": false,
+        "first_any_link": false,
+        "additional_market_link": false
+      },
+      {
+        "part_number": "52037507000",
+        "priority": "P1",
+        "before_markets": [],
+        "after_markets": [],
+        "gained_markets": [],
+        "net_new_market_links": 0,
+        "first_nl_link": false,
+        "first_de_link": false,
+        "first_any_link": false,
+        "additional_market_link": false
+      },
+      {
+        "part_number": "52037507005",
+        "priority": "P1",
+        "before_markets": [],
+        "after_markets": [],
+        "gained_markets": [],
+        "net_new_market_links": 0,
+        "first_nl_link": false,
+        "first_de_link": false,
+        "first_any_link": false,
+        "additional_market_link": false
+      },
+      {
+        "part_number": "52037508300",
+        "priority": "P1",
+        "before_markets": [],
+        "after_markets": [],
+        "gained_markets": [],
+        "net_new_market_links": 0,
+        "first_nl_link": false,
+        "first_de_link": false,
+        "first_any_link": false,
+        "additional_market_link": false
+      },
+      {
+        "part_number": "52037517001",
+        "priority": "P1",
+        "before_markets": [],
+        "after_markets": [],
+        "gained_markets": [],
+        "net_new_market_links": 0,
+        "first_nl_link": false,
+        "first_de_link": false,
+        "first_any_link": false,
+        "additional_market_link": false
+      },
+      {
+        "part_number": "52037522500",
+        "priority": "P1",
+        "before_markets": [],
+        "after_markets": [],
+        "gained_markets": [],
+        "net_new_market_links": 0,
+        "first_nl_link": false,
+        "first_de_link": false,
+        "first_any_link": false,
+        "additional_market_link": false
+      },
+      {
+        "part_number": "52037522505",
+        "priority": "P1",
+        "before_markets": [],
+        "after_markets": [],
+        "gained_markets": [],
+        "net_new_market_links": 0,
+        "first_nl_link": false,
+        "first_de_link": false,
+        "first_any_link": false,
+        "additional_market_link": false
+      },
+      {
+        "part_number": "52037528600",
+        "priority": "P1",
+        "before_markets": [],
+        "after_markets": [],
+        "gained_markets": [],
+        "net_new_market_links": 0,
+        "first_nl_link": false,
+        "first_de_link": false,
+        "first_any_link": false,
+        "additional_market_link": false
+      },
+      {
+        "part_number": "52037537400",
+        "priority": "P1",
+        "before_markets": [],
+        "after_markets": [],
+        "gained_markets": [],
+        "net_new_market_links": 0,
+        "first_nl_link": false,
+        "first_de_link": false,
+        "first_any_link": false,
+        "additional_market_link": false
+      },
+      {
+        "part_number": "52037537405",
+        "priority": "P1",
+        "before_markets": [],
+        "after_markets": [],
+        "gained_markets": [],
+        "net_new_market_links": 0,
+        "first_nl_link": false,
+        "first_de_link": false,
+        "first_any_link": false,
+        "additional_market_link": false
+      },
+      {
+        "part_number": "52037570600",
+        "priority": "P1",
+        "before_markets": [],
+        "after_markets": [],
+        "gained_markets": [],
+        "net_new_market_links": 0,
+        "first_nl_link": false,
+        "first_de_link": false,
+        "first_any_link": false,
+        "additional_market_link": false
+      },
+      {
+        "part_number": "52037570901",
+        "priority": "P1",
+        "before_markets": [],
+        "after_markets": [],
+        "gained_markets": [],
+        "net_new_market_links": 0,
+        "first_nl_link": false,
+        "first_de_link": false,
+        "first_any_link": false,
+        "additional_market_link": false
+      },
+      {
+        "part_number": "52037570908",
+        "priority": "P1",
+        "before_markets": [],
+        "after_markets": [],
+        "gained_markets": [],
+        "net_new_market_links": 0,
+        "first_nl_link": false,
+        "first_de_link": false,
+        "first_any_link": false,
+        "additional_market_link": false
+      },
+      {
+        "part_number": "52037578900",
+        "priority": "P1",
+        "before_markets": [],
+        "after_markets": [],
+        "gained_markets": [],
+        "net_new_market_links": 0,
+        "first_nl_link": false,
+        "first_de_link": false,
+        "first_any_link": false,
+        "additional_market_link": false
+      },
+      {
+        "part_number": "52037579410",
+        "priority": "P1",
+        "before_markets": [],
+        "after_markets": [],
+        "gained_markets": [],
+        "net_new_market_links": 0,
+        "first_nl_link": false,
+        "first_de_link": false,
+        "first_any_link": false,
+        "additional_market_link": false
+      },
+      {
+        "part_number": "52038936200",
+        "priority": "P1",
+        "before_markets": [],
+        "after_markets": [],
+        "gained_markets": [],
+        "net_new_market_links": 0,
+        "first_nl_link": false,
+        "first_de_link": false,
+        "first_any_link": false,
+        "additional_market_link": false
+      },
+      {
+        "part_number": "52038936308",
+        "priority": "P1",
+        "before_markets": [],
+        "after_markets": [],
+        "gained_markets": [],
+        "net_new_market_links": 0,
+        "first_nl_link": false,
+        "first_de_link": false,
+        "first_any_link": false,
+        "additional_market_link": false
+      },
+      {
+        "part_number": "41471602000",
+        "priority": "P2",
+        "before_markets": [
+          "nl"
+        ],
+        "after_markets": [
+          "nl"
+        ],
+        "gained_markets": [],
+        "net_new_market_links": 0,
+        "first_nl_link": false,
+        "first_de_link": false,
+        "first_any_link": false,
+        "additional_market_link": false
+      },
+      {
+        "part_number": "41471904003",
+        "priority": "P2",
+        "before_markets": [
+          "nl"
+        ],
+        "after_markets": [
+          "nl"
+        ],
+        "gained_markets": [],
+        "net_new_market_links": 0,
+        "first_nl_link": false,
+        "first_de_link": false,
+        "first_any_link": false,
+        "additional_market_link": false
+      },
+      {
+        "part_number": "48504900400",
+        "priority": "P2",
+        "before_markets": [
+          "nl"
+        ],
+        "after_markets": [
+          "nl"
+        ],
+        "gained_markets": [],
+        "net_new_market_links": 0,
+        "first_nl_link": false,
+        "first_de_link": false,
+        "first_any_link": false,
+        "additional_market_link": false
+      },
+      {
+        "part_number": "48714901200",
+        "priority": "P2",
+        "before_markets": [
+          "nl"
+        ],
+        "after_markets": [
+          "nl"
+        ],
+        "gained_markets": [],
+        "net_new_market_links": 0,
+        "first_nl_link": false,
+        "first_de_link": false,
+        "first_any_link": false,
+        "additional_market_link": false
+      },
+      {
+        "part_number": "48714901300",
+        "priority": "P2",
+        "before_markets": [
+          "nl"
+        ],
+        "after_markets": [
+          "nl"
+        ],
+        "gained_markets": [],
+        "net_new_market_links": 0,
+        "first_nl_link": false,
+        "first_de_link": false,
+        "first_any_link": false,
+        "additional_market_link": false
+      },
+      {
+        "part_number": "52027507010",
+        "priority": "P2",
+        "before_markets": [
+          "nl"
+        ],
+        "after_markets": [
+          "nl"
+        ],
+        "gained_markets": [],
+        "net_new_market_links": 0,
+        "first_nl_link": false,
+        "first_de_link": false,
+        "first_any_link": false,
+        "additional_market_link": false
+      },
+      {
+        "part_number": "52027579200",
+        "priority": "P2",
+        "before_markets": [
+          "nl"
+        ],
+        "after_markets": [
+          "nl"
+        ],
+        "gained_markets": [],
+        "net_new_market_links": 0,
+        "first_nl_link": false,
+        "first_de_link": false,
+        "first_any_link": false,
+        "additional_market_link": false
+      },
+      {
+        "part_number": "52028936000",
+        "priority": "P2",
+        "before_markets": [
+          "nl"
+        ],
+        "after_markets": [
+          "nl"
+        ],
+        "gained_markets": [],
+        "net_new_market_links": 0,
+        "first_nl_link": false,
+        "first_de_link": false,
+        "first_any_link": false,
+        "additional_market_link": false
+      },
+      {
+        "part_number": "52030071003",
+        "priority": "P2",
+        "before_markets": [
+          "nl"
+        ],
+        "after_markets": [
+          "nl"
+        ],
+        "gained_markets": [],
+        "net_new_market_links": 0,
+        "first_nl_link": false,
+        "first_de_link": false,
+        "first_any_link": false,
+        "additional_market_link": false
+      },
+      {
+        "part_number": "52034053000",
+        "priority": "P2",
+        "before_markets": [
+          "nl"
+        ],
+        "after_markets": [
+          "nl"
+        ],
+        "gained_markets": [],
+        "net_new_market_links": 0,
+        "first_nl_link": false,
+        "first_de_link": false,
+        "first_any_link": false,
+        "additional_market_link": false
+      },
+      {
+        "part_number": "52036060100",
+        "priority": "P2",
+        "before_markets": [
+          "nl"
+        ],
+        "after_markets": [
+          "nl"
+        ],
+        "gained_markets": [],
+        "net_new_market_links": 0,
+        "first_nl_link": false,
+        "first_de_link": false,
+        "first_any_link": false,
+        "additional_market_link": false
+      },
+      {
+        "part_number": "52036073000",
+        "priority": "P2",
+        "before_markets": [
+          "nl"
+        ],
+        "after_markets": [
+          "nl"
+        ],
+        "gained_markets": [],
+        "net_new_market_links": 0,
+        "first_nl_link": false,
+        "first_de_link": false,
+        "first_any_link": false,
+        "additional_market_link": false
+      },
+      {
+        "part_number": "52037507010",
+        "priority": "P2",
+        "before_markets": [
+          "nl"
+        ],
+        "after_markets": [
+          "nl"
+        ],
+        "gained_markets": [],
+        "net_new_market_links": 0,
+        "first_nl_link": false,
+        "first_de_link": false,
+        "first_any_link": false,
+        "additional_market_link": false
+      },
+      {
+        "part_number": "52037507013",
+        "priority": "P2",
+        "before_markets": [
+          "nl"
+        ],
+        "after_markets": [
+          "nl"
+        ],
+        "gained_markets": [],
+        "net_new_market_links": 0,
+        "first_nl_link": false,
+        "first_de_link": false,
+        "first_any_link": false,
+        "additional_market_link": false
+      },
+      {
+        "part_number": "52037507017",
+        "priority": "P2",
+        "before_markets": [
+          "nl"
+        ],
+        "after_markets": [
+          "nl"
+        ],
+        "gained_markets": [],
+        "net_new_market_links": 0,
+        "first_nl_link": false,
+        "first_de_link": false,
+        "first_any_link": false,
+        "additional_market_link": false
+      },
+      {
+        "part_number": "52037507018",
+        "priority": "P2",
+        "before_markets": [
+          "nl"
+        ],
+        "after_markets": [
+          "nl"
+        ],
+        "gained_markets": [],
+        "net_new_market_links": 0,
+        "first_nl_link": false,
+        "first_de_link": false,
+        "first_any_link": false,
+        "additional_market_link": false
+      },
+      {
+        "part_number": "52037570906",
+        "priority": "P2",
+        "before_markets": [
+          "nl"
+        ],
+        "after_markets": [
+          "nl"
+        ],
+        "gained_markets": [],
+        "net_new_market_links": 0,
+        "first_nl_link": false,
+        "first_de_link": false,
+        "first_any_link": false,
+        "additional_market_link": false
+      },
+      {
+        "part_number": "52038904400",
+        "priority": "P2",
+        "before_markets": [
+          "nl"
+        ],
+        "after_markets": [
+          "nl"
+        ],
+        "gained_markets": [],
+        "net_new_market_links": 0,
+        "first_nl_link": false,
+        "first_de_link": false,
+        "first_any_link": false,
+        "additional_market_link": false
+      }
+    ],
+    "note": "Gemeten als netto nieuwe marktlinks in de productie-snapshot ten opzichte van de nulmeting. Een repository- of ledgerrij telt pas als eerste kooplink wanneer de markt voor die onderdeelnummer daadwerkelijk nieuw is."
+  },
+  "search_strategy_yield": {
+    "strategies": [
+      "supersession-compact",
+      "nl-targeted-name",
+      "alt-name"
+    ],
+    "status": "PENDING_TARGET_RUN",
+    "rows": [
+      {
+        "strategy": "supersession-compact",
+        "market": "NL",
+        "status": "NOT_YET_MEASURED_IN_TARGET_RUN",
+        "calls": null,
+        "activated_offers": null,
+        "first_nl_links": null,
+        "first_de_links": null,
+        "first_any_links": null,
+        "outcome_available": false,
+        "note": "Nog geen run voor het venster van 27-12 08:00 UTC beschikbaar. De laatste run van 26-12 gebruikte deze drie strategieën niet."
+      },
+      {
+        "strategy": "supersession-compact",
+        "market": "DE",
+        "status": "NOT_YET_MEASURED_IN_TARGET_RUN",
+        "calls": null,
+        "activated_offers": null,
+        "first_nl_links": null,
+        "first_de_links": null,
+        "first_any_links": null,
+        "outcome_available": false,
+        "note": "Nog geen run voor het venster van 27-12 08:00 UTC beschikbaar. De laatste run van 26-12 gebruikte deze drie strategieën niet."
+      },
+      {
+        "strategy": "nl-targeted-name",
+        "market": "NL",
+        "status": "NOT_YET_MEASURED_IN_TARGET_RUN",
+        "calls": null,
+        "activated_offers": null,
+        "first_nl_links": null,
+        "first_de_links": null,
+        "first_any_links": null,
+        "outcome_available": false,
+        "note": "Nog geen run voor het venster van 27-12 08:00 UTC beschikbaar. De laatste run van 26-12 gebruikte deze drie strategieën niet."
+      },
+      {
+        "strategy": "nl-targeted-name",
+        "market": "DE",
+        "status": "NOT_YET_MEASURED_IN_TARGET_RUN",
+        "calls": null,
+        "activated_offers": null,
+        "first_nl_links": null,
+        "first_de_links": null,
+        "first_any_links": null,
+        "outcome_available": false,
+        "note": "Nog geen run voor het venster van 27-12 08:00 UTC beschikbaar. De laatste run van 26-12 gebruikte deze drie strategieën niet."
+      },
+      {
+        "strategy": "alt-name",
+        "market": "NL",
+        "status": "NOT_YET_MEASURED_IN_TARGET_RUN",
+        "calls": null,
+        "activated_offers": null,
+        "first_nl_links": null,
+        "first_de_links": null,
+        "first_any_links": null,
+        "outcome_available": false,
+        "note": "Nog geen run voor het venster van 27-12 08:00 UTC beschikbaar. De laatste run van 26-12 gebruikte deze drie strategieën niet."
+      },
+      {
+        "strategy": "alt-name",
+        "market": "DE",
+        "status": "NOT_YET_MEASURED_IN_TARGET_RUN",
+        "calls": null,
+        "activated_offers": null,
+        "first_nl_links": null,
+        "first_de_links": null,
+        "first_any_links": null,
+        "outcome_available": false,
+        "note": "Nog geen run voor het venster van 27-12 08:00 UTC beschikbaar. De laatste run van 26-12 gebruikte deze drie strategieën niet."
+      }
+    ],
+    "historical_last_report": {
+      "generated_at": "2026-12-26T15:08:18.997Z",
+      "run_id": "51965766455",
+      "commercial_query_strategies": {
+        "DE:checkpoint-untried": 122,
+        "NL:checkpoint-untried": 116,
+        "DE:formatted": 76,
+        "DE:compact": 69,
+        "NL:formatted": 67,
+        "NL:compact": 67,
+        "DE:gtin": 1
+      },
+      "commercial_query_strategy_outcomes_available": false
+    }
+  },
+  "queue_membership": {
+    "queue_status_at_measurement": {
+      "generated_at": "2026-12-26T21:29:08.049Z",
+      "run_id": null,
+      "cooldown_days": 3,
+      "queue_totals": {
+        "NO_BUY_LINK": 9625,
+        "NO_NL_LINK": 639,
+        "NO_DE_LINK": 3064,
+        "CANDIDATE_MISSING_EVIDENCE": 661,
+        "EXTRA_OFFER": 4001
+      }
+    },
+    "priority_in_queues": 53,
+    "priority_not_in_queues": [
+      {
+        "part_number": "48504910101",
+        "priority": "P1",
+        "in_live_queues": [],
+        "expected_queue": "NO_BUY_LINK",
+        "search_history": null,
+        "cooldown_active": false,
+        "cooldown_next_eligible_at": null,
+        "reason_code": "OUTSIDE_TOP_250_WINDOW_AND_12_PERCENT_SERIAL4_RESERVE",
+        "explanation": "Geen zoekgeschiedenis/cooldown. Het onderdeel valt buiten de top-250 van de NO_BUY_LINK-wachtrij (90%/10%-verdeling met 12%-SERIAL-4-reserve: 30 gereserveerde slots, plus organisch geselecteerde SERIAL-4-onderdelen). Geen quotum- of cooldownvoorwaarde is geschonden; het blijft in de volledige ranglijst voor volgende selecties."
+      },
+      {
+        "part_number": "52027501400",
+        "priority": "P1",
+        "in_live_queues": [],
+        "expected_queue": "NO_BUY_LINK",
+        "search_history": null,
+        "cooldown_active": false,
+        "cooldown_next_eligible_at": null,
+        "reason_code": "OUTSIDE_TOP_250_WINDOW_AND_12_PERCENT_SERIAL4_RESERVE",
+        "explanation": "Geen zoekgeschiedenis/cooldown. Het onderdeel valt buiten de top-250 van de NO_BUY_LINK-wachtrij (90%/10%-verdeling met 12%-SERIAL-4-reserve: 30 gereserveerde slots, plus organisch geselecteerde SERIAL-4-onderdelen). Geen quotum- of cooldownvoorwaarde is geschonden; het blijft in de volledige ranglijst voor volgende selecties."
+      },
+      {
+        "part_number": "52027504700",
+        "priority": "P1",
+        "in_live_queues": [],
+        "expected_queue": "NO_BUY_LINK",
+        "search_history": null,
+        "cooldown_active": false,
+        "cooldown_next_eligible_at": null,
+        "reason_code": "OUTSIDE_TOP_250_WINDOW_AND_12_PERCENT_SERIAL4_RESERVE",
+        "explanation": "Geen zoekgeschiedenis/cooldown. Het onderdeel valt buiten de top-250 van de NO_BUY_LINK-wachtrij (90%/10%-verdeling met 12%-SERIAL-4-reserve: 30 gereserveerde slots, plus organisch geselecteerde SERIAL-4-onderdelen). Geen quotum- of cooldownvoorwaarde is geschonden; het blijft in de volledige ranglijst voor volgende selecties."
+      },
+      {
+        "part_number": "52027509001",
+        "priority": "P1",
+        "in_live_queues": [],
+        "expected_queue": "NO_BUY_LINK",
+        "search_history": null,
+        "cooldown_active": false,
+        "cooldown_next_eligible_at": null,
+        "reason_code": "OUTSIDE_TOP_250_WINDOW_AND_12_PERCENT_SERIAL4_RESERVE",
+        "explanation": "Geen zoekgeschiedenis/cooldown. Het onderdeel valt buiten de top-250 van de NO_BUY_LINK-wachtrij (90%/10%-verdeling met 12%-SERIAL-4-reserve: 30 gereserveerde slots, plus organisch geselecteerde SERIAL-4-onderdelen). Geen quotum- of cooldownvoorwaarde is geschonden; het blijft in de volledige ranglijst voor volgende selecties."
+      },
+      {
+        "part_number": "52027521000",
+        "priority": "P1",
+        "in_live_queues": [],
+        "expected_queue": "NO_BUY_LINK",
+        "search_history": null,
+        "cooldown_active": false,
+        "cooldown_next_eligible_at": null,
+        "reason_code": "OUTSIDE_TOP_250_WINDOW_AND_12_PERCENT_SERIAL4_RESERVE",
+        "explanation": "Geen zoekgeschiedenis/cooldown. Het onderdeel valt buiten de top-250 van de NO_BUY_LINK-wachtrij (90%/10%-verdeling met 12%-SERIAL-4-reserve: 30 gereserveerde slots, plus organisch geselecteerde SERIAL-4-onderdelen). Geen quotum- of cooldownvoorwaarde is geschonden; het blijft in de volledige ranglijst voor volgende selecties."
+      },
+      {
+        "part_number": "52027521100",
+        "priority": "P1",
+        "in_live_queues": [],
+        "expected_queue": "NO_BUY_LINK",
+        "search_history": null,
+        "cooldown_active": false,
+        "cooldown_next_eligible_at": null,
+        "reason_code": "OUTSIDE_TOP_250_WINDOW_AND_12_PERCENT_SERIAL4_RESERVE",
+        "explanation": "Geen zoekgeschiedenis/cooldown. Het onderdeel valt buiten de top-250 van de NO_BUY_LINK-wachtrij (90%/10%-verdeling met 12%-SERIAL-4-reserve: 30 gereserveerde slots, plus organisch geselecteerde SERIAL-4-onderdelen). Geen quotum- of cooldownvoorwaarde is geschonden; het blijft in de volledige ranglijst voor volgende selecties."
+      },
+      {
+        "part_number": "52027521201",
+        "priority": "P1",
+        "in_live_queues": [],
+        "expected_queue": "NO_BUY_LINK",
+        "search_history": null,
+        "cooldown_active": false,
+        "cooldown_next_eligible_at": null,
+        "reason_code": "OUTSIDE_TOP_250_WINDOW_AND_12_PERCENT_SERIAL4_RESERVE",
+        "explanation": "Geen zoekgeschiedenis/cooldown. Het onderdeel valt buiten de top-250 van de NO_BUY_LINK-wachtrij (90%/10%-verdeling met 12%-SERIAL-4-reserve: 30 gereserveerde slots, plus organisch geselecteerde SERIAL-4-onderdelen). Geen quotum- of cooldownvoorwaarde is geschonden; het blijft in de volledige ranglijst voor volgende selecties."
+      },
+      {
+        "part_number": "52027533501",
+        "priority": "P1",
+        "in_live_queues": [],
+        "expected_queue": "NO_BUY_LINK",
+        "search_history": null,
+        "cooldown_active": false,
+        "cooldown_next_eligible_at": null,
+        "reason_code": "OUTSIDE_TOP_250_WINDOW_AND_12_PERCENT_SERIAL4_RESERVE",
+        "explanation": "Geen zoekgeschiedenis/cooldown. Het onderdeel valt buiten de top-250 van de NO_BUY_LINK-wachtrij (90%/10%-verdeling met 12%-SERIAL-4-reserve: 30 gereserveerde slots, plus organisch geselecteerde SERIAL-4-onderdelen). Geen quotum- of cooldownvoorwaarde is geschonden; het blijft in de volledige ranglijst voor volgende selecties."
+      },
+      {
+        "part_number": "52027534001",
+        "priority": "P1",
+        "in_live_queues": [],
+        "expected_queue": "NO_BUY_LINK",
+        "search_history": null,
+        "cooldown_active": false,
+        "cooldown_next_eligible_at": null,
+        "reason_code": "OUTSIDE_TOP_250_WINDOW_AND_12_PERCENT_SERIAL4_RESERVE",
+        "explanation": "Geen zoekgeschiedenis/cooldown. Het onderdeel valt buiten de top-250 van de NO_BUY_LINK-wachtrij (90%/10%-verdeling met 12%-SERIAL-4-reserve: 30 gereserveerde slots, plus organisch geselecteerde SERIAL-4-onderdelen). Geen quotum- of cooldownvoorwaarde is geschonden; het blijft in de volledige ranglijst voor volgende selecties."
+      },
+      {
+        "part_number": "52037570600",
+        "priority": "P1",
+        "in_live_queues": [],
+        "expected_queue": "NO_BUY_LINK",
+        "search_history": null,
+        "cooldown_active": false,
+        "cooldown_next_eligible_at": null,
+        "reason_code": "OUTSIDE_TOP_250_WINDOW_AND_12_PERCENT_SERIAL4_RESERVE",
+        "explanation": "Geen zoekgeschiedenis/cooldown. Het onderdeel valt buiten de top-250 van de NO_BUY_LINK-wachtrij (90%/10%-verdeling met 12%-SERIAL-4-reserve: 30 gereserveerde slots, plus organisch geselecteerde SERIAL-4-onderdelen). Geen quotum- of cooldownvoorwaarde is geschonden; het blijft in de volledige ranglijst voor volgende selecties."
+      },
+      {
+        "part_number": "52037578900",
+        "priority": "P1",
+        "in_live_queues": [],
+        "expected_queue": "NO_BUY_LINK",
+        "search_history": null,
+        "cooldown_active": false,
+        "cooldown_next_eligible_at": null,
+        "reason_code": "OUTSIDE_TOP_250_WINDOW_AND_12_PERCENT_SERIAL4_RESERVE",
+        "explanation": "Geen zoekgeschiedenis/cooldown. Het onderdeel valt buiten de top-250 van de NO_BUY_LINK-wachtrij (90%/10%-verdeling met 12%-SERIAL-4-reserve: 30 gereserveerde slots, plus organisch geselecteerde SERIAL-4-onderdelen). Geen quotum- of cooldownvoorwaarde is geschonden; het blijft in de volledige ranglijst voor volgende selecties."
+      },
+      {
+        "part_number": "52037579410",
+        "priority": "P1",
+        "in_live_queues": [],
+        "expected_queue": "NO_BUY_LINK",
+        "search_history": null,
+        "cooldown_active": false,
+        "cooldown_next_eligible_at": null,
+        "reason_code": "OUTSIDE_TOP_250_WINDOW_AND_12_PERCENT_SERIAL4_RESERVE",
+        "explanation": "Geen zoekgeschiedenis/cooldown. Het onderdeel valt buiten de top-250 van de NO_BUY_LINK-wachtrij (90%/10%-verdeling met 12%-SERIAL-4-reserve: 30 gereserveerde slots, plus organisch geselecteerde SERIAL-4-onderdelen). Geen quotum- of cooldownvoorwaarde is geschonden; het blijft in de volledige ranglijst voor volgende selecties."
+      },
+      {
+        "part_number": "52030071003",
+        "priority": "P2",
+        "in_live_queues": [],
+        "expected_queue": "NO_DE_LINK",
+        "search_history": {
+          "attempts": 1,
+          "calls_spent": 1,
+          "attempts_by_market": {
+            "DE": 1
+          },
+          "consecutive_failures": 0,
+          "activations": 0,
+          "first_attempt_at": "2026-12-26T15:23:46.860Z",
+          "last_attempt_at": "2026-12-26T15:23:46.860Z",
+          "last_success_at": "2026-12-26T15:23:46.860Z",
+          "next_eligible_at": "2026-12-29T15:23:46.860Z",
+          "last_market": "DE",
+          "last_outcome": "NO_ACTIVATION",
+          "query_attempts": []
+        },
+        "cooldown_active": true,
+        "cooldown_next_eligible_at": "2026-12-29T15:23:46.860Z",
+        "reason_code": "VALID_COOLDOWN",
+        "explanation": "Geldige cooldown tot 2026-12-29T15:23:46.860Z na de DE-poging van 26-12. De cooldown van 3 dagen en het quotum blijven behouden; het onderdeel komt na afloop van de cooldown weer in aanmerking."
+      }
+    ],
+    "missing_count": 13,
+    "cooldown_and_quota_preserved": true
+  }
+}
