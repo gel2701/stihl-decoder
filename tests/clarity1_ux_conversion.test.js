@@ -98,13 +98,13 @@ test('CLARITY-1: renderGermanOfferBlock forwards model and sectionContext for fu
     pageType: 'search',
     resolved: {
       direct_offers: [{
-        provider: 'amazon',
-        marketplace: 'amazon.de',
-        offer_type: 'DIRECT_ASIN',
-        asin: 'B0HQFLZPBB',
-        url: 'https://amazon.de/dp/B0HQFLZPBB?tag=srihldecoder00-21',
+        provider: 'ebay',
+        marketplace: 'ebay.de',
+        offer_type: 'DIRECT_EBAY_ITEM',
+        offer_id: 'v1|297801074358|0',
+        url: 'https://www.ebay.de/itm/297801074358',
         ships_to_de: true,
-        is_genuine_oem: false
+        is_genuine_oem: true
       }],
       search_offers: [],
       needs_evidence: []
