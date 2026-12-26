@@ -76,10 +76,10 @@ assert.ok(!homepageSource.includes("function initGoogleAnalytics()"), 'Homepage 
 assert.ok(analyticsSource.includes('Microsoft Clarity') && privacySource.includes('Microsoft Clarity'), 'Banner and privacy page must disclose Clarity');
 assert.ok(privacySource.includes('window.location.reload()'), 'Revoking consent must stop active Clarity recorder');
 
-function checkClarity(consent, testMode, accept = false) {
+function checkClarity(consent, testMode, accept = false, hostname = 'www.stihldecoder.nl', pathname = '/') {
   const scripts = [];
   const stored = { stihl_cookie_consent: consent };
-  const window = { __stihlTestMode: testMode, location: { protocol: 'https:' } };
+  const window = { __stihlTestMode: testMode, location: { protocol: 'https:', hostname, pathname, search: '' } };
   const document = {
     readyState: 'complete',
     cookie: '',
@@ -103,10 +103,37 @@ assert.equal(checkClarity(null, false).scripts.length, 0, 'No Clarity without co
 assert.equal(checkClarity('denied', false).scripts.length, 0, 'No Clarity after rejection');
 assert.equal(checkClarity('granted', true).scripts.length, 0, 'Automated test must not load Clarity');
 const granted = checkClarity('granted', false);
-assert.equal(granted.scripts[0]?.src, 'https://www.clarity.ms/tag/zc7idfdot7', 'Existing consent loads Clarity');
+assert.equal(granted.scripts[0]?.src, 'https://www.clarity.ms/tag/zc7idfdot7', 'Existing consent loads Clarity on www.stihldecoder.nl');
 granted.window.initGoogleAnalytics();
 assert.equal(granted.scripts.length, 1, 'Consent update must not load Clarity twice');
 assert.equal(checkClarity(null, false, true).scripts.length, 1, 'Explicit consent loads Clarity');
 assert.equal(checkClarity(null, true, true).scripts.length, 0, 'Test consent must not load Clarity');
+
+// Production NL + DE pages on www.stihldecoder.nl and stihldecoder.nl
+assert.equal(checkClarity('granted', false, false, 'www.stihldecoder.nl', '/de/').scripts[0]?.src, 'https://www.clarity.ms/tag/zc7idfdot7', 'DE pages on www.stihldecoder.nl must load Clarity with consent');
+assert.equal(checkClarity('granted', false, false, 'stihldecoder.nl', '/').scripts[0]?.src, 'https://www.clarity.ms/tag/zc7idfdot7', 'NL pages on stihldecoder.nl must load Clarity with consent');
+assert.equal(checkClarity('granted', false, false, 'stihldecoder.nl', '/de/ersatzteile/').scripts[0]?.src, 'https://www.clarity.ms/tag/zc7idfdot7', 'DE pages on stihldecoder.nl must load Clarity with consent');
+assert.equal(checkClarity('granted', false, false, 'WWW.STIHLDECODER.NL.', '/').scripts.length, 1, 'Case-normalized canonical host must load Clarity with consent');
+
+// Preview, dev, test, and staging domains must NEVER load Clarity even with granted consent
+for (const blockedHost of [
+  'preview.freebuff.site',
+  'test-branch.freebuff.site',
+  'freebuff.site',
+  'stihl-decoder.onrender.com',
+  'staging.stihldecoder.nl',
+  'preview.stihldecoder.nl',
+  'test.stihldecoder.nl',
+  'localhost',
+  '127.0.0.1',
+  'www.stihldecoder.nl.evil.com',
+  ''
+]) {
+  assert.equal(checkClarity('granted', false, false, blockedHost, '/').scripts.length, 0, `Clarity must be blocked on NL ${blockedHost || '(empty)'}`);
+  assert.equal(checkClarity('granted', false, true, blockedHost, '/de/').scripts.length, 0, `Clarity must be blocked on DE ${blockedHost || '(empty)'} even on explicit accept`);
+}
+
+// No GTM container in HTML/injector to prevent duplicate Clarity tracking
+assert.ok(!SITE_ANALYTICS_TAGS.includes('gtm.js') && !homepageSource.includes('GTM-'), 'No GTM container must duplicate direct Clarity tracking');
 
 console.log('✅ Direct site-wide GA4 tag, Consent Mode and click tracking contract PASS');
