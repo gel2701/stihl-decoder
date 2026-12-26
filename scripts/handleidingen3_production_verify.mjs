@@ -344,12 +344,30 @@ async function main() {
       `status=${apiDe.status}`);
     const apiHs = await request('/api/passport/model-intelligence?slug=hs-82-r&market=NL');
     const jsonHs = JSON.parse(apiHs.text || '{}');
-    check('passport API hs-82-r exposes variant-scoped items for the exact variant and keeps model-wide items',
+    check('passport API hs-82-r without variant stays safe: only model-wide items and explicit uncertainty',
       apiHs.status === 200 && jsonHs.maintenance?.available === true
         && jsonHs.maintenance.variant_key === 'r'
-        && jsonHs.maintenance.items?.some((i) => i.variant_scope === 'VARIANT')
-        && jsonHs.maintenance.items?.some((i) => i.key === 'lubrication'),
-      `variant_key=${jsonHs.maintenance?.variant_key}`);
+        && jsonHs.maintenance.has_variant_scoped_data === true
+        && jsonHs.maintenance.items?.every((i) => i.variant_scope !== 'VARIANT')
+        && jsonHs.maintenance.items?.some((i) => i.key === 'lubrication')
+        && jsonHs.maintenance.notes?.variantUnknown?.length > 0,
+      `variant_key=${jsonHs.maintenance?.variant_key} items=${(jsonHs.maintenance?.items || []).map((i) => i.key).join(',')}`);
+    const apiHsVariant = await request('/api/passport/model-intelligence?slug=hs-82-r&market=NL&variant=R');
+    const jsonHsVariant = JSON.parse(apiHsVariant.text || '{}');
+    check('passport API hs-82-r with confirmed variant exposes variant-scoped items and model-wide items',
+      apiHsVariant.status === 200 && jsonHsVariant.maintenance?.available === true
+        && jsonHsVariant.maintenance.variant_key === 'r'
+        && jsonHsVariant.maintenance.items?.some((i) => i.variant_scope === 'VARIANT' && i.key === 'spark_plug')
+        && jsonHsVariant.maintenance.items?.some((i) => i.variant_scope === 'VARIANT' && i.key === 'cutting_blade')
+        && jsonHsVariant.maintenance.items?.some((i) => i.key === 'lubrication' && i.variant_scope === 'MODEL_WIDE'),
+      `items=${(jsonHsVariant.maintenance?.items || []).map((i) => i.key + ':' + i.variant_scope).join(',')}`);
+    const apiHsUnconfirmed = await request('/api/passport/model-intelligence?slug=hs-82-r&market=NL&variant=R&variant_unconfirmed=1');
+    const jsonHsUnconfirmed = JSON.parse(apiHsUnconfirmed.text || '{}');
+    check('passport API hs-82-r with unconfirmed variant hides variant-scoped items',
+      apiHsUnconfirmed.status === 200 && jsonHsUnconfirmed.maintenance?.available === true
+        && jsonHsUnconfirmed.maintenance.items?.every((i) => i.variant_scope !== 'VARIANT')
+        && jsonHsUnconfirmed.maintenance.items?.some((i) => i.key === 'lubrication'),
+      `items=${(jsonHsUnconfirmed.maintenance?.items || []).map((i) => i.key + ':' + i.variant_scope).join(',')}`);
     const api044 = await request('/api/passport/model-intelligence?slug=044&market=NL');
     const json044 = JSON.parse(api044.text || '{}');
     check('passport API 044 reports unavailable maintenance data (no invented content)', api044.status === 200 && json044.maintenance?.available === false);
@@ -361,7 +379,7 @@ async function main() {
   check('machine passport hubs NL/DE remain HTTP 200 with canonical', passports.status === 200 && dePassports.status === 200
     && passports.text.includes('rel="canonical" href="https://www.stihldecoder.nl/stihl-paspoort/"')
     && dePassports.text.includes('rel="canonical" href="https://www.stihldecoder.nl/de/maschinenpass/"'));
-  const sampleNl = await request('/stihl/ms-230/');
+  const sampleNl = await request('/kettingzagen/ms-230/');
   check('existing NL model page SEO title and canonical remain', sampleNl.status === 200 && /<title>[^<]*MS 230/i.test(sampleNl.text) && /<link rel="canonical" href="https:\/\/www\.stihldecoder\.nl\//.test(sampleNl.text));
 
   // Mobile browser checks (no affiliate clicks; external requests blocked/observed).
@@ -438,7 +456,7 @@ async function main() {
         id: 'dos_handleidingen3_ms261cm',
         created_at: '2025-02-01T10:00:00.000Z',
         updated_at: '2026-12-24T10:00:00.000Z',
-        identity: { model_slug: 'ms-261-c-m', model_name: 'MS 261 C-M', category: 'Kettingzagen', identity_status: 'EXACT_MODEL_IDENTIFIED', identity_source: 'MODEL_PAGE_SELECTION' },
+        identity: { model_slug: 'ms-261-c-m', model_name: 'MS 261 C-M', category: 'Kettingzagen', variant: 'C-M', identity_status: 'EXACT_MODEL_IDENTIFIED', identity_source: 'MODEL_PAGE_SELECTION' },
         machine: { serial_number: null, serial_status: 'SERIAL_UNVERIFIED', owner_declared_year: null, nickname: 'Onderhoud check', photos: [] },
         maintenance: { last_service_date: null, events: [], reminders: [], notes: [] },
         repairs: []
