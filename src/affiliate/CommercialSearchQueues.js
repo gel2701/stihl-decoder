@@ -225,11 +225,13 @@ export function commercialPartRank(part, meta = {}) {
   // Owner priority order (Wave 10M): measured demand for the part without any
   // buy link first, then maintenance/wear first links, then GSC model reach.
   const demandTier = exactPartDemand ? 0 : (isMaintenance ? 1 : (hasGsc ? 2 : 3));
+  const serial4Priority = meta.serial4_verified_priority === true;
   const workstockRank = Number(meta.gsc_workstock_rank);
   return {
     demand_tier: demandTier,
     impressions: -impressions,
     user_demand: -userDemand,
+    serial4_rank: serial4Priority ? 0 : 1,
     maintenance_rank: isMaintenance ? 0 : 1,
     workstock_rank: Number.isFinite(workstockRank) && workstockRank > 0 ? workstockRank : 999999,
     gsc: hasGsc ? 0 : 1,
@@ -244,6 +246,7 @@ function compareRank(a, b) {
   return (a.rank.demand_tier - b.rank.demand_tier)
     || (a.rank.impressions - b.rank.impressions)
     || (a.rank.user_demand - b.rank.user_demand)
+    || (a.rank.serial4_rank - b.rank.serial4_rank)
     || (a.rank.maintenance_rank - b.rank.maintenance_rank)
     || (a.rank.workstock_rank - b.rank.workstock_rank)
     || (a.rank.gsc - b.rank.gsc)
@@ -278,7 +281,8 @@ function infoForPart(pn, partMeta) {
     open_candidate_count: Math.max(0, Number(meta.open_candidate_count) || 0),
     open_candidate_gtins: Array.isArray(meta.open_candidate_gtins) ? meta.open_candidate_gtins : [],
     supersession_targets: Array.isArray(meta.supersession_targets) ? meta.supersession_targets : [],
-    kb_records: Math.max(0, Number(meta.kb_records) || 0)
+    kb_records: Math.max(0, Number(meta.kb_records) || 0),
+    serial4_verified_priority: meta.serial4_verified_priority === true
   };
 }
 

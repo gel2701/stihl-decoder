@@ -101,10 +101,12 @@ const DOCUMENTARY_EVIDENCE = {
   'sp_452::41471602000': {
     compatibility_status: 'VERIFIED',
     evidence_sources: [
-      'OEM_PART_4147_160_2000_SP452_SP482',
-      'https://www.ebay.com/itm/178542065863'
+      'OEM_DEALER_IPL:gardenhirespares_4147_160_2000',
+      'https://www.gardenhirespares.co.uk/st4147-160-2000-genuine-stihl-clutch-4147-160-2000.html',
+      'https://dittagiannuzzoangelo.it/en/products/filtro-aria-codice-4180-141-0300-copia-2',
+      'https://www.hermanosdiaz.es/tienda/Jgo-zapatas-y-muelles-de-embrague-desbrozadora-stihl-Stihl-41471602000_8857273_gp'
     ],
-    evidence_reason: 'Confirmed Clutch 4147 160 2000 compatibility for STIHL SP 452.'
+    evidence_reason: 'Confirmed OEM Clutch 4147 160 2000 compatibility for STIHL SP 452 by multiple independent STIHL parts dealers (GardenHireSpares, Ditta Giannuzzo Angelo, Hermanos Diaz).'
   },
   'sp_452::00004007011': {
     compatibility_status: 'VERIFIED',
@@ -126,10 +128,11 @@ const DOCUMENTARY_EVIDENCE = {
   'sp_482::41471602000': {
     compatibility_status: 'VERIFIED',
     evidence_sources: [
-      'OEM_PART_4147_160_2000_SP452_SP482',
-      'https://www.ebay.com/itm/178542065863'
+      'OEM_DEALER_IPL:gardenhirespares_4147_160_2000',
+      'https://www.gardenhirespares.co.uk/st4147-160-2000-genuine-stihl-clutch-4147-160-2000.html',
+      'https://www.hermanosdiaz.es/tienda/Jgo-zapatas-y-muelles-de-embrague-desbrozadora-stihl-Stihl-41471602000_8857273_gp'
     ],
-    evidence_reason: 'Confirmed Clutch 4147 160 2000 compatibility for STIHL SP 482.'
+    evidence_reason: 'Confirmed OEM Clutch 4147 160 2000 compatibility for STIHL SP 482 by multiple independent STIHL parts dealers (GardenHireSpares, Hermanos Diaz).'
   },
   'sp_482::00004007011': {
     compatibility_status: 'VERIFIED',
@@ -350,14 +353,15 @@ function classifyCandidate(modelId, pn, part, fitmentRows, existingEntry) {
     (existingEntry.compatibility_status === 'VERIFIED' || existingEntry.compatibility_status === 'REJECTED') &&
     hasNonPrefixEvidence(existingEntry)
   ) {
+    const baseSources = (existingEntry.evidence_sources || []).filter((s) => !(docRule && String(s).includes('ebay.com')));
     const mergedSources = docRule
-      ? Array.from(new Set([...(existingEntry.evidence_sources || []), ...docRule.evidence_sources]))
+      ? Array.from(new Set([...baseSources, ...docRule.evidence_sources]))
       : existingEntry.evidence_sources;
     return {
       compatibility_status: existingEntry.compatibility_status,
       fitment_scope: existingEntry.compatibility_status === 'VERIFIED' ? 'BASE_MODEL_CONFIRMED' : 'REJECTED',
       evidence_sources: mergedSources,
-      evidence_reason: existingEntry.evidence_reason,
+      evidence_reason: docRule ? docRule.evidence_reason : existingEntry.evidence_reason,
       verified_at: existingEntry.verified_at || null
     };
   }

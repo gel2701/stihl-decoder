@@ -519,6 +519,21 @@ async function main() {
     const toMeta = ensurePartMeta(to);
     if (!toMeta.supersession_targets.includes(from)) toMeta.supersession_targets.push(from);
   }
+  const serial4AssocPath = path.join(ROOT_DIR, 'data', 'serial2_model_part_associations.json');
+  if (fs.existsSync(serial4AssocPath)) {
+    try {
+      const s4Doc = JSON.parse(fs.readFileSync(serial4AssocPath, 'utf8'));
+      for (const [mId, list] of Object.entries(s4Doc?.models || {})) {
+        for (const item of (Array.isArray(list) ? list : [])) {
+          if (item?.compatibility_status === 'VERIFIED' && item?.part_number) {
+            const meta = ensurePartMeta(item.part_number);
+            meta.serial4_verified_priority = true;
+            meta.models.add(mId);
+          }
+        }
+      }
+    } catch (_) {}
+  }
   for (const entry of partMeta.values()) {
     entry.models = [...entry.models];
     entry.sections = [...entry.sections];

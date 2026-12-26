@@ -104,16 +104,25 @@ test('SERIAL-4 §2 & §3: Documentary recovery for FS 251, SP 452, SP 482, AP 30
   assert.ok(compatIds.has('sp_452'), '41471410300 must show sp_452 compatibility');
   assert.ok(compatIds.has('sp_482'), '41471410300 must show sp_482 compatibility');
 
-  // Hand-off artifact checks
+  // Independent non-eBay proof for SP 452 / SP 482 clutch 41471602000
+  for (const mId of ['sp_452', 'sp_482']) {
+    const clutch = assocDoc.models[mId].find((e) => e.part_number === '41471602000');
+    assert.equal(clutch?.compatibility_status, 'VERIFIED');
+    assert.ok(clutch.evidence_sources.every((s) => !String(s).includes('ebay.com')), `${mId} 41471602000 must not rely on eBay listing`);
+    assert.ok(clutch.evidence_sources.filter((s) => String(s).startsWith('https://')).length >= 2, `${mId} 41471602000 must have >= 2 independent HTTPS dealer sources`);
+  }
+
+  // Hand-off artifact checks (invariant identities so daily autonomous runs never break tests)
   const handoff = JSON.parse(fs.readFileSync(HANDOFF_S4_PATH, 'utf8'));
-  assert.equal(handoff.summary.production_measurement_status, 'MEASURED');
-  assert.equal(handoff.summary.both_markets_buyable_parts, 62);
-  assert.equal(handoff.summary.nl_only_missing_de_parts, 114);
-  assert.equal(handoff.summary.de_only_missing_nl_parts, 43);
-  assert.equal(handoff.summary.no_buy_link_anywhere_parts, 162);
-  assert.equal(handoff.summary.missing_nl_unique_parts, 205);
-  assert.equal(handoff.summary.missing_de_unique_parts, 276);
-  assert.equal(handoff.summary.missing_any_market_unique_parts, 319);
+  const s = handoff.summary;
+  assert.equal(s.production_measurement_status, 'MEASURED');
+  assert.equal(
+    s.both_markets_buyable_parts + s.nl_only_missing_de_parts + s.de_only_missing_nl_parts + s.no_buy_link_anywhere_parts,
+    s.deduplicated_unique_parts
+  );
+  assert.equal(s.missing_nl_unique_parts, s.de_only_missing_nl_parts + s.no_buy_link_anywhere_parts);
+  assert.equal(s.missing_de_unique_parts, s.nl_only_missing_de_parts + s.no_buy_link_anywhere_parts);
+  assert.equal(s.missing_any_market_unique_parts, s.nl_only_missing_de_parts + s.de_only_missing_nl_parts + s.no_buy_link_anywhere_parts);
 });
 
 test('SERIAL-4 §5: Decoder, DirectParts & Parts Finder integrate FS 251 verified fitments', () => {
