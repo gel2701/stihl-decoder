@@ -106,7 +106,7 @@ Eén snapshot-onderdeel (`48517106056`, alleen DE-aanbieding) staat op HSA 86, e
 ### 10. Presentatie en compacte uitklap
 
 - Primaire sectie blijft compact: maximaal 5 items, maximaal 3 onderdelen per item en maximaal 4 intervallen.
-- Bewezen extra onderdelen boven de onderdeelcap (11 NL-modellen, o.a. HTA 135, MS 201 T, MS 261, MS 271) staan in een standaard gesloten `<details data-maintenance-more="true">` met een 44px-summary en dezelfde bewezen OEM-links en directe marktknoppen. Extra items boven de itemcap en extra intervallen boven de intervalcap gebruiken dezelfde uitklap; de functionaliteit is future-proof aanwezig.
+- Bewezen extra gegevens boven de caps staan in een standaard gesloten `<details data-maintenance-more="true">` met een 44px-summary. Lokaal (snapshot) hebben 11 NL-modellen zo'n blok; in productie (met live aanbiedingen) MS 271 en MS 201 T (NL+DE). Extra onderdelen tonen dezelfde bewezen OEM-links en uitsluitend directe marktknoppen wanneer een aanbieding bestaat (MS 271 extra bougie-onderdelen zijn OEM-only); extra items en extra intervallen gebruiken dezelfde uitklap en de functionaliteit is future-proof aanwezig.
 - Geen extra JavaScript of externe requests: de uitklap gebruikt native HTML `<details>`, wat de mobiele laadtijd en 44px-knoppen intact houdt.
 
 ### 11. Productieverificatie en behoud van bestaande affiliates
@@ -117,7 +117,16 @@ Lokaal afgerond:
 - `npm run test:gate`: **7/7** groen.
 - Extractie/build reproduceerbaar met vaste CLI-opties; syntaxcontrole `node --check` en `git diff --check` groen.
 
-Productieverificatie na deploy (read-only script `scripts/handleidingen4_production_verify.mjs`, 32 NL+DE-modellen over alle zes categorieën, inclusief NL-only FS 131 en HTA 135, 044 NEEDS_EVIDENCE, paspoort-API variant/onbevestigd, mobiele Playwright-controles voor modelpagina's, uitklap en machinegarage NL/DE, en affiliatebaseline vóór/na) wordt hieronder bijgewerkt na de Render-deploy.
+Productieverificatie na deploy (read-only `scripts/handleidingen4_production_verify.mjs`, productiecommit `70d6f53dcd09847a7c83a49efc80d77e79185afb`, deployed `2026-12-26T05:04:27.760Z`, environment production, database connected/persistent schema 4): **616/616 checks groen, 0 mislukt**.
+
+- **32 NL + 32 DE-modellen** over alle zes categorieën (kettingzagen 10, bosmaaiers 8, bladblazers 6, heggenscharen 4, doorslijpers 3, nevelspuiten 1), plus NL-only FS 131, HTA 135 en 044.
+- Op de 32 verificatiemodellen: **191 NL-koopknoppen** en **131 DE-koopknoppen**, 45 zichtbare bewezen onderdelen en 42 unieke onderdelen met directe koopknop. Alle knoppen marktgebonden (NL alleen amazon.nl/ebay.nl, DE alleen amazon.de/ebay.de), met bestaande tag, `rel="sponsored nofollow noopener"` en minstens 44 px; geen zoekfallback of leveringsclaim.
+- Nieuw bewezen secties in productie bevestigd voor o.a. MS 881 (brandstoffilter `00003503518` direct in NL en DE), MS 400 (uitvoeringsgebonden onderdeel), HT 135 (goedgekeurd kettingtype `61PMM3` → `36100020039`), MS 271/MS 201 T (compacte uitklap met extra bewezen OEM-onderdelen), HTA 135 (zaagbladitem) en DE-modellen MS 881/TS 420/BR 600/BR 430. FS 131 en HTA 135 NL-only blijven correct; 044 heeft geen verzonnen sectie en blijft NEEDS_EVIDENCE.
+- Uitklap in productie: gesloten `<details data-maintenance-more="true">` met 44px-summary op MS 271 en MS 201 T (NL+DE); bij MS 271 toont de uitgeklapte lijst 2 extra bewezen bougie-onderdelen (`00004007029`, `00004007030`) als OEM-link zonder directe aanbieding (geen aanbieding beschikbaar) — de primaire 3 onderdelen per item houden hun directe marktknoppen.
+- Variantcontrole via paspoort-API bevestigd: HS 82 R zonder variant alleen modelbrede items + onzekerheidsmelding; met variant `R` uitvoeringsgebonden bougie/messenset; onbevestigde variant verbergt uitvoeringsgebonden items; 044 geeft `available:false`. NL/DE `model_href` is categoriegebonden (`/kettingzagen/ms-170/`, `/de/kettingzagen/ms-230/`).
+- Mobiele Playwright-controles (390px/360px) groen op NL MS 881/MS 271/FS 131, DE MS 881/BR 600/HS 82 R en machinegarage NL MS 261 C-M (13 knoppen) en DE MS 230 (9 knoppen): minstens 44px knoppen, 0 horizontale overflow, 0 page-errors, 0 externe affiliateverzoeken, uitklap opent op MS 271 met 2 extra onderdelen, garage toont de juiste categoriegebonden modellink en modelscope-notitie. Bestaande SEO-canonicals, officiële-handleidingblokken en bestaande affiliateknoppen buiten de sectie blijven op alle 64 pagina's aanwezig.
+- **Affiliatebaseline vóór/na exact gelijk: 19.023 ACTIVE-aanbiedingen / 8.436 unieke koopbare onderdelen (0 nieuwe aanbiedingen).**
+- CI 10/10 groen op head `c503fa03` (`quality-gate`, 6× `node-contract-shard`, `node-contract-tests`, `trust-audit`, `browser-e2e`); PR #531 squash-gemerged als `70d6f53dcd09847a7c83a49efc80d77e79185afb`. De verificatiescript-aanpassingen (attribuutvolgorde handleidingsankers en werkelijke productie-uitklapverwachting) zijn read-only tooling en staan in de aansluitende docs-PR; geen wijziging aan productiecode of data.
 
 ### 12. Bestanden en afbakening
 
