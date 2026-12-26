@@ -9,7 +9,7 @@
  */
 
 import { MAINTENANCE_COMMERCE } from '../data/maintenanceCommerce.js';
-import { getPartAffiliateOffers } from '../search/IntelligentPartsSearchEngine.js';
+import { getPartAffiliateOffers, consolidateOffersForDisplay } from '../search/IntelligentPartsSearchEngine.js';
 import { renderMultiMarketplaceButtonsHtml } from './MarketplaceButtons.js';
 import { partitionOffersForMarket, sortOffersForMarket, validateMarketAffiliateUrl } from '../affiliate/MarketContext.js';
 
@@ -199,7 +199,14 @@ function directOffersForPart(partNumber, partName, market) {
     const multi = getPartAffiliateOffers(partNumber, partName || '', { market });
     const candidates = Array.isArray(multi?.direct_offers) ? multi.direct_offers : [];
     const valid = candidates.filter((o) => o && o.url && validateMarketAffiliateUrl(o.url, market).valid);
-    offers = sortOffersForMarket(partitionOffersForMarket(valid, market).direct_offers, market);
+    const sorted = sortOffersForMarket(partitionOffersForMarket(valid, market).direct_offers, market);
+    // Keep the maintenance section compact: one primary direct button per
+    // provider/brand/package slot. Extra alternative listings of the same part
+    // stay available through the existing marketplace sections elsewhere.
+    const consolidated = consolidateOffersForDisplay({ direct_offers: sorted, search_offers: [] }, { locale: market === 'DE' ? 'de-DE' : 'nl-NL' });
+    offers = Array.isArray(consolidated?.direct_offers) && consolidated.direct_offers.length > 0
+      ? consolidated.direct_offers
+      : sorted;
   } catch {
     offers = [];
   }
