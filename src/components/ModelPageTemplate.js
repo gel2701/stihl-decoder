@@ -30,6 +30,7 @@ import { renderDiagramAvailabilityNoticeHtml } from './DiagramAvailabilityNotice
 import { renderModelKnowledgeBlockHtml } from './ModelKnowledgeBlock.js';
 import { renderModelSearchIntentBlockHtml } from './ModelSearchIntentBlock.js';
 import { renderOfficialManualsSection } from './OfficialManuals.js';
+import { renderMaintenancePartsSection } from './MaintenanceParts.js';
 import { OFFICIAL_MANUAL_FIELD_LABELS, formatOfficialManualValueWithUnit } from '../officialManualLabels.js';
 import { buildModelSeoProfile } from '../seo/ModelSeoProfile.js';
 import { renderPartsListButtonsHtml, PARTS_CONTROLS_SCRIPT_HTML } from '../parts/PartsListButtons.js';
@@ -1081,6 +1082,8 @@ export function renderModelPageHtml(model, database, baseUrl = PRIMARY_ORIGIN) {
     </section>
 
     ${renderOfficialManualsSection({ model, database, locale: 'nl' })}
+
+    ${renderMaintenancePartsSection({ model, database, locale: 'nl-NL', mode: 'model_page' })}
 
     ${model.basic_classification ? `
     <section class="bg-gray-900/60 border border-gray-800 rounded-2xl p-5 space-y-3">

@@ -38,6 +38,7 @@ import { renderRepairAuthorityPageHtml } from './src/components/RepairAuthorityP
 import { findRepairAuthorityEntryByNlPath, findRepairAuthorityEntryByDePath, getRepairAuthorityEntriesForModel } from './src/repair/RepairAuthorityCatalog.js';
 import { resolveTechnicalFields } from './src/TechnicalFieldResolver.js';
 import { buildRepairToPartsLinks } from './src/RepairToPartsIntelligence.js';
+import { buildMaintenancePassportData } from './src/components/MaintenanceParts.js';
 import { buildRepairSymptomDiagnostics } from './src/RepairSymptomIntelligence.js';
 import { SERVICE_KITS_REGISTRY } from './src/data/serviceKitsRegistry.js';
 import { getPartAffiliateOffers } from './src/search/IntelligentPartsSearchEngine.js';
@@ -2046,6 +2047,7 @@ const server = http.createServer(async (req, res) => {
       serviceKits,
       authorityGuides,
       officialManuals,
+      maintenance: buildMaintenancePassportData({ slug: selectedSlug, locale, market }),
       modelHref: market === 'DE' ? `/de/modell/${selectedSlug}/` : `/stihl/${selectedSlug}/`,
       partsHref: market === 'DE' ? `/de/ersatzteile/${selectedSlug}/` : `/onderdelen/${selectedSlug}/`,
       repairFinderHref: market === 'DE'

@@ -2512,6 +2512,192 @@ ${topHeaderMarkup}
           container.appendChild(kDiv);
         }
       }
+      renderMaintenanceCommerceForDossier(dossier, intel, container);
+    }
+
+    function renderMaintenanceCommerceForDossier(dossier, intel, container) {
+      const m = intel && intel.maintenance;
+      if (!m || !m.available || !container) return;
+      const norm = (v) => String(v || '').toLowerCase().replace(/[^a-z0-9]+/g, '');
+      const suppliedRaw = (dossier && dossier.identity && dossier.identity.variant) || (dossier && dossier.machine && dossier.machine.variant) || '';
+      const supplied = norm(suppliedRaw);
+      const unconfirmed = Boolean((dossier && dossier.machine && dossier.machine.variant_unconfirmed) || (dossier && dossier.identity && dossier.identity.identity_status === 'VARIANT_UNCONFIRMED'));
+      const modelVariant = norm(m.variant_key);
+      const hasVariantSpecific = (m.items || []).some((i) => i.variant_scope === 'VARIANT');
+      let mismatch = false;
+      if (hasVariantSpecific) {
+        if (unconfirmed || !supplied) mismatch = true;
+        else if (modelVariant && modelVariant !== 'base' && !supplied.includes(modelVariant)) mismatch = true;
+      }
+      const items = mismatch ? (m.items || []).filter((i) => i.variant_scope !== 'VARIANT') : (m.items || []);
+      const intervals = Array.isArray(m.intervals) ? m.intervals : [];
+      if (items.length === 0 && intervals.length === 0) return;
+
+      const wrap = document.createElement('div');
+      wrap.className = 'pt-2 border-t border-neutral-800 space-y-2';
+      wrap.dataset.maintenanceCommerce = 'passport';
+      wrap.dataset.maintenanceLocale = m.labels && m.labels.manualLinkPrefix === 'Anleitung S.' ? 'de' : 'nl';
+
+      const h5 = document.createElement('h5');
+      h5.className = 'text-2xs font-bold uppercase tracking-wider text-orange-400';
+      h5.textContent = m.title || '';
+      wrap.appendChild(h5);
+
+      const intro = document.createElement('p');
+      intro.className = 'text-3xs text-neutral-400 leading-relaxed';
+      intro.textContent = (m.labels && m.labels.intro) || m.intro || '';
+      wrap.appendChild(intro);
+
+      const notes = [];
+      if (m.notes && m.notes.model) notes.push(m.notes.model);
+      if (hasVariantSpecific) {
+        if (unconfirmed && m.notes && m.notes.variantUnconfirmed) notes.push(m.notes.variantUnconfirmed);
+        else if (mismatch && m.notes && m.notes.variantUnknown) notes.push(m.notes.variantUnknown);
+        else if (suppliedRaw && m.notes && m.notes.variantMatch) notes.push(String(m.notes.variantMatch).replace('{variant}', suppliedRaw));
+      }
+      if (notes.length > 0) {
+        const noteBox = document.createElement('div');
+        noteBox.className = 'rounded-lg border border-amber-500/30 bg-amber-950/30 px-2.5 py-1.5 text-3xs text-amber-200 space-y-0.5';
+        noteBox.dataset.maintenanceUncertainty = 'true';
+        for (const n of notes) {
+          const p = document.createElement('p');
+          p.textContent = n;
+          noteBox.appendChild(p);
+        }
+        wrap.appendChild(noteBox);
+      }
+
+      for (const it of items) {
+        const row = document.createElement('div');
+        row.className = 'rounded-lg bg-neutral-900 border border-neutral-800 p-2 space-y-1';
+        row.dataset.maintenanceItem = it.key || '';
+        row.dataset.maintenancePartNumber = (it.parts || []).map((p) => p.part_number).join(',');
+
+        const head = document.createElement('div');
+        head.className = 'flex flex-wrap items-center gap-1.5';
+        const lbl = document.createElement('span');
+        lbl.className = 'text-2xs font-bold text-white';
+        lbl.textContent = it.label || '';
+        head.appendChild(lbl);
+        const badge = document.createElement('span');
+        badge.className = it.status === 'EXPLICIT_PART_AND_MODEL'
+          ? 'text-3xs font-bold px-1.5 py-0.5 rounded border bg-emerald-950/50 text-emerald-300 border-emerald-700/50'
+          : 'text-3xs font-bold px-1.5 py-0.5 rounded border bg-amber-950/40 text-amber-300 border-amber-700/50';
+        badge.textContent = (m.labels && (it.status === 'EXPLICIT_PART_AND_MODEL' ? m.labels.proven : m.labels.specOnly)) || '';
+        head.appendChild(badge);
+        if (it.variant_scope === 'VARIANT' && m.labels && m.labels.variantSpecific) {
+          const vb = document.createElement('span');
+          vb.className = 'text-3xs font-bold px-1.5 py-0.5 rounded border bg-blue-950/40 text-blue-300 border-blue-700/50';
+          vb.textContent = m.labels.variantSpecific;
+          head.appendChild(vb);
+        }
+        row.appendChild(head);
+
+        if (it.spec_text) {
+          const sp = document.createElement('p');
+          sp.className = 'text-2xs text-neutral-300';
+          sp.textContent = it.spec_text;
+          row.appendChild(sp);
+        }
+        if (it.manual && it.manual.page_url) {
+          const mline = document.createElement('p');
+          mline.className = 'text-3xs text-neutral-400';
+          const ma = document.createElement('a');
+          ma.href = it.manual.page_url;
+          ma.target = '_blank';
+          ma.rel = 'noopener noreferrer';
+          ma.className = 'text-orange-300 hover:underline font-semibold';
+          ma.dataset.maintenanceManualLink = 'true';
+          ma.dataset.manualDocument = it.manual.document_id || '';
+          ma.dataset.manualPage = String(it.manual.page || '');
+          ma.dataset.manualRevision = it.manual.revision || '';
+          ma.textContent = ((m.labels && m.labels.manualLinkPrefix) || 'Handleiding p.') + ' ' + (it.manual.page || '?') + ' ↗';
+          mline.appendChild(ma);
+          if (m.labels && m.labels.manualMetaTemplate) {
+            const meta = document.createElement('span');
+            meta.className = 'text-neutral-500';
+            meta.textContent = ' · ' + m.labels.manualMetaTemplate
+              .replace('{title}', it.manual.title || 'STIHL')
+              .replace('{page}', String(it.manual.page || '?'))
+              .replace('{rev}', it.manual.revision || '');
+            mline.appendChild(meta);
+          }
+          row.appendChild(mline);
+        }
+        for (const part of (it.parts || [])) {
+          const pRow = document.createElement('div');
+          pRow.className = 'flex flex-wrap items-center justify-between gap-1.5 rounded bg-neutral-950 border border-neutral-800 px-2 py-1.5';
+          pRow.dataset.maintenancePart = part.part_number || '';
+          pRow.dataset.directOffer = (part.offers || []).length > 0 ? 'true' : 'false';
+          const pLeft = document.createElement('div');
+          pLeft.className = 'flex flex-wrap items-baseline gap-x-1.5 gap-y-0.5 min-w-0';
+          const pName = document.createElement('span');
+          pName.className = 'text-2xs font-semibold text-neutral-100';
+          pName.textContent = part.label || '';
+          pLeft.appendChild(pName);
+          const pLink = document.createElement('a');
+          pLink.href = part.href || '#';
+          pLink.className = 'font-mono text-3xs font-bold text-orange-300 hover:underline';
+          pLink.textContent = ((m.labels && m.labels.partOem) || 'OEM') + ' ' + (part.part_number_display || part.part_number || '');
+          pLeft.appendChild(pLink);
+          pRow.appendChild(pLeft);
+          if ((part.offers || []).length > 0) {
+            const pBtns = document.createElement('div');
+            pBtns.className = 'flex flex-wrap items-center gap-1';
+            pBtns.dataset.maintenanceOffers = 'true';
+            for (const off of (part.offers || []).slice(0, 3)) {
+              pBtns.appendChild(createOfferButtonElement(off, part.part_number, m.model_slug, 'passport_maintenance_commerce'));
+            }
+            pRow.appendChild(pBtns);
+          }
+          row.appendChild(pRow);
+        }
+        wrap.appendChild(row);
+      }
+
+      if (intervals.length > 0) {
+        const iHead = document.createElement('h6');
+        iHead.className = 'text-3xs font-bold uppercase tracking-wider text-neutral-300 pt-1';
+        iHead.textContent = (m.labels && m.labels.intervalsTitle) || 'Onderhoudsintervallen';
+        wrap.appendChild(iHead);
+        const ul = document.createElement('ul');
+        ul.className = 'space-y-1 text-3xs text-neutral-300';
+        for (const iv of intervals.slice(0, 4)) {
+          const li = document.createElement('li');
+          const strong = document.createElement('span');
+          strong.className = 'font-semibold text-neutral-100';
+          strong.textContent = (iv.label || '') + ': ';
+          li.appendChild(strong);
+          li.appendChild(document.createTextNode((iv.text || '') + ' '));
+          if (iv.page_url) {
+            const ia = document.createElement('a');
+            ia.href = iv.page_url;
+            ia.target = '_blank';
+            ia.rel = 'noopener noreferrer';
+            ia.className = 'text-orange-300 hover:underline font-semibold';
+            ia.dataset.maintenanceIntervalPage = String(iv.page || '');
+            ia.textContent = ((m.labels && m.labels.manualLinkPrefix) || 'Handleiding p.') + ' ' + (iv.page || '?') + ' ↗';
+            li.appendChild(ia);
+          }
+          ul.appendChild(li);
+        }
+        wrap.appendChild(ul);
+      }
+
+      if (m.model_href && m.labels && m.labels.modelPageLink) {
+        const pl = document.createElement('a');
+        pl.href = m.model_href + (IS_GERMAN_LOCALE ? '#wartung-und-passende-teile' : '#onderhoud-onderdelen');
+        pl.className = 'inline-flex items-center text-3xs font-semibold text-orange-300 hover:underline pt-1';
+        pl.textContent = m.labels.modelPageLink;
+        wrap.appendChild(pl);
+      }
+      if (m.disclaimer) {
+        const disc = document.createElement('p');
+        disc.className = 'text-3xs text-neutral-500 leading-relaxed';
+        disc.textContent = m.disclaimer;
+        wrap.appendChild(disc);
+      }
+      container.appendChild(wrap);
     }
 
     function renderRepairSuggestionsForSymptom(symptomId, intel, preCheckedList = []) {

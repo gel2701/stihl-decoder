@@ -17,6 +17,7 @@ import { appendInstructionVideoJsonLd, getInstructionVideo, getInstructionVideoF
 import { renderPartsListButtonsHtml, PARTS_CONTROLS_SCRIPT_HTML } from '../../parts/PartsListButtons.js';
 import { renderSeoMeta } from '../SeoMeta.js';
 import { renderOfficialManualsSection } from '../OfficialManuals.js';
+import { renderMaintenancePartsSection } from '../MaintenanceParts.js';
 import { formatOfficialManualFieldValue } from '../../officialManualLabels.js';
 import { PRIMARY_ORIGIN } from '../../config.js';
 import { escapeHtml, translate } from '../../i18n/index.js';
@@ -1130,6 +1131,8 @@ export function renderGermanModelPage(model, database = {}, options = {}) {
     </section>
 
     ${renderOfficialManualsSection({ model, database, locale: 'de' })}
+
+    ${renderMaintenancePartsSection({ model, database, locale: 'de-DE', mode: 'model_page' })}
 
     ${buyable.length > 0 ? `
     <section class="bg-gray-900 border border-orange-500/30 rounded-2xl p-5 space-y-3" data-de-model-buyable="${buyable.length}">
