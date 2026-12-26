@@ -142,13 +142,13 @@ test('SERIAL-2 §3 & §7: idempotent additive re-import preserves post-SERIAL-1 
 });
 
 test('SERIAL-2 §4, §5 & §6: parts, manuals, decoder, NL/DE parity and commercial handoff', () => {
-  for (const id of ['stihl_fs_251', 'stihl_ap_300_s', 'stihl_ar_3000_l', 'stihl_hos', 'stihl_usg']) {
-    assert.equal(PartCatalogResolver.hasPartsForModel(id), true, `${id} must have renderable parts`);
+  for (const id of ['stihl_ap_300_s', 'stihl_ap_500_s', 'stihl_ar_3000_l', 'stihl_hos', 'stihl_usg']) {
+    assert.equal(PartCatalogResolver.hasPartsForModel(id), true, `${id} must have renderable verified parts`);
     const parts = PartCatalogResolver.getPartsForModel(id);
-    assert.ok(parts.length > 0, `${id} must return parts`);
+    assert.ok(parts.length > 0, `${id} must return verified parts`);
   }
-  const directFs251 = getDirectPartsForModel(db.models.find((m) => m.id === 'stihl_fs_251'), {}, db);
-  assert.equal(directFs251.available, true, 'stihl_fs_251 must have directParts');
+  assert.equal(PartCatalogResolver.getPartsForModel('stihl_fs_251').length, 0, 'Unproven stihl_fs_251 prefix candidates must not be presented as confirmed compatibility');
+  assert.equal(PartCatalogResolver.getSerial2CandidateAudit('stihl_fs_251').counts.total, 290, 'All 290 stihl_fs_251 candidates must remain preserved for audit');
 
   // Verified official manuals linked for FS 251, SP 452, SP 482, AP 500 S.
   for (const id of ['stihl_fs_251', 'stihl_sp_452', 'stihl_sp_482', 'stihl_ap_500_s']) {
@@ -160,7 +160,6 @@ test('SERIAL-2 §4, §5 & §6: parts, manuals, decoder, NL/DE parity and commerc
   const fs251RDecode = decodeStihlCode('FS 251 R', db);
   assert.equal(fs251RDecode.success, true);
   assert.equal(fs251RDecode.baseModel, 'FS 251');
-  assert.equal(fs251RDecode.directParts?.available, true);
 
   // NL & DE model and parts pages render cleanly.
   const fs251 = db.models.find((m) => m.id === 'stihl_fs_251');
@@ -172,9 +171,8 @@ test('SERIAL-2 §4, §5 & §6: parts, manuals, decoder, NL/DE parity and commerc
   assert.ok(deFs251.includes('FS 251'));
   assert.ok(deUsgParts.includes('USG'));
 
-  // Commercial handoff contains active buyable parts and missing queue.
-  assert.ok(Array.isArray(handoffDoc.models) && handoffDoc.models.length === 5);
-  const fs251Handoff = handoffDoc.models.find((m) => m.canonical_model_id === 'stihl_fs_251');
-  assert.ok(fs251Handoff.buyable_parts_count >= 130);
-  assert.ok(fs251Handoff.missing_buy_link_parts_count > 0);
+  // Commercial handoff contains full untruncated NL/DE queue and per-model coverage.
+  assert.ok(Array.isArray(handoffDoc.per_model_coverage) && handoffDoc.per_model_coverage.length >= 5);
+  assert.equal(handoffDoc.summary.truncation_applied, false);
+  assert.ok(Array.isArray(handoffDoc.agent1_amazon_and_agent2_ebay_full_queue) && handoffDoc.agent1_amazon_and_agent2_ebay_full_queue.length === 380);
 });

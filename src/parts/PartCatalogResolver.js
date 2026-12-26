@@ -53,22 +53,34 @@ try {
 }
 
 let cachedSerial2Associations = null;
+let cachedSerial2AllCandidates = null;
 function loadSerial2Associations() {
   if (cachedSerial2Associations !== null) return cachedSerial2Associations;
   cachedSerial2Associations = new Map();
+  cachedSerial2AllCandidates = new Map();
   try {
     if (fs.existsSync(defaultSerial2AssocPath)) {
       const doc = JSON.parse(fs.readFileSync(defaultSerial2AssocPath, 'utf8'));
       const modelsObj = doc?.models || {};
       for (const [key, list] of Object.entries(modelsObj)) {
-        if (Array.isArray(list) && list.length > 0) {
-          cachedSerial2Associations.set(key, list);
+        if (!Array.isArray(list) || list.length === 0) continue;
+        cachedSerial2AllCandidates.set(key, list);
+        const verified = list.filter((item) => {
+          if (!item) return false;
+          if (item.compatibility_status) {
+            return item.compatibility_status === 'VERIFIED' && item.fitment_scope === 'BASE_MODEL_CONFIRMED';
+          }
+          return item.fitment_scope === 'BASE_MODEL_CONFIRMED';
+        });
+        if (verified.length > 0) {
+          cachedSerial2Associations.set(key, verified);
           RENDERABLE_CATALOG_MODELS.add(key);
         }
       }
     }
   } catch (_) {
     cachedSerial2Associations = new Map();
+    cachedSerial2AllCandidates = new Map();
   }
   return cachedSerial2Associations;
 }
@@ -299,6 +311,16 @@ function loadDefaultPartsData() {
     for (const [mKey, list] of serial2Map) {
       if (!cachedFitmentsByModelMap.has(mKey) || cachedFitmentsByModelMap.get(mKey).length === 0) {
         cachedFitmentsByModelMap.set(mKey, list);
+      }
+      for (const f of list) {
+        if (!f || !f.part_number) continue;
+        if (!cachedFitmentsByPartMap.has(f.part_number)) {
+          cachedFitmentsByPartMap.set(f.part_number, []);
+        }
+        const existing = cachedFitmentsByPartMap.get(f.part_number);
+        if (!existing.some((e) => e.canonical_model_id === f.canonical_model_id)) {
+          existing.push(f);
+        }
       }
     }
   }
@@ -1880,5 +1902,17 @@ export class PartCatalogResolver {
     }
 
     return results;
+  }
+
+  static getSerial2CandidateAudit(modelInput) {
+    loadSerial2Associations();
+    const norm = String(modelInput || '').trim().toLowerCase().replace(/^stihl_/, '').replace(/[^a-z0-9]+/g, '_').replace(/^_|_$/g, '');
+    const list = cachedSerial2AllCandidates?.get(norm) || [];
+    const counts = { total: list.length, VERIFIED: 0, NEEDS_EVIDENCE: 0, REJECTED: 0 };
+    for (const item of list) {
+      const st = item?.compatibility_status || (item?.fitment_scope === 'BASE_MODEL_CONFIRMED' ? 'VERIFIED' : 'NEEDS_EVIDENCE');
+      counts[st] = (counts[st] || 0) + 1;
+    }
+    return { model_id: norm, counts, candidates: list };
   }
 }

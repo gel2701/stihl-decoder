@@ -681,7 +681,7 @@ function main() {
       buyable_parts_count: activeParts.length,
       missing_buy_link_parts_count: missingParts.length,
       sample_active_parts: activeParts.slice(0, 10),
-      priority_missing_parts: missingParts.slice(0, 30)
+      priority_missing_parts: missingParts
     });
   }
 
