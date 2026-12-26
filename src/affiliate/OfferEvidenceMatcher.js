@@ -53,6 +53,22 @@ const ACTIVE_MATCH_TYPES = new Set([
 ]);
 
 const BUNDLE_TITLE_PATTERN = /\bkit\b|\bset\b|\bbundle\b|\bpack\b|\bcombi\b|\btune-up\b/i;
+// Some STIHL parts are themselves sold as a fixed pack/set (for example
+// "ZK C 14 (1=set of 10)" or "Blade (Set Of 2)"). A listing that names the
+// exact target number and the same official pack size is not a loose bundle.
+const OFFICIAL_PACK_PATTERN = /\(\s*1\s*=\s*set\s+(?:of|van)\s+(\d{1,2})\s*\)|\b(?:set\s+(?:of|van)|pack\s+of)\s+(\d{1,2})\b|\b(\d{1,2})\s*stuks\b/i;
+const LISTING_PACK_PATTERNS = [
+  /\b(?:set\s+(?:of|van)|pack\s+(?:of|van)|box\s+of|doos\s+van)\s+(\d{1,2})\b/gi,
+  /\b(\d{1,2})\s*[- ]?(?:er[- ]?pack|er[- ]?set|pack|st[uü]ck|stueck|stuks|pieces|pcs|stk)\b/gi,
+  /\b(\d{1,2})\s*er\b/gi
+];
+const MULTI_COMPONENT_BUNDLE_PATTERN = /\b(?:kit|bundle|combi|tune[- ]?up|mit|met|with|inkl|incl|plus)\b|[+&]/i;
+const PACK_PRODUCT_TYPES = [
+  { name: 'spark_plug', pattern: /\b(?:spark\s*plug|bougie|z(?:ü|ue|u)ndkerze|gl(?:ü|ue|u)hkerze|zk\s*[ch]\s*\d{1,2})\b/i },
+  { name: 'blade', pattern: /\b(?:cutting\s*blade|blade|messer|messenset|schneidmesser|snijmes|snijmessen)\b/i },
+  { name: 'chain', pattern: /\b(?:saw\s*chain|chain|kette|zaagketting|s(?:ä|a)gekette)\b/i },
+  { name: 'air_filter', pattern: /\b(?:air\s*filter|luchtfilter|luftfilter)\b/i }
+];
 // Seller-declared manufacturer part numbers appear under localized aspect names.
 // eBay.nl carries French, Italian, Spanish and Polish listings; every localized
 // "manufacturer part number" field is the same fact as "Herstellernummer", and
@@ -180,6 +196,61 @@ export function containsPartNumber(text, partNumber) {
  */
 export function isBundleTitle(title) {
   return BUNDLE_TITLE_PATTERN.test(String(title || '').toLowerCase());
+}
+
+/**
+ * Official pack/set size declared by a catalog part name, or null when the
+ * part is not itself sold as a fixed pack/set.
+ * @param {string} catalogPartName
+ * @returns {number|null}
+ */
+export function officialPackSize(catalogPartName) {
+  const match = String(catalogPartName || '').match(OFFICIAL_PACK_PATTERN);
+  if (!match) return null;
+  const size = Number(match[1] || match[2] || match[3]);
+  return Number.isInteger(size) && size >= 2 && size <= 50 ? size : null;
+}
+
+/**
+ * Returns the explicit pack quantities stated by a listing title.
+ * @param {string} title
+ * @returns {number[]}
+ */
+export function listingPackSizes(title) {
+  const text = String(title || '').toLowerCase();
+  const sizes = new Set();
+  for (const pattern of LISTING_PACK_PATTERNS) {
+    pattern.lastIndex = 0;
+    let match;
+    while ((match = pattern.exec(text))) {
+      const size = Number(match[1]);
+      if (Number.isInteger(size) && size >= 2 && size <= 50) sizes.add(size);
+    }
+  }
+  return [...sizes];
+}
+
+/**
+ * True only when a bundle-like title is the official fixed pack/set of this
+ * catalog part: same product type, same explicit pack size, and no additional
+ * component. Identity evidence (exact part number / MPN) is still verified
+ * separately by evaluateOffer(); this helper only prevents a false
+ * BUNDLE_OR_KIT rejection.
+ * @param {string} title
+ * @param {string} catalogPartName
+ * @returns {boolean}
+ */
+export function isOfficialPackListing(title, catalogPartName) {
+  const officialSize = officialPackSize(catalogPartName);
+  if (!officialSize) return false;
+  const text = String(title || '');
+  if (!isBundleTitle(text)) return false;
+  if (MULTI_COMPONENT_BUNDLE_PATTERN.test(text)) return false;
+  const listingSizes = listingPackSizes(text);
+  if (listingSizes.length === 0 || listingSizes.some(size => size !== officialSize)) return false;
+  const catalogType = PACK_PRODUCT_TYPES.find(type => type.pattern.test(String(catalogPartName || '')));
+  if (!catalogType || !catalogType.pattern.test(text)) return false;
+  return true;
 }
 
 /**
@@ -336,6 +407,8 @@ export function corroborateProductIdentity(params = {}) {
  * @param {string} [params.brand]
  * @param {string} [params.manufacturer]
  * @param {string[]} [params.catalogModels]
+ * @param {Array<string|{model:string}>} [params.officialManualModels] models proven for this exact part in official STIHL maintenance manuals
+ * @param {Array<Object>} [params.officialManualEvidence] document/page reference per official model
  * @param {Array<{part_number:string,replacement_part_number:string,verified:boolean}>} [params.verifiedReplacements]
  * @returns {{ match_type: string, status: string, decision: 'ACCEPT'|'REVIEW'|'REJECT', match_basis: string, reason_codes: string[], corroboration: Array<Object>, evidence_gaps: string[], contradictory_part_numbers: string[] }}
  */
@@ -423,6 +496,34 @@ export function classifyOffer(params = {}) {
   });
   if (corroboration.length > 0) {
     return result(MATCH_TYPES.EXACT_PART_NUMBER_WITH_CORROBORATION, corroboration);
+  }
+
+  // 4. Official STIHL documentation as additional compatibility evidence.
+  // The title carries the exact part number (checked above). A model named in
+  // the same title only corroborates identity when that exact part is proven
+  // for the same model in an official STIHL maintenance manual supplied by the
+  // caller. No model match, no corroboration: title-only stays NEEDS_EVIDENCE.
+  const officialModels = Array.isArray(params.officialManualModels) ? params.officialManualModels : [];
+  if (officialModels.length > 0) {
+    const titleModelKeys = new Set(modelFamilyKeys(title));
+    const manualEvidence = Array.isArray(params.officialManualEvidence) ? params.officialManualEvidence : [];
+    const officialCorroboration = [];
+    for (const entry of officialModels) {
+      const model = String(typeof entry === 'string' ? entry : (entry?.model || '')).trim();
+      if (!model) continue;
+      const keys = modelFamilyKeys(model);
+      if (!keys.some(key => titleModelKeys.has(key))) continue;
+      const evidence = manualEvidence.find(item => item && String(item.model || '').trim() === model) || {};
+      const reference = [evidence.document_id, evidence.page != null ? `p.${evidence.page}` : ''].filter(Boolean).join(' ');
+      officialCorroboration.push({
+        source: 'OFFICIAL_STIHL_MANUAL_COMPATIBILITY',
+        detail: `${model}${reference ? ` · ${reference}` : ''}`,
+        matched: [{ model, part_number: targetPart }]
+      });
+    }
+    if (officialCorroboration.length > 0) {
+      return result(MATCH_TYPES.EXACT_PART_NUMBER_WITH_CORROBORATION, officialCorroboration);
+    }
   }
 
   evidence_gaps.push('LISTING_MPN', 'MODEL_COMPATIBILITY_CORROBORATION');

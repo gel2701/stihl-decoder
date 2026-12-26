@@ -17,7 +17,7 @@
  * engine, provider and store all apply exactly the same taxonomy.
  */
 
-import { classifyOffer, MATCH_TYPES, isBundleTitle, extractPartNumbers } from './OfferEvidenceMatcher.js';
+import { classifyOffer, MATCH_TYPES, isBundleTitle, isOfficialPackListing, extractPartNumbers } from './OfferEvidenceMatcher.js';
 import {
   BROWSE_DELIVERY_FILTER,
   buildBrowseDeliveryEvidence,
@@ -438,6 +438,7 @@ export class EbayBrowseApiClient {
       marketplace: marketplaceId,
       deliveryEvidence,
       catalogModels: searchParams.catalogModels,
+      catalogPartName: searchParams.catalogPartName || '',
       verifiedReplacements,
       collectRejected
     });
@@ -1165,7 +1166,9 @@ export class EbayBrowseApiClient {
       }
       // Bundle/kit titles with a title-only match fail closed here; bundle titles
       // with an exact MPN reach the engine, which records BUNDLE_OR_KIT itself.
-      if (identity.match_type === MATCH_TYPES.TITLE_ONLY_NEEDS_EVIDENCE && isBundleTitle(title)) {
+      if (identity.match_type === MATCH_TYPES.TITLE_ONLY_NEEDS_EVIDENCE
+        && isBundleTitle(title)
+        && !isOfficialPackListing(title, options.catalogPartName || '')) {
         reject('BUNDLE_OR_KIT', item);
         continue;
       }
