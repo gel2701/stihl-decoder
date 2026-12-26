@@ -50,6 +50,7 @@ export const DEFAULT_COVERAGE_COOLDOWN_DAYS = 3;
 // NO_BUY_LINK budget covers more distinct parts instead of one part endlessly.
 export const NO_BUY_LINK_MAX_QUERIES_PER_MARKET = 2;
 export const NO_BUY_LINK_MARKET_ORDER = Object.freeze(['DE', 'NL']);
+export const SERIAL4_PRIORITY_RESERVE_SHARE = 0.12;
 
 // Names that identify maintenance or wear parts. Fitment section names alone
 // miss parts such as "Onderhoudsset 36" or "Mes" that live in another section.
@@ -151,6 +152,7 @@ export function buildNoBuyLinkQueryPlan({
     const target = String(rawTarget || '').replace(/[^0-9]/g, '');
     if (!/^\d{11}$/.test(target) || target === pn) continue;
     add(`${target.slice(0, 4)} ${target.slice(4, 7)} ${target.slice(7)}`, 'supersession');
+    add(target, 'supersession-compact');
   }
   for (const rawGtin of (Array.isArray(meta.open_candidate_gtins) ? meta.open_candidate_gtins : [])) {
     const gtin = validGtinDigits(rawGtin);
@@ -162,7 +164,7 @@ export function buildNoBuyLinkQueryPlan({
   add(dashed, 'dashed');
   const name = side === 'DE'
     ? (meta.part_name_de || meta.part_name || meta.part_name_normalized || '')
-    : (meta.part_name_normalized || meta.part_name || meta.part_name_de || '');
+    : (meta.part_name_nl || meta.part_name_normalized || meta.part_name || meta.part_name_de || '');
   const words = String(name || '')
     .replace(/[^0-9A-Za-z\u00C0-\u017F]+/g, ' ')
     .trim()
@@ -171,12 +173,19 @@ export function buildNoBuyLinkQueryPlan({
     .slice(0, 4)
     .join(' ');
   if (words) add(`${words} ${pn}`, 'title-words');
+  if (side === 'NL' && words) {
+    add(`STIHL ${words.split(' ').slice(0, 2).join(' ')} ${formatted}`, 'nl-targeted-name');
+  }
+  for (const altName of (Array.isArray(meta.alt_names) ? meta.alt_names : [])) {
+    const altClean = String(altName || '').replace(/[^0-9A-Za-z\u00C0-\u017F]+/g, ' ').trim();
+    if (altClean) add(`STIHL ${altClean} ${formatted}`, 'alt-name');
+  }
 
   // Never repeat an attempted spelling for the same marketplace, even after
   // the cooldown. A part only returns when a new strategy exists (for example
   // a new GTIN candidate, a proven supersession or a fresh checkpoint query).
   const available = candidates.filter(entry => !attempted.has(normalizeQueryText(entry.query)));
-  const cap = Math.max(1, Math.min(6, Math.floor(Number(maxQueries) || NO_BUY_LINK_MAX_QUERIES_PER_MARKET)));
+  const cap = Math.max(1, Math.min(8, Math.floor(Number(maxQueries) || NO_BUY_LINK_MAX_QUERIES_PER_MARKET)));
   return available.slice(0, cap);
 }
 
@@ -303,8 +312,49 @@ function queueMetaFields(meta) {
     open_candidate_count: Math.max(0, Number(meta.open_candidate_count) || 0),
     open_candidate_gtins: Array.isArray(meta.open_candidate_gtins) ? meta.open_candidate_gtins : [],
     supersession_targets: Array.isArray(meta.supersession_targets) ? meta.supersession_targets : [],
-    kb_records: Math.max(0, Number(meta.kb_records) || 0)
+    kb_records: Math.max(0, Number(meta.kb_records) || 0),
+    serial4_verified_priority: meta.serial4_verified_priority === true
   };
+}
+
+/**
+ * Wave 10N — Reserves a bounded share (default 12%) of a queue window for
+ * confirmed SERIAL-4 priority parts without displacing the top 88% of
+ * GSC/demand/maintenance priorities or increasing total API budget.
+ */
+export function interleaveSerial4PriorityQueue(sortedList, limit, share = SERIAL4_PRIORITY_RESERVE_SHARE) {
+  const list = Array.isArray(sortedList) ? sortedList : [];
+  if (!Number.isFinite(Number(limit)) || limit <= 0 || list.length <= limit) {
+    return Number.isFinite(Number(limit)) ? list.slice(0, Math.max(0, limit)) : list;
+  }
+  const maxReserve = Math.max(0, Math.min(limit, Math.floor(limit * Math.max(0, Math.min(0.5, Number(share) || 0)))));
+  if (maxReserve === 0) return list.slice(0, limit);
+
+  const serial4All = list.filter((e) => e?.serial4_verified_priority === true);
+  if (serial4All.length === 0) return list.slice(0, limit);
+
+  const baseSlots = limit - maxReserve;
+  const baseHead = list.slice(0, baseSlots);
+  const pickedPns = new Set(baseHead.map((e) => e.part_number));
+  const serial4Reserve = [];
+  for (const item of serial4All) {
+    if (serial4Reserve.length >= maxReserve) break;
+    if (!pickedPns.has(item.part_number)) {
+      serial4Reserve.push(item);
+      pickedPns.add(item.part_number);
+    }
+  }
+  const combined = [...baseHead, ...serial4Reserve];
+  if (combined.length < limit) {
+    for (const item of list.slice(baseSlots)) {
+      if (combined.length >= limit) break;
+      if (!pickedPns.has(item.part_number)) {
+        combined.push(item);
+        pickedPns.add(item.part_number);
+      }
+    }
+  }
+  return combined;
 }
 
 /**
@@ -536,7 +586,9 @@ export function buildCommercialSearchQueues({
   const queueLimit = Number.isFinite(Number(limitPerQueue)) ? Math.max(0, Math.floor(Number(limitPerQueue))) : null;
   for (const name of COMMERCIAL_QUEUE_NAMES) {
     queues[name].sort(compareRank);
-    if (queueLimit !== null) queues[name] = queues[name].slice(0, queueLimit);
+    if (queueLimit !== null) {
+      queues[name] = interleaveSerial4PriorityQueue(queues[name], queueLimit, SERIAL4_PRIORITY_RESERVE_SHARE);
+    }
   }
 
   return {
