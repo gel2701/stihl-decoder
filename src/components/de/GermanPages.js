@@ -16,7 +16,7 @@ import { renderCleaningMaintenanceProductsHtml } from '../CleaningMaintenancePro
 import { appendInstructionVideoJsonLd, getInstructionVideo, getInstructionVideoForModel, isChainsawVideoModel, isPetrolChainsawForStartVideo, INSTRUCTION_VIDEO_COLD_WARM_START_KEY, INSTRUCTION_VIDEO_START_CAUSES_KEY, renderInstructionVideoTriggerHtml } from '../InstructionVideo.js';
 import { renderPartsListButtonsHtml, PARTS_CONTROLS_SCRIPT_HTML } from '../../parts/PartsListButtons.js';
 import { renderSeoMeta } from '../SeoMeta.js';
-import { renderOfficialManualsSection } from '../OfficialManuals.js';
+import { renderOfficialManualsSection, getOfficialManualLinksForModel } from '../OfficialManuals.js';
 import { renderMaintenancePartsSection } from '../MaintenanceParts.js';
 import { formatOfficialManualFieldValue } from '../../officialManualLabels.js';
 import { PRIMARY_ORIGIN } from '../../config.js';
@@ -543,7 +543,7 @@ function buildGermanSpecRows(model, database, precomputedPublicFields = null) {
   return rows;
 }
 
-function renderSpecCards(rows) {
+function renderSpecCards(rows, { manualsHref = '' } = {}) {
   if (rows.length === 0) {
     return `<p class="text-xs text-gray-400">${escapeHtml(t('model.noSpecs'))}</p>`;
   }
@@ -557,11 +557,18 @@ function renderSpecCards(rows) {
       row.state?.sourceRevision ? `Rev. ${row.state.sourceRevision}` : null,
       row.state?.sourceLanguage ? `Sprache ${String(row.state.sourceLanguage).toUpperCase()}` : null
     ].filter(Boolean);
+    const metaText = `${row.state?.evidence_status ? `${getDePublicStatusLabel(row.state.evidence_status)} · ` : ''}${metaParts.join(' · ')}`;
+    const isOfficialSource = row.state?.evidence_status === 'OFFICIAL_DOCUMENTED' || row.state?.evidence_status === 'CANONICAL_VERIFIED';
+    const metaHtml = metaParts.length > 0
+      ? (manualsHref && isOfficialSource
+        ? `<p class="text-3xs text-gray-400 pt-1 border-t border-gray-800/70"><a href="${escapeHtml(manualsHref)}" class="text-orange-300/90 hover:text-orange-200 underline inline-flex items-center gap-1" data-de-spec-source-link="true">${escapeHtml(metaText)} ↓</a></p>`
+        : `<p class="text-3xs text-gray-400 pt-1 border-t border-gray-800/70">${escapeHtml(metaText)}</p>`)
+      : '';
     return `
     <div class="bg-gray-900/60 p-4 rounded-xl border border-gray-800 space-y-1">
       <span class="text-gray-400 block">${escapeHtml(row.label)}:</span>
       <span class="text-sm font-bold text-white">${escapeHtml(row.value)}</span>
-      ${metaParts.length > 0 ? `<p class="text-3xs text-gray-400 pt-1 border-t border-gray-800/70">${row.state?.evidence_status ? `${escapeHtml(getDePublicStatusLabel(row.state.evidence_status))} · ` : ''}${escapeHtml(metaParts.join(' · '))}</p>` : ''}
+      ${metaHtml}
     </div>`;
   }).join('')}</div>`;
 }
@@ -1063,6 +1070,10 @@ export function renderGermanModelPage(model, database = {}, options = {}) {
       : (provenance.verification_status || model.data_status)
   );
 
+  const manualLinksInfo = getOfficialManualLinksForModel(model, 'de');
+  const hasOfficialManuals = Boolean(manualLinksInfo?.groups?.some((g) => (g.links || []).some((l) => l.link_status === 'OK')));
+  const manualsHref = hasOfficialManuals ? '#officiele-stihl-handleidingen' : '';
+
   const breadcrumbItems = [
     { name: t('common.home'), path: HOME_PATH },
     { name: categoryLabel || t('common.models'), path: SEARCH_PATH },
@@ -1125,7 +1136,7 @@ export function renderGermanModelPage(model, database = {}, options = {}) {
         </div>
       ` : ''}
       ${conflictHtml}
-      ${renderSpecCards(specs)}
+      ${renderSpecCards(specs, { manualsHref })}
       <p class="text-2xs text-gray-500 leading-relaxed">${escapeHtml(t('model.specsSourceNote'))}</p>
       ${productionPeriod ? `<p class="text-xs text-gray-400">${escapeHtml(t('model.productionPeriod'))}: <span class="text-gray-200 font-semibold">${escapeHtml(productionPeriod)}</span></p>` : ''}
     </section>
@@ -1408,14 +1419,21 @@ export function renderGermanModelPage(model, database = {}, options = {}) {
       </div>` : ''}
       ${modelSections.length > 0 ? `
       <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-2.5 text-xs">
-        ${modelSections.slice(0, 6).map(sec => `
-          <a href="${escapeHtml(partsPath)}" class="bg-gray-950 p-3 rounded-xl border border-gray-800/80 hover:border-gray-700 transition flex items-center justify-between gap-2 group">
-            <span class="font-bold text-white group-hover:text-orange-400 transition truncate">${escapeHtml(sec.section_name || t('parts.section'))}</span>
-            <span class="text-3xs font-mono text-gray-500 bg-gray-900 px-1.5 py-0.5 rounded shrink-0">${(sec.parts || []).length}</span>
-          </a>`).join('')}
+        ${modelSections.slice(0, 6).map((sec, idx) => {
+          const secKey = sec.section_key || sec.section_name || `baugruppe-${idx}`;
+          const secHref = partsPath ? `${partsPath}?baugruppe=${encodeURIComponent(secKey)}#baugruppe-${idx}` : '#';
+          const secLabel = sec.section_name === 'Unresolved Diagram Section' || sec.section_name === 'general_unresolved'
+            ? 'Allgemeine Ersatzteile'
+            : (sec.section_name === 'Model Parts Breakdown' ? 'Modell-Teileübersicht' : (sec.section_name || t('parts.section')));
+          return `
+          <a href="${escapeHtml(secHref)}" class="bg-gray-950 p-3 min-h-[44px] rounded-xl border border-gray-800/80 hover:border-orange-500/50 transition flex items-center justify-between gap-2 group" data-de-model-section-link="${escapeHtml(secKey)}">
+            <span class="font-bold text-white group-hover:text-orange-400 transition truncate">${escapeHtml(secLabel)}</span>
+            <span class="text-3xs font-mono text-gray-400 bg-gray-900 px-1.5 py-0.5 rounded shrink-0">${(sec.parts || []).length}</span>
+          </a>`;
+        }).join('')}
       </div>` : ''}
       ${partsPath
-        ? `<a href="${escapeHtml(partsPath)}" class="inline-flex px-4 py-2.5 rounded-xl bg-orange-600 hover:bg-orange-500 text-white text-sm font-bold transition">${escapeHtml(t('model.partsCta'))} →</a>`
+        ? `<a href="${escapeHtml(partsPath)}" class="inline-flex min-h-[44px] items-center px-4 py-2.5 rounded-xl bg-orange-600 hover:bg-orange-500 text-white text-sm font-bold transition">${escapeHtml(t('model.partsCta'))} →</a>`
         : `<p class="text-xs text-gray-400">${escapeHtml(t('parts.noPartsBody'))}</p>`}
     </section>
 
@@ -1432,7 +1450,9 @@ export function renderGermanModelPage(model, database = {}, options = {}) {
         </div>` : ''}
         ${sourceTitle ? `<div class="bg-gray-950 p-3 rounded-xl border border-gray-800/80 space-y-0.5">
           <dt class="text-3xs uppercase tracking-wide text-gray-500 font-bold">${escapeHtml(t('common.sourceLabel'))} (Dokument)</dt>
-          <dd class="text-gray-200 font-semibold break-words">${escapeHtml(sourceTitle)}</dd>
+          <dd class="text-gray-200 font-semibold break-words">${hasOfficialManuals
+            ? `<a href="#officiele-stihl-handleidingen" class="text-orange-300 hover:text-orange-200 underline inline-flex items-center gap-1" data-de-doc-source-link="true">${escapeHtml(sourceTitle)} ↓</a>`
+            : escapeHtml(sourceTitle)}</dd>
         </div>` : ''}
         ${verificationStatusLabel ? `<div class="bg-gray-950 p-3 rounded-xl border border-gray-800/80 space-y-0.5">
           <dt class="text-3xs uppercase tracking-wide text-gray-500 font-bold">${escapeHtml(t('model.verificationStatus'))}</dt>
@@ -1610,43 +1630,54 @@ export function renderGermanModelPartsPage(model, database = {}, options = {}) {
       </section>`
     : '';
 
+  const formatDeSectionLabel = (section) => {
+    const raw = String(section?.section_name || section?.name || '').trim();
+    if (!raw) return t('parts.section');
+    if (raw === 'Unresolved Diagram Section' || raw === 'general_unresolved') return 'Allgemeine Ersatzteile';
+    if (raw === 'Model Parts Breakdown') return 'Modell-Teileübersicht';
+    return raw;
+  };
+  const getDeSectionKey = (section, idx) => String(section?.section_key || section?.key || section?.section_name || section?.name || `baugruppe-${idx}`);
+
+  let directBuyablePartsCount = 0;
   const sectionsHtml = sections.length > 0
-    ? sections.map((section, sectionIndex) => `
-      <details class="bg-gray-900/50 border border-gray-800 rounded-2xl px-4" data-de-parts-section="${escapeHtml(section.name || section.key || 'section')}" ${sectionIndex === 0 ? 'open' : ''}>
-        <summary class="cursor-pointer py-3 min-h-[44px]">
-          <div class="flex items-center justify-between gap-2">
-            <h2 class="text-lg font-bold text-white">${(() => {
-              const sectionLabel = String(section.name || '').trim();
-              const genericLabel = t('parts.section');
-              // Never render "Baugruppe: Baugruppe" when the catalog section is unnamed
-              // or already carries the generic label.
-              return sectionLabel && sectionLabel.toLowerCase() !== String(genericLabel).toLowerCase()
-                ? `${escapeHtml(genericLabel)}: ${escapeHtml(sectionLabel)}`
-                : escapeHtml(genericLabel);
-            })()}</h2>
-            <span class="text-2xs font-mono text-gray-400 whitespace-nowrap">${(section.parts || []).length} ${escapeHtml(t('common.parts'))}</span>
-          </div>
-        </summary>
-        <div class="space-y-2 pb-4">
-          ${(section.parts || []).map((part, index) => {
-            const dePartLabel = part.part_name_de || PartNameNormalizer.normalizeGermanDisplayName(part.part_name_raw || part.part_name, part.part_number);
-            return `
-            <article class="bg-gray-900 border border-gray-800 rounded-xl p-3 space-y-2" data-de-part="${escapeHtml(part.part_number || '')}">
+    ? sections.map((section, sectionIndex) => {
+      const sectionLabel = formatDeSectionLabel(section);
+      const sectionKey = getDeSectionKey(section, sectionIndex);
+      const genericLabel = String(t('parts.section') || 'Baugruppe');
+      const headingText = sectionLabel && sectionLabel.toLowerCase() !== genericLabel.toLowerCase()
+        ? `${genericLabel}: ${sectionLabel}`
+        : genericLabel;
+      const partCardsHtml = (section.parts || []).map((part, index) => {
+        const dePartLabel = part.part_name_de || PartNameNormalizer.normalizeGermanDisplayName(part.part_name_raw || part.part_name, part.part_number);
+        const resolvedOffers = resolveGermanOffers({ partNumber: part.part_number, partName: dePartLabel });
+        const hasDirectOffer = (resolvedOffers.direct_offers || []).length > 0;
+        if (hasDirectOffer) directBuyablePartsCount += 1;
+        const searchIndex = `${part.part_number || ''} ${part.part_number_display || ''} ${dePartLabel || ''} ${sectionLabel} ${getPartDiagramPosition(part)}`.toLowerCase();
+        return `
+            <article class="bg-gray-900 border ${hasDirectOffer ? 'border-emerald-500/30' : 'border-gray-800'} rounded-xl p-3 space-y-2" data-de-part="${escapeHtml(part.part_number || '')}" data-de-has-direct-offer="${hasDirectOffer ? 'true' : 'false'}" data-de-search-text="${escapeHtml(searchIndex)}">
               <div class="flex flex-wrap items-baseline justify-between gap-2">
-                <div class="space-y-0.5">
+                <div class="space-y-0.5 min-w-0">
                   <a href="${escapeHtml(getDePartPath(part.part_number))}" class="font-mono text-sm font-bold text-white hover:text-orange-400 hover:underline">${escapeHtml(part.part_number_display || part.part_number)}</a>
-                  <p class="text-2xs text-gray-300">${escapeHtml(dePartLabel || '')}</p>
+                  <p class="text-2xs text-gray-300 break-words">${escapeHtml(dePartLabel || '')}</p>
                 </div>
-                <div class="flex flex-wrap items-center gap-2 text-2xs text-gray-400">
+                <div class="flex flex-wrap items-center gap-1.5 text-2xs text-gray-400">
+                  ${hasDirectOffer
+                    ? '<span class="px-2 py-0.5 rounded-full border border-emerald-500/40 bg-emerald-500/15 text-emerald-300 font-semibold" data-de-direct-badge="true">✓ Direkt bestellbar</span>'
+                    : '<span class="px-2 py-0.5 rounded-full border border-gray-700 bg-gray-950 text-gray-400" data-de-search-badge="true">Suchanfrage / Details</span>'}
                   <span>${escapeHtml(t('parts.position'))}: <span class="font-mono text-gray-200">${escapeHtml(getPartDiagramPosition(part))}</span></span>
-                  <span class="px-2 py-0.5 rounded-full border border-emerald-500/30 bg-emerald-500/10 text-emerald-300">${escapeHtml(t('common.compatibility'))}</span>
                 </div>
               </div>
               ${renderGermanOfferBlock({
                 partNumber: part.part_number,
                 partName: dePartLabel,
                 compact: true,
-                withDisclosure: sectionIndex === 0 && index === 0
+                withDisclosure: sectionIndex === 0 && index === 0,
+                resolved: resolvedOffers,
+                model: model.model_name,
+                sectionContext: sectionLabel,
+                trackingMode: 'model_parts_table',
+                pageType: 'search'
               })}
               ${renderPartsListButtonsHtml({
                 partNumber: part.part_number,
@@ -1655,28 +1686,198 @@ export function renderGermanModelPartsPage(model, database = {}, options = {}) {
                 modelName: model.model_name,
                 fitmentProven: true,
                 locale: 'de-DE',
-                hasVerifiedOffer: false,
+                hasVerifiedOffer: hasDirectOffer,
                 compact: true
               })}
             </article>`;
-          }).join('')}
+      }).join('');
+      return `
+      <details id="baugruppe-${sectionIndex}" class="bg-gray-900/50 border border-gray-800 rounded-2xl px-4 scroll-mt-20" data-de-parts-section="${escapeHtml(sectionLabel)}" data-de-parts-section-key="${escapeHtml(sectionKey)}" ${sectionIndex === 0 ? 'open' : ''}>
+        <summary class="cursor-pointer py-3 min-h-[44px] flex items-center justify-between gap-2">
+          <h2 class="text-base sm:text-lg font-bold text-white min-w-0 break-words">${escapeHtml(headingText)}</h2>
+          <span class="text-2xs font-mono text-gray-300 bg-gray-950 px-2 py-0.5 rounded-lg border border-gray-800 whitespace-nowrap shrink-0" data-de-section-count="${(section.parts || []).length}">${(section.parts || []).length} ${escapeHtml(t('common.parts'))}</span>
+        </summary>
+        <div class="space-y-2 pb-4">
+          ${partCardsHtml}
         </div>
-      </details>`).join('')
+      </details>`;
+    }).join('')
     : `<div class="bg-gray-900 border border-gray-800 rounded-2xl p-5 space-y-2 text-xs">
         <p class="text-white font-bold">${escapeHtml(t('parts.noPartsTitle'))}</p>
         <p class="text-gray-300">${escapeHtml(t('parts.noPartsBody'))}</p>
         <a href="${escapeHtml(modelPath)}" class="text-orange-400 hover:underline">${escapeHtml(t('common.back'))} →</a>
       </div>`;
 
+  const filterBarHtml = sections.length > 0 ? `
+    <section id="de-parts-filter-bar" class="bg-gray-900 border border-gray-800 rounded-2xl p-4 space-y-3 text-xs" data-de-parts-filter-bar="true" aria-label="Baugruppe und Ersatzteile filtern">
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+        <label class="block space-y-1">
+          <span class="text-2xs font-semibold text-gray-300 block">Teil oder Teilenummer suchen</span>
+          <input type="search" id="de-parts-search" data-de-parts-search="true" placeholder="z. B. Messer, Luftfilter, 4228..." autocomplete="off" enterkeyhint="search" class="w-full min-h-[44px] px-3 py-2 rounded-xl bg-gray-950 border border-gray-700 text-white text-sm focus:outline-none focus:ring-2 focus:ring-orange-500/70">
+        </label>
+        <label class="block space-y-1">
+          <span class="text-2xs font-semibold text-gray-300 block">Baugruppe auswählen (${sections.length})</span>
+          <select id="de-baugruppe-filter" data-de-baugruppe-filter="true" class="w-full min-h-[44px] px-3 py-2 rounded-xl bg-gray-950 border border-gray-700 text-white text-sm focus:outline-none focus:ring-2 focus:ring-orange-500/70">
+            <option value="">Alle Baugruppen (${totalParts} Teile)</option>
+            ${sections.map((section, idx) => {
+              const label = formatDeSectionLabel(section);
+              const key = getDeSectionKey(section, idx);
+              return `<option value="${escapeHtml(key)}">${escapeHtml(label)} (${(section.parts || []).length})</option>`;
+            }).join('')}
+          </select>
+        </label>
+      </div>
+      <div class="flex flex-wrap items-center gap-2">
+        <button type="button" id="de-buyable-only-btn" data-de-buyable-only="false" aria-pressed="false" class="min-h-[44px] px-3 py-2 rounded-xl border border-gray-700 bg-gray-950 text-gray-200 hover:border-emerald-500/50 text-2xs font-semibold transition">✓ Nur direkt bestellbar (${directBuyablePartsCount})</button>
+        <button type="button" data-de-sections-toggle="open" class="min-h-[44px] px-3 py-2 rounded-xl border border-orange-500/40 bg-orange-600/20 text-orange-200 hover:bg-orange-600/30 text-2xs font-semibold transition">Alle öffnen</button>
+        <button type="button" data-de-sections-toggle="close" class="min-h-[44px] px-3 py-2 rounded-xl border border-gray-800 bg-gray-950 text-gray-300 hover:text-white text-2xs font-semibold transition">Alle schließen</button>
+        <button type="button" id="de-parts-reset-btn" data-de-parts-reset="true" class="hidden min-h-[44px] px-3 py-2 rounded-xl border border-amber-500/40 bg-amber-500/15 text-amber-200 hover:bg-amber-500/25 text-2xs font-semibold transition">Filter zurücksetzen</button>
+      </div>
+      <p id="de-parts-filter-status" data-de-parts-filter-status="true" class="text-2xs text-gray-400 font-mono" aria-live="polite">${totalParts} von ${totalParts} Teilen in ${sections.length} Baugruppen · ${directBuyablePartsCount} direkt bestellbar</p>
+    </section>
+    <div id="de-parts-empty" data-de-parts-empty="true" class="hidden bg-gray-900 border border-amber-500/30 rounded-2xl p-5 space-y-2 text-xs">
+      <p class="text-white font-bold">Keine passenden Teile in dieser Filterauswahl</p>
+      <p class="text-gray-300">Setze Suchbegriff, Baugruppe oder Bestellfilter zurück, um wieder alle ${totalParts} Teile zu sehen.</p>
+      <button type="button" data-de-parts-reset-empty="true" class="min-h-[44px] px-4 py-2 rounded-xl bg-orange-600 hover:bg-orange-500 text-white text-xs font-bold transition">Alle Filter zurücksetzen</button>
+    </div>
+  ` : '';
+
+  const dePartsFilterScriptHtml = sections.length > 0 ? `
+    <script data-de-parts-filter-script="true">
+      (function () {
+        var container = document.getElementById('de-parts-sections');
+        if (!container) return;
+        var searchInput = document.getElementById('de-parts-search');
+        var selectEl = document.getElementById('de-baugruppe-filter');
+        var buyableBtn = document.getElementById('de-buyable-only-btn');
+        var resetBtn = document.getElementById('de-parts-reset-btn');
+        var emptyResetBtn = document.querySelector('[data-de-parts-reset-empty]');
+        var emptyBox = document.getElementById('de-parts-empty');
+        var statusEl = document.getElementById('de-parts-filter-status');
+        var sectionEls = Array.prototype.slice.call(container.querySelectorAll('details[data-de-parts-section]'));
+        var totalAll = ${totalParts};
+        var buyableOnly = false;
+
+        function applyFilters(autoOpenMatches) {
+          var q = searchInput ? String(searchInput.value || '').trim().toLowerCase() : '';
+          var compactQ = q.replace(/\\s+/g, '');
+          var selectedGroup = selectEl ? String(selectEl.value || '') : '';
+          var visibleParts = 0;
+          var visibleSections = 0;
+          var visibleDirect = 0;
+
+          sectionEls.forEach(function (sec) {
+            var secKey = sec.getAttribute('data-de-parts-section-key') || '';
+            var groupMatches = !selectedGroup || secKey === selectedGroup;
+            var articles = Array.prototype.slice.call(sec.querySelectorAll('article[data-de-part]'));
+            var secVisible = 0;
+
+            articles.forEach(function (art) {
+              var text = (art.getAttribute('data-de-search-text') || '').toLowerCase();
+              var compactText = text.replace(/\\s+/g, '');
+              var hasDirect = art.getAttribute('data-de-has-direct-offer') === 'true';
+              var queryMatches = !q || text.indexOf(q) !== -1 || (compactQ && compactText.indexOf(compactQ) !== -1);
+              var directMatches = !buyableOnly || hasDirect;
+              var show = groupMatches && queryMatches && directMatches;
+              art.classList.toggle('hidden', !show);
+              if (show) {
+                secVisible += 1;
+                visibleParts += 1;
+                if (hasDirect) visibleDirect += 1;
+              }
+            });
+
+            sec.classList.toggle('hidden', secVisible === 0);
+            var badge = sec.querySelector('[data-de-section-count]');
+            if (badge) {
+              var orig = badge.getAttribute('data-de-section-count') || String(articles.length);
+              badge.textContent = (q || selectedGroup || buyableOnly)
+                ? (secVisible + ' / ' + orig + ' ${escapeHtml(t('common.parts'))}')
+                : (orig + ' ${escapeHtml(t('common.parts'))}');
+            }
+            if (secVisible > 0) {
+              visibleSections += 1;
+              if (autoOpenMatches && (q || selectedGroup || buyableOnly)) {
+                sec.open = true;
+              }
+            }
+          });
+
+          var hasActiveFilter = Boolean(q || selectedGroup || buyableOnly);
+          if (resetBtn) resetBtn.classList.toggle('hidden', !hasActiveFilter);
+          if (emptyBox) emptyBox.classList.toggle('hidden', visibleParts > 0);
+          if (statusEl) {
+            statusEl.textContent = visibleParts + ' von ' + totalAll + ' Teilen in ' + visibleSections + ' Baugruppen · ' + visibleDirect + ' direkt bestellbar';
+          }
+        }
+
+        function resetFilters() {
+          if (searchInput) searchInput.value = '';
+          if (selectEl) selectEl.value = '';
+          buyableOnly = false;
+          if (buyableBtn) {
+            buyableBtn.setAttribute('data-de-buyable-only', 'false');
+            buyableBtn.setAttribute('aria-pressed', 'false');
+            buyableBtn.classList.remove('border-emerald-500', 'bg-emerald-500/20', 'text-emerald-200');
+          }
+          sectionEls.forEach(function (sec, idx) { sec.open = idx === 0; });
+          applyFilters(false);
+        }
+
+        if (searchInput) searchInput.addEventListener('input', function () { applyFilters(true); });
+        if (selectEl) selectEl.addEventListener('change', function () { applyFilters(true); });
+        if (buyableBtn) {
+          buyableBtn.addEventListener('click', function () {
+            buyableOnly = !buyableOnly;
+            buyableBtn.setAttribute('data-de-buyable-only', buyableOnly ? 'true' : 'false');
+            buyableBtn.setAttribute('aria-pressed', buyableOnly ? 'true' : 'false');
+            buyableBtn.classList.toggle('border-emerald-500', buyableOnly);
+            buyableBtn.classList.toggle('bg-emerald-500/20', buyableOnly);
+            buyableBtn.classList.toggle('text-emerald-200', buyableOnly);
+            applyFilters(true);
+          });
+        }
+        if (resetBtn) resetBtn.addEventListener('click', resetFilters);
+        if (emptyResetBtn) emptyResetBtn.addEventListener('click', resetFilters);
+
+        document.querySelectorAll('[data-de-sections-toggle]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            var shouldOpen = btn.getAttribute('data-de-sections-toggle') === 'open';
+            sectionEls.forEach(function (sec) {
+              if (!sec.classList.contains('hidden')) sec.open = shouldOpen;
+            });
+          });
+        });
+
+        try {
+          var params = new URLSearchParams(window.location.search);
+          var initialGroup = params.get('baugruppe');
+          if (initialGroup && selectEl) {
+            var matchOpt = Array.prototype.slice.call(selectEl.options).find(function (o) {
+              return o.value === initialGroup || o.value.toLowerCase() === initialGroup.toLowerCase();
+            });
+            if (matchOpt) {
+              selectEl.value = matchOpt.value;
+              applyFilters(true);
+            }
+          } else if (window.location.hash && /^#baugruppe-\\d+$/.test(window.location.hash)) {
+            var targetSec = document.getElementById(window.location.hash.slice(1));
+            if (targetSec && targetSec.tagName === 'DETAILS') targetSec.open = true;
+          }
+        } catch (e) {}
+      })();
+    </script>
+  ` : '';
+
   const body = `
     <section class="space-y-3">
       ${renderGermanBreadcrumbs(breadcrumbItems)}
       <h1 class="text-3xl font-extrabold text-white tracking-tight">${escapeHtml(t('parts.title', { model: model.model_name }))}</h1>
       <p class="text-sm text-gray-300 max-w-3xl leading-relaxed">${escapeHtml(t('parts.lead'))}</p>
-      <p class="text-2xs text-gray-400">${escapeHtml(t('model.partsCount', { count: totalParts, sections: sections.length }))}</p>
+      <p class="text-2xs text-gray-400">${escapeHtml(t('model.partsCount', { count: totalParts, sections: sections.length }))} · <span class="text-emerald-300 font-semibold">${directBuyablePartsCount} direkt bestellbar</span></p>
       <div class="flex flex-wrap gap-2 text-2xs">
-        <a href="${escapeHtml(modelPath)}" class="text-orange-400 hover:underline">← ${escapeHtml(t('common.back'))} STIHL ${escapeHtml(model.model_name)}</a>
-        <a href="/${escapeHtml(categorySlug)}/${escapeHtml(getSafeModelSlug(model))}/onderdelen/" hreflang="nl-NL" lang="nl" class="text-gray-400 hover:underline">${escapeHtml(t('model.switchToDutch'))}</a>
+        <a href="${escapeHtml(modelPath)}" class="inline-flex min-h-[44px] items-center text-orange-400 hover:underline">← ${escapeHtml(t('common.back'))} STIHL ${escapeHtml(model.model_name)}</a>
+        <a href="/${escapeHtml(categorySlug)}/${escapeHtml(getSafeModelSlug(model))}/onderdelen/" hreflang="nl-NL" lang="nl" class="inline-flex min-h-[44px] items-center text-gray-400 hover:underline">${escapeHtml(t('model.switchToDutch'))}</a>
       </div>
     </section>
 
@@ -1692,11 +1893,13 @@ export function renderGermanModelPartsPage(model, database = {}, options = {}) {
     </section>
 
     ${startInstructionVideoHtml}
+    ${filterBarHtml}
 
     <div id="de-parts-sections" class="space-y-2 scroll-mt-20">
       ${sectionsHtml}
     </div>
 
+    ${dePartsFilterScriptHtml}
     ${PARTS_CONTROLS_SCRIPT_HTML}
     ${renderAffiliateDisclosureHtml({ locale: 'de-DE' })}
   `;
@@ -1884,7 +2087,7 @@ export function renderGermanPartPage(partNumber, database = {}) {
   });
 }
 
-function renderDecoderResult(result, database) {
+function renderDecoderResult(result, database, rawInput = '') {
   if (!result) return '';
   if (!result.success) {
     if (result.isCounterfeit || result.riskLevel === 'SUSPECT_SERIAL') {
@@ -1893,8 +2096,26 @@ function renderDecoderResult(result, database) {
         <p class="text-gray-200 leading-relaxed">${escapeHtml(t('decoder.counterfeitBody'))}</p>
       </div>`;
     }
-    return `<div class="bg-red-500/10 border border-red-500/30 rounded-2xl p-5 text-xs text-red-200" data-de-decoder-result="error">
-      <p>${escapeHtml(result.error || t('decoder.invalid'))}</p>
+    const cleanRaw = String(rawInput || '').trim();
+    const digitsOnly = cleanRaw.replace(/[^0-9]/g, '');
+    const looksLikeModel = /[a-z]/i.test(cleanRaw) && cleanRaw.length >= 2;
+    const looksLikePartNumber = digitsOnly.length === 11;
+    const modelSearchHref = cleanRaw ? `${SEARCH_PATH}?q=${encodeURIComponent(cleanRaw)}` : SEARCH_PATH;
+    const partsSearchHref = cleanRaw ? `/de/ersatzteile/?q=${encodeURIComponent(cleanRaw)}` : '/de/ersatzteile/';
+    return `<div class="bg-red-500/10 border border-red-500/30 rounded-2xl p-5 space-y-3 text-xs text-red-200" data-de-decoder-result="error">
+      <p class="font-semibold">${escapeHtml(result.error || t('decoder.invalid'))}</p>
+      <p class="text-2xs text-gray-300 leading-relaxed">
+        ${looksLikePartNumber
+          ? 'Hinweis: Eine 11-stellige Nummer ist meist eine STIHL-Ersatzteilnummer und keine Maschinen-Seriennummer.'
+          : (looksLikeModel
+            ? `Hinweis: „${escapeHtml(cleanRaw)}“ sieht nach einer Modellbezeichnung aus, nicht nach einer 9-stelligen Seriennummer.`
+            : 'Hinweis: Eine STIHL-Seriennummer hat in der Regel 9 Ziffern; eine 11-stellige Nummer ist eine Ersatzteilnummer.')}
+      </p>
+      <div class="flex flex-wrap gap-2 pt-1" data-de-decoder-error-actions="true">
+        ${looksLikeModel ? `<a href="${escapeHtml(modelSearchHref)}" class="inline-flex min-h-[44px] items-center px-4 py-2 rounded-xl bg-orange-600 hover:bg-orange-500 text-white text-xs font-bold transition">Modell „${escapeHtml(cleanRaw)}“ suchen →</a>` : ''}
+        <a href="${escapeHtml(partsSearchHref)}" class="inline-flex min-h-[44px] items-center px-4 py-2 rounded-xl ${looksLikePartNumber ? 'bg-orange-600 hover:bg-orange-500 text-white font-bold' : 'bg-gray-900 hover:bg-gray-800 border border-gray-700 text-gray-200 font-semibold'} text-xs transition">In der Teilesuche öffnen →</a>
+        <a href="${SEARCH_PATH}" class="inline-flex min-h-[44px] items-center px-4 py-2 rounded-xl bg-gray-900 hover:bg-gray-800 border border-gray-700 text-gray-200 text-xs font-semibold transition">${escapeHtml(t('decoder.toModelSearch'))} →</a>
+      </div>
     </div>`;
   }
 
@@ -2058,10 +2279,27 @@ function renderDecoderResult(result, database) {
       ctaLinks.push(`<a href="/de/meine-maschinen/#dossier-grid" class="inline-flex px-4 py-2.5 rounded-xl bg-gray-900 hover:bg-gray-800 border border-gray-700 text-gray-200 text-sm font-bold transition">🏠 Meine Maschinengarage →</a>`);
     }
     if (result.type === 'PART_NUMBER' && result.cleaned) {
-      ctaLinks.push(`<a href="${escapeHtml(getDePartPath(result.cleaned))}" class="inline-flex px-4 py-2.5 rounded-xl bg-orange-600 hover:bg-orange-500 text-white text-sm font-bold transition">${escapeHtml(t('parts.partDetail'))} →</a>`);
+      ctaLinks.push(`<a href="${escapeHtml(getDePartPath(result.cleaned))}" class="inline-flex min-h-[44px] items-center px-4 py-2.5 rounded-xl bg-orange-600 hover:bg-orange-500 text-white text-sm font-bold transition">${escapeHtml(t('parts.partDetail'))} →</a>`);
+      ctaLinks.push(`<a href="/de/ersatzteile/?q=${encodeURIComponent(result.cleaned)}" class="inline-flex min-h-[44px] items-center px-4 py-2.5 rounded-xl bg-gray-800 hover:bg-gray-700 border border-gray-700 text-gray-200 text-sm font-bold transition">In der Teilesuche öffnen →</a>`);
     }
     return ctaLinks.length > 0 ? `<div class="flex flex-wrap gap-2">${ctaLinks.join('')}</div>` : '';
   })();
+
+  const partNumberRouteNoticeHtml = result.type === 'PART_NUMBER' && result.cleaned
+    ? `<div class="bg-emerald-500/10 border border-emerald-500/30 rounded-xl p-4 space-y-2" data-de-decoder-part-redirect="true">
+        <p class="text-xs text-emerald-200 font-semibold">Erkannt: Das ist eine STIHL-Ersatzteilnummer (keine Maschinen-Seriennummer).</p>
+        <p class="text-2xs text-gray-300">Öffne die Teile-Detailseite für kompatible Modelle oder prüfe direkt verfügbare Angebote für Deutschland:</p>
+        ${renderGermanOfferBlock({
+          partNumber: result.cleaned,
+          partName: result.catalogPart?.part_name_de || result.catalogPart?.part_name || '',
+          compact: true,
+          withDisclosure: false,
+          sectionContext: 'serial_decoder_part_redirect',
+          trackingMode: 'search_results',
+          pageType: 'search'
+        })}
+      </div>`
+    : '';
 
   const hint = result.type === 'SERIAL_NUMBER'
     ? t('decoder.modelHint')
@@ -2106,6 +2344,7 @@ function renderDecoderResult(result, database) {
     ${aliasNoticeHtml}
     ${historicalNoticeHtml}
     ${supportedRangeNoticeHtml}
+    ${partNumberRouteNoticeHtml}
     <dl class="grid grid-cols-1 sm:grid-cols-2 gap-2">
       ${rows.map(row => `<div class="bg-gray-950/70 border border-gray-800 rounded-lg p-3">
         <dt class="text-2xs text-gray-400">${escapeHtml(row.label)}</dt>
@@ -2149,9 +2388,14 @@ export function renderGermanDecoderPage(database = {}, { input = '', confirmedMo
     <form action="${DECODER_PATH}" method="get" class="bg-gray-900 border border-gray-800 rounded-2xl p-5 space-y-3">
       <label class="space-y-1 block">
         <span class="text-2xs text-gray-400 block">${escapeHtml(t('decoder.label'))}</span>
-        <input type="text" name="nr" value="${escapeHtml(trimmed)}" placeholder="${escapeHtml(t('decoder.placeholder'))}" inputmode="numeric" autocomplete="off" class="w-full px-3 py-3 rounded-xl bg-gray-950 border border-gray-700 text-white text-base font-mono tracking-wide focus:outline-none focus:ring-2 focus:ring-orange-500/70">
+        <input type="text" name="nr" value="${escapeHtml(trimmed)}" placeholder="${escapeHtml(t('decoder.placeholder'))}" inputmode="text" enterkeyhint="search" autocomplete="off" class="w-full min-h-[44px] px-3 py-3 rounded-xl bg-gray-950 border border-gray-700 text-white text-base font-mono tracking-wide focus:outline-none focus:ring-2 focus:ring-orange-500/70">
       </label>
-      <button type="submit" class="px-4 py-2.5 rounded-xl bg-orange-600 hover:bg-orange-500 text-white text-sm font-bold transition">${escapeHtml(t('decoder.submit'))}</button>
+      <div class="flex flex-wrap items-center gap-2">
+        <button type="submit" class="min-h-[44px] px-4 py-2.5 rounded-xl bg-orange-600 hover:bg-orange-500 text-white text-sm font-bold transition">${escapeHtml(t('decoder.submit'))}</button>
+        <a href="${SEARCH_PATH}" class="inline-flex min-h-[44px] items-center px-3 py-2 rounded-xl bg-gray-950 border border-gray-800 text-gray-300 hover:text-white text-2xs font-semibold transition">Modellsuche →</a>
+        <a href="/de/ersatzteile/" class="inline-flex min-h-[44px] items-center px-3 py-2 rounded-xl bg-gray-950 border border-gray-800 text-gray-300 hover:text-white text-2xs font-semibold transition">Teilesuche →</a>
+      </div>
+      <p class="text-2xs text-gray-400">9-stellig = Maschinen-Seriennummer · 11-stellig = Ersatzteilnummer · Modellname (z. B. HS 45) über die Modellsuche.</p>
       <div class="pt-1">
         ${renderInstructionVideoTriggerHtml({ locale: 'de-DE', placement: 'de_serial_search', variant: 'link' })}
       </div>
@@ -2159,7 +2403,7 @@ export function renderGermanDecoderPage(database = {}, { input = '', confirmedMo
     </form>
 
     ${trimmed && !result ? `<div class="bg-amber-500/10 border border-amber-500/30 rounded-2xl p-5 text-xs text-amber-200">${escapeHtml(t('decoder.empty'))}</div>` : ''}
-    ${renderDecoderResult(result, database)}
+    ${renderDecoderResult(result, database, trimmed)}
   `;
 
   const jsonLdData = buildGermanJsonLd({

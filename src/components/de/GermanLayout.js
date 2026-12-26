@@ -378,7 +378,11 @@ export function renderGermanOfferBlock({
   withDisclosure = true,
   ebayProvider,
   verifiedRegistry,
-  resolved = null
+  resolved = null,
+  model = '',
+  sectionContext = '',
+  trackingMode = '',
+  pageType = ''
 } = {}) {
   if (!isAffiliateOutputEnabled()) return '';
   const offerSet = resolved || resolveGermanOffers({ partNumber, partName, ebayProvider, verifiedRegistry });
@@ -389,7 +393,7 @@ export function renderGermanOfferBlock({
   const buttonsHtml = (directOffers.length > 0 || searchOffers.length > 0)
     ? renderMultiMarketplaceButtonsHtml(
       { direct_offers: directOffers, search_offers: searchOffers },
-      { locale: 'de-DE', partNumber, compact }
+      { locale: 'de-DE', partNumber, compact, modelContext: model, sectionContext, trackingMode, pageType }
     )
     : '';
 

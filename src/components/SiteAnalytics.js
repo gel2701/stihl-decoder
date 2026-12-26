@@ -612,6 +612,19 @@
           }
           window.gtag('event', 'affiliate_click', affiliateGaParams);
         }
+        if (!isTest && !testMode && isClarityAllowedHost() && typeof window.clarity === 'function') {
+          try {
+            window.clarity('set', 'market', market);
+            window.clarity('set', 'provider', clickFields.provider || (data && data.provider) || 'amazon');
+            window.clarity('set', 'marketplace', marketplace);
+            window.clarity('set', 'placement', clickFields.placement || placement);
+            window.clarity('set', 'button_type', buttonType);
+            window.clarity('set', 'page_type', clickFields.page_type || 'search');
+            if (clickFields.model || modelName) window.clarity('set', 'model', String(clickFields.model || modelName).slice(0, 64));
+            if (partNumber) window.clarity('set', 'part_number', String(partNumber).slice(0, 24));
+            window.clarity('event', 'affiliate_click');
+          } catch (ce) {}
+        }
         if (navigator.sendBeacon) {
           navigator.sendBeacon('/api/affiliate/track', new Blob([payload], { type: 'application/json' }));
         } else if (window.fetch) {

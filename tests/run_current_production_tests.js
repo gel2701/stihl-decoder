@@ -239,7 +239,8 @@ export const currentProductionSuites = [
   'tests/serial4_documentary_fitment.test.js',
   'tests/wave10l_measured_commercial_scaling.test.js',
   'tests/wave10m_commercial_coverage_acceleration.test.js',
-  'tests/wave10n_priority_commercial_growth.test.js'
+  'tests/wave10n_priority_commercial_growth.test.js',
+  'tests/clarity1_ux_conversion.test.js'
 ];
 
 export const SUITE_DURATION_HINTS_MS = {
