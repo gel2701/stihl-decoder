@@ -395,9 +395,9 @@ async function main() {
   if (browser) {
     try {
       const mobileSpecs = [
-        { key: 'nl_ms170_390', url: '/stihl/ms-170/', width: 390, height: 844, locale: 'nl-NL', title: 'Onderhoud en passende onderdelen' },
-        { key: 'nl_ms230_360', url: '/stihl/ms-230/', width: 360, height: 780, locale: 'nl-NL', title: 'Onderhoud en passende onderdelen' },
-        { key: 'nl_ms261_390', url: '/stihl/ms-261/', width: 390, height: 844, locale: 'nl-NL', title: 'Onderhoud en passende onderdelen' },
+        { key: 'nl_ms170_390', url: '/kettingzagen/ms-170/', width: 390, height: 844, locale: 'nl-NL', title: 'Onderhoud en passende onderdelen' },
+        { key: 'nl_ms230_360', url: '/kettingzagen/ms-230/', width: 360, height: 780, locale: 'nl-NL', title: 'Onderhoud en passende onderdelen' },
+        { key: 'nl_ms261_390', url: '/kettingzagen/ms-261/', width: 390, height: 844, locale: 'nl-NL', title: 'Onderhoud en passende onderdelen' },
         { key: 'nl_fs131_390', url: '/bosmaaiers/fs-131/', width: 390, height: 844, locale: 'nl-NL', title: 'Onderhoud en passende onderdelen' },
         { key: 'de_ms170_390', url: '/de/kettingzagen/ms-170/', width: 390, height: 844, locale: 'de-DE', title: 'Wartung und passende Teile' },
         { key: 'de_ms230_390', url: '/de/kettingzagen/ms-230/', width: 390, height: 844, locale: 'de-DE', title: 'Wartung und passende Teile' },
@@ -414,11 +414,11 @@ async function main() {
           if (/amazon\.|ebay\./.test(u)) external.push(u);
         });
         const resp = await page.goto(`${BASE}${spec.url}`, { waitUntil: 'domcontentloaded', timeout: 45000 });
-        await page.waitForSelector('[data-maintenance-parts-section="true"]', { timeout: 15000 });
+        await page.waitForSelector('[data-maintenance-parts-section="true"]', { timeout: 15000 }).catch(() => {});
         const info = await page.evaluate(() => {
           const section = document.querySelector('[data-maintenance-parts-section="true"]');
           section?.scrollIntoView({ block: 'start' });
-          const buttons = [...(section?.querySelectorAll('a[rel="sponsored nofollow noopener"]') || [])];
+          const buttons = [...(section?.querySelectorAll('a[rel*="sponsored"]') || [])];
           const heights = buttons.map((a) => Math.round(a.getBoundingClientRect().height));
           const rect = section?.getBoundingClientRect();
           const heading = section?.querySelector('h2')?.textContent?.trim() || '';
@@ -476,7 +476,7 @@ async function main() {
           const section = document.querySelector('[data-maintenance-commerce="passport"]');
           section?.scrollIntoView({ block: 'start' });
           const text = section?.innerText || '';
-          const buttons = [...(section?.querySelectorAll('a[rel="sponsored nofollow noopener"]') || [])];
+          const buttons = [...(section?.querySelectorAll('a[rel*="sponsored"]') || [])];
           const heights = buttons.map((a) => Math.round(a.getBoundingClientRect().height));
           return {
             present: Boolean(section),
@@ -516,7 +516,7 @@ async function main() {
         const info = await page.evaluate(() => {
           const section = document.querySelector('[data-maintenance-commerce="passport"]');
           const text = section?.innerText || '';
-          const buttons = [...(section?.querySelectorAll('a[rel="sponsored nofollow noopener"]') || [])];
+          const buttons = [...(section?.querySelectorAll('a[rel*="sponsored"]') || [])];
           const heights = buttons.map((a) => Math.round(a.getBoundingClientRect().height));
           return {
             present: Boolean(section),

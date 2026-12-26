@@ -2658,7 +2658,9 @@ ${topHeaderMarkup}
             pBtns.className = 'flex flex-wrap items-center gap-1';
             pBtns.dataset.maintenanceOffers = 'true';
             for (const off of (part.offers || []).slice(0, 3)) {
-              pBtns.appendChild(createOfferButtonElement(off, part.part_number, m.model_slug, 'passport_maintenance_commerce'));
+              const pBtn = createOfferButtonElement(off, part.part_number, m.model_slug, 'passport_maintenance_commerce');
+              pBtn.classList.add('min-h-[44px]', 'px-3');
+              pBtns.appendChild(pBtn);
             }
             pRow.appendChild(pBtns);
           }
