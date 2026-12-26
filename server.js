@@ -1925,6 +1925,8 @@ const server = http.createServer(async (req, res) => {
     const rawSlug = String(urlObj.searchParams.get('slug') || '').trim().toLowerCase();
     const market = String(urlObj.searchParams.get('market') || 'NL').trim().toUpperCase() === 'DE' ? 'DE' : 'NL';
     const locale = market === 'DE' ? 'de-DE' : 'nl-NL';
+    const variant = String(urlObj.searchParams.get('variant') || '').trim().slice(0, 60);
+    const variantUnconfirmed = ['1', 'true', 'yes'].includes(String(urlObj.searchParams.get('variant_unconfirmed') || '').trim().toLowerCase());
     const allModels = Array.isArray(database?.models) ? database.models : [];
     const selectedModel = allModels.find((m) => {
       const slug = String(m.slug || m.id || '').replace(/_/g, '-').toLowerCase();
@@ -2047,7 +2049,7 @@ const server = http.createServer(async (req, res) => {
       serviceKits,
       authorityGuides,
       officialManuals,
-      maintenance: buildMaintenancePassportData({ slug: selectedSlug, locale, market }),
+      maintenance: buildMaintenancePassportData({ slug: selectedSlug, locale, market, variant: variant || null, variantUnconfirmed }),
       modelHref: market === 'DE' ? `/de/modell/${selectedSlug}/` : `/stihl/${selectedSlug}/`,
       partsHref: market === 'DE' ? `/de/ersatzteile/${selectedSlug}/` : `/onderdelen/${selectedSlug}/`,
       repairFinderHref: market === 'DE'

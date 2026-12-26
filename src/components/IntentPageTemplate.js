@@ -2319,12 +2319,18 @@ ${topHeaderMarkup}
       renderMachinegarageStartVideo(Array.isArray(dossiers) ? dossiers : []);
     }
 
-    async function fetchModelIntelligence(modelSlug) {
-      const key = String(modelSlug || '').toLowerCase();
-      if (!key) return null;
+    async function fetchModelIntelligence(modelSlug, variant, variantUnconfirmed) {
+      const slugKey = String(modelSlug || '').toLowerCase();
+      if (!slugKey) return null;
+      const variantRaw = String(variant || '').trim();
+      const unconfirmed = Boolean(variantUnconfirmed);
+      const key = slugKey + '|' + variantRaw.toLowerCase() + '|' + (unconfirmed ? 'unconfirmed' : 'confirmed');
       if (modelIntelligenceCache.has(key)) return modelIntelligenceCache.get(key);
       try {
-        const resp = await fetch('/api/passport/model-intelligence?slug=' + encodeURIComponent(key) + '&market=' + ACTIVE_MARKET);
+        let apiUrl = '/api/passport/model-intelligence?slug=' + encodeURIComponent(slugKey) + '&market=' + ACTIVE_MARKET;
+        if (variantRaw) apiUrl += '&variant=' + encodeURIComponent(variantRaw);
+        if (unconfirmed) apiUrl += '&variant_unconfirmed=1';
+        const resp = await fetch(apiUrl);
         if (!resp.ok) return null;
         const json = await resp.json();
         if (json && json.success) {
@@ -2333,6 +2339,12 @@ ${topHeaderMarkup}
         }
       } catch {}
       return null;
+    }
+    function dossierVariantArgs(dossier) {
+      return [
+        dossier?.identity?.variant || dossier?.machine?.variant || '',
+        Boolean(dossier?.machine?.variant_unconfirmed || dossier?.identity?.identity_status === 'VARIANT_UNCONFIRMED')
+      ];
     }
 
     function refreshDossierSummaryCounts(dossier) {
@@ -2523,7 +2535,7 @@ ${topHeaderMarkup}
       const supplied = norm(suppliedRaw);
       const unconfirmed = Boolean((dossier && dossier.machine && dossier.machine.variant_unconfirmed) || (dossier && dossier.identity && dossier.identity.identity_status === 'VARIANT_UNCONFIRMED'));
       const modelVariant = norm(m.variant_key);
-      const hasVariantSpecific = (m.items || []).some((i) => i.variant_scope === 'VARIANT');
+      const hasVariantSpecific = Boolean(m.has_variant_scoped_data) || (m.items || []).some((i) => i.variant_scope === 'VARIANT');
       let mismatch = false;
       if (hasVariantSpecific) {
         if (unconfirmed || !supplied) mismatch = true;
@@ -2531,7 +2543,7 @@ ${topHeaderMarkup}
       }
       const items = mismatch ? (m.items || []).filter((i) => i.variant_scope !== 'VARIANT') : (m.items || []);
       const intervals = Array.isArray(m.intervals) ? m.intervals : [];
-      if (items.length === 0 && intervals.length === 0) return;
+      if (items.length === 0 && intervals.length === 0 && !hasVariantSpecific) return;
 
       const wrap = document.createElement('div');
       wrap.className = 'pt-2 border-t border-neutral-800 space-y-2';
@@ -2843,7 +2855,7 @@ ${topHeaderMarkup}
             symSel.value = rep.symptom_id && Array.from(symSel.options).some((o) => o.value === rep.symptom_id) ? rep.symptom_id : 'custom';
           }
           document.getElementById('btn-cancel-edit-repair')?.classList.remove('hidden');
-          const intel = await fetchModelIntelligence(dossier.identity?.model_slug);
+          const intel = await fetchModelIntelligence(dossier.identity?.model_slug, ...dossierVariantArgs(dossier));
           if (rep.symptom_id) renderRepairSuggestionsForSymptom(rep.symptom_id, intel, rep.checks_performed || []);
           document.getElementById('form-add-repair')?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
         };
@@ -4401,7 +4413,7 @@ ${!isGermanLocale ? `      const detailStopHelingLink = document.getElementById(
 
       // Hydrate model intelligence (maintenance intervals, guided repair symptoms, parts & Service Kit offers)
       renderMaintenancePlanForDossier(d, null);
-      fetchModelIntelligence(d.identity?.model_slug).then((intel) => {
+      fetchModelIntelligence(d.identity?.model_slug, ...dossierVariantArgs(d)).then((intel) => {
         if (activeDossierId !== d.dossier_id || !intel) return;
         renderMaintenancePlanForDossier(d, intel);
         const symSel = document.getElementById('select-repair-symptom');
@@ -5387,7 +5399,7 @@ ${!isGermanLocale ? `      const detailStopHelingLink = document.getElementById(
         const titleInput = document.getElementById('input-repair-symptom-title');
         if (!activeDossierId) return;
         const d = loadDossiers().find((item) => item.dossier_id === activeDossierId);
-        const intel = d ? await fetchModelIntelligence(d.identity?.model_slug) : null;
+        const intel = d ? await fetchModelIntelligence(d.identity?.model_slug, ...dossierVariantArgs(d)) : null;
         if (val !== 'custom' && intel) {
           const sym = (intel.repairSymptoms || []).find((s) => s.id === val);
           if (sym && titleInput && !document.getElementById('input-edit-repair-id')?.value) {
@@ -5424,7 +5436,7 @@ ${!isGermanLocale ? `      const detailStopHelingLink = document.getElementById(
         const symIdRaw = document.getElementById('select-repair-symptom')?.value || 'custom';
         const symId = symIdRaw !== 'custom' ? symIdRaw : null;
         const customTitle = document.getElementById('input-repair-symptom-title')?.value?.trim() || '';
-        const intel = await fetchModelIntelligence(d.identity?.model_slug);
+        const intel = await fetchModelIntelligence(d.identity?.model_slug, ...dossierVariantArgs(d));
         const matchedSym = symId && intel ? (intel.repairSymptoms || []).find((s) => s.id === symId) : null;
         const symptomTitle = customTitle || matchedSym?.title || (IS_GERMAN_LOCALE ? 'Störung / Reparatur' : 'Storing / reparatie');
         const possibleCauses = matchedSym?.possible_causes || [];

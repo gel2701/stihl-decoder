@@ -586,10 +586,11 @@ export function buildMaintenancePassportData({
   else if (hasVariantScopedData && variant && normalizeToken(variant)) uncertainty.push(strings.variantMatch(variant));
 
   return {
-    available: items.length > 0 || intervals.length > 0,
+    available: hasVariantScopedData || items.length > 0 || intervals.length > 0,
     model_slug: modelData.model_slug || slug,
     model_name: modelData.model_name || '',
     variant_key: modelData.variant_key || null,
+    has_variant_scoped_data: hasVariantScopedData,
     market: resolvedMarket,
     locale: lang === 'de' ? 'de-DE' : 'nl-NL',
     title: strings.passportTitle,
