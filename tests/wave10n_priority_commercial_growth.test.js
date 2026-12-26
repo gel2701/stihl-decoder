@@ -1,0 +1,75 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+import { test } from 'node:test';
+import {
+  SERIAL4_PRIORITY_RESERVE_SHARE,
+  NO_BUY_LINK_MINIMUM_SHARE,
+  buildNoBuyLinkQueryPlan,
+  interleaveSerial4PriorityQueue
+} from '../src/affiliate/CommercialSearchQueues.js';
+
+const ROOT = path.resolve(import.meta.dirname, '..');
+const QUEUES_PATH = path.join(ROOT, 'output', 'dual-market', 'COMMERCIAL_SEARCH_QUEUES.json');
+const EXPANSION_SCRIPT_PATH = path.join(ROOT, 'scripts', 'dual_market_affiliate_expansion.mjs');
+
+test('Wave 10N §2: bounded 12% SERIAL-4 reserve protects top 88% GSC/demand/maintenance priorities', () => {
+  assert.ok(SERIAL4_PRIORITY_RESERVE_SHARE >= 0.10 && SERIAL4_PRIORITY_RESERVE_SHARE <= 0.15);
+  assert.equal(NO_BUY_LINK_MINIMUM_SHARE, 0.40);
+
+  const list = [];
+  for (let i = 0; i < 300; i++) {
+    list.push({ part_number: String(10000000000 + i), serial4_verified_priority: false });
+  }
+  for (let i = 0; i < 48; i++) {
+    list.push({ part_number: String(48500000000 + i), serial4_verified_priority: true });
+  }
+
+  const out = interleaveSerial4PriorityQueue(list, 250, SERIAL4_PRIORITY_RESERVE_SHARE);
+  assert.equal(out.length, 250);
+  // Top 88% (220 items) stay intact
+  assert.equal(out.slice(0, 220).filter((x) => !x.serial4_verified_priority).length, 220);
+  // Remaining 30 slots (12%) filled with SERIAL-4 priority parts
+  assert.equal(out.slice(220).filter((x) => x.serial4_verified_priority).length, 30);
+});
+
+test('Wave 10N §3: NO_BUY_LINK query plan supports compact supersession, NL targeted names, alt_names, and never repeats', () => {
+  const planNl = buildNoBuyLinkQueryPlan({
+    partNumber: '48504900400',
+    market: 'NL',
+    meta: {
+      part_name_nl: 'Draagsysteem AP',
+      supersession_targets: ['48504900401'],
+      alt_names: ['Accu rugzak']
+    },
+    history: {
+      query_attempts: [
+        { market: 'NL', query: '4850 490 0401' },
+        { market: 'NL', query: '4850 490 0400' }
+      ]
+    },
+    maxQueries: 8
+  });
+
+  const queries = planNl.map((p) => p.query);
+  assert.ok(!queries.includes('4850 490 0401'), 'Already attempted supersession must not repeat');
+  assert.ok(!queries.includes('4850 490 0400'), 'Already attempted formatted number must not repeat');
+  assert.ok(queries.includes('48504900401'), 'Compact supersession must be included');
+  assert.ok(planNl.some((p) => p.strategy === 'nl-targeted-name'), 'NL targeted name strategy must be included');
+  assert.ok(planNl.some((p) => p.strategy === 'alt-name'), 'Alternative name strategy must be included');
+});
+
+test('Wave 10N §5: dry-run never overwrites historical LIVE DUAL_MARKET_REPORT.json', () => {
+  const src = fs.readFileSync(EXPANSION_SCRIPT_PATH, 'utf8');
+  assert.ok(src.includes('DUAL_MARKET_DRY_RUN_REPORT.json'), 'DRY_RUN_REPORT_PATH must be defined');
+  assert.ok(!src.includes('fs.writeFileSync(REPORT_PATH, `${JSON.stringify(report, null, 2)}\\n`);\n    console.log'), 'Non-live branch must write to DRY_RUN_REPORT_PATH');
+  assert.ok(src.includes('dryRun ? DRY_RUN_REPORT_PATH : REPORT_PATH'), 'Live dry-run must write to DRY_RUN_REPORT_PATH');
+});
+
+test('Wave 10N §2: COMMERCIAL_SEARCH_QUEUES.json includes bounded SERIAL-4 P1 and P2 parts', () => {
+  const csq = JSON.parse(fs.readFileSync(QUEUES_PATH, 'utf8'));
+  const noBuyS4 = (csq.queues?.NO_BUY_LINK || []).filter((x) => x.serial4_verified_priority === true).length;
+  const noDeS4 = (csq.queues?.NO_DE_LINK || []).filter((x) => x.serial4_verified_priority === true).length;
+  assert.ok(noBuyS4 >= 30, `Expected >= 30 SERIAL-4 priority parts in NO_BUY_LINK, got ${noBuyS4}`);
+  assert.ok(noDeS4 >= 15, `Expected >= 15 SERIAL-4 priority parts in NO_DE_LINK, got ${noDeS4}`);
+});

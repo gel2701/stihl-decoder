@@ -57,7 +57,9 @@ import {
   nextPhaseAllowance,
   normalizeQueueSummaryForReport,
   settlePhaseBudget,
-  modelKey
+  modelKey,
+  interleaveSerial4PriorityQueue,
+  SERIAL4_PRIORITY_RESERVE_SHARE
 } from '../src/affiliate/CommercialSearchQueues.js';
 import {
   buildDeBrowseDeliveryEvidence,
@@ -112,6 +114,7 @@ const SUPERSESSIONS_PATH = path.join(ROOT_DIR, 'data/parts_supersessions.json');
 const FITMENTS_PATH = path.join(ROOT_DIR, 'data/model_part_fitments.json');
 const REPORT_DIR = process.env.DUAL_MARKET_OUTPUT_DIR || path.join(ROOT_DIR, 'output/dual-market');
 const REPORT_PATH = path.join(REPORT_DIR, 'DUAL_MARKET_REPORT.json');
+const DRY_RUN_REPORT_PATH = path.join(REPORT_DIR, 'DUAL_MARKET_DRY_RUN_REPORT.json');
 const COVERAGE_PATH = path.join(REPORT_DIR, 'coverage.json');
 const QUEUES_PATH = path.join(REPORT_DIR, 'COMMERCIAL_SEARCH_QUEUES.json');
 const NEEDS_EVIDENCE_PATH = process.env.NEEDS_EVIDENCE_LEDGER_PATH || getNeedsEvidenceLedgerPath();
@@ -318,7 +321,7 @@ function buildQueueSnapshot(commercialQueues, runId) {
     coverage_counts: commercialQueues.coverage_counts,
     queues: Object.fromEntries(COMMERCIAL_QUEUE_NAMES.map(name => [
       name,
-      (commercialQueues.queues[name] || []).slice(0, 250)
+      interleaveSerial4PriorityQueue(commercialQueues.queues[name] || [], 250, SERIAL4_PRIORITY_RESERVE_SHARE)
     ]))
   };
 }
@@ -712,7 +715,7 @@ async function main() {
   if (!live) {
     fs.mkdirSync(REPORT_DIR, { recursive: true });
     fs.writeFileSync(QUEUES_PATH, `${JSON.stringify(buildQueueSnapshot(commercialQueues, report.execution.run_id), null, 2)}\n`);
-    fs.writeFileSync(REPORT_PATH, `${JSON.stringify(report, null, 2)}\n`);
+    fs.writeFileSync(DRY_RUN_REPORT_PATH, `${JSON.stringify(report, null, 2)}\n`);
     console.log(JSON.stringify(report, null, 2));
     return;
   }
@@ -732,7 +735,7 @@ async function main() {
   if (!preflight.ready) {
     report.execution.error = `EBAY_NOT_READY:${(preflight.missing || []).join(',')}`;
     fs.mkdirSync(REPORT_DIR, { recursive: true });
-    fs.writeFileSync(REPORT_PATH, `${JSON.stringify(report, null, 2)}\n`);
+    fs.writeFileSync(dryRun ? DRY_RUN_REPORT_PATH : REPORT_PATH, `${JSON.stringify(report, null, 2)}\n`);
     console.error(JSON.stringify(report, null, 2));
     process.exit(2);
   }
@@ -2302,7 +2305,7 @@ async function main() {
     coverage.updated_at = new Date().toISOString();
     fs.writeFileSync(COVERAGE_PATH, `${JSON.stringify(coverage, null, 2)}\n`);
   }
-  fs.writeFileSync(REPORT_PATH, `${JSON.stringify(report, null, 2)}\n`);
+  fs.writeFileSync(dryRun ? DRY_RUN_REPORT_PATH : REPORT_PATH, `${JSON.stringify(report, null, 2)}\n`);
   crashCheckpoint = null;
   console.log(JSON.stringify(report, null, 2));
 }
