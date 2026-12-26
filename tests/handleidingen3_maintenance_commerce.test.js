@@ -43,13 +43,15 @@ function visibleText(html) {
 }
 
 test('maintenance extraction covers the target models with exact document and page evidence', () => {
-  assert.equal(maintenance.counts.models_with_section, 45);
-  assert.equal(maintenance.counts.items_total, 112);
-  assert.equal(maintenance.counts.items_with_proven_parts, 102);
-  assert.equal(maintenance.counts.proven_part_model_relations, 166);
-  assert.equal(maintenance.counts.unique_proven_parts, 51);
-  assert.equal(maintenance.counts.intervals_total, 82);
-  assert.equal(maintenance.counts.parts_with_any_direct_offer, 36);
+  // HANDLEIDINGEN-4 expanded coverage from 45 to 130 model pages.
+  assert.equal(maintenance.counts.models_with_section, 130);
+  assert.equal(maintenance.counts.items_total, 333);
+  assert.equal(maintenance.counts.items_with_proven_parts, 272);
+  assert.equal(maintenance.counts.proven_part_model_relations, 363);
+  assert.equal(maintenance.counts.unique_proven_parts, 80);
+  assert.equal(maintenance.counts.intervals_total, 203);
+  assert.equal(maintenance.counts.parts_with_any_direct_offer, 57);
+  assert.equal(extraction.counts.target_models, 180);
   for (const [slug, model] of Object.entries(maintenance.models)) {
     for (const item of model.items || []) {
       assert.ok(item.manual?.document_id, `${slug}:${item.key} has a document`);
@@ -79,9 +81,17 @@ test('maintenance extraction covers the target models with exact document and pa
   assert.ok(skipped044, '044 is recorded as skipped');
   assert.equal(skipped044.reason, 'NO_TEXT_MAINTENANCE_SECTION');
   assert.equal(getMaintenanceCommerceModel('044'), null);
-  const skippedBr600 = maintenance.skipped_models.find((s) => s.slug === 'br-600');
-  assert.ok(skippedBr600);
-  assert.equal(skippedBr600.reason, 'NO_TEXT_MAINTENANCE_SECTION');
+  for (const legacySlug of ['044', '017', '021', '023', '025']) {
+    const skippedLegacy = maintenance.skipped_models.find((s) => s.slug === legacySlug);
+    assert.ok(skippedLegacy, `${legacySlug} is recorded as skipped`);
+    assert.equal(skippedLegacy.reason, 'NO_TEXT_MAINTENANCE_SECTION');
+    assert.equal(getMaintenanceCommerceModel(legacySlug), null);
+  }
+  // BR 600 modern manual is processed and publishes only items with manual evidence.
+  const br600 = maintenance.models['br-600'];
+  assert.ok(br600, 'br-600 has maintenance data');
+  assert.ok(br600.items.some((i) => i.key === 'air_filter' && (i.parts || []).some((p) => p.part_number === '42821410300')));
+  assert.ok(br600.items.some((i) => i.key === 'spark_plug' && i.relation_status === 'SPEC_ONLY'));
   // fs-130 has no approved plug types in its manual; no invented spec may be shown.
   const fs130 = maintenance.models['fs-130'];
   assert.equal((fs130.items || []).some((i) => i.key === 'spark_plug'), false);
@@ -115,7 +125,7 @@ test('phase 1 reconciliation explains counts at record level without changing da
   assert.ok(reconciliation.specification_scope.model_wide.total_published_field_records >= 1150);
   // Registry and enrichment remain intact record counts.
   assert.equal(Object.keys(registry.model_pages).length, 249);
-  assert.equal(Object.keys(extraction.models).length, 51);
+  assert.equal(Object.keys(extraction.models).length, 180);
 });
 
 test('Dutch model pages show the compact maintenance section with proven parts, manual pages and market-valid direct buttons', () => {
@@ -251,7 +261,7 @@ test('machine passport uses known model and variant, separates uncertainty and k
   assert.equal(payload.available, true);
   assert.ok(payload.items.some((i) => i.key === 'cutting_blade'));
   assert.equal(payload.model_name, 'HS 82 R');
-  assert.match(payload.model_href, /\/stihl\/hs-82-r\/$/);
+      assert.match(payload.model_href, /\/heggenscharen\/hs-82-r\/$/);
   const dePayload = buildMaintenancePassportData({ slug: 'ms-230', locale: 'de-DE', market: 'DE' });
   assert.match(dePayload.title, /Wartung und passende Teile/);
   assert.ok(dePayload.items.every((i) => i.manual?.page_url));
@@ -270,6 +280,69 @@ test('passport API payload respects variant scope and does not add fallback or i
   const none = buildMaintenancePassportData({ slug: '044', locale: 'nl-NL' });
   assert.equal(none.available, false);
   assert.deepEqual(none.items, []);
+});
+
+test('HANDLEIDINGEN-4 expansion adds accurate models, resolved fuel filters, approved chain types and compact extra details', () => {
+  // Expansion covers all modern manual models across all six machine categories.
+  const categories = new Set(Object.values(maintenance.models).map((m) => m.category_slug));
+  assert.deepEqual([...categories].sort(), ['bladblazers', 'bosmaaiers', 'doorslijpers', 'heggenscharen', 'kettingzagen', 'nevelspuiten']);
+  assert.equal(Object.keys(maintenance.models).length, 130);
+  assert.equal(maintenance.counts.models_skipped, 50);
+  for (const slug of ['ms-881', 'ms-400', 'hta-135', 'ts-420', 'bg-56', 'sr-420']) {
+    assert.ok(maintenance.models[slug], `${slug} is published`);
+  }
+
+  // Fuel filter candidates are only resolved when catalog metadata explicitly names fuel.
+  for (const [slug, pn] of [['ms-170', '00003503500'], ['ms-881', '00003503518'], ['ms-400', '00003503518']]) {
+    const item = maintenance.models[slug].items.find((i) => i.key === 'fuel_filter');
+    assert.ok(item, `${slug} has a fuel filter item`);
+    assert.ok(item.parts.some((p) => p.part_number === pn), `${slug} fuel filter ${pn}`);
+  }
+  const ms170Fuel = maintenance.models['ms-170'].items.find((i) => i.key === 'fuel_filter').parts.find((p) => p.part_number === '00003503500');
+  assert.equal(ms170Fuel.match_basis, 'PROVEN_MODEL_FITMENT_WITH_CATALOG_FUEL_FILTER_EVIDENCE');
+  assert.ok(ms170Fuel.catalog_fuel_evidence && /kraftstoff|fuel/i.test(String(ms170Fuel.catalog_fuel_evidence)));
+
+  // Approved STIHL chain type from the manual unlocks a proven fitment only without pitch/gauge conflict.
+  const htChain = maintenance.models['ht-135'].items.find((i) => i.key === 'chain');
+  const htPart = htChain.parts.find((p) => p.part_number === '36100020039');
+  assert.equal(htPart.approved_chain_type, '61PMM3');
+  assert.equal(htPart.match_basis, 'MANUAL_APPROVED_CHAIN_TYPE_CODE_IN_PROVEN_FITMENT');
+
+  // Extra proven parts beyond the primary cap stay compact inside a 44px <details>.
+  const htaNl = extractSection(renderModelPageHtml(bySlug['hta-135'], db));
+  assert.match(htaNl, /<details[^>]*data-maintenance-more="true"/);
+  assert.match(htaNl, /data-maintenance-extra-parts="[^"]+"/);
+  assert.match(htaNl, /<summary[^>]*min-h-\[44px\]/);
+  assert.ok((htaNl.match(/data-maintenance-interval="/g) || []).length <= 4);
+  assert.ok((htaNl.match(/data-maintenance-item="/g) || []).length <= 5);
+  const primaryNl = htaNl.split(/<details[^>]*data-maintenance-more="true"/)[0];
+  const primaryItems = [...primaryNl.matchAll(/data-maintenance-item="([^"]+)"/g)].map((m) => m[1]);
+  assert.ok(primaryItems.length >= 1 && primaryItems.length <= 5);
+  for (const m of htaNl.matchAll(/<a\s+href="([^"]+)"[^>]*rel="sponsored nofollow noopener"[^>]*>/g)) {
+    assert.match(m[1], /^https:\/\/(amazon\.nl|ebay\.nl)\//);
+    assert.match(m[0], /min-h-\[44px\]/);
+  }
+
+  // The same proven source renders German sections on newly covered DE model pages.
+  for (const slug of ['ms-881', 'ms-400', 'ts-420', 'bg-56', 'ht-135']) {
+    const de = extractSection(renderGermanModelPage(bySlug[slug], db));
+    assert.ok(de, `${slug} DE section present`);
+    assert.match(de, /data-maintenance-locale="de"/);
+    assert.match(de, /<h2[^>]*>Wartung und passende Teile<\/h2>/);
+    assert.doesNotMatch(de, /amazon\.nl|ebay\.nl/);
+    assert.match(de, /\/de\/ersatzteil\/\d+\//);
+    for (const m of de.matchAll(/<a\s+href="([^"]+)"[^>]*rel="sponsored nofollow noopener"[^>]*>/g)) {
+      assert.match(m[1], /^https:\/\/(amazon\.de|ebay\.de)\//);
+      assert.match(m[1], /(?:[?&]tag=|campid=)/);
+    }
+  }
+  // Variant-scoped model defaults still expose the exact variant page and withhold it when unconfirmed.
+  const ms400Page = extractSection(renderModelPageHtml(bySlug['ms-400'], db));
+  assert.match(ms400Page, /data-maintenance-variant-scope="VARIANT"/);
+  const ms400Passport = buildMaintenancePassportData({ slug: 'ms-400', locale: 'nl-NL', variant: '', variantUnconfirmed: true });
+  assert.equal(ms400Passport.items.length, 0);
+  assert.ok(ms400Passport.uncertainty.some((u) => /Niet vastgesteld|onbevestigd|Alleen modelbrede/i.test(u)));
+  assert.match(buildMaintenancePassportData({ slug: 'ms-400', locale: 'de-DE', variant: 'C-M' }).model_href, /\/de\/kettingzagen\/ms-400\/$/);
 });
 
 test('existing affiliate registries are untouched and every proven buyable part is visible on NL, DE or both', () => {

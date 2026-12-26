@@ -31,7 +31,17 @@ const writeJson = (rel, data) => {
   fs.writeFileSync(path.join(rootDir, rel), JSON.stringify(data, null, 2) + '\n', 'utf8');
 };
 
-const extraction = readJson('data/official_maintenance_extraction.json');
+const cliArgs = process.argv.slice(2);
+function cliValue(name) {
+  const prefix = `--${name}=`;
+  const hit = cliArgs.find((a) => a.startsWith(prefix));
+  return hit ? hit.slice(prefix.length) : null;
+}
+const extractionPath = cliValue('extraction') ? path.resolve(rootDir, cliValue('extraction')) : path.join(rootDir, 'data/official_maintenance_extraction.json');
+const commerceOutputPath = cliValue('out-json') ? path.resolve(rootDir, cliValue('out-json')) : path.join(rootDir, 'data/maintenance_commerce.json');
+const commerceJsPath = cliValue('out-js') ? path.resolve(rootDir, cliValue('out-js')) : path.join(rootDir, 'src/data/maintenanceCommerce.js');
+const countsOutputPath = cliValue('out-counts') ? path.resolve(rootDir, cliValue('out-counts')) : path.join(rootDir, 'output/handleidingen-3/maintenance_commerce_counts.json');
+const extraction = JSON.parse(fs.readFileSync(extractionPath, 'utf8'));
 const enrichment = readJson('data/official_manual_enrichment.json');
 const registry = readJson('data/official_manuals_registry.json');
 const database = readJson('data/stihl_database.json');
@@ -168,15 +178,24 @@ function slugFieldValue(field) {
   return field && field.value != null ? field.value : null;
 }
 
+function cleanSparkSpecText(spec) {
+  return String(spec || '')
+    .replace(/\b(?:Belangrijke|Wichtige|Important|Pi\u00e8ces|Componenti)\s+(?:componenten|Bauteile|components|importantes|importanti)\b[\s\S]*$/i, '')
+    .replace(/\b0458-\d{3}-\d{4}(?:-[A-Z0-9]+)?\b[\s\S]*$/i, '')
+    .replace(/\s*[-\u2013]\s*$/g, '')
+    .trim();
+}
+
 function parsePlugTokens(spec) {
   if (!spec) return [];
-  const raw = String(spec)
+  const raw = cleanSparkSpecText(spec)
     .replace(/\b(?:from|van|von|ab)\b.*$/i, '')
     .replace(/\s+(?=(?:STIHL|NGK|NKG|BOSCH|CHAMPION)\b)/gi, ',')
     .replace(/[()]/g, ',');
   const chunks = raw.split(/\s*(?:,|;|\boder\b|\bor\b|\bof\b|\bund\b|\ben\b)\s*/i).map((s) => s.trim()).filter(Boolean);
   const tokens = [];
-  for (const chunk of chunks) {
+  for (const rawChunk of chunks) {
+    let chunk = rawChunk.replace(/\s+(?:de|nl|en|fr|it|es|deutsch|nederlands|english)\s*$/i, '').replace(/\s*[-\u2013]\s*$/g, '').trim();
     let rest = chunk;
     // strip a leading manufacturer word (STIHL, NGK, BOSCH, CHAMPION, NKG typo, etc.)
     const m = rest.match(/^([A-Za-z]{2,9})\s+(.+)$/);
@@ -355,6 +374,7 @@ function buildModel(slug, model, modelParts, familyId, ownVariant) {
   const items = [];
   const audit = { needs_evidence: [], contradictions: [], spec_only: [], skipped: [] };
   const applicableParts = dedupeParts(modelParts);
+  const approvedChainCodes = (ex.approved_attachments?.chain_types || []).map((t) => t.code).filter(Boolean);
   const taskFor = (key) => (ex.maintenance_tasks || []).find((t) => t.task_key === key) || null;
   const intervalsFor = (key) => (ex.intervals || []).filter((i) => i.task_key === key);
 
@@ -453,7 +473,7 @@ function buildModel(slug, model, modelParts, familyId, ownVariant) {
         const n = p.part_name || '';
         if (!/luchtfilter|luftfilter|air\s*filter/i.test(n)) return false;
         if (/onderhoudsset|service\s*kit|wartungsset/i.test(n)) return false;
-        if (/deksel|cover|kap\b|voet|housing|schroef|bout|moer|filterplaat|behuizing/i.test(n)) return false;
+        if (/deksel|cover|kap\b|voet|housing|schroef|bout|moer|filterplaat|behuizing|huis|\bbase\b|assembly|\bset\b|\bkit\b/i.test(n)) return false;
         return true;
       });
       const mapped = candidates.map((p) => {
@@ -495,10 +515,17 @@ function buildModel(slug, model, modelParts, familyId, ownVariant) {
         const explicitName = /brandstofzuigkop|brandstoffilter|benzinefilter|saugkopf|pickup\s*body|fuel\s*filter|fuel\s*pick-?up/i.test(n)
           || /brandstof|kraftstoff|fuel/i.test(section)
           || /brandstoffilter|brandstofzuigkop|benzinefilter|saugkopf|pickup|fuel/i.test(n) && !/^zuigkop$/i.test(n.trim());
-        if (explicitName) {
+        const catalogPart = catalogByPart.get(p.part_number);
+        const catalogText = [catalogPart?.part_name, catalogPart?.part_name_normalized, catalogPart?.ghs_part_name, catalogPart?.part_name_de].filter(Boolean).join(' ');
+        const catalogFuelExplicit = /\bfuel\s*(?:filter|pick-?up|pickup)\b|fuel\s*pickup|brandstofzuig|benzinefilter|brandstoffilter|kraftstofffilter/i.test(catalogText)
+          && !/\boil\b|\u00f6l|olie/i.test(catalogText);
+        if (explicitName || catalogFuelExplicit) {
           explicit.push(partRef(p, {
-            part_spec_code: /brandstofzuigkop|saugkopf|pickup|zuigkop|aanzuigmond/i.test(n) ? 'FUEL_PICKUP' : 'FUEL_FILTER',
-            match_basis: 'PROVEN_MODEL_FITMENT_EXPLICIT_FUEL_FILTER_NAME'
+            part_spec_code: /brandstofzuigkop|saugkopf|pickup|zuigkop|aanzuigmond/i.test(`${n} ${catalogText}`) ? 'FUEL_PICKUP' : 'FUEL_FILTER',
+            match_basis: explicitName
+              ? 'PROVEN_MODEL_FITMENT_EXPLICIT_FUEL_FILTER_NAME'
+              : 'PROVEN_MODEL_FITMENT_WITH_CATALOG_FUEL_FILTER_EVIDENCE',
+            catalog_fuel_evidence: explicitName ? null : (catalogPart?.ghs_part_name || catalogPart?.part_name || null)
           }));
         } else {
           audit.needs_evidence.push({
@@ -544,6 +571,9 @@ function buildModel(slug, model, modelParts, familyId, ownVariant) {
         const pGauge = partGaugeMm(p.part_name);
         if (pitch && pPitch != null && Math.abs(pPitch - pitch) > 0.01) return { status: 'CONTRADICTORY', reason: 'CHAIN_PITCH_DIFFERS_FROM_MANUAL' };
         if (gauge && pGauge != null && Math.abs(pGauge - gauge) > 0.07) return { status: 'CONTRADICTORY', reason: 'CHAIN_GAUGE_DIFFERS_FROM_MANUAL' };
+        const partCompact = compact(p.part_name);
+        const approvedType = approvedChainCodes.find((code) => partCompact.includes(compact(code)));
+        if (approvedType) return { status: 'MATCH', approvedType };
         if (pitch && pPitch == null) return { status: 'NEEDS_EVIDENCE', reason: 'CHAIN_PITCH_NOT_STATED_IN_PART_NAME' };
         if (gauge && pGauge == null) return { status: 'NEEDS_EVIDENCE', reason: 'CHAIN_GAUGE_NOT_STATED_IN_PART_NAME' };
         return { status: 'MATCH' };
@@ -556,7 +586,10 @@ function buildModel(slug, model, modelParts, familyId, ownVariant) {
             part_spec_code: 'SAW_CHAIN',
             part_pitch: partPitch(p.part_name),
             part_gauge_mm: partGaugeMm(p.part_name),
-            match_basis: 'MANUAL_CHAIN_PITCH_GAUGE_MATCHES_PROVEN_FITMENT'
+            approved_chain_type: res.approvedType || null,
+            match_basis: res.approvedType
+              ? 'MANUAL_APPROVED_CHAIN_TYPE_CODE_IN_PROVEN_FITMENT'
+              : 'MANUAL_CHAIN_PITCH_GAUGE_MATCHES_PROVEN_FITMENT'
           }));
         } else if (res.status === 'CONTRADICTORY') {
           audit.contradictions.push({ bucket: 'chain', part_number: p.part_number, part_name: p.part_name, reason: res.reason, manual_pitch: pitch, manual_gauge_mm: gauge, variant_scope: (p.variant_key && p.variant_key !== 'base') ? 'VARIANT' : 'MODEL_WIDE' });
@@ -906,17 +939,22 @@ function main() {
     skipped_models: skippedModels,
     models
   };
-  writeJson('data/maintenance_commerce.json', doc);
+  fs.mkdirSync(path.dirname(commerceOutputPath), { recursive: true });
+  fs.writeFileSync(commerceOutputPath, JSON.stringify(doc, null, 2) + '\n', 'utf8');
 
-  const js = `/**\n * Generated by scripts/handleidingen3_build_maintenance_commerce.mjs\n * HANDLEIDINGEN-3 — official manual maintenance evidence and proven part links.\n * Do not edit by hand; regenerate from data/maintenance_commerce.json.\n */\nexport const MAINTENANCE_COMMERCE = ${JSON.stringify({ schema: doc.schema, generated_at: doc.generated_at, counts, models: publicModels }, null, 2)};\n\nexport default MAINTENANCE_COMMERCE;\n`;
-  fs.writeFileSync(path.join(rootDir, 'src/data/maintenanceCommerce.js'), js, 'utf8');
+  if (commerceJsPath) {
+    fs.mkdirSync(path.dirname(commerceJsPath), { recursive: true });
+    const js = `/**\n * Generated by scripts/handleidingen3_build_maintenance_commerce.mjs\n * HANDLEIDINGEN-3 — official manual maintenance evidence and proven part links.\n * Do not edit by hand; regenerate from data/maintenance_commerce.json.\n */\nexport const MAINTENANCE_COMMERCE = ${JSON.stringify({ schema: doc.schema, generated_at: doc.generated_at, counts, models: publicModels }, null, 2)};\n\nexport default MAINTENANCE_COMMERCE;\n`;
+    fs.writeFileSync(commerceJsPath, js, 'utf8');
+  }
 
-  writeJson('output/handleidingen-3/maintenance_commerce_counts.json', {
+  fs.mkdirSync(path.dirname(countsOutputPath), { recursive: true });
+  fs.writeFileSync(countsOutputPath, JSON.stringify({
     generated_at: doc.generated_at,
     counts,
     skipped_models: skippedModels,
     part_offer_stats: partOfferStats
-  });
+  }, null, 2) + '\n', 'utf8');
 
   console.log('[build] models', counts.models_with_section, 'items', counts.items_total, 'with parts', counts.items_with_proven_parts, 'spec only', counts.items_spec_only);
   console.log('[build] proven model-part links', counts.proven_part_model_relations, 'unique parts', counts.unique_proven_parts, 'any offer', counts.parts_with_any_direct_offer, 'NL', counts.parts_with_nl_direct_offer, 'DE', counts.parts_with_de_direct_offer);
