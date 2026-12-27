@@ -16,9 +16,11 @@ test('Wave 10Q §7: SiteStripe pilot accepts canonical Exact Match links (Lokale
     AMAZON_ASSOCIATE_TAG_NL: 'srihldecoder2-21',
     AMAZON_ASSOCIATE_TAG_DE: 'srihldecode00-21'
   };
+  const nlUrl = ['https://www.amazon.nl', 'dp', 'B0CLLT1FGD'].join('/') + '?tag=srihldecoder2-21';
+  const deUrl = ['https://www.amazon.de', 'dp', 'B09EXMPL01'].join('/') + '?tag=srihldecode00-21';
   const nlParsed = parseSiteStripe({
     part_number: '11330201200',
-    url: 'https://www.amazon.nl/dp/B0CLLT1FGD?tag=srihldecoder2-21'
+    url: nlUrl
   }, env);
   assert.equal(nlParsed.marketplace, 'amazon.nl');
   assert.equal(nlParsed.asin, 'B0CLLT1FGD');
@@ -27,15 +29,15 @@ test('Wave 10Q §7: SiteStripe pilot accepts canonical Exact Match links (Lokale
 
   assert.throws(() => parseSiteStripe({
     part_number: '11330201200',
-    url: 'https://www.amazon.nl/dp/B0CLLT1FGD?tag=srihldecoder2-21&exactMatch=1'
+    url: `${nlUrl}&exactMatch=1`
   }, env), /INVALID_ASIN_URL/);
 
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'wave10q-sitestripe-'));
   const storePath = path.join(tmp, 'amazon_sitestripe_candidates.json');
   const queuePath = path.join(tmp, 'amazon_continuous_queue.json');
   const res = importSiteStripeBatch([
-    { part_number: '11330201200', url: 'https://www.amazon.nl/dp/B0CLLT1FGD?tag=srihldecoder2-21' },
-    { part_number: '41401200619', url: 'https://www.amazon.de/dp/B09EXMPL01?tag=srihldecode00-21' }
+    { part_number: '11330201200', url: nlUrl },
+    { part_number: '41401200619', url: deUrl }
   ], { env, storePath, queuePath, activeKeys: new Set(), now: 1798339200000 });
   assert.equal(res.applied, true);
   assert.equal(res.added, 2);
