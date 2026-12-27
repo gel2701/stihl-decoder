@@ -72,6 +72,16 @@
   ],
   "notes": [
     "No collective suspension: the 10 concrete QA errors are withheld individually via data/affiliate/amazon_qa_suspended_offers.json; all other Wave 10T offers stay ACTIVE.",
-    "Suspended offers are withheld from both the monitor/coverage active set and the runtime registry used by product pages (deploy pending for PR #562 head 5c64d77a)."
-  ]
+    "The 10 concrete QA errors are withheld individually via data/affiliate/amazon_qa_suspended_offers.json and data/affiliate/AmazonQaSuspensions.js; after production deploy 2d192355 the overlay dropped from 4790 to 4780 offers (-10) and coverage from 8498 to 8497 unique parts (-1, part 11484007100), while DE coverage stayed 5070."
+  ],
+  "production_validation": {
+    "commit": "2d1923554d19a269f4bdd7e0c1b153901859a689",
+    "after_deploy_overlay": 4780,
+    "after_deploy_unique_parts": 8497,
+    "after_deploy_nl": 7746,
+    "after_deploy_de": 5070,
+    "suspended_unique_parts_lost": [
+      "11484007100"
+    ]
+  }
 }
