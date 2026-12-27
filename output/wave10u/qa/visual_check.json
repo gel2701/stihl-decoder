@@ -1,0 +1,77 @@
+{
+  "schema_version": "wave10u-visual-buy-button-check-v1",
+  "checked_at": "2026-12-27T16:30:00Z",
+  "method": "Production pages opened in an isolated full browser; visible link/button DOM measured at desktop 1440x900 and mobile 390x844; screenshots saved in output/wave10u/qa/visual/.",
+  "checks": [
+    {
+      "page": "NL",
+      "url": "https://www.stihldecoder.nl/onderdeelnummer/42410074100/",
+      "part_number": "42410074100",
+      "wave10t_offer": "B0FBMFKFCQ (amazon.nl)",
+      "desktop": {
+        "direct_amazon_links": 2,
+        "direct_marketplace": "amazon.nl",
+        "direct_asin": "B0FBMFKFCQ",
+        "direct_label": "Amazon.nl Bekijk op Amazon ↗",
+        "tag": "srihldecoder2-21",
+        "rel": "sponsored nofollow noopener",
+        "target": "_blank",
+        "de_search_fallback": true,
+        "horizontal_overflow": false
+      },
+      "mobile": {
+        "direct_amazon_links": 2,
+        "direct_marketplace": "amazon.nl",
+        "direct_asin": "B0FBMFKFCQ",
+        "direct_label": "Amazon.nl Bekijk op Amazon ↗",
+        "tag": "srihldecoder2-21",
+        "rel": "sponsored nofollow noopener",
+        "target": "_blank",
+        "de_search_fallback": true,
+        "horizontal_overflow": false
+      },
+      "screenshots": [
+        "output/wave10u/qa/visual/nl-42410074100-desktop.png",
+        "output/wave10u/qa/visual/nl-42410074100-mobile.png"
+      ],
+      "verdict": "PASS: direct NL buy button visible on desktop and mobile, correct ASIN/tag, no overflow."
+    },
+    {
+      "page": "DE",
+      "url": "https://www.stihldecoder.nl/de/ersatzteil/11224402201/",
+      "part_number": "11224402201",
+      "wave10t_offer": "B0HNZP2B9Z (amazon.de)",
+      "desktop": {
+        "direct_amazon_links": 1,
+        "direct_marketplace": "amazon.de",
+        "direct_asin": "B0HNZP2B9Z",
+        "direct_label": "🛒 Bei Amazon ansehen Amazon.de ↗",
+        "tag": "srihldecode00-21",
+        "rel": "sponsored nofollow noopener",
+        "target": "_blank",
+        "ebay_search_fallback": true,
+        "horizontal_overflow": false
+      },
+      "mobile": {
+        "direct_amazon_links": 1,
+        "direct_marketplace": "amazon.de",
+        "direct_asin": "B0HNZP2B9Z",
+        "direct_label": "🛒 Bei Amazon ansehen Amazon.de ↗",
+        "tag": "srihldecode00-21",
+        "rel": "sponsored nofollow noopener",
+        "target": "_blank",
+        "ebay_search_fallback": true,
+        "horizontal_overflow": false
+      },
+      "screenshots": [
+        "output/wave10u/qa/visual/de-11224402201-desktop.png",
+        "output/wave10u/qa/visual/de-11224402201-mobile.png"
+      ],
+      "verdict": "PASS: direct DE buy button visible on desktop and mobile, correct ASIN/tag, no overflow."
+    }
+  ],
+  "notes": [
+    "No collective suspension: the 10 concrete QA errors are withheld individually via data/affiliate/amazon_qa_suspended_offers.json; all other Wave 10T offers stay ACTIVE.",
+    "Suspended offers are withheld from both the monitor/coverage active set and the runtime registry used by product pages (deploy pending for PR #562 head 5c64d77a)."
+  ]
+}
