@@ -26,7 +26,8 @@ import {
   MATCH_TYPES,
   OFFER_STATUSES,
   extractPartNumbers,
-  isBundleTitle
+  isBundleTitle,
+  isOfficialPackListing
 } from './OfferEvidenceMatcher.js';
 import {
   evaluateShippingEvidence,
@@ -306,7 +307,14 @@ export class EbayHighVolumeEngine {
     const gtins = Array.isArray(match.gtins)
       ? match.gtins
       : (Array.isArray(match.catalog_gtins) ? match.catalog_gtins : []);
-    const base = { models, gtins, validatedGtins: gtins };
+    const base = {
+      models,
+      gtins,
+      validatedGtins: gtins,
+      catalog_name: String(match.description || match.part_name || ''),
+      official_manual_models: Array.isArray(match.official_manual_models) ? match.official_manual_models : [],
+      official_manual_evidence: Array.isArray(match.official_manual_evidence) ? match.official_manual_evidence : []
+    };
     const desc = String(match.description || '').toLowerCase();
     const category = String(match.category || '').toLowerCase();
     const hay = `${category} ${desc}`;
@@ -438,6 +446,8 @@ export class EbayHighVolumeEngine {
       manufacturer: norm.manufacturer,
       catalogModels: Array.isArray(classification.models) ? classification.models : [],
       catalogGtins: Array.isArray(classification.validatedGtins) ? classification.validatedGtins : (Array.isArray(classification.gtins) ? classification.gtins : []),
+      officialManualModels: Array.isArray(classification.official_manual_models) ? classification.official_manual_models : [],
+      officialManualEvidence: Array.isArray(classification.official_manual_evidence) ? classification.official_manual_evidence : [],
       verifiedReplacements: norm.verifiedReplacements
     });
     for (const code of identity.reason_codes) add(code);
@@ -480,7 +490,7 @@ export class EbayHighVolumeEngine {
     // Rule 3: bundle/kit from the title only. Browse `quantity` is the available
     // stock count, not a multipack: treating stock > 1 as a bundle used to turn
     // every enriched REVIEW candidate into a REJECT.
-    if (isBundleTitle(title)) add('BUNDLE_OR_KIT');
+    if (isBundleTitle(title) && !isOfficialPackListing(title, classification?.catalog_name || classification?.catalogName || '')) add('BUNDLE_OR_KIT');
     if (Array.isArray(norm.estimatedAvailabilities)
       && norm.estimatedAvailabilities.some(a => (typeof a === 'string' ? a : a?.estimatedAvailabilityStatus) === 'OUT_OF_STOCK')
       && !Array.isArray(detail?.availability)) add('OUT_OF_STOCK');
@@ -862,6 +872,7 @@ export class EbayHighVolumeEngine {
                 marketplace,
                 limit: 10,
                 catalogModels: classification.models,
+                catalogPartName: classification.catalog_name,
                 extraQueries: queryHintsByPart?.[part] || []
               });
 

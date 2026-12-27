@@ -237,7 +237,9 @@ export class EbayResumablePartSearch {
         part_number: part,
         description: params.knownPart.description || params.knownPart.part_name || '',
         category: params.knownPart.category || '',
-        models: Array.isArray(params.knownPart.models) ? params.knownPart.models : []
+        models: Array.isArray(params.knownPart.models) ? params.knownPart.models : [],
+        official_manual_models: Array.isArray(params.knownPart.official_manual_models) ? params.knownPart.official_manual_models : [],
+        official_manual_evidence: Array.isArray(params.knownPart.official_manual_evidence) ? params.knownPart.official_manual_evidence : []
       }]
       : [];
     const classification = this.engine.classifyPart(part, knownParts);
@@ -277,7 +279,8 @@ export class EbayResumablePartSearch {
               marketplace,
               seller: 'ALL',
               limit: 10,
-              query: entry.query
+              query: entry.query,
+              catalogPartName: knownParts[0]?.description || ''
             });
           } else {
             res = await this.apiClient.searchItems({
@@ -286,6 +289,7 @@ export class EbayResumablePartSearch {
               marketplace,
               limit: 10,
               catalogModels: classification.models,
+              catalogPartName: classification.catalog_name,
               queryPlan: [entry.query],
               ...(target.deliveryCountry ? { deliveryCountry: target.deliveryCountry } : {}),
               ...(this.diagnostics ? { diagnostics: true } : {})
