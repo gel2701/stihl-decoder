@@ -1,0 +1,1214 @@
+{
+  "schema_version": "1.0.0",
+  "phase": "WAVE10T",
+  "approval_id": "WAVE10T-OWNER-RELEASE-2026-12-27-R196",
+  "released_by": "Wave 10T — Amazon Mass Activation & German Delivery Recovery",
+  "released_at": "2026-12-27T12:36:36.262Z",
+  "instruction": "Bounded owner release of max 15 candidates from the full evidence archive under the owner policy Amazon Local Delivery First (LOCAL_MARKETPLACE_DEFAULT). Every candidate is re-evaluated by the central evaluateAmazonCandidate() and runReleasedActivation() at apply time; full archive source fields are preserved.",
+  "policy": "AMAZON_LOCAL_DELIVERY_FIRST_LOCAL_MARKETPLACE_DEFAULT",
+  "delivery_policy_version": "WAVE10T-LOCAL-MARKETPLACE-FIRST-2026-12-27",
+  "evidence_rules_version": "PHASE116-2026-12-14",
+  "matching_policy_version": "WAVE10R-PRACTICAL-MATCHING-V2",
+  "max_candidates": 15,
+  "selection_summary": {
+    "candidates": 15,
+    "categories": {
+      "EXTRA_OFFER": 15
+    }
+  },
+  "candidates": [
+    {
+      "part_number": "41331200600",
+      "asin": "B0HMWCZHDZ",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "Rasenmäher-Vergaser Für Stihl FS72 FS74 FS75 FS76 Rasentrimmer FC72 Kantenschneider WT-227-1 4133 120 0600 Ersatz-Freischneider-Vergaser",
+      "brand": "HDRTCBU",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "41331200600",
+      "searched_part_number": "41331200600",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "Weitere Informationen finden Sie in den Bildern, um vor der Bestellung zu überprüfen, ob es sich um die richtige Teilenummer handelt. Wenn Sie Fragen haben, wenden Sie sich bitte an uns. Merkmale: Ersatzvergaserkomponenten komplett für die Ausrüstung. Stellt sicher, dass Ihre Outdoor-Stromversorgungsgeräte optimal funktionieren. Hergestellt und getestet, um einen optimalen Motor liefern. Modellnummer: Für FS72 FS74 FS75 FS76 Material: Aluminiumlegierung Anwendung: Trimmer-Freischneider Hergestellt aus ausgewählten Metallmaterialien, verschleißfest und nicht leicht beschädigen. Langlebiges Material: Hergestellt aus Metallmaterialien, präzisionsgefertigt. Für eine lange Lebensdauer, beständig gegen langen Arbeitsdruck",
+      "bullets": [
+        "Für Stihl FS72 FS74 FS75 FS76 Rasentrimmer FC72 Kantenschneider WT-227-1 4133 120 0600 Ersatz-Freischneider-Vergaser",
+        "Konstruktion aus Aluminiumlegierung Dieser aus einer haltbaren Aluminiumlegierung gefertigte Vergaser bietet Widerstandsfähigkeit und Verschleiß und sorgt so für eine lange Lebensdauer und einen konstanten Motor unter verschiedenen Betriebsbedingungen.",
+        "Dieses Vergaserset ist aus gutem Material gefertigt, robust im Gebrauch und langlebig",
+        "Strapazierfähiges Material, das sich nicht leicht verformt, lange Lebensdauer. Es maximiert die Leistung des Mähers und löst Probleme effizient",
+        "Zuverlässig: Dieser aus raffinierten Materialien gefertigte Vergaser weist eine hervorragende Haltbarkeit auf, hält längerem Gebrauch und verschiedenen Arbeitsbedingungen stand und gibt Ihnen Sicherheit"
+      ],
+      "checked_at": "2026-11-17T00:09:01.730Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "GRATIS bezorging 9 - 16 december. Gegevens | GRATIS bezorging 9 - 16 december. Gegevens | Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-17T00:09:01.730Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B0HMWCZHDZ",
+      "shipping_checked_at": "2026-11-17T00:09:01.730Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase89",
+      "archive_path": "output/phase89/product_checks_amazon_de.json",
+      "independent_evidence_url": "https://www.gardenhirespares.co.uk/4133-120-0600-genuine-stihl-carburettor-fs74.html",
+      "independent_evidence_title": "GHS_STIHL_PRIMARY",
+      "independent_evidence_checked_at": "2026-10-30T23:20:00.000Z",
+      "independent_evidence_scope": "PART_ONLY",
+      "priority": 6,
+      "shipping_evidence_description": "GRATIS bezorging 9 - 16 december. Gegevens | GRATIS bezorging 9 - 16 december. Gegevens | Bezorgen in Nederland",
+      "listing_observed_at": "2026-11-17T00:09:01.730Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase89",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-17T00:09:01.730Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase89/product_checks_amazon_de.json",
+            "checked_at": "2026-11-17T00:09:01.730Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "GRATIS bezorging 9 - 16 december. Gegevens | GRATIS bezorging 9 - 16 december. Gegevens | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Carburateur Wt-227F (part number in title)"
+    },
+    {
+      "part_number": "41403587702",
+      "asin": "B0HLK6SM8Z",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "Kraftstoffleitung mit Filter Ersatz für Stihl FS45 FS46 FS55 FS55R FS38 Freischneider, passend für Teilenummer 4140-358-7702",
+      "brand": "Moliuoly",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "41403587702",
+      "searched_part_number": "41403587702",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "Eigenschaften: *Sehr gut auf das Gerät abgestimmt *Robuste und lange Lebensdauer *Ersetzt Teile 4140-358-7702 *Passt für FS45 FS46 FS55 und mehr *Farbe: Wie abgebildet Lieferumfang: 1*Kraftstofflinie 1*Filter(Die Teile wurden installiert) Hinweis: 1. Die tatsächliche Farbe des Artikels kann aufgrund der Monitoreinstellung und der Lichtverhältnisse geringfügig von den Abbildungen abweichen.",
+      "bullets": [
+        "PRÄZISE PASSFORM: Entwickelt für Stihl FS45 FS46 FS55 Modelle bietet diese Leitung eine exakte Anpassung an Ihr Gerät ohne mühsame Modifikationen oder undichte Stellen beim Betrieb",
+        "HOHE BESTÄNDIGKEIT: Gefertigt aus robustem Material widersteht dieses Set aggressivem Kraftstoff und sorgt für eine lange Lebensdauer Ihrer Motorsäge auch unter härtesten Arbeitsbedingungen im Garten",
+        "EINFACHE MONTAGE: Da Filter bereits installiert ist sparen Sie wertvolle Zeit bei der Wartung und können Ihren Trimmer sofort wieder einsetzen um effizient Gras und Unkraut in Ihrem Beet zu schneiden",
+        "KOMPLETTES SET: Diese Kombination ersetzt zuverlässig die Teilenummer 4140-358-7702 und stellt sicher dass Ihr Motor stets mit sauberem Kraftstoff versorgt wird für optimale Leistung ohne Unterbrechungen",
+        "SICHERE FUNKTION: Vermeiden Sie teure Reparaturen durch verstopfte Leitungen indem Sie dieses hochwertige Ersatzteil nutzen das den Kraftstofffluss optimiert und den Motor Ihres Gerätes effektiv schützt"
+      ],
+      "checked_at": "2026-11-17T00:08:59.114Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "€ 18,80 bezorging 7 - 14 december. Gegevens | € 18,80 bezorging 7 - 14 december. Gegevens | Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-17T00:08:59.114Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B0HLK6SM8Z",
+      "shipping_checked_at": "2026-11-17T00:08:59.114Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase89",
+      "archive_path": "output/phase89/product_checks_amazon_de.json",
+      "independent_evidence_url": "https://www.gardenhirespares.co.uk/genuine-stihl-km100-c-rewind-starter-fuel-tank.html",
+      "independent_evidence_title": "GHS_STIHL_PRIMARY",
+      "independent_evidence_checked_at": "2026-10-30T21:04:32.893Z",
+      "independent_evidence_scope": "PART_ONLY",
+      "priority": 6,
+      "shipping_evidence_description": "€ 18,80 bezorging 7 - 14 december. Gegevens | € 18,80 bezorging 7 - 14 december. Gegevens | Bezorgen in Nederland",
+      "listing_observed_at": "2026-11-17T00:08:59.114Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase89",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-17T00:08:59.114Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase89/product_checks_amazon_de.json",
+            "checked_at": "2026-11-17T00:08:59.114Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€ 18,80 bezorging 7 - 14 december. Gegevens | € 18,80 bezorging 7 - 14 december. Gegevens | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Brandstofslang (part number in title)"
+    },
+    {
+      "part_number": "41403587702",
+      "asin": "B0GRV8FZMN",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "cyclingcolors Kraftstoffschlauch für Freischneider, kompatibel mit Stihl FS38, FS45, FS46, FS55. 4140-358-7702",
+      "brand": "cyclingcolors",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "41403587702",
+      "searched_part_number": "41403587702",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "cyclingcolors Kraftstoffschlauch für Freischneider, kompatibel mit Stihl FS38, FS45, FS46, FS55. 4140-358-7702",
+      "bullets": [
+        "Originalteilenummer: 4140-358-7702, Kraftstoffschlauch für die Modelle FS38, FS45, FS46, FS55"
+      ],
+      "checked_at": "2026-11-17T00:08:58.853Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "€ 5,95 bezorging 11 - 30 december. Bestel binnen 5 u 50 m. Gegevens | € 5,95 bezorging 11 - 30 december. Bestel binnen 5 u 50 m. Gegevens | Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-17T00:08:58.853Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B0GRV8FZMN",
+      "shipping_checked_at": "2026-11-17T00:08:58.853Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase89",
+      "archive_path": "output/phase89/product_checks_amazon_de.json",
+      "independent_evidence_url": "https://www.gardenhirespares.co.uk/genuine-stihl-km100-c-rewind-starter-fuel-tank.html",
+      "independent_evidence_title": "GHS_STIHL_PRIMARY",
+      "independent_evidence_checked_at": "2026-10-30T21:04:32.893Z",
+      "independent_evidence_scope": "PART_ONLY",
+      "priority": 6,
+      "shipping_evidence_description": "€ 5,95 bezorging 11 - 30 december. Bestel binnen 5 u 50 m. Gegevens | € 5,95 bezorging 11 - 30 december. Bestel binnen 5 u 50 m. Gegevens | Bezorgen in Nederland",
+      "listing_observed_at": "2026-11-17T00:08:58.853Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase89",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-17T00:08:58.853Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase89/product_checks_amazon_de.json",
+            "checked_at": "2026-11-17T00:08:58.853Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€ 5,95 bezorging 11 - 30 december. Bestel binnen 5 u 50 m. Gegevens | € 5,95 bezorging 11 - 30 december. Bestel binnen 5 u 50 m. Gegevens | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Brandstofslang (part number in title)"
+    },
+    {
+      "part_number": "41371801107",
+      "asin": "B0D8W9PXVH",
+      "marketplace": "amazon.nl",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "41371801107 Gaszug kompatibel mit Stihl HT70 FS85 FS75 HT75 KM85, passend für 41371801107 4137 180 1107",
+      "brand": "Caalii",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "41371801107",
+      "searched_part_number": "41371801107",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "Deze kabel is vervaardigd om te voldoen aan de OEM-normen (Original Equipment Manufacturer) en garandeert compatibiliteit en prestaties die voldoen aan of overtreffen het originele onderdeel, en biedt gemoedsrust en vertrouwen in zijn betrouwbaarheid en functionaliteit.",
+      "bullets": [
+        "【Specificatie】Kabellengte: totale lengte: 47 cm, zwarte coatinglengte 27 cm.",
+        "Brede compatibiliteit: Ontworpen voor Stihl HT70, FS85, FS75, HT75, HT75, deze kabel is een perfecte vervanging voor onderdeelcode 41371801107 4137 180 1107.",
+        "Verbeterde gasbediening: Deze kabel is ontworpen voor een soepele en nauwkeurige gasregeling en zorgt voor eenvoudige aanpassing van snelheid en vermogen, waardoor uiteindelijk de algehele prestaties en manoeuvreerbaarheid van uw gazontractor worden verbeterd.",
+        "【Robuuste en duurzame constructie】Gemaakt van hoogwaardige materialen, de kabel is gebouwd om de ontberingen van buitengebruik te weerstaan, inclusief blootstelling aan elementen en ruwe hantering, wat zorgt voor langdurige duurzaamheid en betrouwbare werking gedurende een langere levensduur.",
+        "【Eenvoudige en probleemloze installatie】Ontworpen voor eenvoudige installatie met basisgereedschap, de kabel wordt geleverd met duidelijke en gedetailleerde instructies, waardoor het vervangingsproces eenvoudig en efficiënt is, bespaart u tijd en moeite en tegelijkertijd een veilige en nauwkeurige pasvorm."
+      ],
+      "checked_at": "2026-11-17T00:08:50.283Z",
+      "delivery_status": "UNKNOWN",
+      "delivery_evidence": "GRATIS bezorging vrijdag, 20 november bij je eerste bestelling Of snelste bezorging op z'n vroegst op vrijdag, 20 november, 10:00 - 18:00. Bestel binnen 14 u 25 m | GRATIS bezorging vrijdag, 20 november bij je eerste bestelling Of snelste bezorging op z'n vroegst op vrijdag, 20 november, 10:00 - 18:00. Bestel binnen 14 u 25 m | Bezorgen aan NL",
+      "delivery_reason": "NL_DESTINATION_NOT_EVIDENCED",
+      "delivery_destination_context": "MARKETPLACE_DEFAULT_ONLY",
+      "delivery_evidence_date": "2026-11-17T00:04:15.475Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": null,
+      "ships_to_de": null,
+      "shipping_evidence_url": null,
+      "shipping_checked_at": null,
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase89",
+      "archive_path": "output/phase89/product_checks_amazon_de.json",
+      "independent_evidence_url": "https://www.gardenhirespares.co.uk/st4137-180-1107-genuine-stihl-hs75-fs75-fs80r-fs85r-throttle-cable-loop-handle-post-2002.html",
+      "independent_evidence_title": "GHS_STIHL_PRIMARY",
+      "independent_evidence_checked_at": "2026-10-30T23:20:00.000Z",
+      "independent_evidence_scope": "PART_ONLY",
+      "priority": 6,
+      "listing_observed_at": "2026-11-17T00:08:50.283Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase89",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-17T00:08:50.283Z"
+        },
+        "fields": [
+          {
+            "field": "product_title",
+            "source": "ARCHIVE_ASIN_OBSERVATION",
+            "archive": "output/phase89/product_checks_amazon_de.json",
+            "checked_at": "2026-11-17T00:08:50.283Z",
+            "reason": "SAME_ASIN_TITLE_NAMES_EXACT_PART_NUMBER"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Gaskabel (part number in title)"
+    },
+    {
+      "part_number": "41371801107",
+      "asin": "B0D8W9PXVH",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "41371801107 Gaszug kompatibel mit Stihl HT70 FS85 FS75 HT75 KM85, passend für 41371801107 4137 180 1107",
+      "brand": "Caalii",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "41371801107",
+      "searched_part_number": "41371801107",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "Van het merk Präzise gefertigte Mäherteile für einen makellosen Rasen Willkommen bei unserer Marke Caalii. Wir haben es uns zur Aufgabe gemacht, Ihnen qualitativ hochwertige Rasenmäherteile zu liefern, um Ihre Gartenarbeit effizient und einfach zu gestalten. In der schnelllebigen Welt, in der wir leben, verstehen wir den Wert von Gärten und Außenbereichen für jeden. Unser Ziel ist es, Ihnen erstklassige Rasenmäherteile anzubieten, die Ihnen helfen.",
+      "bullets": [
+        "【Spezifikation】Kabellänge: Gesamtlänge 47,0 cm, schwarze Beschichtungslänge 27,0 cm.",
+        "【Breite Kompatibilität】 Entworfen für Stihl HT70, FS85, FS75, HT75, dieses Kabel ist ein perfekter Ersatz für Teilenummern 41371801107 4137 180 1107.",
+        "【Verbesserte Drosselklappensteuerung】Entwickelt für eine reibungslose und präzise Drosselklappensteuerung, ermöglicht dieses Kabel eine einfache Einstellung von Geschwindigkeit und Leistung, was letztendlich die Gesamtleistung und Manövrierfähigkeit Ihres Rasentraktors verbessert.",
+        "Robuste und langlebige Konstruktion: Hergestellt aus hochwertigen Materialien, ist das Kabel so gebaut, dass es den Strapazen des Außeneinsatzes standhält, einschließlich Witterungseinflüssen und rauer Handhabung, um eine lange Haltbarkeit und einen zuverlässigen Betrieb über eine längere Lebensdauer zu gewährleisten.",
+        "Einfache und problemlose Installation: Das Kabel wurde für eine unkomplizierte Installation mit grundlegenden Werkzeugen entworfen und wird mit klaren und detaillierten Anweisungen geliefert, die den Austauschprozess einfach und effizient machen, spart Ihnen Zeit und Mühe und sorgt gleichzeitig für eine sichere und präzise Passform."
+      ],
+      "checked_at": "2026-11-17T00:08:50.283Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "€ 6,99 bezorging zaterdag, 21 november Of snelste bezorging vrijdag, 20 november. Bestel binnen 10 u 21 m | € 6,99 bezorging zaterdag, 21 november Of snelste bezorging vrijdag, 20 november. Bestel binnen 10 u 21 m | Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-17T00:08:50.283Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B0D8W9PXVH",
+      "shipping_checked_at": "2026-11-17T00:08:50.283Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase89",
+      "archive_path": "output/phase89/product_checks_amazon_de.json",
+      "independent_evidence_url": "https://www.gardenhirespares.co.uk/st4137-180-1107-genuine-stihl-hs75-fs75-fs80r-fs85r-throttle-cable-loop-handle-post-2002.html",
+      "independent_evidence_title": "GHS_STIHL_PRIMARY",
+      "independent_evidence_checked_at": "2026-10-30T23:20:00.000Z",
+      "independent_evidence_scope": "PART_ONLY",
+      "priority": 6,
+      "shipping_evidence_description": "€ 6,99 bezorging zaterdag, 21 november Of snelste bezorging vrijdag, 20 november. Bestel binnen 10 u 21 m | € 6,99 bezorging zaterdag, 21 november Of snelste bezorging vrijdag, 20 november. Bestel binnen 10 u 21 m | Bezorgen in Nederland",
+      "listing_observed_at": "2026-11-17T00:08:50.283Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase89",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-17T00:08:50.283Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase89/product_checks_amazon_de.json",
+            "checked_at": "2026-11-17T00:08:50.283Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€ 6,99 bezorging zaterdag, 21 november Of snelste bezorging vrijdag, 20 november. Bestel binnen 10 u 21 m | € 6,99 bezorging zaterdag, 21 november Of snelste bezorging vrijdag, 20 november. Bestel binnen 10 u 21 m | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Gaskabel (part number in title)"
+    },
+    {
+      "part_number": "41371410500",
+      "asin": "B07KQ657K8",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "Jardiaffaires Abdeckung für Luftfilter, anpassbar, für Stihl ersetzt 4137-141-0500",
+      "brand": "Jardiaffaires",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "41371410500",
+      "searched_part_number": "41371410500",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "Van het merk Vorige pagina Jardiaffaires ist ein Familienunternehmen mit Sitz in Frankreich in Saone et Loire (Burgund), spezialisiert auf Ersatzteile und Zubehör für Gartengeräte, Gartengeräte und Werkstattwerkzeuge. Die Firma Jardiaffaires hat eine ganze Reihe von Produkten für die Ausstattung oder Reparatur von Gartengeräten entwickelt. Entdecken Sie unsere Produkte! Volgende pagina",
+      "bullets": [],
+      "checked_at": "2026-11-17T00:08:45.651Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "€14 bezorging 23 - 26 november. Bestel binnen 5 u 51 m. Gegevens | €14 bezorging 23 - 26 november. Bestel binnen 5 u 51 m. Gegevens | Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-17T00:08:45.651Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B07KQ657K8",
+      "shipping_checked_at": "2026-11-17T00:08:45.651Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase89",
+      "archive_path": "output/phase89/product_checks_amazon_de.json",
+      "independent_evidence_url": "https://www.gardenhirespares.co.uk/genuine-stihl-km85-r-d-air-filter-fuel-tank.html",
+      "independent_evidence_title": "GHS_STIHL_PRIMARY",
+      "independent_evidence_checked_at": "2026-10-30T21:04:45.282Z",
+      "independent_evidence_scope": "PART_ONLY",
+      "priority": 6,
+      "shipping_evidence_description": "€14 bezorging 23 - 26 november. Bestel binnen 5 u 51 m. Gegevens | €14 bezorging 23 - 26 november. Bestel binnen 5 u 51 m. Gegevens | Bezorgen in Nederland",
+      "listing_observed_at": "2026-11-17T00:08:45.651Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase89",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-17T00:08:45.651Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase89/product_checks_amazon_de.json",
+            "checked_at": "2026-11-17T00:08:45.651Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€14 bezorging 23 - 26 november. Bestel binnen 5 u 51 m. Gegevens | €14 bezorging 23 - 26 november. Bestel binnen 5 u 51 m. Gegevens | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Filterdeksel (part number in title)"
+    },
+    {
+      "part_number": "41370801604",
+      "asin": "B09W4S7BBZ",
+      "marketplace": "amazon.nl",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "deawater Abdeckhaube Motorabdeckung für Stihl FC75 FS75 FS80 FS80R FS85 FS85R K ersetzt 4137 080 1604.",
+      "brand": "deawater",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "41370801604",
+      "searched_part_number": "41370801604",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "",
+      "bullets": [
+        "Pakket bevat: 1 x Shroud Motor Cover,",
+        "Ook geschikt voor Stihl SP85 SP85K KM85 KM85R FC75 KA85R HT70 HT75 FS75 FS80 FS80R FS85R FS85T FS85RX FC85 KW85 HL75 HL75K FH75 SP81."
+      ],
+      "checked_at": "2026-11-17T00:08:37.428Z",
+      "delivery_status": "UNKNOWN",
+      "delivery_evidence": "GRATIS bezorging 25 november - 1 december. Gegevens | GRATIS bezorging 25 november - 1 december. Gegevens | Bezorgen aan NL",
+      "delivery_reason": "NL_DESTINATION_NOT_EVIDENCED",
+      "delivery_destination_context": "MARKETPLACE_DEFAULT_ONLY",
+      "delivery_evidence_date": "2026-11-17T00:04:09.131Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": null,
+      "ships_to_de": null,
+      "shipping_evidence_url": null,
+      "shipping_checked_at": null,
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase89",
+      "archive_path": "output/phase89/product_checks_amazon_de.json",
+      "independent_evidence_url": "https://www.gardenhirespares.co.uk/genuine-stihl-km85-c-ignition-system-clutch.html",
+      "independent_evidence_title": "GHS_STIHL_PRIMARY",
+      "independent_evidence_checked_at": "2026-10-30T21:04:44.474Z",
+      "independent_evidence_scope": "PART_ONLY",
+      "priority": 6,
+      "listing_observed_at": "2026-11-17T00:08:37.428Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase89",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-17T00:08:37.428Z"
+        },
+        "fields": [
+          {
+            "field": "product_title",
+            "source": "ARCHIVE_ASIN_OBSERVATION",
+            "archive": "output/phase89/product_checks_amazon_de.json",
+            "checked_at": "2026-11-17T00:08:37.428Z",
+            "reason": "SAME_ASIN_TITLE_NAMES_EXACT_PART_NUMBER"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Beschermkap (part number in title)"
+    },
+    {
+      "part_number": "41370801604",
+      "asin": "B09W4S7BBZ",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "deawater Abdeckhaube Motorabdeckung für Stihl FC75 FS75 FS80 FS80R FS85 FS85R K ersetzt 4137 080 1604.",
+      "brand": "deawater",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "41370801604",
+      "searched_part_number": "41370801604",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "",
+      "bullets": [
+        "Lieferumfang: 1 x Motorabdeckung",
+        "Auch passend für Stihl SP85 SP85K KM85 KM85R FC75 KA85R HT70 HT75 FS75 FS80 FS80R FS85 FS85R FS85T FS85RX FC85 KW85 HL75 HL75K FH75 SP81."
+      ],
+      "checked_at": "2026-11-17T00:08:37.428Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "€ 7,50 bezorging 27 november - 1 december. Gegevens | € 7,50 bezorging 27 november - 1 december. Gegevens | Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-17T00:08:37.428Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B09W4S7BBZ",
+      "shipping_checked_at": "2026-11-17T00:08:37.428Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase89",
+      "archive_path": "output/phase89/product_checks_amazon_de.json",
+      "independent_evidence_url": "https://www.gardenhirespares.co.uk/genuine-stihl-km85-c-ignition-system-clutch.html",
+      "independent_evidence_title": "GHS_STIHL_PRIMARY",
+      "independent_evidence_checked_at": "2026-10-30T21:04:44.474Z",
+      "independent_evidence_scope": "PART_ONLY",
+      "priority": 6,
+      "shipping_evidence_description": "€ 7,50 bezorging 27 november - 1 december. Gegevens | € 7,50 bezorging 27 november - 1 december. Gegevens | Bezorgen in Nederland",
+      "listing_observed_at": "2026-11-17T00:08:37.428Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase89",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-17T00:08:37.428Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase89/product_checks_amazon_de.json",
+            "checked_at": "2026-11-17T00:08:37.428Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€ 7,50 bezorging 27 november - 1 december. Gegevens | € 7,50 bezorging 27 november - 1 december. Gegevens | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Beschermkap (part number in title)"
+    },
+    {
+      "part_number": "41370801604",
+      "asin": "B0HPKXYQQV",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "Luftfilterabdeckung Kompatibel mit Stihl FS85 FC75 FS80 FS80R Motorhaube 4137 080 1604 Robustes Kunststoffgehäuse Einfacher Wechsel Verbesserter Luftfluss Gelb Ersatzteil",
+      "brand": "Moliuoly",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "41370801604",
+      "searched_part_number": "41370801604",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "Features: *Compatibility: This engine hood is specifically designed to be compatible with FS85, FC75, for FS80, and for FS80R models, a for perfect fit and optimal performance for your equipment. *Construction: Made from for robust materials, this engine hood is built to withstand harsh conditions, providing long-lasting for protection and reliability during . *Easy Installation: The design allows for straightforward installation, enabling users to replace the air filter cover quickly without needing tools or professional assistance. *Enhanced Airflow: This air filter cover promotes improved airflow to the engine, which can help maintain efficient engine performance and prolong the life of your equipment. *Maintenance Support: Designed for easy for access, this component simplifies the mai",
+      "bullets": [
+        "PERFEKTE PASSFORM: Kompatibel mit FS85, FC75, FS80 und FS80R Motoren für eine präzise Abdeckung ohne Modifikation",
+        "LANGLEBIGES MATERIAL: Robuster Kunststoff widersteht harten Einsatzbedingungen und schützt den Motor nachhaltig vor Schmutz",
+        "SCHNELLE MONTAGE: Werkzeugloser Austausch des Luftfilterdeckels ermöglicht sofortige Wartung ohne professionelle Hilfe",
+        "OPTIMIERTER LUFTFLUSS: Verbesserte Zirkulation unterstützt die Motorleistung und verlängert die Lebensdauer Ihres Geräts",
+        "EINFACHE WARTUNG: Direkter Zugang zum Filtersystem erleichtert die Reinigung und hält Ihren Motor dauerhaft lauffähig"
+      ],
+      "checked_at": "2026-11-17T00:08:37.225Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "€ 18,80 bezorging 7 - 14 december. Gegevens | € 18,80 bezorging 7 - 14 december. Gegevens | Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-17T00:08:37.225Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B0HPKXYQQV",
+      "shipping_checked_at": "2026-11-17T00:08:37.225Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase89",
+      "archive_path": "output/phase89/product_checks_amazon_de.json",
+      "independent_evidence_url": "https://www.gardenhirespares.co.uk/genuine-stihl-km85-c-ignition-system-clutch.html",
+      "independent_evidence_title": "GHS_STIHL_PRIMARY",
+      "independent_evidence_checked_at": "2026-10-30T21:04:44.474Z",
+      "independent_evidence_scope": "PART_ONLY",
+      "priority": 6,
+      "shipping_evidence_description": "€ 18,80 bezorging 7 - 14 december. Gegevens | € 18,80 bezorging 7 - 14 december. Gegevens | Bezorgen in Nederland",
+      "listing_observed_at": "2026-11-17T00:08:37.225Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase89",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-17T00:08:37.225Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase89/product_checks_amazon_de.json",
+            "checked_at": "2026-11-17T00:08:37.225Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€ 18,80 bezorging 7 - 14 december. Gegevens | € 18,80 bezorging 7 - 14 december. Gegevens | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Beschermkap (part number in title)"
+    },
+    {
+      "part_number": "41331801105",
+      "asin": "B0GH2RCW7Q",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "eMagTech Gaskabel voor trimmer 4133-180-1105, compatibel met Stihl FS72 FS74 FS75 FS76 FS80 FS85",
+      "brand": "",
+      "brand_source": null,
+      "brand_evidence_status": "STORE_NAME_ONLY",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "41331801105",
+      "searched_part_number": "41331801105",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "Productbeschrijving Item Specifications Teilenummer:41331801105 Modell:FS72 FS74 FS75 FS76 Motortyp:2-Takt Package 1x Gaszug",
+      "bullets": [
+        "Onderdeelnummer: 4133-180-1105.",
+        "Compatibiliteit: Compatibel met STIHL FS72 FS74 FS75 FS76 FS80 FS85.",
+        "Betrouwbare prestaties: Zorgt voor een soepele en nauwkeurige gasregeling voor een constant motortoerental.",
+        "Constructie: Gemaakt van betrouwbare materialen die bestand zijn tegen slijtage, corrosie en uitrekken.",
+        "Motorveiligheid: Zorgt voor een optimale respons van het gaspedaal om de motor te beschermen en de controle voor de gebruiker te verbeteren."
+      ],
+      "checked_at": "2026-11-17T00:08:34.512Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "€ 6,99 bezorging zaterdag, 21 november Of snelste bezorging morgen, 18 november | € 6,99 bezorging zaterdag, 21 november Of snelste bezorging morgen, 18 november | Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-17T00:08:34.512Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B0GH2RCW7Q",
+      "shipping_checked_at": "2026-11-17T00:08:34.512Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase89",
+      "archive_path": "output/phase89/product_checks_amazon_de.json",
+      "independent_evidence_url": "https://www.gardenhirespares.co.uk/st4133-180-1105-genuine-stihl-ht70-ht75-hl75-throttle-cable-4133-180-1105.html",
+      "independent_evidence_title": "GHS_STIHL_PRIMARY",
+      "independent_evidence_checked_at": "2026-10-30T23:20:00.000Z",
+      "independent_evidence_scope": "PART_ONLY",
+      "priority": 6,
+      "shipping_evidence_description": "€ 6,99 bezorging zaterdag, 21 november Of snelste bezorging morgen, 18 november | € 6,99 bezorging zaterdag, 21 november Of snelste bezorging morgen, 18 november | Bezorgen in Nederland",
+      "listing_observed_at": "2026-11-17T00:08:34.512Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase89",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-17T00:08:34.512Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase89/product_checks_amazon_de.json",
+            "checked_at": "2026-11-17T00:08:34.512Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€ 6,99 bezorging zaterdag, 21 november Of snelste bezorging morgen, 18 november | € 6,99 bezorging zaterdag, 21 november Of snelste bezorging morgen, 18 november | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Gaskabel (part number in title)"
+    },
+    {
+      "part_number": "63017020101",
+      "asin": "B09HSCJH9N",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "19,8 cm grasmaaiermes compatibel met Stihl MI632P MI 632 P / 6301 702 0101 A 63017020101",
+      "brand": "perfektGarten",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "63017020101",
+      "searched_part_number": "63017020101",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "Waarom onze messen? De messen zijn gemaakt van gecertificeerd staal van de beste kwaliteit (50CrV4). Scherp, gehard, uitgebalanceerd (45 HRC) en recht gebogen, onze messen garanderen fijnmaaien en een lange gebruiksduur (ten minste 3 seizoenen). 1 x 19,8 cm grasmaaiermes. Compatibel met: Stihl MI632P / MI 632 P Vervangt: 6301 702 0101, 6301 702 0101 A, 63017020101, 63017020101A. Geen origineel onderdeel - het originele artikelnummer dient alleen ter oriëntatie.",
+      "bullets": [
+        "Lengte (L): 198 mm; Breedte (B): 30 mm",
+        "Centrale boring: (ZB): 16x8 mm; buitengat (AL): 10x8 mm",
+        "Afstand midden tot midden buitenboring (AB): 95 mm; dikte: 1,5 mm",
+        "Compatibel met: STIHL MI632P / MI 632 P",
+        "Vervangt: 6301 702 0101, 6301 702 0101 A, 63017020101, 63017020101A"
+      ],
+      "checked_at": "2026-11-17T00:08:23.731Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "€ 5,99 bezorging 24 - 25 november. Bestel binnen 11 u 51 m. Gegevens | € 5,99 bezorging 24 - 25 november. Bestel binnen 11 u 51 m. Gegevens | Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-17T00:08:23.731Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B09HSCJH9N",
+      "shipping_checked_at": "2026-11-17T00:08:23.731Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase89",
+      "archive_path": "output/phase89/product_checks_amazon_de.json",
+      "independent_evidence_url": null,
+      "independent_evidence_title": null,
+      "independent_evidence_checked_at": null,
+      "independent_evidence_scope": null,
+      "priority": 6,
+      "shipping_evidence_description": "€ 5,99 bezorging 24 - 25 november. Bestel binnen 11 u 51 m. Gegevens | € 5,99 bezorging 24 - 25 november. Bestel binnen 11 u 51 m. Gegevens | Bezorgen in Nederland",
+      "listing_observed_at": "2026-11-17T00:08:23.731Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase89",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-17T00:08:23.731Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase89/product_checks_amazon_de.json",
+            "checked_at": "2026-11-17T00:08:23.731Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€ 5,99 bezorging 24 - 25 november. Bestel binnen 11 u 51 m. Gegevens | € 5,99 bezorging 24 - 25 november. Bestel binnen 11 u 51 m. Gegevens | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Mes (part number in title)"
+    },
+    {
+      "part_number": "46011200600",
+      "asin": "B0CPDG3P2N",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "Compatibel met carburateur voor Stihl MM55 MM55C Tiller 4601-120-0600, vervangt Zama C1Q-S202A Carb",
+      "brand": "Ewillownm",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "46011200600",
+      "searched_part_number": "46011200600",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "",
+      "bullets": [
+        "Ewillownm Compatibel met carburateur voor Stihl MM55 MM55C Tiller 4601-120-0600 Vervang Zama C1Q-S202A carburateur met vervangingsset",
+        "Ewillownm Compatibel met: Stihl MM55 MM55C",
+        "Ewillownm Geschikt voor luchtfilter lengte 3-7/16\" x breedte 2-3/4\" x hoogte 1\"",
+        "Ewillownm Compatibel met de verpakking: 1 x carburateur, 2 x carburateurafdichtingen, 2 x primerlampen, 2 x brandstofleidingen, 1 x brandstoffilter, 1 x bougie, 1 x luchtfilter.",
+        "Ewillownm Compatibel en vervangt Zama C1Q-S202, C1Q-S202A"
+      ],
+      "checked_at": "2026-11-17T00:08:01.788Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "€ 6,99 bezorging zaterdag, 21 november Of snelste bezorging morgen, 18 november | € 6,99 bezorging zaterdag, 21 november Of snelste bezorging morgen, 18 november | Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-17T00:08:01.788Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B0CPDG3P2N",
+      "shipping_checked_at": "2026-11-17T00:08:01.788Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase89",
+      "archive_path": "output/phase89/product_checks_amazon_de.json",
+      "independent_evidence_url": "https://www.gardenhirespares.co.uk/genuine-stihl-mm55-c-e-z-f-air-filter-fuel-tank.html",
+      "independent_evidence_title": "GHS_STIHL_PRIMARY",
+      "independent_evidence_checked_at": "2026-10-30T21:04:52.867Z",
+      "independent_evidence_scope": "PART_ONLY",
+      "priority": 6,
+      "shipping_evidence_description": "€ 6,99 bezorging zaterdag, 21 november Of snelste bezorging morgen, 18 november | € 6,99 bezorging zaterdag, 21 november Of snelste bezorging morgen, 18 november | Bezorgen in Nederland",
+      "listing_observed_at": "2026-11-17T00:08:01.788Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase89",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-17T00:08:01.788Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase89/product_checks_amazon_de.json",
+            "checked_at": "2026-11-17T00:08:01.788Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€ 6,99 bezorging zaterdag, 21 november Of snelste bezorging morgen, 18 november | € 6,99 bezorging zaterdag, 21 november Of snelste bezorging morgen, 18 november | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Carburateur C1Q-S202C (part number in title)"
+    },
+    {
+      "part_number": "46011200600",
+      "asin": "B0GT77GZQM",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "Vergaser für Stihl MM55 MM55C Motor für Zama C1Q-02 C1Q-02A 4601-120-0600 (Gartengeräte-Ersatzteile)",
+      "brand": "Moliuoly",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "46011200600",
+      "searched_part_number": "46011200600",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "Van het merk Onze focus ligt op auto-onderdelen, elektronische accessoires en interieurartikelen. Daarbij volgen wij het doel van continue verbetering en controleren wij de kwaliteit van elk afzonderlijk product. Elektronische producten auto-onderdelen Huishoudelijke producten buitenshuis",
+      "bullets": [
+        "[KOMPLETTES VERGASERSET] Dieses Set enthält 1 Vergaser, 2 Dichtungen, 1 Kraftstoffleitung, 1 Kraftstoffpumpe und 1 Kraftstofffilter. Sie haben alles, was Sie für die Wartung Ihres MM55C Motors für Motorhacken und Multitrimmer benötigen.",
+        "[HOCHWERTIGE MATERIALKONSTRUKTION] Dieser Vergaser ist aus hochwertigen Materialien gefertigt und für den praktischen Einsatz und eine zuverlässige Leistung bei Ihren Gartenarbeiten konzipiert.",
+        "[EXAKTE PASSFORM FÜR MM55C-MOTOREN] Speziell entwickelt für die Montage an MM55C-Motoren für Mehrzweck-Fräsen, für eine reibungslose Installation und optimale Funktionalität.",
+        "[EFFIZIENTES KRAFTSTOFFSYSTEM] Die enthaltenen Komponenten arbeiten zusammen, um die Kraftstoffeffizienz und die Motorleistung zu verbessern und Ihre Gartenarbeit reibungsloser und effektiver zu gestalten.",
+        "[HINWEIS ZUR GRÖSSE] Bitte überprüfen Sie vor dem Kauf die Spezifikationen Ihres Modells, um die Kompatibilität mit Ihrem Motor sicherzustellen."
+      ],
+      "checked_at": "2026-11-17T00:07:58.657Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "€ 9,49 bezorging 7 - 14 december. Gegevens | € 9,49 bezorging 7 - 14 december. Gegevens | Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-17T00:07:58.657Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B0GT77GZQM",
+      "shipping_checked_at": "2026-11-17T00:07:58.657Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase89",
+      "archive_path": "output/phase89/product_checks_amazon_de.json",
+      "independent_evidence_url": "https://www.gardenhirespares.co.uk/genuine-stihl-mm55-c-e-z-f-air-filter-fuel-tank.html",
+      "independent_evidence_title": "GHS_STIHL_PRIMARY",
+      "independent_evidence_checked_at": "2026-10-30T21:04:52.867Z",
+      "independent_evidence_scope": "PART_ONLY",
+      "priority": 6,
+      "shipping_evidence_description": "€ 9,49 bezorging 7 - 14 december. Gegevens | € 9,49 bezorging 7 - 14 december. Gegevens | Bezorgen in Nederland",
+      "listing_observed_at": "2026-11-17T00:07:58.657Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase89",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-17T00:07:58.657Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase89/product_checks_amazon_de.json",
+            "checked_at": "2026-11-17T00:07:58.657Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€ 9,49 bezorging 7 - 14 december. Gegevens | € 9,49 bezorging 7 - 14 december. Gegevens | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Carburateur C1Q-S202C (part number in title)"
+    },
+    {
+      "part_number": "46011200600",
+      "asin": "B01MTYRE8U",
+      "marketplace": "amazon.nl",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "Beehive Vervanging voor filter-carburateur vervanging voor Stihl MM55 MM55C Pinne 4601-120-0600 Vervanging Zama C1Q-S202A Carb",
+      "brand": "Beehive Filter",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "46011200600",
+      "searched_part_number": "46011200600",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "Compatibel met: Stihl MM55 MM55C. Vervangt # 4601-120-0600. Vervangt Zama C1Q-S202, C1Q-S202A. Inhoud levering: 1 x carburateur zoals afgebeeld. 2 x afdichting. 2 x pompbal.",
+      "bullets": [
+        "Inhoud: 1 x carburateur, 2 x afdichtringen, 2 x pompballen.",
+        "Vervangt Zama C1Q-S202 ,C1Q-S202A.",
+        "Vervangt # 4601-120-0600.",
+        "Compatibel met: Stihl MM55 MM55C.",
+        "Disclaimer: de merknamen en modelnummers (indien vermeld) dienen alleen ter referentie. Alle merken, handelsmerken en modelnummers zijn eigendom van hun rechtmatige eigenaars."
+      ],
+      "checked_at": "2026-11-17T00:07:58.311Z",
+      "delivery_status": "UNKNOWN",
+      "delivery_evidence": "GRATIS bezorging 9 - 15 december. Gegevens | GRATIS bezorging 9 - 15 december. Gegevens | Bezorgen aan NL",
+      "delivery_reason": "NL_DESTINATION_NOT_EVIDENCED",
+      "delivery_destination_context": "MARKETPLACE_DEFAULT_ONLY",
+      "delivery_evidence_date": "2026-11-17T00:03:52.490Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": null,
+      "ships_to_de": null,
+      "shipping_evidence_url": null,
+      "shipping_checked_at": null,
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase89",
+      "archive_path": "output/phase89/product_checks_amazon_de.json",
+      "independent_evidence_url": "https://www.gardenhirespares.co.uk/genuine-stihl-mm55-c-e-z-f-air-filter-fuel-tank.html",
+      "independent_evidence_title": "GHS_STIHL_PRIMARY",
+      "independent_evidence_checked_at": "2026-10-30T21:04:52.867Z",
+      "independent_evidence_scope": "PART_ONLY",
+      "priority": 6,
+      "listing_observed_at": "2026-11-17T00:07:58.311Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase89",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-17T00:07:58.311Z"
+        },
+        "fields": [
+          {
+            "field": "product_title",
+            "source": "ARCHIVE_ASIN_OBSERVATION",
+            "archive": "output/phase89/product_checks_amazon_de.json",
+            "checked_at": "2026-11-17T00:07:58.311Z",
+            "reason": "SAME_ASIN_TITLE_NAMES_EXACT_PART_NUMBER"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Carburateur C1Q-S202C (part number in title)"
+    },
+    {
+      "part_number": "42261200604",
+      "asin": "B0H4Q7242X",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "Aftermarket Vergaser für Stihl HS75 HS80 HS85 Heckenschere ersetzt 4226 120 0604 C1Q-S42C",
+      "brand": "Lapiglo",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "42261200604",
+      "searched_part_number": "42261200604",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "Beschreibung: * und * Einfache Installation und Ein perfekter Ersatzteil. * Für HS75, HS80, HS85. Ersetzt Teilenummer 4226 120 0604, C1Q-S42C. Im Lieferumfang enthalten: 1 x Vergaser. Anmerkung: 1. Bitte überprüfen Sie die Größenangaben sorgfältig vor dem Kauf. 2. Aufgrund unterschiedlicher Bildschirmeinstellungen kann die Farbe leicht von den obigen Bildern abweichen. Vielen Dank für Ihr Verständnis. 3. Manuell gemessen, Abweichungen von 2-4 mm sind möglich. 4. Sie haben Fragen, fühlen Sie sich bitte an uns, wir werden so schnell wie möglich antworten und Ihnen helfen, es zu lösen!",
+      "bullets": [
+        "Einfache Installation und langlebig: Entworfen für Stihl HS75, HS80, HS85 Heckenschere, ist dieser Vergaser einfach zu installieren und für die Ewigkeit gebaut.",
+        "Perfekter Ersatz: Dieser Vergaser dient als perfekter Aftermarket-Ersatz für Ihr Original, um einen reibungslosen und effizienten Betrieb Ihrer Heckenschere zu gewährleisten.",
+        "Hohe Kompatibilität: Kompatibel mit Stihl HS75, HS80, HS85, bietet zuverlässige Leistung und erhält die Funktionalität Ihrer Heckenschere.",
+        "Ersetzt Teilenummer 4226 120 0604, C1Q-S42C. Ersetzt direkt den Originalvergaser mit der Teilenummer 4226 120 0604 und C1Q-S42C, bietet eine nahtlose Passform und optimale Leistung.",
+        "Lieferumfang: 1 Vergaser, bietet Ihnen eine umfassende Lösung für Ihre Heckenschere Wartungsbedürfnisse."
+      ],
+      "checked_at": "2026-11-17T00:07:45.870Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "€ 8,64 bezorging 10 - 14 december. Gegevens | € 8,64 bezorging 10 - 14 december. Gegevens | Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-17T00:07:45.870Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B0H4Q7242X",
+      "shipping_checked_at": "2026-11-17T00:07:45.870Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase89",
+      "archive_path": "output/phase89/product_checks_amazon_de.json",
+      "independent_evidence_url": "https://www.gardenhirespares.co.uk/4226-120-0604-genuine-stihl-carburettor-c1q-s42c.html",
+      "independent_evidence_title": "GHS_STIHL_PRIMARY",
+      "independent_evidence_checked_at": "2026-10-30T23:20:00.000Z",
+      "independent_evidence_scope": "PART_ONLY",
+      "priority": 6,
+      "shipping_evidence_description": "€ 8,64 bezorging 10 - 14 december. Gegevens | € 8,64 bezorging 10 - 14 december. Gegevens | Bezorgen in Nederland",
+      "listing_observed_at": "2026-11-17T00:07:45.870Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase89",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-17T00:07:45.870Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase89/product_checks_amazon_de.json",
+            "checked_at": "2026-11-17T00:07:45.870Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€ 8,64 bezorging 10 - 14 december. Gegevens | € 8,64 bezorging 10 - 14 december. Gegevens | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Carburateur C1Q-S42D (part number in title)"
+    }
+  ]
+}

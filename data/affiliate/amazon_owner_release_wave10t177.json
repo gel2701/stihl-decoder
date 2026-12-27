@@ -1,0 +1,1226 @@
+{
+  "schema_version": "1.0.0",
+  "phase": "WAVE10T",
+  "approval_id": "WAVE10T-OWNER-RELEASE-2026-12-27-R177",
+  "released_by": "Wave 10T — Amazon Mass Activation & German Delivery Recovery",
+  "released_at": "2026-12-27T12:36:36.262Z",
+  "instruction": "Bounded owner release of max 15 candidates from the full evidence archive under the owner policy Amazon Local Delivery First (LOCAL_MARKETPLACE_DEFAULT). Every candidate is re-evaluated by the central evaluateAmazonCandidate() and runReleasedActivation() at apply time; full archive source fields are preserved.",
+  "policy": "AMAZON_LOCAL_DELIVERY_FIRST_LOCAL_MARKETPLACE_DEFAULT",
+  "delivery_policy_version": "WAVE10T-LOCAL-MARKETPLACE-FIRST-2026-12-27",
+  "evidence_rules_version": "PHASE116-2026-12-14",
+  "matching_policy_version": "WAVE10R-PRACTICAL-MATCHING-V2",
+  "max_candidates": 15,
+  "selection_summary": {
+    "candidates": 15,
+    "categories": {
+      "EXTRA_OFFER": 15
+    }
+  },
+  "candidates": [
+    {
+      "part_number": "11291602000",
+      "asin": "B0CYTJMLJD",
+      "marketplace": "amazon.nl",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "1129 160 2000 1129-160-2000 Kupplungsbaugruppe für Stihl Kettensäge 020 020T MS192 MS192T MS200 MS200T",
+      "brand": "YANTUMR",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "11291602000",
+      "searched_part_number": "11291602000",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "Superieure kwaliteit koppelingsmontage voor kettingzaag OEM-onderdeelnr.: 1129 160 2000 1129-160-2000 Geschikt voor Stihl kettingzaag: 020 020T MS192 MS192T MS200 MS200T",
+      "bullets": [
+        "Gloednieuw en goede kwaliteit",
+        "Eenvoudig te installeren en zal niet gemakkelijk kapot gaan",
+        "Perfecte vervanging",
+        "Eenvoudig te installeren en betrouwbaar in gebruik",
+        "Duurzaam en praktisch"
+      ],
+      "checked_at": "2026-11-17T12:14:51.288Z",
+      "delivery_status": "UNKNOWN",
+      "delivery_evidence": "GRATIS bezorging 11 - 16 december. Gegevens | GRATIS bezorging 11 - 16 december. Gegevens | Bezorgen aan NL",
+      "delivery_reason": "NL_DESTINATION_NOT_EVIDENCED",
+      "delivery_destination_context": "MARKETPLACE_DEFAULT_ONLY",
+      "delivery_evidence_date": "2026-11-17T12:11:53.091Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": null,
+      "ships_to_de": null,
+      "shipping_evidence_url": null,
+      "shipping_checked_at": null,
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase89",
+      "archive_path": "output/phase89/product_checks_amazon_de.json",
+      "independent_evidence_url": null,
+      "independent_evidence_title": null,
+      "independent_evidence_checked_at": null,
+      "independent_evidence_scope": null,
+      "priority": 6,
+      "listing_observed_at": "2026-11-17T12:14:51.288Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase89",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-17T12:14:51.288Z"
+        },
+        "fields": [
+          {
+            "field": "product_title",
+            "source": "ARCHIVE_ASIN_OBSERVATION",
+            "archive": "output/phase89/product_checks_amazon_de.json",
+            "checked_at": "2026-11-17T12:14:51.288Z",
+            "reason": "SAME_ASIN_TITLE_NAMES_EXACT_PART_NUMBER"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Koppeling (part number in title)"
+    },
+    {
+      "part_number": "11291602000",
+      "asin": "B0CYTJMLJD",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "1129 160 2000 1129-160-2000 Kupplungsbaugruppe für Stihl Kettensäge 020 020T MS192 MS192T MS200 MS200T",
+      "brand": "YANTUMR",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "11291602000",
+      "searched_part_number": "11291602000",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "Hochwertige Kupplungsbaugruppe für Kettensäge. OEM-Teilenummer: 1129 160 2000 1129-160-2000 Passend für Stihl Kettensäge: 020 020T MS192 MS192T MS200 MS200T",
+      "bullets": [
+        "Ganz neu und von guter Qualität",
+        "Einfach zu installieren und geht nicht so leicht kaputt",
+        "Perfekter Ersatz",
+        "Einfach zu installieren und zuverlässig im Gebrauch",
+        "Langlebig und praktisch"
+      ],
+      "checked_at": "2026-11-17T12:14:51.288Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "GRATIS bezorging 7 - 10 december. Gegevens | GRATIS bezorging 7 - 10 december. Gegevens | Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-17T12:14:51.288Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B0CYTJMLJD",
+      "shipping_checked_at": "2026-11-17T12:14:51.288Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase89",
+      "archive_path": "output/phase89/product_checks_amazon_de.json",
+      "independent_evidence_url": null,
+      "independent_evidence_title": null,
+      "independent_evidence_checked_at": null,
+      "independent_evidence_scope": null,
+      "priority": 6,
+      "shipping_evidence_description": "GRATIS bezorging 7 - 10 december. Gegevens | GRATIS bezorging 7 - 10 december. Gegevens | Bezorgen in Nederland",
+      "listing_observed_at": "2026-11-17T12:14:51.288Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase89",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-17T12:14:51.288Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase89/product_checks_amazon_de.json",
+            "checked_at": "2026-11-17T12:14:51.288Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "GRATIS bezorging 7 - 10 december. Gegevens | GRATIS bezorging 7 - 10 december. Gegevens | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Koppeling (part number in title)"
+    },
+    {
+      "part_number": "11291602000",
+      "asin": "B0B363RYJ3",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "Realman 1129 160 2000 1129-160-2000 Kupplungsbaugruppe für Stihl Kettensäge 020 020T MS192 MS192T MS200 MS200T",
+      "brand": "",
+      "brand_source": null,
+      "brand_evidence_status": "STORE_NAME_ONLY",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "11291602000",
+      "searched_part_number": "11291602000",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "Hochwertige Kupplungseinheit für Stihl Kettensäge, OEM-Teilenummer: : 1129 160 2000 Passend für Stihl Kettensägen: 020 020T MS192 MS192T. MS200 MS200T. Bitte überprüfen und bestätigen Sie uns, wenn Sie sich nicht sicher sind, bevor Sie kaufen.",
+      "bullets": [
+        "Kupplungssatz für Stihl Kettensäge MPN: 1129 160 2000 1129-160-2000",
+        "Passend für Stihl Kettensägen: 020 020T MS192 MS192T MS200 MS200T",
+        "Lieferumfang: 1 Set Kupplungsmontage.",
+        "Perfekte Wahl für Reparatur und Ersatz, hohe Leistung wie das Original.",
+        "Lieferung: Prepaid und schneller Versand per Sonderpost oder Yun Express, und dauert nur ca. 7 bis 10 Werktage.",
+        "Qualitätsgarantie: 180 Tage ab Kaufdatum, problemlose Rückgabe und Rückerstattung nach Service garantiert durch Amazon."
+      ],
+      "checked_at": "2026-11-17T12:14:50.022Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "€ 7,82 bezorging 26 november - 12 december. Gegevens | € 7,82 bezorging 26 november - 12 december. Gegevens | Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-17T12:14:50.022Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B0B363RYJ3",
+      "shipping_checked_at": "2026-11-17T12:14:50.022Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase89",
+      "archive_path": "output/phase89/product_checks_amazon_de.json",
+      "independent_evidence_url": null,
+      "independent_evidence_title": null,
+      "independent_evidence_checked_at": null,
+      "independent_evidence_scope": null,
+      "priority": 6,
+      "shipping_evidence_description": "€ 7,82 bezorging 26 november - 12 december. Gegevens | € 7,82 bezorging 26 november - 12 december. Gegevens | Bezorgen in Nederland",
+      "listing_observed_at": "2026-11-17T12:14:50.022Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase89",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-17T12:14:50.022Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase89/product_checks_amazon_de.json",
+            "checked_at": "2026-11-17T12:14:50.022Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€ 7,82 bezorging 26 november - 12 december. Gegevens | € 7,82 bezorging 26 november - 12 december. Gegevens | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Koppeling (part number in title)"
+    },
+    {
+      "part_number": "11291400602",
+      "asin": "B09KHG43JX",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "Geluidsdemper met vonkenarrest voor Stihl MS200T MS200 020T # 1129 140 0601,1129 140 0602",
+      "brand": "DKEKE",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "11291400602",
+      "searched_part_number": "11291400602",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "Omvat: 1PC geluiddemper. Voor stihl. MS200T MS200 020T. OEM: 1129 140 0601,1129 140 0602",
+      "bullets": [
+        "Omvat: 1PC geluiddemper.",
+        "Voor stihl. MS200T MS200 020T.",
+        "OEM: 1129 140 0601,1129 140 0602"
+      ],
+      "checked_at": "2026-11-17T12:14:44.537Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "GRATIS bezorging 2 - 3 december. Gegevens | GRATIS bezorging 2 - 3 december. Gegevens | Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-17T12:14:44.537Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B09KHG43JX",
+      "shipping_checked_at": "2026-11-17T12:14:44.537Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase89",
+      "archive_path": "output/phase89/product_checks_amazon_de.json",
+      "independent_evidence_url": null,
+      "independent_evidence_title": null,
+      "independent_evidence_checked_at": null,
+      "independent_evidence_scope": null,
+      "priority": 6,
+      "shipping_evidence_description": "GRATIS bezorging 2 - 3 december. Gegevens | GRATIS bezorging 2 - 3 december. Gegevens | Bezorgen in Nederland",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase89",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-17T12:14:44.537Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase89/product_checks_amazon_de.json",
+            "checked_at": "2026-11-17T12:14:44.537Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "GRATIS bezorging 2 - 3 december. Gegevens | GRATIS bezorging 2 - 3 december. Gegevens | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "listing_observed_at": "2026-11-17T12:14:44.537Z",
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Uitlaat (part number in title)"
+    },
+    {
+      "part_number": "11290302002",
+      "asin": "B09YQ654SB",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "Realman Kolbenersatzsatz für Stihl 020 020T MC200 MS200-T MS200 MS200 MS200 Motorsäge 1129-030-2002",
+      "brand": "",
+      "brand_source": null,
+      "brand_evidence_status": "STORE_NAME_ONLY",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "11290302002",
+      "searched_part_number": "11290302002",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "Hochwertiges Kolbenreparatur-Set für Stihl Kettensäge, OEM-Teilenummer: : 1129-030-2002 Passend für Stihl Kettensägen: 020 020T MC200 MS200-T MS200 Bitte überprüfen und bestätigen Sie uns, wenn Sie sich nicht sicher sind, bevor Sie kaufen.",
+      "bullets": [
+        "Hochwertiges Kolbenreparatur-Set für Stihl Kettensäge MPN #: 1129-030-2002",
+        "Kolbendurchmesser: 40 mm",
+        "Passend für Stihl Kettensäge: 020 020T MC200 MS200-T MS200",
+        "Lieferumfang: 1 Kolben, 2 Kolbenringe, 1 Kolbenbolzen und 2 Sicherungsringe",
+        "Perfekte Wahl für Reparatur und Ersatz, hohe Leistung wie das Original.",
+        "Lieferung: Prepaid und schneller Versand per Sonderpost oder Yun Express, und dauert nur ca. 7 bis 10 Werktage.",
+        "Qualitätsgarantie: 180 Tage ab Kaufdatum, problemlose Rückgabe und Rückerstattung nach Service garantiert durch Amazon."
+      ],
+      "checked_at": "2026-11-17T12:14:42.892Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "€ 7,82 bezorging 26 november - 12 december. Gegevens | € 7,82 bezorging 26 november - 12 december. Gegevens | Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-17T12:14:42.892Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B09YQ654SB",
+      "shipping_checked_at": "2026-11-17T12:14:42.892Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase89",
+      "archive_path": "output/phase89/product_checks_amazon_de.json",
+      "independent_evidence_url": null,
+      "independent_evidence_title": null,
+      "independent_evidence_checked_at": null,
+      "independent_evidence_scope": null,
+      "priority": 6,
+      "shipping_evidence_description": "€ 7,82 bezorging 26 november - 12 december. Gegevens | € 7,82 bezorging 26 november - 12 december. Gegevens | Bezorgen in Nederland",
+      "listing_observed_at": "2026-11-17T12:14:42.892Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase89",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-17T12:14:42.892Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase89/product_checks_amazon_de.json",
+            "checked_at": "2026-11-17T12:14:42.892Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€ 7,82 bezorging 26 november - 12 december. Gegevens | € 7,82 bezorging 26 november - 12 december. Gegevens | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Zuiger 40 mm (part number in title)"
+    },
+    {
+      "part_number": "11290302002",
+      "asin": "B09YL378ZT",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "Realman 1129-030-2002 Kolbensatz für Stihl 020 020T MC200 MS200-T MS200 Kettensäge",
+      "brand": "",
+      "brand_source": null,
+      "brand_evidence_status": "STORE_NAME_ONLY",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "11290302002",
+      "searched_part_number": "11290302002",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "Hochwertiges Kolbenersatz-Set für Stihl Kettensäge, OEM-Teilenummer: : 1129-030-2002 Passend für Stihl Kettensägen: 020 020T MC200 MS200-T MS200 Bitte überprüfen und bestätigen Sie uns, wenn Sie sich nicht sicher sind, bevor Sie kaufen.",
+      "bullets": [
+        "Hochwertiges Kolbenreparatur-Set für Stihl Kettensäge MPN #: 1129 030 2002",
+        "Kolbendurchmesser: 40 mm",
+        "Passend für Stihl Kettensäge: 020 020T MC200 MS200-T MS200",
+        "Lieferumfang: 1 Kolben, 2 Kolbenringe, 1 Kolbenbolzen und 2 Sicherungsringe",
+        "Perfekte Wahl für Reparatur und Ersatz, hohe Leistung wie das Original.",
+        "Lieferung: Prepaid und schneller Versand per Sonderpost oder Yun Express, und dauert nur ca. 7 bis 10 Werktage.",
+        "Qualitätsgarantie: 180 Tage ab Kaufdatum, problemlose Rückgabe und Rückerstattung nach Service garantiert durch Amazon."
+      ],
+      "checked_at": "2026-11-17T12:14:42.058Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "€ 7,76 bezorging 26 november - 12 december. Gegevens | € 7,76 bezorging 26 november - 12 december. Gegevens | Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-17T12:14:42.058Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B09YL378ZT",
+      "shipping_checked_at": "2026-11-17T12:14:42.058Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase89",
+      "archive_path": "output/phase89/product_checks_amazon_de.json",
+      "independent_evidence_url": null,
+      "independent_evidence_title": null,
+      "independent_evidence_checked_at": null,
+      "independent_evidence_scope": null,
+      "priority": 6,
+      "shipping_evidence_description": "€ 7,76 bezorging 26 november - 12 december. Gegevens | € 7,76 bezorging 26 november - 12 december. Gegevens | Bezorgen in Nederland",
+      "listing_observed_at": "2026-11-17T12:14:42.058Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase89",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-17T12:14:42.058Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase89/product_checks_amazon_de.json",
+            "checked_at": "2026-11-17T12:14:42.058Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€ 7,76 bezorging 26 november - 12 december. Gegevens | € 7,76 bezorging 26 november - 12 december. Gegevens | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Zuiger 40 mm (part number in title)"
+    },
+    {
+      "part_number": "11290300400",
+      "asin": "B0G6FNSZMC",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "Kurbelwelle kompatibel mit S=tihl 020, 020T, MC200, MS200, MS200T Kettensäge 1129 030 0400",
+      "brand": "GTWSQQ",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "11290300400",
+      "searched_part_number": "11290300400",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "PASSEND FÜR: S=tihl 020, 020T, MC200, MS200, MS200T . OEM: 1129 030 0400 . Modellnummer: PJ20006. Hochwertige Materialien: Der Kurbelwellenersatz für neue kompatible Kettensägenteile ist aus hochwertigen Materialien gefertigt, die Haltbarkeit und Langlebigkeit gewährleisten. Zuverlässige Leistung: Die mit Kettensägen-Ersatzteilen kompatible Kurbelwellen-Pleuelstange verfügt über eine verfeinerte Oberflächenbeschaffenheit und reduziert Reibung und Verschleiß in Ihrem Kettensägenmotor. zuverlässige und dauerhafte Leistung. Exquisite Handwerkskunst: Präzisionsgefertigt für genaue Passform, hochwertige Kurbelwelle für den Austausch von Kettensägen, hervorragende Kompatibilität, garantiert einen reibungslosen Betrieb und verbessert die Gesamteffizienz, was sie zu einem unverzichtbaren Ersatztei",
+      "bullets": [
+        "Passend für: Tihl Kettensägen 020, 020t, MC200, MS200, MS200t.",
+        "Hochwertige Materialien:",
+        "Der Kurbelwellenersatz für neue kompatible Kettensägenteile ist aus hochwertigen Materialien gefertigt, die Haltbarkeit und Langlebigkeit gewährleisten.",
+        "Zuverlässige Leistung:",
+        "Die mit Kettensägen-Ersatzteilen kompatible Kurbelwellen-Pleuelstange verfügt über eine verfeinerte Oberflächenbeschaffenheit und reduziert Reibung und Verschleiß in Ihrem Kettensägenmotor. zuverlässige und dauerhafte Leistung.",
+        "Exquisite Handwerkskunst:",
+        "Präzisionsgefertigt für genaue Passform, hochwertige Kurbelwelle für den Austausch von Kettensägen, hervorragende Kompatibilität, garantiert einen reibungslosen Betrieb und verbessert die Gesamteffizienz, was sie zu einem unverzichtbaren Ersatzteil macht.",
+        "Austausch und Wartung:"
+      ],
+      "checked_at": "2026-11-17T12:14:39.588Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "€ 7,56 bezorging 2 - 18 december. Gegevens | € 7,56 bezorging 2 - 18 december. Gegevens | Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-17T12:14:39.588Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B0G6FNSZMC",
+      "shipping_checked_at": "2026-11-17T12:14:39.588Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase89",
+      "archive_path": "output/phase89/product_checks_amazon_de.json",
+      "independent_evidence_url": null,
+      "independent_evidence_title": null,
+      "independent_evidence_checked_at": null,
+      "independent_evidence_scope": null,
+      "priority": 6,
+      "shipping_evidence_description": "€ 7,56 bezorging 2 - 18 december. Gegevens | € 7,56 bezorging 2 - 18 december. Gegevens | Bezorgen in Nederland",
+      "listing_observed_at": "2026-11-17T12:14:39.588Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase89",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-17T12:14:39.588Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase89/product_checks_amazon_de.json",
+            "checked_at": "2026-11-17T12:14:39.588Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€ 7,56 bezorging 2 - 18 december. Gegevens | € 7,56 bezorging 2 - 18 december. Gegevens | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Krukas (part number in title)"
+    },
+    {
+      "part_number": "11290300400",
+      "asin": "B0H6L8M4JY",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "WANGLCNSDB Rasenmäherteile Kurbelwelle kompatibel mit Stihl 020 020T MC200 MS200 MS200T Kettensäge 1129 030 0400",
+      "brand": "WANGLCNSDO",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "11290300400",
+      "searched_part_number": "11290300400",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "Herkunft: Festlandchina Lieferumfang: 1 Stück Kurbelwelle (Nachrüstteil)",
+      "bullets": [
+        "Modellnummer: Passend Fit For PJ20006",
+        "Passend Fit For Stihl 020 020T MC200 MS200 MS200T",
+        "OEM: Passend Fit For 1129 030 0400"
+      ],
+      "checked_at": "2026-11-17T12:14:36.995Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "GRATIS bezorging 12 - 19 december. Gegevens | GRATIS bezorging 12 - 19 december. Gegevens | Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-17T12:14:36.995Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B0H6L8M4JY",
+      "shipping_checked_at": "2026-11-17T12:14:36.995Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase89",
+      "archive_path": "output/phase89/product_checks_amazon_de.json",
+      "independent_evidence_url": null,
+      "independent_evidence_title": null,
+      "independent_evidence_checked_at": null,
+      "independent_evidence_scope": null,
+      "priority": 6,
+      "shipping_evidence_description": "GRATIS bezorging 12 - 19 december. Gegevens | GRATIS bezorging 12 - 19 december. Gegevens | Bezorgen in Nederland",
+      "listing_observed_at": "2026-11-17T12:14:36.995Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase89",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-17T12:14:36.995Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase89/product_checks_amazon_de.json",
+            "checked_at": "2026-11-17T12:14:36.995Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "GRATIS bezorging 12 - 19 december. Gegevens | GRATIS bezorging 12 - 19 december. Gegevens | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Krukas (part number in title)"
+    },
+    {
+      "part_number": "11224001217",
+      "asin": "B086HHWXPV",
+      "marketplace": "amazon.nl",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "Schwungrad-Set für Stihl MS650 MS660 066 Kettensäge 1122 400 1217",
+      "brand": "HUYUR",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "11224001217",
+      "searched_part_number": "11224001217",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "Vliegwielset voor Stihl MS650 MS660 066 kettingzaag",
+      "bullets": [
+        "Voor Stihl MS650 MS660 066 kettingzaag",
+        "OEM 1122 400 1217",
+        "Omvang levering: 1 x vliegwiel, 1 x moer",
+        "Hoge kwaliteit en snelle levering.",
+        "Vergelijk altijd het uiterlijk van het artikel met je originele product om ervoor te zorgen dat deze op je machine passen"
+      ],
+      "checked_at": "2026-11-17T12:14:21.727Z",
+      "delivery_status": "UNKNOWN",
+      "delivery_evidence": "€ 3,05 bezorging 7 - 11 december. Gegevens | € 3,05 bezorging 7 - 11 december. Gegevens | Bezorgen aan NL",
+      "delivery_reason": "NL_DESTINATION_NOT_EVIDENCED",
+      "delivery_destination_context": "MARKETPLACE_DEFAULT_ONLY",
+      "delivery_evidence_date": "2026-11-17T12:11:38.478Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": null,
+      "ships_to_de": null,
+      "shipping_evidence_url": null,
+      "shipping_checked_at": null,
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase89",
+      "archive_path": "output/phase89/product_checks_amazon_de.json",
+      "independent_evidence_url": null,
+      "independent_evidence_title": null,
+      "independent_evidence_checked_at": null,
+      "independent_evidence_scope": null,
+      "priority": 6,
+      "listing_observed_at": "2026-11-17T12:14:21.727Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase89",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-17T12:14:21.727Z"
+        },
+        "fields": [
+          {
+            "field": "product_title",
+            "source": "ARCHIVE_ASIN_OBSERVATION",
+            "archive": "output/phase89/product_checks_amazon_de.json",
+            "checked_at": "2026-11-17T12:14:21.727Z",
+            "reason": "SAME_ASIN_TITLE_NAMES_EXACT_PART_NUMBER"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Vliegwiel (part number in title)"
+    },
+    {
+      "part_number": "11220802110",
+      "asin": "B0DDK9N1PC",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "Seilzugstarter 1122-080-2110 1122-080-2101 kompatibel mit Stihl MS650 066 MS660 Kettensägen 11220802110 1122 080 2110",
+      "brand": "Lesurey",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "11220802110",
+      "searched_part_number": "11220802110",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "Lesurey Seilzugstarter 1122-080-2110 1122-080-2101 kompatibel mit Stihl MS650 066 MS660 Kettensägen 11220802110 1122 080 2110",
+      "bullets": [
+        "Teilenummer: 1122-080-2110 11220802110 1122 080 2110 1122-080-2101",
+        "Anwendung: Kompatibel mit Stihl MS650 066 MS660 Kettensägen",
+        "Spezifikation: 16 x 14 x 4 cm",
+        "Lieferumfang: 1 x Seilzugstarter"
+      ],
+      "checked_at": "2026-11-17T12:14:19.009Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "€ 13,83 bezorging 27 november - 14 december. Gegevens | € 13,83 bezorging 27 november - 14 december. Gegevens | Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-17T12:14:19.009Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B0DDK9N1PC",
+      "shipping_checked_at": "2026-11-17T12:14:19.009Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase89",
+      "archive_path": "output/phase89/product_checks_amazon_de.json",
+      "independent_evidence_url": null,
+      "independent_evidence_title": null,
+      "independent_evidence_checked_at": null,
+      "independent_evidence_scope": null,
+      "priority": 6,
+      "shipping_evidence_description": "€ 13,83 bezorging 27 november - 14 december. Gegevens | € 13,83 bezorging 27 november - 14 december. Gegevens | Bezorgen in Nederland",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase89",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-17T12:14:19.009Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase89/product_checks_amazon_de.json",
+            "checked_at": "2026-11-17T12:14:19.009Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€ 13,83 bezorging 27 november - 14 december. Gegevens | € 13,83 bezorging 27 november - 14 december. Gegevens | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "listing_observed_at": "2026-11-17T12:14:19.009Z",
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Ventilatorhuis met handstarter (part number in title)"
+    },
+    {
+      "part_number": "11220802110",
+      "asin": "B0867HYWW9",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "Seilzugstarter für Stihl 064 066 MS640 MS660 Kettensägen OEM 1122-080-2110 & 1122-080-2101",
+      "brand": "HUYUR",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "11220802110",
+      "searched_part_number": "11220802110",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "1. Huyur Seilzugstarter für Stihl 064 066 MS640 MS660 Kettensägen. 2. Lieferumfang: 1 x Rückstoßstarter. 3. Ersatzteilnummer: 1122 080 2110. Wir bieten perfekten Kundenservice, bitte kontaktieren Sie uns frei, wenn Sie Fragen haben.",
+      "bullets": [
+        "【Kompatibilität】Kompatibel für Rücklaufzugstarter für STIHL 066, MS640 und MS660 Kettensägen.",
+        "HUYUR Paket umfassen:1 x Rückstoßstarter",
+        "Erstausrüsterqualität: Original Equipment Manufacturer (OEM) 1122-080-2110 & 1122-080-2101 Teil, gewährleistet perfekte Passform und zuverlässige Leistung.",
+        "【Einfache Installation】Entwickelt für eine unkomplizierte Installation, ermöglicht einen schnellen und problemlosen Austausch.",
+        "【Langlebige Konstruktion】Gebaut, um den Strapazen des Kettensägenbetriebs standzuhalten und eine dauerhafte Leistung zu gewährleisten."
+      ],
+      "checked_at": "2026-11-17T12:14:17.439Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "€ 8,07 bezorging 28 november - 15 december. Gegevens | € 8,07 bezorging 28 november - 15 december. Gegevens | Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-17T12:14:17.439Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B0867HYWW9",
+      "shipping_checked_at": "2026-11-17T12:14:17.439Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase89",
+      "archive_path": "output/phase89/product_checks_amazon_de.json",
+      "independent_evidence_url": null,
+      "independent_evidence_title": null,
+      "independent_evidence_checked_at": null,
+      "independent_evidence_scope": null,
+      "priority": 6,
+      "shipping_evidence_description": "€ 8,07 bezorging 28 november - 15 december. Gegevens | € 8,07 bezorging 28 november - 15 december. Gegevens | Bezorgen in Nederland",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase89",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-17T12:14:17.439Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase89/product_checks_amazon_de.json",
+            "checked_at": "2026-11-17T12:14:17.439Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€ 8,07 bezorging 28 november - 15 december. Gegevens | € 8,07 bezorging 28 november - 15 december. Gegevens | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "listing_observed_at": "2026-11-17T12:14:17.439Z",
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Ventilatorhuis met handstarter (part number in title)"
+    },
+    {
+      "part_number": "11220300408",
+      "asin": "B09688K8WR",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "Kurbelwelle passend für Stihl MS660 MS650 066 065 Gartengas-Kettensägenteile # 1122 030 0408",
+      "brand": "Jwn",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "11220300408",
+      "searched_part_number": "11220300408",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "Kurbelwelle passend für Stihl MS660 MS650 066 065 Gartengas-Kettensägenteile # 1122 030 0408 Passend für: Stihl MS660 MS650 066 065 Kettensäge.",
+      "bullets": [
+        "Kurbelwelle passend für Stihl MS660 MS650 066 065 Gartengas-Kettensägenteile # 1122 030 0408",
+        "Passend für: Stihl MS660 MS650 066 065 Kettensäge"
+      ],
+      "checked_at": "2026-11-17T12:14:12.667Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "GRATIS bezorging 28 november - 15 december. Gegevens | GRATIS bezorging 28 november - 15 december. Gegevens | Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-17T12:14:12.667Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B09688K8WR",
+      "shipping_checked_at": "2026-11-17T12:14:12.667Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase89",
+      "archive_path": "output/phase89/product_checks_amazon_de.json",
+      "independent_evidence_url": null,
+      "independent_evidence_title": null,
+      "independent_evidence_checked_at": null,
+      "independent_evidence_scope": null,
+      "priority": 6,
+      "shipping_evidence_description": "GRATIS bezorging 28 november - 15 december. Gegevens | GRATIS bezorging 28 november - 15 december. Gegevens | Bezorgen in Nederland",
+      "listing_observed_at": "2026-11-17T12:14:12.667Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase89",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-17T12:14:12.667Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase89/product_checks_amazon_de.json",
+            "checked_at": "2026-11-17T12:14:12.667Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "GRATIS bezorging 28 november - 15 december. Gegevens | GRATIS bezorging 28 november - 15 december. Gegevens | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Krukas (part number in title)"
+    },
+    {
+      "part_number": "11220300408",
+      "asin": "B0F8BPJYLJ",
+      "marketplace": "amazon.nl",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "Kurbelwelle für STIHL 066 MS650 MS660 1122 030 0408 11220300408 Kettensäge",
+      "brand": "GartenExpress",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "11220300408",
+      "searched_part_number": "11220300408",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "Krukas met afdichtingsset voor Stihl kettingzagen MS650, MS660 Geschikt voor de volgende kettingzagen: Stijl: MS650 MS660 066 liter. Originele onderdeelnummers: 1122 030 0408. 11220300408.",
+      "bullets": [
+        "Compatibel met STIHL-modellen MS650 en MS660",
+        "Bevat origineel onderdeelnummer: 1122 030 0408",
+        "Eenvoudige installatie van de krukas in een set",
+        "Duurzaam materiaal voor optimale prestaties",
+        "Ideaal voor professioneel gebruik"
+      ],
+      "checked_at": "2026-11-17T12:14:11.611Z",
+      "delivery_status": "UNKNOWN",
+      "delivery_evidence": "€ 6,99 bezorging 25 - 27 november. Gegevens | € 6,99 bezorging 25 - 27 november. Gegevens | Bezorgen aan NL",
+      "delivery_reason": "NL_DESTINATION_NOT_EVIDENCED",
+      "delivery_destination_context": "MARKETPLACE_DEFAULT_ONLY",
+      "delivery_evidence_date": "2026-11-17T12:11:31.474Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": null,
+      "ships_to_de": null,
+      "shipping_evidence_url": null,
+      "shipping_checked_at": null,
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase89",
+      "archive_path": "output/phase89/product_checks_amazon_de.json",
+      "independent_evidence_url": null,
+      "independent_evidence_title": null,
+      "independent_evidence_checked_at": null,
+      "independent_evidence_scope": null,
+      "priority": 6,
+      "listing_observed_at": "2026-11-17T12:14:11.611Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase89",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-17T12:14:11.611Z"
+        },
+        "fields": [
+          {
+            "field": "product_title",
+            "source": "ARCHIVE_ASIN_OBSERVATION",
+            "archive": "output/phase89/product_checks_amazon_de.json",
+            "checked_at": "2026-11-17T12:14:11.611Z",
+            "reason": "SAME_ASIN_TITLE_NAMES_EXACT_PART_NUMBER"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Krukas (part number in title)"
+    },
+    {
+      "part_number": "11220300408",
+      "asin": "B0F8BPJYLJ",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "Kurbelwelle für STIHL 066 MS650 MS660 1122 030 0408 11220300408 Kettensäge",
+      "brand": "GartenExpress",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "11220300408",
+      "searched_part_number": "11220300408",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "Kurbelwelle mit Dichtungssatz für STIHL Kettensägen MS650, MS660 Geeignet für folgende Kettensägen: STIHL: MS650 MS660 066 Originalteilnummern: 1122 030 0408 11220300408",
+      "bullets": [
+        "Kompatibel mit STIHL-Modellen MS650 und MS660",
+        "Beinhaltet original Ersatzteilnummer: 1122 030 0408",
+        "Einfacher Einbau der Kurbelwelle im Set",
+        "Langlebiges Material für optimale Leistung",
+        "Ideal für den professionellen Einsatz"
+      ],
+      "checked_at": "2026-11-17T12:14:11.611Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "€ 5,99 bezorging 23 - 25 november. Gegevens | € 5,99 bezorging 23 - 25 november. Gegevens | Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-17T12:14:11.611Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B0F8BPJYLJ",
+      "shipping_checked_at": "2026-11-17T12:14:11.611Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase89",
+      "archive_path": "output/phase89/product_checks_amazon_de.json",
+      "independent_evidence_url": null,
+      "independent_evidence_title": null,
+      "independent_evidence_checked_at": null,
+      "independent_evidence_scope": null,
+      "priority": 6,
+      "shipping_evidence_description": "€ 5,99 bezorging 23 - 25 november. Gegevens | € 5,99 bezorging 23 - 25 november. Gegevens | Bezorgen in Nederland",
+      "listing_observed_at": "2026-11-17T12:14:11.611Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase89",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-17T12:14:11.611Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase89/product_checks_amazon_de.json",
+            "checked_at": "2026-11-17T12:14:11.611Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€ 5,99 bezorging 23 - 25 november. Gegevens | € 5,99 bezorging 23 - 25 november. Gegevens | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Krukas (part number in title)"
+    },
+    {
+      "part_number": "11196402000",
+      "asin": "B0GXKN16W1",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "1 Satz Kupplungstrommelabdeckung for Stihl 038 038AV MS380 MS381 Kettensägen Ersatz OEM for 1119 640 2000",
+      "brand": "DPIPUBZSZ",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "11196402000",
+      "searched_part_number": "11196402000",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "1 Satz Kupplungstrommelabdeckung for Stihl 038 038AV MS380 MS381 Kettensägen Ersatz OEM for 1119 640 2000",
+      "bullets": [
+        "1 Satz Kupplungstrommelabdeckung for Stihl 038 038AV MS380 MS381 Kettensägen Ersatz OEM for 1119 640 2000"
+      ],
+      "checked_at": "2026-11-17T12:14:09.002Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "€ 7,56 bezorging 10 - 17 december. Gegevens | € 7,56 bezorging 10 - 17 december. Gegevens | Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-17T12:14:09.002Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B0GXKN16W1",
+      "shipping_checked_at": "2026-11-17T12:14:09.002Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase89",
+      "archive_path": "output/phase89/product_checks_amazon_de.json",
+      "independent_evidence_url": null,
+      "independent_evidence_title": null,
+      "independent_evidence_checked_at": null,
+      "independent_evidence_scope": null,
+      "priority": 6,
+      "shipping_evidence_description": "€ 7,56 bezorging 10 - 17 december. Gegevens | € 7,56 bezorging 10 - 17 december. Gegevens | Bezorgen in Nederland",
+      "listing_observed_at": "2026-11-17T12:14:09.002Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase89",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-17T12:14:09.002Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase89/product_checks_amazon_de.json",
+            "checked_at": "2026-11-17T12:14:09.002Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€ 7,56 bezorging 10 - 17 december. Gegevens | € 7,56 bezorging 10 - 17 december. Gegevens | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Kettingwiel 3/8'' 7T (part number in title)"
+    }
+  ]
+}

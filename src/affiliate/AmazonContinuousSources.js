@@ -14,6 +14,8 @@ import { fileURLToPath } from 'node:url';
 
 import { PartNormalizer } from '../parts/PartNormalizer.js';
 import { PartCatalogResolver } from '../parts/PartCatalogResolver.js';
+import { parseDeliveryDate } from './AmazonLocalDeliveryPolicy.js';
+import { loadGermanDeliveryEvidence, applyGermanDeliveryProof } from './GermanDeliveryEvidenceLedger.js';
 import { validateGtin } from './GtinValidator.js';
 import { parseSiteStripe } from './AmazonSiteStripeCandidate.js';
 import { getAffiliateDataDir } from './AffiliateStoragePaths.js';
@@ -316,9 +318,17 @@ const DELIVERY_WORD_RE = /(?:bezorg|levering|lieferung|versand|zustellung|delive
 
 /** @param {Object} check @returns {string|null} */
 function deliveryEvidenceDate(check) {
-  const raw = check?.delivery_checked_at || check?.shipping_checked_at || check?.last_shipping_verified_de || check?.checked_at || null;
-  const parsed = Date.parse(String(raw || ''));
-  return Number.isFinite(parsed) ? new Date(parsed).toISOString() : null;
+  // Wave 10T §5: historical ledgers used different date fields and formats.
+  const raw = check?.delivery_checked_at
+    || check?.shipping_checked_at
+    || check?.last_shipping_verified_de
+    || check?.delivery_evidence_date
+    || check?.verified_at
+    || check?.observed_at
+    || check?.checked_at
+    || null;
+  const parsed = parseDeliveryDate(raw);
+  return parsed === null ? null : new Date(parsed).toISOString();
 }
 
 function deliveryWarnings(evidenceDate, nowMs) {
@@ -360,22 +370,40 @@ export function deliveryFromCheck(marketplace, check, options = {}) {
     return { status: 'UNKNOWN', ships_to_nl: null, ships_to_de: null, reason: 'SOURCE_PAGE_NOT_LIVE', destination_context: null, evidence_date: null, warnings: [] };
   }
   const nowMs = Number(options.now) || Date.now();
-  const block = clean(check.deliveryBlock || (Array.isArray(check.delivery) ? check.delivery[0] : ''));
-  const extra = clean(check.delivery_destination || check.delivery_country || check.shipping_evidence_nl?.delivery_text || '');
+  // Wave 10T §5: accept the field names of every historical archive ledger.
+  const block = clean(
+    check.deliveryBlock
+    || check.delivery_text
+    || check.germany_delivery_text
+    || check.delivery_evidence
+    || check.shipping_evidence_description
+    || (Array.isArray(check.delivery) ? check.delivery[0] : '')
+  );
+  const extra = clean(
+    check.delivery_destination
+    || check.delivery_country
+    || check.shipping_evidence_nl?.delivery_text
+    || check.delivery_postcode
+    || check.postcode
+    || ''
+  );
   const text = [block, extra].filter(Boolean).join(' ');
   const evidenceDate = deliveryEvidenceDate(check);
   const warnings = deliveryWarnings(evidenceDate, nowMs);
-  const structuredNl = check.ships_to_nl === true || String(check.delivery_country || '').toUpperCase() === 'NL';
-  const nlRefused = check.cannotShipNl === true || check.ships_to_nl === false || NL_REFUSAL_RE.test(text);
+  const structuredNl = check.ships_to_nl === true || String(check.delivery_country || '').toUpperCase() === 'NL' || check.deliverable_to_nl === true;
+  const nlRefused = check.cannotShipNl === true || check.ships_to_nl === false || check.deliverable_to_nl === false || NL_REFUSAL_RE.test(text);
   // The archive records the delivery location that the page actually showed
   // (`glowLoc`), e.g. "Nederland" or "Locatie bijwerken". That recorded location
   // is the destination context; a block without it is not linked to a country.
-  const rawLocation = clean(check.glowLoc || check.deliveryLocation || check.delivery_location);
-  const location = /^(nederland|netherlands|the netherlands)$/i.test(rawLocation)
-    ? 'NL'
-    : /^(duitsland|deutschland|germany)$/i.test(rawLocation)
-      ? 'DE'
-      : (rawLocation && !/^(locatie bijwerken|update location|update locatie|change location)$/i.test(rawLocation) ? 'OTHER' : null);
+  const rawLocation = clean(check.glowLoc || check.deliveryLocation || check.delivery_location || check.delivery_destination || check.destination || '');
+  const postcode = clean(String(check.delivery_postcode || check.postcode || ''));
+  const location = postcode === '10115' || (/\b10115\b/.test(rawLocation) && /berlin/i.test(rawLocation))
+    ? 'DE'
+    : /^(nederland|netherlands|the netherlands)$/i.test(rawLocation)
+      ? 'NL'
+      : /^(duitsland|deutschland|germany)$/i.test(rawLocation)
+        ? 'DE'
+        : (rawLocation && !/^(locatie bijwerken|update location|update locatie|change location)$/i.test(rawLocation) ? 'OTHER' : null);
 
   if (marketplace === 'amazon.nl') {
     if (nlRefused) {
@@ -424,9 +452,18 @@ export function deliveryFromCheck(marketplace, check, options = {}) {
   }
 
   if (marketplace === 'amazon.de') {
-    const deRefused = DE_REFUSAL_RE.test(text) || check.ships_to_de === false;
-    const shipsToDe = !deRefused && location !== 'NL' && (check.ships_to_de === true || location === 'DE' || DE_DESTINATION_RE.test(text));
-    const shipsToNl = !nlRefused && (structuredNl || location === 'NL' || NL_DESTINATION_RE.test(text));
+    const deRefused = DE_REFUSAL_RE.test(text) || check.ships_to_de === false || check.deliverable_to_germany === false || check.cannotShipDe === true || check.deliverable === false;
+    const shipsToDe = !deRefused && location !== 'NL' && (
+      check.ships_to_de === true
+      || check.deliverable_to_germany === true
+      || String(check.delivery_country || '').toUpperCase() === 'DE'
+      || check.delivery_postcode === '10115'
+      || check.postcode === '10115'
+      || location === 'DE'
+      || DE_DESTINATION_RE.test(text)
+      || (check.deliverable === true && (location === 'DE' || /\b10115\b/.test(text)))
+    );
+    const shipsToNl = !nlRefused && (structuredNl || check.ships_to_nl === true || location === 'NL' || NL_DESTINATION_RE.test(text));
     if (check.cannotShipNl === true && NL_DESTINATION_RE.test(text) && check.ships_to_nl !== false) {
       return {
         status: 'CONFLICTING',
@@ -488,6 +525,11 @@ export function readEvidenceArchiveSource(options = {}) {
   const independentEvidence = options.independentEvidence instanceof Map
     ? options.independentEvidence
     : readIndependentEvidenceMap({ root });
+  // Wave 10T §5 — reuse every recorded German 10115 Berlin delivery proof from
+  // the existing archive ledgers, also when the ledger uses other field names
+  // or date formats. This only attaches recorded proof; it never invents one.
+  const germanLedger = options.germanDeliveryLedger
+    || loadGermanDeliveryEvidence({ root, now: options.now, ...(options.germanLedgerFiles ? { files: options.germanLedgerFiles } : {}) });
   let filesRead = 0;
 
   for (const phase of phases) {
@@ -520,7 +562,7 @@ export function readEvidenceArchiveSource(options = {}) {
         const gtinEvidence = gtinEvidenceFromCheck(check);
         const pageUrl = `https://www.${marketplace}/dp/${asin}`;
         const deVerifiedAt = delivery.ships_to_de === true ? (check.last_shipping_verified_de || check.checked_at || null) : null;
-        candidates.push({
+        const rawCandidate = {
           part_number: part,
           asin,
           marketplace,
@@ -577,7 +619,9 @@ export function readEvidenceArchiveSource(options = {}) {
             ? (Array.isArray(independent.asins) && independent.asins.includes(asin) ? 'ASIN_PART_RELATION' : 'PART_ONLY')
             : null,
           priority: 10
-        });
+        };
+        const withGermanProof = applyGermanDeliveryProof(rawCandidate, germanLedger, { now: options.now });
+        candidates.push(withGermanProof.candidate);
       }
     }
   }

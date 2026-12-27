@@ -1,0 +1,1222 @@
+{
+  "schema_version": "1.0.0",
+  "phase": "WAVE10T",
+  "approval_id": "WAVE10T-OWNER-RELEASE-2026-12-27-R134",
+  "released_by": "Wave 10T — Amazon Mass Activation & German Delivery Recovery",
+  "released_at": "2026-12-27T12:36:36.262Z",
+  "instruction": "Bounded owner release of max 15 candidates from the full evidence archive under the owner policy Amazon Local Delivery First (LOCAL_MARKETPLACE_DEFAULT). Every candidate is re-evaluated by the central evaluateAmazonCandidate() and runReleasedActivation() at apply time; full archive source fields are preserved.",
+  "policy": "AMAZON_LOCAL_DELIVERY_FIRST_LOCAL_MARKETPLACE_DEFAULT",
+  "delivery_policy_version": "WAVE10T-LOCAL-MARKETPLACE-FIRST-2026-12-27",
+  "evidence_rules_version": "PHASE116-2026-12-14",
+  "matching_policy_version": "WAVE10R-PRACTICAL-MATCHING-V2",
+  "max_candidates": 15,
+  "selection_summary": {
+    "candidates": 15,
+    "categories": {
+      "EXTRA_OFFER": 15
+    }
+  },
+  "candidates": [
+    {
+      "part_number": "11451401904",
+      "asin": "B0H2CYZW83",
+      "marketplace": "amazon.nl",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "Luftfilterabdeckung für Stihl MS201 TC-M Kettensäge ersetzt 1145 140 1904, 114-140-1904",
+      "brand": "Hippotech",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "11451401904",
+      "searched_part_number": "11451401904",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "Vervangt onderdeelnummer: 1145 140 1904, 114-140-1904, 11451401904 Luchtfilterdeksel voor Stihl MS201 TC-M MS201 TC-MZ (M-Tronic)",
+      "bullets": [
+        "Vervangt onderdeelnummer: 1145 140 1904, 114-140-1904, 11451401904",
+        "Luchtfilterdeksel voor Stihl MS201 TC-M MS201 TC-MZ (M-Tronic)",
+        "Pakket omvat: 1x Air Filter Cover"
+      ],
+      "checked_at": "2026-11-17T18:08:04.709Z",
+      "delivery_status": "UNKNOWN",
+      "delivery_evidence": "GRATIS bezorging op je eerste bestelling. | GRATIS bezorging op je eerste bestelling. | Bezorgen aan NL",
+      "delivery_reason": "NL_DESTINATION_NOT_EVIDENCED",
+      "delivery_destination_context": "MARKETPLACE_DEFAULT_ONLY",
+      "delivery_evidence_date": "2026-11-17T18:01:08.297Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": null,
+      "ships_to_de": null,
+      "shipping_evidence_url": null,
+      "shipping_checked_at": null,
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase90",
+      "archive_path": "output/phase90/product_checks_amazon_de.json",
+      "independent_evidence_url": null,
+      "independent_evidence_title": null,
+      "independent_evidence_checked_at": null,
+      "independent_evidence_scope": null,
+      "priority": 6,
+      "listing_observed_at": "2026-11-17T18:08:04.709Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase90",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-17T18:08:04.709Z"
+        },
+        "fields": [
+          {
+            "field": "product_title",
+            "source": "ARCHIVE_ASIN_OBSERVATION",
+            "archive": "output/phase90/product_checks_amazon_de.json",
+            "checked_at": "2026-11-17T18:08:04.709Z",
+            "reason": "SAME_ASIN_TITLE_NAMES_EXACT_PART_NUMBER"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Carburateurdeksel (part number in title)"
+    },
+    {
+      "part_number": "11451401904",
+      "asin": "B0H2CYZW83",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "Luftfilterabdeckung für Stihl MS201 TC-M Kettensäge ersetzt 1145 140 1904, 114-140-1904",
+      "brand": "Hippotech",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "11451401904",
+      "searched_part_number": "11451401904",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "Ersetzt Teilenummer: 1145 140 1904, 114-140-1904, 11451401904. Luftfilterabdeckung für Stihl MS201 TC-M MS201 TC-MZ (M-Tronic)",
+      "bullets": [
+        "Ersetzt Teilenummer: 1145 140 1904, 114-140-1904, 11451401904",
+        "Luftfilterabdeckung für Stihl MS201 TC-M MS201 TC-MZ (M-Tronic)",
+        "Lieferumfang: 1 x Luftfilterabdeckung"
+      ],
+      "checked_at": "2026-11-17T18:08:04.709Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-17T18:08:04.709Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B0H2CYZW83",
+      "shipping_checked_at": "2026-11-17T18:08:04.709Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase90",
+      "archive_path": "output/phase90/product_checks_amazon_de.json",
+      "independent_evidence_url": null,
+      "independent_evidence_title": null,
+      "independent_evidence_checked_at": null,
+      "independent_evidence_scope": null,
+      "priority": 6,
+      "shipping_evidence_description": "Bezorgen in Nederland",
+      "listing_observed_at": "2026-11-17T18:08:04.709Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase90",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-17T18:08:04.709Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase90/product_checks_amazon_de.json",
+            "checked_at": "2026-11-17T18:08:04.709Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "Bezorgen in Nederland"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Carburateurdeksel (part number in title)"
+    },
+    {
+      "part_number": "11451401900",
+      "asin": "B0DQ4L2ZL4",
+      "marketplace": "amazon.nl",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "Luftfilter kompatibel mit Stihl MS201 MS201T MS201TC Kettensäge, Ersatzteil 1145 140 1900",
+      "brand": "Luxuyvarna",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "11451401900",
+      "searched_part_number": "11451401900",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "Beschrijving van het product Luchtfilter Compatibel met MS201 MS201T MS201TC Kettingzaag Vervangen Deel 1145 140 1900 Type Tuingereedschap Onderdelen Compatibel met MS201 MS201T MS201TC Vervang deel nr. Voor 1145 140 1900 Pakket bevat 1 x luchtfilter",
+      "bullets": [
+        "Luchtfilter Compatibel met MS201 MS201T MS201TC Kettingzaag Vervangen Deel 1145 140 1900",
+        "Compatibel met MS201 MS201T MS201TC, vervang onderdeelnummer. Voor 1145 140 1900",
+        "Pakket bevat 1 x luchtfilter",
+        "Controleer zorgvuldig of ze compatibel zijn met uw machine.",
+        "Als je vragen hebt, neem dan tijdig contact met ons op. Wij zullen u het meest bevredigende antwoord geven. Dank u."
+      ],
+      "checked_at": "2026-11-17T18:07:58.969Z",
+      "delivery_status": "UNKNOWN",
+      "delivery_evidence": "€6 bezorging 9 - 15 december. Gegevens | €6 bezorging 9 - 15 december. Gegevens | Bezorgen aan NL",
+      "delivery_reason": "NL_DESTINATION_NOT_EVIDENCED",
+      "delivery_destination_context": "MARKETPLACE_DEFAULT_ONLY",
+      "delivery_evidence_date": "2026-11-17T18:01:05.615Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": null,
+      "ships_to_de": null,
+      "shipping_evidence_url": null,
+      "shipping_checked_at": null,
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase90",
+      "archive_path": "output/phase90/product_checks_amazon_de.json",
+      "independent_evidence_url": null,
+      "independent_evidence_title": null,
+      "independent_evidence_checked_at": null,
+      "independent_evidence_scope": null,
+      "priority": 6,
+      "listing_observed_at": "2026-11-17T18:07:58.969Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase90",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-17T18:07:58.969Z"
+        },
+        "fields": [
+          {
+            "field": "product_title",
+            "source": "ARCHIVE_ASIN_OBSERVATION",
+            "archive": "output/phase90/product_checks_amazon_de.json",
+            "checked_at": "2026-11-17T18:07:58.969Z",
+            "reason": "SAME_ASIN_TITLE_NAMES_EXACT_PART_NUMBER"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Carburateurdeksel (part number in title)"
+    },
+    {
+      "part_number": "11451401900",
+      "asin": "B0DQ4L2ZL4",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "Luftfilter kompatibel mit Stihl MS201 MS201T MS201TC Kettensäge, Ersatzteil 1145 140 1900",
+      "brand": "Luxuyvarna",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "11451401900",
+      "searched_part_number": "11451401900",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "Produktbeschreibung: Luftfilter kompatibel mit MS201 MS201T MS201TC Kettensäge, Ersatzteil 1145 140 1900 Typ Gartenwerkzeugteile. Kompatibel mit MS201, MS201T, MS201TC. Ersatzteilnummer: Für 1145, 140, 1900. Lieferumfang: 1 x Luftfilter",
+      "bullets": [
+        "Luftfilter kompatibel mit MS201 MS201T MS201TC Kettensäge, Ersatzteil 1145 140 1900",
+        "Kompatibel mit MS201, MS201T, MS201TC, Ersatzteil-Nr. Für 1145, 140, 1900",
+        "Lieferumfang: 1 x Luftfilter",
+        "Bitte überprüfen Sie sorgfältig, ob sie mit Ihrer Maschine kompatibel sind.",
+        "Wenn Sie Fragen haben, kontaktieren Sie uns bitte rechtzeitig. Wir werden Ihnen die zufriedenstellendste Antwort geben. Vielen Dank!"
+      ],
+      "checked_at": "2026-11-17T18:07:58.969Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "€6 bezorging 5 - 12 december. Gegevens | €6 bezorging 5 - 12 december. Gegevens | Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-17T18:07:58.969Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B0DQ4L2ZL4",
+      "shipping_checked_at": "2026-11-17T18:07:58.969Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase90",
+      "archive_path": "output/phase90/product_checks_amazon_de.json",
+      "independent_evidence_url": null,
+      "independent_evidence_title": null,
+      "independent_evidence_checked_at": null,
+      "independent_evidence_scope": null,
+      "priority": 6,
+      "shipping_evidence_description": "€6 bezorging 5 - 12 december. Gegevens | €6 bezorging 5 - 12 december. Gegevens | Bezorgen in Nederland",
+      "listing_observed_at": "2026-11-17T18:07:58.969Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase90",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-17T18:07:58.969Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase90/product_checks_amazon_de.json",
+            "checked_at": "2026-11-17T18:07:58.969Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€6 bezorging 5 - 12 december. Gegevens | €6 bezorging 5 - 12 december. Gegevens | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Carburateurdeksel (part number in title)"
+    },
+    {
+      "part_number": "11427911900",
+      "asin": "B0H448R3LC",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "Kettensägen-Griffhalterung für Ms462 und MS462c Modelle, ersetzt 1142-791-1900 11427911900, robuster Kunststoffgriff hinten, weiß, Einzeleinheit, Gartenwerkzeug-Zubehör",
+      "brand": "Smarbettiy",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "11427911900",
+      "searched_part_number": "11427911900",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "Merkmal: * Material: Der Kettensägengriffhalter besteht aus robustem Kunststoff, wodurch er dem Test der Verwendung standhält. * Kompatibilität: Dieser Griffhalter wurde speziell für die Modelle MS462 und MS462C entwickelt und sorgt für eine präzise Passform. * Einfache Installation: Der Griff ist einfach zu installieren und ermöglicht einen schnellen Austausch oder Sicherung des Kettensägengriffs. * Teilenummern: Die Teilenummern dieses Produkts lauten 1142-791-1900 und 11427911900. * Paket: Im Paket ist nur ein Griffhalter enthalten. Technische Daten: Produktname: Griffständer. Material: Kunststoff. * Größe: Nein. Farbe: Weiß. Anzahl der Teile: 1. Packungsinhalt: 1 x Griffständer.",
+      "bullets": [
+        "Präzise Modell-Passform: Speziell für MS462 und MS462C Kettensägen entwickelt, um eine sichere und genaue Installation zu gewährleisten",
+        "Robuste Kunststoffkonstruktion: Hergestellt aus hochfestem Kunststoff, um starker Beanspruchung standzuhalten und Verschleiß im Laufe der Zeit zu widerstehen",
+        "Einfacher Austauschprozess: Ermöglicht schnelles Entfernen alter Griffe und schnelle Installation dieser neuen Halterung ohne Werkzeug",
+        "Exakte Teile-Übereinstimmung: Ersetzt die Originalteilenummern 1142-791-1900 und 11427911900 für nahtlose Kompatibilität",
+        "Sichere Griffunterstützung: Bietet einen stabilen Griffpunkt für Ihre Kettensäge, um die Kontrolle während des Schneidens zu verbessern"
+      ],
+      "checked_at": "2026-11-17T18:07:28.186Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "€ 7,65 bezorging 16 - 23 december. Gegevens | € 7,65 bezorging 16 - 23 december. Gegevens | Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-17T18:07:28.186Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B0H448R3LC",
+      "shipping_checked_at": "2026-11-17T18:07:28.186Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase90",
+      "archive_path": "output/phase90/product_checks_amazon_de.json",
+      "independent_evidence_url": null,
+      "independent_evidence_title": null,
+      "independent_evidence_checked_at": null,
+      "independent_evidence_scope": null,
+      "priority": 6,
+      "shipping_evidence_description": "€ 7,65 bezorging 16 - 23 december. Gegevens | € 7,65 bezorging 16 - 23 december. Gegevens | Bezorgen in Nederland",
+      "listing_observed_at": "2026-11-17T18:07:28.186Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase90",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-17T18:07:28.186Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase90/product_checks_amazon_de.json",
+            "checked_at": "2026-11-17T18:07:28.186Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€ 7,65 bezorging 16 - 23 december. Gegevens | € 7,65 bezorging 16 - 23 december. Gegevens | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Handgreepsteun (part number in title)"
+    },
+    {
+      "part_number": "11427911900",
+      "asin": "B0HBR6L64P",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "für Kettensägen-Griffhalterung für MS462 MS462C - 1142-791-1900 Heckgriffhalter Dämpfungsfederhalterung weiß Kunststoff",
+      "brand": "HaloModora",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "11427911900",
+      "searched_part_number": "11427911900",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "Merkmal: * Material: Der für Kettensägengriffhalter ist aus robustem Kunststoff gefertigt, wodurch er dem Test der Verwendung standhält. * Kompatibilität: Dieser Griffhalter wurde speziell für die Modelle MS462 und MS462C entwickelt und sorgt für eine präzise Passform. * Einfache Installation: Der Griff ist einfach zu installieren und ermöglicht einen schnellen Austausch oder Sicherung des für Kettensägengriffs. * Teilenummern: Die Teilenummern dieses Produkts lauten 1142-791-1900 und 11427911900. * Paket: Im Paket ist nur ein Griffhalter enthalten. Technische Daten: Produktname: Griffständer. Material: Kunststoff. * Größe: Nein. Farbe: Weiß. Anzahl der Teile: 1. Packungsinhalt: 1 x Griffständer.",
+      "bullets": [
+        "Perfekte Kompatibilität: Speziell für MS462 und MS462C Kettensägen, passende Teilenummern 1142-791-1900 und 11427911900 für einen sicheren Sitz ohne Änderungsanforderungen.",
+        "Vibrationsreduzierung: Wirkt als effektive Dämpfungsfederhalterung, um Schütteln während des Betriebs zu minimieren, wodurch der Benutzerkomfort und die Kontrolle bei der Verwendung Ihres Holzschneidewerkzeugs erheblich verbessert werden.",
+        "Konstruktion: Hergestellt aus robustem, weißem Kunststoff, der entwickelt wurde, um rauen Außenbedingungen standzuhalten, zuverlässige Leistung und Langlebigkeit für Ihre Gartengeräte-Reparaturprojekte.",
+        "Einfache Installation: Entwickelt für schnellen Austausch, ermöglicht es Ihnen, Ihre Sägefunktion schnell mit grundlegenden Werkzeugen wiederherzustellen; ideal für die Aufrechterhaltung der Effizienz von Outdoor-Elektrogeräten sicher.",
+        "Lieferumfang: 1 x hochwertiger Heckgriffhalter, bitte beachten Sie, dass leichte Farbabweichungen aufgrund von Monitoreinstellungen auftreten können und manuelle Messabweichungen möglich sind."
+      ],
+      "checked_at": "2026-11-17T18:07:28.015Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "€23 bezorging 5 - 12 december. Gegevens | €23 bezorging 5 - 12 december. Gegevens | Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-17T18:07:28.015Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B0HBR6L64P",
+      "shipping_checked_at": "2026-11-17T18:07:28.015Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase90",
+      "archive_path": "output/phase90/product_checks_amazon_de.json",
+      "independent_evidence_url": null,
+      "independent_evidence_title": null,
+      "independent_evidence_checked_at": null,
+      "independent_evidence_scope": null,
+      "priority": 6,
+      "shipping_evidence_description": "€23 bezorging 5 - 12 december. Gegevens | €23 bezorging 5 - 12 december. Gegevens | Bezorgen in Nederland",
+      "listing_observed_at": "2026-11-17T18:07:28.015Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase90",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-17T18:07:28.015Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase90/product_checks_amazon_de.json",
+            "checked_at": "2026-11-17T18:07:28.015Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€23 bezorging 5 - 12 december. Gegevens | €23 bezorging 5 - 12 december. Gegevens | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Handgreepsteun (part number in title)"
+    },
+    {
+      "part_number": "11421602000",
+      "asin": "B0HF3KST61",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "MS462 für Kettensägenkupplung 1142-160-2000 Stahlteil MS462 f",
+      "brand": "Glewi",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "11421602000",
+      "searched_part_number": "11421602000",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "Merkmal: *Kompatibilität: Diese Kupplung ist kompatibel mit der MS462 für Kettensäge. * Teilenummer: Kupplungsteilenummern 1142 160 2000, 1142-160-2000. *Material: aus Metall für zuverlässige Leistung. * Einfache Wartung: Einfach zu installieren; Benutzer können die alte Kupplung selbst ersetzen, um die Ausrüstung wieder zum Laufen zu bringen. *Lieferumfang: 1 Kupplung. Technische Daten: Produktname: Kupplung. Material: Metall. * Größe: Nein. Farbe: wie abgebildet. Anzahl der Teile: 1. Packungsinhalt: 1 x Kupplung.",
+      "bullets": [
+        "Perfekte Kompatibilität: Speziell für MS462 Kettensägen entwickelt, ersetzt Teilenummern 1142 160 2000 und 1142-160-2000 für nahtlose Integration.",
+        "Metallkonstruktion: Hergestellt aus hochwertigem Metall, um hohem Drehmoment und Reibung standzuhalten, zuverlässige Leistung und verlängert für die Lebensdauer unter anspruchsvollen Bedingungen.",
+        "Einfache Installation: Entwickelt für einfachen Austausch; Benutzer können diese Kupplung einfach selbst ohne Werkzeug installieren, um ihre Ausrüstung schnell wieder zum Laufen zu bringen.",
+        "Stellt die Leistung wieder her: Löst effektiv Probleme wie Verrutschen oder Fehler, stellt die Übertragung auf Ihre Kettensägenstange für effizientes Schneiden wieder her.",
+        "Lieferumfang: 1 x Metallkupplung. Bitte überprüfen Sie vor dem Kauf Ihre Modellnummer und Teilenummer, um sicherzustellen, dass Ihre MS462-Säge korrekt passt."
+      ],
+      "checked_at": "2026-11-17T18:06:57.242Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "€ 7,74 bezorging 30 november - 16 december. Gegevens | € 7,74 bezorging 30 november - 16 december. Gegevens | Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-17T18:06:57.242Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B0HF3KST61",
+      "shipping_checked_at": "2026-11-17T18:06:57.242Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase90",
+      "archive_path": "output/phase90/product_checks_amazon_de.json",
+      "independent_evidence_url": null,
+      "independent_evidence_title": null,
+      "independent_evidence_checked_at": null,
+      "independent_evidence_scope": null,
+      "priority": 6,
+      "shipping_evidence_description": "€ 7,74 bezorging 30 november - 16 december. Gegevens | € 7,74 bezorging 30 november - 16 december. Gegevens | Bezorgen in Nederland",
+      "listing_observed_at": "2026-11-17T18:06:57.242Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase90",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-17T18:06:57.242Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase90/product_checks_amazon_de.json",
+            "checked_at": "2026-11-17T18:06:57.242Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€ 7,74 bezorging 30 november - 16 december. Gegevens | € 7,74 bezorging 30 november - 16 december. Gegevens | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Koppeling (part number in title)"
+    },
+    {
+      "part_number": "11421490600",
+      "asin": "B0HLDY13FZ",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "Dichtung für Stihl MS 462 und MS 462 C-M Motorsägen, Ersatzteil 1142 149 0600, Zuverlässige Abdichtung für Optimale Motorleistung und Einfache Montage",
+      "brand": "Moliuoly",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "11421490600",
+      "searched_part_number": "11421490600",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "Eigenschaften: *Material: Die Dichtung für MS 462 Kettensäge besteht aus robusten Materialien, langlebiger Leistung und Verschleißfestigkeit, was dazu beiträgt, die Integrität des Motors zu erhalten. *Perfekter Sitz: Speziell für MS 462 und für MS 462 C-M-Modelle entwickelt, ersetzen Sie 1142-149-0600,1142 149 0600, garantiert diese Dichtung eine präzise Passform, undicht und verbessert die Effizienz Ihrer Kettensäge. *Verbesserte Leistung: Diese Dichtung spielt eine entscheidende Rolle bei der Optimierung der Motorleistung, indem sie eine zuverlässige Dichtung bietet, die zu einer besseren Kraftstoffeffizienz und Gesamtleistung beiträgt. *Einfache Montage: Die Dichtung kommt mit einfachen Installationsanweisungen, so dass es bequem für die Benutzer ihre alte Dichtung zu ersetzen, ohne Wer",
+      "bullets": [
+        "PRÄZISE PASSFORM: Entwickelt für MS 462 und MS 462 C-M Sägen als Ersatzteil 1142 149 0600, garantiert diese Dichtung eine exakte Montage ohne Spaltbildung und stellt so die volle Leistungsfähigkeit Ihres Motors sofort wieder her",
+        "LANGLEBIGE MATERIALIEN: Gefertigt aus hochbelastbaren Werkstoffen widersteht diese Dichtung extremem Verschleiß und hohen Temperaturen, was die Integrität des Motors schützt und eine dauerhaft zuverlässige Abdichtung im harten Einsatz sichert",
+        "OPTIMIERTE MOTORLEISTUNG: Durch das zuverlässige Abdichten von kritischen Bereichen verbessert dieses Teil die Kraftstoffeffizienz und steigert die Gesamtleistung Ihrer Kettensäge für schnelleres und präziseres Arbeiten im täglichen Forstbetrieb",
+        "EINFACHE INSTALLATION: Der Wechsel dieser Dichtung erfolgt schnell und unkompliziert nach Anleitung, sodass Sie Ihre Säge ohne spezielles Werkzeug oder teure Werkstattbesuche selbst reparieren und lange Stillstandszeiten effektiv vermeiden können",
+        "KOSTENEFFIZIENTE LÖSUNG: Investieren Sie in diese hochwertige Ersatzdichtung um die Lebensdauer Ihrer Kettensäge zu verlängern, peak Performance zu gewährleisten und zukünftig hohe Reparaturkosten durch defekte Dichtungen sicher zu umgehen"
+      ],
+      "checked_at": "2026-11-17T18:06:32.927Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-17T18:06:32.927Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B0HLDY13FZ",
+      "shipping_checked_at": "2026-11-17T18:06:32.927Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase90",
+      "archive_path": "output/phase90/product_checks_amazon_de.json",
+      "independent_evidence_url": null,
+      "independent_evidence_title": null,
+      "independent_evidence_checked_at": null,
+      "independent_evidence_scope": null,
+      "priority": 6,
+      "shipping_evidence_description": "Bezorgen in Nederland",
+      "listing_observed_at": "2026-11-17T18:06:32.927Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase90",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-17T18:06:32.927Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase90/product_checks_amazon_de.json",
+            "checked_at": "2026-11-17T18:06:32.927Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "Bezorgen in Nederland"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Uitlaatpakking (part number in title)"
+    },
+    {
+      "part_number": "11421602000",
+      "asin": "B0HKW35YV3",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "Für Kettensägenkupplung 1142 160 2000 kompatibel MS462 Einheit f",
+      "brand": "HomeVortex",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "11421602000",
+      "searched_part_number": "11421602000",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "Merkmal: *Kompatibilität: Diese Kupplung ist kompatibel mit der MS462 für Kettensäge. * Teilenummer: Kupplungsteilenummern 1142 160 2000, 1142-160-2000. *Material: aus Metall für zuverlässige Leistung. * Einfache Wartung: Einfach zu installieren; Benutzer können die alte Kupplung selbst ersetzen, um die Ausrüstung wieder zum Laufen zu bringen. *Lieferumfang: 1 Kupplung. Technische Daten: Produktname: Kupplung. Material: Metall. * Größe: Nein. Farbe: wie abgebildet. Anzahl der Teile: 1. Packungsinhalt: 1 x Kupplung.",
+      "bullets": [
+        "Perfekte Kompatibilität: Speziell entwickelt als direkter Ersatz für MS462 Kettensägen, passende Teilenummern 1142 160 2000 und 1142-160-2000, um eine präzise Passform und nahtlosen Betrieb zu gewährleisten.",
+        "Für langlebige Metallkonstruktion: Hergestellt aus Metallmaterialien, um hohem Drehmoment, Reibung und Hitze standzuhalten, bietet zuverlässige Leistung und längere Lebensdauer für Ihre schweren Schneidgeräte.",
+        "Einfacher Installationsprozess: Entwickelt für einen unkomplizierten Austausch, sodass Benutzer die neue Kupplung schnell ohne Werkzeug installieren können, wodurch Ausfallzeiten minimiert werden und Ihre Kettensäge schneller wieder arbeiten kann.",
+        "Stellt die Motorleistung wieder her: Löst effektiv häufige Probleme wie Kupplungsrutschen, Ausfall oder schlechte Kraftübertragung. Ihre MS462 für Kettensäge arbeitet mit Spitzeneffizienz für professionelle Ergebnisse.",
+        "Lieferumfang: Sie erhalten 1 x Kupplungsbaugruppe. Bitte überprüfen Sie vor dem Kauf Ihre Modellnummer und den Originalteilcode, um die Kompatibilität mit Ihrer spezifischen MS462 für Kettensägeneinheit zu gewährleisten."
+      ],
+      "checked_at": "2026-11-17T18:06:32.830Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "€ 8,50 bezorging 28 november - 15 december. Gegevens | € 8,50 bezorging 28 november - 15 december. Gegevens | Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-17T18:06:32.830Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B0HKW35YV3",
+      "shipping_checked_at": "2026-11-17T18:06:32.830Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase90",
+      "archive_path": "output/phase90/product_checks_amazon_de.json",
+      "independent_evidence_url": null,
+      "independent_evidence_title": null,
+      "independent_evidence_checked_at": null,
+      "independent_evidence_scope": null,
+      "priority": 6,
+      "shipping_evidence_description": "€ 8,50 bezorging 28 november - 15 december. Gegevens | € 8,50 bezorging 28 november - 15 december. Gegevens | Bezorgen in Nederland",
+      "listing_observed_at": "2026-11-17T18:06:32.830Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase90",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-17T18:06:32.830Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase90/product_checks_amazon_de.json",
+            "checked_at": "2026-11-17T18:06:32.830Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€ 8,50 bezorging 28 november - 15 december. Gegevens | € 8,50 bezorging 28 november - 15 december. Gegevens | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Koppeling (part number in title)"
+    },
+    {
+      "part_number": "11421490600",
+      "asin": "B0HPGG6CJJ",
+      "marketplace": "amazon.nl",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "Dichtung für Stihl MS462 MS462 C-M, 1142 149 0600",
+      "brand": "Moliuoly",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "11421490600",
+      "searched_part_number": "11421490600",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "Kenmerken: *Materiaal: De pakking voor MS 462 kettingzaag is gemaakt van robuuste materialen, langdurige prestaties en slijtvastheid, wat helpt om de integriteit van de motor te behouden. *Perfecte pasvorm: speciaal ontworpen voor MS 462 en voor MS 462 C-M modellen, vervangt 1142-149-0600,1142 149 0600. Deze pakking garandeert een nauwkeurige pasvorm, lekken en verbetert de efficiëntie van je kettingzaag. * Verbeterde prestaties: deze pakking speelt een cruciale rol bij het optimaliseren van de motorprestaties door een betrouwbare afdichting te bieden, die bijdraagt aan een betere brandstofefficiëntie en algehele vermogensafgifte. * Eenvoudige installatie: de pakking wordt geleverd met eenvoudige installatie-instructies, waardoor het handig is voor gebruikers om hun oude pakking te vervang",
+      "bullets": [
+        "Nauwkeurige pasvorm: ontworpen voor MS 462 en MS 462 C-M zagen, vervangt deel 1142 149 0600 voor een dichte verbinding zonder lekken",
+        "Duurzame prestaties: gemaakt van robuust materiaal is deze afdichting bestand tegen slijtage en behoudt de motorintegriteit van uw kettingzaag",
+        "Geoptimaliseerde werking: zorgt voor een betrouwbare afdichting, wat het brandstofverbruik verlaagt en de totale prestaties van uw apparaat verhoogt",
+        "EENVOUDIGE INSTALLATIE: De vervanging van de oude afdichting lukt snel en gemakkelijk zonder speciaal gereedschap of professionele hulp",
+        "Kostenefficiënt: Verleng de levensduur van uw kettingzaag en vermijd dure reparaties met deze hoogwaardige oplossing"
+      ],
+      "checked_at": "2026-11-17T18:06:08.326Z",
+      "delivery_status": "UNKNOWN",
+      "delivery_evidence": "€ 7,99 bezorging 1 - 5 december. Gegevens | € 7,99 bezorging 1 - 5 december. Gegevens | Bezorgen aan NL",
+      "delivery_reason": "NL_DESTINATION_NOT_EVIDENCED",
+      "delivery_destination_context": "MARKETPLACE_DEFAULT_ONLY",
+      "delivery_evidence_date": "2026-11-17T18:00:53.802Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": null,
+      "ships_to_de": null,
+      "shipping_evidence_url": null,
+      "shipping_checked_at": null,
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase90",
+      "archive_path": "output/phase90/product_checks_amazon_de.json",
+      "independent_evidence_url": null,
+      "independent_evidence_title": null,
+      "independent_evidence_checked_at": null,
+      "independent_evidence_scope": null,
+      "priority": 6,
+      "listing_observed_at": "2026-11-17T18:06:08.326Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase90",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-17T18:06:08.326Z"
+        },
+        "fields": [
+          {
+            "field": "product_title",
+            "source": "ARCHIVE_ASIN_OBSERVATION",
+            "archive": "output/phase90/product_checks_amazon_de.json",
+            "checked_at": "2026-11-17T18:06:08.326Z",
+            "reason": "SAME_ASIN_TITLE_NAMES_EXACT_PART_NUMBER"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Uitlaatpakking (part number in title)"
+    },
+    {
+      "part_number": "11421490600",
+      "asin": "B0G547K6MK",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "Auspuffdichtung für Kettensägen 1142 149 0600 Kompatibel mit Stihl MS 462 MS 462 CM 1142-149-0600",
+      "brand": "AS Axis Spindleon",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "11421490600",
+      "searched_part_number": "11421490600",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "Productbeschrijving Item Specifications Typ:Kettensägen Auspuffdichtung Teilenummer:1142 149 0600, 1142 149 0600 Menge:1 Package 1x Auspuffdichtung",
+      "bullets": [
+        "Teilenummer : 1142 149 0600,1142-149-0600.",
+        "Kompatibilität : Kompatibel mit Stihl Kettensägen MS 462 und MS 462 CM.",
+        "Material : Hergestellt aus hitzebeständigem Verbundmaterial für dauerhafte Dichtungsleistung auch bei extremen Temperaturen.",
+        "Leckageverhinderung : Gewährleistet eine dichte Abdichtung zwischen Schalldämpfer und Motor, verhindert Abgaslecks und erhält die optimale Motoreffizienz aufrecht.",
+        "Einfache Installation : Direkter Ersatzteil, der ohne Modifikation sicher passt und die Wartung Ihrer Kettensäge vereinfacht."
+      ],
+      "checked_at": "2026-11-17T18:06:07.978Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "€ 6,99 bezorging zaterdag, 21 november Of snelste bezorging vrijdag, 20 november. Bestel binnen 4 u 53 m | € 6,99 bezorging zaterdag, 21 november Of snelste bezorging vrijdag, 20 november. Bestel binnen 4 u 53 m | Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-17T18:06:07.978Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B0G547K6MK",
+      "shipping_checked_at": "2026-11-17T18:06:07.978Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase90",
+      "archive_path": "output/phase90/product_checks_amazon_de.json",
+      "independent_evidence_url": null,
+      "independent_evidence_title": null,
+      "independent_evidence_checked_at": null,
+      "independent_evidence_scope": null,
+      "priority": 6,
+      "shipping_evidence_description": "€ 6,99 bezorging zaterdag, 21 november Of snelste bezorging vrijdag, 20 november. Bestel binnen 4 u 53 m | € 6,99 bezorging zaterdag, 21 november Of snelste bezorging vrijdag, 20 november. Bestel binnen 4 u 53 m | Bezorgen in Nederland",
+      "listing_observed_at": "2026-11-17T18:06:07.978Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase90",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-17T18:06:07.978Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase90/product_checks_amazon_de.json",
+            "checked_at": "2026-11-17T18:06:07.978Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€ 6,99 bezorging zaterdag, 21 november Of snelste bezorging vrijdag, 20 november. Bestel binnen 4 u 53 m | € 6,99 bezorging zaterdag, 21 november Of snelste bezorging vrijdag, 20 november. Bestel binnen 4 u 53 m | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Uitlaatpakking (part number in title)"
+    },
+    {
+      "part_number": "11420802102",
+      "asin": "B0FJBHT7G9",
+      "marketplace": "amazon.nl",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "1 x Seilzugstarter für Stihl MS462C MS462, Ersatz für 1142 080 2102",
+      "brand": "DUANXY",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "11420802102",
+      "searched_part_number": "11420802102",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "Pakket pakket: 1 x Recoil Starter Vervanging voor 1142 080 2102 1142-080-2102",
+      "bullets": [
+        "Pakket pakket: 1 x Recoil Starter",
+        "Geschikt voor STIHL MS462 MS 462 MS462C Kettingzaag Pull Starter",
+        "Het materiaal is stevig en niet gemakkelijk beschadigd",
+        "DUANXY biedt u een betere service"
+      ],
+      "checked_at": "2026-11-17T18:05:37.944Z",
+      "delivery_status": "UNKNOWN",
+      "delivery_evidence": "€ 3,59 bezorging 7 - 11 december. Gegevens | € 3,59 bezorging 7 - 11 december. Gegevens | € 3,59 bezorging 7 - 11 december. Gegevens | € 3,59 bezorging 7 - 11 december. Gegevens | Bezorgen aan NL| € 3,59 bezorging 4 - 9 december. Gegevens | € 3,59 bezorging 4 - 9 december. Gegevens | € 3,59 bezorging 4 - 9 decembe",
+      "delivery_reason": "NL_DESTINATION_NOT_EVIDENCED",
+      "delivery_destination_context": "MARKETPLACE_DEFAULT_ONLY",
+      "delivery_evidence_date": "2026-11-17T18:00:49.104Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": null,
+      "ships_to_de": null,
+      "shipping_evidence_url": null,
+      "shipping_checked_at": null,
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase90",
+      "archive_path": "output/phase90/product_checks_amazon_de.json",
+      "independent_evidence_url": null,
+      "independent_evidence_title": null,
+      "independent_evidence_checked_at": null,
+      "independent_evidence_scope": null,
+      "priority": 6,
+      "listing_observed_at": "2026-11-17T18:05:37.944Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase90",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-17T18:05:37.944Z"
+        },
+        "fields": [
+          {
+            "field": "product_title",
+            "source": "ARCHIVE_ASIN_OBSERVATION",
+            "archive": "output/phase90/product_checks_amazon_de.json",
+            "checked_at": "2026-11-17T18:05:37.944Z",
+            "reason": "SAME_ASIN_TITLE_NAMES_EXACT_PART_NUMBER"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Ventilatorhuis met handstarter (part number in title)"
+    },
+    {
+      "part_number": "11420802102",
+      "asin": "B0FJBHT7G9",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "1 x Seilzugstarter für Stihl MS462C MS462, Ersatz für 1142 080 2102",
+      "brand": "DUANXY",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "11420802102",
+      "searched_part_number": "11420802102",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "Paketpaket: 1 x Seilzugstarter Ersatz für 1142 080 2102 1142-080-2102",
+      "bullets": [
+        "Paketpaket: 1 x Seilzugstarter",
+        "Passend für Stihl MS462 MS 462 MS462C Kettensägenzugstarter",
+        "Das Material ist robust und nicht leicht zu beschädigen",
+        "DUANXY Bietet Ihnen einen besseren Service"
+      ],
+      "checked_at": "2026-11-17T18:05:37.944Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "€ 7,90 bezorging 25 - 26 november. Gegevens | € 7,90 bezorging 25 - 26 november. Gegevens | Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-17T18:05:37.944Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B0FJBHT7G9",
+      "shipping_checked_at": "2026-11-17T18:05:37.944Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase90",
+      "archive_path": "output/phase90/product_checks_amazon_de.json",
+      "independent_evidence_url": null,
+      "independent_evidence_title": null,
+      "independent_evidence_checked_at": null,
+      "independent_evidence_scope": null,
+      "priority": 6,
+      "shipping_evidence_description": "€ 7,90 bezorging 25 - 26 november. Gegevens | € 7,90 bezorging 25 - 26 november. Gegevens | Bezorgen in Nederland",
+      "listing_observed_at": "2026-11-17T18:05:37.944Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase90",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-17T18:05:37.944Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase90/product_checks_amazon_de.json",
+            "checked_at": "2026-11-17T18:05:37.944Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€ 7,90 bezorging 25 - 26 november. Gegevens | € 7,90 bezorging 25 - 26 november. Gegevens | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Ventilatorhuis met handstarter (part number in title)"
+    },
+    {
+      "part_number": "11420802102",
+      "asin": "B0HG1QY53S",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "Seilzugstarter für Stihl MS462 MS462C Kettensäge, Ersatzteil 1142-080-2102, hohe Haltbarkeit Kunststoff-Rückspulmechanismus",
+      "brand": "Gettimore",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "11420802102",
+      "searched_part_number": "11420802102",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "Merkmal: *Kompatibilität: Diese Rückspulstarter-Baugruppe wurde speziell für die Verwendung mit Modellen für MS 462, 462C und 462C-M entwickelt, eine zuverlässige Leistung. *OEM-Qualität: Hergestellt nach den Standards des Geräteherstellers, garantiert dieses Teil Haltbarkeit und Effizienz, bietet Sicherheit während des Gebrauchs. *Einfache Installation: Das Design ermöglicht eine einfache Installation, so dass es für Benutzer bequem ist, den Starter ohne professionelle Hilfe zu ersetzen. * Verbesserte Leistung: Diese Montage hilft beim reibungslosen Starten und ist zuverlässig für Ihre Kettensäge und verbessert die Gesamtproduktivität und Benutzerzufriedenheit. *Teilenummer Identifikation Mit der Teilenummer 1142-080-2102 können Sie die Kompatibilität leicht überprüfen und dass Sie das ri",
+      "bullets": [
+        "[Spezielle Kompatibilität] Exklusiv für MS 462, 462C und 462C für M-Modelle entwickelt, garantiert diese Rückspulstarter-Baugruppe eine präzise Passform und zuverlässige Funktionalität in Ihrem Kettensägenbetrieb.",
+        "[OEM-Standards] Gebaut, um die Spezifikationen des Geräteherstellers zu erfüllen, bietet diese Komponente dauerhafte Leistung und Zuverlässigkeit während des Gebrauchs.",
+        "[Installation leicht gemacht] Mit ihrem intuitiven Design können Sie diese Starter-Baugruppe mühelos selbst installieren, ohne dass Hilfe erforderlich ist.",
+        "Optimierte Leistung: Erleben Sie reibungslose Starts und konsistente Bedienung mit dieser Baugruppe, was Ihr gesamtes Kettensägenerlebnis verbessert.",
+        "Einfache Teileüberprüfung: Die klare Teilenummer 1142 080 2102 ermöglicht einfache Kompatibilitätsprüfungen, damit Sie das richtige Teil für Ihre Maschine erhalten."
+      ],
+      "checked_at": "2026-11-17T18:05:36.352Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "€ 13,10 bezorging 21 - 30 december. Gegevens | € 13,10 bezorging 21 - 30 december. Gegevens | Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-17T18:05:36.352Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B0HG1QY53S",
+      "shipping_checked_at": "2026-11-17T18:05:36.352Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase90",
+      "archive_path": "output/phase90/product_checks_amazon_de.json",
+      "independent_evidence_url": null,
+      "independent_evidence_title": null,
+      "independent_evidence_checked_at": null,
+      "independent_evidence_scope": null,
+      "priority": 6,
+      "shipping_evidence_description": "€ 13,10 bezorging 21 - 30 december. Gegevens | € 13,10 bezorging 21 - 30 december. Gegevens | Bezorgen in Nederland",
+      "listing_observed_at": "2026-11-17T18:05:36.352Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase90",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-17T18:05:36.352Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase90/product_checks_amazon_de.json",
+            "checked_at": "2026-11-17T18:05:36.352Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€ 13,10 bezorging 21 - 30 december. Gegevens | € 13,10 bezorging 21 - 30 december. Gegevens | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Ventilatorhuis met handstarter (part number in title)"
+    },
+    {
+      "part_number": "11420802102",
+      "asin": "B0FG2S7TXT",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "MS462 Kettensägenstarter für Stihl MS462C MS462 Kettensägenstarter, ersetzt Teil 1142 080 2102 1142-080-2102",
+      "brand": "Hippotech",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "11420802102",
+      "searched_part_number": "11420802102",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "Ersatzteilnummer 1142 080 2102, 1142-080-2102 Rückspulstarter passend für Stihl MS462 MS 462 MS462C Kettensägenzugstarter Montage Ersatzteile Kompatibel mit MS462C MS462 Starter",
+      "bullets": [
+        "Ersatzteilnummer 1142 080 2102, 1142-080-2102",
+        "Rückspulstarter passend für Stihl MS462 MS 462 MS462C Kettensägenzugstarter Montage Ersatzteile",
+        "Kompatibel mit MS462C MS462 Starter",
+        "Paketpaket: 1 x Seilzugstarter",
+        "Bitte überprüfen Sie sorgfältig Ihre Original-Teilenummer und vergleichen Sie unsere Bilder vor dem Kauf"
+      ],
+      "checked_at": "2026-11-17T18:05:34.602Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "€ 6,99 bezorging zaterdag, 21 november Of snelste bezorging morgen, 18 november. Bestel binnen 4 u 54 m | € 6,99 bezorging zaterdag, 21 november Of snelste bezorging morgen, 18 november. Bestel binnen 4 u 54 m | Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-17T18:05:34.602Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B0FG2S7TXT",
+      "shipping_checked_at": "2026-11-17T18:05:34.602Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase90",
+      "archive_path": "output/phase90/product_checks_amazon_de.json",
+      "independent_evidence_url": null,
+      "independent_evidence_title": null,
+      "independent_evidence_checked_at": null,
+      "independent_evidence_scope": null,
+      "priority": 6,
+      "shipping_evidence_description": "€ 6,99 bezorging zaterdag, 21 november Of snelste bezorging morgen, 18 november. Bestel binnen 4 u 54 m | € 6,99 bezorging zaterdag, 21 november Of snelste bezorging morgen, 18 november. Bestel binnen 4 u 54 m | Bezorgen in Nederland",
+      "listing_observed_at": "2026-11-17T18:05:34.602Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase90",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-17T18:05:34.602Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase90/product_checks_amazon_de.json",
+            "checked_at": "2026-11-17T18:05:34.602Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€ 6,99 bezorging zaterdag, 21 november Of snelste bezorging morgen, 18 november. Bestel binnen 4 u 54 m | € 6,99 bezorging zaterdag, 21 november Of snelste bezorging morgen, 18 november. Bestel binnen 4 u 54 m | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Ventilatorhuis met handstarter (part number in title)"
+    }
+  ]
+}

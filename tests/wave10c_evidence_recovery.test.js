@@ -276,7 +276,24 @@ test('Wave 10C §6: the overlay evidence review flags a gap and suspends only wh
     independent_evidence_checked_at: '2026-12-01T00:00:00Z',
     delivery_destination_context: 'MARKETPLACE_DEFAULT_ONLY'
   });
-  assert.equal(noDestination.reason, 'NL_DESTINATION_NOT_EVIDENCED');
+  // Wave 10T — amazon.nl is deliverable in NL by LOCAL_MARKETPLACE_DEFAULT; a
+  // missing destination is no longer an evidence gap by itself.
+  assert.equal(noDestination.outcome, OVERLAY_EVIDENCE_OUTCOMES.FULLY_PROVEN);
+  assert.equal(noDestination.reason, null);
+
+  const refusedOverlay = reviewOverlayOfferEvidence({
+    part_number: '11230302016',
+    asin: 'B0NL000001',
+    marketplace: 'amazon.nl',
+    status: 'ACTIVE',
+    independent_evidence_url: 'https://www.gardenhirespares.co.uk/filter.html',
+    independent_evidence_scope: 'ASIN_PART_RELATION',
+    independent_evidence_checked_at: '2026-12-01T00:00:00Z',
+    delivery_destination_context: 'MARKETPLACE_DEFAULT_ONLY',
+    delivery_evidence: 'Dit item kan niet worden verzonden naar jouw geselecteerde bezorglocatie.'
+  });
+  assert.equal(refusedOverlay.outcome, OVERLAY_EVIDENCE_OUTCOMES.SUSPEND_AS_VERIFIED_BUY_LINK);
+  assert.equal(refusedOverlay.reason, 'NL_DELIVERY_REFUSED');
 
   const proven = reviewOverlayOfferEvidence({
     part_number: '11230302016',
@@ -301,7 +318,10 @@ test('Wave 10C §6: the overlay evidence review flags a gap and suspends only wh
     ships_to_de: true,
     last_shipping_verified_de: '2026-12-01T00:00:00Z'
   });
-  assert.equal(german.outcome, OVERLAY_EVIDENCE_OUTCOMES.FULLY_PROVEN, 'a German delivery offer needs no Dutch shipping');
+  // Wave 10T: the German local proof does not prove cross-border NL delivery;
+  // an amazon.de offer on the NL page still needs its own recorded NL proof.
+  assert.equal(german.outcome, OVERLAY_EVIDENCE_OUTCOMES.SUSPEND_AS_VERIFIED_BUY_LINK);
+  assert.equal(german.reason, 'NL_DESTINATION_NOT_EVIDENCED');
 
   assert.equal(shouldSuspendOverlayOffer({ marketplace: 'amazon.nl', status: 'ACTIVE' }, {}).suspend, false);
   assert.equal(shouldSuspendOverlayOffer({ marketplace: 'amazon.nl', status: 'ACTIVE' }, { AMAZON_OVERLAY_EVIDENCE_ENFORCEMENT: 'true' }).suspend, true);

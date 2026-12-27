@@ -1,0 +1,1267 @@
+{
+  "schema_version": "1.0.0",
+  "phase": "WAVE10T",
+  "approval_id": "WAVE10T-OWNER-RELEASE-2026-12-27-R215",
+  "released_by": "Wave 10T — Amazon Mass Activation & German Delivery Recovery",
+  "released_at": "2026-12-27T12:36:36.262Z",
+  "instruction": "Bounded owner release of max 15 candidates from the full evidence archive under the owner policy Amazon Local Delivery First (LOCAL_MARKETPLACE_DEFAULT). Every candidate is re-evaluated by the central evaluateAmazonCandidate() and runReleasedActivation() at apply time; full archive source fields are preserved.",
+  "policy": "AMAZON_LOCAL_DELIVERY_FIRST_LOCAL_MARKETPLACE_DEFAULT",
+  "delivery_policy_version": "WAVE10T-LOCAL-MARKETPLACE-FIRST-2026-12-27",
+  "evidence_rules_version": "PHASE116-2026-12-14",
+  "matching_policy_version": "WAVE10R-PRACTICAL-MATCHING-V2",
+  "max_candidates": 15,
+  "selection_summary": {
+    "candidates": 15,
+    "categories": {
+      "EXTRA_OFFER": 15
+    }
+  },
+  "candidates": [
+    {
+      "part_number": "11381602010",
+      "asin": "B0DC6N1JCV",
+      "marketplace": "amazon.nl",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "Für Stihl MS361 Kupplung, Für Stihl MS391 MS311, 1138 160 2010",
+      "brand": "Gubeter",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "11381602010",
+      "searched_part_number": "11381602010",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "Machines waarvoor dit onderdeel geschikt is Stihl MS 362 kettingzaag. Voor Stihl MS 441 kettingzaag. voor Stihl MS362 & C voor Stihl MS441 C voor Stihl MS441 CM Voor Stihl MS441 CM- RVWZ Stihl MS441 C-MRZ Stihl MS441 CMVWZ voor Stihl MS441 C-MW voor Stihl MS441 C-MZ Stihl MS441 CQ Stihl MS441 CQ Z Stihl MS441 RVWZ Stihl MS441 RZ Stihl MS441 VWZ voor Stihl MS441 W Stihl MS441 Z",
+      "bullets": [
+        "【REMPLACER LE PIÈCE】 : 1138 160 2010",
+        "【Grote compatibiliteit】: voor Stihl MS391 MS311",
+        "【CE QUE VOUS OBTENEZ】: 1 * Voor Koppeling Voor Stihl MS361, 1 * Voor Geïntegreerde Passieve Transmissie Voor Stihl MS290, 1 * Voor Wielen (lager) Voor Stihl MS180 10 * 13 * 10,1 * Voor Rondle Bescherming Voor Stihl MS180, 1 * Voor Split Koppeling ring voor husq Varna 365 CN:",
+        "【Opmerking】 : het is pargnez-vous les tracas des retours et des échanges and revérifiant le numéro de modèle et le numéro de pièce de votre motor avant de commander van de pièces.",
+        "【WINDSERST】 Het is een goed idee als je een goede keuze hebt, als je een goede keuze maakt, s'il se casse, s'il est endommagé lors de l'expédition, or même si you changez d'avis, faites-le nous savoir et nous en occupperons snel dement!"
+      ],
+      "checked_at": "2026-11-16T22:52:11.012Z",
+      "delivery_status": "UNKNOWN",
+      "delivery_evidence": "GRATIS bezorging donderdag, 19 november bij je eerste bestelling Of snelste bezorging morgen, 17 november. Bestel binnen 3 u 42 m | GRATIS bezorging donderdag, 19 november bij je eerste bestelling Of snelste bezorging morgen, 17 november. Bestel binnen 3 u 42 m | Bezorgen aan NL",
+      "delivery_reason": "NL_DESTINATION_NOT_EVIDENCED",
+      "delivery_destination_context": "MARKETPLACE_DEFAULT_ONLY",
+      "delivery_evidence_date": "2026-11-16T18:32:06.938Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": null,
+      "ships_to_de": null,
+      "shipping_evidence_url": null,
+      "shipping_checked_at": null,
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase89",
+      "archive_path": "output/phase89/product_checks_amazon_de.json",
+      "independent_evidence_url": "https://www.gardenhirespares.co.uk/st1138-160-2010-genuine-stihl-ms362-ms441-clutch-1138-160-2010.html",
+      "independent_evidence_title": "GHS_STIHL_PRIMARY",
+      "independent_evidence_checked_at": "2026-10-30T23:20:00.000Z",
+      "independent_evidence_scope": "PART_ONLY",
+      "priority": 6,
+      "listing_observed_at": "2026-11-16T22:52:11.012Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase89",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-16T22:52:11.012Z"
+        },
+        "fields": [
+          {
+            "field": "product_title",
+            "source": "ARCHIVE_ASIN_OBSERVATION",
+            "archive": "output/phase89/product_checks_amazon_de.json",
+            "checked_at": "2026-11-16T22:52:11.012Z",
+            "reason": "SAME_ASIN_TITLE_NAMES_EXACT_PART_NUMBER"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Koppeling (part number in title)"
+    },
+    {
+      "part_number": "11381602010",
+      "asin": "B0H6C3TMFS",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "Kupplungsset für Kettensäge 1138 160 2010 3/8-7T Kompatibel mit Stihl MS311 MS391",
+      "brand": "AS Axis Spindleon",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "11381602010",
+      "searched_part_number": "11381602010",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "Productbeschrijving Package 1 x Kupplungstrommel 1 x Kupplungssatz 1 x Nadellager 1 x Kupplungsscheibe",
+      "bullets": [
+        "Kupplungsersatz für Kettensägen: Kompatibel mit Stihl MS311, Kompatibel mit Stihl MS391. Passend zur Spezifikation 1138 160 2010 mit 3/8 7T Ritzel für ruhigen Kettenlauf.",
+        "Referenz 1138 160 2010: Entspricht der Nummer und erleichtert Teilefindung sowie Wartung. Einsetzen bei Rutschen, Rupfen oder Hitzespuren, um sauberes Einkuppeln wiederherzustellen.",
+        "3/8-7T Kupplungseinheit: Überträgt Motorleistung über ein 7‑Zahn Sternritzel auf die Kette. Unterstützt Standard 3/8 Teilung für Brennholz, Baumpflege, leichtes Sägen und Hofarbeit.",
+        "Stahlbau und Passung: Präzisionsbearbeitete Trommel und Nabe aus Kohlenstoffstahl für gleichmäßigen Sitz. Abgestimmt auf Kurbelwellen von Sägen Kompatibel mit Stihl MS311 MS391 für stabile Rotation.",
+        "Wartung und Einsatz: Ideal für saisonale Checks und Reparaturen an Geräten für Haus, Hof und Landschaftspflege. Sanftes Einkuppeln unterstützt effizientes Schneiden bei Sturmaufarbeitung und Holzverarbeitung."
+      ],
+      "checked_at": "2026-11-16T22:52:09.291Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "€ 6,99 bezorging vrijdag, 20 november. Bestel binnen 7 m | € 6,99 bezorging vrijdag, 20 november. Bestel binnen 7 m | Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-16T22:52:09.291Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B0H6C3TMFS",
+      "shipping_checked_at": "2026-11-16T22:52:09.291Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase89",
+      "archive_path": "output/phase89/product_checks_amazon_de.json",
+      "independent_evidence_url": "https://www.gardenhirespares.co.uk/st1138-160-2010-genuine-stihl-ms362-ms441-clutch-1138-160-2010.html",
+      "independent_evidence_title": "GHS_STIHL_PRIMARY",
+      "independent_evidence_checked_at": "2026-10-30T23:20:00.000Z",
+      "independent_evidence_scope": "PART_ONLY",
+      "priority": 6,
+      "shipping_evidence_description": "€ 6,99 bezorging vrijdag, 20 november. Bestel binnen 7 m | € 6,99 bezorging vrijdag, 20 november. Bestel binnen 7 m | Bezorgen in Nederland",
+      "listing_observed_at": "2026-11-16T22:52:09.291Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase89",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-16T22:52:09.291Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase89/product_checks_amazon_de.json",
+            "checked_at": "2026-11-16T22:52:09.291Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€ 6,99 bezorging vrijdag, 20 november. Bestel binnen 7 m | € 6,99 bezorging vrijdag, 20 november. Bestel binnen 7 m | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Koppeling (part number in title)"
+    },
+    {
+      "part_number": "42281602000",
+      "asin": "B0GCQW12Z9",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "Kupplung passend for HS45 HS52 4228-160-2000",
+      "brand": "UZZSYCNLJ",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "42281602000",
+      "searched_part_number": "42281602000",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "Verpackungsmenge: 1 Stück",
+      "bullets": [
+        "Sensibles Ansprechverhalten, schneller Start/Stopp",
+        "Verschleißfest und hitzebeständig, geeignet für hochfrequente Arbeitsbedingungen",
+        "Stabile Drehmomentübertragung und reibungslose Kraftübertragung",
+        "Kompakte Bauweise, hohe Installationsflexibilität",
+        "Staub- und schmutzabweisend, geeignet für den Außenbereich"
+      ],
+      "checked_at": "2026-11-16T22:51:58.142Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "€ 7,56 bezorging 5 - 7 december. Gegevens | € 7,56 bezorging 5 - 7 december. Gegevens | Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-16T22:51:58.142Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B0GCQW12Z9",
+      "shipping_checked_at": "2026-11-16T22:51:58.142Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase89",
+      "archive_path": "output/phase89/product_checks_amazon_de.json",
+      "independent_evidence_url": "https://www.gardenhirespares.co.uk/4228-160-2000-genuine-stihl-clutch.html",
+      "independent_evidence_title": "GHS_STIHL_PRIMARY",
+      "independent_evidence_checked_at": "2026-10-30T23:20:00.000Z",
+      "independent_evidence_scope": "PART_ONLY",
+      "priority": 6,
+      "shipping_evidence_description": "€ 7,56 bezorging 5 - 7 december. Gegevens | € 7,56 bezorging 5 - 7 december. Gegevens | Bezorgen in Nederland",
+      "listing_observed_at": "2026-11-16T22:51:58.142Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase89",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-16T22:51:58.142Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase89/product_checks_amazon_de.json",
+            "checked_at": "2026-11-16T22:51:58.142Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€ 7,56 bezorging 5 - 7 december. Gegevens | € 7,56 bezorging 5 - 7 december. Gegevens | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Koppeling (part number in title)"
+    },
+    {
+      "part_number": "42281602000",
+      "asin": "B0FHFCQDLH",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "Ersatzkupplung passend for HS45 HS52 42281602000 Motorteile",
+      "brand": "HUTJWYN",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "42281602000",
+      "searched_part_number": "42281602000",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "",
+      "bullets": [],
+      "checked_at": "2026-11-16T22:51:55.231Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "GRATIS bezorging 10 - 17 december. Gegevens | GRATIS bezorging 10 - 17 december. Gegevens | Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-16T22:51:55.231Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B0FHFCQDLH",
+      "shipping_checked_at": "2026-11-16T22:51:55.231Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase89",
+      "archive_path": "output/phase89/product_checks_amazon_de.json",
+      "independent_evidence_url": "https://www.gardenhirespares.co.uk/4228-160-2000-genuine-stihl-clutch.html",
+      "independent_evidence_title": "GHS_STIHL_PRIMARY",
+      "independent_evidence_checked_at": "2026-10-30T23:20:00.000Z",
+      "independent_evidence_scope": "PART_ONLY",
+      "priority": 6,
+      "shipping_evidence_description": "GRATIS bezorging 10 - 17 december. Gegevens | GRATIS bezorging 10 - 17 december. Gegevens | Bezorgen in Nederland",
+      "listing_observed_at": "2026-11-16T22:51:55.231Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase89",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-16T22:51:55.231Z"
+        },
+        "fields": [
+          {
+            "field": "product_title",
+            "source": "ARCHIVE_ASIN_OBSERVATION",
+            "archive": "output/phase89/product_checks_amazon_de.json",
+            "checked_at": "2026-11-16T22:51:55.231Z",
+            "reason": "SAME_ASIN_TITLE_NAMES_EXACT_PART_NUMBER"
+          },
+          {
+            "field": "brand",
+            "source": "ARCHIVE_BYLINE",
+            "archive": "output/phase89/product_checks_amazon_de.json",
+            "checked_at": "2026-11-16T22:51:55.231Z",
+            "value": "HUTJWYN",
+            "snippet": null
+          },
+          {
+            "field": "ships_to_nl",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase89/product_checks_amazon_de.json",
+            "checked_at": "2026-11-16T22:51:55.231Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "GRATIS bezorging 10 - 17 december. Gegevens | GRATIS bezorging 10 - 17 december. Gegevens | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Koppeling (part number in title)"
+    },
+    {
+      "part_number": "42281602000",
+      "asin": "B0HFRM35YN",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "Heckenscherenkupplung for Sti HS45 HS52 4228-160-2000 1St",
+      "brand": "ITSHBHEN",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "42281602000",
+      "searched_part_number": "42281602000",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "",
+      "bullets": [],
+      "checked_at": "2026-11-16T22:51:53.019Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "€ 7,56 bezorging 9 - 16 december. Gegevens | € 7,56 bezorging 9 - 16 december. Gegevens | Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-16T22:51:53.019Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B0HFRM35YN",
+      "shipping_checked_at": "2026-11-16T22:51:53.019Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase89",
+      "archive_path": "output/phase89/product_checks_amazon_de.json",
+      "independent_evidence_url": "https://www.gardenhirespares.co.uk/4228-160-2000-genuine-stihl-clutch.html",
+      "independent_evidence_title": "GHS_STIHL_PRIMARY",
+      "independent_evidence_checked_at": "2026-10-30T23:20:00.000Z",
+      "independent_evidence_scope": "PART_ONLY",
+      "priority": 6,
+      "shipping_evidence_description": "€ 7,56 bezorging 9 - 16 december. Gegevens | € 7,56 bezorging 9 - 16 december. Gegevens | Bezorgen in Nederland",
+      "listing_observed_at": "2026-11-16T22:51:53.019Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase89",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-16T22:51:53.019Z"
+        },
+        "fields": [
+          {
+            "field": "product_title",
+            "source": "ARCHIVE_ASIN_OBSERVATION",
+            "archive": "output/phase89/product_checks_amazon_de.json",
+            "checked_at": "2026-11-16T22:51:53.019Z",
+            "reason": "SAME_ASIN_TITLE_NAMES_EXACT_PART_NUMBER"
+          },
+          {
+            "field": "brand",
+            "source": "ARCHIVE_BYLINE",
+            "archive": "output/phase89/product_checks_amazon_de.json",
+            "checked_at": "2026-11-16T22:51:53.019Z",
+            "value": "ITSHBHEN",
+            "snippet": null
+          },
+          {
+            "field": "ships_to_nl",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase89/product_checks_amazon_de.json",
+            "checked_at": "2026-11-16T22:51:53.019Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€ 7,56 bezorging 9 - 16 december. Gegevens | € 7,56 bezorging 9 - 16 december. Gegevens | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Koppeling (part number in title)"
+    },
+    {
+      "part_number": "42281200610",
+      "asin": "B0H8GY5FBJ",
+      "marketplace": "amazon.nl",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "Carb Moteur C1Q-S278 Vergaser Für ZAMA Für Stihl HS45 2-MIX FS38 4228-120-0610 Vergaserzubehör",
+      "brand": "Generisch",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "42281200610",
+      "searched_part_number": "42281200610",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "",
+      "bullets": [],
+      "checked_at": "2026-11-16T22:51:52.520Z",
+      "delivery_status": "UNKNOWN",
+      "delivery_evidence": null,
+      "delivery_reason": "NO_DELIVERY_FACT",
+      "delivery_destination_context": null,
+      "delivery_evidence_date": "2026-11-16T13:18:05.835Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": null,
+      "ships_to_de": null,
+      "shipping_evidence_url": null,
+      "shipping_checked_at": null,
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase89",
+      "archive_path": "output/phase89/product_checks_amazon_de.json",
+      "independent_evidence_url": "https://www.gardenhirespares.co.uk/st4228-120-0610-genuine-stihl-hs45-2-mix-carburettor-c1q-s278-4228-120-0610.html",
+      "independent_evidence_title": "GHS_STIHL_PRIMARY",
+      "independent_evidence_checked_at": "2026-10-30T23:20:00.000Z",
+      "independent_evidence_scope": "PART_ONLY",
+      "priority": 6,
+      "listing_observed_at": "2026-11-16T22:51:52.520Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase89",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-16T22:51:52.520Z"
+        },
+        "fields": [
+          {
+            "field": "product_title",
+            "source": "ARCHIVE_ASIN_OBSERVATION",
+            "archive": "output/phase89/product_checks_amazon_de.json",
+            "checked_at": "2026-11-16T22:51:52.520Z",
+            "reason": "SAME_ASIN_TITLE_NAMES_EXACT_PART_NUMBER"
+          },
+          {
+            "field": "brand",
+            "source": "ARCHIVE_BYLINE",
+            "archive": "output/phase89/product_checks_amazon_de.json",
+            "checked_at": "2026-11-16T22:51:52.520Z",
+            "value": "Generisch",
+            "snippet": null
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Carburateur C1Q-S278C (part number in title)"
+    },
+    {
+      "part_number": "42281200610",
+      "asin": "B0H8GY5FBJ",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "Carb Moteur C1Q-S278 Vergaser Für ZAMA Für Stihl HS45 2-MIX FS38 4228-120-0610 Vergaserzubehör",
+      "brand": "Generisch",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "42281200610",
+      "searched_part_number": "42281200610",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "Ausstattung: - Für ZAMA C1Q-S278 Für Stihl HS45 2-MIX FS38 2-MIX 4228-120-0610. Spezifikationen: Artikeltyp: Vergaser-Vergaser Material: Metall Farbe: Silber Besonderheit: Dieser Vergaser liefert nicht nur eine hervorragende Leistung, sondern reduziert auch effektiv den Benzinverbrauch. Es sorgt für eine effiziente und stabile Kraftstoffversorgung des Generators, optimiert die Verbrennungseffizienz und verbessert die Kraftstoffausnutzung. Dieser aus Metall gefertigte Vergaser bietet überragende Haltbarkeit und Stabilität. Die Aluminiumlegierung ist nicht nur leicht, sondern zeichnet sich auch durch eine hervorragende Widerstandsfähigkeit und mechanische Festigkeit aus, sodass sie rauen Umgebungen und Arbeitsbedingungen standhält. Aufgrund seines einfachen Aufbaus sind Installation und Verw",
+      "bullets": [
+        "C1Q-S278 Vergaser für ZAMA C1Q-S278 für Stihl HS45 2-MIX FS38 2-MIX 4228-120-0610",
+        "Der Vergaser besteht aus hitze- und verschleißbeständigen Metallmaterialien, die eine hohe Zuverlässigkeit und eine lange Lebensdauer gewährleisten und einen zuverlässigen Einsatz gewährleisten. Es mischt Kraftstoff und Luft effektiv für einen reibungslosen Motorbetrieb und verhindert Ölmangel und Ölüberlauf.",
+        "Einfache Installation: Der Vergaser ist in ausgezeichnetem Betriebszustand und kann ohne komplexe Werkzeuge direkt durch alte oder beschädigte Teile ersetzt werden, was die Installation vereinfacht und Ihnen Zeit und Mühe spart.",
+        "Er zeichnet sich durch hohe Zuverlässigkeit aus und ist auch bei langfristiger Nutzung alterungs- und ausfallbeständig. Selbst in älteren Fahrzeugen und Baumaschinen behält er seine einwandfreie Funktion.",
+        "Der Austausch alter oder defekter Vergaser stellt sofort das durch Kraftstoffzufuhrprobleme verlorene Drehmoment im unteren Drehzahlbereich und die Leistung bei hohen Drehzahlen wieder her. Das Ergebnis ist eine sanftere und kraftvollere Beschleunigung – und damit ein Fahrvergnügen der Extraklasse."
+      ],
+      "checked_at": "2026-11-16T22:51:52.520Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "€ 3,99 bezorging 8 - 15 december. Gegevens | € 3,99 bezorging 8 - 15 december. Gegevens | Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-16T22:51:52.520Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B0H8GY5FBJ",
+      "shipping_checked_at": "2026-11-16T22:51:52.520Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase89",
+      "archive_path": "output/phase89/product_checks_amazon_de.json",
+      "independent_evidence_url": "https://www.gardenhirespares.co.uk/st4228-120-0610-genuine-stihl-hs45-2-mix-carburettor-c1q-s278-4228-120-0610.html",
+      "independent_evidence_title": "GHS_STIHL_PRIMARY",
+      "independent_evidence_checked_at": "2026-10-30T23:20:00.000Z",
+      "independent_evidence_scope": "PART_ONLY",
+      "priority": 6,
+      "shipping_evidence_description": "€ 3,99 bezorging 8 - 15 december. Gegevens | € 3,99 bezorging 8 - 15 december. Gegevens | Bezorgen in Nederland",
+      "listing_observed_at": "2026-11-16T22:51:52.520Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase89",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-16T22:51:52.520Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase89/product_checks_amazon_de.json",
+            "checked_at": "2026-11-16T22:51:52.520Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€ 3,99 bezorging 8 - 15 december. Gegevens | € 3,99 bezorging 8 - 15 december. Gegevens | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Carburateur C1Q-S278C (part number in title)"
+    },
+    {
+      "part_number": "42281200610",
+      "asin": "B0H2NZBPY9",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "Carb Moteur C1Q-S278 Vergaser Für ZAMA Für Stihl HS45 2-MIX FS38 4228-120-0610 Vergaser Kit",
+      "brand": "Generisch",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "42281200610",
+      "searched_part_number": "42281200610",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "Ausstattung: - Für ZAMA C1Q-S278 Für Stihl HS45 2-MIX FS38 2-MIX 4228-120-0610. Spezifikationen: Artikeltyp: Vergaser-Vergaser Material: Metall Farbe: Silber Besonderheit: Dieser Vergaser liefert nicht nur eine hervorragende Leistung, sondern reduziert auch effektiv den Benzinverbrauch. Es sorgt für eine effiziente und stabile Kraftstoffversorgung des Generators, optimiert die Verbrennungseffizienz und verbessert die Kraftstoffausnutzung. Dieser aus Metall gefertigte Vergaser bietet überragende Haltbarkeit und Stabilität. Die Aluminiumlegierung ist nicht nur leicht, sondern zeichnet sich auch durch eine hervorragende Widerstandsfähigkeit und mechanische Festigkeit aus, sodass sie rauen Umgebungen und Arbeitsbedingungen standhält. Aufgrund seines einfachen Aufbaus sind Installation und Verw",
+      "bullets": [
+        "C1Q-S278 Vergaser für ZAMA C1Q-S278 für Stihl HS45 2-MIX FS38 2-MIX 4228-120-0610",
+        "Der Vergaser besteht aus hitze- und verschleißbeständigen Metallmaterialien, die eine hohe Zuverlässigkeit und eine lange Lebensdauer gewährleisten und einen zuverlässigen Einsatz gewährleisten. Es mischt Kraftstoff und Luft effektiv für einen reibungslosen Motorbetrieb und verhindert Ölmangel und Ölüberlauf.",
+        "Einfache Installation: Der Vergaser ist in ausgezeichnetem Betriebszustand und kann ohne komplexe Werkzeuge direkt durch alte oder beschädigte Teile ersetzt werden, was die Installation vereinfacht und Ihnen Zeit und Mühe spart.",
+        "Er zeichnet sich durch hohe Betriebsstabilität aus, ist unempfindlich gegenüber Störungen durch Sensorsignale und weniger anfällig für plötzliches Abwürgen, unruhigen Leerlauf und andere elektronische Steuerungsstörungen während der Fahrt.",
+        "Der Vergaser in Kraftfahrzeugen hat eine einfache und intuitive Struktur mit wenigen internen Bauteilen, was Reparaturen und die routinemäßige Wartung vereinfacht."
+      ],
+      "checked_at": "2026-11-16T22:51:50.202Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "€ 3,99 bezorging 8 - 15 december. Gegevens | € 3,99 bezorging 8 - 15 december. Gegevens | Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-16T22:51:50.202Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B0H2NZBPY9",
+      "shipping_checked_at": "2026-11-16T22:51:50.202Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase89",
+      "archive_path": "output/phase89/product_checks_amazon_de.json",
+      "independent_evidence_url": "https://www.gardenhirespares.co.uk/st4228-120-0610-genuine-stihl-hs45-2-mix-carburettor-c1q-s278-4228-120-0610.html",
+      "independent_evidence_title": "GHS_STIHL_PRIMARY",
+      "independent_evidence_checked_at": "2026-10-30T23:20:00.000Z",
+      "independent_evidence_scope": "PART_ONLY",
+      "priority": 6,
+      "shipping_evidence_description": "€ 3,99 bezorging 8 - 15 december. Gegevens | € 3,99 bezorging 8 - 15 december. Gegevens | Bezorgen in Nederland",
+      "listing_observed_at": "2026-11-16T22:51:50.202Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase89",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-16T22:51:50.202Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase89/product_checks_amazon_de.json",
+            "checked_at": "2026-11-16T22:51:50.202Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€ 3,99 bezorging 8 - 15 december. Gegevens | € 3,99 bezorging 8 - 15 december. Gegevens | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Carburateur C1Q-S278C (part number in title)"
+    },
+    {
+      "part_number": "42281200610",
+      "asin": "B0H21FN6TV",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "Carb Moteur C1Q-S278 Carburateur voor Zama voor Stihl HS45 2-MIX FS38 4228-120-0610 carburateur vervanging",
+      "brand": "Generisch",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "42281200610",
+      "searched_part_number": "42281200610",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "",
+      "bullets": [],
+      "checked_at": "2026-11-16T22:51:49.678Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "€ 3,88 bezorging 7 - 14 december. Gegevens | € 3,88 bezorging 7 - 14 december. Gegevens | Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-16T22:51:49.678Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B0H21FN6TV",
+      "shipping_checked_at": "2026-11-16T22:51:49.678Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase89",
+      "archive_path": "output/phase89/product_checks_amazon_de.json",
+      "independent_evidence_url": "https://www.gardenhirespares.co.uk/st4228-120-0610-genuine-stihl-hs45-2-mix-carburettor-c1q-s278-4228-120-0610.html",
+      "independent_evidence_title": "GHS_STIHL_PRIMARY",
+      "independent_evidence_checked_at": "2026-10-30T23:20:00.000Z",
+      "independent_evidence_scope": "PART_ONLY",
+      "priority": 6,
+      "shipping_evidence_description": "€ 3,88 bezorging 7 - 14 december. Gegevens | € 3,88 bezorging 7 - 14 december. Gegevens | Bezorgen in Nederland",
+      "listing_observed_at": "2026-11-16T22:51:49.678Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase89",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-16T22:51:49.678Z"
+        },
+        "fields": [
+          {
+            "field": "product_title",
+            "source": "ARCHIVE_ASIN_OBSERVATION",
+            "archive": "output/phase89/product_checks_amazon_de.json",
+            "checked_at": "2026-11-16T22:51:49.678Z",
+            "reason": "SAME_ASIN_TITLE_NAMES_EXACT_PART_NUMBER"
+          },
+          {
+            "field": "brand",
+            "source": "ARCHIVE_BYLINE",
+            "archive": "output/phase89/product_checks_amazon_de.json",
+            "checked_at": "2026-11-16T22:51:49.678Z",
+            "value": "Generisch",
+            "snippet": null
+          },
+          {
+            "field": "ships_to_nl",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase89/product_checks_amazon_de.json",
+            "checked_at": "2026-11-16T22:51:49.678Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€ 3,88 bezorging 7 - 14 december. Gegevens | € 3,88 bezorging 7 - 14 december. Gegevens | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Carburateur C1Q-S278C (part number in title)"
+    },
+    {
+      "part_number": "42280801800",
+      "asin": "B0FV7Z1LXW",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "Rückstoßstarterbaugruppe for ST-HL HS45 SH-45 HS52 42280801800",
+      "brand": "WPOMHRNZQ",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "42280801800",
+      "searched_part_number": "42280801800",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "Beachten: 1. Aufgrund manueller Messung kann die Größe um 1-3 mm von der angegebenen Größe abweichen. Bitte überprüfen Sie die Größe vor dem Kauf sorgfältig. 2. Bitte überprüfen Sie Ihre Größe und Teilenummer. Seien Sie vor dem Kauf vorsichtig. ========== Hochgefährliche Chemikalie: Keine",
+      "bullets": [
+        "Hergestellt aus hochwertigen Materialien, langlebig und praktisch",
+        "Exquisit und exquisit, bestens abgestimmt auf die Originalausstattung",
+        "Robust und langlebig, lange Lebensdauer",
+        "Einfach zu installieren und zuverlässig im Einsatz",
+        "Jedes Produkt wird vor Verlassen des Werks einer Qualitätskontrolle unterzogen"
+      ],
+      "checked_at": "2026-11-16T22:51:38.754Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "€ 7,56 bezorging 1 - 17 december. Gegevens | € 7,56 bezorging 1 - 17 december. Gegevens | Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-16T22:51:38.754Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B0FV7Z1LXW",
+      "shipping_checked_at": "2026-11-16T22:51:38.754Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase89",
+      "archive_path": "output/phase89/product_checks_amazon_de.json",
+      "independent_evidence_url": "https://www.gardenhirespares.co.uk/st4228-080-1800-genuine-stihl-hs45-fan-housing-4228-080-1800.html",
+      "independent_evidence_title": "GHS_STIHL_PRIMARY",
+      "independent_evidence_checked_at": "2026-10-30T23:20:00.000Z",
+      "independent_evidence_scope": "PART_ONLY",
+      "priority": 6,
+      "shipping_evidence_description": "€ 7,56 bezorging 1 - 17 december. Gegevens | € 7,56 bezorging 1 - 17 december. Gegevens | Bezorgen in Nederland",
+      "listing_observed_at": "2026-11-16T22:51:38.754Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase89",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-16T22:51:38.754Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase89/product_checks_amazon_de.json",
+            "checked_at": "2026-11-16T22:51:38.754Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€ 7,56 bezorging 1 - 17 december. Gegevens | € 7,56 bezorging 1 - 17 december. Gegevens | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Ventilatorhuis (part number in title)"
+    },
+    {
+      "part_number": "42280801800",
+      "asin": "B0GR5RRWTD",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "Rückstoß-Stater-Baugruppe for Stih HS45 SH45 HS52 42280801800",
+      "brand": "ADEC5SDA",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "42280801800",
+      "searched_part_number": "42280801800",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "Rückstoß-Stater-Baugruppe for Stih HS45 SH45 HS52 42280801800 Spezifikation: Für Stih HS45 SH45 HS52 42280801800 Hochbedenkliche Chemikalie: Keine Herkunft: China Modellnummer: for Stih HS45 SH45 HS52 Material: Kunststoff",
+      "bullets": [
+        "Präzise Übereinstimmung mit den Originalspezifikationen",
+        "Hochfeste Rückprallfeder, langlebig und zuverlässig",
+        "Hochwertige technische Hülle, stoß- und temperaturbeständig",
+        "Sorgen Sie for einen reibungslosen und mühelosen Start",
+        "Bequemer Austausch und Wiederherstellung der Geräteleistung"
+      ],
+      "checked_at": "2026-11-16T22:51:38.270Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "GRATIS bezorging 10 - 17 december. Gegevens | GRATIS bezorging 10 - 17 december. Gegevens | Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-16T22:51:38.270Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B0GR5RRWTD",
+      "shipping_checked_at": "2026-11-16T22:51:38.270Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase89",
+      "archive_path": "output/phase89/product_checks_amazon_de.json",
+      "independent_evidence_url": "https://www.gardenhirespares.co.uk/st4228-080-1800-genuine-stihl-hs45-fan-housing-4228-080-1800.html",
+      "independent_evidence_title": "GHS_STIHL_PRIMARY",
+      "independent_evidence_checked_at": "2026-10-30T23:20:00.000Z",
+      "independent_evidence_scope": "PART_ONLY",
+      "priority": 6,
+      "shipping_evidence_description": "GRATIS bezorging 10 - 17 december. Gegevens | GRATIS bezorging 10 - 17 december. Gegevens | Bezorgen in Nederland",
+      "listing_observed_at": "2026-11-16T22:51:38.270Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase89",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-16T22:51:38.270Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase89/product_checks_amazon_de.json",
+            "checked_at": "2026-11-16T22:51:38.270Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "GRATIS bezorging 10 - 17 december. Gegevens | GRATIS bezorging 10 - 17 december. Gegevens | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Ventilatorhuis (part number in title)"
+    },
+    {
+      "part_number": "11237912805",
+      "asin": "B07FSJFR4N",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "ISE Ersatzkantpuffer für Stihl MS250 Kettensägen Ersetzt Teilenummern: 1123 791 2805",
+      "brand": "Caps ISE",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "11237912805",
+      "searched_part_number": "11237912805",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "Ersatz-Ringpuffer für Stihl Kettensägen. Ersetzt Teilenummern: 1123 791 2805. Passend für Modelle: Stihl 021, 023, 025, MS250, MS250 C, MS230, MS230 C, MS210, MS210 C, 029, 039, MS290, MS310, MS390.",
+      "bullets": [
+        "Ersatz-Gelenkpuffer für Stihl Kettensägen.",
+        "Ersetzt Teilenummern: 1123 791 2805.",
+        "Passend für Modelle: Stihl 021, 023, 025, MS250, MS250 C, MS230, MS230 C, MS210, MS210 C, 029, 039, MS290, MS310, MS390."
+      ],
+      "checked_at": "2026-11-16T22:51:27.722Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-16T22:51:27.722Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B07FSJFR4N",
+      "shipping_checked_at": "2026-11-16T22:51:27.722Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase89",
+      "archive_path": "output/phase89/product_checks_amazon_de.json",
+      "independent_evidence_url": "https://www.gardenhirespares.co.uk/genuine-stihl-ms310-g-handle-housing.html",
+      "independent_evidence_title": "GHS_STIHL_PRIMARY",
+      "independent_evidence_checked_at": "2026-10-30T21:04:55.340Z",
+      "independent_evidence_scope": "PART_ONLY",
+      "priority": 6,
+      "shipping_evidence_description": "Bezorgen in Nederland",
+      "listing_observed_at": "2026-11-16T22:51:27.722Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase89",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-16T22:51:27.722Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase89/product_checks_amazon_de.json",
+            "checked_at": "2026-11-16T22:51:27.722Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "Bezorgen in Nederland"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Ringdemper (part number in title)"
+    },
+    {
+      "part_number": "11237909900",
+      "asin": "B0H3C6LZ4W",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "cyclingcolors Vibrationsdämpfer Silentblock kompatibel mit Stihl 021 023 025 029 039 MS210 MS230 MS250 MS290 MS310 MS390 – Originalreferenz 1123 790 9900",
+      "brand": "cyclingcolors",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "11237909900",
+      "searched_part_number": "11237909900",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "",
+      "bullets": [],
+      "checked_at": "2026-11-16T22:51:24.628Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "€ 5,95 bezorging 11 - 30 december. Bestel binnen 7 u 8 m. Gegevens | € 5,95 bezorging 11 - 30 december. Bestel binnen 7 u 8 m. Gegevens | Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-16T22:51:24.628Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B0H3C6LZ4W",
+      "shipping_checked_at": "2026-11-16T22:51:24.628Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase89",
+      "archive_path": "output/phase89/product_checks_amazon_de.json",
+      "independent_evidence_url": "https://www.gardenhirespares.co.uk/genuine-stihl-ms310-g-handle-housing.html",
+      "independent_evidence_title": "GHS_STIHL_PRIMARY",
+      "independent_evidence_checked_at": "2026-10-30T21:04:55.340Z",
+      "independent_evidence_scope": "PART_ONLY",
+      "priority": 6,
+      "shipping_evidence_description": "€ 5,95 bezorging 11 - 30 december. Bestel binnen 7 u 8 m. Gegevens | € 5,95 bezorging 11 - 30 december. Bestel binnen 7 u 8 m. Gegevens | Bezorgen in Nederland",
+      "listing_observed_at": "2026-11-16T22:51:24.628Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase89",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-16T22:51:24.628Z"
+        },
+        "fields": [
+          {
+            "field": "product_title",
+            "source": "ARCHIVE_ASIN_OBSERVATION",
+            "archive": "output/phase89/product_checks_amazon_de.json",
+            "checked_at": "2026-11-16T22:51:24.628Z",
+            "reason": "SAME_ASIN_TITLE_NAMES_EXACT_PART_NUMBER"
+          },
+          {
+            "field": "brand",
+            "source": "ARCHIVE_BYLINE",
+            "archive": "output/phase89/product_checks_amazon_de.json",
+            "checked_at": "2026-11-16T22:51:24.628Z",
+            "value": "cyclingcolors",
+            "snippet": null
+          },
+          {
+            "field": "ships_to_nl",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase89/product_checks_amazon_de.json",
+            "checked_at": "2026-11-16T22:51:24.628Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€ 5,95 bezorging 11 - 30 december. Bestel binnen 7 u 8 m. Gegevens | € 5,95 bezorging 11 - 30 december. Bestel binnen 7 u 8 m. Gegevens | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Ringdemper (part number in title)"
+    },
+    {
+      "part_number": "00003505802",
+      "asin": "B0FH68Q221",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "SG Store Kettingzaag brandstoftankventilatie 0000 350 5802 compatibel met STIHL MS150T MS192T MS194T MS250 MS200T MS201T",
+      "brand": "",
+      "brand_source": null,
+      "brand_evidence_status": "MISSING",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "00003505802",
+      "searched_part_number": "00003505802",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "",
+      "bullets": [],
+      "checked_at": "2026-11-16T22:51:12.928Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "€ 6,99 bezorging vrijdag, 20 november Of snelste bezorging morgen, 17 november. Bestel binnen 8 m | € 6,99 bezorging vrijdag, 20 november Of snelste bezorging morgen, 17 november. Bestel binnen 8 m | Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-16T22:51:12.928Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B0FH68Q221",
+      "shipping_checked_at": "2026-11-16T22:51:12.928Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase89",
+      "archive_path": "output/phase89/product_checks_amazon_de.json",
+      "independent_evidence_url": "https://www.gardenhirespares.co.uk/genuine-stihl-ms310-g-handle-housing.html",
+      "independent_evidence_title": "GHS_STIHL_PRIMARY",
+      "independent_evidence_checked_at": "2026-10-30T21:04:55.340Z",
+      "independent_evidence_scope": "PART_ONLY",
+      "priority": 6,
+      "shipping_evidence_description": "€ 6,99 bezorging vrijdag, 20 november Of snelste bezorging morgen, 17 november. Bestel binnen 8 m | € 6,99 bezorging vrijdag, 20 november Of snelste bezorging morgen, 17 november. Bestel binnen 8 m | Bezorgen in Nederland",
+      "listing_observed_at": "2026-11-16T22:51:12.928Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase89",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-16T22:51:12.928Z"
+        },
+        "fields": [
+          {
+            "field": "product_title",
+            "source": "ARCHIVE_ASIN_OBSERVATION",
+            "archive": "output/phase89/product_checks_amazon_de.json",
+            "checked_at": "2026-11-16T22:51:12.928Z",
+            "reason": "SAME_ASIN_TITLE_NAMES_EXACT_PART_NUMBER"
+          },
+          {
+            "field": "ships_to_nl",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase89/product_checks_amazon_de.json",
+            "checked_at": "2026-11-16T22:51:12.928Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€ 6,99 bezorging vrijdag, 20 november Of snelste bezorging morgen, 17 november. Bestel binnen 8 m | € 6,99 bezorging vrijdag, 20 november Of snelste bezorging morgen, 17 november. Bestel binnen 8 m | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Tankontluchting (part number in title)"
+    },
+    {
+      "part_number": "11307914901",
+      "asin": "B07SC9X394",
+      "marketplace": "amazon.nl",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "Lenker mit Puffer 1130 791 4901 für STIHL MS170 180 017 018",
+      "brand": "QHALEN",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "11307914901",
+      "searched_part_number": "11307914901",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "Past voor STIHL: MS170, MS180, 017, 018",
+      "bullets": [
+        "Past voor STIHL: MS170, MS180, 017, 018",
+        "Vervangt OEM Onderdeelnummer: 1130 791 4901",
+        "Pakket bestaat uit: 1 x Handvat bar, 3 x Buffer",
+        "Gemakkelijke installatie en covenient verrichting. Leuke vervanging voor je kapotte. * Controleer het model en de maat zorgvuldig voordat je het koopt, dank je.",
+        "QHALEN de nadruk op verstrekt hoogte - kwaliteitsproducten aan eerlijke prijs: Professionele fabriek, Professionele technische ondersteuning"
+      ],
+      "checked_at": "2026-11-16T22:51:08.113Z",
+      "delivery_status": "UNKNOWN",
+      "delivery_evidence": "€ 4,30 bezorging 2 - 7 december. Gegevens | € 4,30 bezorging 2 - 7 december. Gegevens | Bezorgen aan NL",
+      "delivery_reason": "NL_DESTINATION_NOT_EVIDENCED",
+      "delivery_destination_context": "MARKETPLACE_DEFAULT_ONLY",
+      "delivery_evidence_date": "2026-11-16T18:31:40.836Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": null,
+      "ships_to_de": null,
+      "shipping_evidence_url": null,
+      "shipping_checked_at": null,
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase89",
+      "archive_path": "output/phase89/product_checks_amazon_de.json",
+      "independent_evidence_url": "https://www.gardenhirespares.co.uk/st1130-791-4901-genuine-stihl-ms170-ms180-handle-frame-1130-791-4901.html",
+      "independent_evidence_title": "GHS_STIHL_PRIMARY",
+      "independent_evidence_checked_at": "2026-10-30T23:20:00.000Z",
+      "independent_evidence_scope": "PART_ONLY",
+      "priority": 6,
+      "listing_observed_at": "2026-11-16T22:51:08.113Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase89",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-16T22:51:08.113Z"
+        },
+        "fields": [
+          {
+            "field": "product_title",
+            "source": "ARCHIVE_ASIN_OBSERVATION",
+            "archive": "output/phase89/product_checks_amazon_de.json",
+            "checked_at": "2026-11-16T22:51:08.113Z",
+            "reason": "SAME_ASIN_TITLE_NAMES_EXACT_PART_NUMBER"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Handgreepframe (part number in title)"
+    }
+  ]
+}

@@ -1,0 +1,1280 @@
+{
+  "schema_version": "1.0.0",
+  "phase": "WAVE10T",
+  "approval_id": "WAVE10T-OWNER-RELEASE-2026-12-27-R148",
+  "released_by": "Wave 10T — Amazon Mass Activation & German Delivery Recovery",
+  "released_at": "2026-12-27T12:36:36.262Z",
+  "instruction": "Bounded owner release of max 15 candidates from the full evidence archive under the owner policy Amazon Local Delivery First (LOCAL_MARKETPLACE_DEFAULT). Every candidate is re-evaluated by the central evaluateAmazonCandidate() and runReleasedActivation() at apply time; full archive source fields are preserved.",
+  "policy": "AMAZON_LOCAL_DELIVERY_FIRST_LOCAL_MARKETPLACE_DEFAULT",
+  "delivery_policy_version": "WAVE10T-LOCAL-MARKETPLACE-FIRST-2026-12-27",
+  "evidence_rules_version": "PHASE116-2026-12-14",
+  "matching_policy_version": "WAVE10R-PRACTICAL-MATCHING-V2",
+  "max_candidates": 15,
+  "selection_summary": {
+    "candidates": 15,
+    "categories": {
+      "EXTRA_OFFER": 15
+    }
+  },
+  "candidates": [
+    {
+      "part_number": "41441200608",
+      "asin": "B0DBQS7QS5",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "ZAMDOE FS56RC Carburateur Kit voor Stihl FS70 FS56 FS70R KM56 FS40 FC70 FS50 FS56C FS70C FS40C KM56RC KM56C KN56 FC56 FC56C HT56 Trimmer Weedeater voor Zama C1M-S2 67A 4144 120 0608",
+      "brand": "ZAMDOE",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "41441200608",
+      "searched_part_number": "41441200608",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "",
+      "bullets": [],
+      "checked_at": "2026-11-17T17:33:38.788Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": null,
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-16T23:34:53.957Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B0DBQS7QS5",
+      "shipping_checked_at": "2026-11-16T23:34:53.957Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase90",
+      "archive_path": "output/phase90/product_checks_amazon_de.json",
+      "independent_evidence_url": "https://www.gardenhirespares.co.uk/genuine-stihl-km56-rc-e-j-carburetor-c1m-s267.html",
+      "independent_evidence_title": "GHS_STIHL_PRIMARY",
+      "independent_evidence_checked_at": "2026-10-30T21:04:43.263Z",
+      "independent_evidence_scope": "PART_ONLY",
+      "priority": 6,
+      "shipping_evidence_description": "€ 6,99 bezorging zaterdag, 21 november Of snelste bezorging morgen, 18 november. Bestel binnen 1 m | € 6,99 bezorging zaterdag, 21 november Of snelste bezorging morgen, 18 november. Bestel binnen 1 m | Bezorgen in Nederland",
+      "listing_observed_at": "2026-11-17T17:33:38.788Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase90",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-17T17:33:38.788Z"
+        },
+        "fields": [
+          {
+            "field": "product_title",
+            "source": "ARCHIVE_ASIN_OBSERVATION",
+            "archive": "output/phase90/product_checks_amazon_de.json",
+            "checked_at": "2026-11-17T17:33:38.788Z",
+            "reason": "SAME_ASIN_TITLE_NAMES_EXACT_PART_NUMBER"
+          },
+          {
+            "field": "brand",
+            "source": "ARCHIVE_BYLINE",
+            "archive": "output/phase90/product_checks_amazon_de.json",
+            "checked_at": "2026-11-17T17:33:38.788Z",
+            "value": "ZAMDOE",
+            "snippet": null
+          },
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase90/product_checks_amazon_de.json",
+            "checked_at": "2026-11-17T17:33:38.788Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€ 6,99 bezorging zaterdag, 21 november Of snelste bezorging morgen, 18 november. Bestel binnen 1 m | € 6,99 bezorging zaterdag, 21 november Of snelste bezorging morgen, 18 november. Bestel binnen 1 m | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Carburateur C1M-S267D (part number in title)"
+    },
+    {
+      "part_number": "41441200608",
+      "asin": "B0989YH5GG",
+      "marketplace": "amazon.nl",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "ZAMDOE FS56RC FS40 Carburateur voor Stihl FS40 FS50 FS56 FS70 FC56 FC70 HT56C KM56 KM56RC KN56 Grastrimmer Draadsnijder Onkruidvoer, vervangt # C1M-S267A, 4144 120 0608",
+      "brand": "ZAMDOE",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "41441200608",
+      "searched_part_number": "41441200608",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "Van het merk Over ons: Wij leveren voornamelijk carburateurs, ontstekingsspoelen, brandstofpompen, trekstarters, bougies, luchtfilters, ontstekingszuigers, brandstoffilters, brandstofleidingen, onderhoudsgereedschappen en andere accessoires om te voldoen aan de eisen van klanten voor reparatie en onderhoud van de machine om de levensduur van de machine te verlengen. Wat doen wij? Hier vind je reserveonderdelen voor grasmaaiers, kettingzaag, grasmaaier, generator, bladblazer, sneeuwblazer, heggenschaar, heggenschaar, motorhak, tuinschaar, waterpomp, hogedrukwasmachines en andere elektrische apparaten voor buiten. Operatie, wij helpen u graag bij vragen Waarom houden we van wat we doen? Wij werken hard voor een beter leven zoals jij, leveren hoogwaardige en voordelige reserveonderdelen en bi",
+      "bullets": [
+        "Carburateur vervangt voor ZAMA# C1M-S267A, voor Stihl # 4144 120 0608",
+        "Carburateur geschikt voor Stihl FS40 FS50 FS50C HT56 HT56C KM56 KM56C KN56 KN56RC FS56 FS56C FS70 Trimmer.",
+        "Carburateur geschikt voor STIHL FS56-4144 FS56CE FS56CEZ FS56R FS56RCE FS70C FS70CE FS70RCE FS70R-CEZ trimmer.",
+        "OPMERKING: Vergelijk C1M-267A met C1M-S145, Zorg ervoor dat dit de carburateur is die u zoekt.",
+        "Pakket inbegrepen: 1 x carburateur, 2 x luchtfilter, 2 x pakking, 4 x primerlamp, 2 x brandstoffilter, 1 x bougie, 1 x brandstofleiding, 4 x doorvoertule, 1 x verstelgereedschap, 1 x meethendel verstelgereedschap."
+      ],
+      "checked_at": "2026-11-17T17:33:38.379Z",
+      "delivery_status": "UNKNOWN",
+      "delivery_evidence": "GRATIS bezorging vrijdag, 20 november bij je eerste bestelling Of snelste bezorging morgen, 18 november | GRATIS bezorging vrijdag, 20 november bij je eerste bestelling Of snelste bezorging morgen, 18 november | GRATIS bezorging vrijdag, 20 november bij je eerste bestelling Of snelste bezorging morgen, 18 november | GRATIS bezorging vrijdag, 20 nov",
+      "delivery_reason": "NL_DESTINATION_NOT_EVIDENCED",
+      "delivery_destination_context": "MARKETPLACE_DEFAULT_ONLY",
+      "delivery_evidence_date": "2026-11-16T23:29:18.951Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": null,
+      "ships_to_de": null,
+      "shipping_evidence_url": null,
+      "shipping_checked_at": null,
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase90",
+      "archive_path": "output/phase90/product_checks_amazon_de.json",
+      "independent_evidence_url": "https://www.gardenhirespares.co.uk/genuine-stihl-km56-rc-e-j-carburetor-c1m-s267.html",
+      "independent_evidence_title": "GHS_STIHL_PRIMARY",
+      "independent_evidence_checked_at": "2026-10-30T21:04:43.263Z",
+      "independent_evidence_scope": "PART_ONLY",
+      "priority": 6,
+      "listing_observed_at": "2026-11-17T17:33:38.379Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase90",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-17T17:33:38.379Z"
+        },
+        "fields": [
+          {
+            "field": "product_title",
+            "source": "ARCHIVE_ASIN_OBSERVATION",
+            "archive": "output/phase90/product_checks_amazon_de.json",
+            "checked_at": "2026-11-17T17:33:38.379Z",
+            "reason": "SAME_ASIN_TITLE_NAMES_EXACT_PART_NUMBER"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Carburateur C1M-S267D (part number in title)"
+    },
+    {
+      "part_number": "41441200603",
+      "asin": "B0GSHQSCGG",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "Vergaser Motor Vergaser Für ZAMA C1M-S207 Für Stihl FS40 FS50 FS56 FS70 KM56 4144 120 0603 41441200603 Vergaser Ersatz",
+      "brand": "YSQOFDNFD",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "41441200603",
+      "searched_part_number": "41441200603",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "",
+      "bullets": [],
+      "checked_at": "2026-11-17T17:33:34.691Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": null,
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-16T23:34:42.727Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B0GSHQSCGG",
+      "shipping_checked_at": "2026-11-16T23:34:42.727Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase90",
+      "archive_path": "output/phase90/product_checks_amazon_de.json",
+      "independent_evidence_url": "https://www.gardenhirespares.co.uk/genuine-stihl-km56-rc-e-k-carburetor-c1m-s226-c1m-s207-c1m-s145.html",
+      "independent_evidence_title": "GHS_STIHL_PRIMARY",
+      "independent_evidence_checked_at": "2026-10-30T21:04:43.211Z",
+      "independent_evidence_scope": "PART_ONLY",
+      "priority": 6,
+      "shipping_evidence_description": "GRATIS bezorging 7 - 14 december. Gegevens | GRATIS bezorging 7 - 14 december. Gegevens | Bezorgen in Nederland",
+      "listing_observed_at": "2026-11-17T17:33:34.691Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase90",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-17T17:33:34.691Z"
+        },
+        "fields": [
+          {
+            "field": "product_title",
+            "source": "ARCHIVE_ASIN_OBSERVATION",
+            "archive": "output/phase90/product_checks_amazon_de.json",
+            "checked_at": "2026-11-17T17:33:34.691Z",
+            "reason": "SAME_ASIN_TITLE_NAMES_EXACT_PART_NUMBER"
+          },
+          {
+            "field": "brand",
+            "source": "ARCHIVE_BYLINE",
+            "archive": "output/phase90/product_checks_amazon_de.json",
+            "checked_at": "2026-11-17T17:33:34.691Z",
+            "value": "YSQOFDNFD",
+            "snippet": null
+          },
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase90/product_checks_amazon_de.json",
+            "checked_at": "2026-11-17T17:33:34.691Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "GRATIS bezorging 7 - 14 december. Gegevens | GRATIS bezorging 7 - 14 december. Gegevens | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Carburateur C1M-S207A (part number in title)"
+    },
+    {
+      "part_number": "41280802101",
+      "asin": "B0HJCRHKW5",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "Zugstarter-Baugruppe für STIHL Kettensäge 4128 080 2101",
+      "brand": "",
+      "brand_source": null,
+      "brand_evidence_status": "STORE_NAME_ONLY",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "41280802101",
+      "searched_part_number": "41280802101",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "Technische Daten: - Artikeltyp: Seilzugstarter - Material: ABS - OE-Nummer: 4128 080 2101 - Ausstattung: Passend für STIHL FS 450, FS 480, FS450, FS480 Kettensäge Lieferumfang: 1 x Seilzugstarter Hinweis: Bitte wählen Sie vor der Verwendung das passende Modell aus.",
+      "bullets": [
+        "【PASSGENAU】Dieser Seilzugstarter ist als Ersatz für STIHL FS 450 und FS 480 sowie die Varianten FS450 und FS480 konzipiert. Mit der OEM-Referenz 4128 080 2101 bietet der Seilzugstarter eine passgenaue Lösung, um die Startfunktion Ihres Geräts wiederherzustellen und Unterbrechungen bei der Arbeit zu vermeiden.",
+        "【OEM-ERSATZ】Ersetzen Sie beschädigte oder verschlissene Starterteile mit diesem Seilzugstarter, der der Teilenummer 4128 080 2101 folgt. Die präzise Konstruktion des Seilzugstarters sorgt für korrekten Eingriff und zuverlässigen Zug, sodass das Startgefühl einer gut gewarteten Maschine zurückkehrt.",
+        "【ROBUSTES MATERIAL】Dieser Seilzugstarter besteht aus hochwertigem ABS-Kunststoff, der Festigkeit, Zähigkeit und Widerstandsfähigkeit gegen alltägliche Abnutzung vereint. Der Seilzugstarter ist für wiederholte Zugvorgänge und regelmäßigen Einsatz ausgelegt und bietet eine langlebige Lösung für anspruchsvolle Außenumgebungen.",
+        "【KÜHLUNGSDESIGN】Die gitterartige Wärmeableitungsstruktur des Seilzugstarters vergrößert die Belüftungsfläche und sorgt für eine kühlere Nutzung. Dieses durchdachte Design des Seilzugstarters unterstützt einen stabilen Betrieb und bietet zusätzlichen Schutz für konstante Startleistung unter schwierigen Bedingungen.",
+        "【SCHNELLE MONTAGE】Durch die standardisierte Größe und benutzerfreundliche Passform ist die Installation dieses Seilzugstarters unkompliziert und der Austausch problemlos. Dieser Seilzugstarter eignet sich ideal für alle, die schnell die Startkraft wiederherstellen möchten – inklusive eines Zugstarters für bequeme Wartung."
+      ],
+      "checked_at": "2026-11-17T17:33:28.281Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "€ 7,85 bezorging 5 - 12 december. Gegevens | € 7,85 bezorging 5 - 12 december. Gegevens | Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-17T17:33:28.281Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B0HJCRHKW5",
+      "shipping_checked_at": "2026-11-17T17:33:28.281Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase90",
+      "archive_path": "output/phase90/product_checks_amazon_de.json",
+      "independent_evidence_url": "https://www.gardenhirespares.co.uk/5385-stihl-fs400-fs450-fs480-recoil-starter-assembly.html",
+      "independent_evidence_title": "GHS_STIHL_PRIMARY",
+      "independent_evidence_checked_at": "2026-10-30T21:03:48.953Z",
+      "independent_evidence_scope": "PART_ONLY",
+      "priority": 6,
+      "shipping_evidence_description": "€ 7,85 bezorging 5 - 12 december. Gegevens | € 7,85 bezorging 5 - 12 december. Gegevens | Bezorgen in Nederland",
+      "listing_observed_at": "2026-11-17T17:33:28.281Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase90",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-17T17:33:28.281Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase90/product_checks_amazon_de.json",
+            "checked_at": "2026-11-17T17:33:28.281Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€ 7,85 bezorging 5 - 12 december. Gegevens | € 7,85 bezorging 5 - 12 december. Gegevens | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Ventilatorhuis met rewind (part number in title)"
+    },
+    {
+      "part_number": "41280802101",
+      "asin": "B0HMP5WYPT",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "Yunseity Recoil Pull Starter 4128 080 2101 für STIHL FS450 FS480",
+      "brand": "",
+      "brand_source": null,
+      "brand_evidence_status": "MISSING",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "41280802101",
+      "searched_part_number": "41280802101",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "",
+      "bullets": [],
+      "checked_at": "2026-11-17T17:33:25.205Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": null,
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-16T23:34:29.277Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B0HMP5WYPT",
+      "shipping_checked_at": "2026-11-16T23:34:29.277Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase90",
+      "archive_path": "output/phase90/product_checks_amazon_de.json",
+      "independent_evidence_url": "https://www.gardenhirespares.co.uk/5385-stihl-fs400-fs450-fs480-recoil-starter-assembly.html",
+      "independent_evidence_title": "GHS_STIHL_PRIMARY",
+      "independent_evidence_checked_at": "2026-10-30T21:03:48.953Z",
+      "independent_evidence_scope": "PART_ONLY",
+      "priority": 6,
+      "shipping_evidence_description": "€ 8,99 bezorging 26 november - 12 december. Gegevens | € 8,99 bezorging 26 november - 12 december. Gegevens | Bezorgen in Nederland",
+      "listing_observed_at": "2026-11-17T17:33:25.205Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase90",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-17T17:33:25.205Z"
+        },
+        "fields": [
+          {
+            "field": "product_title",
+            "source": "ARCHIVE_ASIN_OBSERVATION",
+            "archive": "output/phase90/product_checks_amazon_de.json",
+            "checked_at": "2026-11-17T17:33:25.205Z",
+            "reason": "SAME_ASIN_TITLE_NAMES_EXACT_PART_NUMBER"
+          },
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase90/product_checks_amazon_de.json",
+            "checked_at": "2026-11-17T17:33:25.205Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€ 8,99 bezorging 26 november - 12 december. Gegevens | € 8,99 bezorging 26 november - 12 december. Gegevens | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Ventilatorhuis met rewind (part number in title)"
+    },
+    {
+      "part_number": "41284001306",
+      "asin": "B0H395Z6LY",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "Zündspule kompatibel mit Stihl FS400 FS450 FS480 FR350 FR450 FR480 Freischneider, Ersatz für 4128 400 1306, robuste Legierung",
+      "brand": "Risveglio",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "41284001306",
+      "searched_part_number": "41284001306",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "Merkmal: * Sie erhalten eine Zündmodulspule. * Hergestellt aus Materialien, Herstellungsprozess, robust und ausgezeichnete Lebensdauer. *Geeignet für: Für FS400, FS450, FS480, FR350, FR450, FR480 Motorsensen. Details: Material: Legierung, Kunststoff. Farbe: wie abgebildet. Ersetzt Nummern: 4128, 400, 1306, 4128-400-1306. Packungsinhalt: 1 x Zündmodulspule. Anmerkung: 1. Bitte überprüfen Sie die Größe sorgfältig vor dem Kauf. 2. Aufgrund unterschiedlicher Monitoreinstellungen kann die Farbe leicht von der Abbildung abweichen. Danke für Ihr Verständnis. 3. Manuelle Messung, Abweichungen von 2 - 4 mm sind möglich. 4. Wenn Sie Fragen haben, fühlen Sie sich bitte an uns, wir werden antworten und Ihnen helfen, es so schnell wie möglich zu lösen. 5. Um die Qualität der Maschine zu gewährleisten,",
+      "bullets": [
+        "Zündspule für FS400, FS450, FS480, FR350, FR450, FR480",
+        "* Sie erhalten eine Zündmodulspule für Ihre Bürste.",
+        "* Hergestellt mit Materialien und einem Herstellungsprozess, eine lange Lebensdauer.",
+        "* Geeignet für FS400, FS450, FS480, FR350, FR450, FR480.",
+        "* Hergestellt aus Legierung und Kunststoff, bietet Stabilität und Zuverlässigkeit."
+      ],
+      "checked_at": "2026-11-17T17:33:22.502Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "€ 11,10 bezorging 15 - 22 december. Gegevens | € 11,10 bezorging 15 - 22 december. Gegevens | Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-17T17:33:22.502Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B0H395Z6LY",
+      "shipping_checked_at": "2026-11-17T17:33:22.502Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase90",
+      "archive_path": "output/phase90/product_checks_amazon_de.json",
+      "independent_evidence_url": "https://www.gardenhirespares.co.uk/5385-stihl-fs400-fs450-fs480-recoil-starter-assembly.html",
+      "independent_evidence_title": "GHS_STIHL_PRIMARY",
+      "independent_evidence_checked_at": "2026-10-30T21:03:48.953Z",
+      "independent_evidence_scope": "PART_ONLY",
+      "priority": 6,
+      "shipping_evidence_description": "€ 11,10 bezorging 15 - 22 december. Gegevens | € 11,10 bezorging 15 - 22 december. Gegevens | Bezorgen in Nederland",
+      "listing_observed_at": "2026-11-17T17:33:22.502Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase90",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-17T17:33:22.502Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase90/product_checks_amazon_de.json",
+            "checked_at": "2026-11-17T17:33:22.502Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€ 11,10 bezorging 15 - 22 december. Gegevens | € 11,10 bezorging 15 - 22 december. Gegevens | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Ontstekingsmodule (part number in title)"
+    },
+    {
+      "part_number": "41190343001",
+      "asin": "B0CNBG4W4M",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "Kolbenring kompatibel mit Sti-hl FS120 FS 120 Freischneider Trimmer 4119 034 3001",
+      "brand": "Luxuypon",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "41190343001",
+      "searched_part_number": "41190343001",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "Ersatz Kolbenring Kompatibel mit Sti-hl FS120 FS 120 Freischneider Trimmer Ersatzteile 4119 034 3001 Typ: Benzin-Kettensägen-Teil Passend für: Sti-hl FS120. Größe: 35 mm x 1,5 mm. Lieferumfang: 4 x Kolbenring",
+      "bullets": [
+        "Ersatz Kolbenring Kompatibel mit Sti-hl FS120 FS 120 Freischneider Trimmer Ersatzteile 4119 034 3001",
+        "Passend für: Sti-hl FS120",
+        "Größe: 35 mm x 1,5 mm",
+        "Bitte überprüfen Sie die Bilder sorgfältig auf Kompatibilität vor dem Kauf",
+        "Nach Erhalt der Ware, wenn Sie Fragen haben, kontaktieren Sie uns bitte rechtzeitig. Wir werden Ihnen die zufriedenstellendste Antwort geben. Danke"
+      ],
+      "checked_at": "2026-11-17T17:33:16.288Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "€6 bezorging 1 - 17 december. Gegevens | €6 bezorging 1 - 17 december. Gegevens | Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-17T17:33:16.288Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B0CNBG4W4M",
+      "shipping_checked_at": "2026-11-17T17:33:16.288Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase90",
+      "archive_path": "output/phase90/product_checks_amazon_de.json",
+      "independent_evidence_url": "https://www.gardenhirespares.co.uk/shop-by-product/two-stroke-engine-parts/two-stroke-cylinders-mechanical-part/two-stroke-piston-rings/two-stroke-stihl-piston-rings.html",
+      "independent_evidence_title": "GHS_STIHL_PRIMARY",
+      "independent_evidence_checked_at": "2026-10-30T21:05:10.845Z",
+      "independent_evidence_scope": "PART_ONLY",
+      "priority": 6,
+      "shipping_evidence_description": "€6 bezorging 1 - 17 december. Gegevens | €6 bezorging 1 - 17 december. Gegevens | Bezorgen in Nederland",
+      "listing_observed_at": "2026-11-17T17:33:16.288Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase90",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-17T17:33:16.288Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase90/product_checks_amazon_de.json",
+            "checked_at": "2026-11-17T17:33:16.288Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€6 bezorging 1 - 17 december. Gegevens | €6 bezorging 1 - 17 december. Gegevens | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Zuigerveer 35x1.5 mm (part number in title)"
+    },
+    {
+      "part_number": "41190343001",
+      "asin": "B0BW3T6KJG",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "Ersatz Kolbenring Kompatibel mit Sti-hl FS120 FS 120 Freischneider Trimmer Ersatzteile 4119 034 3001",
+      "brand": "Luxuypon",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "41190343001",
+      "searched_part_number": "41190343001",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "Ersatzkolbenring kompatibel mit Sti-hl FS120 FS 120 Freischneider Trimmer Ersatzteile 4119 034 3001 Typ: Benzin-Kettensägen-Teil. Geeignet für: Sti-hl FS120. Größe: 35 mm x 1,5 mm. Lieferumfang: 4 x Kolbenring.",
+      "bullets": [
+        "Ersatzkolbenring kompatibel mit Sti-hl FS120 FS 120 Freischneider Trimmer Ersatzteile 4119 034 3001",
+        "Geeignet für: Sti-hl FS120",
+        "Größe: 35 mm x 1,5 mm",
+        "Bitte überprüfen Sie die Bilder sorgfältig auf Kompatibilität vor dem Kauf",
+        "Nach Erhalt der Ware, wenn Sie irgendwelche Fragen haben, kontaktieren Sie uns bitte rechtzeitig. Wir werden Ihnen die zufriedenstellendste Antwort geben. Danke"
+      ],
+      "checked_at": "2026-11-17T17:33:15.666Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "€6 bezorging 8 - 15 december. Gegevens | €6 bezorging 8 - 15 december. Gegevens | Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-17T17:33:15.666Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B0BW3T6KJG",
+      "shipping_checked_at": "2026-11-17T17:33:15.666Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase90",
+      "archive_path": "output/phase90/product_checks_amazon_de.json",
+      "independent_evidence_url": "https://www.gardenhirespares.co.uk/shop-by-product/two-stroke-engine-parts/two-stroke-cylinders-mechanical-part/two-stroke-piston-rings/two-stroke-stihl-piston-rings.html",
+      "independent_evidence_title": "GHS_STIHL_PRIMARY",
+      "independent_evidence_checked_at": "2026-10-30T21:05:10.845Z",
+      "independent_evidence_scope": "PART_ONLY",
+      "priority": 6,
+      "shipping_evidence_description": "€6 bezorging 8 - 15 december. Gegevens | €6 bezorging 8 - 15 december. Gegevens | Bezorgen in Nederland",
+      "listing_observed_at": "2026-11-17T17:33:15.666Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase90",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-17T17:33:15.666Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase90/product_checks_amazon_de.json",
+            "checked_at": "2026-11-17T17:33:15.666Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€6 bezorging 8 - 15 december. Gegevens | €6 bezorging 8 - 15 december. Gegevens | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Zuigerveer 35x1.5 mm (part number in title)"
+    },
+    {
+      "part_number": "11417911706",
+      "asin": "B0GH7QV74X",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "Lenkersatz 1141-791-1706 für Stihl MS261 MS271 MS291 M61 M71 M91 Modelle, Metallkonstruktion, kompatibel mit Kettensägenteilen und Zubehör",
+      "brand": "Homeponnew",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "11417911706",
+      "searched_part_number": "11417911706",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "Besonderheiten: Hochwertiges Produkt. * Hergestellt aus hochwertigem Material, praktisch zu verwenden. * Zart und exquisit, passt hervorragend zur Ausrüstung. * Solide und lange Lebensdauer. * Einfach zu installieren und zuverlässig zu bedienen. * Für M 61 M 71 M 91 Lenker * Ersatz 1141-791-1706. Technische Daten: Material: Metall. Farbe: wie abgebildet. Lieferumfang: Lenker. Hinweis: . Die tatsächliche Artikelfarbe kann möglicherweise geringfügig von den Abbildungen auf der Website abweichen. Dies kann durch viele Faktoren verursacht werden, wie die Helligkeit des Computerbildschirms oder die Beleuchtungshelligkeit. 2. Kleinere Abweichungen bezüglich der Größe sind möglich.",
+      "bullets": [
+        "Langlebig und praktisch: Der Lenkerersatz ist aus Material, langlebig und langlebig.",
+        "Perfekte Passform: Zartes und exquisites Design, das sehr zur Ausrüstung passt.",
+        "【Solide und zuverlässig】Der Lenker ist solide und langlebig und bietet eine lange Lebensdauer.",
+        "Einfach zu installieren: Es ist einfach zu installieren und bietet eine zuverlässige Nutzungserfahrung.",
+        "【Kompatibel】Speziell für M 61 M 71 M 91 Lenker entwickelt und kann als Ersatz für 1141-791- verwendet werden"
+      ],
+      "checked_at": "2026-11-17T17:33:10.653Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-17T17:33:10.653Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B0GH7QV74X",
+      "shipping_checked_at": "2026-11-17T17:33:10.653Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase90",
+      "archive_path": "output/phase90/product_checks_amazon_de.json",
+      "independent_evidence_url": "https://www.gardenhirespares.co.uk/st1141-791-1706-genuine-stihl-ms261-ms271-ms291-handlebar-1141-791-1706.html",
+      "independent_evidence_title": "GHS_STIHL_PRIMARY",
+      "independent_evidence_checked_at": "2026-10-30T23:20:00.000Z",
+      "independent_evidence_scope": "PART_ONLY",
+      "priority": 6,
+      "shipping_evidence_description": "Bezorgen in Nederland",
+      "listing_observed_at": "2026-11-17T17:33:10.653Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase90",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-17T17:33:10.653Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase90/product_checks_amazon_de.json",
+            "checked_at": "2026-11-17T17:33:10.653Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "Bezorgen in Nederland"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Beugelhandgreep (part number in title)"
+    },
+    {
+      "part_number": "11417911706",
+      "asin": "B09TXLQHXS",
+      "marketplace": "amazon.nl",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "Lenker für STIHL MS261 MS271 MS291, Ersetzt 1141 791 1706, Schwarz, Legierter Stahl",
+      "brand": "QHALEN",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "11417911706",
+      "searched_part_number": "11417911706",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "QHALEN stuurstang voor Stihl MS261, MS261C, MS271, MS271C, MS291, MS291C kettingzaag Vervangt OEM Onderdeelnummers: 1141 791 1706 Pakket omvat: 1 x Handvat Bar",
+      "bullets": [
+        "Past voor Stihl: MS261, MS261C, MS271, MS271C, MS291, MS291C kettingzaag",
+        "Vervangt OEM Onderdeelnummers: 1141 791 1706",
+        "Pakket omvat: 1 x Handvat Bar",
+        "Niet-originele vervangingsonderdelen, Gemakkelijke installatie en covenient verrichting.",
+        "Gelieve vriendelijk te controleren de verstrekte modellen en beelden om montage te verzekeren"
+      ],
+      "checked_at": "2026-11-17T17:33:10.436Z",
+      "delivery_status": "UNKNOWN",
+      "delivery_evidence": "€ 3,98 bezorging 1 - 5 december. Gegevens | € 3,98 bezorging 1 - 5 december. Gegevens | Bezorgen aan NL",
+      "delivery_reason": "NL_DESTINATION_NOT_EVIDENCED",
+      "delivery_destination_context": "MARKETPLACE_DEFAULT_ONLY",
+      "delivery_evidence_date": "2026-11-16T23:28:59.018Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": null,
+      "ships_to_de": null,
+      "shipping_evidence_url": null,
+      "shipping_checked_at": null,
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase90",
+      "archive_path": "output/phase90/product_checks_amazon_de.json",
+      "independent_evidence_url": "https://www.gardenhirespares.co.uk/st1141-791-1706-genuine-stihl-ms261-ms271-ms291-handlebar-1141-791-1706.html",
+      "independent_evidence_title": "GHS_STIHL_PRIMARY",
+      "independent_evidence_checked_at": "2026-10-30T23:20:00.000Z",
+      "independent_evidence_scope": "PART_ONLY",
+      "priority": 6,
+      "listing_observed_at": "2026-11-17T17:33:10.436Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase90",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-17T17:33:10.436Z"
+        },
+        "fields": [
+          {
+            "field": "product_title",
+            "source": "ARCHIVE_ASIN_OBSERVATION",
+            "archive": "output/phase90/product_checks_amazon_de.json",
+            "checked_at": "2026-11-17T17:33:10.436Z",
+            "reason": "SAME_ASIN_TITLE_NAMES_EXACT_PART_NUMBER"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Beugelhandgreep (part number in title)"
+    },
+    {
+      "part_number": "11417911706",
+      "asin": "B09TXLQHXS",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "Lenker für STIHL MS261 MS271 MS291, Ersetzt 1141 791 1706, Schwarz, Legierter Stahl",
+      "brand": "QHALEN",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "11417911706",
+      "searched_part_number": "11417911706",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "",
+      "bullets": [],
+      "checked_at": "2026-11-17T17:33:10.436Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": null,
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-16T23:34:11.775Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B09TXLQHXS",
+      "shipping_checked_at": "2026-11-16T23:34:11.775Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase90",
+      "archive_path": "output/phase90/product_checks_amazon_de.json",
+      "independent_evidence_url": "https://www.gardenhirespares.co.uk/st1141-791-1706-genuine-stihl-ms261-ms271-ms291-handlebar-1141-791-1706.html",
+      "independent_evidence_title": "GHS_STIHL_PRIMARY",
+      "independent_evidence_checked_at": "2026-10-30T23:20:00.000Z",
+      "independent_evidence_scope": "PART_ONLY",
+      "priority": 6,
+      "shipping_evidence_description": "€ 8,15 bezorging 26 november - 12 december. Gegevens | € 8,15 bezorging 26 november - 12 december. Gegevens | Bezorgen in Nederland",
+      "listing_observed_at": "2026-11-17T17:33:10.436Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase90",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-17T17:33:10.436Z"
+        },
+        "fields": [
+          {
+            "field": "product_title",
+            "source": "ARCHIVE_ASIN_OBSERVATION",
+            "archive": "output/phase90/product_checks_amazon_de.json",
+            "checked_at": "2026-11-17T17:33:10.436Z",
+            "reason": "SAME_ASIN_TITLE_NAMES_EXACT_PART_NUMBER"
+          },
+          {
+            "field": "brand",
+            "source": "ARCHIVE_BYLINE",
+            "archive": "output/phase90/product_checks_amazon_de.json",
+            "checked_at": "2026-11-17T17:33:10.436Z",
+            "value": "QHALEN",
+            "snippet": null
+          },
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase90/product_checks_amazon_de.json",
+            "checked_at": "2026-11-17T17:33:10.436Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€ 8,15 bezorging 26 november - 12 december. Gegevens | € 8,15 bezorging 26 november - 12 december. Gegevens | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Beugelhandgreep (part number in title)"
+    },
+    {
+      "part_number": "11417911706",
+      "asin": "B0H399CQF2",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "Lenker Kompatibel mit Stihl MS261 MS271 MS291 Kettensäge Ersatzteil 1141 791 1706 Robust Schwarz",
+      "brand": "Risveglio",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "11417911706",
+      "searched_part_number": "11417911706",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "",
+      "bullets": [],
+      "checked_at": "2026-11-17T17:33:08.138Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": null,
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-16T23:34:11.391Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B0H399CQF2",
+      "shipping_checked_at": "2026-11-16T23:34:11.391Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase90",
+      "archive_path": "output/phase90/product_checks_amazon_de.json",
+      "independent_evidence_url": "https://www.gardenhirespares.co.uk/st1141-791-1706-genuine-stihl-ms261-ms271-ms291-handlebar-1141-791-1706.html",
+      "independent_evidence_title": "GHS_STIHL_PRIMARY",
+      "independent_evidence_checked_at": "2026-10-30T23:20:00.000Z",
+      "independent_evidence_scope": "PART_ONLY",
+      "priority": 6,
+      "shipping_evidence_description": "€ 11,10 bezorging 15 - 22 december. Gegevens | € 11,10 bezorging 15 - 22 december. Gegevens | Bezorgen in Nederland",
+      "listing_observed_at": "2026-11-17T17:33:08.138Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase90",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-17T17:33:08.138Z"
+        },
+        "fields": [
+          {
+            "field": "product_title",
+            "source": "ARCHIVE_ASIN_OBSERVATION",
+            "archive": "output/phase90/product_checks_amazon_de.json",
+            "checked_at": "2026-11-17T17:33:08.138Z",
+            "reason": "SAME_ASIN_TITLE_NAMES_EXACT_PART_NUMBER"
+          },
+          {
+            "field": "brand",
+            "source": "ARCHIVE_BYLINE",
+            "archive": "output/phase90/product_checks_amazon_de.json",
+            "checked_at": "2026-11-17T17:33:08.138Z",
+            "value": "Risveglio",
+            "snippet": null
+          },
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase90/product_checks_amazon_de.json",
+            "checked_at": "2026-11-17T17:33:08.138Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€ 11,10 bezorging 15 - 22 december. Gegevens | € 11,10 bezorging 15 - 22 december. Gegevens | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Beugelhandgreep (part number in title)"
+    },
+    {
+      "part_number": "11411605400",
+      "asin": "B0GHGYWHLW",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "SG Store 1 stuk kettingzaag remband 1141 160 5400 compatibel met Stihl MS261",
+      "brand": "",
+      "brand_source": null,
+      "brand_evidence_status": "MISSING",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "11411605400",
+      "searched_part_number": "11411605400",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "",
+      "bullets": [],
+      "checked_at": "2026-11-17T17:33:04.718Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": null,
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-16T23:34:07.210Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B0GHGYWHLW",
+      "shipping_checked_at": "2026-11-16T23:34:07.210Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase90",
+      "archive_path": "output/phase90/product_checks_amazon_de.json",
+      "independent_evidence_url": "https://www.gardenhirespares.co.uk/st1141-160-5400-genuine-stihl-ms261-ms271-chain-brake-band-1141-160-5400.html",
+      "independent_evidence_title": "GHS_STIHL_PRIMARY",
+      "independent_evidence_checked_at": "2026-10-30T23:20:00.000Z",
+      "independent_evidence_scope": "PART_ONLY",
+      "priority": 6,
+      "shipping_evidence_description": "€ 6,99 bezorging zaterdag, 21 november Of snelste bezorging morgen, 18 november. Bestel binnen 5 u 26 m | € 6,99 bezorging zaterdag, 21 november Of snelste bezorging morgen, 18 november. Bestel binnen 5 u 26 m | Bezorgen in Nederland",
+      "listing_observed_at": "2026-11-17T17:33:04.718Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase90",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-17T17:33:04.718Z"
+        },
+        "fields": [
+          {
+            "field": "product_title",
+            "source": "ARCHIVE_ASIN_OBSERVATION",
+            "archive": "output/phase90/product_checks_amazon_de.json",
+            "checked_at": "2026-11-17T17:33:04.718Z",
+            "reason": "SAME_ASIN_TITLE_NAMES_EXACT_PART_NUMBER"
+          },
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase90/product_checks_amazon_de.json",
+            "checked_at": "2026-11-17T17:33:04.718Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€ 6,99 bezorging zaterdag, 21 november Of snelste bezorging morgen, 18 november. Bestel binnen 5 u 26 m | € 6,99 bezorging zaterdag, 21 november Of snelste bezorging morgen, 18 november. Bestel binnen 5 u 26 m | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Remband (part number in title)"
+    },
+    {
+      "part_number": "11221605400",
+      "asin": "B0H34J7KRJ",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "OTOTEC 1 Pack Kettensägen-Bremsband 11221605400 Kompatibel mit Stihl MS660 MS640 064 066 650",
+      "brand": "",
+      "brand_source": null,
+      "brand_evidence_status": "MISSING",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "11221605400",
+      "searched_part_number": "11221605400",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "",
+      "bullets": [],
+      "checked_at": "2026-11-17T17:32:52.384Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": null,
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-16T23:33:43.641Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B0H34J7KRJ",
+      "shipping_checked_at": "2026-11-16T23:33:43.641Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase90",
+      "archive_path": "output/phase90/product_checks_amazon_de.json",
+      "independent_evidence_url": "https://www.gardenhirespares.co.uk/st1122-160-5400-genuine-stihl-ms640-ms650-ms660-brake-band-1122-160-5400.html",
+      "independent_evidence_title": "GHS_STIHL_PRIMARY",
+      "independent_evidence_checked_at": "2026-10-30T23:20:00.000Z",
+      "independent_evidence_scope": "PART_ONLY",
+      "priority": 6,
+      "shipping_evidence_description": "€ 6,99 bezorging zaterdag, 21 november Of snelste bezorging morgen, 18 november. Bestel binnen 4 u 42 m | € 6,99 bezorging zaterdag, 21 november Of snelste bezorging morgen, 18 november. Bestel binnen 4 u 42 m | Bezorgen in Nederland",
+      "listing_observed_at": "2026-11-17T17:32:52.384Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase90",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-17T17:32:52.384Z"
+        },
+        "fields": [
+          {
+            "field": "product_title",
+            "source": "ARCHIVE_ASIN_OBSERVATION",
+            "archive": "output/phase90/product_checks_amazon_de.json",
+            "checked_at": "2026-11-17T17:32:52.384Z",
+            "reason": "SAME_ASIN_TITLE_NAMES_EXACT_PART_NUMBER"
+          },
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase90/product_checks_amazon_de.json",
+            "checked_at": "2026-11-17T17:32:52.384Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€ 6,99 bezorging zaterdag, 21 november Of snelste bezorging morgen, 18 november. Bestel binnen 4 u 42 m | € 6,99 bezorging zaterdag, 21 november Of snelste bezorging morgen, 18 november. Bestel binnen 4 u 42 m | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Remband (part number in title)"
+    },
+    {
+      "part_number": "11227901750",
+      "asin": "B087R63P9N",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "Ersatzlenker für Stihl MS660 MS640 Kettensäge 1122 790 1750",
+      "brand": "QHALEN",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "11227901750",
+      "searched_part_number": "11227901750",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "",
+      "bullets": [],
+      "checked_at": "2026-11-17T17:32:49.307Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": null,
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-16T23:33:57.567Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B087R63P9N",
+      "shipping_checked_at": "2026-11-16T23:33:57.567Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase90",
+      "archive_path": "output/phase90/product_checks_amazon_de.json",
+      "independent_evidence_url": "https://www.gardenhirespares.co.uk/1122-790-1750-genuine-stihl-handlebar.html",
+      "independent_evidence_title": "GHS_STIHL_PRIMARY",
+      "independent_evidence_checked_at": "2026-10-30T23:20:00.000Z",
+      "independent_evidence_scope": "PART_ONLY",
+      "priority": 6,
+      "shipping_evidence_description": "€ 7,88 bezorging 28 november - 15 december. Gegevens | € 7,88 bezorging 28 november - 15 december. Gegevens | Bezorgen in Nederland",
+      "listing_observed_at": "2026-11-17T17:32:49.307Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase90",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-17T17:32:49.307Z"
+        },
+        "fields": [
+          {
+            "field": "product_title",
+            "source": "ARCHIVE_ASIN_OBSERVATION",
+            "archive": "output/phase90/product_checks_amazon_de.json",
+            "checked_at": "2026-11-17T17:32:49.307Z",
+            "reason": "SAME_ASIN_TITLE_NAMES_EXACT_PART_NUMBER"
+          },
+          {
+            "field": "brand",
+            "source": "ARCHIVE_BYLINE",
+            "archive": "output/phase90/product_checks_amazon_de.json",
+            "checked_at": "2026-11-17T17:32:49.307Z",
+            "value": "QHALEN",
+            "snippet": null
+          },
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase90/product_checks_amazon_de.json",
+            "checked_at": "2026-11-17T17:32:49.307Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€ 7,88 bezorging 28 november - 15 december. Gegevens | € 7,88 bezorging 28 november - 15 december. Gegevens | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Beugelhandgreep (part number in title)"
+    }
+  ]
+}

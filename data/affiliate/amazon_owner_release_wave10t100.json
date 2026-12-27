@@ -1,0 +1,1208 @@
+{
+  "schema_version": "1.0.0",
+  "phase": "WAVE10T",
+  "approval_id": "WAVE10T-OWNER-RELEASE-2026-12-27-R100",
+  "released_by": "Wave 10T — Amazon Mass Activation & German Delivery Recovery",
+  "released_at": "2026-12-27T12:36:36.262Z",
+  "instruction": "Bounded owner release of max 15 candidates from the full evidence archive under the owner policy Amazon Local Delivery First (LOCAL_MARKETPLACE_DEFAULT). Every candidate is re-evaluated by the central evaluateAmazonCandidate() and runReleasedActivation() at apply time; full archive source fields are preserved.",
+  "policy": "AMAZON_LOCAL_DELIVERY_FIRST_LOCAL_MARKETPLACE_DEFAULT",
+  "delivery_policy_version": "WAVE10T-LOCAL-MARKETPLACE-FIRST-2026-12-27",
+  "evidence_rules_version": "PHASE116-2026-12-14",
+  "matching_policy_version": "WAVE10R-PRACTICAL-MATCHING-V2",
+  "max_candidates": 15,
+  "selection_summary": {
+    "candidates": 15,
+    "categories": {
+      "EXTRA_OFFER": 15
+    }
+  },
+  "candidates": [
+    {
+      "part_number": "11211400606",
+      "asin": "B0GQ9L4D6P",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "Schalldämpfer Dichtungssatz mit Schrauben für Stihl 024 026 M 40 M 60 Motorsäge Ersatzteil OEM 1121 140 0606",
+      "brand": "URPIZY",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "11211400606",
+      "searched_part_number": "11211400606",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "Details: * und *Aus hochwertigem Material gefertigt und praktisch in der Anwendung *Passend für 024 026 M 40 M 60 *Ersatz-OEM-Nr.: 1121 140 0606 *Farbe: Wie abgebildet Lieferumfang: 1 * Schalldämpfer 4 * Schrauben 1 * Dichtung Hinweis: Die tatsächliche Farbe des Artikels kann aufgrund vieler Faktoren, wie z. B. der Helligkeit Ihres Monitors und der Lichtverhältnisse, geringfügig von den auf der Website gezeigten Bildern abweichen.",
+      "bullets": [
+        "【Material】- Hergestellt aus einem praktischen und langlebigen Material, das Dichtungssatz für den Auspuff für 024 026 M 40 M bietet.",
+        "【Perfekte Passfürm】- Speziell entwickelt, um perfekt auf die Modelle 024 026 M 40 M 60 zu passen und so eine präzise und sichere Passfürm für optimale Leistung zu gewährleisten.",
+        "【Ersatz-OEM-Nr.】- Das Dichtungsset für den Schalldämpfer wird mit der Ersatz-OEM-Nummer 1121 140 0606 geliefert und ist für Ihrer Kettensäge.",
+        "【Leuchtende Farben】- Das Dichtungsset für den Auspuff besticht durch leuchtende Farben, wie auf den Bildern dargestellt, und verleiht Ihrer Kettensäge eine ästhetisch ansprechende Note.",
+        "【Komplettpaket】- Das Paket enthält 1 Schalldämpfer, 4 Schrauben und 1 Dichtung und bietet somit alle notwendigen Komponenten für eine einfache Montage und einen einfachen Austausch."
+      ],
+      "checked_at": "2026-11-18T16:21:04.478Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "€ 7,50 bezorging 5 - 22 december. Gegevens | € 7,50 bezorging 5 - 22 december. Gegevens | Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-18T16:21:04.478Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B0GQ9L4D6P",
+      "shipping_checked_at": "2026-11-18T16:21:04.478Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase92",
+      "archive_path": "output/phase92/product_checks_amazon_de.json",
+      "independent_evidence_url": null,
+      "independent_evidence_title": null,
+      "independent_evidence_checked_at": null,
+      "independent_evidence_scope": null,
+      "priority": 6,
+      "shipping_evidence_description": "€ 7,50 bezorging 5 - 22 december. Gegevens | € 7,50 bezorging 5 - 22 december. Gegevens | Bezorgen in Nederland",
+      "listing_observed_at": "2026-11-18T16:21:04.478Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase92",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-18T16:21:04.478Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase92/product_checks_amazon_de.json",
+            "checked_at": "2026-11-18T16:21:04.478Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€ 7,50 bezorging 5 - 22 december. Gegevens | € 7,50 bezorging 5 - 22 december. Gegevens | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Uitlaat (part number in title)"
+    },
+    {
+      "part_number": "11480802106",
+      "asin": "B0FG2T4C9S",
+      "marketplace": "amazon.nl",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "1 stück for 1148 080 2106 Seilzugstarter Kupplung Starter Abdeckung for Stihl MS172 MS162 MS182 MS212 Kettensäge Mäher Zubehör Ersetzen Seilzugstarter",
+      "brand": "Saharuse",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "11480802106",
+      "searched_part_number": "11480802106",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "1 stuk for 1148 080 2106 Trekstarterkoppeling Starterdeksel for Stihl MS172 MS162 MS182 MS212 Kettingzaagmaaier Accessoire Vervang Trekstarter Pakket bestaat uit: 1 stuk * Trekstarter",
+      "bullets": [
+        "1 stuk for 1148 080 2106 Trekstarter Koppeling Starter Cover for Stihl MS172 MS162 MS182 MS212 Kettingzaag Maaier Accessoire Vervang Trekstarter",
+        "Pakket bestaat uit: 1 stuk * Trekstarter"
+      ],
+      "checked_at": "2026-11-18T16:21:01.514Z",
+      "delivery_status": "UNKNOWN",
+      "delivery_evidence": "GRATIS bezorging 9 - 14 december. Gegevens | GRATIS bezorging 9 - 14 december. Gegevens | Bezorgen aan NL",
+      "delivery_reason": "NL_DESTINATION_NOT_EVIDENCED",
+      "delivery_destination_context": "MARKETPLACE_DEFAULT_ONLY",
+      "delivery_evidence_date": "2026-11-17T18:47:33.825Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": null,
+      "ships_to_de": null,
+      "shipping_evidence_url": null,
+      "shipping_checked_at": null,
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase92",
+      "archive_path": "output/phase92/product_checks_amazon_de.json",
+      "independent_evidence_url": null,
+      "independent_evidence_title": null,
+      "independent_evidence_checked_at": null,
+      "independent_evidence_scope": null,
+      "priority": 6,
+      "listing_observed_at": "2026-11-18T16:21:01.514Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase92",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-18T16:21:01.514Z"
+        },
+        "fields": [
+          {
+            "field": "product_title",
+            "source": "ARCHIVE_ASIN_OBSERVATION",
+            "archive": "output/phase92/product_checks_amazon_de.json",
+            "checked_at": "2026-11-18T16:21:01.514Z",
+            "reason": "SAME_ASIN_TITLE_NAMES_EXACT_PART_NUMBER"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Ventilatorhuis met handstarter (part number in title)"
+    },
+    {
+      "part_number": "42291200607",
+      "asin": "B0F7L7X239",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "Motorradteile OEM Carb für ZAMA für C1Q S112 für STIHL 4229 120 0607 C1Q-S112C Vergaser",
+      "brand": "HXFYGDM",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "42291200607",
+      "searched_part_number": "42291200607",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "BESCHREIBUNG: OEM Carb für ZAMA für C1Q S112 für STIHL 4229 120 0607 C1Q-S112C Vergaser",
+      "bullets": [
+        "100% brandneu und hohe Qualität.",
+        "Stark mit dem ursprünglichen Gerät übereinstimmen",
+        "Aus hochwertigem Material hergestellt, haltbarer.",
+        "Einfache Installation, ein direkter Ersatz für die beschädigten und zerbrochenen Teile.",
+        "Die Qualität ist garantiert, nicht leicht beschädigt und hat eine lange Lebensdauer."
+      ],
+      "checked_at": "2026-11-18T16:20:54.454Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "€5 bezorging 2 - 18 december. Gegevens | €5 bezorging 2 - 18 december. Gegevens | Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-18T16:20:54.454Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B0F7L7X239",
+      "shipping_checked_at": "2026-11-18T16:20:54.454Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase92",
+      "archive_path": "output/phase92/product_checks_amazon_de.json",
+      "independent_evidence_url": null,
+      "independent_evidence_title": null,
+      "independent_evidence_checked_at": null,
+      "independent_evidence_scope": null,
+      "priority": 6,
+      "shipping_evidence_description": "€5 bezorging 2 - 18 december. Gegevens | €5 bezorging 2 - 18 december. Gegevens | Bezorgen in Nederland",
+      "listing_observed_at": "2026-11-18T16:20:54.454Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase92",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-18T16:20:54.454Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase92/product_checks_amazon_de.json",
+            "checked_at": "2026-11-18T16:20:54.454Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€5 bezorging 2 - 18 december. Gegevens | €5 bezorging 2 - 18 december. Gegevens | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Carburateur C1Q-S112C (part number in title)"
+    },
+    {
+      "part_number": "11190343000",
+      "asin": "B0FG81BGZM",
+      "marketplace": "amazon.nl",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "10 stücke Kolbenring 50 MM X 1,5 MM for STIHL 038 Super 038 SW 038 FB for PARTNER K650 K700 Kettensäge Motor Wiederaufbau Teile for 1119 034 3000",
+      "brand": "Saharuse",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "11190343000",
+      "searched_part_number": "11190343000",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "10 stuks zuigerveren 50 mm x 1,5 mm for STIHL 038 Super 038 SW 038 FB for PARTNER K650 K700 kettingzaagmotor revisieonderdelen for 1119 034 3000 Afmetingen: 50 mm x 1,5 mm Pakket bevat: 10 stuks x zuigerveer",
+      "bullets": [
+        "10 stuks zuigerveren 50 mm x 1,5 mm for STIHL 038 Super 038 SW 038 FB for PARTNER K650 K700 kettingzaagmotor revisieonderdelen for 1119 034 3000",
+        "Afmetingen: 50 mm x 1,5 mm",
+        "Pakket bevat: 10 stuks x zuigerveer"
+      ],
+      "checked_at": "2026-11-18T16:20:51.896Z",
+      "delivery_status": "UNKNOWN",
+      "delivery_evidence": "GRATIS bezorging 10 - 15 december. Gegevens | GRATIS bezorging 10 - 15 december. Gegevens | Bezorgen aan NL",
+      "delivery_reason": "NL_DESTINATION_NOT_EVIDENCED",
+      "delivery_destination_context": "MARKETPLACE_DEFAULT_ONLY",
+      "delivery_evidence_date": "2026-11-18T16:10:36.350Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": null,
+      "ships_to_de": null,
+      "shipping_evidence_url": null,
+      "shipping_checked_at": null,
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase92",
+      "archive_path": "output/phase92/product_checks_amazon_de.json",
+      "independent_evidence_url": null,
+      "independent_evidence_title": null,
+      "independent_evidence_checked_at": null,
+      "independent_evidence_scope": null,
+      "priority": 6,
+      "listing_observed_at": "2026-11-18T16:20:51.896Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase92",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-18T16:20:51.896Z"
+        },
+        "fields": [
+          {
+            "field": "product_title",
+            "source": "ARCHIVE_ASIN_OBSERVATION",
+            "archive": "output/phase92/product_checks_amazon_de.json",
+            "checked_at": "2026-11-18T16:20:51.896Z",
+            "reason": "SAME_ASIN_TITLE_NAMES_EXACT_PART_NUMBER"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Zuigerveer 50x1.5 mm (part number in title)"
+    },
+    {
+      "part_number": "11190343000",
+      "asin": "B0FG81BGZM",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "10 stücke Kolbenring 50 MM X 1,5 MM for STIHL 038 Super 038 SW 038 FB for PARTNER K650 K700 Kettensäge Motor Wiederaufbau Teile for 1119 034 3000",
+      "brand": "Saharuse",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "11190343000",
+      "searched_part_number": "11190343000",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "10 stücke Kolbenring 50 MM X 1,5 MM for STIHL 038 Super 038 SW 038 FB for PARTNER K650 K700 Kettensäge Motor Wiederaufbau Teile for 1119 034 3000 Größe: 50 mm x 1,5 mm Paket enthalten: 10 PCS x Kolbenring",
+      "bullets": [
+        "10 stücke Kolbenring 50 MM X 1,5 MM for STIHL 038 Super 038 SW 038 FB for PARTNER K650 K700 Kettensäge Motor Wiederaufbau Teile for 1119 034 3000",
+        "Größe: 50 mm x 1,5 mm",
+        "Paket enthalten: 10 PCS x Kolbenring"
+      ],
+      "checked_at": "2026-11-18T16:20:51.896Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "€ 7,56 bezorging 11 - 18 december. Gegevens | € 7,56 bezorging 11 - 18 december. Gegevens | Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-18T16:20:51.896Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B0FG81BGZM",
+      "shipping_checked_at": "2026-11-18T16:20:51.896Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase92",
+      "archive_path": "output/phase92/product_checks_amazon_de.json",
+      "independent_evidence_url": null,
+      "independent_evidence_title": null,
+      "independent_evidence_checked_at": null,
+      "independent_evidence_scope": null,
+      "priority": 6,
+      "shipping_evidence_description": "€ 7,56 bezorging 11 - 18 december. Gegevens | € 7,56 bezorging 11 - 18 december. Gegevens | Bezorgen in Nederland",
+      "listing_observed_at": "2026-11-18T16:20:51.896Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase92",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-18T16:20:51.896Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase92/product_checks_amazon_de.json",
+            "checked_at": "2026-11-18T16:20:51.896Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€ 7,56 bezorging 11 - 18 december. Gegevens | € 7,56 bezorging 11 - 18 december. Gegevens | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Zuigerveer 50x1.5 mm (part number in title)"
+    },
+    {
+      "part_number": "11190343000",
+      "asin": "B0BL2L9KKH",
+      "marketplace": "amazon.nl",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "100 Stück Kolbenring 50 mm x 1,5 mm passend for STIHL 038 Super, 038 SW, 038 FB, for Partner K650 K700 Kettensäge Motorüberholung Teil 1119 034 3000",
+      "brand": "SEEDDFF",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "11190343000",
+      "searched_part_number": "11190343000",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "",
+      "bullets": [],
+      "checked_at": "2026-11-18T16:20:49.314Z",
+      "delivery_status": "UNKNOWN",
+      "delivery_evidence": "GRATIS bezorging 5 - 10 december. Gegevens | GRATIS bezorging 5 - 10 december. Gegevens | Bezorgen aan NL",
+      "delivery_reason": "NL_DESTINATION_NOT_EVIDENCED",
+      "delivery_destination_context": "MARKETPLACE_DEFAULT_ONLY",
+      "delivery_evidence_date": "2026-11-18T16:10:38.900Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": null,
+      "ships_to_de": null,
+      "shipping_evidence_url": null,
+      "shipping_checked_at": null,
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase92",
+      "archive_path": "output/phase92/product_checks_amazon_de.json",
+      "independent_evidence_url": null,
+      "independent_evidence_title": null,
+      "independent_evidence_checked_at": null,
+      "independent_evidence_scope": null,
+      "priority": 6,
+      "listing_observed_at": "2026-11-18T16:20:49.314Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase92",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-18T16:20:49.314Z"
+        },
+        "fields": [
+          {
+            "field": "product_title",
+            "source": "ARCHIVE_ASIN_OBSERVATION",
+            "archive": "output/phase92/product_checks_amazon_de.json",
+            "checked_at": "2026-11-18T16:20:49.314Z",
+            "reason": "SAME_ASIN_TITLE_NAMES_EXACT_PART_NUMBER"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Zuigerveer 50x1.5 mm (part number in title)"
+    },
+    {
+      "part_number": "11190343000",
+      "asin": "B0BL2L9KKH",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "100 Stück Kolbenring 50 mm x 1,5 mm passend for STIHL 038 Super, 038 SW, 038 FB, for Partner K650 K700 Kettensäge Motorüberholung Teil 1119 034 3000",
+      "brand": "SEEDDFF",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "11190343000",
+      "searched_part_number": "11190343000",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "",
+      "bullets": [],
+      "checked_at": "2026-11-18T16:20:49.314Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "€ 2,99 bezorging 5 - 9 december. Gegevens | € 2,99 bezorging 5 - 9 december. Gegevens | Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-18T16:20:49.314Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B0BL2L9KKH",
+      "shipping_checked_at": "2026-11-18T16:20:49.314Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase92",
+      "archive_path": "output/phase92/product_checks_amazon_de.json",
+      "independent_evidence_url": null,
+      "independent_evidence_title": null,
+      "independent_evidence_checked_at": null,
+      "independent_evidence_scope": null,
+      "priority": 6,
+      "shipping_evidence_description": "€ 2,99 bezorging 5 - 9 december. Gegevens | € 2,99 bezorging 5 - 9 december. Gegevens | Bezorgen in Nederland",
+      "listing_observed_at": "2026-11-18T16:20:49.314Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase92",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-18T16:20:49.314Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase92/product_checks_amazon_de.json",
+            "checked_at": "2026-11-18T16:20:49.314Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€ 2,99 bezorging 5 - 9 december. Gegevens | € 2,99 bezorging 5 - 9 december. Gegevens | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Zuigerveer 50x1.5 mm (part number in title)"
+    },
+    {
+      "part_number": "11484001305",
+      "asin": "B0FDFZ9QH4",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "Zündmodulspule, Passend für STIHL, MS182, MS212,1148 400 1305",
+      "brand": "DEMULAX",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "11484001305",
+      "searched_part_number": "11484001305",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "Ausstattung: Für MS182 MS2121148 400 1305 Zündmodul for Kettensäge, Teilenummer: 1148 400 1305 Geeignet for MS182, MS212 Zuverlässige Funkenleistung: Diese Zündspule für Gartenmotoren wurde entwickelt, um eine gleichmäßige Zündung während des Motorstarts und -betriebs zu unterstützen und sorgt für eine stabile Funkenleistung für einen gleichmäßigeren Betrieb. Die kleine Zündspule des Motors unterstützt eine zuverlässige Verbrennung und sorgt so dafür, dass Gartenmaschinen sicherer starten und mit weniger Zündunterbrechungen arbeiten Reibungsloser Motorbetrieb: Diese Zündspule des Rasenmähermotors trägt dazu bei, den Zündzeitpunkt bei der täglichen Gartenarbeit konstant zu halten und sorgt so für ein saubereres Ansprechverhalten des Motors und eine gleichmäßigere Leistung. Die Zündspule der",
+      "bullets": [
+        "Ausstattung: for MS182 MS2121148 400 1305",
+        "Zuverlässige Funkenleistung: Diese Zündspule für Gartenmotoren wurde entwickelt, um eine gleichmäßige Zündung während des Motorstarts und -betriebs zu unterstützen und sorgt für eine stabile Funkenleistung für einen gleichmäßigeren Betrieb. Die kleine Zündspule des Motors unterstützt eine zuverlässige Verbrennung und sorgt so dafür, dass Gartenmaschinen sicherer starten und mit weniger Zündunterbrechungen arbeiten",
+        "Reibungsloser Motorbetrieb: Diese Zündspule des Rasenmähermotors trägt dazu bei, den Zündzeitpunkt bei der täglichen Gartenarbeit konstant zu halten und sorgt so für ein saubereres Ansprechverhalten des Motors und eine gleichmäßigere Leistung. Die Zündspule der Gartenmaschine ist ein praktischer Ersatz, wenn eine schwache Zündung zu Startschwierigkeiten, unruhigem Lauf oder verringerter Betriebsstabilität führt",
+        "Einfaches Wartungs-Upgrade: Diese Zündspule für Gartenmotoren wurde für den unkomplizierten Austausch bei der routinemäßigen Motorwartung entwickelt und trägt dazu bei, die Wartung des Zündsystems ohne unnötige Komplexität zu vereinfachen. Die funktionale Anordnung unterstützt eine bequeme Montage und Verbindung und macht die Zündspule für kleine Motoren nützlich, um eine zuverlässige Startleistung wiederherzustellen",
+        "Gebaut für Gartenarbeiten: Ob beim Mähen, Trimmen oder anderen Wartungsarbeiten im Freien, diese Motorzündspule des Rasenmähers unterstützt eine zuverlässige Motorzündung bei wiederholtem Start- und Stopp-Einsatz. Die Funkenspule der Gartenmaschine trägt dazu bei, eine gleichmäßige Funkenabgabe aufrechtzuerhalten und sorgt so für eine gleichmäßigere Leistung der Gartengeräte während der regelmäßigen saisonalen Pflege"
+      ],
+      "checked_at": "2026-11-18T16:20:48.959Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "€3 bezorging 9 - 12 december. Gegevens | €3 bezorging 9 - 12 december. Gegevens | Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-18T16:20:48.959Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B0FDFZ9QH4",
+      "shipping_checked_at": "2026-11-18T16:20:48.959Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase92",
+      "archive_path": "output/phase92/product_checks_amazon_de.json",
+      "independent_evidence_url": null,
+      "independent_evidence_title": null,
+      "independent_evidence_checked_at": null,
+      "independent_evidence_scope": null,
+      "priority": 6,
+      "shipping_evidence_description": "€3 bezorging 9 - 12 december. Gegevens | €3 bezorging 9 - 12 december. Gegevens | Bezorgen in Nederland",
+      "listing_observed_at": "2026-11-18T16:20:48.959Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase92",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-18T16:20:48.959Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase92/product_checks_amazon_de.json",
+            "checked_at": "2026-11-18T16:20:48.959Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€3 bezorging 9 - 12 december. Gegevens | €3 bezorging 9 - 12 december. Gegevens | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Ontstekingsmodule (part number in title)"
+    },
+    {
+      "part_number": "11190343000",
+      "asin": "B0D62X38MX",
+      "marketplace": "amazon.nl",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "PEGGYLIN 6-teiliger Kolbenring 50 mm x 1,5 mm passend for STIHL 038 Super, 038 SW, 038 FB PARTNER K650 K700 Kettensägenmotor-Umbauteile 1119 034 3000",
+      "brand": "PEGGYLIN",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "11190343000",
+      "searched_part_number": "11190343000",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "Hoogwaardige materialen: Piston Rings Chainsaw Part gebruikt hoogwaardige voor RAW-materialen, stabiele eigenschappen en hoge betrouwbaarheid. Hoge precisie en hoge gevoeligheid kunnen de gezonde kettingzaag verbeteren。 Professioneel ontwerp: zuigerveren vervaardigd en getest om de beste motorprestaties te bereiken. Elke geproduceerde ring voldoet aan strenge leveringsnormen en is getest voor verzending. Service: controleer of het model en het onderdeelnummer van de zuigerveren hetzelfde zijn als die van ons voordat u onderdelen bestelt. Als u vragen heeft, neem dan contact met ons op via e-mail en wij zullen u binnen 24 uur een bevredigend antwoord geven Montage: Voor STIHL 038 Super, 038 SW, 038 FB kettingzaag Past ook opPartner K650 K700 Soort: 50 mm x 1,5 mm Pakket bevat: 6 stuks x zui",
+      "bullets": [
+        "Montage: 50 MM X 1,5 MM Geschikt for STIHL 038 Super, 038 SW, 038 FB PARTNER K650 K700 Kettingzaagmotor Rebuild Onderdelen 1119 034 3000",
+        "Hoogwaardige materialen: Piston Rings Chainsaw Part gebruikt hoogwaardige voor RAW-materialen, stabiele eigenschappen en hoge betrouwbaarheid. Hoge precisie en hoge gevoeligheid kunnen de gezonde kettingzaag verbeteren。",
+        "Professioneel ontwerp: zuigerveren vervaardigd en getest om de beste motorprestaties te bereiken. Elke geproduceerde ring voldoet aan strenge leveringsnormen en is getest voor verzending.",
+        "Service: controleer of het model en het onderdeelnummer van de zuigerveren hetzelfde zijn als die van ons voordat u onderdelen bestelt. Als u vragen heeft, neem dan contact met ons op via e-mail en wij zullen u binnen 24 uur een bevredigend antwoord geven"
+      ],
+      "checked_at": "2026-11-18T16:20:48.883Z",
+      "delivery_status": "UNKNOWN",
+      "delivery_evidence": "€ 4,88 bezorging 8 - 12 december. Gegevens | € 4,88 bezorging 8 - 12 december. Gegevens | Bezorgen aan NL",
+      "delivery_reason": "NL_DESTINATION_NOT_EVIDENCED",
+      "delivery_destination_context": "MARKETPLACE_DEFAULT_ONLY",
+      "delivery_evidence_date": "2026-11-18T16:10:34.942Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": null,
+      "ships_to_de": null,
+      "shipping_evidence_url": null,
+      "shipping_checked_at": null,
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase92",
+      "archive_path": "output/phase92/product_checks_amazon_de.json",
+      "independent_evidence_url": null,
+      "independent_evidence_title": null,
+      "independent_evidence_checked_at": null,
+      "independent_evidence_scope": null,
+      "priority": 6,
+      "listing_observed_at": "2026-11-18T16:20:48.883Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase92",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-18T16:20:48.883Z"
+        },
+        "fields": [
+          {
+            "field": "product_title",
+            "source": "ARCHIVE_ASIN_OBSERVATION",
+            "archive": "output/phase92/product_checks_amazon_de.json",
+            "checked_at": "2026-11-18T16:20:48.883Z",
+            "reason": "SAME_ASIN_TITLE_NAMES_EXACT_PART_NUMBER"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Zuigerveer 50x1.5 mm (part number in title)"
+    },
+    {
+      "part_number": "11484001305",
+      "asin": "B0DW8HVB5V",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "Zündmodulspule, Passend für STIHL, MS182, MS212,1148 400 1305",
+      "brand": "Jodriva",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "11484001305",
+      "searched_part_number": "11484001305",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "Ausstattung: Für MS182 MS2121148 400 1305 Zündmodul for Kettensäge, Teilenummer: 1148 400 1305 Geeignet for MS182, MS212 Zündunterstützung für Starten des Motors: Die Zündspule der Gartenmaschine erfüllt ihre Aufgabe innerhalb der entsprechenden Baugruppe, während das Motorzündmodul den Produktzweck bei der Identifizierung eines geeigneten Teils klar verdeutlicht; Überprüfen Sie vor der Auswahl die Position der Komponenten und die umliegenden Teile Rolle des Funkensystems während des Betriebs: Beim Starten und Betreiben von Gartengeräten bezieht sich die Funkenzündspule auf den Bereich, in dem das Teil arbeitet, und der Motor des Gartengeräts hilft bei der Identifizierung der Komponente in einer vorhandenen Baugruppe. Vergleichen Sie bei der Inspektion die sichtbare Anordnung und die naheg",
+      "bullets": [
+        "Ausstattung: for MS182 MS2121148 400 1305",
+        "Zündunterstützung für Starten des Motors: Die Zündspule der Gartenmaschine erfüllt ihre Aufgabe innerhalb der entsprechenden Baugruppe, während das Motorzündmodul den Produktzweck bei der Identifizierung eines geeigneten Teils klar verdeutlicht; Überprüfen Sie vor der Auswahl die Position der Komponenten und die umliegenden Teile",
+        "Rolle des Funkensystems während des Betriebs: Beim Starten und Betreiben von Gartengeräten bezieht sich die Funkenzündspule auf den Bereich, in dem das Teil arbeitet, und der Motor des Gartengeräts hilft bei der Identifizierung der Komponente in einer vorhandenen Baugruppe. Vergleichen Sie bei der Inspektion die sichtbare Anordnung und die nahegelegenen Anschlüsse",
+        "Austauschschwerpunkt bei Zündfehlern: Wenn ein eingebautes Teil fehlt, abgenutzt oder beschädigt ist, bietet der Austausch der Zündspule einen Austauschweg, während der Austausch des Zündmoduls die Wartungsabsicht ohne zusätzliche Annahmen beschreibt; Überprüfen Sie vor dem Ausbau die alte Komponente und die Kontaktstellen",
+        "Überprüfen Sie die Spulenanschlüsse vor dem Kauf: Vergleichen Sie vor der Bestellung die Spulenbefestigungspunkte mit dem eingebauten Teil und vergleichen Sie den Zündkabelanschluss mit dem Installationsbereich. Überprüfen Sie gegebenenfalls Form, Befestigungspunkte und Schnittstellenposition, da ähnliche Komponenten unterschiedliche Layouts verwenden können"
+      ],
+      "checked_at": "2026-11-18T16:20:46.436Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "€3 bezorging 12 - 19 december. Gegevens | €3 bezorging 12 - 19 december. Gegevens | Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-18T16:20:46.436Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B0DW8HVB5V",
+      "shipping_checked_at": "2026-11-18T16:20:46.436Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase92",
+      "archive_path": "output/phase92/product_checks_amazon_de.json",
+      "independent_evidence_url": null,
+      "independent_evidence_title": null,
+      "independent_evidence_checked_at": null,
+      "independent_evidence_scope": null,
+      "priority": 6,
+      "shipping_evidence_description": "€3 bezorging 12 - 19 december. Gegevens | €3 bezorging 12 - 19 december. Gegevens | Bezorgen in Nederland",
+      "listing_observed_at": "2026-11-18T16:20:46.436Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase92",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-18T16:20:46.436Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase92/product_checks_amazon_de.json",
+            "checked_at": "2026-11-18T16:20:46.436Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€3 bezorging 12 - 19 december. Gegevens | €3 bezorging 12 - 19 december. Gegevens | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Ontstekingsmodule (part number in title)"
+    },
+    {
+      "part_number": "11484001305",
+      "asin": "B0DZX8Z59S",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "Zündmodulspule, Passend für STIHL, MS182, MS212,1148 400 1305",
+      "brand": "Pexorin",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "11484001305",
+      "searched_part_number": "11484001305",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "Ausstattung: Für MS182 MS2121148 400 1305 Zündmodul for Kettensäge, Teilenummer: 1148 400 1305 Geeignet for MS182, MS212 Leichterer Motorstart: Ein Garten-Zündspulenteil unterstützt den elektrischen Zündvorgang, der beim Starten von Gartenmaschinen erforderlich ist. Die ordnungsgemäße Funktion dieser Komponente kann dazu beitragen, zögerliche Starts zu reduzieren und den Beginn routinemäßiger Arbeiten im Freien zu erleichtern, was zu einem reibungsloseren Beginn des Mähens, Trimmens und der allgemeinen Gartenpflege beiträgt Stabiles Laufverhalten: Die Zündspuleneinheit des Mähers trägt dazu bei, eine gleichmäßige Zündaktivität aufrechtzuerhalten, während der Motor läuft, und sorgt so für eine gleichmäßigere Leistung bei wiederholten Gartenarbeiten. Ein reaktionsschnelles Zündsystem kann da",
+      "bullets": [
+        "Ausstattung: for MS182 MS2121148 400 1305",
+        "Leichterer Motorstart: Ein Garten-Zündspulenteil unterstützt den elektrischen Zündvorgang, der beim Starten von Gartenmaschinen erforderlich ist. Die ordnungsgemäße Funktion dieser Komponente kann dazu beitragen, zögerliche Starts zu reduzieren und den Beginn routinemäßiger Arbeiten im Freien zu erleichtern, was zu einem reibungsloseren Beginn des Mähens, Trimmens und der allgemeinen Gartenpflege beiträgt",
+        "Stabiles Laufverhalten: Die Zündspuleneinheit des Mähers trägt dazu bei, eine gleichmäßige Zündaktivität aufrechtzuerhalten, während der Motor läuft, und sorgt so für eine gleichmäßigere Leistung bei wiederholten Gartenarbeiten. Ein reaktionsschnelles Zündsystem kann dazu beitragen, dass Maschinen mit weniger Unterbrechungen laufen, sodass sich das regelmäßige Schneiden und die Pflege im Freien kontrollierter und einfacher anfühlen",
+        "Zündfunktion wiederherstellen: Ein kleines Motorspulenteil bietet eine praktische Lösung, wenn alternde Zündkomponenten beginnen, das Start- oder Laufverhalten zu beeinträchtigen. Die Auffrischung dieses Schlüsselteils kann dazu beitragen, ein vorhersehbareres Ansprechverhalten des Motors wiederherzustellen, die Wartung zu erleichtern und Gartengeräte wieder in einen zuverlässigeren Betriebszustand zu versetzen",
+        "Unterstützen Sie routinemäßige Gartenarbeiten: Die Spuleneinheit des Gartenmähers spielt eine wichtige Rolle dabei, den Zündvorgang bei alltäglichen Arbeiten im Freien aktiv zu halten. Ein zuverlässiges Zündverhalten trägt dazu bei, dass die Ausrüstung bei Bedarf gleichmäßiger reagiert, sodass das Mähen und die allgemeine Gartenpflege mit weniger Störungen und einem besser organisierten Arbeitsablauf ablaufen können"
+      ],
+      "checked_at": "2026-11-18T16:20:46.099Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "€3 bezorging 3 - 19 december. Gegevens | €3 bezorging 3 - 19 december. Gegevens | Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-18T16:20:46.099Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B0DZX8Z59S",
+      "shipping_checked_at": "2026-11-18T16:20:46.099Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase92",
+      "archive_path": "output/phase92/product_checks_amazon_de.json",
+      "independent_evidence_url": null,
+      "independent_evidence_title": null,
+      "independent_evidence_checked_at": null,
+      "independent_evidence_scope": null,
+      "priority": 6,
+      "shipping_evidence_description": "€3 bezorging 3 - 19 december. Gegevens | €3 bezorging 3 - 19 december. Gegevens | Bezorgen in Nederland",
+      "listing_observed_at": "2026-11-18T16:20:46.099Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase92",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-18T16:20:46.099Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase92/product_checks_amazon_de.json",
+            "checked_at": "2026-11-18T16:20:46.099Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€3 bezorging 3 - 19 december. Gegevens | €3 bezorging 3 - 19 december. Gegevens | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Ontstekingsmodule (part number in title)"
+    },
+    {
+      "part_number": "11484001305",
+      "asin": "B0HKK67TNZ",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "Zündmodulspule, Passend für STIHL, MS182, MS212,1148 400 1305",
+      "brand": "HUVNEXA",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "11484001305",
+      "searched_part_number": "11484001305",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "Ausstattung: Für MS182 MS2121148 400 1305 Zündmodul for Kettensäge, Teilenummer: 1148 400 1305 Geeignet for MS182, MS212 Erfüllt seinen definierten Systemzweck: Die Zündspule ist auf die Funktion dieser Komponentenposition ausgelegt, während die Zündspuleneinheit eine weitere genaue Referenz zur Identifizierung des erforderlichen Teils bietet, wenn bei der Wartung Schäden, Verschleiß, Verlust oder ein anderes Problem mit der eingebauten Komponente festgestellt werden Fokussiert auf normale Betriebssituationen: Für den relevanten Alltagsbetrieb gehört die Funkenzündspule für angegebenen Systembereich, während die Motorzündspule Käufern hilft, sich bei der Überprüfung eines Problems und der Vorbereitung von Wartung oder Austausch für die Anwendung auf die richtige Komponente zu konzentrieren",
+      "bullets": [
+        "Ausstattung: for MS182 MS2121148 400 1305",
+        "Erfüllt seinen definierten Systemzweck: Die Zündspule ist auf die Funktion dieser Komponentenposition ausgelegt, während die Zündspuleneinheit eine weitere genaue Referenz zur Identifizierung des erforderlichen Teils bietet, wenn bei der Wartung Schäden, Verschleiß, Verlust oder ein anderes Problem mit der eingebauten Komponente festgestellt werden",
+        "Fokussiert auf normale Betriebssituationen: Für den relevanten Alltagsbetrieb gehört die Funkenzündspule für angegebenen Systembereich, während die Motorzündspule Käufern hilft, sich bei der Überprüfung eines Problems und der Vorbereitung von Wartung oder Austausch für die Anwendung auf die richtige Komponente zu konzentrieren",
+        "Unterstützt die Planung des Austauschs abgenutzter Komponenten: Wenn das eingebaute Teil beschädigt, abgenutzt oder nicht mehr verfügbar ist, identifiziert die Zündspuleneinheit die Komponente, die möglicherweise Aufmerksamkeit erfordert, während die Zündspule die Reparaturplanung auf die vorgesehene Position und nicht auf ein optisch ähnliches Element konzentriert",
+        "Überprüfen Sie die Befestigungspunkte vor der Bestellung: Vergleichen Sie vor der Bestellung die eingebaute Funkenzündspule mit der Auflistung und prüfen Sie dabei Form, Befestigungspunkte, Steckerstil, Ausrichtung und Schnittstelle. Die Zündspule des Motors ist nicht universell und sollte erst ausgewählt werden, nachdem diese Angaben übereinstimmen"
+      ],
+      "checked_at": "2026-11-18T16:20:46.093Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "€3 bezorging 3 - 19 december. Gegevens | €3 bezorging 3 - 19 december. Gegevens | Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-18T16:20:46.093Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B0HKK67TNZ",
+      "shipping_checked_at": "2026-11-18T16:20:46.093Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase92",
+      "archive_path": "output/phase92/product_checks_amazon_de.json",
+      "independent_evidence_url": null,
+      "independent_evidence_title": null,
+      "independent_evidence_checked_at": null,
+      "independent_evidence_scope": null,
+      "priority": 6,
+      "shipping_evidence_description": "€3 bezorging 3 - 19 december. Gegevens | €3 bezorging 3 - 19 december. Gegevens | Bezorgen in Nederland",
+      "listing_observed_at": "2026-11-18T16:20:46.093Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase92",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-18T16:20:46.093Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase92/product_checks_amazon_de.json",
+            "checked_at": "2026-11-18T16:20:46.093Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€3 bezorging 3 - 19 december. Gegevens | €3 bezorging 3 - 19 december. Gegevens | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Ontstekingsmodule (part number in title)"
+    },
+    {
+      "part_number": "11484001305",
+      "asin": "B0HK5SG1XG",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "Zündmodulspule, Passend für STIHL, MS182, MS212,1148 400 1305",
+      "brand": "XUBOR",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "11484001305",
+      "searched_part_number": "11484001305",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "Ausstattung: Für MS182 MS2121148 400 1305 Zündmodul for Kettensäge, Teilenummer: 1148 400 1305 Geeignet for MS182, MS212 Entworfen im Hinblick auf die beabsichtigte Position: Die Begriffe „Ersatz der Zündspule“ und „Zündspulenkomponente“ kennzeichnen diesen spezifischen Produkttyp. Diese Zündspule ist für ihre definierte Systemposition vorgesehen und übernimmt die Funktion eines verschlissenen, beschädigten oder fehlenden Teils in der betreffenden Baugruppe Verwendungskontext und Komponentenzweck: Die Begriffe „Zündspulenersatz“ und „Zündspulenkomponente“ kennzeichnen diesen spezifischen Produkttyp. Verwenden Sie diese Zündspule bei Reparaturen oder Wartungsarbeiten, wenn die entsprechende Komponente in ihrem vorgesehenen Einsatzbereich und normalen Nutzungskontext erneuert werden muss Der",
+      "bullets": [
+        "Ausstattung: for MS182 MS2121148 400 1305",
+        "Entworfen im Hinblick auf die beabsichtigte Position: Die Begriffe „Ersatz der Zündspule“ und „Zündspulenkomponente“ kennzeichnen diesen spezifischen Produkttyp. Diese Zündspule ist für ihre definierte Systemposition vorgesehen und übernimmt die Funktion eines verschlissenen, beschädigten oder fehlenden Teils in der betreffenden Baugruppe",
+        "Verwendungskontext und Komponentenzweck: Die Begriffe „Zündspulenersatz“ und „Zündspulenkomponente“ kennzeichnen diesen spezifischen Produkttyp. Verwenden Sie diese Zündspule bei Reparaturen oder Wartungsarbeiten, wenn die entsprechende Komponente in ihrem vorgesehenen Einsatzbereich und normalen Nutzungskontext erneuert werden muss",
+        "Der Kontext „Wartungsaustausch“ bleibt relevant: Die Begriffe „Zündspulenaustausch“ und „Zündspulenkomponente“ kennzeichnen diesen spezifischen Produkttyp. Eine verschlissene oder beschädigte Zündspule sollte entsprechend ihrer spezifischen strukturellen Rolle innerhalb der umgebenden Baugruppe ausgewählt und nicht als solche behandelt werden",
+        "Bestätigen Sie die Schnittstellendetails vor dem Zusammenbau: Die Begriffe „Zündspulenaustausch“ und „Zündspulenkomponenten“ kennzeichnen diesen spezifischen Produkttyp. Vergleichen Sie vor dem Einbau dieser Zündspule das vorhandene Teil und überprüfen Sie Form, Verbindungspunkte, Befestigungsorte, Richtung und Installationsschnittstelle"
+      ],
+      "checked_at": "2026-11-18T16:20:43.170Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-18T16:20:43.170Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B0HK5SG1XG",
+      "shipping_checked_at": "2026-11-18T16:20:43.170Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase92",
+      "archive_path": "output/phase92/product_checks_amazon_de.json",
+      "independent_evidence_url": null,
+      "independent_evidence_title": null,
+      "independent_evidence_checked_at": null,
+      "independent_evidence_scope": null,
+      "priority": 6,
+      "shipping_evidence_description": "Bezorgen in Nederland",
+      "listing_observed_at": "2026-11-18T16:20:43.170Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase92",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-18T16:20:43.170Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase92/product_checks_amazon_de.json",
+            "checked_at": "2026-11-18T16:20:43.170Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "Bezorgen in Nederland"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Ontstekingsmodule (part number in title)"
+    },
+    {
+      "part_number": "11371200650",
+      "asin": "B0F7RK93YT",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "1137-120-0650 11371200650 Kettensägenvergaser Passt for Sti-HL MS192 MS192T MS192TC for C1Q-S258",
+      "brand": "SONHWNGE",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "11371200650",
+      "searched_part_number": "11371200650",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "Besonderheit: 1. Hohe Qualität, langlebig. 2. Perfekte Übereinstimmung mit der Originalmaschine. 3. Einfache Installation. 4. Stabile Eigenschaften, hohe Zuverlässigkeit. 5. Strenge Inspektion vor dem Versand for jeden. Typ: Garten Werkzeug Teile",
+      "bullets": [
+        "100 % brandneu und langlebig",
+        "Hergestellt aus hochwertigen Materialien, zuverlässig und langlebig",
+        "Farbe: Wie abgebildet.",
+        "Typ: Garten Werkzeug Teile",
+        "Packungsinhalt: ein Produkt."
+      ],
+      "checked_at": "2026-11-18T16:20:39.986Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "€ 7,56 bezorging 2 - 18 december. Gegevens | € 7,56 bezorging 2 - 18 december. Gegevens | Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-18T16:20:39.986Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B0F7RK93YT",
+      "shipping_checked_at": "2026-11-18T16:20:39.986Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase92",
+      "archive_path": "output/phase92/product_checks_amazon_de.json",
+      "independent_evidence_url": null,
+      "independent_evidence_title": null,
+      "independent_evidence_checked_at": null,
+      "independent_evidence_scope": null,
+      "priority": 6,
+      "shipping_evidence_description": "€ 7,56 bezorging 2 - 18 december. Gegevens | € 7,56 bezorging 2 - 18 december. Gegevens | Bezorgen in Nederland",
+      "listing_observed_at": "2026-11-18T16:20:39.986Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase92",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-18T16:20:39.986Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase92/product_checks_amazon_de.json",
+            "checked_at": "2026-11-18T16:20:39.986Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€ 7,56 bezorging 2 - 18 december. Gegevens | € 7,56 bezorging 2 - 18 december. Gegevens | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Carburateur C1Q-S257A (part number in title)"
+    },
+    {
+      "part_number": "11371200650",
+      "asin": "B0H6J7KHMB",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "Vergaser Für Stihl MS192 MS192T MS192TC Kettensäge Für Zama C1Q-S258 1137-120-0650 Ersatz Garten Elektrowerkzeuge Vergaser(1PCS)",
+      "brand": "CFCPKOYOZD",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "11371200650",
+      "searched_part_number": "11371200650",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "Ausstattung: Für Stihl MS192 MS192T MS192TC Kettensäge Für Zama C1Q-S258 1137-120-0650 Ersatz-Garten-Elektrowerkzeuge Spezifikation: Material: Aluminium Farbe: wie abgebildet Typ: Vergaser 1. Packungsinhalt: 1 * Vergaser 2. Packungsinhalt: 1 * Vergaser 2 * Unterlegscheiben 1 * Stecker 1 * Kraftstofffilter 2 * Kraftstoffschläuche 1 * Pimer-Glühbirne mit Kraftstoffleitung Bitte vergewissern Sie sich bei Ihrer Bestellung, dass dieses Produkt für Ihr Fahrzeug geeignet ist. Die Maße können aufgrund unterschiedlicher Messmethoden leicht abweichen.",
+      "bullets": [
+        "Vergaser für Stihl MS192 MS192T MS192TC Kettensäge für Zama C1Q-S258 1137-120-0650 Ersatz-Garten-Elektrowerkzeuge",
+        "Verbessert die Kaltzündung und glättet den instabilen Leerlauf beim täglichen Fahren und im Gelände.",
+        "Reduzieren Sie die Verstopfung des internen Vergasers und verlängern Sie die Lebensdauer des gesamten Kraftstoffsystems.",
+        "Bitte überprüfen Sie vor dem Kauf sorgfältig alle Maße.",
+        "Die Installation ist einfach; zum Austausch der alten Teile benötigen Sie nur Standardwerkzeug."
+      ],
+      "checked_at": "2026-11-18T16:20:39.876Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "€ 9,30 bezorging 11 - 18 december. Gegevens | € 9,30 bezorging 11 - 18 december. Gegevens | Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-18T16:20:39.876Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B0H6J7KHMB",
+      "shipping_checked_at": "2026-11-18T16:20:39.876Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase92",
+      "archive_path": "output/phase92/product_checks_amazon_de.json",
+      "independent_evidence_url": null,
+      "independent_evidence_title": null,
+      "independent_evidence_checked_at": null,
+      "independent_evidence_scope": null,
+      "priority": 6,
+      "shipping_evidence_description": "€ 9,30 bezorging 11 - 18 december. Gegevens | € 9,30 bezorging 11 - 18 december. Gegevens | Bezorgen in Nederland",
+      "listing_observed_at": "2026-11-18T16:20:39.876Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase92",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-18T16:20:39.876Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase92/product_checks_amazon_de.json",
+            "checked_at": "2026-11-18T16:20:39.876Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€ 9,30 bezorging 11 - 18 december. Gegevens | € 9,30 bezorging 11 - 18 december. Gegevens | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Carburateur C1Q-S257A (part number in title)"
+    }
+  ]
+}

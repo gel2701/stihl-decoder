@@ -1,0 +1,1227 @@
+{
+  "schema_version": "1.0.0",
+  "phase": "WAVE10T",
+  "approval_id": "WAVE10T-OWNER-RELEASE-2026-12-27-R74",
+  "released_by": "Wave 10T — Amazon Mass Activation & German Delivery Recovery",
+  "released_at": "2026-12-27T12:36:36.262Z",
+  "instruction": "Bounded owner release of max 15 candidates from the full evidence archive under the owner policy Amazon Local Delivery First (LOCAL_MARKETPLACE_DEFAULT). Every candidate is re-evaluated by the central evaluateAmazonCandidate() and runReleasedActivation() at apply time; full archive source fields are preserved.",
+  "policy": "AMAZON_LOCAL_DELIVERY_FIRST_LOCAL_MARKETPLACE_DEFAULT",
+  "delivery_policy_version": "WAVE10T-LOCAL-MARKETPLACE-FIRST-2026-12-27",
+  "evidence_rules_version": "PHASE116-2026-12-14",
+  "matching_policy_version": "WAVE10R-PRACTICAL-MATCHING-V2",
+  "max_candidates": 15,
+  "selection_summary": {
+    "candidates": 15,
+    "categories": {
+      "EXTRA_OFFER": 15
+    }
+  },
+  "candidates": [
+    {
+      "part_number": "11111200601",
+      "asin": "B0HPNRMCFQ",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "Vergaser for Stihl 050 051 075 076 Kettensäge, ersetzt 1111 120 0601",
+      "brand": "SHIHAOHZ",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "11111200601",
+      "searched_part_number": "11111200601",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "Fabrikant ‎SHIHAOHZ | Merk ‎SHIHAOHZ | Model ‎SHIHAOHZ0211 | Itemgewicht ‎50 g | Afmetingen pakket ‎1 x 1 x 1 cm; 50 g | Modelnummer (item) ‎SHIHAOHZ0211 | Onderdeelnummer van fabrikant ‎SHIHAOHZ0211 | Gegarandeerde software-updates tot ‎onbekend | ASIN B0HPNRMCFQ | Datum eerste beschikbaarheid 29 oktober 2026 | Fabrikant ‎SHIHAOHZ | Merk ‎SHIHAOHZ | Model ‎SHIHAOHZ0211 | Itemgewicht ‎50 g | Afmetingen pakket ‎1 x 1 x 1 cm; 50 g | Modelnummer (item) ‎SHIHAOHZ0211 | Onderdeelnummer van fabrikant ‎SHIHAOHZ0211 | Gegarandeerde software-updates tot ‎onbekend | ASIN B0HPNRMCFQ | Datum eerste beschikbaarheid 29 oktober 2026 | Teilebeschreibung: Vergaser for Stihl 050 051 075 076 Kettensäge, ersetzt 1111 120 0601",
+      "bullets": [
+        "Hergestellt nach Original-Werksspezifikationen.",
+        "Einfach zu bedienen und einfach zu installieren.",
+        "Gute Qualität und lange Lebensdauer.",
+        "Stabile Leistung, einfach und bequem zu bedienen.",
+        "Bitte überprüfen Sie vor der Bestellung sorgfältig die Modellnummer, um sicherzustellen, dass es verwendet werden kann."
+      ],
+      "checked_at": "2026-11-18T20:25:07.228Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "GRATIS bezorging 4 - 21 december. Gegevens | GRATIS bezorging 4 - 21 december. Gegevens | Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-18T20:25:07.228Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B0HPNRMCFQ",
+      "shipping_checked_at": "2026-11-18T20:25:07.228Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase93",
+      "archive_path": "output/phase93/product_checks_amazon_de.json",
+      "independent_evidence_url": null,
+      "independent_evidence_title": null,
+      "independent_evidence_checked_at": null,
+      "independent_evidence_scope": null,
+      "priority": 6,
+      "shipping_evidence_description": "GRATIS bezorging 4 - 21 december. Gegevens | GRATIS bezorging 4 - 21 december. Gegevens | Bezorgen in Nederland",
+      "listing_observed_at": "2026-11-18T20:25:07.228Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase93",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-18T20:25:07.228Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase93/product_checks_amazon_de.json",
+            "checked_at": "2026-11-18T20:25:07.228Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "GRATIS bezorging 4 - 21 december. Gegevens | GRATIS bezorging 4 - 21 december. Gegevens | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Carburateur HS 60 (part number in title)"
+    },
+    {
+      "part_number": "11111200601",
+      "asin": "B0H79RWXHC",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "Vergaser Für Stihl 041 050 051 075 076 Kettensäge 1111 120 0601 Kettensäge Carb Tillotson HS-60D Vergaser",
+      "brand": "CFCPKOYOZD",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "11111200601",
+      "searched_part_number": "11111200601",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "Merknaam CFCPKOYOZD | Modelnummer CFCPKOYOZD | Fabrikant CFCPKOYOZD | Land van herkomst China | Inbegrepen componenten adjustment_screw | Partnummer CFCPKOYOZD | ASIN B0H79RWXHC | Ausstattung: Für Stihl 041 050 051 075 076 Kettensäge 1111 120 0601 Kettensäge Carb Tillotson HS-60D Spezifikation: Farbe: wie abgebildet Material: Aluminiumlegierung Paket inklusive: 1 * Vergaser Bitte vergewissern Sie sich bei Ihrer Bestellung, dass dieses Produkt für Ihr Fahrzeug geeignet ist. Die Maße können aufgrund unterschiedlicher Messmethoden leicht abweichen.",
+      "bullets": [
+        "Vergaser für Stihl 041 050 051 075 076 Kettensäge 1111 120 0601 Kettensäge Carb Tillotson HS-60D",
+        "Sorgen Sie für einen stabilen Betrieb und eine kostengünstige Möglichkeit, den normalen Betriebsstatus Ihres Trimmers wiederherzustellen.",
+        "Präzisionsgefertigt für eine stabile Kraftstoffzufuhr.",
+        "Bitte überprüfen Sie vor dem Kauf sorgfältig alle Maße.",
+        "Die Installation ist einfach; zum Austausch der alten Teile benötigen Sie nur Standardwerkzeug."
+      ],
+      "checked_at": "2026-11-18T20:25:05.989Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "€ 9,29 bezorging 11 - 18 december. Gegevens | € 9,29 bezorging 11 - 18 december. Gegevens | Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-18T20:25:05.989Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B0H79RWXHC",
+      "shipping_checked_at": "2026-11-18T20:25:05.989Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase93",
+      "archive_path": "output/phase93/product_checks_amazon_de.json",
+      "independent_evidence_url": null,
+      "independent_evidence_title": null,
+      "independent_evidence_checked_at": null,
+      "independent_evidence_scope": null,
+      "priority": 6,
+      "shipping_evidence_description": "€ 9,29 bezorging 11 - 18 december. Gegevens | € 9,29 bezorging 11 - 18 december. Gegevens | Bezorgen in Nederland",
+      "listing_observed_at": "2026-11-18T20:25:05.989Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase93",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-18T20:25:05.989Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase93/product_checks_amazon_de.json",
+            "checked_at": "2026-11-18T20:25:05.989Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€ 9,29 bezorging 11 - 18 december. Gegevens | € 9,29 bezorging 11 - 18 december. Gegevens | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Carburateur HS 60 (part number in title)"
+    },
+    {
+      "part_number": "11111200601",
+      "asin": "B0GHD8GJZ3",
+      "marketplace": "amazon.nl",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "Vergaser Mit Ansaugkrümmer Für Stihl 050 051 075 076 1111 120 0601 Kettensäge Tillotson HS-60D Vergaser",
+      "brand": "BHGMGEBLV",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "11111200601",
+      "searched_part_number": "11111200601",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "Merknaam BHGMGEBLV | Modelnummer BHGMGEBLV | Fabrikant BHGMGEBLV | Land van herkomst China | Inbegrepen componenten adjustment_screw | Partnummer BHGMGEBLV | ASIN B0GHD8GJZ3 | Afmetingen pakket ‏ : ‎ 1 x 1 x 1 cm; 800 g | Fabrikant ‏ : ‎ BHGMGEBLV | ASIN ‏ : ‎ B0GHD8GJZ3 | Modelnummer item ‏ : ‎ BHGMGEBLV | Land van herkomst ‏ : ‎ China | Gegarandeerde software-updates tot ‏ : ‎ onbekend | Beschrijving Rapportitem Voor Stihl 050 051 075 076 1111 120 0601 kettingzaag Tillotson HS-60D carburateur MPN: Tillotson HS-60D 1111 120 0601 MONTAGE: Voor Stihl 050 051 075 076 kettingzaag Pakketinhoud: 1x Carburateur Het heeft een stabiel vernevelingseffect en kan een bepaalde hoeveelheid benzine met lucht mengen.",
+      "bullets": [
+        "Deze carburateur lost effectief problemen op zoals brandstoflekken, startproblemen en zwakke acceleratie.",
+        "Voor Stihl 050 051 075 076 1111 120 0601 kettingzaag Tillotson HS-60D carburateur.",
+        "Gemaakt van robuuste en duurzame materialen, is het slijtvast en bestand tegen diverse werkomstandigheden.",
+        "Metalen constructies verhogen niet alleen de sterkte, maar verbeteren ook de slijtvastheid.",
+        "Gemaakt van robuuste en duurzame materialen, is hij slijtvast en bestand tegen verschillende werkomstandigheden."
+      ],
+      "checked_at": "2026-11-18T20:25:05.980Z",
+      "delivery_status": "UNKNOWN",
+      "delivery_evidence": "GRATIS bezorging 10 - 15 december. Gegevens | GRATIS bezorging 10 - 15 december. Gegevens | Bezorgen aan NL",
+      "delivery_reason": "NL_DESTINATION_NOT_EVIDENCED",
+      "delivery_destination_context": "MARKETPLACE_DEFAULT_ONLY",
+      "delivery_evidence_date": "2026-11-18T20:22:27.358Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": null,
+      "ships_to_de": null,
+      "shipping_evidence_url": null,
+      "shipping_checked_at": null,
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase93",
+      "archive_path": "output/phase93/product_checks_amazon_de.json",
+      "independent_evidence_url": null,
+      "independent_evidence_title": null,
+      "independent_evidence_checked_at": null,
+      "independent_evidence_scope": null,
+      "priority": 6,
+      "listing_observed_at": "2026-11-18T20:25:05.980Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase93",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-18T20:25:05.980Z"
+        },
+        "fields": [
+          {
+            "field": "product_title",
+            "source": "ARCHIVE_ASIN_OBSERVATION",
+            "archive": "output/phase93/product_checks_amazon_de.json",
+            "checked_at": "2026-11-18T20:25:05.980Z",
+            "reason": "SAME_ASIN_TITLE_NAMES_EXACT_PART_NUMBER"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Carburateur HS 60 (part number in title)"
+    },
+    {
+      "part_number": "11111200601",
+      "asin": "B0GHD8GJZ3",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "Vergaser Mit Ansaugkrümmer Für Stihl 050 051 075 076 1111 120 0601 Kettensäge Tillotson HS-60D Vergaser",
+      "brand": "BHGMGEBLV",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "11111200601",
+      "searched_part_number": "11111200601",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "Merknaam BHGMGEBLV | Modelnummer BHGMGEBLV | Fabrikant BHGMGEBLV | Land van herkomst China | Inbegrepen componenten adjustment_screw | Partnummer BHGMGEBLV | ASIN B0GHD8GJZ3 | Beschreibung Berichtsgegenstand Für Stihl 050 051 075 076 1111 120 0601 Kettensäge Tillotson HS-60D Vergaser MPN: Tillotson HS-60D 1111 120 0601 PASSFORM: Für Stihl 050 051 075 076 Kettensäge Paketliste: 1x Vergaser Es hat einen stabilen Zerstäubungseffekt und kann eine bestimmte Menge Benzin mit Luft mischen.",
+      "bullets": [
+        "Dieser Vergaser löst effektiv Probleme wie Kraftstofflecks, Startschwierigkeiten und schwache Beschleunigung.",
+        "Für Stihl 050 051 075 076 1111 120 0601 Kettensäge Tillotson HS-60D Vergaser.",
+        "Es besteht aus robusten und langlebigen Materialien, ist verschleißfest und hält verschiedenen Arbeitsbedingungen stand.",
+        "Metallkonstruktionen erhöhen nicht nur die Festigkeit, sondern verbessern auch die Verschleißfestigkeit.",
+        "Es besteht aus robusten und langlebigen Materialien, ist verschleißfest und hält verschiedenen Arbeitsbedingungen stand."
+      ],
+      "checked_at": "2026-11-18T20:25:05.980Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "€ 8,54 bezorging 9 - 10 december. Gegevens | € 8,54 bezorging 9 - 10 december. Gegevens | Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-18T20:25:05.980Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B0GHD8GJZ3",
+      "shipping_checked_at": "2026-11-18T20:25:05.980Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase93",
+      "archive_path": "output/phase93/product_checks_amazon_de.json",
+      "independent_evidence_url": null,
+      "independent_evidence_title": null,
+      "independent_evidence_checked_at": null,
+      "independent_evidence_scope": null,
+      "priority": 6,
+      "shipping_evidence_description": "€ 8,54 bezorging 9 - 10 december. Gegevens | € 8,54 bezorging 9 - 10 december. Gegevens | Bezorgen in Nederland",
+      "listing_observed_at": "2026-11-18T20:25:05.980Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase93",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-18T20:25:05.980Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase93/product_checks_amazon_de.json",
+            "checked_at": "2026-11-18T20:25:05.980Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€ 8,54 bezorging 9 - 10 december. Gegevens | € 8,54 bezorging 9 - 10 december. Gegevens | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Carburateur HS 60 (part number in title)"
+    },
+    {
+      "part_number": "11111200601",
+      "asin": "B0GCPWR5LF",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "Vergaser Für Motorräder Für Stihl 050 051 075 076 1111 120 0601 Kettensäge Tillotson HS-60D Vergaser",
+      "brand": "VAVGKDKPZB",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "11111200601",
+      "searched_part_number": "11111200601",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "Merknaam VAVGKDKPZB | Fabrikant VAVGKDKPZB | Land van herkomst China | Inbegrepen componenten adjustment_screw | Partnummer BCADKYKPA-1213GGJ-24 | Plaats op Amazon-bestsellerlijst #1.558.909 in Auto & motor (Top 100 in Auto & motor bekijken) #8.050 in Carburateurs voor motorfiets | ASIN B0GCPWR5LF | Beschreibung Berichtsgegenstand Für Stihl 050 051 075 076 1111 120 0601 Kettensäge Tillotson HS-60D Vergaser MPN: Tillotson HS-60D 1111 120 0601 PASSFORM: Für Stihl 050 051 075 076 Kettensäge Paketliste: 1x Vergaser Halten Sie eine stabile Leerlaufdrehzahl aufrecht, um die Kraftstoffverschwendung im Stillstand zu reduzieren.",
+      "bullets": [
+        "Optimieren Sie den Kraftstoffzerstäubungseffekt, um die Verbrennungseffizienz zu verbessern.",
+        "Für Stihl 050 051 075 076 1111 120 0601 Kettensäge Tillotson HS-60D Vergaser.",
+        "Es besteht aus robusten und langlebigen Materialien, ist verschleißfest und hält verschiedenen Arbeitsbedingungen stand.",
+        "Metallkonstruktionen erhöhen nicht nur die Festigkeit, sondern verbessern auch die Verschleißfestigkeit.",
+        "Reduzieren Sie den Kraftstoffverbrauch und sparen Sie Fahrkosten."
+      ],
+      "checked_at": "2026-11-18T20:25:04.269Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "€ 8,54 bezorging 27 - 28 november. Gegevens | € 8,54 bezorging 27 - 28 november. Gegevens | Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-18T20:25:04.269Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B0GCPWR5LF",
+      "shipping_checked_at": "2026-11-18T20:25:04.269Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase93",
+      "archive_path": "output/phase93/product_checks_amazon_de.json",
+      "independent_evidence_url": null,
+      "independent_evidence_title": null,
+      "independent_evidence_checked_at": null,
+      "independent_evidence_scope": null,
+      "priority": 6,
+      "shipping_evidence_description": "€ 8,54 bezorging 27 - 28 november. Gegevens | € 8,54 bezorging 27 - 28 november. Gegevens | Bezorgen in Nederland",
+      "listing_observed_at": "2026-11-18T20:25:04.269Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase93",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-18T20:25:04.269Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase93/product_checks_amazon_de.json",
+            "checked_at": "2026-11-18T20:25:04.269Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€ 8,54 bezorging 27 - 28 november. Gegevens | € 8,54 bezorging 27 - 28 november. Gegevens | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Carburateur HS 60 (part number in title)"
+    },
+    {
+      "part_number": "11131200604",
+      "asin": "B0C6ZKDT3K",
+      "marketplace": "amazon.nl",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "For St-ih-l 032 VERGASER TEIL 1113-120-0604 (perfekter Ersatz)",
+      "brand": "TENREV",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "11131200604",
+      "searched_part_number": "11131200604",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "Merk TENREV | Aantal exemplaren 1.00 Aantal | Fabrikant TENREV | Aantal artikelen 1 | Merknaam TENREV | Aantal eenheden 1.00 Aantal | Fabrikant TENREV | Aantal items 1 | Land van herkomst China | Partnummer TENREV5689 | ASIN B0C6ZKDT3K | Fabrikant ‏ : ‎ TENREV | ASIN ‏ : ‎ B0C6ZKDT3K | Fabrikantreferentie ‏ : ‎ TENREV5689 | Land van herkomst ‏ : ‎ China | Gegarandeerde software-updates tot ‏ : ‎ onbekend | Gemaakt van hoogwaardig materiaal, voor langdurig gebruik. Gebouwd volgens zeer strenge kwaliteitscontrolenormen voor prachtige prestaties. Eenvoudig te vervangen, eenvoudige installatie, ontworpen voor superieure duurzaamheid. Uitgebreid getest volgens specificaties, om versleten, beschadigde of gebroken exemplaren te vervangen. Als u problemen ondervindt bij het kopen, kunt u contact met ons opnemen, wij antwoorden zodra we ontvangen. Is toegewijd om elke klant hoogwaardige producten en vriendelijke klantenservice te bieden.",
+      "bullets": [
+        "1. Flexibel en gemakkelijk te gebruiken.",
+        "2. Gloednieuw, en mooie qulity, duurzaam te gebruiken.",
+        "3. Gebouwd volgens strikte kwaliteitscontrolenormen. Niet gemakkelijk te beschadigen, lange levensduur",
+        "4. Gemaakt van hoogwaardig materiaal, anti-corrosief, corrosiebestendigheid, duurzaam",
+        "5.Strenge kwaliteitscontrolenormen om te bouwen en te testen."
+      ],
+      "checked_at": "2026-11-18T20:25:03.336Z",
+      "delivery_status": "UNKNOWN",
+      "delivery_evidence": "GRATIS bezorging 1 - 7 december. Gegevens | GRATIS bezorging 1 - 7 december. Gegevens | Bezorgen aan NL",
+      "delivery_reason": "NL_DESTINATION_NOT_EVIDENCED",
+      "delivery_destination_context": "MARKETPLACE_DEFAULT_ONLY",
+      "delivery_evidence_date": "2026-11-18T20:22:22.473Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": null,
+      "ships_to_de": null,
+      "shipping_evidence_url": null,
+      "shipping_checked_at": null,
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase93",
+      "archive_path": "output/phase93/product_checks_amazon_de.json",
+      "independent_evidence_url": null,
+      "independent_evidence_title": null,
+      "independent_evidence_checked_at": null,
+      "independent_evidence_scope": null,
+      "priority": 6,
+      "listing_observed_at": "2026-11-18T20:25:03.336Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase93",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-18T20:25:03.336Z"
+        },
+        "fields": [
+          {
+            "field": "product_title",
+            "source": "ARCHIVE_ASIN_OBSERVATION",
+            "archive": "output/phase93/product_checks_amazon_de.json",
+            "checked_at": "2026-11-18T20:25:03.336Z",
+            "reason": "SAME_ASIN_TITLE_NAMES_EXACT_PART_NUMBER"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Carburateur HU 51 (part number in title)"
+    },
+    {
+      "part_number": "11131200604",
+      "asin": "B0C6ZKDT3K",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "For St-ih-l 032 VERGASER TEIL 1113-120-0604 (perfekter Ersatz)",
+      "brand": "TENREV",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "11131200604",
+      "searched_part_number": "11131200604",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "Merk TENREV | Aantal exemplaren 1.0 stück | Fabrikant TENREV | Aantal artikelen 1 | Merknaam TENREV | Aantal eenheden 1.0 stück | Fabrikant TENREV | Aantal items 1 | Land van herkomst China | Partnummer TENREV5689 | ASIN B0C6ZKDT3K | Hergestellt aus hochwertigem Material für eine lange Lebensdauer. Gebaut nach sehr strengen Qualitätskontrollstandards für wunderbare Leistung. Einfach zu ersetzen, einfache Installation, entwickelt für überlegene Haltbarkeit. Umfangreich getestet nach Spezifikationen, um abgenutzte, beschädigte oder gebrochene zu ersetzen. Wenn Sie beim Kauf auf Probleme stoßen, können Sie uns kontaktieren, wir werden antworten sobald wir erhalten. verpflichtet sich, jedem Kunden qualitativ hochwertige Produkte und freundlichen Kundenservice zu bieten.",
+      "bullets": [
+        "1. Flexibel und einfach zu verwenden.",
+        "2. Hochwertig, langlebig.",
+        "3. Gebaut nach strengen Qualitätskontrollstandards. Nicht leicht zu beschädigen, lange Lebensdauer",
+        "4. Aus hochwertigem Material, korrosionsbeständig, langlebig",
+        "Strenge Qualitätskontrollstandards zum Aufbau und Testen."
+      ],
+      "checked_at": "2026-11-18T20:25:03.336Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "GRATIS bezorging 10 - 14 december. Gegevens | GRATIS bezorging 10 - 14 december. Gegevens | Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-18T20:25:03.336Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B0C6ZKDT3K",
+      "shipping_checked_at": "2026-11-18T20:25:03.336Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase93",
+      "archive_path": "output/phase93/product_checks_amazon_de.json",
+      "independent_evidence_url": null,
+      "independent_evidence_title": null,
+      "independent_evidence_checked_at": null,
+      "independent_evidence_scope": null,
+      "priority": 6,
+      "shipping_evidence_description": "GRATIS bezorging 10 - 14 december. Gegevens | GRATIS bezorging 10 - 14 december. Gegevens | Bezorgen in Nederland",
+      "listing_observed_at": "2026-11-18T20:25:03.336Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase93",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-18T20:25:03.336Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase93/product_checks_amazon_de.json",
+            "checked_at": "2026-11-18T20:25:03.336Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "GRATIS bezorging 10 - 14 december. Gegevens | GRATIS bezorging 10 - 14 december. Gegevens | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Carburateur HU 51 (part number in title)"
+    },
+    {
+      "part_number": "11131200604",
+      "asin": "B0D2WZF16Q",
+      "marketplace": "amazon.nl",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "Garten Teile FÜR STIHL 032 VERGASER, OEM, TEILENR. 1113-120-0604",
+      "brand": "PtaTt",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "11131200604",
+      "searched_part_number": "11131200604",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "Afmetingen pakket ‎3 x 2 x 1 cm; 50 g | Itemgewicht ‎50 Gram | Montage vereist ‎Nee | Aantal stuks/onderdelen ‎1 | Gegarandeerde software-updates tot ‎onbekend | ASIN B0D2WZF16Q | Modelnummer item 006PTATT | Datum eerste beschikbaarheid 29 april 2024 | Afmetingen pakket ‎3 x 2 x 1 cm; 50 g | Itemgewicht ‎50 Gram | Montage vereist ‎Nee | Aantal stuks/onderdelen ‎1 | Gegarandeerde software-updates tot ‎onbekend | ASIN B0D2WZF16Q | Modelnummer item 006PTATT | Datum eerste beschikbaarheid 29 april 2024 | Gewicht: ongeveer 109 g Voor STIHL 032 MPN:1113-120-0604",
+      "bullets": [
+        "Prachtig ontwerp, klein en delicaat",
+        "Lange levensduur, sterk en duurzaam",
+        "Het is gemaakt van hoogwaardig materiaal",
+        "Het product is van goede kwaliteit en is een goede vervanger",
+        "De bediening is eenvoudig en de oude onderdelen kunnen direct vervangen worden"
+      ],
+      "checked_at": "2026-11-18T20:25:01.729Z",
+      "delivery_status": "UNKNOWN",
+      "delivery_evidence": "GRATIS bezorging 2 - 5 december. Gegevens | GRATIS bezorging 2 - 5 december. Gegevens | Bezorgen aan NL",
+      "delivery_reason": "NL_DESTINATION_NOT_EVIDENCED",
+      "delivery_destination_context": "MARKETPLACE_DEFAULT_ONLY",
+      "delivery_evidence_date": "2026-11-18T20:22:22.473Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": null,
+      "ships_to_de": null,
+      "shipping_evidence_url": null,
+      "shipping_checked_at": null,
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase93",
+      "archive_path": "output/phase93/product_checks_amazon_de.json",
+      "independent_evidence_url": null,
+      "independent_evidence_title": null,
+      "independent_evidence_checked_at": null,
+      "independent_evidence_scope": null,
+      "priority": 6,
+      "listing_observed_at": "2026-11-18T20:25:01.729Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase93",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-18T20:25:01.729Z"
+        },
+        "fields": [
+          {
+            "field": "product_title",
+            "source": "ARCHIVE_ASIN_OBSERVATION",
+            "archive": "output/phase93/product_checks_amazon_de.json",
+            "checked_at": "2026-11-18T20:25:01.729Z",
+            "reason": "SAME_ASIN_TITLE_NAMES_EXACT_PART_NUMBER"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Carburateur HU 51 (part number in title)"
+    },
+    {
+      "part_number": "11131200604",
+      "asin": "B0D2WZF16Q",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "Garten Teile FÜR STIHL 032 VERGASER, OEM, TEILENR. 1113-120-0604",
+      "brand": "PtaTt",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "11131200604",
+      "searched_part_number": "11131200604",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "Afmetingen pakket ‎3 x 2 x 1 cm; 50 g | Itemgewicht ‎50 Gram | Montage vereist ‎Nee | Aantal stuks/onderdelen ‎1 | Gegarandeerde software-updates tot ‎onbekend | ASIN B0D2WZF16Q | Modelnummer (item) 006PTATT | Datum eerste beschikbaarheid 29 april 2024 | Afmetingen pakket ‎3 x 2 x 1 cm; 50 g | Itemgewicht ‎50 Gram | Montage vereist ‎Nee | Aantal stuks/onderdelen ‎1 | Gegarandeerde software-updates tot ‎onbekend | ASIN B0D2WZF16Q | Modelnummer (item) 006PTATT | Datum eerste beschikbaarheid 29 april 2024 | Gewicht: ca. 109 g Für STIHL 032 MPN:1113-120-0604",
+      "bullets": [
+        "Exquisites Design, klein und zart",
+        "Lange Lebensdauer, stark und langlebig",
+        "Es besteht aus hochwertigem Material",
+        "Das Produkt ist von guter Qualität und ein guter Ersatz",
+        "Die Bedienung ist einfach und die alten Teile können direkt ausgetauscht werden"
+      ],
+      "checked_at": "2026-11-18T20:25:01.729Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "GRATIS bezorging 2 - 18 december. Gegevens | GRATIS bezorging 2 - 18 december. Gegevens | Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-18T20:25:01.729Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B0D2WZF16Q",
+      "shipping_checked_at": "2026-11-18T20:25:01.729Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase93",
+      "archive_path": "output/phase93/product_checks_amazon_de.json",
+      "independent_evidence_url": null,
+      "independent_evidence_title": null,
+      "independent_evidence_checked_at": null,
+      "independent_evidence_scope": null,
+      "priority": 6,
+      "shipping_evidence_description": "GRATIS bezorging 2 - 18 december. Gegevens | GRATIS bezorging 2 - 18 december. Gegevens | Bezorgen in Nederland",
+      "listing_observed_at": "2026-11-18T20:25:01.729Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase93",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-18T20:25:01.729Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase93/product_checks_amazon_de.json",
+            "checked_at": "2026-11-18T20:25:01.729Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "GRATIS bezorging 2 - 18 december. Gegevens | GRATIS bezorging 2 - 18 december. Gegevens | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Carburateur HU 51 (part number in title)"
+    },
+    {
+      "part_number": "11131200604",
+      "asin": "B0FFSQK2ZZ",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "Gartengeräte Ersatzteile FÜR STIHL 032 VERGASER, OEM, TEILENR. 1113-120-0604",
+      "brand": "JLLOZMD",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "11131200604",
+      "searched_part_number": "11131200604",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "Afmetingen pakket ‎2,54 x 2,54 x 2,54 cm; 50 g | Itemgewicht ‎50 Gram | Montage vereist ‎Nee | Aantal stuks/onderdelen ‎1 | Gegarandeerde software-updates tot ‎onbekend | ASIN B0FFSQK2ZZ | Modelnummer (item) JLLOZMD718 | Datum eerste beschikbaarheid 27 juni 2025 | Afmetingen pakket ‎2,54 x 2,54 x 2,54 cm; 50 g | Itemgewicht ‎50 Gram | Montage vereist ‎Nee | Aantal stuks/onderdelen ‎1 | Gegarandeerde software-updates tot ‎onbekend | ASIN B0FFSQK2ZZ | Modelnummer (item) JLLOZMD718 | Datum eerste beschikbaarheid 27 juni 2025 | Gewicht: ca. 109 g Für STIHL 032 MPN:1113-120-0604 Die Qualität ist garantiert, sie kann nicht leicht beschädigt werden und hat eine lange Lebensdauer.",
+      "bullets": [
+        "Exquisites Design, klein und zart",
+        "Lange Lebensdauer, stark und langlebig",
+        "Es besteht aus hochwertigem Material",
+        "Das Produkt ist von guter Qualität und ein guter Ersatz",
+        "Die Bedienung ist einfach und die alten Teile können direkt ausgetauscht werden",
+        "Aus hochwertigem Material gefertigt, langlebiger."
+      ],
+      "checked_at": "2026-11-18T20:25:00.519Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "€5 bezorging 2 - 18 december. Gegevens | €5 bezorging 2 - 18 december. Gegevens | Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-18T20:25:00.519Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B0FFSQK2ZZ",
+      "shipping_checked_at": "2026-11-18T20:25:00.519Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase93",
+      "archive_path": "output/phase93/product_checks_amazon_de.json",
+      "independent_evidence_url": null,
+      "independent_evidence_title": null,
+      "independent_evidence_checked_at": null,
+      "independent_evidence_scope": null,
+      "priority": 6,
+      "shipping_evidence_description": "€5 bezorging 2 - 18 december. Gegevens | €5 bezorging 2 - 18 december. Gegevens | Bezorgen in Nederland",
+      "listing_observed_at": "2026-11-18T20:25:00.519Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase93",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-18T20:25:00.519Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase93/product_checks_amazon_de.json",
+            "checked_at": "2026-11-18T20:25:00.519Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€5 bezorging 2 - 18 december. Gegevens | €5 bezorging 2 - 18 december. Gegevens | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Carburateur HU 51 (part number in title)"
+    },
+    {
+      "part_number": "11131200602",
+      "asin": "B0H5NCFCPV",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "Vergaser Rasenmäher Vergaser-Set Für Stihl Kettensägen 030 031 031Av 1113 120 0602 11131200602 Ersetzen Sie Carb# WA 2 1 Vergaser Satz",
+      "brand": "Generisch",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "11131200602",
+      "searched_part_number": "11131200602",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "Merknaam Generisch | Modelnummer BYCEYEBJY-09CBE340 | Fabrikant fssshsm | Land van herkomst China | Inbegrepen componenten adjustment_screw | Partnummer BYCEYEBJY-09CBE340 | ASIN B0H5NCFCPV | Vergaser-Set für Stihl Kettensägen 030 031 031Av 1113 120 0602 11131200602. Ersetzen Sie Carb# WA 2 WA 2 1. Ersetzen Sie OEM für 1113 120 0602 11131200602, Sie erhalten: 1 x Vergaserbaugruppe, 2 x Vergaserdichtung, Besonderheit: 1. Handwerkskunst: Professionelle Fertigung, hervorragende Handwerkskunst und hohe Genauigkeit tragen dazu bei, die beste Leistung der Kettensäge zu erzielen. 2. Stabile Leistung: Der Gartenvergaser kann die Lebensdauer der Kettensäge effektiv verlängern und passt perfekt zu Ihrer Maschine. 3. Aluminiummaterial: Der Vergaser besteht aus Aluminiummaterial, die gute Verarbeitung macht ihn verschleißfest, langlebig und nicht leicht zu beschädigen. 4. Ersatzteil: Der Vergaser ist einfach zu installieren und auszutauschen, und der alte kann direkt ausgetauscht werden, was die Lebensdauer der Maschine verlängern kann. Optimierte Leistung: Die Komponenten minimieren die Reibung für einen ruhigeren Lauf und höhere Schneidleistung. Dieses Vergaser-Reparaturset ist speziell für ",
+      "bullets": [
+        "Vergaser-Set für Stihl Kettensägen 030 031 031Av 1113 120 0602 11131200602. Ersetzen Sie Carb# WA 2 WA 2 1.",
+        "Material: Das Vergaser-Reparaturset besteht aus zuverlässigen und langlebigen Materialien. Die in diesem Kit verwendeten Materialien verfügen über ausreichende Festigkeit und Zähigkeit, um den Betriebsanforderungen des Vergasers standzuhalten.",
+        "Die Funktion der Vergaserdichtung besteht darin, eine Abdichtung zu bilden und zu verhindern, dass Luft in den Zylinder eindringt und den Motorbetrieb beeinträchtigt. Außerdem wird verhindert, dass andere Fremdkörper in den Motor gelangen.",
+        "Dieses Vergaser-Reparaturset besteht aus hochwertigen Materialien und gewährleistet stabile Leistung, hohe Präzision, einfache Handhabung, geringes Gewicht und hohe Zuverlässigkeit.",
+        "Wir möchten unseren Kunden das beste Einkaufserlebnis bieten. Sollten Sie mit dem Produkt nicht zufrieden sein, kontaktieren Sie uns bitte. Wir finden eine zufriedenstellende Lösung."
+      ],
+      "checked_at": "2026-11-18T20:24:59.106Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "€ 3,99 bezorging 5 - 9 december. Gegevens | € 3,99 bezorging 5 - 9 december. Gegevens | Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-18T20:24:59.106Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B0H5NCFCPV",
+      "shipping_checked_at": "2026-11-18T20:24:59.106Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase93",
+      "archive_path": "output/phase93/product_checks_amazon_de.json",
+      "independent_evidence_url": null,
+      "independent_evidence_title": null,
+      "independent_evidence_checked_at": null,
+      "independent_evidence_scope": null,
+      "priority": 6,
+      "shipping_evidence_description": "€ 3,99 bezorging 5 - 9 december. Gegevens | € 3,99 bezorging 5 - 9 december. Gegevens | Bezorgen in Nederland",
+      "listing_observed_at": "2026-11-18T20:24:59.106Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase93",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-18T20:24:59.106Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase93/product_checks_amazon_de.json",
+            "checked_at": "2026-11-18T20:24:59.106Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€ 3,99 bezorging 5 - 9 december. Gegevens | € 3,99 bezorging 5 - 9 december. Gegevens | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Carburateur WA 2 (part number in title)"
+    },
+    {
+      "part_number": "11131200602",
+      "asin": "B0HQVZ2859",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "Vergaser passend for Stihl 031 031Av 030 1113-120-0602",
+      "brand": "BJHGWANGM",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "11131200602",
+      "searched_part_number": "11131200602",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "Merk BJHGWANGM | Aantal exemplaren 1.0 stück | Fabrikant BJHGWANGM | Aantal artikelen 1 | Artikelhoogtepunt Passend for Stihl 031 031Av 030 Kettensäge Wa-2 Wa-2-1 1113-120-0602 | Merknaam BJHGWANGM | Modelnummer BJHGWANGM686 | Aantal eenheden 1.0 stück | Fabrikant BJHGWANGM | Aantal items 1 | Artikelhoogtepunt Passend for Stihl 031 031Av 030 Kettensäge Wa-2 Wa-2-1 1113-120-0602 | Land van herkomst China | Partnummer BJHGWANGM686 | ASIN B0HQVZ2859 | Packungsinhalt: 1 x Vergaserbaugruppe, 2 x Vergaserdichtung. Herkunft: Festlandchina Merkmal: 2-Takt",
+      "bullets": [
+        "Vergaser passend for Stihl 031 031Av 030 Kettensäge Wa-2 Wa-2-1 1113-120-0602 Jardin Motosierra Gasolina"
+      ],
+      "checked_at": "2026-11-18T20:24:58.040Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "GRATIS bezorging 14 - 21 december. Gegevens | GRATIS bezorging 14 - 21 december. Gegevens | Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-18T20:24:58.040Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B0HQVZ2859",
+      "shipping_checked_at": "2026-11-18T20:24:58.040Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase93",
+      "archive_path": "output/phase93/product_checks_amazon_de.json",
+      "independent_evidence_url": null,
+      "independent_evidence_title": null,
+      "independent_evidence_checked_at": null,
+      "independent_evidence_scope": null,
+      "priority": 6,
+      "shipping_evidence_description": "GRATIS bezorging 14 - 21 december. Gegevens | GRATIS bezorging 14 - 21 december. Gegevens | Bezorgen in Nederland",
+      "listing_observed_at": "2026-11-18T20:24:58.040Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase93",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-18T20:24:58.040Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase93/product_checks_amazon_de.json",
+            "checked_at": "2026-11-18T20:24:58.040Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "GRATIS bezorging 14 - 21 december. Gegevens | GRATIS bezorging 14 - 21 december. Gegevens | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Carburateur WA 2 (part number in title)"
+    },
+    {
+      "part_number": "11131200602",
+      "asin": "B0H62KPF6G",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "Vergaser Rasenmäher Vergaser-Set Für Stihl Kettensägen 030 031 031Av 1113 120 0602 11131200602 Ersetzen Sie Carb# WA 2 1 Vergaser & Zubehör",
+      "brand": "Generisch",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "11131200602",
+      "searched_part_number": "11131200602",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "Fabrikant ‎DZSGCXWSM | Merk ‎Generisch | Model ‎XNHBNBXKN-60615-CY-46 | Itemgewicht ‎1 Kilograms | Afmetingen pakket ‎1 x 1 x 1 cm; 1 kg | Modelnummer (item) ‎XNHBNBXKN-09CBE340 | Onderdeelnummer van fabrikant ‎XNHBNBXKN-09CBE340 | Gegarandeerde software-updates tot ‎onbekend | ASIN B0H62KPF6G | Datum eerste beschikbaarheid 19 juni 2026 | Fabrikant ‎DZSGCXWSM | Merk ‎Generisch | Model ‎XNHBNBXKN-60615-CY-46 | Itemgewicht ‎1 Kilograms | Afmetingen pakket ‎1 x 1 x 1 cm; 1 kg | Modelnummer (item) ‎XNHBNBXKN-09CBE340 | Onderdeelnummer van fabrikant ‎XNHBNBXKN-09CBE340 | Gegarandeerde software-updates tot ‎onbekend | ASIN B0H62KPF6G | Datum eerste beschikbaarheid 19 juni 2026 | Vergaser-Set für Stihl Kettensägen 030 031 031Av 1113 120 0602 11131200602. Ersetzen Sie Carb# WA 2 WA 2 1. Ersetzen Sie OEM für 1113 120 0602 11131200602, Sie erhalten: 1 x Vergaserbaugruppe, 2 x Vergaserdichtung, Besonderheit: 1. Handwerkskunst: Professionelle Fertigung, hervorragende Handwerkskunst und hohe Genauigkeit tragen dazu bei, die beste Leistung der Kettensäge zu erzielen. 2. Stabile Leistung: Der Gartenvergaser kann die Lebensdauer der Kettensäge effektiv verlängern und passt perfekt zu Ihrer Maschin",
+      "bullets": [
+        "Vergaser-Set für Stihl Kettensägen 030 031 031Av 1113 120 0602 11131200602. Ersetzen Sie Carb# WA 2 WA 2 1.",
+        "Material: Das Vergaser-Reparaturset besteht aus zuverlässigen und langlebigen Materialien. Die in diesem Kit verwendeten Materialien verfügen über ausreichende Festigkeit und Zähigkeit, um den Betriebsanforderungen des Vergasers standzuhalten.",
+        "Die Funktion der Vergaserdichtung besteht darin, eine Abdichtung zu bilden und zu verhindern, dass Luft in den Zylinder eindringt und den Motorbetrieb beeinträchtigt. Außerdem wird verhindert, dass andere Fremdkörper in den Motor gelangen.",
+        "Diese Komponente ist auf eine lange Lebensdauer ausgelegt und liefert eine kontinuierliche und stabile Leistung. So ist gewährleistet, dass Ihre Geräte auch unter hoher Last problemlos starten und leise laufen.",
+        "Bei Fragen oder wenn Sie Unterstützung benötigen, kontaktieren Sie uns bitte."
+      ],
+      "checked_at": "2026-11-18T20:24:57.343Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "€ 3,99 bezorging 1 - 17 december. Gegevens | € 3,99 bezorging 1 - 17 december. Gegevens | Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-18T20:24:57.343Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B0H62KPF6G",
+      "shipping_checked_at": "2026-11-18T20:24:57.343Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase93",
+      "archive_path": "output/phase93/product_checks_amazon_de.json",
+      "independent_evidence_url": null,
+      "independent_evidence_title": null,
+      "independent_evidence_checked_at": null,
+      "independent_evidence_scope": null,
+      "priority": 6,
+      "shipping_evidence_description": "€ 3,99 bezorging 1 - 17 december. Gegevens | € 3,99 bezorging 1 - 17 december. Gegevens | Bezorgen in Nederland",
+      "listing_observed_at": "2026-11-18T20:24:57.343Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase93",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-18T20:24:57.343Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase93/product_checks_amazon_de.json",
+            "checked_at": "2026-11-18T20:24:57.343Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€ 3,99 bezorging 1 - 17 december. Gegevens | € 3,99 bezorging 1 - 17 december. Gegevens | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Carburateur WA 2 (part number in title)"
+    },
+    {
+      "part_number": "11131200602",
+      "asin": "B0DNJPC4VH",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "030 Vergaser-Ersatz für Stihl 030 031 031Av 1113 120 0602, 11131200602. Ersetzt Walbro Vergaser #: WA 2, WA 2 1 Kettensägen",
+      "brand": "Loiezuir",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "11131200602",
+      "searched_part_number": "11131200602",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "Merknaam Loiezuir | Fabrikant Loiezuir | Partnummer LZR-174 | ASIN B0DNJPC4VH | Ersatz für Teilenummer: 1113 120 0602, 11131200602. Ersetzt Walbro Vergaser Nr.: WA 2, WA 2 1",
+      "bullets": [
+        "Ersatz für Teilenummer: 1113 120 0602, 11131200602. Ersetzt Walbro Vergaser Nr.: WA 2, WA 2 1",
+        "Ersatz für Stihl Kettensägen 030,031,031AV",
+        "Paket enthalten:1 x Vergaser",
+        "Bitte vergleichen Sie die Fotos sorgfältig mit Ihrem alten Teil, überprüfen Sie die Teilenummer und die Passforminformationen, bevor Sie den Artikel kaufen.",
+        "Wenn Sie Fragen haben, wenden Sie sich bitte umgehend an Loiezuir"
+      ],
+      "checked_at": "2026-11-18T20:24:56.483Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "€ 7,51 bezorging 2 - 5 december. Gegevens | € 7,51 bezorging 2 - 5 december. Gegevens | Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-18T20:24:56.483Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B0DNJPC4VH",
+      "shipping_checked_at": "2026-11-18T20:24:56.483Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase93",
+      "archive_path": "output/phase93/product_checks_amazon_de.json",
+      "independent_evidence_url": null,
+      "independent_evidence_title": null,
+      "independent_evidence_checked_at": null,
+      "independent_evidence_scope": null,
+      "priority": 6,
+      "shipping_evidence_description": "€ 7,51 bezorging 2 - 5 december. Gegevens | € 7,51 bezorging 2 - 5 december. Gegevens | Bezorgen in Nederland",
+      "listing_observed_at": "2026-11-18T20:24:56.483Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase93",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-18T20:24:56.483Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase93/product_checks_amazon_de.json",
+            "checked_at": "2026-11-18T20:24:56.483Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€ 7,51 bezorging 2 - 5 december. Gegevens | € 7,51 bezorging 2 - 5 december. Gegevens | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Carburateur WA 2 (part number in title)"
+    },
+    {
+      "part_number": "11131200602",
+      "asin": "B0FJSGTWR4",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "Vergaser-Kit für Stihl 030, 031, 031Av Kettensägen - OEM 1113-120-0602 & Walbro WA-2, WA-21",
+      "brand": "RUURUU",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "11131200602",
+      "searched_part_number": "11131200602",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "Merknaam RUURUU | Modelnummer 1113 120 0602 11131200602 | Fabrikant RUURUU | Land van herkomst China | Inbegrepen componenten Wie abgebildet | ASIN B0FJSGTWR4 | Beschreibung: Vergaser-Kit kompatibel mit Stihl 030, 031, 031Av Kettensägen. Ersetzt OEM für 1113-120-0602. Sie erhalten: 1 x Vergaser-Montage, 2 x Vergaserdichtung von RUURUUU. Aufzählungspunkte: Präzise Anpassung: Kompatibel mit Stihl 030, 031, 031Av Kettensägenmodellen. OEM-Ersatz: Direkter Ersatz für Stihl 1113-120-0602 und Walbro WA-2, WA-21 Vergaser. Technische Funktion: Vergaser-Baugruppe für Kraftstoffzufuhrsystem-Kalibrierung und Luft-Kraftstoff-Gemischbetrieb. Komponententechnik: Dichtungen für thermische Abdichtung und Gasgestänge Integration. Lieferumfang: Vergaser-Montage; Vergaserdichtungen.",
+      "bullets": [
+        "【Präzise Passform】Kompatibel mit Stihl 030, 031, 031Av Kettensägenmodellen.",
+        "【OEM-Ersatz】Direkter Ersatz für Stihl 1113-120-0602 und Walbro WA-2, WA-21 Vergaser.",
+        "Technische Funktion: Vergaser-Baugruppe für Kraftstoffzufuhrsystem-Kalibrierung und Luft-Kraftstoff-Gemischbetrieb.",
+        "Komponententechnik: Dichtungen für thermische Abdichtung und Gasgestänge Integration.",
+        "Lieferumfang: Vergasermontage, Vergaserdichtungen."
+      ],
+      "checked_at": "2026-11-18T20:24:54.448Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "€ 7,50 bezorging 28 - 30 november. Gegevens | € 7,50 bezorging 28 - 30 november. Gegevens | Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-18T20:24:54.448Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B0FJSGTWR4",
+      "shipping_checked_at": "2026-11-18T20:24:54.448Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase93",
+      "archive_path": "output/phase93/product_checks_amazon_de.json",
+      "independent_evidence_url": null,
+      "independent_evidence_title": null,
+      "independent_evidence_checked_at": null,
+      "independent_evidence_scope": null,
+      "priority": 6,
+      "shipping_evidence_description": "€ 7,50 bezorging 28 - 30 november. Gegevens | € 7,50 bezorging 28 - 30 november. Gegevens | Bezorgen in Nederland",
+      "listing_observed_at": "2026-11-18T20:24:54.448Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase93",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-18T20:24:54.448Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase93/product_checks_amazon_de.json",
+            "checked_at": "2026-11-18T20:24:54.448Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€ 7,50 bezorging 28 - 30 november. Gegevens | € 7,50 bezorging 28 - 30 november. Gegevens | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Carburateur WA 2 (part number in title)"
+    }
+  ]
+}

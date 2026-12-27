@@ -263,9 +263,34 @@ export function renderGermanShippingConfirmed(directOffers = []) {
   const direct = Array.isArray(directOffers) ? directOffers : [];
   if (direct.length === 0) return '';
 
-  let confirmedHtml = '';
-  if (direct.length > 0) {
-    const dates = direct
+  // Wave 10T — an Amazon.de offer is deliverable in Germany by the owner's
+  // local-marketplace rule unless an explicit refusal is recorded. When the
+  // delivery rests only on that rule, the text never claims a confirmed
+  // delivery or a proof date. Only an actually recorded German proof keeps the
+  // confirmed line with its date.
+  const reliesOnLocalDefault = (offer) => {
+    if (!offer || typeof offer !== 'object') return false;
+    if (offer.local_marketplace_default === true || offer.delivery_basis === 'LOCAL_MARKETPLACE_DEFAULT') return true;
+    if (offer.delivery_basis === 'ACTUAL_DELIVERY_EVIDENCE' || offer.delivery_basis === 'EXPLICIT_DELIVERY_REFUSAL') return false;
+    const isAmazon = String(offer.provider || 'amazon').toLowerCase() === 'amazon'
+      && String(offer.marketplace || '').toLowerCase().startsWith('amazon.');
+    if (!isAmazon) return false;
+    const hasRecordedProof = offer.ships_to_de === true
+      && Boolean(offer.last_shipping_verified_de || offer.shipping_evidence_de || offer.shipping_evidence_description);
+    return !hasRecordedProof;
+  };
+  const localDefaults = direct.filter(reliesOnLocalDefault);
+  const recordedProofs = direct.filter(offer => !reliesOnLocalDefault(offer));
+
+  const parts = [];
+  if (localDefaults.length > 0) {
+    parts.push(`<p class="text-2xs text-sky-300/90 leading-relaxed" data-de-shipping-local-default="${localDefaults.length}">
+      <strong>${escapeHtml(translate('de-DE', 'parts.shipsToDeLocalMarketplace'))}</strong>
+      — ${escapeHtml(translate('de-DE', 'parts.shipsToDeLocalMarketplaceNote'))}
+    </p>`);
+  }
+  if (recordedProofs.length > 0) {
+    const dates = recordedProofs
       .map(offer => formatGermanDate(offer?.last_shipping_verified_de))
       .filter(Boolean);
     const latest = dates.length > 0
@@ -275,13 +300,13 @@ export function renderGermanShippingConfirmed(directOffers = []) {
         return (yb - ya) || (mb - ma) || (db - da);
       })[0]
       : null;
-    confirmedHtml = `<p class="text-2xs text-emerald-300/90 leading-relaxed" data-de-shipping-confirmed="${direct.length}">
+    parts.push(`<p class="text-2xs text-emerald-300/90 leading-relaxed" data-de-shipping-confirmed="${recordedProofs.length}">
       <strong>${escapeHtml(translate('de-DE', 'parts.shipsToDeConfirmed'))}</strong>
       ${latest ? `— ${escapeHtml(translate('de-DE', 'parts.shipsToDeEvidence', { date: latest }))}` : ''}
-    </p>`;
+    </p>`);
   }
 
-  return `<div class="space-y-1" data-de-shipping-confirmed-block="true">${confirmedHtml}</div>`;
+  return `<div class="space-y-1" data-de-shipping-confirmed-block="true">${parts.join('')}</div>`;
 }
 
 /**

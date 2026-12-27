@@ -194,24 +194,27 @@ test('an aftermarket brand is never classified as OEM STIHL', () => {
   assert.equal(evaluation.offer.oem_brand_classification, 'MANUFACTURER_AFTERMARKET');
 });
 
-test('an aftermarket brand without an observed MPN stays blocked', () => {
+test('Richtlijn 15 & Wave 10T: an aftermarket brand without an observed MPN is accepted when the dated listing names the exact STIHL part number', () => {
   const registry = emptyRegistry();
   const evaluation = evaluateAmazonCandidate({
     candidate: {
       ...baseCandidate,
       brand: 'Stens',
       brand_source: 'TITLE_AFTERMARKET_BRAND_MENTION',
-      delivery_status: 'SHIPS',
-      ships_to_nl: true,
-      delivery_evidence: 'Bezorgen in Nederland',
-      delivery_destination_context: 'NL_CONFIRMED'
+      delivery_status: 'UNKNOWN',
+      delivery_destination_context: null
     },
     registry,
     env,
     now: Date.parse('2026-11-20T00:00:00.000Z')
   });
-  assert.equal(evaluation.status, 'NEEDS_EVIDENCE');
-  assert.ok(evaluation.reasons.some(reason => /MPN|stock number/i.test(reason)), JSON.stringify(evaluation.reasons));
+  assert.equal(evaluation.status, 'READY_FOR_ACTIVATION', JSON.stringify(evaluation.reasons));
+  assert.equal(evaluation.offer.evidence_route, 'AMAZON_LISTING_COMPATIBLE');
+  assert.equal(evaluation.offer.listing_part_number_source, 'TITLE');
+  assert.equal(evaluation.offer.observed_stihl_reference, '0000 930 2247');
+  assert.equal(evaluation.offer.manufacturer_part_number, '', 'no MPN is fabricated');
+  assert.equal(evaluation.offer.oem_brand_classification, 'MANUFACTURER_AFTERMARKET');
+  assert.equal(evaluation.offer.delivery_basis_nl, 'LOCAL_MARKETPLACE_DEFAULT');
 });
 
 test('a proven historical mismatch stays rejected after recovery', () => {

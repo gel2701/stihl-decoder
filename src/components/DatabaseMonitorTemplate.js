@@ -97,6 +97,12 @@ function buildMetricCards(stats) {
       note: 'Records die op dit moment volgens de bestaande runtime-regels getoond mogen worden, na de marketplace- en verzendcontroles.'
     },
     {
+      key: 'amazon-local-default',
+      label: 'Amazon-aanbiedingen op de lokale-marktplaatsregel',
+      value: stats.amazonLocalMarketplaceDefaultOfferCount,
+      note: 'Aanbiedingen op de lokale Amazon-marktplaats (Amazon.nl voor NL, Amazon.de voor DE) die leverbaar zijn op de eigenaarregel LOCAL_MARKETPLACE_DEFAULT. Hiervoor is geen aparte verzendcontrole of leveringswaarneming vastgelegd.'
+    },
+    {
       key: 'ebay-active',
       label: 'Actieve eBay-aanbiedingen',
       value: stats.ebayActiveOffers,
@@ -318,6 +324,12 @@ export function renderDatabaseMonitorHtml(stats, baseUrl = PRIMARY_ORIGIN) {
         geprojecteerde kruis-marktplaatsen ${formatCount(stats.dualMarket.cross_border?.ebay_cross_market_projected_offers)},
         Amazon DE→NL ${formatCount(stats.dualMarket.cross_border?.amazon_de_confirmed_to_nl)},
         Amazon gedeelde ASIN's beide landen ${formatCount(stats.dualMarket.cross_border?.amazon_dual_market_offers)}.
+      </p>
+      <p class="text-2xs text-gray-400 leading-relaxed" data-dual-delivery-policy="LOCAL_MARKETPLACE_DEFAULT">
+        Amazon.nl geldt als lokale marktplaats voor Nederland en Amazon.de voor Duitsland (LOCAL_MARKETPLACE_DEFAULT).
+        Voor die lokale marktplaats is geen apart verzendbewijs nodig; alleen een vastgelegde leveringsweigering blokkeert.
+        Grensoverschrijdende levering vereist afzonderlijk bewijs.
+        ${stats.amazonDeliveryBasis ? `Lokale-marktplaatsregel: NL ${formatCount(stats.amazonDeliveryBasis.nl?.local_marketplace_default)} (NL totaal ${formatCount(stats.amazonDeliveryBasis.nl?.total)}), DE ${formatCount(stats.amazonDeliveryBasis.de?.local_marketplace_default)} (DE totaal ${formatCount(stats.amazonDeliveryBasis.de?.total)}); vastgelegd DE-bewijs ${formatCount(stats.amazonDeliveryBasis.de?.actual_delivery_evidence)}; vastgelegde weigeringen NL ${formatCount(stats.amazonDeliveryBasis.nl?.explicit_delivery_refusal)}, DE ${formatCount(stats.amazonDeliveryBasis.de?.explicit_delivery_refusal)}.` : ''}
       </p>
     </section>` : ''}
 

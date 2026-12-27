@@ -62,7 +62,7 @@ export default Object.freeze({
   'home.pilotTitle': 'Vollständiger Maschinen- und Ersatzteilkatalog',
   'home.pilotModelsLabel': 'Modelle mit deutscher Seite',
   'home.pilotPartsLabel': 'Dokumentierte Ersatzteile',
-  'home.pilotOffersLabel': 'Kauflinks mit Liefernachweis nach Deutschland',
+  'home.pilotOffersLabel': 'Direkte Kauflinks für Deutschland',
   'home.pilotNote': 'Alle aufgeführten Modelle sind mit technischen Daten, Reparaturdaten, Service Kits, dokumentierten Ersatzteilen und der jeweiligen Quellenlage aus derselben zentralen Wissensdatenbank verfügbar.',
   'home.dataTitle': 'Datenbasis und Grenzen',
   'home.dataBody': 'Ersatzteilnummern, technische Werte und Quellenangaben werden unverändert aus dem bestehenden Katalog übernommen. Herstellerangaben werden nicht automatisch übersetzt oder ergänzt. Eine Seriennummer liefert Format- und Herkunftssignale; sie belegt für sich genommen weder Modell noch Baujahr.',
@@ -242,7 +242,7 @@ export default Object.freeze({
   // DE-18: the model page is the landing page for German organic search, so it
   // carries a direct buy route instead of only a link to the parts page.
   'model.buyTitle': 'Ersatzteile direkt kaufen',
-  'model.buyLead': '{count} Ersatzteile mit bestätigtem Liefernachweis nach Deutschland, direkt aus dem geprüften Katalog.',
+  'model.buyLead': '{count} Ersatzteile mit direktem Kaufangebot für Deutschland, direkt aus dem geprüften Katalog.',
   'model.buyAll': 'Alle {count} Ersatzteile ansehen',
   'model.serialCheckCta': 'Seriennummer prüfen',
   'model.specsSourceNote': 'Technische Werte erscheinen nur, wenn eine Primärquelle sie belegt. Der Ersatzteilkatalog gilt unabhängig davon.',
@@ -266,9 +266,9 @@ export default Object.freeze({
   'parts.section': 'Baugruppe',
   'parts.position': 'Position',
   'parts.buyTitle': 'Kaufoptionen',
-  'parts.noOffersTitle': 'Kein bestätigtes Angebot für Deutschland',
-  'parts.noOffersBody': 'Für dieses Ersatzteil ist noch kein Liefernachweis nach Deutschland dokumentiert. Die Suchlinks führen zu den marktüblichen Angeboten; die Lieferung nach Deutschland ist dort noch nicht bestätigt.',
-  'parts.needsEvidenceCount': '{count} geprüfte Produktmatches warten noch auf einen Liefernachweis nach Deutschland.',
+  'parts.noOffersTitle': 'Kein direktes Angebot für Deutschland',
+  'parts.noOffersBody': 'Für dieses Ersatzteil ist derzeit kein direkter Kauflink für Deutschland verfügbar. Die Suchlinks führen zu den marktüblichen Angeboten.',
+  'parts.needsEvidenceCount': '{count} Kandidaten warten noch auf vollständige Produktbeweise.',
   'parts.searchEbay': 'Auf eBay.de suchen',
   'parts.searchAmazon': 'Auf Amazon.de suchen',
   'parts.noPartsTitle': 'Noch keine Ersatzteile dokumentiert',
@@ -345,7 +345,9 @@ export default Object.freeze({
   // Shipping clarity on German buy buttons
   'parts.shipsToDeConfirmed': 'Lieferung nach Deutschland bestätigt',
   'parts.shipsToDeEvidence': 'Liefernachweis vom {date} — Grundlage ist die beim Händler hinterlegte Lieferangabe für Deutschland.',
-  'parts.shipsToDeSearchOnly': 'Zusätzliche Suchlinks führen zu Angeboten, deren Lieferung nach Deutschland nicht bestätigt ist. Sie sind deshalb nicht als direkter Kauf ausgewiesen.',
+  'parts.shipsToDeLocalMarketplace': 'Direkt kaufbar über Amazon.de',
+  'parts.shipsToDeLocalMarketplaceNote': 'Amazon.de gilt als Marktplatz für Deutschland; eine Lieferweigerung ist nicht bekannt. Eine Lieferzusage für eine bestimmte Adresse wurde nicht geprüft.',
+  'parts.shipsToDeSearchOnly': 'Zusätzliche Suchlinks sind nicht als direkter Kauf bestätigt; eine Lieferung ist damit nicht bestätigt.',
   'parts.shipsToDeChecked': 'Geprüfte Angebote für diesen Markt: {count}',
 
   // Privacy notice (German, based on the actual processing in this application)

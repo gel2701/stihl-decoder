@@ -1,0 +1,1227 @@
+{
+  "schema_version": "1.0.0",
+  "phase": "WAVE10T",
+  "approval_id": "WAVE10T-OWNER-RELEASE-2026-12-27-R201",
+  "released_by": "Wave 10T — Amazon Mass Activation & German Delivery Recovery",
+  "released_at": "2026-12-27T12:36:36.262Z",
+  "instruction": "Bounded owner release of max 15 candidates from the full evidence archive under the owner policy Amazon Local Delivery First (LOCAL_MARKETPLACE_DEFAULT). Every candidate is re-evaluated by the central evaluateAmazonCandidate() and runReleasedActivation() at apply time; full archive source fields are preserved.",
+  "policy": "AMAZON_LOCAL_DELIVERY_FIRST_LOCAL_MARKETPLACE_DEFAULT",
+  "delivery_policy_version": "WAVE10T-LOCAL-MARKETPLACE-FIRST-2026-12-27",
+  "evidence_rules_version": "PHASE116-2026-12-14",
+  "matching_policy_version": "WAVE10R-PRACTICAL-MATCHING-V2",
+  "max_candidates": 15,
+  "selection_summary": {
+    "candidates": 15,
+    "categories": {
+      "EXTRA_OFFER": 15
+    }
+  },
+  "candidates": [
+    {
+      "part_number": "63507020102",
+      "asin": "B0H31RD76G",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "46CM Rasenmähermesser Klinge für Viking 6350-702-0102 A - Ersatzmesser, Schnittklinge, Gartenwerkzeug für Viking Rasenmäher",
+      "brand": "Mamuth Wild Nature",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "63507020102",
+      "searched_part_number": "63507020102",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "46CM Rasenmähermesser Klinge Entdecken Sie die hochwertige 46CM Rasenmähermesser Klinge, ideal für Ihren Viking Rasenmäher. Diese Klinge sorgt für einen sauberen und präzisen Schnitt, damit Ihr Rasen immer in bestem Zustand ist. Spezifikation Produktart: Rasenmähermesser Länge: 46 cm Modellnummer: 6350-702-0102 Hersteller: Viking Kompatibilität Viking Modelle, die mit der Klinge 63507020102 kompatibel sind.",
+      "bullets": [
+        "Hochwertige 46CM Viking Rasenmäherklinge für saubere, präzise Schnitte. Verbessert die Mähleistung Ihres Viking Modells.",
+        "Perfekte Passform für Viking 6350-702-0102. Schneller und einfacher Austausch dank passgenauer Maße.",
+        "Robustes Material sorgt für Langlebigkeit und Effizienz. Sicherer Schnitt bei jedem Einsatz.",
+        "Gezielt für Viking Rasenmäher entwickelt, um optimale Schnittergebnisse zu gewährleisten. Ideal für den Hausgebrauch.",
+        "Einfache Reinigung und Pflege. Für eine dauerhafte Rasenpflege mit professionellem Ergebnis."
+      ],
+      "checked_at": "2026-11-16T23:52:17.749Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "€ 5,99 bezorging 20 - 23 november. Bestel binnen 6 u 7 m. Gegevens | € 5,99 bezorging 20 - 23 november. Bestel binnen 6 u 7 m. Gegevens | Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-16T23:52:17.749Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B0H31RD76G",
+      "shipping_checked_at": "2026-11-16T23:52:17.749Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase89",
+      "archive_path": "output/phase89/product_checks_amazon_de.json",
+      "independent_evidence_url": "https://www.gardenhirespares.co.uk/st6350-702-0102-genuine-stihl-mb248-lawnmower-blade-6350-702-0102.html",
+      "independent_evidence_title": "GHS_STIHL_PRIMARY",
+      "independent_evidence_checked_at": "2026-10-30T23:20:00.000Z",
+      "independent_evidence_scope": "PART_ONLY",
+      "priority": 6,
+      "shipping_evidence_description": "€ 5,99 bezorging 20 - 23 november. Bestel binnen 6 u 7 m. Gegevens | € 5,99 bezorging 20 - 23 november. Bestel binnen 6 u 7 m. Gegevens | Bezorgen in Nederland",
+      "listing_observed_at": "2026-11-16T23:52:17.749Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase89",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-16T23:52:17.749Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase89/product_checks_amazon_de.json",
+            "checked_at": "2026-11-16T23:52:17.749Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€ 5,99 bezorging 20 - 23 november. Bestel binnen 6 u 7 m. Gegevens | € 5,99 bezorging 20 - 23 november. Bestel binnen 6 u 7 m. Gegevens | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Mes (part number in title)"
+    },
+    {
+      "part_number": "63507020102",
+      "asin": "B0FB8X6Z2F",
+      "marketplace": "amazon.nl",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "Messer 46cm für Viking 6350 702 0102 6350 702 0102 A 63507020102 63507020102A",
+      "brand": "GartenExpress",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "63507020102",
+      "searched_part_number": "63507020102",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "46 cm Viking grasmaaierblad, compatibel met MB 248, MB 248 T, MB 248.0, MB 248.1, MB 248.2, MB 248.2 T, MB 248.3, MB 248.3 T, MB 2481 T en onderdeelnummers 6350-702-0102/A. Hoogwaardig lemmet voor efficiënt maaien en een lange levensduur. Geschikt voor: Viking MB 248 Viking MB 248 T. Viking MB 248.0 Viking MB 248.1 Viking MB 248.2 Viking MB 248.2 T Viking MB 248.3 Viking MB 248.3 T Viking MB 2481 T. Compatibel met: 6350 702 0102. 6350 702 0102 A 63507020102 63507020102A. 6350-702-0102. 6350-702-0102 A. Specificaties: Lengte van het mes: 460 mm. Breedte van het mes: 60 mm (op het middelste punt). Centraal gat: 16 mm Zijgaten: 8,5 mm, 10,5 mm. Afstand tussen de zijgaten: 65 mm, 88 mm (van midden tot middelpunt). Dikte: 3,3 mm",
+      "bullets": [
+        "Geschikt voor Viking MB 248 modellen, inclusief MB 248 T, MB 248.1 T",
+        "Vervangt originele onderdelen nummers: 6350-702-0102, 6350-702-0102 A",
+        "Meslengte 45,9 cm, biedt uitstekende snijprestaties",
+        "Centrale boring 16 mm, buitenboringen 10,5/8,5 mm",
+        "Materiaaldikte 3 mm, breedte 60 mm, voor duurzaamheid"
+      ],
+      "checked_at": "2026-11-16T23:52:15.716Z",
+      "delivery_status": "UNKNOWN",
+      "delivery_evidence": "€ 6,99 bezorging 25 - 27 november. Gegevens | € 6,99 bezorging 25 - 27 november. Gegevens | Bezorgen aan NL",
+      "delivery_reason": "NL_DESTINATION_NOT_EVIDENCED",
+      "delivery_destination_context": "MARKETPLACE_DEFAULT_ONLY",
+      "delivery_evidence_date": "2026-11-16T23:48:13.138Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": null,
+      "ships_to_de": null,
+      "shipping_evidence_url": null,
+      "shipping_checked_at": null,
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase89",
+      "archive_path": "output/phase89/product_checks_amazon_de.json",
+      "independent_evidence_url": "https://www.gardenhirespares.co.uk/st6350-702-0102-genuine-stihl-mb248-lawnmower-blade-6350-702-0102.html",
+      "independent_evidence_title": "GHS_STIHL_PRIMARY",
+      "independent_evidence_checked_at": "2026-10-30T23:20:00.000Z",
+      "independent_evidence_scope": "PART_ONLY",
+      "priority": 6,
+      "listing_observed_at": "2026-11-16T23:52:15.716Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase89",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-16T23:52:15.716Z"
+        },
+        "fields": [
+          {
+            "field": "product_title",
+            "source": "ARCHIVE_ASIN_OBSERVATION",
+            "archive": "output/phase89/product_checks_amazon_de.json",
+            "checked_at": "2026-11-16T23:52:15.716Z",
+            "reason": "SAME_ASIN_TITLE_NAMES_EXACT_PART_NUMBER"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Mes (part number in title)"
+    },
+    {
+      "part_number": "63507020102",
+      "asin": "B0FB8X6Z2F",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "Messer 46cm für Viking 6350 702 0102 6350 702 0102 A 63507020102 63507020102A",
+      "brand": "GartenExpress",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "63507020102",
+      "searched_part_number": "63507020102",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "46cm Viking Rasenmäherklinge, kompatibel mit MB 248, MB 248 T, MB 248.0, MB 248.1, MB 248.2, MB 248.2 T, MB 248.3, MB 248.3 T, MB 2481 T und Teilenummern 6350-702-0102/A. Hochwertige Klinge für effizientes Mähen und lange Lebensdauer. Passend für: Viking MB 248 Viking MB 248 T Viking MB 248.0 Viking MB 248.1 Viking MB 248.2 Viking MB 248.2 T Viking MB 248.3 Viking MB 248.3 T Viking MB 2481 T Kompatibel mit: 6350 702 0102 6350 702 0102 A 63507020102 63507020102A 6350-702-0102 6350-702-0102 A Spezifikation: Länge des Messers: 460 mm Breite des Messers: 60 mm (an der mittleren Stelle) Zentrales Loch: 16 mm Seitenlöcher: 8,5 mm, 10,5 mm Abstand der Seitenlöcher: 65 mm, 88 mm (von Mittelpunkt zu Mittelpunkt) Dicke: 3,3 mm",
+      "bullets": [
+        "Passend für Viking MB 248 Modelle, inklusive MB 248 T, MB 248.1 T",
+        "Ersetzt Originalteile Nummern: 6350-702-0102, 6350-702-0102 A",
+        "Messerlänge 45,9 cm, bietet hervorragende Schnittleistung",
+        "Zentralbohrung 16 mm, Außenbohrungen 10,5/8,5 mm",
+        "Materialstärke 3 mm, Breite 60 mm, für Langlebigkeit"
+      ],
+      "checked_at": "2026-11-16T23:52:15.716Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "€ 5,99 bezorging 20 - 23 november. Bestel binnen 6 u 7 m. Gegevens | € 5,99 bezorging 20 - 23 november. Bestel binnen 6 u 7 m. Gegevens | Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-16T23:52:15.716Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B0FB8X6Z2F",
+      "shipping_checked_at": "2026-11-16T23:52:15.716Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase89",
+      "archive_path": "output/phase89/product_checks_amazon_de.json",
+      "independent_evidence_url": "https://www.gardenhirespares.co.uk/st6350-702-0102-genuine-stihl-mb248-lawnmower-blade-6350-702-0102.html",
+      "independent_evidence_title": "GHS_STIHL_PRIMARY",
+      "independent_evidence_checked_at": "2026-10-30T23:20:00.000Z",
+      "independent_evidence_scope": "PART_ONLY",
+      "priority": 6,
+      "shipping_evidence_description": "€ 5,99 bezorging 20 - 23 november. Bestel binnen 6 u 7 m. Gegevens | € 5,99 bezorging 20 - 23 november. Bestel binnen 6 u 7 m. Gegevens | Bezorgen in Nederland",
+      "listing_observed_at": "2026-11-16T23:52:15.716Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase89",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-16T23:52:15.716Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase89/product_checks_amazon_de.json",
+            "checked_at": "2026-11-16T23:52:15.716Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€ 5,99 bezorging 20 - 23 november. Bestel binnen 6 u 7 m. Gegevens | € 5,99 bezorging 20 - 23 november. Bestel binnen 6 u 7 m. Gegevens | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Mes (part number in title)"
+    },
+    {
+      "part_number": "63717020102",
+      "asin": "B0BGM7G2RF",
+      "marketplace": "amazon.nl",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "50,5 cm grasmaaiermes compatibel met Viking MB 253.1, MB 253.1 T / 6371 702 0102 A",
+      "brand": "perfektGarten",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "63717020102",
+      "searched_part_number": "63717020102",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "Waarom onze messen? De messen zijn gemaakt van gecertificeerd staal van de beste kwaliteit (50CrV4). Scherp, gehard, gebalanceerd (45 HRC) en recht gebogen, onze messen garanderen fijn maaien en een lange gebruikstijd (ten minste 3 seizoen). 1 x 50,5 cm mes Compatibel met: Stijl: RM 253.0, RM 253.0 T; Viking: MB 253.1, MB 253.1 T Vervangt: 6371 702 0102, 6371 702 0102 A, 63717020102, 63717020102A Het mes is zo gebogen dat het gras weggooit, tot de mand vol is. De meetgeometrie garandeert ook bij zij-uitworpmaaiers effectief maaien.",
+      "bullets": [
+        "Lengte (L): 505 mm",
+        "Breedte (B): 58 mm",
+        "Centrale boring: (ZB): 16 mm",
+        "Buitengat (AL): 10,5 / 8,5 mm",
+        "Afstand midden tot midden buitenboring (AB): 87,5 / 65 mm",
+        "Dikte: 2,8 mm",
+        "Compatibel met: Stihl: RM 253.0, RM 253.0 T; Viking: MB 253.1, MB 253.1 T",
+        "Vervangt: 6371 702 0102, 6371 702 0102 A, 63717020102, 63717020102A"
+      ],
+      "checked_at": "2026-11-16T23:52:13.049Z",
+      "delivery_status": "UNKNOWN",
+      "delivery_evidence": "€6 bezorging 23 - 24 november. Gegevens | €6 bezorging 23 - 24 november. Gegevens | Bezorgen aan NL",
+      "delivery_reason": "NL_DESTINATION_NOT_EVIDENCED",
+      "delivery_destination_context": "MARKETPLACE_DEFAULT_ONLY",
+      "delivery_evidence_date": "2026-11-16T23:48:10.336Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": null,
+      "ships_to_de": null,
+      "shipping_evidence_url": null,
+      "shipping_checked_at": null,
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase89",
+      "archive_path": "output/phase89/product_checks_amazon_de.json",
+      "independent_evidence_url": "https://www.gardenhirespares.co.uk/st6371-702-0102-genuine-stihl-mb253-1-rm253-blade-6371-702-0102.html",
+      "independent_evidence_title": "GHS_STIHL_PRIMARY",
+      "independent_evidence_checked_at": "2026-10-30T23:20:00.000Z",
+      "independent_evidence_scope": "PART_ONLY",
+      "priority": 6,
+      "listing_observed_at": "2026-11-16T23:52:13.049Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase89",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-16T23:52:13.049Z"
+        },
+        "fields": [
+          {
+            "field": "product_title",
+            "source": "ARCHIVE_ASIN_OBSERVATION",
+            "archive": "output/phase89/product_checks_amazon_de.json",
+            "checked_at": "2026-11-16T23:52:13.049Z",
+            "reason": "SAME_ASIN_TITLE_NAMES_EXACT_PART_NUMBER"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Maaimes 50cm (part number in title)"
+    },
+    {
+      "part_number": "63717020102",
+      "asin": "B0BGM7G2RF",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "50,5 cm grasmaaiermes compatibel met Viking MB 253.1, MB 253.1 T / 6371 702 0102 A",
+      "brand": "perfektGarten",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "63717020102",
+      "searched_part_number": "63717020102",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "Waarom onze messen? De messen zijn gemaakt van gecertificeerd staal van de beste kwaliteit (50CrV4). Scherp, gehard, uitgebalanceerd (45 HRC) en recht gebogen, onze messen garanderen fijn maaien en een lange gebruikstijd (ten minste 3 seizoenen). 1 x 50,5 cm (20\") mes. Compatibel met: Stihl: RM 253.0, RM 253.0 T; Viking: MB 253.1, MB 253.1 T Vervangt: 6371 702 0102, 6371 702 0102 A, 63717020102, 63717020102A Het mes is zo gebogen dat het gras weggooit tot de mand vol is. De mesgeometrie garandeert ook bij zij-uitwerpmaaiers effectief maaien.",
+      "bullets": [
+        "Lengte (L): 505 mm",
+        "Breedte (B): 58 mm",
+        "Centrale boring: (BB): 16 mm",
+        "Buitengat (AL): 10,5 / 8,5 mm",
+        "Afstand midden tot midden buitenboring (AB): 87,5 / 65 mm",
+        "Dikte: 2,8 mm",
+        "Compatibel met: Stihl: RM 253.0, RM 253.0 T; Viking: MB 253.1, MB 253.1 T",
+        "Vervangt: 6371 702 0102, 6371 702 0102 A, 63717020102, 63717020102A"
+      ],
+      "checked_at": "2026-11-16T23:52:13.049Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "€ 5,99 bezorging 24 - 25 november. Bestel binnen 12 u 7 m. Gegevens | € 5,99 bezorging 24 - 25 november. Bestel binnen 12 u 7 m. Gegevens | Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-16T23:52:13.049Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B0BGM7G2RF",
+      "shipping_checked_at": "2026-11-16T23:52:13.049Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase89",
+      "archive_path": "output/phase89/product_checks_amazon_de.json",
+      "independent_evidence_url": "https://www.gardenhirespares.co.uk/st6371-702-0102-genuine-stihl-mb253-1-rm253-blade-6371-702-0102.html",
+      "independent_evidence_title": "GHS_STIHL_PRIMARY",
+      "independent_evidence_checked_at": "2026-10-30T23:20:00.000Z",
+      "independent_evidence_scope": "PART_ONLY",
+      "priority": 6,
+      "shipping_evidence_description": "€ 5,99 bezorging 24 - 25 november. Bestel binnen 12 u 7 m. Gegevens | € 5,99 bezorging 24 - 25 november. Bestel binnen 12 u 7 m. Gegevens | Bezorgen in Nederland",
+      "listing_observed_at": "2026-11-16T23:52:13.049Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase89",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-16T23:52:13.049Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase89/product_checks_amazon_de.json",
+            "checked_at": "2026-11-16T23:52:13.049Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€ 5,99 bezorging 24 - 25 november. Bestel binnen 12 u 7 m. Gegevens | € 5,99 bezorging 24 - 25 november. Bestel binnen 12 u 7 m. Gegevens | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Maaimes 50cm (part number in title)"
+    },
+    {
+      "part_number": "63717020102",
+      "asin": "B0D6W1HDLF",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "Reservemes voor grasmaaier, 50,5 cm, voor Viking MB 253.1, MB 253.1 T / 6371 702 0102 A",
+      "brand": "",
+      "brand_source": null,
+      "brand_evidence_status": "STORE_NAME_ONLY",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "63717020102",
+      "searched_part_number": "63717020102",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "1 x mes van 50,5 cm. Geschikt voor: Stijl: RM 253.0 RM 253.0 T Viking: MB 253.1. MB 253.1 T Vervangt: 6371 702 0102 6371 702 0102 A 63717020102 63717020102A",
+      "bullets": [
+        "1 x 50,5 cm (20\") mes geschikt voor Stihl: RM 253.0, RM 253.0 T, Viking: MB 253.1, MB 253.1 T",
+        "Vervangt de volgende modellen: 6371 702 0102, 6371 702 0102 A, 63717020102, 63717020102A",
+        "Meslengte: 50,5 cm voor optimale snijprestaties en efficiëntie",
+        "Centrale boring: 16 mm; buitenboring: 10,5/8,5 mm; midden/midden: 87,5/65 mm",
+        "Breedte: 58 mm; dikte: 2,5 mm; robuuste constructie voor lange houdbaarheid"
+      ],
+      "checked_at": "2026-11-16T23:52:11.020Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "€ 5,99 bezorging 20 - 23 november. Bestel binnen 6 u 7 m. Gegevens | € 5,99 bezorging 20 - 23 november. Bestel binnen 6 u 7 m. Gegevens | Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-16T23:52:11.020Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B0D6W1HDLF",
+      "shipping_checked_at": "2026-11-16T23:52:11.020Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase89",
+      "archive_path": "output/phase89/product_checks_amazon_de.json",
+      "independent_evidence_url": "https://www.gardenhirespares.co.uk/st6371-702-0102-genuine-stihl-mb253-1-rm253-blade-6371-702-0102.html",
+      "independent_evidence_title": "GHS_STIHL_PRIMARY",
+      "independent_evidence_checked_at": "2026-10-30T23:20:00.000Z",
+      "independent_evidence_scope": "PART_ONLY",
+      "priority": 6,
+      "shipping_evidence_description": "€ 5,99 bezorging 20 - 23 november. Bestel binnen 6 u 7 m. Gegevens | € 5,99 bezorging 20 - 23 november. Bestel binnen 6 u 7 m. Gegevens | Bezorgen in Nederland",
+      "listing_observed_at": "2026-11-16T23:52:11.020Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase89",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-16T23:52:11.020Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase89/product_checks_amazon_de.json",
+            "checked_at": "2026-11-16T23:52:11.020Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€ 5,99 bezorging 20 - 23 november. Bestel binnen 6 u 7 m. Gegevens | € 5,99 bezorging 20 - 23 november. Bestel binnen 6 u 7 m. Gegevens | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Maaimes 50cm (part number in title)"
+    },
+    {
+      "part_number": "11256407110",
+      "asin": "B0FP2JQYGL",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "Ölpumpe Schneckengetriebe für Stihl 029 039 034 036 MS290 MS310 MS390 MS311 MS340 MS360 Kettensäge, ersetzt OEM 1125 640 7110",
+      "brand": "RUURUU",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "11256407110",
+      "searched_part_number": "11256407110",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "RUURUU Ölpumpe Schneckengetriebe für Stihl 029 für Stihl 039 für Stihl 034 für Stihl 036 für Stihl MS290 für Stihl MS310 für Stihl MS390 für Stihl MS311 für Stihl MS340 für Stihl MS360 Kettensäge ersetzen 1125 640 7 110 kg. Präzisionskettensägen-Kompatibilität: Entwickelt für exakte Passform mit Stihl 029 Kettensäge und allen aufgeführten Modellen, um einen optimalen Ölpumpenbetrieb bei anspruchsvollen Freischneider-Anwendungen zu gewährleisten. Langlebige Getriebekonstruktion: Hergestellt für hohe Drehmomentbedingungen bei längeren Kettensägenbetrieben, für zuverlässige Schmierleistung. Authentischer OEM-Ersatz: Direkter Ersatz für die Original-Stihl-Schneckengetriebeteile 1125, 640 und 7110, um die Werksspezifikationen wiederherzustellen. Systemkomponente für ätherische Öle: Erhält einen",
+      "bullets": [
+        "【Präzisionskettensägen-Kompatibilität】Entwickelt exakte Passform mit Stihl 029 Kettensäge und allen aufgeführten Modellen, um einen optimalen Ölpumpenbetrieb in anspruchsvollen Freischneider-Anwendungen zu gewährleisten.",
+        "Langlebige Getriebekonstruktion: hergestellt, um hohen Drehmomentbedingungen während des verlängerten Kettensägenbetriebs standzuhalten, zuverlässige Schmierleistung.",
+        "Authentischer OEM-Ersatz: direkter Ersatz für Stihl Schneckengetriebeteile 1125, 640 und 7110, um die Werksspezifikationen wiederherzustellen.",
+        "Systemkomponente für ätherische Öle: Erhält einen gleichmäßigen Ölfluss bei intensiven Schneidaufgaben in professioneller Forstwirtschaft.",
+        "Schnellinstallationskonfiguration: Vereinfachtes Design minimiert Ausfallzeiten während der Kettensägenwartung. für Stihl 029 Kettensäge für Stihl 039 Kettensäge für Stihl 034 Kettensäge für Stihl 036 Kettensäge für Stihl MS290 Kettensäge für Stihl MS310 Kettensäge für Stihl MS390 Kettensäge für Stihl MS311 Kettensäge für Stihl MS340 Kettensäge für Stihl MS360 Kettensägen-Ersatz OEM 1 125 Ersetzen Sie OEM 640 Ersetzen Sie OEM 7110 Sie erhalten:1 x Schneckengetriebe"
+      ],
+      "checked_at": "2026-11-16T23:52:07.525Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "€ 7,52 bezorging 27 - 28 november. Gegevens | € 7,52 bezorging 27 - 28 november. Gegevens | Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-16T23:52:07.525Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B0FP2JQYGL",
+      "shipping_checked_at": "2026-11-16T23:52:07.525Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase89",
+      "archive_path": "output/phase89/product_checks_amazon_de.json",
+      "independent_evidence_url": "https://www.gardenhirespares.co.uk/genuine-stihl-ms310-c-oil-pump-clutch.html",
+      "independent_evidence_title": "GHS_STIHL_PRIMARY",
+      "independent_evidence_checked_at": "2026-10-30T21:04:55.778Z",
+      "independent_evidence_scope": "PART_ONLY",
+      "priority": 6,
+      "shipping_evidence_description": "€ 7,52 bezorging 27 - 28 november. Gegevens | € 7,52 bezorging 27 - 28 november. Gegevens | Bezorgen in Nederland",
+      "listing_observed_at": "2026-11-16T23:52:07.525Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase89",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-16T23:52:07.525Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase89/product_checks_amazon_de.json",
+            "checked_at": "2026-11-16T23:52:07.525Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€ 7,52 bezorging 27 - 28 november. Gegevens | € 7,52 bezorging 27 - 28 november. Gegevens | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Wormwiel (part number in title)"
+    },
+    {
+      "part_number": "42494001300",
+      "asin": "B0CJJ865V8",
+      "marketplace": "amazon.nl",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "Zündspule for Stihl BT130 HL100 KM130 ersetzen 4249 400 1300",
+      "brand": "XARONF",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "42494001300",
+      "searched_part_number": "42494001300",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "Bobine for Stihl BT130 HL100 KM130 Vervangen 4249 400 1300 Product beschrijving: Voor modellen: -BT130 -HL100, HL100K -KM130,KM130R Pakket bevat: 1 * Bobine Controleer de vergelijkbaarheid van de onderdelen om te zien of deze op uw model passen. Controleer de details en zorg ervoor dat dit de juiste is die u nodig heeft.",
+      "bullets": [
+        "Goede textuur en lange levensduur.",
+        "Zorg for functionaliteit en duurzaamheid",
+        "Mooi ontwerp en goed vakmanschap",
+        "Gemakkelijk te gebruiken en goede prestaties",
+        "Kan een directe vervanging zijn for oude of beschadigde producten"
+      ],
+      "checked_at": "2026-11-16T23:51:56.260Z",
+      "delivery_status": "UNKNOWN",
+      "delivery_evidence": "€5 bezorging vrijdag, 4 december. Gegevens | €5 bezorging vrijdag, 4 december. Gegevens | Bezorgen aan NL",
+      "delivery_reason": "NL_DESTINATION_NOT_EVIDENCED",
+      "delivery_destination_context": "MARKETPLACE_DEFAULT_ONLY",
+      "delivery_evidence_date": "2026-11-16T23:48:01.118Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": null,
+      "ships_to_de": null,
+      "shipping_evidence_url": null,
+      "shipping_checked_at": null,
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase89",
+      "archive_path": "output/phase89/product_checks_amazon_de.json",
+      "independent_evidence_url": "https://www.gardenhirespares.co.uk/genuine-stihl-km130-r-e-ignition-system.html",
+      "independent_evidence_title": "GHS_STIHL_PRIMARY",
+      "independent_evidence_checked_at": "2026-10-30T21:04:38.351Z",
+      "independent_evidence_scope": "PART_ONLY",
+      "priority": 6,
+      "listing_observed_at": "2026-11-16T23:51:56.260Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase89",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-16T23:51:56.260Z"
+        },
+        "fields": [
+          {
+            "field": "product_title",
+            "source": "ARCHIVE_ASIN_OBSERVATION",
+            "archive": "output/phase89/product_checks_amazon_de.json",
+            "checked_at": "2026-11-16T23:51:56.260Z",
+            "reason": "SAME_ASIN_TITLE_NAMES_EXACT_PART_NUMBER"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Ontstekingsmodule (part number in title)"
+    },
+    {
+      "part_number": "42494001300",
+      "asin": "B0CJJ865V8",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "Zündspule for Stihl BT130 HL100 KM130 ersetzen 4249 400 1300",
+      "brand": "XARONF",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "42494001300",
+      "searched_part_number": "42494001300",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "Zündspule for Stihl BT130 HL100 KM130 ersetzen 4249 400 1300 Produktbeschreibung: Für Modelle: -BT130 -HL100, HL100K -KM130, KM130R Paket enthalten: 1* Zündspule Bitte überprüfen Sie die Teilevergleichbarkeit, um festzustellen, ob es zu Ihrem Modell passt. Bitte überprüfen Sie die Details und stellen Sie sicher, dass dies das Richtige ist, das Sie benötigen.",
+      "bullets": [
+        "Gute Textur und lange Lebensdauer.",
+        "Sorgen Sie for Praktikabilität und Haltbarkeit",
+        "Schönes Design und gute Verarbeitung",
+        "Einfache Bedienung und gute Leistung",
+        "Kann ein direkter Ersatz for alte oder beschädigte Produkte sein"
+      ],
+      "checked_at": "2026-11-16T23:51:56.260Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "€5 bezorging 5 - 9 december. Gegevens | €5 bezorging 5 - 9 december. Gegevens | Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-16T23:51:56.260Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B0CJJ865V8",
+      "shipping_checked_at": "2026-11-16T23:51:56.260Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase89",
+      "archive_path": "output/phase89/product_checks_amazon_de.json",
+      "independent_evidence_url": "https://www.gardenhirespares.co.uk/genuine-stihl-km130-r-e-ignition-system.html",
+      "independent_evidence_title": "GHS_STIHL_PRIMARY",
+      "independent_evidence_checked_at": "2026-10-30T21:04:38.351Z",
+      "independent_evidence_scope": "PART_ONLY",
+      "priority": 6,
+      "shipping_evidence_description": "€5 bezorging 5 - 9 december. Gegevens | €5 bezorging 5 - 9 december. Gegevens | Bezorgen in Nederland",
+      "listing_observed_at": "2026-11-16T23:51:56.260Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase89",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-16T23:51:56.260Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase89/product_checks_amazon_de.json",
+            "checked_at": "2026-11-16T23:51:56.260Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€5 bezorging 5 - 9 december. Gegevens | €5 bezorging 5 - 9 december. Gegevens | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Ontstekingsmodule (part number in title)"
+    },
+    {
+      "part_number": "42410302008",
+      "asin": "B0GSLFVH7V",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "34 mm Gebläsemotorkolben-Set 4241 030 2008, kompatibel mit Stihl BG56 SH56 SH86 4241 030 2008",
+      "brand": "AS Axis Spindleon",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "42410302008",
+      "searched_part_number": "42410302008",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "Productbeschrijving Artikelspezifikationen Teilenummer: 4241 030 2008 Maße: 34 mm Material: Metall Farbe: silberfarben Lieferumfang: 1 Stück Paket 1 x 34 mm Gebläsemotorkolben-Set",
+      "bullets": [
+        "Teilenummer: 4241 030 2008, 42410302008",
+        "Kompatibel mit Stihl BG56 SH56 SH86 4241 030 2008",
+        "Kolbengröße: 36 x 34 mm, Mantellänge: 27,5 mm. Bitte bestätigen Sie sorgfältig unser Produktmodell.",
+        "Der Kolben ist aus Aluminiumlegierung und die Kolbenringe sind aus Metall, was eine gute Verschleißfestigkeit und hohe Temperaturbeständigkeit aufweist.",
+        "Wird für die Reparatur oder den Austausch abgenutzter oder beschädigter Kolbenbaugruppen in Windturbinenmotoren verwendet, um die Motorkompressionsleistung wiederherzustellen."
+      ],
+      "checked_at": "2026-11-16T23:51:51.393Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "€ 6,99 bezorging zaterdag, 21 november Of snelste bezorging morgen, 18 november. Bestel binnen 6 u 23 m | € 6,99 bezorging zaterdag, 21 november Of snelste bezorging morgen, 18 november. Bestel binnen 6 u 23 m | Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-16T23:51:51.393Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B0GSLFVH7V",
+      "shipping_checked_at": "2026-11-16T23:51:51.393Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase89",
+      "archive_path": "output/phase89/product_checks_amazon_de.json",
+      "independent_evidence_url": "https://www.gardenhirespares.co.uk/st4241-030-2008-genuine-stihl-bg56-sh56-piston-rings-assembly-34mm-dia-4241-030-2008.html",
+      "independent_evidence_title": "GHS_STIHL_PRIMARY",
+      "independent_evidence_checked_at": "2026-10-30T23:20:00.000Z",
+      "independent_evidence_scope": "PART_ONLY",
+      "priority": 6,
+      "shipping_evidence_description": "€ 6,99 bezorging zaterdag, 21 november Of snelste bezorging morgen, 18 november. Bestel binnen 6 u 23 m | € 6,99 bezorging zaterdag, 21 november Of snelste bezorging morgen, 18 november. Bestel binnen 6 u 23 m | Bezorgen in Nederland",
+      "listing_observed_at": "2026-11-16T23:51:51.393Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase89",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-16T23:51:51.393Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase89/product_checks_amazon_de.json",
+            "checked_at": "2026-11-16T23:51:51.393Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€ 6,99 bezorging zaterdag, 21 november Of snelste bezorging morgen, 18 november. Bestel binnen 6 u 23 m | € 6,99 bezorging zaterdag, 21 november Of snelste bezorging morgen, 18 november. Bestel binnen 6 u 23 m | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Zuiger (part number in title)"
+    },
+    {
+      "part_number": "42370802113",
+      "asin": "B0HKR7KZ85",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "Seilzugstarter 4237 080 2113 Passend for Stihl HS81",
+      "brand": "GHXBJHGLFZ",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "42370802113",
+      "searched_part_number": "42370802113",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "Lieferumfang: 1 Stück",
+      "bullets": [
+        "Seilzugstarter 4237 080 2113 Passend for Stihl HS81"
+      ],
+      "checked_at": "2026-11-16T23:51:45.691Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "GRATIS bezorging 11 - 18 december. Gegevens | GRATIS bezorging 11 - 18 december. Gegevens | Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-16T23:51:45.691Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B0HKR7KZ85",
+      "shipping_checked_at": "2026-11-16T23:51:45.691Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase89",
+      "archive_path": "output/phase89/product_checks_amazon_de.json",
+      "independent_evidence_url": "https://www.gardenhirespares.co.uk/shop-by-product/two-stroke-engine-parts/two-stroke-recoil-starters-parts/two-stroke-recoil-assemblies/two-stroke-stihl-recoils-assemblies.html",
+      "independent_evidence_title": "GHS_STIHL_PRIMARY",
+      "independent_evidence_checked_at": "2026-10-30T21:05:11.292Z",
+      "independent_evidence_scope": "PART_ONLY",
+      "priority": 6,
+      "shipping_evidence_description": "GRATIS bezorging 11 - 18 december. Gegevens | GRATIS bezorging 11 - 18 december. Gegevens | Bezorgen in Nederland",
+      "listing_observed_at": "2026-11-16T23:51:45.691Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase89",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-16T23:51:45.691Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase89/product_checks_amazon_de.json",
+            "checked_at": "2026-11-16T23:51:45.691Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "GRATIS bezorging 11 - 18 december. Gegevens | GRATIS bezorging 11 - 18 december. Gegevens | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Ventilatorhuis met handstarter (part number in title)"
+    },
+    {
+      "part_number": "42370802113",
+      "asin": "B0HQ56GKRG",
+      "marketplace": "amazon.nl",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "Zugstarter 4237 080 2113 für STIHL Trimmer",
+      "brand": "Generic",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "42370802113",
+      "searched_part_number": "42370802113",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "Specificatiesificatie: Artikeltype: Trekstarter Materiaal: ABS Inhoud van de verpakking: 1 x trekstarter Let op: vóór gebruik het juiste model in.",
+      "bullets": [
+        "【EENVOUDIGE START】Ervaar moeiteloze bediening met onze innovatieve trekstarter, ontworpen om het starten van uw apparaat te vereenvoudigen. Geniet van soepel trekken en snel terugveren, waardoor elke start moeiteloos verloopt en frustratie bij uw tuinwerkzaamheden verdwijnt.",
+        "【BREED COMPATIBEL】Deze trekstarter is veelzijdig en praktisch voor diverse STIHL-trimmers, waaronder de modellen HS81, HS81R, HS81T, HS86 en HS86R. De eenvoudige installatie zorgt ervoor dat u snel weer aan het werk kunt, met de zekerheid van het juiste accessoire voor uw apparatuur.",
+        "【VERVANGING OEM】Wees verzekerd van compatibiliteit dankzij het OEM-nummer 4237 080 2113 van deze trekstarter. Controleer altijd uw trimmermodel vóór aankoop, zodat u uw starter zonder zorgen kunt vervangen en uw apparatuur efficiënt blijft werken.",
+        "【SNELLE KOELING】Dankzij het speciale gaasontwerp zorgt deze trekstarter voor snelle afkoeling tijdens gebruik. Dit verhoogt de veiligheid en garandeert stabiele prestaties, zodat u langer en intensiever kunt werken zonder dat oververhitting uw taken onderbreekt.",
+        "【DUURZAAM EN BETROUWBAAR】Gemaakt van hoogwaardig ABS-materiaal is deze trekstarter bestand tegen slijtage voor langdurig gebruik. De robuuste constructie garandeert betrouwbaarheid, zodat u met een gerust hart uw trimwerkzaamheden kunt uitvoeren, wetende dat uw gereedschap klaar is wanneer u dat bent."
+      ],
+      "checked_at": "2026-11-16T23:51:42.953Z",
+      "delivery_status": "UNKNOWN",
+      "delivery_evidence": "GRATIS bezorging 4 - 9 december. Gegevens | GRATIS bezorging 4 - 9 december. Gegevens | Bezorgen aan NL",
+      "delivery_reason": "NL_DESTINATION_NOT_EVIDENCED",
+      "delivery_destination_context": "MARKETPLACE_DEFAULT_ONLY",
+      "delivery_evidence_date": "2026-11-16T23:47:53.501Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": null,
+      "ships_to_de": null,
+      "shipping_evidence_url": null,
+      "shipping_checked_at": null,
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase89",
+      "archive_path": "output/phase89/product_checks_amazon_de.json",
+      "independent_evidence_url": "https://www.gardenhirespares.co.uk/shop-by-product/two-stroke-engine-parts/two-stroke-recoil-starters-parts/two-stroke-recoil-assemblies/two-stroke-stihl-recoils-assemblies.html",
+      "independent_evidence_title": "GHS_STIHL_PRIMARY",
+      "independent_evidence_checked_at": "2026-10-30T21:05:11.292Z",
+      "independent_evidence_scope": "PART_ONLY",
+      "priority": 6,
+      "listing_observed_at": "2026-11-16T23:51:42.953Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase89",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-16T23:51:42.953Z"
+        },
+        "fields": [
+          {
+            "field": "product_title",
+            "source": "ARCHIVE_ASIN_OBSERVATION",
+            "archive": "output/phase89/product_checks_amazon_de.json",
+            "checked_at": "2026-11-16T23:51:42.953Z",
+            "reason": "SAME_ASIN_TITLE_NAMES_EXACT_PART_NUMBER"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Ventilatorhuis met handstarter (part number in title)"
+    },
+    {
+      "part_number": "42370802113",
+      "asin": "B0HQ56GKRG",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "Zugstarter 4237 080 2113 für STIHL Trimmer",
+      "brand": "Generic",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "42370802113",
+      "searched_part_number": "42370802113",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "Technische Daten: Artikeltyp: Seilzugstarter Material: ABS Lieferumfang: 1 x Seilzugstarter Hinweis: Bitte stellen Sie vor der Verwendung sicher, dass das passende Modell verwendet wird.",
+      "bullets": [
+        "【Müheloser Start】Der Seilzugstarter mit innovativem Design ermöglicht eine einfache Bedienung und vereinfacht den Zündvorgang Ihres Geräts. Genießen Sie sanftes Ziehen und schnelles Aufwickeln, sodass jeder Start mühelos gelingt und Frustration bei der Gartenarbeit vermieden wird.",
+        "【Breite Kompatibilität】Dieser Starter ist vielseitig und praktisch für eine Reihe von STIHL Trimmern, darunter die Modelle HS81, HS81R, HS81T, HS86 und HS86R. Die einfache Installation ermöglicht es Ihnen, schnell wieder zu arbeiten, sodass Sie das perfekte Zubehör für Ihre Ausrüstung haben.",
+        "【OEM-Ersatz】Verlassen Sie sich auf die Kompatibilität mit der OEM-Nummer 4237 080 2113. Überprüfen Sie stets Ihr Trimmer-Modell vor dem Kauf, damit Sie Ihren Starter bedenkenlos ersetzen und Ihre Ausrüstung effizient betreiben können.",
+        "【Schnelle Wärmeableitung】Dank des speziellen Netzdesigns ermöglicht dieser Seilzugstarter eine schnelle Kühlung während des Betriebs. Er erhöht die Sicherheit und gewährleistet stabile Leistung, sodass Sie länger und intensiver arbeiten können, ohne dass Überhitzungsprobleme Ihre Aufgaben unterbrechen.",
+        "【Langlebig und zuverlässig】Dieser Starter aus hochwertigem ABS-Material ist auf Verschleißfestigkeit für eine lange Nutzungsdauer ausgelegt. Die robuste Konstruktion garantiert Zuverlässigkeit und gibt Ihnen ein beruhigendes Gefühl bei Ihren Trimmarbeiten, da Sie wissen, dass Ihr Gerät bereit ist, wenn Sie es sind."
+      ],
+      "checked_at": "2026-11-16T23:51:42.953Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "€ 5,67 bezorging 27 - 30 november. Gegevens | € 5,67 bezorging 27 - 30 november. Gegevens | Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-16T23:51:42.953Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B0HQ56GKRG",
+      "shipping_checked_at": "2026-11-16T23:51:42.953Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase89",
+      "archive_path": "output/phase89/product_checks_amazon_de.json",
+      "independent_evidence_url": "https://www.gardenhirespares.co.uk/shop-by-product/two-stroke-engine-parts/two-stroke-recoil-starters-parts/two-stroke-recoil-assemblies/two-stroke-stihl-recoils-assemblies.html",
+      "independent_evidence_title": "GHS_STIHL_PRIMARY",
+      "independent_evidence_checked_at": "2026-10-30T21:05:11.292Z",
+      "independent_evidence_scope": "PART_ONLY",
+      "priority": 6,
+      "shipping_evidence_description": "€ 5,67 bezorging 27 - 30 november. Gegevens | € 5,67 bezorging 27 - 30 november. Gegevens | Bezorgen in Nederland",
+      "listing_observed_at": "2026-11-16T23:51:42.953Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase89",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-16T23:51:42.953Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase89/product_checks_amazon_de.json",
+            "checked_at": "2026-11-16T23:51:42.953Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€ 5,67 bezorging 27 - 30 november. Gegevens | € 5,67 bezorging 27 - 30 november. Gegevens | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Ventilatorhuis met handstarter (part number in title)"
+    },
+    {
+      "part_number": "42291200604",
+      "asin": "B0GWLB6C4H",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "Vergaser for Stihl BG45 BG46 BG55 BG65 BG85 Gebläse 4229 120 0604 Ersatzteil",
+      "brand": "Generic",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "42291200604",
+      "searched_part_number": "42291200604",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "Austauschbare Teilenummer: 4229 120 0604 Passend for Stihl Laubbläser: BG45 BG45C BG46 BG46DZ BG46Z BG55 BG55C BG55Z BG65 BG65DZ BG85 BG85C BG85DZ BG85Z BR45C SH55 SH85 Lieferinhalt: 1 Stück Vergaserbaugruppe",
+      "bullets": [
+        "Im Lieferumfang enthalten: 1 Stück Vergaserbaugruppe und 2 Stück .",
+        "Austauschbare MPN: 4229 120 0604",
+        "Passend for Stihl Laubbläser: BG45 BG45C BG46 BG46DZ BG46Z BG55 BG55C BG55Z BG65 BG65DZ"
+      ],
+      "checked_at": "2026-11-16T23:51:30.797Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "€ 9,82 bezorging 3 - 19 december. Gegevens | € 9,82 bezorging 3 - 19 december. Gegevens | Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-16T23:51:30.797Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B0GWLB6C4H",
+      "shipping_checked_at": "2026-11-16T23:51:30.797Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase89",
+      "archive_path": "output/phase89/product_checks_amazon_de.json",
+      "independent_evidence_url": "https://www.gardenhirespares.co.uk/st4229-120-0604-genuine-stihl-bg55-bg85-sh55-carburettor-c1q-s55-4229-120-0604.html",
+      "independent_evidence_title": "GHS_STIHL_PRIMARY",
+      "independent_evidence_checked_at": "2026-10-30T23:20:00.000Z",
+      "independent_evidence_scope": "PART_ONLY",
+      "priority": 6,
+      "shipping_evidence_description": "€ 9,82 bezorging 3 - 19 december. Gegevens | € 9,82 bezorging 3 - 19 december. Gegevens | Bezorgen in Nederland",
+      "listing_observed_at": "2026-11-16T23:51:30.797Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase89",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-16T23:51:30.797Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase89/product_checks_amazon_de.json",
+            "checked_at": "2026-11-16T23:51:30.797Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€ 9,82 bezorging 3 - 19 december. Gegevens | € 9,82 bezorging 3 - 19 december. Gegevens | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Carburateur C1Q-S55B (part number in title)"
+    },
+    {
+      "part_number": "42291200604",
+      "asin": "B0DRHRRXCN",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "Vergaser 4229 120 0604 für Stihl Gebläse BG45 BG65 BG65DZ BG85 BG85C BG85DZ BG85Z BR45C SH55 SH85 BG45C BG46 BG46DZ BG46Z BG55 BG55C BG55Z Chain. Säge 075 Zama C1Q-S56A C1Q-S55B C1Q-S42C",
+      "brand": "Hujago",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "42291200604",
+      "searched_part_number": "42291200604",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "Ersatzteilnummer: 4229 120 0604 Für Stihl: BG45 Laubbläser. BG45C Laubbläser. BG46 Laubbläser. BG46DZ Laubbläser. BG46Z Laubbläser. BG55 Laubbläser. BG55C Laubbläser. BG55Z Laubbläser. BG65 Laubbläser. BG65DZ Laubbläser. BG85 Laubbläser. BG85C Laubbläser. BG85DZ Laubbläser. BG85Z Laubbläser. BR45C Laubbläser. SH55 Laubbläser. SH85 Laubbläser. Für Zama Carb: C1Q-S42C. C1Q-S56A. C1Q-S55B. Im Lieferumfang enthalten: 1 x Vergaser-Baugruppe und 2 x Dichtungen.",
+      "bullets": [
+        "Austauschteilnummer 4229 120 0604",
+        "Für Stihl: BG45 Laubbläser BG45C Laubbläser BG46 Laubbläser BG46DZ Laubbläser BG46Z Laubbläser BG55 Laubbläser BG55C Laubbläser BG55Z Laubbläser BG65DZ Laubbläser BG85C Laubbläser BG85DDDD Z Laubbläser BGG 85Z Laubbläser BR45C Laubbläser SH55 Laubbläser SH85 Laubbläser 075 Kettensäge",
+        "Für Zama Vergaser C1Q-S42C C1Q-S56A C1Q-S55B",
+        "Lieferumfang: 1 x Vergaser-Baugruppe und 2 x Dichtungen."
+      ],
+      "checked_at": "2026-11-16T23:51:28.524Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "€ 7,74 bezorging 26 november - 12 december. Gegevens | € 7,74 bezorging 26 november - 12 december. Gegevens | Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-16T23:51:28.524Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B0DRHRRXCN",
+      "shipping_checked_at": "2026-11-16T23:51:28.524Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase89",
+      "archive_path": "output/phase89/product_checks_amazon_de.json",
+      "independent_evidence_url": "https://www.gardenhirespares.co.uk/st4229-120-0604-genuine-stihl-bg55-bg85-sh55-carburettor-c1q-s55-4229-120-0604.html",
+      "independent_evidence_title": "GHS_STIHL_PRIMARY",
+      "independent_evidence_checked_at": "2026-10-30T23:20:00.000Z",
+      "independent_evidence_scope": "PART_ONLY",
+      "priority": 6,
+      "shipping_evidence_description": "€ 7,74 bezorging 26 november - 12 december. Gegevens | € 7,74 bezorging 26 november - 12 december. Gegevens | Bezorgen in Nederland",
+      "listing_observed_at": "2026-11-16T23:51:28.524Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase89",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-16T23:51:28.524Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase89/product_checks_amazon_de.json",
+            "checked_at": "2026-11-16T23:51:28.524Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€ 7,74 bezorging 26 november - 12 december. Gegevens | € 7,74 bezorging 26 november - 12 december. Gegevens | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Carburateur C1Q-S55B (part number in title)"
+    }
+  ]
+}

@@ -1,0 +1,1226 @@
+{
+  "schema_version": "1.0.0",
+  "phase": "WAVE10T",
+  "approval_id": "WAVE10T-OWNER-RELEASE-2026-12-27-R11",
+  "released_by": "Wave 10T — Amazon Mass Activation & German Delivery Recovery",
+  "released_at": "2026-12-27T12:36:36.262Z",
+  "instruction": "Bounded owner release of max 15 candidates from the full evidence archive under the owner policy Amazon Local Delivery First (LOCAL_MARKETPLACE_DEFAULT). Every candidate is re-evaluated by the central evaluateAmazonCandidate() and runReleasedActivation() at apply time; full archive source fields are preserved.",
+  "policy": "AMAZON_LOCAL_DELIVERY_FIRST_LOCAL_MARKETPLACE_DEFAULT",
+  "delivery_policy_version": "WAVE10T-LOCAL-MARKETPLACE-FIRST-2026-12-27",
+  "evidence_rules_version": "PHASE116-2026-12-14",
+  "matching_policy_version": "WAVE10R-PRACTICAL-MATCHING-V2",
+  "max_candidates": 15,
+  "selection_summary": {
+    "candidates": 15,
+    "categories": {
+      "FIRST_DE_BUY": 15
+    }
+  },
+  "candidates": [
+    {
+      "part_number": "11186402001",
+      "asin": "B0F1CR45NR",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "825,5 cm 7T Kupplungstrommellager-Nadel-Unterlegscheibensatz für Stihl 028 Kettensäge, ersetzt 1118 640 2001",
+      "brand": "DUANXY",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "11186402001",
+      "searched_part_number": "11186402001",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "Lieferumfang: 1 x Kupplungstrommel, 1 x Lagernadel, 1 x E-Clip, 1 x Unterlegscheibe. Ersatz für 1118 640 2001",
+      "bullets": [
+        "Lieferumfang: 1 x Kupplungstrommel, 1 x Lagernadel, 1 x E-Clip, 1 x Unterlegscheibe",
+        "Passend für Stihl 028 028AV Kettensäge",
+        "Hochwertiges Material, nicht leicht zu beschädigen",
+        "Ersatz für 1118 640 2001",
+        "DUANXY Bietet Ihnen einen besseren Service"
+      ],
+      "checked_at": "2026-11-17T17:38:04.966Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "€ 7,71 bezorging 23 - 24 november. Gegevens | € 7,71 bezorging 23 - 24 november. Gegevens | Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-17T17:38:04.966Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B0F1CR45NR",
+      "shipping_checked_at": "2026-11-17T17:38:04.966Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase90",
+      "archive_path": "output/phase90/product_checks_amazon_de.json",
+      "independent_evidence_url": "https://www.gardenhirespares.co.uk/st1118-640-2001-genuine-stihl-028-0-325-7t-chain-sprocket-1118-640-2001.html",
+      "independent_evidence_title": "GHS_STIHL_PRIMARY",
+      "independent_evidence_checked_at": "2026-10-30T23:20:00.000Z",
+      "independent_evidence_scope": "PART_ONLY",
+      "priority": 2,
+      "shipping_evidence_description": "€ 7,71 bezorging 23 - 24 november. Gegevens | € 7,71 bezorging 23 - 24 november. Gegevens | Bezorgen in Nederland",
+      "listing_observed_at": "2026-11-17T17:38:04.966Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase90",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-17T17:38:04.966Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase90/product_checks_amazon_de.json",
+            "checked_at": "2026-11-17T17:38:04.966Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€ 7,71 bezorging 23 - 24 november. Gegevens | € 7,71 bezorging 23 - 24 november. Gegevens | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "FIRST_GERMAN_BUY_OPPORTUNITY",
+      "wave10t_category": "FIRST_DE_BUY",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": true,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "FIRST_DE_BUY — Kettingwiel 0.325\" 7T (part number in title)"
+    },
+    {
+      "part_number": "42820290501",
+      "asin": "B0GY8ZDMVD",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "Ersatz-Ventildeckeldichtung 4282-029-0501 entworfen BR500 BR600 BR700 BR700X Rucksack für Laubbläser, 1 Stück",
+      "brand": "BEAZOOM",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "42820290501",
+      "searched_part_number": "42820290501",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "Merkmal: *Kompatibilität: Diese Ventildeckeldichtung wurde speziell für die Modelle BR500, BR600, BR700 und BR700X entwickelt, eine perfekte Passform und zuverlässige Leistung für Ihren Rucksack-Laubbläser. * Konstruktion: Diese Dichtung ist so gebaut, dass sie den Strapazen des Außeneinsatzes standhält, bietet eine dauerhafte Abdichtung, die Lecks verhindert und die Motoreffizienz aufrechterhält. * Einfache Installation: Diese Ersatzdichtung wurde für eine einfache Installation entwickelt und ermöglicht es Ihnen, die alte Dichtung schnell und einfach zu ersetzen, ohne professionelle Hilfe zu benötigen, wodurch Sie Zeit und Mühe sparen. * Einzelpack-Komfort: Diese Dichtung wird als eine Einheit verkauft und bietet genau das, was Sie für Ihre Reparatur benötigen, ohne unnötige Extras, was s",
+      "bullets": [
+        "Kompatibilität und Packungsoptionen: Ersatz-Ventildeckeldichtung für BR500, BR600, BR700 und BR700X Rucksack-Laubbläsermodelle; erhältlich als Einzeldichtung oder als 5-teiliges Paket. Referenz-Teilenummer 4282-029-0501, um die Passform für Ihr Gebläse zu bestätigen.",
+        "Sichere Abdichtung: Präzise geformt, um den Konturen des Ventildeckels zu entsprechen und eine dichte Abdichtung zu schaffen, die das Eindringen von Öl verhindert und die Motorintegrität während der Gartenarbeit und längerem Gebrauch aufrechterhält.",
+        "Langlebig für draußen: Gebaut, um Hitze, Öl und typischen Bedingungen im Freien zu widerstehen, die von Rucksackgebläsen auftreten, und hilft der Dichtung im Laufe der Zeit Flexibilität und Dichtleistung zu erhalten.",
+        "Geradliniger Ersatz: Entwickelt für den schnellen Feldservice durch eine Person mit einfachen Handwerkzeugen; stromlinienförmige Passform reduziert die Reparaturzeit, sodass Ihr Gebläse schneller in Betrieb zurückkehrt.",
+        "Wartungsbereit: Perfekt für Hausbesitzer, Landschaftsgärtner und Service-Geschäfte, die routinemäßige Tune-ups oder Reparaturen durchführen; bestätigen Sie die Modellkompatibilität vor der Bestellung, um den richtigen Ersatz zu gewährleisten."
+      ],
+      "checked_at": "2026-11-17T17:37:57.257Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-17T17:37:57.257Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B0GY8ZDMVD",
+      "shipping_checked_at": "2026-11-17T17:37:57.257Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase90",
+      "archive_path": "output/phase90/product_checks_amazon_de.json",
+      "independent_evidence_url": null,
+      "independent_evidence_title": null,
+      "independent_evidence_checked_at": null,
+      "independent_evidence_scope": null,
+      "priority": 2,
+      "shipping_evidence_description": "Bezorgen in Nederland",
+      "listing_observed_at": "2026-11-17T17:37:57.257Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase90",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-17T17:37:57.257Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase90/product_checks_amazon_de.json",
+            "checked_at": "2026-11-17T17:37:57.257Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "Bezorgen in Nederland"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "FIRST_GERMAN_BUY_OPPORTUNITY",
+      "wave10t_category": "FIRST_DE_BUY",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": true,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "FIRST_DE_BUY — Pakking (part number in title)"
+    },
+    {
+      "part_number": "42820290501",
+      "asin": "B0GRK5DWZK",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "4282-029-0501 Ventildeckeldichtung für Echo für BR500 BR600 BR700 BR700X Laubbläsermodelle Motorwartung (1 Stück)",
+      "brand": "Vootnifig",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "42820290501",
+      "searched_part_number": "42820290501",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "Merkmal: *Kompatibilität: Diese Ventildeckeldichtung wurde speziell für die Modelle BR500, BR600, BR700 und BR700X entwickelt, eine perfekte Passform und zuverlässige Leistung für Ihren Rucksack-Laubbläser. * Konstruktion: Diese Dichtung ist so gebaut, dass sie den Strapazen des Außeneinsatzes standhält, bietet eine dauerhafte Abdichtung, die Lecks verhindert und die Motoreffizienz aufrechterhält. * Einfache Installation: Diese Ersatzdichtung wurde für eine einfache Installation entwickelt und ermöglicht es Ihnen, die alte Dichtung schnell und einfach zu ersetzen, ohne professionelle Hilfe zu benötigen, wodurch Sie Zeit und Mühe sparen. * Einzelpack-Komfort: Diese Dichtung wird als eine Einheit verkauft und bietet genau das, was Sie für Ihre Reparatur benötigen, ohne unnötige Extras, was s",
+      "bullets": [
+        "Kompatibilität und Packungsoptionen: Ersatz-Ventildeckeldichtung für BR500, BR600, BR700 und BR700X Rucksack-Laubbläsermodelle; erhältlich als Einzeldichtung oder als 5-teiliges Paket. Referenz-Teilenummer 4282-029-0501, um die Passform für Ihr Gebläse zu bestätigen.",
+        "Sichere Abdichtung: Präzise geformt, um den Konturen des Ventildeckels zu entsprechen und eine dichte Abdichtung zu schaffen, die das Eindringen von Öl verhindert und die Motorintegrität während der Gartenarbeit und längerem Gebrauch aufrechterhält.",
+        "Langlebig für draußen: Gebaut, um Hitze, Öl und typischen Bedingungen im Freien zu widerstehen, die von Rucksackgebläsen auftreten, und hilft der Dichtung im Laufe der Zeit Flexibilität und Dichtleistung zu erhalten.",
+        "Geradliniger Ersatz: Entwickelt für den schnellen Feldservice durch eine Person mit einfachen Handwerkzeugen; stromlinienförmige Passform reduziert die Reparaturzeit, sodass Ihr Gebläse schneller in Betrieb zurückkehrt.",
+        "Wartungsbereit: Perfekt für Hausbesitzer, Landschaftsgärtner und Service-Geschäfte, die routinemäßige Tune-ups oder Reparaturen durchführen; bestätigen Sie die Modellkompatibilität vor der Bestellung, um den richtigen Ersatz zu gewährleisten."
+      ],
+      "checked_at": "2026-11-17T17:37:56.270Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "€14 bezorging 5 - 12 december. Gegevens | €14 bezorging 5 - 12 december. Gegevens | Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-17T17:37:56.270Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B0GRK5DWZK",
+      "shipping_checked_at": "2026-11-17T17:37:56.270Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase90",
+      "archive_path": "output/phase90/product_checks_amazon_de.json",
+      "independent_evidence_url": null,
+      "independent_evidence_title": null,
+      "independent_evidence_checked_at": null,
+      "independent_evidence_scope": null,
+      "priority": 2,
+      "shipping_evidence_description": "€14 bezorging 5 - 12 december. Gegevens | €14 bezorging 5 - 12 december. Gegevens | Bezorgen in Nederland",
+      "listing_observed_at": "2026-11-17T17:37:56.270Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase90",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-17T17:37:56.270Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase90/product_checks_amazon_de.json",
+            "checked_at": "2026-11-17T17:37:56.270Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€14 bezorging 5 - 12 december. Gegevens | €14 bezorging 5 - 12 december. Gegevens | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "FIRST_GERMAN_BUY_OPPORTUNITY",
+      "wave10t_category": "FIRST_DE_BUY",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": true,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "FIRST_DE_BUY — Pakking (part number in title)"
+    },
+    {
+      "part_number": "42820290501",
+      "asin": "B0GS9MQQB5",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "FACAIIO Ersatz-Ventildeckeldichtung 4282-029-0501 für BR500 BR600 BR700 BR700X Laubbläser-Motordichtungsset, zuverlässige Leistung, schnelle Passform, 1 Stück (1 Stück)",
+      "brand": "FACAIIO",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "42820290501",
+      "searched_part_number": "42820290501",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "Merkmal: *Kompatibilität: Diese Ventildeckeldichtung wurde speziell für die Modelle BR500, BR600, BR700 und BR700X entwickelt, eine perfekte Passform und zuverlässige Leistung für Ihren Rucksack-Laubbläser. * Konstruktion: Diese Dichtung ist so gebaut, dass sie den Strapazen des Außeneinsatzes standhält, bietet eine dauerhafte Abdichtung, die Lecks verhindert und die Motoreffizienz aufrechterhält. * Einfache Installation: Diese Ersatzdichtung wurde für eine einfache Installation entwickelt und ermöglicht es Ihnen, die alte Dichtung schnell und einfach zu ersetzen, ohne professionelle Hilfe zu benötigen, wodurch Sie Zeit und Mühe sparen. * Einzelpack-Komfort: Diese Dichtung wird als eine Einheit verkauft und bietet genau das, was Sie für Ihre Reparatur benötigen, ohne unnötige Extras, was s",
+      "bullets": [
+        "Lieferumfang: Paket enthält eine Ventildeckeldichtung, die mit BR500, BR600, BR700 und BR700X Rucksack-Laubbläsern kompatibel ist, als einteiliger Ersatz zur Wiederherstellung der ordnungsgemäßen Abdichtung und Funktion.",
+        "Kompatibilität: Präzisionsgeformt, um OEM-Passform für BR500 BR600 BR700 BR700X Modelle zu entsprechen, sodass die Dichtung richtig auf dem Ventildeckel sitzt und das Risiko von Fehlausrichtungen oder Lecks reduziert.",
+        "Langlebige Abdichtung: Gebaut, um dem Einsatz im Freien und Motorzyklen standzuhalten, bildet eine zuverlässige, langlebige Dichtung, die hilft, Öllecks zu minimieren und einen stabilen Motorbetrieb zu unterstützen.",
+        "Einfache Installation: Entwickelt für einfachen Austausch mit gängigen Handwerkzeugen; die meisten Heimwerker und Techniker können die Dichtung schnell austauschen, um die Ausrüstung wieder in Betrieb zu nehmen.",
+        "Wartung und Passform-Check: Perfekt für Hausbesitzer und Landschaftsbau mit routinemäßiger Gebläsewartung. Bitte überprüfen Sie vor der Bestellung Ihre Größentabelle oder Teilenummer, um eine korrekte Passform zu gewährleisten, anstatt sich ausschließlich auf Anleitungen zu verlassen."
+      ],
+      "checked_at": "2026-11-17T17:37:54.871Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "€ 15,98 bezorging 14 - 21 december. Gegevens | € 15,98 bezorging 14 - 21 december. Gegevens | Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-17T17:37:54.871Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B0GS9MQQB5",
+      "shipping_checked_at": "2026-11-17T17:37:54.871Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase90",
+      "archive_path": "output/phase90/product_checks_amazon_de.json",
+      "independent_evidence_url": null,
+      "independent_evidence_title": null,
+      "independent_evidence_checked_at": null,
+      "independent_evidence_scope": null,
+      "priority": 2,
+      "shipping_evidence_description": "€ 15,98 bezorging 14 - 21 december. Gegevens | € 15,98 bezorging 14 - 21 december. Gegevens | Bezorgen in Nederland",
+      "listing_observed_at": "2026-11-17T17:37:54.871Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase90",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-17T17:37:54.871Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase90/product_checks_amazon_de.json",
+            "checked_at": "2026-11-17T17:37:54.871Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€ 15,98 bezorging 14 - 21 december. Gegevens | € 15,98 bezorging 14 - 21 december. Gegevens | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "FIRST_GERMAN_BUY_OPPORTUNITY",
+      "wave10t_category": "FIRST_DE_BUY",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": true,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "FIRST_DE_BUY — Pakking (part number in title)"
+    },
+    {
+      "part_number": "42241900305",
+      "asin": "B09DPMF726",
+      "marketplace": "amazon.nl",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "Maaieraccessoires, trekstarter 4224-190-0305 geschikt voor Stihl TS700 generatoronderdelen grasmaaiertrimmer",
+      "brand": "EVTSCAN",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "42241900305",
+      "searched_part_number": "42241900305",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "Specificatie: Aritkeltype: Trekstarter Model: TS700 trekplaat Naam: Starttrekplaat Materiaal: kunststof Toepasselijk Model: Voor Rewind Starter 4224-190-0305 Past voor Stihl TS700 Pakketlijst: 1 x trekstarter",
+      "bullets": [
+        "★De installatie- en vervangingsmethode is eenvoudig, waardoor oude of beschadigde onderdelen direct kunnen worden vervangen en de werkefficiëntie kan worden verbeterd.",
+        "★ Gemaakt van hoogwaardig materiaal met hoge hardheid, solide en niet gemakkelijk te breken.",
+        "★Het product is een prachtige vervanging voor de oude of kapotte, perfect passend.",
+        "★ Met professionele productie, uitstekende afwerking, veilig en betrouwbaar, is het een zeer praktische generatoronderdelen.",
+        "★Geschikt voor Rewind starter 4224‑190‑0305 past voor Stihl TS700, en het is een zeer praktische generator onderdelen."
+      ],
+      "checked_at": "2026-11-17T17:36:48.341Z",
+      "delivery_status": "UNKNOWN",
+      "delivery_evidence": "Gratis bezorging | Gratis bezorging | Bezorgen aan NL",
+      "delivery_reason": "NL_DESTINATION_NOT_EVIDENCED",
+      "delivery_destination_context": "MARKETPLACE_DEFAULT_ONLY",
+      "delivery_evidence_date": "2026-11-17T18:34:48.028Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": null,
+      "ships_to_de": null,
+      "shipping_evidence_url": null,
+      "shipping_checked_at": null,
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase90",
+      "archive_path": "output/phase90/product_checks_amazon_de.json",
+      "independent_evidence_url": "https://www.gardenhirespares.co.uk/st4224-190-0305-genuine-stihl-ts800-recoil-assy-4224-190-0305.html",
+      "independent_evidence_title": "GHS_STIHL_PRIMARY",
+      "independent_evidence_checked_at": "2026-10-30T23:20:00.000Z",
+      "independent_evidence_scope": "PART_ONLY",
+      "priority": 2,
+      "listing_observed_at": "2026-11-17T17:36:48.341Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase90",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-17T17:36:48.341Z"
+        },
+        "fields": [
+          {
+            "field": "product_title",
+            "source": "ARCHIVE_ASIN_OBSERVATION",
+            "archive": "output/phase90/product_checks_amazon_de.json",
+            "checked_at": "2026-11-17T17:36:48.341Z",
+            "reason": "SAME_ASIN_TITLE_NAMES_EXACT_PART_NUMBER"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "FIRST_GERMAN_BUY_OPPORTUNITY",
+      "wave10t_category": "FIRST_DE_BUY",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": true,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "FIRST_DE_BUY — Starterdeksel met handstarter (part number in title)"
+    },
+    {
+      "part_number": "42241900305",
+      "asin": "B0DF7Q7LQ2",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "Starter Recoil Assembly 4224-190-0305 42241900305 Compatibel met Stihl zaagzaag TS700 TS 700 TS 800 TS800",
+      "brand": "Lesurey",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "42241900305",
+      "searched_part_number": "42241900305",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "Lesurey Starter Recoil Assembly 4224-190-0305 42241900305 Compatibel met Stihl zaagzaag TS700 TS 700 TS 800 TS800",
+      "bullets": [
+        "Onderdeelnummer: 4224-190-0305 42241900305",
+        "Toepassing: compatibel met Stihl doorslijpzaag TS700 TS 700 TS 800 TS800",
+        "Specificatie: 30 x 14 x 11 cm",
+        "Inhoud: 1 x start-terugslagmontage"
+      ],
+      "checked_at": "2026-11-17T17:36:44.729Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "Dit item kan niet worden verzonden naar jouw geselecteerde bezorglocatie. Kies een andere bezorglocatie. | Dit item kan niet worden verzonden naar jouw geselecteerde bezorglocatie. Kies een andere bezorglocatie. | Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-17T11:44:51.667Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B0DF7Q7LQ2",
+      "shipping_checked_at": "2026-11-17T11:44:51.667Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase90",
+      "archive_path": "output/phase90/product_checks_amazon_de.json",
+      "independent_evidence_url": "https://www.gardenhirespares.co.uk/st4224-190-0305-genuine-stihl-ts800-recoil-assy-4224-190-0305.html",
+      "independent_evidence_title": "GHS_STIHL_PRIMARY",
+      "independent_evidence_checked_at": "2026-10-30T23:20:00.000Z",
+      "independent_evidence_scope": "PART_ONLY",
+      "priority": 2,
+      "shipping_evidence_description": "Dit item kan niet worden verzonden naar jouw geselecteerde bezorglocatie. Kies een andere bezorglocatie. | Dit item kan niet worden verzonden naar jouw geselecteerde bezorglocatie. Kies een andere bezorglocatie. | Bezorgen in Nederland",
+      "listing_observed_at": "2026-11-17T17:36:44.729Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase90",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-17T17:36:44.729Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase90/product_checks_amazon_de.json",
+            "checked_at": "2026-11-17T17:36:44.729Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "Dit item kan niet worden verzonden naar jouw geselecteerde bezorglocatie. Kies een andere bezorglocatie. | Dit item kan niet worden verzonden naar jouw geselecteerde bezorglocatie. Kies een andere bezorglocatie. | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "FIRST_GERMAN_BUY_OPPORTUNITY",
+      "wave10t_category": "FIRST_DE_BUY",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": true,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "FIRST_DE_BUY — Starterdeksel met handstarter (part number in title)"
+    },
+    {
+      "part_number": "11470802101",
+      "asin": "B0GSZL3BBJ",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "Rückzugstarter 1147 080 2101 für Stihl- MS500i und MS500i-R Kettensägen, robustes Kunststoff-Ersatzteil mit einfacher Montage, zuverlässiges Anlassen für schwere Gartenarbeiten(with fairing)",
+      "brand": "URPIZY",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "11470802101",
+      "searched_part_number": "11470802101",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "Eigenschaften: * Perfekte Passform für MS500i-Modelle: Dieser Ersatz-Seilzugstarter wurde speziell für die Kettensägenmodelle MS500i und MS500i-R entwickelt und bietet eine präzise Passform für optimale Leistung. * Zuverlässig: Gefertigt aus robusten Materialien, ist dieser Seilzugstarter darauf ausgelegt, den Belastungen des harten Dauereinsatzes standzuhalten – für einen zuverlässigen Betrieb, der Arbeitsunterbrechungen minimiert. * OEM-kompatibles Design: Dieses Ersatzteil (kein Original-OEM-Teil) wurde so konstruiert, dass es die Spezifikationen des OEM-Teils Nr. 1147 080 2101 erfüllt oder sogar übertrifft; es fügt sich nahtlos in Ihre Kettensäge ein und garantiert eine effiziente Funktionalität. * Einfache Installation: Da erforderlichen Komponenten im Lieferumfang enthalten sind, erm",
+      "bullets": [
+        "Exakte OEM-Passform: Dieser Seilzugstarter 1147 080 2101 wurde speziell für MS500i-R Kettensägen entwickelt und gewährleistet eine präzise Ausrichtung und ein reibungsloses Einrasten in das Originalgehäuse und die Kurbelwelle.",
+        "Robustes Kunststoffgehäuse: Hergestellt aus schlagfestem Kunststoff, der wiederholter Zugkraft und Witterungseinflüssen standhält, ohne zu reißen oder sich zu verformen. Authentische Leistung: Der Starter reproduziert die originale Spannung, Federrate und das Seilzugverhalten des OEM-Teils – für zuverlässiges und reaktionsschnelles Starten sind keine Einstellungen erforderlich. Werkzeuglose Montage: Die komplette Seilzugstarter-Einheit mit vorinstalliertem Seil, Griff und Feder wird mit den vorhandenen Schrauben direkt montiert und ist somit schnell vor Ort einsatzbereit.",
+        "Geprüfte Kompatibilität für den professionellen Einsatz: Geeignet für Forsttechniker, Baumpfleger und Mitarbeiter der Grundstückspflege, die MS500i-R Kettensägen im anspruchsvollen täglichen Einsatz verwenden."
+      ],
+      "checked_at": "2026-11-17T17:36:36.085Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-17T17:36:36.085Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B0GSZL3BBJ",
+      "shipping_checked_at": "2026-11-17T17:36:36.085Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase90",
+      "archive_path": "output/phase90/product_checks_amazon_de.json",
+      "independent_evidence_url": "https://www.gardenhirespares.co.uk/shop-by-product/two-stroke-engine-parts/two-stroke-recoil-starters-parts/two-stroke-recoil-assemblies/two-stroke-stihl-recoils-assemblies.html",
+      "independent_evidence_title": "GHS_STIHL_PRIMARY",
+      "independent_evidence_checked_at": "2026-10-30T21:05:11.292Z",
+      "independent_evidence_scope": "PART_ONLY",
+      "priority": 2,
+      "shipping_evidence_description": "Bezorgen in Nederland",
+      "listing_observed_at": "2026-11-17T17:36:36.085Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase90",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-17T17:36:36.085Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase90/product_checks_amazon_de.json",
+            "checked_at": "2026-11-17T17:36:36.085Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "Bezorgen in Nederland"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "FIRST_GERMAN_BUY_OPPORTUNITY",
+      "wave10t_category": "FIRST_DE_BUY",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": true,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "FIRST_DE_BUY — Ventilatorhuis met handstarter (part number in title)"
+    },
+    {
+      "part_number": "11470802101",
+      "asin": "B0G69ZMB43",
+      "marketplace": "amazon.nl",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "QOXEZY MS5800i Starter-Baugruppe 1147 080 2101 für Stihl Kettensäge, Werks-Originalteil mit einfacher Montage",
+      "brand": "QOXEZY",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "11470802101",
+      "searched_part_number": "11470802101",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "Kenmerken: *Fabriek-Origineel Deel: De MS5800i Starter Assembly is een fabrieksdeel, perfecte compatibiliteit en betrouwbare prestaties met uw apparatuur. *voor PRECISION Engineering: Ontworpen met nauwgezette aandacht voor detail, garandeert deze starterassemblage een soepele werking, waardoor de efficiëntie van uw kettingzaag wordt verbeterd. *Duurzaamheidsverzekering: Gemaakt van robuuste materialen, het is bestand tegen de ontberingen van zwaar gebruik, waardoor een lange levensduur wordt verstrekt en de noodzaak voor frequente vervanging wordt verminderd. * Eenvoudige installatie: deze montage wordt klaar om te installeren, zodat u uw oude starter snel kunt vervangen zonder gereedschap of uitgebreide mechanische kennis. *Verbeterde prestaties: door versleten componenten te vervangen d",
+      "bullets": [
+        "[FABRIEK ORIGINEEL ONDERDEEL] naadloze integratie met uw apparatuur met behulp van de MS5800i Starter Assembly, een origineel fabrieksonderdeel ontworpen voor betrouwbare prestaties.",
+        "[voor PRECISION ENGINEERING] Ervaar verbeterde efficiëntie met deze zorgvuldig ontworpen starterassemblage die een soepele werking van uw kettingzaag garandeert.",
+        "[DUURZAAMHEID] Gemaakt van materialen, het kan rigoureus gebruik aan, waardoor de levensduur van uw apparatuur wordt verlengd en vervangingen worden geminimaliseerd.",
+        "[EENVOUDIGE INSTALLATIE] Klaar om direct uit de verpakking te installeren, je kunt je oude starter snel vervangen zonder geavanceerde mechanische vaardigheden nodig te hebben.",
+        "[VERBETERDE PRESTATIES] Het vervangen van verouderde componenten door deze assemblage leidt tot een betere startbetrouwbaarheid en verbeterde algehele prestaties van uw MS5800i kettingzaag."
+      ],
+      "checked_at": "2026-11-17T17:36:35.014Z",
+      "delivery_status": "UNKNOWN",
+      "delivery_evidence": "€ 7,99 bezorging 8 - 12 december. Gegevens | € 7,99 bezorging 8 - 12 december. Gegevens | Bezorgen aan NL",
+      "delivery_reason": "NL_DESTINATION_NOT_EVIDENCED",
+      "delivery_destination_context": "MARKETPLACE_DEFAULT_ONLY",
+      "delivery_evidence_date": "2026-11-17T11:38:56.654Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": null,
+      "ships_to_de": null,
+      "shipping_evidence_url": null,
+      "shipping_checked_at": null,
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase90",
+      "archive_path": "output/phase90/product_checks_amazon_de.json",
+      "independent_evidence_url": "https://www.gardenhirespares.co.uk/shop-by-product/two-stroke-engine-parts/two-stroke-recoil-starters-parts/two-stroke-recoil-assemblies/two-stroke-stihl-recoils-assemblies.html",
+      "independent_evidence_title": "GHS_STIHL_PRIMARY",
+      "independent_evidence_checked_at": "2026-10-30T21:05:11.292Z",
+      "independent_evidence_scope": "PART_ONLY",
+      "priority": 2,
+      "listing_observed_at": "2026-11-17T17:36:35.014Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase90",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-17T17:36:35.014Z"
+        },
+        "fields": [
+          {
+            "field": "product_title",
+            "source": "ARCHIVE_ASIN_OBSERVATION",
+            "archive": "output/phase90/product_checks_amazon_de.json",
+            "checked_at": "2026-11-17T17:36:35.014Z",
+            "reason": "SAME_ASIN_TITLE_NAMES_EXACT_PART_NUMBER"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "FIRST_GERMAN_BUY_OPPORTUNITY",
+      "wave10t_category": "FIRST_DE_BUY",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": true,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "FIRST_DE_BUY — Ventilatorhuis met handstarter (part number in title)"
+    },
+    {
+      "part_number": "11470802101",
+      "asin": "B0GSZ84CF9",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "Rückzugstarter 1147 080 2101 für Stihl- MS500i und MS500i-R Kettensägen, robustes Kunststoff-Ersatzteil mit einfacher Montage, zuverlässiges Anlassen für schwere Gartenarbeiten(without fairing)",
+      "brand": "URPIZY",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "11470802101",
+      "searched_part_number": "11470802101",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "Eigenschaften: * Perfekte Passform für MS500i-Modelle: Dieser Ersatz-Seilzugstarter wurde speziell für die Kettensägenmodelle MS500i und MS500i-R entwickelt und bietet eine präzise Passform für optimale Leistung. * Zuverlässig: Gefertigt aus robusten Materialien, ist dieser Seilzugstarter darauf ausgelegt, den Belastungen des harten Dauereinsatzes standzuhalten – für einen zuverlässigen Betrieb, der Arbeitsunterbrechungen minimiert. * OEM-kompatibles Design: Dieses Ersatzteil (kein Original-OEM-Teil) wurde so konstruiert, dass es die Spezifikationen des OEM-Teils Nr. 1147 080 2101 erfüllt oder sogar übertrifft; es fügt sich nahtlos in Ihre Kettensäge ein und garantiert eine effiziente Funktionalität. * Einfache Installation: Da erforderlichen Komponenten im Lieferumfang enthalten sind, erm",
+      "bullets": [
+        "Exakte OEM-Passform: Dieser Seilzugstarter 1147 080 2101 wurde speziell für MS500i-R Kettensägen entwickelt und gewährleistet eine präzise Ausrichtung und ein reibungsloses Einrasten in das Originalgehäuse und die Kurbelwelle.",
+        "Robustes Kunststoffgehäuse: Hergestellt aus schlagfestem Kunststoff, der wiederholter Zugkraft und Witterungseinflüssen standhält, ohne zu reißen oder sich zu verformen. Authentische Leistung: Der Starter reproduziert die originale Spannung, Federrate und das Seilzugverhalten des OEM-Teils – für zuverlässiges und reaktionsschnelles Starten sind keine Einstellungen erforderlich. Werkzeuglose Montage: Die komplette Seilzugstarter-Einheit mit vorinstalliertem Seil, Griff und Feder wird mit den vorhandenen Schrauben direkt montiert und ist somit schnell vor Ort einsatzbereit.",
+        "Geprüfte Kompatibilität für den professionellen Einsatz: Geeignet für Forsttechniker, Baumpfleger und Mitarbeiter der Grundstückspflege, die MS500i-R Kettensägen im anspruchsvollen täglichen Einsatz verwenden."
+      ],
+      "checked_at": "2026-11-17T17:36:33.455Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "€ 7,87 bezorging 4 - 21 december. Gegevens | € 7,87 bezorging 4 - 21 december. Gegevens | Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-17T17:36:33.455Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B0GSZ84CF9",
+      "shipping_checked_at": "2026-11-17T17:36:33.455Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase90",
+      "archive_path": "output/phase90/product_checks_amazon_de.json",
+      "independent_evidence_url": "https://www.gardenhirespares.co.uk/shop-by-product/two-stroke-engine-parts/two-stroke-recoil-starters-parts/two-stroke-recoil-assemblies/two-stroke-stihl-recoils-assemblies.html",
+      "independent_evidence_title": "GHS_STIHL_PRIMARY",
+      "independent_evidence_checked_at": "2026-10-30T21:05:11.292Z",
+      "independent_evidence_scope": "PART_ONLY",
+      "priority": 2,
+      "shipping_evidence_description": "€ 7,87 bezorging 4 - 21 december. Gegevens | € 7,87 bezorging 4 - 21 december. Gegevens | Bezorgen in Nederland",
+      "listing_observed_at": "2026-11-17T17:36:33.455Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase90",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-17T17:36:33.455Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase90/product_checks_amazon_de.json",
+            "checked_at": "2026-11-17T17:36:33.455Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€ 7,87 bezorging 4 - 21 december. Gegevens | € 7,87 bezorging 4 - 21 december. Gegevens | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "FIRST_GERMAN_BUY_OPPORTUNITY",
+      "wave10t_category": "FIRST_DE_BUY",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": true,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "FIRST_DE_BUY — Ventilatorhuis met handstarter (part number in title)"
+    },
+    {
+      "part_number": "41470302003",
+      "asin": "B0GZWS5Q78",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "Kolbenringsatz kompatibel mit S-TIHL FS240 FS360 FS240R FS 240 360 40MM Rasenmäher-Freischneider-Ersatzteilen # 4147-030-2003",
+      "brand": "BOJIANW",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "41470302003",
+      "searched_part_number": "41470302003",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "Kolbenringsatz kompatibel mit S-TIHL FS240 FS360 FS240R FS 240 360 40MM Rasenmäher-Freischneider-Ersatzteilen # 4147-030-2003",
+      "bullets": [
+        "Stabile Leistung",
+        "Zuverlässige Qualität",
+        "Bequeme Installation",
+        "Dauerhaft",
+        "Qualitätssicherung"
+      ],
+      "checked_at": "2026-11-17T17:35:35.444Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "GRATIS bezorging 5 - 9 december. Gegevens | GRATIS bezorging 5 - 9 december. Gegevens | Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-17T17:35:35.444Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B0GZWS5Q78",
+      "shipping_checked_at": "2026-11-17T17:35:35.444Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase90",
+      "archive_path": "output/phase90/product_checks_amazon_de.json",
+      "independent_evidence_url": "https://www.gardenhirespares.co.uk/4147-030-2003-genuine-stihl-piston-40-mm.html",
+      "independent_evidence_title": "GHS_STIHL_PRIMARY",
+      "independent_evidence_checked_at": "2026-10-30T23:20:00.000Z",
+      "independent_evidence_scope": "PART_ONLY",
+      "priority": 2,
+      "shipping_evidence_description": "GRATIS bezorging 5 - 9 december. Gegevens | GRATIS bezorging 5 - 9 december. Gegevens | Bezorgen in Nederland",
+      "listing_observed_at": "2026-11-17T17:35:35.444Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase90",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-17T17:35:35.444Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase90/product_checks_amazon_de.json",
+            "checked_at": "2026-11-17T17:35:35.444Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "GRATIS bezorging 5 - 9 december. Gegevens | GRATIS bezorging 5 - 9 december. Gegevens | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "FIRST_GERMAN_BUY_OPPORTUNITY",
+      "wave10t_category": "FIRST_DE_BUY",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": true,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "FIRST_DE_BUY — Zuiger 40 mm (part number in title)"
+    },
+    {
+      "part_number": "00009970911",
+      "asin": "B0HPG1BHBN",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "Kupplungsfeder 0000 997 0911 kompatibel mit Stihl MS640 MS650 MS660 TS460-3er Pack Metall Feder für einfache Montage und optimale Spannung bei Motorsägen Ersatzteil",
+      "brand": "Moliuoly",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "00009970911",
+      "searched_part_number": "00009970911",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "",
+      "bullets": [],
+      "checked_at": "2026-11-17T17:34:49.168Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": null,
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-16T23:36:52.612Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B0HPG1BHBN",
+      "shipping_checked_at": "2026-11-16T23:36:52.612Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase90",
+      "archive_path": "output/phase90/product_checks_amazon_de.json",
+      "independent_evidence_url": null,
+      "independent_evidence_title": null,
+      "independent_evidence_checked_at": null,
+      "independent_evidence_scope": null,
+      "priority": 2,
+      "shipping_evidence_description": "Bezorgen in Nederland",
+      "listing_observed_at": "2026-11-17T17:34:49.168Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase90",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-17T17:34:49.168Z"
+        },
+        "fields": [
+          {
+            "field": "product_title",
+            "source": "ARCHIVE_ASIN_OBSERVATION",
+            "archive": "output/phase90/product_checks_amazon_de.json",
+            "checked_at": "2026-11-17T17:34:49.168Z",
+            "reason": "SAME_ASIN_TITLE_NAMES_EXACT_PART_NUMBER"
+          },
+          {
+            "field": "brand",
+            "source": "ARCHIVE_BYLINE",
+            "archive": "output/phase90/product_checks_amazon_de.json",
+            "checked_at": "2026-11-17T17:34:49.168Z",
+            "value": "Moliuoly",
+            "snippet": null
+          },
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase90/product_checks_amazon_de.json",
+            "checked_at": "2026-11-17T17:34:49.168Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "Bezorgen in Nederland"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "FIRST_GERMAN_BUY_OPPORTUNITY",
+      "wave10t_category": "FIRST_DE_BUY",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": true,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "FIRST_DE_BUY — Koppelingsveer (part number in title)"
+    },
+    {
+      "part_number": "42444001303",
+      "asin": "B0BZ5313S3",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "4244 400 1303 Zündspule passend für Stihl BR350, BR450 Rucksackgebläse-Zündermodul, Ersatz-Zündmodul 4244 400 1307",
+      "brand": "Generic",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "42444001303",
+      "searched_part_number": "42444001303",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "4244 400 1303",
+      "bullets": [
+        "Ersatz Zündmodul 4244 400 1303",
+        "4244 1303 Zündmodul",
+        "BR430 BR350 Zündspule",
+        "BR450 SR450 Zündmodul",
+        "1 x Zündspule mit Zündkerzenmanschette"
+      ],
+      "checked_at": "2026-11-17T17:34:06.199Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-17T17:34:06.199Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B0BZ5313S3",
+      "shipping_checked_at": "2026-11-17T17:34:06.199Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase90",
+      "archive_path": "output/phase90/product_checks_amazon_de.json",
+      "independent_evidence_url": "https://www.gardenhirespares.co.uk/st4244-400-1303-genuine-stihl-br350-br450-sr430-sr450-ignition-coil-4244-400-1303-see-note.html",
+      "independent_evidence_title": "GHS_STIHL_PRIMARY",
+      "independent_evidence_checked_at": "2026-10-30T23:20:00.000Z",
+      "independent_evidence_scope": "PART_ONLY",
+      "priority": 2,
+      "shipping_evidence_description": "Bezorgen in Nederland",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase90",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-17T17:34:06.199Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase90/product_checks_amazon_de.json",
+            "checked_at": "2026-11-17T17:34:06.199Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "Bezorgen in Nederland"
+          }
+        ]
+      },
+      "listing_observed_at": "2026-11-17T17:34:06.199Z",
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "FIRST_GERMAN_BUY_OPPORTUNITY",
+      "wave10t_category": "FIRST_DE_BUY",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": true,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "FIRST_DE_BUY — Ontstekingsmodule (part number in title)"
+    },
+    {
+      "part_number": "11196403200",
+      "asin": "B0FD42R6PR",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "Ölpumpe mit Schneckengetriebe und Stirnrad 1119 640 3200 für Stihl 038 038AV 038Magnum 038Supper MS380 MS381 MS381N MS381Z Kettensäge",
+      "brand": "Latuwa",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "11196403200",
+      "searched_part_number": "11196403200",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "Verdrängungsteil-Nr. : 1119 640 3200 Passend für Stihl-Kettensäge: 038 038 AV 038 Magnum 038 Supper MS380 MS381 MS381 N MS381 Z Im Lieferumfang enthalten: 1 x Ölpumpe. 1 x Stirnrad. 1 x Schneckengetriebe.",
+      "bullets": [
+        "Austauschteil-Nr. : 1119 640 3200",
+        "Passend für Stihl Kettensäge: 038 038AV 038Magnum 038Supper MS380 MS381 MS381N MS381Z",
+        "Lieferumfang: 1 x Ölpumpe, 1 x Stirnrad, 1 x Schneckengetriebe."
+      ],
+      "checked_at": "2026-11-17T17:32:36.813Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-17T17:32:36.813Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B0FD42R6PR",
+      "shipping_checked_at": "2026-11-17T17:32:36.813Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase90",
+      "archive_path": "output/phase90/product_checks_amazon_de.json",
+      "independent_evidence_url": "https://www.gardenhirespares.co.uk/st1119-640-3200-genuine-stihl-ms380-ms381-oil-pump-1119-640-3200.html",
+      "independent_evidence_title": "GHS_STIHL_PRIMARY",
+      "independent_evidence_checked_at": "2026-10-30T23:20:00.000Z",
+      "independent_evidence_scope": "PART_ONLY",
+      "priority": 2,
+      "shipping_evidence_description": "Bezorgen in Nederland",
+      "listing_observed_at": "2026-11-17T17:32:36.813Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase90",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-17T17:32:36.813Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase90/product_checks_amazon_de.json",
+            "checked_at": "2026-11-17T17:32:36.813Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "Bezorgen in Nederland"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "FIRST_GERMAN_BUY_OPPORTUNITY",
+      "wave10t_category": "FIRST_DE_BUY",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": true,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "FIRST_DE_BUY — Oliepomp (part number in title)"
+    },
+    {
+      "part_number": "11196403200",
+      "asin": "B0GCL6848G",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "1 Stück Ölpumpe for Stihl 028 038 048 MS380 MS381 Kettensägen-Schneckenrad, Ersatz for 1119 640 3200",
+      "brand": "Generic",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "11196403200",
+      "searched_part_number": "11196403200",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "1 Stück Ölpumpe for Stihl 028 038 048 MS380 MS381 Kettensägen-Schneckenrad, Ersatz for 1119 640 3200",
+      "bullets": [
+        "1 Stück Ölpumpe for Stihl 028 038 048 MS380 MS381 Kettensägen-Schneckenrad, Ersatz for 1119 640 3200"
+      ],
+      "checked_at": "2026-11-17T17:32:35.927Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "€ 1,50 bezorging 10 - 17 december. Gegevens | € 1,50 bezorging 10 - 17 december. Gegevens | Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-17T17:32:35.927Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B0GCL6848G",
+      "shipping_checked_at": "2026-11-17T17:32:35.927Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase90",
+      "archive_path": "output/phase90/product_checks_amazon_de.json",
+      "independent_evidence_url": "https://www.gardenhirespares.co.uk/st1119-640-3200-genuine-stihl-ms380-ms381-oil-pump-1119-640-3200.html",
+      "independent_evidence_title": "GHS_STIHL_PRIMARY",
+      "independent_evidence_checked_at": "2026-10-30T23:20:00.000Z",
+      "independent_evidence_scope": "PART_ONLY",
+      "priority": 2,
+      "shipping_evidence_description": "€ 1,50 bezorging 10 - 17 december. Gegevens | € 1,50 bezorging 10 - 17 december. Gegevens | Bezorgen in Nederland",
+      "listing_observed_at": "2026-11-17T17:32:35.927Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase90",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-17T17:32:35.927Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase90/product_checks_amazon_de.json",
+            "checked_at": "2026-11-17T17:32:35.927Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€ 1,50 bezorging 10 - 17 december. Gegevens | € 1,50 bezorging 10 - 17 december. Gegevens | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "FIRST_GERMAN_BUY_OPPORTUNITY",
+      "wave10t_category": "FIRST_DE_BUY",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": true,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "FIRST_DE_BUY — Oliepomp (part number in title)"
+    },
+    {
+      "part_number": "11196403200",
+      "asin": "B0HQCK2BMK",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "Ölpumpe Für Stihl Motorsäge 038 038AV 038 AV MS380 MS 380 MS381 MS 381 1119-640-3200",
+      "brand": "HSR PARTS",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "11196403200",
+      "searched_part_number": "11196403200",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "Kompatibel mit Stihl Ölüumpe für Stihl Motorsäge Nachbauteil von hoher Qualität / kein Originalteile Ersetzt Teilenummer: 1119-640-3200 Passed unter Vorbehalt für: Stihl 038 Stihl 038AV Stihl MS380 Stihl MS381 Vergleichen Sie immer die angegebene Teilenummer, diese ist für eine Passung entscheidend.",
+      "bullets": [
+        "Ölpumpe Für Stihl Motorsäge 038 038AV 038 AV MS380 MS 380 MS381 MS 381 1119-640-3200"
+      ],
+      "checked_at": "2026-11-17T17:32:34.133Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-17T17:32:34.133Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B0HQCK2BMK",
+      "shipping_checked_at": "2026-11-17T17:32:34.133Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase90",
+      "archive_path": "output/phase90/product_checks_amazon_de.json",
+      "independent_evidence_url": "https://www.gardenhirespares.co.uk/st1119-640-3200-genuine-stihl-ms380-ms381-oil-pump-1119-640-3200.html",
+      "independent_evidence_title": "GHS_STIHL_PRIMARY",
+      "independent_evidence_checked_at": "2026-10-30T23:20:00.000Z",
+      "independent_evidence_scope": "PART_ONLY",
+      "priority": 2,
+      "shipping_evidence_description": "Bezorgen in Nederland",
+      "listing_observed_at": "2026-11-17T17:32:34.133Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase90",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-17T17:32:34.133Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase90/product_checks_amazon_de.json",
+            "checked_at": "2026-11-17T17:32:34.133Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "Bezorgen in Nederland"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "FIRST_GERMAN_BUY_OPPORTUNITY",
+      "wave10t_category": "FIRST_DE_BUY",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": true,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "FIRST_DE_BUY — Oliepomp (part number in title)"
+    }
+  ]
+}

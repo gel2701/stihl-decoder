@@ -1,0 +1,1213 @@
+{
+  "schema_version": "1.0.0",
+  "phase": "WAVE10T",
+  "approval_id": "WAVE10T-OWNER-RELEASE-2026-12-27-R136",
+  "released_by": "Wave 10T — Amazon Mass Activation & German Delivery Recovery",
+  "released_at": "2026-12-27T12:36:36.262Z",
+  "instruction": "Bounded owner release of max 15 candidates from the full evidence archive under the owner policy Amazon Local Delivery First (LOCAL_MARKETPLACE_DEFAULT). Every candidate is re-evaluated by the central evaluateAmazonCandidate() and runReleasedActivation() at apply time; full archive source fields are preserved.",
+  "policy": "AMAZON_LOCAL_DELIVERY_FIRST_LOCAL_MARKETPLACE_DEFAULT",
+  "delivery_policy_version": "WAVE10T-LOCAL-MARKETPLACE-FIRST-2026-12-27",
+  "evidence_rules_version": "PHASE116-2026-12-14",
+  "matching_policy_version": "WAVE10R-PRACTICAL-MATCHING-V2",
+  "max_candidates": 15,
+  "selection_summary": {
+    "candidates": 15,
+    "categories": {
+      "EXTRA_OFFER": 15
+    }
+  },
+  "candidates": [
+    {
+      "part_number": "41190071027",
+      "asin": "B07HLKYD47",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "Cancanle 420 mm/260 mm trimmerbescherming voor Stihl FS55 FS110 FS130 FS160 FS180 FS200 FS220 FS240 FS250 onderdeelnummer 4119 007 1027",
+      "brand": "",
+      "brand_source": null,
+      "brand_evidence_status": "STORE_NAME_ONLY",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "41190071027",
+      "searched_part_number": "41190071027",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "Productbeschrijving 4119 007 1027 - beschermingsset 420 mm/260 mm Machines dit onderdeel past voor: rugzak bosmaaier Stihl FR 106. Stihl FR 108. Stihl FR 130 T. Stihl FR 220. Stihl FR 350. Stihl FR 450. Stihl FR 480. Stihl FR 480 C. Stihl FR 480 C-F. Stihl FR 85. Stihl FR 85 T. Bosmaaier: Stihl FS 100 Stihl FS 106 Stihl FS 108 Stihl FS 110 Stihl FS 120 Stihl FS 130 Stihl FS 180 Stihl FS 200 Stihl FS 240 Stihl FS 250 Stihl FS 25-4 Stihl FS 260 Stihl FS 290 Stihl FS 44 Stihl FS 36 Stihl FS 55 Stihl FS 65 Stihl FS 72 Stihl FS 74 Stihl FS 75 Stihl FS 76 Stihl FS 80 Stihl FS 81 Stihl FS 83 Stihl FS 85 Stihl FS 86 Stihl FS 87 Stihl FS 88 Stihl FS 90 Stihl FS 94 C-E Stihl FS 94 RC-E Stihl FS 96 Zaag: Stihl FS 310 Stihl FS 360 Stihl FS 400 Stihl FS 420 Stihl FS 200 Stihl FS 450 Stihl FS 460 Stihl",
+      "bullets": [
+        "Onderdeelnummer: 4119 007 1027 – beschermingsset 420 mm/260 mm"
+      ],
+      "checked_at": "2026-11-17T18:03:32.987Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "€ 15,60 bezorging 30 november - 16 december. Gegevens | € 15,60 bezorging 30 november - 16 december. Gegevens | Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-17T18:03:32.987Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B07HLKYD47",
+      "shipping_checked_at": "2026-11-17T18:03:32.987Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase90",
+      "archive_path": "output/phase90/product_checks_amazon_de.json",
+      "independent_evidence_url": null,
+      "independent_evidence_title": null,
+      "independent_evidence_checked_at": null,
+      "independent_evidence_scope": null,
+      "priority": 6,
+      "shipping_evidence_description": "€ 15,60 bezorging 30 november - 16 december. Gegevens | € 15,60 bezorging 30 november - 16 december. Gegevens | Bezorgen in Nederland",
+      "listing_observed_at": "2026-11-17T18:03:32.987Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase90",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-17T18:03:32.987Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase90/product_checks_amazon_de.json",
+            "checked_at": "2026-11-17T18:03:32.987Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€ 15,60 bezorging 30 november - 16 december. Gegevens | € 15,60 bezorging 30 november - 16 december. Gegevens | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Universele beschermkapset Ø 420mm/305mm (part number in title)"
+    },
+    {
+      "part_number": "41190071013",
+      "asin": "B0HMWT4179",
+      "marketplace": "amazon.nl",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "Grasfangblech 4119 007 1013 für Stihl FS120 FS200",
+      "brand": "Moliuoly",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "41190071013",
+      "searched_part_number": "41190071013",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "Eigenschappen: *Compatibiliteit: Deze speciaal ontworpen voor FS120 grasblokkerende plank en set zorgt voor een verbetering van de prestaties en betrouwbaarheid van uw apparatuur. *Voor veelzijdig gebruik: dit product is ook compatibel met FS200- en FS250-modellen, waardoor het een uitstekende keuze is voor gebruikers met meerdere gereedschappen en flexibiliteit en comfort biedt. *Robuuste constructie: gemaakt van robuuste materialen, is deze grasblokkeerplaat bestand tegen zware omstandigheden, duurzaamheid en betrouwbaar gebruik bij verschillende landschapstaken. *Efficiëntieverhoging: de uitvoering minimaliseert de ophoping van gras, zorgt voor een gladdere en verbeterde snijefficiëntie en maakt het onderhoud van de tuin sneller en eenvoudiger. *Eenvoudige montage: het eenvoudige instal",
+      "bullets": [
+        "EXACTE PASVORM: Ontworpen als compatibel reserveonderdeel voor FS120-apparaten, garandeert deze afdekplaat een nauwkeurige montage zonder splijtvorming voor maximale veiligheid bij het maaien",
+        "BREDE COMPATIBILITEIT: Deze robuuste plaat is ook geschikt voor modellen zoals FS250 en andere series, waardoor het de perfecte oplossing is voor eigenaren van meerdere tuingereedschap in het huishouden",
+        "Langdurige kwaliteit: gemaakt van zeer sterk kunststofmateriaal, is dit onderdeel bestand tegen extreme belastingen door stenen en takken voor een betrouwbaar gebruik gedurende vele jaren",
+        "Geoptimaliseerde snijprestaties: het doordachte ontwerp minimaliseert effectief grasophopingen op de kop, waardoor de luchtstroom wordt verbeterd en de snijefficiëntie bij elke toepassing verhoogt",
+        "SNELLE INSTALLATIE: Het eenvoudige vervangingsproces stelt u in staat om defecte onderdelen in enkele minuten te vervangen, zodat u uw landschapsonderhoud zonder lange onderbrekingen voortzetten"
+      ],
+      "checked_at": "2026-11-17T18:03:29.765Z",
+      "delivery_status": "UNKNOWN",
+      "delivery_evidence": "€ 7,99 bezorging 30 november - 4 december. Gegevens | € 7,99 bezorging 30 november - 4 december. Gegevens | Bezorgen aan Schoonebeek 7761 - Locatie bijwerken",
+      "delivery_reason": "NL_DESTINATION_NOT_EVIDENCED",
+      "delivery_destination_context": "MARKETPLACE_DEFAULT_ONLY",
+      "delivery_evidence_date": "2026-11-16T13:15:32.450Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": null,
+      "ships_to_de": null,
+      "shipping_evidence_url": null,
+      "shipping_checked_at": null,
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase90",
+      "archive_path": "output/phase90/product_checks_amazon_de.json",
+      "independent_evidence_url": "https://www.gardenhirespares.co.uk/3954-genuine-stihl-fs120-fs220-strimmer-guard.html",
+      "independent_evidence_title": "GHS_STIHL_PRIMARY",
+      "independent_evidence_checked_at": "2026-10-30T21:03:32.406Z",
+      "independent_evidence_scope": "PART_ONLY",
+      "priority": 6,
+      "listing_observed_at": "2026-11-17T18:03:29.765Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase90",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-17T18:03:29.765Z"
+        },
+        "fields": [
+          {
+            "field": "product_title",
+            "source": "ARCHIVE_ASIN_OBSERVATION",
+            "archive": "output/phase90/product_checks_amazon_de.json",
+            "checked_at": "2026-11-17T18:03:29.765Z",
+            "reason": "SAME_ASIN_TITLE_NAMES_EXACT_PART_NUMBER"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Beschermkap bosmaaier (part number in title)"
+    },
+    {
+      "part_number": "41190071013",
+      "asin": "B0HMWT4179",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "Grasfangblech 4119 007 1013 für Stihl FS120 FS200",
+      "brand": "Moliuoly",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "41190071013",
+      "searched_part_number": "41190071013",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "Eigenschaften: *Kompatibilität: Dieses speziell für FS120 entwickelte Grassperrbrett und -Set sorgt für eine Verbesserung der Leistung und Zuverlässigkeit Ihrer Ausrüstung. *Für den vielseitigen Einsatz: Dieses Produkt ist auch mit FS200- und FS250-Modellen kompatibel, was es zu einer ausgezeichneten Wahl für Benutzer mit mehreren Werkzeuge macht und Flexibilität und Komfort bietet. *Robuste Konstruktion: Hergestellt aus robusten Materialien, hält diese Grassperrplatte harten Bedingungen, Langlebigkeit und zuverlässigen Einsatz bei verschiedenen Landschaftsaufgaben stand. *Effizienzsteigerung: Das Ausführung minimiert die Ansammlung von Gras, ermöglicht eine glattere und verbesserte Schneideeffizienz und macht die Wartung des Hofes schneller und einfacher. *Einfache Montage: Der einfache I",
+      "bullets": [
+        "EXAKTE PASSFORM: Entwickelt als kompatibles Ersatzteil für FS120 Geräte, garantiert diese Abdeckplatte eine präzise Montage ohne Spaltbildung für maximale Sicherheit beim Mähen",
+        "BREITE KOMPATIBILITÄT: Diese robuste Platte ist auch geeignet für Modelle wie FS250 und andere Serien, was sie zur perfekten Lösung für Besitzer mehrerer Gartengeräte im Haushalt macht",
+        "LANG ANHALTENDE QUALITÄT: Gefertigt aus hochfestem Kunststoffmaterial, widersteht dieses Bauteil extremen Belastungen durch Steine und Äste für eine zuverlässige Nutzung über viele Jahre",
+        "OPTIMIERTE SCHNEIDLEISTUNG: Das durchdachte Design minimiert effektiv Grasansammlungen am Kopf, wodurch der Luftfluss verbessert wird und die Schneideeffizienz bei jeder Anwendung steigt",
+        "SCHNELLE MONTAGE: Der unkomplizierte Austauschprozess ermöglicht es Ihnen, defekte Teile in wenigen Minuten zu ersetzen, sodass Sie Ihre Landschaftspflege ohne lange Unterbrechungen fortsetzen"
+      ],
+      "checked_at": "2026-11-17T18:03:29.765Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "€ 18,80 bezorging 7 - 14 december. Gegevens | € 18,80 bezorging 7 - 14 december. Gegevens | Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-17T18:03:29.765Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B0HMWT4179",
+      "shipping_checked_at": "2026-11-17T18:03:29.765Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase90",
+      "archive_path": "output/phase90/product_checks_amazon_de.json",
+      "independent_evidence_url": "https://www.gardenhirespares.co.uk/3954-genuine-stihl-fs120-fs220-strimmer-guard.html",
+      "independent_evidence_title": "GHS_STIHL_PRIMARY",
+      "independent_evidence_checked_at": "2026-10-30T21:03:32.406Z",
+      "independent_evidence_scope": "PART_ONLY",
+      "priority": 6,
+      "shipping_evidence_description": "€ 18,80 bezorging 7 - 14 december. Gegevens | € 18,80 bezorging 7 - 14 december. Gegevens | Bezorgen in Nederland",
+      "listing_observed_at": "2026-11-17T18:03:29.765Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase90",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-17T18:03:29.765Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase90/product_checks_amazon_de.json",
+            "checked_at": "2026-11-17T18:03:29.765Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€ 18,80 bezorging 7 - 14 december. Gegevens | € 18,80 bezorging 7 - 14 december. Gegevens | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Beschermkap bosmaaier (part number in title)"
+    },
+    {
+      "part_number": "00007906100",
+      "asin": "B0DBDC8NVT",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "6 stücke Schrauben Ersatz Kit for Stihl 024 MS240 026 MS260 0000 790 6100 Garten Power Equipment Zubehör Kettensägenschneider Teile",
+      "brand": "LAERNPU",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "00007906100",
+      "searched_part_number": "00007906100",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "*Kompatibel mit: for Stihl 024 M 40 026 M 60 *Ersatz for OEM#: 0000 790 6100 * Farbe: Wie Bilder zeigen Packungsinhalt: 6 * Schrauben Notiz: 1. Die tatsächliche Farbe des Artikels kann aufgrund vieler Faktoren wie der Helligkeit Ihres Monitors und der Lichthelligkeit geringfügig von den auf der Website gezeigten Bildern abweichen. 2. Bitte erlauben Sie eine leichte manuelle Messabweichung for die Daten.",
+      "bullets": [
+        "6 stücke Schrauben Ersatz Kit for Stihl 024 MS240 026 MS260 0000 790 6100 Garten Power Equipment Zubehör Kettensägenschneider Teile"
+      ],
+      "checked_at": "2026-11-17T18:03:27.043Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "GRATIS bezorging 5 - 9 december. Gegevens | GRATIS bezorging 5 - 9 december. Gegevens | Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-17T18:03:27.043Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B0DBDC8NVT",
+      "shipping_checked_at": "2026-11-17T18:03:27.043Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase90",
+      "archive_path": "output/phase90/product_checks_amazon_de.json",
+      "independent_evidence_url": null,
+      "independent_evidence_title": null,
+      "independent_evidence_checked_at": null,
+      "independent_evidence_scope": null,
+      "priority": 6,
+      "shipping_evidence_description": "GRATIS bezorging 5 - 9 december. Gegevens | GRATIS bezorging 5 - 9 december. Gegevens | Bezorgen in Nederland",
+      "listing_observed_at": "2026-11-17T18:03:27.043Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase90",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-17T18:03:27.043Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase90/product_checks_amazon_de.json",
+            "checked_at": "2026-11-17T18:03:27.043Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "GRATIS bezorging 5 - 9 december. Gegevens | GRATIS bezorging 5 - 9 december. Gegevens | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Schroef (compleet) M4 (part number in title)"
+    },
+    {
+      "part_number": "00007906100",
+      "asin": "B0GX91TM7N",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "6 stücke Schrauben Ersatz Kit for Stihl 024 MS240 026 MS260 0000 790 6100 Garten Power Equipment Zubehör Kettensägenschneider Teile",
+      "brand": "Supkancl",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "00007906100",
+      "searched_part_number": "00007906100",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "6 stücke Schrauben Ersatz Kit Für Stihl 024 MS240 026 MS260 0000 790 6100 Garten Power Equipment Zubehör Kettensägenschneider Teile",
+      "bullets": [
+        "6 stücke Schrauben Ersatz Kit Für Stihl 024 MS240 026 MS260 0000 790 6100 Garten Power Equipment Zubehör Kettensägenschneider Teile"
+      ],
+      "checked_at": "2026-11-17T18:03:25.433Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "€ 7,56 bezorging 10 - 17 december. Gegevens | € 7,56 bezorging 10 - 17 december. Gegevens | Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-17T18:03:25.433Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B0GX91TM7N",
+      "shipping_checked_at": "2026-11-17T18:03:25.433Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase90",
+      "archive_path": "output/phase90/product_checks_amazon_de.json",
+      "independent_evidence_url": null,
+      "independent_evidence_title": null,
+      "independent_evidence_checked_at": null,
+      "independent_evidence_scope": null,
+      "priority": 6,
+      "shipping_evidence_description": "€ 7,56 bezorging 10 - 17 december. Gegevens | € 7,56 bezorging 10 - 17 december. Gegevens | Bezorgen in Nederland",
+      "listing_observed_at": "2026-11-17T18:03:25.433Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase90",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-17T18:03:25.433Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase90/product_checks_amazon_de.json",
+            "checked_at": "2026-11-17T18:03:25.433Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€ 7,56 bezorging 10 - 17 december. Gegevens | € 7,56 bezorging 10 - 17 december. Gegevens | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Schroef (compleet) M4 (part number in title)"
+    },
+    {
+      "part_number": "00007906100",
+      "asin": "B0GQ33G624",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "6-teiliges Schrauben-Ersatzset for Stihl 024 MS240 026 MS260 Kettensägenteile 0000 790 6100 Gartenwerkzeugzubehör",
+      "brand": "EPAKNhgD",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "00007906100",
+      "searched_part_number": "00007906100",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "Details:*Kompatibel mit: for Stihl 024 M 40 026 M 60 *Ersatz for OEM-Nr.: 0000 790 6100 *Farbe: Wie Bilder zeigen Packungsinhalt: 6 Stück * Schrauben Anmerkung 1. Die tatsächliche Farbe des Artikels kann aufgrund vieler Faktoren wie der Helligkeit Ihres Monitors und der Lichthelligkeit geringfügig von den auf der Website gezeigten Bildern abweichen. 2. Bitte erlauben Sie leichte manuelle Messabweichungen for die Daten.",
+      "bullets": [
+        "Details:*Kompatibel mit: for Stihl 024 M 40 026 M 60",
+        "*Ersatz for OEM-Nr.: 0000 790 6100",
+        "*Farbe: Wie Bilder zeigen",
+        "Packungsinhalt: 6 Stück * Schrauben",
+        "Anmerkung 1. Die tatsächliche Farbe des Artikels kann aufgrund vieler Faktoren wie der Helligkeit Ihres Monitors und der Lichthelligkeit geringfügig von den auf der Website gezeigten Bildern abweichen."
+      ],
+      "checked_at": "2026-11-17T18:03:24.258Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "€ 7,56 bezorging 10 - 17 december. Gegevens | € 7,56 bezorging 10 - 17 december. Gegevens | Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-17T18:03:24.258Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B0GQ33G624",
+      "shipping_checked_at": "2026-11-17T18:03:24.258Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase90",
+      "archive_path": "output/phase90/product_checks_amazon_de.json",
+      "independent_evidence_url": null,
+      "independent_evidence_title": null,
+      "independent_evidence_checked_at": null,
+      "independent_evidence_scope": null,
+      "priority": 6,
+      "shipping_evidence_description": "€ 7,56 bezorging 10 - 17 december. Gegevens | € 7,56 bezorging 10 - 17 december. Gegevens | Bezorgen in Nederland",
+      "listing_observed_at": "2026-11-17T18:03:24.258Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase90",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-17T18:03:24.258Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase90/product_checks_amazon_de.json",
+            "checked_at": "2026-11-17T18:03:24.258Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€ 7,56 bezorging 10 - 17 december. Gegevens | € 7,56 bezorging 10 - 17 december. Gegevens | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Schroef (compleet) M4 (part number in title)"
+    },
+    {
+      "part_number": "41303506200",
+      "asin": "B0HKMTS56J",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "Benzinpumpe Primer kompatibel mit Stihl MS230 MS250 C C-B C-BE Z CBE / 4130-350-6200 181168",
+      "brand": "perfektGarten",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "41303506200",
+      "searched_part_number": "41303506200",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "1 x Benzinpumpe / Primer Kompatibel mit Stihl: - 021 - 023 - 025 - BT120 - BT120 C - BT121 - BT121 Z - FC44 - FR350 - FR450 - FR480 - FR480 C - FS120 - FS200 - FS250 - FS36 - FS40 - FS400 - FS44 - FS450 - FS480 - FS550 - HT250 - MS150 - MS150 CE 2-Mix - MS150 TC-E - MS181 - MS181 C - MS181 C-BE - MS181 C-BE Z - MS181 CBE 2-Mix - MS192 - MS192 C - MS192 C-E - MS192 C-E Z - MS192 T - MS192 T-Z - MS192 TC - MS192 TC-E - MS192 TC-E Z - MS193 - MS210 - MS210 C - MS210 C-B - MS210 C-BE Z WoodBoss - MS211 - MS211 C - MS211 C-BE - MS211 C-BE Z - MS230 - MS230 C - MS230 C-B - MS230 C-B Z - MS230 C-BE - MS230 C-BE Z - MS230 Z - MS250 - MS250 C - MS250 C-B - MS250 C-B Z - MS250 C-BE Z - MS250 CBE - MS250 Z Ersetzt: 188-512, 188-512.1, 503 93 66-01, 118804231/0, 4130 350 6200, 224242-01, 224242-02, 68",
+      "bullets": [
+        "einfache Montage",
+        "aus robustem Kunststoff",
+        "Kompatibel mit Stihl: 021, 023, 025, BT120, BT120 C, BT121, BT121 Z, FC44, FR350, FR450, FR480, FR480 C, FS120, FS200, FS250, FS36, FS40, FS400, FS44, FS450, FS480, FS550, HT250, MS150, MS150 CE 2-Mix, MS150 TC-E, MS181, MS181 C, MS181 C-BE, MS181 C-BE Z, MS181 CBE 2-Mix, MS192, MS192 C, MS192 C-E, MS192 C-E Z, MS192 T, MS192 T-Z, MS192 TC, MS192 TC-E, MS192 TC-E Z, MS193, MS210, MS210 C, MS210 C-B, MS210 C-BE Z WoodBoss, MS211, MS211 C, MS211 C-BE, MS211 C-BE Z, MS230, MS230 C, MS230 C-B, MS230 C-B Z, MS230 C-BE, MS230 C-BE Z, MS230 Z, MS250, MS250 C, MS250 C-B, MS250 C-B Z, MS250 C-BE Z, MS250 CBE, MS250 Z",
+        "Ersetzt: 188-512, 188-512.1, 503 93 66-01, 118804231/0, 4130 350 6200, 224242-01, 224242-02, 683974, 147351, 181801, 181558, 181168"
+      ],
+      "checked_at": "2026-11-17T18:03:03.368Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "€ 5,99 bezorging 25 - 26 november. Gegevens | € 5,99 bezorging 25 - 26 november. Gegevens | Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-17T18:03:03.368Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B0HKMTS56J",
+      "shipping_checked_at": "2026-11-17T18:03:03.368Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase90",
+      "archive_path": "output/phase90/product_checks_amazon_de.json",
+      "independent_evidence_url": "https://www.gardenhirespares.co.uk/shop-by-product/two-stroke-engine-parts/two-stroke-carburettors-fuel-parts/two-stroke-primer-bulbs/two-stroke-stihl-primer-bulbs.html",
+      "independent_evidence_title": "GHS_STIHL_PRIMARY",
+      "independent_evidence_checked_at": "2026-10-30T21:05:10.217Z",
+      "independent_evidence_scope": "PART_ONLY",
+      "priority": 6,
+      "shipping_evidence_description": "€ 5,99 bezorging 25 - 26 november. Gegevens | € 5,99 bezorging 25 - 26 november. Gegevens | Bezorgen in Nederland",
+      "listing_observed_at": "2026-11-17T18:03:03.368Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase90",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-17T18:03:03.368Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase90/product_checks_amazon_de.json",
+            "checked_at": "2026-11-17T18:03:03.368Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€ 5,99 bezorging 25 - 26 november. Gegevens | € 5,99 bezorging 25 - 26 november. Gegevens | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Brandstofpomp (part number in title)"
+    },
+    {
+      "part_number": "41401200619",
+      "asin": "B07SLBNV3K",
+      "marketplace": "amazon.nl",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "Vergaservergaser Ersatz #4140 120 0619 für STIHL FS38 FS45 FS46 FS55 FS55R",
+      "brand": "QHALEN",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "41401200619",
+      "searched_part_number": "41401200619",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "Past voor STIHL: FS38, FS45, FS46, FS55, FS55R, FS55RC, KM55, HL45, KM55R, FS45C, FS45L, FS55C, FS55T, FC55",
+      "bullets": [
+        "Past voor STIHL: FS38, FS45, FS46, FS55, FS55R, FS55RC, KM55, HL45, KM55R, FS45C, FS45L, FS55C, FS55T, FC55",
+        "Vervangt OEM Onderdeelnummer: 4140 120 0619",
+        "Pakket bestaat uit: 1 x carburateur",
+        "Gemakkelijke installatie en covenient verrichting. Leuke vervanging voor je kapotte. * Controleer het model en de maat zorgvuldig voordat je het koopt, dank je.",
+        "QHALEN de nadruk op verstrekt hoogte - kwaliteitsproducten aan eerlijke prijs: Professionele fabriek, Professionele technische ondersteuning"
+      ],
+      "checked_at": "2026-11-17T18:02:54.312Z",
+      "delivery_status": "UNKNOWN",
+      "delivery_evidence": "€ 3,21 bezorging 2 - 7 december. Gegevens | € 3,21 bezorging 2 - 7 december. Gegevens | Bezorgen aan NL",
+      "delivery_reason": "NL_DESTINATION_NOT_EVIDENCED",
+      "delivery_destination_context": "MARKETPLACE_DEFAULT_ONLY",
+      "delivery_evidence_date": "2026-11-16T16:20:08.194Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": null,
+      "ships_to_de": null,
+      "shipping_evidence_url": null,
+      "shipping_checked_at": null,
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase90",
+      "archive_path": "output/phase90/product_checks_amazon_de.json",
+      "independent_evidence_url": null,
+      "independent_evidence_title": null,
+      "independent_evidence_checked_at": null,
+      "independent_evidence_scope": null,
+      "priority": 6,
+      "listing_observed_at": "2026-11-17T18:02:54.312Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase90",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-17T18:02:54.312Z"
+        },
+        "fields": [
+          {
+            "field": "product_title",
+            "source": "ARCHIVE_ASIN_OBSERVATION",
+            "archive": "output/phase90/product_checks_amazon_de.json",
+            "checked_at": "2026-11-17T18:02:54.312Z",
+            "reason": "SAME_ASIN_TITLE_NAMES_EXACT_PART_NUMBER"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Carburateur C1Q-S186D (part number in title)"
+    },
+    {
+      "part_number": "41401200619",
+      "asin": "B07SLBNV3K",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "Vergaservergaser Ersatz #4140 120 0619 für STIHL FS38 FS45 FS46 FS55 FS55R",
+      "brand": "QHALEN",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "41401200619",
+      "searched_part_number": "41401200619",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "Passend für Stihl FS38 FS45 FS46 FS55 FS55R FS55RC KM55 HL45 KM55R FS45C FS45L FS55C FS55T FC55",
+      "bullets": [
+        "Passend für Stihl FS38 FS45 FS46 FS55 FS55R FS55RC KM55 HL45 KM55R FS45C FS45L FS55C FS55T FC55",
+        "Ersetzt OEM-Teilenummer: 4140 120 0619. Rechtlicher Haftungsausschluss: Markenname und Modellnummer (falls aufgeführt) dienen nur als Querverweis. Alle Marken, Warenzeichen und Modellnummern bleiben Eigentum der jeweiligen Eigentümer.",
+        "Lieferumfang: 1 x Vergaser.",
+        "Einfache Installation und komfortable Bedienung. Schöner Ersatz für Ihren defekten Zustand. * Bitte überprüfen Sie das Modell und die Größe sorgfältig, bevor Sie es kaufen, danke.",
+        "QHALEN konzentriert sich auf hochwertige Produkte zu fairen Preisen: Professionelle Fabrik, professionelle technische Unterstützung"
+      ],
+      "checked_at": "2026-11-17T18:02:54.312Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "€ 7,64 bezorging 28 november - 15 december. Gegevens | € 7,64 bezorging 28 november - 15 december. Gegevens | Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-17T18:02:54.312Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B07SLBNV3K",
+      "shipping_checked_at": "2026-11-17T18:02:54.312Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase90",
+      "archive_path": "output/phase90/product_checks_amazon_de.json",
+      "independent_evidence_url": null,
+      "independent_evidence_title": null,
+      "independent_evidence_checked_at": null,
+      "independent_evidence_scope": null,
+      "priority": 6,
+      "shipping_evidence_description": "€ 7,64 bezorging 28 november - 15 december. Gegevens | € 7,64 bezorging 28 november - 15 december. Gegevens | Bezorgen in Nederland",
+      "listing_observed_at": "2026-11-17T18:02:54.312Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase90",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-17T18:02:54.312Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase90/product_checks_amazon_de.json",
+            "checked_at": "2026-11-17T18:02:54.312Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€ 7,64 bezorging 28 november - 15 december. Gegevens | € 7,64 bezorging 28 november - 15 december. Gegevens | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Carburateur C1Q-S186D (part number in title)"
+    },
+    {
+      "part_number": "41197136500",
+      "asin": "B0HPKRKFMH",
+      "marketplace": "amazon.nl",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "Schraubenschmierkappe Kompatibel mit Stihl FS55 FS75 FS90 FS100 FS111 FS120, Ersetzt OEM 4119 713 6500, Langlebige Abdeckung für Motorsensen und Freischneider, Schwarz",
+      "brand": "Moliuoly",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "41197136500",
+      "searched_part_number": "41197136500",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "Kenmerken: * Compatibel met modellen: geschikt voor FS55, FS75, FS90, voor FS100 en vele andere modellen voor veelzijdige toepassing. * voor OEM-vervanging: Vervangt direct OEM-onderdeelnummer 4119 713 6500 voor eenvoudige installatie en betrouwbare prestaties. * Voor constructie: voor langdurig gebruik in verschillende voor outdoor power apparatuur. * Eenvoudige installatie: Ontworpen voor snelle en - vervanging om downtime tijdens onderhoud te minimaliseren. * Brede compatibiliteit: geschikt voor een breed scala aan voor trimmers en bosmaaiers, waardoor het gemak van reparatie wordt verbeterd. Specificaties: Productnaam: vetdop Materiaal: geen Kleur: zwart, voor zilver *Maat: Nee * Aantal stuks: 1 Inhoud van de verpakking: 1 x schroef. Let op: 1. De werkelijke kleur van het artikel kan e",
+      "bullets": [
+        "Compatibele modellen: geschikt voor FS55, FS75, FS90, FS100 en andere bosmaaiers voor eenvoudige identificatie van het juiste reserveonderdeel",
+        "EXACTE OEM-NUMMER: Vervangt direct onderdeelnummer 4119 713 6500 voor een nauwkeurige pasvorm en betrouwbare werking van uw apparaat",
+        "DUURZAME CONSTRUCTIE: Gemaakt voor hard gebruik buitenshuis om een duurzame afdichting tegen vuil en vocht te garanderen",
+        "Snelle montage: Maakt een snelle vervanging van de vetdop mogelijk zonder speciaal gereedschap om uitvaltijden bij onderhoud te minimaliseren",
+        "BREDE TOEPASSING: Geschikt voor diverse bosmaaiers en trimmers, waardoor de reparatie van tuingereedschap efficiënt en comfortabel is"
+      ],
+      "checked_at": "2026-11-17T18:02:48.420Z",
+      "delivery_status": "UNKNOWN",
+      "delivery_evidence": "€ 7,99 bezorging 30 november - 4 december. Gegevens | € 7,99 bezorging 30 november - 4 december. Gegevens | Bezorgen aan Schoonebeek 7761 - Locatie bijwerken",
+      "delivery_reason": "NL_DESTINATION_NOT_EVIDENCED",
+      "delivery_destination_context": "MARKETPLACE_DEFAULT_ONLY",
+      "delivery_evidence_date": "2026-11-16T13:09:20.679Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": null,
+      "ships_to_de": null,
+      "shipping_evidence_url": null,
+      "shipping_checked_at": null,
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase90",
+      "archive_path": "output/phase90/product_checks_amazon_de.json",
+      "independent_evidence_url": "https://www.gardenhirespares.co.uk/genuine-stihl-bc-km-b-bc-km-cultivator.html",
+      "independent_evidence_title": "GHS_STIHL_PRIMARY",
+      "independent_evidence_checked_at": "2026-10-30T21:04:25.695Z",
+      "independent_evidence_scope": "PART_ONLY",
+      "priority": 6,
+      "listing_observed_at": "2026-11-17T18:02:48.420Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase90",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-17T18:02:48.420Z"
+        },
+        "fields": [
+          {
+            "field": "product_title",
+            "source": "ARCHIVE_ASIN_OBSERVATION",
+            "archive": "output/phase90/product_checks_amazon_de.json",
+            "checked_at": "2026-11-17T18:02:48.420Z",
+            "reason": "SAME_ASIN_TITLE_NAMES_EXACT_PART_NUMBER"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Schroefplug (part number in title)"
+    },
+    {
+      "part_number": "41197136500",
+      "asin": "B0HPKRKFMH",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "Schraubenschmierkappe Kompatibel mit Stihl FS55 FS75 FS90 FS100 FS111 FS120, Ersetzt OEM 4119 713 6500, Langlebige Abdeckung für Motorsensen und Freischneider, Schwarz",
+      "brand": "Moliuoly",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "41197136500",
+      "searched_part_number": "41197136500",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "Van het merk Neuheiten Neuheiten Neuheiten Neuheiten",
+      "bullets": [
+        "KOMPATIBLE MODELLE: Passend für FS55, FS75, FS90, FS100 und weitere Motorsensen zur einfachen Identifizierung des richtigen Ersatzteils",
+        "EXAKTE OEM NUMMER: Ersetzt direkt die Teilenummer 4119 713 6500 für eine präzise Passform und zuverlässige Funktion Ihres Geräts",
+        "LANGLEBIGE KONSTRUKTION: Hergestellt für den harten Außeneinsatz, um eine dauerhafte Abdichtung gegen Schmutz und Feuchtigkeit zu gewährleisten",
+        "SCHNELLE MONTAGE: Ermöglicht einen zügigen Austausch der Fettkappe ohne Spezialwerkzeug, um Ausfallzeiten bei der Wartung zu minimieren",
+        "BREITE ANWENDUNG: Geeignet für diverse Freischneider und Trimmer, was die Reparatur von Gartengeräten effizient und komfortabel gestaltet"
+      ],
+      "checked_at": "2026-11-17T18:02:48.420Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "€ 18,80 bezorging 7 - 14 december. Gegevens | € 18,80 bezorging 7 - 14 december. Gegevens | Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-17T18:02:48.420Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B0HPKRKFMH",
+      "shipping_checked_at": "2026-11-17T18:02:48.420Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase90",
+      "archive_path": "output/phase90/product_checks_amazon_de.json",
+      "independent_evidence_url": "https://www.gardenhirespares.co.uk/genuine-stihl-bc-km-b-bc-km-cultivator.html",
+      "independent_evidence_title": "GHS_STIHL_PRIMARY",
+      "independent_evidence_checked_at": "2026-10-30T21:04:25.695Z",
+      "independent_evidence_scope": "PART_ONLY",
+      "priority": 6,
+      "shipping_evidence_description": "€ 18,80 bezorging 7 - 14 december. Gegevens | € 18,80 bezorging 7 - 14 december. Gegevens | Bezorgen in Nederland",
+      "listing_observed_at": "2026-11-17T18:02:48.420Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase90",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-17T18:02:48.420Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase90/product_checks_amazon_de.json",
+            "checked_at": "2026-11-17T18:02:48.420Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€ 18,80 bezorging 7 - 14 december. Gegevens | € 18,80 bezorging 7 - 14 december. Gegevens | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Schroefplug (part number in title)"
+    },
+    {
+      "part_number": "41401900601",
+      "asin": "B071QYPXDS",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "Jardiaffaires Anlasser Feder kompatibel mit Stihl ersetzt 4140 190 0601",
+      "brand": "Jardiaffaires",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "41401900601",
+      "searched_part_number": "41401900601",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "Hochwertige Launcher für Motorsensen und Rasentrimmer, kompatibel mit Stihl FS38, FS45, FS46, FS55, MM55, KM55, HL45, FC55. Ersetzt nur 4140 190 0601. Achtung das Wechseln einer Startfeder erfordert technische Fähigkeiten und kann gefährlich sein, die von einem sachkundigen Mechaniker durchgeführt werden müssen.",
+      "bullets": [
+        "Feder Trägerrakete débroussailleuses/Schnitte Rand Stihl FS38, FS45, pour (keine Unterstützung beim Start)",
+        "Ersetzt die Hersteller-Referenznummer 4140 – 190 – 0601",
+        "Achtung: Eine Feder Launcher-Änderung der technischen Fähigkeiten erfordert, kann gefährlich sein",
+        "Eine einfache Reparatur schnell und effizient",
+        "Entdecken Sie alle unsere Ersatzteile und Zubehör auf unserem Shop jardiaffaires Amazon"
+      ],
+      "checked_at": "2026-11-17T18:02:31.891Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "€14 bezorging 24 - 27 november. Bestel binnen 11 u 57 m. Gegevens | €14 bezorging 24 - 27 november. Bestel binnen 11 u 57 m. Gegevens | Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-17T18:02:31.891Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B071QYPXDS",
+      "shipping_checked_at": "2026-11-17T18:02:31.891Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase90",
+      "archive_path": "output/phase90/product_checks_amazon_de.json",
+      "independent_evidence_url": "https://www.gardenhirespares.co.uk/genuine-stihl-mm55-z-b-rewind-starter-muffler.html",
+      "independent_evidence_title": "GHS_STIHL_PRIMARY",
+      "independent_evidence_checked_at": "2026-10-30T21:04:53.538Z",
+      "independent_evidence_scope": "PART_ONLY",
+      "priority": 6,
+      "shipping_evidence_description": "€14 bezorging 24 - 27 november. Bestel binnen 11 u 57 m. Gegevens | €14 bezorging 24 - 27 november. Bestel binnen 11 u 57 m. Gegevens | Bezorgen in Nederland",
+      "listing_observed_at": "2026-11-17T18:02:31.891Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase90",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-17T18:02:31.891Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase90/product_checks_amazon_de.json",
+            "checked_at": "2026-11-17T18:02:31.891Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€14 bezorging 24 - 27 november. Bestel binnen 11 u 57 m. Gegevens | €14 bezorging 24 - 27 november. Bestel binnen 11 u 57 m. Gegevens | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Terugloopveer (part number in title)"
+    },
+    {
+      "part_number": "41371602900",
+      "asin": "B0CRVBFSRH",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "Realman 4137 160 2900 Kupplungstrommel Ritzel für Stihl FC75 FC85 FH75 FS75 FS80 FS80R FS85 FS85R FS85RX FS85T HL75 HL75K HT70 HT75 KA85R KM85 KM85R KR85 KW85 SP80 SP80K SP81 SP85 SP85K",
+      "brand": "",
+      "brand_source": null,
+      "brand_evidence_status": "STORE_NAME_ONLY",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "41371602900",
+      "searched_part_number": "41371602900",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "Ersatzteilnummer für Stihl: 4137 160 2900 Passend für Stihl Motorsense Rasentrimmer: FC75 FC85 FH75 FS75 FS80 FS80R FS85 FS85R FS85RX FS85T HL75 HL75K HT70 HT75 KA85R KM85 KM85R KR85 KW85 SP80 SP80K SP81 SP85 SP85K Im Lieferumfang enthalten: 1 x Kupplungsritzel. Bitte überprüfen und bestätigen Sie mit uns, wenn Sie sich nicht sicher sind, bevor Sie kaufen, jede Frage wird innerhalb von 24 Stunden beantwortet.",
+      "bullets": [
+        "Ersatzteil-Nr. Für Stihl Trimmer: 4137 160 2900",
+        "Passend für Stihl Motorsense Rasentrimmer: FC75 FC85 FH75 FS75 FS80 FS80R FS85 FS85R FS85RX FS85T HL75 HL75K HT70 HT75 KA85R KM85 KM85R KR85 KW85 SP800 SP80K SP81 SP85 SP85K",
+        "Lieferumfang: 1 x Durm-Kupplungsritzel"
+      ],
+      "checked_at": "2026-11-17T18:02:27.927Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-17T18:02:27.927Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B0CRVBFSRH",
+      "shipping_checked_at": "2026-11-17T18:02:27.927Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase90",
+      "archive_path": "output/phase90/product_checks_amazon_de.json",
+      "independent_evidence_url": "https://www.gardenhirespares.co.uk/genuine-stihl-km85-c-ignition-system-clutch.html",
+      "independent_evidence_title": "GHS_STIHL_PRIMARY",
+      "independent_evidence_checked_at": "2026-10-30T21:04:44.474Z",
+      "independent_evidence_scope": "PART_ONLY",
+      "priority": 6,
+      "shipping_evidence_description": "Bezorgen in Nederland",
+      "listing_observed_at": "2026-11-17T18:02:27.927Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase90",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-17T18:02:27.927Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase90/product_checks_amazon_de.json",
+            "checked_at": "2026-11-17T18:02:27.927Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "Bezorgen in Nederland"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Koppelingstrommel (part number in title)"
+    },
+    {
+      "part_number": "41371602900",
+      "asin": "B0FLJYMXCF",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "4137 160 2900 Kupplungsritzel für Stihl FC75 FC85 FH75 FS75 FS80 FS80R FS85 FS85R FS85RX FS85T HL75 HL75K HT70 HT75 KA85R KM85R R85 K W85 SP80 SP80K SP81 SP85 SP85K",
+      "brand": "Latuwa",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "41371602900",
+      "searched_part_number": "41371602900",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "Ersatzteil-Nr. : 4137 160 2900 Passend für Stihl: FC75 Kantenschneider. FC85 Kantenschneider. FH75 Scheuerschneider FS75 Freischneider FS80 Freischneider FS80 R Freischneider FS85 Freischneider FS85 R Freischneider FS85 RX Freischneider FS85 T Freischneider HL75 Heckenschere mit langer Reichweite HL75K Heckenschere mit großer Reichweite HT70 Hochentaster HT75 Hochentaster KA85 R Aufsatz KM85 Motor KM85 R Motor KM85 R-Z Motor KM85-Z Motor KR85 Kombi Befestigung KW85 Kehrtrommel SP80 Rasentrimmer SP80 K Rasentrimmer SP81 Rasentrimmer SP85 Rasentrimmer SP85 K Rasentrimmer Im Lieferumfang enthalten: 1 x Kupplungsritzel.",
+      "bullets": [
+        "Verdrängende Teilenummer: 4137 160 2900",
+        "Passend für Stihl: FC75 FC85 FH75 FS75 FS80 FS80R FS85 FS85R FS85RX FS85T HL75 HL75K HT70 HT75 KA85R-Befestigung KM85 KM85R KR85 KW85 SP80. 80K SP8 1 SP85 SP85K",
+        "Lieferumfang: 1 x Kupplungstrommel"
+      ],
+      "checked_at": "2026-11-17T18:02:25.206Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "€ 7,62 bezorging 26 november - 12 december. Gegevens | € 7,62 bezorging 26 november - 12 december. Gegevens | Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-17T18:02:25.206Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B0FLJYMXCF",
+      "shipping_checked_at": "2026-11-17T18:02:25.206Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase90",
+      "archive_path": "output/phase90/product_checks_amazon_de.json",
+      "independent_evidence_url": "https://www.gardenhirespares.co.uk/genuine-stihl-km85-c-ignition-system-clutch.html",
+      "independent_evidence_title": "GHS_STIHL_PRIMARY",
+      "independent_evidence_checked_at": "2026-10-30T21:04:44.474Z",
+      "independent_evidence_scope": "PART_ONLY",
+      "priority": 6,
+      "shipping_evidence_description": "€ 7,62 bezorging 26 november - 12 december. Gegevens | € 7,62 bezorging 26 november - 12 december. Gegevens | Bezorgen in Nederland",
+      "listing_observed_at": "2026-11-17T18:02:25.206Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase90",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-17T18:02:25.206Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase90/product_checks_amazon_de.json",
+            "checked_at": "2026-11-17T18:02:25.206Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€ 7,62 bezorging 26 november - 12 december. Gegevens | € 7,62 bezorging 26 november - 12 december. Gegevens | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Koppelingstrommel (part number in title)"
+    },
+    {
+      "part_number": "11230201209",
+      "asin": "B0FP2K3P7N",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "42,5 mm Kettensägenzylinder-Motor für Stihl MS250 MS230 025 023 MS 230 250 Kettensägen 1123 020 1209",
+      "brand": "RUURUU",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "11230201209",
+      "searched_part_number": "11230201209",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "RUURUU 42,5 mm Kettensägenzylinder für Stihl MS250, Stihl MS230, Stihl 025, Stihl 023, Stihl MS 230, Stihl MS 250 - ersetzt 1123 020 1209 Direkter OEM-Ersatz: Ersetzt das Originalteil 1123 020 1209 und gewährleistet präzise Passform und Leistungswiederherstellung. Genaue Bohrungsspezifikationen: 42,5 mm Zylindergröße optimiert die Kompression für die Effizienz des Stihl-Kettensägenmotors. Modellspezifische Kompatibilität: Entwickelt für Stihl-Kettensägen, einschließlich MS250, MS230, 025, 023, MS 230, MS 250-Modelle. Verbesserte Schnittleistung: Stellt die optimale Drehmomentausgabe für anspruchsvolle Holzschnittanwendungen wieder her. Langlebige Konstruktion: Hochwertige Legierung hält extremen Betriebstemperaturen bei forstwirtschaftlichen Aufgaben stand. Der 42,5-mm-Zylinder von RUURUU",
+      "bullets": [
+        "Direkter OEM-Ersatz: ersetzt Originalteil 1123 020 1209 und gewährleistet präzise Passform und Leistungswiederherstellung",
+        "Genaue Bohrungsspezifikationen: 42,5 mm Zylindergröße optimiert die Kompression für die Effizienz des Stihl-Kettensägenmotors",
+        "Modellspezifische Kompatibilität: Entwickelt für Stihl Kettensägen einschließlich MS250, MS230, 025, 023, MS 230, MS 250 Modelle",
+        "Verbesserte Schnittleistung: Stellt die optimale Drehmomentausgabe anspruchsvoller Holzschneidanwendungen wieder her",
+        "Langlebige Konstruktion: Die hochwertige Legierung hält extremen Betriebstemperaturen bei forstwirtschaftlichen Aufgaben stand. Der RUURUU 42,5 mm Zylinder liefert professionelle Motorrestaurierung, die für Stihl-Kettensägen kompatibel ist. Präzisionsgefertigt nach OEM-Standards, gewährleistet sie zuverlässige Verbrennungsleistung im Garten- und Forstbetrieb. Hinweis: Zylinderbohrungsgröße: 42,5 mm. Vor der Bestellung die Maße mit den Originalteilen vergleichen. Sie erhalten: 1 x Zylinder. Hinweis: Die Maße können aufgrund der manuellen Größe um ± 1 mm abweichen; das Aussehen der Farbe kann je nach Monitoreinstellungen abweichen."
+      ],
+      "checked_at": "2026-11-17T18:02:15.667Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "€ 8,15 bezorging 27 - 28 november. Gegevens | € 8,15 bezorging 27 - 28 november. Gegevens | Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-17T18:02:15.667Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B0FP2K3P7N",
+      "shipping_checked_at": "2026-11-17T18:02:15.667Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase90",
+      "archive_path": "output/phase90/product_checks_amazon_de.json",
+      "independent_evidence_url": "https://www.gardenhirespares.co.uk/st1123-020-1209-genuine-stihl-ms250-cylinder-piston-assy-42-5mm-bore-1123-020-1209.html",
+      "independent_evidence_title": "GHS_STIHL_PRIMARY",
+      "independent_evidence_checked_at": "2026-10-30T23:20:00.000Z",
+      "independent_evidence_scope": "PART_ONLY",
+      "priority": 6,
+      "shipping_evidence_description": "€ 8,15 bezorging 27 - 28 november. Gegevens | € 8,15 bezorging 27 - 28 november. Gegevens | Bezorgen in Nederland",
+      "listing_observed_at": "2026-11-17T18:02:15.667Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase90",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-17T18:02:15.667Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase90/product_checks_amazon_de.json",
+            "checked_at": "2026-11-17T18:02:15.667Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€ 8,15 bezorging 27 - 28 november. Gegevens | € 8,15 bezorging 27 - 28 november. Gegevens | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Cilinder en zuiger 42.5 mm (part number in title)"
+    }
+  ]
+}

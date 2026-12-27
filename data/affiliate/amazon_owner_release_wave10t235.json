@@ -1,0 +1,1225 @@
+{
+  "schema_version": "1.0.0",
+  "phase": "WAVE10T",
+  "approval_id": "WAVE10T-OWNER-RELEASE-2026-12-27-R235",
+  "released_by": "Wave 10T — Amazon Mass Activation & German Delivery Recovery",
+  "released_at": "2026-12-27T12:36:36.262Z",
+  "instruction": "Bounded owner release of max 15 candidates from the full evidence archive under the owner policy Amazon Local Delivery First (LOCAL_MARKETPLACE_DEFAULT). Every candidate is re-evaluated by the central evaluateAmazonCandidate() and runReleasedActivation() at apply time; full archive source fields are preserved.",
+  "policy": "AMAZON_LOCAL_DELIVERY_FIRST_LOCAL_MARKETPLACE_DEFAULT",
+  "delivery_policy_version": "WAVE10T-LOCAL-MARKETPLACE-FIRST-2026-12-27",
+  "evidence_rules_version": "PHASE116-2026-12-14",
+  "matching_policy_version": "WAVE10R-PRACTICAL-MATCHING-V2",
+  "max_candidates": 15,
+  "selection_summary": {
+    "candidates": 15,
+    "categories": {
+      "EXTRA_OFFER": 15
+    }
+  },
+  "candidates": [
+    {
+      "part_number": "41287901701",
+      "asin": "B08XNHCW94",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "Lenkergriff-Set für Stihl FS120 FS200 FS250 Rasentrimmer Teil OEM 4128 790 1701",
+      "brand": "SGBTB",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "41287901701",
+      "searched_part_number": "41287901701",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "SGBTB Lenkergriff-Set für Stihl FS120 FS200 FS250 Rasentrimmer Teil OEM 4128 790 1701",
+      "bullets": [
+        "Für Stihl FS120 FS200 FS250",
+        "Ersetzt OEM: 4128 790 1701",
+        "Lieferumfang: 1 x Lenker",
+        "Entspricht oder übertrifft OEM-Spezifikationen",
+        "Bitte überprüfen Sie die Modelle und Bilder, um sicherzustellen, dass die Passform passt"
+      ],
+      "checked_at": "2026-11-16T17:59:28.986Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "€ 7,91 bezorging 27 november - 14 december. Gegevens | € 7,91 bezorging 27 november - 14 december. Gegevens | Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-16T17:59:28.986Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B08XNHCW94",
+      "shipping_checked_at": "2026-11-16T17:59:28.986Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase88",
+      "archive_path": "output/phase88/product_checks_amazon_de.json",
+      "independent_evidence_url": "https://www.gardenhirespares.co.uk/genuine-stihl-km100-n-bike-handle.html",
+      "independent_evidence_title": "GHS_STIHL_PRIMARY",
+      "independent_evidence_checked_at": "2026-10-30T21:04:34.264Z",
+      "independent_evidence_scope": "PART_ONLY",
+      "priority": 6,
+      "shipping_evidence_description": "€ 7,91 bezorging 27 november - 14 december. Gegevens | € 7,91 bezorging 27 november - 14 december. Gegevens | Bezorgen in Nederland",
+      "listing_observed_at": "2026-11-16T17:59:28.986Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase88",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-16T17:59:28.986Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase88/product_checks_amazon_de.json",
+            "checked_at": "2026-11-16T17:59:28.986Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€ 7,91 bezorging 27 november - 14 december. Gegevens | € 7,91 bezorging 27 november - 14 december. Gegevens | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Beugelhandgreep (part number in title)"
+    },
+    {
+      "part_number": "42820071014",
+      "asin": "B0G1VBWS4H",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "ECSiNG 4-teiliges Laubbläser-Kraftstoffschlauch-Set aus Gummi 42820071014 Kompatibel mit Stihl BR500 BR550 Und BR600",
+      "brand": "",
+      "brand_source": null,
+      "brand_evidence_status": "STORE_NAME_ONLY",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "42820071014",
+      "searched_part_number": "42820071014",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "Item Descriptions: -Teilenummern : 4282 007 1014, 42820071014. -Kompatibel mit den Laubbläsern und Laubsaugern Kompatibel mit Stihl BR500, BR550, BR600 und 4282 007 1014. -Das lange Rohr hat einen Außendurchmesser von 7 mm, einen Innendurchmesser von 4 mm und eine Länge von 30 cm; das kurze Rohr hat einen Außendurchmesser von 5 mm, einen Innendurchmesser von 3 mm und eine Länge von 31 cm. -Durch die Verwendung von öl- und korrosionsbeständigen Gummischläuchen wird ein reibungsloser Kraftstofffluss zwischen Kraftstofftank und Vergaser gewährleistet, wodurch Kraftstofflecks und Verunreinigungen des Kraftstoffs wirksam verhindert werden. -Hinweis : Bitte vergleichen Sie Ihr Teil mit unserem, um eine korrekte Installation sicherzustellen. Package: 2x lange Kraftstoffleitung 2x Kurze Kraftstoff",
+      "bullets": [
+        "Teilenummern : 4282 007 1014, 42820071014.",
+        "Kompatibel mit den Laubbläsern und Laubsaugern Kompatibel mit Stihl BR500, BR550, BR600 und 4282 007 1014.",
+        "Das lange Rohr hat einen Außendurchmesser von 7 mm, einen Innendurchmesser von 4 mm und eine Länge von 30 cm; das kurze Rohr hat einen Außendurchmesser von 5 mm, einen Innendurchmesser von 3 mm und eine Länge von 31 cm.",
+        "Durch die Verwendung von öl- und korrosionsbeständigen Gummischläuchen wird ein reibungsloser Kraftstofffluss zwischen Kraftstofftank und Vergaser gewährleistet, wodurch Kraftstofflecks und Verunreinigungen des Kraftstoffs wirksam verhindert werden.",
+        "Hinweis : Bitte vergleichen Sie Ihr Teil mit unserem, um eine korrekte Installation sicherzustellen."
+      ],
+      "checked_at": "2026-11-16T17:59:17.459Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "€ 6,99 bezorging vrijdag, 20 november Of snelste bezorging morgen, 17 november. Bestel binnen 5 u | € 6,99 bezorging vrijdag, 20 november Of snelste bezorging morgen, 17 november. Bestel binnen 5 u | Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-16T17:59:17.459Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B0G1VBWS4H",
+      "shipping_checked_at": "2026-11-16T17:59:17.459Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase88",
+      "archive_path": "output/phase88/product_checks_amazon_de.json",
+      "independent_evidence_url": "https://www.gardenhirespares.co.uk/st4282-007-1014-genuine-stihl-br500-br550-br600-fuel-hose-kit-4282-007-1014.html",
+      "independent_evidence_title": "GHS_STIHL_PRIMARY",
+      "independent_evidence_checked_at": "2026-10-30T23:20:00.000Z",
+      "independent_evidence_scope": "PART_ONLY",
+      "priority": 6,
+      "shipping_evidence_description": "€ 6,99 bezorging vrijdag, 20 november Of snelste bezorging morgen, 17 november. Bestel binnen 5 u | € 6,99 bezorging vrijdag, 20 november Of snelste bezorging morgen, 17 november. Bestel binnen 5 u | Bezorgen in Nederland",
+      "listing_observed_at": "2026-11-16T17:59:17.459Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase88",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-16T17:59:17.459Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase88/product_checks_amazon_de.json",
+            "checked_at": "2026-11-16T17:59:17.459Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€ 6,99 bezorging vrijdag, 20 november Of snelste bezorging morgen, 17 november. Bestel binnen 5 u | € 6,99 bezorging vrijdag, 20 november Of snelste bezorging morgen, 17 november. Bestel binnen 5 u | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Brandstofslangset (part number in title)"
+    },
+    {
+      "part_number": "11237910600",
+      "asin": "B0GT72S4VX",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "Griffschutzleiste für Kettensägen 1123-791-0600 Kompatibel mit STIHL MS210 MS230 MS250 MS290 MS310 MS390 021 023 025 029 039",
+      "brand": "",
+      "brand_source": null,
+      "brand_evidence_status": "STORE_NAME_ONLY",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "11237910600",
+      "searched_part_number": "11237910600",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "Productbeschrijving Item Specifications TEILENUMMER:1123 791 0600 Motortyp:2-Takt Energiequelle:Benzin Package 1x Griffleistenabdeckung",
+      "bullets": [
+        "TEILENUMMER : 1123-791-0600.",
+        "Funktion : Diese Griffschutzhülle dient dazu, den Griffrahmen und die innere Struktur während Schneidvorgängen vor Staub, Schmutz und äußeren Einwirkungen zu schützen.",
+        "Anwendungsbereich : Kompatibel mit STIHL Modellen MS210, MS230, MS250, MS290, MS310 und MS390 für den Einsatz bei der Gartenpflege, beim Holzfällen und bei der Reparatur von Forstmaschinen.",
+        "Materialstruktur : Hergestellt aus geformtem Kunststoffmaterial, das für strukturelle Unterstützung und Widerstandsfähigkeit gegenüber üblichen Arbeitsbedingungen im Freien sorgt.",
+        "Zweck des Austauschs : Dient zum Ersetzen von rissigen, abgenutzten oder fehlenden Griffabdeckungen, um die normale Schutzfunktion und das Erscheinungsbild des Geräts wiederherzustellen."
+      ],
+      "checked_at": "2026-11-16T17:59:03.791Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "€ 6,99 bezorging vrijdag, 20 november. Bestel binnen 5 u | € 6,99 bezorging vrijdag, 20 november. Bestel binnen 5 u | Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-16T17:59:03.791Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B0GT72S4VX",
+      "shipping_checked_at": "2026-11-16T17:59:03.791Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase88",
+      "archive_path": "output/phase88/product_checks_amazon_de.json",
+      "independent_evidence_url": "https://www.gardenhirespares.co.uk/genuine-stihl-ms310-g-handle-housing.html",
+      "independent_evidence_title": "GHS_STIHL_PRIMARY",
+      "independent_evidence_checked_at": "2026-10-30T21:04:55.340Z",
+      "independent_evidence_scope": "PART_ONLY",
+      "priority": 6,
+      "shipping_evidence_description": "€ 6,99 bezorging vrijdag, 20 november. Bestel binnen 5 u | € 6,99 bezorging vrijdag, 20 november. Bestel binnen 5 u | Bezorgen in Nederland",
+      "listing_observed_at": "2026-11-16T17:59:03.791Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase88",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-16T17:59:03.791Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase88/product_checks_amazon_de.json",
+            "checked_at": "2026-11-16T17:59:03.791Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€ 6,99 bezorging vrijdag, 20 november. Bestel binnen 5 u | € 6,99 bezorging vrijdag, 20 november. Bestel binnen 5 u | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Handgreep-schaaldeel (part number in title)"
+    },
+    {
+      "part_number": "11301412200",
+      "asin": "B0GHN5B3V5",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "Krümmer Ansaugstutzen Rohr für STIHL 017 018 MS170 MS180 MS180C 1130 141 2200",
+      "brand": "Mamuth Wild Nature",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "11301412200",
+      "searched_part_number": "11301412200",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "Kompatibel mit: STIHL 017, 018, MS170, MS170C, MS180, MS180C OEM-Nummer: 1130 141 2200 Vorteile: Perfekte Passform für gängige STIHL-Modelle Kein Umbau notwendig – einfacher Austausch Flexible Bauweise verhindert Risse durch Hitze 100 % dichte Verbindung, keine Falschluft Bessere Motorleistung und leichteres Starten Der Ansaugstutzen sorgt für eine dichte Verbindung zwischen Vergaser und Zylinder. Eine beschädigte oder verhärtete Dichtung kann Falschluft verursachen, was zu schlechtem Motorlauf, Leistungsverlust, Startproblemen und Überhitzung führt. Dieser hochwertige Ersatzartikel gewährleistet eine optimale Abdichtung und zuverlässige Motorleistung.",
+      "bullets": [
+        "Kompatibel mit STIHL-Modellen 017, 018, MS170, MS180",
+        "OEM-Nummer 1130 141 2200 für einfache Identifikation",
+        "Perfekte Passform, kein Umbau erforderlich",
+        "Flexible Bauweise verhindert hitzebedingte Risse",
+        "100 % dichte Verbindung für bessere Motorleistung"
+      ],
+      "checked_at": "2026-11-16T17:58:50.795Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "€ 5,99 bezorging 20 - 23 november. Bestel binnen 12 u 1 m. Gegevens | € 5,99 bezorging 20 - 23 november. Bestel binnen 12 u 1 m. Gegevens | Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-16T17:58:50.795Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B0GHN5B3V5",
+      "shipping_checked_at": "2026-11-16T17:58:50.795Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase88",
+      "archive_path": "output/phase88/product_checks_amazon_de.json",
+      "independent_evidence_url": "https://www.gardenhirespares.co.uk/st1130-141-2200-genuine-stihl-ms170-ms180-carburettor-manifold-1130-141-2200.html",
+      "independent_evidence_title": "GHS_STIHL_PRIMARY",
+      "independent_evidence_checked_at": "2026-10-30T23:20:00.000Z",
+      "independent_evidence_scope": "PART_ONLY",
+      "priority": 6,
+      "shipping_evidence_description": "€ 5,99 bezorging 20 - 23 november. Bestel binnen 12 u 1 m. Gegevens | € 5,99 bezorging 20 - 23 november. Bestel binnen 12 u 1 m. Gegevens | Bezorgen in Nederland",
+      "listing_observed_at": "2026-11-16T17:58:50.795Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase88",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-16T17:58:50.795Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase88/product_checks_amazon_de.json",
+            "checked_at": "2026-11-16T17:58:50.795Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€ 5,99 bezorging 20 - 23 november. Bestel binnen 12 u 1 m. Gegevens | € 5,99 bezorging 20 - 23 november. Bestel binnen 12 u 1 m. Gegevens | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Spruitstuk (part number in title)"
+    },
+    {
+      "part_number": "11306479400",
+      "asin": "B0FKGHCQBV",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "VGOL 2er-Set Ölschlauchleitung Und Filter Kompatibel mit Stihl MS170 MS180 017 018 Kettensäge 1130 647 9400",
+      "brand": "",
+      "brand_source": null,
+      "brand_evidence_status": "STORE_NAME_ONLY",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "11306479400",
+      "searched_part_number": "11306479400",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "Productbeschrijving Item Specifications Farbe:Schwarz, Silber Material:Gummi, Kunststoff, Metall OEM:1130 647 9400 Package 2x Ölleitung 2x Ölfilter",
+      "bullets": [
+        "Anwendung : Kompatibel mit Stihl-Kettensägenmodellen MS170, MS180, 017 und 018.",
+        "OEM-Referenz : Ersetzt die OEM-Teilenummer 1130 647 9400 für zuverlässige Kompatibilität.",
+        "Installation : Einfach zu installieren als direktes Ersatzteil für verschlissene oder beschädigte Ölleitungen.",
+        "Enthält : 2 Ölfilter + 2 Ölleitungen.",
+        "Funktion : Sorgt für einen gleichmäßigen Ölfluss zur Kette und zur Stange und sorgt so für eine wirksame Schmierung während des Betriebs."
+      ],
+      "checked_at": "2026-11-16T17:58:47.524Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-16T17:58:47.524Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B0FKGHCQBV",
+      "shipping_checked_at": "2026-11-16T17:58:47.524Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase88",
+      "archive_path": "output/phase88/product_checks_amazon_de.json",
+      "independent_evidence_url": null,
+      "independent_evidence_title": null,
+      "independent_evidence_checked_at": null,
+      "independent_evidence_scope": null,
+      "priority": 6,
+      "shipping_evidence_description": "Bezorgen in Nederland",
+      "listing_observed_at": "2026-11-16T17:58:47.524Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase88",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-16T17:58:47.524Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase88/product_checks_amazon_de.json",
+            "checked_at": "2026-11-16T17:58:47.524Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "Bezorgen in Nederland"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Slang (part number in title)"
+    },
+    {
+      "part_number": "11231201613",
+      "asin": "B0CP56SBNB",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "MaxPower luchtfilter geschikt voor Stihl - referentienummer 1123 120 1613",
+      "brand": "",
+      "brand_source": null,
+      "brand_evidence_status": "STORE_NAME_ONLY",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "11231201613",
+      "searched_part_number": "11231201613",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "Productbeschrijving fabrikant",
+      "bullets": [
+        "geschikt voor merk/onderdeelnummer Stihl 1123 120 1613",
+        "Precies passende uitvoering in uitstekende kwaliteit identiteit",
+        "Hoge filtratiegraad ter bescherming van je motor tegen stof, zand, pollen en andere vuildeeltjes",
+        "Afmetingen van het filter (l x b x h) in cm. 9,3 x 3 x 3,3 cm"
+      ],
+      "checked_at": "2026-11-16T17:57:38.112Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "€ 6,99 bezorging donderdag, 27 mei, 2027 | € 6,99 bezorging donderdag, 27 mei, 2027 | Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-16T17:57:38.112Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B0CP56SBNB",
+      "shipping_checked_at": "2026-11-16T17:57:38.112Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase88",
+      "archive_path": "output/phase88/product_checks_amazon_de.json",
+      "independent_evidence_url": null,
+      "independent_evidence_title": null,
+      "independent_evidence_checked_at": null,
+      "independent_evidence_scope": null,
+      "priority": 6,
+      "shipping_evidence_description": "€ 6,99 bezorging donderdag, 27 mei, 2027 | € 6,99 bezorging donderdag, 27 mei, 2027 | Bezorgen in Nederland",
+      "listing_observed_at": "2026-11-16T17:57:38.112Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase88",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-16T17:57:38.112Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase88/product_checks_amazon_de.json",
+            "checked_at": "2026-11-16T17:57:38.112Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€ 6,99 bezorging donderdag, 27 mei, 2027 | € 6,99 bezorging donderdag, 27 mei, 2027 | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Luchtfilter (vlies) (part number in title)"
+    },
+    {
+      "part_number": "11281800910",
+      "asin": "B0H36LQV19",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "Schaltwelle passend for Stihl Kettensägen 044 046 MS440 MS460 1128 180 0910 635-202",
+      "brand": "WGLZGOZP",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "11281800910",
+      "searched_part_number": "11281800910",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "Paket beinhaltet: 1x Schaltwelle",
+      "bullets": [
+        "Schaltwelle passend for Stihl Kettensägen 044 046 MS440 MS460 1128 180 0910 635-202"
+      ],
+      "checked_at": "2026-11-16T17:57:30.167Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "GRATIS bezorging 10 - 17 december. Gegevens | GRATIS bezorging 10 - 17 december. Gegevens | Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-16T17:57:30.167Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B0H36LQV19",
+      "shipping_checked_at": "2026-11-16T17:57:30.167Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase88",
+      "archive_path": "output/phase88/product_checks_amazon_de.json",
+      "independent_evidence_url": "https://www.gardenhirespares.co.uk/st1128-180-0910-genuine-stihl-ms440-ms460-switch-shaft-1128-180-0910.html",
+      "independent_evidence_title": "GHS_STIHL_PRIMARY",
+      "independent_evidence_checked_at": "2026-10-30T23:20:00.000Z",
+      "independent_evidence_scope": "PART_ONLY",
+      "priority": 6,
+      "shipping_evidence_description": "GRATIS bezorging 10 - 17 december. Gegevens | GRATIS bezorging 10 - 17 december. Gegevens | Bezorgen in Nederland",
+      "listing_observed_at": "2026-11-16T17:57:30.167Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase88",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-16T17:57:30.167Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase88/product_checks_amazon_de.json",
+            "checked_at": "2026-11-16T17:57:30.167Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "GRATIS bezorging 10 - 17 december. Gegevens | GRATIS bezorging 10 - 17 december. Gegevens | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Schakelas (part number in title)"
+    },
+    {
+      "part_number": "42291290901",
+      "asin": "B0CXJ21PP2",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "SR430 SR450 Vergaser-Kit passend für Stihl Rucksack Mistblower BR350 BR430 BR450 Gebläse Ersatz 4229 129 0901 Kompatibel mit Zama C1Q-S209C C1Q-S210 C1Q-S210B",
+      "brand": "WGOHUI",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "42291290901",
+      "searched_part_number": "42291290901",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "Ersatz-Vergaser-Kit passend für Stihl Rucksack, Nebelbläser, SR430, SR431, SR450 und Stihl-Rucksackgebläse BR350, BR350Z, BR430, BR430Z",
+      "bullets": [
+        "Ersatz-Vergaser-Kit passend für Stihl Rucksackgebläse BR350 BR350Z BR430 BR430Z & Mistblower SR430 SR431 SR450.",
+        "Vergaser-Wartungssatz ersetzt C1Q-S210 C1Q-S210B C1Q-S209C kompatibel mit Zama.",
+        "Vergaser-Umbausatz ersetzt 4229 129 0901, 4244 120 0603, 4244 120 0606, kompatibel mit Stihl Rucksackgebläse und Nebelgebläse.",
+        "Paket beinhaltet:1 x Vergaser, 1 x Zündkerze, 1 x Kraftstofffilter, 1 x Kraftstoffleitung, 1 x Primerbirne, 2 x Dichtungen, 1 x Luftfilter, 1 x Stahl-Set",
+        "Bitte überprüfen Sie vor dem Kauf Ihre Motormodellnummer und Teilenummer. Wählen Sie das richtige Teil und sparen Sie Zeit."
+      ],
+      "checked_at": "2026-11-16T17:57:16.904Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "€ 12,89 bezorging 27 november - 14 december. Gegevens | € 12,89 bezorging 27 november - 14 december. Gegevens | Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-16T17:57:16.904Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B0CXJ21PP2",
+      "shipping_checked_at": "2026-11-16T17:57:16.904Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase88",
+      "archive_path": "output/phase88/product_checks_amazon_de.json",
+      "independent_evidence_url": "https://www.gardenhirespares.co.uk/genuine-stihl-km130-r-h-carburetor-c1q-s176.html",
+      "independent_evidence_title": "GHS_STIHL_PRIMARY",
+      "independent_evidence_checked_at": "2026-10-30T21:04:38.435Z",
+      "independent_evidence_scope": "PART_ONLY",
+      "priority": 6,
+      "shipping_evidence_description": "€ 12,89 bezorging 27 november - 14 december. Gegevens | € 12,89 bezorging 27 november - 14 december. Gegevens | Bezorgen in Nederland",
+      "listing_observed_at": "2026-11-16T17:57:16.904Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase88",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-16T17:57:16.904Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase88/product_checks_amazon_de.json",
+            "checked_at": "2026-11-16T17:57:16.904Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€ 12,89 bezorging 27 november - 14 december. Gegevens | € 12,89 bezorging 27 november - 14 december. Gegevens | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Pakking (part number in title)"
+    },
+    {
+      "part_number": "11220252200",
+      "asin": "B0F1K8J4JP",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "3-teiliges Zylinder-Dekompressionsventil-Stecker-Set für Husqvarna/Stihl/Jonsered/Partner/Makita Kettensägen – OEM 1122 025 2200 M10x1.0 Gewindemotor Wartung",
+      "brand": "RUURUU",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "11220252200",
+      "searched_part_number": "11220252200",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "RUURUU Profi Dekompressionsstecker-Set für Hochleistungs-Elektrowerkzeuge Direkter Ersatz für Stihl MS360/MS440/MS460/MS650/MS660, Husqvarna, Jonsered, Partner, Makita Kettensägen und Betonsägen. Kompatibel mit OEM 1122 025 2200 Entwickelt, um den Zylinderdruck zu stabilisieren und den Motorverschleiß bei Hochlastbetrieb zu reduzieren. Präzisionsgewinde: M10 x 1,0 (± 0,05 mm) CNC-gefräster Stecker entspricht den OEM-Spezifikationen für Modelle 2010–2025. ️ HITZEBESTÄNDIGKEIT - Verchromter Stahl hält 300°C Abgastemperaturen stand (2x Standardstecker) Werkzeuglose Installation – Sechskantkopf-Design sichert in 15 Sekunden mit Standardschlüssel. Vibrationsdämpfung - Integrierte Gummischeibe reduziert den Gewindeverschleiß im Forstbetrieb um 60% RUURUU Strenge Tests – 20.000+ Druckzyklen valid",
+      "bullets": [
+        "Direkter Ersatz für Stihl MS360/MS440/MS460/MS650/MS660, Husqvarna, Jonsered, Partner, Makita Kettensägen und Betonsägen. Kompatibel mit OEM 1122 025 2200 Entwickelt, um den Zylinderdruck zu stabilisieren und den Motorverschleiß bei Hochlastbetrieb zu reduzieren.",
+        "Präzisionsgewinde: M10 x 1,0 (± 0,05 mm) CNC-gefräster Stecker entspricht den OEM-Spezifikationen für Modelle 2010–2025",
+        "️ HITZEBESTÄNDIGKEIT - Verchromter Stahl hält 300°C Abgastemperaturen stand (2x Standardstecker)",
+        "Werkzeuglose Installation – Sechskantkopf-Design sichert in 15 Sekunden mit Standardschlüssel",
+        "Vibrationsdämpfung - Integrierte Gummischeibe reduziert den Gewindeverschleiß im Forstbetrieb um 60%",
+        "Lieferumfang: 3 x Dekompressionslochstopfen"
+      ],
+      "checked_at": "2026-11-16T17:57:11.272Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "€ 7,55 bezorging 26 - 27 november. Gegevens | € 7,55 bezorging 26 - 27 november. Gegevens | Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-16T17:57:11.272Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B0F1K8J4JP",
+      "shipping_checked_at": "2026-11-16T17:57:11.272Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase88",
+      "archive_path": "output/phase88/product_checks_amazon_de.json",
+      "independent_evidence_url": "https://www.gardenhirespares.co.uk/0000-640-2002-genuine-stihl-chain-sprocket-3-8-picco.html",
+      "independent_evidence_title": "GHS_STIHL_PRIMARY",
+      "independent_evidence_checked_at": "2026-10-30T21:03:12.221Z",
+      "independent_evidence_scope": "PART_ONLY",
+      "priority": 6,
+      "shipping_evidence_description": "€ 7,55 bezorging 26 - 27 november. Gegevens | € 7,55 bezorging 26 - 27 november. Gegevens | Bezorgen in Nederland",
+      "listing_observed_at": "2026-11-16T17:57:11.272Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase88",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-16T17:57:11.272Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase88/product_checks_amazon_de.json",
+            "checked_at": "2026-11-16T17:57:11.272Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€ 7,55 bezorging 26 - 27 november. Gegevens | € 7,55 bezorging 26 - 27 november. Gegevens | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Afsluitstop (part number in title)"
+    },
+    {
+      "part_number": "11231605400",
+      "asin": "B0CH71V7T1",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "ProPart Kettenbremse Zugfeder für Stihl 017 018 MS170 MS180 Kettensäge Ersatz für 1123 160 5400 und 11231605400",
+      "brand": "ProPart",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "11231605400",
+      "searched_part_number": "11231605400",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "Ersatz-Kettenbrems-Spannfeder für Stihl 017 018 MS170 MS180 Kettensäge. Ersatz für 1123 160 5400 und 11231605400",
+      "bullets": [
+        "Aftermarket-Ersatz-Kettenbremsen-Spannfeder",
+        "Ersatz für Teilenummer 1123, 160, 5400 und 11231605400",
+        "Kompatibel mit Stihl 017 018 MS170 MS180 Kettensäge",
+        "Lieferumfang: 1 x Zugfeder"
+      ],
+      "checked_at": "2026-11-16T17:55:55.696Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "€ 13,23 bezorging 25 november - 11 december. Gegevens | € 13,23 bezorging 25 november - 11 december. Gegevens | Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-16T17:55:55.696Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B0CH71V7T1",
+      "shipping_checked_at": "2026-11-16T17:55:55.696Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase88",
+      "archive_path": "output/phase88/product_checks_amazon_de.json",
+      "independent_evidence_url": null,
+      "independent_evidence_title": null,
+      "independent_evidence_checked_at": null,
+      "independent_evidence_scope": null,
+      "priority": 6,
+      "shipping_evidence_description": "€ 13,23 bezorging 25 november - 11 december. Gegevens | € 13,23 bezorging 25 november - 11 december. Gegevens | Bezorgen in Nederland",
+      "listing_observed_at": "2026-11-16T17:55:55.696Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase88",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-16T17:55:55.696Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase88/product_checks_amazon_de.json",
+            "checked_at": "2026-11-16T17:55:55.696Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€ 13,23 bezorging 25 november - 11 december. Gegevens | € 13,23 bezorging 25 november - 11 december. Gegevens | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Remband (part number in title)"
+    },
+    {
+      "part_number": "42821490600",
+      "asin": "B0GF49NH48",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "Briny River 4-delige geluiddemper afdichting 42821490600 compatibel met Stihl BR500 BR550 BR600 bladblazer met rugdrager",
+      "brand": "Briny River",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "42821490600",
+      "searched_part_number": "42821490600",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "Productbeschrijving Item Specifications Pièce de rechange d&#39;origine :42821490600 Produit compatible :Souffleur de feuilles à dos Type de moteur:2 temps Package Joint de silencieux en 4 pièces",
+      "bullets": [
+        "Compatibel met STIHL rugdraagbare bladblazers: Deze geluiddemper afdichting is ontworpen voor de rugdraagbare bladblazer BR500, BR550 en BR600 en garandeert een veilige en betrouwbare afdichting.",
+        "38 mm diameter bevestigingsgat: De afdichting heeft een bevestigingsgat diameter van 38 mm.",
+        "Uitlaatgasafdichting: Deze afdichting is gemaakt van materialen die bestand zijn tegen hoge temperaturen en biedt een duurzame afdichting, voorkomt uitlaatgaslekken en zorgt voor een efficiënte werking van de motor.",
+        "Vermindert lawaai en verbetert de prestaties: Door een dichte afdichting tussen demper en motor te garanderen, draagt deze afdichting bij om geluiden te verminderen en de totale prestaties van uw bladblazer te verbeteren.",
+        "OEM-onderdeel: 42821490600."
+      ],
+      "checked_at": "2026-11-16T17:55:48.096Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "€ 6,99 bezorging vrijdag, 20 november Of snelste bezorging donderdag, 19 november. Bestel binnen 5 u 4 m | € 6,99 bezorging vrijdag, 20 november Of snelste bezorging donderdag, 19 november. Bestel binnen 5 u 4 m | Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-16T17:55:48.096Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B0GF49NH48",
+      "shipping_checked_at": "2026-11-16T17:55:48.096Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase88",
+      "archive_path": "output/phase88/product_checks_amazon_de.json",
+      "independent_evidence_url": "https://www.gardenhirespares.co.uk/st4282-149-0600-genuine-stihl-br500-br550-br600-br700-br800-exhaust-gasket-4282-149-0600.html",
+      "independent_evidence_title": "GHS_STIHL_PRIMARY",
+      "independent_evidence_checked_at": "2026-10-30T23:20:00.000Z",
+      "independent_evidence_scope": "PART_ONLY",
+      "priority": 6,
+      "shipping_evidence_description": "€ 6,99 bezorging vrijdag, 20 november Of snelste bezorging donderdag, 19 november. Bestel binnen 5 u 4 m | € 6,99 bezorging vrijdag, 20 november Of snelste bezorging donderdag, 19 november. Bestel binnen 5 u 4 m | Bezorgen in Nederland",
+      "listing_observed_at": "2026-11-16T17:55:48.096Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase88",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-16T17:55:48.096Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase88/product_checks_amazon_de.json",
+            "checked_at": "2026-11-16T17:55:48.096Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€ 6,99 bezorging vrijdag, 20 november Of snelste bezorging donderdag, 19 november. Bestel binnen 5 u 4 m | € 6,99 bezorging vrijdag, 20 november Of snelste bezorging donderdag, 19 november. Bestel binnen 5 u 4 m | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Uitlaatpakking (part number in title)"
+    },
+    {
+      "part_number": "11251229001",
+      "asin": "B0GQTGRFSP",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "Vergaser für Stihl FS38 FS45 FS55 FS74 FS76, Metall Ersatzteil 1125 122 9001 1125 120 0619, Silber Schwarz Rasenmäher Zubehör",
+      "brand": "Whychstore",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "11251229001",
+      "searched_part_number": "11251229001",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "Eigenschaften: *Verbesserte Motorleistung: Dieses Vergaserzubehör steigert die Motorleistung und ist somit eine Wahl für Rasen. *EINFACHE INSTALLATION - Das Vergaserzubehör ist einfach zu installieren. *Passform: für FS38, für FS45, für FS55, für FS74, für FS76, für FS80, für FS85 *Ersetzen: für 1125, für 122, für 9001/1125, für 120, für 0619 *Langlebig: Das Vergaserzubehör ist zuverlässig und langlebig. Spezifikationen: Produktname: Vergaserzubehör. Material: Metall. Größe: Nein. Farbe: Silber + Schwarz. Anzahl der Teile: 1 x Vergaserzubehör. Lieferumfang: 1 x Vergaserzubehör. Hinweis: 1. Die tatsächliche Artikelfarbe kann möglicherweise geringfügig von den Abbildungen auf der Website abweichen. Dies kann durch viele Faktoren verursacht werden, wie die Helligkeit des Computerbildschirms o",
+      "bullets": [
+        "Verbesserte Motorfunktionalität: Erhöht die Motorleistung Ihres Rasenmähers für effizientes Schneiden und Wartung.",
+        "Benutzerfreundliche Installation: Hergestellt für eine einfache Installation, sowohl für Anfänger als auch für erfahrene Benutzer.",
+        "Passend für mehrere Modelle: Kompatibel mit FS38, FS45, FS55, FS74, FS76 und FS85 Modellen.",
+        "[Ersatzoptionen verfügbar] Ersetzt Modelle einschließlich 1125, 122, 9001/1125, 120 und 0619, um mit verschiedenen Rasenmähern kompatibel zu sein.",
+        "Langlebige Zuverlässigkeit: Hergestellt aus Metall für gleichbleibende Leistung während der gesamten Mähsaison."
+      ],
+      "checked_at": "2026-11-16T17:55:44.544Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "€ 9,99 bezorging 8 - 11 december. Gegevens | € 9,99 bezorging 8 - 11 december. Gegevens | Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-16T17:55:44.544Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B0GQTGRFSP",
+      "shipping_checked_at": "2026-11-16T17:55:44.544Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase88",
+      "archive_path": "output/phase88/product_checks_amazon_de.json",
+      "independent_evidence_url": "https://www.gardenhirespares.co.uk/genuine-stihl-km100-h-carburetor-c1q-s110.html",
+      "independent_evidence_title": "GHS_STIHL_PRIMARY",
+      "independent_evidence_checked_at": "2026-10-30T21:04:33.381Z",
+      "independent_evidence_scope": "PART_ONLY",
+      "priority": 6,
+      "shipping_evidence_description": "€ 9,99 bezorging 8 - 11 december. Gegevens | € 9,99 bezorging 8 - 11 december. Gegevens | Bezorgen in Nederland",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase88",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-16T17:55:44.544Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase88/product_checks_amazon_de.json",
+            "checked_at": "2026-11-16T17:55:44.544Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€ 9,99 bezorging 8 - 11 december. Gegevens | € 9,99 bezorging 8 - 11 december. Gegevens | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "listing_observed_at": "2026-11-16T17:55:44.544Z",
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Borgclip (E-clip) (part number in title)"
+    },
+    {
+      "part_number": "11251229001",
+      "asin": "B0H6XGY1X3",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "Rasenmäher Vergaser für Stihles FS38 FS45 FS55 FS74 FS76 FS80s FS85 Trimmer Teile Vergaser Kit Ersatz ersetzt 1125 122 9001 120 0619 Metall Kraftstoffmischer Zubehör",
+      "brand": "Qualoramall",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "11251229001",
+      "searched_part_number": "11251229001",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "Merkmal: * Verbesserte Motorleistung: Dieses Vergaserzubehör steigert die Motorleistung und ist somit eine Wahl für Rasen. * Einfache Installation: Das Vergaserzubehör ist einfach zu installieren. *Passform: forFS38, für FS45, für FS55, für FS74, für FS76, für FS80, für FS85 *Ersetzen: für 1125, für 122, für 9001/1125, für 120, für 0619 * Langlebig: Das Vergaserzubehör ist zuverlässig und langlebig. Technische Daten: Produktname: Vergaserzubehör. * Material: Metall. * Größe: Nein. Farbe: Silber und Schwarz. * Anzahl der Teile: 1 x Vergaserzubehör. Packungsinhalt: 1 x Vergaserzubehör.",
+      "bullets": [
+        "[Verbesserte Motorfunktionalität] Erhöht die Motorleistung Ihres Rasenmähers für effizientes Grasschneiden und Wartung.",
+        "[Benutzerfreundliche Installation] Hergestellt für eine einfache Installation, sowohl für Anfänger als auch für erfahrene Benutzer gleichermaßen.",
+        "[Passend für mehrere Modelle] Kompatibel mit FS38, FS45, FS55, FS74, FS76 und FS85 Modellen für den Einsatz.",
+        "[Ersatzoptionen verfügbar] Ersetzt Modelle einschließlich 1125, 122, 9001/1125, 120 und 0619, um mit verschiedenen Rasenmähern kompatibel zu sein.",
+        "[Langlebige Zuverlässigkeit] Hergestellt aus Metall für gleichbleibende Leistung während der gesamten Mähsaison."
+      ],
+      "checked_at": "2026-11-16T17:55:40.873Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "€ 5,50 bezorging 27 november - 14 december. Gegevens | € 5,50 bezorging 27 november - 14 december. Gegevens | Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-16T17:55:40.873Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B0H6XGY1X3",
+      "shipping_checked_at": "2026-11-16T17:55:40.873Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase88",
+      "archive_path": "output/phase88/product_checks_amazon_de.json",
+      "independent_evidence_url": "https://www.gardenhirespares.co.uk/genuine-stihl-km100-h-carburetor-c1q-s110.html",
+      "independent_evidence_title": "GHS_STIHL_PRIMARY",
+      "independent_evidence_checked_at": "2026-10-30T21:04:33.381Z",
+      "independent_evidence_scope": "PART_ONLY",
+      "priority": 6,
+      "shipping_evidence_description": "€ 5,50 bezorging 27 november - 14 december. Gegevens | € 5,50 bezorging 27 november - 14 december. Gegevens | Bezorgen in Nederland",
+      "listing_observed_at": "2026-11-16T17:55:40.873Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase88",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-16T17:55:40.873Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase88/product_checks_amazon_de.json",
+            "checked_at": "2026-11-16T17:55:40.873Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€ 5,50 bezorging 27 november - 14 december. Gegevens | € 5,50 bezorging 27 november - 14 december. Gegevens | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Borgclip (E-clip) (part number in title)"
+    },
+    {
+      "part_number": "90754784115",
+      "asin": "B07ZFWG82D",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "Jardiaffaires 2 Schrauben 5 x 16 mm, kompatibel mit Stihl, ersetzt 9075 478 4115",
+      "brand": "Jardiaffaires",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "90754784115",
+      "searched_part_number": "90754784115",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "2 Stück hochwertige anpassbare Schrauben passend für Stihl ersetzt 9075-478-4115, passend für 017, 018, 019 T, 021, 023, 025, 029, 039, MS170, MS171, MS180, MS181, MS190T, MS22. 10, MS2. 11, MS230, MS250, MS290, MS310, MS390 Maße Durchmesser 5 mm, Länge 16 mm. Achtung: Bitte stellen Sie vor der Bestellung sicher, dass Sie Ihre Originalnummer erhalten",
+      "bullets": [],
+      "checked_at": "2026-11-16T17:55:36.472Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "€14 bezorging 23 - 26 november. Bestel binnen 12 u 4 m. Gegevens | €14 bezorging 23 - 26 november. Bestel binnen 12 u 4 m. Gegevens | Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-16T17:55:36.472Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B07ZFWG82D",
+      "shipping_checked_at": "2026-11-16T17:55:36.472Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase88",
+      "archive_path": "output/phase88/product_checks_amazon_de.json",
+      "independent_evidence_url": "https://www.gardenhirespares.co.uk/genuine-stihl-kb-km-e-kb-km-gear-head-16-2013.html",
+      "independent_evidence_title": "GHS_STIHL_PRIMARY",
+      "independent_evidence_checked_at": "2026-10-30T21:04:32.692Z",
+      "independent_evidence_scope": "PART_ONLY",
+      "priority": 6,
+      "shipping_evidence_description": "€14 bezorging 23 - 26 november. Bestel binnen 12 u 4 m. Gegevens | €14 bezorging 23 - 26 november. Bestel binnen 12 u 4 m. Gegevens | Bezorgen in Nederland",
+      "listing_observed_at": "2026-11-16T17:55:36.472Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase88",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-16T17:55:36.472Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase88/product_checks_amazon_de.json",
+            "checked_at": "2026-11-16T17:55:36.472Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€14 bezorging 23 - 26 november. Bestel binnen 12 u 4 m. Gegevens | €14 bezorging 23 - 26 november. Bestel binnen 12 u 4 m. Gegevens | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Zelftappende bolkopschroef IS-D5x16 (part number in title)"
+    },
+    {
+      "part_number": "90412160630",
+      "asin": "B0HDVZRNBC",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "M4x8 Senkkopfschraube für Kettensäge 9041 216 0630",
+      "brand": "Durashmall",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "90412160630",
+      "searched_part_number": "90412160630",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "Eigenschaften: *Für vielseitige Kompatibilität: Diese Linsenkopfschraube ersetzt die Teilenummer 9041 216 0630 und eignet sich für eine Vielzahl von Kettensägemodellen, darunter MS660, TS700, MS650, 066, FS20, TS08S, TS08, E20, für E220, 045, 088, RE840W, MS340, MS360, 024, 026, 070, TS410, TS420, TS350, 090 und mehr, sorgt für eine nahtlose Integration mit Ihrer Ausrüstung. * Konstruktion: Hergestellt aus robusten Materialien, sind diese Schrauben so konzipiert, dass sie den Strapazen des Außeneinsatzes standhalten und eine zuverlässige Befestigungslösung bieten, die die Leistung Ihrer Kettensäge und anderer Werkzeuge verbessert. * Praktisches Paket: Jedes Paket enthält 10 Stück M4x8 Schrauben, die einen ausreichenden Vorrat für mehrere Reparaturen oder Wartungsaufgaben bieten und Ihnen Z",
+      "bullets": [
+        "Perfekte Passform: Diese M4x8 Senkkopfschraube ersetzt exakt die Teilenummer 9041 216 0630 und passt nahtlos auf Modelle wie MS660, TS700, MS650 und viele andere, um eine sichere Befestigung zu gewährleisten.",
+        "für robuste Konstruktion: Gefertigt aus hochwertigem, widerstandsfähigem Material, halten diese Schrauben den harten Bedingungen im Außeneinsatz stand und verhindern ein Lockern durch Vibrationen.",
+        "Praktisches 10er-Set: Jede Verpackung enthält 10 Stück der M4x8 Schrauben, sodass Sie stets genug Ersatzteile für Wartungen oder Reparaturen vorrätig haben und Zeit sparen.",
+        "Präzise Verarbeitung: Das konsistente Gewinde und die genaue Größe sorgen für einen optimalen Sitz, minimieren das Risiko von Beschädigungen und verbessern die Gesamtleistung Ihrer Kettensäge.",
+        "Vielseitige für anwendung: für ideal nicht nur für Kettensägen, sondern auch für andere Gartengeräte, die kompatible Schrauben benötigen; erhöht die Sicherheit und Effizienz Ihrer Geräte ."
+      ],
+      "checked_at": "2026-11-16T17:55:31.223Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "€ 7,63 bezorging 30 november - 16 december. Gegevens | € 7,63 bezorging 30 november - 16 december. Gegevens | Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-16T17:55:31.223Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B0HDVZRNBC",
+      "shipping_checked_at": "2026-11-16T17:55:31.223Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase88",
+      "archive_path": "output/phase88/product_checks_amazon_de.json",
+      "independent_evidence_url": null,
+      "independent_evidence_title": null,
+      "independent_evidence_checked_at": null,
+      "independent_evidence_scope": null,
+      "priority": 6,
+      "shipping_evidence_description": "€ 7,63 bezorging 30 november - 16 december. Gegevens | € 7,63 bezorging 30 november - 16 december. Gegevens | Bezorgen in Nederland",
+      "listing_observed_at": "2026-11-16T17:55:31.223Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase88",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-16T17:55:31.223Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase88/product_checks_amazon_de.json",
+            "checked_at": "2026-11-16T17:55:31.223Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€ 7,63 bezorging 30 november - 16 december. Gegevens | € 7,63 bezorging 30 november - 16 december. Gegevens | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Bolkopschroef DIN 84-M4x8-8.8 (part number in title)"
+    }
+  ]
+}

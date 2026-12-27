@@ -1,0 +1,1214 @@
+{
+  "schema_version": "1.0.0",
+  "phase": "WAVE10T",
+  "approval_id": "WAVE10T-OWNER-RELEASE-2026-12-27-R135",
+  "released_by": "Wave 10T — Amazon Mass Activation & German Delivery Recovery",
+  "released_at": "2026-12-27T12:36:36.262Z",
+  "instruction": "Bounded owner release of max 15 candidates from the full evidence archive under the owner policy Amazon Local Delivery First (LOCAL_MARKETPLACE_DEFAULT). Every candidate is re-evaluated by the central evaluateAmazonCandidate() and runReleasedActivation() at apply time; full archive source fields are preserved.",
+  "policy": "AMAZON_LOCAL_DELIVERY_FIRST_LOCAL_MARKETPLACE_DEFAULT",
+  "delivery_policy_version": "WAVE10T-LOCAL-MARKETPLACE-FIRST-2026-12-27",
+  "evidence_rules_version": "PHASE116-2026-12-14",
+  "matching_policy_version": "WAVE10R-PRACTICAL-MATCHING-V2",
+  "max_candidates": 15,
+  "selection_summary": {
+    "candidates": 15,
+    "categories": {
+      "EXTRA_OFFER": 15
+    }
+  },
+  "candidates": [
+    {
+      "part_number": "11420292300",
+      "asin": "B0GT6P5XZ2",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "ECSiNG Zylinderkopfdichtung für Kettensägen 1142-029-2300 Kompatibel mit Stihl MS462 Und MS462c",
+      "brand": "",
+      "brand_source": null,
+      "brand_evidence_status": "STORE_NAME_ONLY",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "11420292300",
+      "searched_part_number": "11420292300",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "Productbeschrijving Item Specifications Ersetzen Sie:11420292300 Modell:MS462 Kompatibles Produkt:Kettensäge Package 1x Zylinderkopfdichtung",
+      "bullets": [
+        "Ersetzen Sie : 1142-029-2300.",
+        "Modellkompatibilität : Kompatibel mit Stihl Kettensägenmodellen MS462 und MS462c für eine zuverlässige Motorabdichtung.",
+        "Material : Hergestellt aus zuverlässigem Dichtungsmaterial, das hitze-, druck- und verschleißbeständig ist.",
+        "Ersatzteil : Dichtet den Zylinderkopf ab, um Öl-, Kraftstoff- und Kompressionsverluste während des Betriebs zu verhindern.",
+        "Zuverlässige Leistung : Sorgt für optimale Motorverdichtung und einen reibungslosen Betrieb unter Last."
+      ],
+      "checked_at": "2026-11-17T18:05:11.184Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "€ 6,99 bezorging zaterdag, 21 november. Bestel binnen 4 u 54 m | € 6,99 bezorging zaterdag, 21 november. Bestel binnen 4 u 54 m | Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-17T18:05:11.184Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B0GT6P5XZ2",
+      "shipping_checked_at": "2026-11-17T18:05:11.184Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase90",
+      "archive_path": "output/phase90/product_checks_amazon_de.json",
+      "independent_evidence_url": null,
+      "independent_evidence_title": null,
+      "independent_evidence_checked_at": null,
+      "independent_evidence_scope": null,
+      "priority": 6,
+      "shipping_evidence_description": "€ 6,99 bezorging zaterdag, 21 november. Bestel binnen 4 u 54 m | € 6,99 bezorging zaterdag, 21 november. Bestel binnen 4 u 54 m | Bezorgen in Nederland",
+      "listing_observed_at": "2026-11-17T18:05:11.184Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase90",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-17T18:05:11.184Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase90/product_checks_amazon_de.json",
+            "checked_at": "2026-11-17T18:05:11.184Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€ 6,99 bezorging zaterdag, 21 november. Bestel binnen 4 u 54 m | € 6,99 bezorging zaterdag, 21 november. Bestel binnen 4 u 54 m | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Cilinderpakking (part number in title)"
+    },
+    {
+      "part_number": "11420201202",
+      "asin": "B0F9YD74F1",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "HOLDWELL Kolben- und Zylinder-Set, 52 mm, 1142-020-1202, 1142, 020, 1202, kompatibel mit Stihl Kettensäge MS462 MS462C",
+      "brand": "Holdwell",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "11420201202",
+      "searched_part_number": "11420201202",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "Teilenummer: 1142-020-1202, 1142-020-1202, 1142 020 1202 Anwendungsbereiche: Für Stihl Kettensäge MS462 MS462C",
+      "bullets": [
+        "Teilname: 52 mm Kolben- und Zylinder-Set",
+        "Teilenummer: 1142-020-1202, 1142-020-1202, 1142 020 1202",
+        "Anwendung: für Stihl Kettensäge MS462 MS462C",
+        "Paket beinhaltet:1 Satz 52 mm Kolben & Zylinder Kit",
+        "Wir werden unser Bestes versuchen, um einen hochwertigen Service und ein schönes Einkaufserlebnis zu bieten. Bei Fragen können Sie sich gerne an uns wenden. Vielen Dank!"
+      ],
+      "checked_at": "2026-11-17T18:05:08.073Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "Dit item kan niet worden verzonden naar jouw geselecteerde bezorglocatie. Kies een andere bezorglocatie. | Dit item kan niet worden verzonden naar jouw geselecteerde bezorglocatie. Kies een andere bezorglocatie. | Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-17T18:05:08.073Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B0F9YD74F1",
+      "shipping_checked_at": "2026-11-17T18:05:08.073Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase90",
+      "archive_path": "output/phase90/product_checks_amazon_de.json",
+      "independent_evidence_url": null,
+      "independent_evidence_title": null,
+      "independent_evidence_checked_at": null,
+      "independent_evidence_scope": null,
+      "priority": 6,
+      "shipping_evidence_description": "Dit item kan niet worden verzonden naar jouw geselecteerde bezorglocatie. Kies een andere bezorglocatie. | Dit item kan niet worden verzonden naar jouw geselecteerde bezorglocatie. Kies een andere bezorglocatie. | Bezorgen in Nederland",
+      "listing_observed_at": "2026-11-17T18:05:08.073Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase90",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-17T18:05:08.073Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase90/product_checks_amazon_de.json",
+            "checked_at": "2026-11-17T18:05:08.073Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "Dit item kan niet worden verzonden naar jouw geselecteerde bezorglocatie. Kies een andere bezorglocatie. | Dit item kan niet worden verzonden naar jouw geselecteerde bezorglocatie. Kies een andere bezorglocatie. | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Cilinder met zuiger Ø 52 mm (part number in title)"
+    },
+    {
+      "part_number": "11290201201",
+      "asin": "B0CY4T7193",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "UNARAY Cilinderzuigerset geschikt voor Stihl 020 020T MS200 MS200T MS200Z 1129 020 1202 1129 020 1201",
+      "brand": "UNARAY",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "11290201201",
+      "searched_part_number": "11290201201",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "Uitstekende prestaties: Cilinderzuigerring In vergelijking met andere motorsets die gevoelig zijn voor storingen, heeft onze cilinderzuigerset een betere intensiteit en maakt het mogelijk om je apparaat energie beter af te geven. Het is eenvoudig om oude onderdelen te vervangen zonder verdere stappen te doen. Uitgebreide productie: onze cilinderzuigerring-naald-lager-afdichtingssets zijn allemaal van de hoogste kwaliteit en zorgen voor een perfecte afdichting tussen alle onderdelen. Tips voor aankoop: controleer voor aankoop zorgvuldig of je model geschikt is voor onze producten. Om je keuze te maken, kun je verwijzen naar de betreffende modellen, afbeeldingen en OEM-nummers op onze pagina. Klantenservice: als u tijdens het gebruik en aankoopproces vragen heeft over onze producten, kunt u",
+      "bullets": [
+        "Onderdeelnummer: 1129 020 1202 1129 020 1201",
+        "Beschrijving: Geschikt voor Stihl 020 020T MS200 MS200T MS200Z 1129 020 1202 1129 020 1201",
+        "Uitstekende prestaties: Cilinderzuigerring In vergelijking met andere motorsets die gevoelig zijn voor storingen, heeft onze cilinderzuigerset een betere intensiteit en maakt het mogelijk om je apparaat energie beter af te geven. Het is eenvoudig om oude onderdelen te vervangen zonder verdere stappen te doen",
+        "Uitgebreide productie: onze cilinderzuigerring-naald-lager-afdichtingssets zijn allemaal van de hoogste kwaliteit en zorgen voor een perfecte afdichting tussen alle onderdelen.",
+        "Tips voor aankoop: controleer voor aankoop zorgvuldig of je model geschikt is voor onze producten. Om je keuze te maken, kun je verwijzen naar de betreffende modellen, afbeeldingen en OEM-nummers op onze pagina.",
+        "Klantenservice: als u tijdens het gebruik en aankoopproces vragen heeft over onze producten, kunt u altijd contact met ons opnemen via e-mail. Wij zullen ons best doen om het probleem voor je op te lossen."
+      ],
+      "checked_at": "2026-11-17T18:04:54.544Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "€ 4,99 bezorging 11 - 18 december. Gegevens | € 4,99 bezorging 11 - 18 december. Gegevens | Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-17T18:04:54.544Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B0CY4T7193",
+      "shipping_checked_at": "2026-11-17T18:04:54.544Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase90",
+      "archive_path": "output/phase90/product_checks_amazon_de.json",
+      "independent_evidence_url": null,
+      "independent_evidence_title": null,
+      "independent_evidence_checked_at": null,
+      "independent_evidence_scope": null,
+      "priority": 6,
+      "shipping_evidence_description": "€ 4,99 bezorging 11 - 18 december. Gegevens | € 4,99 bezorging 11 - 18 december. Gegevens | Bezorgen in Nederland",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase90",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-17T18:04:54.544Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase90/product_checks_amazon_de.json",
+            "checked_at": "2026-11-17T18:04:54.544Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€ 4,99 bezorging 11 - 18 december. Gegevens | € 4,99 bezorging 11 - 18 december. Gegevens | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "listing_observed_at": "2026-11-17T18:04:54.544Z",
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Cilinder en zuiger 40 mm (part number in title)"
+    },
+    {
+      "part_number": "11240201209",
+      "asin": "B0DXKWBCXB",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "Kolben- und Zylinder-Set 1124-020-1209 11240201209, kompatibel mit Stihl 088 MS880, 60 mm",
+      "brand": "TCINDRR",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "11240201209",
+      "searched_part_number": "11240201209",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "Kompatibel mit Stihl 088 MS880 60 mm",
+      "bullets": [
+        "Teilname: Kolben- und Zylinder-Set",
+        "Teilenummer:1124-020-1209 11240201209",
+        "Kompatibel mit Stihl 088 MS880 60 mm",
+        "Unser Kolben- und Zylinder-Set wurde auf Zuverlässigkeit und Leistung getestet und spart Ihnen Zeit."
+      ],
+      "checked_at": "2026-11-17T18:04:26.430Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "Dit item kan niet worden verzonden naar jouw geselecteerde bezorglocatie. Kies een andere bezorglocatie. | Dit item kan niet worden verzonden naar jouw geselecteerde bezorglocatie. Kies een andere bezorglocatie. | Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-17T18:04:26.430Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B0DXKWBCXB",
+      "shipping_checked_at": "2026-11-17T18:04:26.430Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase90",
+      "archive_path": "output/phase90/product_checks_amazon_de.json",
+      "independent_evidence_url": "https://www.gardenhirespares.co.uk/5929-stihl-088-ms880-cylinder-piston-assembly-60mm-bore.html",
+      "independent_evidence_title": "GHS_STIHL_PRIMARY",
+      "independent_evidence_checked_at": "2026-10-30T21:03:51.210Z",
+      "independent_evidence_scope": "PART_ONLY",
+      "priority": 6,
+      "shipping_evidence_description": "Dit item kan niet worden verzonden naar jouw geselecteerde bezorglocatie. Kies een andere bezorglocatie. | Dit item kan niet worden verzonden naar jouw geselecteerde bezorglocatie. Kies een andere bezorglocatie. | Bezorgen in Nederland",
+      "listing_observed_at": "2026-11-17T18:04:26.430Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase90",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-17T18:04:26.430Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase90/product_checks_amazon_de.json",
+            "checked_at": "2026-11-17T18:04:26.430Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "Dit item kan niet worden verzonden naar jouw geselecteerde bezorglocatie. Kies een andere bezorglocatie. | Dit item kan niet worden verzonden naar jouw geselecteerde bezorglocatie. Kies een andere bezorglocatie. | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Cilinder en zuiger 60 mm (part number in title)"
+    },
+    {
+      "part_number": "11086402025",
+      "asin": "B09MRZ1DV6",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "404 7T Spur Ritzel Kupplungstrommel für Stihl 08S S10 07S Kettensäge ersetzen # 1108 640 2025",
+      "brand": "",
+      "brand_source": null,
+      "brand_evidence_status": "STORE_NAME_ONLY",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "11086402025",
+      "searched_part_number": "11086402025",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "Van het merk Mtanlo ist ein Lieferant von Gartengeräten und alle unsere Teile entsprechen strikt den OEM-Standards. Ob für Haus oder Garten, für Hobby oder Arbeit – unsere Produkte gewährleisten ihre Qualität und Haltbarkeit. Wir hören auf die Bedürfnisse und das Feedback unserer Kunden. Gebläse/Rasenmäher Ersatzteile heiße Produkte Kettensäge Schärfgerät Kupplungsbaugruppe Tankdeckel-Kit Zylinder-Kit Vergaser-Kit",
+      "bullets": [
+        "❶ Kupplungstrommel für Stihl 08S S10 07S Kettensäge.",
+        "❷ Teilung: .404, 7 Zähne",
+        "❸ Teilenummer für 1108 640 2025 ersetzen",
+        "❹ Paket enthalten: 1 x Kupplungstrommel.",
+        "❺ Bitte vergleichen Sie Ihr Originalmodell sorgfältig mit unseren Bildern und Produktdetails, um das Modell-Mismatch-Problem zu vermeiden. Weitere Fragen Bitte zögern Sie nicht, uns zu kontaktieren."
+      ],
+      "checked_at": "2026-11-17T18:04:21.246Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-17T18:04:21.246Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B09MRZ1DV6",
+      "shipping_checked_at": "2026-11-17T18:04:21.246Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase90",
+      "archive_path": "output/phase90/product_checks_amazon_de.json",
+      "independent_evidence_url": null,
+      "independent_evidence_title": null,
+      "independent_evidence_checked_at": null,
+      "independent_evidence_scope": null,
+      "priority": 6,
+      "shipping_evidence_description": "Bezorgen in Nederland",
+      "listing_observed_at": "2026-11-17T18:04:21.246Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase90",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-17T18:04:21.246Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase90/product_checks_amazon_de.json",
+            "checked_at": "2026-11-17T18:04:21.246Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "Bezorgen in Nederland"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Kettingwiel (part number in title)"
+    },
+    {
+      "part_number": "11086402025",
+      "asin": "B0B6H4DKXS",
+      "marketplace": "amazon.nl",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "404\"7T Clutch Drum Nadel -Lagerset for Stihl 0 8S S10 07s Kettensäge 1108 640 2025",
+      "brand": "Comcapy",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "11086402025",
+      "searched_part_number": "11086402025",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": ".404 \"7t koppelings drumnaallagerkit voor STIHL 0 8S S10 07S Kettingzaag 1108 640 2025 Voor stihl 0 8S S10 07S kettingzaag Vervangen OEM voor 1108 640 2025 Inclusief 1 x koppelingstrommel, 1 x koppelingsnaaldlager",
+      "bullets": [
+        "Voor stihl 0 8S S10 07S kettingzaag",
+        "Vervangen OEM voor 1108 640 2025",
+        "Inclusief 1 x koppelingstrommel, 1 x koppelingsnaaldlager"
+      ],
+      "checked_at": "2026-11-17T18:04:20.943Z",
+      "delivery_status": "UNKNOWN",
+      "delivery_evidence": "GRATIS bezorging 10 - 15 december. Gegevens | GRATIS bezorging 10 - 15 december. Gegevens | Bezorgen aan NL",
+      "delivery_reason": "NL_DESTINATION_NOT_EVIDENCED",
+      "delivery_destination_context": "MARKETPLACE_DEFAULT_ONLY",
+      "delivery_evidence_date": "2026-11-17T18:00:28.756Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": null,
+      "ships_to_de": null,
+      "shipping_evidence_url": null,
+      "shipping_checked_at": null,
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase90",
+      "archive_path": "output/phase90/product_checks_amazon_de.json",
+      "independent_evidence_url": null,
+      "independent_evidence_title": null,
+      "independent_evidence_checked_at": null,
+      "independent_evidence_scope": null,
+      "priority": 6,
+      "listing_observed_at": "2026-11-17T18:04:20.943Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase90",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-17T18:04:20.943Z"
+        },
+        "fields": [
+          {
+            "field": "product_title",
+            "source": "ARCHIVE_ASIN_OBSERVATION",
+            "archive": "output/phase90/product_checks_amazon_de.json",
+            "checked_at": "2026-11-17T18:04:20.943Z",
+            "reason": "SAME_ASIN_TITLE_NAMES_EXACT_PART_NUMBER"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Kettingwiel (part number in title)"
+    },
+    {
+      "part_number": "11080300402",
+      "asin": "B0GWVY23YK",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "Kurbelwelle und Lager passend for TS350 TS360 08S BT360 P835 Trennsägenteile 11080300402",
+      "brand": "JlbVcx",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "11080300402",
+      "searched_part_number": "11080300402",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "Verpackungsspezifikation: 1 Satz",
+      "bullets": [
+        "Installation: Direkter Ersatz für Verschleißteile",
+        "Leistung: Erhält eine konstante Stromversorgung",
+        "Anwendung: Power Cutter und Cutoff Säge Wartung",
+        "Design: Ausgewogene Komponenten reduzieren Vibrationen"
+      ],
+      "checked_at": "2026-11-17T18:04:15.410Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "€13 bezorging 11 - 18 december. Gegevens | €13 bezorging 11 - 18 december. Gegevens | Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-17T18:04:15.410Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B0GWVY23YK",
+      "shipping_checked_at": "2026-11-17T18:04:15.410Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase90",
+      "archive_path": "output/phase90/product_checks_amazon_de.json",
+      "independent_evidence_url": null,
+      "independent_evidence_title": null,
+      "independent_evidence_checked_at": null,
+      "independent_evidence_scope": null,
+      "priority": 6,
+      "shipping_evidence_description": "€13 bezorging 11 - 18 december. Gegevens | €13 bezorging 11 - 18 december. Gegevens | Bezorgen in Nederland",
+      "listing_observed_at": "2026-11-17T18:04:15.410Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase90",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-17T18:04:15.410Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase90/product_checks_amazon_de.json",
+            "checked_at": "2026-11-17T18:04:15.410Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€13 bezorging 11 - 18 december. Gegevens | €13 bezorging 11 - 18 december. Gegevens | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Krukas (part number in title)"
+    },
+    {
+      "part_number": "11080300402",
+      "asin": "B0H6H3K14F",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "WANGLCNSDB Rasenmäherteile Kurbelwellenlager passend Fit for Stihl TS350, TS360, 08S, BT360, P835 (ersetzt Teilenummer 11080300402). Ersatzteil Fit for Trennschleifer (TC).",
+      "brand": "WANGLCNSDO",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "11080300402",
+      "searched_part_number": "11080300402",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "Herkunft: Festlandchina Verpackungseinheit: 1 Set",
+      "bullets": [
+        "Modellnummer: Passend Fit For TS350 TS360 08S BT360 P835"
+      ],
+      "checked_at": "2026-11-17T18:04:12.939Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "GRATIS bezorging 12 - 19 december. Gegevens | GRATIS bezorging 12 - 19 december. Gegevens | Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-17T18:04:12.939Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B0H6H3K14F",
+      "shipping_checked_at": "2026-11-17T18:04:12.939Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase90",
+      "archive_path": "output/phase90/product_checks_amazon_de.json",
+      "independent_evidence_url": null,
+      "independent_evidence_title": null,
+      "independent_evidence_checked_at": null,
+      "independent_evidence_scope": null,
+      "priority": 6,
+      "shipping_evidence_description": "GRATIS bezorging 12 - 19 december. Gegevens | GRATIS bezorging 12 - 19 december. Gegevens | Bezorgen in Nederland",
+      "listing_observed_at": "2026-11-17T18:04:12.939Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase90",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-17T18:04:12.939Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase90/product_checks_amazon_de.json",
+            "checked_at": "2026-11-17T18:04:12.939Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "GRATIS bezorging 12 - 19 december. Gegevens | GRATIS bezorging 12 - 19 december. Gegevens | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Krukas (part number in title)"
+    },
+    {
+      "part_number": "11061602001",
+      "asin": "B07SW857PX",
+      "marketplace": "amazon.nl",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "ProPart Kupplungssatz für Motorsäge STIHL 070 090 ersetzt 1106 160 2001 und 11061602001",
+      "brand": "ProPart",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "11061602001",
+      "searched_part_number": "11061602001",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "Gloednieuwe Aftermarket OEM Spec Vervanging Koppeling Montage voor STIHL O70, O90 Kettingzaag. Vervangt Stihl OEM-onderdeelnummer(en): 1106 160 2001 en 11061602001.",
+      "bullets": [],
+      "checked_at": "2026-11-17T18:04:02.195Z",
+      "delivery_status": "UNKNOWN",
+      "delivery_evidence": "€ 8,68 bezorging 5 - 10 december. Gegevens | € 8,68 bezorging 5 - 10 december. Gegevens | Bezorgen aan NL",
+      "delivery_reason": "NL_DESTINATION_NOT_EVIDENCED",
+      "delivery_destination_context": "MARKETPLACE_DEFAULT_ONLY",
+      "delivery_evidence_date": "2026-11-17T18:00:17.285Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": null,
+      "ships_to_de": null,
+      "shipping_evidence_url": null,
+      "shipping_checked_at": null,
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase90",
+      "archive_path": "output/phase90/product_checks_amazon_de.json",
+      "independent_evidence_url": null,
+      "independent_evidence_title": null,
+      "independent_evidence_checked_at": null,
+      "independent_evidence_scope": null,
+      "priority": 6,
+      "listing_observed_at": "2026-11-17T18:04:02.195Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase90",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-17T18:04:02.195Z"
+        },
+        "fields": [
+          {
+            "field": "product_title",
+            "source": "ARCHIVE_ASIN_OBSERVATION",
+            "archive": "output/phase90/product_checks_amazon_de.json",
+            "checked_at": "2026-11-17T18:04:02.195Z",
+            "reason": "SAME_ASIN_TITLE_NAMES_EXACT_PART_NUMBER"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Koppeling (part number in title)"
+    },
+    {
+      "part_number": "11061602001",
+      "asin": "B07SW857PX",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "ProPart Kupplungssatz für Motorsäge STIHL 070 090 ersetzt 1106 160 2001 und 11061602001",
+      "brand": "ProPart",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "11061602001",
+      "searched_part_number": "11061602001",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "Ersatz-Kupplungseinheit für STIHL O70, O90 Kettensäge. Ersetzt Stihl OEM-Teilenummer: 1106 160 2001 und 11061602001.",
+      "bullets": [
+        "Hochwertiges Ersatzprodukt; entspricht oder übertrifft OEM-Spezifikationen",
+        "Aftermarket Stihl Ersatz-Kupplungseinheit",
+        "Versand aus den USA",
+        "Passend für Stihl Modelle: Stihl 070, 090 Kettensägen.",
+        "Ersetzt Stihl OEM-Teilenummer: 1106 160 2001 und 11061602001."
+      ],
+      "checked_at": "2026-11-17T18:04:02.195Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "€ 13,44 bezorging 26 november - 12 december. Gegevens | € 13,44 bezorging 26 november - 12 december. Gegevens | Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-17T18:04:02.195Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B07SW857PX",
+      "shipping_checked_at": "2026-11-17T18:04:02.195Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase90",
+      "archive_path": "output/phase90/product_checks_amazon_de.json",
+      "independent_evidence_url": null,
+      "independent_evidence_title": null,
+      "independent_evidence_checked_at": null,
+      "independent_evidence_scope": null,
+      "priority": 6,
+      "shipping_evidence_description": "€ 13,44 bezorging 26 november - 12 december. Gegevens | € 13,44 bezorging 26 november - 12 december. Gegevens | Bezorgen in Nederland",
+      "listing_observed_at": "2026-11-17T18:04:02.195Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase90",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-17T18:04:02.195Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase90/product_checks_amazon_de.json",
+            "checked_at": "2026-11-17T18:04:02.195Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€ 13,44 bezorging 26 november - 12 december. Gegevens | € 13,44 bezorging 26 november - 12 december. Gegevens | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Koppeling (part number in title)"
+    },
+    {
+      "part_number": "11061602001",
+      "asin": "B092MJ7KLH",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "Kupplungsbaugruppe für Stihl 070 090 Kettensäge 1106 160 2001",
+      "brand": "HUYUR",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "11061602001",
+      "searched_part_number": "11061602001",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "Huyur Kupplungseinheit für Stihl 070 090 Kettensäge 1106 160 2001",
+      "bullets": [
+        "Passend für Stihl: 070, 090",
+        "Ersatz für Stihl-Teilenummer: 1106 160 2001",
+        "Lieferumfang: 1 x Kupplungsmontage",
+        "Kein Original-Ersatzteil",
+        "Die Modellnummer dient nur als Referenz. Bitte überprüfen Sie das Aussehen des Artikels sorgfältig, bevor Sie bestellen"
+      ],
+      "checked_at": "2026-11-17T18:04:00.807Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "€ 8,01 bezorging 28 november - 15 december. Gegevens | € 8,01 bezorging 28 november - 15 december. Gegevens | Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-17T18:04:00.807Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B092MJ7KLH",
+      "shipping_checked_at": "2026-11-17T18:04:00.807Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase90",
+      "archive_path": "output/phase90/product_checks_amazon_de.json",
+      "independent_evidence_url": null,
+      "independent_evidence_title": null,
+      "independent_evidence_checked_at": null,
+      "independent_evidence_scope": null,
+      "priority": 6,
+      "shipping_evidence_description": "€ 8,01 bezorging 28 november - 15 december. Gegevens | € 8,01 bezorging 28 november - 15 december. Gegevens | Bezorgen in Nederland",
+      "listing_observed_at": "2026-11-17T18:04:00.807Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase90",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-17T18:04:00.807Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase90/product_checks_amazon_de.json",
+            "checked_at": "2026-11-17T18:04:00.807Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€ 8,01 bezorging 28 november - 15 december. Gegevens | € 8,01 bezorging 28 november - 15 december. Gegevens | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Koppeling (part number in title)"
+    },
+    {
+      "part_number": "11061602001",
+      "asin": "B08P3SCM1F",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "Cancanle Kupplungsersatz für Stihl Kettensäge 070 090 Teilenummer 1106 160 2001",
+      "brand": "",
+      "brand_source": null,
+      "brand_evidence_status": "STORE_NAME_ONLY",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "11061602001",
+      "searched_part_number": "11061602001",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "Passend für Stihl 070 090 Kettensäge. Ersetzt Teilenummer: 1106 160 2001. Lieferumfang: 1 x Kupplungsmontage.",
+      "bullets": [
+        "Passend für Stihl 070 090 Kettensäge.",
+        "Ersetzt Teilenummer: 1106 160 2001.",
+        "Lieferumfang: 1 x Kupplungsmontage."
+      ],
+      "checked_at": "2026-11-17T18:03:59.620Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "€ 11,79 bezorging 30 november - 16 december. Gegevens | € 11,79 bezorging 30 november - 16 december. Gegevens | Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-17T18:03:59.620Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B08P3SCM1F",
+      "shipping_checked_at": "2026-11-17T18:03:59.620Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase90",
+      "archive_path": "output/phase90/product_checks_amazon_de.json",
+      "independent_evidence_url": null,
+      "independent_evidence_title": null,
+      "independent_evidence_checked_at": null,
+      "independent_evidence_scope": null,
+      "priority": 6,
+      "shipping_evidence_description": "€ 11,79 bezorging 30 november - 16 december. Gegevens | € 11,79 bezorging 30 november - 16 december. Gegevens | Bezorgen in Nederland",
+      "listing_observed_at": "2026-11-17T18:03:59.620Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase90",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-17T18:03:59.620Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase90/product_checks_amazon_de.json",
+            "checked_at": "2026-11-17T18:03:59.620Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€ 11,79 bezorging 30 november - 16 december. Gegevens | € 11,79 bezorging 30 november - 16 december. Gegevens | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Koppeling (part number in title)"
+    },
+    {
+      "part_number": "11060802802",
+      "asin": "B079KQK2W5",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "ITACO Recoil Rewind Stater Pull Fan Gehäuse Baugruppe 1106 080 2802 Kompatibel mit STIHL Kettensäge 070 090 AV Gas Motor Motor",
+      "brand": "ITACO",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "11060802802",
+      "searched_part_number": "11060802802",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "Stihl onderdeelnummer: #1106 080 2802",
+      "bullets": [
+        "Aftermarket merk: yamasco",
+        "Fits stihl 070, 090, 070 090 AV Chainsaw modellen.",
+        "Replace stihl Part Number: # 1106 080 2802",
+        "Verwachte levertijd uit Singapore: 7 – 16 werkdagen"
+      ],
+      "checked_at": "2026-11-17T18:03:57.998Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "€ 10,27 bezorging 27 november - 14 december. Gegevens Of snelste bezorging 21 - 23 november. Gegevens | € 10,27 bezorging 27 november - 14 december. Gegevens Of snelste bezorging 21 - 23 november. Gegevens | Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-17T18:03:57.998Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B079KQK2W5",
+      "shipping_checked_at": "2026-11-17T18:03:57.998Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase90",
+      "archive_path": "output/phase90/product_checks_amazon_de.json",
+      "independent_evidence_url": null,
+      "independent_evidence_title": null,
+      "independent_evidence_checked_at": null,
+      "independent_evidence_scope": null,
+      "priority": 6,
+      "shipping_evidence_description": "€ 10,27 bezorging 27 november - 14 december. Gegevens Of snelste bezorging 21 - 23 november. Gegevens | € 10,27 bezorging 27 november - 14 december. Gegevens Of snelste bezorging 21 - 23 november. Gegevens | Bezorgen in Nederland",
+      "listing_observed_at": "2026-11-17T18:03:57.998Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase90",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-17T18:03:57.998Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase90/product_checks_amazon_de.json",
+            "checked_at": "2026-11-17T18:03:57.998Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€ 10,27 bezorging 27 november - 14 december. Gegevens Of snelste bezorging 21 - 23 november. Gegevens | € 10,27 bezorging 27 november - 14 december. Gegevens Of snelste bezorging 21 - 23 november. Gegevens | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Ventilatorkap met repeteerstarter (part number in title)"
+    },
+    {
+      "part_number": "11060802802",
+      "asin": "B07CJW94WR",
+      "marketplace": "amazon.nl",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "Recoil Rücklauf Pull Start Starter Ersatz für Stihl 070 090 090 AV OEM # 1106 080 2802",
+      "brand": "QHALEN",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "11060802802",
+      "searched_part_number": "11060802802",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "Grootte: als afbeelding Pasvorm: STIHL 070 090 090AV kettingzagen MPN:11060802802 Pakket bevat: 1* Recoil pull start Gewicht £ºOngeveer 390g opmerking: Gelieve zorgvuldig te controleren de goederen verschijning, grootte, vorm en dan uw originele goederen alvorens te bestellen, dank u.",
+      "bullets": [
+        "▼ Past voor Stihl 070, 090, 090AV",
+        "▼ Vervangen OEM #: 1106 080 2802",
+        "▼ Pakket bevat: 1 x Recoil Starter",
+        "▼ Eenvoudig te installeren, gemakkelijk te starten, trekkoord gemakkelijk in te trekken, met geringe geluidssterkte en stabiele prestaties",
+        "▼ Opmerking: vergelijk het met uw originele onderdelen voordat u het bestelt om te zien of het in uw originele kettingzaag past."
+      ],
+      "checked_at": "2026-11-17T18:03:57.006Z",
+      "delivery_status": "UNKNOWN",
+      "delivery_evidence": "€ 3,81 bezorging 3 - 8 december. Gegevens | € 3,81 bezorging 3 - 8 december. Gegevens | Bezorgen aan NL",
+      "delivery_reason": "NL_DESTINATION_NOT_EVIDENCED",
+      "delivery_destination_context": "MARKETPLACE_DEFAULT_ONLY",
+      "delivery_evidence_date": "2026-11-17T18:00:14.566Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": null,
+      "ships_to_de": null,
+      "shipping_evidence_url": null,
+      "shipping_checked_at": null,
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase90",
+      "archive_path": "output/phase90/product_checks_amazon_de.json",
+      "independent_evidence_url": null,
+      "independent_evidence_title": null,
+      "independent_evidence_checked_at": null,
+      "independent_evidence_scope": null,
+      "priority": 6,
+      "listing_observed_at": "2026-11-17T18:03:57.006Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase90",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-17T18:03:57.006Z"
+        },
+        "fields": [
+          {
+            "field": "product_title",
+            "source": "ARCHIVE_ASIN_OBSERVATION",
+            "archive": "output/phase90/product_checks_amazon_de.json",
+            "checked_at": "2026-11-17T18:03:57.006Z",
+            "reason": "SAME_ASIN_TITLE_NAMES_EXACT_PART_NUMBER"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Ventilatorkap met repeteerstarter (part number in title)"
+    },
+    {
+      "part_number": "11060802802",
+      "asin": "B07CJW94WR",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "Recoil Rücklauf Pull Start Starter Ersatz für Stihl 070 090 090 AV OEM # 1106 080 2802",
+      "brand": "QHALEN",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "11060802802",
+      "searched_part_number": "11060802802",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "Größe: als Bild passend für: STIHL Motorsägen 070 090 090 AV MPN: 11060802802 Paket inklusive: 1 x Recoil Seilzugstart Gewicht £ ºabout 390 g Hinweis: Bitte überprüfen Sie sorgfältig die Ware sein Aussehen, Form, Größe und vergleichen Sie Ihre Original ware vor der Bestellung, Vielen Dank.",
+      "bullets": [
+        "Neue High Quality Ersatz Recoil Pull Starter",
+        "Recoil Aufwicklung Pull Start Starter für Stihl 070 090 090 AV OEM # 1106 080 2802",
+        "Bitte überprüfen Sie die Bilder, Größe und OEM-für Kompatibilität, bevor Sie es kaufen",
+        "Wir bieten 100% perfekte Fragen Kundenservice, bitte kontaktieren Sie uns frei, wenn es ¡¯ s",
+        "Paket enthalten: 1 x Recoil Starter"
+      ],
+      "checked_at": "2026-11-17T18:03:57.006Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "€ 8,04 bezorging 28 november - 15 december. Gegevens | € 8,04 bezorging 28 november - 15 december. Gegevens | Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-17T18:03:57.006Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B07CJW94WR",
+      "shipping_checked_at": "2026-11-17T18:03:57.006Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase90",
+      "archive_path": "output/phase90/product_checks_amazon_de.json",
+      "independent_evidence_url": null,
+      "independent_evidence_title": null,
+      "independent_evidence_checked_at": null,
+      "independent_evidence_scope": null,
+      "priority": 6,
+      "shipping_evidence_description": "€ 8,04 bezorging 28 november - 15 december. Gegevens | € 8,04 bezorging 28 november - 15 december. Gegevens | Bezorgen in Nederland",
+      "listing_observed_at": "2026-11-17T18:03:57.006Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase90",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-17T18:03:57.006Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase90/product_checks_amazon_de.json",
+            "checked_at": "2026-11-17T18:03:57.006Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€ 8,04 bezorging 28 november - 15 december. Gegevens | € 8,04 bezorging 28 november - 15 december. Gegevens | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Ventilatorkap met repeteerstarter (part number in title)"
+    }
+  ]
+}

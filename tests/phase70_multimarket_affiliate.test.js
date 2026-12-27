@@ -452,28 +452,36 @@ test('Phase 70A: 10. SHIPPING_UNKNOWN never renders direct German CTA button', (
   assert.equal(leakedUnknown.length, 0, 'SHIPPING_UNKNOWN German offer must not be returned as commercial offer');
 });
 
-test('Phase 70A: 11. DOES_NOT_SHIP_TO_NL blocks direct German CTA button', () => {
+test('Phase 70A & Wave 10T: 11. DOES_NOT_SHIP_TO_NL blocks the Dutch market but not the German local marketplace', () => {
   const registry = new VerifiedOfferRegistry({ productionActivationAllowed: true });
   registry.importRegistry(registryDoc);
 
-  // Phase DE-10: the blocked offer is one without its own German delivery proof
-  // (1123 120 1613, B00LAHKSDQ). An offer with confirmed German delivery keeps
-  // its German status when the Dutch answer is negative.
+  // Wave 10T — LOCAL_MARKETPLACE_DEFAULT: there is no German refusal on this
+  // offer, so the Dutch cross-border refusal does not block the German market.
   registry.setShippingStatus('11231201613', 'amazon.de', 'B00LAHKSDQ', 'DOES_NOT_SHIP_TO_NL');
   const blockedOffer = registry.getOffer('11231201613', 'amazon.de', 'B00LAHKSDQ');
   assert.equal(blockedOffer.shipping_to_nl_status, 'DOES_NOT_SHIP_TO_NL');
   assert.equal(blockedOffer.status, 'VERIFIED');
 
-  // getActiveOffer for DE must return null for this ASIN
+  // The Dutch market path must never return this German ASIN.
   assert.equal(registry.getActiveOffer('11231201613', 'amazon.de', 'B00LAHKSDQ'), null);
+  assert.equal(registry.getActiveOffers('11231201613')
+    .filter(o => o.marketplace === 'amazon.de' && o.asin === 'B00LAHKSDQ').length, 0);
 
-  // Attempting to activate it must fail with error
-  const actRes = registry.activateOffer('11231201613', 'Force activate', {
+  // Activation succeeds for Germany without inventing a German proof.
+  const actRes = registry.activateOffer('11231201613', 'Activate for local German marketplace', {
     marketplace: 'amazon.de',
     asin: 'B00LAHKSDQ'
   });
-  assert.equal(actRes.success, false);
-  assert.ok(actRes.errors.some(e => e.includes('shipping_to_nl_status is "DOES_NOT_SHIP_TO_NL"')));
+  assert.equal(actRes.success, true, actRes.errors.join('; '));
+  assert.equal(actRes.offer.status, 'ACTIVE');
+  assert.equal(actRes.offer.ships_to_de, null);
+
+  // The German market path returns it on the local marketplace rule.
+  const deOffers = registry.getActiveOffersForMarket('11231201613', 'DE')
+    .filter(o => o.asin === 'B00LAHKSDQ');
+  assert.equal(deOffers.length, 1);
+  assert.equal(deOffers[0].delivery_basis, 'LOCAL_MARKETPLACE_DEFAULT');
 });
 
 test('Phase 70A: 12. SHIPS_TO_NL_CONFIRMED allows direct German CTA button', () => {
@@ -607,14 +615,18 @@ test('Phase 70A: 16. Independent shipping status toggle & automatic demotion on 
   assert.ok(initial !== null);
   assert.equal(initial.status, 'ACTIVE');
 
-  // Demote shipping to SHIPPING_UNKNOWN via setShippingStatus
+  // Wave 10T — LOCAL_MARKETPLACE_DEFAULT: an NL rollback does not demote a
+  // German offer, because amazon.de stays deliverable in Germany by default.
   const toggleRes = registry.setShippingStatus(partNumber, 'amazon.de', asin, 'SHIPPING_UNKNOWN');
   assert.equal(toggleRes.success, true);
   assert.equal(toggleRes.offer.shipping_to_nl_status, 'SHIPPING_UNKNOWN');
-  assert.equal(toggleRes.offer.status, 'VERIFIED', 'Active offer must automatically be demoted to VERIFIED when shipping is rolled back');
+  assert.equal(toggleRes.offer.status, 'ACTIVE', 'the German local marketplace default keeps the offer active');
 
-  // getActiveOffer now returns null
+  // The Dutch cross-border path no longer returns it; the German path still does.
   assert.equal(registry.getActiveOffer(partNumber, 'amazon.de', asin), null);
+  const deActive = registry.getActiveOffersForMarket(partNumber, 'DE').find(o => o.asin === asin);
+  assert.ok(deActive);
+  assert.equal(deActive.delivery_basis, 'LOCAL_MARKETPLACE_DEFAULT');
 
   // Restore confirmed shipping with evidence
   const restoreRes = registry.setShippingStatus(partNumber, 'amazon.de', asin, 'SHIPS_TO_NL_CONFIRMED', {
@@ -643,15 +655,42 @@ test('Phase 70A: 17. New German records without verifiable shipping evidence can
     part_number: '11231200605',
     asin: 'B00TEST123',
     marketplace: 'amazon.de',
-    product_title: 'Sägenspezi Test Part',
+    affiliate_tag: 'srihldecode00-21',
+    direct_affiliate_url: 'https://www.amazon.de/dp/B00TEST123?tag=srihldecode00-21',
+    product_title: 'Sägenspezi Test Part passend für Stihl 1123 120 0605',
     manufacturer: 'Sägenspezi',
     brand: 'Sägenspezi',
     oem_brand_classification: 'MANUFACTURER_AFTERMARKET',
     evidence_classification: 'AMAZON_LISTING_COMPATIBLE',
-    compatibility_proof: 'passend für Stihl MS 250',
-    asin_product_identity_proof: 'Amazon.de Test Listing',
-    independent_evidence_url: 'https://www.amazon.de/dp/B00TEST123',
-    verification_date: '2026-11-09',
+    evidence_route: 'AMAZON_LISTING_COMPATIBLE',
+    listing_url: 'https://www.amazon.de/dp/B00TEST123',
+    listing_observed_at: '2026-12-20T10:00:00.000Z',
+    listing_part_number_source: 'TITLE',
+    listing_part_number_observed_text: '1123 120 0605',
+    listing_product_type_source: 'TITLE',
+    manufacturer_part_number: '1123 120 0605',
+    compatibility_proof: 'passend für Stihl MS 250 1123 120 0605',
+    asin_product_identity_proof: 'Amazon.de Test Listing 1123 120 0605',
+    independent_evidence_url: 'https://www.example-parts.de/stihl-1123-120-0605',
+    independent_evidence_scope: 'ASIN_PART_RELATION',
+    independent_evidence_checked_at: '2026-12-20T10:00:00.000Z',
+    verifiable_evidence_sources: [
+      {
+        type: 'AMAZON_PRODUCT_PAGE',
+        url: 'https://www.amazon.de/dp/B00TEST123',
+        title: 'Sägenspezi Test Part',
+        claim: 'De amazon.de-vermelding B00TEST123 noemt 1123 120 0605.',
+        retrieved_at: '2026-12-20T10:00:00.000Z'
+      },
+      {
+        type: 'INDEPENDENT_DEALER_CATALOG',
+        url: 'https://www.example-parts.de/stihl-1123-120-0605',
+        title: 'Independent parts catalog',
+        claim: 'Catalogus noemt ASIN B00TEST123 voor 1123 120 0605.',
+        retrieved_at: '2026-12-20T10:00:00.000Z'
+      }
+    ],
+    verification_date: new Date().toISOString().slice(0, 10),
     status: 'ACTIVE',
     // Deliberately claim confirmed shipping WITHOUT evidence:
     shipping_to_nl_status: 'SHIPS_TO_NL_CONFIRMED'
@@ -662,12 +701,29 @@ test('Phase 70A: 17. New German records without verifiable shipping evidence can
   assert.equal(regRes.success, false);
   assert.ok(regRes.errors.some(e => e.includes('Cannot register German offer as SHIPS_TO_NL_CONFIRMED without verifiable shipping evidence')));
 
-  // Must reject registering as ACTIVE when shipping_to_nl_status is SHIPPING_UNKNOWN
+  // Wave 10T — LOCAL_MARKETPLACE_DEFAULT: a German offer with NL status
+  // SHIPPING_UNKNOWN may be ACTIVE for Germany without a separate proof; the
+  // local default never invents a German proof, status or date.
   const unknownActiveCandidate = {
     ...invalidGermanCandidate,
     shipping_to_nl_status: 'SHIPPING_UNKNOWN'
   };
   const regResUnknown = registry.registerOffer(unknownActiveCandidate);
-  assert.equal(regResUnknown.success, false);
-  assert.ok(regResUnknown.errors.some(e => e.includes('Cannot register German offer as ACTIVE: shipping_to_nl_status is "SHIPPING_UNKNOWN"')));
+  assert.equal(regResUnknown.success, true, regResUnknown.errors.join('; '));
+  assert.equal(regResUnknown.offer.status, 'ACTIVE');
+  assert.equal(regResUnknown.offer.ships_to_de, null);
+  assert.equal(regResUnknown.offer.last_shipping_verified_de, null);
+  assert.ok(!regResUnknown.offer.shipping_status_de, 'no fictional German shipping status');
+  assert.equal(regResUnknown.offer.delivery_basis_de, 'LOCAL_MARKETPLACE_DEFAULT');
+
+  // A proven German refusal still blocks ACTIVE when NL is also unproven.
+  const refusedActiveCandidate = {
+    ...invalidGermanCandidate,
+    shipping_to_nl_status: 'SHIPPING_UNKNOWN',
+    ships_to_de: false,
+    shipping_status_de: 'DOES_NOT_SHIP_TO_DE'
+  };
+  const regResRefused = registry.registerOffer(refusedActiveCandidate);
+  assert.equal(regResRefused.success, false);
+  assert.ok(regResRefused.errors.some(e => e.includes('Cannot register German offer as ACTIVE')));
 });

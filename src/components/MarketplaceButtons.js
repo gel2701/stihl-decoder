@@ -118,9 +118,23 @@ function renderSingleButton(offer, ctx, tier = 'primary', offerPosition = 1) {
   const amazonDestinationNote = isGerman
     ? 'Amazon kann ggf. den lokalen Shop bestimmen'
     : 'Amazon kan de uiteindelijke winkel bepalen';
+  // Wave 10T — Amazon Local Delivery First. A German direct offer that rests
+  // only on the local-marketplace rule (amazon.de in DE, no recorded proof)
+  // never carries a "Lieferung bestätigt" claim. A recorded proof keeps the
+  // existing wording; a Dutch amazon.de offer on the NL page is cross-border
+  // and shown only with its recorded NL proof.
+  const germanLocalDefaultOnly = isDirect && isGerman && isGermanMarketplace && (
+    offer.local_marketplace_default === true
+    || offer.delivery_basis === 'LOCAL_MARKETPLACE_DEFAULT'
+    || (offer.delivery_basis !== 'ACTUAL_DELIVERY_EVIDENCE'
+      && !(offer.ships_to_de === true && Boolean(offer.last_shipping_verified_de || offer.shipping_evidence_de || offer.shipping_evidence_description)))
+  );
+  const germanOfferTitle = germanLocalDefaultOnly
+    ? `${label} (über den deutschen Marktplatz; Lieferung innerhalb Deutschlands); ${amazonDestinationNote}`
+    : `${label} (über den deutschen Marktplatz, Lieferung nach Deutschland bestätigt; ${amazonDestinationNote})`;
   const title = isGerman
     ? (isDirect
-      ? `${label} (${isGermanMarketplace ? `über den deutschen Marktplatz, Lieferung nach Deutschland bestätigt; ${amazonDestinationNote}` : (offer.marketplace || provider)})`
+      ? (isGermanMarketplace ? germanOfferTitle : `${label} (${offer.marketplace || provider})`)
       : `${label} — Suchanfrage (${offer.marketplace || provider} — kein vorab bestätigtes Angebot)`)
     : (isDirect
       ? `${label} (${isGermanMarketplace ? `via Duitse marketplace, verzending naar NL; ${amazonDestinationNote}` : (offer.marketplace || provider)})`

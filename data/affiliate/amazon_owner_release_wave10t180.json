@@ -1,0 +1,1233 @@
+{
+  "schema_version": "1.0.0",
+  "phase": "WAVE10T",
+  "approval_id": "WAVE10T-OWNER-RELEASE-2026-12-27-R180",
+  "released_by": "Wave 10T — Amazon Mass Activation & German Delivery Recovery",
+  "released_at": "2026-12-27T12:36:36.262Z",
+  "instruction": "Bounded owner release of max 15 candidates from the full evidence archive under the owner policy Amazon Local Delivery First (LOCAL_MARKETPLACE_DEFAULT). Every candidate is re-evaluated by the central evaluateAmazonCandidate() and runReleasedActivation() at apply time; full archive source fields are preserved.",
+  "policy": "AMAZON_LOCAL_DELIVERY_FIRST_LOCAL_MARKETPLACE_DEFAULT",
+  "delivery_policy_version": "WAVE10T-LOCAL-MARKETPLACE-FIRST-2026-12-27",
+  "evidence_rules_version": "PHASE116-2026-12-14",
+  "matching_policy_version": "WAVE10R-PRACTICAL-MATCHING-V2",
+  "max_candidates": 15,
+  "selection_summary": {
+    "candidates": 15,
+    "categories": {
+      "EXTRA_OFFER": 15
+    }
+  },
+  "candidates": [
+    {
+      "part_number": "11236402003",
+      "asin": "B0CMPRYTXH",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "2 Set Kettensägen-Ritzel Kupplungstrommel Kit, 3/8\" 6 Zähne Ritzel für STIHL 017 018 021 023 025 MS170 MS180 MS210 MS230 MS250, 1123 640 2003",
+      "brand": "Verdant Touch",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "11236402003",
+      "searched_part_number": "11236402003",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "Besonderheiten: 1. Hochwertiges Kettensägen-Kupplungstrommel-Ritzel-Unterlegscheiben, E-Clip-Kit, einfach zu installieren und zu verwenden. 2. Perfekt passend für STIHL 017 018 021 023 025 MS170 MS180 MS210 MS230 MS250 1123 640 2003 Kettensäge 3. Hohe Genauigkeit, kann die alten oder beschädigten Teile direkt ersetzen und die Lebensdauer verbessern. 4. Aus Zinklegierung, hohe Härte, stark und langlebig, verschleißfest. 5. Strenge Qualitätskontrollstandards, exquisite Verarbeitung, kann hoch mit der Erstausrüstung abgestimmt werden. Spezifikation: Zustand: 100% nagelneu Artikeltyp: Kettensägenkupplung. Material: Zinklegierung. Farbe: wie abgebildet. 【Fitment】Fit für STIHL 017 018 021 023 025 MS170 MS180 MS210 MS230 MS250 1123 640 2003 Gewicht: ca. 200 g / 7.1oz. Paketliste: 2 x Satz Kettens",
+      "bullets": [
+        "Hochwertiges Kettensägen-Kupplungstrommel-Ritzelscheibe E-Clip-Kit für einfache Installation und Verwendung.",
+        "Perfekt geeignet für STIHL 017 018 021 023 025 MS170 MS180 MS210 MS230 MS250 1123 640 2003 Kettensägenmodelle.",
+        "Hohe Genauigkeit sorgt für den direkten Austausch alter oder beschädigter Teile, wodurch die Gesamtlebensdauer verbessert wird.",
+        "Hergestellt aus strapazierfähigem Zinklegierungsmaterial, bietet hohe Härte und Verschleißfestigkeit.",
+        "Exquisite Verarbeitung und strenge Qualitätskontrollstandards sorgen für eine perfekte Übereinstimmung mit der Erstausrüstung."
+      ],
+      "checked_at": "2026-11-17T12:01:54.467Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "€ 6,99 bezorging zaterdag, 21 november Of snelste bezorging vrijdag, 20 november. Bestel binnen 6 u 28 m | € 6,99 bezorging zaterdag, 21 november Of snelste bezorging vrijdag, 20 november. Bestel binnen 6 u 28 m | Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-17T12:01:54.467Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B0CMPRYTXH",
+      "shipping_checked_at": "2026-11-17T12:01:54.467Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase89",
+      "archive_path": "output/phase89/product_checks_amazon_de.json",
+      "independent_evidence_url": null,
+      "independent_evidence_title": null,
+      "independent_evidence_checked_at": null,
+      "independent_evidence_scope": null,
+      "priority": 6,
+      "shipping_evidence_description": "€ 6,99 bezorging zaterdag, 21 november Of snelste bezorging vrijdag, 20 november. Bestel binnen 6 u 28 m | € 6,99 bezorging zaterdag, 21 november Of snelste bezorging vrijdag, 20 november. Bestel binnen 6 u 28 m | Bezorgen in Nederland",
+      "listing_observed_at": "2026-11-17T12:01:54.467Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase89",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-17T12:01:54.467Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase89/product_checks_amazon_de.json",
+            "checked_at": "2026-11-17T12:01:54.467Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€ 6,99 bezorging zaterdag, 21 november Of snelste bezorging vrijdag, 20 november. Bestel binnen 6 u 28 m | € 6,99 bezorging zaterdag, 21 november Of snelste bezorging vrijdag, 20 november. Bestel binnen 6 u 28 m | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Kettingwiel 3/8'' Picco 6T (part number in title)"
+    },
+    {
+      "part_number": "42821418600",
+      "asin": "B0HHWY3FDR",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "Schwarzer Kunststoffschlauch für 4282 141 8600 Blasgeräte",
+      "brand": "",
+      "brand_source": null,
+      "brand_evidence_status": "STORE_NAME_ONLY",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "42821418600",
+      "searched_part_number": "42821418600",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "Eigenschaften: * Konstruktion: Für Impulsschlauch BR500 BR550 BR600 BR700 ist gebaut, um Hochdruckbedingungen standzuhalten, eine lang anhaltende Leistung in anspruchsvollen Umgebungen. * Kompatibilität: Dieser Schlauch ist so konzipiert, dass er 4282 141 8600 42821418600 4282-141-8600 mit verschiedenen Maschinenmodellen kompatibel ist und eine hervorragende Anpassungsfähigkeit für verschiedene Anwendungen und eine nahtlose Integration bietet. * Optimale Durchflusseffizienz: Dieser Schlauch wurde für hohe Durchflussraten entwickelt und minimiert Druckabfälle, erleichtert die effiziente Übertragung und verbessert die allgemeine Betriebseffektivität. * Temperaturbeständigkeit: Der Schlauch kann extremen Temperaturschwankungen standhalten und gewährleistet eine zuverlässige Leistung sowohl be",
+      "bullets": [
+        "Maximale Haltbarkeit: Dieser Impulsschlauch ist speziell für hohe Druckbedingungen konstruiert und bietet eine langanhaltende Leistung selbst in anspruchsvollen Umgebungen wie der professionellen Gartenpflege.",
+        "Perfekte Kompatibilität: Entwickelt als passgenaues Ersatzteil für die Modelle BR500, BR550, BR600 und BR700 sowie die Teilenummern 4282 141 8600, gewährleistet er eine nahtlose Integration ohne Modifikationen.",
+        "Optimierte Effizienz: Der Schlauch engineered für hohe Durchflussraten minimiert Druckverluste und sorgt so für einen effizienten Lufttransfer, was die Gesamtleistung Ihres Laubbläsers spürbar verbessert.",
+        "Wetterbeständigkeit: Dank seiner Fähigkeit, extremen Temperaturschwankungen standzuhalten, bleibt der Schlauch sowohl bei großer Hitze als auch bei Kälte flexibel und funktionstüchtig.",
+        "Einfache Montage: Mit benutzerfreundlichen Anschlüssen ausgestattet, ermöglicht dieser schwarze Kunststoffschlauch eine schnelle Installation, minimiert Ausfallzeiten und ist ."
+      ],
+      "checked_at": "2026-11-17T12:01:39.771Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "€ 7,93 bezorging 5 - 22 december. Gegevens | € 7,93 bezorging 5 - 22 december. Gegevens | Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-17T12:01:39.771Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B0HHWY3FDR",
+      "shipping_checked_at": "2026-11-17T12:01:39.771Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase89",
+      "archive_path": "output/phase89/product_checks_amazon_de.json",
+      "independent_evidence_url": null,
+      "independent_evidence_title": null,
+      "independent_evidence_checked_at": null,
+      "independent_evidence_scope": null,
+      "priority": 6,
+      "shipping_evidence_description": "€ 7,93 bezorging 5 - 22 december. Gegevens | € 7,93 bezorging 5 - 22 december. Gegevens | Bezorgen in Nederland",
+      "listing_observed_at": "2026-11-17T12:01:39.771Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase89",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-17T12:01:39.771Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase89/product_checks_amazon_de.json",
+            "checked_at": "2026-11-17T12:01:39.771Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€ 7,93 bezorging 5 - 22 december. Gegevens | € 7,93 bezorging 5 - 22 december. Gegevens | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Slang (part number in title)"
+    },
+    {
+      "part_number": "42821418600",
+      "asin": "B0HLPVYN2H",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "Impulsleitung für Rucksackgebläse 4282 141 8600, Kunststoff, Schwarz",
+      "brand": "ComfyHarbor",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "42821418600",
+      "searched_part_number": "42821418600",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "Merkmal: *Konstruktion: für Impulsschlauch BR500 BR550 BR600 BR700 ist gebaut, um Hochdruckbedingungen standzuhalten, eine Leistung in anspruchsvollen Umgebungen. *Kompatibilität: Dieser Schlauch ist so konzipiert, dass er 4282 141 8600 42821418600 4282-141-8600 kompatibel mit verschiedenen Maschinenmodellen ist, bietet Anpassungsfähigkeit für verschiedene Anwendungen und nahtlose Integration. * Optimale Durchflusseffizienz: Entwickelt für hohe Durchflussraten, minimiert dieser Schlauch Druckabfälle, erleichtert eine effiziente Übertragung und verbessert die allgemeine Betriebseffizienz. * Temperaturbeständigkeit: Der Schlauch ist in der Lage, extremen Temperaturschwankungen standzuhalten, sorgt für zuverlässige Leistung sowohl bei heißen als auch kalten Bedingungen, wodurch er für eine Vi",
+      "bullets": [
+        "Für perfekte Kompatibilität: Speziell für BR500, BR550, BR600 und BR700 Rucksack-Laubbläser entwickelt, ersetzt OEM-Teil 4282 141 8600 für nahtlose Integration.",
+        "Hochleistungsmaterial: Hergestellt aus hochwertigem schwarzem Kunststoff, der hohen Druckbedingungen und extremen Temperaturschwankungen standhält und für zuverlässige Haltbarkeit sorgt.",
+        "Optimale Durchflusseffizienz: Entwickelt, um Druckabfälle zu minimieren und hohe Durchflussraten zu gewährleisten, was die allgemeine Betriebseffizienz und Leistung Ihres Gebläses verbessert.",
+        "Einfacher Installationsprozess: Verfügt über benutzerfreundliche Verbindungen, die den Austauschprozess vereinfachen, eine schnelle Einrichtung ermöglichen und Projektausfallzeiten minimieren.",
+        "Wesentliche Reparaturkomponente: Ideal für die Wartung von Gartengeräten wie Laubbläsern und Kettensägen; sorgt für eine stabile Kraftstoffzufuhr und verhindert das Abstehen des Motors während des Gebrauchs."
+      ],
+      "checked_at": "2026-11-17T12:01:37.739Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "€ 14,66 bezorging 30 november - 16 december. Gegevens | € 14,66 bezorging 30 november - 16 december. Gegevens | Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-17T12:01:37.739Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B0HLPVYN2H",
+      "shipping_checked_at": "2026-11-17T12:01:37.739Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase89",
+      "archive_path": "output/phase89/product_checks_amazon_de.json",
+      "independent_evidence_url": null,
+      "independent_evidence_title": null,
+      "independent_evidence_checked_at": null,
+      "independent_evidence_scope": null,
+      "priority": 6,
+      "shipping_evidence_description": "€ 14,66 bezorging 30 november - 16 december. Gegevens | € 14,66 bezorging 30 november - 16 december. Gegevens | Bezorgen in Nederland",
+      "listing_observed_at": "2026-11-17T12:01:37.739Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase89",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-17T12:01:37.739Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase89/product_checks_amazon_de.json",
+            "checked_at": "2026-11-17T12:01:37.739Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€ 14,66 bezorging 30 november - 16 december. Gegevens | € 14,66 bezorging 30 november - 16 december. Gegevens | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Slang (part number in title)"
+    },
+    {
+      "part_number": "11334001350",
+      "asin": "B0BXKCF7J2",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "Boubine voor Stihl MS270 MS280 kettingzaag, duurzame professionele accessoires voor kettingzaagonderdelen 1133 400 1350",
+      "brand": "Konuooer",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "11334001350",
+      "searched_part_number": "11334001350",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "Van het merk Konuooer Je eerste keuze Hoogwaardige auto-onderdelen konuooer Wij zijn diep geworteld in de ontwikkeling en productie van auto-onderdelen, richten zich op de productie van kernproducten zoals raamschakelaars, ontstekingsschakelaars, versnellingsknoppen en auto-antennes. Wij streven naar strenge kwaliteitsnormen, streven ernaar autoeigenaars te voorzien van betrouwbare, duurzame en hoogwaardige onderdelen. Auto Window Switches Body Parts Ontstekingsschakelaars clips Gear Shifters Turn Signaal Lights auto deurslocks",
+      "bullets": [
+        "Hoogwaardig materiaal: de bobine bestaat uit ABS en zeer sterke hars, die niet breekt, corrosiebestendig en duurzaam is.",
+        "Hoge compatibiliteit: onze producten zijn compatibel met de kettingzagen uit de serie MS270 MS280.",
+        "Opmerking: controleer voor aankoop de maat van het product en maak een foto om het te vergelijken met het gewenste product. Neem contact met ons op als je vragen hebt. Bedankt voor je steun."
+      ],
+      "checked_at": "2026-11-17T12:01:34.255Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "€ 6,99 bezorging zaterdag, 21 november Of snelste bezorging morgen, 18 november. Bestel binnen 10 u 58 m | € 6,99 bezorging zaterdag, 21 november Of snelste bezorging morgen, 18 november. Bestel binnen 10 u 58 m | Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-17T12:01:34.255Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B0BXKCF7J2",
+      "shipping_checked_at": "2026-11-17T12:01:34.255Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase89",
+      "archive_path": "output/phase89/product_checks_amazon_de.json",
+      "independent_evidence_url": "https://www.gardenhirespares.co.uk/st1133-400-1350-genuine-stihl-ms270-ms280-ignition-coil-1133-400-1350.html",
+      "independent_evidence_title": "GHS_STIHL_PRIMARY",
+      "independent_evidence_checked_at": "2026-10-30T23:20:00.000Z",
+      "independent_evidence_scope": "PART_ONLY",
+      "priority": 6,
+      "shipping_evidence_description": "€ 6,99 bezorging zaterdag, 21 november Of snelste bezorging morgen, 18 november. Bestel binnen 10 u 58 m | € 6,99 bezorging zaterdag, 21 november Of snelste bezorging morgen, 18 november. Bestel binnen 10 u 58 m | Bezorgen in Nederland",
+      "listing_observed_at": "2026-11-17T12:01:34.255Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase89",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-17T12:01:34.255Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase89/product_checks_amazon_de.json",
+            "checked_at": "2026-11-17T12:01:34.255Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€ 6,99 bezorging zaterdag, 21 november Of snelste bezorging morgen, 18 november. Bestel binnen 10 u 58 m | € 6,99 bezorging zaterdag, 21 november Of snelste bezorging morgen, 18 november. Bestel binnen 10 u 58 m | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Ontstekingsmodule (part number in title)"
+    },
+    {
+      "part_number": "41401413700",
+      "asin": "B0927CW99Q",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "Fenteer Choke Hendelshutter Clip Kit voor Stihl FS55 FS55Z 4140-141-3700 Eenvoudige installatie, hoge prestaties",
+      "brand": "Fenteer",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "41401413700",
+      "searched_part_number": "41401413700",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "Welkom in onze winkel, waar alle producten van hoge kwaliteit en goedkoop zijn, voldoen aan uw eisen. Beschrijving: - Hoge kwaliteit en lange levensduur verwisselbare onderdelen en accessoires - Geschikt voor Stihl FS55 FS38 FS45 FS46 FS55 FS5Z - DEEL #4140-141-3700. - Hoge kwaliteit reserveonderdelen professionele accessoires - Eenvoudige installatie, compact, licht Specificaties: - Afmetingen: 4,5 x 3 x 2 cm. - Geschikt voor Stihl FS55 FS38 FS45 FS46 FS55 FS5Z - DEEL #4140-141-3700. Inhoud van de levering: - 1 x Choke Hendelshutter Clip Kit",
+      "bullets": [
+        "* DEEL #4140-141-3700",
+        "* Geschikt voor Stihl FS55 FS38 FS45 FS46 FS55 FS5Z",
+        "* Hoge kwaliteit en lange levensduur verwisselbare onderdelen en accessoires",
+        "* Hoge kwaliteit reserveonderdelen professionele accessoires",
+        "* Eenvoudige installatie, compact, licht"
+      ],
+      "checked_at": "2026-11-17T12:01:23.321Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "€ 3,03 bezorging 1 - 17 december. Gegevens | € 3,03 bezorging 1 - 17 december. Gegevens | Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-17T12:01:23.321Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B0927CW99Q",
+      "shipping_checked_at": "2026-11-17T12:01:23.321Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase89",
+      "archive_path": "output/phase89/product_checks_amazon_de.json",
+      "independent_evidence_url": "https://www.gardenhirespares.co.uk/genuine-stihl-mm55-c-e-z-f-air-filter-fuel-tank.html",
+      "independent_evidence_title": "GHS_STIHL_PRIMARY",
+      "independent_evidence_checked_at": "2026-10-30T21:04:52.867Z",
+      "independent_evidence_scope": "PART_ONLY",
+      "priority": 6,
+      "shipping_evidence_description": "€ 3,03 bezorging 1 - 17 december. Gegevens | € 3,03 bezorging 1 - 17 december. Gegevens | Bezorgen in Nederland",
+      "listing_observed_at": "2026-11-17T12:01:23.321Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase89",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-17T12:01:23.321Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase89/product_checks_amazon_de.json",
+            "checked_at": "2026-11-17T12:01:23.321Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€ 3,03 bezorging 1 - 17 december. Gegevens | € 3,03 bezorging 1 - 17 december. Gegevens | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Hendel (part number in title)"
+    },
+    {
+      "part_number": "11276409200",
+      "asin": "B0DTPDVMSV",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "Briny River 1 stuk oliepomp hoekstuk reserveonderdeel 1127-640-9200 of 11276409200 compatibel met Stihl 029 039 031 MS290 MS310 MS311 MS390 MS391",
+      "brand": "Briny River",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "11276409200",
+      "searched_part_number": "11276409200",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "Productbeschrijving Item Specifications Farbe:Weiß Material:Kunststoff Package 1x Ölpumpe Winkelstück",
+      "bullets": [
+        "Vervanging OEM-onderdeelnummer: 1127-640-9200 of 11276409200 of 1127 640 9200.",
+        "Compatibel met Stihl 029 039 031 MS290 MS310 MS311 MS390 MS391 oliepomp.",
+        "Duurzaam kunststof materiaal dat bestand is tegen olie en bedrijfstemperaturen.",
+        "Zorgt voor een goede oliestroom van de pomp naar de rail en de ketting en houdt zo het smeersysteem van de kettingzaag in shot.",
+        "Het pakket bevat 1 oliepomphoekstuk voor vervanging en reparatie."
+      ],
+      "checked_at": "2026-11-17T12:00:53.530Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "€ 6,99 bezorging zaterdag, 21 november Of snelste bezorging morgen, 18 november. Bestel binnen 6 u 4 m | € 6,99 bezorging zaterdag, 21 november Of snelste bezorging morgen, 18 november. Bestel binnen 6 u 4 m | Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-17T12:00:53.530Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B0DTPDVMSV",
+      "shipping_checked_at": "2026-11-17T12:00:53.530Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase89",
+      "archive_path": "output/phase89/product_checks_amazon_de.json",
+      "independent_evidence_url": "https://www.gardenhirespares.co.uk/genuine-stihl-ms310-c-oil-pump-clutch.html",
+      "independent_evidence_title": "GHS_STIHL_PRIMARY",
+      "independent_evidence_checked_at": "2026-10-30T21:04:55.778Z",
+      "independent_evidence_scope": "PART_ONLY",
+      "priority": 6,
+      "shipping_evidence_description": "€ 6,99 bezorging zaterdag, 21 november Of snelste bezorging morgen, 18 november. Bestel binnen 6 u 4 m | € 6,99 bezorging zaterdag, 21 november Of snelste bezorging morgen, 18 november. Bestel binnen 6 u 4 m | Bezorgen in Nederland",
+      "listing_observed_at": "2026-11-17T12:00:53.530Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase89",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-17T12:00:53.530Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase89/product_checks_amazon_de.json",
+            "checked_at": "2026-11-17T12:00:53.530Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€ 6,99 bezorging zaterdag, 21 november Of snelste bezorging morgen, 18 november. Bestel binnen 6 u 4 m | € 6,99 bezorging zaterdag, 21 november Of snelste bezorging morgen, 18 november. Bestel binnen 6 u 4 m | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Kniekoppeling (part number in title)"
+    },
+    {
+      "part_number": "11251400607",
+      "asin": "B08PZ8K6QX",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "Yieking 1125 140 0607 Auspuff-Schalldämpfer-Set für Stihl 034, 036, MS340, MS360, MS360C Kettensägen 1125 140 0609 (Schalldämpferdichtung, Kühlplatte, Schrauben)",
+      "brand": "Yiekea",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "11251400607",
+      "searched_part_number": "11251400607",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "Hochwertiges Aftermarket-Ersatz-Auspuff-Schalldämpfer-Set. Passend für Stihl MS360 MS360C MS340 034 036 036QS Kettensägen. Ersetzt Schalldämpfer OEM-Teil: 1125 140 0607, 11251400607, 1125 140 0609, 11251400609. Lieferumfang: 1 x Auspuff-Schalldämpfer, 1 x Schalldämpferdichtung, 1 x Kühlplatte, 6 x Schrauben/Schrauben.",
+      "bullets": [
+        "Ersetzt Schalldämpfer OEM-Teil: 1125 140 0607, 1125 140 0609",
+        "Kompatibel mit Stihl MS360 MS360C MS340 034 036 036QS Kettensägen",
+        "Lieferumfang: 1 x Auspuff-Schalldämpfer, 1 x Schalldämpferdichtung, 1 x Kühlplatte, 6 x Schrauben/Schrauben",
+        "Auspuff-Schalldämpfer-Set aus schwerem Stahl mildert den Lärm des Motors, perfekte Übereinstimmung mit der Originalausrüstung",
+        "Ersatz für Stihl 034 036 036QS MS340 MS360 MS360C Kettensägenteile"
+      ],
+      "checked_at": "2026-11-17T12:00:41.360Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-17T12:00:41.360Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B08PZ8K6QX",
+      "shipping_checked_at": "2026-11-17T12:00:41.360Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase89",
+      "archive_path": "output/phase89/product_checks_amazon_de.json",
+      "independent_evidence_url": null,
+      "independent_evidence_title": null,
+      "independent_evidence_checked_at": null,
+      "independent_evidence_scope": null,
+      "priority": 6,
+      "shipping_evidence_description": "Bezorgen in Nederland",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase89",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-17T12:00:41.360Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase89/product_checks_amazon_de.json",
+            "checked_at": "2026-11-17T12:00:41.360Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "Bezorgen in Nederland"
+          }
+        ]
+      },
+      "listing_observed_at": "2026-11-17T12:00:41.360Z",
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Uitlaat (part number in title)"
+    },
+    {
+      "part_number": "11251400607",
+      "asin": "B0CKXBXWC5",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "Garten Teile LETAOSK Schalldämpfer Auspuff passend for Stihl Kettensäge MS360 MS340 036 034 1125 140 0607 Zubehör Garten Teile",
+      "brand": "PTATT",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "11251400607",
+      "searched_part_number": "11251400607",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "Schalldämpfer-Auspuff passend for Stihl Kettensäge MS360 MS340 036 034 1125 140 0607 Zustand: 100 % neu Farbe: Schwarz Material: Metall Hersteller-Teilenummer: 1125 140 0607 Im Lieferumfang enthalten: 1 x Schalldämpfer 1 x Dichtung Kompatibel mit: passend for Stihl Kettensäge MS360 MS340 036 034 Dies ist ein Aftermarket-Ersatzartikel, aber kein Originalteil Hinweis: 1) Alle Maße werden manuell gemessen, es kann zu kleinen Abweichungen kommen. 2) Bitte beachten Sie vor dem Kauf die Form und Größe. Besonderheit: 1) Gemäß den ursprünglichen Werksspezifikationen. 2) Passt perfekt zur Originalausrüstung. 3) Einfache Installation. 4) Stabile Eigenschaften, hohe Zuverlässigkeit.",
+      "bullets": [
+        "100% nagelneu und hohe Qualität.",
+        "Es besteht aus hochwertigen Materialien und ist langlebig.",
+        "Lange Lebensdauer, robust und langlebig",
+        "Kann alte Teile direkt ersetzen",
+        "Exquisite Verarbeitung"
+      ],
+      "checked_at": "2026-11-17T12:00:40.921Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "€5 bezorging 1 - 17 december. Gegevens | €5 bezorging 1 - 17 december. Gegevens | Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-17T12:00:40.921Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B0CKXBXWC5",
+      "shipping_checked_at": "2026-11-17T12:00:40.921Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase89",
+      "archive_path": "output/phase89/product_checks_amazon_de.json",
+      "independent_evidence_url": null,
+      "independent_evidence_title": null,
+      "independent_evidence_checked_at": null,
+      "independent_evidence_scope": null,
+      "priority": 6,
+      "shipping_evidence_description": "€5 bezorging 1 - 17 december. Gegevens | €5 bezorging 1 - 17 december. Gegevens | Bezorgen in Nederland",
+      "listing_observed_at": "2026-11-17T12:00:40.921Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase89",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-17T12:00:40.921Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase89/product_checks_amazon_de.json",
+            "checked_at": "2026-11-17T12:00:40.921Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€5 bezorging 1 - 17 december. Gegevens | €5 bezorging 1 - 17 december. Gegevens | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Uitlaat (part number in title)"
+    },
+    {
+      "part_number": "11251200613",
+      "asin": "B0GQ9G6CVF",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "Vergaser für Stihl 034 034AV 034 Super MS340 036 MS360, ersetzt 1125 120 0613 1125 120 0615 C3A-S39B, Robustes Metall",
+      "brand": "URPIZY",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "11251200613",
+      "searched_part_number": "11251200613",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "Merkmale: * und . *Hergestellt aus - Materialien und praktisch. *Exquisit und exquisit, perfekt auf die Ausrüstung abgestimmt. *Robust und langlebig. *Einfach zu installieren und zuverlässig im Gebrauch. *Der Vergaser ist aus - Metall gefertigt und zeichnet sich durch hohe Härte, hohe Festigkeit, zuverlässige Leistung und lange Lebensdauer aus. Spezifikation: *Geeignet für 034, 034AV, 034 SUPER, für MS 340, 036, für MS 360 *Ersetzt 1125 120 0613, 1125 120 0615, 1125-120-0613, 1125-120-0615 C3A-S39B *Bitte vergleichen Sie Ihren alten Vergaser mit dem abgebildeten, um sicherzustellen, dass dies der richtige Artikel für Ihr Fahrzeug ist. Lieferumfang: 1 x Vergaser Hinweise: . Aufgrund vieler Faktoren (z. B. der Bildschirmhelligkeit und der Lichtverhältnisse) kann die tatsächliche Farbe des Ar",
+      "bullets": [
+        "【Vergaser】Dieser Vergaser ist aus hochwertigen und praktischen Materialien gefertigt und zeichnet sich durch hohe Zuverlässigkeit, lange Lebensdauer und optimale Anpassungsfähigkeit an die Ausrüstung aus.",
+        "【Einfache Installation】Dieser Vergaser wurde für eine einfache Installation entwickelt und ist unkompliziert in der Handhabung und zuverlässig, was ihn besonders benutzerfreundlich macht.",
+        "【Metallkonstruktion】Dieser aus Metall gefertigte Vergaser zeichnet sich durch hohe Härte, Festigkeit und zuverlässige Leistung aus und garantiert so seine Langlebigkeit.",
+        "【Kompatibilität】Geeignet für die Modelle 034, 034AV, 034 SUPER, MS 340, 036 und MS 360, wodurch es eine vielseitige Option für verschiedene Kettensägen darstellt.",
+        "【Lieferumfang】Dieses Paket enthält 1 x Vergaser und bietet dem Benutzer eine komplette und sofürt einsatzbereite Vergaserlösung."
+      ],
+      "checked_at": "2026-11-17T12:00:35.519Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "€ 7,50 bezorging 4 - 21 december. Gegevens | € 7,50 bezorging 4 - 21 december. Gegevens | Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-17T12:00:35.519Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B0GQ9G6CVF",
+      "shipping_checked_at": "2026-11-17T12:00:35.519Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase89",
+      "archive_path": "output/phase89/product_checks_amazon_de.json",
+      "independent_evidence_url": null,
+      "independent_evidence_title": null,
+      "independent_evidence_checked_at": null,
+      "independent_evidence_scope": null,
+      "priority": 6,
+      "shipping_evidence_description": "€ 7,50 bezorging 4 - 21 december. Gegevens | € 7,50 bezorging 4 - 21 december. Gegevens | Bezorgen in Nederland",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase89",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-17T12:00:35.519Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase89/product_checks_amazon_de.json",
+            "checked_at": "2026-11-17T12:00:35.519Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€ 7,50 bezorging 4 - 21 december. Gegevens | € 7,50 bezorging 4 - 21 december. Gegevens | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "listing_observed_at": "2026-11-17T12:00:35.519Z",
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Carburateur C3A-S31G (part number in title)"
+    },
+    {
+      "part_number": "11251200613",
+      "asin": "B0G4FPT34L",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "QOXEZY Vergaser für STIHL 034 034AV 034 Super MS340 036 MS360, ersetzt 1125 120 0613 1125-120-0615 C3A-S39B",
+      "brand": "QOXEZY",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "11251200613",
+      "searched_part_number": "11251200613",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "Merkmal: Hochwertiges Produkt. *Aus hochwertigen Materialien und praktisch. Exquisit und exquisit, sehr gut abgestimmt auf die Ausrüstung. Robust und langlebig. Einfach zu installieren und zuverlässig zu bedienen. *Der Vergaser besteht aus hochwertigem Metall, mit hoher Härte, hoher Festigkeit, zuverlässiger Leistung und langer Lebensdauer. Produktmerkmale: *Passend für 034, 034AV, 034 SUPER, für MS 340, 036, für MS für 360 Ersetzt 1125 120 0613, 1125 120 0615, 1125-120-0613, 1125-120-0615, C3A-S39B. Bitte vergleichen Sie Ihren alten Vergaser mit dem abgebildeten Produkt, um sicherzustellen, dass dies der richtige Artikel für Sie ist. Lieferumfang: Vergaser. Anmerkungen: . Aufgrund vieler Faktoren (wie Helligkeit des Displays und Helligkeit des Lichts) kann die tatsächliche Farbe des Artik",
+      "bullets": [
+        "Material: Hergestellt aus langlebigen und praktischen Materialien, Zuverlässigkeit und Langlebigkeit.",
+        "【Perfekte Übereinstimmung】Exquisite Handwerkskunst und Design, das perfekt zur Originalausrüstung passt.",
+        "Robust und langlebig: Gebaut, um starker Beanspruchung standzuhalten und eine lange Lebensdauer zu bieten.",
+        "Einfache Installation: Einfache und problemlose Installation macht es bequem für jedermann zu verwenden.",
+        "【Kompatibilität】Geeignet für 034, 034AV, 034 SUPER, für MS 340, 036, für MS 360 Modelle. Ersetzt 1125 120 0613, 1125 120 0615, 1125-120-0613, 1125-120-0615, C3A-S39B"
+      ],
+      "checked_at": "2026-11-17T12:00:32.936Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "€ 8,99 bezorging 1 - 17 december. Gegevens | € 8,99 bezorging 1 - 17 december. Gegevens | Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-17T12:00:32.936Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B0G4FPT34L",
+      "shipping_checked_at": "2026-11-17T12:00:32.936Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase89",
+      "archive_path": "output/phase89/product_checks_amazon_de.json",
+      "independent_evidence_url": null,
+      "independent_evidence_title": null,
+      "independent_evidence_checked_at": null,
+      "independent_evidence_scope": null,
+      "priority": 6,
+      "shipping_evidence_description": "€ 8,99 bezorging 1 - 17 december. Gegevens | € 8,99 bezorging 1 - 17 december. Gegevens | Bezorgen in Nederland",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase89",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-17T12:00:32.936Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase89/product_checks_amazon_de.json",
+            "checked_at": "2026-11-17T12:00:32.936Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€ 8,99 bezorging 1 - 17 december. Gegevens | € 8,99 bezorging 1 - 17 december. Gegevens | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "listing_observed_at": "2026-11-17T12:00:32.936Z",
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Carburateur C3A-S31G (part number in title)"
+    },
+    {
+      "part_number": "11250071041",
+      "asin": "B0F6LPBK74",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "[Ersatz] 7 Zähne Kupplungstrommel-Kettenradabdeckung mit Lagersatz for STIHL 029 039 MS290 MS310 MS390 Kettensäge Ersatzteil 1125 007 1041",
+      "brand": "WHDNTCV",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "11250071041",
+      "searched_part_number": "11250071041",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "Merkmale: Für STIHL 029 039 MS290 MS310 MS390 Kettensägenteile Ersetzen Sie OEM für: 1125 007 1041. Teilung: 3/8 , Zähne: 7. Packungsinhalt: 1 x Kettenradtrommelabdeckung, 1 x Lagerkäfig. Bitte überprüfen Sie das Bild sorgfältig, bevor Sie bestellen, um sicherzustellen, dass dieses Teil zu Ihnen passt",
+      "bullets": [
+        "100% nagelneu und hohe Qualität.",
+        "Hergestellt aus hochwertigem Material, langlebig und praktisch in der Anwendung.",
+        "Zart und exquisit, passt gut zur Ausstattung.",
+        "Solide und langlebig, lange Lebensdauer.",
+        "Einfach zu installieren und zuverlässig in der Anwendung.",
+        "Es besteht aus hochwertigem Material, ist robust, korrosionsbeständig und langlebig und hat eine lange Lebensdauer."
+      ],
+      "checked_at": "2026-11-17T12:00:30.403Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "€5 bezorging 1 - 17 december. Gegevens | €5 bezorging 1 - 17 december. Gegevens | Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-17T12:00:30.403Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B0F6LPBK74",
+      "shipping_checked_at": "2026-11-17T12:00:30.403Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase89",
+      "archive_path": "output/phase89/product_checks_amazon_de.json",
+      "independent_evidence_url": null,
+      "independent_evidence_title": null,
+      "independent_evidence_checked_at": null,
+      "independent_evidence_scope": null,
+      "priority": 6,
+      "shipping_evidence_description": "€5 bezorging 1 - 17 december. Gegevens | €5 bezorging 1 - 17 december. Gegevens | Bezorgen in Nederland",
+      "listing_observed_at": "2026-11-17T12:00:30.403Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase89",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-17T12:00:30.403Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase89/product_checks_amazon_de.json",
+            "checked_at": "2026-11-17T12:00:30.403Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€5 bezorging 1 - 17 december. Gegevens | €5 bezorging 1 - 17 december. Gegevens | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Ringkettingwielset 3/8\" 7T (part number in title)"
+    },
+    {
+      "part_number": "11250071041",
+      "asin": "B0B3HGVVDQ",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "Kettenrad Kupplung Ritzel Trommel Felgenlager Kit passend für Stihl MS290 029 MS390 039 MS310 Kettensäge 1125 007 1041",
+      "brand": "Luxuypon",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "11250071041",
+      "searched_part_number": "11250071041",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "Für Stihl MS290 029 MS390 039 MS310 Kettensäge Ersetzt OEM für 1125 007 1041. 1. Ritzelfelge mit 3/8 Zoll Teilung, 7 Zähne, Innenloch 22 mm. 2. Ritzelfelge mit 3/8 Zoll Teilung, 8 Zähne, Innenloch 22 mm. Lieferumfang ||? 1 x Kupplungstrommel, 2 x Zahnkranzfelge, 1 x Kupplungsscheibe, 1 x Kupplungslager. x E-Clip",
+      "bullets": [
+        "Kettenkupplung Ritzel Trommel Felgenlagersatz kompatibel mit Sti-hl MS290 029 MS390 039 MS310 Kettensäge 1125 007 1041",
+        "Bitte überprüfen Sie vor dem Kauf sorgfältig auf Kompatibilität.",
+        "Nach Erhalt der Ware, wenn Sie Fragen haben, kontaktieren Sie uns bitte rechtzeitig. Wir werden Ihnen die zufriedenstellendste Antwort geben. Vielen Dank!"
+      ],
+      "checked_at": "2026-11-17T12:00:30.227Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "€5 bezorging 1 - 17 december. Gegevens | €5 bezorging 1 - 17 december. Gegevens | Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-17T12:00:30.227Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B0B3HGVVDQ",
+      "shipping_checked_at": "2026-11-17T12:00:30.227Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase89",
+      "archive_path": "output/phase89/product_checks_amazon_de.json",
+      "independent_evidence_url": null,
+      "independent_evidence_title": null,
+      "independent_evidence_checked_at": null,
+      "independent_evidence_scope": null,
+      "priority": 6,
+      "shipping_evidence_description": "€5 bezorging 1 - 17 december. Gegevens | €5 bezorging 1 - 17 december. Gegevens | Bezorgen in Nederland",
+      "listing_observed_at": "2026-11-17T12:00:30.227Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase89",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-17T12:00:30.227Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase89/product_checks_amazon_de.json",
+            "checked_at": "2026-11-17T12:00:30.227Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€5 bezorging 1 - 17 december. Gegevens | €5 bezorging 1 - 17 december. Gegevens | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Ringkettingwielset 3/8\" 7T (part number in title)"
+    },
+    {
+      "part_number": "42297086301",
+      "asin": "B0HPPG5BSB",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "Laubbläserdüse 4229 708 6301 Ersatz-Kunststoffrohr",
+      "brand": "Covlove",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "42297086301",
+      "searched_part_number": "42297086301",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "Merkmal: * Präzise Passform: Entworfen als OEM-Komponente, sorgt die 4229 708 6301 Düse für mehrere Modelle, einschließlich BG45, BG46 und SH56, und verbessert die Gesamtleistung Ihrer Ausrüstung. * Konstruktion: Hergestellt aus hochwertigen Materialien, bietet diese Düse eine außergewöhnliche Haltbarkeit, um intensiven Gebrauch standzuhalten, was zu einer längeren Lebensdauer der Ausrüstung und reduzierten Wartungskosten beiträgt. *Kompatibilität: Diese Düse ist kompatibel mit zahlreichen Gebläse- und Aktenvernichter-Modellen, wie SH86, BG56 und SHE71, bietet Flexibilität für verschiedene Aufgaben und Sie erhalten das richtige Teil für Ihre spezifische Maschine. * Verbesserter Luftstrom: Das Design der Düse fördert eine verbesserte Luftstromeffizienz, was zu besserem Schmutz und effektive",
+      "bullets": [
+        "Modell-Passform: Kompatibel mit Gebläsemodellen BG55, BG56, BG65, BG85 und BG86, plus passend für Teil 4229 708 6301 für eine reibungslose Ersatzsuche und Einrichtung",
+        "Einfache Befestigung: Schnell zu installieren für die routinemäßige Wartung von Hof-Werkzeugen. Diese Düse hilft dabei, die Luftstromrichtung schnell wiederherzustellen, ohne zusätzliche Werkzeuge oder komplizierte Schritte",
+        "Verbesserter Luftstrom: Leitet die Luft effizienter für die Reinigung von Laub und Schmutz und hilft Ihrem Gebläse bei der Rasenreinigung, Einfahrt und Gartenpflege besser zu arbeiten",
+        "Langlebige Konstruktion: Hergestellt aus stabilem Kunststoff für wiederholten Einsatz im Freien, unterstützt diese Ersatzdüse einen zuverlässigen Betrieb und reduziert gleichzeitig häufige Teilewechsel",
+        "Ersatzteil: Eine praktische Düsenoption für abgenutzte oder fehlende Originale, passend für ausgewählte Gebläse- und Aktenvernichter-Modelle und sorgt für reibungsloses Arbeiten der Ausrüstung"
+      ],
+      "checked_at": "2026-11-17T12:00:24.470Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "€ 7,74 bezorging 2 - 18 december. Gegevens | € 7,74 bezorging 2 - 18 december. Gegevens | Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-17T12:00:24.470Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B0HPPG5BSB",
+      "shipping_checked_at": "2026-11-17T12:00:24.470Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase89",
+      "archive_path": "output/phase89/product_checks_amazon_de.json",
+      "independent_evidence_url": null,
+      "independent_evidence_title": null,
+      "independent_evidence_checked_at": null,
+      "independent_evidence_scope": null,
+      "priority": 6,
+      "shipping_evidence_description": "€ 7,74 bezorging 2 - 18 december. Gegevens | € 7,74 bezorging 2 - 18 december. Gegevens | Bezorgen in Nederland",
+      "listing_observed_at": "2026-11-17T12:00:24.470Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase89",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-17T12:00:24.470Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase89/product_checks_amazon_de.json",
+            "checked_at": "2026-11-17T12:00:24.470Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€ 7,74 bezorging 2 - 18 december. Gegevens | € 7,74 bezorging 2 - 18 december. Gegevens | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Verjongde blaasmond / onderste blaasbuis voor BG 45, BG 46, BG 55, BG 65 en BG 85 bladblazers (part number in title)"
+    },
+    {
+      "part_number": "42297086301",
+      "asin": "B0HPNYXYVJ",
+      "marketplace": "amazon.nl",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "FABULETTA Ersatzdüse 4229 708 6301 für Stihl BG55 BG65 BG85 BG45 BG46 SH56 SH86 SHE71, Robustes Gebläsezubehör aus Kunststoff für effiziente Gartenarbeit, einfacher Einbau für Laubbläser und Häcksler",
+      "brand": "FABULETTA",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "42297086301",
+      "searched_part_number": "42297086301",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "",
+      "bullets": [],
+      "checked_at": "2026-11-17T12:00:21.568Z",
+      "delivery_status": "UNKNOWN",
+      "delivery_evidence": null,
+      "delivery_reason": "NO_DELIVERY_FACT",
+      "delivery_destination_context": null,
+      "delivery_evidence_date": "2026-11-17T11:56:30.339Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": null,
+      "ships_to_de": null,
+      "shipping_evidence_url": null,
+      "shipping_checked_at": null,
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase89",
+      "archive_path": "output/phase89/product_checks_amazon_de.json",
+      "independent_evidence_url": null,
+      "independent_evidence_title": null,
+      "independent_evidence_checked_at": null,
+      "independent_evidence_scope": null,
+      "priority": 6,
+      "listing_observed_at": "2026-11-17T12:00:21.568Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase89",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-17T12:00:21.568Z"
+        },
+        "fields": [
+          {
+            "field": "product_title",
+            "source": "ARCHIVE_ASIN_OBSERVATION",
+            "archive": "output/phase89/product_checks_amazon_de.json",
+            "checked_at": "2026-11-17T12:00:21.568Z",
+            "reason": "SAME_ASIN_TITLE_NAMES_EXACT_PART_NUMBER"
+          },
+          {
+            "field": "brand",
+            "source": "ARCHIVE_BYLINE",
+            "archive": "output/phase89/product_checks_amazon_de.json",
+            "checked_at": "2026-11-17T12:00:21.568Z",
+            "value": "FABULETTA",
+            "snippet": null
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Verjongde blaasmond / onderste blaasbuis voor BG 45, BG 46, BG 55, BG 65 en BG 85 bladblazers (part number in title)"
+    },
+    {
+      "part_number": "42297086301",
+      "asin": "B0HPNYXYVJ",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "FABULETTA Ersatzdüse 4229 708 6301 für Stihl BG55 BG65 BG85 BG45 BG46 SH56 SH86 SHE71, Robustes Gebläsezubehör aus Kunststoff für effiziente Gartenarbeit, einfacher Einbau für Laubbläser und Häcksler",
+      "brand": "FABULETTA",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "42297086301",
+      "searched_part_number": "42297086301",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "Merkmale: *Passgenauigkeit: Die Düse 4229 708 6301 ist als OEM-Komponente konzipiert und gewährleistet eine optimale Passform für verschiedene Modelle, darunter BG45, BG46 und SH56. Dadurch wird die Gesamtleistung Ihrer Geräte verbessert. *Konstruktion: Diese Düse ist aus hochwertigen Materialien gefertigt und zeichnet sich durch außergewöhnliche Langlebigkeit aus, um auch intensiver Nutzung standzuhalten. Dies trägt zu einer längeren Lebensdauer Ihrer Geräte und reduzierten Wartungskosten bei. *Kompatibilität: Diese Düse ist mit zahlreichen Gebläse- und Häckslermodellen wie SH86, BG56 und SHE71 für und bietet Flexibilität für verschiedene Aufgaben. Sie erhalten das passende Ersatzteil für Ihre Maschine. *Optimierter Luftstrom: Das Design der Düse fördert einen effizienteren Luftstrom, was",
+      "bullets": [
+        "*Passgenauigkeit: Die Düse 4229 708 6301 wurde als OEM-Komponente entwickelt und gewährleistet eine Passgenauigkeit für verschiedene Modelle, darunter BG45, BG46 und SH56, wodurch die Gesamtleistung Ihrer Geräte verbessert wird.",
+        "*Konstruktion: Diese Düse ist aus hochwertigen Materialien gefertigt und zeichnet sich durch außergewöhnliche Haltbarkeit aus, um auch intensiver Beanspruchung standzuhalten. Dies trägt zu einer verlängerten Lebensdauer des Geräts und reduzierten Wartungskosten bei.",
+        "*Kompatibilität: Diese Düse ist mit zahlreichen Gebläse- und Häckselmaschinenmodellen wie SH86, BG56 und SHE71 für und bietet Flexibilität für verschiedene Aufgaben. Sie erhalten das richtige Ersatzteil für Ihre spezifische Maschine.",
+        "*Verbesserter Luftstrom: Die Düsenkonstruktion fördert eine verbesserte Luftstromeffizienz, was zu einer besseren Beseitigung von Schmutz und einer effektiveren Leistung bei Landschafts- und Gartenarbeiten führt.",
+        "*Einfache Installation: Die Düse ist für eine unkomplizierte Installation konzipiert und kann vom Benutzer schnell und ohne professionelle Hilfe ausgetauscht werden, was Zeit und Aufwand bei der Wartung spart."
+      ],
+      "checked_at": "2026-11-17T12:00:21.568Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "€ 7,50 bezorging 11 - 30 december. Gegevens | € 7,50 bezorging 11 - 30 december. Gegevens | Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-17T12:00:21.568Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B0HPNYXYVJ",
+      "shipping_checked_at": "2026-11-17T12:00:21.568Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase89",
+      "archive_path": "output/phase89/product_checks_amazon_de.json",
+      "independent_evidence_url": null,
+      "independent_evidence_title": null,
+      "independent_evidence_checked_at": null,
+      "independent_evidence_scope": null,
+      "priority": 6,
+      "shipping_evidence_description": "€ 7,50 bezorging 11 - 30 december. Gegevens | € 7,50 bezorging 11 - 30 december. Gegevens | Bezorgen in Nederland",
+      "listing_observed_at": "2026-11-17T12:00:21.568Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase89",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-17T12:00:21.568Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase89/product_checks_amazon_de.json",
+            "checked_at": "2026-11-17T12:00:21.568Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€ 7,50 bezorging 11 - 30 december. Gegevens | € 7,50 bezorging 11 - 30 december. Gegevens | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Verjongde blaasmond / onderste blaasbuis voor BG 45, BG 46, BG 55, BG 65 en BG 85 bladblazers (part number in title)"
+    }
+  ]
+}

@@ -1,0 +1,1278 @@
+{
+  "schema_version": "1.0.0",
+  "phase": "WAVE10T",
+  "approval_id": "WAVE10T-OWNER-RELEASE-2026-12-27-R64",
+  "released_by": "Wave 10T — Amazon Mass Activation & German Delivery Recovery",
+  "released_at": "2026-12-27T12:36:36.262Z",
+  "instruction": "Bounded owner release of max 15 candidates from the full evidence archive under the owner policy Amazon Local Delivery First (LOCAL_MARKETPLACE_DEFAULT). Every candidate is re-evaluated by the central evaluateAmazonCandidate() and runReleasedActivation() at apply time; full archive source fields are preserved.",
+  "policy": "AMAZON_LOCAL_DELIVERY_FIRST_LOCAL_MARKETPLACE_DEFAULT",
+  "delivery_policy_version": "WAVE10T-LOCAL-MARKETPLACE-FIRST-2026-12-27",
+  "evidence_rules_version": "PHASE116-2026-12-14",
+  "matching_policy_version": "WAVE10R-PRACTICAL-MATCHING-V2",
+  "max_candidates": 15,
+  "selection_summary": {
+    "candidates": 15,
+    "categories": {
+      "EXTRA_OFFER": 15
+    }
+  },
+  "candidates": [
+    {
+      "part_number": "90744774135",
+      "asin": "B0H45C3DCR",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "90744774135 Abdeckplattenschrauben-Set für MS181 MS211 MS271 MS291 MS311 MS391 MS441 MS462 für Kettensäge, 30 Stück",
+      "brand": "Lapiglo",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "90744774135",
+      "searched_part_number": "90744774135",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "Productafmetingen ‎5 x 5 x 3 cm | Gegarandeerde software-updates tot ‎onbekend | ASIN B0H45C3DCR | Modelnummer (item) Parts Accessories | Datum eerste beschikbaarheid 5 juni 2026 | Productafmetingen ‎5 x 5 x 3 cm | Gegarandeerde software-updates tot ‎onbekend | ASIN B0H45C3DCR | Modelnummer (item) Parts Accessories | Datum eerste beschikbaarheid 5 juni 2026 | Merkmal: *Material: aus Metall für den Langzeitgebrauch. *Kompatibilität:Diese Schraube ist kompatibel mit MS181, MS211, MS271, MS291, MS311, MS391, MS441 und MS462. *Teilenummer:Die Teilenummer für diese Schraube lautet 90744774135. *Sets: erhältlich in 3-teiligen und 30-teiligen Sets, bietet reichlich Mengenoptionen. *Kostengünstige Wartung: Stellen Sie den Betrieb reparierter Geräte schnell wieder her, indem Sie die alten Schrauben ersetzen. Technische Daten: Produktname: Schrauben. Material: Metall. Größe: Nein. Farbe: Silber (Farbe kann leicht von der Abbildung abweichen). Anzahl der Teile: 3 oder 30. Packungsinhalt: 3 x Schrauben oder 30 x Schrauben. Anmerkung: 1. Die tatsächliche Artikelfarbe kann möglicherweise geringfügig von den Abbildungen auf der Website abweichen. Dies kann durch viele Faktoren verursacht werden, ",
+      "bullets": [
+        "Komplettes Ersatz-Set: enthält 3 oder 30 langlebige Metall-Abdeckplattenschrauben, die speziell für MS271, MS462, MS391 und MS441 Modelle entwickelt wurden – überprüfen Sie Ihre Modellnummer vor der Bestellung.",
+        "Robuste Metallkonstruktion: Präzisionsgefertigt aus starkem Metall, um wiederholtem Gebrauch standzuhalten und eine sichere Befestigung in anspruchsvollen Betriebsumgebungen zu gewährleisten.",
+        "Breite Modellkompatibilität: passend für eine Vielzahl von Modellen, einschließlich MS181, MS211, MS271, MS291, MS311, MS391, MS441 und MS462 – perfekt für Wartungstechniker und Geräte-Service-Profis.",
+        "Zuverlässige Funktionswiederherstellung: Ersetzen Sie abgenutzte oder fehlende Schrauben schnell, um die richtige Ausrichtung der Abdeckplatte wiederherzustellen und eine konsistente Geräteleistung zu gewährleisten.",
+        "Konsistente Silberoberfläche: Schrauben haben ein einheitliches silber-metallisches Aussehen (Farbe kann leicht von der Bildschirmdarstellung abweichen). Überprüfen Sie vor der Bestellung Ihre eigene Größentabelle."
+      ],
+      "checked_at": "2026-11-20T20:35:20.116Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-20T20:35:20.116Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B0H45C3DCR",
+      "shipping_checked_at": "2026-11-20T20:35:20.116Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase95",
+      "archive_path": "output/phase95/product_checks_amazon_de.json",
+      "independent_evidence_url": null,
+      "independent_evidence_title": null,
+      "independent_evidence_checked_at": null,
+      "independent_evidence_scope": null,
+      "priority": 6,
+      "shipping_evidence_description": "Bezorgen in Nederland",
+      "listing_observed_at": "2026-11-20T20:35:20.116Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase95",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-20T20:35:20.116Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase95/product_checks_amazon_de.json",
+            "checked_at": "2026-11-20T20:35:20.116Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "Bezorgen in Nederland"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Zelftappende bolkopschroef IS-P5x20 (part number in title)"
+    },
+    {
+      "part_number": "42291290901",
+      "asin": "B09PYCCCWB",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "NIMTEK C1Q-S210 Vergaser-Set für Stihl BR350 BR350Z BR430 BR430Z SR430 SR450 Rucksackgebläse Vergaser ersetzt 4229 129 0901",
+      "brand": "NIMTEK",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "42291290901",
+      "searched_part_number": "42291290901",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "",
+      "bullets": [
+        "NIMTEK Hochwertiges Ersatzvergaser-Kit BR350 für Stihl-Rucksackgebläse.",
+        "Ersetzt Teilenummer:4229 129 0901 / 4244 120 0603 4242-120-0606",
+        "Ersetzen#:Zama C1Q-S210 C1Q-S210B C1Q-S209C",
+        "Passend für Stihl BR350 BR350Z BR430 SR430 SR431 SR450 BR430Z Rucksackgebläse.",
+        "Paket beinhaltet:1 x Vergaser, 1 x Zündkerze, 1 x Kraftstofffilter, 1 x Primerbirne, 2 x Kraftstoffleitungen, 2 x Dichtungen."
+      ],
+      "checked_at": "2026-11-20T20:34:38.679Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "Dit item kan niet worden verzonden naar jouw geselecteerde bezorglocatie. Kies een andere bezorglocatie. | Dit item kan niet worden verzonden naar jouw geselecteerde bezorglocatie. Kies een andere bezorglocatie. | Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-16T22:45:08.918Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B09PYCCCWB",
+      "shipping_checked_at": "2026-11-16T22:45:08.918Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase95",
+      "archive_path": "output/phase95/product_checks_amazon_de.json",
+      "independent_evidence_url": "https://www.gardenhirespares.co.uk/genuine-stihl-km130-r-h-carburetor-c1q-s176.html",
+      "independent_evidence_title": "GHS_STIHL_PRIMARY",
+      "independent_evidence_checked_at": "2026-10-30T21:04:38.435Z",
+      "independent_evidence_scope": "PART_ONLY",
+      "priority": 6,
+      "shipping_evidence_description": "Dit item kan niet worden verzonden naar jouw geselecteerde bezorglocatie. Kies een andere bezorglocatie. | Dit item kan niet worden verzonden naar jouw geselecteerde bezorglocatie. Kies een andere bezorglocatie. | Bezorgen in Nederland",
+      "listing_observed_at": "2026-11-20T20:34:38.679Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase95",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-20T20:34:38.679Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase95/product_checks_amazon_de.json",
+            "checked_at": "2026-11-20T20:34:38.679Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "Dit item kan niet worden verzonden naar jouw geselecteerde bezorglocatie. Kies een andere bezorglocatie. | Dit item kan niet worden verzonden naar jouw geselecteerde bezorglocatie. Kies een andere bezorglocatie. | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Pakking (part number in title)"
+    },
+    {
+      "part_number": "42261212700",
+      "asin": "B0HMCW8NDH",
+      "marketplace": "amazon.nl",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "Primer Bulb 4226 121 2700 für Stihl FS38 FS45 HS45 KM110 Vergaser",
+      "brand": "Letturn",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "42261212700",
+      "searched_part_number": "42261212700",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "Specificaties: *Naam van het product: Primer Bulb * Vervangend onderdeelnummer: 4226 121 2700 Binnendiameter: ca. 16,2 mm Buitendiameter: ca. 18,7 mm * Hoogte: ca. 19 mm * Diameter lip: ca. 21,7 mm *Geselecteerde montage: voor BG45, voor BG55, voor FS38, voor FS45, voor FS85, voor FS90, voor HL45, voor HS45, voor HT100, voor KM100, voor KM110R, voor MM55, voor SH55 * Toepassing: vervanging van de carburateur primer lamp Inhoud van de verpakking: 5 * Primer Lampen",
+      "bullets": [
+        "【4226 121 2700 vervanging】Ontworpen als vervangende primerlamp die overeenkomt met onderdeelnummer 4226 121 2700 voor compatibele carburateursystemen.",
+        "Afmetingen grondlamp: met een binnendiameter van ongeveer 16,2 mm, buitendiameter 18,7 mm, 19 mm hoogte en 21,7 mm lipdiameter.",
+        "【Brede modelmontage】Geschikt voor compatibel met FS38, FS45, FS85, FS90, HS45, BG45, BG55 en andere vermelde modellen.",
+        "【Voor elektrische apparatuur voor buiten】Geschikt voor compatibele trimmers, blazers, heggenscharen en multi-tool carburateursystemen die dit type primerlamp vereisen.",
+        "【Controleer voor aankoop】Vergelijk de bestaande afmetingen van de primerlamp, de montagestructuur en het onderdeelnummer voordat je bestelt om de compatibiliteit te bevestigen."
+      ],
+      "checked_at": "2026-11-20T20:34:19.421Z",
+      "delivery_status": "UNKNOWN",
+      "delivery_evidence": "€7 bezorging 27 november - 1 december. Gegevens | €7 bezorging 27 november - 1 december. Gegevens | Bezorgen aan NL",
+      "delivery_reason": "NL_DESTINATION_NOT_EVIDENCED",
+      "delivery_destination_context": "MARKETPLACE_DEFAULT_ONLY",
+      "delivery_evidence_date": "2026-11-16T17:06:34.496Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": null,
+      "ships_to_de": null,
+      "shipping_evidence_url": null,
+      "shipping_checked_at": null,
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase95",
+      "archive_path": "output/phase95/product_checks_amazon_de.json",
+      "independent_evidence_url": "https://www.gardenhirespares.co.uk/genuine-stihl-km100-h-carburetor-c1q-s110.html",
+      "independent_evidence_title": "GHS_STIHL_PRIMARY",
+      "independent_evidence_checked_at": "2026-10-30T21:04:33.381Z",
+      "independent_evidence_scope": "PART_ONLY",
+      "priority": 6,
+      "listing_observed_at": "2026-11-20T20:34:19.421Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase95",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-20T20:34:19.421Z"
+        },
+        "fields": [
+          {
+            "field": "product_title",
+            "source": "ARCHIVE_ASIN_OBSERVATION",
+            "archive": "output/phase95/product_checks_amazon_de.json",
+            "checked_at": "2026-11-20T20:34:19.421Z",
+            "reason": "SAME_ASIN_TITLE_NAMES_EXACT_PART_NUMBER"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Dop (part number in title)"
+    },
+    {
+      "part_number": "42261212700",
+      "asin": "B0HMCW8NDH",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "Primer Bulb 4226 121 2700 für Stihl FS38 FS45 HS45 KM110 Vergaser",
+      "brand": "Letturn",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "42261212700",
+      "searched_part_number": "42261212700",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "Technische Daten: Produktname: Grundierungsbirne. *Ersatzteilnummer 4226 121 2700 *Innendurchmesser: ca. 16,2 mm *Außendurchmesser: ca. 18,7 mm *Höhe: ca. 19 Millimeter *Lippendurchmesser: ca. 21,7 Millimeter * Ausgewählte Passform: für BG45, BG55, FS38, FS45, FS85, FS90, HL45, HS45, HT100, KM100, KM110R, MM55, SH55. Anwendung: Vergaser-Primer-Lampenersatz. Im Lieferumfang enthalten: 5 x Grundierungslampen",
+      "bullets": [
+        "4226 121 2700 Ersatz: Konzipiert als Ersatz-Primerbirne entsprechend der Teilenummer 4226 121 2700 für kompatible Vergasersysteme.",
+        "Maße der Grundierung: Verfügt über einen ca. 16,2 mm Innendurchmesser, 18,7 mm Außendurchmesser, 19 mm Höhe und 21,7 mm Lippendurchmesser.",
+        "【Breites Modell】Geeignet für FS38, FS45, FS85, FS90, HS45, BG45, BG55 und andere aufgeführte Modelle.",
+        "Für Outdoor-Elektrogeräte: Geeignet für kompatible Trimmer, Gebläse, Heckenscheren und Multi-Tool-Vergasersysteme, die diesen Primerbirnentyp benötigen.",
+        "Überprüfen Sie vor dem Kauf: Vergleichen Sie vor der Bestellung die vorhandenen Primer-Glühbirnenmaße, Montagestruktur und Teilenummer, um die Kompatibilität zu bestätigen."
+      ],
+      "checked_at": "2026-11-20T20:34:19.421Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-17T17:25:36.848Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B0HMCW8NDH",
+      "shipping_checked_at": "2026-11-17T17:25:36.848Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase95",
+      "archive_path": "output/phase95/product_checks_amazon_de.json",
+      "independent_evidence_url": "https://www.gardenhirespares.co.uk/genuine-stihl-km100-h-carburetor-c1q-s110.html",
+      "independent_evidence_title": "GHS_STIHL_PRIMARY",
+      "independent_evidence_checked_at": "2026-10-30T21:04:33.381Z",
+      "independent_evidence_scope": "PART_ONLY",
+      "priority": 6,
+      "shipping_evidence_description": "Bezorgen in Nederland",
+      "listing_observed_at": "2026-11-20T20:34:19.421Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase95",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-20T20:34:19.421Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase95/product_checks_amazon_de.json",
+            "checked_at": "2026-11-20T20:34:19.421Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "Bezorgen in Nederland"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Dop (part number in title)"
+    },
+    {
+      "part_number": "40037133011",
+      "asin": "B0CKPPCGLM",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "BORDSTRACT 40037133011 reservespoelinzetstukken voor Stihl Autocut",
+      "brand": "",
+      "brand_source": null,
+      "brand_evidence_status": "STORE_NAME_ONLY",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "40037133011",
+      "searched_part_number": "40037133011",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "Van het merk BORDSTRACT Het bevorderen van uw industriële excellentie Betrouwbare industriepartner Wij bieden meer dan 10.000 industriële onderdelen op het gebied van beslag, pneumatisch, elektrisch en mechanische aandrijving. Onze producten bieden betrouwbare ondersteuning voor productie, onderhoud en technische projecten wereldwijd. Verschillende moeren De store bezoeken Verschillende lagers De store bezoeken Verschillende nivelleringspoten De store bezoeken Verschillende koppelingen De store bezoeken Verschillende klemmen De store bezoeken Waterdichte kabelconnectoren De store bezoeken kabel De store bezoeken Ondersteunt u grote bestellingen voor bedrijven? Ja! Wij bieden commerciële kopers exclusieve voordelen via Amazon Business en hebben grote voorraden. Wat als ik de exacte specific",
+      "bullets": [
+        "HOGE NAUWKEURIGHEID: Het spoelinzetstuk heeft een uitstekende afwerking en hoge nauwkeurigheid, die helpen om de beste prestaties van uw grasmaaier te bereiken. Het zorgt voor een gelijkmatig maaien van het gras en verbetert de efficiëntie en kwaliteit van je gazononderhoud",
+        "Stabiele prestaties: de grasmaaieraccessoires bieden stabiele prestaties en passen perfect bij de Stihl Autocut 30-2 40-2 grasmaaiers. Het past perfect bij de trimmerkop van je grasmaaier en verbetert de functionaliteit en compatibiliteit",
+        "PREMIUM ABS MATERIAAL: dit spoelinzetstuk is gemaakt van hoogwaardig ABS-materiaal, dat duurzaam en slijtvast is. Het is bestand tegen slijtage tijdens het grasmaaien en gaat lang mee, zodat je jezelf de moeite van het vaak vervangen bespaart",
+        "EENVOUDIG TE INSTALLEREN: het inzetstuk voor grasmaaier kan eenvoudig en zonder gereedschap of professionele hulp worden geïnstalleerd en gemonteerd. Je hoeft hem alleen maar op de trimmerkop van je grasmaaier te steken en het begint automatisch te werken. Indien nodig kan het ook gemakkelijk worden verwijderd en gereinigd",
+        "Compatibel voor: het reservespoelinzetstuk voor grasmaaiers is compatibel met de wijdverbreide trimmerkoppen Autocut 30-2 en 40-2. Geschikt voor verschillende modellen Stihl Autocut grasmaaiers"
+      ],
+      "checked_at": "2026-11-20T20:31:57.212Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "€ 6,99 bezorging vrijdag, 20 november Of snelste bezorging morgen, 17 november. Bestel binnen 5 u 5 m | € 6,99 bezorging vrijdag, 20 november Of snelste bezorging morgen, 17 november. Bestel binnen 5 u 5 m | Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-16T17:54:19.815Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B0CKPPCGLM",
+      "shipping_checked_at": "2026-11-16T17:54:19.815Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase95",
+      "archive_path": "output/phase95/product_checks_amazon_de.json",
+      "independent_evidence_url": null,
+      "independent_evidence_title": null,
+      "independent_evidence_checked_at": null,
+      "independent_evidence_scope": null,
+      "priority": 6,
+      "shipping_evidence_description": "€ 6,99 bezorging dinsdag, 24 november Of snelste bezorging maandag, 23 november. Bestel binnen 2 u 27 m | € 6,99 bezorging dinsdag, 24 november Of snelste bezorging maandag, 23 november. Bestel binnen 2 u 27 m | Bezorgen in Nederland",
+      "listing_observed_at": "2026-11-20T20:31:57.212Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase95",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-20T20:31:57.212Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase95/product_checks_amazon_de.json",
+            "checked_at": "2026-11-20T20:31:57.212Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€ 6,99 bezorging dinsdag, 24 november Of snelste bezorging maandag, 23 november. Bestel binnen 2 u 27 m | € 6,99 bezorging dinsdag, 24 november Of snelste bezorging maandag, 23 november. Bestel binnen 2 u 27 m | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Spoelinzet (part number in title)"
+    },
+    {
+      "part_number": "41491401003",
+      "asin": "B0HQ69QNR3",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "Kunststoff-Luftfiltergehäuse 41491401003 für HL92 für Trimmer (Stil A)",
+      "brand": "",
+      "brand_source": null,
+      "brand_evidence_status": "MISSING",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "41491401003",
+      "searched_part_number": "41491401003",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "",
+      "bullets": [],
+      "checked_at": "2026-11-20T20:27:57.004Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": null,
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-19T00:41:53.990Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B0HQ69QNR3",
+      "shipping_checked_at": "2026-11-19T00:41:53.990Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase95",
+      "archive_path": "output/phase95/product_checks_amazon_de.json",
+      "independent_evidence_url": null,
+      "independent_evidence_title": null,
+      "independent_evidence_checked_at": null,
+      "independent_evidence_scope": null,
+      "priority": 6,
+      "shipping_evidence_description": "€ 7,84 bezorging 5 - 22 december. Gegevens | € 7,84 bezorging 5 - 22 december. Gegevens | Bezorgen in Nederland",
+      "listing_observed_at": "2026-11-20T20:27:57.004Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase95",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-20T20:27:57.004Z"
+        },
+        "fields": [
+          {
+            "field": "product_title",
+            "source": "ARCHIVE_ASIN_OBSERVATION",
+            "archive": "output/phase95/product_checks_amazon_de.json",
+            "checked_at": "2026-11-20T20:27:57.004Z",
+            "reason": "SAME_ASIN_TITLE_NAMES_EXACT_PART_NUMBER"
+          },
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase95/product_checks_amazon_de.json",
+            "checked_at": "2026-11-20T20:27:57.004Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€ 7,84 bezorging 5 - 22 december. Gegevens | € 7,84 bezorging 5 - 22 december. Gegevens | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Filterdeksel (part number in title)"
+    },
+    {
+      "part_number": "42821829500",
+      "asin": "B0BMQ7MVN5",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "# BR500 BR550 BR600 BR700 Gebläse 4282 182 9500 Choke Knob Ersatzteil Neu für Stihl",
+      "brand": "TJPoto",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "42821829500",
+      "searched_part_number": "42821829500",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "",
+      "bullets": [],
+      "checked_at": "2026-11-20T20:27:54.225Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": null,
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-19T00:41:39.575Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B0BMQ7MVN5",
+      "shipping_checked_at": "2026-11-19T00:41:39.575Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase95",
+      "archive_path": "output/phase95/product_checks_amazon_de.json",
+      "independent_evidence_url": null,
+      "independent_evidence_title": null,
+      "independent_evidence_checked_at": null,
+      "independent_evidence_scope": null,
+      "priority": 6,
+      "shipping_evidence_description": "€ 7,51 bezorging 4 - 8 december. Gegevens | € 7,51 bezorging 4 - 8 december. Gegevens | Bezorgen in Nederland",
+      "listing_observed_at": "2026-11-20T20:27:54.225Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase95",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-20T20:27:54.225Z"
+        },
+        "fields": [
+          {
+            "field": "product_title",
+            "source": "ARCHIVE_ASIN_OBSERVATION",
+            "archive": "output/phase95/product_checks_amazon_de.json",
+            "checked_at": "2026-11-20T20:27:54.225Z",
+            "reason": "SAME_ASIN_TITLE_NAMES_EXACT_PART_NUMBER"
+          },
+          {
+            "field": "brand",
+            "source": "ARCHIVE_BYLINE",
+            "archive": "output/phase95/product_checks_amazon_de.json",
+            "checked_at": "2026-11-20T20:27:54.225Z",
+            "value": "TJPoto",
+            "snippet": null
+          },
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase95/product_checks_amazon_de.json",
+            "checked_at": "2026-11-20T20:27:54.225Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€ 7,51 bezorging 4 - 8 december. Gegevens | € 7,51 bezorging 4 - 8 december. Gegevens | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Chokeknop (part number in title)"
+    },
+    {
+      "part_number": "42821829500",
+      "asin": "B0FJS4PGRF",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "Choke Knob für Stihl BR500, BR550, BR600 Rucksackgebläse - OEM 4282-182-9500",
+      "brand": "RUURUU",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "42821829500",
+      "searched_part_number": "42821829500",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "",
+      "bullets": [],
+      "checked_at": "2026-11-20T20:27:51.575Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": null,
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-19T00:41:38.498Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B0FJS4PGRF",
+      "shipping_checked_at": "2026-11-19T00:41:38.498Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase95",
+      "archive_path": "output/phase95/product_checks_amazon_de.json",
+      "independent_evidence_url": null,
+      "independent_evidence_title": null,
+      "independent_evidence_checked_at": null,
+      "independent_evidence_scope": null,
+      "priority": 6,
+      "shipping_evidence_description": "€ 7,50 bezorging 2 - 3 december. Gegevens | € 7,50 bezorging 2 - 3 december. Gegevens | Bezorgen in Nederland",
+      "listing_observed_at": "2026-11-20T20:27:51.575Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase95",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-20T20:27:51.575Z"
+        },
+        "fields": [
+          {
+            "field": "product_title",
+            "source": "ARCHIVE_ASIN_OBSERVATION",
+            "archive": "output/phase95/product_checks_amazon_de.json",
+            "checked_at": "2026-11-20T20:27:51.575Z",
+            "reason": "SAME_ASIN_TITLE_NAMES_EXACT_PART_NUMBER"
+          },
+          {
+            "field": "brand",
+            "source": "ARCHIVE_BYLINE",
+            "archive": "output/phase95/product_checks_amazon_de.json",
+            "checked_at": "2026-11-20T20:27:51.575Z",
+            "value": "RUURUU",
+            "snippet": null
+          },
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase95/product_checks_amazon_de.json",
+            "checked_at": "2026-11-20T20:27:51.575Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€ 7,50 bezorging 2 - 3 december. Gegevens | € 7,50 bezorging 2 - 3 december. Gegevens | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Chokeknop (part number in title)"
+    },
+    {
+      "part_number": "42381400610",
+      "asin": "B0B1T79K27",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "GardenPal 42381400610 Schalldämpfer für Stihl TS410, TS420 Trennsäge ersetzen OEM 4238-140-0610",
+      "brand": "GardenPal",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "42381400610",
+      "searched_part_number": "42381400610",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": "717340607577",
+      "gtin_source": "ARCHIVE_TECHSPECS_LABEL_VALIDATED",
+      "description": "",
+      "bullets": [],
+      "checked_at": "2026-11-20T20:24:15.532Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "Dit item kan niet worden verzonden naar jouw geselecteerde bezorglocatie. Kies een andere bezorglocatie. | Dit item kan niet worden verzonden naar jouw geselecteerde bezorglocatie. Kies een andere bezorglocatie. | Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-20T20:24:15.532Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B0B1T79K27",
+      "shipping_checked_at": "2026-11-20T20:24:15.532Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase95",
+      "archive_path": "output/phase95/product_checks_amazon_de.json",
+      "independent_evidence_url": "https://www.gardenhirespares.co.uk/st4238-140-0610-genuine-stihl-ts410-ts420-exhaust-muffler-4238-140-0610-limited-stock-left.html",
+      "independent_evidence_title": "GHS_STIHL_PRIMARY",
+      "independent_evidence_checked_at": "2026-10-30T23:20:00.000Z",
+      "independent_evidence_scope": "PART_ONLY",
+      "priority": 6,
+      "shipping_evidence_description": "Dit item kan niet worden verzonden naar jouw geselecteerde bezorglocatie. Kies een andere bezorglocatie. | Dit item kan niet worden verzonden naar jouw geselecteerde bezorglocatie. Kies een andere bezorglocatie. | Bezorgen in Nederland",
+      "listing_observed_at": "2026-11-20T20:24:15.532Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase95",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-20T20:24:15.532Z"
+        },
+        "fields": [
+          {
+            "field": "product_title",
+            "source": "ARCHIVE_ASIN_OBSERVATION",
+            "archive": "output/phase95/product_checks_amazon_de.json",
+            "checked_at": "2026-11-20T20:24:15.532Z",
+            "reason": "SAME_ASIN_TITLE_NAMES_EXACT_PART_NUMBER"
+          },
+          {
+            "field": "brand",
+            "source": "ARCHIVE_BYLINE",
+            "archive": "output/phase95/product_checks_amazon_de.json",
+            "checked_at": "2026-11-20T20:24:15.532Z",
+            "value": "GardenPal",
+            "snippet": null
+          },
+          {
+            "field": "ships_to_nl",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase95/product_checks_amazon_de.json",
+            "checked_at": "2026-11-20T20:24:15.532Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "Dit item kan niet worden verzonden naar jouw geselecteerde bezorglocatie. Kies een andere bezorglocatie. | Dit item kan niet worden verzonden naar jouw geselecteerde bezorglocatie. Kies een andere bezorglocatie. | Bezorgen in Nederland"
+          },
+          {
+            "field": "ean_gtin",
+            "source": "ARCHIVE_TECHSPECS_LABEL_VALIDATED",
+            "archive": "output/phase95/product_checks_amazon_de.json",
+            "checked_at": "2026-11-20T20:24:15.532Z",
+            "value": "717340607577"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Uitlaat (part number in title)"
+    },
+    {
+      "part_number": "11281902900",
+      "asin": "B0FK29FC4K",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "Rückstoßstarter Riemenscheibe Federgriff Seil Kit für Stihl MS290, MS390, 029, 039 Kettensägen OEM 1128-190-2900",
+      "brand": "RUURUU",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "11281902900",
+      "searched_part_number": "11281902900",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "",
+      "bullets": [],
+      "checked_at": "2026-11-20T20:22:40.851Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": null,
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-18T23:22:15.094Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B0FK29FC4K",
+      "shipping_checked_at": "2026-11-18T23:22:15.094Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase95",
+      "archive_path": "output/phase95/product_checks_amazon_de.json",
+      "independent_evidence_url": "https://www.gardenhirespares.co.uk/genuine-stihl-ms310-f-fan-housing-with-rewind-starter.html",
+      "independent_evidence_title": "GHS_STIHL_PRIMARY",
+      "independent_evidence_checked_at": "2026-10-30T21:04:55.556Z",
+      "independent_evidence_scope": "PART_ONLY",
+      "priority": 6,
+      "shipping_evidence_description": "Bezorgen in Nederland",
+      "listing_observed_at": "2026-11-20T20:22:40.851Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase95",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-20T20:22:40.851Z"
+        },
+        "fields": [
+          {
+            "field": "product_title",
+            "source": "ARCHIVE_ASIN_OBSERVATION",
+            "archive": "output/phase95/product_checks_amazon_de.json",
+            "checked_at": "2026-11-20T20:22:40.851Z",
+            "reason": "SAME_ASIN_TITLE_NAMES_EXACT_PART_NUMBER"
+          },
+          {
+            "field": "brand",
+            "source": "ARCHIVE_BYLINE",
+            "archive": "output/phase95/product_checks_amazon_de.json",
+            "checked_at": "2026-11-20T20:22:40.851Z",
+            "value": "RUURUU",
+            "snippet": null
+          },
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase95/product_checks_amazon_de.json",
+            "checked_at": "2026-11-20T20:22:40.851Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "Bezorgen in Nederland"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Startkoord 3.5 X 945 mm (part number in title)"
+    },
+    {
+      "part_number": "42830300401",
+      "asin": "B0GVP99B81",
+      "marketplace": "amazon.nl",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "1 set Vervangbare Gehard Staal Krukas Zuiger Pakking Kit for STIHL BR800 BR800X BR800C 4283 030 0401",
+      "brand": "RHVOVNVOM",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "42830300401",
+      "searched_part_number": "42830300401",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "",
+      "bullets": [],
+      "checked_at": "2026-11-20T20:20:30.974Z",
+      "delivery_status": "UNKNOWN",
+      "delivery_evidence": null,
+      "delivery_reason": "NO_DELIVERY_FACT",
+      "delivery_destination_context": null,
+      "delivery_evidence_date": "2026-11-17T18:19:40.642Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": null,
+      "ships_to_de": null,
+      "shipping_evidence_url": null,
+      "shipping_checked_at": null,
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase95",
+      "archive_path": "output/phase95/product_checks_amazon_nl.json",
+      "independent_evidence_url": null,
+      "independent_evidence_title": null,
+      "independent_evidence_checked_at": null,
+      "independent_evidence_scope": null,
+      "priority": 6,
+      "listing_observed_at": "2026-11-20T20:20:30.974Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase95",
+          "marketplace": "amazon.nl",
+          "checked_at": "2026-11-20T20:20:30.974Z"
+        },
+        "fields": [
+          {
+            "field": "product_title",
+            "source": "ARCHIVE_ASIN_OBSERVATION",
+            "archive": "output/phase95/product_checks_amazon_nl.json",
+            "checked_at": "2026-11-20T20:20:30.974Z",
+            "reason": "SAME_ASIN_TITLE_NAMES_EXACT_PART_NUMBER"
+          },
+          {
+            "field": "brand",
+            "source": "ARCHIVE_BYLINE",
+            "archive": "output/phase95/product_checks_amazon_nl.json",
+            "checked_at": "2026-11-20T20:20:30.974Z",
+            "value": "RHVOVNVOM",
+            "snippet": null
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Krukas (part number in title)"
+    },
+    {
+      "part_number": "11391821500",
+      "asin": "B0HRCHT1BP",
+      "marketplace": "amazon.nl",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "De Hendel van het metaalgas 1139 182 1500 voor de Hendel van het Gaspedaal van het Zagen Metaal",
+      "brand": "Comgooldool",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "11391821500",
+      "searched_part_number": "11391821500",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "",
+      "bullets": [],
+      "checked_at": "2026-11-20T20:20:23.229Z",
+      "delivery_status": "UNKNOWN",
+      "delivery_evidence": null,
+      "delivery_reason": "NO_DELIVERY_FACT",
+      "delivery_destination_context": null,
+      "delivery_evidence_date": "2026-11-19T01:49:33.647Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": null,
+      "ships_to_de": null,
+      "shipping_evidence_url": null,
+      "shipping_checked_at": null,
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase95",
+      "archive_path": "output/phase95/product_checks_amazon_nl.json",
+      "independent_evidence_url": null,
+      "independent_evidence_title": null,
+      "independent_evidence_checked_at": null,
+      "independent_evidence_scope": null,
+      "priority": 6,
+      "listing_observed_at": "2026-11-20T20:20:23.229Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase95",
+          "marketplace": "amazon.nl",
+          "checked_at": "2026-11-20T20:20:23.229Z"
+        },
+        "fields": [
+          {
+            "field": "product_title",
+            "source": "ARCHIVE_ASIN_OBSERVATION",
+            "archive": "output/phase95/product_checks_amazon_nl.json",
+            "checked_at": "2026-11-20T20:20:23.229Z",
+            "reason": "SAME_ASIN_TITLE_NAMES_EXACT_PART_NUMBER"
+          },
+          {
+            "field": "brand",
+            "source": "ARCHIVE_BYLINE",
+            "archive": "output/phase95/product_checks_amazon_nl.json",
+            "checked_at": "2026-11-20T20:20:23.229Z",
+            "value": "Comgooldool",
+            "snippet": null
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Gasstang (part number in title)"
+    },
+    {
+      "part_number": "11391821500",
+      "asin": "B0HGFNHZ2F",
+      "marketplace": "amazon.nl",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "Gashendel Choke Staaf 1139 182 1500 MS171 MS181 MS211 Deel",
+      "brand": "QOXEZY",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "11391821500",
+      "searched_part_number": "11391821500",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "",
+      "bullets": [],
+      "checked_at": "2026-11-20T20:20:20.506Z",
+      "delivery_status": "UNKNOWN",
+      "delivery_evidence": null,
+      "delivery_reason": "NO_DELIVERY_FACT",
+      "delivery_destination_context": null,
+      "delivery_evidence_date": "2026-11-19T01:49:32.897Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": null,
+      "ships_to_de": null,
+      "shipping_evidence_url": null,
+      "shipping_checked_at": null,
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase95",
+      "archive_path": "output/phase95/product_checks_amazon_nl.json",
+      "independent_evidence_url": null,
+      "independent_evidence_title": null,
+      "independent_evidence_checked_at": null,
+      "independent_evidence_scope": null,
+      "priority": 6,
+      "listing_observed_at": "2026-11-20T20:20:20.506Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase95",
+          "marketplace": "amazon.nl",
+          "checked_at": "2026-11-20T20:20:20.506Z"
+        },
+        "fields": [
+          {
+            "field": "product_title",
+            "source": "ARCHIVE_ASIN_OBSERVATION",
+            "archive": "output/phase95/product_checks_amazon_nl.json",
+            "checked_at": "2026-11-20T20:20:20.506Z",
+            "reason": "SAME_ASIN_TITLE_NAMES_EXACT_PART_NUMBER"
+          },
+          {
+            "field": "brand",
+            "source": "ARCHIVE_BYLINE",
+            "archive": "output/phase95/product_checks_amazon_nl.json",
+            "checked_at": "2026-11-20T20:20:20.506Z",
+            "value": "QOXEZY",
+            "snippet": null
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Gasstang (part number in title)"
+    },
+    {
+      "part_number": "41190071051",
+      "asin": "B0GVLQ35SH",
+      "marketplace": "amazon.nl",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "Fit for STIHL FS160 FS180 FS220 FS220K FS280 FS280 Carter Cilinder Uitlaatdemper Pakking 4119-007-1051 3 set Pakking Kit",
+      "brand": "UYTGFO",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "41190071051",
+      "searched_part_number": "41190071051",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "",
+      "bullets": [],
+      "checked_at": "2026-11-20T20:20:18.075Z",
+      "delivery_status": "UNKNOWN",
+      "delivery_evidence": null,
+      "delivery_reason": "NO_DELIVERY_FACT",
+      "delivery_destination_context": null,
+      "delivery_evidence_date": "2026-11-19T00:40:50.051Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": null,
+      "ships_to_de": null,
+      "shipping_evidence_url": null,
+      "shipping_checked_at": null,
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase95",
+      "archive_path": "output/phase95/product_checks_amazon_nl.json",
+      "independent_evidence_url": "https://www.gardenhirespares.co.uk/st4119-007-1051-genuine-stihl-fs160-fs180-fs220-set-of-gaskets-4119-007-1051.html",
+      "independent_evidence_title": "GHS_STIHL_PRIMARY",
+      "independent_evidence_checked_at": "2026-10-30T23:20:00.000Z",
+      "independent_evidence_scope": "PART_ONLY",
+      "priority": 6,
+      "listing_observed_at": "2026-11-20T20:20:18.075Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase95",
+          "marketplace": "amazon.nl",
+          "checked_at": "2026-11-20T20:20:18.075Z"
+        },
+        "fields": [
+          {
+            "field": "product_title",
+            "source": "ARCHIVE_ASIN_OBSERVATION",
+            "archive": "output/phase95/product_checks_amazon_nl.json",
+            "checked_at": "2026-11-20T20:20:18.075Z",
+            "reason": "SAME_ASIN_TITLE_NAMES_EXACT_PART_NUMBER"
+          },
+          {
+            "field": "brand",
+            "source": "ARCHIVE_BYLINE",
+            "archive": "output/phase95/product_checks_amazon_nl.json",
+            "checked_at": "2026-11-20T20:20:18.075Z",
+            "value": "UYTGFO",
+            "snippet": null
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Pakkingset (part number in title)"
+    },
+    {
+      "part_number": "41190071051",
+      "asin": "B0GVWQH8QK",
+      "marketplace": "amazon.nl",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "Gasket Kit Fit For STIHL FS160 FS180 FS220 FS220K FS280 Crankcase Cylinder 4119-007-1051",
+      "brand": "DGWMLSDPP",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "41190071051",
+      "searched_part_number": "41190071051",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "",
+      "bullets": [],
+      "checked_at": "2026-11-20T20:20:15.532Z",
+      "delivery_status": "UNKNOWN",
+      "delivery_evidence": null,
+      "delivery_reason": "NO_DELIVERY_FACT",
+      "delivery_destination_context": null,
+      "delivery_evidence_date": "2026-11-19T00:40:49.556Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": null,
+      "ships_to_de": null,
+      "shipping_evidence_url": null,
+      "shipping_checked_at": null,
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase95",
+      "archive_path": "output/phase95/product_checks_amazon_nl.json",
+      "independent_evidence_url": "https://www.gardenhirespares.co.uk/st4119-007-1051-genuine-stihl-fs160-fs180-fs220-set-of-gaskets-4119-007-1051.html",
+      "independent_evidence_title": "GHS_STIHL_PRIMARY",
+      "independent_evidence_checked_at": "2026-10-30T23:20:00.000Z",
+      "independent_evidence_scope": "PART_ONLY",
+      "priority": 6,
+      "listing_observed_at": "2026-11-20T20:20:15.532Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase95",
+          "marketplace": "amazon.nl",
+          "checked_at": "2026-11-20T20:20:15.532Z"
+        },
+        "fields": [
+          {
+            "field": "product_title",
+            "source": "ARCHIVE_ASIN_OBSERVATION",
+            "archive": "output/phase95/product_checks_amazon_nl.json",
+            "checked_at": "2026-11-20T20:20:15.532Z",
+            "reason": "SAME_ASIN_TITLE_NAMES_EXACT_PART_NUMBER"
+          },
+          {
+            "field": "brand",
+            "source": "ARCHIVE_BYLINE",
+            "archive": "output/phase95/product_checks_amazon_nl.json",
+            "checked_at": "2026-11-20T20:20:15.532Z",
+            "value": "DGWMLSDPP",
+            "snippet": null
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Pakkingset (part number in title)"
+    }
+  ]
+}

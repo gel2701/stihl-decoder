@@ -248,7 +248,8 @@ export const currentProductionSuites = [
   'tests/wave10p_commercial_execution.test.js',
   'tests/wave10q_amazon_activation.test.js',
   'tests/wave10r_amazon_matching_recovery.test.js',
-  'tests/wave10s_amazon_commercial_scaling.test.js'
+  'tests/wave10s_amazon_commercial_scaling.test.js',
+  'tests/wave10t_amazon_local_delivery.test.js'
 ];
 
 export const SUITE_DURATION_HINTS_MS = {

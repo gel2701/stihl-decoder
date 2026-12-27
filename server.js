@@ -1342,6 +1342,9 @@ const server = http.createServer(async (req, res) => {
         active_offers: coverage.activeAmazonOfferCount,
         unique_parts: coverage.amazonActiveUniquePartCount,
         marketplaces: coverage.amazonMarketplaceCounts,
+        delivery_policy: 'LOCAL_MARKETPLACE_DEFAULT',
+        local_marketplace_default_offers: coverage.amazonLocalMarketplaceDefaultOfferCount,
+        delivery_basis: coverage.amazonDeliveryBasis || null,
         // Phase 114: the ACTIVE set is the committed registry plus the runtime
         // overlay, deduplicated on (part, marketplace, ASIN).
         registry_offers: coverage.verifiedAmazonOfferCount,

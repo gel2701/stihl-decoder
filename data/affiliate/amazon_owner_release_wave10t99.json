@@ -1,0 +1,1227 @@
+{
+  "schema_version": "1.0.0",
+  "phase": "WAVE10T",
+  "approval_id": "WAVE10T-OWNER-RELEASE-2026-12-27-R99",
+  "released_by": "Wave 10T — Amazon Mass Activation & German Delivery Recovery",
+  "released_at": "2026-12-27T12:36:36.262Z",
+  "instruction": "Bounded owner release of max 15 candidates from the full evidence archive under the owner policy Amazon Local Delivery First (LOCAL_MARKETPLACE_DEFAULT). Every candidate is re-evaluated by the central evaluateAmazonCandidate() and runReleasedActivation() at apply time; full archive source fields are preserved.",
+  "policy": "AMAZON_LOCAL_DELIVERY_FIRST_LOCAL_MARKETPLACE_DEFAULT",
+  "delivery_policy_version": "WAVE10T-LOCAL-MARKETPLACE-FIRST-2026-12-27",
+  "evidence_rules_version": "PHASE116-2026-12-14",
+  "matching_policy_version": "WAVE10R-PRACTICAL-MATCHING-V2",
+  "max_candidates": 15,
+  "selection_summary": {
+    "candidates": 15,
+    "categories": {
+      "EXTRA_OFFER": 15
+    }
+  },
+  "candidates": [
+    {
+      "part_number": "11251602052",
+      "asin": "B0HLYYNWKR",
+      "marketplace": "amazon.nl",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "For sti-hl 1125 160 2052 Kupplungstrommel-Kettenradsatz Kettensäge",
+      "brand": "ISQJPVF",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "11251602052",
+      "searched_part_number": "11251602052",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "Vervangen for sti-hl 024 MS240 026 MS260 MS260 PRO kettingzagen Toonhoogte: .325\" Tanden: 7 Dit is een klein velgtandwiel met 7 spieën en een binnengat van 19 mm Vervang OEM for 1125 160 2052 Je ontvangt: 1 x koppelingstrommel, 1 x velgtandwiel, 1 x koppelingsring, 1 x naaldlager, 1 x E-clip. Certificering: GEEN Modelnummer: for sti-hl Materiaal: kunststof Kernprestaties: deze kettingzaagkoppelingstrommel herstelt het normale motorvermogen en stopt de krachtoverbrenging van een benzinekettingzaag. Specificaties en OEM-compatibiliteit: deze kettingzaagkoppelingsnaafset voldoet aan de originele specificatiestandaard en past in de fabrieksmontagemaat voor benzineapparatuur. Installatieprocedure: Dit serviceonderdeel voor de koppeling van elektrisch gereedschap voor buitengebruik komt overeen",
+      "bullets": [
+        "Pasvorm: for sti-hl 024 1125 160 2052. Meer aanpassingsinformatie vindt u volgt.",
+        "Kernprestaties: deze kettingzaagkoppelingstrommel herstelt het normale motorvermogen en stopt de krachtoverbrenging van een benzinekettingzaag.",
+        "Specificaties en OEM-compatibiliteit: deze kettingzaagkoppelingsnaafset voldoet aan de originele specificatiestandaard en past in de fabrieksmontagemaat voor benzineapparatuur.",
+        "Installatieprocedure: Dit serviceonderdeel voor de koppeling van elektrisch gereedschap voor buitengebruik komt overeen met de positie van de motormontage om de vervanging van onderdelen te voltooien zonder extra behuizingsverwerking.",
+        "Interne structuurcomponenten: Deze kettingzaagkoppeling bevat op elkaar afgestemde structurele onderdelen voor de overdracht van motorvermogen en lastoverdracht.",
+        "Productietechnologie: Dit tweetaktkettingzaagkoppelingsonderdeel maakt gebruik van precisiebewerking om te voldoen aan de vraag naar vervanging van elektrisch gereedschap in de aftermarket."
+      ],
+      "checked_at": "2026-11-18T16:21:59.543Z",
+      "delivery_status": "UNKNOWN",
+      "delivery_evidence": "GRATIS bezorging 10 - 15 december. Gegevens | GRATIS bezorging 10 - 15 december. Gegevens | Bezorgen aan NL",
+      "delivery_reason": "NL_DESTINATION_NOT_EVIDENCED",
+      "delivery_destination_context": "MARKETPLACE_DEFAULT_ONLY",
+      "delivery_evidence_date": "2026-11-18T16:10:40.021Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": null,
+      "ships_to_de": null,
+      "shipping_evidence_url": null,
+      "shipping_checked_at": null,
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase92",
+      "archive_path": "output/phase92/product_checks_amazon_de.json",
+      "independent_evidence_url": null,
+      "independent_evidence_title": null,
+      "independent_evidence_checked_at": null,
+      "independent_evidence_scope": null,
+      "priority": 6,
+      "listing_observed_at": "2026-11-18T16:21:59.543Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase92",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-18T16:21:59.543Z"
+        },
+        "fields": [
+          {
+            "field": "product_title",
+            "source": "ARCHIVE_ASIN_OBSERVATION",
+            "archive": "output/phase92/product_checks_amazon_de.json",
+            "checked_at": "2026-11-18T16:21:59.543Z",
+            "reason": "SAME_ASIN_TITLE_NAMES_EXACT_PART_NUMBER"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Koppeling (part number in title)"
+    },
+    {
+      "part_number": "11251602052",
+      "asin": "B0HLYYNWKR",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "For sti-hl 1125 160 2052 Kupplungstrommel-Kettenradsatz Kettensäge",
+      "brand": "ISQJPVF",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "11251602052",
+      "searched_part_number": "11251602052",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "Ersetzen Sie die Kettensägen sti-hl 024 MS240 026 MS260 MS260 PRO Tonhöhe: .325\" Zähne: 7 Dies ist ein kleines 7-Keil-Ritzel mit 19 mm Innenloch Ersetzen Sie OEM durch 1125 160 2052 Sie erhalten: 1 x Kupplungstrommel, 1 x Felgenritzel, 1 x Kupplungsscheibe, 1 x Nadellager, 1 x E-Clip. Zertifizierung: KEINE Modellnummer: for sti-hl Material: Kunststoff Kernarbeitsleistung: Diese Kettensägen-Kupplungstrommel stellt die normale Motorleistung wieder her und verhindert einen Ausfall der Kraftübertragung bei Benzin-Kettensägen. Technische Daten und OEM-Kompatibilität: Dieser Kettensägen-Kupplungsnabensatz entspricht dem ursprünglichen Spezifikationsstandard und passt auf die werkseitige Montagegröße für benzinbetriebene Geräte. Installationsvorgang: Dieses Ersatzteil für die Kupplung für Elektro",
+      "bullets": [
+        "Passform: for sti-hl 024 1125 160 2052. Weitere Informationen zur Anpassung finden Sie wie folgt.",
+        "Kernarbeitsleistung: Diese Kettensägen-Kupplungstrommel stellt die normale Motorleistung wieder her und verhindert einen Ausfall der Kraftübertragung bei Benzin-Kettensägen.",
+        "Technische Daten und OEM-Kompatibilität: Dieser Kettensägen-Kupplungsnabensatz entspricht dem ursprünglichen Spezifikationsstandard und passt auf die werkseitige Montagegröße für benzinbetriebene Geräte.",
+        "Installationsvorgang: Dieses Ersatzteil für die Kupplung für Elektrowerkzeuge für den Außenbereich passt sich der Position der Motormontage an, um den Austausch der Teile ohne zusätzliche Bearbeitung des Gehäuses abzuschließen.",
+        "Interne Strukturkomponenten: Diese Kettenradbaugruppe mit Kettensägenkupplung umfasst aufeinander abgestimmte Strukturteile für die Kraftübertragung und Lastübertragung des Motors.",
+        "Produktionstechnologie: Diese Zweitakt-Kettensägenkupplungskomponente verfügt über eine Präzisionsbearbeitung, um den Bedarf an Ersatzteilen für die Überholung von Elektrowerkzeugen im Aftermarket zu decken."
+      ],
+      "checked_at": "2026-11-18T16:21:59.543Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "€ 2,97 bezorging 7 - 10 december. Gegevens | € 2,97 bezorging 7 - 10 december. Gegevens | Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-18T16:21:59.543Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B0HLYYNWKR",
+      "shipping_checked_at": "2026-11-18T16:21:59.543Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase92",
+      "archive_path": "output/phase92/product_checks_amazon_de.json",
+      "independent_evidence_url": null,
+      "independent_evidence_title": null,
+      "independent_evidence_checked_at": null,
+      "independent_evidence_scope": null,
+      "priority": 6,
+      "shipping_evidence_description": "€ 2,97 bezorging 7 - 10 december. Gegevens | € 2,97 bezorging 7 - 10 december. Gegevens | Bezorgen in Nederland",
+      "listing_observed_at": "2026-11-18T16:21:59.543Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase92",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-18T16:21:59.543Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase92/product_checks_amazon_de.json",
+            "checked_at": "2026-11-18T16:21:59.543Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€ 2,97 bezorging 7 - 10 december. Gegevens | € 2,97 bezorging 7 - 10 december. Gegevens | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Koppeling (part number in title)"
+    },
+    {
+      "part_number": "00009975625",
+      "asin": "B0GS98ZY9Z",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "3 St¨¹ck Kupplungszugfeder aus Metall f¨¹r Stihl FS75 FS80R FS85R, Ersatzteil 0000-997-5625, langlebige Zugfeder f¨¹r Motorsensen",
+      "brand": "URPIZY",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "00009975625",
+      "searched_part_number": "00009975625",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "Eigenschaften: *Langlebiges Material: Diese Kupplungsfeder aus hochwertigem Metall ist verschlei?fest und gew?hrleistet so eine dauerhafte Leistung auch bei anspruchsvollen Anwendungen. *Kompatible Modelle: Speziell f¨¹r die Modelle FS75, FS80R und FS85R entwickelt. Ersetzt die Teilenummer 0000-997-5625 und ist somit das perfekte Ersatzteil f¨¹r Ihr Ger?t. *Optimierte Spannung: Die Feder sorgt f¨¹r optimale Spannung und verbessert die Effizienz des Kupplungssystems Ihres Werkzeugs, was zu einer besseren Bedienungskontrolle beitr?gt. *Einfache Installation: Diese Kupplungsfeder l?sst sich einfach installieren und erm?glicht so einen schnellen Austausch und minimiert Ausfallzeiten bei Wartungsarbeiten. *Vielseitige Anwendung: Diese Kupplungsfeder ist ideal f¨¹r verschiedene Anwendungen und k",
+      "bullets": [
+        "Komplettes Ersatzset: Enth?lt 3 oder 6 Kupplungszugfedern (0000-997-5625) zur sof¨¹rtigen Verwendung bei den Modellen FS75, FS80R und FS85R.",
+        "Robuste Metallkonstruktion: Pr?zisionsgef¨¹rmt aus langlebigem Metall, um eine gleichm??ige Spannung aufrechtzuerhalten und Verf¨¹rmungen unter wiederholter Betriebsbelastung zu widerstehen.",
+        "Optimierte Kupplung: Sorgt f¨¹r eine zuverl?ssige Spannungsregelung und unterst¨¹tzt so ein reibungsloses Ein- und Auskuppeln der Kupplung in Ger?ten.",
+        "Passgenaue Kompatibilit?t: Entspricht exakt den Spezifikationen ¨C keine Modifikationen an den Kupplungsbaugruppen FS75, FS80R und FS85R erf¨¹rderlich. Wartung: Vereinfacht die routinem??ige Wartung durch unkomplizierte Integration in die vorhandene Brems- und Kupplungsfeder."
+      ],
+      "checked_at": "2026-11-18T16:21:45.306Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "€ 7,50 bezorging 5 - 22 december. Gegevens | € 7,50 bezorging 5 - 22 december. Gegevens | Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-18T16:21:45.306Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B0GS98ZY9Z",
+      "shipping_checked_at": "2026-11-18T16:21:45.306Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase92",
+      "archive_path": "output/phase92/product_checks_amazon_de.json",
+      "independent_evidence_url": "https://www.gardenhirespares.co.uk/genuine-stihl-km85-c-ignition-system-clutch.html",
+      "independent_evidence_title": "GHS_STIHL_PRIMARY",
+      "independent_evidence_checked_at": "2026-10-30T21:04:44.474Z",
+      "independent_evidence_scope": "PART_ONLY",
+      "priority": 6,
+      "shipping_evidence_description": "€ 7,50 bezorging 5 - 22 december. Gegevens | € 7,50 bezorging 5 - 22 december. Gegevens | Bezorgen in Nederland",
+      "listing_observed_at": "2026-11-18T16:21:45.306Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase92",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-18T16:21:45.306Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase92/product_checks_amazon_de.json",
+            "checked_at": "2026-11-18T16:21:45.306Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€ 7,50 bezorging 5 - 22 december. Gegevens | € 7,50 bezorging 5 - 22 december. Gegevens | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Trekveer (part number in title)"
+    },
+    {
+      "part_number": "11383587705",
+      "asin": "B0HKWYPV23",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "Benzinschlauch Set für Motorsäge MS441 Ersatzteil 1138 358 7705(1pcs)",
+      "brand": "ComfyHarbor",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "11383587705",
+      "searched_part_number": "11383587705",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "Merkmale: *Stabiler Kraftstoffstrom: Diese Ersatz-Kraftstoffleitung gewährleistet einen konstanten und zuverlässigen Kraftstoffstrom, der für den effektiven Betrieb Ihrer MS441-Kettensäge unerlässlich ist und bei jeder Nutzung eine verbesserte Motorleistung ermöglicht. *Konstruktion: Hergestellt aus hochwertigen Materialien, bietet diese Kraftstoffleitung langanhaltende Haltbarkeit und ist speziell darauf ausgelegt, den Anforderungen des Kettensägenbetriebs standzuhalten, während sie gleichzeitig eine optimale Kraftstoffzufuhr aufrechterhält, um die Motoreffizienz zu unterstützen. *Verbesserte Motorleistung: Durch die Förderung eines stabilen Kraftstofftransports trägt diese Kraftstoffleitung zur Verbesserung des Verbrennungsprozesses des Motors bei, um zuverlässige Startvorgänge und ein n",
+      "bullets": [
+        "Optimierte Motorleistung: Diese Kraftstoffleitung gewährleistet einen stabilen und unterbrechungsfreien Kraftstofffluss für Ihre MS441 Kettensäge, was zu einer effizienteren Verbrennung und zuverlässigen Starts bei jeder für anwendung führt.",
+        "Langlebige Konstruktion: Gefertigt aus hochwertigem, widerstandsfähigem Material, hält dieser Benzinschlauch den extremen Vibrationen und Belastungen beim Sägen stand und bietet eine langanhaltende Dichtigkeit ohne Risse.",
+        "Perfekte Passgenauigkeit: Speziell entwickelt als Ersatz für Teil 1138 358 7705, garantiert dieser Schlauch eine exakte Kompatibilität mit Ihrer MS441 Motorsäge für eine schnelle und problemlose Installation ohne Modifikationen.",
+        "Vielseitige Anwendbarkeit: für ideal nicht nur für Kettensägen, sondern auch kompatibel mit verschiedenen Kleinmotoren in Rasenmähern oder Generatoren, wo ein stabiler Kraftstofftransport für den reibungslosen Betrieb entscheidend ist.",
+        "Zufriedenheitsgarantie: für wir stehen hinter der Qualität unserer Produkte. Sollte es zu Problemen mit der Passform oder Funktion kommen, kontaktieren Sie uns für einen unkomplizierten Austausch oder eine Lösung."
+      ],
+      "checked_at": "2026-11-18T16:21:39.748Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "€ 14,66 bezorging 1 - 17 december. Gegevens | € 14,66 bezorging 1 - 17 december. Gegevens | Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-18T16:21:39.748Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B0HKWYPV23",
+      "shipping_checked_at": "2026-11-18T16:21:39.748Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase92",
+      "archive_path": "output/phase92/product_checks_amazon_de.json",
+      "independent_evidence_url": "https://www.gardenhirespares.co.uk/st1138-358-7705-genuine-stihl-ms441-ms462-fuel-hose-1138-358-7705.html",
+      "independent_evidence_title": "GHS_STIHL_PRIMARY",
+      "independent_evidence_checked_at": "2026-10-30T23:20:00.000Z",
+      "independent_evidence_scope": "PART_ONLY",
+      "priority": 6,
+      "shipping_evidence_description": "€ 14,66 bezorging 1 - 17 december. Gegevens | € 14,66 bezorging 1 - 17 december. Gegevens | Bezorgen in Nederland",
+      "listing_observed_at": "2026-11-18T16:21:39.748Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase92",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-18T16:21:39.748Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase92/product_checks_amazon_de.json",
+            "checked_at": "2026-11-18T16:21:39.748Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€ 14,66 bezorging 1 - 17 december. Gegevens | € 14,66 bezorging 1 - 17 december. Gegevens | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Slang (part number in title)"
+    },
+    {
+      "part_number": "11383587705",
+      "asin": "B0HN3JCZ4R",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "Kraftstoffschlauch für MS441 Kettensäge Teil 11383587705 Schwarz(1pcs)",
+      "brand": "",
+      "brand_source": null,
+      "brand_evidence_status": "STORE_NAME_ONLY",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "11383587705",
+      "searched_part_number": "11383587705",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "Merkmale: *Stabile Kraftstoffzufuhr: Diese Ersatz-Kraftstoffleitung gewährleistet eine gleichmäßige und zuverlässige Kraftstoffzufuhr, die für den effektiven Betrieb Ihrer MS441-Kettensäge unerlässlich ist und bei jedem Einsatz eine bessere Motorleistung ermöglicht. *Konstruktion: Hergestellt aus hochwertigen Materialien, bietet diese Kraftstoffleitung eine lange und wurde speziell entwickelt, um den Anforderungen des Kettensägenbetriebs standzuhalten, wobei sie gleichzeitig eine optimale Kraftstoffzufuhr sicherstellt, um die Motoreffizienz zu unterstützen. *Verbesserte Motorleistung: Durch die Förderung einer stabilen Kraftstoffzufuhr trägt diese Kraftstoffleitung zur Verbesserung des Verbrennungsprozesses des Motors bei, was zu zuverlässigen Startvorgängen und einem reibungslosen Betrieb",
+      "bullets": [
+        "Zuverlässige Kraftstoffzufuhr: Dieser spezielle Kraftstoffschlauch gewährleistet einen stabilen und unterbrechungsfreien Kraftstofffluss für Ihre MS441 Kettensäge, was zu einer deutlich verbesserten Motorleistung und effizienterem Arbeiten führt.",
+        "Langlebige Konstruktion: Gefertigt aus hochwertigen, widerstandsfähigen Materialien, ist dieser Benzinschlauch darauf ausgelegt, den harten Bedingungen beim Sägen standzuhalten und bietet eine lange ohne Risse oder Lecks.",
+        "Optimierte Motorleistung: Durch die Förderung einer konsistenten Kraftstoffdelivery unterstützt diese Leitung den Verbrennungsprozess Ihres Motors, zuverlässige Starts und einen reibungslosen Betrieb Ihrer Kettensäge in jeder Situation.",
+        "Perfekte Kompatibilität: Dieses Ersatzteil wurde speziell entwickelt, um exakt mit der Teilenummer 1138 358 7705 und dem Modell MS441 übereinzustimmen, garantiert somit eine passgenaue Installation ohne Modifikationen an Ihrer Säge.",
+        "Einfacher Austausch: für ideal für Wartungsarbeiten oder Reparaturen, lässt sich dieser schwarze Kraftstoffschlauch schnell und unkompliziert installieren, sodass Ihre Motorsäge wieder ist und Sie keine wertvolle Zeit verlieren."
+      ],
+      "checked_at": "2026-11-18T16:21:37.186Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "€ 7,52 bezorging 1 - 17 december. Gegevens | € 7,52 bezorging 1 - 17 december. Gegevens | Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-18T16:21:37.186Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B0HN3JCZ4R",
+      "shipping_checked_at": "2026-11-18T16:21:37.186Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase92",
+      "archive_path": "output/phase92/product_checks_amazon_de.json",
+      "independent_evidence_url": "https://www.gardenhirespares.co.uk/st1138-358-7705-genuine-stihl-ms441-ms462-fuel-hose-1138-358-7705.html",
+      "independent_evidence_title": "GHS_STIHL_PRIMARY",
+      "independent_evidence_checked_at": "2026-10-30T23:20:00.000Z",
+      "independent_evidence_scope": "PART_ONLY",
+      "priority": 6,
+      "shipping_evidence_description": "€ 7,52 bezorging 1 - 17 december. Gegevens | € 7,52 bezorging 1 - 17 december. Gegevens | Bezorgen in Nederland",
+      "listing_observed_at": "2026-11-18T16:21:37.186Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase92",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-18T16:21:37.186Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase92/product_checks_amazon_de.json",
+            "checked_at": "2026-11-18T16:21:37.186Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€ 7,52 bezorging 1 - 17 december. Gegevens | € 7,52 bezorging 1 - 17 december. Gegevens | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Slang (part number in title)"
+    },
+    {
+      "part_number": "11270302003",
+      "asin": "B0CRBF2677",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "Kolben-Kit for Stihl 029 Super Ms290 Caber Ringe 46 mm Ersatzteile 1127 030 2003 Kettensäge Zubehör Garten DIY Werkzeug",
+      "brand": "NEZIH",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "11270302003",
+      "searched_part_number": "11270302003",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "",
+      "bullets": [],
+      "checked_at": "2026-11-18T16:21:22.642Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "€ 7,56 bezorging 15 - 18 december. Gegevens | € 7,56 bezorging 15 - 18 december. Gegevens | Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-18T16:21:22.642Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B0CRBF2677",
+      "shipping_checked_at": "2026-11-18T16:21:22.642Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase92",
+      "archive_path": "output/phase92/product_checks_amazon_de.json",
+      "independent_evidence_url": null,
+      "independent_evidence_title": null,
+      "independent_evidence_checked_at": null,
+      "independent_evidence_scope": null,
+      "priority": 6,
+      "shipping_evidence_description": "€ 7,56 bezorging 15 - 18 december. Gegevens | € 7,56 bezorging 15 - 18 december. Gegevens | Bezorgen in Nederland",
+      "listing_observed_at": "2026-11-18T16:21:22.642Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase92",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-18T16:21:22.642Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase92/product_checks_amazon_de.json",
+            "checked_at": "2026-11-18T16:21:22.642Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€ 7,56 bezorging 15 - 18 december. Gegevens | € 7,56 bezorging 15 - 18 december. Gegevens | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Zuiger 46 mm (part number in title)"
+    },
+    {
+      "part_number": "11270302003",
+      "asin": "B0H2ZRKG19",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "Heavy Duty 46 mm * 1,5 mm Kolbenbolzenring Sicherungsring-Kit Passend for STIHL MS290 029 Kettensägenzylinder Ersetzen Sie Teil # 1127 030 2003",
+      "brand": "SAANICH",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "11270302003",
+      "searched_part_number": "11270302003",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "Teilenummer: 1127 030 2003 Packungsinhalt: 1 x Kolben, 1 x Stift, 2 x Ringe, 2 x Sicherungsring. Zuverlässige Qualität: Unser Austausch des Zylinder- und Kolbensatzes für den Kettensägenmotor-Umbau besteht aus hochwertigen Metall- und Gummimaterialien und weist eine hervorragende Verschleißfestigkeit, hohe Temperaturbeständigkeit und Haltbarkeit auf. Überragende Leistung: Mit dieser Trennsäge für Zylinder-Kolben-Dichtungen am oberen Ende kann der Hubraum und die Leistung des Motors erheblich erhöht werden. Durch die Optimierung des Lufteinlasses kann schneller und arbeitssparender geschnitten werden. Einfach auszutauschen: Das Superteil des Kettensägen-Zylinderkopfs sowie des Kolben- und Ring-Montagesatzes ist einfach zu installieren und zu bedienen, so schnell wie möglich, was Ihnen Zeit",
+      "bullets": [
+        "Einrichtung: Für STIHL MS290 029 Kettensäge.",
+        "Zuverlässige Qualität: Unser Austausch des Zylinder- und Kolbensatzes für den Kettensägenmotor-Umbau besteht aus hochwertigen Metall- und Gummimaterialien und weist eine hervorragende Verschleißfestigkeit, hohe Temperaturbeständigkeit und Haltbarkeit auf.",
+        "Überragende Leistung: Mit dieser Trennsäge für Zylinder-Kolben-Dichtungen am oberen Ende kann der Hubraum und die Leistung des Motors erheblich erhöht werden. Durch die Optimierung des Lufteinlasses kann schneller und arbeitssparender geschnitten werden.",
+        "Einfach auszutauschen: Das Superteil des Kettensägen-Zylinderkopfs sowie des Kolben- und Ring-Montagesatzes ist einfach zu installieren und zu bedienen, so schnell wie möglich, was Ihnen Zeit und Mühe spart.",
+        "Mit Herz dienen: Wir werden den Service der Qualität und des Service der Zylinderlaufbuchsen für Kettensägen-Rasenmäher-Zylinder mit großer Bohrung kontinuierlich verbessern, um jeden Kunden aufrichtig zu behandeln."
+      ],
+      "checked_at": "2026-11-18T16:21:22.522Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "€ 2,99 bezorging 5 - 9 december. Gegevens | € 2,99 bezorging 5 - 9 december. Gegevens | Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-18T16:21:22.522Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B0H2ZRKG19",
+      "shipping_checked_at": "2026-11-18T16:21:22.522Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase92",
+      "archive_path": "output/phase92/product_checks_amazon_de.json",
+      "independent_evidence_url": null,
+      "independent_evidence_title": null,
+      "independent_evidence_checked_at": null,
+      "independent_evidence_scope": null,
+      "priority": 6,
+      "shipping_evidence_description": "€ 2,99 bezorging 5 - 9 december. Gegevens | € 2,99 bezorging 5 - 9 december. Gegevens | Bezorgen in Nederland",
+      "listing_observed_at": "2026-11-18T16:21:22.522Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase92",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-18T16:21:22.522Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase92/product_checks_amazon_de.json",
+            "checked_at": "2026-11-18T16:21:22.522Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€ 2,99 bezorging 5 - 9 december. Gegevens | € 2,99 bezorging 5 - 9 december. Gegevens | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Zuiger 46 mm (part number in title)"
+    },
+    {
+      "part_number": "11270302003",
+      "asin": "B0BKL3JJQH",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "46 mm zuigerring, borgring, polsstift, accessoire geschikt voor Stihl 029 Super MS290 1127 030 2003 tuingrasmaaier",
+      "brand": "SEEDDFF",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "11270302003",
+      "searched_part_number": "11270302003",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "Inhoud van de verpakking: 1 x zuiger. 2 x zuigerringen. 2 x borgringen. 1 x polsspeld. Waarom de zuigerset regelmatig moet worden vervangen: Regelmatige vervanging van de kettingzaag-zuigerbouten-/vingerring-zekeringsset helpt de slijtage van de zuigerring aan de cilinderwand te verminderen en de levensduur van tuingereedschap beter te verlengen. Voorkeursmateriaal: de zuigerassemblage voor kettingzaaggrasmaaiers is gemaakt van bestand tegen hoge temperaturen, hoge druk, hoge dichtheid legeringsmateriaal dat fijn is gesneden om perfect bij uw werkpartner te passen. Professionele installatie: bij het installeren van de motorloop-zuigerringkit voor kettingzaag-bosmaaiers, omdat professioneel gereedschap en aanpassing van de zuigerringhoek vereist zijn, zorg er dan voor dat u professioneel pe",
+      "bullets": [
+        "Uitvoering: voor Stihl 029 Super MS290.",
+        "Waarom de zuigerset regelmatig moet worden vervangen: Regelmatige vervanging van de kettingzaag-zuigerbouten-/vingerring-zekeringsset helpt de slijtage van de zuigerring aan de cilinderwand te verminderen en de levensduur van tuingereedschap beter te verlengen.",
+        "Voorkeursmateriaal: de zuigerassemblage voor kettingzaaggrasmaaiers is gemaakt van bestand tegen hoge temperaturen, hoge druk, hoge dichtheid legeringsmateriaal dat fijn is gesneden om perfect bij uw werkpartner te passen.",
+        "Professionele installatie: bij het installeren van de motorloop-zuigerringkit voor kettingzaag-bosmaaiers, omdat professioneel gereedschap en aanpassing van de zuigerringhoek vereist zijn, zorg er dan voor dat u professioneel personeel vindt om de juiste installatie van de cilinder- en zuigermontage te garanderen.",
+        "Professionele service: 24 uur per dag technische ondersteuning online. We moeten niet alleen goed werk leveren in professionele diensten, maar ook goed werk blijven leveren in ons product voor cilinderzuigermontage, zodat de klantervaring tevreden is en de toepassing probleemloos is."
+      ],
+      "checked_at": "2026-11-18T16:21:19.556Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "€ 2,99 bezorging 5 - 9 december. Gegevens | € 2,99 bezorging 5 - 9 december. Gegevens | Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-18T16:21:19.556Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B0BKL3JJQH",
+      "shipping_checked_at": "2026-11-18T16:21:19.556Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase92",
+      "archive_path": "output/phase92/product_checks_amazon_de.json",
+      "independent_evidence_url": null,
+      "independent_evidence_title": null,
+      "independent_evidence_checked_at": null,
+      "independent_evidence_scope": null,
+      "priority": 6,
+      "shipping_evidence_description": "€ 2,99 bezorging 5 - 9 december. Gegevens | € 2,99 bezorging 5 - 9 december. Gegevens | Bezorgen in Nederland",
+      "listing_observed_at": "2026-11-18T16:21:19.556Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase92",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-18T16:21:19.556Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase92/product_checks_amazon_de.json",
+            "checked_at": "2026-11-18T16:21:19.556Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€ 2,99 bezorging 5 - 9 december. Gegevens | € 2,99 bezorging 5 - 9 december. Gegevens | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Zuiger 46 mm (part number in title)"
+    },
+    {
+      "part_number": "96400032257",
+      "asin": "B0GYB184RC",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "Motor-Öldichtring 20x42x5 mm Ersatz OEM 96400032257 9640-003-2257 Kompatibel mit Stihl TS700 TS800",
+      "brand": "AS Axis Spindleon",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "96400032257",
+      "searched_part_number": "96400032257",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "Productbeschrijving Produkteigenschaften: Typ: Motoröldichtung Material: Gummi und Stahl Größe: 20 x 42 x 5 mm Anwendung: Motor für Scheibenschneider Lieferumfang: Lieferumfang: 1 x Motoröldichtung",
+      "bullets": [
+        "Exakte Abmessungen: Außendurchmesser 42 mm, Innendurchmesser 20 mm, Stärke 5 mm; manuelle Messung, geringe Abweichungen möglich.",
+        "Direkter Ersatz: ersetzt OEM 96400032257 9640-003-2257; einfache Lösung für einen verschlissenen oder beschädigten Dichtring.",
+        "Kompatibilität: Kompatibel mit Stihl TS700 TS800; Position und Maße mit altem Dichtring und Explosionszeichnung vor dem Kauf abgleichen.",
+        "Wartungsvorteile: Reduziert Ölverlust, unterstützt den Druckausgleich im Kurbelgehäuse und begrenzt Staubeintritt beim Schneiden; geeignet für Service oder Reparatur.",
+        "Einsatzort: Ideal für Baugewerbe, Garten- und Landschaftsbau, Mietparks und Werkstatt; sorgt für gleichmäßigen Betrieb nach Überholung oder in der vorbeugenden Wartung."
+      ],
+      "checked_at": "2026-11-18T16:21:16.624Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "€ 6,99 bezorging zondag, 22 november Of snelste bezorging zaterdag, 21 november. Bestel binnen 6 u 38 m | € 6,99 bezorging zondag, 22 november Of snelste bezorging zaterdag, 21 november. Bestel binnen 6 u 38 m | Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-18T16:21:16.624Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B0GYB184RC",
+      "shipping_checked_at": "2026-11-18T16:21:16.624Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase92",
+      "archive_path": "output/phase92/product_checks_amazon_de.json",
+      "independent_evidence_url": "https://www.gardenhirespares.co.uk/st9640-003-2257-genuine-stihl-ts700-ts800-crank-oil-seal-9640-003-2257.html",
+      "independent_evidence_title": "GHS_STIHL_PRIMARY",
+      "independent_evidence_checked_at": "2026-10-30T23:20:00.000Z",
+      "independent_evidence_scope": "PART_ONLY",
+      "priority": 6,
+      "shipping_evidence_description": "€ 6,99 bezorging zondag, 22 november Of snelste bezorging zaterdag, 21 november. Bestel binnen 6 u 38 m | € 6,99 bezorging zondag, 22 november Of snelste bezorging zaterdag, 21 november. Bestel binnen 6 u 38 m | Bezorgen in Nederland",
+      "listing_observed_at": "2026-11-18T16:21:16.624Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase92",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-18T16:21:16.624Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase92/product_checks_amazon_de.json",
+            "checked_at": "2026-11-18T16:21:16.624Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€ 6,99 bezorging zondag, 22 november Of snelste bezorging zaterdag, 21 november. Bestel binnen 6 u 38 m | € 6,99 bezorging zondag, 22 november Of snelste bezorging zaterdag, 21 november. Bestel binnen 6 u 38 m | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Keerring DIN 3760-Bs20x42x5 (part number in title)"
+    },
+    {
+      "part_number": "11370300403",
+      "asin": "B0G4RHWK23",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "Kurbelwellenpleuel MS193, passend for Kettensägen MS194, MS194T und MS193T, OEM-Teilenummer 11370300403(1pcs)",
+      "brand": "HAZIEC",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "11370300403",
+      "searched_part_number": "11370300403",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "Lieferumfang: 1 x Kurbelwelle",
+      "bullets": [
+        "Kurbelwellenpleuel MS193, passend for Kettensägen MS194, MS194T und MS193T, OEM-Teilenummer 11370300403"
+      ],
+      "checked_at": "2026-11-18T16:21:10.909Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "GRATIS bezorging 12 - 19 december. Gegevens | GRATIS bezorging 12 - 19 december. Gegevens | Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-18T16:21:10.909Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B0G4RHWK23",
+      "shipping_checked_at": "2026-11-18T16:21:10.909Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase92",
+      "archive_path": "output/phase92/product_checks_amazon_de.json",
+      "independent_evidence_url": null,
+      "independent_evidence_title": null,
+      "independent_evidence_checked_at": null,
+      "independent_evidence_scope": null,
+      "priority": 6,
+      "shipping_evidence_description": "GRATIS bezorging 12 - 19 december. Gegevens | GRATIS bezorging 12 - 19 december. Gegevens | Bezorgen in Nederland",
+      "listing_observed_at": "2026-11-18T16:21:10.909Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase92",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-18T16:21:10.909Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase92/product_checks_amazon_de.json",
+            "checked_at": "2026-11-18T16:21:10.909Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "GRATIS bezorging 12 - 19 december. Gegevens | GRATIS bezorging 12 - 19 december. Gegevens | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Krukas (part number in title)"
+    },
+    {
+      "part_number": "11370300403",
+      "asin": "B0HDPXF4Y9",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "MS193 Kurbelwelle Pleuel Passend for Stih MS194 MS194T MS193T Benzin Chainsa Teile OEM Ref. 11370300403",
+      "brand": "HFDT5GHC",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "11370300403",
+      "searched_part_number": "11370300403",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "MS193 Kurbelwelle Pleuel Passend for Stih MS194 MS194T MS193T Benzin Chainsa Teile OEM Ref. 11370300403 Hochbedenkliche Chemikalie: Keine Herkunft: China Modellnummer: for Stih MS194 MS194T MS193T Material: Hartmetall",
+      "bullets": [
+        "Kompatibel mit mehreren Motormodellen, um eine stabile Installation und Anpassung zu gewährleisten",
+        "Präzisionsgeschmiedete Kurbelwelle zur Erhöhung der Belastbarkeit der Pleuellager",
+        "Das Präzisionsschleifen des Kurbelwellenzapfens sorgt for eine perfekte Passung mit der Öldichtung",
+        "Hergestellt aus hochwertigem Stahl, der hohen Geschwindigkeiten und harten Arbeitsbedingungen standhält",
+        "Ersetzen Sie die alternden Kurbelwellen wie 11370300403 direkt aus dem Originalwerk, um die Leistungsabgabe wiederherzustellen"
+      ],
+      "checked_at": "2026-11-18T16:21:10.566Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "GRATIS bezorging 12 - 19 december. Gegevens | GRATIS bezorging 12 - 19 december. Gegevens | Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-18T16:21:10.566Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B0HDPXF4Y9",
+      "shipping_checked_at": "2026-11-18T16:21:10.566Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase92",
+      "archive_path": "output/phase92/product_checks_amazon_de.json",
+      "independent_evidence_url": null,
+      "independent_evidence_title": null,
+      "independent_evidence_checked_at": null,
+      "independent_evidence_scope": null,
+      "priority": 6,
+      "shipping_evidence_description": "GRATIS bezorging 12 - 19 december. Gegevens | GRATIS bezorging 12 - 19 december. Gegevens | Bezorgen in Nederland",
+      "listing_observed_at": "2026-11-18T16:21:10.566Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase92",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-18T16:21:10.566Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase92/product_checks_amazon_de.json",
+            "checked_at": "2026-11-18T16:21:10.566Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "GRATIS bezorging 12 - 19 december. Gegevens | GRATIS bezorging 12 - 19 december. Gegevens | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Krukas (part number in title)"
+    },
+    {
+      "part_number": "11370300403",
+      "asin": "B0H1PBN44N",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "Kurbelwelle Pleuel Fit for MS193 MS194 MS194T MS193T Kettensäge Teile Part numbers 11370300403",
+      "brand": "TwEfla",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "11370300403",
+      "searched_part_number": "11370300403",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "Lieferumfang: 1 x Kurbelwelle",
+      "bullets": [
+        "Part numbers:11370300403",
+        "Passend for MS193 MS194 MS194T MS193T",
+        "Einfache Installation: Direktes Ersatzteil, das keine Änderungen erfordert",
+        "Zuverlässige Leistung: Sorgt for eine reibungslose Kraftübertragung vom Kolben zur Kurbelwelle",
+        "Komplette Montage: Enthält Pleuelstange mit allen notwendigen Komponenten for die Installation"
+      ],
+      "checked_at": "2026-11-18T16:21:09.955Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "€13 bezorging 14 - 21 december. Gegevens | €13 bezorging 14 - 21 december. Gegevens | Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-18T16:21:09.955Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B0H1PBN44N",
+      "shipping_checked_at": "2026-11-18T16:21:09.955Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase92",
+      "archive_path": "output/phase92/product_checks_amazon_de.json",
+      "independent_evidence_url": null,
+      "independent_evidence_title": null,
+      "independent_evidence_checked_at": null,
+      "independent_evidence_scope": null,
+      "priority": 6,
+      "shipping_evidence_description": "€13 bezorging 14 - 21 december. Gegevens | €13 bezorging 14 - 21 december. Gegevens | Bezorgen in Nederland",
+      "listing_observed_at": "2026-11-18T16:21:09.955Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase92",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-18T16:21:09.955Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase92/product_checks_amazon_de.json",
+            "checked_at": "2026-11-18T16:21:09.955Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€13 bezorging 14 - 21 december. Gegevens | €13 bezorging 14 - 21 december. Gegevens | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Krukas (part number in title)"
+    },
+    {
+      "part_number": "11370300403",
+      "asin": "B0GKHLCRZR",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "MS193 Kurbelwellenpleuel passend for S-t-i-H-L MS194 MS194T MS193T Benzin-Kettensägenteile OEM Ref. 11370300403",
+      "brand": "DORFEY",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "11370300403",
+      "searched_part_number": "11370300403",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "Motorteile for Kettensägen, OEM-Ref. 11370300403 Lieferumfang: 1 x Kurbelwelle Materialstruktur: Unsere Kettensägenkurbelwelle besteht aus einem Verbundwerkstoff aus hochkohlenstoffhaltigem Chromlegierungsstahl, der mit einem Aufkohlungs- und Abschreckverfahren behandelt wurde. Der Kern behält seine Zähigkeit bei. Power Balance Performance: Die Kettensägen-Kurbelwelle Pleuel Kurbelwelle zu Verformung und Bruch unter extremen Arbeitsbedingungen, mit hoher Steifigkeit, Ermüdungsfestigkeit und Verschleißfestigkeit. Kosteneinsparungen: Diese Kurbelwellen-Kettensäge ersetzt die Oberflächenbeschichtung des fünfachsigen CNC-Kalibrierungszapfens für die dynamische Balance und übernimmt eine verschleißfeste Beschichtung, um die Lebensdauer zu verlängern. Universelle Kompatibilität: Das Design des E",
+      "bullets": [
+        "Passform: for S-t-i-H-L MS194 MS193 MS194T MS193T Benzin.",
+        "Materialstruktur: Unsere Kettensägenkurbelwelle besteht aus einem Verbundwerkstoff aus hochkohlenstoffhaltigem Chromlegierungsstahl, der mit einem Aufkohlungs- und Abschreckverfahren behandelt wurde. Der Kern behält seine Zähigkeit bei.",
+        "Power Balance Performance: Die Kettensägen-Kurbelwelle Pleuel Kurbelwelle zu Verformung und Bruch unter extremen Arbeitsbedingungen, mit hoher Steifigkeit, Ermüdungsfestigkeit und Verschleißfestigkeit.",
+        "Kosteneinsparungen: Diese Kurbelwellen-Kettensäge ersetzt die Oberflächenbeschichtung des fünfachsigen CNC-Kalibrierungszapfens für die dynamische Balance und übernimmt eine verschleißfeste Beschichtung, um die Lebensdauer zu verlängern.",
+        "Universelle Kompatibilität: Das Design des Ersatzteils für Pleuel, Kurbelwelle, Kettensäge, Benzin-Kettensäge, Kurbelwelle entspricht den gängigen Kettensägenmarken und OEM-Spezifikationen und erleichtert so den Austausch."
+      ],
+      "checked_at": "2026-11-18T16:21:08.084Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "€ 0,20 bezorging 8 - 11 december. Gegevens | € 0,20 bezorging 8 - 11 december. Gegevens | Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-18T16:21:08.084Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B0GKHLCRZR",
+      "shipping_checked_at": "2026-11-18T16:21:08.084Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase92",
+      "archive_path": "output/phase92/product_checks_amazon_de.json",
+      "independent_evidence_url": null,
+      "independent_evidence_title": null,
+      "independent_evidence_checked_at": null,
+      "independent_evidence_scope": null,
+      "priority": 6,
+      "shipping_evidence_description": "€ 0,20 bezorging 8 - 11 december. Gegevens | € 0,20 bezorging 8 - 11 december. Gegevens | Bezorgen in Nederland",
+      "listing_observed_at": "2026-11-18T16:21:08.084Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase92",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-18T16:21:08.084Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase92/product_checks_amazon_de.json",
+            "checked_at": "2026-11-18T16:21:08.084Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€ 0,20 bezorging 8 - 11 december. Gegevens | € 0,20 bezorging 8 - 11 december. Gegevens | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Krukas (part number in title)"
+    },
+    {
+      "part_number": "11370300403",
+      "asin": "B0G3XDQLGH",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "Kurbelwellenpleuel MS193 passend for S=TIHL MS194, MS194T und MS193T Benzin-Kettensägen, OEM-Referenznummer 11370300403(1pcs)",
+      "brand": "GTWSQQ",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "11370300403",
+      "searched_part_number": "11370300403",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "Kurbelwellen-Pleuelstange passend for S=TIHL MS194 MS193 MS194T MS193T Benzin-Kettensägenmotoren. OEM-Referenznummer 11370300403. Lieferumfang: 1 x Kurbelwelle. Hochwertige Materialien: Der Kurbelwellenersatz für neue kompatible Kettensägenteile ist aus hochwertigen Materialien gefertigt, die Haltbarkeit und Langlebigkeit gewährleisten. Zuverlässige Leistung: Die mit Kettensägen-Ersatzteilen kompatible Kurbelwellen-Pleuelstange verfügt über eine verfeinerte Oberflächenbeschaffenheit und reduziert Reibung und Verschleiß in Ihrem Kettensägenmotor. zuverlässige und dauerhafte Leistung. Exquisite Handwerkskunst: Präzisionsgefertigt für genaue Passform, hochwertige Kurbelwelle für den Austausch von Kettensägen, hervorragende Kompatibilität, garantiert einen reibungslosen Betrieb und verbessert",
+      "bullets": [
+        "Geeignet für: Teile von s=tihl ms194 ms193 ms194t ms193t Benzin-Kettensägenmotoren.",
+        "Hochwertige Materialien:",
+        "Der Kurbelwellenersatz für neue kompatible Kettensägenteile ist aus hochwertigen Materialien gefertigt, die Haltbarkeit und Langlebigkeit gewährleisten.",
+        "Zuverlässige Leistung:",
+        "Die mit Kettensägen-Ersatzteilen kompatible Kurbelwellen-Pleuelstange verfügt über eine verfeinerte Oberflächenbeschaffenheit und reduziert Reibung und Verschleiß in Ihrem Kettensägenmotor. zuverlässige und dauerhafte Leistung.",
+        "Exquisite Handwerkskunst:",
+        "Präzisionsgefertigt für genaue Passform, hochwertige Kurbelwelle für den Austausch von Kettensägen, hervorragende Kompatibilität, garantiert einen reibungslosen Betrieb und verbessert die Gesamteffizienz, was sie zu einem unverzichtbaren Ersatzteil macht.",
+        "Austausch und Wartung:"
+      ],
+      "checked_at": "2026-11-18T16:21:07.163Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "€ 7,56 bezorging 3 - 19 december. Gegevens | € 7,56 bezorging 3 - 19 december. Gegevens | Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-18T16:21:07.163Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B0G3XDQLGH",
+      "shipping_checked_at": "2026-11-18T16:21:07.163Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase92",
+      "archive_path": "output/phase92/product_checks_amazon_de.json",
+      "independent_evidence_url": null,
+      "independent_evidence_title": null,
+      "independent_evidence_checked_at": null,
+      "independent_evidence_scope": null,
+      "priority": 6,
+      "shipping_evidence_description": "€ 7,56 bezorging 3 - 19 december. Gegevens | € 7,56 bezorging 3 - 19 december. Gegevens | Bezorgen in Nederland",
+      "listing_observed_at": "2026-11-18T16:21:07.163Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase92",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-18T16:21:07.163Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase92/product_checks_amazon_de.json",
+            "checked_at": "2026-11-18T16:21:07.163Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€ 7,56 bezorging 3 - 19 december. Gegevens | € 7,56 bezorging 3 - 19 december. Gegevens | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Krukas (part number in title)"
+    },
+    {
+      "part_number": "11211400606",
+      "asin": "B09GF9S1P7",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "GardenPal 11211400606 Schalldämpfer für Stihl 024, 026, MS260 ersetzt OEM 1121-140-0606 Kettensägen-Schalldämpfer",
+      "brand": "GardenPal",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "11211400606",
+      "searched_part_number": "11211400606",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "GardenPal Schalldämpfer kompatibel mit Stihl 024, 026, MS260 ersetzt OEM 1121-140-0606 Kettensäge Ersatzteile",
+      "bullets": [
+        "【Compatibility】Compatible with Stihl 024, 026, MS260",
+        "【Condition】Brand New Parts!",
+        "【Reliable Quality】Better Quality Choice. With strict product quality management, GardenPal manufactures the same or even BETTER quality than OEM standards. Trusted by numerous local shops, we satisfy our customers with QUALITY and PRICE – and that’s what makes us stand out! We help you to get the job done!",
+        "【Warranty】100% WARRANTY within a month. We understand replacing parts takes efforts, let alone buying the parts that won’t fit. Write us an inquiry letter beforehand or REFUND YOUR ORDER 100% incase the manufacturer defect or replacement needed. We are your reliable partner! Add to cart and BUY IT TODAY!"
+      ],
+      "checked_at": "2026-11-18T16:21:05.553Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "Dit item kan niet worden verzonden naar jouw geselecteerde bezorglocatie. Kies een andere bezorglocatie. | Dit item kan niet worden verzonden naar jouw geselecteerde bezorglocatie. Kies een andere bezorglocatie. | Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-18T16:21:05.553Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B09GF9S1P7",
+      "shipping_checked_at": "2026-11-18T16:21:05.553Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase92",
+      "archive_path": "output/phase92/product_checks_amazon_de.json",
+      "independent_evidence_url": null,
+      "independent_evidence_title": null,
+      "independent_evidence_checked_at": null,
+      "independent_evidence_scope": null,
+      "priority": 6,
+      "shipping_evidence_description": "Dit item kan niet worden verzonden naar jouw geselecteerde bezorglocatie. Kies een andere bezorglocatie. | Dit item kan niet worden verzonden naar jouw geselecteerde bezorglocatie. Kies een andere bezorglocatie. | Bezorgen in Nederland",
+      "listing_observed_at": "2026-11-18T16:21:05.553Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase92",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-18T16:21:05.553Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase92/product_checks_amazon_de.json",
+            "checked_at": "2026-11-18T16:21:05.553Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "Dit item kan niet worden verzonden naar jouw geselecteerde bezorglocatie. Kies een andere bezorglocatie. | Dit item kan niet worden verzonden naar jouw geselecteerde bezorglocatie. Kies een andere bezorglocatie. | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Uitlaat (part number in title)"
+    }
+  ]
+}

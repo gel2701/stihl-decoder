@@ -1,0 +1,1223 @@
+{
+  "schema_version": "1.0.0",
+  "phase": "WAVE10T",
+  "approval_id": "WAVE10T-OWNER-RELEASE-2026-12-27-R176",
+  "released_by": "Wave 10T — Amazon Mass Activation & German Delivery Recovery",
+  "released_at": "2026-12-27T12:36:36.262Z",
+  "instruction": "Bounded owner release of max 15 candidates from the full evidence archive under the owner policy Amazon Local Delivery First (LOCAL_MARKETPLACE_DEFAULT). Every candidate is re-evaluated by the central evaluateAmazonCandidate() and runReleasedActivation() at apply time; full archive source fields are preserved.",
+  "policy": "AMAZON_LOCAL_DELIVERY_FIRST_LOCAL_MARKETPLACE_DEFAULT",
+  "delivery_policy_version": "WAVE10T-LOCAL-MARKETPLACE-FIRST-2026-12-27",
+  "evidence_rules_version": "PHASE116-2026-12-14",
+  "matching_policy_version": "WAVE10R-PRACTICAL-MATCHING-V2",
+  "max_candidates": 15,
+  "selection_summary": {
+    "candidates": 15,
+    "categories": {
+      "EXTRA_OFFER": 15
+    }
+  },
+  "candidates": [
+    {
+      "part_number": "41344001312",
+      "asin": "B0DGWXS5MP",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "Zündspulenmodul 4134 400 1312 (neue Version, nach 2016) für Stihl Freischneider klare Säge FS120 FS120R FS200 FS200R FS250 FS250R FS350 FS300 FS380 KA120 KA120R KA250",
+      "brand": "Hujago",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "41344001312",
+      "searched_part_number": "41344001312",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "Austauschteilnummer: 4134 400 1312 Hinweis: Zündspule nach 2016, nicht kompatibel mit 4134, 400, 1301, 4134, 400, 1303 und 4134, 400, 1306. ! Für Stihl-Maschine: FS120 FS120R FS200 FS200R FS250 FS250R FS300 FS350 FS380 KA120 KA120R KA250 Im Lieferumfang enthalten: 1 x Zündspulenmodul.",
+      "bullets": [
+        "Hinweis: Zündspule nach 2016, nicht kompatibel mit 4134, 400, 1301, 4134, 400, 1303 und 4134, 400, 1306. !",
+        "Austauschteilnummer 4134 400 1312",
+        "Für Stihl Freischneider Klare Sägen: FS120 FS120R FS200 FS200R FS250 FS250R FS300 FS350 FS380 KA120 KA120R KA250",
+        "Lieferumfang: 1 x Zündspulenmodul"
+      ],
+      "checked_at": "2026-11-17T12:15:37.239Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "€ 7,81 bezorging 26 november - 12 december. Gegevens | € 7,81 bezorging 26 november - 12 december. Gegevens | Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-17T12:15:37.239Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B0DGWXS5MP",
+      "shipping_checked_at": "2026-11-17T12:15:37.239Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase89",
+      "archive_path": "output/phase89/product_checks_amazon_de.json",
+      "independent_evidence_url": "https://www.gardenhirespares.co.uk/st4134-400-1312-genuine-stihl-fs120-fs200-fs250-ignition-coil-type-3-4134-400-1312-see-note.html",
+      "independent_evidence_title": "GHS_STIHL_PRIMARY",
+      "independent_evidence_checked_at": "2026-10-30T23:20:00.000Z",
+      "independent_evidence_scope": "PART_ONLY",
+      "priority": 6,
+      "shipping_evidence_description": "€ 7,81 bezorging 26 november - 12 december. Gegevens | € 7,81 bezorging 26 november - 12 december. Gegevens | Bezorgen in Nederland",
+      "listing_observed_at": "2026-11-17T12:15:37.239Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase89",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-17T12:15:37.239Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase89/product_checks_amazon_de.json",
+            "checked_at": "2026-11-17T12:15:37.239Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€ 7,81 bezorging 26 november - 12 december. Gegevens | € 7,81 bezorging 26 november - 12 december. Gegevens | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Ontstekingsspoel (Type 3) (part number in title)"
+    },
+    {
+      "part_number": "41341602900",
+      "asin": "B07YZ5BLTX",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "Jardiaffaires Kupplungsglocke für Stihl ersetzt 4134-160-2900",
+      "brand": "Jardiaffaires",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "41341602900",
+      "searched_part_number": "41341602900",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "Van het merk Vorige pagina Jardiaffaires ist ein Familienunternehmen mit Sitz in Frankreich in Saone et Loire (Burgund), spezialisiert auf Ersatzteile und Zubehör für Gartengeräte, Gartengeräte und Werkstattwerkzeuge. Die Firma Jardiaffaires hat eine ganze Reihe von Produkten für die Ausstattung oder Reparatur von Gartengeräten entwickelt. Entdecken Sie unsere Produkte! Volgende pagina",
+      "bullets": [
+        "Jardiaffaires Kupplungsglocke für Stihl ersetzt 4134-160-2900",
+        "OUTDOOR_LIVING",
+        "Jardiaffaires"
+      ],
+      "checked_at": "2026-11-17T12:15:34.308Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "€11 bezorging 24 - 27 november. Gegevens | €11 bezorging 24 - 27 november. Gegevens | Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-17T12:15:34.308Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B07YZ5BLTX",
+      "shipping_checked_at": "2026-11-17T12:15:34.308Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase89",
+      "archive_path": "output/phase89/product_checks_amazon_de.json",
+      "independent_evidence_url": null,
+      "independent_evidence_title": null,
+      "independent_evidence_checked_at": null,
+      "independent_evidence_scope": null,
+      "priority": 6,
+      "shipping_evidence_description": "€11 bezorging 24 - 27 november. Gegevens | €11 bezorging 24 - 27 november. Gegevens | Bezorgen in Nederland",
+      "listing_observed_at": "2026-11-17T12:15:34.308Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase89",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-17T12:15:34.308Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase89/product_checks_amazon_de.json",
+            "checked_at": "2026-11-17T12:15:34.308Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€11 bezorging 24 - 27 november. Gegevens | €11 bezorging 24 - 27 november. Gegevens | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Koppelingstrommel (part number in title)"
+    },
+    {
+      "part_number": "41341600400",
+      "asin": "B0D3GPMGHM",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "Kupplungshaube for STIHL FS120 FS200 FS250 Trimmer ersetzt 4134 160 0400 Kettensägen-Rasenmäher-Freischneider-Ersatzteile Ersatzteile",
+      "brand": "Generic",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "41341600400",
+      "searched_part_number": "41341600400",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "Kupplungsabdeckung Kompatibel mit STIHL FS120 FS200 FS250 Ersetzen Sie die OEM-Nummer: 4134 160 0400 Paketliste: 1PC Kupplungsabdeckung",
+      "bullets": [
+        "*100% nagelneu und hohe Qualität.",
+        "*Hergestellt aus hochwertigem Material, langlebig und praktisch im Gebrauch.",
+        "*Zart und exquisit, passt hervorragend zur Originalausrüstung.",
+        "*lange Lebensdauer.",
+        "*Zuverlässig in der Anwendung."
+      ],
+      "checked_at": "2026-11-17T12:15:26.365Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "€7 bezorging 10 - 17 december. Gegevens | €7 bezorging 10 - 17 december. Gegevens | Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-17T12:15:26.365Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B0D3GPMGHM",
+      "shipping_checked_at": "2026-11-17T12:15:26.365Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase89",
+      "archive_path": "output/phase89/product_checks_amazon_de.json",
+      "independent_evidence_url": null,
+      "independent_evidence_title": null,
+      "independent_evidence_checked_at": null,
+      "independent_evidence_scope": null,
+      "priority": 6,
+      "shipping_evidence_description": "€7 bezorging 10 - 17 december. Gegevens | €7 bezorging 10 - 17 december. Gegevens | Bezorgen in Nederland",
+      "listing_observed_at": "2026-11-17T12:15:26.365Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase89",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-17T12:15:26.365Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase89/product_checks_amazon_de.json",
+            "checked_at": "2026-11-17T12:15:26.365Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€7 bezorging 10 - 17 december. Gegevens | €7 bezorging 10 - 17 december. Gegevens | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Koppeling Shroud (part number in title)"
+    },
+    {
+      "part_number": "30050004809",
+      "asin": "B088W9RW45",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "Stihl Geleiderail zwaard 3005/4809 3/8 inch, 1,3 mm, lengte 35 cm, 1 stuk, 30058254809/30050004809",
+      "brand": "STIHL",
+      "brand_source": "TITLE_PRODUCT_BRAND_MENTION",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": "Stihl Geleiderail zwaard 3005/4809 3/8 i",
+      "brand_evidence_confidence": "LEADING_PRODUCT_MENTION",
+      "canonical_part_number": "30050004809",
+      "searched_part_number": "30050004809",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "Rondom bar voor incidentee, middelgrote of professionele gebruikers. De middelste plaat is grotendeels uitgehold. Het voordeel is een uitstekende stabiliteit en tegelijkertijd een laag gewicht. Geschikt voor kettingzagen tot 3,5 kW3005 825 4809 /3005 000 4809 1 x Stihl 35 cm Rollomatic E-kettingzaag",
+      "bullets": [
+        "3005 825 4809/3005 000 4809"
+      ],
+      "checked_at": "2026-11-17T12:15:21.091Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "€ 6,99 bezorging zaterdag, 21 november Of snelste bezorging vrijdag, 20 november. Bestel binnen 10 u 44 m | € 6,99 bezorging zaterdag, 21 november Of snelste bezorging vrijdag, 20 november. Bestel binnen 10 u 44 m | Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-17T12:15:21.091Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B088W9RW45",
+      "shipping_checked_at": "2026-11-17T12:15:21.091Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase89",
+      "archive_path": "output/phase89/product_checks_amazon_de.json",
+      "independent_evidence_url": "https://www.gardenhirespares.co.uk/forestry-chainsaw-parts-accessories/forestry-chinese-chainsaw-acc-chainsaw-accessories/forestry-chinese-chainsaw-chainsaw-guide-bars/chainsaw-guide-bars-search-by-brand/forestry-stihl-guide-bars-stihl-guide-bars/stihl-14-guide-bars.html",
+      "independent_evidence_title": "GHS_STIHL_PRIMARY",
+      "independent_evidence_checked_at": "2026-10-30T21:04:20.406Z",
+      "independent_evidence_scope": "PART_ONLY",
+      "priority": 6,
+      "shipping_evidence_description": "€ 6,99 bezorging zaterdag, 21 november Of snelste bezorging vrijdag, 20 november. Bestel binnen 10 u 44 m | € 6,99 bezorging zaterdag, 21 november Of snelste bezorging vrijdag, 20 november. Bestel binnen 10 u 44 m | Bezorgen in Nederland",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase89",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-17T12:15:21.091Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase89/product_checks_amazon_de.json",
+            "checked_at": "2026-11-17T12:15:21.091Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€ 6,99 bezorging zaterdag, 21 november Of snelste bezorging vrijdag, 20 november. Bestel binnen 10 u 44 m | € 6,99 bezorging zaterdag, 21 november Of snelste bezorging vrijdag, 20 november. Bestel binnen 10 u 44 m | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "listing_observed_at": "2026-11-17T12:15:21.091Z",
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — 14\" Light 04 Zaagblad3/8\" LP - 050\" - 3005 000 4809 - (A074) (part number in title)"
+    },
+    {
+      "part_number": "11481411700",
+      "asin": "B0H6Y96F5F",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "2er Pack Kettensägen Luftfilter 1148-141-1700 11481411700 Kompatibel mit Stihl MS162 MS172",
+      "brand": "MechPort",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "11481411700",
+      "searched_part_number": "11481411700",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "Productbeschrijving Item Specifications Material:Vliesfaser Filtermedium Farbe:Weiß OEM Nummer:1148 141 1700 Alternative Nummer:11481411700 Passform:Kompatibel mit Stihl MS162 MS172 Package 2 Kettensägen Luftfilter",
+      "bullets": [
+        "Kettensägen Luftfilter Kompatibilität: Kompatibel mit Stihl MS162 und MS172; passt in den Serien-Luftfilterkasten und stellt den Ansaugluftstrom für ruhigen Leerlauf, schnelleres Ansprechen und saubere Schnitte wieder her.",
+        "OEM Nummern Kennzeichnung: Beinhaltet 1148 141 1700 und 11481411700, erleichtert die Suche in Serviceunterlagen, vereinfacht die Teileauswahl und senkt das Fehlbestellrisiko beim Austausch verstopfter oder beschädigter Elemente.",
+        "Filtermedium Eigenschaften: Vliesfaser fängt Staub, Späne und Schmutz ab und erhält zugleich den Luftdurchsatz. Unterstützt die Motorleistung bei Ausasten, Fällen, Entasten, Sturmaufräumen und saisonaler Gartenarbeit.",
+        "Schnelle Wartung: Element in Minuten tauschen, kein Spezialwerkzeug nötig. Luftfilterkasten reinigen, Filter einsetzen und sicher schließen; hilft die Motorlebensdauer zu verlängern, Zündkerzenfouling zu reduzieren und Verschmutzungen im Kraftstoffsystem zu begrenzen.",
+        "Einsatzszenarien: Für Hausbesitzer, Baumpfleger und Landschaftsteams in Gärten, auf Höfen, in Parks und auf Baustellen; nützlich für Checks vor Sturmaufräumen, Brennholzsägen, Trailpflege und laufende Objektwartung."
+      ],
+      "checked_at": "2026-11-17T12:15:17.546Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "€ 6,99 bezorging zaterdag, 21 november Of snelste bezorging vrijdag, 20 november. Bestel binnen 10 u 44 m | € 6,99 bezorging zaterdag, 21 november Of snelste bezorging vrijdag, 20 november. Bestel binnen 10 u 44 m | Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-17T12:15:17.546Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B0H6Y96F5F",
+      "shipping_checked_at": "2026-11-17T12:15:17.546Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase89",
+      "archive_path": "output/phase89/product_checks_amazon_de.json",
+      "independent_evidence_url": null,
+      "independent_evidence_title": null,
+      "independent_evidence_checked_at": null,
+      "independent_evidence_scope": null,
+      "priority": 6,
+      "shipping_evidence_description": "€ 6,99 bezorging zaterdag, 21 november Of snelste bezorging vrijdag, 20 november. Bestel binnen 10 u 44 m | € 6,99 bezorging zaterdag, 21 november Of snelste bezorging vrijdag, 20 november. Bestel binnen 10 u 44 m | Bezorgen in Nederland",
+      "listing_observed_at": "2026-11-17T12:15:17.546Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase89",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-17T12:15:17.546Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase89/product_checks_amazon_de.json",
+            "checked_at": "2026-11-17T12:15:17.546Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€ 6,99 bezorging zaterdag, 21 november Of snelste bezorging vrijdag, 20 november. Bestel binnen 10 u 44 m | € 6,99 bezorging zaterdag, 21 november Of snelste bezorging vrijdag, 20 november. Bestel binnen 10 u 44 m | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Filterplaat (part number in title)"
+    },
+    {
+      "part_number": "11431402501",
+      "asin": "B0HJ16YHYP",
+      "marketplace": "amazon.nl",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "Ansaugstutzen MS231 MS251 Kettensäge Teil 1143 140 2501",
+      "brand": "Vilgftyiet",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "11431402501",
+      "searched_part_number": "11431402501",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "Dit vervangende inlaatspruitstuk is ontworpen om te voldoen aan de specificaties van de apparatuur en biedt een praktische oplossing voor het herstellen van de motorefficiëntie in compatibele kettingzagen, grasmaaiers en trimmers. Deze inlaatpijp is gemaakt van zwart plastic en is bestand tegen operationele hitte, mechanische trillingen en zware buitenomstandigheden zonder verslechtering bij langdurig gebruik. Een goede brandstof- en luchtmengseltoevoer is essentieel voor het behoud van een stabiel motorvermogen en stilstand. Het installeren van deze direct-fit inlaatlaars helpt bij het herstellen van soepele prestaties nadat fabrieksonderdelen slijtage of leeftijdsgebonden stress ondergaan. Het is compatibel met MS231, MS231C, MS251 en MS251C machinesmodellen met referentieonderdeelnummer",
+      "bullets": [
+        "Herstelt de juiste lucht- en brandstoftoevoer in de motor om een consistent vermogen en soepele loopprestaties te behouden na slijtage of beschadiging van onderdelen tijdens zwaar buitenwerk.",
+        "Gemaakt van veerkrachtig zwart plastic materiaal dat bestand is tegen motorhitte, trillingen en continue blootstelling aan veeleisende werkomgevingen zonder barsten of kromtrekken gedurende langere perioden.",
+        "Ontworpen voor MS231, MS231C, MS251 en MS251C kettingzaagmodellen die overeenkomen met onderdeelnummer 1143 140 2501, die een directe vervanging bieden die naadloos aansluit bij de bestaande motorgeometrie.",
+        "Maakt eenvoudige directe vervanging mogelijk met behulp van bestaande apparatuur hardware zonder extra montagewerk, waardoor de machinefunctie snel wordt hersteld tijdens routinematig motoronderhoud.",
+        "Geschikt voor het onderhoud van kettingzagen, trimmers en rijmaaiers in woontuinen, boerderijen of bosbouwomgevingen, het leveren van betrouwbare werking voor verschillende onderhoudstaken buitenshuis."
+      ],
+      "checked_at": "2026-11-17T12:15:16.695Z",
+      "delivery_status": "UNKNOWN",
+      "delivery_evidence": "Bezorgen aan NL",
+      "delivery_reason": "NL_DESTINATION_NOT_EVIDENCED",
+      "delivery_destination_context": "MARKETPLACE_DEFAULT_ONLY",
+      "delivery_evidence_date": "2026-11-17T12:12:17.577Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": null,
+      "ships_to_de": null,
+      "shipping_evidence_url": null,
+      "shipping_checked_at": null,
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase89",
+      "archive_path": "output/phase89/product_checks_amazon_de.json",
+      "independent_evidence_url": null,
+      "independent_evidence_title": null,
+      "independent_evidence_checked_at": null,
+      "independent_evidence_scope": null,
+      "priority": 6,
+      "listing_observed_at": "2026-11-17T12:15:16.695Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase89",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-17T12:15:16.695Z"
+        },
+        "fields": [
+          {
+            "field": "product_title",
+            "source": "ARCHIVE_ASIN_OBSERVATION",
+            "archive": "output/phase89/product_checks_amazon_de.json",
+            "checked_at": "2026-11-17T12:15:16.695Z",
+            "reason": "SAME_ASIN_TITLE_NAMES_EXACT_PART_NUMBER"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Spruitstuk (part number in title)"
+    },
+    {
+      "part_number": "11431402501",
+      "asin": "B0HJ16YHYP",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "Ansaugstutzen MS231 MS251 Kettensäge Teil 1143 140 2501",
+      "brand": "Vilgftyiet",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "11431402501",
+      "searched_part_number": "11431402501",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "Dieser Ersatz-Ansaugstutzen wurde entwickelt, um die Gerätespezifikationen zu erfüllen und bietet eine praktische Lösung zur Wiederherstellung der Motoreffizienz in kompatiblen Kettensägen, Rasenmähern und Trimmern. Hergestellt aus schwarzem Kunststoff, hält dieses Ansaugrohr Betriebswärme, mechanischen Vibrationen und harten Außenbedingungen stand, ohne sich bei langfristiger Nutzung zu verschlechtern. Die richtige Kraftstoff- und Luftgemischzufuhr ist unerlässlich, um eine stabile Motorleistung und ein Stillstand zu erhalten. Die Installation dieser direkt passenden Ansaugmanschette hilft dabei, die reibungslose Leistung wiederherzustellen, nachdem Werksteile Verschleiß oder altersbedingte Belastung erleiden. Kompatibel mit MS231, MS231C, MS251 und MS251C Maschinenmodellen mit Referenz-T",
+      "bullets": [
+        "Stellt die ordnungsgemäße Luft- und Kraftstoffzufuhr innerhalb des Motors wieder her, um eine gleichmäßige Leistung und eine reibungslose Laufleistung zu erhalten, nachdem Teileverschleiß oder Schäden bei schweren Arbeiten im Freien auftreten.",
+        "Hergestellt aus widerstandsfähigem, schwarzem Kunststoffmaterial, das entwickelt wurde, um Motorwärme, Vibrationen und kontinuierlicher Exposition gegenüber anspruchsvollen Arbeitsumgebungen standzuhalten, ohne sich über längere Zeit zu reißen oder zu verziehen.",
+        "Passend für MS231, MS231C, MS251 und MS251C Kettensägenmodelle, passend zu Teilenummer 1143 140 2501, bietet einen direkten Ersatz, der nahtlos in die vorhandene Motorgeometrie passt.",
+        "Ermöglicht einen unkomplizierten direkten Austausch mit vorhandener Ausrüstungshardware ohne zusätzliche Montagearbeiten und hilft dabei, die Maschinenfunktion während der routinemäßigen Motorwartung schnell wiederherzustellen.",
+        "Geeignet für die Wartung von Kettensägen, Trimmern und Aufsitzmähern in Wohngärten, Bauernhöfen oder Forstwirtschaft, bietet zuverlässigen Betrieb für verschiedene Wartungsaufgaben im Freien."
+      ],
+      "checked_at": "2026-11-17T12:15:16.695Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "€ 8,99 bezorging 12 - 31 december. Gegevens | € 8,99 bezorging 12 - 31 december. Gegevens | Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-17T12:15:16.695Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B0HJ16YHYP",
+      "shipping_checked_at": "2026-11-17T12:15:16.695Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase89",
+      "archive_path": "output/phase89/product_checks_amazon_de.json",
+      "independent_evidence_url": null,
+      "independent_evidence_title": null,
+      "independent_evidence_checked_at": null,
+      "independent_evidence_scope": null,
+      "priority": 6,
+      "shipping_evidence_description": "€ 8,99 bezorging 12 - 31 december. Gegevens | € 8,99 bezorging 12 - 31 december. Gegevens | Bezorgen in Nederland",
+      "listing_observed_at": "2026-11-17T12:15:16.695Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase89",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-17T12:15:16.695Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase89/product_checks_amazon_de.json",
+            "checked_at": "2026-11-17T12:15:16.695Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€ 8,99 bezorging 12 - 31 december. Gegevens | € 8,99 bezorging 12 - 31 december. Gegevens | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Spruitstuk (part number in title)"
+    },
+    {
+      "part_number": "11430300401",
+      "asin": "B0F7QMFV8Y",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "Kurbelwelle MS 251 Kurbelwelle Passend für STIHL MS231 MS251 MS251C Kettensäge Gartengeräte Motor Ersatzteile MPN 1143 030 0401 Zubehör",
+      "brand": "CCJOZMD",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "11430300401",
+      "searched_part_number": "11430300401",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "Passend für Stihl MS251 MS231 Kettensäge Ersetzen Sie die Teilenummer durch 11430300401 Sie erhalten: 1 x Kurbelwelle",
+      "bullets": [
+        "Exquisites Design, klein und zart",
+        "Lange Lebensdauer, stark und langlebig",
+        "Es besteht aus hochwertigem Material",
+        "Das Produkt ist von guter Qualität und ein guter Ersatz",
+        "Die Bedienung ist einfach und die alten Teile können direkt ausgetauscht werden"
+      ],
+      "checked_at": "2026-11-17T12:15:08.287Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "GRATIS bezorging 2 - 18 december. Gegevens | GRATIS bezorging 2 - 18 december. Gegevens | Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-17T12:15:08.287Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B0F7QMFV8Y",
+      "shipping_checked_at": "2026-11-17T12:15:08.287Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase89",
+      "archive_path": "output/phase89/product_checks_amazon_de.json",
+      "independent_evidence_url": null,
+      "independent_evidence_title": null,
+      "independent_evidence_checked_at": null,
+      "independent_evidence_scope": null,
+      "priority": 6,
+      "shipping_evidence_description": "GRATIS bezorging 2 - 18 december. Gegevens | GRATIS bezorging 2 - 18 december. Gegevens | Bezorgen in Nederland",
+      "listing_observed_at": "2026-11-17T12:15:08.287Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase89",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-17T12:15:08.287Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase89/product_checks_amazon_de.json",
+            "checked_at": "2026-11-17T12:15:08.287Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "GRATIS bezorging 2 - 18 december. Gegevens | GRATIS bezorging 2 - 18 december. Gegevens | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Krukas (part number in title)"
+    },
+    {
+      "part_number": "11430300401",
+      "asin": "B0FG7NB7N2",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "Werkzeugteile Kurbelwelle MS 251 Kurbelwelle Passend für STIHL MS231 MS251 MS251C Kettensäge Gartengeräte Motor Ersatzteile MPN 1143 030 0401",
+      "brand": "ZXHOZDM",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "11430300401",
+      "searched_part_number": "11430300401",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "Passend für Stihl MS251 MS231 Kettensäge Ersetzen Sie die Teilenummer durch 11430300401 Sie erhalten: 1 x Kurbelwelle",
+      "bullets": [
+        "Exquisites Design, klein und zart",
+        "Lange Lebensdauer, stark und langlebig",
+        "Es besteht aus hochwertigem Material",
+        "Das Produkt ist von guter Qualität und ein guter Ersatz",
+        "Die Bedienung ist einfach und die alten Teile können direkt ausgetauscht werden"
+      ],
+      "checked_at": "2026-11-17T12:15:08.089Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "GRATIS bezorging 2 - 18 december. Gegevens | GRATIS bezorging 2 - 18 december. Gegevens | Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-17T12:15:08.089Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B0FG7NB7N2",
+      "shipping_checked_at": "2026-11-17T12:15:08.089Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase89",
+      "archive_path": "output/phase89/product_checks_amazon_de.json",
+      "independent_evidence_url": null,
+      "independent_evidence_title": null,
+      "independent_evidence_checked_at": null,
+      "independent_evidence_scope": null,
+      "priority": 6,
+      "shipping_evidence_description": "GRATIS bezorging 2 - 18 december. Gegevens | GRATIS bezorging 2 - 18 december. Gegevens | Bezorgen in Nederland",
+      "listing_observed_at": "2026-11-17T12:15:08.089Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase89",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-17T12:15:08.089Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase89/product_checks_amazon_de.json",
+            "checked_at": "2026-11-17T12:15:08.089Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "GRATIS bezorging 2 - 18 december. Gegevens | GRATIS bezorging 2 - 18 december. Gegevens | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Krukas (part number in title)"
+    },
+    {
+      "part_number": "11430300401",
+      "asin": "B0H4GB5D1F",
+      "marketplace": "amazon.nl",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "PEGGYLIN Kurbelwelle MS 251 Kurbelwelle Passt for STIHL MS231 MS251 MS251C Kettensäge Garten Werkzeuge Motor Ersatzteile MPN 1143 030 0401",
+      "brand": "PEGGYLIN",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "11430300401",
+      "searched_part_number": "11430300401",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "Montage: Geschikt for Stihl MS251 MS231 kettingzaag Vervang onderdeelnummer 11430300401 U ontvangt: 1 x Krukas",
+      "bullets": [
+        "Montage: Geschikt for Stihl MS251 MS231 kettingzaag",
+        "Vervang onderdeelnr.: for 11430300401",
+        "Duurzaam en nauwkeurig: technische constructie – gemaakt van een zeer sterke, warmtebehandelde metaallegering voor uitzonderlijke duurzaamheid en slijtvastheid. Deze krukas is bestand tegen zware belasting van zwaar tuingereedschap en garandeert langdurige prestaties, zelfs onder veeleisende omstandigheden, zoals continu bosmaaiers en grasmaaien.",
+        "Superieure prestaties: herstelt de motorprestaties en vermogensafgifte, zet lineaire zuigerbeweging om in een soepele rotatieaandrijving, waardoor betrouwbaar starten, stabiel stationair draaien en consistent snijvermogen effectief worden hersteld. De nauwkeurig geslepen tappen en de fabrieksspecifieke balans verminderen trillingen, waardoor uw tweetaktmotor net zo soepel loopt als toen deze nieuw was.",
+        "Eenvoudige installatie: eenvoudig te installeren: gemaakt van hoogwaardig metaalmateriaal, stevig en eenvoudig te installeren en te bedienen. Perfecte match met de originele uitrusting."
+      ],
+      "checked_at": "2026-11-17T12:15:05.294Z",
+      "delivery_status": "UNKNOWN",
+      "delivery_evidence": "€ 4,88 bezorging 7 - 11 december. Gegevens | € 4,88 bezorging 7 - 11 december. Gegevens | Bezorgen aan NL",
+      "delivery_reason": "NL_DESTINATION_NOT_EVIDENCED",
+      "delivery_destination_context": "MARKETPLACE_DEFAULT_ONLY",
+      "delivery_evidence_date": "2026-11-17T12:12:12.304Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": null,
+      "ships_to_de": null,
+      "shipping_evidence_url": null,
+      "shipping_checked_at": null,
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase89",
+      "archive_path": "output/phase89/product_checks_amazon_de.json",
+      "independent_evidence_url": null,
+      "independent_evidence_title": null,
+      "independent_evidence_checked_at": null,
+      "independent_evidence_scope": null,
+      "priority": 6,
+      "listing_observed_at": "2026-11-17T12:15:05.294Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase89",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-17T12:15:05.294Z"
+        },
+        "fields": [
+          {
+            "field": "product_title",
+            "source": "ARCHIVE_ASIN_OBSERVATION",
+            "archive": "output/phase89/product_checks_amazon_de.json",
+            "checked_at": "2026-11-17T12:15:05.294Z",
+            "reason": "SAME_ASIN_TITLE_NAMES_EXACT_PART_NUMBER"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Krukas (part number in title)"
+    },
+    {
+      "part_number": "11296401702",
+      "asin": "B0GY7LD7W6",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "Seitenbremsabdeckung Ersatz für Stihl 020 020T MS200 MS200T Kettensägen - Kompatibel mit OEM 1129 640 1702, Robustes Schutzteil",
+      "brand": "NEIQIUWING",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "11296401702",
+      "searched_part_number": "11296401702",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "Merkmale: *Kompatibilität: Diese Seitenbremsabdeckung ist speziell für die Kettensägen 020, 020T, MS200 und MS200T entwickelt und gewährleistet eine problemlose Montage und Funktion. *OEM-Ersatz: Sie dient als direkter Ersatz für die OEM-Teilenummern 1129 640 1702 und 11296401702 und gewährleistet die Einhaltung der Spezifikationen für zuverlässige Leistung. *Konstruktion: Hergestellt aus hochwertigen Materialien, ist diese Abdeckung robust und widerstandsfähig gegenüber den Belastungen im Außeneinsatz und bietet Ihrer Kettensäge dauerhaften Schutz. *Einfache Montage: Dank des Designs lässt sich diese Seitenbremsabdeckung einfach montieren und schnell ohne Spezialwerkzeug austauschen. *Wichtiger Schutz: Sie trägt entscheidend zum Schutz der internen Komponenten Ihrer Kettensäge bei und sor",
+      "bullets": [
+        "Exakte Passfürm für Kettensägen der Serien MS200T und 020: Ausschließlich für die Modelle MS200, MS200T, 020 und 020T entwickelt, um eine präzise Ausrichtung und sichere Funktion ohne Modifikation zu gewährleisten.",
+        "Direkter OEM-Ersatz: Entspricht den Teilenummern 11296401702 und 1129 640 1702 und erhält die vom Hersteller vorgesehene Integrität und Betriebskonsistenz des Bremssystems.",
+        "LANGLEBIGE Konstruktion für den Außenbereich: Hergestellt aus widerstandsfähigem thermoplastischem Material, um Sägemehl, Feuchtigkeit, Vibrationen und häufigem Gebrauch unter anspruchsvollen Werkstatt- oder Feldbedingungen standzuhalten.",
+        "Werkzeugloser Austausch der Seitenabdeckung: Verfügt über eine intuitive Montagegeometrie und integrierte Haltepunkte für eine schnelle Demontage und Wiedermontage mit nur einfachen Handwerkzeugen.",
+        "Schutz kritischer Sicherheitskomponenten: Schützt empfindliche Bremsgestänge und Schwenkmechanismen vor Fremdkörpern, versehentlichen Beschädigungen und Umwelteinflüssen – und gewährleistet so eine zuverlässige Aktivierung und Bedienbarkeit."
+      ],
+      "checked_at": "2026-11-17T12:14:59.117Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "€ 9,99 bezorging 11 - 30 december. Gegevens | € 9,99 bezorging 11 - 30 december. Gegevens | Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-17T12:14:59.117Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B0GY7LD7W6",
+      "shipping_checked_at": "2026-11-17T12:14:59.117Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase89",
+      "archive_path": "output/phase89/product_checks_amazon_de.json",
+      "independent_evidence_url": null,
+      "independent_evidence_title": null,
+      "independent_evidence_checked_at": null,
+      "independent_evidence_scope": null,
+      "priority": 6,
+      "shipping_evidence_description": "€ 9,99 bezorging 11 - 30 december. Gegevens | € 9,99 bezorging 11 - 30 december. Gegevens | Bezorgen in Nederland",
+      "listing_observed_at": "2026-11-17T12:14:59.117Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase89",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-17T12:14:59.117Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase89/product_checks_amazon_de.json",
+            "checked_at": "2026-11-17T12:14:59.117Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€ 9,99 bezorging 11 - 30 december. Gegevens | € 9,99 bezorging 11 - 30 december. Gegevens | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Kettingwieldeksel (part number in title)"
+    },
+    {
+      "part_number": "11296401702",
+      "asin": "B0GWHTJBSY",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "Seitliche Bremsabdeckung für Stihl-020 020T MS200 MS200T Kettensägen, Ersatzteilnummer 1129 640 1702 und 11296401702",
+      "brand": "Micpointik",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "11296401702",
+      "searched_part_number": "11296401702",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "Eigenschaften: *Kompatibilität: Diese Seitenbremsabdeckung ist speziell für die Kettensägen 020, 020T, MS200 und MS200T entwickelt und gewährleistet eine problemlose Montage und Funktion. *OEM-Ersatz: Sie dient als direkter Ersatz für die OEM-Teilenummern 1129 640 1702 und 11296401702 und gewährleistet die Einhaltung der Spezifikationen für zuverlässige Leistung. *Konstruktion: Hergestellt aus hochwertigen Materialien, ist diese Abdeckung robust und widerstandsfähig gegenüber den Belastungen im Außeneinsatz. Sie bietet Ihrer Kettensäge dauerhaften Schutz. *Einfache Montage: Dank des Designs lässt sich diese Seitenbremsabdeckung einfach montieren und schnell ohne Spezialwerkzeug austauschen. *Wichtiger Schutz: Sie trägt entscheidend zum Schutz der internen Komponenten Ihrer Kettensäge bei u",
+      "bullets": [
+        "Kompatibilität: Diese Seitenbremsabdeckung ist speziell für die Kettensägen 020, 020T, MS200 und MS200T entwickelt und gewährleistet eine problemlose Montage und Funktion.",
+        "OEM-Ersatz: Sie dient als direkter Ersatz für die OEM-Teilenummern 1129 640 1702 und 11296401702 und gewährleistet die Einhaltung der Spezifikationen für zuverlässige Leistung.",
+        "Konstruktion: Hergestellt aus hochwertigen Materialien, ist diese Abdeckung robust und widerstandsfähig gegenüber den Belastungen im Außeneinsatz. Sie bietet Ihrer Kettensäge dauerhaften Schutz.",
+        "Einfache Montage: Dank des Designs lässt sich diese Seitenbremsabdeckung einfach montieren und schnell ohne Spezialwerkzeug austauschen.",
+        "Wichtiger Schutz: Sie trägt entscheidend zum Schutz der internen Komponenten Ihrer Kettensäge bei und sorgt für optimale Sicherheit und Funktionalität im Betrieb."
+      ],
+      "checked_at": "2026-11-17T12:14:57.785Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "€ 16,49 bezorging 14 - 21 december. Gegevens | € 16,49 bezorging 14 - 21 december. Gegevens | Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-17T12:14:57.785Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B0GWHTJBSY",
+      "shipping_checked_at": "2026-11-17T12:14:57.785Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase89",
+      "archive_path": "output/phase89/product_checks_amazon_de.json",
+      "independent_evidence_url": null,
+      "independent_evidence_title": null,
+      "independent_evidence_checked_at": null,
+      "independent_evidence_scope": null,
+      "priority": 6,
+      "shipping_evidence_description": "€ 16,49 bezorging 14 - 21 december. Gegevens | € 16,49 bezorging 14 - 21 december. Gegevens | Bezorgen in Nederland",
+      "listing_observed_at": "2026-11-17T12:14:57.785Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase89",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-17T12:14:57.785Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase89/product_checks_amazon_de.json",
+            "checked_at": "2026-11-17T12:14:57.785Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€ 16,49 bezorging 14 - 21 december. Gegevens | € 16,49 bezorging 14 - 21 december. Gegevens | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Kettingwieldeksel (part number in title)"
+    },
+    {
+      "part_number": "11296401702",
+      "asin": "B0GXG1MVCX",
+      "marketplace": "amazon.nl",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "Ersatz-Seitenbremsabdeckung, kompatibel mit Stihl MS200 MS200T 020 020T Kettensägen, ersetzt 1129 640 1702",
+      "brand": "Donkivvy",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "11296401702",
+      "searched_part_number": "11296401702",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "Kenmerken: *Compatibiliteit: deze zijremhoes is speciaal ontworpen voor 020, 020T, MS200 en MS200T kettingzagen, een perfecte match voor naadloze installatie en bediening. *OEM vervanging: Het dient als directe vervanging voor OEM onderdeelnummers 1129 640 1702 en 11296401702, handhavend de specificaties voor betrouwbare prestaties. * Constructie: Gemaakt van hoogwaardige materialen, deze hoes is gebouwd om de ontberingen van buitengebruik te weerstaan, waardoor je kettingzaag langdurig wordt beschermd. * Eenvoudige installatie: het ontwerp van deze zijremhoes zorgt voor een eenvoudige installatie, zodat u het onderdeel snel kunt vervangen zonder professioneel gereedschap. *Essentiële bescherming: Het speelt een cruciale rol bij het beschermen van de interne componenten van uw kettingzaag,",
+      "bullets": [
+        "Exacte pasvorm voor MS200T en 020 serie kettingzagen: exclusief ontworpen voor MS200-, MS200T-, 020- en 020T-modellen om nauwkeurige uitlijning en veilige functie te verzekeren zonder aanpassing.",
+        "Directe OEM-vervanging: Komt overeen met onderdeelnummers 11296401702 en 1129 640 1702, met behoud van de in de fabriek bedoelde integriteit en operationele consistentie van het remsysteem.",
+        "Langdurige constructie van buitenkwaliteit: ontworpen met resistent thermoplastisch materiaal om zaagsel, vocht, trillingen en frequente hantering te verdragen in veeleisende werkplaats- of veldomstandigheden.",
+        "Vervangen van de zijkap zonder gereedschap: Beschikt over intuïtieve montagegeometrie en geïntegreerde bevestigingspunten voor snelle verwijdering en herinstallatie met alleen basis handgereedschap.",
+        "Bescherming tegen kritieke veiligheidscomponenten: Beschermt gevoelige remkoppelings- en draaimechanismen tegen puin, per ongeluk en blootstelling aan de omgeving, ter ondersteuning van betrouwbare activering en bedieningscontrole."
+      ],
+      "checked_at": "2026-11-17T12:14:56.420Z",
+      "delivery_status": "UNKNOWN",
+      "delivery_evidence": "€ 8,98 bezorging 8 - 12 december. Gegevens | € 8,98 bezorging 8 - 12 december. Gegevens | Bezorgen aan NL",
+      "delivery_reason": "NL_DESTINATION_NOT_EVIDENCED",
+      "delivery_destination_context": "MARKETPLACE_DEFAULT_ONLY",
+      "delivery_evidence_date": "2026-11-17T12:11:55.739Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": null,
+      "ships_to_de": null,
+      "shipping_evidence_url": null,
+      "shipping_checked_at": null,
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase89",
+      "archive_path": "output/phase89/product_checks_amazon_de.json",
+      "independent_evidence_url": null,
+      "independent_evidence_title": null,
+      "independent_evidence_checked_at": null,
+      "independent_evidence_scope": null,
+      "priority": 6,
+      "listing_observed_at": "2026-11-17T12:14:56.420Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase89",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-17T12:14:56.420Z"
+        },
+        "fields": [
+          {
+            "field": "product_title",
+            "source": "ARCHIVE_ASIN_OBSERVATION",
+            "archive": "output/phase89/product_checks_amazon_de.json",
+            "checked_at": "2026-11-17T12:14:56.420Z",
+            "reason": "SAME_ASIN_TITLE_NAMES_EXACT_PART_NUMBER"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Kettingwieldeksel (part number in title)"
+    },
+    {
+      "part_number": "11294001201",
+      "asin": "B0G2B2LS5Z",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "PEGGYLIN Farmertec Made Schwungrad Schwungrad Fit for Stihl MS200T 200T MS200 020T Kettensäge Nummer # 1129 400 1201",
+      "brand": "PEGGYLIN",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "11294001201",
+      "searched_part_number": "11294001201",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "Hervorragende Oberflächenbeschaffenheit: Das Schwungrad der Kettensäge besteht aus einer hochwertigen Aluminiumlegierung, die langlebig, verschleißfest, sicher und zuverlässig sowie robust ist und sich nicht verformt. Hochwertiges Zubehör: Das Schwungrad der Kettensäge sorgt für eine stabilere Klemmung, verhindert ein Brechen des Griffs, verbessert die Arbeitseffizienz und gewährleistet einen sicheren und zuverlässigen Einsatz. Hochwertiges Zubehör: Als perfektes Zubehör für Gartengeräte verlängert das Schwungrad der Kettensäge effektiv die Lebensdauer der Maschine und passt optimal zu Ihrem Gerät. ENTHALTEN: 1 STÜCK SCHWUNGRAD. WIE IM BILD GEZEIGT Einrichtung: for Stihl MS200 T 020T Kettensäge OEM: 1129 400 1201",
+      "bullets": [
+        "OEM: 1129 400 1201",
+        "Einrichtung: for Stihl MS200 T 020T Kettensäge",
+        "Hervorragende Oberflächenbeschaffenheit: Das Schwungrad der Kettensäge besteht aus einer hochwertigen Aluminiumlegierung, die langlebig, verschleißfest, sicher und zuverlässig sowie robust ist und sich nicht verformt.",
+        "Hochwertiges Zubehör: Das Schwungrad der Kettensäge sorgt für eine stabilere Klemmung, verhindert ein Brechen des Griffs, verbessert die Arbeitseffizienz und gewährleistet einen sicheren und zuverlässigen Einsatz.",
+        "Qualitätsservice: Sollten Sie während des Kauf- oder Nutzungsprozesses Fragen zu unseren Produkten haben, können Sie uns jederzeit per E-Mail kontaktieren. Wir werden unser Bestes tun, um Ihr Problem zu lösen."
+      ],
+      "checked_at": "2026-11-17T12:14:55.321Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "€ 4,99 bezorging 11 - 18 december. Gegevens | € 4,99 bezorging 11 - 18 december. Gegevens | Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-17T12:14:55.321Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B0G2B2LS5Z",
+      "shipping_checked_at": "2026-11-17T12:14:55.321Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase89",
+      "archive_path": "output/phase89/product_checks_amazon_de.json",
+      "independent_evidence_url": null,
+      "independent_evidence_title": null,
+      "independent_evidence_checked_at": null,
+      "independent_evidence_scope": null,
+      "priority": 6,
+      "shipping_evidence_description": "€ 4,99 bezorging 11 - 18 december. Gegevens | € 4,99 bezorging 11 - 18 december. Gegevens | Bezorgen in Nederland",
+      "listing_observed_at": "2026-11-17T12:14:55.321Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase89",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-17T12:14:55.321Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase89/product_checks_amazon_de.json",
+            "checked_at": "2026-11-17T12:14:55.321Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€ 4,99 bezorging 11 - 18 december. Gegevens | € 4,99 bezorging 11 - 18 december. Gegevens | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Vliegwiel (part number in title)"
+    },
+    {
+      "part_number": "11294001201",
+      "asin": "B0H321JQWF",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "Schwungrad passend for Stihl MS200T 200T MS200 020T Kettensäge 1129 400 1201",
+      "brand": "OZBMDHXLSD",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "11294001201",
+      "searched_part_number": "11294001201",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "OEM: 1129 400 1201 Verpackungsmenge: 1 Stück Herkunft: Festlandchina",
+      "bullets": [
+        "Stabiler Betrieb, Reduzierung von Jitter und Rauschen.",
+        "Verschleißfestes Material, verlängert die Lebensdauer.",
+        "Schlagfest, Anti-Aging, geeignet für komplexe Arbeitsbedingungen.",
+        "Einfach zu installieren, für den schnellen Austausch sind keine professionellen Werkzeuge erforderlich.",
+        "Kompatibel mit mehreren Rasenmähermodellen und kompatibel mit mehreren Markenmodellen."
+      ],
+      "checked_at": "2026-11-17T12:14:53.853Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "GRATIS bezorging 12 - 19 december. Gegevens | GRATIS bezorging 12 - 19 december. Gegevens | Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-17T12:14:53.853Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B0H321JQWF",
+      "shipping_checked_at": "2026-11-17T12:14:53.853Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase89",
+      "archive_path": "output/phase89/product_checks_amazon_de.json",
+      "independent_evidence_url": null,
+      "independent_evidence_title": null,
+      "independent_evidence_checked_at": null,
+      "independent_evidence_scope": null,
+      "priority": 6,
+      "shipping_evidence_description": "GRATIS bezorging 12 - 19 december. Gegevens | GRATIS bezorging 12 - 19 december. Gegevens | Bezorgen in Nederland",
+      "listing_observed_at": "2026-11-17T12:14:53.853Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase89",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-17T12:14:53.853Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase89/product_checks_amazon_de.json",
+            "checked_at": "2026-11-17T12:14:53.853Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "GRATIS bezorging 12 - 19 december. Gegevens | GRATIS bezorging 12 - 19 december. Gegevens | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Vliegwiel (part number in title)"
+    }
+  ]
+}

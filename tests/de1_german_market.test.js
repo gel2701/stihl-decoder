@@ -131,7 +131,7 @@ test('interpolation and Dutch fallback work for unknown keys', () => {
 });
 
 // ------------------------------------------------------------ market separation
-test('a confirmed Dutch shipping proof is never a German shipping proof', () => {
+test('Wave 10T: a Dutch proof is never German proof; amazon.de is deliverable in DE by LOCAL_MARKETPLACE_DEFAULT', () => {
   const dutchOffer = {
     marketplace: 'amazon.de',
     asin: 'B00LAHKLBU',
@@ -144,9 +144,12 @@ test('a confirmed Dutch shipping proof is never a German shipping proof', () => 
   const de = evaluateMarketShipping(dutchOffer, 'DE');
   assert.equal(nl.status, MARKET_SHIPPING_STATUS.CONFIRMED);
   assert.equal(nl.confirmed, true);
-  assert.equal(de.status, MARKET_SHIPPING_STATUS.NEEDS_EVIDENCE);
-  assert.equal(de.confirmed, false);
-  assert.equal(de.reason, 'NO_DE_SHIPPING_FACT');
+  assert.equal(nl.basis, 'ACTUAL_DELIVERY_EVIDENCE');
+  assert.equal(de.status, MARKET_SHIPPING_STATUS.CONFIRMED);
+  assert.equal(de.confirmed, true);
+  assert.equal(de.basis, 'LOCAL_MARKETPLACE_DEFAULT');
+  assert.equal(de.local_marketplace_default, true);
+  assert.equal(de.evidence_at, null, 'no German proof is inferred from the Dutch proof');
 });
 
 test('German confirmation requires an explicit fact plus evidence or a timestamp', () => {
@@ -169,14 +172,19 @@ test('German confirmation requires an explicit fact plus evidence or a timestamp
   assert.equal(rejected.status, MARKET_SHIPPING_STATUS.DOES_NOT_SHIP);
 });
 
-test('partitioning keeps unproven German candidates out of the direct list', () => {
+test('Wave 10T: amazon.de offers are direct in DE by LOCAL_MARKETPLACE_DEFAULT; an explicit German refusal stays out', () => {
   const offers = [
     { marketplace: 'amazon.de', is_direct: true, ships_to_nl: true, shipping_status: 'SHIPS_TO_NL_CONFIRMED', shipping_checked_at: '2026-11-01' },
-    { marketplace: 'amazon.de', is_direct: true, ships_to_de: true, shipping_evidence_de: { source: 'ITEM_SHIPPING_OPTIONS' } }
+    { marketplace: 'amazon.de', is_direct: true, ships_to_de: true, shipping_evidence_de: { source: 'ITEM_SHIPPING_OPTIONS' } },
+    { marketplace: 'amazon.de', is_direct: true, ships_to_de: false, shipping_status_de: 'DOES_NOT_SHIP_TO_DE' }
   ];
   const partition = partitionOffersForMarket(offers, 'DE');
-  assert.equal(partition.direct_offers.length, 1);
-  assert.equal(partition.needs_evidence.length, 1);
+  assert.equal(partition.direct_offers.length, 2, 'amazon.de is deliverable in Germany by local marketplace rule');
+  assert.equal(partition.direct_offers[0].delivery_basis, 'LOCAL_MARKETPLACE_DEFAULT');
+  assert.equal(partition.direct_offers[0].local_marketplace_default, true);
+  assert.equal(partition.needs_evidence.length, 0);
+  assert.equal(partition.excluded.length, 1, 'an explicit refusal is never a direct offer');
+  assert.equal(partition.excluded[0].evaluation.basis, 'EXPLICIT_DELIVERY_REFUSAL');
 });
 
 test('normalizeShippingRecord migrates Dutch proof without loss and keeps DE empty', () => {

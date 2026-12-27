@@ -1,0 +1,1194 @@
+{
+  "schema_version": "1.0.0",
+  "phase": "WAVE10T",
+  "approval_id": "WAVE10T-OWNER-RELEASE-2026-12-27-R181",
+  "released_by": "Wave 10T — Amazon Mass Activation & German Delivery Recovery",
+  "released_at": "2026-12-27T12:36:36.262Z",
+  "instruction": "Bounded owner release of max 15 candidates from the full evidence archive under the owner policy Amazon Local Delivery First (LOCAL_MARKETPLACE_DEFAULT). Every candidate is re-evaluated by the central evaluateAmazonCandidate() and runReleasedActivation() at apply time; full archive source fields are preserved.",
+  "policy": "AMAZON_LOCAL_DELIVERY_FIRST_LOCAL_MARKETPLACE_DEFAULT",
+  "delivery_policy_version": "WAVE10T-LOCAL-MARKETPLACE-FIRST-2026-12-27",
+  "evidence_rules_version": "PHASE116-2026-12-14",
+  "matching_policy_version": "WAVE10R-PRACTICAL-MATCHING-V2",
+  "max_candidates": 15,
+  "selection_summary": {
+    "candidates": 15,
+    "categories": {
+      "EXTRA_OFFER": 15
+    }
+  },
+  "candidates": [
+    {
+      "part_number": "11211201625",
+      "asin": "B0HKN3NV9M",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "Luftfilter Öl Kraftstofffilter Kraftstoffleitung Ansaugleitung Zündkerzensatz Passend for Stihl 028AV 024 026 MS240 1121 120 1625 Sägeteile",
+      "brand": "FDLWZGDY",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "11211201625",
+      "searched_part_number": "11211201625",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "Kompatibilität/Passform Kompatibel mit Stihl 028AV, 024, 026, MS240 Kettensägen Teilenummer ersetzen Ersetzt Teilenummer 1121 120 1625 Paket beinhaltet Artikel Menge Luftfilter ×1 Ölfilter ×1 Kraftstofffilter ×1 Zündkerze ×1 Kraftstoffleitung ×1",
+      "bullets": [
+        "Luftfilter Öl Kraftstofffilter Kraftstoffleitung Ansaugleitung Zündkerzensatz Passend for Stihl 028AV 024 026 MS240 1121 120 1625 Sägeteile"
+      ],
+      "checked_at": "2026-11-17T12:00:16.002Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "GRATIS bezorging 16 - 23 december. Gegevens | GRATIS bezorging 16 - 23 december. Gegevens | Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-17T12:00:16.002Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B0HKN3NV9M",
+      "shipping_checked_at": "2026-11-17T12:00:16.002Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase89",
+      "archive_path": "output/phase89/product_checks_amazon_de.json",
+      "independent_evidence_url": "https://www.gardenhirespares.co.uk/1121-120-1625-genuine-stihl-air-filter-fleece.html",
+      "independent_evidence_title": "GHS_STIHL_PRIMARY",
+      "independent_evidence_checked_at": "2026-10-30T23:20:00.000Z",
+      "independent_evidence_scope": "PART_ONLY",
+      "priority": 6,
+      "shipping_evidence_description": "GRATIS bezorging 16 - 23 december. Gegevens | GRATIS bezorging 16 - 23 december. Gegevens | Bezorgen in Nederland",
+      "listing_observed_at": "2026-11-17T12:00:16.002Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase89",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-17T12:00:16.002Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase89/product_checks_amazon_de.json",
+            "checked_at": "2026-11-17T12:00:16.002Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "GRATIS bezorging 16 - 23 december. Gegevens | GRATIS bezorging 16 - 23 december. Gegevens | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Luchtfilter (vlies) (part number in title)"
+    },
+    {
+      "part_number": "11374001307",
+      "asin": "B0DM8XG28B",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "1137 400 1300, 1137 400 1307 Zündspulenmodul für Stihl MS192 MS192C MS192C-E Z MS192T MS192TC PN 1137-400-1300 113740013000 1137 -400-1307 11374001307",
+      "brand": "Latuwa",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "11374001307",
+      "searched_part_number": "11374001307",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "Ersatzteilnummer: 1137 400 1300 1137-400-1300 11374001300 1137 400 1307 1137-400-1307 11374001307 Passend für Stihl Kettensäge: MS192 MS192 C MS192 C-E MS192 C-E Z MS192 T MS192 TC Verpackung beinhaltet: 1 x Zündspulenmodul",
+      "bullets": [
+        "Ersatzteil Nr.: 1137 400 1300 1137-400-1300 11374001300 1137 400 1307 1137-400-1307 11374001307",
+        "Passend für STIHL-Gassäge: MS192 MS192C MS192C-E MS192C-E Z MS192T MS192TC",
+        "Paket enthalten: 1 Stück Zündspule"
+      ],
+      "checked_at": "2026-11-17T12:00:10.294Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "€ 7,74 bezorging 26 november - 12 december. Gegevens | € 7,74 bezorging 26 november - 12 december. Gegevens | Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-17T12:00:10.294Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B0DM8XG28B",
+      "shipping_checked_at": "2026-11-17T12:00:10.294Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase89",
+      "archive_path": "output/phase89/product_checks_amazon_de.json",
+      "independent_evidence_url": "https://www.gardenhirespares.co.uk/st1137-400-1307-genuine-stihl-ms192-ignition-coil-1137-400-1307.html",
+      "independent_evidence_title": "GHS_STIHL_PRIMARY",
+      "independent_evidence_checked_at": "2026-10-30T23:20:00.000Z",
+      "independent_evidence_scope": "PART_ONLY",
+      "priority": 6,
+      "shipping_evidence_description": "€ 7,74 bezorging 26 november - 12 december. Gegevens | € 7,74 bezorging 26 november - 12 december. Gegevens | Bezorgen in Nederland",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase89",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-17T12:00:10.294Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase89/product_checks_amazon_de.json",
+            "checked_at": "2026-11-17T12:00:10.294Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€ 7,74 bezorging 26 november - 12 december. Gegevens | € 7,74 bezorging 26 november - 12 december. Gegevens | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "listing_observed_at": "2026-11-17T12:00:10.294Z",
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Ontstekingsmodule (part number in title)"
+    },
+    {
+      "part_number": "11374001307",
+      "asin": "B0G3N6MJKM",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "Zündspule for Stihl MS192, MS192C, MS192T und MS192TC Kettensägen (ersetzt 1137-400-1307)",
+      "brand": "HWBZDPZQD",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "11374001307",
+      "searched_part_number": "11374001307",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "Passend für: Stihl MS192 MS192C MS192T MS192TC; Bitte prüfen Sie vor der Bestellung anhand der Bilder, ob die Kompatibilität gegeben ist.",
+      "bullets": [
+        "Neue, hochwertige Ersatzzündspule;",
+        "Passend für: Stihl MS192 MS192C MS192T MS192TC;",
+        "Ersetzt Stihl 1137-400-1307;"
+      ],
+      "checked_at": "2026-11-17T12:00:09.504Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "€ 9,17 bezorging 2 - 18 december. Gegevens | € 9,17 bezorging 2 - 18 december. Gegevens | Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-17T12:00:09.504Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B0G3N6MJKM",
+      "shipping_checked_at": "2026-11-17T12:00:09.504Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase89",
+      "archive_path": "output/phase89/product_checks_amazon_de.json",
+      "independent_evidence_url": "https://www.gardenhirespares.co.uk/st1137-400-1307-genuine-stihl-ms192-ignition-coil-1137-400-1307.html",
+      "independent_evidence_title": "GHS_STIHL_PRIMARY",
+      "independent_evidence_checked_at": "2026-10-30T23:20:00.000Z",
+      "independent_evidence_scope": "PART_ONLY",
+      "priority": 6,
+      "shipping_evidence_description": "€ 9,17 bezorging 2 - 18 december. Gegevens | € 9,17 bezorging 2 - 18 december. Gegevens | Bezorgen in Nederland",
+      "listing_observed_at": "2026-11-17T12:00:09.504Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase89",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-17T12:00:09.504Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase89/product_checks_amazon_de.json",
+            "checked_at": "2026-11-17T12:00:09.504Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€ 9,17 bezorging 2 - 18 december. Gegevens | € 9,17 bezorging 2 - 18 december. Gegevens | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Ontstekingsmodule (part number in title)"
+    },
+    {
+      "part_number": "43141214700",
+      "asin": "B0G4QWXBDL",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "Vergaser-Dosiermembran für 4314 121 4700, kompatibel mit Zama A015053 C1Q Carb, Ersatzteil für Stihl",
+      "brand": "Gettimore",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "43141214700",
+      "searched_part_number": "43141214700",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "Details: Hochwertiges Produkt. * Passt gut zur Ausrüstung. Einfach zu installieren, bequem zu bedienen. Farbe: wie abgebildet. Passend für 4314, 121, 4700. Ersatzteilnummer: für Zama A015053. Lieferumfang: Messmembran. Hinweis: Die tatsächliche Artikelfarbe kann möglicherweise geringfügig von den Abbildungen auf der Website abweichen. Dies kann durch viele Faktoren verursacht werden, wie die Helligkeit des Computerbildschirms oder die Beleuchtungshelligkeit.",
+      "bullets": [
+        "Langlebig und zuverlässig: Die Vergaser-Dosiermembran ist sehr kompatibel mit der Ausrüstung, langlebig und zuverlässig.",
+        "【Einfache Installation und Bequemlichkeit】Mit ihrem einfachen Installationsprozess ist diese Membran bequem zu bedienen, spart Ihnen Zeit und Mühe.",
+        "Perfekte Passform: Speziell für 4314 121 4700 entwickelt, ist diese Dosiermembran perfekt für Ihren Vergaser, optimale Funktionalität.",
+        "【Ersatzteil】Diese Membran dient als Ersatz für die A015053-Teilenummer und bietet Ihnen eine kostengünstige Lösung."
+      ],
+      "checked_at": "2026-11-17T11:59:55.639Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "€ 13,10 bezorging 21 - 30 december. Gegevens | € 13,10 bezorging 21 - 30 december. Gegevens | Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-17T11:59:55.639Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B0G4QWXBDL",
+      "shipping_checked_at": "2026-11-17T11:59:55.639Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase89",
+      "archive_path": "output/phase89/product_checks_amazon_de.json",
+      "independent_evidence_url": "https://www.gardenhirespares.co.uk/genuine-stihl-km100-h-carburetor-c1q-s110.html",
+      "independent_evidence_title": "GHS_STIHL_PRIMARY",
+      "independent_evidence_checked_at": "2026-10-30T21:04:33.381Z",
+      "independent_evidence_scope": "PART_ONLY",
+      "priority": 6,
+      "shipping_evidence_description": "€ 13,10 bezorging 21 - 30 december. Gegevens | € 13,10 bezorging 21 - 30 december. Gegevens | Bezorgen in Nederland",
+      "listing_observed_at": "2026-11-17T11:59:55.639Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase89",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-17T11:59:55.639Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase89/product_checks_amazon_de.json",
+            "checked_at": "2026-11-17T11:59:55.639Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€ 13,10 bezorging 21 - 30 december. Gegevens | € 13,10 bezorging 21 - 30 december. Gegevens | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Regelmembraan (part number in title)"
+    },
+    {
+      "part_number": "43141214700",
+      "asin": "B0H4NY3VB1",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "OTOTEC 10er Pack Vergaser‑Membran Kompatibel mit Zama A015053 Kompatibel mit Stihl FS38 FS45 FS55 Ersetzt oem 4314 121 4700",
+      "brand": "",
+      "brand_source": null,
+      "brand_evidence_status": "STORE_NAME_ONLY",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "43141214700",
+      "searched_part_number": "43141214700",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "Productbeschrijving Item Specifications Material:NBR‑Gummiverbund Farbe:Schwarz Menge:10 Stück OEM‑Referenz:4314 121 4700 Referenzcode:A015053 Kompatibilität:Kompatibel mit Zama A015053 Kompatibilität:Kompatibel mit Stihl FS38 FS45 FS46 FS55 FS83 FS90 FS100 FS110 FS120 Motortyp:2‑Takt Benzin Package 10x Vergasermembranen",
+      "bullets": [
+        "Präzise Kraftstoffdosierung: Stellt die korrekte Kraftstoffregelung wieder her, reduziert Startschwierigkeiten, Überfetten, Leerlaufschwankungen und Leistungsverlust bei 2‑Takt‑Trimmern und Freischneidern.",
+        "Kompatibilität: Kompatibel mit Zama A015053; Kompatibel mit Stihl FS38 FS45 FS46 FS55 FS90 FS110 sowie weiteren unten aufgeführten Modellen. Dies ist ein nicht‑oem Ersatzteil.",
+        "Langlebiges Material: NBR‑Gummiverbund widersteht Benzin und Ethanolkraftstoffen, behält Flexibilität und Abdichtung für saubere Beschleunigung und ruhigen Lauf.",
+        "Ersetzt oem 4314 121 4700: Stimmen Sie Form und Bohrungen mit dem Originalteil ab, um den richtigen Sitz innerhalb derselben Vergaserfamilie und die korrekte Kraftstoffregulierung zu gewährleisten.",
+        "Vorteilspack: 10 Stück für die regelmäßige Wartung mehrerer Geräte oder als Reserve für saisonale Wartung im Haus, in der Landwirtschaft, im Gartenbau und im Mietpark."
+      ],
+      "checked_at": "2026-11-17T11:59:52.876Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "€ 6,99 bezorging zaterdag, 21 november Of snelste bezorging morgen, 18 november. Bestel binnen 10 u 35 m | € 6,99 bezorging zaterdag, 21 november Of snelste bezorging morgen, 18 november. Bestel binnen 10 u 35 m | Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-17T11:59:52.876Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B0H4NY3VB1",
+      "shipping_checked_at": "2026-11-17T11:59:52.876Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase89",
+      "archive_path": "output/phase89/product_checks_amazon_de.json",
+      "independent_evidence_url": "https://www.gardenhirespares.co.uk/genuine-stihl-km100-h-carburetor-c1q-s110.html",
+      "independent_evidence_title": "GHS_STIHL_PRIMARY",
+      "independent_evidence_checked_at": "2026-10-30T21:04:33.381Z",
+      "independent_evidence_scope": "PART_ONLY",
+      "priority": 6,
+      "shipping_evidence_description": "€ 6,99 bezorging zaterdag, 21 november Of snelste bezorging morgen, 18 november. Bestel binnen 10 u 35 m | € 6,99 bezorging zaterdag, 21 november Of snelste bezorging morgen, 18 november. Bestel binnen 10 u 35 m | Bezorgen in Nederland",
+      "listing_observed_at": "2026-11-17T11:59:52.876Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase89",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-17T11:59:52.876Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase89/product_checks_amazon_de.json",
+            "checked_at": "2026-11-17T11:59:52.876Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€ 6,99 bezorging zaterdag, 21 november Of snelste bezorging morgen, 18 november. Bestel binnen 10 u 35 m | € 6,99 bezorging zaterdag, 21 november Of snelste bezorging morgen, 18 november. Bestel binnen 10 u 35 m | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Regelmembraan (part number in title)"
+    },
+    {
+      "part_number": "43141214700",
+      "asin": "B0GF7P7CVN",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "Vergaser-Dosiermembran für 4314 121 4700, für Zama A015053 C1Q Carb, Ersatzteil für Stihl Modelle",
+      "brand": "LVYXON",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "43141214700",
+      "searched_part_number": "43141214700",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "Details: * und * Passt gut zur Ausrüstung. Einfach zu installieren, bequem zu bedienen. Farbe: wie abgebildet. Passend für 4314, 121, 4700. Ersatzteilnummer: für Zama A015053. Lieferumfang: Messmembran. Hinweis: Die tatsächliche Artikelfarbe kann möglicherweise geringfügig von den Abbildungen auf der Website abweichen. Dies kann durch viele Faktoren verursacht werden, wie die Helligkeit des Computerbildschirms oder die Beleuchtungshelligkeit.",
+      "bullets": [
+        "【Sehr für und 】Diese Vergaserdosiermembran ist so konzipiert, dass sie perfekt zur Ausrüstung passt, langlebig und zuverlässig verwendet wird.",
+        "【Einfache Installation und Bequemlichkeit】Mit ihrem benutzerfreundlichen Design bietet diese Membran eine bequeme Nutzungserfahrung.",
+        "Farbe und Passform: Die Membran ist in den Farben erhältlich, wie auf den Bildern gezeigt und ist speziell für das Modell 4314, 121, 4700.",
+        "【Ersatzteilnummer】Es ersetzt die Teilenummer für A015053, Kompatibilität und ordnungsgemäße Funktionalität.",
+        "Lieferumfang: Jeder Kauf enthält eine Packung mit 10 Messmembranen, die ausreichend Ersatz für Ihre Bedürfnisse bieten."
+      ],
+      "checked_at": "2026-11-17T11:59:52.840Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "€ 9,98 bezorging 3 - 19 december. Gegevens | € 9,98 bezorging 3 - 19 december. Gegevens | Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-17T11:59:52.840Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B0GF7P7CVN",
+      "shipping_checked_at": "2026-11-17T11:59:52.840Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase89",
+      "archive_path": "output/phase89/product_checks_amazon_de.json",
+      "independent_evidence_url": "https://www.gardenhirespares.co.uk/genuine-stihl-km100-h-carburetor-c1q-s110.html",
+      "independent_evidence_title": "GHS_STIHL_PRIMARY",
+      "independent_evidence_checked_at": "2026-10-30T21:04:33.381Z",
+      "independent_evidence_scope": "PART_ONLY",
+      "priority": 6,
+      "shipping_evidence_description": "€ 9,98 bezorging 3 - 19 december. Gegevens | € 9,98 bezorging 3 - 19 december. Gegevens | Bezorgen in Nederland",
+      "listing_observed_at": "2026-11-17T11:59:52.840Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase89",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-17T11:59:52.840Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase89/product_checks_amazon_de.json",
+            "checked_at": "2026-11-17T11:59:52.840Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€ 9,98 bezorging 3 - 19 december. Gegevens | € 9,98 bezorging 3 - 19 december. Gegevens | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Regelmembraan (part number in title)"
+    },
+    {
+      "part_number": "41801801150",
+      "asin": "B0D6R6B41X",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "FS90R Drosselklappensteuerkabel passend für Stihl Trimmer FS90 FS100 FS110 FS130 KM100 HL95, ersetzt 4180 180 1150",
+      "brand": "JUWEVAZU",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "41801801150",
+      "searched_part_number": "41801801150",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "Das JUWEVAZU Drosselklappenkabel ist die perfekte Lösung für Bediener, die die Leistung und den Komfort ihrer Ausrüstung verbessern möchten. Der JUWEVAZU Drosselklappensteuerkabel sorgt für eine zuverlässige Gasannahme, ermöglicht eine genaue Motordrehzahlanpassung und verbessert die Arbeitseffizienz und Betriebssicherheit. Passend für Stihl Trimmer FS90 FS100 FS110 FS130 KM100 HL95 Modelle. Dieser Gaszug ist ein zuverlässiger Ersatz für Teilenummern 41801801150 4180 180 1150. Für folgende Modelle: KM130 KM130R HT100 HT101 HT130 HT131 FS87 FS87R FS90 FS90R FS100 FS100R FS100RX FS110 FS110R FS110X FS110RX FS130 FS130 R FC90 FC95 FC100 FC110 HL90K HL95 HL95K HL100 HL100K KM902 KM90R KM100 KM100R KM110R Hergestellt aus hochfestem Stahldraht und mit einer verschleißfesten Außenschicht, sorgt d",
+      "bullets": [
+        "Perfekter Ersatz: Passend für Stihl Trimmer FS90 FS100 FS110 FS130 KM100 HL95. Dieses Kabel ist ein idealer Ersatz für den Teilenummer: 4180 180 1150, wodurch die Häufigkeit des Austauschs reduziert wird",
+        "【Verbesserter Komfort】Dieses Kabel eignet sich für D-Ring-Griffe, die bequem zu halten und einfach zu bedienen sind und den Bedienungskomfort verbessern. Ohne Schalter, bitte vor der Bestellung sorgfältig bestätigen",
+        "Langlebig und zuverlässig: Hergestellt aus hochfestem Stahldraht und einer verschleißfesten Außenschicht, bietet dieses Kabel eine hervorragende Haltbarkeit und lange Lebensdauer, wodurch die Notwendigkeit eines häufigen Austauschs reduziert wird",
+        "【Präzise Steuerung】Mit hochwertigen Materialien und präziser Fertigung sorgt dieser Gaszug für eine reibungslose und präzise Steuerung unter verschiedenen Betriebsbedingungen, was die Gesamtleistung verbessert",
+        "Kabellänge: Gesamtlänge: 48,5 cm, schwarze Beschichtungslänge: 27,5 cm"
+      ],
+      "checked_at": "2026-11-17T11:59:46.554Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "€ 13,35 bezorging 27 november - 14 december. Gegevens | € 13,35 bezorging 27 november - 14 december. Gegevens | Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-17T11:59:46.554Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B0D6R6B41X",
+      "shipping_checked_at": "2026-11-17T11:59:46.554Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase89",
+      "archive_path": "output/phase89/product_checks_amazon_de.json",
+      "independent_evidence_url": "https://www.gardenhirespares.co.uk/genuine-stihl-km100-r-m-handle.html",
+      "independent_evidence_title": "GHS_STIHL_PRIMARY",
+      "independent_evidence_checked_at": "2026-10-30T21:04:34.024Z",
+      "independent_evidence_scope": "PART_ONLY",
+      "priority": 6,
+      "shipping_evidence_description": "€ 13,35 bezorging 27 november - 14 december. Gegevens | € 13,35 bezorging 27 november - 14 december. Gegevens | Bezorgen in Nederland",
+      "listing_observed_at": "2026-11-17T11:59:46.554Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase89",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-17T11:59:46.554Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase89/product_checks_amazon_de.json",
+            "checked_at": "2026-11-17T11:59:46.554Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€ 13,35 bezorging 27 november - 14 december. Gegevens | € 13,35 bezorging 27 november - 14 december. Gegevens | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Gaskabel (part number in title)"
+    },
+    {
+      "part_number": "41801401000",
+      "asin": "B0DDBK4H7S",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "Luftfilterabdeckung für 4180-140-1000 FS90 FS110 FS100 KM90 KM110",
+      "brand": "XLJOY",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "41801401000",
+      "searched_part_number": "41801401000",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "Mit Sicherheitspaket. Farbe: wie abgebildet. Passend für: Luftfilter-Abdeckung für 41801401000 FS110 FS100 FS90 KM90-110. Verpflichtung: Wir stehen immer hinter unseren Produkten und unser Geschäft ist Ihre Zufriedenheit.",
+      "bullets": [
+        "Passend für: Luftfilter-Abdeckung für 41801401000 FS110 FS100 FS90 KM90-110",
+        "Lieferumfang: 1 x Luftfilter-Abdeckung + 1 x XLJOY Schlüsselanhänger, wie abgebildet"
+      ],
+      "checked_at": "2026-11-17T11:59:35.840Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "€6 bezorging 26 november - 12 december. Gegevens | €6 bezorging 26 november - 12 december. Gegevens | Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-17T11:59:35.840Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B0DDBK4H7S",
+      "shipping_checked_at": "2026-11-17T11:59:35.840Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase89",
+      "archive_path": "output/phase89/product_checks_amazon_de.json",
+      "independent_evidence_url": "https://www.gardenhirespares.co.uk/genuine-stihl-km100-d-muffler-air-filter.html",
+      "independent_evidence_title": "GHS_STIHL_PRIMARY",
+      "independent_evidence_checked_at": "2026-10-30T21:04:33.083Z",
+      "independent_evidence_scope": "PART_ONLY",
+      "priority": 6,
+      "shipping_evidence_description": "€6 bezorging 26 november - 12 december. Gegevens | €6 bezorging 26 november - 12 december. Gegevens | Bezorgen in Nederland",
+      "listing_observed_at": "2026-11-17T11:59:35.840Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase89",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-17T11:59:35.840Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase89/product_checks_amazon_de.json",
+            "checked_at": "2026-11-17T11:59:35.840Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€6 bezorging 26 november - 12 december. Gegevens | €6 bezorging 26 november - 12 december. Gegevens | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Filterdeksel (part number in title)"
+    },
+    {
+      "part_number": "41801401000",
+      "asin": "B0GJ65LWDB",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "LUFTFILTERABDECKUNG Passend for STIHL FS110 FS100 FS90 KM90-110 41801401000 1344",
+      "brand": "ZHANGPYOZ",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "41801401000",
+      "searched_part_number": "41801401000",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "Verpackungsmenge: 1 Stk OEM: 41801401000 1344 MPT-AFB-FS90 Herkunft: Festlandchina Hinweis: Bitte vergleichen Sie Ihr Originalmodell sorgfältig mit unseren Bildern und Produktdetails, um das Problem der Modellinkongruenz zu vermeiden.",
+      "bullets": [
+        "Stabile Eigenschaften, hohe Zuverlässigkeit, Gewährleistung von Praktikabilität und Haltbarkeit.",
+        "Alle unsere Ersatzteile wurden gründlich getestet, um die Standardleistung zu erfüllen."
+      ],
+      "checked_at": "2026-11-17T11:59:35.368Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "GRATIS bezorging 11 - 18 december. Gegevens | GRATIS bezorging 11 - 18 december. Gegevens | Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-17T11:59:35.368Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B0GJ65LWDB",
+      "shipping_checked_at": "2026-11-17T11:59:35.368Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase89",
+      "archive_path": "output/phase89/product_checks_amazon_de.json",
+      "independent_evidence_url": "https://www.gardenhirespares.co.uk/genuine-stihl-km100-d-muffler-air-filter.html",
+      "independent_evidence_title": "GHS_STIHL_PRIMARY",
+      "independent_evidence_checked_at": "2026-10-30T21:04:33.083Z",
+      "independent_evidence_scope": "PART_ONLY",
+      "priority": 6,
+      "shipping_evidence_description": "GRATIS bezorging 11 - 18 december. Gegevens | GRATIS bezorging 11 - 18 december. Gegevens | Bezorgen in Nederland",
+      "listing_observed_at": "2026-11-17T11:59:35.368Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase89",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-17T11:59:35.368Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase89/product_checks_amazon_de.json",
+            "checked_at": "2026-11-17T11:59:35.368Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "GRATIS bezorging 11 - 18 december. Gegevens | GRATIS bezorging 11 - 18 december. Gegevens | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Filterdeksel (part number in title)"
+    },
+    {
+      "part_number": "41801201800",
+      "asin": "B0DC6N2BHB",
+      "marketplace": "amazon.nl",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "4180-120-1800 luchtfilter, voor Stihl FS90 FS90R FS100RX FS110R FS130R HL90 100 KM100 KM130 Trimmer, 4180-120-1800",
+      "brand": "Gubeter",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "41801201800",
+      "searched_part_number": "41801201800",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "Machines dit onderdeel is geschikt geschikt voor Stihl FC 100 Edger geschikt voor Stihl FC 110 Edger geschikt voor Stihl FC 90 Edger voor Stihl FC 90-Z Edger geschikt voor Stihl FC 95 Edger Voor grastrimmer voor Stihl FC 95-Z Schouder voor Stihl FR 130 T Stihl FS 100 Stihl FS 110 Stihl FS 130 Voor Stihl FS 310 voor Stihl FS 87 Stihl FS 90 Voor Stihl HL 100K heggenschaar met lang bereik. Voor Stihl HL 100 KZ heggenschaar met lang bereik. Voor Stihl HL 100 heggenschaar met lang bereik. Voor Stihl HL 100 Z heggenschaar met lang bereik. Voor Stihl HL 90 K heggenschaar met lang bereik. Voor Stihl HL 90 KZ heggenschaar met lang bereik. Voor Stihl HL 95 K heggenschaar met lang bereik. Voor Stihl HL 95 heggenschaar met lange reikwijdte. voor hoogsnoeier voor Stihl HT 100 Voor hoogsnoeier voor Stih",
+      "bullets": [
+        "【REMPLACER LE DE PIÈCE】 : 4180-120-1800",
+        "【Grote compatibiliteit】: voor Stihl FS90 FS90R FS100RX FS110R FS130R HL90 100 KM100 KM130 trimmer",
+        "CE QUE VUS OBTENEZ: * 4180-120-1800 luchtfilter, 1 x CM5H 4-takt kaars, 1 * voor filters voor Stihl MS180 (brandstoffilter, kleine kop), 2 x K54 Big Oil Bubble,",
+        "【Opmerking】 : het is pargnez-vous les tracas des retours et des échanges and revérifiant le numéro de modèle et le numéro de pièce de votre motor avant de commander van de pièces.",
+        "【WINDSERST】 Het is een goed idee als je een goede keuze hebt, als je een goede keuze maakt, s'il se casse, s'il est endommagé lors de l'expédition, or même si you changez d'avis, faites-le nous savoir et nous en occupperons snel dement!"
+      ],
+      "checked_at": "2026-11-17T11:59:29.848Z",
+      "delivery_status": "UNKNOWN",
+      "delivery_evidence": "GRATIS bezorging donderdag, 19 november bij je eerste bestelling. Bestel binnen 3 u 49 m | GRATIS bezorging donderdag, 19 november bij je eerste bestelling. Bestel binnen 3 u 49 m | Bezorgen aan NL",
+      "delivery_reason": "NL_DESTINATION_NOT_EVIDENCED",
+      "delivery_destination_context": "MARKETPLACE_DEFAULT_ONLY",
+      "delivery_evidence_date": "2026-11-16T19:10:50.052Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": null,
+      "ships_to_de": null,
+      "shipping_evidence_url": null,
+      "shipping_checked_at": null,
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase89",
+      "archive_path": "output/phase89/product_checks_amazon_de.json",
+      "independent_evidence_url": "https://www.gardenhirespares.co.uk/menu-parts-diagrams/stihl-parts-breakdowns/stihl-pole-pruner-parts-breakdowns/stihl-petrol-pole-pruners-parts-breakdowns/ht131-pole-pruner-parts.html",
+      "independent_evidence_title": "GHS_STIHL_PRIMARY",
+      "independent_evidence_checked_at": "2026-10-30T21:05:08.903Z",
+      "independent_evidence_scope": "PART_ONLY",
+      "priority": 6,
+      "listing_observed_at": "2026-11-17T11:59:29.848Z",
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Filter (part number in title)"
+    },
+    {
+      "part_number": "41801201800",
+      "asin": "B0DC6N2BHB",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "4180-120-1800 luchtfilter, voor Stihl FS90 FS90R FS100RX FS110R FS130R HL90 100 KM100 KM130 Trimmer, 4180-120-1800",
+      "brand": "Gubeter",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "41801201800",
+      "searched_part_number": "41801201800",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "4180-120-1800 luchtfilter 【REMPLACER LE NUMÉRO DE PIÈCE】 : 4180-120-1800 【Grote compatibiliteit】: voor Stihl FS90 FS90R FS100RX FS110R FS130R HL90 100 KM100 KM130 trimmer 【CE QUE VUS OBTENEZ】: 1 x 4180-120-1800 luchtfilter, 1 x 4-takt bougie CM5H, 1 x Stihl MS180 filter (brandstoffilter, kleine kop), 2 x K54 Big Oil Bubble,",
+      "bullets": [
+        "【REMPLACER LE NUMÉRO DE PIÈCE】 : 4180-120-1800",
+        "【Grote compatibiliteit】: voor Stihl FS90 FS90R FS100RX FS110R FS130R HL90 100 KM100 KM130 trimmer",
+        "【CE QUE VUS OBTENEZ】: 1 x 4180-120-1800 luchtfilter, 1 x 4-takt bougie CM5H, 1 x Stihl MS180 filter (brandstoffilter, kleine kop), 2 x K54 Big Oil Bubble,",
+        "【Opmerking】 : je kunt de tracas van de retour en de échanges en het nummer van de bestuurder van de pièce de motor van de pièce des revés revérérifiant van de pièce des revérés and revérérifiant de modèle et le numéro de pièce de votre motor avant",
+        "【SERVICE DE VENTE】 : voor een hoogstaande omgeving die je nodig hebt om tevreden te zijn met de votre agat, de kassa, is het enige wat je nodig hebt om je te verplaatsen, of je nu een andere dag nodig hebt. perons rapidement !"
+      ],
+      "checked_at": "2026-11-17T11:59:29.848Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "€ 6,99 bezorging zaterdag, 21 november Of snelste bezorging morgen, 18 november. Bestel binnen 5 u 55 m | € 6,99 bezorging zaterdag, 21 november Of snelste bezorging morgen, 18 november. Bestel binnen 5 u 55 m | Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-17T11:59:29.848Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B0DC6N2BHB",
+      "shipping_checked_at": "2026-11-17T11:59:29.848Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase89",
+      "archive_path": "output/phase89/product_checks_amazon_de.json",
+      "independent_evidence_url": "https://www.gardenhirespares.co.uk/menu-parts-diagrams/stihl-parts-breakdowns/stihl-pole-pruner-parts-breakdowns/stihl-petrol-pole-pruners-parts-breakdowns/ht131-pole-pruner-parts.html",
+      "independent_evidence_title": "GHS_STIHL_PRIMARY",
+      "independent_evidence_checked_at": "2026-10-30T21:05:08.903Z",
+      "independent_evidence_scope": "PART_ONLY",
+      "priority": 6,
+      "shipping_evidence_description": "€ 6,99 bezorging zaterdag, 21 november Of snelste bezorging morgen, 18 november. Bestel binnen 5 u 55 m | € 6,99 bezorging zaterdag, 21 november Of snelste bezorging morgen, 18 november. Bestel binnen 5 u 55 m | Bezorgen in Nederland",
+      "listing_observed_at": "2026-11-17T11:59:29.848Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase89",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-17T11:59:29.848Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase89/product_checks_amazon_de.json",
+            "checked_at": "2026-11-17T11:59:29.848Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€ 6,99 bezorging zaterdag, 21 november Of snelste bezorging morgen, 18 november. Bestel binnen 5 u 55 m | € 6,99 bezorging zaterdag, 21 november Of snelste bezorging morgen, 18 november. Bestel binnen 5 u 55 m | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Filter (part number in title)"
+    },
+    {
+      "part_number": "41801201800",
+      "asin": "B0F7FKQ282",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "50 stücke Luftfilter for STIHL FS90 FS87 FS100 FS100R FC100 FC110 FC90 HL100 HL90 HT100 HT131 KM100 Trimmer Teile for 4180 120 1800",
+      "brand": "KPJFZFEY",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "41801201800",
+      "searched_part_number": "41801201800",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "50 Stück Luftfilter for STIHL FS90 FS87 FS100 FS100R FC100 FC110 FC90 HL100 HL90 HT100 HT131 KM100 Trimmerteile for 4180 120 1800 [Paket enthalten]: 50 x Luftfilter",
+      "bullets": [
+        "50 Stück Luftfilter for STIHL FS90 FS87 FS100 FS100R FC100 FC110 FC90 HL100 HL90 HT100 HT131 KM100 Trimmerteile for 4180 120 1800",
+        "[Paket enthalten]: 50 x Luftfilter"
+      ],
+      "checked_at": "2026-11-17T11:59:29.679Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "€ 7,56 bezorging 10 - 17 december. Gegevens | € 7,56 bezorging 10 - 17 december. Gegevens | Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-17T11:59:29.679Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B0F7FKQ282",
+      "shipping_checked_at": "2026-11-17T11:59:29.679Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase89",
+      "archive_path": "output/phase89/product_checks_amazon_de.json",
+      "independent_evidence_url": "https://www.gardenhirespares.co.uk/menu-parts-diagrams/stihl-parts-breakdowns/stihl-pole-pruner-parts-breakdowns/stihl-petrol-pole-pruners-parts-breakdowns/ht131-pole-pruner-parts.html",
+      "independent_evidence_title": "GHS_STIHL_PRIMARY",
+      "independent_evidence_checked_at": "2026-10-30T21:05:08.903Z",
+      "independent_evidence_scope": "PART_ONLY",
+      "priority": 6,
+      "shipping_evidence_description": "€ 7,56 bezorging 10 - 17 december. Gegevens | € 7,56 bezorging 10 - 17 december. Gegevens | Bezorgen in Nederland",
+      "listing_observed_at": "2026-11-17T11:59:29.679Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase89",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-17T11:59:29.679Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase89/product_checks_amazon_de.json",
+            "checked_at": "2026-11-17T11:59:29.679Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€ 7,56 bezorging 10 - 17 december. Gegevens | € 7,56 bezorging 10 - 17 december. Gegevens | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Filter (part number in title)"
+    },
+    {
+      "part_number": "41801201800",
+      "asin": "B0GS3PJ7QG",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "SG Store 2 Sets Trimmer Luftfilter Primer Bulb Kraftstofffilter Zündkerzen-Set 4180 120 1800 Kompatibel mit Stihl FS110R FS130R KM100 FS90 FS90R",
+      "brand": "",
+      "brand_source": null,
+      "brand_evidence_status": "STORE_NAME_ONLY",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "41801201800",
+      "searched_part_number": "41801201800",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "Artikelbeschreibung: -Ersetzen:4180 007 1800, 4180 120 1800 -Kompatibilität: kompatibel mit STIHL FC90, FC95, FC100, FC110, FS90, FS100, FS110, FS130, HL90, HL100, HT101. Verbesserte Motorleistung: Erhält optimalen Luftstrom, Kraftstoffzufuhr und Zündung für einen reibungslosen Motorbetrieb. Wartung leicht gemacht: Ideal für die regelmäßige Wartung des Trimmers, verlängert die Lebensdauer des Motors und verbessert die Schneideeffizienz. - Komplettes Service-Set: inklusive Luftfilter, Primerbirne, Kraftstofffilter und Zündkerze für vollständige Trimmerabstimmung. Paket: 2 x Luftfilter. 2 x Zündkerzen. 4 x Premier Glühbirnen. 2 x Kraftstofffilter. Artikelspezifikationen: Ersetzt: 4180 007 1800, 4180 120 1800. Modell: FS110R, FS130R, KM100, FS90, FS90R, FS100RX. Kompatible Produkte: Rasentrim",
+      "bullets": [
+        "Ersetzen:4180 007 1800, 4180 120 1800",
+        "【Kompatibilität】Kompatibel mit STIHL FC90, FC95, FC100 ,FC110 , FS90, FS100, FS110 ,FS130 , HL90 ,HL100 , HT101.",
+        "Verbesserte Motorleistung: Erhält optimalen Luftstrom, Kraftstoffzufuhr und Zündung für einen reibungslosen Motorbetrieb.",
+        "Wartung leicht gemacht: ideal für die regelmäßige Trimmerwartung, verlängert die Lebensdauer des Motors und verbessert die Schneideeffizienz.",
+        "Komplettes Service-Set: inklusive Luftfilter, Primerbirne, Kraftstofffilter und Zündkerze für die vollständige Trimmerabstimmung."
+      ],
+      "checked_at": "2026-11-17T11:59:26.156Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "€ 6,99 bezorging zaterdag, 21 november Of snelste bezorging morgen, 18 november. Bestel binnen 11 u | € 6,99 bezorging zaterdag, 21 november Of snelste bezorging morgen, 18 november. Bestel binnen 11 u | Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-17T11:59:26.156Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B0GS3PJ7QG",
+      "shipping_checked_at": "2026-11-17T11:59:26.156Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase89",
+      "archive_path": "output/phase89/product_checks_amazon_de.json",
+      "independent_evidence_url": "https://www.gardenhirespares.co.uk/menu-parts-diagrams/stihl-parts-breakdowns/stihl-pole-pruner-parts-breakdowns/stihl-petrol-pole-pruners-parts-breakdowns/ht131-pole-pruner-parts.html",
+      "independent_evidence_title": "GHS_STIHL_PRIMARY",
+      "independent_evidence_checked_at": "2026-10-30T21:05:08.903Z",
+      "independent_evidence_scope": "PART_ONLY",
+      "priority": 6,
+      "shipping_evidence_description": "€ 6,99 bezorging zaterdag, 21 november Of snelste bezorging morgen, 18 november. Bestel binnen 11 u | € 6,99 bezorging zaterdag, 21 november Of snelste bezorging morgen, 18 november. Bestel binnen 11 u | Bezorgen in Nederland",
+      "listing_observed_at": "2026-11-17T11:59:26.156Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase89",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-17T11:59:26.156Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase89/product_checks_amazon_de.json",
+            "checked_at": "2026-11-17T11:59:26.156Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€ 6,99 bezorging zaterdag, 21 november Of snelste bezorging morgen, 18 november. Bestel binnen 11 u | € 6,99 bezorging zaterdag, 21 november Of snelste bezorging morgen, 18 november. Bestel binnen 11 u | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Filter (part number in title)"
+    },
+    {
+      "part_number": "41407901304",
+      "asin": "B0BV367KWV",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "Jardiaffaires Bediengriff kompatibel mit Stihl ersetzt 4140 790 1304, 4119 180 1103",
+      "brand": "Jardiaffaires",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "41407901304",
+      "searched_part_number": "41407901304",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "Kompletter Gassteuergriff mit Kabel für Motorsense passend für Stihl FS90 (nur neues Modell 4180), FS160, FS180, FS220 und FS280. Der Griff allein (ohne Kabel) ist auch kompatibel mit FS55, FS87, MM55, KM5, KM90, HS85 und HS86. Dieses Set ersetzt die Herstellernummer 4140 790 1304, 4140 790 1302 (Griff) und 4119 180 1101, 4119 180 1103 (Kabel), es wird anstelle und Stelle des Originals ohne Änderungen montiert. Inklusive Gassteuerung mit Drähten und Kabel (siehe Bilder). Achtung: Mehrere Montagemöglichkeiten, bitte überprüfen Sie die Hersteller-Teilenummer und überprüfen Sie die Bilder vor der Bestellung.",
+      "bullets": [],
+      "checked_at": "2026-11-17T11:59:19.895Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "€11 bezorging 24 - 27 november. Gegevens | €11 bezorging 24 - 27 november. Gegevens | Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-17T11:59:19.895Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B0BV367KWV",
+      "shipping_checked_at": "2026-11-17T11:59:19.895Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase89",
+      "archive_path": "output/phase89/product_checks_amazon_de.json",
+      "independent_evidence_url": "https://www.gardenhirespares.co.uk/genuine-stihl-km90-k-bike-handle.html",
+      "independent_evidence_title": "GHS_STIHL_PRIMARY",
+      "independent_evidence_checked_at": "2026-10-30T21:04:46.592Z",
+      "independent_evidence_scope": "PART_ONLY",
+      "priority": 6,
+      "shipping_evidence_description": "€11 bezorging 24 - 27 november. Gegevens | €11 bezorging 24 - 27 november. Gegevens | Bezorgen in Nederland",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase89",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-17T11:59:19.895Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase89/product_checks_amazon_de.json",
+            "checked_at": "2026-11-17T11:59:19.895Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€11 bezorging 24 - 27 november. Gegevens | €11 bezorging 24 - 27 november. Gegevens | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "listing_observed_at": "2026-11-17T11:59:19.895Z",
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Bedieningshandgreep (part number in title)"
+    },
+    {
+      "part_number": "41286400101",
+      "asin": "B0D6B5K7TY",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "4128 640 0101 Getriebekopf für Stihl FS160 FS180 FS220 FS220K FS280 FS280K FS290 FS300 FS350 FS380 FS310 FS400 FS450 FS480 Trimmer-Getriebekopf 4128 640 0125",
+      "brand": "Zqqalitize",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "41286400101",
+      "searched_part_number": "41286400101",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "4128 640 0101 Getriebekopf für Stihl FS160 FS180 FS220 FS220K FS280 FS280K FS290 FS300 FS350 FS380 FS310 FS400 FS450 FS480 Trimmer-Getriebekopf 4128 640 0125",
+      "bullets": [
+        "Warnung! Nicht kompatibel mit Getriebekopf 4119, 640, 0107. Bitte bestätigen Sie vor dem Kauf Ihre Original-Getriebekopfgröße, Antriebswellengröße, Antriebsrohrgröße und Defektor",
+        "Ersetzt OEM-Nummer: 4128-640-0101 4128-640-0102 4128-640- 0125",
+        "Größe: Antriebsrohrdurchmesser: 28 mm, Antriebsrohr-Vielzahn: 6,3 mm Vierkant, Kragenmutter: M12 x 1,5 mm, Linksgewinde",
+        "Passend für Stihl: FS160/FS180/FS220/FS220K/FS280/FS280K/FS290/FS300/FS310/FS350/FS400/FS450/FS480 Trimmer",
+        "Lieferumfang: 1 x Kegelradkopf, 2 x Ersatzbefestigungsschrauben, 1 x Mutter, 1 x Werkzeug. Wir glauben fest daran, dass Kommunikation ein guter Weg ist, um Probleme zu lösen. Wenn Sie mit diesem Kit in irgendeiner Weise nicht zufrieden sind, kontaktieren Sie uns bitte und wir werden Ihnen einen sorgenfreien Rückgabe- und Umtauschservice ohne zusätzliche Kosten anbieten!"
+      ],
+      "checked_at": "2026-11-17T11:59:15.750Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "€ 16,08 bezorging 27 november - 14 december. Gegevens | € 16,08 bezorging 27 november - 14 december. Gegevens | Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-17T11:59:15.750Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B0D6B5K7TY",
+      "shipping_checked_at": "2026-11-17T11:59:15.750Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase89",
+      "archive_path": "output/phase89/product_checks_amazon_de.json",
+      "independent_evidence_url": "https://www.gardenhirespares.co.uk/4128-640-0101-genuine-stihl-gear-head-fs400.html",
+      "independent_evidence_title": "GHS_STIHL_PRIMARY",
+      "independent_evidence_checked_at": "2026-10-30T23:20:00.000Z",
+      "independent_evidence_scope": "PART_ONLY",
+      "priority": 6,
+      "shipping_evidence_description": "€ 16,08 bezorging 27 november - 14 december. Gegevens | € 16,08 bezorging 27 november - 14 december. Gegevens | Bezorgen in Nederland",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase89",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-17T11:59:15.750Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase89/product_checks_amazon_de.json",
+            "checked_at": "2026-11-17T11:59:15.750Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€ 16,08 bezorging 27 november - 14 december. Gegevens | € 16,08 bezorging 27 november - 14 december. Gegevens | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "listing_observed_at": "2026-11-17T11:59:15.750Z",
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Hoekoverbrenging (part number in title)"
+    }
+  ]
+}

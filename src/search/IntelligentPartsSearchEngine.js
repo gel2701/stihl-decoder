@@ -507,6 +507,13 @@ export function getPartAffiliateOffers(partNumber, partName = '', options = {}) 
           display_title_nl: displayTitleNl,
           raw_product_title: offer.product_title || null,
           shipping_to_nl_status: offer.shipping_to_nl_status || null,
+          delivery_basis: offer.delivery_basis || null,
+          delivery_basis_nl: offer.delivery_basis_nl || null,
+          delivery_basis_de: offer.delivery_basis_de || null,
+          local_marketplace_default: offer.local_marketplace_default === true,
+          local_marketplace_default_nl: offer.local_marketplace_default_nl === true,
+          local_marketplace_default_de: offer.local_marketplace_default_de === true,
+          delivery_policy_version: offer.delivery_policy_version || null,
           // Phase DE-1: carry both markets' shipping facts through the offer so
           // the German layer can evaluate them without re-reading the registry.
           ships_to_nl: offer.ships_to_nl ?? (offer.shipping_to_nl_status === 'SHIPS_TO_NL_CONFIRMED' ? true : null),

@@ -1,0 +1,1227 @@
+{
+  "schema_version": "1.0.0",
+  "phase": "WAVE10T",
+  "approval_id": "WAVE10T-OWNER-RELEASE-2026-12-27-R285",
+  "released_by": "Wave 10T — Amazon Mass Activation & German Delivery Recovery",
+  "released_at": "2026-12-27T12:36:36.262Z",
+  "instruction": "Bounded owner release of max 15 candidates from the full evidence archive under the owner policy Amazon Local Delivery First (LOCAL_MARKETPLACE_DEFAULT). Every candidate is re-evaluated by the central evaluateAmazonCandidate() and runReleasedActivation() at apply time; full archive source fields are preserved.",
+  "policy": "AMAZON_LOCAL_DELIVERY_FIRST_LOCAL_MARKETPLACE_DEFAULT",
+  "delivery_policy_version": "WAVE10T-LOCAL-MARKETPLACE-FIRST-2026-12-27",
+  "evidence_rules_version": "PHASE116-2026-12-14",
+  "matching_policy_version": "WAVE10R-PRACTICAL-MATCHING-V2",
+  "max_candidates": 15,
+  "selection_summary": {
+    "candidates": 15,
+    "categories": {
+      "EXTRA_OFFER": 15
+    }
+  },
+  "candidates": [
+    {
+      "part_number": "11451401900",
+      "asin": "B0HPSWVRNZ",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "Tbest Kettensäge Luftfilter, 3-teiliges Ersatzset für Stihl MS201T",
+      "brand": "",
+      "brand_source": null,
+      "brand_evidence_status": "STORE_NAME_ONLY",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "11451401900",
+      "searched_part_number": "11451401900",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "Technische Datenifikation: Artikeltyp: Kettensägen-Luftfilter Anwendung: für Stihl MS201T MS201TC MS201 Die Ersatzteilnummer: 1145 140 1900 Gewicht: Ca. 51g/1,8oz Liste der Pakete: 3 x Luftfilter",
+      "bullets": [
+        "【Passend für Stihl】 Diese Ersatz-Luftfilter für Stihl MS201T, MS201TC und MS201 Motorsägen sind passend für die genannten Modelle. Bitte prüfen Sie das Modell Ihrer Säge und vergleichen Sie die Teilenummer vor der Bestellung, um die Kompatibilität zu bestätigen.",
+        "【Drei Filter enthalten】 Dieses Set enthält 3 Luftfilter für Motorsägen, sodass Sie Ersatzfilter für die routinegemäße Wartung zur Hand haben. Jeder Filter wiegt etwa 51 g (1,8 oz) und ist ein praktisches Zubehör für Ihre Gartengeräte.",
+        "【Ersatzteilnummer】 Die angegebene Ersatzteilnummer lautet 1145 140 1900. Verwenden Sie diese Nummer zusammen mit Ihrem Motorsägenmodell zur Prüfung der Passform, um den geeigneten Ersatz für einen abgenutzten oder gealterten Filter auszuwählen.",
+        "【Für regelmäßigen Einsatz】 Diese Filter bestehen aus langlebigen Materialien und sind auf Verschleißfestigkeit und Korrosionsbeständigkeit bei der regelmäßigen Gerätewartung ausgelegt. Der Austausch eines alten Filters kann Ihre Motorsäge für laufende Garten- und Hofarbeiten bereithalten.",
+        "【Einfacher Austausch】 Diese Luftfilter sind für eine unkomplizierte Montage als Ersatz für kompatible Originalfilter konzipiert. Entfernen Sie den alten Filter und setzen Sie den passenden Ersatz gemäß den Wartungsanweisungen Ihrer Motorsäge ein; es werden keine besonderen Leistungsversprechen impliziert."
+      ],
+      "checked_at": "2026-11-18T17:48:35.241Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "€ 7,56 bezorging 27 november - 14 december. Gegevens | € 7,56 bezorging 27 november - 14 december. Gegevens | Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-18T17:48:35.241Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B0HPSWVRNZ",
+      "shipping_checked_at": "2026-11-18T17:48:35.241Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase92",
+      "archive_path": "output/phase92/product_checks_amazon_de.json",
+      "independent_evidence_url": null,
+      "independent_evidence_title": null,
+      "independent_evidence_checked_at": null,
+      "independent_evidence_scope": null,
+      "priority": 6,
+      "shipping_evidence_description": "€ 7,56 bezorging 27 november - 14 december. Gegevens | € 7,56 bezorging 27 november - 14 december. Gegevens | Bezorgen in Nederland",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase92",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-18T17:48:35.241Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase92/product_checks_amazon_de.json",
+            "checked_at": "2026-11-18T17:48:35.241Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€ 7,56 bezorging 27 november - 14 december. Gegevens | € 7,56 bezorging 27 november - 14 december. Gegevens | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "listing_observed_at": "2026-11-18T17:48:35.241Z",
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Carburateurdeksel (part number in description)"
+    },
+    {
+      "part_number": "11237909900",
+      "asin": "B07GPB3G5D",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "AV Ringspeicherhalterungsset für STIHL 029 039 MS210 021 MS250 025 023 MS230 MS290 MS310 MS390 Kettensägeteile",
+      "brand": "",
+      "brand_source": null,
+      "brand_evidence_status": "STORE_NAME_ONLY",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "11237909900",
+      "searched_part_number": "11237909900",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "Van het merk HAISHINE Toegewijd aan hoogwaardige reserveonderdelen, zodat je machine goed werkt Haishine is een winkel voor reserveonderdelen voor grasmaaiers, kettingzagen, carburateurs, bougies, luchtfilters en meer. We hebben een volledig assortiment producten en verschillende soorten onderdelen. Wij zijn gespecialiseerd in accessoires voor tuingereedschap en bedienen onze klanten van harte Voorzie klanten van hoogwaardige onderdelen en streeft ernaar om je betrouwbare merkleverancier te worden. Wie zijn wij Wij zijn gespecialiseerd in accessoires voor tuingereedschap en dienen onze klanten van harte zodat hun grasmaaiers, kettingzagen, generatoren, trimmer en meer weer als nieuw lopen. Waarom kiezen voor Haishine Store: Onze producten bestaan uit hoogwaardige materialen, die duurzaam z",
+      "bullets": [
+        "Passend für STIHL MS210 MS230 MS250 MS290 MS310 MS390 usw. Kettensägen",
+        "OEM ersetzen für 1123-790-9900",
+        "Paket enthalten: 3 x Ringpuffer, 3 x Pufferdichtung"
+      ],
+      "checked_at": "2026-11-18T17:48:30.252Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "€ 6,99 bezorging zondag, 22 november Of snelste bezorging zaterdag, 21 november. Bestel binnen 5 u 11 m | € 6,99 bezorging zondag, 22 november Of snelste bezorging zaterdag, 21 november. Bestel binnen 5 u 11 m | Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-18T17:48:30.252Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B07GPB3G5D",
+      "shipping_checked_at": "2026-11-18T17:48:30.252Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase92",
+      "archive_path": "output/phase92/product_checks_amazon_de.json",
+      "independent_evidence_url": "https://www.gardenhirespares.co.uk/genuine-stihl-ms310-g-handle-housing.html",
+      "independent_evidence_title": "GHS_STIHL_PRIMARY",
+      "independent_evidence_checked_at": "2026-10-30T21:04:55.340Z",
+      "independent_evidence_scope": "PART_ONLY",
+      "priority": 6,
+      "shipping_evidence_description": "€ 6,99 bezorging zondag, 22 november Of snelste bezorging zaterdag, 21 november. Bestel binnen 5 u 11 m | € 6,99 bezorging zondag, 22 november Of snelste bezorging zaterdag, 21 november. Bestel binnen 5 u 11 m | Bezorgen in Nederland",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase92",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-18T17:48:30.252Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase92/product_checks_amazon_de.json",
+            "checked_at": "2026-11-18T17:48:30.252Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€ 6,99 bezorging zondag, 22 november Of snelste bezorging zaterdag, 21 november. Bestel binnen 5 u 11 m | € 6,99 bezorging zondag, 22 november Of snelste bezorging zaterdag, 21 november. Bestel binnen 5 u 11 m | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "listing_observed_at": "2026-11-18T17:48:30.252Z",
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Ringdemper (part number in bullets)"
+    },
+    {
+      "part_number": "41370300401",
+      "asin": "B0HR5P6MBM",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "Passend for Stihl FS75 FS80 FS85 String Brushcutter",
+      "brand": "LXJBJHGLZLD",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "41370300401",
+      "searched_part_number": "41370300401",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "Herkunft: Festlandchina Verpackungsmenge: 1/2 Stk",
+      "bullets": [
+        "OEM: 4137 030 0401",
+        "Kurbelwelle Verbindungsstange Kurbelwelle passend for Stihl FS75 FS80 FS85 String Brushcutter Teil 4137 030 0401"
+      ],
+      "checked_at": "2026-11-18T17:48:15.824Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "GRATIS bezorging 12 - 19 december. Gegevens | GRATIS bezorging 12 - 19 december. Gegevens | Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-18T17:48:15.824Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B0HR5P6MBM",
+      "shipping_checked_at": "2026-11-18T17:48:15.824Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase92",
+      "archive_path": "output/phase92/product_checks_amazon_de.json",
+      "independent_evidence_url": "https://www.gardenhirespares.co.uk/genuine-stihl-km85-a-crankcase-cylinder.html",
+      "independent_evidence_title": "GHS_STIHL_PRIMARY",
+      "independent_evidence_checked_at": "2026-10-30T21:04:44.286Z",
+      "independent_evidence_scope": "PART_ONLY",
+      "priority": 6,
+      "shipping_evidence_description": "GRATIS bezorging 12 - 19 december. Gegevens | GRATIS bezorging 12 - 19 december. Gegevens | Bezorgen in Nederland",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase92",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-18T17:48:15.824Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase92/product_checks_amazon_de.json",
+            "checked_at": "2026-11-18T17:48:15.824Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "GRATIS bezorging 12 - 19 december. Gegevens | GRATIS bezorging 12 - 19 december. Gegevens | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "listing_observed_at": "2026-11-18T17:48:15.824Z",
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Krukas (part number in bullets)"
+    },
+    {
+      "part_number": "41370300401",
+      "asin": "B0HR5BX335",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "Passend for Stihl FS75 FS80 FS85 String Brushcutter",
+      "brand": "LXJBJHGLZLD",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "41370300401",
+      "searched_part_number": "41370300401",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "Herkunft: Festlandchina Verpackungsmenge: 1/2 Stk",
+      "bullets": [
+        "OEM: 4137 030 0401",
+        "Kurbelwelle Verbindungsstange Kurbelwelle passend for Stihl FS75 FS80 FS85 String Brushcutter Teil 4137 030 0401"
+      ],
+      "checked_at": "2026-11-18T17:48:14.620Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "GRATIS bezorging 12 - 19 december. Gegevens | GRATIS bezorging 12 - 19 december. Gegevens | Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-18T17:48:14.620Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B0HR5BX335",
+      "shipping_checked_at": "2026-11-18T17:48:14.620Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase92",
+      "archive_path": "output/phase92/product_checks_amazon_de.json",
+      "independent_evidence_url": "https://www.gardenhirespares.co.uk/genuine-stihl-km85-a-crankcase-cylinder.html",
+      "independent_evidence_title": "GHS_STIHL_PRIMARY",
+      "independent_evidence_checked_at": "2026-10-30T21:04:44.286Z",
+      "independent_evidence_scope": "PART_ONLY",
+      "priority": 6,
+      "shipping_evidence_description": "GRATIS bezorging 12 - 19 december. Gegevens | GRATIS bezorging 12 - 19 december. Gegevens | Bezorgen in Nederland",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase92",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-18T17:48:14.620Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase92/product_checks_amazon_de.json",
+            "checked_at": "2026-11-18T17:48:14.620Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "GRATIS bezorging 12 - 19 december. Gegevens | GRATIS bezorging 12 - 19 december. Gegevens | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "listing_observed_at": "2026-11-18T17:48:14.620Z",
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Krukas (part number in bullets)"
+    },
+    {
+      "part_number": "11303500500",
+      "asin": "B0CBM8J53H",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "2 STKS Tank Deksel Kettingen ? Olietankdop voor STIHL Kettingen? ge MS180 MS170 018 017 MS 180 170 Kettingen? ge Onderdelen",
+      "brand": "Tiardey",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "11303500500",
+      "searched_part_number": "11303500500",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "Productomschrijving: Materiaal: nylon Het vuldeksel voor brandgasolie dient als deksel voor de brandstof- of olietank en voorkomt het binnendringen van vreemde stoffen en het lekken van brandstof. Toepassing: geschikt voor STIHL MS180 MS170 017 018. Vervang het originele onderdeelnummer 1130 350 0500. Specificaties: Materiaal: nylon Kleur: zoals getoond in de afbeelding Maat: zoals getoond op de foto Gewicht: 90 gram. Inhoud van de verpakking: 2 x tankdop",
+      "bullets": [
+        "Gemaakt van hoogwaardig nylon dat slijtvast en hittebestendig is. Sterk en duurzaam en hebben een lange levensduur.",
+        "Eenvoudige installatie: los het oude gas? l-vuldeksel met een schroevendraaier, draai de knop, zet de nieuwe dan op de juiste plaats, draai de knop en vergrendel hem vast.",
+        "OPMERKING: Meet de maat voordat je bestelt. ?? e van uw originele tankdeksel en controleer met behulp van een kruisverwijzing of deze onderdelen bij uw model passen.",
+        "Veel gebruikt in de landbouw, visserij, veeteelt en bosbouw.",
+        "Het pakket bevat: 2 x tankdoppen."
+      ],
+      "checked_at": "2026-11-18T17:47:02.296Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "€ 6,99 bezorging zondag, 22 november Of snelste bezorging zaterdag, 21 november. Bestel binnen 5 u 12 m | € 6,99 bezorging zondag, 22 november Of snelste bezorging zaterdag, 21 november. Bestel binnen 5 u 12 m | Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-18T17:47:02.296Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B0CBM8J53H",
+      "shipping_checked_at": "2026-11-18T17:47:02.296Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase92",
+      "archive_path": "output/phase92/product_checks_amazon_de.json",
+      "independent_evidence_url": "https://www.gardenhirespares.co.uk/2621-stihl-017-ms170-fuel-oil-petrol-cap.html",
+      "independent_evidence_title": "GHS_STIHL_PRIMARY",
+      "independent_evidence_checked_at": "2026-10-30T23:20:00.000Z",
+      "independent_evidence_scope": "PART_ONLY",
+      "priority": 6,
+      "shipping_evidence_description": "€ 6,99 bezorging zondag, 22 november Of snelste bezorging zaterdag, 21 november. Bestel binnen 5 u 12 m | € 6,99 bezorging zondag, 22 november Of snelste bezorging zaterdag, 21 november. Bestel binnen 5 u 12 m | Bezorgen in Nederland",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase92",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-18T17:47:02.296Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase92/product_checks_amazon_de.json",
+            "checked_at": "2026-11-18T17:47:02.296Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€ 6,99 bezorging zondag, 22 november Of snelste bezorging zaterdag, 21 november. Bestel binnen 5 u 12 m | € 6,99 bezorging zondag, 22 november Of snelste bezorging zaterdag, 21 november. Bestel binnen 5 u 12 m | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "listing_observed_at": "2026-11-18T17:47:02.296Z",
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Tankdop (part number in description)"
+    },
+    {
+      "part_number": "11291401902",
+      "asin": "B0HMLG47J3",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "Motorsägen-Luftfilterabdeckung, kompatibel mit Stihl MS200 MS200T",
+      "brand": "Risveglio",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "11291401902",
+      "searched_part_number": "11291401902",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "Merkmal: * und Aus Material und praktisch zu verwenden. Passend für Modelle: MS200 MS200T 020T 020 für Kettensäge 1129 140 1902. Paket beinhaltet: 1 x Filter. 1 x Abdeckung. Anmerkung: 1. Die tatsächliche Artikelfarbe kann möglicherweise geringfügig von den Abbildungen auf der Website abweichen. Dies kann durch viele Faktoren verursacht werden, wie die Helligkeit des Computerbildschirms oder die Beleuchtungshelligkeit. 2. Kleinere Abweichungen bezüglich der Größe sind möglich.",
+      "bullets": [
+        "Komplettes Filterabdeckungs-Set: Enthält 1 Luftfilter und 1 langlebige Abdeckung, speziell für MS200, MS200T, 020T, 020, 1129, 140 und 1902 für Kettensägenmodelle.",
+        "Exaktes Design: Präzise konstruiert, um die Abmessungen der Ausrüstung zu entsprechen, sichere Platzierung und zuverlässige Luftstromkontrolle während des Betriebs zu gewährleisten.",
+        "Robuste Konstruktion: Gebaut mit widerstandsfähigem Material, das Verformungen unter Hitze und Vibrationen widersteht und eine konsistente Leistung bei anspruchsvollen Schneidaufgaben unterstützt.",
+        "Wesentliche Wartungskomponente: ersetzt abgenutzte oder beschädigte Abdeckungen und Filter, um eine optimale Motoreffizienz zu erhalten und unerwartete Ausfallzeiten zu reduzieren.",
+        "Modellspezifische Kompatibilität: Überprüfen Sie Ihr Kettensägenmodell vor der Bestellung. Siehe Größentabelle des Herstellers, nicht die allgemeine Größentabelle von Amazon."
+      ],
+      "checked_at": "2026-11-18T17:46:38.172Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-18T17:46:38.172Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B0HMLG47J3",
+      "shipping_checked_at": "2026-11-18T17:46:38.172Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase92",
+      "archive_path": "output/phase92/product_checks_amazon_de.json",
+      "independent_evidence_url": null,
+      "independent_evidence_title": null,
+      "independent_evidence_checked_at": null,
+      "independent_evidence_scope": null,
+      "priority": 6,
+      "shipping_evidence_description": "Bezorgen in Nederland",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase92",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-18T17:46:38.172Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase92/product_checks_amazon_de.json",
+            "checked_at": "2026-11-18T17:46:38.172Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "Bezorgen in Nederland"
+          }
+        ]
+      },
+      "listing_observed_at": "2026-11-18T17:46:38.172Z",
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Carburateurdeksel (part number in description)"
+    },
+    {
+      "part_number": "11234001203",
+      "asin": "B07C5ZMWFF",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "Cancanle Schwungrad für STIHL MS250 MS230 MS210 025 023 021 Kettensäge",
+      "brand": "",
+      "brand_source": null,
+      "brand_evidence_status": "STORE_NAME_ONLY",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "11234001203",
+      "searched_part_number": "11234001203",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "# 1123 400 1203 vervangen voor stihl ms250 ms230 ms210 025 023 021 kettingzaag het vliegwiel heeft een ingebouwde sleutel",
+      "bullets": [
+        "Voor stihl ms250 ms230 ms210 025 023 021 kettingzaag",
+        "vervangen # 1123 400 1203",
+        "Het vliegwiel heeft een ingebouwde sleutel"
+      ],
+      "checked_at": "2026-11-18T17:46:35.151Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "€ 6,99 bezorging zondag, 22 november Of snelste bezorging morgen, 19 november. Bestel binnen 2 u 23 m | € 6,99 bezorging zondag, 22 november Of snelste bezorging morgen, 19 november. Bestel binnen 2 u 23 m | € 6,99 bezorging zondag, 22 november Of snelste bezorging morgen, 19 november. Bestel binnen 2 u 23 m | € 6,99 bezorging zondag, 22 november O",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-18T17:46:35.151Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B07C5ZMWFF",
+      "shipping_checked_at": "2026-11-18T17:46:35.151Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase92",
+      "archive_path": "output/phase92/product_checks_amazon_de.json",
+      "independent_evidence_url": "https://www.gardenhirespares.co.uk/st1123-400-1203-genuine-stihl-ms210-ms230-ms250-flywheel-1123-400-1203.html",
+      "independent_evidence_title": "GHS_STIHL_PRIMARY",
+      "independent_evidence_checked_at": "2026-10-30T23:20:00.000Z",
+      "independent_evidence_scope": "PART_ONLY",
+      "priority": 6,
+      "shipping_evidence_description": "€ 6,99 bezorging zondag, 22 november Of snelste bezorging morgen, 19 november. Bestel binnen 2 u 23 m | € 6,99 bezorging zondag, 22 november Of snelste bezorging morgen, 19 november. Bestel binnen 2 u 23 m | € 6,99 bezorging zondag, 22 november Of snelste bezorging morgen, 19 november. Bestel binnen 2 u 23 m | € 6,99 bezorging zondag, 22 november O",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase92",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-18T17:46:35.151Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase92/product_checks_amazon_de.json",
+            "checked_at": "2026-11-18T17:46:35.151Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€ 6,99 bezorging zondag, 22 november Of snelste bezorging morgen, 19 november. Bestel binnen 2 u 23 m | € 6,99 bezorging zondag, 22 november Of snelste bezorging morgen, 19 november. Bestel binnen 2 u 23 m | € 6,99 bezorging zondag, 22 november Of snelste bezorging morgen, 19 november. Bestel binnen 2 u 23 m | € 6,99 bezorging zondag, 22 november O"
+          }
+        ]
+      },
+      "listing_observed_at": "2026-11-18T17:46:35.151Z",
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Vliegwiel (part number in description)"
+    },
+    {
+      "part_number": "11390802102",
+      "asin": "B0HCBL5JMH",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "MS171 Seilzugstarter Ersatz für Stihl MS181 MS211 Motorsägen",
+      "brand": "BOLOJAU",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "11390802102",
+      "searched_part_number": "11390802102",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "Kompatible Modelle: Reversierstarter-Ersatz für STIHL MS171 MS181 MS211 MS171 2-Mix MS181 2-Mix MS211 2-Mix MS181C MS211 C MS211Z MS171Z Ersatz für Teilenummer: 1139 080 2102 11390802102 1139-080-2102 Hinweis: Bitte vergleichen Sie vor dem Kauf Ihr vorhandenes Teil mit unseren Abbildungen und Teilenummern, um die Kompatibilität mit Ihrem spezifischen Modell sicherzustellen. Lieferumfang: 1 x Reversierstarter-Einheit 1 x Starterseil (3 mm x 1 m)",
+      "bullets": [
+        "Kompatible Modelle: Reversierstarter-Ersatz für STIHL MS171 MS181 MS211 MS171 2-Mix MS171Z MS181 2-Mix MS181C MS211 2-Mix MS211 C MS211Z",
+        "Ersatz für Teilenummer: 1139 080 2102 11390802102 1139-080-2102",
+        "Langlebiges Material: Gefertigt aus robustem Metall und Kunststoff; dieser Reversierstarter ist für die hohen Anforderungen und Belastungen bei der Arbeit im Freien ausgelegt",
+        "Leichtgängig Funktionsweise: Das Starterseil zieht sich geschmeidig ein, was einen einfachen Start des Geräts bei geringer Geräuschentwicklung und stabiler Leistung ermöglicht",
+        "Einfache Montage: Dank der unkomplizierten Konstruktion lässt sich der Starter schnell und mühelos montieren"
+      ],
+      "checked_at": "2026-11-18T17:46:25.764Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "€ 6,99 bezorging zondag, 22 november. Bestel binnen 5 u 13 m | € 6,99 bezorging zondag, 22 november. Bestel binnen 5 u 13 m | Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-18T17:46:25.764Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B0HCBL5JMH",
+      "shipping_checked_at": "2026-11-18T17:46:25.764Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase92",
+      "archive_path": "output/phase92/product_checks_amazon_de.json",
+      "independent_evidence_url": null,
+      "independent_evidence_title": null,
+      "independent_evidence_checked_at": null,
+      "independent_evidence_scope": null,
+      "priority": 6,
+      "shipping_evidence_description": "€ 6,99 bezorging zondag, 22 november. Bestel binnen 5 u 13 m | € 6,99 bezorging zondag, 22 november. Bestel binnen 5 u 13 m | Bezorgen in Nederland",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase92",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-18T17:46:25.764Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase92/product_checks_amazon_de.json",
+            "checked_at": "2026-11-18T17:46:25.764Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€ 6,99 bezorging zondag, 22 november. Bestel binnen 5 u 13 m | € 6,99 bezorging zondag, 22 november. Bestel binnen 5 u 13 m | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "listing_observed_at": "2026-11-18T17:46:25.764Z",
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Ventilatorhuis met handstarter (part number in description)"
+    },
+    {
+      "part_number": "11390802102",
+      "asin": "B0HJ7W6BMS",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "Kettensägen-Rückstoß-Seilzugstarter-Ersatz, Passend für STIHL",
+      "brand": "Vectzeta",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "11390802102",
+      "searched_part_number": "11390802102",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "Ausstattung: for MS171 MS181 Teilenummer: 1139 080 2102/1139-080-2102 Manuelle Startunterstützung für Maschinen: Die Seilzugstarter-Rückstoßeinheit erfüllt ihre Aufgabe innerhalb der jeweiligen Baugruppe, während der Gartengeräte-Starter den Produktzweck klar macht, wenn er ein geeignetes Teil identifiziert; Überprüfen Sie vor der Auswahl die Position der Komponenten und die umliegenden Teile Rückstoßmechanismus für Startaufgaben: Beim Starten von Maschinen im Freien bezieht sich die manuelle Starterbaugruppe auf den Bereich, in dem das Teil funktioniert, und der kleine Motorstart hilft bei der Identifizierung der Komponente in einer vorhandenen Baugruppe. Vergleichen Sie bei der Inspektion die sichtbare Anordnung und die nahegelegenen Anschlüsse Ersetzen Sie beschädigte Seilzugstarterkomp",
+      "bullets": [
+        "Ausstattung: for MS171 MS181",
+        "Manuelle Startunterstützung für Maschinen: Die Seilzugstarter-Rückstoßeinheit erfüllt ihre Aufgabe innerhalb der jeweiligen Baugruppe, während der Gartengeräte-Starter den Produktzweck klar macht, wenn er ein geeignetes Teil identifiziert; Überprüfen Sie vor der Auswahl die Position der Komponenten und die umliegenden Teile",
+        "Rückstoßmechanismus für Startaufgaben: Beim Starten von Maschinen im Freien bezieht sich die manuelle Starterbaugruppe auf den Bereich, in dem das Teil funktioniert, und der kleine Motorstart hilft bei der Identifizierung der Komponente in einer vorhandenen Baugruppe. Vergleichen Sie bei der Inspektion die sichtbare Anordnung und die nahegelegenen Anschlüsse",
+        "Ersetzen Sie beschädigte Seilzugstarterkomponenten: Wenn ein eingebautes Teil fehlt, abgenutzt oder beschädigt ist, bietet der Austausch der Rückstoßeinheit einen Austauschweg, während der Austausch des Startermechanismus den Wartungszweck ohne zusätzliche Annahmen beschreibt; Überprüfen Sie vor dem Ausbau die alte Komponente und die Kontaktstellen",
+        "Vergleichen Sie das Befestigungslayout vor dem Kauf: Vergleichen Sie vor der Bestellung das Starter-Befestigungsmuster mit dem eingebauten Teil und vergleichen Sie die Schnittstelle des Seilzugstarters mit dem Installationsbereich. Überprüfen Sie gegebenenfalls Form, Befestigungspunkte und Schnittstellenposition, da ähnliche Komponenten unterschiedliche Layouts verwenden können"
+      ],
+      "checked_at": "2026-11-18T17:46:24.663Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "€3 bezorging 3 - 19 december. Gegevens | €3 bezorging 3 - 19 december. Gegevens | Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-18T17:46:24.663Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B0HJ7W6BMS",
+      "shipping_checked_at": "2026-11-18T17:46:24.663Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase92",
+      "archive_path": "output/phase92/product_checks_amazon_de.json",
+      "independent_evidence_url": null,
+      "independent_evidence_title": null,
+      "independent_evidence_checked_at": null,
+      "independent_evidence_scope": null,
+      "priority": 6,
+      "shipping_evidence_description": "€3 bezorging 3 - 19 december. Gegevens | €3 bezorging 3 - 19 december. Gegevens | Bezorgen in Nederland",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase92",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-18T17:46:24.663Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase92/product_checks_amazon_de.json",
+            "checked_at": "2026-11-18T17:46:24.663Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€3 bezorging 3 - 19 december. Gegevens | €3 bezorging 3 - 19 december. Gegevens | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "listing_observed_at": "2026-11-18T17:46:24.663Z",
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Ventilatorhuis met handstarter (part number in description)"
+    },
+    {
+      "part_number": "11390802102",
+      "asin": "B0F83CD5VV",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "Kettensägen-Rückstoß-Seilzugstarter-Ersatz, Passend für STIHL",
+      "brand": "XEDLAMP",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "11390802102",
+      "searched_part_number": "11390802102",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "Ausstattung: for MS171 MS181 Teilenummer: 1139 080 2102/1139-080-2102 Sanfter und zuverlässiger Seilzugstarter: Dieser Seilzugstarter ist für eine sanfte und mühelose Zündung kleiner Motoren konzipiert. Seine präzise Konstruktion gewährleistet eine gleichmäßige Kraftübertragung und ermöglicht so jederzeit einen schnellen und einfachen Start. Robuste und langlebige Konstruktion: Diese Seilzugstarter-Rücklaufgarnitur ist für den harten Einsatz konzipiert und hält häufigem Ziehen und rauen Bedingungen stand. Ihre robuste Struktur widersteht Verschleiß und gewährleistet dauerhafte Leistung und Zuverlässigkeit. Schnelle Reaktion und effizienter Betrieb: Dieser mit hochwertigen internen Komponenten ausgestattete Motor-Rücklaufstarter bietet eine schnelle Reaktion und einen kraftvollen Rückzug un",
+      "bullets": [
+        "Ausstattung: for MS171 MS181",
+        "Sanfter und zuverlässiger Seilzugstarter: Dieser Seilzugstarter ist für eine sanfte und mühelose Zündung kleiner Motoren konzipiert. Seine präzise Konstruktion gewährleistet eine gleichmäßige Kraftübertragung und ermöglicht so jederzeit einen schnellen und einfachen Start.",
+        "Robuste und langlebige Konstruktion: Diese Seilzugstarter-Rücklaufgarnitur ist für den harten Einsatz konzipiert und hält häufigem Ziehen und rauen Bedingungen stand. Ihre robuste Struktur widersteht Verschleiß und gewährleistet dauerhafte Leistung und Zuverlässigkeit.",
+        "Schnelle Reaktion und effizienter Betrieb: Dieser mit hochwertigen internen Komponenten ausgestattete Motor-Rücklaufstarter bietet eine schnelle Reaktion und einen kraftvollen Rückzug und ist somit ideal für Rasenmäher, Generatoren, Kettensägen und mehr.",
+        "Einfache Installation und sicherer Sitz: Dieser Seilzugstarter ist für eine einfache Installation konzipiert und passt sicher in Ihr Motorsystem. Dank seiner präzisen Konstruktion sorgt er für einen reibungslosen Start ohne komplexe Anpassungen."
+      ],
+      "checked_at": "2026-11-18T17:46:24.507Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "€ 4,99 bezorging 8 - 11 december. Gegevens | € 4,99 bezorging 8 - 11 december. Gegevens | Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-18T17:46:24.507Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B0F83CD5VV",
+      "shipping_checked_at": "2026-11-18T17:46:24.507Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase92",
+      "archive_path": "output/phase92/product_checks_amazon_de.json",
+      "independent_evidence_url": null,
+      "independent_evidence_title": null,
+      "independent_evidence_checked_at": null,
+      "independent_evidence_scope": null,
+      "priority": 6,
+      "shipping_evidence_description": "€ 4,99 bezorging 8 - 11 december. Gegevens | € 4,99 bezorging 8 - 11 december. Gegevens | Bezorgen in Nederland",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase92",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-18T17:46:24.507Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase92/product_checks_amazon_de.json",
+            "checked_at": "2026-11-18T17:46:24.507Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€ 4,99 bezorging 8 - 11 december. Gegevens | € 4,99 bezorging 8 - 11 december. Gegevens | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "listing_observed_at": "2026-11-18T17:46:24.507Z",
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Ventilatorhuis met handstarter (part number in description)"
+    },
+    {
+      "part_number": "11390802102",
+      "asin": "B0G9MR9H5J",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "Kettensägen-Rückstoß-Seilzugstarter-Ersatz, Passend für STIHL",
+      "brand": "DEMULAX",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "11390802102",
+      "searched_part_number": "11390802102",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "Ausstattung: for MS171 MS181 Teilenummer: 1139 080 2102/1139-080-2102 Stellt das einfache Starten des Motors wieder her: Diese Rückstoß-Zugstarterbaugruppe hilft dabei, das zuverlässige manuelle Starten von Gartengeräten und kleinen Motoren wiederherzustellen. Mit einem sanften Zugvorgang sorgt es für ein gleichmäßiges Einrasten und reduziert den Kraftaufwand für Starten des Motors Ideal für abgenutzte oder kaputte Starter: Die manuelle Startereinheit für Gartengeräte ist ein praktischer Ersatz für rissige Gehäuse oder ausgefranste Kabel. Dadurch wird die Funktionalität wiederhergestellt, sodass Ihre Ausrüstung ohne Verzögerungen oder wiederholtes Ziehen ordnungsgemäß starten kann Schnelle Installation mit sicherer Passform: Dieser Seilzugstarter für Rasengeräte ist auf Kompatibilität mit",
+      "bullets": [
+        "Ausstattung: for MS171 MS181",
+        "Stellt das einfache Starten des Motors wieder her: Diese Rückstoß-Zugstarterbaugruppe hilft dabei, das zuverlässige manuelle Starten von Gartengeräten und kleinen Motoren wiederherzustellen. Mit einem sanften Zugvorgang sorgt es für ein gleichmäßiges Einrasten und reduziert den Kraftaufwand für Starten des Motors",
+        "Ideal für abgenutzte oder kaputte Starter: Die manuelle Startereinheit für Gartengeräte ist ein praktischer Ersatz für rissige Gehäuse oder ausgefranste Kabel. Dadurch wird die Funktionalität wiederhergestellt, sodass Ihre Ausrüstung ohne Verzögerungen oder wiederholtes Ziehen ordnungsgemäß starten kann",
+        "Schnelle Installation mit sicherer Passform: Dieser Seilzugstarter für Rasengeräte ist auf Kompatibilität mit Standardmontagepunkten ausgelegt und lässt sich einfach installieren. Es rastet fest ein und lässt sich ohne zusätzliche Anpassungen direkt mit dem Motorgehäuse verbinden",
+        "Langlebig für den Einsatz im Freien: Der Ersatz für den Rücklaufstarter für kleine Motoren ist so konstruiert, dass er häufigem Gebrauch, Temperaturschwankungen und Feuchtigkeit standhält. Es bietet zuverlässige Leistung bei Garten-, Trimm- und leichten Landschaftsbauarbeiten"
+      ],
+      "checked_at": "2026-11-18T17:46:22.021Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "€3 bezorging 9 - 12 december. Gegevens | €3 bezorging 9 - 12 december. Gegevens | Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-18T17:46:22.021Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B0G9MR9H5J",
+      "shipping_checked_at": "2026-11-18T17:46:22.021Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase92",
+      "archive_path": "output/phase92/product_checks_amazon_de.json",
+      "independent_evidence_url": null,
+      "independent_evidence_title": null,
+      "independent_evidence_checked_at": null,
+      "independent_evidence_scope": null,
+      "priority": 6,
+      "shipping_evidence_description": "€3 bezorging 9 - 12 december. Gegevens | €3 bezorging 9 - 12 december. Gegevens | Bezorgen in Nederland",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase92",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-18T17:46:22.021Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase92/product_checks_amazon_de.json",
+            "checked_at": "2026-11-18T17:46:22.021Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€3 bezorging 9 - 12 december. Gegevens | €3 bezorging 9 - 12 december. Gegevens | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "listing_observed_at": "2026-11-18T17:46:22.021Z",
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Ventilatorhuis met handstarter (part number in description)"
+    },
+    {
+      "part_number": "41341410300",
+      "asin": "B08281V142",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "vhbw Filter compatibel met Stihl FS200",
+      "brand": "Vhbw",
+      "brand_source": "TITLE_AFTERMARKET_BRAND_MENTION",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": "vhbw Filter compatibel met Stihl FS200 |",
+      "brand_evidence_confidence": "EXPLICIT_BRAND_MENTION",
+      "canonical_part_number": "41341410300",
+      "searched_part_number": "41341410300",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "Van het merk Reparieren und austauschen Immer das passende Ersatzteil von vhbw Staubsauger De store bezoeken Werkzeug De store bezoeken Notebook De store bezoeken Smartphone De store bezoeken Haushalt De store bezoeken Reparieren statt wegwerfen Haben Sie ein neues Projekt? Egal ob große Reparatur oder kleiner Austausch - mit dem richtigen Zubehör bleiben Ihre Geräte leistungsfähig und funktional! Unsere Produkte verlängern die Lebensdauer bewährter Technik und helfen Ihnen, uneingeschränkt Ihre Aufgaben zu bewerkstelligen. Sei es der Fernseher, das Funkgerät, der Computer oder die Kaffeemaschine!",
+      "bullets": [
+        "Hoogwaardige, nauwkeurig vervaardigde vervangende luchtfilter voor de best mogelijke filterprestaties in je grondboor, bosmaaier",
+        "Vervanging voor 4134 141 0300, 55-079",
+        "Precies passende luchtfilter voor eenvoudige en comfortabele filterwissel. Zorgvuldig geselecteerde materialen voor de beste filterprestaties",
+        "Een schoon luchtfilter kan de prestaties van je tuingereedschap verbeteren. Robuuste reserveonderdelen voor meer plezier bij het tuinieren",
+        "Omvang levering: 1x filter | Accessoires en reserveonderdelen voor uw bladblazer of ander tuingereedschap - van vhbw"
+      ],
+      "checked_at": "2026-11-18T17:46:00.919Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-18T17:46:00.919Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B08281V142",
+      "shipping_checked_at": "2026-11-18T17:46:00.919Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase92",
+      "archive_path": "output/phase92/product_checks_amazon_de.json",
+      "independent_evidence_url": "https://www.gardenhirespares.co.uk/2593-stihl-fs300-fs350-fs400-fs450-recoil-starter-spring.html",
+      "independent_evidence_title": "GHS_STIHL_PRIMARY",
+      "independent_evidence_checked_at": "2026-10-30T21:03:29.888Z",
+      "independent_evidence_scope": "PART_ONLY",
+      "priority": 6,
+      "shipping_evidence_description": "Bezorgen in Nederland",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase92",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-18T17:46:00.919Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase92/product_checks_amazon_de.json",
+            "checked_at": "2026-11-18T17:46:00.919Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "Bezorgen in Nederland"
+          }
+        ]
+      },
+      "listing_observed_at": "2026-11-18T17:46:00.919Z",
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Filter (part number in bullets)"
+    },
+    {
+      "part_number": "11301200603",
+      "asin": "B0GFMF8MFD",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "Carburateur kit voor Stihl MS180 MS170 017 018 MS170C MS180C kettingzaag",
+      "brand": "LTIKASKD",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "11301200603",
+      "searched_part_number": "11301200603",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "Carburateur kit voor STIHL MS170/MS180/017/018/MS170C/MS180/MS180C/MS180C-BE Gebruik deze carburatoraccessoireset om je kettingzaag snel weer op topprestaties te brengen. Deze set is speciaal ontwikkeld voor de modellen MS170, MS180,017 en 018 en bevat 10 onderdelen die nodig zijn voor het onderhoud van de carburateur van je kettingzaag. Inhoud van de levering: 1 x gashendel. 2 x pakking 1 x bougie. 1 x luchtfilter. 1 x benzinefilter. 1 x oliefilter. 1 x olieslang. 1 x brandstofleiding. 1 x aanzuigspruitstuk. Belangrijkste voordelen: Robuuste kwaliteit: robuuste materialen voor tuintoepassingen Direct klaar voor gebruik: Eenvoudige installatie (gereedschap niet inbegrepen) Geoptimaliseerde prestaties: precisie-carburateur voor verminderd spuitverbruik ► Bestel nu de set – je apparaat werkt",
+      "bullets": [
+        "BREDE COMPATIBILITEIT: Speciaal afgestemd op STIHL 017, 018, MS170, MS170C, MS180, MS180C en MS180C-BE kettingzaag, gegarandeerd zonder aanpassing optimaal toerental en lager brandstofverbruik.",
+        "Carburateur geschikt voor Zama C1Q-S57, C1Q-S57A, C1Q-S57B, C1Q-S57C, C1Q-S43, C1Q-S43A/B/C. Geschikt als vervanging voor Walbro: WT-325, WT-498",
+        "Hoogwaardige afwerking: Precisie vervaardigde componenten van robuuste, corrosiebestendige materialen - ontworpen voor hard gebruik in de tuin en een lange levensduur.",
+        "Snelle montage: doordachte pasvorm maakt een eenvoudige en tijdbesparende installatie mogelijk. In een handomdraai is je kettingzaag weer klaar voor gebruik.",
+        "Voordelige oplossing: Vervanging voor 1130-120-0603. Elke set ondergaat strenge kwaliteitscontroles om maximale prestaties en betrouwbaarheid te garanderen.",
+        "SERVICE SET: Bevat 10 hoogwaardige reserveonderdelen voor uw kettingzaag: 1 carburateur, 2 pakkingen, 1 bougie, 1 luchtfilter, 1 brandstoffilter, 1 oliefilter, 1 olieslang, 1 brandstofslang, 1 aanzuigspruitstuk."
+      ],
+      "checked_at": "2026-11-18T17:42:03.254Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "€ 6,99 bezorging zondag, 22 november Of snelste bezorging morgen, 19 november. Bestel binnen 1 u 49 m | € 6,99 bezorging zondag, 22 november Of snelste bezorging morgen, 19 november. Bestel binnen 1 u 49 m | Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-18T17:42:03.254Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B0GFMF8MFD",
+      "shipping_checked_at": "2026-11-18T17:42:03.254Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase92",
+      "archive_path": "output/phase92/product_checks_amazon_de.json",
+      "independent_evidence_url": "https://www.gardenhirespares.co.uk/2722-stihl-017-ms170-ms180-c1q-s57-carburettor.html",
+      "independent_evidence_title": "GHS_STIHL_PRIMARY",
+      "independent_evidence_checked_at": "2026-10-30T23:20:00.000Z",
+      "independent_evidence_scope": "PART_ONLY",
+      "priority": 6,
+      "shipping_evidence_description": "€ 6,99 bezorging zondag, 22 november Of snelste bezorging morgen, 19 november. Bestel binnen 1 u 49 m | € 6,99 bezorging zondag, 22 november Of snelste bezorging morgen, 19 november. Bestel binnen 1 u 49 m | Bezorgen in Nederland",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase92",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-18T17:42:03.254Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase92/product_checks_amazon_de.json",
+            "checked_at": "2026-11-18T17:42:03.254Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€ 6,99 bezorging zondag, 22 november Of snelste bezorging morgen, 19 november. Bestel binnen 1 u 49 m | € 6,99 bezorging zondag, 22 november Of snelste bezorging morgen, 19 november. Bestel binnen 1 u 49 m | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "listing_observed_at": "2026-11-18T17:42:03.254Z",
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Carburateur C1Q-S57H (part number in bullets)"
+    },
+    {
+      "part_number": "11231200605",
+      "asin": "B0CH8TKDX4",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "Carburateur voor STIHL 021 MS210 023 MS230 025 MS250 kettingzaag, carburateur kit met afdichting luchtfilterbehuizing benzinefilter bougie reserveonderdelen carburateur accessoires vervangt",
+      "brand": "Adefol",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "11231200605",
+      "searched_part_number": "11231200605",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "Productbeschrijving",
+      "bullets": [
+        "Compatibel met: carburateur reserveonderdeel voor Stihl MS 250, MS 230, MS 210, 021, 023, 025 en hun kettingzaagserie",
+        "Goede stabiliteit: de MS250 carburateur met luchtfilterbehuizing kan een optimaal brandstof-luchtmengsel voor de motor garanderen en zo de stabiele prestaties van de motor aanzienlijk verbeteren",
+        "Eenvoudige installatie: nauwkeurige reserveonderdelen voor de kettingzaag MS210 formaat en perfecte pasvorm, doe-het-zelf vervanging in enkele minuten. De specificaties van ons reserveonderdeel brandstofsysteem voor Stihl zijn dezelfde als bij het origineel",
+        "Onderdeelnummer: hoogwaardige OEM-carburateur voor Stihl 1123 120 0605, voor ZAMA ZAMA C1Q-S84/S85/S86, C1Q-S11G en voor WT-286, WT-215",
+        "Inhoud levering: 1 x carburateur, 2 x afdichting, 1 x luchtfilterbehuizing, 2 x brandstoffilter, 1 x bougie, 1 x brandstofslangset, enz. Bevat alles voor het onderhoud van de motor"
+      ],
+      "checked_at": "2026-11-18T17:41:57.896Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "€ 6,99 bezorging zondag, 22 november Of snelste bezorging zaterdag, 21 november. Bestel binnen 5 u 18 m | € 6,99 bezorging zondag, 22 november Of snelste bezorging zaterdag, 21 november. Bestel binnen 5 u 18 m | Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-18T17:41:57.896Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B0CH8TKDX4",
+      "shipping_checked_at": "2026-11-18T17:41:57.896Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase92",
+      "archive_path": "output/phase92/product_checks_amazon_de.json",
+      "independent_evidence_url": null,
+      "independent_evidence_title": null,
+      "independent_evidence_checked_at": null,
+      "independent_evidence_scope": null,
+      "priority": 6,
+      "shipping_evidence_description": "€ 6,99 bezorging zondag, 22 november Of snelste bezorging zaterdag, 21 november. Bestel binnen 5 u 18 m | € 6,99 bezorging zondag, 22 november Of snelste bezorging zaterdag, 21 november. Bestel binnen 5 u 18 m | Bezorgen in Nederland",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase92",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-18T17:41:57.896Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase92/product_checks_amazon_de.json",
+            "checked_at": "2026-11-18T17:41:57.896Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€ 6,99 bezorging zondag, 22 november Of snelste bezorging zaterdag, 21 november. Bestel binnen 5 u 18 m | € 6,99 bezorging zondag, 22 november Of snelste bezorging zaterdag, 21 november. Bestel binnen 5 u 18 m | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "listing_observed_at": "2026-11-18T17:41:57.896Z",
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Carburateur Wt-215 (part number in bullets)"
+    },
+    {
+      "part_number": "11280071000",
+      "asin": "B0816C5J5P",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "Kettingwiel & koppelingsset voor STIHL MS362 MS361 MS441 MS440 MS460 044 046 motorzaag, koppeling + tandwiel + 3/8 tandwiel + wormwiel + wormwiel + naaldlager + E-clip reserveonderdelen 7 in 1",
+      "brand": "",
+      "brand_source": null,
+      "brand_evidence_status": "STORE_NAME_ONLY",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "11280071000",
+      "searched_part_number": "11280071000",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "Van het merk Handige tools implementeren Adefol Over ons: Als professionele leverancier hebben wij ons gespecialiseerd in hoogwaardige reserveonderdelen voor de meeste modellen kettingzagen, heggenscharen, grastrimmers, bladblazers en andere elektrische apparaten. Onze onderdelen volgen strikt de OEM-normen en de specificaties en afmetingen komen 100% overeen met de originele onderdelen. Daarom zul je merken dat de vervangende taak snel en eenvoudig is. Maaikop voor C26-2 Autocut Maaikop voor Stihl Accessoires voor de STIHL serie Accessoires voor de Honda serie Accessoires voor de Honda serie Accessoires voor Husqvarna serie Accessoires voor andere series bougies bougies Onderhoud eenvoudiger maken",
+      "bullets": [
+        "Compatibel met: voor motorzagen/kettingzaag uit de serie Stihl MS 441, MS 440, MS 460, MS 361, MS 362, 044, 046.",
+        "【Inhoud levering】 7-in-1 onderdelenset: 1 × 7-tanden koppelingtrommel, 1 × kettingwiel, 2 × 3/8 inch velgtandwiel, 1 × slakkenwiel, 1 × E-clip, 1 × naaldlager.",
+        "OEM-standaard: onderdeelnummer: 1128-007-1000. Gebaseerd op de strenge OEM-standaard past elk onderdeel perfect bij het origineel.",
+        "Eenvoudige installatie: met het precieze design en de afmetingen zijn de installatiewerkzaamheden snel en eenvoudig, helpen je om de kettingzaag eenvoudig te repareren en als nieuw te laten lopen.",
+        "【Kwaliteitsgarantie】 Als professionele leverancier van reserveonderdelen voor kettingzagen voeren wij strenge kwaliteitscontroles uit. Als je iets ontevreden vindt, bieden wij een 100% terugbetaling aan."
+      ],
+      "checked_at": "2026-11-18T17:19:06.672Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "€ 6,99 bezorging zondag, 22 november Of snelste bezorging morgen, 19 november. Bestel binnen 5 u 40 m | € 6,99 bezorging zondag, 22 november Of snelste bezorging morgen, 19 november. Bestel binnen 5 u 40 m | Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-18T17:19:06.672Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B0816C5J5P",
+      "shipping_checked_at": "2026-11-18T17:19:06.672Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase92",
+      "archive_path": "output/phase92/product_checks_amazon_de.json",
+      "independent_evidence_url": null,
+      "independent_evidence_title": null,
+      "independent_evidence_checked_at": null,
+      "independent_evidence_scope": null,
+      "priority": 6,
+      "shipping_evidence_description": "€ 6,99 bezorging zondag, 22 november Of snelste bezorging morgen, 19 november. Bestel binnen 5 u 40 m | € 6,99 bezorging zondag, 22 november Of snelste bezorging morgen, 19 november. Bestel binnen 5 u 40 m | Bezorgen in Nederland",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase92",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-18T17:19:06.672Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase92/product_checks_amazon_de.json",
+            "checked_at": "2026-11-18T17:19:06.672Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€ 6,99 bezorging zondag, 22 november Of snelste bezorging morgen, 19 november. Bestel binnen 5 u 40 m | € 6,99 bezorging zondag, 22 november Of snelste bezorging morgen, 19 november. Bestel binnen 5 u 40 m | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "listing_observed_at": "2026-11-18T17:19:06.672Z",
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Ringkettingwielset (part number in bullets)"
+    }
+  ]
+}

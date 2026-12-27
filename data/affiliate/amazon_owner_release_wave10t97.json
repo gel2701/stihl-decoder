@@ -1,0 +1,1202 @@
+{
+  "schema_version": "1.0.0",
+  "phase": "WAVE10T",
+  "approval_id": "WAVE10T-OWNER-RELEASE-2026-12-27-R97",
+  "released_by": "Wave 10T — Amazon Mass Activation & German Delivery Recovery",
+  "released_at": "2026-12-27T12:36:36.262Z",
+  "instruction": "Bounded owner release of max 15 candidates from the full evidence archive under the owner policy Amazon Local Delivery First (LOCAL_MARKETPLACE_DEFAULT). Every candidate is re-evaluated by the central evaluateAmazonCandidate() and runReleasedActivation() at apply time; full archive source fields are preserved.",
+  "policy": "AMAZON_LOCAL_DELIVERY_FIRST_LOCAL_MARKETPLACE_DEFAULT",
+  "delivery_policy_version": "WAVE10T-LOCAL-MARKETPLACE-FIRST-2026-12-27",
+  "evidence_rules_version": "PHASE116-2026-12-14",
+  "matching_policy_version": "WAVE10R-PRACTICAL-MATCHING-V2",
+  "max_candidates": 15,
+  "selection_summary": {
+    "candidates": 15,
+    "categories": {
+      "EXTRA_OFFER": 15
+    }
+  },
+  "candidates": [
+    {
+      "part_number": "42387908304",
+      "asin": "B0HDBRVG1D",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "OTOTEC 1 Stück Anti-Vibrationsfeder replace OEM 4238-790-8304 Kompatibel mit Stihl TS410 TS420 TS480i TS500i Ersatz",
+      "brand": "",
+      "brand_source": null,
+      "brand_evidence_status": "STORE_NAME_ONLY",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "42387908304",
+      "searched_part_number": "42387908304",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "Productbeschrijving Item Specifications Material:Stahl Farbe:Silber Teiltyp:Anti-Vibrationsfeder OEM Nummer:replace OEM 42387908304 Kompatibilität:Kompatibel mit Stihl TS410 TS420 TS480i TS500i Package 1 Anti-Vibrationsfeder",
+      "bullets": [
+        "Vibrationsfeder für Betonsäge: passt ins Antivibrationssystem; Kompatibel mit Stihl TS410 TS420 TS480i TS500i für ruhiges Handling bei Mauer-, Straßen- und Baustellenschnitten mit stabiler Führung.",
+        "Feder replace OEM 4238-790-8304: ersetzt Referenz 4238-790-8304; entspricht der Werksgeometrie für präzisen Sitz; Montage mit Grundwerkzeug, um Pufferleistung zu erneuern und das Gleichgewicht des Schneiders zu erhalten.",
+        "Ersatz der Antivibrations-Montagefeder: Stahlspule mit konstantem Federweg; kompakte Bauform sitzt im Gehäuse; korrosionsbeständige Oberfläche; Spannung stabilisiert die Verbindung zwischen Motor und Griff.",
+        "Einsatz der Pufferfeder für Trennschleifer: verringert Vibrationen an Händen und Armen, erhält Schnittgenauigkeit und Komfort bei langen Einsätzen; ideal für Beton, Ziegel, Pflaster und Bewehrungsstahl.",
+        "Wartungsteil für Kraftschneider: nützlich für Werkstattservice, Flottenpflege und Baustellenersatz; leicht im Werkzeugkoffer zu tragen; schnelle Lösung, wenn der Griff locker wirkt oder Vibrationen bei Maschinen Kompatibel mit Stihl zunehmen."
+      ],
+      "checked_at": "2026-11-18T16:23:17.952Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "€ 6,99 bezorging zondag, 22 november Of snelste bezorging zaterdag, 21 november. Bestel binnen 6 u 36 m | € 6,99 bezorging zondag, 22 november Of snelste bezorging zaterdag, 21 november. Bestel binnen 6 u 36 m | Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-18T16:23:17.952Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B0HDBRVG1D",
+      "shipping_checked_at": "2026-11-18T16:23:17.952Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase92",
+      "archive_path": "output/phase92/product_checks_amazon_de.json",
+      "independent_evidence_url": "https://www.gardenhirespares.co.uk/st4238-790-8304-genuine-stihl-ts410-ts420-anti-vibration-spring-base-foot.html",
+      "independent_evidence_title": "GHS_STIHL_PRIMARY",
+      "independent_evidence_checked_at": "2026-10-30T23:20:00.000Z",
+      "independent_evidence_scope": "PART_ONLY",
+      "priority": 6,
+      "shipping_evidence_description": "€ 6,99 bezorging zondag, 22 november Of snelste bezorging zaterdag, 21 november. Bestel binnen 6 u 36 m | € 6,99 bezorging zondag, 22 november Of snelste bezorging zaterdag, 21 november. Bestel binnen 6 u 36 m | Bezorgen in Nederland",
+      "listing_observed_at": "2026-11-18T16:23:17.952Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase92",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-18T16:23:17.952Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase92/product_checks_amazon_de.json",
+            "checked_at": "2026-11-18T16:23:17.952Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€ 6,99 bezorging zondag, 22 november Of snelste bezorging zaterdag, 21 november. Bestel binnen 6 u 36 m | € 6,99 bezorging zondag, 22 november Of snelste bezorging zaterdag, 21 november. Bestel binnen 6 u 36 m | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — AV-veer (part number in title)"
+    },
+    {
+      "part_number": "96399511584",
+      "asin": "B0GL1Z3L8J",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "Öldichtung BR350 BR450 MS231 MS251 MS271 MS291 9639-951-1584 kompatibel mit",
+      "brand": "DEFIYAN",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "96399511584",
+      "searched_part_number": "96399511584",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "Öldichtung 25 mm x 15 mm x 5 mm Kompatibel mit BR350 BR450 MS231 MS251 MS271 MS291 9639-951-1584 10 Stück Kurbelwellen-Öldichtung im Lieferumfang enthalten Passend Kompatibel mit die Modelle BR350 BR450 MS231 MS251 MS271 MS291 Kompatibel mit 9639-951-1584 Sehen Sie sich die bereitgestellten Bilder an und vergleichen Sie sie mit Ihrem vorhandenen Teil, um die richtige Passform zu gewährleisten Die Größe kann bei Bedarf bestätigt werden Vergaserverfügbarkeit auf Anfrage",
+      "bullets": [
+        "OEM-Ersatz-Öldichtung, kompatibel mit den Modellen BR350 BR450 MS231 MS251 MS271 MS291, Passform und Funktion",
+        "Entwickelt, um die Spezifikationen Kompatibel mit eine gleichbleibende Leistung zu erfüllen",
+        "Konzipiert Kompatibel mit den Einsatz in der Außenstromversorgung, die unter bestimmten Bedingungen Dichtungslösungen erfordert",
+        "Der direkte Austausch trägt zur Verkürzung der Installationszeit bei und sorgt Kompatibel mit eine lange Lebensdauer des Motors",
+        "Gekennzeichnet durch 9639-951-1584 Kompatibel mit genaue Übereinstimmung und Kompatibilität mit bestimmten Modellreihen"
+      ],
+      "checked_at": "2026-11-18T16:23:12.112Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "GRATIS bezorging 4 - 21 december. Gegevens | GRATIS bezorging 4 - 21 december. Gegevens | Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-18T16:23:12.112Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B0GL1Z3L8J",
+      "shipping_checked_at": "2026-11-18T16:23:12.112Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase92",
+      "archive_path": "output/phase92/product_checks_amazon_de.json",
+      "independent_evidence_url": null,
+      "independent_evidence_title": null,
+      "independent_evidence_checked_at": null,
+      "independent_evidence_scope": null,
+      "priority": 6,
+      "shipping_evidence_description": "GRATIS bezorging 4 - 21 december. Gegevens | GRATIS bezorging 4 - 21 december. Gegevens | Bezorgen in Nederland",
+      "listing_observed_at": "2026-11-18T16:23:12.112Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase92",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-18T16:23:12.112Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase92/product_checks_amazon_de.json",
+            "checked_at": "2026-11-18T16:23:12.112Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "GRATIS bezorging 4 - 21 december. Gegevens | GRATIS bezorging 4 - 21 december. Gegevens | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Keerring DIN 3760-As15x25x5 (part number in title)"
+    },
+    {
+      "part_number": "11230302011",
+      "asin": "B0FDFMSGRN",
+      "marketplace": "amazon.nl",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "42,5 mm Kolbenbolzenringe mit Nadellager-Öldichtungssatz for STIHL MS250 025 MS 250 Kettensäge, Ersatzteile for 1123 030 2011",
+      "brand": "Saharuse",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "11230302011",
+      "searched_part_number": "11230302011",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "42,5 mm zuigerpenringen met naaldlager-oliekeerringenset for STIHL MS250 025 MS 250 kettingzaag, vervangonderdelen for 1123 030 2011 Pakket bestaat uit: 1 x zuiger, 1 x pen, 2 x ringen, 2 x borgringen, 2 x oliekeerring, 1 x naaldlager (10x13x10)",
+      "bullets": [
+        "42,5 mm zuigerpenringen met naaldlager-oliekeerringenset for STIHL MS250 025 MS 250 kettingzaag, vervangonderdelen for 1123 030 2011",
+        "Pakket bestaat uit: 1 x zuiger, 1 x pen, 2 x ringen, 2 x borgringen, 2 x oliekeerring, 1 x naaldlager (10x13x10)"
+      ],
+      "checked_at": "2026-11-18T16:23:00.956Z",
+      "delivery_status": "UNKNOWN",
+      "delivery_evidence": "GRATIS bezorging 10 - 15 december. Gegevens | GRATIS bezorging 10 - 15 december. Gegevens | Bezorgen aan NL",
+      "delivery_reason": "NL_DESTINATION_NOT_EVIDENCED",
+      "delivery_destination_context": "MARKETPLACE_DEFAULT_ONLY",
+      "delivery_evidence_date": "2026-11-18T16:11:18.570Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": null,
+      "ships_to_de": null,
+      "shipping_evidence_url": null,
+      "shipping_checked_at": null,
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase92",
+      "archive_path": "output/phase92/product_checks_amazon_de.json",
+      "independent_evidence_url": null,
+      "independent_evidence_title": null,
+      "independent_evidence_checked_at": null,
+      "independent_evidence_scope": null,
+      "priority": 6,
+      "listing_observed_at": "2026-11-18T16:23:00.956Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase92",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-18T16:23:00.956Z"
+        },
+        "fields": [
+          {
+            "field": "product_title",
+            "source": "ARCHIVE_ASIN_OBSERVATION",
+            "archive": "output/phase92/product_checks_amazon_de.json",
+            "checked_at": "2026-11-18T16:23:00.956Z",
+            "reason": "SAME_ASIN_TITLE_NAMES_EXACT_PART_NUMBER"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Zuiger 42.5 mm (part number in title)"
+    },
+    {
+      "part_number": "11230302011",
+      "asin": "B0FDFMSGRN",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "42,5 mm Kolbenbolzenringe mit Nadellager-Öldichtungssatz for STIHL MS250 025 MS 250 Kettensäge, Ersatzteile for 1123 030 2011",
+      "brand": "Saharuse",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "11230302011",
+      "searched_part_number": "11230302011",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "42,5 mm Kolbenbolzenringe mit Nadellager-Öldichtungssatz for STIHL MS250 025 MS 250 Kettensäge, Ersatzteile for 1123 030 2011 Lieferumfang: 1 x Kolben, 1 x Bolzen, 2 x Ringe, 2 x Sicherungsringe, 2 x Öldichtung, 1 x Nadellager (10 x 13 x 10).",
+      "bullets": [
+        "42,5 mm Kolbenbolzenringe mit Nadellager-Öldichtungssatz for STIHL MS250 025 MS 250 Kettensäge, Ersatzteile for 1123 030 2011",
+        "Lieferumfang: 1 x Kolben, 1 x Bolzen, 2 x Ringe, 2 x Sicherungsringe, 2 x Öldichtung, 1 x Nadellager (10 x 13 x 10)."
+      ],
+      "checked_at": "2026-11-18T16:23:00.956Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "€ 7,56 bezorging 11 - 18 december. Gegevens | € 7,56 bezorging 11 - 18 december. Gegevens | Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-18T16:23:00.956Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B0FDFMSGRN",
+      "shipping_checked_at": "2026-11-18T16:23:00.956Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase92",
+      "archive_path": "output/phase92/product_checks_amazon_de.json",
+      "independent_evidence_url": null,
+      "independent_evidence_title": null,
+      "independent_evidence_checked_at": null,
+      "independent_evidence_scope": null,
+      "priority": 6,
+      "shipping_evidence_description": "€ 7,56 bezorging 11 - 18 december. Gegevens | € 7,56 bezorging 11 - 18 december. Gegevens | Bezorgen in Nederland",
+      "listing_observed_at": "2026-11-18T16:23:00.956Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase92",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-18T16:23:00.956Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase92/product_checks_amazon_de.json",
+            "checked_at": "2026-11-18T16:23:00.956Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€ 7,56 bezorging 11 - 18 december. Gegevens | € 7,56 bezorging 11 - 18 december. Gegevens | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Zuiger 42.5 mm (part number in title)"
+    },
+    {
+      "part_number": "11230302011",
+      "asin": "B0BQ8GZBRR",
+      "marketplace": "amazon.nl",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "5 Satz 42,5 mm Kolbenbolzen/Fingerringe Nadellager Schalldämpfer Dichtungen passend for STIHL MS250 025 Kettensäge ersetzen 1123 030 2011/16",
+      "brand": "SEEDDFF",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "11230302011",
+      "searched_part_number": "11230302011",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "",
+      "bullets": [],
+      "checked_at": "2026-11-18T16:22:59.573Z",
+      "delivery_status": "UNKNOWN",
+      "delivery_evidence": "GRATIS bezorging 5 - 10 december. Gegevens | GRATIS bezorging 5 - 10 december. Gegevens | Bezorgen aan NL",
+      "delivery_reason": "NL_DESTINATION_NOT_EVIDENCED",
+      "delivery_destination_context": "MARKETPLACE_DEFAULT_ONLY",
+      "delivery_evidence_date": "2026-11-18T16:11:19.586Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": null,
+      "ships_to_de": null,
+      "shipping_evidence_url": null,
+      "shipping_checked_at": null,
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase92",
+      "archive_path": "output/phase92/product_checks_amazon_de.json",
+      "independent_evidence_url": null,
+      "independent_evidence_title": null,
+      "independent_evidence_checked_at": null,
+      "independent_evidence_scope": null,
+      "priority": 6,
+      "listing_observed_at": "2026-11-18T16:22:59.573Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase92",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-18T16:22:59.573Z"
+        },
+        "fields": [
+          {
+            "field": "product_title",
+            "source": "ARCHIVE_ASIN_OBSERVATION",
+            "archive": "output/phase92/product_checks_amazon_de.json",
+            "checked_at": "2026-11-18T16:22:59.573Z",
+            "reason": "SAME_ASIN_TITLE_NAMES_EXACT_PART_NUMBER"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Zuiger 42.5 mm (part number in title)"
+    },
+    {
+      "part_number": "41801801151",
+      "asin": "B0H4KYZ2ZK",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "Motorzubehör Zugdraht Kit 4180 180 1101 41801801151 Motorteile für Ersatz Schwarz",
+      "brand": "Risveglio",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "41801801151",
+      "searched_part_number": "41801801151",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "Merkmal: *Motorkompatibilität: Entwickelt für nahtlose Integration mit verschiedenen Motormodellen für zuverlässige Leistung. *Starke Konstruktion: Hergestellt aus hochfesten Materialien, um strengen Motorbedingungen standzuhalten. *Einfache Installation: einfacher und schneller Einrichtungsprozess für problemlosen Austausch und Wartung. *Precision Fit: sorgt für exakte Ausrichtung und sichere Befestigung für optimale Funktionalität. *Vielseitig einsetzbar: geeignet für eine breite Palette von Motoranwendungen, um vielfältige Bedürfnisse zu erfüllen. Technische Daten: Produktname: Ziehen eines Drahtes. Material: keine. Farbe: Schwarz. Größe: wie abgebildet. Anzahl der Teile: 1. Packungsinhalt: 1 x Set. Anmerkung: 1. Die tatsächliche Artikelfarbe kann möglicherweise geringfügig von den Abbi",
+      "bullets": [
+        "Komplettes Zugdraht-Set: Enthält alle notwendigen Komponenten für die sofortige Installation des Motorzubehörs - überprüfen Sie vor der Verwendung den Inhalt mit Ihrem spezifischen Modell.",
+        "Motorspezifische Kompatibilität: Präzisionsgefertigt für nahtlose Integration mit 4180, 180, 1101 und 41801801151 Motorvarianten zur Unterstützung eines zuverlässigen Betriebs.",
+        "【Robuste Konstruktion】Gebaut mit hochfesten Materialien, um die Integrität unter wiederholten Spannungen und Hochtemperatur-Motorraumbedingungen zu erhalten.",
+        "Genaue Passform – entworfen für präzise mit werksspezifischen Befestigungspunkten – lesen Sie die Bedienungsanleitung Ihres Fahrzeugs für die korrekte Anwendung.",
+        "Stromlinienförmiges Service-Dienstprogramm – Optimiert für routinemäßige Wartungs- und Zubehöraustauschaufgaben durch Mechaniker und Heimwerker, die an kompatiblen Motoren arbeiten."
+      ],
+      "checked_at": "2026-11-18T16:22:56.622Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "€ 11,10 bezorging 16 - 23 december. Gegevens | € 11,10 bezorging 16 - 23 december. Gegevens | Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-18T16:22:56.622Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B0H4KYZ2ZK",
+      "shipping_checked_at": "2026-11-18T16:22:56.622Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase92",
+      "archive_path": "output/phase92/product_checks_amazon_de.json",
+      "independent_evidence_url": "https://www.gardenhirespares.co.uk/genuine-stihl-km100-n-bike-handle.html",
+      "independent_evidence_title": "GHS_STIHL_PRIMARY",
+      "independent_evidence_checked_at": "2026-10-30T21:04:34.264Z",
+      "independent_evidence_scope": "PART_ONLY",
+      "priority": 6,
+      "shipping_evidence_description": "€ 11,10 bezorging 16 - 23 december. Gegevens | € 11,10 bezorging 16 - 23 december. Gegevens | Bezorgen in Nederland",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase92",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-18T16:22:56.622Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase92/product_checks_amazon_de.json",
+            "checked_at": "2026-11-18T16:22:56.622Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€ 11,10 bezorging 16 - 23 december. Gegevens | € 11,10 bezorging 16 - 23 december. Gegevens | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "listing_observed_at": "2026-11-18T16:22:56.622Z",
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Gaskabel (part number in title)"
+    },
+    {
+      "part_number": "41801801151",
+      "asin": "B0HHD9RYKL",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "Seilzug-Set für Motorenteile, 4180, 180, 1101, 41801801151",
+      "brand": "MoSundi",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "41801801151",
+      "searched_part_number": "41801801151",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "Merkmal: *Motorkompatibilität: Entwickelt für nahtlose Integration mit verschiedenen Motormodellen für zuverlässige Leistung. *Starke Konstruktion: Hergestellt aus hochfesten Materialien, um strengen Motorbedingungen standzuhalten. *Einfache Installation: einfacher und schneller Einrichtungsprozess für Austausch und Wartung. *Precision Fit: sorgt für exakte Ausrichtung und sichere Befestigung für optimale Funktionalität. * Vielseitig einsetzbar: geeignet für eine Vielzahl von Motoranwendungen, um vielfältige Bedürfnisse zu erfüllen. Technische Daten: Produktname: Ziehen eines Drahtes. Material: keine. Farbe: Schwarz. Größe: wie abgebildet. Anzahl der Teile: 1. Packungsinhalt: 1 x Set. Anmerkung: 1. Die tatsächliche Artikelfarbe kann möglicherweise geringfügig von den Abbildungen auf der We",
+      "bullets": [
+        "Komplettes Zugdraht-Set: enthält alle notwendigen Komponenten für die sofortige Installation des Motorzubehörs - überprüfen Sie vor der Verwendung den Inhalt mit Ihrem spezifischen Modell.",
+        "Motorspezifische Kompatibilität: Präzisionsgefertigt für nahtlose Integration mit 4180, 180, 1101 und 41801801151 Motorvarianten zur Unterstützung eines zuverlässigen Betriebs.",
+        "【Robuste Konstruktion】Gebaut mit hochfesten Materialien, um die Integrität unter wiederholten Spannungen und Hochtemperatur-Motorraumbedingungen zu erhalten.",
+        "Genaue Passform – entworfen für präzise mit werksspezifischen Befestigungspunkten. Konsultieren Sie das Servicehandbuch Ihres Fahrzeugs für die korrekte Anwendung.",
+        "Optimiert für die routinemäßige Wartung und den Austausch von Zubehör durch Mechaniker und Heimwerker, die an kompatiblen Motoren arbeiten."
+      ],
+      "checked_at": "2026-11-18T16:22:55.785Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "€ 10,50 bezorging 10 - 17 december. Gegevens | € 10,50 bezorging 10 - 17 december. Gegevens | Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-18T16:22:55.785Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B0HHD9RYKL",
+      "shipping_checked_at": "2026-11-18T16:22:55.785Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase92",
+      "archive_path": "output/phase92/product_checks_amazon_de.json",
+      "independent_evidence_url": "https://www.gardenhirespares.co.uk/genuine-stihl-km100-n-bike-handle.html",
+      "independent_evidence_title": "GHS_STIHL_PRIMARY",
+      "independent_evidence_checked_at": "2026-10-30T21:04:34.264Z",
+      "independent_evidence_scope": "PART_ONLY",
+      "priority": 6,
+      "shipping_evidence_description": "€ 10,50 bezorging 10 - 17 december. Gegevens | € 10,50 bezorging 10 - 17 december. Gegevens | Bezorgen in Nederland",
+      "listing_observed_at": "2026-11-18T16:22:55.785Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase92",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-18T16:22:55.785Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase92/product_checks_amazon_de.json",
+            "checked_at": "2026-11-18T16:22:55.785Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€ 10,50 bezorging 10 - 17 december. Gegevens | € 10,50 bezorging 10 - 17 december. Gegevens | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Gaskabel (part number in title)"
+    },
+    {
+      "part_number": "41801801151",
+      "asin": "B0GP75SZ7B",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "EasyByMall Gaszug für FS90, FS100, FS130, KM100 & kompatible Outdoor-Elektrogeräte — Ersatz für 4180-180-1151",
+      "brand": "EasyByMall",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "41801801151",
+      "searched_part_number": "41801801151",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "Besonderheiten: * Kompatibilität Dieser Gaszug ist kompatibel mit FS90, FS90R, KM130, KM130R, FS130, FS130, FS130R, FS87, FS87R, KM100, KM100R, KM110R, KM90, für FS100, für FS100R, für FS100R; X, FS1100 FS110R, FS110X und FS110RX. Ersetzt 4180 180 1151 und 41801801151 * Konstruktion: mit robusten Materialien gefertigt, ist dieser Gaszug für und sorgt für eine längere Lebensdauer. * Hohe Reaktionsfähigkeit: Dieser Gaszug ist für eine schnelle und reibungslose Drosselklappe für die Reaktion ausgelegt, wodurch die Gesamteffizienz und Handhabung von für Outdoor-Elektrogeräte verbessert wird. * Einfache Installation - Dieses Produkt ist einfach zu installieren und ermöglicht einen einfachen Austausch alter oder beschädigter Gaszüge. *Leistungssteigerung: Wenn Sie Ihren alten Gaszug durch diesen",
+      "bullets": [
+        "Kompatibel mit FS90 FS100 FS130 KM100: direkter Ersatz für OEM-Teilenummern 4180 180 1151 und 41801801151 – passend für FS90R, FS130R, KM130R, FS110RX, KM110R und andere aufgeführte Outdoor-Elektrogeräte",
+        "Langlebige Konstruktion: Robuster Innendraht und korrosionsbeständiger Außenmantel sorgen für eine längere Lebensdauer bei häufigem Drosselklappeneinsatz in britischen Garten- und Bauernhofbedingungen",
+        "Reibungslose Gasannahme: Präzisionsgefertigtes Gehäuse und reibungsarme Auskleidung sorgen für sofortige, gleichmäßige Beschleunigung ohne Verzögerung oder Klebrigkeit",
+        "Einfache Selbstmontage: Vorkonfektionierte Enden und Standard-Routingweg ermöglichen einen schnellen Austausch von abgenutzten Kabeln – keine speziellen Werkzeuge oder Fachkenntnisse erforderlich",
+        "Leistungsverbesserung: Stellt die Drosselklappensteuerung und Motorreaktionsfähigkeit wieder her und hilft Ihrem Trimmer, Freischneider oder Grubber mit optimaler Effizienz zu arbeiten"
+      ],
+      "checked_at": "2026-11-18T16:22:55.090Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "€ 7,50 bezorging 11 - 15 december. Gegevens | € 7,50 bezorging 11 - 15 december. Gegevens | Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-18T16:22:55.090Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B0GP75SZ7B",
+      "shipping_checked_at": "2026-11-18T16:22:55.090Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase92",
+      "archive_path": "output/phase92/product_checks_amazon_de.json",
+      "independent_evidence_url": "https://www.gardenhirespares.co.uk/genuine-stihl-km100-n-bike-handle.html",
+      "independent_evidence_title": "GHS_STIHL_PRIMARY",
+      "independent_evidence_checked_at": "2026-10-30T21:04:34.264Z",
+      "independent_evidence_scope": "PART_ONLY",
+      "priority": 6,
+      "shipping_evidence_description": "€ 7,50 bezorging 11 - 15 december. Gegevens | € 7,50 bezorging 11 - 15 december. Gegevens | Bezorgen in Nederland",
+      "listing_observed_at": "2026-11-18T16:22:55.090Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase92",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-18T16:22:55.090Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase92/product_checks_amazon_de.json",
+            "checked_at": "2026-11-18T16:22:55.090Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€ 7,50 bezorging 11 - 15 december. Gegevens | € 7,50 bezorging 11 - 15 december. Gegevens | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Gaskabel (part number in title)"
+    },
+    {
+      "part_number": "41801801151",
+      "asin": "B0H41VY7DL",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "Für schwarzes Motorstarter-Set 4180 180 1101 41801801151 Material Schnell-Setup-Ersatzwerkzeug",
+      "brand": "Risveglio",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "41801801151",
+      "searched_part_number": "41801801151",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "Merkmal: *Motorkompatibilität: Entwickelt für nahtlose Integration mit verschiedenen Motormodellen für zuverlässige Leistung. *Starke Konstruktion: Hergestellt aus hochfesten Materialien, um strengen Motorbedingungen standzuhalten. *Einfache Installation: einfacher und schneller Einrichtungsprozess für problemlosen Austausch und Wartung. *Precision Fit: sorgt für exakte Ausrichtung und sichere Befestigung für optimale Funktionalität. *Vielseitig einsetzbar: geeignet für eine breite Palette von Motoranwendungen, um vielfältige Bedürfnisse zu erfüllen. Technische Daten: Produktname: Ziehen eines Drahtes. Material: keine. Farbe: Schwarz. Größe: wie abgebildet. Anzahl der Teile: 1. Packungsinhalt: 1 x Set. Anmerkung: 1. Die tatsächliche Artikelfarbe kann möglicherweise geringfügig von den Abbi",
+      "bullets": [
+        "Komplettes Zugdraht-Set: Enthält alle notwendigen Komponenten für die sofortige Installation des Motorzubehörs - überprüfen Sie vor der Verwendung den Inhalt mit Ihrem spezifischen Modell.",
+        "Motorspezifische Kompatibilität: Präzisionsgefertigt für nahtlose Integration mit 4180, 180, 1101 und 41801801151 Motorvarianten zur Unterstützung eines zuverlässigen Betriebs.",
+        "【Robuste Konstruktion】Gebaut mit hochfesten Materialien, um die Integrität unter wiederholten Spannungen und Hochtemperatur-Motorraumbedingungen zu erhalten.",
+        "Genaue Passform – entworfen für präzise mit werksspezifischen Befestigungspunkten – lesen Sie die Bedienungsanleitung Ihres Fahrzeugs für die korrekte Anwendung.",
+        "Stromlinienförmiges Service-Dienstprogramm – Optimiert für routinemäßige Wartungs- und Zubehöraustauschaufgaben durch Mechaniker und Heimwerker, die an kompatiblen Motoren arbeiten."
+      ],
+      "checked_at": "2026-11-18T16:22:53.603Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "€ 11,10 bezorging 16 - 23 december. Gegevens | € 11,10 bezorging 16 - 23 december. Gegevens | Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-18T16:22:53.603Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B0H41VY7DL",
+      "shipping_checked_at": "2026-11-18T16:22:53.603Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase92",
+      "archive_path": "output/phase92/product_checks_amazon_de.json",
+      "independent_evidence_url": "https://www.gardenhirespares.co.uk/genuine-stihl-km100-n-bike-handle.html",
+      "independent_evidence_title": "GHS_STIHL_PRIMARY",
+      "independent_evidence_checked_at": "2026-10-30T21:04:34.264Z",
+      "independent_evidence_scope": "PART_ONLY",
+      "priority": 6,
+      "shipping_evidence_description": "€ 11,10 bezorging 16 - 23 december. Gegevens | € 11,10 bezorging 16 - 23 december. Gegevens | Bezorgen in Nederland",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase92",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-18T16:22:53.603Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase92/product_checks_amazon_de.json",
+            "checked_at": "2026-11-18T16:22:53.603Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€ 11,10 bezorging 16 - 23 december. Gegevens | € 11,10 bezorging 16 - 23 december. Gegevens | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "listing_observed_at": "2026-11-18T16:22:53.603Z",
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Gaskabel (part number in title)"
+    },
+    {
+      "part_number": "41801801151",
+      "asin": "B0H36MBSYP",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "KiraKira Motor Pull Wire Kit 4180-180-1101 41801801151, Hochfestes Rückstoß-Starterkabel Power Equipment, Schwarz",
+      "brand": "KiraKira",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "41801801151",
+      "searched_part_number": "41801801151",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "Merkmal: *Motor-Kompatibilität: Entwickelt für nahtlose Integration mit verschiedenen Motormodellen für zuverlässige Leistung. * Starke Konstruktion: Hergestellt aus hochfesten Materialien, um harten Motorbedingungen standzuhalten. * Einfache Installation: Einfacher und schneller Einrichtungsprozess für problemlosen Austausch und Wartung. *Präzise Passform: sorgt für exakte Ausrichtung und sichere Befestigung für optimale Funktionalität. *Vielseitig einsetzbar: Geeignet für eine Vielzahl von Motoranwendungen, um vielfältige Bedürfnisse zu erfüllen. Technische Daten: * Produktname: Ziehen eines Drahtes * Material: Keine. Farbe: Schwarz. * Größe: wie abgebildet. Anzahl der Teile: 1. Packungsinhalt: 1 x Set.",
+      "bullets": [
+        "Komplettes Zugdraht-Set: Enthält alle wesentlichen Komponenten für die sofortige Motor-Installation - überprüfen Sie vor Gebrauch Ihre spezifischen Modellnummern 4180, 180, 1101 oder 41801801151.",
+        "Robuste Konstruktion in Motorqualität: Hergestellt aus verstärkten Materialien, die entwickelt wurden, um hohe Vibrationen und Hochtemperatur-Umgebungen unter der Haube ohne Verformung oder Ermüdung standzuhalten.",
+        "Exakte Passform im OEM-Skala: Präzise geformte Drahtgeometrie gewährleistet nahtlose Kompatibilität mit den vorgesehenen Motorpunkten - kein Trimmen oder Biegen erforderlich für eine ordnungsgemäße Führung.",
+        "Optimierter Service-Workflow: Entwickelt, um praktische Zeit bei routinemäßigen Wartungen oder Ory-Swaps zu reduzieren - hält konstante Spannung und reibungsloses Einziehen wiederholter Zyklen.",
+        "Allgemeine Unterbau-Nutzung: Unterstützt mehrere Service-Aufgaben, einschließlich Drosselklappengestänge, Chokezug-Positionierung und Hilfskomponentenausrichtung bei kompatiblen Kleinblock- und Inline-Motoren."
+      ],
+      "checked_at": "2026-11-18T16:22:53.024Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "€13 bezorging 8 - 24 december. Gegevens | €13 bezorging 8 - 24 december. Gegevens | Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-18T16:22:53.024Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B0H36MBSYP",
+      "shipping_checked_at": "2026-11-18T16:22:53.024Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase92",
+      "archive_path": "output/phase92/product_checks_amazon_de.json",
+      "independent_evidence_url": "https://www.gardenhirespares.co.uk/genuine-stihl-km100-n-bike-handle.html",
+      "independent_evidence_title": "GHS_STIHL_PRIMARY",
+      "independent_evidence_checked_at": "2026-10-30T21:04:34.264Z",
+      "independent_evidence_scope": "PART_ONLY",
+      "priority": 6,
+      "shipping_evidence_description": "€13 bezorging 8 - 24 december. Gegevens | €13 bezorging 8 - 24 december. Gegevens | Bezorgen in Nederland",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase92",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-18T16:22:53.024Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase92/product_checks_amazon_de.json",
+            "checked_at": "2026-11-18T16:22:53.024Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€13 bezorging 8 - 24 december. Gegevens | €13 bezorging 8 - 24 december. Gegevens | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "listing_observed_at": "2026-11-18T16:22:53.024Z",
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Gaskabel (part number in title)"
+    },
+    {
+      "part_number": "11484001304",
+      "asin": "B0D7GM27VH",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "Zündmodul für Stihl Kleinmotor (1148-400-1304)",
+      "brand": "",
+      "brand_source": null,
+      "brand_evidence_status": "STORE_NAME_ONLY",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "11484001304",
+      "searched_part_number": "11484001304",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "Zündspule Zündmodul 1148-400-1304",
+      "bullets": [
+        "Spule 1148-400-1304",
+        "Spulenzündmodul",
+        "Zündspule MS162 für Kettensäge"
+      ],
+      "checked_at": "2026-11-18T16:22:45.994Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-18T16:22:45.994Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B0D7GM27VH",
+      "shipping_checked_at": "2026-11-18T16:22:45.994Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase92",
+      "archive_path": "output/phase92/product_checks_amazon_de.json",
+      "independent_evidence_url": null,
+      "independent_evidence_title": null,
+      "independent_evidence_checked_at": null,
+      "independent_evidence_scope": null,
+      "priority": 6,
+      "shipping_evidence_description": "Bezorgen in Nederland",
+      "listing_observed_at": "2026-11-18T16:22:45.994Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase92",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-18T16:22:45.994Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase92/product_checks_amazon_de.json",
+            "checked_at": "2026-11-18T16:22:45.994Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "Bezorgen in Nederland"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Ontstekingsmodule (part number in title)"
+    },
+    {
+      "part_number": "11484001304",
+      "asin": "B0CG6S9J9Y",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "0000 400 1319 A, MC5,1148 400 1304 ontstekingsmodulespoel geschikt voor Stihl MS172 kettingzaag (1148-400-1304)",
+      "brand": "QINYUN",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "11484001304",
+      "searched_part_number": "11484001304",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "Bobine 1148 400",
+      "bullets": [
+        "MS172 ontstekingsspoelen voor kleine kettingzaagmotoren",
+        "Spoel 1148 400 1304",
+        "Ontstekingsmodule 1148 1304",
+        "MS 172 kettingzaag-ontstekingsmodule"
+      ],
+      "checked_at": "2026-11-18T16:22:43.764Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-18T16:22:43.764Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B0CG6S9J9Y",
+      "shipping_checked_at": "2026-11-18T16:22:43.764Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase92",
+      "archive_path": "output/phase92/product_checks_amazon_de.json",
+      "independent_evidence_url": null,
+      "independent_evidence_title": null,
+      "independent_evidence_checked_at": null,
+      "independent_evidence_scope": null,
+      "priority": 6,
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase90",
+          "marketplace": "amazon.nl",
+          "checked_at": "2026-11-17T20:26:55.441Z"
+        },
+        "fields": [
+          {
+            "field": "brand",
+            "source": "ARCHIVE_BYLINE",
+            "archive": "output/phase90/product_checks_amazon_nl.json",
+            "checked_at": "2026-11-17T20:26:55.441Z",
+            "value": "QINYUN",
+            "snippet": null
+          }
+        ]
+      },
+      "listing_observed_at": "2026-11-18T16:22:43.764Z",
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Ontstekingsmodule (part number in title)"
+    },
+    {
+      "part_number": "11484001304",
+      "asin": "B0D5VQ3JW4",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "Zündmodulspule passend für Stihl Kleinmotor (1148-400-1304)",
+      "brand": "",
+      "brand_source": null,
+      "brand_evidence_status": "STORE_NAME_ONLY",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "11484001304",
+      "searched_part_number": "11484001304",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "1148-400-1304 Spulenzündmodul",
+      "bullets": [
+        "Spule 1148-400-1304",
+        "Spulenzündmodul",
+        "MS182 Kettensägen-Zündspule"
+      ],
+      "checked_at": "2026-11-18T16:22:43.716Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-18T16:22:43.716Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B0D5VQ3JW4",
+      "shipping_checked_at": "2026-11-18T16:22:43.716Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase92",
+      "archive_path": "output/phase92/product_checks_amazon_de.json",
+      "independent_evidence_url": null,
+      "independent_evidence_title": null,
+      "independent_evidence_checked_at": null,
+      "independent_evidence_scope": null,
+      "priority": 6,
+      "shipping_evidence_description": "Bezorgen in Nederland",
+      "listing_observed_at": "2026-11-18T16:22:43.716Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase92",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-18T16:22:43.716Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase92/product_checks_amazon_de.json",
+            "checked_at": "2026-11-18T16:22:43.716Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "Bezorgen in Nederland"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Ontstekingsmodule (part number in title)"
+    },
+    {
+      "part_number": "11410302012",
+      "asin": "B0BL86PKJY",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "44,7-mm-Kolbenringstift-Sicherungssatz, passend for STIHL MS261 MS261C Garten-Kettensägen-Motorüberholung, Ersatzwerkzeug, Teil 1141 030 2012 (Size : 1)",
+      "brand": "SEEDDFF",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "11410302012",
+      "searched_part_number": "11410302012",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "",
+      "bullets": [],
+      "checked_at": "2026-11-18T16:22:42.077Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "€ 2,99 bezorging 5 - 9 december. Gegevens | € 2,99 bezorging 5 - 9 december. Gegevens | Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-18T16:22:42.077Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B0BL86PKJY",
+      "shipping_checked_at": "2026-11-18T16:22:42.077Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase92",
+      "archive_path": "output/phase92/product_checks_amazon_de.json",
+      "independent_evidence_url": null,
+      "independent_evidence_title": null,
+      "independent_evidence_checked_at": null,
+      "independent_evidence_scope": null,
+      "priority": 6,
+      "shipping_evidence_description": "€ 2,99 bezorging 5 - 9 december. Gegevens | € 2,99 bezorging 5 - 9 december. Gegevens | Bezorgen in Nederland",
+      "listing_observed_at": "2026-11-18T16:22:42.077Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase92",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-18T16:22:42.077Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase92/product_checks_amazon_de.json",
+            "checked_at": "2026-11-18T16:22:42.077Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€ 2,99 bezorging 5 - 9 december. Gegevens | € 2,99 bezorging 5 - 9 december. Gegevens | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Zuiger 44.7 mm (part number in title)"
+    },
+    {
+      "part_number": "11410302012",
+      "asin": "B0BKG18KJK",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "44,7-mm-Kolbenringstift-Sicherungssatz, passend for STIHL MS261 MS261C Garten-Kettensägen-Motorüberholung, Ersatzwerkzeug, Teil 1141 030 2012",
+      "brand": "SEEDDFF",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "11410302012",
+      "searched_part_number": "11410302012",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "",
+      "bullets": [],
+      "checked_at": "2026-11-18T16:22:39.043Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "€ 2,99 bezorging 5 - 9 december. Gegevens | € 2,99 bezorging 5 - 9 december. Gegevens | Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-18T16:22:39.043Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B0BKG18KJK",
+      "shipping_checked_at": "2026-11-18T16:22:39.043Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase92",
+      "archive_path": "output/phase92/product_checks_amazon_de.json",
+      "independent_evidence_url": null,
+      "independent_evidence_title": null,
+      "independent_evidence_checked_at": null,
+      "independent_evidence_scope": null,
+      "priority": 6,
+      "shipping_evidence_description": "€ 2,99 bezorging 5 - 9 december. Gegevens | € 2,99 bezorging 5 - 9 december. Gegevens | Bezorgen in Nederland",
+      "listing_observed_at": "2026-11-18T16:22:39.043Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase92",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-18T16:22:39.043Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase92/product_checks_amazon_de.json",
+            "checked_at": "2026-11-18T16:22:39.043Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€ 2,99 bezorging 5 - 9 december. Gegevens | € 2,99 bezorging 5 - 9 december. Gegevens | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Zuiger 44.7 mm (part number in title)"
+    }
+  ]
+}

@@ -1,0 +1,1327 @@
+{
+  "schema_version": "1.0.0",
+  "phase": "WAVE10T",
+  "approval_id": "WAVE10T-OWNER-RELEASE-2026-12-27-R60",
+  "released_by": "Wave 10T — Amazon Mass Activation & German Delivery Recovery",
+  "released_at": "2026-12-27T12:36:36.262Z",
+  "instruction": "Bounded owner release of max 15 candidates from the full evidence archive under the owner policy Amazon Local Delivery First (LOCAL_MARKETPLACE_DEFAULT). Every candidate is re-evaluated by the central evaluateAmazonCandidate() and runReleasedActivation() at apply time; full archive source fields are preserved.",
+  "policy": "AMAZON_LOCAL_DELIVERY_FIRST_LOCAL_MARKETPLACE_DEFAULT",
+  "delivery_policy_version": "WAVE10T-LOCAL-MARKETPLACE-FIRST-2026-12-27",
+  "evidence_rules_version": "PHASE116-2026-12-14",
+  "matching_policy_version": "WAVE10R-PRACTICAL-MATCHING-V2",
+  "max_candidates": 15,
+  "selection_summary": {
+    "candidates": 15,
+    "categories": {
+      "EXTRA_OFFER": 15
+    }
+  },
+  "candidates": [
+    {
+      "part_number": "11371216101",
+      "asin": "B0GQP3QD2K",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "Vergaser-Chokehebelknopf 1137-121-6101 Kompatibel mit MS192 MS193 MS194 Serie Kettensägen-Teile Kunststoff Ersatzzubehör",
+      "brand": "FortunateSweet",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "11371216101",
+      "searched_part_number": "11371216101",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "",
+      "bullets": [],
+      "checked_at": "2026-12-01T01:36:45.788Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": null,
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-19T01:51:19.829Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B0GQP3QD2K",
+      "shipping_checked_at": "2026-11-19T01:51:19.829Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase100_amazon",
+      "archive_path": "output/phase100_amazon/product_checks_amazon_de.json",
+      "independent_evidence_url": null,
+      "independent_evidence_title": null,
+      "independent_evidence_checked_at": null,
+      "independent_evidence_scope": null,
+      "priority": 6,
+      "shipping_evidence_description": "€ 11,80 bezorging 24 december - 4 januari. Gegevens | € 11,80 bezorging 24 december - 4 januari. Gegevens | Bezorgen in Nederland",
+      "listing_observed_at": "2026-12-01T01:36:45.788Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase100_amazon",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-12-01T01:36:45.788Z"
+        },
+        "fields": [
+          {
+            "field": "product_title",
+            "source": "ARCHIVE_ASIN_OBSERVATION",
+            "archive": "output/phase100_amazon/product_checks_amazon_de.json",
+            "checked_at": "2026-12-01T01:36:45.788Z",
+            "reason": "SAME_ASIN_TITLE_NAMES_EXACT_PART_NUMBER"
+          },
+          {
+            "field": "brand",
+            "source": "ARCHIVE_BYLINE",
+            "archive": "output/phase100_amazon/product_checks_amazon_de.json",
+            "checked_at": "2026-12-01T01:36:45.788Z",
+            "value": "FortunateSweet",
+            "snippet": null
+          },
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase100_amazon/product_checks_amazon_de.json",
+            "checked_at": "2026-12-01T01:36:45.788Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€ 11,80 bezorging 24 december - 4 januari. Gegevens | € 11,80 bezorging 24 december - 4 januari. Gegevens | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Chokehendel (part number in title)"
+    },
+    {
+      "part_number": "11371216101",
+      "asin": "B0GTZ7KKJ3",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "Vergaser-Chokehebelknopf 1137-121-6101 kompatibel mit MS192 MS192T & MS193 & MS193T & MS194 & MS194T Kettensägenteile Kunststoff Ersatzzubehör Einfache Installation",
+      "brand": "",
+      "brand_source": null,
+      "brand_evidence_status": "MISSING",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "11371216101",
+      "searched_part_number": "11371216101",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "",
+      "bullets": [],
+      "checked_at": "2026-12-01T01:36:42.491Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": null,
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-19T01:51:19.074Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B0GTZ7KKJ3",
+      "shipping_checked_at": "2026-11-19T01:51:19.074Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase100_amazon",
+      "archive_path": "output/phase100_amazon/product_checks_amazon_de.json",
+      "independent_evidence_url": null,
+      "independent_evidence_title": null,
+      "independent_evidence_checked_at": null,
+      "independent_evidence_scope": null,
+      "priority": 6,
+      "shipping_evidence_description": "€9 bezorging 12 - 31 december. Gegevens | €9 bezorging 12 - 31 december. Gegevens | Bezorgen in Nederland",
+      "listing_observed_at": "2026-12-01T01:36:42.491Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase100_amazon",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-12-01T01:36:42.491Z"
+        },
+        "fields": [
+          {
+            "field": "product_title",
+            "source": "ARCHIVE_ASIN_OBSERVATION",
+            "archive": "output/phase100_amazon/product_checks_amazon_de.json",
+            "checked_at": "2026-12-01T01:36:42.491Z",
+            "reason": "SAME_ASIN_TITLE_NAMES_EXACT_PART_NUMBER"
+          },
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase100_amazon/product_checks_amazon_de.json",
+            "checked_at": "2026-12-01T01:36:42.491Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€9 bezorging 12 - 31 december. Gegevens | €9 bezorging 12 - 31 december. Gegevens | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Chokehendel (part number in title)"
+    },
+    {
+      "part_number": "11391821500",
+      "asin": "B0HDPP4F3K",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "Kettensägen Gashebel 11391821500 für MS171 MS181 MS211",
+      "brand": "Qualoramall",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "11391821500",
+      "searched_part_number": "11391821500",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "",
+      "bullets": [],
+      "checked_at": "2026-12-01T01:36:35.925Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": null,
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-19T01:51:11.880Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B0HDPP4F3K",
+      "shipping_checked_at": "2026-11-19T01:51:11.880Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase100_amazon",
+      "archive_path": "output/phase100_amazon/product_checks_amazon_de.json",
+      "independent_evidence_url": null,
+      "independent_evidence_title": null,
+      "independent_evidence_checked_at": null,
+      "independent_evidence_scope": null,
+      "priority": 6,
+      "shipping_evidence_description": "€ 5,51 bezorging 11 - 30 december. Gegevens | € 5,51 bezorging 11 - 30 december. Gegevens | Bezorgen in Nederland",
+      "listing_observed_at": "2026-12-01T01:36:35.925Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase100_amazon",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-12-01T01:36:35.925Z"
+        },
+        "fields": [
+          {
+            "field": "product_title",
+            "source": "ARCHIVE_ASIN_OBSERVATION",
+            "archive": "output/phase100_amazon/product_checks_amazon_de.json",
+            "checked_at": "2026-12-01T01:36:35.925Z",
+            "reason": "SAME_ASIN_TITLE_NAMES_EXACT_PART_NUMBER"
+          },
+          {
+            "field": "brand",
+            "source": "ARCHIVE_BYLINE",
+            "archive": "output/phase100_amazon/product_checks_amazon_de.json",
+            "checked_at": "2026-12-01T01:36:35.925Z",
+            "value": "Qualoramall",
+            "snippet": null
+          },
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase100_amazon/product_checks_amazon_de.json",
+            "checked_at": "2026-12-01T01:36:35.925Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€ 5,51 bezorging 11 - 30 december. Gegevens | € 5,51 bezorging 11 - 30 december. Gegevens | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Gasstang (part number in title)"
+    },
+    {
+      "part_number": "11391821500",
+      "asin": "B0HS2RZQM8",
+      "marketplace": "amazon.nl",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "Metall Choke Rod 11391821500 für Kettensägenteile Metall Choke Rod",
+      "brand": "EfforPrac",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "11391821500",
+      "searched_part_number": "11391821500",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "",
+      "bullets": [],
+      "checked_at": "2026-12-01T01:36:32.371Z",
+      "delivery_status": "UNKNOWN",
+      "delivery_evidence": null,
+      "delivery_reason": "NO_DELIVERY_FACT",
+      "delivery_destination_context": null,
+      "delivery_evidence_date": "2026-11-19T01:49:31.431Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": null,
+      "ships_to_de": null,
+      "shipping_evidence_url": null,
+      "shipping_checked_at": null,
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase100_amazon",
+      "archive_path": "output/phase100_amazon/product_checks_amazon_de.json",
+      "independent_evidence_url": null,
+      "independent_evidence_title": null,
+      "independent_evidence_checked_at": null,
+      "independent_evidence_scope": null,
+      "priority": 6,
+      "listing_observed_at": "2026-12-01T01:36:32.371Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase100_amazon",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-12-01T01:36:32.371Z"
+        },
+        "fields": [
+          {
+            "field": "product_title",
+            "source": "ARCHIVE_ASIN_OBSERVATION",
+            "archive": "output/phase100_amazon/product_checks_amazon_de.json",
+            "checked_at": "2026-12-01T01:36:32.371Z",
+            "reason": "SAME_ASIN_TITLE_NAMES_EXACT_PART_NUMBER"
+          },
+          {
+            "field": "brand",
+            "source": "ARCHIVE_BYLINE",
+            "archive": "output/phase100_amazon/product_checks_amazon_de.json",
+            "checked_at": "2026-12-01T01:36:32.371Z",
+            "value": "EfforPrac",
+            "snippet": null
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Gasstang (part number in title)"
+    },
+    {
+      "part_number": "11391821500",
+      "asin": "B0HS2RZQM8",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "Metall Choke Rod 11391821500 für Kettensägenteile Metall Choke Rod",
+      "brand": "EfforPrac",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "11391821500",
+      "searched_part_number": "11391821500",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "",
+      "bullets": [],
+      "checked_at": "2026-12-01T01:36:32.371Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": null,
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-19T01:51:09.863Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B0HS2RZQM8",
+      "shipping_checked_at": "2026-11-19T01:51:09.863Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase100_amazon",
+      "archive_path": "output/phase100_amazon/product_checks_amazon_de.json",
+      "independent_evidence_url": null,
+      "independent_evidence_title": null,
+      "independent_evidence_checked_at": null,
+      "independent_evidence_scope": null,
+      "priority": 6,
+      "shipping_evidence_description": "€ 9,99 bezorging 17 - 21 december. Gegevens | € 9,99 bezorging 17 - 21 december. Gegevens | Bezorgen in Nederland",
+      "listing_observed_at": "2026-12-01T01:36:32.371Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase100_amazon",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-12-01T01:36:32.371Z"
+        },
+        "fields": [
+          {
+            "field": "product_title",
+            "source": "ARCHIVE_ASIN_OBSERVATION",
+            "archive": "output/phase100_amazon/product_checks_amazon_de.json",
+            "checked_at": "2026-12-01T01:36:32.371Z",
+            "reason": "SAME_ASIN_TITLE_NAMES_EXACT_PART_NUMBER"
+          },
+          {
+            "field": "brand",
+            "source": "ARCHIVE_BYLINE",
+            "archive": "output/phase100_amazon/product_checks_amazon_de.json",
+            "checked_at": "2026-12-01T01:36:32.371Z",
+            "value": "EfforPrac",
+            "snippet": null
+          },
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase100_amazon/product_checks_amazon_de.json",
+            "checked_at": "2026-12-01T01:36:32.371Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€ 9,99 bezorging 17 - 21 december. Gegevens | € 9,99 bezorging 17 - 21 december. Gegevens | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Gasstang (part number in title)"
+    },
+    {
+      "part_number": "41307901316",
+      "asin": "B0B38RB41Q",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "38 mm Kolbenringe Lagerluftfilter-Set passend für STIHL 020 FS200 FS200R FS202 FS350 FR350 SP200 TS200 Trimmerteile 4130 790 1316",
+      "brand": "Luxuypon",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "41307901316",
+      "searched_part_number": "41307901316",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "",
+      "bullets": [],
+      "checked_at": "2026-12-01T01:36:20.347Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": null,
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-19T01:42:49.543Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B0B38RB41Q",
+      "shipping_checked_at": "2026-11-19T01:42:49.543Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase100_amazon",
+      "archive_path": "output/phase100_amazon/product_checks_amazon_de.json",
+      "independent_evidence_url": null,
+      "independent_evidence_title": null,
+      "independent_evidence_checked_at": null,
+      "independent_evidence_scope": null,
+      "priority": 6,
+      "shipping_evidence_description": "€6 bezorging 12 - 31 december. Gegevens | €6 bezorging 12 - 31 december. Gegevens | Bezorgen in Nederland",
+      "listing_observed_at": "2026-12-01T01:36:20.347Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase100_amazon",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-12-01T01:36:20.347Z"
+        },
+        "fields": [
+          {
+            "field": "product_title",
+            "source": "ARCHIVE_ASIN_OBSERVATION",
+            "archive": "output/phase100_amazon/product_checks_amazon_de.json",
+            "checked_at": "2026-12-01T01:36:20.347Z",
+            "reason": "SAME_ASIN_TITLE_NAMES_EXACT_PART_NUMBER"
+          },
+          {
+            "field": "brand",
+            "source": "ARCHIVE_BYLINE",
+            "archive": "output/phase100_amazon/product_checks_amazon_de.json",
+            "checked_at": "2026-12-01T01:36:20.347Z",
+            "value": "Luxuypon",
+            "snippet": null
+          },
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase100_amazon/product_checks_amazon_de.json",
+            "checked_at": "2026-12-01T01:36:20.347Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€6 bezorging 12 - 31 december. Gegevens | €6 bezorging 12 - 31 december. Gegevens | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Beugelgreep (part number in title)"
+    },
+    {
+      "part_number": "41307901316",
+      "asin": "B0FJSJ31GS",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "RUURUU​ D-Lenker für Stihl FS80, FS85, FS90, FS100, FS120, FS200, FS250, FS300 Trimmer & Freischneider - OEM 4130-790-1316",
+      "brand": "RUURUU",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "41307901316",
+      "searched_part_number": "41307901316",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "",
+      "bullets": [],
+      "checked_at": "2026-12-01T01:36:16.863Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": null,
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-19T01:42:49.260Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B0FJSJ31GS",
+      "shipping_checked_at": "2026-11-19T01:42:49.260Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase100_amazon",
+      "archive_path": "output/phase100_amazon/product_checks_amazon_de.json",
+      "independent_evidence_url": null,
+      "independent_evidence_title": null,
+      "independent_evidence_checked_at": null,
+      "independent_evidence_scope": null,
+      "priority": 6,
+      "shipping_evidence_description": "€ 7,50 bezorging 10 - 11 december. Gegevens | € 7,50 bezorging 10 - 11 december. Gegevens | Bezorgen in Nederland",
+      "listing_observed_at": "2026-12-01T01:36:16.863Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase100_amazon",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-12-01T01:36:16.863Z"
+        },
+        "fields": [
+          {
+            "field": "product_title",
+            "source": "ARCHIVE_ASIN_OBSERVATION",
+            "archive": "output/phase100_amazon/product_checks_amazon_de.json",
+            "checked_at": "2026-12-01T01:36:16.863Z",
+            "reason": "SAME_ASIN_TITLE_NAMES_EXACT_PART_NUMBER"
+          },
+          {
+            "field": "brand",
+            "source": "ARCHIVE_BYLINE",
+            "archive": "output/phase100_amazon/product_checks_amazon_de.json",
+            "checked_at": "2026-12-01T01:36:16.863Z",
+            "value": "RUURUU",
+            "snippet": null
+          },
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase100_amazon/product_checks_amazon_de.json",
+            "checked_at": "2026-12-01T01:36:16.863Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€ 7,50 bezorging 10 - 11 december. Gegevens | € 7,50 bezorging 10 - 11 december. Gegevens | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Beugelgreep (part number in title)"
+    },
+    {
+      "part_number": "41307901316",
+      "asin": "B0HCWGFQQL",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "Yosoo Health Gear Trimmerschlaufengriff für FS80 FS85, 4130 790 1316",
+      "brand": "",
+      "brand_source": null,
+      "brand_evidence_status": "MISSING",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "41307901316",
+      "searched_part_number": "41307901316",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "",
+      "bullets": [],
+      "checked_at": "2026-12-01T01:36:13.514Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": null,
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-19T01:42:51.004Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B0HCWGFQQL",
+      "shipping_checked_at": "2026-11-19T01:42:51.004Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase100_amazon",
+      "archive_path": "output/phase100_amazon/product_checks_amazon_de.json",
+      "independent_evidence_url": null,
+      "independent_evidence_title": null,
+      "independent_evidence_checked_at": null,
+      "independent_evidence_scope": null,
+      "priority": 6,
+      "shipping_evidence_description": "€ 4,07 bezorging 14 - 16 december. Gegevens | € 4,07 bezorging 14 - 16 december. Gegevens | Bezorgen in Nederland",
+      "listing_observed_at": "2026-12-01T01:36:13.514Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase100_amazon",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-12-01T01:36:13.514Z"
+        },
+        "fields": [
+          {
+            "field": "product_title",
+            "source": "ARCHIVE_ASIN_OBSERVATION",
+            "archive": "output/phase100_amazon/product_checks_amazon_de.json",
+            "checked_at": "2026-12-01T01:36:13.514Z",
+            "reason": "SAME_ASIN_TITLE_NAMES_EXACT_PART_NUMBER"
+          },
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase100_amazon/product_checks_amazon_de.json",
+            "checked_at": "2026-12-01T01:36:13.514Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€ 4,07 bezorging 14 - 16 december. Gegevens | € 4,07 bezorging 14 - 16 december. Gegevens | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Beugelgreep (part number in title)"
+    },
+    {
+      "part_number": "41307901316",
+      "asin": "B0BF9MPS57",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "D-Lenker, kompatibel mit Sti-hl FS120 FS200 FS250# 4130 790 1316 Schnurschneider",
+      "brand": "Luxuypon",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "41307901316",
+      "searched_part_number": "41307901316",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "",
+      "bullets": [],
+      "checked_at": "2026-12-01T01:36:10.183Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": null,
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-19T01:42:50.369Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B0BF9MPS57",
+      "shipping_checked_at": "2026-11-19T01:42:50.369Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase100_amazon",
+      "archive_path": "output/phase100_amazon/product_checks_amazon_de.json",
+      "independent_evidence_url": null,
+      "independent_evidence_title": null,
+      "independent_evidence_checked_at": null,
+      "independent_evidence_scope": null,
+      "priority": 6,
+      "shipping_evidence_description": "€6 bezorging 12 - 31 december. Gegevens | €6 bezorging 12 - 31 december. Gegevens | Bezorgen in Nederland",
+      "listing_observed_at": "2026-12-01T01:36:10.183Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase100_amazon",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-12-01T01:36:10.183Z"
+        },
+        "fields": [
+          {
+            "field": "product_title",
+            "source": "ARCHIVE_ASIN_OBSERVATION",
+            "archive": "output/phase100_amazon/product_checks_amazon_de.json",
+            "checked_at": "2026-12-01T01:36:10.183Z",
+            "reason": "SAME_ASIN_TITLE_NAMES_EXACT_PART_NUMBER"
+          },
+          {
+            "field": "brand",
+            "source": "ARCHIVE_BYLINE",
+            "archive": "output/phase100_amazon/product_checks_amazon_de.json",
+            "checked_at": "2026-12-01T01:36:10.183Z",
+            "value": "Luxuypon",
+            "snippet": null
+          },
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase100_amazon/product_checks_amazon_de.json",
+            "checked_at": "2026-12-01T01:36:10.183Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€6 bezorging 12 - 31 december. Gegevens | €6 bezorging 12 - 31 december. Gegevens | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Beugelgreep (part number in title)"
+    },
+    {
+      "part_number": "41307901316",
+      "asin": "B0FKMGNBD4",
+      "marketplace": "amazon.nl",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "Rasentrimmer Griff Ersatzlenker Kompatibel mit Stihl FS44 FS55 FS80 ersetzt 4130 790 1316 für Trimmer Rasenmäher",
+      "brand": "",
+      "brand_source": null,
+      "brand_evidence_status": "STORE_NAME_ONLY",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "41307901316",
+      "searched_part_number": "41307901316",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "Kleur Zwart | Merk TopHomer | Materiaal Kunststof; Metaal | Gewicht van item 215 Gram | Aantal exemplaren 1.0 Aantal | Fabrikant TopHomer | Aantal artikelen 1 | OEM-onderdeelnummer 4130 790 1316 | Merknaam TopHomer | Aantal eenheden 1.0 Aantal | Fabrikant TopHomer | Aantal items 1 | OEM-equivalent onderdeelnummer 4130 790 1316 | Land van herkomst China | Modelnummer Universal String Trimmer Handlebar | Partnummer TRH-PT-250725E1 | ASIN B0FKMGNBD4 | Klantenrecensies 2,5 2,5 van 5 sterren (2) 2,5 van 5 sterren | Gewicht (item) 215 Gram | Kleur Zwart | Materiaal Kunststof; Metaal | Productafmetingen ‏ : ‎ 20 x 19 x 2 cm; 215 g | Fabrikant ‏ : ‎ TopHomer | ASIN ‏ : ‎ B0FKMGNBD4 | Modelnummer item ‏ : ‎ Universal String Trimmer Handlebar | Land van herkomst ‏ : ‎ China | Gegarandeerde software-updates tot ‏ : ‎ onbekend | Klantenrecensies: 2,5 2,5 van 5 sterren (2) | Kenmerk: Nauwkeurige pasvorm: dit universele snaartrimmerstuur is compatibel met stihl-modellen, waaronder FS44, FS55, FS62, FS66 en FS75, en kan het originele onderdeelnummer 4130 790 1316 vervangen, waardoor compatibiliteit met de originele apparatuur wordt gegarandeerd. Of het nu voor dagelijks trimmen of professioneel g",
+      "bullets": [
+        "Precieze pasvorm: deze universele snaartrimmer is compatibel met stihl-modellen waaronder FS44, FS55, FS62, FS66 en FS75. Het vervangt de originele onderdeelnummers 4130, 790 en 1316, waardoor naadloze compatibiliteit met uw originele apparatuur wordt gegarandeerd. Of het nu voor dagelijks trimmen of professioneel gebruik is, het levert een stabiele en betrouwbare werkervaring",
+        "Duurzame en stabiele constructie: de weedeater-handgreep is gemaakt van hoogwaardig technisch kunststof en versterkt met metalen connectoren, wat uitstekende drukbestendigheid, slagvastheid en slijtvastheid biedt. Het behoudt zijn vorm, ook na langdurig gebruik en presteert stabiel in verschillende buitenomgevingen, wat een lange levensduur garandeert",
+        "Eenvoudige en snelle installatie: het installatieproces is eenvoudig en gebruiksvriendelijk. Verwijder gewoon de originele handgreep en installeer de nieuwe D-handgreep - er zijn geen ingewikkelde gereedschappen nodig. Het kan eenvoudig door gebruikers zelf worden geïnstalleerd, waardoor tijd en reparatiekosten worden bespaard",
+        "Ergonomisch ontwerp: Ontworpen om de natuurlijke curve van de handpalm te passen, biedt deze trimmer een comfortabele grip en vermindert vermoeidheid van de handen tijdens langdurig gebruik. Het verbetert de controleprestaties aanzienlijk, waardoor het ideaal is voor het trimmen van randen, hoeken en andere gedetailleerde delen van uw gazon",
+        "Veelzijdige toepassing: Naast het dienen als standaard grasmaaiergreep, kan het ook worden gebruikt als verlengde handgreep of trimgreep, en biedt flexibele oplossingen voor verschillende werkbehoeften. Het lichtgewicht maar stevige ontwerp verbetert de bruikbaarheid zonder afbreuk te doen aan sterkte, waardoor het geschikt is voor een breed scala aan tuin- en landschapstaken"
+      ],
+      "checked_at": "2026-12-01T01:36:06.758Z",
+      "delivery_status": "UNKNOWN",
+      "delivery_evidence": "GRATIS bezorging 3 - 7 december. Gegevens | GRATIS bezorging 3 - 7 december. Gegevens | Bezorgen aan NL",
+      "delivery_reason": "NL_DESTINATION_NOT_EVIDENCED",
+      "delivery_destination_context": "MARKETPLACE_DEFAULT_ONLY",
+      "delivery_evidence_date": "2026-11-19T01:41:50.293Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": null,
+      "ships_to_de": null,
+      "shipping_evidence_url": null,
+      "shipping_checked_at": null,
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase100_amazon",
+      "archive_path": "output/phase100_amazon/product_checks_amazon_de.json",
+      "independent_evidence_url": null,
+      "independent_evidence_title": null,
+      "independent_evidence_checked_at": null,
+      "independent_evidence_scope": null,
+      "priority": 6,
+      "listing_observed_at": "2026-12-01T01:36:06.758Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase100_amazon",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-12-01T01:36:06.758Z"
+        },
+        "fields": [
+          {
+            "field": "product_title",
+            "source": "ARCHIVE_ASIN_OBSERVATION",
+            "archive": "output/phase100_amazon/product_checks_amazon_de.json",
+            "checked_at": "2026-12-01T01:36:06.758Z",
+            "reason": "SAME_ASIN_TITLE_NAMES_EXACT_PART_NUMBER"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Beugelgreep (part number in title)"
+    },
+    {
+      "part_number": "41307901316",
+      "asin": "B0FKMGNBD4",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "Rasentrimmer Griff Ersatzlenker Kompatibel mit Stihl FS44 FS55 FS80 ersetzt 4130 790 1316 für Trimmer Rasenmäher",
+      "brand": "",
+      "brand_source": null,
+      "brand_evidence_status": "MISSING",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "41307901316",
+      "searched_part_number": "41307901316",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "",
+      "bullets": [],
+      "checked_at": "2026-12-01T01:36:06.758Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": null,
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-19T01:42:48.160Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B0FKMGNBD4",
+      "shipping_checked_at": "2026-11-19T01:42:48.160Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase100_amazon",
+      "archive_path": "output/phase100_amazon/product_checks_amazon_de.json",
+      "independent_evidence_url": null,
+      "independent_evidence_title": null,
+      "independent_evidence_checked_at": null,
+      "independent_evidence_scope": null,
+      "priority": 6,
+      "shipping_evidence_description": "€ 1,56 bezorging 10 - 14 december. Gegevens | € 1,56 bezorging 10 - 14 december. Gegevens | Bezorgen in Nederland",
+      "listing_observed_at": "2026-12-01T01:36:06.758Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase100_amazon",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-12-01T01:36:06.758Z"
+        },
+        "fields": [
+          {
+            "field": "product_title",
+            "source": "ARCHIVE_ASIN_OBSERVATION",
+            "archive": "output/phase100_amazon/product_checks_amazon_de.json",
+            "checked_at": "2026-12-01T01:36:06.758Z",
+            "reason": "SAME_ASIN_TITLE_NAMES_EXACT_PART_NUMBER"
+          },
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase100_amazon/product_checks_amazon_de.json",
+            "checked_at": "2026-12-01T01:36:06.758Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€ 1,56 bezorging 10 - 14 december. Gegevens | € 1,56 bezorging 10 - 14 december. Gegevens | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Beugelgreep (part number in title)"
+    },
+    {
+      "part_number": "41193500800",
+      "asin": "B0H54H5VGM",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "Kraftstofftank-Baugruppe für FS160 FS220 FS280 FS290 Motorsensen Ersatzteil 41193500800 Gasbehälter mit Kappe für Gartentrimmer Wartung und Reparatur Set",
+      "brand": "KiraKira",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "41193500800",
+      "searched_part_number": "41193500800",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "",
+      "bullets": [],
+      "checked_at": "2026-12-01T01:35:54.605Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": null,
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-19T00:41:49.655Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B0H54H5VGM",
+      "shipping_checked_at": "2026-11-19T00:41:49.655Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase100_amazon",
+      "archive_path": "output/phase100_amazon/product_checks_amazon_de.json",
+      "independent_evidence_url": null,
+      "independent_evidence_title": null,
+      "independent_evidence_checked_at": null,
+      "independent_evidence_scope": null,
+      "priority": 6,
+      "shipping_evidence_description": "€13 bezorging 15 december - 4 januari. Gegevens | €13 bezorging 15 december - 4 januari. Gegevens | Bezorgen in Nederland",
+      "listing_observed_at": "2026-12-01T01:35:54.605Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase100_amazon",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-12-01T01:35:54.605Z"
+        },
+        "fields": [
+          {
+            "field": "product_title",
+            "source": "ARCHIVE_ASIN_OBSERVATION",
+            "archive": "output/phase100_amazon/product_checks_amazon_de.json",
+            "checked_at": "2026-12-01T01:35:54.605Z",
+            "reason": "SAME_ASIN_TITLE_NAMES_EXACT_PART_NUMBER"
+          },
+          {
+            "field": "brand",
+            "source": "ARCHIVE_BYLINE",
+            "archive": "output/phase100_amazon/product_checks_amazon_de.json",
+            "checked_at": "2026-12-01T01:35:54.605Z",
+            "value": "KiraKira",
+            "snippet": null
+          },
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase100_amazon/product_checks_amazon_de.json",
+            "checked_at": "2026-12-01T01:35:54.605Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€13 bezorging 15 december - 4 januari. Gegevens | €13 bezorging 15 december - 4 januari. Gegevens | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Tankbehuizing (part number in title)"
+    },
+    {
+      "part_number": "41193500800",
+      "asin": "B0H5C5177R",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "Kraftstofftank-Montage, kompatibel mit Fs160 Fs220 Fs280 Fs290 Trimmern, Teilenummer 41193500800 Gasbehälter für Rasenmäher-Reparatur, nahtlose Passform, Gartenhof-Wartungswerkzeug-Komponente",
+      "brand": "Generisch",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "41193500800",
+      "searched_part_number": "41193500800",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "",
+      "bullets": [],
+      "checked_at": "2026-12-01T01:35:50.903Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": null,
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-19T00:41:49.375Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B0H5C5177R",
+      "shipping_checked_at": "2026-11-19T00:41:49.375Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase100_amazon",
+      "archive_path": "output/phase100_amazon/product_checks_amazon_de.json",
+      "independent_evidence_url": null,
+      "independent_evidence_title": null,
+      "independent_evidence_checked_at": null,
+      "independent_evidence_scope": null,
+      "priority": 6,
+      "shipping_evidence_description": "€ 7,50 bezorging 16 december - 5 januari. Gegevens | € 7,50 bezorging 16 december - 5 januari. Gegevens | Bezorgen in Nederland",
+      "listing_observed_at": "2026-12-01T01:35:50.903Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase100_amazon",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-12-01T01:35:50.903Z"
+        },
+        "fields": [
+          {
+            "field": "product_title",
+            "source": "ARCHIVE_ASIN_OBSERVATION",
+            "archive": "output/phase100_amazon/product_checks_amazon_de.json",
+            "checked_at": "2026-12-01T01:35:50.903Z",
+            "reason": "SAME_ASIN_TITLE_NAMES_EXACT_PART_NUMBER"
+          },
+          {
+            "field": "brand",
+            "source": "ARCHIVE_BYLINE",
+            "archive": "output/phase100_amazon/product_checks_amazon_de.json",
+            "checked_at": "2026-12-01T01:35:50.903Z",
+            "value": "Generisch",
+            "snippet": null
+          },
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase100_amazon/product_checks_amazon_de.json",
+            "checked_at": "2026-12-01T01:35:50.903Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€ 7,50 bezorging 16 december - 5 januari. Gegevens | € 7,50 bezorging 16 december - 5 januari. Gegevens | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Tankbehuizing (part number in title)"
+    },
+    {
+      "part_number": "41193500800",
+      "asin": "B0HRZQ7935",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "Kraftstofftank für FS160 FS220 Ersatzteil 41193500800",
+      "brand": "KHIronHive",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "41193500800",
+      "searched_part_number": "41193500800",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "",
+      "bullets": [],
+      "checked_at": "2026-12-01T01:35:47.424Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": null,
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-19T00:41:49.030Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B0HRZQ7935",
+      "shipping_checked_at": "2026-11-19T00:41:49.030Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase100_amazon",
+      "archive_path": "output/phase100_amazon/product_checks_amazon_de.json",
+      "independent_evidence_url": null,
+      "independent_evidence_title": null,
+      "independent_evidence_checked_at": null,
+      "independent_evidence_scope": null,
+      "priority": 6,
+      "shipping_evidence_description": "€ 13,99 bezorging 23 - 29 december. Gegevens | € 13,99 bezorging 23 - 29 december. Gegevens | Bezorgen in Nederland",
+      "listing_observed_at": "2026-12-01T01:35:47.424Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase100_amazon",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-12-01T01:35:47.424Z"
+        },
+        "fields": [
+          {
+            "field": "product_title",
+            "source": "ARCHIVE_ASIN_OBSERVATION",
+            "archive": "output/phase100_amazon/product_checks_amazon_de.json",
+            "checked_at": "2026-12-01T01:35:47.424Z",
+            "reason": "SAME_ASIN_TITLE_NAMES_EXACT_PART_NUMBER"
+          },
+          {
+            "field": "brand",
+            "source": "ARCHIVE_BYLINE",
+            "archive": "output/phase100_amazon/product_checks_amazon_de.json",
+            "checked_at": "2026-12-01T01:35:47.424Z",
+            "value": "KHIronHive",
+            "snippet": null
+          },
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase100_amazon/product_checks_amazon_de.json",
+            "checked_at": "2026-12-01T01:35:47.424Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€ 13,99 bezorging 23 - 29 december. Gegevens | € 13,99 bezorging 23 - 29 december. Gegevens | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Tankbehuizing (part number in title)"
+    },
+    {
+      "part_number": "41193500800",
+      "asin": "B0HJ7TF79G",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "Kraftstofftank Baugruppe für FS160 FS220 FS280 FS290 Ersatzteil 41193500800 Passgenaue Montage Langlebig Einfacher Wechsel Rasenmäher Wartung Standardgröße",
+      "brand": "Qualoramall",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "41193500800",
+      "searched_part_number": "41193500800",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "",
+      "bullets": [],
+      "checked_at": "2026-12-01T01:35:36.586Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": null,
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-19T00:41:48.017Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B0HJ7TF79G",
+      "shipping_checked_at": "2026-11-19T00:41:48.017Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase100_amazon",
+      "archive_path": "output/phase100_amazon/product_checks_amazon_de.json",
+      "independent_evidence_url": null,
+      "independent_evidence_title": null,
+      "independent_evidence_checked_at": null,
+      "independent_evidence_scope": null,
+      "priority": 6,
+      "shipping_evidence_description": "€ 5,78 bezorging 11 - 30 december. Gegevens | € 5,78 bezorging 11 - 30 december. Gegevens | Bezorgen in Nederland",
+      "listing_observed_at": "2026-12-01T01:35:36.586Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase100_amazon",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-12-01T01:35:36.586Z"
+        },
+        "fields": [
+          {
+            "field": "product_title",
+            "source": "ARCHIVE_ASIN_OBSERVATION",
+            "archive": "output/phase100_amazon/product_checks_amazon_de.json",
+            "checked_at": "2026-12-01T01:35:36.586Z",
+            "reason": "SAME_ASIN_TITLE_NAMES_EXACT_PART_NUMBER"
+          },
+          {
+            "field": "brand",
+            "source": "ARCHIVE_BYLINE",
+            "archive": "output/phase100_amazon/product_checks_amazon_de.json",
+            "checked_at": "2026-12-01T01:35:36.586Z",
+            "value": "Qualoramall",
+            "snippet": null
+          },
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase100_amazon/product_checks_amazon_de.json",
+            "checked_at": "2026-12-01T01:35:36.586Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€ 5,78 bezorging 11 - 30 december. Gegevens | € 5,78 bezorging 11 - 30 december. Gegevens | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Tankbehuizing (part number in title)"
+    }
+  ]
+}

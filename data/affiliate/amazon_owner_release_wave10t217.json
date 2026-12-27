@@ -1,0 +1,1282 @@
+{
+  "schema_version": "1.0.0",
+  "phase": "WAVE10T",
+  "approval_id": "WAVE10T-OWNER-RELEASE-2026-12-27-R217",
+  "released_by": "Wave 10T — Amazon Mass Activation & German Delivery Recovery",
+  "released_at": "2026-12-27T12:36:36.262Z",
+  "instruction": "Bounded owner release of max 15 candidates from the full evidence archive under the owner policy Amazon Local Delivery First (LOCAL_MARKETPLACE_DEFAULT). Every candidate is re-evaluated by the central evaluateAmazonCandidate() and runReleasedActivation() at apply time; full archive source fields are preserved.",
+  "policy": "AMAZON_LOCAL_DELIVERY_FIRST_LOCAL_MARKETPLACE_DEFAULT",
+  "delivery_policy_version": "WAVE10T-LOCAL-MARKETPLACE-FIRST-2026-12-27",
+  "evidence_rules_version": "PHASE116-2026-12-14",
+  "matching_policy_version": "WAVE10R-PRACTICAL-MATCHING-V2",
+  "max_candidates": 15,
+  "selection_summary": {
+    "candidates": 15,
+    "categories": {
+      "EXTRA_OFFER": 15
+    }
+  },
+  "candidates": [
+    {
+      "part_number": "00004001306",
+      "asin": "B0C532B49R",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "Zündmodul 0000 400 1306 für Stihl MS250 Kettensägenspulen AB-IC-ST0026",
+      "brand": "",
+      "brand_source": null,
+      "brand_evidence_status": "STORE_NAME_ONLY",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "00004001306",
+      "searched_part_number": "00004001306",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "000 400 1306 Spule",
+      "bullets": [
+        "000 400 1306 Spule",
+        "000 400 1306 Zündmodul",
+        "Zündspule für Kettensäge MS250",
+        "MS 250 Zündspule für Kettensäge",
+        "Wie abgebildet"
+      ],
+      "checked_at": "2026-11-16T22:49:10.820Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-16T22:49:10.820Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B0C532B49R",
+      "shipping_checked_at": "2026-11-16T22:49:10.820Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase89",
+      "archive_path": "output/phase89/product_checks_amazon_de.json",
+      "independent_evidence_url": "https://www.gardenhirespares.co.uk/6410-stihl-020t-ms200-ms200t-recoil-starter-assembly.html",
+      "independent_evidence_title": "GHS_STIHL_PRIMARY",
+      "independent_evidence_checked_at": "2026-10-30T21:03:57.708Z",
+      "independent_evidence_scope": "PART_ONLY",
+      "priority": 6,
+      "shipping_evidence_description": "Bezorgen in Nederland",
+      "listing_observed_at": "2026-11-16T22:49:10.820Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase89",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-16T22:49:10.820Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase89/product_checks_amazon_de.json",
+            "checked_at": "2026-11-16T22:49:10.820Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "Bezorgen in Nederland"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Ontstekingsmodule (part number in title)"
+    },
+    {
+      "part_number": "42383539200",
+      "asin": "B0HRT7WKNN",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "Kraftstofftank Tülle 4238-353-9200 BG86 BR430 BR600 BR700 SH86",
+      "brand": "EfforPrac",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "42383539200",
+      "searched_part_number": "42383539200",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "",
+      "bullets": [],
+      "checked_at": "2026-11-16T22:49:09.149Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "€ 9,99 bezorging 1 - 4 december. Gegevens | € 9,99 bezorging 1 - 4 december. Gegevens | Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-16T22:49:09.149Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B0HRT7WKNN",
+      "shipping_checked_at": "2026-11-16T22:49:09.149Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase89",
+      "archive_path": "output/phase89/product_checks_amazon_de.json",
+      "independent_evidence_url": null,
+      "independent_evidence_title": null,
+      "independent_evidence_checked_at": null,
+      "independent_evidence_scope": null,
+      "priority": 6,
+      "shipping_evidence_description": "€ 9,99 bezorging 1 - 4 december. Gegevens | € 9,99 bezorging 1 - 4 december. Gegevens | Bezorgen in Nederland",
+      "listing_observed_at": "2026-11-16T22:49:09.149Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase89",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-16T22:49:09.149Z"
+        },
+        "fields": [
+          {
+            "field": "product_title",
+            "source": "ARCHIVE_ASIN_OBSERVATION",
+            "archive": "output/phase89/product_checks_amazon_de.json",
+            "checked_at": "2026-11-16T22:49:09.149Z",
+            "reason": "SAME_ASIN_TITLE_NAMES_EXACT_PART_NUMBER"
+          },
+          {
+            "field": "brand",
+            "source": "ARCHIVE_BYLINE",
+            "archive": "output/phase89/product_checks_amazon_de.json",
+            "checked_at": "2026-11-16T22:49:09.149Z",
+            "value": "EfforPrac",
+            "snippet": null
+          },
+          {
+            "field": "ships_to_nl",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase89/product_checks_amazon_de.json",
+            "checked_at": "2026-11-16T22:49:09.149Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€ 9,99 bezorging 1 - 4 december. Gegevens | € 9,99 bezorging 1 - 4 december. Gegevens | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Doorvoertule (part number in title)"
+    },
+    {
+      "part_number": "00001903402",
+      "asin": "B0DSBG9CQL",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "Motorradreparatur Original ANLASSERGRIFF FÜR STIHL MS170 MS171 MS180 MS181 MS192T KM55 0000-190-3402 Neuer OEM Ersatzteile",
+      "brand": "ZXHOZDM",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "00001903402",
+      "searched_part_number": "00001903402",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "Bitte überprüfen Sie alle Bilder und vergleichen Sie sie mit Ihrem Gebrauchtteil, um sicherzustellen, dass es passt bzw Sie können die Größe mit uns bestätigen Teilebeschreibung: Original ANLASSERGRIFF FÜR STIHL MS170 MS171 MS180 MS181 MS192T KM55 0000-190-3402 NEUER OEM Aus hochwertigem Material gefertigt, ist es stabil, korrosionsbeständig und langlebig und hat eine lange Lebensdauer. Bitte überprüfen Sie das Bild sorgfältig, bevor Sie die Details bestellen, um sicherzustellen, dass dieses Teil zu Ihnen passt.",
+      "bullets": [
+        "100% nagelneu und hohe Qualität.",
+        "Sehr gut auf das Originalgerät abgestimmt",
+        "Hergestellt aus hochwertigem Material, langlebiger.",
+        "Einfache Installation, direkter Ersatz für beschädigte und defekte Teile.",
+        "Die Qualität ist garantiert, nicht leicht zu beschädigen und hat eine lange Lebensdauer.",
+        "Fortschrittliche Fertigungstechnologie, bietet hohe Zuverlässigkeit und professionelle Leistung.",
+        "Aus hochwertigem Material gefertigt, ist es stabil, korrosionsbeständig und langlebig und hat eine lange Lebensdauer."
+      ],
+      "checked_at": "2026-11-16T22:49:03.835Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "€5 bezorging 30 november - 16 december. Gegevens | €5 bezorging 30 november - 16 december. Gegevens | Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-16T22:49:03.835Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B0DSBG9CQL",
+      "shipping_checked_at": "2026-11-16T22:49:03.835Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase89",
+      "archive_path": "output/phase89/product_checks_amazon_de.json",
+      "independent_evidence_url": null,
+      "independent_evidence_title": null,
+      "independent_evidence_checked_at": null,
+      "independent_evidence_scope": null,
+      "priority": 6,
+      "shipping_evidence_description": "€5 bezorging 30 november - 16 december. Gegevens | €5 bezorging 30 november - 16 december. Gegevens | Bezorgen in Nederland",
+      "listing_observed_at": "2026-11-16T22:49:03.835Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase89",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-16T22:49:03.835Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase89/product_checks_amazon_de.json",
+            "checked_at": "2026-11-16T22:49:03.835Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€5 bezorging 30 november - 16 december. Gegevens | €5 bezorging 30 november - 16 december. Gegevens | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — ElastoStart-handgreep 3 mm (part number in title)"
+    },
+    {
+      "part_number": "00001903402",
+      "asin": "B0FG7PRWZF",
+      "marketplace": "amazon.nl",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "Motorradteile Original ANLASSERGRIFF FÜR STIHL MS170 MS171 MS180 MS181 MS192T KM55 0000-190-3402 Neuer OEM",
+      "brand": "JXKYGMD",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "00001903402",
+      "searched_part_number": "00001903402",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "Bekijk alle afbeeldingen en vergelijk met uw gebruikte onderdeel om er zeker van te zijn dat het past U kunt de maat bij ons bevestigen Onderdelenbeschrijving: Originele STARTER GRIP VOOR STIHL MS170 MS171 MS180 MS181 MS192T KM55 0000-190-3402 NIEUWE OEM De kwaliteit is gegarandeerd, niet gemakkelijk te beschadigen en heeft een lange levensduur.",
+      "bullets": [
+        "100% nieuw en van hoge kwaliteit.",
+        "Zeer goed afgestemd op het originele apparaat",
+        "Gemaakt van hoogwaardig materiaal, duurzamer.",
+        "Eenvoudige installatie, een directe vervanging voor de beschadigde en kapotte onderdelen.",
+        "De kwaliteit is gegarandeerd, niet gemakkelijk te beschadigen en heeft een lange levensduur.",
+        "Eenvoudige installatie, een directe vervanging voor de beschadigde en kapotte onderdelen."
+      ],
+      "checked_at": "2026-11-16T22:49:00.892Z",
+      "delivery_status": "UNKNOWN",
+      "delivery_evidence": "delivery 1 - 4 December",
+      "delivery_reason": "NL_DESTINATION_NOT_EVIDENCED",
+      "delivery_destination_context": "MARKETPLACE_DEFAULT_ONLY",
+      "delivery_evidence_date": "2026-11-16T00:32:25.375Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": null,
+      "ships_to_de": null,
+      "shipping_evidence_url": null,
+      "shipping_checked_at": null,
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase89",
+      "archive_path": "output/phase89/product_checks_amazon_de.json",
+      "independent_evidence_url": null,
+      "independent_evidence_title": null,
+      "independent_evidence_checked_at": null,
+      "independent_evidence_scope": null,
+      "priority": 6,
+      "listing_observed_at": "2026-11-16T22:49:00.892Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase89",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-16T22:49:00.892Z"
+        },
+        "fields": [
+          {
+            "field": "product_title",
+            "source": "ARCHIVE_ASIN_OBSERVATION",
+            "archive": "output/phase89/product_checks_amazon_de.json",
+            "checked_at": "2026-11-16T22:49:00.892Z",
+            "reason": "SAME_ASIN_TITLE_NAMES_EXACT_PART_NUMBER"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — ElastoStart-handgreep 3 mm (part number in title)"
+    },
+    {
+      "part_number": "00001903402",
+      "asin": "B0FG7PRWZF",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "Motorradteile Original ANLASSERGRIFF FÜR STIHL MS170 MS171 MS180 MS181 MS192T KM55 0000-190-3402 Neuer OEM",
+      "brand": "JXKYGMD",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "00001903402",
+      "searched_part_number": "00001903402",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "",
+      "bullets": [],
+      "checked_at": "2026-11-16T22:49:00.892Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "€5 bezorging 30 november - 16 december. Gegevens | €5 bezorging 30 november - 16 december. Gegevens | Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-16T22:49:00.892Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B0FG7PRWZF",
+      "shipping_checked_at": "2026-11-16T22:49:00.892Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase89",
+      "archive_path": "output/phase89/product_checks_amazon_de.json",
+      "independent_evidence_url": null,
+      "independent_evidence_title": null,
+      "independent_evidence_checked_at": null,
+      "independent_evidence_scope": null,
+      "priority": 6,
+      "shipping_evidence_description": "€5 bezorging 30 november - 16 december. Gegevens | €5 bezorging 30 november - 16 december. Gegevens | Bezorgen in Nederland",
+      "listing_observed_at": "2026-11-16T22:49:00.892Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase89",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-16T22:49:00.892Z"
+        },
+        "fields": [
+          {
+            "field": "product_title",
+            "source": "ARCHIVE_ASIN_OBSERVATION",
+            "archive": "output/phase89/product_checks_amazon_de.json",
+            "checked_at": "2026-11-16T22:49:00.892Z",
+            "reason": "SAME_ASIN_TITLE_NAMES_EXACT_PART_NUMBER"
+          },
+          {
+            "field": "brand",
+            "source": "ARCHIVE_BYLINE",
+            "archive": "output/phase89/product_checks_amazon_de.json",
+            "checked_at": "2026-11-16T22:49:00.892Z",
+            "value": "JXKYGMD",
+            "snippet": null
+          },
+          {
+            "field": "ships_to_nl",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase89/product_checks_amazon_de.json",
+            "checked_at": "2026-11-16T22:49:00.892Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€5 bezorging 30 november - 16 december. Gegevens | €5 bezorging 30 november - 16 december. Gegevens | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — ElastoStart-handgreep 3 mm (part number in title)"
+    },
+    {
+      "part_number": "42410802110",
+      "asin": "B0GS8PYR71",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "terugtrekstarter voor Stihl-BG56 BG66 BG86 SH56 SH86, reserveonderdeel 4241-080-2110, robuust startkabel voor bladblazer (zonder schroeven)",
+      "brand": "Micpointik",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "42410802110",
+      "searched_part_number": "42410802110",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "Kenmerken: *Compatibiliteit: de terugloopstarter (standaardversie) is geschikt voor verschillende modellen, waaronder BG-56, BG-66, BG-86, SH 56 en SH 86. Het is een naadloze vervanging voor je bestaande startmechanisme. *Constructie: deze starter is gemaakt van robuuste materialen en is ontworpen voor hard gebruik buitenshuis en biedt betrouwbaarheid en duurzaamheid voor uw apparaten. *Efficiënte prestaties: dit model is geoptimaliseerd voor prestaties en maakt eenvoudig oprollen en een gelijkmatige werking mogelijk. Dit verbetert de functionaliteit van je tuingereedschap. *Eenvoudige installatie: de terugloopstarter is ontworpen voor een eenvoudige installatie en kan snel en zonder professionele hulp worden vervangen. Dat bespaart u tijd en moeite. *Onderdeelnummer: Het onderdeelnummer 4",
+      "bullets": [
+        "Compatibiliteit: de terugloopstarter (standaardversie) is geschikt voor verschillende modellen, waaronder BG-56, BG-66, BG-86, SH 56 en SH 86. Het is een naadloze vervanging voor je bestaande startmechanisme.",
+        "Constructie: deze starter is gemaakt van robuuste materialen en is ontworpen voor hard gebruik buitenshuis en biedt betrouwbaarheid en duurzaamheid voor uw apparaten.",
+        "Efficiënte prestaties: dit model is geoptimaliseerd voor prestaties en maakt eenvoudig oprollen en een gelijkmatige werking mogelijk. Dit verbetert de functionaliteit van je tuingereedschap.",
+        "Eenvoudige installatie: de terugloopstarter is ontworpen voor een eenvoudige installatie en kan snel en zonder professionele hulp worden vervangen. Dat bespaart u tijd en moeite.",
+        "Onderdeelnummer: Het onderdeelnummer 4241-080-2110 zorgt ervoor dat u de juiste starter voor uw model selecteert. Zo voorkom je verwarring en zorg je voor een optimale pasvorm en functie."
+      ],
+      "checked_at": "2026-11-16T22:48:47.767Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-16T22:48:47.767Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B0GS8PYR71",
+      "shipping_checked_at": "2026-11-16T22:48:47.767Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase89",
+      "archive_path": "output/phase89/product_checks_amazon_de.json",
+      "independent_evidence_url": null,
+      "independent_evidence_title": null,
+      "independent_evidence_checked_at": null,
+      "independent_evidence_scope": null,
+      "priority": 6,
+      "shipping_evidence_description": "Bezorgen in Nederland",
+      "listing_observed_at": "2026-11-16T22:48:47.767Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase89",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-16T22:48:47.767Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase89/product_checks_amazon_de.json",
+            "checked_at": "2026-11-16T22:48:47.767Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "Bezorgen in Nederland"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Ventilatorhuis met handstarter (part number in title)"
+    },
+    {
+      "part_number": "42410802110",
+      "asin": "B0GS8DCBWG",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "terugtrekstarter voor Stihl-BG56 BG66 BG86 SH56 SH86, reserveonderdeel 4241-080-2110, robuust startkabel voor bladblazer (met schroeven)",
+      "brand": "Micpointik",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "42410802110",
+      "searched_part_number": "42410802110",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "",
+      "bullets": [],
+      "checked_at": "2026-11-16T22:48:45.760Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "Sorry, de geselecteerde bezorglocatie ligt buiten het verzendgebied van de verkoper voor dit item. Kies een andere bezorglocatie of koop het bij een andere verkoper. Meer informatie | Sorry, de geselecteerde bezorglocatie ligt buiten het verzendgebied van de verkoper voor dit item. Kies een andere bezorglocatie of koop het bij een andere verkoper.",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-16T22:48:45.760Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B0GS8DCBWG",
+      "shipping_checked_at": "2026-11-16T22:48:45.760Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase89",
+      "archive_path": "output/phase89/product_checks_amazon_de.json",
+      "independent_evidence_url": null,
+      "independent_evidence_title": null,
+      "independent_evidence_checked_at": null,
+      "independent_evidence_scope": null,
+      "priority": 6,
+      "shipping_evidence_description": "Sorry, de geselecteerde bezorglocatie ligt buiten het verzendgebied van de verkoper voor dit item. Kies een andere bezorglocatie of koop het bij een andere verkoper. Meer informatie | Sorry, de geselecteerde bezorglocatie ligt buiten het verzendgebied van de verkoper voor dit item. Kies een andere bezorglocatie of koop het bij een andere verkoper.",
+      "listing_observed_at": "2026-11-16T22:48:45.760Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase89",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-16T22:48:45.760Z"
+        },
+        "fields": [
+          {
+            "field": "product_title",
+            "source": "ARCHIVE_ASIN_OBSERVATION",
+            "archive": "output/phase89/product_checks_amazon_de.json",
+            "checked_at": "2026-11-16T22:48:45.760Z",
+            "reason": "SAME_ASIN_TITLE_NAMES_EXACT_PART_NUMBER"
+          },
+          {
+            "field": "brand",
+            "source": "ARCHIVE_BYLINE",
+            "archive": "output/phase89/product_checks_amazon_de.json",
+            "checked_at": "2026-11-16T22:48:45.760Z",
+            "value": "Micpointik",
+            "snippet": null
+          },
+          {
+            "field": "ships_to_nl",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase89/product_checks_amazon_de.json",
+            "checked_at": "2026-11-16T22:48:45.760Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "Sorry, de geselecteerde bezorglocatie ligt buiten het verzendgebied van de verkoper voor dit item. Kies een andere bezorglocatie of koop het bij een andere verkoper. Meer informatie | Sorry, de geselecteerde bezorglocatie ligt buiten het verzendgebied van de verkoper voor dit item. Kies een andere bezorglocatie of koop het bij een andere verkoper."
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Ventilatorhuis met handstarter (part number in title)"
+    },
+    {
+      "part_number": "41440292301",
+      "asin": "B0HLDVJRTR",
+      "marketplace": "amazon.nl",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "Gebläse Zylinderdichtung 4144-029-2301 Kompatibel mit Stihl BG56 BG66 BG86 FC70 SR200 FS50 HL56 KM56 SH86 Dichtungssatz für Motorabdichtung und Leistungsoptimierung",
+      "brand": "Moliuoly",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "41440292301",
+      "searched_part_number": "41440292301",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "",
+      "bullets": [],
+      "checked_at": "2026-11-16T22:48:31.626Z",
+      "delivery_status": "UNKNOWN",
+      "delivery_evidence": null,
+      "delivery_reason": "NO_DELIVERY_FACT",
+      "delivery_destination_context": null,
+      "delivery_evidence_date": "2026-11-16T13:17:59.493Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": null,
+      "ships_to_de": null,
+      "shipping_evidence_url": null,
+      "shipping_checked_at": null,
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase89",
+      "archive_path": "output/phase89/product_checks_amazon_de.json",
+      "independent_evidence_url": null,
+      "independent_evidence_title": null,
+      "independent_evidence_checked_at": null,
+      "independent_evidence_scope": null,
+      "priority": 6,
+      "listing_observed_at": "2026-11-16T22:48:31.626Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase89",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-16T22:48:31.626Z"
+        },
+        "fields": [
+          {
+            "field": "product_title",
+            "source": "ARCHIVE_ASIN_OBSERVATION",
+            "archive": "output/phase89/product_checks_amazon_de.json",
+            "checked_at": "2026-11-16T22:48:31.626Z",
+            "reason": "SAME_ASIN_TITLE_NAMES_EXACT_PART_NUMBER"
+          },
+          {
+            "field": "brand",
+            "source": "ARCHIVE_BYLINE",
+            "archive": "output/phase89/product_checks_amazon_de.json",
+            "checked_at": "2026-11-16T22:48:31.626Z",
+            "value": "Moliuoly",
+            "snippet": null
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Cilinderpakking (part number in title)"
+    },
+    {
+      "part_number": "42824001308",
+      "asin": "B0BZ529JPH",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "4282 400 1308 Zündspule passend für Stihl BR500, BR550, BR600 BR700 Rucksack-Gebläse-Zündermodul, Ersatz-Zündmodul 4282 400 1305",
+      "brand": "Generic",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "42824001308",
+      "searched_part_number": "42824001308",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "Zündmodul 4282 400 1308",
+      "bullets": [
+        "Ersatz Zündmodul 4282 400 1308",
+        "4282 1308 Zündmodul",
+        "Zündspule 4282 400 1305",
+        "BR550 BR600 BR700 Zündmodul BR500",
+        "1 x Zündspule mit Zündkerzenmanschette"
+      ],
+      "checked_at": "2026-11-16T22:48:27.236Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-16T22:48:27.236Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B0BZ529JPH",
+      "shipping_checked_at": "2026-11-16T22:48:27.236Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase89",
+      "archive_path": "output/phase89/product_checks_amazon_de.json",
+      "independent_evidence_url": "https://www.gardenhirespares.co.uk/st4282-400-1308-genuine-stihl-br550-br600-br700-ignition-coil-4282-400-1308.html",
+      "independent_evidence_title": "GHS_STIHL_PRIMARY",
+      "independent_evidence_checked_at": "2026-10-30T23:20:00.000Z",
+      "independent_evidence_scope": "PART_ONLY",
+      "priority": 6,
+      "shipping_evidence_description": "Bezorgen in Nederland",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase89",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-16T22:48:27.236Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase89/product_checks_amazon_de.json",
+            "checked_at": "2026-11-16T22:48:27.236Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "Bezorgen in Nederland"
+          }
+        ]
+      },
+      "listing_observed_at": "2026-11-16T22:48:27.236Z",
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Ontstekingsmodule (part number in title)"
+    },
+    {
+      "part_number": "41347903200",
+      "asin": "B0HQ7794YM",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "Haltebügel-Klemme für Stihl FS 130 110 90 200, Ersatzteil 4134-790-3200",
+      "brand": "UTTASU",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "41347903200",
+      "searched_part_number": "41347903200",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "Description： * and . *Made of material, and practical to use. *OEM for Trimmer Handlebar for support CLAMP ONLY, FS 130 131 110 111 90 91 89 200 *OEM for handle bar for support ONLY for trimmers.Part number 4134-790-3200.Removed from a FS131 trimmer.Includes the for support only, as pictured. *Some of the models these parts may fit include: KM 130, KM 130 for R, HT 100, HT 101, HL 75, HL 75 K, KM 85, KM 85 R, BT 120 for C, FS 130, for FS 130 for R, FS 100, for FS 100 for R, FS 100 for RX, for FS 110, FS 110 R, for FS 110 X, FS 110 for RX, SP 85, SP 85 K, FC 75, KM 100, KM 100 R, KM 110 R, for FH 75, SP 80, SP 80 K, FR 85 for T, FR 85, FR 130 for T, SP 200, FT 100, FC 85, for FS 120, FS 120 for R, for FS 200, FS 200 for R, for FS 250, FS 250 R, FR 220, SP 400, SP 450, for FC 100, FC 110, fo",
+      "bullets": [
+        "PRÄZISE PASSFORM FÜR MODELLREIHEN: Dieser Halterungsclamp wurde speziell entwickelt, um eine stabile Verbindung an Ihren Freischneidern der Serien FS 130, 110 und 90 herzustellen, wobei die exakte Geometrie des Originalteils 4134-790-3200 nachgebildet wird, damit Sie Ihr Gerät ohne Wackeln oder Lockerung während anspruchsvoller Gartenarbeiten sicher und effizient bedienen können, ohne dass teure Nachbesserungen nötig sind.",
+        "LANGLEBIGE MATERIALQUALITÄT FÜR DEN EINSATZ: Gefertigt aus hochfestem und widerstandsfähigem Werkstoff, bietet diese Lenkerstütze einen zuverlässigen Schutz gegen Verschleiß durch Vibrationen und Witterungseinflüsse im täglichen Gebrauch, sodass Ihre Motorsense über viele Saisons hinweg stabil bleibt und Sie sich voll auf das präzise Mähen von Gras und Unkraut in Ihrem Garten oder auf größeren Flächen konzentrieren können.",
+        "EINFACHE MONTAGE OHNE SPEZIALWERKZEUG: Der Austausch des defekten Clamps gestaltet sich denkbar einfach, da das Teil direkt kompatibel mit den gängigen Modellen wie KM 85, HT 100 und HL 75 ist und keine aufwendigen Anpassungen erfordert, wodurch Sie wertvolle Zeit sparen und Ihr Gerät schnell wieder einsatzbereit haben, um unterbrochene Arbeiten sofort fortzusetzen und Ihre Landschaftspflege effizient abzuschließen.",
+        "OPTIMIERTE ERGONOMIE UND KOMFORT: Durch die feste Fixierung des Holms an der Tragevorrichtung wird die Kraftübertragung verbessert und die Belastung Ihrer Arme sowie Ihres Rückens während langer Arbeitseinsätze spürbar reduziert, was besonders bei der Nutzung schwererer Aufsätze wie Heckenscheren oder Kanten schneidern von Vorteil ist und Ihnen ein ermüdungsfreies Arbeiten über mehrere Stunden ermöglicht.",
+        "UMFANGREICHE KOMPATIBILITÄT MIT GERÄTEN: Diese Stützklemme eignet sich für eine breite Palette von Modellen einschließlich FS 200, FR 85 und SP 80, wobei sie als perfekter Ersatz für abgenutzte Originalteile dient und sicherstellt, dass alle Komponenten Ihres Multifunktionsgerätes harmonisch zusammenarbeiten, um höchste Präzision beim Schneiden und eine lange Lebensdauer Ihrer gesamten Maschinenausstattung zu gewährleisten."
+      ],
+      "checked_at": "2026-11-16T22:48:15.496Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "€ 12,98 bezorging 26 november - 12 december. Gegevens | € 12,98 bezorging 26 november - 12 december. Gegevens | Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-16T22:48:15.496Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B0HQ7794YM",
+      "shipping_checked_at": "2026-11-16T22:48:15.496Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase89",
+      "archive_path": "output/phase89/product_checks_amazon_de.json",
+      "independent_evidence_url": "https://www.gardenhirespares.co.uk/genuine-stihl-km100-n-bike-handle.html",
+      "independent_evidence_title": "GHS_STIHL_PRIMARY",
+      "independent_evidence_checked_at": "2026-10-30T21:04:34.264Z",
+      "independent_evidence_scope": "PART_ONLY",
+      "priority": 6,
+      "shipping_evidence_description": "€ 12,98 bezorging 26 november - 12 december. Gegevens | € 12,98 bezorging 26 november - 12 december. Gegevens | Bezorgen in Nederland",
+      "listing_observed_at": "2026-11-16T22:48:15.496Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase89",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-16T22:48:15.496Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase89/product_checks_amazon_de.json",
+            "checked_at": "2026-11-16T22:48:15.496Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€ 12,98 bezorging 26 november - 12 december. Gegevens | € 12,98 bezorging 26 november - 12 december. Gegevens | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Handgreepsteun (part number in title)"
+    },
+    {
+      "part_number": "41347903200",
+      "asin": "B0G5YKGWZD",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "Ersatz-Lenkergriff für Stihl Trimmer, passend für FS 130 131 110 111 90 91 89 200, Teil 4134-790-3200",
+      "brand": "LatoYard",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "41347903200",
+      "searched_part_number": "41347903200",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "",
+      "bullets": [],
+      "checked_at": "2026-11-16T22:48:13.173Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "€ 12,80 bezorging 4 - 21 december. Gegevens | € 12,80 bezorging 4 - 21 december. Gegevens | Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-16T22:48:13.173Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B0G5YKGWZD",
+      "shipping_checked_at": "2026-11-16T22:48:13.173Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase89",
+      "archive_path": "output/phase89/product_checks_amazon_de.json",
+      "independent_evidence_url": "https://www.gardenhirespares.co.uk/genuine-stihl-km100-n-bike-handle.html",
+      "independent_evidence_title": "GHS_STIHL_PRIMARY",
+      "independent_evidence_checked_at": "2026-10-30T21:04:34.264Z",
+      "independent_evidence_scope": "PART_ONLY",
+      "priority": 6,
+      "shipping_evidence_description": "€ 12,80 bezorging 4 - 21 december. Gegevens | € 12,80 bezorging 4 - 21 december. Gegevens | Bezorgen in Nederland",
+      "listing_observed_at": "2026-11-16T22:48:13.173Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase89",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-16T22:48:13.173Z"
+        },
+        "fields": [
+          {
+            "field": "product_title",
+            "source": "ARCHIVE_ASIN_OBSERVATION",
+            "archive": "output/phase89/product_checks_amazon_de.json",
+            "checked_at": "2026-11-16T22:48:13.173Z",
+            "reason": "SAME_ASIN_TITLE_NAMES_EXACT_PART_NUMBER"
+          },
+          {
+            "field": "brand",
+            "source": "ARCHIVE_BYLINE",
+            "archive": "output/phase89/product_checks_amazon_de.json",
+            "checked_at": "2026-11-16T22:48:13.173Z",
+            "value": "LatoYard",
+            "snippet": null
+          },
+          {
+            "field": "ships_to_nl",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase89/product_checks_amazon_de.json",
+            "checked_at": "2026-11-16T22:48:13.173Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€ 12,80 bezorging 4 - 21 december. Gegevens | € 12,80 bezorging 4 - 21 december. Gegevens | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Handgreepsteun (part number in title)"
+    },
+    {
+      "part_number": "41347903200",
+      "asin": "B0HJ8RGMJ5",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "Griffbügel-Halterungsklemme für Stihl Trimmer FS 130 131 110 111 90 91 89 200 KM HT HL BT FC FR SP FT KA KR KW Ersatzteil OEM 4134-790-3200",
+      "brand": "UTTASU",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "41347903200",
+      "searched_part_number": "41347903200",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "Eigenschaften: *Praktisch und für den regelmäßigen Gebrauch geeignet. *passend für Regler Lenker SUPPORT Klemme NUR, FS 130 131 110 111 90 91 89 200 *passend für die Lenkstange NUR UNTERSTÜTZUNG für Regler. Teilenummer 4134-790-3200 Von einem FS131 Regler entfernt. *Kompatible Modelle: KM 130, KM 130 R, HT 100, HT 101, HL 75, HL 75 K, KM 85, KM 85 R, BT 120 C, FS 130, FS 130 R, FS 100, FS 100 R, FS 100 für RX, FS 110, FS 110 R, FS 110 X, FS 110 für RX, SP 85, SP 85 K, FC 75, KM 100, KM 100 R, KM 110 R, FH 75, SP 80, SP 80 K, FR 85 T, FR 85, FR 130 T, SP 200, FT 100, FC 85, FS 120, FS 120 R, FS 200, FS 200 R, FS 250, FS 250 R, FR 220, SP 400, SP 450, FC 100, FC 110, FC 90, FC 95, FS 90, FS 90 R, HT 130, HT 131, für KA 85 R, BT 121, KR 85, HL 100, HL 100 K, SP 81, KW 85, FS 75, FS 80, FS 80",
+      "bullets": [
+        "【EXAKTE PASSFORM FÜR MODELLREIHE】Diese Halterungsklemme wurde speziell für Trimmer wie FS 130, 111, 90 und 200 entwickelt, um eine stabile Verbindung zwischen Griff und Schaft herzustellen. Die präzise Fertigung nach OEM-Nummer 4134-790-3200 garantiert, dass das Ersatzteil perfekt an Ihre Geräte passt und sofort einsatzbereit ist ohne mühsame Anpassungen oder Modifikationen am Werkzeug vornehmen zu müssen für sicheren Halt",
+        "【LANG ANHALTENDE MATERIALQUALITÄT】Hergestellt aus robustem Werkstoff bietet diese Stützklemme hohen Widerstand gegen Vibrationen und äußere Einflüsse während intensiver Gartenarbeiten über viele Saison hinweg. Das langlebige Design sorgt dafür, dass der Griff fest positioniert bleibt und nicht verrutscht, was die Kontrolle über den Freischneider verbessert und Ermüdungserscheinungen bei längeren Einsätzen im Gelände deutlich reduziert für Nutzer",
+        "【EINFACHE MONTAGE OHNE WERKZEUG】Der Austausch der defekten Halterung erfolgt in wenigen Minuten, da das Teil direkt an den vorhandenen Befestigungspunkten Ihres Trimmers angebracht werden kann. Sie benötigen kein spezielles Werkzeug oder technisches Vorwissen, um den alten Klemmhalter zu entfernen und diesen neuen Support zu installieren, wodurch Ihr Gerät schnell wieder voll funktionsfähig ist und Sie keine langen Wartungszeiten haben",
+        "【UMFASSENDE KOMPATIBILITÄT LISTE】Dieses Ersatzteil ist kompatibel mit einer breiten Palette von Modellen einschließlich KM 130, HT 100, HL 75 sowie FS 110 und vielen weiteren Geräten verschiedener Serien. Bitte prüfen Sie vor dem Kauf Ihre Modellnummer, um sicherzustellen, dass diese Klemme für Ihren spezifischen Trimmer geeignet ist und eine sichere Befestigung des Lenkers am Schaftrohr gewährleistet wird optimal",
+        "【STABILE GRIFFPOSITIONIERUNG SICHER】Durch die feste Arretierung des Lenkers verhindert diese Klemme unerwünschtes Wackeln oder Drehen während des Betriebs, was besonders bei unebenem Terrain wichtig ist. Eine sichere Handhabung Ihres Freischneiders wird dadurch erreicht, dass der Support den Griff in der idealen Winkelposition hält und so präzises Arbeiten im hohen Gras oder dichtem Unterholz ermöglicht ohne Risiko"
+      ],
+      "checked_at": "2026-11-16T22:48:09.748Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-16T22:48:09.748Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B0HJ8RGMJ5",
+      "shipping_checked_at": "2026-11-16T22:48:09.748Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase89",
+      "archive_path": "output/phase89/product_checks_amazon_de.json",
+      "independent_evidence_url": "https://www.gardenhirespares.co.uk/genuine-stihl-km100-n-bike-handle.html",
+      "independent_evidence_title": "GHS_STIHL_PRIMARY",
+      "independent_evidence_checked_at": "2026-10-30T21:04:34.264Z",
+      "independent_evidence_scope": "PART_ONLY",
+      "priority": 6,
+      "shipping_evidence_description": "Bezorgen in Nederland",
+      "listing_observed_at": "2026-11-16T22:48:09.748Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase89",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-16T22:48:09.748Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase89/product_checks_amazon_de.json",
+            "checked_at": "2026-11-16T22:48:09.748Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "Bezorgen in Nederland"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Handgreepsteun (part number in title)"
+    },
+    {
+      "part_number": "41404001311",
+      "asin": "B0C6F3BR8C",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "4140 400 1311 Zündmodul Spule passend für Stihl Freischneider FS55R",
+      "brand": "",
+      "brand_source": null,
+      "brand_evidence_status": "STORE_NAME_ONLY",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "41404001311",
+      "searched_part_number": "41404001311",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "4140 400 1311 Spule",
+      "bullets": [
+        "4140 400 1311 Spule",
+        "Zündmodul 4140 400 1311",
+        "Zündspule für Motorsense FS55R",
+        "FS55R Zündspulenmodul",
+        "Wie abgebildet"
+      ],
+      "checked_at": "2026-11-16T22:48:05.945Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-16T22:48:05.945Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B0C6F3BR8C",
+      "shipping_checked_at": "2026-11-16T22:48:05.945Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase89",
+      "archive_path": "output/phase89/product_checks_amazon_de.json",
+      "independent_evidence_url": "https://www.gardenhirespares.co.uk/shop-by-product/electrical-electrical-items/electrical-ignition-coils-caps-leads/electrical-ignition-coils/electrical-stihl-ignition-coils.html",
+      "independent_evidence_title": "GHS_STIHL_PRIMARY",
+      "independent_evidence_checked_at": "2026-10-30T21:05:09.419Z",
+      "independent_evidence_scope": "PART_ONLY",
+      "priority": 6,
+      "shipping_evidence_description": "Bezorgen in Nederland",
+      "listing_observed_at": "2026-11-16T22:48:05.945Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase89",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-16T22:48:05.945Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase89/product_checks_amazon_de.json",
+            "checked_at": "2026-11-16T22:48:05.945Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "Bezorgen in Nederland"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Ontstekingsmodule (part number in title)"
+    },
+    {
+      "part_number": "42414001320",
+      "asin": "B0C6M77VVR",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "4241-400-1302 Zündmodulspule passend für Stihl BG56 BG86 BG56C BG86C SH56 SH86 Ersatz für 42414001307 4241-400-1307 4241-4241-400-1320 4241-400-4241-400-4241-400-4241-400-4241-400-4241-400-13",
+      "brand": "Cylinman",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "42414001320",
+      "searched_part_number": "42414001320",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "Cylinman 4241-400-1302 Zündmodulspule passend für Stihl BG56 BG86 BG56C BG86C SH56 SH86 Ersatz für 42414001307 4241-400-1307 4241-4241-400-1320 4241-400-4241-400-4241-400-4241-400-4241-400-4241-400-13 cm. 06 Laubbläser",
+      "bullets": [
+        "Ersatzteilnummer: 4241-400-1307, 4241-400-1320, 4241-400-1302, 4241-400-1306, 42414001307, 42414001320, 424140014001320. 302, 40 2414001306",
+        "Passend für: Stihl BG56, BG56C, SH56, BG86, BG86C, SH86",
+        "Lieferumfang: 1 x Zündmodulspule (wie abgebildet)",
+        "【Qualität】: Hochwertige und brandneue Produkte, stabile Leistung und langlebig.",
+        "Hinweise: Bitte stellen Sie vor dem Kauf sicher, dass das Produkt mit dem gleichen ist, was Sie wollen. Wenn Sie sich bezüglich des Artikels nicht sicher sind, kontaktieren Sie uns bitte und alle E-Mails werden innerhalb von 24 Stunden beantwortet."
+      ],
+      "checked_at": "2026-11-16T22:47:58.394Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "€ 6,99 bezorging vrijdag, 20 november Of snelste bezorging donderdag, 19 november. Bestel binnen 11 m | € 6,99 bezorging vrijdag, 20 november Of snelste bezorging donderdag, 19 november. Bestel binnen 11 m | Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-16T22:47:58.394Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B0C6M77VVR",
+      "shipping_checked_at": "2026-11-16T22:47:58.394Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase89",
+      "archive_path": "output/phase89/product_checks_amazon_de.json",
+      "independent_evidence_url": "https://www.gardenhirespares.co.uk/st4241-400-1320-genuine-stihl-bg86-br200-sh86-ignition-coil-4241-400-1320.html",
+      "independent_evidence_title": "GHS_STIHL_PRIMARY",
+      "independent_evidence_checked_at": "2026-10-30T23:20:00.000Z",
+      "independent_evidence_scope": "PART_ONLY",
+      "priority": 6,
+      "shipping_evidence_description": "€ 6,99 bezorging vrijdag, 20 november Of snelste bezorging donderdag, 19 november. Bestel binnen 11 m | € 6,99 bezorging vrijdag, 20 november Of snelste bezorging donderdag, 19 november. Bestel binnen 11 m | Bezorgen in Nederland",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase89",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-16T22:47:58.394Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase89/product_checks_amazon_de.json",
+            "checked_at": "2026-11-16T22:47:58.394Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€ 6,99 bezorging vrijdag, 20 november Of snelste bezorging donderdag, 19 november. Bestel binnen 11 m | € 6,99 bezorging vrijdag, 20 november Of snelste bezorging donderdag, 19 november. Bestel binnen 11 m | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "listing_observed_at": "2026-11-16T22:47:58.394Z",
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Ontstekingsmodule (part number in title)"
+    },
+    {
+      "part_number": "42414001320",
+      "asin": "B0HJC6BVS6",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "Zündspule kompatibel mit Stihl BG56 BG86 4241 400 1320 4241-400-1320 Laubbläser-Kettensäge",
+      "brand": "Luxuypon",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "42414001320",
+      "searched_part_number": "42414001320",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "",
+      "bullets": [],
+      "checked_at": "2026-11-16T22:47:56.718Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "€5 bezorging 30 november - 16 december. Gegevens | €5 bezorging 30 november - 16 december. Gegevens | Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-16T22:47:56.718Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B0HJC6BVS6",
+      "shipping_checked_at": "2026-11-16T22:47:56.718Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase89",
+      "archive_path": "output/phase89/product_checks_amazon_de.json",
+      "independent_evidence_url": "https://www.gardenhirespares.co.uk/st4241-400-1320-genuine-stihl-bg86-br200-sh86-ignition-coil-4241-400-1320.html",
+      "independent_evidence_title": "GHS_STIHL_PRIMARY",
+      "independent_evidence_checked_at": "2026-10-30T23:20:00.000Z",
+      "independent_evidence_scope": "PART_ONLY",
+      "priority": 6,
+      "shipping_evidence_description": "€5 bezorging 30 november - 16 december. Gegevens | €5 bezorging 30 november - 16 december. Gegevens | Bezorgen in Nederland",
+      "listing_observed_at": "2026-11-16T22:47:56.718Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase89",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-16T22:47:56.718Z"
+        },
+        "fields": [
+          {
+            "field": "product_title",
+            "source": "ARCHIVE_ASIN_OBSERVATION",
+            "archive": "output/phase89/product_checks_amazon_de.json",
+            "checked_at": "2026-11-16T22:47:56.718Z",
+            "reason": "SAME_ASIN_TITLE_NAMES_EXACT_PART_NUMBER"
+          },
+          {
+            "field": "brand",
+            "source": "ARCHIVE_BYLINE",
+            "archive": "output/phase89/product_checks_amazon_de.json",
+            "checked_at": "2026-11-16T22:47:56.718Z",
+            "value": "Luxuypon",
+            "snippet": null
+          },
+          {
+            "field": "ships_to_nl",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase89/product_checks_amazon_de.json",
+            "checked_at": "2026-11-16T22:47:56.718Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€5 bezorging 30 november - 16 december. Gegevens | €5 bezorging 30 november - 16 december. Gegevens | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Ontstekingsmodule (part number in title)"
+    }
+  ]
+}

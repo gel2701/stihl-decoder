@@ -25,6 +25,7 @@
 import { AmazonAffiliateProvider } from './AmazonAffiliateProvider.js';
 import { validateEbayAffiliateUrl } from './EbayOfferStore.js';
 import { PartNormalizer } from '../parts/PartNormalizer.js';
+import { evaluateAmazonLocalDelivery, isAmazonMarketplace } from './AmazonLocalDeliveryPolicy.js';
 
 /** Committed, already-authorized eBay Partner Network campaign. */
 export const COMMITTED_EBAY_CAMPAIGN_ID = '5339245312';
@@ -255,10 +256,33 @@ export function normalizeShippingRecord(offer) {
  *
  * @param {Object} offer
  * @param {'NL'|'DE'} marketCode
- * @returns {{ market: string, status: string, confirmed: boolean, reason: string, evidence_at: string|null, fields: string[] }}
+ * @param {number} [now]
+ * @returns {{ market: string, status: string, confirmed: boolean, reason: string, evidence_at: string|null, fields: string[], basis?: string, local_marketplace?: boolean, local_marketplace_default?: boolean }}
  */
-export function evaluateMarketShipping(offer, marketCode) {
+export function evaluateMarketShipping(offer, marketCode, now = Date.now()) {
   const market = getMarket(marketCode);
+  // Wave 10T — Amazon Local Delivery First. Every Amazon offer goes through the
+  // single central policy: the local marketplace (amazon.nl in NL, amazon.de in
+  // DE) is deliverable by default, an explicit refusal blocks that market, and
+  // cross-border delivery still needs separate recorded proof. eBay keeps its
+  // own delivery proof rules below unchanged.
+  if (offer && typeof offer === 'object' && isAmazonMarketplace(offer.marketplace)) {
+    const amazon = evaluateAmazonLocalDelivery(offer, market.code, now);
+    return {
+      market: market.code,
+      status: amazon.confirmed
+        ? MARKET_SHIPPING_STATUS.CONFIRMED
+        : (amazon.refused ? MARKET_SHIPPING_STATUS.DOES_NOT_SHIP : MARKET_SHIPPING_STATUS.NEEDS_EVIDENCE),
+      confirmed: amazon.confirmed,
+      reason: amazon.reason,
+      evidence_at: amazon.evidence_at,
+      fields: [amazon.basis, amazon.local_marketplace ? 'local_marketplace' : 'cross_border'].filter(Boolean),
+      basis: amazon.basis,
+      local_marketplace: amazon.local_marketplace,
+      local_marketplace_default: amazon.local_marketplace_default,
+      policy_version: amazon.policy_version
+    };
+  }
   const fact = readMarketShippingFact(offer, marketCode);
   const statusValues = market.shipping.rejectedStatusValues;
 
@@ -343,7 +367,13 @@ export function partitionOffersForMarket(offers, marketCode) {
     }
     const evaluation = evaluateMarketShipping(offer, marketCode);
     if (evaluation.confirmed) {
-      direct.push({ ...offer, market_shipping_status: evaluation.status, market_shipping_evaluated: marketCode });
+      direct.push({
+        ...offer,
+        market_shipping_status: evaluation.status,
+        market_shipping_evaluated: marketCode,
+        delivery_basis: evaluation.basis || null,
+        local_marketplace_default: evaluation.local_marketplace_default === true
+      });
     } else if (evaluation.status === MARKET_SHIPPING_STATUS.NEEDS_EVIDENCE) {
       needsEvidence.push({ offer, evaluation });
     } else {

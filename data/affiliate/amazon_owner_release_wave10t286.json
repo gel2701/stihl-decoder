@@ -1,0 +1,1220 @@
+{
+  "schema_version": "1.0.0",
+  "phase": "WAVE10T",
+  "approval_id": "WAVE10T-OWNER-RELEASE-2026-12-27-R286",
+  "released_by": "Wave 10T — Amazon Mass Activation & German Delivery Recovery",
+  "released_at": "2026-12-27T12:36:36.262Z",
+  "instruction": "Bounded owner release of max 15 candidates from the full evidence archive under the owner policy Amazon Local Delivery First (LOCAL_MARKETPLACE_DEFAULT). Every candidate is re-evaluated by the central evaluateAmazonCandidate() and runReleasedActivation() at apply time; full archive source fields are preserved.",
+  "policy": "AMAZON_LOCAL_DELIVERY_FIRST_LOCAL_MARKETPLACE_DEFAULT",
+  "delivery_policy_version": "WAVE10T-LOCAL-MARKETPLACE-FIRST-2026-12-27",
+  "evidence_rules_version": "PHASE116-2026-12-14",
+  "matching_policy_version": "WAVE10R-PRACTICAL-MATCHING-V2",
+  "max_candidates": 15,
+  "selection_summary": {
+    "candidates": 15,
+    "categories": {
+      "EXTRA_OFFER": 15
+    }
+  },
+  "candidates": [
+    {
+      "part_number": "11231412200",
+      "asin": "B074Z4CTS2",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "Vergaser Dichtung Ansaugschlauch Kraftstofffilterleitung passend für STIHL Kettensäge 021 023 025 MS210 MS230 MS250",
+      "brand": "",
+      "brand_source": null,
+      "brand_evidence_status": "STORE_NAME_ONLY",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "11231412200",
+      "searched_part_number": "11231412200",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "Van het merk HAISHINE Toegewijd aan hoogwaardige reserveonderdelen, zodat je machine goed werkt Haishine is een winkel voor reserveonderdelen voor grasmaaiers, kettingzagen, carburateurs, bougies, luchtfilters en meer. We hebben een volledig assortiment producten en verschillende soorten onderdelen. Wij zijn gespecialiseerd in accessoires voor tuingereedschap en bedienen onze klanten van harte Voorzie klanten van hoogwaardige onderdelen en streeft ernaar om je betrouwbare merkleverancier te worden. Wie zijn wij Wij zijn gespecialiseerd in accessoires voor tuingereedschap en dienen onze klanten van harte zodat hun grasmaaiers, kettingzagen, generatoren, trimmer en meer weer als nieuw lopen. Waarom kiezen voor Haishine Store: Onze producten bestaan uit hoogwaardige materialen, die duurzaam z",
+      "bullets": [
+        "➤【Kompatibel】 Kompatibel für STIHL 021 023 025 MS210 MS230 MS250 Kettensäge.",
+        "➤【OEM-Ersatz】 Ersetzen für Walbro WT 286,1123 141 2200",
+        "➤【Paket Enthält】1 x Vergaser mit Dichtungen + 1 x Ansaugkrümmer + 1 x Schalldämpferdichtung + 1 x Kraftstoffleitung + 1 x Kraftstofffilter + 1 x Ölleitung + 1 x Ölfilter.",
+        "➤【Hochwertige Materialien】Unsere Ersatzteilsets werden aus hochwertigen Materialien gefertigt und garantieren so Langlebigkeit und eine lange Lebensdauer. Diese Ersatzteile sind zuverlässig, stabil und äußerst vertrauenswürdig.",
+        "➤【Kundendienst】Willkommen, uns vor oder nach Ihrem Kauf zu kontaktieren. Unser herzlicher und verantwortungsvoller Kundenservice ist immer für Sie da."
+      ],
+      "checked_at": "2026-11-18T17:13:31.984Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "€ 6,99 bezorging zondag, 22 november. Bestel binnen 5 u 46 m | € 6,99 bezorging zondag, 22 november. Bestel binnen 5 u 46 m | Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-18T17:13:31.984Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B074Z4CTS2",
+      "shipping_checked_at": "2026-11-18T17:13:31.984Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase92",
+      "archive_path": "output/phase92/product_checks_amazon_de.json",
+      "independent_evidence_url": null,
+      "independent_evidence_title": null,
+      "independent_evidence_checked_at": null,
+      "independent_evidence_scope": null,
+      "priority": 6,
+      "shipping_evidence_description": "€ 6,99 bezorging zondag, 22 november. Bestel binnen 5 u 46 m | € 6,99 bezorging zondag, 22 november. Bestel binnen 5 u 46 m | Bezorgen in Nederland",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase92",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-18T17:13:31.984Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase92/product_checks_amazon_de.json",
+            "checked_at": "2026-11-18T17:13:31.984Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€ 6,99 bezorging zondag, 22 november. Bestel binnen 5 u 46 m | € 6,99 bezorging zondag, 22 november. Bestel binnen 5 u 46 m | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "listing_observed_at": "2026-11-18T17:13:31.984Z",
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Spruitstuk (part number in bullets)"
+    },
+    {
+      "part_number": "40067102126",
+      "asin": "B0D7W58FR6",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "Autocut C6-2 Maaikop voor Stihl bosmaaier, JRISBO draadkop, reserveonderdeel compatibel met STIHL FS38 FS40 FS45 FS50 FSE60 FSE71 FSE81 FSA60R FSA86R KM56 KM94 KM111 bosmaaier",
+      "brand": "Jrisbo",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "40067102126",
+      "searched_part_number": "40067102126",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "AutoCut C6-2 Vervanging voor STIHL FS 38, FS 40, FS 45, FS 46, FS 50, FSE 60, FSE 71, FSE 81",
+      "bullets": [
+        "Specificaties: vervanging voor Stihl Autocut C6-2 maaikop. Diameter van de maaidraad: 2,0 mm en 2,4 mm. OEM-onderdeelnr. 40067102126.",
+        "Geschikt voor: Maaikop voor STIHL FS 38, FS 40, FS 45, FS 50, FSE 60, FSE 71, FSE 81, FSA 60 R, FSA 86 R, FSB-KM (KM 56 R, KM 94 R, KM 111 R), enz.",
+        "Vereenvoudigde bediening: bij het maaien tik je gewoon op de C6-2-kop en de nylondraad wordt automatisch aangepast, wat tot een snel en probleemloos proces leidt.",
+        "Vooraf geïnstalleerde maaidraad: wordt geleverd met vooraf geïnstalleerde nylondraad voor direct gebruik. En je kunt de maaidraad gebruiken om te vervangen, geen demontage nodig.",
+        "Praktisch design: ideaal voor verschillende maai- en trimwerkzaamheden. Praktische C 6-2 dubbeldraads maaikop voor bosmaaiers en bosmaaier, draagt bij aan de verbetering van de efficiëntie."
+      ],
+      "checked_at": "2026-11-18T17:12:48.007Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "€ 6,99 bezorging zondag, 22 november Of snelste bezorging morgen, 19 november. Bestel binnen 5 u 2 m | € 6,99 bezorging zondag, 22 november Of snelste bezorging morgen, 19 november. Bestel binnen 5 u 2 m | Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-18T17:12:48.007Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B0D7W58FR6",
+      "shipping_checked_at": "2026-11-18T17:12:48.007Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase92",
+      "archive_path": "output/phase92/product_checks_amazon_de.json",
+      "independent_evidence_url": "https://www.gardenhirespares.co.uk/5894-genuine-stihl-stop-rod-pin-for-brushcutters.html",
+      "independent_evidence_title": "GHS_STIHL_PRIMARY",
+      "independent_evidence_checked_at": "2026-10-30T21:03:52.413Z",
+      "independent_evidence_scope": "PART_ONLY",
+      "priority": 6,
+      "shipping_evidence_description": "€ 6,99 bezorging zondag, 22 november Of snelste bezorging morgen, 19 november. Bestel binnen 5 u 2 m | € 6,99 bezorging zondag, 22 november Of snelste bezorging morgen, 19 november. Bestel binnen 5 u 2 m | Bezorgen in Nederland",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase92",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-18T17:12:48.007Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase92/product_checks_amazon_de.json",
+            "checked_at": "2026-11-18T17:12:48.007Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€ 6,99 bezorging zondag, 22 november Of snelste bezorging morgen, 19 november. Bestel binnen 5 u 2 m | € 6,99 bezorging zondag, 22 november Of snelste bezorging morgen, 19 november. Bestel binnen 5 u 2 m | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "listing_observed_at": "2026-11-18T17:12:48.007Z",
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — AutoCut C6-2- 2.0 mm Maaikop (part number in bullets)"
+    },
+    {
+      "part_number": "11220292301",
+      "asin": "B0HJZ8VPT9",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "5-teiliger Zylinderdichtungssatz für Stihl für Ms660 Ms650",
+      "brand": "CCXOZSR",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "11220292301",
+      "searched_part_number": "11220292301",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "Für MS660 MS650 MS640 066 064 Kettensägenteil Ersetzen durch 1122 029 2301 Packungsinhalt: 5 x Zylinderdichtung",
+      "bullets": [
+        "Gute Textur und lange Lebensdauer.",
+        "Sorgen Sie für Praktikabilität und Haltbarkeit",
+        "Einfache Montage und gute Verarbeitung",
+        "Einfache Bedienung und gute Leistung",
+        "Kann ein direkter Ersatz für alte oder beschädigte Produkte sein"
+      ],
+      "checked_at": "2026-11-18T17:12:38.054Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "€5 bezorging 3 - 19 december. Gegevens | €5 bezorging 3 - 19 december. Gegevens | Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-18T17:12:38.054Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B0HJZ8VPT9",
+      "shipping_checked_at": "2026-11-18T17:12:38.054Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase92",
+      "archive_path": "output/phase92/product_checks_amazon_de.json",
+      "independent_evidence_url": "https://www.gardenhirespares.co.uk/st1122-029-2301-genuine-stihl-ms650-ms660-0-5mm-cylinder-gasket-1122-029-2301.html",
+      "independent_evidence_title": "GHS_STIHL_PRIMARY",
+      "independent_evidence_checked_at": "2026-10-30T23:20:00.000Z",
+      "independent_evidence_scope": "PART_ONLY",
+      "priority": 6,
+      "shipping_evidence_description": "€5 bezorging 3 - 19 december. Gegevens | €5 bezorging 3 - 19 december. Gegevens | Bezorgen in Nederland",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase92",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-18T17:12:38.054Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase92/product_checks_amazon_de.json",
+            "checked_at": "2026-11-18T17:12:38.054Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€5 bezorging 3 - 19 december. Gegevens | €5 bezorging 3 - 19 december. Gegevens | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "listing_observed_at": "2026-11-18T17:12:38.054Z",
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Cilinderpakking 0.5 mm (part number in description)"
+    },
+    {
+      "part_number": "11180343001",
+      "asin": "B0HRJ6RTDP",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "10 Teile/los Kolbenringe Kit Fit for Stihl 028 029 034 MS191 MS290 BR400 SR400 Kettensäge Gebläse 46mm X 1,5mm",
+      "brand": "MLIBJHGYG",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "11180343001",
+      "searched_part_number": "11180343001",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "Verpackungsmenge: 1 Satz",
+      "bullets": [
+        "OEM 1118 034 3001, 11180343001, 503 28 90-14, 503289014"
+      ],
+      "checked_at": "2026-11-18T17:11:31.543Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "GRATIS bezorging 14 - 21 december. Gegevens | GRATIS bezorging 14 - 21 december. Gegevens | Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-18T17:11:31.543Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B0HRJ6RTDP",
+      "shipping_checked_at": "2026-11-18T17:11:31.543Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase92",
+      "archive_path": "output/phase92/product_checks_amazon_de.json",
+      "independent_evidence_url": "https://www.gardenhirespares.co.uk/z38-genuine-meteor-stihl-ms290-piston-ring-set-46mm-x-1-5mm.html",
+      "independent_evidence_title": "GHS_STIHL_PRIMARY",
+      "independent_evidence_checked_at": "2026-10-30T21:05:16.169Z",
+      "independent_evidence_scope": "PART_ONLY",
+      "priority": 6,
+      "shipping_evidence_description": "GRATIS bezorging 14 - 21 december. Gegevens | GRATIS bezorging 14 - 21 december. Gegevens | Bezorgen in Nederland",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase92",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-18T17:11:31.543Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase92/product_checks_amazon_de.json",
+            "checked_at": "2026-11-18T17:11:31.543Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "GRATIS bezorging 14 - 21 december. Gegevens | GRATIS bezorging 14 - 21 december. Gegevens | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "listing_observed_at": "2026-11-18T17:11:31.543Z",
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Zuigerveer 46 mm (part number in bullets)"
+    },
+    {
+      "part_number": "11180343001",
+      "asin": "B0HRHW4BLL",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "10 Teile/los Kolbenringe Kit Für Stihl 028 029 034 MS191 MS290 BR400 SR400 Kettensäge Gebläse 46mm X 1,5mm Teile",
+      "brand": "ZWHBJHGCYG",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "11180343001",
+      "searched_part_number": "11180343001",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "Verpackungsmenge: 1 Satz Herkunftsort: China",
+      "bullets": [
+        "OEM 1118 034 3001, 11180343001, 503 28 90-14, 503289014"
+      ],
+      "checked_at": "2026-11-18T17:11:31.212Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "GRATIS bezorging 12 - 19 december. Gegevens | GRATIS bezorging 12 - 19 december. Gegevens | Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-18T17:11:31.212Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B0HRHW4BLL",
+      "shipping_checked_at": "2026-11-18T17:11:31.212Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase92",
+      "archive_path": "output/phase92/product_checks_amazon_de.json",
+      "independent_evidence_url": "https://www.gardenhirespares.co.uk/z38-genuine-meteor-stihl-ms290-piston-ring-set-46mm-x-1-5mm.html",
+      "independent_evidence_title": "GHS_STIHL_PRIMARY",
+      "independent_evidence_checked_at": "2026-10-30T21:05:16.169Z",
+      "independent_evidence_scope": "PART_ONLY",
+      "priority": 6,
+      "shipping_evidence_description": "GRATIS bezorging 12 - 19 december. Gegevens | GRATIS bezorging 12 - 19 december. Gegevens | Bezorgen in Nederland",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase92",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-18T17:11:31.212Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase92/product_checks_amazon_de.json",
+            "checked_at": "2026-11-18T17:11:31.212Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "GRATIS bezorging 12 - 19 december. Gegevens | GRATIS bezorging 12 - 19 december. Gegevens | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "listing_observed_at": "2026-11-18T17:11:31.212Z",
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Zuigerveer 46 mm (part number in bullets)"
+    },
+    {
+      "part_number": "11181201611",
+      "asin": "B0C49BGMFC",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "Luftfilter für STIHL ST800 028 028Q 028W 028WB 028 Woodboss 028AV 028 Super Kettensäge Ersatzteile",
+      "brand": "",
+      "brand_source": null,
+      "brand_evidence_status": "STORE_NAME_ONLY",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "11181201611",
+      "searched_part_number": "11181201611",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "Merkmale: Hochwertiger Ersatz-Luftfilter. Für Stihl 028 Kettensägen. 028, 028Q, 028W, 028WB. 028 Woodboss, AV und Super. Sie müssen möglicherweise Ihre zentrale Befestigungsschraube an der 028 AV wiederverwenden. Ersetzt Stihl#s 1118 120 1610 1118-120-1615 und 1118-120-1611. Aftermarket # ST800. Lieferumfang: 1 x Luftfilter.",
+      "bullets": [
+        "Schützen Sie Ihren Motor vor Schmutz, Staub und halten Sie ihn auf hoher Leistung durch Austausch des Luftfilters.",
+        "Hergestellt aus hochwertigen Materialien, ist es langlebig, verschleißfest und kann für eine lange Zeit verwendet werden.",
+        "Die Installations- und Austauschmethode ist einfach, wodurch die alten oder beschädigten Teile direkt ersetzt werden können.",
+        "Passend für Stihl 028 ST800 028Q 028W 028AV 028WB 028 Woodboss 028AV 028 Super.",
+        "Hinweis: Bitte überprüfen Sie Ihren alten Luftfilter, da einige Modelle einen Schaumstofffilter anstatt diesen Papierkartuschentyp verwenden."
+      ],
+      "checked_at": "2026-11-18T17:10:29.614Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "€ 6,99 bezorging dinsdag, 24 november. Bestel binnen 5 u 49 m | € 6,99 bezorging dinsdag, 24 november. Bestel binnen 5 u 49 m | € 6,99 bezorging dinsdag, 24 november. Bestel binnen 5 u 49 m | € 6,99 bezorging dinsdag, 24 november. Bestel binnen 5 u 49 m | Bezorgen in Nederland | € 6,99 bezorging zondag, 22 november | € 6,99 bezorging zondag, 22 nov",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-18T17:10:29.614Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B0C49BGMFC",
+      "shipping_checked_at": "2026-11-18T17:10:29.614Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase92",
+      "archive_path": "output/phase92/product_checks_amazon_de.json",
+      "independent_evidence_url": "https://www.gardenhirespares.co.uk/st1118-120-1611-genuine-stihl-028-air-filter-1118-120-1611.html",
+      "independent_evidence_title": "GHS_STIHL_PRIMARY",
+      "independent_evidence_checked_at": "2026-10-30T23:20:00.000Z",
+      "independent_evidence_scope": "PART_ONLY",
+      "priority": 6,
+      "shipping_evidence_description": "€ 6,99 bezorging dinsdag, 24 november. Bestel binnen 5 u 49 m | € 6,99 bezorging dinsdag, 24 november. Bestel binnen 5 u 49 m | € 6,99 bezorging dinsdag, 24 november. Bestel binnen 5 u 49 m | € 6,99 bezorging dinsdag, 24 november. Bestel binnen 5 u 49 m | Bezorgen in Nederland | € 6,99 bezorging zondag, 22 november | € 6,99 bezorging zondag, 22 nov",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase92",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-18T17:10:29.614Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase92/product_checks_amazon_de.json",
+            "checked_at": "2026-11-18T17:10:29.614Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€ 6,99 bezorging dinsdag, 24 november. Bestel binnen 5 u 49 m | € 6,99 bezorging dinsdag, 24 november. Bestel binnen 5 u 49 m | € 6,99 bezorging dinsdag, 24 november. Bestel binnen 5 u 49 m | € 6,99 bezorging dinsdag, 24 november. Bestel binnen 5 u 49 m | Bezorgen in Nederland | € 6,99 bezorging zondag, 22 november | € 6,99 bezorging zondag, 22 nov"
+          }
+        ]
+      },
+      "listing_observed_at": "2026-11-18T17:10:29.614Z",
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Luchtfilter (vlies) (part number in description)"
+    },
+    {
+      "part_number": "41340071060",
+      "asin": "B07PFHLPHM",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "RB-40 carburateur reparatieset vervanging voor ZAMA RB-85 C1Q-S33 C1Q-S3ACA C1Q-S33B C1Q-S34 C1Q-S34A C1Q-S34B C1Q-S34C C1Q-S34D C1Q-S34E C1Q-S34F C1Q-S34F C1Q-S3Q-S34F 3H C1q. -S34E -S35 C1Q",
+      "brand": "QAZAKY",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "41340071060",
+      "searched_part_number": "41340071060",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "Specificaties: 100% gloednieuwe en hoogwaardige carburateur reparatieset. Vervangt het Zama-nummer: RB-40, RB-85. Vervangt onderdeelnummer: 4134-007-1060, 41340071060. Voor carburateurs uit de serie Zama C1Q. Pakket inclusief 2 sets carburateur ombouwkits. (zoals afgebeeld). Vervanging voor: BR106 BT106. FC75 FH75 FS36 FS40 FS44 FS45 FS75 FS80 FS85 FS106 FS108 FS120 FS200 FS250 FS300 FS350 FS400 FS450 HL75 HT75 Compatibel met Zama-carburateurs: C1Q-S33 C1Q-S33A C1Q-S33B C1Q-S34 C1Q-S34A C1Q-S34B C1Q-S34C C1Q-S34D C1Q-S34E C1Q-S34F C1Q-S34G C1Q-S34H C1Q-S35 C1Q-S35A C1Q-S35B C1Q-S36 C1Q-S36A C1Q-S36B C1Q-S36C C1Q-S36D C1Q-S36E C1Q-S36F C1Q-S36G C1Q-S51 C1Q-S51A C1Q-S51S C1Q-S41B C1Q-S42B C1Q-S47 C1Q-S53 C1Q-S53A C1Q-S56 C1Q-S60 C1Q-SK4 C1Q-SK5 C1Q-SK6 C1Q-SK6A C1Q-SK7",
+      "bullets": [
+        "Originele hoogwaardige, gloednieuwe \"QAZAKY\"-onderdelen, 100% getest voor verzending.",
+        "Vervang het Zama-nummer: RB-40, RB-85. Onderdeelnummer vervangen: 4134-007-1060, 41340071060.",
+        "Geschikt voor BR106 BT106 FC75 FH75 FS36 FS40 FS44 FS45 FS75 FS80 FS85 FS106 FS108 FS120 FS200 FS250 FS300 FS350 FS400 FS450 HL. 75 HT7. 5 carburateurs.",
+        "Compatibel met Zama-carburateurs: C1Q-S33 C1Q-S33A C1Q-S33B C1Q-S34 C1Q-S34A C1Q-S34B C1Q-S34C C1Q-S34D C1Q-S34E C1Q-S34F C1Q-S34G C1Q-S34H C1Q-S34H Q-S35 C1Q-S35 Een C1Q- C1 Q-S53A C1Q -S56 C1Q-S60 C1Q-SK4 C1Q-SK5 C1Q-SK6 C1Q-SK6A C1Q-SK7.",
+        "Klantenservice: onze moderne fabriek heeft tien jaar uitstekende technologische ervaring. Hoogwaardige producten, streng kwaliteitscontrolesysteem. Als je problemen hebt, neem dan contact met ons op via een Amazon-bericht."
+      ],
+      "checked_at": "2026-11-18T17:10:02.197Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "€ 2,98 bezorging 4 - 8 december. Gegevens | € 2,98 bezorging 4 - 8 december. Gegevens | Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-18T17:10:02.197Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B07PFHLPHM",
+      "shipping_checked_at": "2026-11-18T17:10:02.197Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase92",
+      "archive_path": "output/phase92/product_checks_amazon_de.json",
+      "independent_evidence_url": null,
+      "independent_evidence_title": null,
+      "independent_evidence_checked_at": null,
+      "independent_evidence_scope": null,
+      "priority": 6,
+      "shipping_evidence_description": "€ 2,98 bezorging 4 - 8 december. Gegevens | € 2,98 bezorging 4 - 8 december. Gegevens | Bezorgen in Nederland",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase92",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-18T17:10:02.197Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase92/product_checks_amazon_de.json",
+            "checked_at": "2026-11-18T17:10:02.197Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€ 2,98 bezorging 4 - 8 december. Gegevens | € 2,98 bezorging 4 - 8 december. Gegevens | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "listing_observed_at": "2026-11-18T17:10:02.197Z",
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Carburateur-revisieset (part number in description)"
+    },
+    {
+      "part_number": "41340071060",
+      "asin": "B0GRZRYYPS",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "5-teiliges Vergaser-Reparaturset Für FS106 FS108 FS120 FS200 FS250 FS300 FS350 FS400 FS450 Für Zama RB-40 RB-85 C1Q-S33 C1Q-S34 C1Q-S35 C1Q-S36",
+      "brand": "HIYXW",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "41340071060",
+      "searched_part_number": "41340071060",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "Verhindert das Eindringen von Feuchtigkeit in das Bauteilinnere. 5-teiliges Vergaser-Reparaturset für FS106 FS108 FS120 FS200 FS250 FS300 FS350 FS400 FS450 für Zama RB-40 RB-85 C1Q-S33 C1Q-S34 C1Q-S35 C1Q-S36 Für BR106 BT106 Für FS36 FS40 FS44 FS45 FS75 FS80 FS85 Für FS106 FS108 FS120 FS200 FS250 FS300 FS350 FS400 FS450 Für FH75 FC75 Für HT75 HL75 Für Zama-Vergaser: Für C1Q-S33 C1Q-S33A C1Q-S33B Für C1Q-S34 C1Q-S34A C1Q-S34B C1Q-S34C C1Q-S34D C1Q-S34E C1Q-S34F C1Q-S34G C1Q-S34H Für C1Q-S35 C1Q-S35A C1Q-S35B Für C1Q-S36 C1Q-S36A C1Q-S36B C1Q-S36C C1Q-S36D C1Q-S36E C1Q-S36F C1Q-S36G Für C1Q-S51 C1Q-S51A C1Q-S51S Für C1Q-SK4 Für C1Q-SK5 Für C1Q-SK6 C1Q-SK6A Für C1Q-SK7 Dieses Vergaserreparaturset sorgt dafür, dass Ihr Motor optimal läuft, mit verbesserter Gasannahme und Gesamtleistung. Wird f",
+      "bullets": [
+        "Vergaser-Überholungs-Reparatursatz für Zama-Nummer: RB-40 / RB-85.",
+        "Ersetzt: 4134-007-1060, 41340071060.",
+        "Paket mit 5 Vergaser-Umbausätzen (wie abgebildet).",
+        "Gleichmäßige Dicke für optimale Passung an der Dichtfläche.",
+        "Erhöht das Fahrzeuggewicht nicht und beeinträchtigt die Funktion des Bauteils nach der Montage nicht."
+      ],
+      "checked_at": "2026-11-18T17:10:02.197Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "€ 10,50 bezorging 28 november - 1 december. Gegevens | € 10,50 bezorging 28 november - 1 december. Gegevens | € 10,50 bezorging 28 november - 1 december. Gegevens | € 10,50 bezorging 28 november - 1 december. Gegevens | Bezorgen in Nederland | € 4,99 bezorging 2 - 18 december. Gegevens | € 4,99 bezorging 2 - 18 december. Gegevens | € 4,99 bezorging",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-18T17:10:02.197Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B0GRZRYYPS",
+      "shipping_checked_at": "2026-11-18T17:10:02.197Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase92",
+      "archive_path": "output/phase92/product_checks_amazon_de.json",
+      "independent_evidence_url": null,
+      "independent_evidence_title": null,
+      "independent_evidence_checked_at": null,
+      "independent_evidence_scope": null,
+      "priority": 6,
+      "shipping_evidence_description": "€ 10,50 bezorging 28 november - 1 december. Gegevens | € 10,50 bezorging 28 november - 1 december. Gegevens | € 10,50 bezorging 28 november - 1 december. Gegevens | € 10,50 bezorging 28 november - 1 december. Gegevens | Bezorgen in Nederland | € 4,99 bezorging 2 - 18 december. Gegevens | € 4,99 bezorging 2 - 18 december. Gegevens | € 4,99 bezorging",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase92",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-18T17:10:02.197Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase92/product_checks_amazon_de.json",
+            "checked_at": "2026-11-18T17:10:02.197Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€ 10,50 bezorging 28 november - 1 december. Gegevens | € 10,50 bezorging 28 november - 1 december. Gegevens | € 10,50 bezorging 28 november - 1 december. Gegevens | € 10,50 bezorging 28 november - 1 december. Gegevens | Bezorgen in Nederland | € 4,99 bezorging 2 - 18 december. Gegevens | € 4,99 bezorging 2 - 18 december. Gegevens | € 4,99 bezorging"
+          }
+        ]
+      },
+      "listing_observed_at": "2026-11-18T17:10:02.197Z",
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Carburateur-revisieset (part number in bullets)"
+    },
+    {
+      "part_number": "11400300405",
+      "asin": "B0HQ7DPFGY",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "Passend for Stihl MS362 MS362C Kettensägenzubehör",
+      "brand": "LXJBJHGLZLD",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "11400300405",
+      "searched_part_number": "11400300405",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "Herkunft: Festlandchina Verpackungsmenge: 1 Satz",
+      "bullets": [
+        "Kurbelwelle Pleuel Montage Lager Dichtung Kit Fit for Stihl MS362 MS362C Kettensäge Zubehör 1140 030 0405"
+      ],
+      "checked_at": "2026-11-18T17:09:48.660Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "GRATIS bezorging 12 - 19 december. Gegevens | GRATIS bezorging 12 - 19 december. Gegevens | Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-18T17:09:48.660Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B0HQ7DPFGY",
+      "shipping_checked_at": "2026-11-18T17:09:48.660Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase92",
+      "archive_path": "output/phase92/product_checks_amazon_de.json",
+      "independent_evidence_url": null,
+      "independent_evidence_title": null,
+      "independent_evidence_checked_at": null,
+      "independent_evidence_scope": null,
+      "priority": 6,
+      "shipping_evidence_description": "GRATIS bezorging 12 - 19 december. Gegevens | GRATIS bezorging 12 - 19 december. Gegevens | Bezorgen in Nederland",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase92",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-18T17:09:48.660Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase92/product_checks_amazon_de.json",
+            "checked_at": "2026-11-18T17:09:48.660Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "GRATIS bezorging 12 - 19 december. Gegevens | GRATIS bezorging 12 - 19 december. Gegevens | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "listing_observed_at": "2026-11-18T17:09:48.660Z",
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Krukas (part number in bullets)"
+    },
+    {
+      "part_number": "11400300405",
+      "asin": "B0HQ7BCBN4",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "Passend for Stihl MS362 MS362C Kettensägenzubehör",
+      "brand": "LXJBJHGLZLD",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "11400300405",
+      "searched_part_number": "11400300405",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "Herkunft: Festlandchina Verpackungsmenge: 1 Satz",
+      "bullets": [
+        "Kurbelwelle Pleuel Montage Lager Dichtung Kit Fit for Stihl MS362 MS362C Kettensäge Zubehör 1140 030 0405"
+      ],
+      "checked_at": "2026-11-18T17:09:48.480Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "GRATIS bezorging 12 - 19 december. Gegevens | GRATIS bezorging 12 - 19 december. Gegevens | Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-18T17:09:48.480Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B0HQ7BCBN4",
+      "shipping_checked_at": "2026-11-18T17:09:48.480Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase92",
+      "archive_path": "output/phase92/product_checks_amazon_de.json",
+      "independent_evidence_url": null,
+      "independent_evidence_title": null,
+      "independent_evidence_checked_at": null,
+      "independent_evidence_scope": null,
+      "priority": 6,
+      "shipping_evidence_description": "GRATIS bezorging 12 - 19 december. Gegevens | GRATIS bezorging 12 - 19 december. Gegevens | Bezorgen in Nederland",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase92",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-18T17:09:48.480Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase92/product_checks_amazon_de.json",
+            "checked_at": "2026-11-18T17:09:48.480Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "GRATIS bezorging 12 - 19 december. Gegevens | GRATIS bezorging 12 - 19 december. Gegevens | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "listing_observed_at": "2026-11-18T17:09:48.480Z",
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Krukas (part number in bullets)"
+    },
+    {
+      "part_number": "11287909152",
+      "asin": "B0HLHB845B",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "Ketten-Vorderradbremsgriff-Handschutz, Passend für STIHL, MS460",
+      "brand": "Pexorin",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "11287909152",
+      "searched_part_number": "11287909152",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "Holzfforma Ketten-Vorderradbremsgriff-Handschutz, kompatibel mit MS460 046 Kettensäge 1128 790 9152 Spezifische Funktion für Wartungsaufgaben: Der Austausch des Kettensägen-Handschutzes dient der Wartung von Gartengeräten. Verwenden Sie dieses Reparaturteil für den Kettensägen-Handschutz, wenn das vorhandene Teil abgenutzt, beschädigt oder fehlt, und vergleichen Sie es vor der Reparatur mit dem entfernten Teil und benachbarten Komponenten Für relevante Reparaturarbeiten vorgesehen: Wählen Sie dieses Wartungsteil für den Kettensägen-Handschutz für die Wartung von Gartengeräten. Die Wartungskomponente für den Kettensägen-Handschutz identifiziert den Teiletyp und hilft Käufern bei der Wartungsplanung, der Überprüfung des vorhandenen Artikels und der Überprüfung benachbarter Komponenten vor de",
+      "bullets": [
+        "Einrichtung: for MS460 046 Kettensäge 1128 790 9152",
+        "Spezifische Funktion für Wartungsaufgaben: Der Austausch des Kettensägen-Handschutzes dient der Wartung von Gartengeräten. Verwenden Sie dieses Reparaturteil für den Kettensägen-Handschutz, wenn das vorhandene Teil abgenutzt, beschädigt oder fehlt, und vergleichen Sie es vor der Reparatur mit dem entfernten Teil und benachbarten Komponenten",
+        "Für relevante Reparaturarbeiten vorgesehen: Wählen Sie dieses Wartungsteil für den Kettensägen-Handschutz für die Wartung von Gartengeräten. Die Wartungskomponente für den Kettensägen-Handschutz identifiziert den Teiletyp und hilft Käufern bei der Wartungsplanung, der Überprüfung des vorhandenen Artikels und der Überprüfung benachbarter Komponenten vor der Bestellung",
+        "Erwägen Sie den Austausch nach Komponentenverschleiß: Erwägen Sie den Austausch dieser Kettensägen-Handschutzkomponente bei der Wartung von Gartengeräten. Dieses Reparaturteil für den Kettensägen-Handschutz hält den Reparaturzweck klar, während Käufer das alte Teil, seinen Standort, seine Ausrichtung und die umgebenden Komponenten überprüfen",
+        "Vergleichen Sie die Passungsdetails vor dem Einbau: Bevor Sie das Montageteil für den Kettensägen-Handschutz bestellen, vergleichen Sie den vorhandenen Artikel mit diesem Ersatzteil für den Kettensägen-Handschutz. Überprüfen Sie Form, Verbindungspunkte, Montageposition, Ausrichtung und Installationsschnittstelle, da die Anwendungen variieren können"
+      ],
+      "checked_at": "2026-11-18T17:09:07.616Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "€ 3,99 bezorging 8 - 11 december. Gegevens | € 3,99 bezorging 8 - 11 december. Gegevens | Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-18T17:09:07.616Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B0HLHB845B",
+      "shipping_checked_at": "2026-11-18T17:09:07.616Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase92",
+      "archive_path": "output/phase92/product_checks_amazon_de.json",
+      "independent_evidence_url": "https://www.gardenhirespares.co.uk/st1128-790-9152-genuine-stihl-ms460-ms461-chain-brake-handle-1128-790-9152.html",
+      "independent_evidence_title": "GHS_STIHL_PRIMARY",
+      "independent_evidence_checked_at": "2026-10-30T23:20:00.000Z",
+      "independent_evidence_scope": "PART_ONLY",
+      "priority": 6,
+      "shipping_evidence_description": "€ 3,99 bezorging 8 - 11 december. Gegevens | € 3,99 bezorging 8 - 11 december. Gegevens | Bezorgen in Nederland",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase92",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-18T17:09:07.616Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase92/product_checks_amazon_de.json",
+            "checked_at": "2026-11-18T17:09:07.616Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€ 3,99 bezorging 8 - 11 december. Gegevens | € 3,99 bezorging 8 - 11 december. Gegevens | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "listing_observed_at": "2026-11-18T17:09:07.616Z",
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Handbescherming (part number in description)"
+    },
+    {
+      "part_number": "11287909152",
+      "asin": "B0HN699PVX",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "Ketten-Vorderradbremsgriff-Handschutz, Passend für STIHL, MS460",
+      "brand": "Qklyxr",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "11287909152",
+      "searched_part_number": "11287909152",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "Holzfforma Ketten-Vorderradbremsgriff-Handschutz, kompatibel mit MS460 046 Kettensäge 1128 790 9152 Schützt den vorderen Handbereich: Ein Kettensägen-Handschutz bildet die Barriere vor dem vorderen Griff und funktioniert neben der entworfenen Steuerungsanordnung der Säge. Ersetzen Sie einen gerissenen oder fehlenden Schutz, bevor Sie das Werkzeug wieder in Betrieb nehmen, und stellen Sie sicher, dass das Teil den Kettenbremsmechanismus nicht behindert. Überprüfen Sie die Unterstützt die Inspektion nach einem Aufprall. Sorgfältig: Wenn eine Kettensäge fallen gelassen wurde oder der Frontschutz getroffen wurde, überprüfen Sie den Schutz, den Griff und das Bremsgestänge auf sichtbare Schäden. Ein Ersatzhandschutz sollte nur dann angebracht werden, wenn seine Kontur und Befestigungspunkte mit",
+      "bullets": [
+        "Einrichtung: for MS460 046 Kettensäge 1128 790 9152",
+        "Schützt den vorderen Handbereich: Ein Kettensägen-Handschutz bildet die Barriere vor dem vorderen Griff und funktioniert neben der entworfenen Steuerungsanordnung der Säge. Ersetzen Sie einen gerissenen oder fehlenden Schutz, bevor Sie das Werkzeug wieder in Betrieb nehmen, und stellen Sie sicher, dass das Teil den Kettenbremsmechanismus nicht behindert. Überprüfen Sie die",
+        "Unterstützt die Inspektion nach einem Aufprall. Sorgfältig: Wenn eine Kettensäge fallen gelassen wurde oder der Frontschutz getroffen wurde, überprüfen Sie den Schutz, den Griff und das Bremsgestänge auf sichtbare Schäden. Ein Ersatzhandschutz sollte nur dann angebracht werden, wenn seine Kontur und Befestigungspunkte mit der vorhandenen Baugruppe der Säge übereinstimmen",
+        "Erneuert eine beschädigte Schutzplatte: Ein gespaltener oder verformter Handschutz sitzt möglicherweise nicht mehr richtig um den vorderen Griff. Durch den Austausch der betroffenen Platte wird die Schutzkomponente erneuert, die gesamte Säge wird jedoch nicht zertifiziert und es ersetzt auch nicht die Überprüfung der Kettenbremse, des Griffs und der zugehörigen Bedienelemente. Überprüfen Sie die",
+        "Prüfen Sie das Spiel des Bremsgestänges sorgfältig: Vergleichen Sie vor der Bestellung eines vorderen Handschutzes der Kettensäge die Befestigungslöcher, die Schutzkontur, die Griffverbindung und das Spiel um das Kettenbremsgestänge. Der Schutz muss für jeweiligen Sägelayout passen und sich mit dem vorgesehenen Mechanismus bewegen, ohne dass dies zu Einschränkungen führt"
+      ],
+      "checked_at": "2026-11-18T17:09:07.076Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "€3 bezorging 3 - 19 december. Gegevens | €3 bezorging 3 - 19 december. Gegevens | Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-18T17:09:07.076Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B0HN699PVX",
+      "shipping_checked_at": "2026-11-18T17:09:07.076Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase92",
+      "archive_path": "output/phase92/product_checks_amazon_de.json",
+      "independent_evidence_url": "https://www.gardenhirespares.co.uk/st1128-790-9152-genuine-stihl-ms460-ms461-chain-brake-handle-1128-790-9152.html",
+      "independent_evidence_title": "GHS_STIHL_PRIMARY",
+      "independent_evidence_checked_at": "2026-10-30T23:20:00.000Z",
+      "independent_evidence_scope": "PART_ONLY",
+      "priority": 6,
+      "shipping_evidence_description": "€3 bezorging 3 - 19 december. Gegevens | €3 bezorging 3 - 19 december. Gegevens | Bezorgen in Nederland",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase92",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-18T17:09:07.076Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase92/product_checks_amazon_de.json",
+            "checked_at": "2026-11-18T17:09:07.076Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€3 bezorging 3 - 19 december. Gegevens | €3 bezorging 3 - 19 december. Gegevens | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "listing_observed_at": "2026-11-18T17:09:07.076Z",
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Handbescherming (part number in description)"
+    },
+    {
+      "part_number": "11287909152",
+      "asin": "B0HN669F8Q",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "Handschutz Kette Vorderradbremse Griffhebel, Passend für STIHL",
+      "brand": "Qklyxr",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "11287909152",
+      "searched_part_number": "11287909152",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "Einrichtung: for MS460 046 1128 790 9152 Schützt den vorderen Handbereich: Ein Kettensägen-Handschutz bildet die Barriere vor dem vorderen Griff und funktioniert neben der entworfenen Steuerungsanordnung der Säge. Ersetzen Sie einen gerissenen oder fehlenden Schutz, bevor Sie das Werkzeug wieder in Betrieb nehmen, und stellen Sie sicher, dass das Teil den Kettenbremsmechanismus nicht behindert. Überprüfen Sie die Unterstützt die Inspektion nach einem Aufprall. Sorgfältig: Wenn eine Kettensäge fallen gelassen wurde oder der Frontschutz getroffen wurde, überprüfen Sie den Schutz, den Griff und das Bremsgestänge auf sichtbare Schäden. Ein Ersatzhandschutz sollte nur dann angebracht werden, wenn seine Kontur und Befestigungspunkte mit der vorhandenen Baugruppe der Säge übereinstimmen Erneuert",
+      "bullets": [
+        "Einrichtung: for MS460 046 1128 790 9152",
+        "Schützt den vorderen Handbereich: Ein Kettensägen-Handschutz bildet die Barriere vor dem vorderen Griff und funktioniert neben der entworfenen Steuerungsanordnung der Säge. Ersetzen Sie einen gerissenen oder fehlenden Schutz, bevor Sie das Werkzeug wieder in Betrieb nehmen, und stellen Sie sicher, dass das Teil den Kettenbremsmechanismus nicht behindert. Überprüfen Sie die",
+        "Unterstützt die Inspektion nach einem Aufprall. Sorgfältig: Wenn eine Kettensäge fallen gelassen wurde oder der Frontschutz getroffen wurde, überprüfen Sie den Schutz, den Griff und das Bremsgestänge auf sichtbare Schäden. Ein Ersatzhandschutz sollte nur dann angebracht werden, wenn seine Kontur und Befestigungspunkte mit der vorhandenen Baugruppe der Säge übereinstimmen",
+        "Erneuert eine beschädigte Schutzplatte: Ein gespaltener oder verformter Handschutz sitzt möglicherweise nicht mehr richtig um den vorderen Griff. Durch den Austausch der betroffenen Platte wird die Schutzkomponente erneuert, die gesamte Säge wird jedoch nicht zertifiziert und es ersetzt auch nicht die Überprüfung der Kettenbremse, des Griffs und der zugehörigen Bedienelemente. Überprüfen Sie die",
+        "Prüfen Sie das Spiel des Bremsgestänges sorgfältig: Vergleichen Sie vor der Bestellung eines vorderen Handschutzes der Kettensäge die Befestigungslöcher, die Schutzkontur, die Griffverbindung und das Spiel um das Kettenbremsgestänge. Der Schutz muss für jeweiligen Sägelayout passen und sich mit dem vorgesehenen Mechanismus bewegen, ohne dass dies zu Einschränkungen führt"
+      ],
+      "checked_at": "2026-11-18T17:09:06.730Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "€3 bezorging 3 - 19 december. Gegevens | €3 bezorging 3 - 19 december. Gegevens | Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-18T17:09:06.730Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B0HN669F8Q",
+      "shipping_checked_at": "2026-11-18T17:09:06.730Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase92",
+      "archive_path": "output/phase92/product_checks_amazon_de.json",
+      "independent_evidence_url": "https://www.gardenhirespares.co.uk/st1128-790-9152-genuine-stihl-ms460-ms461-chain-brake-handle-1128-790-9152.html",
+      "independent_evidence_title": "GHS_STIHL_PRIMARY",
+      "independent_evidence_checked_at": "2026-10-30T23:20:00.000Z",
+      "independent_evidence_scope": "PART_ONLY",
+      "priority": 6,
+      "shipping_evidence_description": "€3 bezorging 3 - 19 december. Gegevens | €3 bezorging 3 - 19 december. Gegevens | Bezorgen in Nederland",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase92",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-18T17:09:06.730Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase92/product_checks_amazon_de.json",
+            "checked_at": "2026-11-18T17:09:06.730Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€3 bezorging 3 - 19 december. Gegevens | €3 bezorging 3 - 19 december. Gegevens | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "listing_observed_at": "2026-11-18T17:09:06.730Z",
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Handbescherming (part number in description)"
+    },
+    {
+      "part_number": "11287909152",
+      "asin": "B0HRVWJQFQ",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "Ketten-Vorderradbremsgriff-Handschutz, Passend für STIHL, MS460",
+      "brand": "Vectzeta",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "11287909152",
+      "searched_part_number": "11287909152",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "Holzfforma Ketten-Vorderradbremsgriff-Handschutz, kompatibel mit MS460 046 Kettensäge 1128 790 9152 Halten Sie die beabsichtigte Rolle präsent: Ein vorderer Handschutz der Kettensäge wird verwendet, um die vordere Handbarriere an der angegebenen Position der Kettensäge zu bilden. Der Kettensägen-Handschutz gehört zur angegebenen Anordnung und verleiht der Reparatur eine Komponente mit der vorgesehenen Rolle, wenn das vorhandene Teil ersetzt werden muss Bedenken Sie, was während des Gebrauchs passiert: Nutzen Sie den Austausch eines beschädigten vorderen Handschutzes als Gelegenheit, den Ersatzhandschutz der Kettensäge zu untersuchen, wenn die Baugruppe nicht mehr vollständig erscheint. Erwägen Sie einen Kettensägen-Frontschutz für die betroffene Stelle, nachdem Sie das betroffene Teil iden",
+      "bullets": [
+        "Einrichtung: for MS460 046 Kettensäge 1128 790 9152",
+        "Halten Sie die beabsichtigte Rolle präsent: Ein vorderer Handschutz der Kettensäge wird verwendet, um die vordere Handbarriere an der angegebenen Position der Kettensäge zu bilden. Der Kettensägen-Handschutz gehört zur angegebenen Anordnung und verleiht der Reparatur eine Komponente mit der vorgesehenen Rolle, wenn das vorhandene Teil ersetzt werden muss",
+        "Bedenken Sie, was während des Gebrauchs passiert: Nutzen Sie den Austausch eines beschädigten vorderen Handschutzes als Gelegenheit, den Ersatzhandschutz der Kettensäge zu untersuchen, wenn die Baugruppe nicht mehr vollständig erscheint. Erwägen Sie einen Kettensägen-Frontschutz für die betroffene Stelle, nachdem Sie das betroffene Teil identifiziert und den Zustand der angrenzenden Komponenten überprüft haben",
+        "Überprüfen Sie den Schaden, bevor Sie Teile austauschen: Sichtbare Schäden oder ein fehlender Abschnitt können eine Untersuchung des Kettensägen-Griffschutzes veranlassen. Überprüfen Sie den vorderen Kettensägenhandschutz und die ihn umgebenden Teile und unterscheiden Sie Schäden an diesem Teil von einem Problem an anderer Stelle in der Baugruppe, bevor Sie die für die Reparatur erforderliche Komponente auswählen",
+        "Überprüfen Sie vor der Auswahl die Form: Überprüfen Sie bei der Auswahl eines Ersatzhandschutzes für die Kettensäge den Umriss des Schutzes und den Abstand für vorderen Griff. Die Motorsägenschutzplatte muss der vorgesehenen Position und Aufnahmeanordnung entsprechen. Vergleichen Sie daher vor der Reparatur die vorliegenden Anwendungsdetails mit dem vorhandenen Bauteil"
+      ],
+      "checked_at": "2026-11-18T17:09:05.002Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "€3 bezorging 3 - 19 december. Gegevens | €3 bezorging 3 - 19 december. Gegevens | Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-18T17:09:05.002Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B0HRVWJQFQ",
+      "shipping_checked_at": "2026-11-18T17:09:05.002Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase92",
+      "archive_path": "output/phase92/product_checks_amazon_de.json",
+      "independent_evidence_url": "https://www.gardenhirespares.co.uk/st1128-790-9152-genuine-stihl-ms460-ms461-chain-brake-handle-1128-790-9152.html",
+      "independent_evidence_title": "GHS_STIHL_PRIMARY",
+      "independent_evidence_checked_at": "2026-10-30T23:20:00.000Z",
+      "independent_evidence_scope": "PART_ONLY",
+      "priority": 6,
+      "shipping_evidence_description": "€3 bezorging 3 - 19 december. Gegevens | €3 bezorging 3 - 19 december. Gegevens | Bezorgen in Nederland",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase92",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-18T17:09:05.002Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase92/product_checks_amazon_de.json",
+            "checked_at": "2026-11-18T17:09:05.002Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€3 bezorging 3 - 19 december. Gegevens | €3 bezorging 3 - 19 december. Gegevens | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "listing_observed_at": "2026-11-18T17:09:05.002Z",
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Handbescherming (part number in description)"
+    },
+    {
+      "part_number": "11287909152",
+      "asin": "B0HRVLKQHH",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "Handschutz Kette Vorderradbremse Griffhebel, Passend für STIHL",
+      "brand": "Vectzeta",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "11287909152",
+      "searched_part_number": "11287909152",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "Einrichtung: for MS460 046 1128 790 9152 Halten Sie die beabsichtigte Rolle präsent: Ein vorderer Handschutz der Kettensäge wird verwendet, um die vordere Handbarriere an der angegebenen Position der Kettensäge zu bilden. Der Kettensägen-Handschutz gehört zur angegebenen Anordnung und verleiht der Reparatur eine Komponente mit der vorgesehenen Rolle, wenn das vorhandene Teil ersetzt werden muss Bedenken Sie, was während des Gebrauchs passiert: Nutzen Sie den Austausch eines beschädigten vorderen Handschutzes als Gelegenheit, den Ersatzhandschutz der Kettensäge zu untersuchen, wenn die Baugruppe nicht mehr vollständig erscheint. Erwägen Sie einen Kettensägen-Frontschutz für die betroffene Stelle, nachdem Sie das betroffene Teil identifiziert und den Zustand der angrenzenden Komponenten über",
+      "bullets": [
+        "Einrichtung: for MS460 046 1128 790 9152",
+        "Halten Sie die beabsichtigte Rolle präsent: Ein vorderer Handschutz der Kettensäge wird verwendet, um die vordere Handbarriere an der angegebenen Position der Kettensäge zu bilden. Der Kettensägen-Handschutz gehört zur angegebenen Anordnung und verleiht der Reparatur eine Komponente mit der vorgesehenen Rolle, wenn das vorhandene Teil ersetzt werden muss",
+        "Bedenken Sie, was während des Gebrauchs passiert: Nutzen Sie den Austausch eines beschädigten vorderen Handschutzes als Gelegenheit, den Ersatzhandschutz der Kettensäge zu untersuchen, wenn die Baugruppe nicht mehr vollständig erscheint. Erwägen Sie einen Kettensägen-Frontschutz für die betroffene Stelle, nachdem Sie das betroffene Teil identifiziert und den Zustand der angrenzenden Komponenten überprüft haben",
+        "Überprüfen Sie den Schaden, bevor Sie Teile austauschen: Sichtbare Schäden oder ein fehlender Abschnitt können eine Untersuchung des Kettensägen-Griffschutzes veranlassen. Überprüfen Sie den vorderen Kettensägenhandschutz und die ihn umgebenden Teile und unterscheiden Sie Schäden an diesem Teil von einem Problem an anderer Stelle in der Baugruppe, bevor Sie die für die Reparatur erforderliche Komponente auswählen",
+        "Überprüfen Sie vor der Auswahl die Form: Überprüfen Sie bei der Auswahl eines Ersatzhandschutzes für die Kettensäge den Umriss des Schutzes und den Abstand für vorderen Griff. Die Motorsägenschutzplatte muss der vorgesehenen Position und Aufnahmeanordnung entsprechen. Vergleichen Sie daher vor der Reparatur die vorliegenden Anwendungsdetails mit dem vorhandenen Bauteil"
+      ],
+      "checked_at": "2026-11-18T17:09:04.117Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "€3 bezorging 3 - 19 december. Gegevens | €3 bezorging 3 - 19 december. Gegevens | Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-18T17:09:04.117Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B0HRVLKQHH",
+      "shipping_checked_at": "2026-11-18T17:09:04.117Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase92",
+      "archive_path": "output/phase92/product_checks_amazon_de.json",
+      "independent_evidence_url": "https://www.gardenhirespares.co.uk/st1128-790-9152-genuine-stihl-ms460-ms461-chain-brake-handle-1128-790-9152.html",
+      "independent_evidence_title": "GHS_STIHL_PRIMARY",
+      "independent_evidence_checked_at": "2026-10-30T23:20:00.000Z",
+      "independent_evidence_scope": "PART_ONLY",
+      "priority": 6,
+      "shipping_evidence_description": "€3 bezorging 3 - 19 december. Gegevens | €3 bezorging 3 - 19 december. Gegevens | Bezorgen in Nederland",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase92",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-18T17:09:04.117Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase92/product_checks_amazon_de.json",
+            "checked_at": "2026-11-18T17:09:04.117Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€3 bezorging 3 - 19 december. Gegevens | €3 bezorging 3 - 19 december. Gegevens | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "listing_observed_at": "2026-11-18T17:09:04.117Z",
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Handbescherming (part number in description)"
+    }
+  ]
+}

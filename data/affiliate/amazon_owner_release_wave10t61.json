@@ -1,0 +1,1300 @@
+{
+  "schema_version": "1.0.0",
+  "phase": "WAVE10T",
+  "approval_id": "WAVE10T-OWNER-RELEASE-2026-12-27-R61",
+  "released_by": "Wave 10T — Amazon Mass Activation & German Delivery Recovery",
+  "released_at": "2026-12-27T12:36:36.262Z",
+  "instruction": "Bounded owner release of max 15 candidates from the full evidence archive under the owner policy Amazon Local Delivery First (LOCAL_MARKETPLACE_DEFAULT). Every candidate is re-evaluated by the central evaluateAmazonCandidate() and runReleasedActivation() at apply time; full archive source fields are preserved.",
+  "policy": "AMAZON_LOCAL_DELIVERY_FIRST_LOCAL_MARKETPLACE_DEFAULT",
+  "delivery_policy_version": "WAVE10T-LOCAL-MARKETPLACE-FIRST-2026-12-27",
+  "evidence_rules_version": "PHASE116-2026-12-14",
+  "matching_policy_version": "WAVE10R-PRACTICAL-MATCHING-V2",
+  "max_candidates": 15,
+  "selection_summary": {
+    "candidates": 15,
+    "categories": {
+      "EXTRA_OFFER": 15
+    }
+  },
+  "candidates": [
+    {
+      "part_number": "41193500800",
+      "asin": "B0H2BXVLHB",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "Kraftstofftank-Baugruppe für FS160 FS220 FS280 FS290 Nahtlose Installation Konstruktion optimierter Kraftstofffluss Ersatzteil 41193500800 Einfache Einrichtung Kompatibel mit Herstellerspezifika",
+      "brand": "HanOaki",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "41193500800",
+      "searched_part_number": "41193500800",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "",
+      "bullets": [],
+      "checked_at": "2026-12-01T01:35:33.356Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": null,
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-19T00:41:47.157Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B0H2BXVLHB",
+      "shipping_checked_at": "2026-11-19T00:41:47.157Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase100_amazon",
+      "archive_path": "output/phase100_amazon/product_checks_amazon_de.json",
+      "independent_evidence_url": null,
+      "independent_evidence_title": null,
+      "independent_evidence_checked_at": null,
+      "independent_evidence_scope": null,
+      "priority": 6,
+      "shipping_evidence_description": "€ 15,49 bezorging 31 december - 8 januari. Gegevens | € 15,49 bezorging 31 december - 8 januari. Gegevens | Bezorgen in Nederland",
+      "listing_observed_at": "2026-12-01T01:35:33.356Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase100_amazon",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-12-01T01:35:33.356Z"
+        },
+        "fields": [
+          {
+            "field": "product_title",
+            "source": "ARCHIVE_ASIN_OBSERVATION",
+            "archive": "output/phase100_amazon/product_checks_amazon_de.json",
+            "checked_at": "2026-12-01T01:35:33.356Z",
+            "reason": "SAME_ASIN_TITLE_NAMES_EXACT_PART_NUMBER"
+          },
+          {
+            "field": "brand",
+            "source": "ARCHIVE_BYLINE",
+            "archive": "output/phase100_amazon/product_checks_amazon_de.json",
+            "checked_at": "2026-12-01T01:35:33.356Z",
+            "value": "HanOaki",
+            "snippet": null
+          },
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase100_amazon/product_checks_amazon_de.json",
+            "checked_at": "2026-12-01T01:35:33.356Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€ 15,49 bezorging 31 december - 8 januari. Gegevens | € 15,49 bezorging 31 december - 8 januari. Gegevens | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Tankbehuizing (part number in title)"
+    },
+    {
+      "part_number": "41193500800",
+      "asin": "B0HJMZR4LK",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "Kraftstofftank Montage für FS160 FS220 FS280 FS290 41193500800 Ersatzteil Konstruktion Easy Fit Gartenmaschinen Ersatzteile Standardgröße",
+      "brand": "Qualoramall",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "41193500800",
+      "searched_part_number": "41193500800",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "",
+      "bullets": [],
+      "checked_at": "2026-12-01T01:35:30.073Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": null,
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-19T00:41:46.369Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B0HJMZR4LK",
+      "shipping_checked_at": "2026-11-19T00:41:46.369Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase100_amazon",
+      "archive_path": "output/phase100_amazon/product_checks_amazon_de.json",
+      "independent_evidence_url": null,
+      "independent_evidence_title": null,
+      "independent_evidence_checked_at": null,
+      "independent_evidence_scope": null,
+      "priority": 6,
+      "shipping_evidence_description": "€ 5,78 bezorging 11 - 30 december. Gegevens | € 5,78 bezorging 11 - 30 december. Gegevens | Bezorgen in Nederland",
+      "listing_observed_at": "2026-12-01T01:35:30.073Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase100_amazon",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-12-01T01:35:30.073Z"
+        },
+        "fields": [
+          {
+            "field": "product_title",
+            "source": "ARCHIVE_ASIN_OBSERVATION",
+            "archive": "output/phase100_amazon/product_checks_amazon_de.json",
+            "checked_at": "2026-12-01T01:35:30.073Z",
+            "reason": "SAME_ASIN_TITLE_NAMES_EXACT_PART_NUMBER"
+          },
+          {
+            "field": "brand",
+            "source": "ARCHIVE_BYLINE",
+            "archive": "output/phase100_amazon/product_checks_amazon_de.json",
+            "checked_at": "2026-12-01T01:35:30.073Z",
+            "value": "Qualoramall",
+            "snippet": null
+          },
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase100_amazon/product_checks_amazon_de.json",
+            "checked_at": "2026-12-01T01:35:30.073Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€ 5,78 bezorging 11 - 30 december. Gegevens | € 5,78 bezorging 11 - 30 december. Gegevens | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Tankbehuizing (part number in title)"
+    },
+    {
+      "part_number": "41190071051",
+      "asin": "B0GCVML852",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "Dichtungssatz passend for STIHL FS160 FS180 FS220 FS220K FS280 Kurbelgehäuse-Zylinder-Auspuffschalldämpfer 4119-007-1051",
+      "brand": "JHMTOSD",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "41190071051",
+      "searched_part_number": "41190071051",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "",
+      "bullets": [],
+      "checked_at": "2026-12-01T01:35:23.523Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": null,
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-19T00:41:43.725Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B0GCVML852",
+      "shipping_checked_at": "2026-11-19T00:41:43.725Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase100_amazon",
+      "archive_path": "output/phase100_amazon/product_checks_amazon_de.json",
+      "independent_evidence_url": "https://www.gardenhirespares.co.uk/st4119-007-1051-genuine-stihl-fs160-fs180-fs220-set-of-gaskets-4119-007-1051.html",
+      "independent_evidence_title": "GHS_STIHL_PRIMARY",
+      "independent_evidence_checked_at": "2026-10-30T23:20:00.000Z",
+      "independent_evidence_scope": "PART_ONLY",
+      "priority": 6,
+      "shipping_evidence_description": "GRATIS bezorging 29 december - 6 januari. Gegevens | GRATIS bezorging 29 december - 6 januari. Gegevens | Bezorgen in Nederland",
+      "listing_observed_at": "2026-12-01T01:35:23.523Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase100_amazon",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-12-01T01:35:23.523Z"
+        },
+        "fields": [
+          {
+            "field": "product_title",
+            "source": "ARCHIVE_ASIN_OBSERVATION",
+            "archive": "output/phase100_amazon/product_checks_amazon_de.json",
+            "checked_at": "2026-12-01T01:35:23.523Z",
+            "reason": "SAME_ASIN_TITLE_NAMES_EXACT_PART_NUMBER"
+          },
+          {
+            "field": "brand",
+            "source": "ARCHIVE_BYLINE",
+            "archive": "output/phase100_amazon/product_checks_amazon_de.json",
+            "checked_at": "2026-12-01T01:35:23.523Z",
+            "value": "JHMTOSD",
+            "snippet": null
+          },
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase100_amazon/product_checks_amazon_de.json",
+            "checked_at": "2026-12-01T01:35:23.523Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "GRATIS bezorging 29 december - 6 januari. Gegevens | GRATIS bezorging 29 december - 6 januari. Gegevens | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Pakkingset (part number in title)"
+    },
+    {
+      "part_number": "41190071051",
+      "asin": "B0FQ31B9DX",
+      "marketplace": "amazon.nl",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "Dichtungssatz, 3-teilig, passend for S-t-i-H-L FS160 FS180 FS220 FS220K FS280 FS280 Kurbelgehäuse-Zylinder-Auspuffdichtung 4119-007-1051",
+      "brand": "DORFEY",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "41190071051",
+      "searched_part_number": "41190071051",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "",
+      "bullets": [],
+      "checked_at": "2026-12-01T01:35:20.308Z",
+      "delivery_status": "UNKNOWN",
+      "delivery_evidence": null,
+      "delivery_reason": "NO_DELIVERY_FACT",
+      "delivery_destination_context": null,
+      "delivery_evidence_date": "2026-11-19T00:40:50.600Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": null,
+      "ships_to_de": null,
+      "shipping_evidence_url": null,
+      "shipping_checked_at": null,
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase100_amazon",
+      "archive_path": "output/phase100_amazon/product_checks_amazon_de.json",
+      "independent_evidence_url": "https://www.gardenhirespares.co.uk/st4119-007-1051-genuine-stihl-fs160-fs180-fs220-set-of-gaskets-4119-007-1051.html",
+      "independent_evidence_title": "GHS_STIHL_PRIMARY",
+      "independent_evidence_checked_at": "2026-10-30T23:20:00.000Z",
+      "independent_evidence_scope": "PART_ONLY",
+      "priority": 6,
+      "listing_observed_at": "2026-12-01T01:35:20.308Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase100_amazon",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-12-01T01:35:20.308Z"
+        },
+        "fields": [
+          {
+            "field": "product_title",
+            "source": "ARCHIVE_ASIN_OBSERVATION",
+            "archive": "output/phase100_amazon/product_checks_amazon_de.json",
+            "checked_at": "2026-12-01T01:35:20.308Z",
+            "reason": "SAME_ASIN_TITLE_NAMES_EXACT_PART_NUMBER"
+          },
+          {
+            "field": "brand",
+            "source": "ARCHIVE_BYLINE",
+            "archive": "output/phase100_amazon/product_checks_amazon_de.json",
+            "checked_at": "2026-12-01T01:35:20.308Z",
+            "value": "DORFEY",
+            "snippet": null
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Pakkingset (part number in title)"
+    },
+    {
+      "part_number": "41190071051",
+      "asin": "B0FQ31B9DX",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "Dichtungssatz, 3-teilig, passend for S-t-i-H-L FS160 FS180 FS220 FS220K FS280 FS280 Kurbelgehäuse-Zylinder-Auspuffdichtung 4119-007-1051",
+      "brand": "DORFEY",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "41190071051",
+      "searched_part_number": "41190071051",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "",
+      "bullets": [],
+      "checked_at": "2026-12-01T01:35:20.308Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": null,
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-19T00:41:45.156Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B0FQ31B9DX",
+      "shipping_checked_at": "2026-11-19T00:41:45.156Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase100_amazon",
+      "archive_path": "output/phase100_amazon/product_checks_amazon_de.json",
+      "independent_evidence_url": "https://www.gardenhirespares.co.uk/st4119-007-1051-genuine-stihl-fs160-fs180-fs220-set-of-gaskets-4119-007-1051.html",
+      "independent_evidence_title": "GHS_STIHL_PRIMARY",
+      "independent_evidence_checked_at": "2026-10-30T23:20:00.000Z",
+      "independent_evidence_scope": "PART_ONLY",
+      "priority": 6,
+      "shipping_evidence_description": "€ 0,20 bezorging 22 - 28 december. Gegevens | € 0,20 bezorging 22 - 28 december. Gegevens | Bezorgen in Nederland",
+      "listing_observed_at": "2026-12-01T01:35:20.308Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase100_amazon",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-12-01T01:35:20.308Z"
+        },
+        "fields": [
+          {
+            "field": "product_title",
+            "source": "ARCHIVE_ASIN_OBSERVATION",
+            "archive": "output/phase100_amazon/product_checks_amazon_de.json",
+            "checked_at": "2026-12-01T01:35:20.308Z",
+            "reason": "SAME_ASIN_TITLE_NAMES_EXACT_PART_NUMBER"
+          },
+          {
+            "field": "brand",
+            "source": "ARCHIVE_BYLINE",
+            "archive": "output/phase100_amazon/product_checks_amazon_de.json",
+            "checked_at": "2026-12-01T01:35:20.308Z",
+            "value": "DORFEY",
+            "snippet": null
+          },
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase100_amazon/product_checks_amazon_de.json",
+            "checked_at": "2026-12-01T01:35:20.308Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€ 0,20 bezorging 22 - 28 december. Gegevens | € 0,20 bezorging 22 - 28 december. Gegevens | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Pakkingset (part number in title)"
+    },
+    {
+      "part_number": "41190071051",
+      "asin": "B0GQXK17VY",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "1 Satz Kurbelgehäuse-Zylinder-Dichtungssatz passend for STIHL FS160 FS180 FS220 FS220K FS280 FS280 4119-007-1051",
+      "brand": "ZGLJSD",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "41190071051",
+      "searched_part_number": "41190071051",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "",
+      "bullets": [],
+      "checked_at": "2026-12-01T01:35:17.080Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": null,
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-19T00:41:43.219Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B0GQXK17VY",
+      "shipping_checked_at": "2026-11-19T00:41:43.219Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase100_amazon",
+      "archive_path": "output/phase100_amazon/product_checks_amazon_de.json",
+      "independent_evidence_url": "https://www.gardenhirespares.co.uk/st4119-007-1051-genuine-stihl-fs160-fs180-fs220-set-of-gaskets-4119-007-1051.html",
+      "independent_evidence_title": "GHS_STIHL_PRIMARY",
+      "independent_evidence_checked_at": "2026-10-30T23:20:00.000Z",
+      "independent_evidence_scope": "PART_ONLY",
+      "priority": 6,
+      "shipping_evidence_description": "GRATIS bezorging 29 december - 6 januari. Gegevens | GRATIS bezorging 29 december - 6 januari. Gegevens | Bezorgen in Nederland",
+      "listing_observed_at": "2026-12-01T01:35:17.080Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase100_amazon",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-12-01T01:35:17.080Z"
+        },
+        "fields": [
+          {
+            "field": "product_title",
+            "source": "ARCHIVE_ASIN_OBSERVATION",
+            "archive": "output/phase100_amazon/product_checks_amazon_de.json",
+            "checked_at": "2026-12-01T01:35:17.080Z",
+            "reason": "SAME_ASIN_TITLE_NAMES_EXACT_PART_NUMBER"
+          },
+          {
+            "field": "brand",
+            "source": "ARCHIVE_BYLINE",
+            "archive": "output/phase100_amazon/product_checks_amazon_de.json",
+            "checked_at": "2026-12-01T01:35:17.080Z",
+            "value": "ZGLJSD",
+            "snippet": null
+          },
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase100_amazon/product_checks_amazon_de.json",
+            "checked_at": "2026-12-01T01:35:17.080Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "GRATIS bezorging 29 december - 6 januari. Gegevens | GRATIS bezorging 29 december - 6 januari. Gegevens | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Pakkingset (part number in title)"
+    },
+    {
+      "part_number": "42827088703",
+      "asin": "B0H9ZZFJRD",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "VGOL Klemme für Vorderes Gebläserohr oem Kompatibel mit 4282-708-8703 42827088703 Kompatibel mit Stihl BR450 BR700 BR700X BR800 BR800X",
+      "brand": "",
+      "brand_source": null,
+      "brand_evidence_status": "MISSING",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "42827088703",
+      "searched_part_number": "42827088703",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "",
+      "bullets": [],
+      "checked_at": "2026-12-01T01:34:56.267Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": null,
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-17T20:30:44.811Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B0H9ZZFJRD",
+      "shipping_checked_at": "2026-11-17T20:30:44.811Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase100_amazon",
+      "archive_path": "output/phase100_amazon/product_checks_amazon_de.json",
+      "independent_evidence_url": "https://www.gardenhirespares.co.uk/st4282-708-8703-genuine-stihl-br450-br700-br800c-hose-clip-4282-708-8703.html",
+      "independent_evidence_title": "GHS_STIHL_PRIMARY",
+      "independent_evidence_checked_at": "2026-10-30T23:20:00.000Z",
+      "independent_evidence_scope": "PART_ONLY",
+      "priority": 6,
+      "shipping_evidence_description": "€ 6,99 bezorging zaterdag, 5 december Of snelste bezorging vrijdag, 4 december | € 6,99 bezorging zaterdag, 5 december Of snelste bezorging vrijdag, 4 december | Bezorgen in Nederland",
+      "listing_observed_at": "2026-12-01T01:34:56.267Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase100_amazon",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-12-01T01:34:56.267Z"
+        },
+        "fields": [
+          {
+            "field": "product_title",
+            "source": "ARCHIVE_ASIN_OBSERVATION",
+            "archive": "output/phase100_amazon/product_checks_amazon_de.json",
+            "checked_at": "2026-12-01T01:34:56.267Z",
+            "reason": "SAME_ASIN_TITLE_NAMES_EXACT_PART_NUMBER"
+          },
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase100_amazon/product_checks_amazon_de.json",
+            "checked_at": "2026-12-01T01:34:56.267Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€ 6,99 bezorging zaterdag, 5 december Of snelste bezorging vrijdag, 4 december | € 6,99 bezorging zaterdag, 5 december Of snelste bezorging vrijdag, 4 december | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Slangklem (part number in title)"
+    },
+    {
+      "part_number": "11481200661",
+      "asin": "B0H3WLVV7T",
+      "marketplace": "amazon.nl",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "C·T·S Vergaser für Stihl MS182 MS212 Kettensäge PN# Stihl 1148-120-0661 ersetzt ZAMA Vergaser C1C-1148/61",
+      "brand": "C·T·S",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "11481200661",
+      "searched_part_number": "11481200661",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": "657381660943",
+      "gtin_source": "ARCHIVE_TECHSPECS_LABEL_VALIDATED",
+      "description": "Stihl 1148-120-0661; Past op: Stihl MS182, MS212 kettingzaag; Vervangt ZAMA carburateur C1C-1148/61;",
+      "bullets": [
+        "Geschikt voor: Stihl MS182 MS212 kettingzaag;",
+        "Vervangt ZAMA carburateur C1C-1148/61;",
+        "Onderdeelnummer Stihl 1148-120-0661;",
+        "Nieuwe hoogwaardige vervangende carburateur;"
+      ],
+      "checked_at": "2026-12-01T01:34:09.456Z",
+      "delivery_status": "UNKNOWN",
+      "delivery_evidence": "€ 12,29 bezorging 30 november - 4 december. Gegevens | € 12,29 bezorging 30 november - 4 december. Gegevens | Bezorgen aan NL",
+      "delivery_reason": "NL_DESTINATION_NOT_EVIDENCED",
+      "delivery_destination_context": "MARKETPLACE_DEFAULT_ONLY",
+      "delivery_evidence_date": "2026-11-17T18:47:14.706Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": null,
+      "ships_to_de": null,
+      "shipping_evidence_url": null,
+      "shipping_checked_at": null,
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase100_amazon",
+      "archive_path": "output/phase100_amazon/product_checks_amazon_de.json",
+      "independent_evidence_url": null,
+      "independent_evidence_title": null,
+      "independent_evidence_checked_at": null,
+      "independent_evidence_scope": null,
+      "priority": 6,
+      "listing_observed_at": "2026-12-01T01:34:09.456Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase100_amazon",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-12-01T01:34:09.456Z"
+        },
+        "fields": [
+          {
+            "field": "product_title",
+            "source": "ARCHIVE_ASIN_OBSERVATION",
+            "archive": "output/phase100_amazon/product_checks_amazon_de.json",
+            "checked_at": "2026-12-01T01:34:09.456Z",
+            "reason": "SAME_ASIN_TITLE_NAMES_EXACT_PART_NUMBER"
+          },
+          {
+            "field": "ean_gtin",
+            "source": "ARCHIVE_TECHSPECS_LABEL_VALIDATED",
+            "archive": "output/phase100_amazon/product_checks_amazon_de.json",
+            "checked_at": "2026-12-01T01:34:09.456Z",
+            "value": "657381660943"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Carburateur 1148/61 (part number in title)"
+    },
+    {
+      "part_number": "11481200661",
+      "asin": "B0HNTGK8F1",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "Vergaser kompatibel mit STIHL MS 182 MS 212 – Ersatzvergaser mit 2 Dichtungen – ersetzt 1148 120 0661",
+      "brand": "MotorGuru",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "11481200661",
+      "searched_part_number": "11481200661",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "",
+      "bullets": [],
+      "checked_at": "2026-12-01T01:34:06.083Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": null,
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-17T18:50:15.430Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B0HNTGK8F1",
+      "shipping_checked_at": "2026-11-17T18:50:15.430Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase100_amazon",
+      "archive_path": "output/phase100_amazon/product_checks_amazon_de.json",
+      "independent_evidence_url": null,
+      "independent_evidence_title": null,
+      "independent_evidence_checked_at": null,
+      "independent_evidence_scope": null,
+      "priority": 6,
+      "shipping_evidence_description": "€ 6,99 bezorging zaterdag, 5 december Of snelste bezorging morgen, 2 december | € 6,99 bezorging zaterdag, 5 december Of snelste bezorging morgen, 2 december | Bezorgen in Nederland",
+      "listing_observed_at": "2026-12-01T01:34:06.083Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase100_amazon",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-12-01T01:34:06.083Z"
+        },
+        "fields": [
+          {
+            "field": "product_title",
+            "source": "ARCHIVE_ASIN_OBSERVATION",
+            "archive": "output/phase100_amazon/product_checks_amazon_de.json",
+            "checked_at": "2026-12-01T01:34:06.083Z",
+            "reason": "SAME_ASIN_TITLE_NAMES_EXACT_PART_NUMBER"
+          },
+          {
+            "field": "brand",
+            "source": "ARCHIVE_BYLINE",
+            "archive": "output/phase100_amazon/product_checks_amazon_de.json",
+            "checked_at": "2026-12-01T01:34:06.083Z",
+            "value": "MotorGuru",
+            "snippet": null
+          },
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase100_amazon/product_checks_amazon_de.json",
+            "checked_at": "2026-12-01T01:34:06.083Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€ 6,99 bezorging zaterdag, 5 december Of snelste bezorging morgen, 2 december | € 6,99 bezorging zaterdag, 5 december Of snelste bezorging morgen, 2 december | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Carburateur 1148/61 (part number in title)"
+    },
+    {
+      "part_number": "11376403202",
+      "asin": "B0G3N9QM99",
+      "marketplace": "amazon.nl",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "Ölpumpe 1137 640 3202 for Stihl MS192 MS192C MS192T Kettensägen, Ersatz for die Modelle MS192C-E MS192C-EZ MS192TC MS192TC-E",
+      "brand": "HWBZDPZQD",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "11376403202",
+      "searched_part_number": "11376403202",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "1137 640 3202 Geschikt for Stihl kettingzaag: MS192 MS192C MS192C-E MS192C-E Z MS192T MS192TC MS192TC-E MS192TC-E Z MS192T Z Pakket inbegrepen: 1 stuk oliepompassemblage",
+      "bullets": [
+        "Paklijst: 1 stuk oliepompassemblage",
+        "Uitwisselbaar onderdeelnr.: 1137 640 3202",
+        "Geschikt for Stihl kettingzaag: MS192 MS192C MS192C-E MS192C-EZ MS192T MS192TC MS192TC-E MS192TC-EZ MS192T-Z"
+      ],
+      "checked_at": "2026-12-01T01:34:01.940Z",
+      "delivery_status": "UNKNOWN",
+      "delivery_evidence": "€ 9,17 bezorging 10 - 15 december. Gegevens | € 9,17 bezorging 10 - 15 december. Gegevens | Bezorgen aan NL",
+      "delivery_reason": "NL_DESTINATION_NOT_EVIDENCED",
+      "delivery_destination_context": "MARKETPLACE_DEFAULT_ONLY",
+      "delivery_evidence_date": "2026-11-17T18:47:11.662Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": null,
+      "ships_to_de": null,
+      "shipping_evidence_url": null,
+      "shipping_checked_at": null,
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase100_amazon",
+      "archive_path": "output/phase100_amazon/product_checks_amazon_de.json",
+      "independent_evidence_url": null,
+      "independent_evidence_title": null,
+      "independent_evidence_checked_at": null,
+      "independent_evidence_scope": null,
+      "priority": 6,
+      "listing_observed_at": "2026-12-01T01:34:01.940Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase100_amazon",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-12-01T01:34:01.940Z"
+        },
+        "fields": [
+          {
+            "field": "product_title",
+            "source": "ARCHIVE_ASIN_OBSERVATION",
+            "archive": "output/phase100_amazon/product_checks_amazon_de.json",
+            "checked_at": "2026-12-01T01:34:01.940Z",
+            "reason": "SAME_ASIN_TITLE_NAMES_EXACT_PART_NUMBER"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Oliepomp (part number in title)"
+    },
+    {
+      "part_number": "11376403202",
+      "asin": "B0G3N9QM99",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "Ölpumpe 1137 640 3202 for Stihl MS192 MS192C MS192T Kettensägen, Ersatz for die Modelle MS192C-E MS192C-EZ MS192TC MS192TC-E",
+      "brand": "HWBZDPZQD",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "11376403202",
+      "searched_part_number": "11376403202",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "",
+      "bullets": [],
+      "checked_at": "2026-12-01T01:34:01.940Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": null,
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-17T18:50:10.850Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B0G3N9QM99",
+      "shipping_checked_at": "2026-11-17T18:50:10.850Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase100_amazon",
+      "archive_path": "output/phase100_amazon/product_checks_amazon_de.json",
+      "independent_evidence_url": null,
+      "independent_evidence_title": null,
+      "independent_evidence_checked_at": null,
+      "independent_evidence_scope": null,
+      "priority": 6,
+      "shipping_evidence_description": "€ 9,17 bezorging 17 december - 6 januari. Gegevens | € 9,17 bezorging 17 december - 6 januari. Gegevens | Bezorgen in Nederland",
+      "listing_observed_at": "2026-12-01T01:34:01.940Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase100_amazon",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-12-01T01:34:01.940Z"
+        },
+        "fields": [
+          {
+            "field": "product_title",
+            "source": "ARCHIVE_ASIN_OBSERVATION",
+            "archive": "output/phase100_amazon/product_checks_amazon_de.json",
+            "checked_at": "2026-12-01T01:34:01.940Z",
+            "reason": "SAME_ASIN_TITLE_NAMES_EXACT_PART_NUMBER"
+          },
+          {
+            "field": "brand",
+            "source": "ARCHIVE_BYLINE",
+            "archive": "output/phase100_amazon/product_checks_amazon_de.json",
+            "checked_at": "2026-12-01T01:34:01.940Z",
+            "value": "HWBZDPZQD",
+            "snippet": null
+          },
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase100_amazon/product_checks_amazon_de.json",
+            "checked_at": "2026-12-01T01:34:01.940Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€ 9,17 bezorging 17 december - 6 januari. Gegevens | € 9,17 bezorging 17 december - 6 januari. Gegevens | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Oliepomp (part number in title)"
+    },
+    {
+      "part_number": "11376403202",
+      "asin": "B0BVJYVLZB",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "Realman 1137 640 3202 Ölpumpe für Stihl Kettensäge MS192 MS192C MS192C-E MS192C-E-Z MS192T MS192TC MS192TC-E MS192TC-E Z MS192T-Z",
+      "brand": "",
+      "brand_source": null,
+      "brand_evidence_status": "MISSING",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "11376403202",
+      "searched_part_number": "11376403202",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "",
+      "bullets": [],
+      "checked_at": "2026-12-01T01:33:58.670Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": null,
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-17T18:50:08.195Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B0BVJYVLZB",
+      "shipping_checked_at": "2026-11-17T18:50:08.195Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase100_amazon",
+      "archive_path": "output/phase100_amazon/product_checks_amazon_de.json",
+      "independent_evidence_url": null,
+      "independent_evidence_title": null,
+      "independent_evidence_checked_at": null,
+      "independent_evidence_scope": null,
+      "priority": 6,
+      "shipping_evidence_description": "€ 7,69 bezorging 11 - 30 december. Gegevens | € 7,69 bezorging 11 - 30 december. Gegevens | Bezorgen in Nederland",
+      "listing_observed_at": "2026-12-01T01:33:58.670Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase100_amazon",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-12-01T01:33:58.670Z"
+        },
+        "fields": [
+          {
+            "field": "product_title",
+            "source": "ARCHIVE_ASIN_OBSERVATION",
+            "archive": "output/phase100_amazon/product_checks_amazon_de.json",
+            "checked_at": "2026-12-01T01:33:58.670Z",
+            "reason": "SAME_ASIN_TITLE_NAMES_EXACT_PART_NUMBER"
+          },
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase100_amazon/product_checks_amazon_de.json",
+            "checked_at": "2026-12-01T01:33:58.670Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€ 7,69 bezorging 11 - 30 december. Gegevens | € 7,69 bezorging 11 - 30 december. Gegevens | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Oliepomp (part number in title)"
+    },
+    {
+      "part_number": "11371200651",
+      "asin": "B0BWT2YJHN",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "Carburatorset voor Stihl MS192 MS192T MS192TC, voor Zama C1Q-S258 kettingzagen reserveonderdelen, met bougie en afdichtingsset, vervanging voor 1137 120 0651",
+      "brand": "Gubeter",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "11371200651",
+      "searched_part_number": "11371200651",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "",
+      "bullets": [],
+      "checked_at": "2026-12-01T01:33:51.356Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": null,
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-17T18:49:50.304Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B0BWT2YJHN",
+      "shipping_checked_at": "2026-11-17T18:49:50.304Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase100_amazon",
+      "archive_path": "output/phase100_amazon/product_checks_amazon_de.json",
+      "independent_evidence_url": null,
+      "independent_evidence_title": null,
+      "independent_evidence_checked_at": null,
+      "independent_evidence_scope": null,
+      "priority": 6,
+      "shipping_evidence_description": "€ 6,99 bezorging vrijdag, 4 december Of snelste bezorging donderdag, 3 december | € 6,99 bezorging vrijdag, 4 december Of snelste bezorging donderdag, 3 december | Bezorgen in Nederland",
+      "listing_observed_at": "2026-12-01T01:33:51.356Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase100_amazon",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-12-01T01:33:51.356Z"
+        },
+        "fields": [
+          {
+            "field": "product_title",
+            "source": "ARCHIVE_ASIN_OBSERVATION",
+            "archive": "output/phase100_amazon/product_checks_amazon_de.json",
+            "checked_at": "2026-12-01T01:33:51.356Z",
+            "reason": "SAME_ASIN_TITLE_NAMES_EXACT_PART_NUMBER"
+          },
+          {
+            "field": "brand",
+            "source": "ARCHIVE_BYLINE",
+            "archive": "output/phase100_amazon/product_checks_amazon_de.json",
+            "checked_at": "2026-12-01T01:33:51.356Z",
+            "value": "Gubeter",
+            "snippet": null
+          },
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase100_amazon/product_checks_amazon_de.json",
+            "checked_at": "2026-12-01T01:33:51.356Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€ 6,99 bezorging vrijdag, 4 december Of snelste bezorging donderdag, 3 december | € 6,99 bezorging vrijdag, 4 december Of snelste bezorging donderdag, 3 december | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Carburateur C1Q-S258 (part number in title)"
+    },
+    {
+      "part_number": "11370302002",
+      "asin": "B0CC27G4H4",
+      "marketplace": "amazon.nl",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "Ersatz-Kolben-Set (37 mm), kompatibel mit Sti-hl MS192T MS 192T 1137 030 2002 11370302002 Kettensäge",
+      "brand": "Luxuypon",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "11370302002",
+      "searched_part_number": "11370302002",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "Vervangende zuigerset (37 mm) compatibel met Sti-hl MS192T MS 192T 1137 030 2002 11370302002 Kettingzaag Type: Tuingereedschap Onderdelen Compatibel met: Sti-hl MS192T MS 192 Diameter: 37 mm Vervang deel nr. Voor: 1137 030 2002 11370302002 Pakket omvat: 1 x zuiger, 1 x Pin, 2 x Ring, 2 x Circlip",
+      "bullets": [
+        "Compatibel met: Sti-hl MS192T MS 192",
+        "Diameter: 37 mm",
+        "Vervang deel nr. Voor: 1137 030 2002 11370302002",
+        "Pakket omvat: 1 x zuiger, 1 x Pin, 2 x Ring, 2 x Circlip",
+        "Na ontvangst van de goederen, als je vragen hebt, neem dan tijdig contact met ons op. Wij zullen u het meest bevredigende antwoord geven. Bedankt"
+      ],
+      "checked_at": "2026-12-01T01:33:43.588Z",
+      "delivery_status": "UNKNOWN",
+      "delivery_evidence": "€6 bezorging 9 - 15 december. Gegevens | €6 bezorging 9 - 15 december. Gegevens | Bezorgen aan NL",
+      "delivery_reason": "NL_DESTINATION_NOT_EVIDENCED",
+      "delivery_destination_context": "MARKETPLACE_DEFAULT_ONLY",
+      "delivery_evidence_date": "2026-11-17T18:47:00.065Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": null,
+      "ships_to_de": null,
+      "shipping_evidence_url": null,
+      "shipping_checked_at": null,
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase100_amazon",
+      "archive_path": "output/phase100_amazon/product_checks_amazon_de.json",
+      "independent_evidence_url": "https://www.gardenhirespares.co.uk/shop-by-product/two-stroke-engine-parts/two-stroke-cylinders-mechanical-part/two-stroke-pistons/two-stroke-stihl-piston-assemblies.html",
+      "independent_evidence_title": "GHS_STIHL_PRIMARY",
+      "independent_evidence_checked_at": "2026-10-30T21:05:11.246Z",
+      "independent_evidence_scope": "PART_ONLY",
+      "priority": 6,
+      "listing_observed_at": "2026-12-01T01:33:43.588Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase100_amazon",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-12-01T01:33:43.588Z"
+        },
+        "fields": [
+          {
+            "field": "product_title",
+            "source": "ARCHIVE_ASIN_OBSERVATION",
+            "archive": "output/phase100_amazon/product_checks_amazon_de.json",
+            "checked_at": "2026-12-01T01:33:43.588Z",
+            "reason": "SAME_ASIN_TITLE_NAMES_EXACT_PART_NUMBER"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Zuiger 37 mm (part number in title)"
+    },
+    {
+      "part_number": "11210302005",
+      "asin": "B0CMX3HMT5",
+      "marketplace": "amazon.nl",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "Garten Teile MS240 KOLBEN-KIT 42 MM for STIHL 024 KETTENSÄGEN Zylinder Montage KETTENSÄGE KOLBEN Ring PIN Clips Assy 1121 030 2005 Garten Teile",
+      "brand": "XILENY",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "11210302005",
+      "searched_part_number": "11210302005",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "",
+      "bullets": [],
+      "checked_at": "2026-12-01T01:33:35.787Z",
+      "delivery_status": "UNKNOWN",
+      "delivery_evidence": "GRATIS bezorging 3 - 8 december. Gegevens | GRATIS bezorging 3 - 8 december. Gegevens | Bezorgen aan NL",
+      "delivery_reason": "NL_DESTINATION_NOT_EVIDENCED",
+      "delivery_destination_context": "MARKETPLACE_DEFAULT_ONLY",
+      "delivery_evidence_date": "2026-11-17T18:46:52.130Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": null,
+      "ships_to_de": null,
+      "shipping_evidence_url": null,
+      "shipping_checked_at": null,
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase100_amazon",
+      "archive_path": "output/phase100_amazon/product_checks_amazon_de.json",
+      "independent_evidence_url": "https://www.gardenhirespares.co.uk/shop-by-product/two-stroke-engine-parts/two-stroke-cylinders-mechanical-part/two-stroke-pistons/two-stroke-stihl-piston-assemblies.html",
+      "independent_evidence_title": "GHS_STIHL_PRIMARY",
+      "independent_evidence_checked_at": "2026-10-30T21:05:11.246Z",
+      "independent_evidence_scope": "PART_ONLY",
+      "priority": 6,
+      "listing_observed_at": "2026-12-01T01:33:35.787Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase100_amazon",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-12-01T01:33:35.787Z"
+        },
+        "fields": [
+          {
+            "field": "product_title",
+            "source": "ARCHIVE_ASIN_OBSERVATION",
+            "archive": "output/phase100_amazon/product_checks_amazon_de.json",
+            "checked_at": "2026-12-01T01:33:35.787Z",
+            "reason": "SAME_ASIN_TITLE_NAMES_EXACT_PART_NUMBER"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Zuiger 42 mm (part number in title)"
+    }
+  ]
+}

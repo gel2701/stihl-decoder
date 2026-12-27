@@ -328,7 +328,7 @@ test('Wave 10B §8 Problem B: part-level evidence is never upgraded to an ASIN r
   }
 });
 
-test('Wave 10B §8: the engine asks for the missing NL destination and for a fresh evidence date', () => {
+test('Wave 10B §8 & Wave 10T: the local NL marketplace default is used, recorded NL proof stays actual only when fresh, and refusal blocks', () => {
   const base = {
     part_number: '11230302016',
     asin: 'B0NL000001',
@@ -344,9 +344,15 @@ test('Wave 10B §8: the engine asks for the missing NL destination and for a fre
     independent_evidence_checked_at: '2026-12-01T00:00:00Z',
     checked_at: '2026-12-13T10:00:00Z'
   };
+  // Wave 10T — a generic delivery block without a recorded destination is not
+  // actual NL proof, but amazon.nl is still deliverable in NL by the local
+  // marketplace default; no proof is fabricated.
   const generic = evaluateAmazonCandidate({ candidate: base, env: ENV, now: NOW.getTime() });
-  assert.equal(generic.status, AMAZON_QUEUE_STATUSES.NEEDS_EVIDENCE);
-  assert.ok(generic.reasons.includes('NL_DESTINATION_NOT_EVIDENCED'));
+  assert.equal(generic.status, AMAZON_QUEUE_STATUSES.READY_FOR_ACTIVATION, generic.reasons.join('; '));
+  assert.equal(generic.offer.delivery_basis_nl, 'LOCAL_MARKETPLACE_DEFAULT');
+  assert.equal(generic.offer.local_marketplace_default_nl, true);
+  assert.equal(generic.offer.ships_to_nl, null);
+  assert.equal(generic.offer.shipping_to_nl_status, 'LOCAL_MARKETPLACE_DEFAULT');
 
   const proven = evaluateAmazonCandidate({
     candidate: { ...base, delivery_evidence: 'Bezorgen in Nederland', delivery_destination_context: 'NL_CONFIRMED' },
@@ -354,19 +360,33 @@ test('Wave 10B §8: the engine asks for the missing NL destination and for a fre
     now: NOW.getTime()
   });
   assert.equal(proven.status, AMAZON_QUEUE_STATUSES.READY_FOR_ACTIVATION, proven.reasons.join('; '));
+  assert.equal(proven.offer.delivery_basis_nl, 'ACTUAL_DELIVERY_EVIDENCE');
+  assert.equal(proven.offer.ships_to_nl, true);
 
+  // A stale recorded NL proof is no longer presented as actual evidence; the
+  // local marketplace default keeps the offer deliverable in NL.
   const stale = evaluateAmazonCandidate({
     candidate: {
       ...base,
       delivery_evidence: 'Bezorgen in Nederland',
       delivery_destination_context: 'NL_CONFIRMED',
-      delivery_evidence_date: '2026-10-01T00:00:00Z'
+      delivery_evidence_date: '2026-10-01T00:00:00Z',
+      shipping_checked_at: '2026-10-01T00:00:00Z'
     },
     env: ENV,
     now: NOW.getTime()
   });
-  assert.equal(stale.status, AMAZON_QUEUE_STATUSES.NEEDS_EVIDENCE);
-  assert.ok(stale.reasons.includes('NL_DELIVERY_EVIDENCE_STALE'));
+  assert.equal(stale.status, AMAZON_QUEUE_STATUSES.READY_FOR_ACTIVATION, stale.reasons.join('; '));
+  assert.equal(stale.offer.delivery_basis_nl, 'LOCAL_MARKETPLACE_DEFAULT');
+  assert.equal(stale.offer.ships_to_nl, null);
+
+  const refused = evaluateAmazonCandidate({
+    candidate: { ...base, cannotShipNl: true, delivery_evidence: 'Bezorgen in Nederland' },
+    env: ENV,
+    now: NOW.getTime()
+  });
+  assert.equal(refused.status, AMAZON_QUEUE_STATUSES.NEEDS_EVIDENCE);
+  assert.ok(refused.reasons.includes('NL_DELIVERY_REFUSED_FLAG'), refused.reasons.join('; '));
 });
 
 test('Wave 10B §13: the monitor reports the quota-window outcome and pending publication separately', () => {

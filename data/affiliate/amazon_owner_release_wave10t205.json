@@ -1,0 +1,1210 @@
+{
+  "schema_version": "1.0.0",
+  "phase": "WAVE10T",
+  "approval_id": "WAVE10T-OWNER-RELEASE-2026-12-27-R205",
+  "released_by": "Wave 10T — Amazon Mass Activation & German Delivery Recovery",
+  "released_at": "2026-12-27T12:36:36.262Z",
+  "instruction": "Bounded owner release of max 15 candidates from the full evidence archive under the owner policy Amazon Local Delivery First (LOCAL_MARKETPLACE_DEFAULT). Every candidate is re-evaluated by the central evaluateAmazonCandidate() and runReleasedActivation() at apply time; full archive source fields are preserved.",
+  "policy": "AMAZON_LOCAL_DELIVERY_FIRST_LOCAL_MARKETPLACE_DEFAULT",
+  "delivery_policy_version": "WAVE10T-LOCAL-MARKETPLACE-FIRST-2026-12-27",
+  "evidence_rules_version": "PHASE116-2026-12-14",
+  "matching_policy_version": "WAVE10R-PRACTICAL-MATCHING-V2",
+  "max_candidates": 15,
+  "selection_summary": {
+    "candidates": 15,
+    "categories": {
+      "EXTRA_OFFER": 15
+    }
+  },
+  "candidates": [
+    {
+      "part_number": "00006421240",
+      "asin": "B0CYH4HVFN",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "LETAOSK Kupplungstrommelritzel Felgennadellager 0000 642 1240 Fit für Stihl MS170 MS180 MS250 MS251 MS230 MS210 : Amazon.de: Auto & motor",
+      "brand": "",
+      "brand_source": null,
+      "brand_evidence_status": "MISSING",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "00006421240",
+      "searched_part_number": "00006421240",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "",
+      "bullets": [],
+      "checked_at": "2026-11-16T23:36:51.991Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": null,
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-16T23:36:51.991Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B0CYH4HVFN",
+      "shipping_checked_at": "2026-11-16T23:36:51.991Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase89",
+      "archive_path": "output/phase89/product_checks_amazon_de.json",
+      "independent_evidence_url": "https://www.gardenhirespares.co.uk/0000-642-1223-genuine-stihl-rim-sprocket-3-8-7t.html",
+      "independent_evidence_title": "GHS_STIHL_PRIMARY",
+      "independent_evidence_checked_at": "2026-10-30T21:03:12.312Z",
+      "independent_evidence_scope": "PART_ONLY",
+      "priority": 6,
+      "shipping_evidence_description": "Waargenomen bezorglocatie: Nederland",
+      "listing_observed_at": "2026-11-16T23:36:51.991Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase89",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-16T23:36:51.991Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase89/product_checks_amazon_de.json",
+            "checked_at": "2026-11-16T23:36:51.991Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": null
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Ringkettingwiel 3/8\" Picco 7T (part number in title)"
+    },
+    {
+      "part_number": "41441200603",
+      "asin": "B0CDRWVR4P",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "Carburionix C1M-S207A FS56RC Vergaser-Kit für Stihl C1M-S207 FS56 FS56R FS70 FS70R FS70RC KM56 KM56RC Trimmer Unkrautfresser Vergaser Ersatz OEM 4144-120-0603 4144-120-0600 : Amazon.de: Tuin, terras & gazon",
+      "brand": "Carburionix",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "41441200603",
+      "searched_part_number": "41441200603",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "",
+      "bullets": [],
+      "checked_at": "2026-11-16T23:34:44.131Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": null,
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-16T23:34:44.131Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B0CDRWVR4P",
+      "shipping_checked_at": "2026-11-16T23:34:44.131Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase89",
+      "archive_path": "output/phase89/product_checks_amazon_de.json",
+      "independent_evidence_url": "https://www.gardenhirespares.co.uk/genuine-stihl-km56-rc-e-k-carburetor-c1m-s226-c1m-s207-c1m-s145.html",
+      "independent_evidence_title": "GHS_STIHL_PRIMARY",
+      "independent_evidence_checked_at": "2026-10-30T21:04:43.211Z",
+      "independent_evidence_scope": "PART_ONLY",
+      "priority": 6,
+      "shipping_evidence_description": "€ 7,92 bezorging 5 - 12 december. Gegevens | € 7,92 bezorging 5 - 12 december. Gegevens | Bezorgen in Nederland",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase90",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-17T17:33:35.428Z"
+        },
+        "fields": [
+          {
+            "field": "brand",
+            "source": "ARCHIVE_BYLINE",
+            "archive": "output/phase90/product_checks_amazon_de.json",
+            "checked_at": "2026-11-17T17:33:35.428Z",
+            "value": "Carburionix",
+            "snippet": null
+          },
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase90/product_checks_amazon_de.json",
+            "checked_at": "2026-11-17T17:33:35.428Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€ 7,92 bezorging 5 - 12 december. Gegevens | € 7,92 bezorging 5 - 12 december. Gegevens | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "listing_observed_at": "2026-11-16T23:34:44.131Z",
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Carburateur C1M-S207A (part number in title)"
+    },
+    {
+      "part_number": "41190343001",
+      "asin": "B09Z91Q1Z8",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "Luxuypon 35 mm x 1,5 mm Kolbenring passend für Stihl FS120, FS160, FS300, FS 120 R, BT120C, BT 121, Trimmer 4119 034 3001/4119 034 3005 : Amazon.de: Tuin, terras & gazon",
+      "brand": "Luxuypon",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "41190343001",
+      "searched_part_number": "41190343001",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "",
+      "bullets": [],
+      "checked_at": "2026-11-16T23:34:21.072Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": null,
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-16T23:34:21.072Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B09Z91Q1Z8",
+      "shipping_checked_at": "2026-11-16T23:34:21.072Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase89",
+      "archive_path": "output/phase89/product_checks_amazon_de.json",
+      "independent_evidence_url": "https://www.gardenhirespares.co.uk/shop-by-product/two-stroke-engine-parts/two-stroke-cylinders-mechanical-part/two-stroke-piston-rings/two-stroke-stihl-piston-rings.html",
+      "independent_evidence_title": "GHS_STIHL_PRIMARY",
+      "independent_evidence_checked_at": "2026-10-30T21:05:10.845Z",
+      "independent_evidence_scope": "PART_ONLY",
+      "priority": 6,
+      "shipping_evidence_description": "€6 bezorging 1 - 17 december. Gegevens | €6 bezorging 1 - 17 december. Gegevens | Bezorgen in Nederland",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase90",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-17T17:33:13.660Z"
+        },
+        "fields": [
+          {
+            "field": "brand",
+            "source": "ARCHIVE_BYLINE",
+            "archive": "output/phase90/product_checks_amazon_de.json",
+            "checked_at": "2026-11-17T17:33:13.660Z",
+            "value": "Luxuypon",
+            "snippet": null
+          },
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase90/product_checks_amazon_de.json",
+            "checked_at": "2026-11-17T17:33:13.660Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€6 bezorging 1 - 17 december. Gegevens | €6 bezorging 1 - 17 december. Gegevens | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "listing_observed_at": "2026-11-16T23:34:21.072Z",
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Zuigerveer 35x1.5 mm (part number in title)"
+    },
+    {
+      "part_number": "11190292301",
+      "asin": "B0GQQ76WG6",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "ZGLJSD Zylinderdichtung passend for Stihl 034 036 MS360 ersetzt 1119-029-2301 Kettensägen-Gartenzubehör : Amazon.de: Auto & motor",
+      "brand": "",
+      "brand_source": null,
+      "brand_evidence_status": "MISSING",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "11190292301",
+      "searched_part_number": "11190292301",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "",
+      "bullets": [],
+      "checked_at": "2026-11-16T23:33:20.356Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": null,
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-16T23:33:20.356Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B0GQQ76WG6",
+      "shipping_checked_at": "2026-11-16T23:33:20.356Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase89",
+      "archive_path": "output/phase89/product_checks_amazon_de.json",
+      "independent_evidence_url": "https://www.gardenhirespares.co.uk/st1119-029-2301-genuine-stihl-ms340-ms360-cylinder-gasket-1119-029-2301-limited-stock-left.html",
+      "independent_evidence_title": "GHS_STIHL_PRIMARY",
+      "independent_evidence_checked_at": "2026-10-30T23:20:00.000Z",
+      "independent_evidence_scope": "PART_ONLY",
+      "priority": 6,
+      "shipping_evidence_description": "Waargenomen bezorglocatie: Nederland",
+      "listing_observed_at": "2026-11-16T23:33:20.356Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase89",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-16T23:33:20.356Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase89/product_checks_amazon_de.json",
+            "checked_at": "2026-11-16T23:33:20.356Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": null
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Cilinderpakking 0.5 mm (part number in title)"
+    },
+    {
+      "part_number": "00006421231",
+      "asin": "B0H8JDGF6R",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "5PKS 3/8-Zoll-7 SM7 19 mm Felgenritzel für Stihl Kettensäge 0000 642 1231 | Stihl 024 026 028 029 034 036 039 MS240 MS260 MS261 MS280 MS290 MS310 MS311 MS311Z MS390 MS391 MS391Z MS391 2-Mix Kette Säge : Amazon.de: Auto & motor",
+      "brand": "",
+      "brand_source": null,
+      "brand_evidence_status": "MISSING",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "00006421231",
+      "searched_part_number": "00006421231",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "",
+      "bullets": [],
+      "checked_at": "2026-11-16T23:32:53.892Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": null,
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-16T23:32:53.892Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B0H8JDGF6R",
+      "shipping_checked_at": "2026-11-16T23:32:53.892Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase89",
+      "archive_path": "output/phase89/product_checks_amazon_de.json",
+      "independent_evidence_url": "https://www.gardenhirespares.co.uk/genuine-stihl-ms310-c-oil-pump-clutch.html",
+      "independent_evidence_title": "GHS_STIHL_PRIMARY",
+      "independent_evidence_checked_at": "2026-10-30T21:04:55.778Z",
+      "independent_evidence_scope": "PART_ONLY",
+      "priority": 6,
+      "shipping_evidence_description": "Waargenomen bezorglocatie: Nederland",
+      "listing_observed_at": "2026-11-16T23:32:53.892Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase89",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-16T23:32:53.892Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase89/product_checks_amazon_de.json",
+            "checked_at": "2026-11-16T23:32:53.892Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": null
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Ringkettingwiel 3/8\" 7T (part number in title)"
+    },
+    {
+      "part_number": "63407020100",
+      "asin": "B09P1KC19R",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "42,5 cm grasmaaiermes, compatibel met Viking MB ME 450 455 M X, 6103 702 0102, 6340 702 0100",
+      "brand": "perfektGarten",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "63407020100",
+      "searched_part_number": "63407020100",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "Waarom onze messen? De messen zijn gemaakt van gecertificeerd staal van de beste kwaliteit (50CrV4). Scherp, gehard, uitgebalanceerd (45 HRC) en recht gebogen, onze messen garanderen fijnmaaien en een lange gebruiksduur (ten minste 3 seizoenen). Compatibel met: Viking: MB450, MB450M, MB450X, MB455, MB455BC, MB455M, MB455MM, MB455E, ME450, ME450M, ME455, ME455M Vervangt: 6103 702 0102, 6340 702 0100, 61037020102, 63407020100 Het mes is zo gebogen dat het gras weggooit tot de mand vol is. De mesgeometrie garandeert ook bij zij-uitworpmaaiers effectief maaien. Geen origineel onderdeel - het originele artikelnummer dient alleen ter oriëntatie.",
+      "bullets": [
+        "Lengte (L): 425 mm; Breedte (B): 65 mm",
+        "Centrale boring: (ZB): 18 mm; buitengat (AL): 8,5 / 10,5 mm",
+        "Afstand midden tot midden buitenboring (AB): 65 / 95 mm; dikte: 3,2 mm",
+        "Compatibel met: Viking: MB450, MB450M, MB450X, MB455, MB455BC, MB455M, MB455MM, MB455E, ME450, ME450M, ME455, ME455M",
+        "Vervangt: 6103 702 0102, 6340 702 0100, 61037020102, 63407020100"
+      ],
+      "checked_at": "2026-11-16T23:32:37.427Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "€ 5,99 bezorging 24 - 25 november. Bestel binnen 12 u 27 m. Gegevens | € 5,99 bezorging 24 - 25 november. Bestel binnen 12 u 27 m. Gegevens | Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-16T23:32:37.427Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B09P1KC19R",
+      "shipping_checked_at": "2026-11-16T23:32:37.427Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase89",
+      "archive_path": "output/phase89/product_checks_amazon_de.json",
+      "independent_evidence_url": null,
+      "independent_evidence_title": null,
+      "independent_evidence_checked_at": null,
+      "independent_evidence_scope": null,
+      "priority": 6,
+      "shipping_evidence_description": "€ 5,99 bezorging 24 - 25 november. Bestel binnen 12 u 27 m. Gegevens | € 5,99 bezorging 24 - 25 november. Bestel binnen 12 u 27 m. Gegevens | Bezorgen in Nederland",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase89",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-16T23:32:37.427Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase89/product_checks_amazon_de.json",
+            "checked_at": "2026-11-16T23:32:37.427Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€ 5,99 bezorging 24 - 25 november. Bestel binnen 12 u 27 m. Gegevens | € 5,99 bezorging 24 - 25 november. Bestel binnen 12 u 27 m. Gegevens | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "listing_observed_at": "2026-11-16T23:32:37.427Z",
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Maaimes 43cm (part number in title)"
+    },
+    {
+      "part_number": "63407020100",
+      "asin": "B0912M232N",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "GREENSTAR – Viking maaimes – vervangt origineel 6340-702-0100/6103-702-0102 – L. 425 mm – boring: 18,2 mm – asafstand 65/94 mm – gatdiameter 8,7/10,4 mm",
+      "brand": "",
+      "brand_source": null,
+      "brand_evidence_status": "STORE_NAME_ONLY",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "63407020100",
+      "searched_part_number": "63407020100",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "Al bijna 30 jaar is ons gespecialiseerde Franse bedrijf actief in de verkoop van originele of aanpasbare onderdelen, accessoires, persoonlijke beschermingsmiddelen (PBM), kleding en motorfietsverbruiksartikelen en biedt deze tegen zeer concurrerende prijzen. Dankzij een geoptimaliseerde structuur en wereldwijd bereik is het bedrijf toonaangevend in postorderhandel met reserveonderdelen, die het zeer snel kan leveren dankzij de grote voorraad van 100.000 aanpasbare onderdelen. Dit maaimes biedt professionele snijkwaliteit en past bij een groot aantal maaimodellen. Het bestaat uit robuuste, hoogwaardige materialen, is buitengewoon duurzaam en garandeert een eenvoudige installatie voor een vereenvoudigd onderhoud van je gazon.",
+      "bullets": [
+        "Uitstekende snijkwaliteit: dit maaimes, dat is ontworpen als vervanging voor de originele referentie, zorgt voor een zuivere en nauwkeurige snede en verbetert het uiterlijk van je gazon voor altijd onberispelijke vloeren.",
+        "Grote compatibiliteit: dit maaimes is ontworpen voor een groot aantal Viking-maaiermodellen (MB 450, MB 450 M, MB 450 X, MB 455, MB 455 E, MB 455 M, ME 450, ME 450 M, ME 455, ME 455 M) en biedt daardoor een uitstekend alternatief voor de vervanging van de originele accessoires. Vervangt origineel: , 6340-702-0100, 6103-702-0102",
+        "Eenvoudige installatie: dit mes is zo gemaakt dat het zich perfect aanpast aan de uit te rusten grasmaaier. Het maakt een snelle en eenvoudige installatie mogelijk en bespaart veel tijd.",
+        "Optimale duurzaamheid: dankzij de constructie van hoogwaardige materialen heeft dit maaimes een optimale slijt- en corrosiebestendigheid, waardoor het een langere levensduur heeft, zelfs onder moeilijke omstandigheden.",
+        "DE PROFESSIONELE REFERENTIE: Wij bieden meer dan 10.000 reserveonderdelen, accessoires en beschermingsuitrusting voor de wereld van het motorrijden ... Een grote keuze aan kwaliteitsproducten voor de beste prijs."
+      ],
+      "checked_at": "2026-11-16T23:32:34.263Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "€ 6,99 bezorging zondag, 22 november | € 6,99 bezorging zondag, 22 november | Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-16T23:32:34.263Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B0912M232N",
+      "shipping_checked_at": "2026-11-16T23:32:34.263Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase89",
+      "archive_path": "output/phase89/product_checks_amazon_de.json",
+      "independent_evidence_url": null,
+      "independent_evidence_title": null,
+      "independent_evidence_checked_at": null,
+      "independent_evidence_scope": null,
+      "priority": 6,
+      "shipping_evidence_description": "€ 6,99 bezorging zondag, 22 november | € 6,99 bezorging zondag, 22 november | Bezorgen in Nederland",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase89",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-16T23:32:34.263Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase89/product_checks_amazon_de.json",
+            "checked_at": "2026-11-16T23:32:34.263Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€ 6,99 bezorging zondag, 22 november | € 6,99 bezorging zondag, 22 november | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "listing_observed_at": "2026-11-16T23:32:34.263Z",
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Maaimes 43cm (part number in title)"
+    },
+    {
+      "part_number": "42307106053",
+      "asin": "B0CKHYNWC6",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "ISE Heggenschaarmes voor Stihl HL90K, vervangt 4230 710 6002, 4230 710 6003, 4230 710 6050, 4230 710 6053",
+      "brand": "",
+      "brand_source": null,
+      "brand_evidence_status": "STORE_NAME_ONLY",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "42307106053",
+      "searched_part_number": "42307106053",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "ISE Vervangende heggenschaarmes voor Stihl, geschikt voor modellen: HL90K, vervangt onderdeelnummers: 4230 710 6002, 4230 710 6003, 4230 710 6050, 4230 710 6053, snijlengte in mm: 535, binnenmes: ja. Materiaaldikte in mm. : 2,30 Buitenste lemmet: Ja Totale lengte in mm: 615,00",
+      "bullets": [
+        "ISE Vervangende heggenschaarmes voor Stihl, geschikt voor modellen: HL90K, vervangt onderdeelnummers: 4230 710 6002, 4230 710 6003, 4230 710 6050, 4230 710 6053, snijlengte in mm: 535, binnenmes: ja. Materiaaldikte in mm. : 2,30 Buitenste lemmet: Ja Totale lengte in mm: 615,00"
+      ],
+      "checked_at": "2026-11-16T23:32:22.139Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "€15 bezorging 9 - 28 december. Gegevens | €15 bezorging 9 - 28 december. Gegevens | Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-16T23:32:22.139Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B0CKHYNWC6",
+      "shipping_checked_at": "2026-11-16T23:32:22.139Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase89",
+      "archive_path": "output/phase89/product_checks_amazon_de.json",
+      "independent_evidence_url": "https://www.gardenhirespares.co.uk/3584-stihl-hl45-hl75-hl95-hl-km-hedgetrimmer-20-blade-set.html",
+      "independent_evidence_title": "GHS_STIHL_PRIMARY",
+      "independent_evidence_checked_at": "2026-10-30T23:20:00.000Z",
+      "independent_evidence_scope": "PART_ONLY",
+      "priority": 6,
+      "shipping_evidence_description": "€15 bezorging 9 - 28 december. Gegevens | €15 bezorging 9 - 28 december. Gegevens | Bezorgen in Nederland",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase89",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-16T23:32:22.139Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase89/product_checks_amazon_de.json",
+            "checked_at": "2026-11-16T23:32:22.139Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€15 bezorging 9 - 28 december. Gegevens | €15 bezorging 9 - 28 december. Gegevens | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "listing_observed_at": "2026-11-16T23:32:22.139Z",
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Mes (set van 2) HL-KM 135° (part number in title)"
+    },
+    {
+      "part_number": "42307106053",
+      "asin": "B0CKHWH886",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "ISE Heckenscherenmesser für Stihl HL95K: ersetzt 4230 710 6002, 4230 710 6003, 4230 710 6050, 4230 710 6053",
+      "brand": "",
+      "brand_source": null,
+      "brand_evidence_status": "STORE_NAME_ONLY",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "42307106053",
+      "searched_part_number": "42307106053",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "ISE Ersatz-Heckenscherenmesser für Stihl, passend für Modelle: HL95K, ersetzt Teilenummern: 4230 710 6002, 4230 710 6003, 4230 710 6050, 4230 710 6053, Schnittlänge in mm: 535, Innenmesser: ja. Materialstärke in mm. : 2,30 Äußere Klinge: Ja Gesamtlänge in mm: 615,00",
+      "bullets": [
+        "ISE Ersatz-Heckenscherenmesser für Stihl, passend für Modelle: HL95K, ersetzt Teilenummern: 4230 710 6002, 4230 710 6003, 4230 710 6050, 4230 710 6053, Schnittlänge in mm: 535, Innenmesser: ja. Materialstärke in mm. : 2,30 Äußere Klinge: Ja Gesamtlänge in mm: 615,00"
+      ],
+      "checked_at": "2026-11-16T23:32:20.189Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "€15 bezorging 9 - 28 december. Gegevens | €15 bezorging 9 - 28 december. Gegevens | Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-16T23:32:20.189Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B0CKHWH886",
+      "shipping_checked_at": "2026-11-16T23:32:20.189Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase89",
+      "archive_path": "output/phase89/product_checks_amazon_de.json",
+      "independent_evidence_url": "https://www.gardenhirespares.co.uk/3584-stihl-hl45-hl75-hl95-hl-km-hedgetrimmer-20-blade-set.html",
+      "independent_evidence_title": "GHS_STIHL_PRIMARY",
+      "independent_evidence_checked_at": "2026-10-30T23:20:00.000Z",
+      "independent_evidence_scope": "PART_ONLY",
+      "priority": 6,
+      "shipping_evidence_description": "€15 bezorging 9 - 28 december. Gegevens | €15 bezorging 9 - 28 december. Gegevens | Bezorgen in Nederland",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase89",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-16T23:32:20.189Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase89/product_checks_amazon_de.json",
+            "checked_at": "2026-11-16T23:32:20.189Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€15 bezorging 9 - 28 december. Gegevens | €15 bezorging 9 - 28 december. Gegevens | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "listing_observed_at": "2026-11-16T23:32:20.189Z",
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Mes (set van 2) HL-KM 135° (part number in title)"
+    },
+    {
+      "part_number": "42294001300",
+      "asin": "B0CZJDTF5N",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "ICOOYO Bougie voor Stihl BG45 BG46 BG50 BG55 BG65 BG85 BR45 SH55 SH85, 4229 400 1300,4229 400 1301",
+      "brand": "ICOOYO",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "42294001300",
+      "searched_part_number": "42294001300",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "Bobine voor Stihl-ventilator, onderdeelnummer: 4229 400 1300,4229 400 1301. Geschikt voor Stihl BG45, BG45C, BG46, BG46DZ, BG46Z, BG50, BG55, BG55C, BG55Z, BG65, BG65DZ, BG85, BG85C, BG85C, BG85DZ, BG85Z, BR45, BR45C, SH45, SH85",
+      "bullets": [
+        "Bobine voor Stihl-ventilator, onderdeelnummer: 4229 400 1300,4229 400 1301",
+        "Geschikt voor Stihl BG45, BG45C, BG46, BG46DZ, BG46Z, BG50, BG55, BG55C, BG55Z, BG65, BG65DZ, BG85, BG85C, BG85C, BG85DZ, BG85Z, BR45, BR45C, SH45, SH85",
+        "Pakket: 1 x bobine, 1 x bougie, 1 x nitril handschoenen",
+        "Echte OEM-kwaliteit, IC komt uit Japan. Wij streven ernaar om onze klanten kwaliteitsproducten en een uitstekende klantenservice te bieden",
+        "Lees de beschrijving en de waarschuwingen voor de aankoop zorgvuldig door. Vooral \"Waarschuwing\"! Als u vragen heeft, neem dan tijdig contact met ons op, wij zullen u binnen 24 uur antwoorden"
+      ],
+      "checked_at": "2026-11-16T23:32:17.434Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "€ 8,02 bezorging 2 - 3 december. Bestel binnen 6 u 27 m. Gegevens | € 8,02 bezorging 2 - 3 december. Bestel binnen 6 u 27 m. Gegevens | Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-16T23:32:17.434Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B0CZJDTF5N",
+      "shipping_checked_at": "2026-11-16T23:32:17.434Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase89",
+      "archive_path": "output/phase89/product_checks_amazon_de.json",
+      "independent_evidence_url": "https://www.gardenhirespares.co.uk/st4229-400-1300-genuine-stihl-bg45-bg55-bg85-br45c-ignition-coil-4229-400-1300.html",
+      "independent_evidence_title": "GHS_STIHL_PRIMARY",
+      "independent_evidence_checked_at": "2026-10-30T23:20:00.000Z",
+      "independent_evidence_scope": "PART_ONLY",
+      "priority": 6,
+      "shipping_evidence_description": "€ 8,02 bezorging 2 - 3 december. Bestel binnen 6 u 27 m. Gegevens | € 8,02 bezorging 2 - 3 december. Bestel binnen 6 u 27 m. Gegevens | Bezorgen in Nederland",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase89",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-16T23:32:17.434Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase89/product_checks_amazon_de.json",
+            "checked_at": "2026-11-16T23:32:17.434Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€ 8,02 bezorging 2 - 3 december. Bestel binnen 6 u 27 m. Gegevens | € 8,02 bezorging 2 - 3 december. Bestel binnen 6 u 27 m. Gegevens | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "listing_observed_at": "2026-11-16T23:32:17.434Z",
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Ontstekingsmodule (part number in title)"
+    },
+    {
+      "part_number": "42034001200",
+      "asin": "B0HHRBTGTT",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "Metall Schwungrad 4203-400-1200 Silber Ersatzteil",
+      "brand": "EffiFish",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "42034001200",
+      "searched_part_number": "42034001200",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "Merkmal: *Kompatibilität: Das Schwungrad BR320 BR340 BR380 BR400 BR420 SR400 ist so konzipiert, dass es nahtlos in verschiedene Modelle passt, dass es als perfektes Ersatzteil fungiert und die Leistung Ihrer Ausrüstung ohne Probleme verbessert. * Konstruktion: Hergestellt aus robusten Materialien, bietet dieses Schwungrad außergewöhnliche Haltbarkeit, sodass es den Strapazen des täglichen Gebrauchs und der Langlebigkeit standhält und gleichzeitig eine konstante Leistung liefert. *Präzisionstechnik: Jedes Schwungrad ist mit hoher Präzision, optimaler Effizienz und reibungslosem Betrieb gefertigt, was zu einer verbesserten Funktionalität in verschiedenen Anwendungen und Maschinen führt. * Einfache Installation: Das Schwungrad ist für eine unkomplizierte Installation konzipiert, minimiert Aus",
+      "bullets": [
+        "Perfekte Kompatibilität: Speziell entwickelt als direkter Ersatz für die Modelle BR320, BR340, BR380, BR400, BR420 und SR400, eine nahtlose Passform, die Ihre Ausrüstung wieder auf Spitzenleistung bringt, ohne dass es zu Modifikationsproblemen kommt.",
+        "Verbesserte Haltbarkeit: Hergestellt aus hochwertigem, hochhartem Metall, das Biegen, Verformungen und Verschleiß widersteht, hält dieses Schwungrad den Strapazen des täglichen Gebrauchs stand und behält gleichzeitig die strukturelle Integrität im Laufe der Zeit bei.",
+        "Präzisionstechnik: Hergestellt mit hohen Standards, um eine optimale Balance und einen reibungslosen Betrieb zu gewährleisten, Vibrationen erheblich zu reduzieren und die Gesamteffizienz und Funktionalität Ihrer Maschinen während des Gebrauchs zu verbessern.",
+        "Einfache Installation: Entwickelt für eine unkomplizierte, werkzeuglose Installation, die Ausfallzeiten minimiert, sodass Sie alte oder beschädigte Komponenten schnell ersetzen und Ihre Geräte mühelos wieder in Betrieb nehmen können.",
+        "Zuverlässige Leistung: Das Upgrade auf dieses robuste Schwungrad liefert spürbare Verbesserungen in der Reaktionsfähigkeit und Leistungsabgabe der Maschine und bietet eine kostengünstige Lösung für die Wartung Ihrer industriellen oder landwirtschaftlichen Geräte."
+      ],
+      "checked_at": "2026-11-16T23:32:12.543Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "€ 7,96 bezorging 4 - 21 december. Gegevens | € 7,96 bezorging 4 - 21 december. Gegevens | Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-16T23:32:12.543Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B0HHRBTGTT",
+      "shipping_checked_at": "2026-11-16T23:32:12.543Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase89",
+      "archive_path": "output/phase89/product_checks_amazon_de.json",
+      "independent_evidence_url": null,
+      "independent_evidence_title": null,
+      "independent_evidence_checked_at": null,
+      "independent_evidence_scope": null,
+      "priority": 6,
+      "shipping_evidence_description": "€ 7,96 bezorging 4 - 21 december. Gegevens | € 7,96 bezorging 4 - 21 december. Gegevens | Bezorgen in Nederland",
+      "listing_observed_at": "2026-11-16T23:32:12.543Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase89",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-16T23:32:12.543Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase89/product_checks_amazon_de.json",
+            "checked_at": "2026-11-16T23:32:12.543Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€ 7,96 bezorging 4 - 21 december. Gegevens | € 7,96 bezorging 4 - 21 december. Gegevens | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Vliegwiel (part number in title)"
+    },
+    {
+      "part_number": "42034001200",
+      "asin": "B0HK1H597J",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "Ersatz-Schwungrad 4203-400-1200 für SR400",
+      "brand": "HaloModora",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "42034001200",
+      "searched_part_number": "42034001200",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "Merkmal: *Kompatibilität: Das Schwungrad BR320 BR340 BR380 BR400 BR420 SR400 ist so konzipiert, dass es nahtlos in verschiedene Modelle passt, dass es als perfektes Ersatzteil fungiert und die Leistung Ihrer Ausrüstung ohne Probleme verbessert. * Konstruktion: Hergestellt aus robusten Materialien, bietet dieses Schwungrad außergewöhnliche Haltbarkeit, sodass es den Strapazen des täglichen Gebrauchs und der Langlebigkeit standhält und gleichzeitig eine konstante Leistung liefert. *Präzisionstechnik: Jedes Schwungrad ist mit hoher Präzision, optimaler Effizienz und reibungslosem Betrieb gefertigt, was zu einer verbesserten Funktionalität in verschiedenen Anwendungen und Maschinen führt. * Einfache Installation: Das Schwungrad ist für eine unkomplizierte Installation konzipiert, minimiert Aus",
+      "bullets": [
+        "Perfekte Kompatibilität: Speziell entwickelt als direkter Ersatz für Modelle BR320, BR340, BR380, BR400, BR420 und SR400, eine nahtlose Passform ohne Änderungsanforderungen.",
+        "Robuste Konstruktion: Hergestellt aus Metallmaterialien, bietet dieses Schwungrad außergewöhnliche Haltbarkeit, um den täglichen harten Gebrauch standzuhalten und gleichzeitig eine konstante Leistung im Laufe der Zeit beizubehalten.",
+        "Präzisionstechnik: Hergestellt mit hoher Präzision, um optimale Effizienz und reibungslosen Betrieb zu gewährleisten, wodurch die Funktionalität und Stabilität Ihrer Maschinen erheblich verbessert wird.",
+        "Einfache Installation: Entwickelt für eine unkomplizierte Einrichtung, sodass Benutzer alte oder beschädigte Komponenten schnell und mühelos austauschen können, wodurch Ausfallzeiten der Geräte effektiv minimiert werden.",
+        "Verbesserte Leistung: Das Upgrade auf dieses Schwungrad bietet spürbare Verbesserungen im Maschinenbetrieb, was eine erhöhte Effizienz und ein reibungsloseres Erlebnis für alle Anwendungen bietet."
+      ],
+      "checked_at": "2026-11-16T23:32:10.089Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "€23 bezorging 5 - 12 december. Gegevens | €23 bezorging 5 - 12 december. Gegevens | Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-16T23:32:10.089Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B0HK1H597J",
+      "shipping_checked_at": "2026-11-16T23:32:10.089Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase89",
+      "archive_path": "output/phase89/product_checks_amazon_de.json",
+      "independent_evidence_url": null,
+      "independent_evidence_title": null,
+      "independent_evidence_checked_at": null,
+      "independent_evidence_scope": null,
+      "priority": 6,
+      "shipping_evidence_description": "€23 bezorging 5 - 12 december. Gegevens | €23 bezorging 5 - 12 december. Gegevens | Bezorgen in Nederland",
+      "listing_observed_at": "2026-11-16T23:32:10.089Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase89",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-16T23:32:10.089Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase89/product_checks_amazon_de.json",
+            "checked_at": "2026-11-16T23:32:10.089Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€23 bezorging 5 - 12 december. Gegevens | €23 bezorging 5 - 12 december. Gegevens | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Vliegwiel (part number in title)"
+    },
+    {
+      "part_number": "42034001200",
+      "asin": "B0HJ99T6TP",
+      "marketplace": "amazon.nl",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "Metall Schwungrad 4203-400-1200 Silber Build Metal Schwungrad 4203-400-1200",
+      "brand": "Elchuiaby",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "42034001200",
+      "searched_part_number": "42034001200",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "Kenmerken: *Compatibiliteit: het vliegwiel BR320 BR340 BR380 BR400 BR420 SR400 is ontworpen om naadloos op verschillende modellen te passen, dat het fungeert als een perfect vervangingsonderdeel en verbetert de prestaties van uw apparatuur zonder gedoe. * Constructie: Dit vliegwiel is gemaakt van robuuste materialen en biedt uitzonderlijke duurzaamheid, waardoor het bestand is tegen de ontberingen van dagelijks gebruik en een lange levensduur terwijl het consistente prestaties levert. *Precision Engineering: Elk vliegwiel is vervaardigd met hoge precisie, optimale efficiëntie en soepelere werking, wat leidt tot verbeterde functionaliteit in verschillende toepassingen en machines. * Eenvoudige installatie: Het vliegwiel is ontworpen voor eenvoudige installatie, minimaliseert downtime en ste",
+      "bullets": [
+        "Perfecte compatibiliteit: Speciaal ontworpen als directe vervanging voor de modellen BR320, BR340, BR380, BR400, BR420 en SR400, een naadloze pasvorm en onmiddellijke restauratie van de functionaliteit van uw apparatuur zonder aanpassing.",
+        "Metalen constructie: Dit vliegwiel is gemaakt van robuust metaal met een zilveren afwerking en is ontworpen om dagelijkse operationele ontberingen te weerstaan en biedt superieure weerstand tegen slijtage, vervorming en voor langdurige betrouwbaarheid.",
+        "Precisietechniek voor prestaties: Elke eenheid is machinaal bewerkt volgens strikte toleranties om een optimale balans en soepele werking te garanderen, waardoor trillingen aanzienlijk worden verminderd en de algehele efficiëntie en het vermogen van uw machines worden verbeterd.",
+        "Probleemloze installatie: Ontworpen voor eenvoudige vervanging, dit vliegwiel zorgt voor een snelle installatie die stilstand minimaliseert, zodat u uw apparatuur snel weer aan de slag kunt krijgen zonder ingewikkelde gereedschappen of aanpassingen.",
+        "Verbeterde operationele efficiëntie: het vervangen van versleten of beschadigde componenten door dit hoogwaardige vliegwiel herstelt de piekmachinestand en levert merkbare verbeteringen op in stabiliteit, consistentie en totale operationele levensduur."
+      ],
+      "checked_at": "2026-11-16T23:32:09.784Z",
+      "delivery_status": "UNKNOWN",
+      "delivery_evidence": "€ 9,50 bezorging 30 november - 4 december. Gegevens | € 9,50 bezorging 30 november - 4 december. Gegevens | Bezorgen aan NL",
+      "delivery_reason": "NL_DESTINATION_NOT_EVIDENCED",
+      "delivery_destination_context": "MARKETPLACE_DEFAULT_ONLY",
+      "delivery_evidence_date": "2026-11-16T23:28:15.284Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": null,
+      "ships_to_de": null,
+      "shipping_evidence_url": null,
+      "shipping_checked_at": null,
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase89",
+      "archive_path": "output/phase89/product_checks_amazon_de.json",
+      "independent_evidence_url": null,
+      "independent_evidence_title": null,
+      "independent_evidence_checked_at": null,
+      "independent_evidence_scope": null,
+      "priority": 6,
+      "listing_observed_at": "2026-11-16T23:32:09.784Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase89",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-16T23:32:09.784Z"
+        },
+        "fields": [
+          {
+            "field": "product_title",
+            "source": "ARCHIVE_ASIN_OBSERVATION",
+            "archive": "output/phase89/product_checks_amazon_de.json",
+            "checked_at": "2026-11-16T23:32:09.784Z",
+            "reason": "SAME_ASIN_TITLE_NAMES_EXACT_PART_NUMBER"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Vliegwiel (part number in title)"
+    },
+    {
+      "part_number": "42031900405",
+      "asin": "B0GHYLYPBY",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "1 x Seilzugstarter, Montagesatz, Ersatzteil 4203 190 0405 For-Stihl BR320 BR340 BR380 BR400 BR420 SR320 Gartengeräte",
+      "brand": "Vilgftyiet",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "42031900405",
+      "searched_part_number": "42031900405",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "Merkmal: Ersatzteil: 4203 190 0405. Teile-Nr. 4258. -Ersatzteil passend für folgende Modelle: BR320, BR340, BR380, BR400, BR420, SR320, SR340, SR400, SR420 Im Lieferumfang enthalten: 1 x Seilzugstarter. Anmerkung: 1. Die tatsächliche Artikelfarbe kann möglicherweise geringfügig von den Abbildungen auf der Website abweichen. Dies kann durch viele Faktoren verursacht werden, wie die Helligkeit des Computerbildschirms oder die Beleuchtungshelligkeit. 2. Kleinere Abweichungen bezüglich der Größe sind möglich.",
+      "bullets": [
+        "【Einfacher Austausch】: Diese Seilzugstarter-Baugruppe (Teilenummer: ist ein praktischer Ersatz für BR320, BR340, BR380, BR400, BR420, SR320, SR340, SR400 und SR420 Modelle. Mit seinem einfach zu installierenden Design können Sie Ihre vorhandene Baugruppe schnell und ohne Probleme oder Komplikationen ersetzen.",
+        "【Premium und praktisch】 Hergestellt aus Materialien, sorgt diese Seilzugstarter für Langlebigkeit und dauerhafte Leistung. Seine stabile Konstruktion hält strengen Anwendungen stand und bietet zuverlässige Startkraft für Ihre Geräte der BR- und SR-Serie.",
+        "【Effiziente Startleistung】 Die Seilzugstarter-Baugruppe wurde entwickelt, um eine effiziente Startkraft für Ihre Gartengeräte zu bieten. Es ermöglicht einen reibungslosen und konsistenten Start und ermöglicht es Ihnen, Ihre BR340-, BR380-, BR400-, BR420-, SR320- und SR340-Geräte ohne Verzögerungen oder Probleme einfach mit Strom zu versorgen.",
+        "【Perfekte Passform】 Mit den genauen Abmessungen und Spezifikationen passt diese Seilzugstarter-Baugruppe perfekt auf Ihr Gerät, eine sichere und stabile Verbindung. Seine präzise Passform garantiert optimale Leistung und Kompatibilität, sodass Sie während des Betriebs beruhigt sind."
+      ],
+      "checked_at": "2026-11-16T23:32:07.642Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "€ 8,99 bezorging 12 - 31 december. Gegevens | € 8,99 bezorging 12 - 31 december. Gegevens | Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-16T23:32:07.642Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B0GHYLYPBY",
+      "shipping_checked_at": "2026-11-16T23:32:07.642Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase89",
+      "archive_path": "output/phase89/product_checks_amazon_de.json",
+      "independent_evidence_url": null,
+      "independent_evidence_title": null,
+      "independent_evidence_checked_at": null,
+      "independent_evidence_scope": null,
+      "priority": 6,
+      "shipping_evidence_description": "€ 8,99 bezorging 12 - 31 december. Gegevens | € 8,99 bezorging 12 - 31 december. Gegevens | Bezorgen in Nederland",
+      "listing_observed_at": "2026-11-16T23:32:07.642Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase89",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-16T23:32:07.642Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase89/product_checks_amazon_de.json",
+            "checked_at": "2026-11-16T23:32:07.642Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€ 8,99 bezorging 12 - 31 december. Gegevens | € 8,99 bezorging 12 - 31 december. Gegevens | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Starterdeksel met handstarter (part number in title)"
+    },
+    {
+      "part_number": "42031900405",
+      "asin": "B0G4QWCJX6",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "Seilzugstarter 4203 190 0405 für STIHL BR320 BR340 BR380 BR400 BR420 SR320 SR340 kompatible Modelle",
+      "brand": "Gettimore",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "42031900405",
+      "searched_part_number": "42031900405",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "Merkmal: Ersatzteil: 4203 190 0405. Teile-Nr. 4258. -Ersatzteil passend für folgende Modelle: BR320, BR340, BR380, BR400, BR420, SR320, SR340, SR400, SR420 Im Lieferumfang enthalten: 1 x Seilzugstarter. Anmerkung: 1. Die tatsächliche Artikelfarbe kann möglicherweise geringfügig von den Abbildungen auf der Website abweichen. Dies kann durch viele Faktoren verursacht werden, wie die Helligkeit des Computerbildschirms oder die Beleuchtungshelligkeit. 2. Kleinere Abweichungen bezüglich der Größe sind möglich.",
+      "bullets": [
+        "【Einfacher Austausch】: Diese Seilzugstarter-Baugruppe (Teilenummer: ist ein praktischer Ersatz für BR320, BR340, BR380, BR400, BR420, SR320, SR340, SR400 und SR420 Modelle. Mit seinem einfach zu installierenden Design können Sie Ihre vorhandene Baugruppe schnell und ohne Probleme oder Komplikationen ersetzen.",
+        "【Für langlebige Konstruktion】 Hergestellt aus Materialien, sorgt diese Seilzugstarter für Langlebigkeit und dauerhafte Leistung. Seine stabile Konstruktion hält strengen Anwendungen stand und bietet zuverlässige Startkraft für Ihre Geräte der BR- und SR-Serie.",
+        "【Effiziente Startleistung】 Die Seilzugstarter-Baugruppe wurde entwickelt, um eine effiziente Startkraft für Ihre Gartengeräte zu bieten. Es ermöglicht einen reibungslosen und konsistenten Start und ermöglicht es Ihnen, Ihre BR340-, BR380-, BR400-, BR420-, SR320- und SR340-Geräte ohne Verzögerungen oder Probleme einfach mit Strom zu versorgen.",
+        "【Perfekte Passform】 Mit den genauen Abmessungen und Spezifikationen passt diese Seilzugstarter-Baugruppe perfekt auf Ihr Gerät, eine sichere und stabile Verbindung. Seine präzise Passform garantiert optimale Leistung und Kompatibilität, sodass Sie während des Betriebs beruhigt sind."
+      ],
+      "checked_at": "2026-11-16T23:32:06.994Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "€ 13,10 bezorging 21 - 30 december. Gegevens | € 13,10 bezorging 21 - 30 december. Gegevens | Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-16T23:32:06.994Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B0G4QWCJX6",
+      "shipping_checked_at": "2026-11-16T23:32:06.994Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase89",
+      "archive_path": "output/phase89/product_checks_amazon_de.json",
+      "independent_evidence_url": null,
+      "independent_evidence_title": null,
+      "independent_evidence_checked_at": null,
+      "independent_evidence_scope": null,
+      "priority": 6,
+      "shipping_evidence_description": "€ 13,10 bezorging 21 - 30 december. Gegevens | € 13,10 bezorging 21 - 30 december. Gegevens | Bezorgen in Nederland",
+      "listing_observed_at": "2026-11-16T23:32:06.994Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase89",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-16T23:32:06.994Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase89/product_checks_amazon_de.json",
+            "checked_at": "2026-11-16T23:32:06.994Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€ 13,10 bezorging 21 - 30 december. Gegevens | € 13,10 bezorging 21 - 30 december. Gegevens | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Starterdeksel met handstarter (part number in title)"
+    }
+  ]
+}
