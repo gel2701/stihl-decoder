@@ -48,6 +48,8 @@ Live read-only meting op productiecommit `9f4687aa`:
 
 De groei van +9 ACTIVE/+2 unieke onderdelen sinds Wave 10O komt volledig van HANDLEIDINGEN-5 (2 nieuwe onderdelen `00004007027`, `00004007029` en 9 add-only aanbiedingen). Wave 10P claimt die groei niet als eigen groei.
 
+Na deze meting werd main bijgewerkt met de parallelle fase HANDLEIDINGEN-6 (PR #545, squash `02ccfe19`, extra onderhoudsroutes in data/scripts). Die latere groei valt buiten Wave 10P en wordt hier niet geclaimd; alle Wave 10P-cijfers in dit rapport zijn gemeten op `0321bddb`.
+
 **Productie na Wave 10P (gemeten 01:20:32Z op `0321bddb`):** 19.146 ACTIVE (eBay 15.546 / Amazon 3.600), 8.455 unieke koopbare onderdelen, NL 7.735, DE 4.766, beide 4.046, NL-only 3.689, DE-only 720. Dat is **+7 ACTIVE en +5 unieke koopbare onderdelen** ten opzichte van de nulmeting van 27-12 00:50Z; Amazon bleef 3.600. Baselinebehoud: 8.450/8.450 bestaande koopbare onderdelen aanwezig, 0 verlies van leveringsmarkten of marketplaces, 5 nieuwe onderdelen (`output/wave10p/production_preservation.json`).
 
 Bewijs: `output/handleidingen-5/production_after.json` (nameting HANDLEIDINGEN-5), `output/wave10p/maintenance_gap_inventory.json`, `output/wave10p/ebay/ebay_import_receipt.json`.
