@@ -1,18 +1,18 @@
 {
   "schema_version": "wave10p-amazon-candidate-delta-v1",
-  "generated_at": "2026-12-27T00:43:32.485Z",
+  "generated_at": "2026-12-27T01:20:45.994Z",
   "owner": "Agent 1",
   "prepared_by": "Agent 2 (Wave 10P)",
   "production": {
-    "commit": "9f4687aa9102461259db919618bc4c62be8d44e5",
-    "deployed_at": "2026-12-27T00:43:31.938Z",
+    "commit": "0321bddb37ea6c2a33599f687e73d6f34516ed93",
+    "deployed_at": "2026-12-27T01:20:44.872Z",
     "environment": "production"
   },
   "sources": {
     "wave10k_handover": "output/wave10k/wave10k_amazon_handover.json",
     "wave10m_evidence_pack": "output/wave10m/wave10m_amazon_evidence_pack.json",
     "registry": "data/affiliate/verified_amazon_registry.json",
-    "ebay_offers_rows": 13068,
+    "ebay_offers_rows": 13075,
     "maintenance_dataset": "data/maintenance_commerce.json",
     "supersessions": "data/parts_supersessions.json",
     "knowledge_bank_status": "ACCESS_UNAVAILABLE"
@@ -32,7 +32,7 @@
     "wave10k_rows_processed": 147,
     "wave10k_parts_processed": 56,
     "wave10m_priority_zero_buy_parts_at_handover": 14,
-    "current_zero_buy_parts": 14,
+    "current_zero_buy_parts": 13,
     "current_zero_buy_part_numbers": [
       "00883421006",
       "11330201200",
@@ -45,23 +45,196 @@
       "42441202300",
       "42827900301",
       "48117003401",
-      "48127106059",
       "49505100301",
       "61517042130"
     ],
-    "current_parts_with_any_buy_route": 42,
-    "parts_with_changed_status_since_wave10m": 0,
-    "row_updates_new_or_improved": 0,
-    "unchanged_rows_not_resent": 147,
+    "current_parts_with_any_buy_route": 43,
+    "parts_with_changed_status_since_wave10m": 1,
+    "row_updates_new_or_improved": 1,
+    "unchanged_rows_not_resent": 146,
     "amazon_active_records_for_handover_parts": 0,
     "amazon_blocked_registry_records": 4,
     "new_maintenance_evidence_parts": 0,
     "new_supersession_evidence_parts": 0,
     "knowledge_bank_access": "ACCESS_UNAVAILABLE",
-    "status": "NO_NEW_OR_IMPROVED_RECORDS"
+    "status": "DELTA_AVAILABLE"
   },
-  "changed_parts": [],
-  "delta_rows": [],
+  "changed_parts": [
+    {
+      "part_number": "48127106059",
+      "catalog_part_name": "Stihl Blade",
+      "wave10k_rows": 1,
+      "wave10m_still_without_any_buy_option": true,
+      "current_delivery_markets": [
+        "de"
+      ],
+      "current_any_buy_route": true,
+      "current_zero_buy": false,
+      "amazon_registry_records": [],
+      "amazon_active_records": 0,
+      "amazon_blocked_records": 0,
+      "wave10m_archive_candidates_already_delivered": 1,
+      "wave10m_new_asins_already_delivered": 0,
+      "new_maintenance_evidence_refs": 0,
+      "new_supersession_evidence_refs": 0,
+      "changed_since_wave10m": true,
+      "changes": [
+        {
+          "field": "any_buy_route",
+          "before": "NONE",
+          "after": "de",
+          "source": "LIVE_PRODUCTION_SNAPSHOT"
+        }
+      ],
+      "agent1_priority": "LOWER_PART_HAS_ALTERNATIVE_BUY_ROUTE",
+      "agent1_next_step": "Onderdeel heeft al een productie-kooproute via een ander kanaal; niet opnieuw als zero-buy prioriteit aanbieden."
+    }
+  ],
+  "delta_rows": [
+    {
+      "priority": 2,
+      "priority_class": "WITHOUT_ANY_BUY_OPTION",
+      "part_number": "48127106059",
+      "asin": "B086XG5G4B",
+      "marketplace": "amazon.de",
+      "handoff_status": "NEEDS_EVIDENCE",
+      "evidence_class": "UNVERIFIED_CURATED",
+      "evidence_route": null,
+      "reasons": [
+        "TITLE_MISSING_PART_NUMBER_BODY_MENTIONS_PART"
+      ],
+      "product_title": "Stihl HSE 61 Reservemes heggenschaar",
+      "product_title_enriched": "Stihl HSE 61 Reservemes heggenschaar",
+      "alternative_asins_before": [],
+      "alternative_asins": [],
+      "alternative_asins_added": [],
+      "brand_evidence": {
+        "value": "STIHL",
+        "status": "PRESENT_IN_WAVE10I_HANDOFF",
+        "source": "WAVE10I_HANDOFF",
+        "confidence": null,
+        "snippet": null
+      },
+      "part_identity_evidence": {
+        "catalog_part_number": "48127106059",
+        "catalog_part_name": "Mes",
+        "catalog_part_name_de": "Messer",
+        "catalog_source": "data/parts_catalog.json",
+        "official_parts_documentation": null,
+        "documentary_fitments_count": 0,
+        "documentary_fitments": [],
+        "fitment_models_count": 1,
+        "fitment_models": [
+          "hse 61"
+        ],
+        "fitment_sections": [
+          "Model Parts Breakdown",
+          "Unresolved Diagram Section"
+        ],
+        "fitment_evidence_observations": 0,
+        "fitment_evidence_sources": [],
+        "supersessions_count": 0,
+        "supersessions": [],
+        "registry_observations": [],
+        "part_identity_present": true,
+        "note": "Onderdeelidentiteit is afkomstig uit catalogus, officiële documentatie, fitments en supersessies. Een catalogusnummer wordt niet automatisch een op de Amazon-vermelding waargenomen MPN; LISTING_MPN blijft apart."
+      },
+      "delivery_evidence": {
+        "source": "WAVE10I_HANDOFF",
+        "delivery_status": "SHIPS",
+        "delivery_destination_context": "NL_CONFIRMED",
+        "ships_to_nl": true,
+        "ships_to_de": null,
+        "confirmed_destinations": [
+          "NL"
+        ],
+        "missing_destinations": [
+          "DE"
+        ],
+        "evidence_date": "2026-11-18T23:41:39.997Z",
+        "delivery_evidence_text": null,
+        "same_asin_observation": {
+          "phase": "phase94",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-18T23:41:39.997Z"
+        },
+        "note": "Alleen waargenomen leveringsfeiten; een ontbrekende bestemming wordt niet uit de andere markt of de marketplace-default afgeleid."
+      },
+      "recovered_fields": [
+        {
+          "field": "shipping_evidence_description,shipping_evidence_url,shipping_checked_at",
+          "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+          "archive": "output/phase94/product_checks_amazon_de.json",
+          "checked_at": "2026-11-18T23:41:39.997Z",
+          "destination_context": "NL_CONFIRMED",
+          "delivery_text": "€ 13,40 bezorging 27 november - 1 december. Gegevens | € 13,40 bezorging 27 november - 1 december. Gegevens | Bezorgen in Nederland"
+        }
+      ],
+      "evidence_filled_before": [
+        "BRAND",
+        "GTIN",
+        "PRODUCT_TITLE",
+        "INDEPENDENT_EVIDENCE_URL",
+        "DELIVERY_NL"
+      ],
+      "evidence_missing_before": [
+        "MANUFACTURER_PART_NUMBER",
+        "DELIVERY_DE"
+      ],
+      "evidence_missing_after": [
+        "MANUFACTURER_PART_NUMBER",
+        "DELIVERY_DE"
+      ],
+      "fields_enriched": [],
+      "evidence_enriched": true,
+      "identity_evidence_added": [
+        "fitment_models"
+      ],
+      "listing_mpn_observed": null,
+      "gtin_observed": "795711908539",
+      "gtin_source": "WAVE10I_HANDOFF",
+      "independent_evidence_url": "https://www.gardenhirespares.co.uk/4812-710-6059-genuine-stihl-blade-500-mm-20.html",
+      "amazon_creators_api_used": false,
+      "activation_performed": false,
+      "matching_policy_changed": false,
+      "agent1_review_required": true,
+      "agent1_next_step": "Onderdeelnummer in titel/MPN bevestigen; bestaande vermelding in de beschrijving niet als titelbewijs hergebruiken zonder documentgebonden bevestiging.",
+      "wave10p_delta": {
+        "source_part_update": {
+          "part_number": "48127106059",
+          "catalog_part_name": "Stihl Blade",
+          "wave10k_rows": 1,
+          "wave10m_still_without_any_buy_option": true,
+          "current_delivery_markets": [
+            "de"
+          ],
+          "current_any_buy_route": true,
+          "current_zero_buy": false,
+          "amazon_registry_records": [],
+          "amazon_active_records": 0,
+          "amazon_blocked_records": 0,
+          "wave10m_archive_candidates_already_delivered": 1,
+          "wave10m_new_asins_already_delivered": 0,
+          "new_maintenance_evidence_refs": 0,
+          "new_supersession_evidence_refs": 0,
+          "changed_since_wave10m": true,
+          "changes": [
+            {
+              "field": "any_buy_route",
+              "before": "NONE",
+              "after": "de",
+              "source": "LIVE_PRODUCTION_SNAPSHOT"
+            }
+          ],
+          "agent1_priority": "LOWER_PART_HAS_ALTERNATIVE_BUY_ROUTE",
+          "agent1_next_step": "Onderdeel heeft al een productie-kooproute via een ander kanaal; niet opnieuw als zero-buy prioriteit aanbieden."
+        },
+        "previous_handoff_status": "NEEDS_EVIDENCE",
+        "handoff_status": "NEEDS_EVIDENCE",
+        "note": "Alleen overgedragen omdat de productie- of bewijsstatus sinds Wave 10K/10M is gewijzigd; overige ongewijzigde Wave 10K-rijen worden niet opnieuw overgedragen."
+      }
+    }
+  ],
   "unchanged_parts_reference": [
     {
       "part_number": "00003503503",
@@ -526,13 +699,6 @@
       "wave10m_archive_candidates_already_delivered": 2
     },
     {
-      "part_number": "48127106059",
-      "status": "UNCHANGED_SINCE_WAVE10M_NOT_RESENT",
-      "current_zero_buy": true,
-      "current_delivery_markets": [],
-      "wave10m_archive_candidates_already_delivered": 1
-    },
-    {
       "part_number": "49505100301",
       "status": "UNCHANGED_SINCE_WAVE10M_NOT_RESENT",
       "current_zero_buy": true,
@@ -684,15 +850,6 @@
       "catalog_part_name": "Stihl Fan Wheel for BGE71, BGE81, BE55, BGE60 Blowers - 4811 700 3401",
       "wave10k_rows": 2,
       "wave10m_archive_candidates_already_delivered": 2,
-      "registry_blocking_records": [],
-      "evidence_status": "NEEDS_EVIDENCE",
-      "next_step": "Agent 1 beoordeelt bestaande archiefkandidaten onder Route B en bestaande Route A-bronnen; geen nieuwe ASIN verzonnen en geen Creators API gebruikt."
-    },
-    {
-      "part_number": "48127106059",
-      "catalog_part_name": "Stihl Blade",
-      "wave10k_rows": 1,
-      "wave10m_archive_candidates_already_delivered": 1,
       "registry_blocking_records": [],
       "evidence_status": "NEEDS_EVIDENCE",
       "next_step": "Agent 1 beoordeelt bestaande archiefkandidaten onder Route B en bestaande Route A-bronnen; geen nieuwe ASIN verzonnen en geen Creators API gebruikt."

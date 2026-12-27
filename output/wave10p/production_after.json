@@ -1,0 +1,4671 @@
+{
+  "schema_version": "handleidingen-5-production-measure-v1",
+  "measured_at": "2026-12-27T01:21:01.370Z",
+  "base_url": "https://www.stihldecoder.nl",
+  "production": {
+    "commit": "0321bddb37ea6c2a33599f687e73d6f34516ed93",
+    "deployed_at": "2026-12-27T01:20:47.596Z",
+    "environment": "production"
+  },
+  "definitions": {
+    "active_offer": "Production buyable snapshot active_offers_total/amazon/ebay counts; one marketplace listing is one ACTIVE offer.",
+    "unique_buyable_part": "Canonical STIHL part number with at least one production delivery market (NL and/or DE).",
+    "proven_maintenance_part": "Unique part number in data/maintenance_commerce.json (published proven model-part rows).",
+    "maintenance_part_with_active_offer": "Proven maintenance part with a production delivery market (NL and/or DE).",
+    "rendered_buy_button": "Anchor with rel=\"sponsored nofollow noopener\" inside the production maintenance section data-maintenance-parts-section=\"true\".",
+    "rendered_direct_part": "Unique data-maintenance-part row with data-direct-offer=\"true\" inside the production maintenance section.",
+    "model_scope": "All 130 maintenance models; NL path and /de path both checked, DE pages without a section are counted as no section."
+  },
+  "marketplace_active_offers": {
+    "total": 19146,
+    "amazon": 3600,
+    "ebay": 15546,
+    "amazon_active_parts": 2180,
+    "ebay_active_parts": 7172,
+    "market_breakdown": {
+      "nl": {
+        "unique_parts": 7735,
+        "amazon_unique_parts": 2180,
+        "amazon_offers": 3596,
+        "ebay_unique_parts": 6356,
+        "ebay_offers": 13687
+      },
+      "de": {
+        "unique_parts": 4766,
+        "amazon_unique_parts": 1672,
+        "amazon_offers": 1678,
+        "ebay_unique_parts": 3384,
+        "ebay_offers": 4840
+      },
+      "overlap": {
+        "country_union_unique_parts": 8455,
+        "both_countries_unique_parts": 4046,
+        "nl_only_unique_parts": 3689,
+        "de_only_unique_parts": 720
+      },
+      "cross_border": {
+        "ebay_nl_confirmed_to_de": 838,
+        "ebay_de_confirmed_to_nl": 4619,
+        "ebay_dual_market_offers": 3990,
+        "ebay_cross_market_projected_offers": 425,
+        "amazon_de_confirmed_to_nl": 1958,
+        "amazon_dual_market_offers": 2129
+      }
+    }
+  },
+  "buyable_parts": {
+    "unique_parts_count": 8455,
+    "nl_unique_parts_count": 7735,
+    "de_unique_parts_count": 4766,
+    "both_markets_parts_count": 4046,
+    "nl_only_parts_count": 3689,
+    "de_only_parts_count": 720
+  },
+  "maintenance_proven_parts": {
+    "summary": {
+      "total": 80,
+      "nl_active": 73,
+      "de_active": 74,
+      "any_active": 75,
+      "both_active": 72,
+      "nl_only": [
+        "30030006817"
+      ],
+      "de_only": [
+        "00004007027",
+        "00004007029"
+      ],
+      "no_buy_route": [
+        "00004007028",
+        "00004007026",
+        "48127106062",
+        "36100020039",
+        "00004007030"
+      ]
+    },
+    "parts": [
+      {
+        "part_number": "11104007005",
+        "part_name": "Bougie Bosch WSR6F",
+        "part_name_de": "",
+        "model_count": 42,
+        "models": [
+          "bg-55",
+          "bg-85",
+          "br-420",
+          "fs-38",
+          "fs-45",
+          "fs-450",
+          "fs-480",
+          "fs-55",
+          "fs-55-r",
+          "hl-45",
+          "hs-45",
+          "ms-170",
+          "ms-180",
+          "ms-200-t",
+          "ms-210",
+          "ms-230",
+          "ms-250",
+          "ms-260",
+          "ms-261",
+          "ms-261-c-m",
+          "ms-271",
+          "ms-291",
+          "ms-310",
+          "ms-311",
+          "ms-341",
+          "ms-361",
+          "ms-390",
+          "ms-391",
+          "ms-440",
+          "ms-441",
+          "ms-461",
+          "ms-650",
+          "ms-660",
+          "ms-880",
+          "ms-881",
+          "sh-55",
+          "sh-85",
+          "sr-420",
+          "ts-410",
+          "ts-420",
+          "ts-700",
+          "ts-800"
+        ],
+        "production_delivery_markets": [
+          "de",
+          "nl"
+        ],
+        "production_marketplaces": [
+          "amazon.nl",
+          "ebay.de",
+          "ebay.nl"
+        ],
+        "production_buyable": true,
+        "nl_active": true,
+        "de_active": true,
+        "any_active": true
+      },
+      {
+        "part_number": "42291201800",
+        "part_name": "Luchtfilter",
+        "part_name_de": "Air filter for SH55 SH85 BG45 BG55 BG85 BG85-DZ BR4C",
+        "model_count": 4,
+        "models": [
+          "bg-55",
+          "bg-85",
+          "sh-55",
+          "sh-85"
+        ],
+        "production_delivery_markets": [
+          "de",
+          "nl"
+        ],
+        "production_marketplaces": [
+          "amazon.de",
+          "amazon.nl",
+          "ebay.de"
+        ],
+        "production_buyable": true,
+        "nl_active": true,
+        "de_active": true,
+        "any_active": true
+      },
+      {
+        "part_number": "42411404401",
+        "part_name": "Luchtfilter",
+        "part_name_de": "Luftfilter",
+        "model_count": 5,
+        "models": [
+          "bg-56",
+          "bg-86",
+          "br-200",
+          "sh-56",
+          "sr-200"
+        ],
+        "production_delivery_markets": [
+          "de",
+          "nl"
+        ],
+        "production_marketplaces": [
+          "ebay.de",
+          "ebay.nl"
+        ],
+        "production_buyable": true,
+        "nl_active": true,
+        "de_active": true,
+        "any_active": true
+      },
+      {
+        "part_number": "42411404404",
+        "part_name": "HD2 luchtfilter",
+        "part_name_de": "HD2 Air Filter For BG86 BG86C SH86 SH86C",
+        "model_count": 2,
+        "models": [
+          "bg-86",
+          "sh-86"
+        ],
+        "production_delivery_markets": [
+          "de",
+          "nl"
+        ],
+        "production_marketplaces": [
+          "amazon.nl",
+          "ebay.de",
+          "ebay.nl"
+        ],
+        "production_buyable": true,
+        "nl_active": true,
+        "de_active": true,
+        "any_active": true
+      },
+      {
+        "part_number": "00003503502",
+        "part_name": "Zuigkop",
+        "part_name_de": "Pickup Body",
+        "model_count": 39,
+        "models": [
+          "br-200",
+          "br-350",
+          "br-420",
+          "br-430",
+          "br-450",
+          "bt-121",
+          "bt-130",
+          "fc-110",
+          "fs-100",
+          "fs-130",
+          "fs-250",
+          "fs-300",
+          "fs-310",
+          "fs-350",
+          "fs-38",
+          "fs-40",
+          "fs-45",
+          "fs-450",
+          "fs-480",
+          "fs-50",
+          "fs-55",
+          "fs-55-r",
+          "fs-550",
+          "fs-56",
+          "fs-87",
+          "fs-90",
+          "hl-100",
+          "hl-45",
+          "hl-95",
+          "ht-101",
+          "ht-131",
+          "ht-75",
+          "km-100",
+          "km-130",
+          "sr-200",
+          "sr-420",
+          "sr-450",
+          "ts-410",
+          "ts-420"
+        ],
+        "production_delivery_markets": [
+          "de",
+          "nl"
+        ],
+        "production_marketplaces": [
+          "amazon.de",
+          "amazon.nl",
+          "ebay.de",
+          "ebay.nl"
+        ],
+        "production_buyable": true,
+        "nl_active": true,
+        "de_active": true,
+        "any_active": true
+      },
+      {
+        "part_number": "42231410300",
+        "part_name": "Luchtfilter TS400",
+        "part_name_de": "Air Filter TS400 Disc Cutter Parts Filters BR350 Blower Parts  SR 430, SR 450 Mistblower Parts SR 430-",
+        "model_count": 5,
+        "models": [
+          "br-350",
+          "br-430",
+          "br-450",
+          "sr-430",
+          "sr-450"
+        ],
+        "production_delivery_markets": [
+          "de",
+          "nl"
+        ],
+        "production_marketplaces": [
+          "amazon.de",
+          "amazon.nl",
+          "ebay.de",
+          "ebay.nl"
+        ],
+        "production_buyable": true,
+        "nl_active": true,
+        "de_active": true,
+        "any_active": true
+      },
+      {
+        "part_number": "42031410301",
+        "part_name": "Luchtfilter",
+        "part_name_de": "Luftfilter",
+        "model_count": 2,
+        "models": [
+          "br-420",
+          "sr-420"
+        ],
+        "production_delivery_markets": [
+          "de",
+          "nl"
+        ],
+        "production_marketplaces": [
+          "amazon.de",
+          "amazon.nl",
+          "ebay.de"
+        ],
+        "production_buyable": true,
+        "nl_active": true,
+        "de_active": true,
+        "any_active": true
+      },
+      {
+        "part_number": "42821410300",
+        "part_name": "Luchtfilter",
+        "part_name_de": "Luftfilter",
+        "model_count": 4,
+        "models": [
+          "br-500",
+          "br-550",
+          "br-600",
+          "br-700"
+        ],
+        "production_delivery_markets": [
+          "de",
+          "nl"
+        ],
+        "production_marketplaces": [
+          "amazon.de",
+          "amazon.nl",
+          "ebay.de",
+          "ebay.nl"
+        ],
+        "production_buyable": true,
+        "nl_active": true,
+        "de_active": true,
+        "any_active": true
+      },
+      {
+        "part_number": "41801410300",
+        "part_name": "Luchtfilter",
+        "part_name_de": "Air Filter For FS91 FS111 FS131 HT103 HT105 HT131 KM131",
+        "model_count": 11,
+        "models": [
+          "bt-131",
+          "fs-111",
+          "fs-131",
+          "fs-89",
+          "fs-91",
+          "ht-103",
+          "ht-105",
+          "ht-131",
+          "ht-133",
+          "ht-135",
+          "km-131"
+        ],
+        "production_delivery_markets": [
+          "de",
+          "nl"
+        ],
+        "production_marketplaces": [
+          "amazon.de",
+          "amazon.nl",
+          "ebay.de",
+          "ebay.nl"
+        ],
+        "production_buyable": true,
+        "nl_active": true,
+        "de_active": true,
+        "any_active": true
+      },
+      {
+        "part_number": "40027102169",
+        "part_name": "AutoCut C 26-2 maaikop met bumpvoedingspoel voor bosmaaier",
+        "part_name_de": "AutoCut C 26-2 Brush Cutter Strimmer Bump Feed Spool Mowing Head 40027102169",
+        "model_count": 5,
+        "models": [
+          "fs-111",
+          "fs-131",
+          "fs-240",
+          "fs-91",
+          "fsa-135"
+        ],
+        "production_delivery_markets": [
+          "de",
+          "nl"
+        ],
+        "production_marketplaces": [
+          "amazon.de",
+          "amazon.nl"
+        ],
+        "production_buyable": true,
+        "nl_active": true,
+        "de_active": true,
+        "any_active": true
+      },
+      {
+        "part_number": "40028202302",
+        "part_name": "AutoCut 27-2 2.4mm Maaikop",
+        "part_name_de": "AutoCut 27-2 2.4mm Mowing Head",
+        "model_count": 5,
+        "models": [
+          "fs-111",
+          "fs-131",
+          "fs-240",
+          "fs-91",
+          "fsa-135"
+        ],
+        "production_delivery_markets": [
+          "de",
+          "nl"
+        ],
+        "production_marketplaces": [
+          "amazon.de",
+          "amazon.nl",
+          "ebay.nl"
+        ],
+        "production_buyable": true,
+        "nl_active": true,
+        "de_active": true,
+        "any_active": true
+      },
+      {
+        "part_number": "41471404400",
+        "part_name": "Luchtfilter",
+        "part_name_de": "Luftfilter",
+        "model_count": 2,
+        "models": [
+          "fs-240",
+          "fs-460"
+        ],
+        "production_delivery_markets": [
+          "de",
+          "nl"
+        ],
+        "production_marketplaces": [
+          "amazon.nl",
+          "ebay.de"
+        ],
+        "production_buyable": true,
+        "nl_active": true,
+        "de_active": true,
+        "any_active": true
+      },
+      {
+        "part_number": "41471410300",
+        "part_name": "Luchtfilter",
+        "part_name_de": "Luftfilter",
+        "model_count": 2,
+        "models": [
+          "fs-240",
+          "fs-460"
+        ],
+        "production_delivery_markets": [
+          "de",
+          "nl"
+        ],
+        "production_marketplaces": [
+          "amazon.de",
+          "amazon.nl",
+          "ebay.nl"
+        ],
+        "production_buyable": true,
+        "nl_active": true,
+        "de_active": true,
+        "any_active": true
+      },
+      {
+        "part_number": "41281410310",
+        "part_name": "Luchtfilter",
+        "part_name_de": "Luftfilter",
+        "model_count": 4,
+        "models": [
+          "fs-300",
+          "fs-350",
+          "fs-450",
+          "fs-480"
+        ],
+        "production_delivery_markets": [
+          "de",
+          "nl"
+        ],
+        "production_marketplaces": [
+          "ebay.de",
+          "ebay.nl"
+        ],
+        "production_buyable": true,
+        "nl_active": true,
+        "de_active": true,
+        "any_active": true
+      },
+      {
+        "part_number": "00004007000",
+        "part_name": "Bougie NGK BPMR7A",
+        "part_name_de": "",
+        "model_count": 29,
+        "models": [
+          "fs-38",
+          "fs-45",
+          "fs-450",
+          "fs-480",
+          "fs-55",
+          "fs-55-r",
+          "hl-45",
+          "hs-45",
+          "ht-75",
+          "ms-170",
+          "ms-180",
+          "ms-260",
+          "ms-261",
+          "ms-261-c-m",
+          "ms-271",
+          "ms-291",
+          "ms-310",
+          "ms-311",
+          "ms-341",
+          "ms-361",
+          "ms-381",
+          "ms-390",
+          "ms-391",
+          "ms-440",
+          "ms-441",
+          "ms-461",
+          "ms-650",
+          "ms-660",
+          "ms-880"
+        ],
+        "production_delivery_markets": [
+          "de",
+          "nl"
+        ],
+        "production_marketplaces": [
+          "amazon.nl",
+          "ebay.de",
+          "ebay.nl"
+        ],
+        "production_buyable": true,
+        "nl_active": true,
+        "de_active": true,
+        "any_active": true
+      },
+      {
+        "part_number": "40037102115",
+        "part_name": "AutoCut 46-2 - 2.7 mm Maaikop",
+        "part_name_de": "AutoCut 46-2 - 2.7 mm Mowing Head",
+        "model_count": 2,
+        "models": [
+          "fs-310",
+          "fs-450"
+        ],
+        "production_delivery_markets": [
+          "de",
+          "nl"
+        ],
+        "production_marketplaces": [
+          "amazon.de",
+          "amazon.nl"
+        ],
+        "production_buyable": true,
+        "nl_active": true,
+        "de_active": true,
+        "any_active": true
+      },
+      {
+        "part_number": "41401242800",
+        "part_name": "Air filter felt",
+        "part_name_de": "",
+        "model_count": 6,
+        "models": [
+          "fs-38",
+          "fs-45",
+          "fs-55",
+          "fs-55-r",
+          "hl-45",
+          "hs-45"
+        ],
+        "production_delivery_markets": [
+          "de",
+          "nl"
+        ],
+        "production_marketplaces": [
+          "amazon.de",
+          "amazon.nl",
+          "ebay.de",
+          "ebay.nl"
+        ],
+        "production_buyable": true,
+        "nl_active": true,
+        "de_active": true,
+        "any_active": true
+      },
+      {
+        "part_number": "41161201602",
+        "part_name": "Luchtfilter",
+        "part_name_de": "Luftfilter",
+        "model_count": 1,
+        "models": [
+          "fs-550"
+        ],
+        "production_delivery_markets": [
+          "de",
+          "nl"
+        ],
+        "production_marketplaces": [
+          "amazon.de",
+          "amazon.nl"
+        ],
+        "production_buyable": true,
+        "nl_active": true,
+        "de_active": true,
+        "any_active": true
+      },
+      {
+        "part_number": "00004007009",
+        "part_name": "Bougie Bosch Usr7Ac",
+        "part_name_de": "",
+        "model_count": 6,
+        "models": [
+          "fs-87",
+          "hl-100",
+          "hl-95",
+          "ht-103",
+          "ht-105",
+          "km-100"
+        ],
+        "production_delivery_markets": [
+          "de",
+          "nl"
+        ],
+        "production_marketplaces": [
+          "amazon.de",
+          "amazon.nl"
+        ],
+        "production_buyable": true,
+        "nl_active": true,
+        "de_active": true,
+        "any_active": true
+      },
+      {
+        "part_number": "00004007027",
+        "part_name": "Bougie STIHL ZK H 10 (1=set van 10)",
+        "part_name_de": "Spark plug STIHL ZK H 10 (1=set of 10)",
+        "model_count": 1,
+        "models": [
+          "fs-91"
+        ],
+        "production_delivery_markets": [
+          "de"
+        ],
+        "production_marketplaces": [
+          "ebay.de"
+        ],
+        "production_buyable": true,
+        "nl_active": false,
+        "de_active": true,
+        "any_active": true
+      },
+      {
+        "part_number": "00004007028",
+        "part_name": "Bougie STIHL ZK H 10",
+        "part_name_de": "Spark plug STIHL ZK H 10, pack of 40",
+        "model_count": 1,
+        "models": [
+          "fs-91"
+        ],
+        "production_delivery_markets": [],
+        "production_marketplaces": [],
+        "production_buyable": false,
+        "nl_active": false,
+        "de_active": false,
+        "any_active": false
+      },
+      {
+        "part_number": "42287106050",
+        "part_name": "Messenset 450mm / 18\"",
+        "part_name_de": "",
+        "model_count": 1,
+        "models": [
+          "hs-45"
+        ],
+        "production_delivery_markets": [
+          "de",
+          "nl"
+        ],
+        "production_marketplaces": [
+          "amazon.de",
+          "amazon.nl",
+          "ebay.de"
+        ],
+        "production_buyable": true,
+        "nl_active": true,
+        "de_active": true,
+        "any_active": true
+      },
+      {
+        "part_number": "00004007011",
+        "part_name": "Bougie Ngk Cmr6H",
+        "part_name_de": "Spark Plug Ngk Cmr6H",
+        "model_count": 19,
+        "models": [
+          "hs-46",
+          "hs-82-r",
+          "ht-131",
+          "ht-133",
+          "ht-135",
+          "km-130",
+          "km-131",
+          "ms-171",
+          "ms-181",
+          "ms-182",
+          "ms-201-t",
+          "ms-211",
+          "ms-212",
+          "ms-231",
+          "ms-251",
+          "ms-362-c-m",
+          "ms-400",
+          "ms-462",
+          "ms-500i"
+        ],
+        "production_delivery_markets": [
+          "de",
+          "nl"
+        ],
+        "production_marketplaces": [
+          "amazon.nl",
+          "ebay.de",
+          "ebay.nl"
+        ],
+        "production_buyable": true,
+        "nl_active": true,
+        "de_active": true,
+        "any_active": true
+      },
+      {
+        "part_number": "00004007026",
+        "part_name": "Bougie STIHL ZK C 10 (1= set van 40)",
+        "part_name_de": "Spark plug STIHL ZK C 10 (1= set of 40)",
+        "model_count": 1,
+        "models": [
+          "hs-82-r"
+        ],
+        "production_delivery_markets": [],
+        "production_marketplaces": [],
+        "production_buyable": false,
+        "nl_active": false,
+        "de_active": false,
+        "any_active": false
+      },
+      {
+        "part_number": "42377106053",
+        "part_name": "Messenset (2 stuks)",
+        "part_name_de": "Blade (Set Of 2)",
+        "model_count": 1,
+        "models": [
+          "hs-82-r"
+        ],
+        "production_delivery_markets": [
+          "de",
+          "nl"
+        ],
+        "production_marketplaces": [
+          "amazon.de"
+        ],
+        "production_buyable": true,
+        "nl_active": true,
+        "de_active": true,
+        "any_active": true
+      },
+      {
+        "part_number": "42377106054",
+        "part_name": "Messenset (2 stuks)",
+        "part_name_de": "Blade (Set Of 2)",
+        "model_count": 1,
+        "models": [
+          "hs-82-r"
+        ],
+        "production_delivery_markets": [
+          "de",
+          "nl"
+        ],
+        "production_marketplaces": [
+          "amazon.de"
+        ],
+        "production_buyable": true,
+        "nl_active": true,
+        "de_active": true,
+        "any_active": true
+      },
+      {
+        "part_number": "48517106054",
+        "part_name": "Messenset 620mm 24\"",
+        "part_name_de": "24\" 620mm Blade Pair for HSA86 Hedge Trimmer",
+        "model_count": 1,
+        "models": [
+          "hsa-86"
+        ],
+        "production_delivery_markets": [
+          "de",
+          "nl"
+        ],
+        "production_marketplaces": [
+          "ebay.de"
+        ],
+        "production_buyable": true,
+        "nl_active": true,
+        "de_active": true,
+        "any_active": true
+      },
+      {
+        "part_number": "48517106056",
+        "part_name": "Messenset 18\"",
+        "part_name_de": "18\" Blade Pair for HSA86 Hedge Trimmer",
+        "model_count": 1,
+        "models": [
+          "hsa-86"
+        ],
+        "production_delivery_markets": [
+          "de",
+          "nl"
+        ],
+        "production_marketplaces": [
+          "amazon.de"
+        ],
+        "production_buyable": true,
+        "nl_active": true,
+        "de_active": true,
+        "any_active": true
+      },
+      {
+        "part_number": "48127106062",
+        "part_name": "Messenset (2 stuks)",
+        "part_name_de": "Blade (Set Of 2)",
+        "model_count": 1,
+        "models": [
+          "hse-71"
+        ],
+        "production_delivery_markets": [],
+        "production_marketplaces": [],
+        "production_buyable": false,
+        "nl_active": false,
+        "de_active": false,
+        "any_active": false
+      },
+      {
+        "part_number": "30050003905",
+        "part_name": "Chainsaw Zaagblad- Light 01 - 12\" / 30cm, 1.1mm, 3/8\" for Picco Micro Mini 3 & Picco Super 3 Pro Cha",
+        "part_name_de": "Chainsaw Guide Bar - Light 01 - 12\" / 30cm, 1.1mm, 3/8\" for Picco Micro Mini 3 & Picco Super 3 Pro Cha",
+        "model_count": 11,
+        "models": [
+          "ht-101",
+          "ht-131",
+          "ht-75",
+          "hta-135",
+          "hta-150",
+          "hta-160",
+          "ms-170",
+          "ms-171",
+          "ms-180",
+          "ms-181",
+          "ms-211"
+        ],
+        "production_delivery_markets": [
+          "de",
+          "nl"
+        ],
+        "production_marketplaces": [
+          "amazon.de",
+          "amazon.nl",
+          "ebay.nl"
+        ],
+        "production_buyable": true,
+        "nl_active": true,
+        "de_active": true,
+        "any_active": true
+      },
+      {
+        "part_number": "30050083403",
+        "part_name": "Chainsaw Zaagblad- Light 01 - 10\"/25cm,1.1mm,1/4\"",
+        "part_name_de": "Chainsaw Guide Bar - Light 01 - 10\"/25cm,1.1mm,1/4\" for Picco Micro 3 Saw Chain",
+        "model_count": 4,
+        "models": [
+          "ht-103",
+          "ht-105",
+          "ht-133",
+          "ht-135"
+        ],
+        "production_delivery_markets": [
+          "de",
+          "nl"
+        ],
+        "production_marketplaces": [
+          "amazon.de",
+          "amazon.nl",
+          "ebay.de"
+        ],
+        "production_buyable": true,
+        "nl_active": true,
+        "de_active": true,
+        "any_active": true
+      },
+      {
+        "part_number": "30050083405",
+        "part_name": "Zaagblad Light 01 12\"/30cm 1.1mm 1/4\"",
+        "part_name_de": "Guide Bar Light 01 12\"/30cm 1.1mm 1/4\"  for Picco Micro 3 / HT 131/ HT 133",
+        "model_count": 4,
+        "models": [
+          "ht-103",
+          "ht-105",
+          "ht-133",
+          "ht-135"
+        ],
+        "production_delivery_markets": [
+          "de",
+          "nl"
+        ],
+        "production_marketplaces": [
+          "amazon.de",
+          "amazon.nl"
+        ],
+        "production_buyable": true,
+        "nl_active": true,
+        "de_active": true,
+        "any_active": true
+      },
+      {
+        "part_number": "36100020039",
+        "part_name": "61 PMM3 Picco Micro Mini Zaagketting",
+        "part_name_de": "61 PMM3 Picco Micro Mini Chain",
+        "model_count": 1,
+        "models": [
+          "ht-135"
+        ],
+        "production_delivery_markets": [],
+        "production_marketplaces": [],
+        "production_buyable": false,
+        "nl_active": false,
+        "de_active": false,
+        "any_active": false
+      },
+      {
+        "part_number": "30050004805",
+        "part_name": "Chainsaw Zaagblad- Light 04 - 12\" / 30cm, 1.3mm, 3/8\"",
+        "part_name_de": "Chainsaw Guide Bar - Light 04 - 12\" / 30cm, 1.3mm, 3/8\" for MS 181 Chainsaws",
+        "model_count": 5,
+        "models": [
+          "hta-135",
+          "ms-200-t",
+          "ms-201-t",
+          "ms-210",
+          "ms-230"
+        ],
+        "production_delivery_markets": [
+          "de",
+          "nl"
+        ],
+        "production_marketplaces": [
+          "amazon.de",
+          "amazon.nl",
+          "ebay.nl"
+        ],
+        "production_buyable": true,
+        "nl_active": true,
+        "de_active": true,
+        "any_active": true
+      },
+      {
+        "part_number": "30050007405",
+        "part_name": "Chainsaw Zaagblad- Light 04 - 12\" / 30cm, 1.3 mm, 3/8\"",
+        "part_name_de": "Chainsaw Guide Bar - Light 04 - 12\" / 30cm, 1.3 mm, 3/8\"  for Picco Duro, Picco Super, Picco Super 3 a",
+        "model_count": 5,
+        "models": [
+          "hta-135",
+          "ms-200-t",
+          "ms-201-t",
+          "ms-210",
+          "ms-230"
+        ],
+        "production_delivery_markets": [
+          "de",
+          "nl"
+        ],
+        "production_marketplaces": [
+          "amazon.de",
+          "amazon.nl",
+          "ebay.de",
+          "ebay.nl"
+        ],
+        "production_buyable": true,
+        "nl_active": true,
+        "de_active": true,
+        "any_active": true
+      },
+      {
+        "part_number": "11301240800",
+        "part_name": "Vliesluchtfilter",
+        "part_name_de": "",
+        "model_count": 2,
+        "models": [
+          "ms-170",
+          "ms-180"
+        ],
+        "production_delivery_markets": [
+          "de",
+          "nl"
+        ],
+        "production_marketplaces": [
+          "amazon.de",
+          "amazon.nl",
+          "ebay.de",
+          "ebay.nl"
+        ],
+        "production_buyable": true,
+        "nl_active": true,
+        "de_active": true,
+        "any_active": true
+      },
+      {
+        "part_number": "00003503500",
+        "part_name": "Zuigkop",
+        "part_name_de": "Pickup Body",
+        "model_count": 12,
+        "models": [
+          "ms-170",
+          "ms-171",
+          "ms-180",
+          "ms-181",
+          "ms-182",
+          "ms-200-t",
+          "ms-210",
+          "ms-211",
+          "ms-212",
+          "ms-230",
+          "ms-310",
+          "ms-390"
+        ],
+        "production_delivery_markets": [
+          "de",
+          "nl"
+        ],
+        "production_marketplaces": [
+          "amazon.de",
+          "amazon.nl",
+          "ebay.de",
+          "ebay.nl"
+        ],
+        "production_buyable": true,
+        "nl_active": true,
+        "de_active": true,
+        "any_active": true
+      },
+      {
+        "part_number": "11391201602",
+        "part_name": "Luchtfilter",
+        "part_name_de": "Air Filter For MS171 MS181 MS181 C-BE MS211 MS211 C-BE",
+        "model_count": 3,
+        "models": [
+          "ms-171",
+          "ms-181",
+          "ms-211"
+        ],
+        "production_delivery_markets": [
+          "de",
+          "nl"
+        ],
+        "production_marketplaces": [
+          "amazon.de",
+          "amazon.nl",
+          "ebay.de",
+          "ebay.nl"
+        ],
+        "production_buyable": true,
+        "nl_active": true,
+        "de_active": true,
+        "any_active": true
+      },
+      {
+        "part_number": "11391201601",
+        "part_name": "Luchtfilter",
+        "part_name_de": "Luftfilter",
+        "model_count": 2,
+        "models": [
+          "ms-181",
+          "ms-211"
+        ],
+        "production_delivery_markets": [
+          "de",
+          "nl"
+        ],
+        "production_marketplaces": [
+          "amazon.de",
+          "amazon.nl",
+          "ebay.de",
+          "ebay.nl"
+        ],
+        "production_buyable": true,
+        "nl_active": true,
+        "de_active": true,
+        "any_active": true
+      },
+      {
+        "part_number": "11481404404",
+        "part_name": "Luchtfilter",
+        "part_name_de": "Luftfilter",
+        "model_count": 2,
+        "models": [
+          "ms-182",
+          "ms-212"
+        ],
+        "production_delivery_markets": [
+          "de",
+          "nl"
+        ],
+        "production_marketplaces": [
+          "amazon.de",
+          "amazon.nl"
+        ],
+        "production_buyable": true,
+        "nl_active": true,
+        "de_active": true,
+        "any_active": true
+      },
+      {
+        "part_number": "11291201602",
+        "part_name": "Luchtfilter",
+        "part_name_de": "Luftfilter",
+        "model_count": 1,
+        "models": [
+          "ms-200-t"
+        ],
+        "production_delivery_markets": [
+          "de",
+          "nl"
+        ],
+        "production_marketplaces": [
+          "amazon.de",
+          "amazon.nl",
+          "ebay.de",
+          "ebay.nl"
+        ],
+        "production_buyable": true,
+        "nl_active": true,
+        "de_active": true,
+        "any_active": true
+      },
+      {
+        "part_number": "11291201603",
+        "part_name": "Luchtfilter",
+        "part_name_de": "Luftfilter",
+        "model_count": 1,
+        "models": [
+          "ms-200-t"
+        ],
+        "production_delivery_markets": [
+          "de",
+          "nl"
+        ],
+        "production_marketplaces": [
+          "ebay.de"
+        ],
+        "production_buyable": true,
+        "nl_active": true,
+        "de_active": true,
+        "any_active": true
+      },
+      {
+        "part_number": "00003503518",
+        "part_name": "Zuigkop",
+        "part_name_de": "Pickup Body for MS200 MS231 MS380 MS400 MS440 MS441",
+        "model_count": 23,
+        "models": [
+          "ms-200-t",
+          "ms-231",
+          "ms-251",
+          "ms-260",
+          "ms-261-c-m",
+          "ms-271",
+          "ms-291",
+          "ms-311",
+          "ms-341",
+          "ms-361",
+          "ms-362-c-m",
+          "ms-381",
+          "ms-391",
+          "ms-400",
+          "ms-440",
+          "ms-441",
+          "ms-461",
+          "ms-462",
+          "ms-500i",
+          "ms-650",
+          "ms-660",
+          "ms-880",
+          "ms-881"
+        ],
+        "production_delivery_markets": [
+          "de",
+          "nl"
+        ],
+        "production_marketplaces": [
+          "amazon.de",
+          "amazon.nl",
+          "ebay.de",
+          "ebay.nl"
+        ],
+        "production_buyable": true,
+        "nl_active": true,
+        "de_active": true,
+        "any_active": true
+      },
+      {
+        "part_number": "36360000050",
+        "part_name": "14\" - Chainsaw Zaagketting3/8\"LP - 050\" - 50 schakels",
+        "part_name_de": "",
+        "model_count": 4,
+        "models": [
+          "ms-200-t",
+          "ms-201-t",
+          "ms-210",
+          "ms-230"
+        ],
+        "production_delivery_markets": [
+          "de",
+          "nl"
+        ],
+        "production_marketplaces": [
+          "amazon.de",
+          "amazon.nl",
+          "ebay.de"
+        ],
+        "production_buyable": true,
+        "nl_active": true,
+        "de_active": true,
+        "any_active": true
+      },
+      {
+        "part_number": "11451404404",
+        "part_name": "Luchtfilter",
+        "part_name_de": "Air Filter for MS 201 TC-M Chainsaw",
+        "model_count": 1,
+        "models": [
+          "ms-201-t"
+        ],
+        "production_delivery_markets": [
+          "de",
+          "nl"
+        ],
+        "production_marketplaces": [
+          "amazon.de",
+          "ebay.de"
+        ],
+        "production_buyable": true,
+        "nl_active": true,
+        "de_active": true,
+        "any_active": true
+      },
+      {
+        "part_number": "11451404406",
+        "part_name": "Luchtfilter",
+        "part_name_de": "Luftfilter",
+        "model_count": 1,
+        "models": [
+          "ms-201-t"
+        ],
+        "production_delivery_markets": [
+          "de",
+          "nl"
+        ],
+        "production_marketplaces": [
+          "ebay.de",
+          "ebay.nl"
+        ],
+        "production_buyable": true,
+        "nl_active": true,
+        "de_active": true,
+        "any_active": true
+      },
+      {
+        "part_number": "11451404401",
+        "part_name": "Luchtfilter",
+        "part_name_de": "Luftfilter",
+        "model_count": 1,
+        "models": [
+          "ms-201-t"
+        ],
+        "production_delivery_markets": [
+          "de",
+          "nl"
+        ],
+        "production_marketplaces": [
+          "ebay.de",
+          "ebay.nl"
+        ],
+        "production_buyable": true,
+        "nl_active": true,
+        "de_active": true,
+        "any_active": true
+      },
+      {
+        "part_number": "11451404403",
+        "part_name": "Luchtfilter",
+        "part_name_de": "Luftfilter",
+        "model_count": 1,
+        "models": [
+          "ms-201-t"
+        ],
+        "production_delivery_markets": [
+          "de",
+          "nl"
+        ],
+        "production_marketplaces": [
+          "ebay.de"
+        ],
+        "production_buyable": true,
+        "nl_active": true,
+        "de_active": true,
+        "any_active": true
+      },
+      {
+        "part_number": "36160000050",
+        "part_name": "14\" Zaagketting3/8\" LP - 050\" - 50 schakels - 3616 000 0050 (Picco Super)",
+        "part_name_de": "",
+        "model_count": 1,
+        "models": [
+          "ms-201-t"
+        ],
+        "production_delivery_markets": [
+          "de",
+          "nl"
+        ],
+        "production_marketplaces": [
+          "amazon.de",
+          "amazon.nl"
+        ],
+        "production_buyable": true,
+        "nl_active": true,
+        "de_active": true,
+        "any_active": true
+      },
+      {
+        "part_number": "11231201612",
+        "part_name": "Luchtfilter",
+        "part_name_de": "Luftfilter",
+        "model_count": 3,
+        "models": [
+          "ms-210",
+          "ms-230",
+          "ms-250"
+        ],
+        "production_delivery_markets": [
+          "de",
+          "nl"
+        ],
+        "production_marketplaces": [
+          "amazon.de"
+        ],
+        "production_buyable": true,
+        "nl_active": true,
+        "de_active": true,
+        "any_active": true
+      },
+      {
+        "part_number": "11231201650",
+        "part_name": "Luchtfilter",
+        "part_name_de": "Luftfilter",
+        "model_count": 3,
+        "models": [
+          "ms-210",
+          "ms-230",
+          "ms-250"
+        ],
+        "production_delivery_markets": [
+          "de",
+          "nl"
+        ],
+        "production_marketplaces": [
+          "amazon.nl",
+          "ebay.de"
+        ],
+        "production_buyable": true,
+        "nl_active": true,
+        "de_active": true,
+        "any_active": true
+      },
+      {
+        "part_number": "11411201600",
+        "part_name": "HD2 luchtfilter",
+        "part_name_de": "",
+        "model_count": 8,
+        "models": [
+          "ms-231",
+          "ms-251",
+          "ms-261",
+          "ms-261-c-m",
+          "ms-271",
+          "ms-291",
+          "ms-311",
+          "ms-391"
+        ],
+        "production_delivery_markets": [
+          "de",
+          "nl"
+        ],
+        "production_marketplaces": [
+          "amazon.de",
+          "amazon.nl",
+          "ebay.de"
+        ],
+        "production_buyable": true,
+        "nl_active": true,
+        "de_active": true,
+        "any_active": true
+      },
+      {
+        "part_number": "11211201617",
+        "part_name": "Luchtfilter",
+        "part_name_de": "Luftfilter",
+        "model_count": 1,
+        "models": [
+          "ms-260"
+        ],
+        "production_delivery_markets": [
+          "de",
+          "nl"
+        ],
+        "production_marketplaces": [
+          "amazon.de",
+          "ebay.de",
+          "ebay.nl"
+        ],
+        "production_buyable": true,
+        "nl_active": true,
+        "de_active": true,
+        "any_active": true
+      },
+      {
+        "part_number": "30030006817",
+        "part_name": "18\" Zaagblad.325\" - 063\" - 3003 000 6817 - (D025)",
+        "part_name_de": "",
+        "model_count": 1,
+        "models": [
+          "ms-260"
+        ],
+        "production_delivery_markets": [
+          "nl"
+        ],
+        "production_marketplaces": [
+          "amazon.de"
+        ],
+        "production_buyable": true,
+        "nl_active": true,
+        "de_active": false,
+        "any_active": true
+      },
+      {
+        "part_number": "11411201602",
+        "part_name": "Luchtfilter",
+        "part_name_de": "Luftfilter",
+        "model_count": 4,
+        "models": [
+          "ms-261",
+          "ms-261-c-m",
+          "ms-362-c-m",
+          "ms-400"
+        ],
+        "production_delivery_markets": [
+          "de",
+          "nl"
+        ],
+        "production_marketplaces": [
+          "ebay.de",
+          "ebay.nl"
+        ],
+        "production_buyable": true,
+        "nl_active": true,
+        "de_active": true,
+        "any_active": true
+      },
+      {
+        "part_number": "11411404400",
+        "part_name": "Luchtfilter",
+        "part_name_de": "Air Filter For MS241 MS261 MS271 MS291 MS311 MS362 MS391 MS400",
+        "model_count": 9,
+        "models": [
+          "ms-261",
+          "ms-261-c-m",
+          "ms-271",
+          "ms-291",
+          "ms-311",
+          "ms-362",
+          "ms-362-c-m",
+          "ms-391",
+          "ms-400"
+        ],
+        "production_delivery_markets": [
+          "de",
+          "nl"
+        ],
+        "production_marketplaces": [
+          "amazon.de",
+          "amazon.nl",
+          "ebay.de",
+          "ebay.nl"
+        ],
+        "production_buyable": true,
+        "nl_active": true,
+        "de_active": true,
+        "any_active": true
+      },
+      {
+        "part_number": "00003503504",
+        "part_name": "Brandstofzuigkop",
+        "part_name_de": "Kraftstofffilter",
+        "model_count": 1,
+        "models": [
+          "ms-261-c-m"
+        ],
+        "production_delivery_markets": [
+          "de",
+          "nl"
+        ],
+        "production_marketplaces": [
+          "amazon.de",
+          "amazon.nl"
+        ],
+        "production_buyable": true,
+        "nl_active": true,
+        "de_active": true,
+        "any_active": true
+      },
+      {
+        "part_number": "00004007029",
+        "part_name": "Bougie STIHL ZK C 14 (1=set van 10)",
+        "part_name_de": "Spark plug STIHL ZK C 14 (1=set of 10)",
+        "model_count": 2,
+        "models": [
+          "ms-271",
+          "ms-291"
+        ],
+        "production_delivery_markets": [
+          "de"
+        ],
+        "production_marketplaces": [
+          "ebay.de"
+        ],
+        "production_buyable": true,
+        "nl_active": false,
+        "de_active": true,
+        "any_active": true
+      },
+      {
+        "part_number": "00004007030",
+        "part_name": "Bougie STIHL ZK C 14 (1=set van 40)",
+        "part_name_de": "Spark plug STIHL ZK C 14 (1=set of 40)",
+        "model_count": 2,
+        "models": [
+          "ms-271",
+          "ms-291"
+        ],
+        "production_delivery_markets": [],
+        "production_marketplaces": [],
+        "production_buyable": false,
+        "nl_active": false,
+        "de_active": false,
+        "any_active": false
+      },
+      {
+        "part_number": "11271201620",
+        "part_name": "Luchtfilter",
+        "part_name_de": "Luftfilter",
+        "model_count": 2,
+        "models": [
+          "ms-310",
+          "ms-390"
+        ],
+        "production_delivery_markets": [
+          "de",
+          "nl"
+        ],
+        "production_marketplaces": [
+          "amazon.de",
+          "amazon.nl",
+          "ebay.de",
+          "ebay.nl"
+        ],
+        "production_buyable": true,
+        "nl_active": true,
+        "de_active": true,
+        "any_active": true
+      },
+      {
+        "part_number": "11271201621",
+        "part_name": "Luchtfilter (vlies)",
+        "part_name_de": "Air Filter, Fleece",
+        "model_count": 2,
+        "models": [
+          "ms-310",
+          "ms-390"
+        ],
+        "production_delivery_markets": [
+          "de",
+          "nl"
+        ],
+        "production_marketplaces": [
+          "amazon.de",
+          "amazon.nl",
+          "ebay.de",
+          "ebay.nl"
+        ],
+        "production_buyable": true,
+        "nl_active": true,
+        "de_active": true,
+        "any_active": true
+      },
+      {
+        "part_number": "11401404401",
+        "part_name": "Luchtfilter (vlies)",
+        "part_name_de": "Air Filter, Fleece",
+        "model_count": 4,
+        "models": [
+          "ms-311",
+          "ms-362",
+          "ms-362-c-m",
+          "ms-391"
+        ],
+        "production_delivery_markets": [
+          "de",
+          "nl"
+        ],
+        "production_marketplaces": [
+          "amazon.de",
+          "amazon.nl",
+          "ebay.de"
+        ],
+        "production_buyable": true,
+        "nl_active": true,
+        "de_active": true,
+        "any_active": true
+      },
+      {
+        "part_number": "11401404402",
+        "part_name": "Air Filter Pa",
+        "part_name_de": "Air Filter Pa",
+        "model_count": 2,
+        "models": [
+          "ms-311",
+          "ms-391"
+        ],
+        "production_delivery_markets": [
+          "de",
+          "nl"
+        ],
+        "production_marketplaces": [
+          "ebay.de",
+          "ebay.nl"
+        ],
+        "production_buyable": true,
+        "nl_active": true,
+        "de_active": true,
+        "any_active": true
+      },
+      {
+        "part_number": "11351201600",
+        "part_name": "Luchtfilter (vlies)",
+        "part_name_de": "Air Filter, Fleece",
+        "model_count": 2,
+        "models": [
+          "ms-341",
+          "ms-361"
+        ],
+        "production_delivery_markets": [
+          "de",
+          "nl"
+        ],
+        "production_marketplaces": [
+          "amazon.de",
+          "amazon.nl",
+          "ebay.de",
+          "ebay.nl"
+        ],
+        "production_buyable": true,
+        "nl_active": true,
+        "de_active": true,
+        "any_active": true
+      },
+      {
+        "part_number": "11351201601",
+        "part_name": "Luchtfilter",
+        "part_name_de": "Luftfilter",
+        "model_count": 2,
+        "models": [
+          "ms-341",
+          "ms-361"
+        ],
+        "production_delivery_markets": [
+          "de",
+          "nl"
+        ],
+        "production_marketplaces": [
+          "amazon.de",
+          "amazon.nl",
+          "ebay.de",
+          "ebay.nl"
+        ],
+        "production_buyable": true,
+        "nl_active": true,
+        "de_active": true,
+        "any_active": true
+      },
+      {
+        "part_number": "11191201625",
+        "part_name": "Luchtfilter (compleet)",
+        "part_name_de": "",
+        "model_count": 1,
+        "models": [
+          "ms-381"
+        ],
+        "production_delivery_markets": [
+          "de",
+          "nl"
+        ],
+        "production_marketplaces": [
+          "ebay.de",
+          "ebay.nl"
+        ],
+        "production_buyable": true,
+        "nl_active": true,
+        "de_active": true,
+        "any_active": true
+      },
+      {
+        "part_number": "11281201602",
+        "part_name": "Luchtfilter",
+        "part_name_de": "Luftfilter",
+        "model_count": 1,
+        "models": [
+          "ms-440"
+        ],
+        "production_delivery_markets": [
+          "de",
+          "nl"
+        ],
+        "production_marketplaces": [
+          "ebay.de",
+          "ebay.nl"
+        ],
+        "production_buyable": true,
+        "nl_active": true,
+        "de_active": true,
+        "any_active": true
+      },
+      {
+        "part_number": "11281201603",
+        "part_name": "Luchtfilter",
+        "part_name_de": "Luftfilter",
+        "model_count": 1,
+        "models": [
+          "ms-440"
+        ],
+        "production_delivery_markets": [
+          "de",
+          "nl"
+        ],
+        "production_marketplaces": [
+          "ebay.de",
+          "ebay.nl"
+        ],
+        "production_buyable": true,
+        "nl_active": true,
+        "de_active": true,
+        "any_active": true
+      },
+      {
+        "part_number": "11281201604",
+        "part_name": "Luchtfilter",
+        "part_name_de": "Luftfilter",
+        "model_count": 1,
+        "models": [
+          "ms-440"
+        ],
+        "production_delivery_markets": [
+          "de",
+          "nl"
+        ],
+        "production_marketplaces": [
+          "ebay.de",
+          "ebay.nl"
+        ],
+        "production_buyable": true,
+        "nl_active": true,
+        "de_active": true,
+        "any_active": true
+      },
+      {
+        "part_number": "00001201653",
+        "part_name": "Luchtfilter (gaas)",
+        "part_name_de": "Air Filter, Wire Mesh",
+        "model_count": 5,
+        "models": [
+          "ms-441",
+          "ms-650",
+          "ms-660",
+          "ms-880",
+          "ms-881"
+        ],
+        "production_delivery_markets": [
+          "de",
+          "nl"
+        ],
+        "production_marketplaces": [
+          "amazon.de",
+          "amazon.nl",
+          "ebay.de",
+          "ebay.nl"
+        ],
+        "production_buyable": true,
+        "nl_active": true,
+        "de_active": true,
+        "any_active": true
+      },
+      {
+        "part_number": "00001404407",
+        "part_name": "HD2-luchtfilter",
+        "part_name_de": "Air Filter Hd2",
+        "model_count": 6,
+        "models": [
+          "ms-441",
+          "ms-461",
+          "ms-650",
+          "ms-660",
+          "ms-880",
+          "ms-881"
+        ],
+        "production_delivery_markets": [
+          "de",
+          "nl"
+        ],
+        "production_marketplaces": [
+          "amazon.de",
+          "ebay.de",
+          "ebay.nl"
+        ],
+        "production_buyable": true,
+        "nl_active": true,
+        "de_active": true,
+        "any_active": true
+      },
+      {
+        "part_number": "11421404401",
+        "part_name": "Air Filter Pa",
+        "part_name_de": "Air Filter Pa",
+        "model_count": 1,
+        "models": [
+          "ms-462"
+        ],
+        "production_delivery_markets": [
+          "de",
+          "nl"
+        ],
+        "production_marketplaces": [
+          "ebay.de",
+          "ebay.nl"
+        ],
+        "production_buyable": true,
+        "nl_active": true,
+        "de_active": true,
+        "any_active": true
+      },
+      {
+        "part_number": "11421404402",
+        "part_name": "HD2-luchtfilter",
+        "part_name_de": "Air Filter Hd2",
+        "model_count": 1,
+        "models": [
+          "ms-462"
+        ],
+        "production_delivery_markets": [
+          "de",
+          "nl"
+        ],
+        "production_marketplaces": [
+          "amazon.de",
+          "amazon.nl"
+        ],
+        "production_buyable": true,
+        "nl_active": true,
+        "de_active": true,
+        "any_active": true
+      },
+      {
+        "part_number": "11441404402",
+        "part_name": "Luchtfilter",
+        "part_name_de": "Air Filter Chainsaw Parts Filters Filter Finder Hd2 MS651 MS661 MS661C MS500i .",
+        "model_count": 1,
+        "models": [
+          "ms-500i"
+        ],
+        "production_delivery_markets": [
+          "de",
+          "nl"
+        ],
+        "production_marketplaces": [
+          "amazon.de",
+          "amazon.nl",
+          "ebay.de"
+        ],
+        "production_buyable": true,
+        "nl_active": true,
+        "de_active": true,
+        "any_active": true
+      },
+      {
+        "part_number": "30030005217",
+        "part_name": "18\" - Pro Zaagblad3/8\" - 063\" - 3003 000 5217 - (D025)",
+        "part_name_de": "",
+        "model_count": 1,
+        "models": [
+          "ms-650"
+        ],
+        "production_delivery_markets": [
+          "de",
+          "nl"
+        ],
+        "production_marketplaces": [
+          "amazon.de",
+          "amazon.nl"
+        ],
+        "production_buyable": true,
+        "nl_active": true,
+        "de_active": true,
+        "any_active": true
+      },
+      {
+        "part_number": "30030005221",
+        "part_name": "20\" - Pro Zaagblad3/8\" - 063\" - 3003 000 5221 - (D025)",
+        "part_name_de": "",
+        "model_count": 1,
+        "models": [
+          "ms-650"
+        ],
+        "production_delivery_markets": [
+          "de",
+          "nl"
+        ],
+        "production_marketplaces": [
+          "amazon.de",
+          "amazon.nl"
+        ],
+        "production_buyable": true,
+        "nl_active": true,
+        "de_active": true,
+        "any_active": true
+      },
+      {
+        "part_number": "30030009731",
+        "part_name": "25\" - Pro Zaagblad.404\" - 063\" - 3003 000 9731 - (D025)",
+        "part_name_de": "",
+        "model_count": 2,
+        "models": [
+          "ms-650",
+          "ms-660"
+        ],
+        "production_delivery_markets": [
+          "de",
+          "nl"
+        ],
+        "production_marketplaces": [
+          "ebay.de",
+          "ebay.nl"
+        ],
+        "production_buyable": true,
+        "nl_active": true,
+        "de_active": true,
+        "any_active": true
+      },
+      {
+        "part_number": "42381401800",
+        "part_name": "Main air filter",
+        "part_name_de": "",
+        "model_count": 1,
+        "models": [
+          "ts-420"
+        ],
+        "production_delivery_markets": [
+          "de",
+          "nl"
+        ],
+        "production_marketplaces": [
+          "amazon.de",
+          "amazon.nl"
+        ],
+        "production_buyable": true,
+        "nl_active": true,
+        "de_active": true,
+        "any_active": true
+      },
+      {
+        "part_number": "42381404401",
+        "part_name": "Auxiliary air filter",
+        "part_name_de": "",
+        "model_count": 1,
+        "models": [
+          "ts-420"
+        ],
+        "production_delivery_markets": [
+          "de",
+          "nl"
+        ],
+        "production_marketplaces": [
+          "amazon.nl",
+          "ebay.de"
+        ],
+        "production_buyable": true,
+        "nl_active": true,
+        "de_active": true,
+        "any_active": true
+      },
+      {
+        "part_number": "42241410300",
+        "part_name": "Luchtfilter",
+        "part_name_de": "Luftfilter",
+        "model_count": 2,
+        "models": [
+          "ts-700",
+          "ts-800"
+        ],
+        "production_delivery_markets": [
+          "de",
+          "nl"
+        ],
+        "production_marketplaces": [
+          "amazon.de",
+          "amazon.nl",
+          "ebay.de"
+        ],
+        "production_buyable": true,
+        "nl_active": true,
+        "de_active": true,
+        "any_active": true
+      }
+    ]
+  },
+  "rendered_sections": {
+    "nl": {
+      "language": "NL",
+      "model_paths_checked": 130,
+      "http_200": 130,
+      "models_with_section": 130,
+      "redirected_to_other_locale": 0,
+      "locales_seen": [
+        "nl"
+      ],
+      "models_with_buy_button": 111,
+      "total_buy_buttons": 648,
+      "total_part_rows": 363,
+      "total_direct_part_rows": 343,
+      "unique_parts_rendered": 80,
+      "unique_parts_with_direct_offer": 64,
+      "direct_parts": [
+        "00001201653",
+        "00001404407",
+        "00003503500",
+        "00003503502",
+        "00003503504",
+        "00003503518",
+        "00004007000",
+        "00004007009",
+        "00004007011",
+        "11104007005",
+        "11191201625",
+        "11211201617",
+        "11231201650",
+        "11271201620",
+        "11271201621",
+        "11281201602",
+        "11281201603",
+        "11281201604",
+        "11291201602",
+        "11301240800",
+        "11351201600",
+        "11351201601",
+        "11391201601",
+        "11391201602",
+        "11401404401",
+        "11401404402",
+        "11411201600",
+        "11411201602",
+        "11411404400",
+        "11421404401",
+        "11421404402",
+        "11441404402",
+        "11451404401",
+        "11451404406",
+        "11481404404",
+        "30030005217",
+        "30030005221",
+        "30030009731",
+        "30050003905",
+        "30050004805",
+        "30050007405",
+        "30050083403",
+        "30050083405",
+        "36160000050",
+        "36360000050",
+        "40027102169",
+        "40028202302",
+        "40037102115",
+        "41161201602",
+        "41281410310",
+        "41401242800",
+        "41471404400",
+        "41471410300",
+        "41801410300",
+        "42031410301",
+        "42231410300",
+        "42241410300",
+        "42287106050",
+        "42291201800",
+        "42381401800",
+        "42381404401",
+        "42411404401",
+        "42411404404",
+        "42821410300"
+      ],
+      "market_hosts": [
+        "amazon.nl",
+        "ebay.nl"
+      ],
+      "per_model": [
+        {
+          "slug": "bg-55",
+          "model_name": "BG 55",
+          "section_present": true,
+          "parts": 2,
+          "direct_parts": 2,
+          "buttons": 3,
+          "has_details": false
+        },
+        {
+          "slug": "bg-85",
+          "model_name": "BG 85",
+          "section_present": true,
+          "parts": 2,
+          "direct_parts": 2,
+          "buttons": 3,
+          "has_details": false
+        },
+        {
+          "slug": "sh-55",
+          "model_name": "SH 55",
+          "section_present": true,
+          "parts": 2,
+          "direct_parts": 2,
+          "buttons": 3,
+          "has_details": false
+        },
+        {
+          "slug": "sh-85",
+          "model_name": "SH 85",
+          "section_present": true,
+          "parts": 2,
+          "direct_parts": 2,
+          "buttons": 3,
+          "has_details": false
+        },
+        {
+          "slug": "bg-56",
+          "model_name": "BG 56",
+          "section_present": true,
+          "parts": 1,
+          "direct_parts": 1,
+          "buttons": 1,
+          "has_details": false
+        },
+        {
+          "slug": "sh-56",
+          "model_name": "SH 56",
+          "section_present": true,
+          "parts": 1,
+          "direct_parts": 1,
+          "buttons": 1,
+          "has_details": false
+        },
+        {
+          "slug": "sh-86",
+          "model_name": "SH 86",
+          "section_present": true,
+          "parts": 1,
+          "direct_parts": 1,
+          "buttons": 2,
+          "has_details": false
+        },
+        {
+          "slug": "bg-86",
+          "model_name": "BG 86",
+          "section_present": true,
+          "parts": 2,
+          "direct_parts": 2,
+          "buttons": 3,
+          "has_details": false
+        },
+        {
+          "slug": "br-200",
+          "model_name": "BR 200",
+          "section_present": true,
+          "parts": 2,
+          "direct_parts": 2,
+          "buttons": 3,
+          "has_details": false
+        },
+        {
+          "slug": "br-350",
+          "model_name": "BR 350",
+          "section_present": true,
+          "parts": 2,
+          "direct_parts": 2,
+          "buttons": 4,
+          "has_details": false
+        },
+        {
+          "slug": "br-430",
+          "model_name": "BR 430",
+          "section_present": true,
+          "parts": 2,
+          "direct_parts": 2,
+          "buttons": 4,
+          "has_details": false
+        },
+        {
+          "slug": "br-420",
+          "model_name": "BR 420",
+          "section_present": true,
+          "parts": 3,
+          "direct_parts": 3,
+          "buttons": 5,
+          "has_details": false
+        },
+        {
+          "slug": "br-450",
+          "model_name": "BR 450",
+          "section_present": true,
+          "parts": 2,
+          "direct_parts": 2,
+          "buttons": 4,
+          "has_details": false
+        },
+        {
+          "slug": "br-500",
+          "model_name": "BR 500",
+          "section_present": true,
+          "parts": 1,
+          "direct_parts": 1,
+          "buttons": 2,
+          "has_details": false
+        },
+        {
+          "slug": "br-600",
+          "model_name": "BR 600",
+          "section_present": true,
+          "parts": 1,
+          "direct_parts": 1,
+          "buttons": 2,
+          "has_details": false
+        },
+        {
+          "slug": "br-550",
+          "model_name": "BR 550",
+          "section_present": true,
+          "parts": 1,
+          "direct_parts": 1,
+          "buttons": 2,
+          "has_details": false
+        },
+        {
+          "slug": "br-700",
+          "model_name": "BR 700",
+          "section_present": true,
+          "parts": 1,
+          "direct_parts": 1,
+          "buttons": 2,
+          "has_details": false
+        },
+        {
+          "slug": "bt-121",
+          "model_name": "BT 121",
+          "section_present": true,
+          "parts": 1,
+          "direct_parts": 1,
+          "buttons": 2,
+          "has_details": false
+        },
+        {
+          "slug": "bt-130",
+          "model_name": "BT 130",
+          "section_present": true,
+          "parts": 1,
+          "direct_parts": 1,
+          "buttons": 2,
+          "has_details": false
+        },
+        {
+          "slug": "bt-131",
+          "model_name": "BT 131",
+          "section_present": true,
+          "parts": 1,
+          "direct_parts": 1,
+          "buttons": 2,
+          "has_details": false
+        },
+        {
+          "slug": "bt-360",
+          "model_name": "BT 360",
+          "section_present": true,
+          "parts": 0,
+          "direct_parts": 0,
+          "buttons": 0,
+          "has_details": false
+        },
+        {
+          "slug": "bt-45",
+          "model_name": "BT 45",
+          "section_present": true,
+          "parts": 0,
+          "direct_parts": 0,
+          "buttons": 0,
+          "has_details": false
+        },
+        {
+          "slug": "fc-110",
+          "model_name": "FC 110",
+          "section_present": true,
+          "parts": 1,
+          "direct_parts": 1,
+          "buttons": 2,
+          "has_details": false
+        },
+        {
+          "slug": "fs-100",
+          "model_name": "FS 100",
+          "section_present": true,
+          "parts": 1,
+          "direct_parts": 1,
+          "buttons": 2,
+          "has_details": false
+        },
+        {
+          "slug": "fs-111",
+          "model_name": "FS 111",
+          "section_present": true,
+          "parts": 3,
+          "direct_parts": 3,
+          "buttons": 5,
+          "has_details": false
+        },
+        {
+          "slug": "fs-130",
+          "model_name": "FS 130",
+          "section_present": true,
+          "parts": 1,
+          "direct_parts": 1,
+          "buttons": 2,
+          "has_details": false
+        },
+        {
+          "slug": "fs-131",
+          "model_name": "FS 131",
+          "section_present": true,
+          "parts": 3,
+          "direct_parts": 3,
+          "buttons": 5,
+          "has_details": false
+        },
+        {
+          "slug": "fs-240",
+          "model_name": "FS 240",
+          "section_present": true,
+          "parts": 4,
+          "direct_parts": 4,
+          "buttons": 6,
+          "has_details": false
+        },
+        {
+          "slug": "fs-250",
+          "model_name": "FS 250",
+          "section_present": true,
+          "parts": 1,
+          "direct_parts": 1,
+          "buttons": 2,
+          "has_details": false
+        },
+        {
+          "slug": "fs-260",
+          "model_name": "FS 260",
+          "section_present": true,
+          "parts": 0,
+          "direct_parts": 0,
+          "buttons": 0,
+          "has_details": false
+        },
+        {
+          "slug": "fs-261",
+          "model_name": "FS 261",
+          "section_present": true,
+          "parts": 0,
+          "direct_parts": 0,
+          "buttons": 0,
+          "has_details": false
+        },
+        {
+          "slug": "fs-300",
+          "model_name": "FS 300",
+          "section_present": true,
+          "parts": 2,
+          "direct_parts": 2,
+          "buttons": 3,
+          "has_details": false
+        },
+        {
+          "slug": "fs-350",
+          "model_name": "FS 350",
+          "section_present": true,
+          "parts": 2,
+          "direct_parts": 2,
+          "buttons": 3,
+          "has_details": false
+        },
+        {
+          "slug": "fs-480",
+          "model_name": "FS 480",
+          "section_present": true,
+          "parts": 4,
+          "direct_parts": 4,
+          "buttons": 7,
+          "has_details": false
+        },
+        {
+          "slug": "fs-310",
+          "model_name": "FS 310",
+          "section_present": true,
+          "parts": 2,
+          "direct_parts": 2,
+          "buttons": 4,
+          "has_details": false
+        },
+        {
+          "slug": "fs-311",
+          "model_name": "FS 311",
+          "section_present": true,
+          "parts": 0,
+          "direct_parts": 0,
+          "buttons": 0,
+          "has_details": false
+        },
+        {
+          "slug": "fs-38",
+          "model_name": "FS 38",
+          "section_present": true,
+          "parts": 4,
+          "direct_parts": 4,
+          "buttons": 8,
+          "has_details": false
+        },
+        {
+          "slug": "fs-45",
+          "model_name": "FS 45",
+          "section_present": true,
+          "parts": 4,
+          "direct_parts": 4,
+          "buttons": 8,
+          "has_details": false
+        },
+        {
+          "slug": "fs-450",
+          "model_name": "FS 450",
+          "section_present": true,
+          "parts": 5,
+          "direct_parts": 5,
+          "buttons": 9,
+          "has_details": false
+        },
+        {
+          "slug": "fs-460",
+          "model_name": "FS 460 C-EM",
+          "section_present": true,
+          "parts": 2,
+          "direct_parts": 2,
+          "buttons": 3,
+          "has_details": false
+        },
+        {
+          "slug": "fs-55",
+          "model_name": "FS 55",
+          "section_present": true,
+          "parts": 4,
+          "direct_parts": 4,
+          "buttons": 8,
+          "has_details": false
+        },
+        {
+          "slug": "fs-55-r",
+          "model_name": "FS 55 R",
+          "section_present": true,
+          "parts": 4,
+          "direct_parts": 4,
+          "buttons": 8,
+          "has_details": false
+        },
+        {
+          "slug": "fs-550",
+          "model_name": "FS 550",
+          "section_present": true,
+          "parts": 2,
+          "direct_parts": 2,
+          "buttons": 3,
+          "has_details": false
+        },
+        {
+          "slug": "fs-87",
+          "model_name": "FS 87",
+          "section_present": true,
+          "parts": 2,
+          "direct_parts": 2,
+          "buttons": 3,
+          "has_details": false
+        },
+        {
+          "slug": "fs-89",
+          "model_name": "FS 89",
+          "section_present": true,
+          "parts": 1,
+          "direct_parts": 1,
+          "buttons": 2,
+          "has_details": false
+        },
+        {
+          "slug": "fs-91",
+          "model_name": "FS 91",
+          "section_present": true,
+          "parts": 5,
+          "direct_parts": 3,
+          "buttons": 5,
+          "has_details": false
+        },
+        {
+          "slug": "fsa-135",
+          "model_name": "FSA 135",
+          "section_present": true,
+          "parts": 2,
+          "direct_parts": 2,
+          "buttons": 3,
+          "has_details": false
+        },
+        {
+          "slug": "hl-100",
+          "model_name": "HL 100",
+          "section_present": true,
+          "parts": 2,
+          "direct_parts": 2,
+          "buttons": 3,
+          "has_details": false
+        },
+        {
+          "slug": "hl-45",
+          "model_name": "HL 45",
+          "section_present": true,
+          "parts": 4,
+          "direct_parts": 4,
+          "buttons": 8,
+          "has_details": false
+        },
+        {
+          "slug": "hl-95",
+          "model_name": "HL 95",
+          "section_present": true,
+          "parts": 2,
+          "direct_parts": 2,
+          "buttons": 3,
+          "has_details": false
+        },
+        {
+          "slug": "hla-135",
+          "model_name": "HLA 135",
+          "section_present": true,
+          "parts": 0,
+          "direct_parts": 0,
+          "buttons": 0,
+          "has_details": false
+        },
+        {
+          "slug": "hla-66",
+          "model_name": "HLA 66",
+          "section_present": true,
+          "parts": 0,
+          "direct_parts": 0,
+          "buttons": 0,
+          "has_details": false
+        },
+        {
+          "slug": "hla-86",
+          "model_name": "HLA 86",
+          "section_present": true,
+          "parts": 0,
+          "direct_parts": 0,
+          "buttons": 0,
+          "has_details": false
+        },
+        {
+          "slug": "hle-71",
+          "model_name": "HLE 71",
+          "section_present": true,
+          "parts": 0,
+          "direct_parts": 0,
+          "buttons": 0,
+          "has_details": false
+        },
+        {
+          "slug": "hs-45",
+          "model_name": "HS 45",
+          "section_present": true,
+          "parts": 4,
+          "direct_parts": 4,
+          "buttons": 7,
+          "has_details": false
+        },
+        {
+          "slug": "hs-46",
+          "model_name": "HS 46",
+          "section_present": true,
+          "parts": 1,
+          "direct_parts": 1,
+          "buttons": 2,
+          "has_details": false
+        },
+        {
+          "slug": "hs-82-r",
+          "model_name": "HS 82 R",
+          "section_present": true,
+          "parts": 4,
+          "direct_parts": 1,
+          "buttons": 2,
+          "has_details": false
+        },
+        {
+          "slug": "hsa-66",
+          "model_name": "HSA 66",
+          "section_present": true,
+          "parts": 0,
+          "direct_parts": 0,
+          "buttons": 0,
+          "has_details": false
+        },
+        {
+          "slug": "hsa-86",
+          "model_name": "HSA 86",
+          "section_present": true,
+          "parts": 2,
+          "direct_parts": 0,
+          "buttons": 0,
+          "has_details": false
+        },
+        {
+          "slug": "hse-42",
+          "model_name": "HSE 42",
+          "section_present": true,
+          "parts": 0,
+          "direct_parts": 0,
+          "buttons": 0,
+          "has_details": false
+        },
+        {
+          "slug": "hse-52",
+          "model_name": "HSE 52",
+          "section_present": true,
+          "parts": 0,
+          "direct_parts": 0,
+          "buttons": 0,
+          "has_details": false
+        },
+        {
+          "slug": "hse-61",
+          "model_name": "HSE 61",
+          "section_present": true,
+          "parts": 0,
+          "direct_parts": 0,
+          "buttons": 0,
+          "has_details": false
+        },
+        {
+          "slug": "hse-71",
+          "model_name": "HSE 71",
+          "section_present": true,
+          "parts": 1,
+          "direct_parts": 0,
+          "buttons": 0,
+          "has_details": false
+        },
+        {
+          "slug": "hse-81",
+          "model_name": "HSE 81",
+          "section_present": true,
+          "parts": 0,
+          "direct_parts": 0,
+          "buttons": 0,
+          "has_details": false
+        },
+        {
+          "slug": "ht-101",
+          "model_name": "HT 101",
+          "section_present": true,
+          "parts": 2,
+          "direct_parts": 2,
+          "buttons": 4,
+          "has_details": false
+        },
+        {
+          "slug": "ht-103",
+          "model_name": "HT 103",
+          "section_present": true,
+          "parts": 4,
+          "direct_parts": 4,
+          "buttons": 5,
+          "has_details": false
+        },
+        {
+          "slug": "ht-133",
+          "model_name": "HT 133",
+          "section_present": true,
+          "parts": 4,
+          "direct_parts": 4,
+          "buttons": 6,
+          "has_details": false
+        },
+        {
+          "slug": "ht-105",
+          "model_name": "HT 105",
+          "section_present": true,
+          "parts": 4,
+          "direct_parts": 4,
+          "buttons": 5,
+          "has_details": false
+        },
+        {
+          "slug": "ht-135",
+          "model_name": "HT 135",
+          "section_present": true,
+          "parts": 5,
+          "direct_parts": 4,
+          "buttons": 6,
+          "has_details": false
+        },
+        {
+          "slug": "ht-131",
+          "model_name": "HT 131",
+          "section_present": true,
+          "parts": 4,
+          "direct_parts": 4,
+          "buttons": 8,
+          "has_details": false
+        },
+        {
+          "slug": "ht-75",
+          "model_name": "HT 75",
+          "section_present": true,
+          "parts": 3,
+          "direct_parts": 3,
+          "buttons": 6,
+          "has_details": false
+        },
+        {
+          "slug": "hta-135",
+          "model_name": "HTA 135",
+          "section_present": true,
+          "parts": 3,
+          "direct_parts": 3,
+          "buttons": 7,
+          "has_details": false
+        },
+        {
+          "slug": "km-100",
+          "model_name": "KM 100",
+          "section_present": true,
+          "parts": 2,
+          "direct_parts": 2,
+          "buttons": 3,
+          "has_details": false
+        },
+        {
+          "slug": "km-130",
+          "model_name": "KM 130",
+          "section_present": true,
+          "parts": 2,
+          "direct_parts": 2,
+          "buttons": 4,
+          "has_details": false
+        },
+        {
+          "slug": "km-131",
+          "model_name": "KM 131",
+          "section_present": true,
+          "parts": 2,
+          "direct_parts": 2,
+          "buttons": 4,
+          "has_details": false
+        },
+        {
+          "slug": "mm-55",
+          "model_name": "MM 55",
+          "section_present": true,
+          "parts": 0,
+          "direct_parts": 0,
+          "buttons": 0,
+          "has_details": false
+        },
+        {
+          "slug": "mm-56",
+          "model_name": "MM 56",
+          "section_present": true,
+          "parts": 0,
+          "direct_parts": 0,
+          "buttons": 0,
+          "has_details": false
+        },
+        {
+          "slug": "ms-170",
+          "model_name": "MS 170",
+          "section_present": true,
+          "parts": 5,
+          "direct_parts": 5,
+          "buttons": 11,
+          "has_details": false
+        },
+        {
+          "slug": "ms-180",
+          "model_name": "MS 180",
+          "section_present": true,
+          "parts": 5,
+          "direct_parts": 5,
+          "buttons": 11,
+          "has_details": false
+        },
+        {
+          "slug": "ms-171",
+          "model_name": "MS 171",
+          "section_present": true,
+          "parts": 4,
+          "direct_parts": 4,
+          "buttons": 9,
+          "has_details": false
+        },
+        {
+          "slug": "ms-181",
+          "model_name": "MS 181",
+          "section_present": true,
+          "parts": 5,
+          "direct_parts": 5,
+          "buttons": 11,
+          "has_details": false
+        },
+        {
+          "slug": "ms-211",
+          "model_name": "MS 211",
+          "section_present": true,
+          "parts": 5,
+          "direct_parts": 5,
+          "buttons": 11,
+          "has_details": false
+        },
+        {
+          "slug": "ms-182",
+          "model_name": "MS 182",
+          "section_present": true,
+          "parts": 3,
+          "direct_parts": 3,
+          "buttons": 6,
+          "has_details": false
+        },
+        {
+          "slug": "ms-200-t",
+          "model_name": "MS 200 T",
+          "section_present": true,
+          "parts": 8,
+          "direct_parts": 7,
+          "buttons": 16,
+          "has_details": false
+        },
+        {
+          "slug": "ms-201-t",
+          "model_name": "MS 201 TC-M",
+          "section_present": true,
+          "parts": 9,
+          "direct_parts": 7,
+          "buttons": 11,
+          "has_details": true
+        },
+        {
+          "slug": "ms-210",
+          "model_name": "MS 210",
+          "section_present": true,
+          "parts": 7,
+          "direct_parts": 6,
+          "buttons": 12,
+          "has_details": false
+        },
+        {
+          "slug": "ms-230",
+          "model_name": "MS 230",
+          "section_present": true,
+          "parts": 7,
+          "direct_parts": 6,
+          "buttons": 12,
+          "has_details": false
+        },
+        {
+          "slug": "ms-212",
+          "model_name": "MS 212",
+          "section_present": true,
+          "parts": 3,
+          "direct_parts": 3,
+          "buttons": 6,
+          "has_details": false
+        },
+        {
+          "slug": "ms-231",
+          "model_name": "MS 231",
+          "section_present": true,
+          "parts": 3,
+          "direct_parts": 3,
+          "buttons": 6,
+          "has_details": false
+        },
+        {
+          "slug": "ms-251",
+          "model_name": "MS 251",
+          "section_present": true,
+          "parts": 3,
+          "direct_parts": 3,
+          "buttons": 6,
+          "has_details": false
+        },
+        {
+          "slug": "ms-250",
+          "model_name": "MS 250",
+          "section_present": true,
+          "parts": 3,
+          "direct_parts": 2,
+          "buttons": 3,
+          "has_details": false
+        },
+        {
+          "slug": "ms-260",
+          "model_name": "MS 260",
+          "section_present": true,
+          "parts": 5,
+          "direct_parts": 4,
+          "buttons": 8,
+          "has_details": false
+        },
+        {
+          "slug": "ms-261",
+          "model_name": "MS 261",
+          "section_present": true,
+          "parts": 5,
+          "direct_parts": 5,
+          "buttons": 9,
+          "has_details": false
+        },
+        {
+          "slug": "ms-261-c-m",
+          "model_name": "MS 261 C-M",
+          "section_present": true,
+          "parts": 7,
+          "direct_parts": 7,
+          "buttons": 13,
+          "has_details": false
+        },
+        {
+          "slug": "ms-271",
+          "model_name": "MS 271",
+          "section_present": true,
+          "parts": 7,
+          "direct_parts": 5,
+          "buttons": 11,
+          "has_details": true
+        },
+        {
+          "slug": "ms-291",
+          "model_name": "MS 291",
+          "section_present": true,
+          "parts": 7,
+          "direct_parts": 5,
+          "buttons": 11,
+          "has_details": true
+        },
+        {
+          "slug": "ms-310",
+          "model_name": "MS 310",
+          "section_present": true,
+          "parts": 5,
+          "direct_parts": 5,
+          "buttons": 11,
+          "has_details": false
+        },
+        {
+          "slug": "ms-390",
+          "model_name": "MS 390",
+          "section_present": true,
+          "parts": 5,
+          "direct_parts": 5,
+          "buttons": 11,
+          "has_details": false
+        },
+        {
+          "slug": "ms-311",
+          "model_name": "MS 311",
+          "section_present": true,
+          "parts": 7,
+          "direct_parts": 7,
+          "buttons": 13,
+          "has_details": true
+        },
+        {
+          "slug": "ms-391",
+          "model_name": "MS 391",
+          "section_present": true,
+          "parts": 7,
+          "direct_parts": 7,
+          "buttons": 13,
+          "has_details": true
+        },
+        {
+          "slug": "ms-341",
+          "model_name": "MS 341",
+          "section_present": true,
+          "parts": 5,
+          "direct_parts": 5,
+          "buttons": 12,
+          "has_details": false
+        },
+        {
+          "slug": "ms-361",
+          "model_name": "MS 361",
+          "section_present": true,
+          "parts": 5,
+          "direct_parts": 5,
+          "buttons": 12,
+          "has_details": false
+        },
+        {
+          "slug": "ms-362",
+          "model_name": "MS 362",
+          "section_present": true,
+          "parts": 2,
+          "direct_parts": 2,
+          "buttons": 4,
+          "has_details": false
+        },
+        {
+          "slug": "ms-362-c-m",
+          "model_name": "MS 362 C-M",
+          "section_present": true,
+          "parts": 5,
+          "direct_parts": 5,
+          "buttons": 10,
+          "has_details": false
+        },
+        {
+          "slug": "ms-381",
+          "model_name": "MS 381",
+          "section_present": true,
+          "parts": 3,
+          "direct_parts": 3,
+          "buttons": 6,
+          "has_details": false
+        },
+        {
+          "slug": "ms-400",
+          "model_name": "MS 400 C-M",
+          "section_present": true,
+          "parts": 4,
+          "direct_parts": 4,
+          "buttons": 9,
+          "has_details": false
+        },
+        {
+          "slug": "ms-440",
+          "model_name": "MS 440",
+          "section_present": true,
+          "parts": 6,
+          "direct_parts": 6,
+          "buttons": 12,
+          "has_details": false
+        },
+        {
+          "slug": "ms-441",
+          "model_name": "MS 441",
+          "section_present": true,
+          "parts": 5,
+          "direct_parts": 5,
+          "buttons": 10,
+          "has_details": false
+        },
+        {
+          "slug": "ms-461",
+          "model_name": "MS 461",
+          "section_present": true,
+          "parts": 4,
+          "direct_parts": 4,
+          "buttons": 8,
+          "has_details": false
+        },
+        {
+          "slug": "ms-462",
+          "model_name": "MS 462 C-M",
+          "section_present": true,
+          "parts": 4,
+          "direct_parts": 4,
+          "buttons": 7,
+          "has_details": false
+        },
+        {
+          "slug": "ms-500i",
+          "model_name": "MS 500i",
+          "section_present": true,
+          "parts": 3,
+          "direct_parts": 3,
+          "buttons": 6,
+          "has_details": false
+        },
+        {
+          "slug": "ms-650",
+          "model_name": "MS 650",
+          "section_present": true,
+          "parts": 8,
+          "direct_parts": 8,
+          "buttons": 13,
+          "has_details": false
+        },
+        {
+          "slug": "ms-660",
+          "model_name": "MS 660",
+          "section_present": true,
+          "parts": 6,
+          "direct_parts": 6,
+          "buttons": 11,
+          "has_details": false
+        },
+        {
+          "slug": "ms-880",
+          "model_name": "MS 880",
+          "section_present": true,
+          "parts": 5,
+          "direct_parts": 5,
+          "buttons": 10,
+          "has_details": false
+        },
+        {
+          "slug": "ms-881",
+          "model_name": "MS 881",
+          "section_present": true,
+          "parts": 4,
+          "direct_parts": 4,
+          "buttons": 8,
+          "has_details": false
+        },
+        {
+          "slug": "sr-200",
+          "model_name": "SR 200",
+          "section_present": true,
+          "parts": 2,
+          "direct_parts": 2,
+          "buttons": 3,
+          "has_details": false
+        },
+        {
+          "slug": "sr-420",
+          "model_name": "SR 420",
+          "section_present": true,
+          "parts": 3,
+          "direct_parts": 3,
+          "buttons": 5,
+          "has_details": false
+        },
+        {
+          "slug": "sr-430",
+          "model_name": "SR 430",
+          "section_present": true,
+          "parts": 1,
+          "direct_parts": 1,
+          "buttons": 2,
+          "has_details": false
+        },
+        {
+          "slug": "sr-450",
+          "model_name": "SR 450",
+          "section_present": true,
+          "parts": 2,
+          "direct_parts": 2,
+          "buttons": 4,
+          "has_details": false
+        },
+        {
+          "slug": "ts-410",
+          "model_name": "TS 410",
+          "section_present": true,
+          "parts": 2,
+          "direct_parts": 2,
+          "buttons": 4,
+          "has_details": false
+        },
+        {
+          "slug": "ts-420",
+          "model_name": "TS 420",
+          "section_present": true,
+          "parts": 4,
+          "direct_parts": 4,
+          "buttons": 6,
+          "has_details": false
+        },
+        {
+          "slug": "ts-700",
+          "model_name": "TS 700",
+          "section_present": true,
+          "parts": 2,
+          "direct_parts": 2,
+          "buttons": 3,
+          "has_details": false
+        },
+        {
+          "slug": "ts-800",
+          "model_name": "TS 800",
+          "section_present": true,
+          "parts": 2,
+          "direct_parts": 2,
+          "buttons": 3,
+          "has_details": false
+        },
+        {
+          "slug": "fs-40",
+          "model_name": "FS 40",
+          "section_present": true,
+          "parts": 1,
+          "direct_parts": 1,
+          "buttons": 2,
+          "has_details": false
+        },
+        {
+          "slug": "fs-50",
+          "model_name": "FS 50",
+          "section_present": true,
+          "parts": 1,
+          "direct_parts": 1,
+          "buttons": 2,
+          "has_details": false
+        },
+        {
+          "slug": "fs-56",
+          "model_name": "FS 56",
+          "section_present": true,
+          "parts": 1,
+          "direct_parts": 1,
+          "buttons": 2,
+          "has_details": false
+        },
+        {
+          "slug": "fs-90",
+          "model_name": "FS 90",
+          "section_present": true,
+          "parts": 1,
+          "direct_parts": 1,
+          "buttons": 2,
+          "has_details": false
+        },
+        {
+          "slug": "fsa-200",
+          "model_name": "FSA 200",
+          "section_present": true,
+          "parts": 0,
+          "direct_parts": 0,
+          "buttons": 0,
+          "has_details": false
+        },
+        {
+          "slug": "hta-150",
+          "model_name": "HTA 150",
+          "section_present": true,
+          "parts": 1,
+          "direct_parts": 1,
+          "buttons": 2,
+          "has_details": false
+        },
+        {
+          "slug": "hta-160",
+          "model_name": "HTA 160",
+          "section_present": true,
+          "parts": 1,
+          "direct_parts": 1,
+          "buttons": 2,
+          "has_details": false
+        }
+      ]
+    },
+    "de": {
+      "language": "DE",
+      "model_paths_checked": 130,
+      "http_200": 130,
+      "models_with_section": 130,
+      "redirected_to_other_locale": 0,
+      "locales_seen": [
+        "de"
+      ],
+      "models_with_buy_button": 112,
+      "total_buy_buttons": 534,
+      "total_part_rows": 363,
+      "total_direct_part_rows": 356,
+      "unique_parts_rendered": 80,
+      "unique_parts_with_direct_offer": 74,
+      "direct_parts": [
+        "00001201653",
+        "00001404407",
+        "00003503500",
+        "00003503502",
+        "00003503504",
+        "00003503518",
+        "00004007000",
+        "00004007009",
+        "00004007011",
+        "00004007027",
+        "00004007029",
+        "11104007005",
+        "11191201625",
+        "11211201617",
+        "11231201612",
+        "11231201650",
+        "11271201620",
+        "11271201621",
+        "11281201602",
+        "11281201603",
+        "11281201604",
+        "11291201602",
+        "11291201603",
+        "11301240800",
+        "11351201600",
+        "11351201601",
+        "11391201601",
+        "11391201602",
+        "11401404401",
+        "11401404402",
+        "11411201600",
+        "11411201602",
+        "11411404400",
+        "11421404401",
+        "11421404402",
+        "11441404402",
+        "11451404401",
+        "11451404403",
+        "11451404404",
+        "11451404406",
+        "11481404404",
+        "30030005217",
+        "30030005221",
+        "30030009731",
+        "30050003905",
+        "30050004805",
+        "30050007405",
+        "30050083403",
+        "30050083405",
+        "36160000050",
+        "36360000050",
+        "40027102169",
+        "40028202302",
+        "40037102115",
+        "41161201602",
+        "41281410310",
+        "41401242800",
+        "41471404400",
+        "41471410300",
+        "41801410300",
+        "42031410301",
+        "42231410300",
+        "42241410300",
+        "42287106050",
+        "42291201800",
+        "42377106053",
+        "42377106054",
+        "42381401800",
+        "42381404401",
+        "42411404401",
+        "42411404404",
+        "42821410300",
+        "48517106054",
+        "48517106056"
+      ],
+      "market_hosts": [
+        "amazon.de",
+        "ebay.de"
+      ],
+      "per_model": [
+        {
+          "slug": "bg-55",
+          "model_name": "BG 55",
+          "section_present": true,
+          "parts": 2,
+          "direct_parts": 2,
+          "buttons": 2,
+          "has_details": false
+        },
+        {
+          "slug": "bg-85",
+          "model_name": "BG 85",
+          "section_present": true,
+          "parts": 2,
+          "direct_parts": 2,
+          "buttons": 2,
+          "has_details": false
+        },
+        {
+          "slug": "sh-55",
+          "model_name": "SH 55",
+          "section_present": true,
+          "parts": 2,
+          "direct_parts": 2,
+          "buttons": 2,
+          "has_details": false
+        },
+        {
+          "slug": "sh-85",
+          "model_name": "SH 85",
+          "section_present": true,
+          "parts": 2,
+          "direct_parts": 2,
+          "buttons": 2,
+          "has_details": false
+        },
+        {
+          "slug": "bg-56",
+          "model_name": "BG 56",
+          "section_present": true,
+          "parts": 1,
+          "direct_parts": 1,
+          "buttons": 1,
+          "has_details": false
+        },
+        {
+          "slug": "sh-56",
+          "model_name": "SH 56",
+          "section_present": true,
+          "parts": 1,
+          "direct_parts": 1,
+          "buttons": 1,
+          "has_details": false
+        },
+        {
+          "slug": "sh-86",
+          "model_name": "SH 86",
+          "section_present": true,
+          "parts": 1,
+          "direct_parts": 1,
+          "buttons": 1,
+          "has_details": false
+        },
+        {
+          "slug": "bg-86",
+          "model_name": "BG 86",
+          "section_present": true,
+          "parts": 2,
+          "direct_parts": 2,
+          "buttons": 2,
+          "has_details": false
+        },
+        {
+          "slug": "br-200",
+          "model_name": "BR 200",
+          "section_present": true,
+          "parts": 2,
+          "direct_parts": 2,
+          "buttons": 3,
+          "has_details": false
+        },
+        {
+          "slug": "br-350",
+          "model_name": "BR 350",
+          "section_present": true,
+          "parts": 2,
+          "direct_parts": 2,
+          "buttons": 4,
+          "has_details": false
+        },
+        {
+          "slug": "br-430",
+          "model_name": "BR 430",
+          "section_present": true,
+          "parts": 2,
+          "direct_parts": 2,
+          "buttons": 4,
+          "has_details": false
+        },
+        {
+          "slug": "br-420",
+          "model_name": "BR 420",
+          "section_present": true,
+          "parts": 3,
+          "direct_parts": 3,
+          "buttons": 4,
+          "has_details": false
+        },
+        {
+          "slug": "br-450",
+          "model_name": "BR 450",
+          "section_present": true,
+          "parts": 2,
+          "direct_parts": 2,
+          "buttons": 4,
+          "has_details": false
+        },
+        {
+          "slug": "br-500",
+          "model_name": "BR 500",
+          "section_present": true,
+          "parts": 1,
+          "direct_parts": 1,
+          "buttons": 2,
+          "has_details": false
+        },
+        {
+          "slug": "br-600",
+          "model_name": "BR 600",
+          "section_present": true,
+          "parts": 1,
+          "direct_parts": 1,
+          "buttons": 2,
+          "has_details": false
+        },
+        {
+          "slug": "br-550",
+          "model_name": "BR 550",
+          "section_present": true,
+          "parts": 1,
+          "direct_parts": 1,
+          "buttons": 2,
+          "has_details": false
+        },
+        {
+          "slug": "br-700",
+          "model_name": "BR 700",
+          "section_present": true,
+          "parts": 1,
+          "direct_parts": 1,
+          "buttons": 2,
+          "has_details": false
+        },
+        {
+          "slug": "bt-121",
+          "model_name": "BT 121",
+          "section_present": true,
+          "parts": 1,
+          "direct_parts": 1,
+          "buttons": 2,
+          "has_details": false
+        },
+        {
+          "slug": "bt-130",
+          "model_name": "BT 130",
+          "section_present": true,
+          "parts": 1,
+          "direct_parts": 1,
+          "buttons": 2,
+          "has_details": false
+        },
+        {
+          "slug": "bt-131",
+          "model_name": "BT 131",
+          "section_present": true,
+          "parts": 1,
+          "direct_parts": 1,
+          "buttons": 1,
+          "has_details": false
+        },
+        {
+          "slug": "bt-360",
+          "model_name": "BT 360",
+          "section_present": true,
+          "parts": 0,
+          "direct_parts": 0,
+          "buttons": 0,
+          "has_details": false
+        },
+        {
+          "slug": "bt-45",
+          "model_name": "BT 45",
+          "section_present": true,
+          "parts": 0,
+          "direct_parts": 0,
+          "buttons": 0,
+          "has_details": false
+        },
+        {
+          "slug": "fc-110",
+          "model_name": "FC 110",
+          "section_present": true,
+          "parts": 1,
+          "direct_parts": 1,
+          "buttons": 2,
+          "has_details": false
+        },
+        {
+          "slug": "fs-100",
+          "model_name": "FS 100",
+          "section_present": true,
+          "parts": 1,
+          "direct_parts": 1,
+          "buttons": 2,
+          "has_details": false
+        },
+        {
+          "slug": "fs-111",
+          "model_name": "FS 111",
+          "section_present": true,
+          "parts": 3,
+          "direct_parts": 3,
+          "buttons": 3,
+          "has_details": false
+        },
+        {
+          "slug": "fs-130",
+          "model_name": "FS 130",
+          "section_present": true,
+          "parts": 1,
+          "direct_parts": 1,
+          "buttons": 2,
+          "has_details": false
+        },
+        {
+          "slug": "fs-131",
+          "model_name": "FS 131",
+          "section_present": true,
+          "parts": 3,
+          "direct_parts": 3,
+          "buttons": 3,
+          "has_details": false
+        },
+        {
+          "slug": "fs-240",
+          "model_name": "FS 240",
+          "section_present": true,
+          "parts": 4,
+          "direct_parts": 4,
+          "buttons": 4,
+          "has_details": false
+        },
+        {
+          "slug": "fs-250",
+          "model_name": "FS 250",
+          "section_present": true,
+          "parts": 1,
+          "direct_parts": 1,
+          "buttons": 2,
+          "has_details": false
+        },
+        {
+          "slug": "fs-260",
+          "model_name": "FS 260",
+          "section_present": true,
+          "parts": 0,
+          "direct_parts": 0,
+          "buttons": 0,
+          "has_details": false
+        },
+        {
+          "slug": "fs-261",
+          "model_name": "FS 261",
+          "section_present": true,
+          "parts": 0,
+          "direct_parts": 0,
+          "buttons": 0,
+          "has_details": false
+        },
+        {
+          "slug": "fs-300",
+          "model_name": "FS 300",
+          "section_present": true,
+          "parts": 2,
+          "direct_parts": 2,
+          "buttons": 3,
+          "has_details": false
+        },
+        {
+          "slug": "fs-350",
+          "model_name": "FS 350",
+          "section_present": true,
+          "parts": 2,
+          "direct_parts": 2,
+          "buttons": 3,
+          "has_details": false
+        },
+        {
+          "slug": "fs-480",
+          "model_name": "FS 480",
+          "section_present": true,
+          "parts": 4,
+          "direct_parts": 4,
+          "buttons": 5,
+          "has_details": false
+        },
+        {
+          "slug": "fs-310",
+          "model_name": "FS 310",
+          "section_present": true,
+          "parts": 2,
+          "direct_parts": 2,
+          "buttons": 3,
+          "has_details": false
+        },
+        {
+          "slug": "fs-311",
+          "model_name": "FS 311",
+          "section_present": true,
+          "parts": 0,
+          "direct_parts": 0,
+          "buttons": 0,
+          "has_details": false
+        },
+        {
+          "slug": "fs-38",
+          "model_name": "FS 38",
+          "section_present": true,
+          "parts": 4,
+          "direct_parts": 4,
+          "buttons": 6,
+          "has_details": false
+        },
+        {
+          "slug": "fs-45",
+          "model_name": "FS 45",
+          "section_present": true,
+          "parts": 4,
+          "direct_parts": 4,
+          "buttons": 6,
+          "has_details": false
+        },
+        {
+          "slug": "fs-450",
+          "model_name": "FS 450",
+          "section_present": true,
+          "parts": 5,
+          "direct_parts": 5,
+          "buttons": 6,
+          "has_details": false
+        },
+        {
+          "slug": "fs-460",
+          "model_name": "FS 460 C-EM",
+          "section_present": true,
+          "parts": 2,
+          "direct_parts": 2,
+          "buttons": 2,
+          "has_details": false
+        },
+        {
+          "slug": "fs-55",
+          "model_name": "FS 55",
+          "section_present": true,
+          "parts": 4,
+          "direct_parts": 4,
+          "buttons": 6,
+          "has_details": false
+        },
+        {
+          "slug": "fs-55-r",
+          "model_name": "FS 55 R",
+          "section_present": true,
+          "parts": 4,
+          "direct_parts": 4,
+          "buttons": 6,
+          "has_details": false
+        },
+        {
+          "slug": "fs-550",
+          "model_name": "FS 550",
+          "section_present": true,
+          "parts": 2,
+          "direct_parts": 2,
+          "buttons": 3,
+          "has_details": false
+        },
+        {
+          "slug": "fs-87",
+          "model_name": "FS 87",
+          "section_present": true,
+          "parts": 2,
+          "direct_parts": 2,
+          "buttons": 3,
+          "has_details": false
+        },
+        {
+          "slug": "fs-89",
+          "model_name": "FS 89",
+          "section_present": true,
+          "parts": 1,
+          "direct_parts": 1,
+          "buttons": 1,
+          "has_details": false
+        },
+        {
+          "slug": "fs-91",
+          "model_name": "FS 91",
+          "section_present": true,
+          "parts": 5,
+          "direct_parts": 4,
+          "buttons": 4,
+          "has_details": false
+        },
+        {
+          "slug": "fsa-135",
+          "model_name": "FSA 135",
+          "section_present": true,
+          "parts": 2,
+          "direct_parts": 2,
+          "buttons": 2,
+          "has_details": false
+        },
+        {
+          "slug": "hl-100",
+          "model_name": "HL 100",
+          "section_present": true,
+          "parts": 2,
+          "direct_parts": 2,
+          "buttons": 3,
+          "has_details": false
+        },
+        {
+          "slug": "hl-45",
+          "model_name": "HL 45",
+          "section_present": true,
+          "parts": 4,
+          "direct_parts": 4,
+          "buttons": 6,
+          "has_details": false
+        },
+        {
+          "slug": "hl-95",
+          "model_name": "HL 95",
+          "section_present": true,
+          "parts": 2,
+          "direct_parts": 2,
+          "buttons": 3,
+          "has_details": false
+        },
+        {
+          "slug": "hla-135",
+          "model_name": "HLA 135",
+          "section_present": true,
+          "parts": 0,
+          "direct_parts": 0,
+          "buttons": 0,
+          "has_details": false
+        },
+        {
+          "slug": "hla-66",
+          "model_name": "HLA 66",
+          "section_present": true,
+          "parts": 0,
+          "direct_parts": 0,
+          "buttons": 0,
+          "has_details": false
+        },
+        {
+          "slug": "hla-86",
+          "model_name": "HLA 86",
+          "section_present": true,
+          "parts": 0,
+          "direct_parts": 0,
+          "buttons": 0,
+          "has_details": false
+        },
+        {
+          "slug": "hle-71",
+          "model_name": "HLE 71",
+          "section_present": true,
+          "parts": 0,
+          "direct_parts": 0,
+          "buttons": 0,
+          "has_details": false
+        },
+        {
+          "slug": "hs-45",
+          "model_name": "HS 45",
+          "section_present": true,
+          "parts": 4,
+          "direct_parts": 4,
+          "buttons": 5,
+          "has_details": false
+        },
+        {
+          "slug": "hs-46",
+          "model_name": "HS 46",
+          "section_present": true,
+          "parts": 1,
+          "direct_parts": 1,
+          "buttons": 1,
+          "has_details": false
+        },
+        {
+          "slug": "hs-82-r",
+          "model_name": "HS 82 R",
+          "section_present": true,
+          "parts": 4,
+          "direct_parts": 3,
+          "buttons": 3,
+          "has_details": false
+        },
+        {
+          "slug": "hsa-66",
+          "model_name": "HSA 66",
+          "section_present": true,
+          "parts": 0,
+          "direct_parts": 0,
+          "buttons": 0,
+          "has_details": false
+        },
+        {
+          "slug": "hsa-86",
+          "model_name": "HSA 86",
+          "section_present": true,
+          "parts": 2,
+          "direct_parts": 2,
+          "buttons": 2,
+          "has_details": false
+        },
+        {
+          "slug": "hse-42",
+          "model_name": "HSE 42",
+          "section_present": true,
+          "parts": 0,
+          "direct_parts": 0,
+          "buttons": 0,
+          "has_details": false
+        },
+        {
+          "slug": "hse-52",
+          "model_name": "HSE 52",
+          "section_present": true,
+          "parts": 0,
+          "direct_parts": 0,
+          "buttons": 0,
+          "has_details": false
+        },
+        {
+          "slug": "hse-61",
+          "model_name": "HSE 61",
+          "section_present": true,
+          "parts": 0,
+          "direct_parts": 0,
+          "buttons": 0,
+          "has_details": false
+        },
+        {
+          "slug": "hse-71",
+          "model_name": "HSE 71",
+          "section_present": true,
+          "parts": 1,
+          "direct_parts": 0,
+          "buttons": 0,
+          "has_details": false
+        },
+        {
+          "slug": "hse-81",
+          "model_name": "HSE 81",
+          "section_present": true,
+          "parts": 0,
+          "direct_parts": 0,
+          "buttons": 0,
+          "has_details": false
+        },
+        {
+          "slug": "ht-101",
+          "model_name": "HT 101",
+          "section_present": true,
+          "parts": 2,
+          "direct_parts": 2,
+          "buttons": 3,
+          "has_details": false
+        },
+        {
+          "slug": "ht-103",
+          "model_name": "HT 103",
+          "section_present": true,
+          "parts": 4,
+          "direct_parts": 4,
+          "buttons": 4,
+          "has_details": false
+        },
+        {
+          "slug": "ht-133",
+          "model_name": "HT 133",
+          "section_present": true,
+          "parts": 4,
+          "direct_parts": 4,
+          "buttons": 4,
+          "has_details": false
+        },
+        {
+          "slug": "ht-105",
+          "model_name": "HT 105",
+          "section_present": true,
+          "parts": 4,
+          "direct_parts": 4,
+          "buttons": 4,
+          "has_details": false
+        },
+        {
+          "slug": "ht-135",
+          "model_name": "HT 135",
+          "section_present": true,
+          "parts": 5,
+          "direct_parts": 4,
+          "buttons": 4,
+          "has_details": false
+        },
+        {
+          "slug": "ht-131",
+          "model_name": "HT 131",
+          "section_present": true,
+          "parts": 4,
+          "direct_parts": 4,
+          "buttons": 5,
+          "has_details": false
+        },
+        {
+          "slug": "ht-75",
+          "model_name": "HT 75",
+          "section_present": true,
+          "parts": 3,
+          "direct_parts": 3,
+          "buttons": 4,
+          "has_details": false
+        },
+        {
+          "slug": "hta-135",
+          "model_name": "HTA 135",
+          "section_present": true,
+          "parts": 3,
+          "direct_parts": 3,
+          "buttons": 5,
+          "has_details": false
+        },
+        {
+          "slug": "km-100",
+          "model_name": "KM 100",
+          "section_present": true,
+          "parts": 2,
+          "direct_parts": 2,
+          "buttons": 3,
+          "has_details": false
+        },
+        {
+          "slug": "km-130",
+          "model_name": "KM 130",
+          "section_present": true,
+          "parts": 2,
+          "direct_parts": 2,
+          "buttons": 3,
+          "has_details": false
+        },
+        {
+          "slug": "km-131",
+          "model_name": "KM 131",
+          "section_present": true,
+          "parts": 2,
+          "direct_parts": 2,
+          "buttons": 2,
+          "has_details": false
+        },
+        {
+          "slug": "mm-55",
+          "model_name": "MM 55",
+          "section_present": true,
+          "parts": 0,
+          "direct_parts": 0,
+          "buttons": 0,
+          "has_details": false
+        },
+        {
+          "slug": "mm-56",
+          "model_name": "MM 56",
+          "section_present": true,
+          "parts": 0,
+          "direct_parts": 0,
+          "buttons": 0,
+          "has_details": false
+        },
+        {
+          "slug": "ms-170",
+          "model_name": "MS 170",
+          "section_present": true,
+          "parts": 5,
+          "direct_parts": 5,
+          "buttons": 7,
+          "has_details": false
+        },
+        {
+          "slug": "ms-180",
+          "model_name": "MS 180",
+          "section_present": true,
+          "parts": 5,
+          "direct_parts": 5,
+          "buttons": 7,
+          "has_details": false
+        },
+        {
+          "slug": "ms-171",
+          "model_name": "MS 171",
+          "section_present": true,
+          "parts": 4,
+          "direct_parts": 4,
+          "buttons": 6,
+          "has_details": false
+        },
+        {
+          "slug": "ms-181",
+          "model_name": "MS 181",
+          "section_present": true,
+          "parts": 5,
+          "direct_parts": 5,
+          "buttons": 8,
+          "has_details": false
+        },
+        {
+          "slug": "ms-211",
+          "model_name": "MS 211",
+          "section_present": true,
+          "parts": 5,
+          "direct_parts": 5,
+          "buttons": 8,
+          "has_details": false
+        },
+        {
+          "slug": "ms-182",
+          "model_name": "MS 182",
+          "section_present": true,
+          "parts": 3,
+          "direct_parts": 3,
+          "buttons": 4,
+          "has_details": false
+        },
+        {
+          "slug": "ms-200-t",
+          "model_name": "MS 200 T",
+          "section_present": true,
+          "parts": 8,
+          "direct_parts": 8,
+          "buttons": 15,
+          "has_details": false
+        },
+        {
+          "slug": "ms-201-t",
+          "model_name": "MS 201 TC-M",
+          "section_present": true,
+          "parts": 9,
+          "direct_parts": 9,
+          "buttons": 12,
+          "has_details": true
+        },
+        {
+          "slug": "ms-210",
+          "model_name": "MS 210",
+          "section_present": true,
+          "parts": 7,
+          "direct_parts": 7,
+          "buttons": 11,
+          "has_details": false
+        },
+        {
+          "slug": "ms-230",
+          "model_name": "MS 230",
+          "section_present": true,
+          "parts": 7,
+          "direct_parts": 7,
+          "buttons": 11,
+          "has_details": false
+        },
+        {
+          "slug": "ms-212",
+          "model_name": "MS 212",
+          "section_present": true,
+          "parts": 3,
+          "direct_parts": 3,
+          "buttons": 4,
+          "has_details": false
+        },
+        {
+          "slug": "ms-231",
+          "model_name": "MS 231",
+          "section_present": true,
+          "parts": 3,
+          "direct_parts": 3,
+          "buttons": 6,
+          "has_details": false
+        },
+        {
+          "slug": "ms-251",
+          "model_name": "MS 251",
+          "section_present": true,
+          "parts": 3,
+          "direct_parts": 3,
+          "buttons": 6,
+          "has_details": false
+        },
+        {
+          "slug": "ms-250",
+          "model_name": "MS 250",
+          "section_present": true,
+          "parts": 3,
+          "direct_parts": 3,
+          "buttons": 3,
+          "has_details": false
+        },
+        {
+          "slug": "ms-260",
+          "model_name": "MS 260",
+          "section_present": true,
+          "parts": 5,
+          "direct_parts": 4,
+          "buttons": 6,
+          "has_details": false
+        },
+        {
+          "slug": "ms-261",
+          "model_name": "MS 261",
+          "section_present": true,
+          "parts": 5,
+          "direct_parts": 5,
+          "buttons": 8,
+          "has_details": false
+        },
+        {
+          "slug": "ms-261-c-m",
+          "model_name": "MS 261 C-M",
+          "section_present": true,
+          "parts": 7,
+          "direct_parts": 7,
+          "buttons": 12,
+          "has_details": false
+        },
+        {
+          "slug": "ms-271",
+          "model_name": "MS 271",
+          "section_present": true,
+          "parts": 7,
+          "direct_parts": 6,
+          "buttons": 10,
+          "has_details": true
+        },
+        {
+          "slug": "ms-291",
+          "model_name": "MS 291",
+          "section_present": true,
+          "parts": 7,
+          "direct_parts": 6,
+          "buttons": 10,
+          "has_details": true
+        },
+        {
+          "slug": "ms-310",
+          "model_name": "MS 310",
+          "section_present": true,
+          "parts": 5,
+          "direct_parts": 5,
+          "buttons": 8,
+          "has_details": false
+        },
+        {
+          "slug": "ms-390",
+          "model_name": "MS 390",
+          "section_present": true,
+          "parts": 5,
+          "direct_parts": 5,
+          "buttons": 8,
+          "has_details": false
+        },
+        {
+          "slug": "ms-311",
+          "model_name": "MS 311",
+          "section_present": true,
+          "parts": 7,
+          "direct_parts": 7,
+          "buttons": 12,
+          "has_details": true
+        },
+        {
+          "slug": "ms-391",
+          "model_name": "MS 391",
+          "section_present": true,
+          "parts": 7,
+          "direct_parts": 7,
+          "buttons": 12,
+          "has_details": true
+        },
+        {
+          "slug": "ms-341",
+          "model_name": "MS 341",
+          "section_present": true,
+          "parts": 5,
+          "direct_parts": 5,
+          "buttons": 10,
+          "has_details": false
+        },
+        {
+          "slug": "ms-361",
+          "model_name": "MS 361",
+          "section_present": true,
+          "parts": 5,
+          "direct_parts": 5,
+          "buttons": 10,
+          "has_details": false
+        },
+        {
+          "slug": "ms-362",
+          "model_name": "MS 362",
+          "section_present": true,
+          "parts": 2,
+          "direct_parts": 2,
+          "buttons": 3,
+          "has_details": false
+        },
+        {
+          "slug": "ms-362-c-m",
+          "model_name": "MS 362 C-M",
+          "section_present": true,
+          "parts": 5,
+          "direct_parts": 5,
+          "buttons": 9,
+          "has_details": false
+        },
+        {
+          "slug": "ms-381",
+          "model_name": "MS 381",
+          "section_present": true,
+          "parts": 3,
+          "direct_parts": 3,
+          "buttons": 5,
+          "has_details": false
+        },
+        {
+          "slug": "ms-400",
+          "model_name": "MS 400 C-M",
+          "section_present": true,
+          "parts": 4,
+          "direct_parts": 4,
+          "buttons": 8,
+          "has_details": false
+        },
+        {
+          "slug": "ms-440",
+          "model_name": "MS 440",
+          "section_present": true,
+          "parts": 6,
+          "direct_parts": 6,
+          "buttons": 9,
+          "has_details": false
+        },
+        {
+          "slug": "ms-441",
+          "model_name": "MS 441",
+          "section_present": true,
+          "parts": 5,
+          "direct_parts": 5,
+          "buttons": 9,
+          "has_details": false
+        },
+        {
+          "slug": "ms-461",
+          "model_name": "MS 461",
+          "section_present": true,
+          "parts": 4,
+          "direct_parts": 4,
+          "buttons": 6,
+          "has_details": false
+        },
+        {
+          "slug": "ms-462",
+          "model_name": "MS 462 C-M",
+          "section_present": true,
+          "parts": 4,
+          "direct_parts": 4,
+          "buttons": 6,
+          "has_details": false
+        },
+        {
+          "slug": "ms-500i",
+          "model_name": "MS 500i",
+          "section_present": true,
+          "parts": 3,
+          "direct_parts": 3,
+          "buttons": 5,
+          "has_details": false
+        },
+        {
+          "slug": "ms-650",
+          "model_name": "MS 650",
+          "section_present": true,
+          "parts": 8,
+          "direct_parts": 8,
+          "buttons": 12,
+          "has_details": false
+        },
+        {
+          "slug": "ms-660",
+          "model_name": "MS 660",
+          "section_present": true,
+          "parts": 6,
+          "direct_parts": 6,
+          "buttons": 10,
+          "has_details": false
+        },
+        {
+          "slug": "ms-880",
+          "model_name": "MS 880",
+          "section_present": true,
+          "parts": 5,
+          "direct_parts": 5,
+          "buttons": 9,
+          "has_details": false
+        },
+        {
+          "slug": "ms-881",
+          "model_name": "MS 881",
+          "section_present": true,
+          "parts": 4,
+          "direct_parts": 4,
+          "buttons": 8,
+          "has_details": false
+        },
+        {
+          "slug": "sr-200",
+          "model_name": "SR 200",
+          "section_present": true,
+          "parts": 2,
+          "direct_parts": 2,
+          "buttons": 3,
+          "has_details": false
+        },
+        {
+          "slug": "sr-420",
+          "model_name": "SR 420",
+          "section_present": true,
+          "parts": 3,
+          "direct_parts": 3,
+          "buttons": 4,
+          "has_details": false
+        },
+        {
+          "slug": "sr-430",
+          "model_name": "SR 430",
+          "section_present": true,
+          "parts": 1,
+          "direct_parts": 1,
+          "buttons": 2,
+          "has_details": false
+        },
+        {
+          "slug": "sr-450",
+          "model_name": "SR 450",
+          "section_present": true,
+          "parts": 2,
+          "direct_parts": 2,
+          "buttons": 4,
+          "has_details": false
+        },
+        {
+          "slug": "ts-410",
+          "model_name": "TS 410",
+          "section_present": true,
+          "parts": 2,
+          "direct_parts": 2,
+          "buttons": 3,
+          "has_details": false
+        },
+        {
+          "slug": "ts-420",
+          "model_name": "TS 420",
+          "section_present": true,
+          "parts": 4,
+          "direct_parts": 4,
+          "buttons": 5,
+          "has_details": false
+        },
+        {
+          "slug": "ts-700",
+          "model_name": "TS 700",
+          "section_present": true,
+          "parts": 2,
+          "direct_parts": 2,
+          "buttons": 2,
+          "has_details": false
+        },
+        {
+          "slug": "ts-800",
+          "model_name": "TS 800",
+          "section_present": true,
+          "parts": 2,
+          "direct_parts": 2,
+          "buttons": 2,
+          "has_details": false
+        },
+        {
+          "slug": "fs-40",
+          "model_name": "FS 40",
+          "section_present": true,
+          "parts": 1,
+          "direct_parts": 1,
+          "buttons": 2,
+          "has_details": false
+        },
+        {
+          "slug": "fs-50",
+          "model_name": "FS 50",
+          "section_present": true,
+          "parts": 1,
+          "direct_parts": 1,
+          "buttons": 2,
+          "has_details": false
+        },
+        {
+          "slug": "fs-56",
+          "model_name": "FS 56",
+          "section_present": true,
+          "parts": 1,
+          "direct_parts": 1,
+          "buttons": 2,
+          "has_details": false
+        },
+        {
+          "slug": "fs-90",
+          "model_name": "FS 90",
+          "section_present": true,
+          "parts": 1,
+          "direct_parts": 1,
+          "buttons": 2,
+          "has_details": false
+        },
+        {
+          "slug": "fsa-200",
+          "model_name": "FSA 200",
+          "section_present": true,
+          "parts": 0,
+          "direct_parts": 0,
+          "buttons": 0,
+          "has_details": false
+        },
+        {
+          "slug": "hta-150",
+          "model_name": "HTA 150",
+          "section_present": true,
+          "parts": 1,
+          "direct_parts": 1,
+          "buttons": 1,
+          "has_details": false
+        },
+        {
+          "slug": "hta-160",
+          "model_name": "HTA 160",
+          "section_present": true,
+          "parts": 1,
+          "direct_parts": 1,
+          "buttons": 1,
+          "has_details": false
+        }
+      ]
+    },
+    "union_unique_direct_parts": 74,
+    "union_direct_parts": [
+      "00001201653",
+      "00001404407",
+      "00003503500",
+      "00003503502",
+      "00003503504",
+      "00003503518",
+      "00004007000",
+      "00004007009",
+      "00004007011",
+      "00004007027",
+      "00004007029",
+      "11104007005",
+      "11191201625",
+      "11211201617",
+      "11231201612",
+      "11231201650",
+      "11271201620",
+      "11271201621",
+      "11281201602",
+      "11281201603",
+      "11281201604",
+      "11291201602",
+      "11291201603",
+      "11301240800",
+      "11351201600",
+      "11351201601",
+      "11391201601",
+      "11391201602",
+      "11401404401",
+      "11401404402",
+      "11411201600",
+      "11411201602",
+      "11411404400",
+      "11421404401",
+      "11421404402",
+      "11441404402",
+      "11451404401",
+      "11451404403",
+      "11451404404",
+      "11451404406",
+      "11481404404",
+      "30030005217",
+      "30030005221",
+      "30030009731",
+      "30050003905",
+      "30050004805",
+      "30050007405",
+      "30050083403",
+      "30050083405",
+      "36160000050",
+      "36360000050",
+      "40027102169",
+      "40028202302",
+      "40037102115",
+      "41161201602",
+      "41281410310",
+      "41401242800",
+      "41471404400",
+      "41471410300",
+      "41801410300",
+      "42031410301",
+      "42231410300",
+      "42241410300",
+      "42287106050",
+      "42291201800",
+      "42377106053",
+      "42377106054",
+      "42381401800",
+      "42381404401",
+      "42411404401",
+      "42411404404",
+      "42821410300",
+      "48517106054",
+      "48517106056"
+    ],
+    "proven_maintenance_parts_with_rendered_button": 74,
+    "union_direct_parts_in_proven_80": 74
+  }
+}
