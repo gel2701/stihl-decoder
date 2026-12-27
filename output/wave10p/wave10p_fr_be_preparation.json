@@ -1,0 +1,39 @@
+{
+  "schema_version": "wave10p-fr-be-preparation-v1",
+  "generated_at": "2026-12-27T01:40:27.445Z",
+  "global_earning_status": "CONFIRMED_10_OF_10_COUNTRIES_ACTIVE",
+  "primary_market": "NL",
+  "france_third_website_variant": {
+    "country_code": "FR",
+    "marketplace": "amazon.fr",
+    "target_locale": "fr-FR",
+    "target_path_prefix": "/fr/",
+    "global_earning_active_on_account": true,
+    "recommended_rank_from_wave10o": 1,
+    "first_party_views_observed": null,
+    "live_pages_enabled": false,
+    "live_offers_activated": 0,
+    "prerequisites_before_launch": [
+      "Franse UI-vertaling en STIHL-terminologie (src/i18n/messages/fr-FR.js) met behoud van centrale database.",
+      "Dedicated of OneLink-gekoppelde Amazon.fr tag-configuratie in MarketContext.js + eBay.fr + FR-verzendbewijs (postcode 75001).",
+      "hreflang/canonical en H1-H7 SEO-gates voor /fr/ zonder dubbele canonieke database."
+    ]
+  },
+  "belgium_onelink_market": {
+    "country_code": "BE",
+    "marketplace": "amazon.com.be",
+    "languages": [
+      "nl-BE",
+      "fr-BE"
+    ],
+    "new_accounts_created": false,
+    "status": "PLANNED_FUTURE_ONELINK_MARKET",
+    "local_product_availability": "NOT_PROVEN",
+    "local_delivery": "NOT_PROVEN",
+    "prerequisites_before_commercial_claims": [
+      "Geen nieuw Amazon-account aanmaken in deze fase.",
+      "Eerst NL-OneLink-doorverwijzing en BE-leveringsproef (postcode 1000/2000) afzonderlijk vastleggen in DualMarketShipping.",
+      "Behoud strikte scheiding tussen accountregistratie en bewezen lokale beschikbaarheid/levering."
+    ]
+  }
+}
