@@ -513,11 +513,15 @@ export function classifyOffer(params = {}) {
       if (!model) continue;
       const keys = modelFamilyKeys(model);
       if (!keys.some(key => titleModelKeys.has(key))) continue;
-      const evidence = manualEvidence.find(item => item && String(item.model || '').trim() === model) || {};
-      const reference = [evidence.document_id, evidence.page != null ? `p.${evidence.page}` : ''].filter(Boolean).join(' ');
+      const evidence = manualEvidence.find(item => item && String(item.model || '').trim() === model);
+      // Documentary proof is mandatory: a bare model name is not evidence.
+      if (!evidence || !String(evidence.document_id || '').trim()
+        || (evidence.page == null && !String(evidence.section || '').trim())) continue;
+      const reference = [evidence.document_id, evidence.page != null ? `p.${evidence.page}` : (evidence.section || '')]
+        .filter(Boolean).join(' ');
       officialCorroboration.push({
         source: 'OFFICIAL_STIHL_MANUAL_COMPATIBILITY',
-        detail: `${model}${reference ? ` · ${reference}` : ''}`,
+        detail: `${model} · ${reference}`,
         matched: [{ model, part_number: targetPart }]
       });
     }

@@ -1,4 +1,4 @@
-import test from 'node:test';
+import test, { after } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -20,6 +20,13 @@ const maintenance = readJson('data/maintenance_commerce.json');
 const catalogByPart = new Map((catalog.parts || []).map((p) => [p.part_number, p]));
 
 const CAMPAIGN = '5339245312';
+// Keep engine publication tests independent of the caller's shell environment.
+const previousCampaign = process.env.EBAY_EPN_CAMPAIGN_ID;
+process.env.EBAY_EPN_CAMPAIGN_ID = CAMPAIGN;
+after(() => {
+  if (previousCampaign === undefined) delete process.env.EBAY_EPN_CAMPAIGN_ID;
+  else process.env.EBAY_EPN_CAMPAIGN_ID = previousCampaign;
+});
 const catalogName = (part) => {
   const p = catalogByPart.get(part);
   const modelPart = Object.values(maintenance.models || {})
@@ -120,6 +127,14 @@ test('HANDLEIDINGEN-5 — official STIHL manual model evidence corroborates a ti
   assert.equal(withManual.decision, 'ACCEPT');
   assert.equal(withManual.corroboration[0].source, 'OFFICIAL_STIHL_MANUAL_COMPATIBILITY');
   assert.match(withManual.corroboration[0].detail, /TS 420.*p\.33/);
+
+  const withoutDocument = classifyOffer({
+    targetPart: '42381404401',
+    title,
+    officialManualModels: ['TS 420']
+  });
+  assert.equal(withoutDocument.match_type, 'TITLE_ONLY_NEEDS_EVIDENCE');
+  assert.equal(withoutDocument.decision, 'REVIEW');
 
   const otherModel = classifyOffer({
     targetPart: '42381404401',

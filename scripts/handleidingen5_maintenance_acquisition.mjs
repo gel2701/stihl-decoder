@@ -304,7 +304,14 @@ for (const target of selectedTargets) {
     official_manual_models: (target.official_manual_models || []).map(entry => entry.model),
     official_manual_evidence: target.official_manual_models || []
   };
-  const ledger = createPartLedger(part, { targets: target.search_targets, plan: target.plan });
+  // Resume an incomplete checkpoint with its existing query/candidate ledger so
+  // already answered queries and collected candidates are not discarded.
+  const canResumeLedger = existingCheckpoint && existingCheckpoint.complete !== true
+    && (existingCheckpoint.part_number === part || existingCheckpoint.part === part)
+    && existingCheckpoint.marketplaces;
+  const ledger = canResumeLedger
+    ? existingCheckpoint
+    : createPartLedger(part, { targets: target.search_targets, plan: target.plan });
   const search = new EbayResumablePartSearch({
     apiClient,
     evidenceRegistry,
