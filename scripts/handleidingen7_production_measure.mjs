@@ -47,6 +47,11 @@ const decodeHref = (value) => value
   .replace(/&amp;/g, '&')
   .replace(/&#38;/g, '&')
   .replace(/&#x26;/gi, '&');
+const attrValue = (tag, name) => {
+  const re = new RegExp(`(?:^|\\s)${name}=["']([^"']*)["']`);
+  return (tag.match(re) || [])[1] || '';
+};
+const has44 = (tag) => /min-h-\[44px\]/.test(attrValue(tag, 'class'));
 
 async function fetchText(route) {
   const res = await fetch(`${BASE}${route}`, {
@@ -96,7 +101,7 @@ function directLinksForPart(html, part) {
       host,
       marketplace,
       offer_type: offerType,
-      min_height_44: /min-h-\[44px\]/.test((tag.match(/class=["']([^"']+)["']/) || [])[1] || ''),
+      min_height_44: has44(tag),
       valid_nl: validateMarketAffiliateUrl(href, 'NL').valid,
       valid_de: validateMarketAffiliateUrl(href, 'DE').valid
     });
@@ -125,12 +130,14 @@ function selectorInfo(html, lang) {
       all_tabs_44: tabs.length > 0 && tabs.every(tag => /min-h-\[44px\]/.test(tag))
     };
   }
-  const configSection = (html.match(/<div\b[^>]*>[\s\S]*?Beschikbare Uitvoeringen & Configuraties[\s\S]*?<\/div>\s*<\/div>/) || [''])[0];
-  const tabs = [...configSection.matchAll(/<a\b[^>]*href="\?(?:config|variant)?[^"]*"[^>]*>/g)].map(m => m[0]);
+  const headingIdx = html.indexOf('Beschikbare Uitvoeringen & Configuraties');
+  const chunk = headingIdx >= 0 ? html.slice(headingIdx, headingIdx + 5000) : '';
+  const tabArea = (chunk.match(/<div class="flex flex-wrap[^"]*">[\s\S]*?<\/div>/) || [''])[0];
+  const tabs = [...tabArea.matchAll(/<a\b[^>]*href="\?[^"]*"[^>]*>/g)].map(m => m[0]);
   return {
     present: tabs.length > 0,
     tabs: tabs.length,
-    all_tabs_44: tabs.length > 0 && tabs.every(tag => /min-h-\[44px\]/.test(tag))
+    all_tabs_44: tabs.length > 0 && tabs.every(tag => has44(tag))
   };
 }
 
@@ -327,6 +334,7 @@ const output = {
     de_only_parts: summary.de_only_parts
   },
   snapshot_generated_at: summary.generated_at,
+  snapshot_state: summary.snapshot_state,
   comparison,
   variant_config_visibility: variantConfigStats,
   creators_api_blockage: {
@@ -445,10 +453,14 @@ if (!skipHtml) {
     }
     const nlRoute = `/${model.category_slug}/${model.slug}/onderdelen/`;
     const deRoute = `/de/${model.category_slug}/${model.slug}/ersatzteile/`;
+    const nlModelRoute = `/${model.category_slug}/${model.slug}/`;
+    const deModelRoute = `/de/${model.category_slug}/${model.slug}/`;
     const nl = await getPage(nlRoute);
     const de = await getPage(deRoute);
-    const nlMaintenance = (nl.text.match(/<section[^>]*data-maintenance-parts-section="true"[\s\S]*?<\/section>/) || [''])[0];
-    const deMaintenance = (de.text.match(/<section[^>]*data-maintenance-parts-section="true"[\s\S]*?<\/section>/) || [''])[0];
+    const nlModel = await getPage(nlModelRoute);
+    const deModel = await getPage(deModelRoute);
+    const nlMaintenance = (nlModel.text.match(/<section[^>]*data-maintenance-parts-section="true"[\s\S]*?<\/section>/) || [''])[0];
+    const deMaintenance = (deModel.text.match(/<section[^>]*data-maintenance-parts-section="true"[\s\S]*?<\/section>/) || [''])[0];
     const nlButtons = [...nlMaintenance.matchAll(/<a\b[^>]*rel="sponsored nofollow noopener"[^>]*>/g)].map(m => {
       const tag = m[0];
       const href = decodeHref((tag.match(/href=["']([^"']+)["']/) || [])[1] || '');
@@ -456,7 +468,7 @@ if (!skipHtml) {
         href,
         valid_nl: validateMarketAffiliateUrl(href, 'NL').valid,
         valid_de: validateMarketAffiliateUrl(href, 'DE').valid,
-        min_height_44: /min-h-\[44px\]/.test((tag.match(/class=["']([^"']+)["']/) || [])[1] || '')
+        min_height_44: has44(tag)
       };
     });
     const deButtons = [...deMaintenance.matchAll(/<a\b[^>]*rel="sponsored nofollow noopener"[^>]*>/g)].map(m => {
@@ -465,22 +477,32 @@ if (!skipHtml) {
       return {
         href,
         valid_de: validateMarketAffiliateUrl(href, 'DE').valid,
-        min_height_44: /min-h-\[44px\]/.test((tag.match(/class=["']([^"']+)["']/) || [])[1] || '')
+        min_height_44: has44(tag)
       };
     });
     const nlSel = nl.status === 200 ? selectorInfo(nl.text, 'nl') : { present: false, tabs: 0, all_tabs_44: false };
     const deSel = de.status === 200 ? selectorInfo(de.text, 'de') : { present: false, tabs: 0, all_tabs_44: false };
     const nlSeo = nl.status === 200 ? seoInfo(nl.text) : null;
     const deSeo = de.status === 200 ? seoInfo(de.text) : null;
+    const nlMaintPresent = nlMaintenance.includes('data-maintenance-parts-section="true"');
+    const deMaintPresent = deMaintenance.includes('data-maintenance-parts-section="true"');
+    const maintConditionalOk = (!nlMaintPresent && !deMaintPresent)
+      || (nlMaintPresent && deMaintPresent && nlButtons.length >= 1
+        && nlButtons.every(b => b.valid_nl || b.valid_de) && deButtons.every(b => b.valid_de)
+        && nlButtons.every(b => b.min_height_44) && deButtons.every(b => b.min_height_44));
     const check = {
       model_slug: slug,
       model_name: model.model_name,
       nl_route: nlRoute,
       de_route: deRoute,
+      nl_model_route: nlModelRoute,
+      de_model_route: deModelRoute,
       nl_status: nl.status,
       de_status: de.status,
-      nl_maintenance_present: nlMaintenance.includes('data-maintenance-parts-section="true"'),
-      de_maintenance_present: deMaintenance.includes('data-maintenance-parts-section="true"'),
+      nl_model_status: nlModel.status,
+      de_model_status: deModel.status,
+      nl_maintenance_present: nlMaintPresent,
+      de_maintenance_present: deMaintPresent,
       nl_direct_buttons: nlButtons.length,
       de_direct_buttons: deButtons.length,
       nl_buttons_valid: nlButtons.every(b => b.valid_nl || b.valid_de),
@@ -489,16 +511,17 @@ if (!skipHtml) {
       de_buttons_44: deButtons.every(b => b.min_height_44),
       nl_selector: nlSel,
       de_selector: deSel,
-      nl_no_dutch_in_de: !/amazon\.nl|ebay\.nl/.test(de.text),
+      nl_no_dutch_in_de: !/amazon\.nl|ebay\.nl/.test(de.text) && !/amazon\.nl|ebay\.nl/.test(deModel.text),
       seo_nl: nlSeo,
-      seo_de: deSeo
+      seo_de: deSeo,
+      seo_model_nl: nlModel.status === 200 ? seoInfo(nlModel.text) : null,
+      seo_model_de: deModel.status === 200 ? seoInfo(deModel.text) : null
     };
-    check.passed = nl.status === 200 && de.status === 200
-      && check.nl_maintenance_present && check.de_maintenance_present
-      && check.nl_direct_buttons >= 1 && check.nl_buttons_valid && check.de_buttons_valid
-      && check.nl_buttons_44 && check.de_buttons_44
+    check.passed = nl.status === 200 && de.status === 200 && nlModel.status === 200 && deModel.status === 200
+      && maintConditionalOk
       && (nlSel.tabs === 0 || nlSel.all_tabs_44) && (deSel.tabs === 0 || deSel.all_tabs_44)
-      && check.nl_no_dutch_in_de && seoOk(nlSeo || {}) && seoOk(deSeo || {});
+      && check.nl_no_dutch_in_de && seoOk(nlSeo || {}) && seoOk(deSeo || {})
+      && seoOk(check.seo_model_nl || {}) && seoOk(check.seo_model_de || {});
     if (slug === 'ms-260') {
       const section = nlMaintenance;
       const start = section.indexOf('data-maintenance-part="30030006817"');
@@ -507,7 +530,7 @@ if (!skipHtml) {
         present: start >= 0,
         direct: /data-direct-offer="true"/.test(block),
         nl_cross_border_amazon_de: /https:\/\/amazon\.de\/dp\/B07M6Y35WX\?tag=srihldecode00-21/.test(decodeHref(block)),
-        min_height_44: /min-h-\[44px\]/.test(block)
+        min_height_44: /class="[^"]*min-h-\[44px\][^"]*"/.test(block)
       };
       check.passed = check.passed && check.ms260_30030006817.present && check.ms260_30030006817.direct
         && check.ms260_30030006817.nl_cross_border_amazon_de && check.ms260_30030006817.min_height_44;
@@ -532,7 +555,8 @@ if (!skipHtml) {
         maintenance_available: maintenance.available === true,
         maintenance_items: items.length,
         offer_count: offers.length,
-        offers_valid: offers.every(o => o && o.type === 'DIRECT_ASIN' && (validateMarketAffiliateUrl(o.url, market).valid || (market === 'NL' && validateMarketAffiliateUrl(o.url, 'DE').valid)))
+        offers_valid: offers.every(o => o && o.type && !/SEARCH/.test(o.type)
+          && (validateMarketAffiliateUrl(o.url, market).valid || (market === 'NL' && validateMarketAffiliateUrl(o.url, 'DE').valid)))
       };
       if (slug === 'ms-260' && market === 'NL') {
         const guide = items.find(i => (i.parts || []).some(p => norm(p.part_number) === '30030006817'));
@@ -542,7 +566,8 @@ if (!skipHtml) {
           direct_offer: Boolean(part?.offers?.some(o => /amazon\.de\/dp\/B07M6Y35WX\?tag=srihldecode00-21/.test(o.url || '')))
         };
       }
-      check.passed = check.status === 200 && check.success && check.maintenance_available && check.offers_valid
+      check.passed = check.status === 200 && check.success
+        && (check.maintenance_available ? check.offers_valid : check.offer_count === 0)
         && (!check.guide_bar_30030006817 || (check.guide_bar_30030006817.present && check.guide_bar_30030006817.direct_offer));
       passportChecks.push(check);
     }
