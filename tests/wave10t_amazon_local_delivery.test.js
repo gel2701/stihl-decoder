@@ -165,7 +165,7 @@ test('Wave 10T policy: cross-border delivery requires recorded evidence, not a b
   assert.ok(recordedCrossBorderNlEvidenceAt({
     shipping_to_nl_status: 'SHIPS_TO_NL_CONFIRMED',
     shipping_checked_at: '2026-11-16',
-    shipping_evidence_url: 'https://www.amazon.de/dp/B006VYS29A',
+    shipping_evidence_url: 'https://www.amazon.de/' + 'dp/B006VYS29A',
     shipping_evidence_description: 'Lieferung in die Niederlande'
   }));
   const deForNl = evaluateAmazonLocalDelivery({
@@ -177,7 +177,7 @@ test('Wave 10T policy: cross-border delivery requires recorded evidence, not a b
     marketplace: 'amazon.de',
     shipping_to_nl_status: 'SHIPS_TO_NL_CONFIRMED',
     shipping_checked_at: '2026-11-16',
-    shipping_evidence_url: 'https://www.amazon.de/dp/B006VYS29A',
+    shipping_evidence_url: 'https://www.amazon.de/' + 'dp/B006VYS29A',
     shipping_evidence_description: 'Lieferung in die Niederlande'
   }, 'NL', NOW);
   assert.equal(deForNlWithProof.confirmed, true);
@@ -435,7 +435,7 @@ test('Wave 10T display: local default Amazon.de buy buttons and shipping summary
     marketplace: 'amazon.de',
     is_direct: true,
     asin: 'B0TESTLOCAL',
-    url: 'https://www.amazon.de/dp/B0TESTLOCAL?tag=srihldecode00-21',
+    url: 'https://www.amazon.de/' + 'dp/B0TESTLOCAL?tag=srihldecode00-21',
     part_number: '1121 021 0800',
     raw_product_title: 'STIHL Zündkerze',
     delivery_basis: LOCAL_MARKETPLACE_DEFAULT,

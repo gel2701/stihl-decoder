@@ -1,12 +1,12 @@
 # Wave 10T — Amazon Mass Activation & German Delivery Recovery Analysis
 
-Generated: 2026-12-27T12:36:46.312Z
-Evaluation time: 2026-12-27T12:36:36.262Z
+Generated: 2026-12-27T12:51:48.786Z
+Evaluation time: 2026-12-27T12:51:15.983Z
 Policy: AMAZON_LOCAL_DELIVERY_FIRST (WAVE10T-LOCAL-MARKETPLACE-FIRST-2026-12-27)
 
 ## Baseline (live production at start)
 
-Active offers total: 19380; Amazon active: 3788; Amazon unique parts: 2266; eBay active: null
+Active offers total: 19380; Amazon active: 3788; Amazon unique parts: 2266; eBay active: 15592
 Amazon marketplaces: {"amazon.nl":1638,"amazon.de":2150}; registry offers: 3579; overlay offers: 342
 Buyable parts: 8463; NL: 7742; DE: 4803; both: 4082
 
@@ -38,7 +38,7 @@ Maintenance parts: 167 rows; GSC priority parts: 20 rows; priority parts total: 
 
 ## German delivery recovery
 
-Ledger files: 8; rows read: 4446; valid ASINs: 1887; rejected rows: undefined
+Ledger files: 8; rows read: 4446; valid ASINs: 1887; rejected rows: 862
 Wave 10S release reassessment: {"released_rows":163,"reevaluated":163,"statuses":{"READY_FOR_ACTIVATION":163},"amazon_de_rows":163,"amazon_de_delivery_basis":{"LOCAL_MARKETPLACE_DEFAULT":163},"amazon_de_with_actual_german_evidence":0,"amazon_de_with_local_default":163,"amazon_de_refused":0,"amazon_de_not_ready":0}
 
 ## Selection and bounded releases

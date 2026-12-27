@@ -213,6 +213,9 @@ function readPriorReleaseKeys() {
   const dir = path.join(projectRoot, 'data', 'affiliate');
   for (const name of fs.readdirSync(dir).sort()) {
     if (!/^amazon_owner_release_.*\.json$/.test(name)) continue;
+    // Wave 10T's own generated releases are the output of this analysis, not
+    // prior stock; excluding them keeps a rerun idempotent after writing them.
+    if (/^amazon_owner_release_wave10t\d+\.json$/.test(name)) continue;
     try {
       const doc = JSON.parse(fs.readFileSync(path.join(dir, name), 'utf8'));
       const candidates = Array.isArray(doc.candidates) ? doc.candidates : [];
@@ -473,7 +476,7 @@ export function runAnalysis(options = {}) {
       amazon_overlay_offers: baselineCoverage?.amazon?.overlay_offers ?? null,
       amazon_marketplaces: baselineCoverage?.amazon?.marketplaces || null,
       amazon_active_parts: baselineCoverage?.amazon?.unique_parts ?? baselineBuyable.amazon_active_parts_count ?? null,
-      ebay_active_offers: baselineCoverage?.ebay?.active_offers ?? null,
+      ebay_active_offers: baselineCoverage?.ebay?.store_active_offers ?? baselineCoverage?.ebay?.active_offers ?? baselineBuyable.ebay_active_offers_count ?? null,
       nl_buyable_parts: baselineBuyable.nl_unique_parts_count ?? null,
       de_buyable_parts: baselineBuyable.de_unique_parts_count ?? null,
       both_markets_parts: baselineBuyable.both_markets_parts_count ?? null,
@@ -525,7 +528,7 @@ export function runAnalysis(options = {}) {
     german_delivery_recovery: {
       ledger_files: ledger.files.length,
       ledger_rows_read: ledger.rows_read,
-      ledger_rejected_rows: ledger.rejected.length,
+      ledger_rejected_rows: ledger.rejected ?? null,
       ledger_valid_asins: ledger.byAsin.size,
       ledger_files_list: ledger.files,
       archive_source: {

@@ -1,7 +1,7 @@
 {
   "phase": "WAVE10T_AMAZON_MASS_ACTIVATION_ANALYSIS",
-  "generated_at": "2026-12-27T12:36:46.312Z",
-  "evaluation_time": "2026-12-27T12:36:36.262Z",
+  "generated_at": "2026-12-27T12:51:48.786Z",
+  "evaluation_time": "2026-12-27T12:51:15.983Z",
   "policy": {
     "name": "AMAZON_LOCAL_DELIVERY_FIRST",
     "version": "WAVE10T-LOCAL-MARKETPLACE-FIRST-2026-12-27",
@@ -20,7 +20,7 @@
       "amazon.de": 2150
     },
     "amazon_active_parts": 2266,
-    "ebay_active_offers": null,
+    "ebay_active_offers": 15592,
     "nl_buyable_parts": 7742,
     "de_buyable_parts": 4803,
     "both_markets_parts": 4082,
@@ -109,6 +109,7 @@
   "german_delivery_recovery": {
     "ledger_files": 8,
     "ledger_rows_read": 4446,
+    "ledger_rejected_rows": 862,
     "ledger_valid_asins": 1887,
     "ledger_files_list": [
       "data/affiliate/amazon_de1_evidence_raw.json",
