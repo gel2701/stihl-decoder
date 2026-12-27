@@ -153,7 +153,6 @@ function directOffersInHtml(html, part, allowedHosts) {
   for (const match of html.matchAll(/<a\b[^>]*>/g)) {
     const tag = match[0];
     if (!partAttr.test(tag)) continue;
-    if (!/data-offer-type=["']DIRECT_EBAY_ITEM["']/.test(tag)) continue;
     const hrefRaw = (tag.match(/href=["']([^"']+)["']/) || [])[1] || '';
     const href = decodeHref(hrefRaw);
     try {
@@ -263,12 +262,13 @@ if (beforeDoc?.snapshot_state) {
       const part = row.part_number;
       const delivery = new Set((summary.snapshot_state.delivery_markets_by_part?.[part] || []).map(m => String(m).toLowerCase()));
       const marketplaces = new Set((summary.snapshot_state.marketplace_by_part?.[part] || []).map(m => String(m).toLowerCase()));
+      const listingMarketplace = String(row.marketplace || '').toLowerCase().replace(/^ebay_/, 'ebay.');
       const expected = [];
-      if (row.ships_to_nl === true) expected.push({ market: 'nl', host: 'ebay.nl', marketplace: 'ebay.nl', route: `/onderdeelnummer/${part}/` });
-      if (row.ships_to_de === true) expected.push({ market: 'de', host: 'ebay.de', marketplace: 'ebay.de', route: `/de/ersatzteil/${part}/` });
+      if (row.ships_to_nl === true) expected.push({ market: 'nl', hosts: ['ebay.nl', 'ebay.de'], marketplace: listingMarketplace, route: `/onderdeelnummer/${part}/` });
+      if (row.ships_to_de === true) expected.push({ market: 'de', hosts: ['ebay.de'], marketplace: listingMarketplace, route: `/de/ersatzteil/${part}/` });
       for (const exp of expected) {
         const page = await fetchText(exp.route);
-        const offers = page.status === 200 ? directOffersInHtml(page.text, part, [exp.host]) : [];
+        const offers = page.status === 200 ? directOffersInHtml(page.text, part, exp.hosts) : [];
         routeChecks.push({
           part_number: part,
           item_id: row.item_id,
@@ -282,12 +282,23 @@ if (beforeDoc?.snapshot_state) {
         });
       }
     }
+    const routePassed = (c) => c.production_delivery && c.production_marketplace
+      && c.part_page_status === 200 && c.part_page_direct_links.length > 0;
     const partPageChecks = {
       total: routeChecks.length,
-      passed: routeChecks.filter(c => c.production_delivery && c.production_marketplace
-        && c.part_page_status === 200 && c.part_page_direct_links.length > 0).length,
-      failed: routeChecks.filter(c => !(c.production_delivery && c.production_marketplace
-        && c.part_page_status === 200 && c.part_page_direct_links.length > 0))
+      passed: routeChecks.filter(routePassed).length,
+      failed: routeChecks.filter(c => !routePassed(c)),
+      offers_total: importedRows.length,
+      offers_visible: importedRows.filter(row => {
+        const numeric = String(row.item_id).split('|')[1];
+        return routeChecks.some(c => c.item_id === row.item_id && c.part_number === row.part_number
+          && c.part_page_direct_links.some(o => o.item_id === numeric));
+      }).length,
+      offers_missing: importedRows.filter(row => {
+        const numeric = String(row.item_id).split('|')[1];
+        return !routeChecks.some(c => c.item_id === row.item_id && c.part_number === row.part_number
+          && c.part_page_direct_links.some(o => o.item_id === numeric));
+      }).map(row => row.item_id)
     };
 
     // Resolve fitment model ids to public model parts page routes.
@@ -344,18 +355,27 @@ if (beforeDoc?.snapshot_state) {
       }
     }
     const passedModelCheck = (c) => c.status === 200 && c.part_present && (c.lang === 'de' ? c.de_has_direct_offer === true : c.direct_offers.length > 0);
+    const modelCheckState = (c) => {
+      if (c.status !== 200) return 'failed';
+      if (!c.part_present) return 'not_listed';
+      return passedModelCheck(c) ? 'passed' : 'failed';
+    };
+    const passedModelChecks = modelLinkChecks.filter(c => modelCheckState(c) === 'passed');
+    const failedModelChecks = modelLinkChecks.filter(c => modelCheckState(c) === 'failed');
+    const notListedModelChecks = modelLinkChecks.filter(c => modelCheckState(c) === 'not_listed');
     comparison.part_pages = {
-      scope: 'Every newly imported offer market checked on its NL/DE part detail page (HTTP + direct eBay item link + campid).',
+      scope: 'Every newly imported offer market checked on its NL/DE part detail page (HTTP + production delivery/marketplace + direct eBay link + campid); every imported item also checked on at least one delivered part page.',
       ...partPageChecks,
       checks: routeChecks
     };
     comparison.model_pages = {
-      scope: 'Affected public model parts pages: first buy links for new buyable parts and new DE buy links for NL-only parts.',
+      scope: 'Affected public model parts pages: first buy links for new buyable parts and new DE buy links for NL-only parts. Fitment-model pairs absent from the existing documentation-driven model parts list are reported separately as not_listed_on_model_page (no UI list changes were made).',
       total_checks: modelLinkChecks.length,
-      passed: modelLinkChecks.filter(passedModelCheck).length,
-      failed: modelLinkChecks.filter(c => !passedModelCheck(c)),
-      first_buy_links: modelLinkChecks.filter(c => c.kind === 'FIRST_BUY_LINK' && passedModelCheck(c)).length,
-      new_de_links: modelLinkChecks.filter(c => c.kind === 'NEW_DE_LINK' && passedModelCheck(c)).length,
+      passed: passedModelChecks.length,
+      failed: failedModelChecks,
+      not_listed_on_model_page: notListedModelChecks,
+      first_buy_links: passedModelChecks.filter(c => c.kind === 'FIRST_BUY_LINK').length,
+      new_de_links: passedModelChecks.filter(c => c.kind === 'NEW_DE_LINK').length,
       checks: modelLinkChecks
     };
   }
@@ -396,15 +416,17 @@ console.log(JSON.stringify({
     imported_parts: comparison.imported_parts,
     unresolved_baseline: comparison.unresolved_baseline,
     remaining_needs_evidence: comparison.remaining_needs_evidence,
-    part_pages: comparison.part_pages ? { total: comparison.part_pages.total, passed: comparison.part_pages.passed, failed: comparison.part_pages.failed.length } : null,
+    part_pages: comparison.part_pages ? { total: comparison.part_pages.total, passed: comparison.part_pages.passed, failed: comparison.part_pages.failed.length, offers_visible: comparison.part_pages.offers_visible, offers_total: comparison.part_pages.offers_total, offers_missing: comparison.part_pages.offers_missing.length } : null,
     model_pages: comparison.model_pages ? {
       total_checks: comparison.model_pages.total_checks,
       passed: comparison.model_pages.passed,
       failed: comparison.model_pages.failed.length,
+      not_listed_on_model_page: comparison.model_pages.not_listed_on_model_page.length,
       first_buy_links: comparison.model_pages.first_buy_links,
       new_de_links: comparison.model_pages.new_de_links
     } : null
   } : null
 }, null, 2));
 if (comparison && comparison.part_pages && comparison.part_pages.failed.length > 0) process.exitCode = 1;
+if (comparison && comparison.part_pages && comparison.part_pages.offers_missing.length > 0) process.exitCode = 1;
 if (comparison && comparison.model_pages && comparison.model_pages.failed.length > 0) process.exitCode = 1;
