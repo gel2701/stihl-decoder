@@ -1,0 +1,1109 @@
+{
+  "schema_version": "1.0.0",
+  "phase": "WAVE10S",
+  "approval_id": "WAVE10S-OWNER-RELEASE-2026-12-27-R8",
+  "released_by": "Wave 10S — Amazon Commercial Scaling",
+  "released_at": "2026-12-27T11:06:35.783Z",
+  "instruction": "Bounded owner release of max 15 Route B candidates from the full evidence archive. Full archive source fields (title, description, bullets, OEM references, delivery evidence) are preserved. Every candidate is re-evaluated by the central evaluateAmazonCandidate() at apply time.",
+  "policy": "AMAZON_PRACTICAL_MATCHING_ACCEPTED_ROUTES_INDEPENDENT_ASIN_VERIFIED_AND_AMAZON_LISTING_COMPATIBLE",
+  "evidence_rules_version": "PHASE116-2026-12-14",
+  "matching_policy_version": "WAVE10R-PRACTICAL-MATCHING-V2",
+  "max_candidates": 15,
+  "selection_summary": {
+    "candidates": 15,
+    "categories": {
+      "NO_DE": 15
+    }
+  },
+  "candidates": [
+    {
+      "part_number": "11396401700",
+      "asin": "B0G52YN3DM",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "Kupplungsritzel Seitendeckel mit Mutter für Stihl MS171 und MS181 Kettensägen, Ersatz für Teil 1139 640 1700",
+      "brand": "Gettimore",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "11396401700",
+      "searched_part_number": "11396401700",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "Merkmal: *Kompatibilität: Diese Kupplungszahnkranz-Seitenabdeckung wurde speziell für MS171, MS171C, MS181 und MS181C Kettensägen entwickelt, eine perfekte Ergänzung zu Ihrer Ausrüstung. *Ersatzteil:Das Produkt dient als direkter Ersatz für Teilenummer 1139 640 1700, ermöglicht einfache und effiziente Reparaturen, ohne dass Änderungen erforderlich sind. * Umfassendes Paket: Im Lieferumfang enthalten sind eine Ritzelabdeckung und zwei Lenkmuttern, die alle wesentlichen Komponenten für Installation und Wartung bieten. *Konstruktion: Hergestellt aus robusten Materialien, bietet diese Abdeckung eine lang anhaltende Leistung und zum Schutz Ihrer Kettensäge, hält sie den Strapazen des Außeneinsatzes stand. * Einfache Installation: Entworfen mit Blick auf Benutzerkomfort, kann die Ritzelabdeckung",
+      "bullets": [
+        "Kompatibles Design: Speziell entwickelt für MS171, MS171C, MS181 und MS181C Kettensägen, eine nahtlose Passform und optimale Leistung.",
+        "[Ersatzteil] Dient als direkter Ersatz für die Teilenummer 1139 640 1700, erleichtert effiziente Reparaturen ohne Modifikationen.",
+        "[Umfassendes Paket] Enthält eine Ritzelabdeckung und zwei Lenkermuttern, die alle wesentlichen Komponenten für eine effektive Wartung bieten.",
+        "[Konstruktion] Hergestellt aus robusten Materialien, die Außenbedingungen standhalten und zuverlässigen Schutz und Langlebigkeit für Ihre Kettensäge bieten.",
+        "Einfache Installation: Die Ritzelabdeckung wurde im Hinblick auf Benutzerfreundlichkeit entwickelt und kann schnell installiert werden, wodurch sie auch für Personen mit minimaler mechanischer Erfahrung zugänglich ist."
+      ],
+      "checked_at": "2026-11-17T12:34:43.672Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "€ 13,10 bezorging 21 - 30 december. Gegevens | € 13,10 bezorging 21 - 30 december. Gegevens | Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-17T12:34:43.672Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B0G52YN3DM",
+      "shipping_checked_at": "2026-11-17T12:34:43.672Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase89",
+      "archive_path": "output/phase89/product_checks_amazon_de.json",
+      "independent_evidence_url": null,
+      "independent_evidence_title": null,
+      "independent_evidence_checked_at": null,
+      "independent_evidence_scope": null,
+      "priority": 3,
+      "shipping_evidence_description": "€ 13,10 bezorging 21 - 30 december. Gegevens | € 13,10 bezorging 21 - 30 december. Gegevens | Bezorgen in Nederland",
+      "listing_observed_at": "2026-11-17T12:34:43.672Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase89",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-17T12:34:43.672Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase89/product_checks_amazon_de.json",
+            "checked_at": "2026-11-17T12:34:43.672Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€ 13,10 bezorging 21 - 30 december. Gegevens | € 13,10 bezorging 21 - 30 december. Gegevens | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "FIRST_DE_DELIVERY_OPTION",
+      "wave10s_category": "NO_DE",
+      "release_note": "NO_DE — Kettingwieldeksel (part number in title)"
+    },
+    {
+      "part_number": "11390300401",
+      "asin": "B0DP96519X",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "Kurbelwelle kompatibel mit Stihl MS171 MS181 MS181C MS211 Garten Kettensäge Benzin Werkzeug Teil 1139 030 0401",
+      "brand": "Luxuyvarna",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "11390300401",
+      "searched_part_number": "11390300401",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "Produktbeschreibung: Kurbelwelle kompatibel mit MS171 MS181 MS181C MS211 Garten Kettensäge Benzin Werkzeug Teil 1139 030 0401 Typ: Gartenwerkzeugteile. Kompatibel mit MS171, MS181, MS181C, MS211. Ersatzteilnummer: Für 1139 030 0401 Lieferumfang: 1 x Kurbelwelle",
+      "bullets": [
+        "Kurbelwelle kompatibel mit MS171 MS181 MS181C MS211 Garten Kettensäge Benzin Werkzeug Teil 1139 030 0401",
+        "Kompatibel mit MS171, MS181, MS181C, MS211, Ersatzteil-Nr. Für 1139 030 0401",
+        "Lieferumfang: 1 x Kurbelwelle",
+        "Bitte überprüfen Sie sorgfältig, ob sie mit Ihrer Maschine kompatibel sind.",
+        "Wenn Sie Fragen haben, kontaktieren Sie uns bitte rechtzeitig. Wir werden Ihnen die zufriedenstellendste Antwort geben. Vielen Dank!"
+      ],
+      "checked_at": "2026-11-17T12:34:25.396Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "€5 bezorging 5 - 12 december. Gegevens | €5 bezorging 5 - 12 december. Gegevens | Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-17T12:34:25.396Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B0DP96519X",
+      "shipping_checked_at": "2026-11-17T12:34:25.396Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase89",
+      "archive_path": "output/phase89/product_checks_amazon_de.json",
+      "independent_evidence_url": null,
+      "independent_evidence_title": null,
+      "independent_evidence_checked_at": null,
+      "independent_evidence_scope": null,
+      "priority": 3,
+      "shipping_evidence_description": "€5 bezorging 5 - 12 december. Gegevens | €5 bezorging 5 - 12 december. Gegevens | Bezorgen in Nederland",
+      "listing_observed_at": "2026-11-17T12:34:25.396Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase89",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-17T12:34:25.396Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase89/product_checks_amazon_de.json",
+            "checked_at": "2026-11-17T12:34:25.396Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€5 bezorging 5 - 12 december. Gegevens | €5 bezorging 5 - 12 december. Gegevens | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "FIRST_DE_DELIVERY_OPTION",
+      "wave10s_category": "NO_DE",
+      "release_note": "NO_DE — Krukas (part number in title)"
+    },
+    {
+      "part_number": "11194001206",
+      "asin": "B0H45G8R3Q",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "Schwungrad 11194001206 1119-400-1206 1119 400 1206 FÜR Stihl Kettensäge MS381MS380 038",
+      "brand": "LCCOZMD",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "11194001206",
+      "searched_part_number": "11194001206",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "Teilenummer: 11194001206 1119 400 1206 1119-400-1206 FÜR Stihl Kettensäge MS381MS380 038 Lieferumfang: Schwungrad x 1 Artikelgewicht: 1 Pfund",
+      "bullets": [
+        "100 % brandneu und hochwertig.",
+        "Sehr gut auf das Originalgerät abgestimmt",
+        "Hergestellt aus hochwertigem Material, langlebiger.",
+        "Einfache Installation, direkter Ersatz für beschädigte und defekte Teile.",
+        "Die Qualität ist garantiert, nicht leicht zu beschädigen und hat eine lange Lebensdauer."
+      ],
+      "checked_at": "2026-11-17T12:14:05.004Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "GRATIS bezorging 1 - 17 december. Gegevens | GRATIS bezorging 1 - 17 december. Gegevens | Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-17T12:14:05.004Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B0H45G8R3Q",
+      "shipping_checked_at": "2026-11-17T12:14:05.004Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase89",
+      "archive_path": "output/phase89/product_checks_amazon_de.json",
+      "independent_evidence_url": null,
+      "independent_evidence_title": null,
+      "independent_evidence_checked_at": null,
+      "independent_evidence_scope": null,
+      "priority": 3,
+      "shipping_evidence_description": "GRATIS bezorging 1 - 17 december. Gegevens | GRATIS bezorging 1 - 17 december. Gegevens | Bezorgen in Nederland",
+      "listing_observed_at": "2026-11-17T12:14:05.004Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase89",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-17T12:14:05.004Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase89/product_checks_amazon_de.json",
+            "checked_at": "2026-11-17T12:14:05.004Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "GRATIS bezorging 1 - 17 december. Gegevens | GRATIS bezorging 1 - 17 december. Gegevens | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "FIRST_DE_DELIVERY_OPTION",
+      "wave10s_category": "NO_DE",
+      "release_note": "NO_DE — Vliegwiel (part number in title)"
+    },
+    {
+      "part_number": "41191900401",
+      "asin": "B0F1MK3P5K",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "Starter-Rückstoß-Zugstarter, Rücklauf-Zugstarter-Baugruppe, passend for STIHL, FS160 FS180 FS220 FS280, ersetzt 4119 190 0401 Manueller Anlasser für den Motor",
+      "brand": "BWZJS",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "41191900401",
+      "searched_part_number": "41191900401",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "Ausstattung: for FS160 FS180 FS220 FS280 Ersetzt 4119 190 0401 Robust und langlebig: Dieser Rasenmäher-Reversierstarter ist aus hochwertigen Materialien gefertigt und hält wiederholtem Ziehen stand. Seine robuste Konstruktion minimiert Reparaturen und senkt die Wartungskosten, was seine Lebensdauer bei konstanter Nutzung verlängert Zuverlässig bei jedem Wetter: Dieser Seilzugstarter ist für alle Wetterbedingungen konzipiert und bietet zuverlässige Leistung in kalten oder regnerischen Umgebungen. Sie können sich auf einen schnellen Start verlassen und einen reibungslosen Betrieb bei jedem Wetter gewährleisten Schnelle und einfache Installation: Keine Modifikationen erforderlich – dieser Seilzugstarter lässt sich mühelos installieren und ermöglicht ein problemloses Upgrade. Dank des leisen B",
+      "bullets": [
+        "Ausstattung: for FS160 FS180 FS220 FS280",
+        "Robust und langlebig: Dieser Rasenmäher-Reversierstarter ist aus hochwertigen Materialien gefertigt und hält wiederholtem Ziehen stand. Seine robuste Konstruktion minimiert Reparaturen und senkt die Wartungskosten, was seine Lebensdauer bei konstanter Nutzung verlängert",
+        "Zuverlässig bei jedem Wetter: Dieser Seilzugstarter ist für alle Wetterbedingungen konzipiert und bietet zuverlässige Leistung in kalten oder regnerischen Umgebungen. Sie können sich auf einen schnellen Start verlassen und einen reibungslosen Betrieb bei jedem Wetter gewährleisten",
+        "Schnelle und einfache Installation: Keine Modifikationen erforderlich – dieser Seilzugstarter lässt sich mühelos installieren und ermöglicht ein problemloses Upgrade. Dank des leisen Betriebs und der zuverlässigen Leistung können Sie sofort wieder mähen, ohne Zeit mit der Einrichtung zu verschwenden",
+        "Müheloses Starten: Mit diesem Seilzugstarter mit Rücklauf ist das Starten Ihres Rasenmähers ein Kinderspiel. Ziehen Sie einfach am Seil, und schon kann es losgehen. Keine komplizierten Schritte erforderlich, sodass Sie sich auf Ihre Gartenarbeit konzentrieren und die Mäheffizienz verbessern können"
+      ],
+      "checked_at": "2026-11-17T11:43:17.439Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "€ 4,09 bezorging 8 - 11 december. Gegevens | € 4,09 bezorging 8 - 11 december. Gegevens | Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-17T11:43:17.439Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B0F1MK3P5K",
+      "shipping_checked_at": "2026-11-17T11:43:17.439Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase89",
+      "archive_path": "output/phase89/product_checks_amazon_de.json",
+      "independent_evidence_url": null,
+      "independent_evidence_title": null,
+      "independent_evidence_checked_at": null,
+      "independent_evidence_scope": null,
+      "priority": 3,
+      "shipping_evidence_description": "€ 4,09 bezorging 8 - 11 december. Gegevens | € 4,09 bezorging 8 - 11 december. Gegevens | Bezorgen in Nederland",
+      "listing_observed_at": "2026-11-17T11:43:17.439Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase89",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-17T11:43:17.439Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase89/product_checks_amazon_de.json",
+            "checked_at": "2026-11-17T11:43:17.439Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€ 4,09 bezorging 8 - 11 december. Gegevens | € 4,09 bezorging 8 - 11 december. Gegevens | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "FIRST_DE_DELIVERY_OPTION",
+      "wave10s_category": "NO_DE",
+      "release_note": "NO_DE — Starterdeksel (part number in title)"
+    },
+    {
+      "part_number": "41191610501",
+      "asin": "B0HGXBP5M4",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "Kupplungsdeckel Ersatz für FS160 FS220 FS280 FS290 Kunststoffschutz 41191610501 Gartenwerkzeug Ersatzteile",
+      "brand": "Qualoramall",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "41191610501",
+      "searched_part_number": "41191610501",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "Merkmal: * Kompatible Modelle: Passend für FS160, FS220, FS280 und FS290 Modelle für nahtlosen Austausch. * Langlebige Konstruktion: Hergestellt aus einer Kombination aus Kunststoff und Metall für erhöhte Festigkeit und Langlebigkeit. * Leichtes Design: wiegt nur 0,3 kg für einfache Handhabung und Installation ohne aufzutragen. *Präzise Passform: Sorgt für exakte Ausrichtung und sichere Befestigung, um eine optimale Leistung zu erhalten. Technische Daten: Produktname: Kupplungsdeckel. * Material: Kunststoff/Metall. * Farbe: FS160, FS220, FS280, FS290. * Größe: wie abgebildet. Packungsinhalt: 1 x Kupplungsdeckel. Anmerkung: 1. Die tatsächliche Artikelfarbe kann möglicherweise geringfügig von den Abbildungen auf der Website abweichen. Dies kann durch viele Faktoren verursacht werden, wie die",
+      "bullets": [
+        "Perfekte Kompatibilität: Speziell entwickelt als direkter Ersatz für FS160, FS220, FS280 und FS290 Modelle, nahtlose Integration mit Ihrem vorhandenen Rasenmäher oder Rasentrimmer ohne Änderungsanforderungen.",
+        "Konstruktion: Hergestellt aus einer hochfesten Mischung aus verstärkten Kunststoff- und Metallkomponenten, bietet diese Kupplungsabdeckung überlegene Beständigkeit gegen Stöße und Verschleiß, verlängert die Lebensdauer Ihrer Gartenmaschinen unter harten Bedingungen.",
+        "Leichtes Design: Mit einem Gewicht von nur 0,3 kg fügt dieses Ersatzteil Ihrer Ausrüstung minimale Masse hinzu, erleichtert die Handhabung während der Installation und erhält die ausgewogene Leistung Ihres Schneidedecks während des Betriebs.",
+        "Feinmechanik: Hergestellt nach genauen Spezifikationen für Teilenummer 41191610501, garantiert eine genaue Passform, die interne Komponenten effektiv sichert und die optimale Motorleistung für sichere Gartenarbeiten aufrechterhält.",
+        "Lieferumfang: Inklusive für eine komplette Kupplungsdeckelmontage, die sofort verwendet werden kann; Bitte überprüfen Sie vor dem Kauf Ihre Modellnummer, um sicherzustellen, dass Ihre FS-Serie für Outdoor-Elektrogeräte korrekt passt."
+      ],
+      "checked_at": "2026-11-17T11:43:14.641Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "€6 bezorging 28 november - 15 december. Gegevens | €6 bezorging 28 november - 15 december. Gegevens | Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-17T11:43:14.641Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B0HGXBP5M4",
+      "shipping_checked_at": "2026-11-17T11:43:14.641Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase89",
+      "archive_path": "output/phase89/product_checks_amazon_de.json",
+      "independent_evidence_url": null,
+      "independent_evidence_title": null,
+      "independent_evidence_checked_at": null,
+      "independent_evidence_scope": null,
+      "priority": 3,
+      "shipping_evidence_description": "€6 bezorging 28 november - 15 december. Gegevens | €6 bezorging 28 november - 15 december. Gegevens | Bezorgen in Nederland",
+      "listing_observed_at": "2026-11-17T11:43:14.641Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase89",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-17T11:43:14.641Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase89/product_checks_amazon_de.json",
+            "checked_at": "2026-11-17T11:43:14.641Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€6 bezorging 28 november - 15 december. Gegevens | €6 bezorging 28 november - 15 december. Gegevens | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "FIRST_DE_DELIVERY_OPTION",
+      "wave10s_category": "NO_DE",
+      "release_note": "NO_DE — Koppelingshuis (part number in title)"
+    },
+    {
+      "part_number": "11201490601",
+      "asin": "B0H8QMB8RR",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "ECSiNG Kettensägen Auspuffdichtung Hochtemperatur Verbundwerkstoff Kompatibel mit oem 1120-149-0601 Kompatibel mit Stihl 009 010 011 012",
+      "brand": "",
+      "brand_source": null,
+      "brand_evidence_status": "STORE_NAME_ONLY",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "11201490601",
+      "searched_part_number": "11201490601",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "Productbeschrijving Item Specifications Teilenummer:11201490601 Farbe:Grau Menge:1 Package 1 × Auspuffdichtung Ersatz",
+      "bullets": [
+        "Direkter Ersatz: Kompatibel mit oem 1120-149-0601, 11201490601, 1120-149-0600, 11201490600 für eine bequeme Wartung.",
+        "Breite Kompatibilität: Kompatibel mit Stihl 009, 009 E, 009 EQ, 009 LEQZ, 009 LQ, 009 Mini Boss (USA), 009 Q, 010 AV, 010 AVEQ, 010 AVEQZ, 010, 011 AVE, 011 AVEQ, 011 AVEQZ, 011 AVTEQ, 011 AVTEQZ, 011, 012.",
+        "Langlebiges Material: Hochtemperaturbeständiger Verbunddichtstoff sorgt für zuverlässige Abdichtung und Hitzebeständigkeit.",
+        "Leckschutz: Versiegelt die Verbindung zwischen Auslass und Schalldämpfer, um Abgasverluste zu verhindern und die Motorleistung zu erhalten.",
+        "Einsatzbereit: Geeignet für Gartenpflege, Holzbearbeitung, Forstarbeiten und die regelmäßige Wartung der Kettensäge."
+      ],
+      "checked_at": "2026-11-17T00:41:26.763Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "€ 6,99 bezorging zaterdag, 21 november Of snelste bezorging morgen, 18 november | € 6,99 bezorging zaterdag, 21 november Of snelste bezorging morgen, 18 november | Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-17T00:41:26.763Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B0H8QMB8RR",
+      "shipping_checked_at": "2026-11-17T00:41:26.763Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase89",
+      "archive_path": "output/phase89/product_checks_amazon_de.json",
+      "independent_evidence_url": null,
+      "independent_evidence_title": null,
+      "independent_evidence_checked_at": null,
+      "independent_evidence_scope": null,
+      "priority": 3,
+      "shipping_evidence_description": "€ 6,99 bezorging zaterdag, 21 november Of snelste bezorging morgen, 18 november | € 6,99 bezorging zaterdag, 21 november Of snelste bezorging morgen, 18 november | Bezorgen in Nederland",
+      "listing_observed_at": "2026-11-17T00:41:26.763Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase89",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-17T00:41:26.763Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase89/product_checks_amazon_de.json",
+            "checked_at": "2026-11-17T00:41:26.763Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€ 6,99 bezorging zaterdag, 21 november Of snelste bezorging morgen, 18 november | € 6,99 bezorging zaterdag, 21 november Of snelste bezorging morgen, 18 november | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "FIRST_DE_DELIVERY_OPTION",
+      "wave10s_category": "NO_DE",
+      "release_note": "NO_DE — Uitlaatpakking (part number in title)"
+    },
+    {
+      "part_number": "42371200618",
+      "asin": "B0DP9JFMLK",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "ZAMDOE 42371200606 Carburateur voor Stihl HS81 HS81R HT81RC HS81T HS81TCE HS86T HS86R HS86RZ heggenschaar vervangt 4237 120 0618 C1Q-S225 met luchtfilter-kit-afdichtingen",
+      "brand": "ZAMDOE",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "42371200618",
+      "searched_part_number": "42371200618",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "Van het merk Over ons: Wij bieden voornamelijk carburateurs, bobines, brandstofpompen, revertorstarters, bougies, luchtfilters, brandstoffilters, brandstofslangen, onderhoudsgereedschappen en andere accessoires aan om aan de behoeften van klanten voor reparatie en onderhoud van machines te voldoen en de levensduur van de machine te verlengen. Wat wij doen? Hier vind je reserveonderdelen voor je grasmaaier, kettingzaag, grastrimmer, generator, bladblazer, sneeuwblazer, bushsnijder, heggenschaar, motorhak, hoogsnoeier, waterpomp, hogedrukwasmachine en nog veel meer elektrische outdoor-apparaten. Waarom we houden van wat we doen? Wij werken hard voor een beter leven zoals jij en voorzien je van hoogwaardige en voordelige onderdelen.",
+      "bullets": [
+        "Vervangt onderdeelnummer: vervangt OEM-onderdeelnummer 4237 120 0606, 42371200606. Vervangt voor Zama onderdeelnummer: C1Q-S225A.",
+        "Productcompatibiliteit: geschikt voor Stihl HS81 HS81R HS81RC HS81T HS81RCE HS86 HS86R HS86T HS86RZ heggenschaar.",
+        "Veelzijdige toepassing: de carburateur kan veelzijdig worden gebruikt in landbouw, visserij, veehouderij, aquacultuur en bosbouw.",
+        "Hoge kwaliteit: gemaakt van hoogwaardige materialen, hoge hardheid, duurzaamheid, hoge sterkte, betrouwbare prestaties en lange levensduur.",
+        "Eenvoudig te installeren: de installatie- en vervangingsmethode is eenvoudig en maakt directe vervanging van oude of beschadigde onderdelen mogelijk. Er is geen ingewikkeld gereedschap nodig en de bediening is eenvoudig.",
+        "Regelmatige vervanging: regelmatig vervangen van deze onderdelen behoudt de prestaties van je machine. Deze onderdelen beschermen je motor tegen vuil en stof en behouden zo een hoog prestatieniveau.",
+        "Pakket bevat: 1 x carburateur, 2 x afdichtingen, 1 x luchtfilter, 2 x aanzuigpompen, 1 x bougie, 1 x brandstoffilter, 2 x brandstofleidingen."
+      ],
+      "checked_at": "2026-11-17T00:25:36.904Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "€ 6,99 bezorging zaterdag, 21 november Of snelste bezorging morgen, 18 november | € 6,99 bezorging zaterdag, 21 november Of snelste bezorging morgen, 18 november | € 6,99 bezorging zaterdag, 21 november Of snelste bezorging morgen, 18 november | € 6,99 bezorging zaterdag, 21 november Of snelste bezorging morgen, 18 november | Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-17T00:25:36.904Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B0DP9JFMLK",
+      "shipping_checked_at": "2026-11-17T00:25:36.904Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase89",
+      "archive_path": "output/phase89/product_checks_amazon_de.json",
+      "independent_evidence_url": "https://www.gardenhirespares.co.uk/st4237-120-0618-genuine-stihl-hs81-hs86-carburettor-c1q-s225-4237-120-0618.html",
+      "independent_evidence_title": "GHS_STIHL_PRIMARY",
+      "independent_evidence_checked_at": "2026-10-30T23:20:00.000Z",
+      "independent_evidence_scope": "PART_ONLY",
+      "priority": 3,
+      "shipping_evidence_description": "€ 6,99 bezorging zaterdag, 21 november Of snelste bezorging morgen, 18 november | € 6,99 bezorging zaterdag, 21 november Of snelste bezorging morgen, 18 november | € 6,99 bezorging zaterdag, 21 november Of snelste bezorging morgen, 18 november | € 6,99 bezorging zaterdag, 21 november Of snelste bezorging morgen, 18 november | Bezorgen in Nederland",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase89",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-17T00:25:36.904Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase89/product_checks_amazon_de.json",
+            "checked_at": "2026-11-17T00:25:36.904Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€ 6,99 bezorging zaterdag, 21 november Of snelste bezorging morgen, 18 november | € 6,99 bezorging zaterdag, 21 november Of snelste bezorging morgen, 18 november | € 6,99 bezorging zaterdag, 21 november Of snelste bezorging morgen, 18 november | € 6,99 bezorging zaterdag, 21 november Of snelste bezorging morgen, 18 november | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "listing_observed_at": "2026-11-17T00:25:36.904Z",
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "FIRST_DE_DELIVERY_OPTION",
+      "wave10s_category": "NO_DE",
+      "release_note": "NO_DE — Carburateur C1Q-S225B (part number in title)"
+    },
+    {
+      "part_number": "42371602001",
+      "asin": "B0B36XN4PN",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "Realman 4237-160-2000 4237-160-2001 Kupplungsbaugruppe für Stihl Heckenschere HS81 HS81R HS81RC HS81T HS82 HS86 HS86R HS86T HS87",
+      "brand": "",
+      "brand_source": null,
+      "brand_evidence_status": "STORE_NAME_ONLY",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "42371602001",
+      "searched_part_number": "42371602001",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "Hochwertige Kupplungseinheit für Stihl-Heckenschere, OEM-Teilenummer: : 4237 160 2000 4237 160 2001 Passend für Stihl Heckenschere: HS81 HS81R. HS81RC. HS81T. HS82. HS86. HS86R. HS86T. HS87. Bitte überprüfen und bestätigen Sie uns, wenn Sie sich nicht sicher sind, bevor Sie kaufen.",
+      "bullets": [
+        "Kupplungssatz für Stihl Heckenschere MPN: 4237-160-2000 4237-160-2001",
+        "Passend für Stihl Heckenschere: HS81 HS81R HS81RC HS81T HS82 HS86 HS86R HS86T HS87",
+        "Lieferumfang: 1 Set Kupplungsmontage.",
+        "Perfekte Wahl für Reparatur und Ersatz, hohe Leistung wie das Original.",
+        "Lieferung: Prepaid und schneller Versand per Sonderpost oder Yun Express, und dauert nur ca. 7 bis 10 Werktage.",
+        "Qualitätsgarantie: 180 Tage ab Kaufdatum, problemlose Rückgabe und Rückerstattung nach Service garantiert durch Amazon."
+      ],
+      "checked_at": "2026-11-16T23:51:48.563Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "€ 7,79 bezorging 26 november - 12 december. Gegevens | € 7,79 bezorging 26 november - 12 december. Gegevens | Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-16T23:51:48.563Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B0B36XN4PN",
+      "shipping_checked_at": "2026-11-16T23:51:48.563Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase89",
+      "archive_path": "output/phase89/product_checks_amazon_de.json",
+      "independent_evidence_url": "https://www.gardenhirespares.co.uk/st4237-160-2001-genuine-stihl-hs81-hs82-hs86-hs87-clutch-4237-160-2001.html",
+      "independent_evidence_title": "GHS_STIHL_PRIMARY",
+      "independent_evidence_checked_at": "2026-10-30T23:20:00.000Z",
+      "independent_evidence_scope": "PART_ONLY",
+      "priority": 3,
+      "shipping_evidence_description": "€ 7,79 bezorging 26 november - 12 december. Gegevens | € 7,79 bezorging 26 november - 12 december. Gegevens | Bezorgen in Nederland",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase89",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-16T23:51:48.563Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase89/product_checks_amazon_de.json",
+            "checked_at": "2026-11-16T23:51:48.563Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€ 7,79 bezorging 26 november - 12 december. Gegevens | € 7,79 bezorging 26 november - 12 december. Gegevens | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "listing_observed_at": "2026-11-16T23:51:48.563Z",
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "FIRST_DE_DELIVERY_OPTION",
+      "wave10s_category": "NO_DE",
+      "release_note": "NO_DE — Koppeling (part number in title)"
+    },
+    {
+      "part_number": "41444001303",
+      "asin": "B0H4RWKTFK",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "Zündspulenmodul, kompatibel mit Stihl FS40 FS50 FS56 KM56C Trimmer, ersetzt 4144 400 1303, langlebig, einfache Installation",
+      "brand": "Risveglio",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "41444001303",
+      "searched_part_number": "41444001303",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "Besonderheiten: * und . Aus Material, praktisch zu verwenden. Zart und exquisit, passt hervorragend zur Ausrüstung. Solide und lange Lebensdauer. Einfach zu installieren und zuverlässig zu bedienen. Technische Daten: * Ersatz für Zündspule für FS40 FS50 FS56 HT56C FC56C FC56 KM56C-E KM56RC-E KM56RC-E-Z *Ersetzen Sie Nr. 4144 400 1303 Farbe: wie abgebildet. Im Lieferumfang enthalten: 1 x Zündspulenmodul. Hinweis: 1. Die tatsächliche Artikelfarbe kann möglicherweise geringfügig von den Abbildungen auf der Website abweichen. Dies kann durch viele Faktoren verursacht werden, wie die Helligkeit des Computerbildschirms oder die Beleuchtungshelligkeit. 2. Kleinere Abweichungen bezüglich der Größe sind möglich.",
+      "bullets": [
+        "[Kompatibles Ersatzmodul] Dieses Spulenmodul ist als direkter Ersatz für FS50, FS56, HT56C, FC56C und KM56C Modelle konzipiert, um eine nahtlose Kompatibilität mit Ihren Geräten zu gewährleisten.",
+        "[Konstruktion] Hergestellt aus robusten Materialien, bietet dieses Modul außergewöhnliche Haltbarkeit und Langlebigkeit, was es zu einer zuverlässigen Wahl für Ihre Trimmbedürfnisse macht.",
+        "Präzise Passform: Das zarte und exquisite Design passt perfekt zu Ihrer Ausrüstung und verbessert die Leistung während des Betriebs.",
+        "Einfache Installation: Dieses Modul wurde für Praktikabilität entwickelt und kann leicht in Ihr bestehendes Setup integriert werden, ohne dass Werkzeuge erforderlich sind.",
+        "[Größenerinnerung] Bitte überprüfen Sie vor dem Kauf die Spezifikationen mit Ihrem Modell, um die richtige Passform zu gewährleisten."
+      ],
+      "checked_at": "2026-11-16T23:50:45.824Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "€ 11,10 bezorging 15 - 22 december. Gegevens | € 11,10 bezorging 15 - 22 december. Gegevens | Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-16T23:50:45.824Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B0H4RWKTFK",
+      "shipping_checked_at": "2026-11-16T23:50:45.824Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase89",
+      "archive_path": "output/phase89/product_checks_amazon_de.json",
+      "independent_evidence_url": "https://www.gardenhirespares.co.uk/genuine-stihl-km56-rc-e-e-ignition-system-clutch.html",
+      "independent_evidence_title": "GHS_STIHL_PRIMARY",
+      "independent_evidence_checked_at": "2026-10-30T21:04:42.759Z",
+      "independent_evidence_scope": "PART_ONLY",
+      "priority": 3,
+      "shipping_evidence_description": "€ 11,10 bezorging 15 - 22 december. Gegevens | € 11,10 bezorging 15 - 22 december. Gegevens | Bezorgen in Nederland",
+      "listing_observed_at": "2026-11-16T23:50:45.824Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase89",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-16T23:50:45.824Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase89/product_checks_amazon_de.json",
+            "checked_at": "2026-11-16T23:50:45.824Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€ 11,10 bezorging 15 - 22 december. Gegevens | € 11,10 bezorging 15 - 22 december. Gegevens | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "FIRST_DE_DELIVERY_OPTION",
+      "wave10s_category": "NO_DE",
+      "release_note": "NO_DE — Ontstekingsmodule (part number in title)"
+    },
+    {
+      "part_number": "41491200602",
+      "asin": "B0DJW2JFK4",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "FS94 Vergaser, 4149-120-0602 Vergaser-Kit für Stihl FS94 RC-E Z, FS94 R-Z KM94 KM FS HL 94 94R Motorsensenteile Vergaser, 41491200602",
+      "brand": "",
+      "brand_source": null,
+      "brand_evidence_status": "STORE_NAME_ONLY",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "41491200602",
+      "searched_part_number": "41491200602",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "Teilenummer ersetzen: 4149-120-0602, 4149 120 0602, 41491200602 Passend für Stihl FS 94R FS94 KM 94R HL 94 ZAMA RC2 S243, nur für neuen Stil. Geeignet für folgende Anwendungen: FS 94 RC-E Z, FS 94 R-Z, FS 94-Z, HL 91 KC-E, HL 91 K-Z, HL 92 C-E, HL 92 KC-E, HL 94 C-E, HL 94 KC-E, HL 94 K-Z, HL 94-Z, KM 94 RC-E, KM 94 RC-E Z, KM 94 R-Z, SP 92 C-E, SP 92 TC-E Lieferumfang: 1 x Vergaser. 2 x Luftfilter. 1 x Kraftstoffleitung. 1 x Zündkerze. 1 x Kraftstofffilter. 2 x Grundierungslampen. 1 x Vergaser-Einstellwerkzeug. 2 x Dichtungen",
+      "bullets": [
+        "Teilenummer ersetzen: Vergaser für Stihl Motorsense Hochentaster mit langer Reichweite Heckenschere, Teilenummer: 41491200602",
+        "Für Stihl FS 94R FS94 KM 94R HL 94 ZAMA RC2 S243; nur für neuen Stil",
+        "Geeignet für folgende Anwendungen: FS 94 RC-E Z, FS 94 R-Z, FS 94-Z, HL 91 KC-E, HL 91 K-Z, HL 92 C-E, HL 92 KC-E, HL 94 C-E, HL 94 KC-E, HL 94 K-Z, HL 94-Z, KM 94 RC-E, KM 94 RC-E, KM 94 RC-E, KM 94 RC-E C-E Z, KM 94 R-Z, SP 92 C-E, SP 92 TC-E",
+        "Lieferumfang: 1 x Vergaser, 2 x Luftfilter, 1 x Kraftstoffleitung, 1 x Zündkerze, 1 x Kraftstofffilter, 2 x Grundierungslampen, 1 x Vergaser-Einstellwerkzeug, 2 x Dichtungen",
+        "Hinweis: Viele Ersatzteile sehen gleich aus, passen aber nicht zu Ihrem Modell. Überprüfen Sie vor dem Kauf Ihre Modellnummer und Teilenummer"
+      ],
+      "checked_at": "2026-11-16T23:31:29.590Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "€ 3,98 bezorging 5 - 12 december. Gegevens | € 3,98 bezorging 5 - 12 december. Gegevens | Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-16T23:31:29.590Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B0DJW2JFK4",
+      "shipping_checked_at": "2026-11-16T23:31:29.590Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase89",
+      "archive_path": "output/phase89/product_checks_amazon_de.json",
+      "independent_evidence_url": "https://www.gardenhirespares.co.uk/genuine-stihl-km94-rc-e-c-carburetor-4149-02-from-serial-number-516674202.html",
+      "independent_evidence_title": "GHS_STIHL_PRIMARY",
+      "independent_evidence_checked_at": "2026-10-30T21:04:50.604Z",
+      "independent_evidence_scope": "PART_ONLY",
+      "priority": 3,
+      "shipping_evidence_description": "€ 3,98 bezorging 5 - 12 december. Gegevens | € 3,98 bezorging 5 - 12 december. Gegevens | Bezorgen in Nederland",
+      "listing_observed_at": "2026-11-16T23:31:29.590Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase89",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-16T23:31:29.590Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase89/product_checks_amazon_de.json",
+            "checked_at": "2026-11-16T23:31:29.590Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€ 3,98 bezorging 5 - 12 december. Gegevens | € 3,98 bezorging 5 - 12 december. Gegevens | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "FIRST_DE_DELIVERY_OPTION",
+      "wave10s_category": "NO_DE",
+      "release_note": "NO_DE — Carburateur 4149/02 (part number in title)"
+    },
+    {
+      "part_number": "41337134101",
+      "asin": "B0C7CN1Y9B",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "613223 Kantenschneiderklingen Ersatz, kompatibel mit Ryo-bi 613223, für Ec-ho/S-tihl/Maruya-ma 720-237-001 4133-713-4101 216062 237001 für MTD Troy Bilt 791-613222 3B",
+      "brand": "ZHIXING",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "41337134101",
+      "searched_part_number": "41337134101",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "613223 Kantenschneiderklingen, kompatibel mit Ryo-bi 613223, für Ec-ho/S-tihl/Maruya-ma 720-237-001 4133-713-4101 216062 237001 für MTD Troy Bilt 791-613222 3B",
+      "bullets": [
+        "Kompatibel mit Craftsman: SPM209366513. Verwendung für Greenworks 80 Volt Kantenschneider. für WORX WA0223",
+        "Kompatibel mit Ryobi: 613223, 613223R, 791-613223B Für Shin-daiwa: 72950-92100, für Red-Max: 636715110, für Maru-yama: 216062, für Husqvarna: 503848202, 505175301, 531004044, 5310053007, 531313. 002333 , 601 00 07-49, 601 00 24-54; für Red Max: 6367-15110",
+        "Kompatibel mit Echo: PAS2601, PE200, PE3100. für Echo: 69601552632, 720237001 Kompatibel mit S-tihl: FC72, FC75, FC85, FC110, 4133, 4101, 4133, 4102, 713, 713. Für Troy-Bilt 791-613223, 791-613223B, 613223",
+        "International products have separate terms, are sold from abroad and may differ from local products, including fit, age ratings, and language of product, labeling or instructions."
+      ],
+      "checked_at": "2026-11-16T23:14:59.853Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "€ 6,99 bezorging zaterdag, 21 november Of snelste bezorging morgen, 18 november | € 6,99 bezorging zaterdag, 21 november Of snelste bezorging morgen, 18 november | Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-16T23:14:59.853Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B0C7CN1Y9B",
+      "shipping_checked_at": "2026-11-16T23:14:59.853Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase89",
+      "archive_path": "output/phase89/product_checks_amazon_de.json",
+      "independent_evidence_url": "https://www.gardenhirespares.co.uk/genuine-stihl-fcb-km-4137-e-fcb-km-deflector-50-2014.html",
+      "independent_evidence_title": "GHS_STIHL_PRIMARY",
+      "independent_evidence_checked_at": "2026-10-30T21:04:27.012Z",
+      "independent_evidence_scope": "PART_ONLY",
+      "priority": 3,
+      "shipping_evidence_description": "€ 6,99 bezorging zaterdag, 21 november Of snelste bezorging morgen, 18 november | € 6,99 bezorging zaterdag, 21 november Of snelste bezorging morgen, 18 november | Bezorgen in Nederland",
+      "listing_observed_at": "2026-11-16T23:14:59.853Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase89",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-16T23:14:59.853Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase89/product_checks_amazon_de.json",
+            "checked_at": "2026-11-16T23:14:59.853Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€ 6,99 bezorging zaterdag, 21 november Of snelste bezorging morgen, 18 november | € 6,99 bezorging zaterdag, 21 november Of snelste bezorging morgen, 18 november | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "FIRST_DE_DELIVERY_OPTION",
+      "wave10s_category": "NO_DE",
+      "release_note": "NO_DE — Mes (part number in title)"
+    },
+    {
+      "part_number": "42281200601",
+      "asin": "B0HRTN7N1B",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "Passend for STIHL HS45 4228-120-0601",
+      "brand": "LXJBJHGLZLD",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "42281200601",
+      "searched_part_number": "42281200601",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "Herkunft: Festlandchina Verpackungsmenge: 1 Stk",
+      "bullets": [
+        "Passend for STIHL HS45 4228-120-0601 for ZAMA C1Q-S54A C1Q-S58 Mäher Vergaserbürste Gartenwartungswerkzeuge Gartenarbeit",
+        "Funktioniert bei Kaltstarts bei unterschiedlichen Umgebungstemperaturen",
+        "Hält die Leerlaufdrehzahl gleichmäßig und ohne plötzliche Schaltvorgänge",
+        "Mischt sich gleichmäßig, sodass der Motor gleichmäßig läuft",
+        "Reagiert schnell, wenn Sie den Gashebel bewegen",
+        "Reduziert unerwartete Motorstopps bei längerem Gebrauch"
+      ],
+      "checked_at": "2026-11-16T22:51:46.899Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "GRATIS bezorging 10 - 17 december. Gegevens | GRATIS bezorging 10 - 17 december. Gegevens | Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-16T22:51:46.899Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B0HRTN7N1B",
+      "shipping_checked_at": "2026-11-16T22:51:46.899Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase89",
+      "archive_path": "output/phase89/product_checks_amazon_de.json",
+      "independent_evidence_url": "https://www.gardenhirespares.co.uk/st4228-120-0601-genuine-stihl-hs45-carburettor-c1q-s54b-4228-120-0601.html",
+      "independent_evidence_title": "GHS_STIHL_PRIMARY",
+      "independent_evidence_checked_at": "2026-10-30T23:20:00.000Z",
+      "independent_evidence_scope": "PART_ONLY",
+      "priority": 3,
+      "shipping_evidence_description": "GRATIS bezorging 10 - 17 december. Gegevens | GRATIS bezorging 10 - 17 december. Gegevens | Bezorgen in Nederland",
+      "listing_observed_at": "2026-11-16T22:51:46.899Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase89",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-16T22:51:46.899Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase89/product_checks_amazon_de.json",
+            "checked_at": "2026-11-16T22:51:46.899Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "GRATIS bezorging 10 - 17 december. Gegevens | GRATIS bezorging 10 - 17 december. Gegevens | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "FIRST_DE_DELIVERY_OPTION",
+      "wave10s_category": "NO_DE",
+      "release_note": "NO_DE — Carburateur C1Q-S54B (part number in title)"
+    },
+    {
+      "part_number": "11210847100",
+      "asin": "B0H4RWB88T",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "Zylinderschutz-Bolzenpuffer Gummikappe kompatibel mit Stihl MS650 MS660 MS460 MS441 MS440 MS362 Kettensägenteil 1121 084 7100",
+      "brand": "Risveglio",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "11210847100",
+      "searched_part_number": "11210847100",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "Merkmal: *Material:Diese Zylinderschutzbolzenpufferkappe besteht aus robusten Materialien, um die Haltbarkeit zu gewährleisten. *Kompatibilität:Kompatibel mit MS361, MS341, MS360 036, MS340 034, MS240 024, MS260 026, MS362, MS440 044, MS441, MS460 046, MS650, MS660 066 Chainsa. ws *Teilenummer: Die Teilenummer für diese Zylinderschutzbolzen-Pufferkappe lautet 1121 084 7100. * Einfache Installation: einfach zu installieren und schnell zu ersetzen, minimiert Ausfallzeiten der Ausrüstung. *Wirtschaftliche Lösung: Diese Zylinderschutz-Bolzen-Pufferkappe ist in 1-teiligen und 10-teiligen Sets erhältlich und bietet Ihnen zwei Optionen. Technische Daten: Produktname: Pufferkappe. Material: Nein. Größe: Nein. Farbe: Schwarz. Anzahl der Teile: 1 oder 10. Packungsinhalt: 1 x Pufferkappe oder 10 x Pu",
+      "bullets": [
+        "Komplettes Kompatibilitätsset: inklusive 1 oder 10 Zylinderschutzbolzenpuffergummis für MS361, MS341, MS360 036, MS340 034, MS240 024, MS260 026, MS362, MS440 044, MS441, MS460 046, MS6 50 und MS: 660 066 Kettensägen - Bestätigen Sie Ihr Modell vor der Bestellung.",
+        "Robuste Gummikonstruktion: Hergestellt aus widerstandsfähigem, schwarzem Gummi, formuliert, um Vibrationen zu absorbieren und Zylinderschutzbolzen vor Beschädigungen während des schweren Betriebs zu schützen.",
+        "【Präzise Passform für OEM-Ersatz】Exakte Übereinstimmung mit Teilenummer 1121 084 7100 – erhält die Integrität der Erstausrüstung und sichere Positionierung auf Bolzengewinde.",
+        "【Minimierte Ausfallzeiteninstallation】Entwickelt für einen unkomplizierten Austausch ohne Spezialwerkzeug – hilft dabei, Ihre Kettensäge mit minimaler Unterbrechung betriebsbereit zu halten.",
+        "Zuverlässiger Schutz unter Last: Bietet konsistente Pufferleistung, erweiterte Verwendung in professionellen Holzeinschlägen, Landrodung und Grundstückspflege."
+      ],
+      "checked_at": "2026-11-16T21:50:02.173Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "€ 11,10 bezorging 14 - 21 december. Gegevens | € 11,10 bezorging 14 - 21 december. Gegevens | Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-16T21:50:02.173Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B0H4RWB88T",
+      "shipping_checked_at": "2026-11-16T21:50:02.173Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase89",
+      "archive_path": "output/phase89/product_checks_amazon_de.json",
+      "independent_evidence_url": null,
+      "independent_evidence_title": null,
+      "independent_evidence_checked_at": null,
+      "independent_evidence_scope": null,
+      "priority": 3,
+      "shipping_evidence_description": "€ 11,10 bezorging 14 - 21 december. Gegevens | € 11,10 bezorging 14 - 21 december. Gegevens | Bezorgen in Nederland",
+      "listing_observed_at": "2026-11-16T21:50:02.173Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase89",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-16T21:50:02.173Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase89/product_checks_amazon_de.json",
+            "checked_at": "2026-11-16T21:50:02.173Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€ 11,10 bezorging 14 - 21 december. Gegevens | € 11,10 bezorging 14 - 21 december. Gegevens | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "FIRST_DE_DELIVERY_OPTION",
+      "wave10s_category": "NO_DE",
+      "release_note": "NO_DE — Dop (part number in title)"
+    },
+    {
+      "part_number": "11200368500",
+      "asin": "B0DQSG7Z2F",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "ECSiNG 2 stks Woodruff Sleutel Vliegwiel Sleutel Vervanging Deel 1120 036 8500 Compatibel met Stihl BR340 BR380 BR400 BR420 BR420C Kettingzaag",
+      "brand": "ECSiNG",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "11200368500",
+      "searched_part_number": "11200368500",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "Productbeschrijving Item Specifications Farbe:Silber Material:Metall Anwendbar:Kettensäge Package 2 X Schwungradschlüssel",
+      "bullets": [
+        "Vervang OEM-nummers: 1120 036 8500, een directe vervanging voor de oude of kapotte.",
+        "Compatibiliteit: dit product is compatibel met Stihl BR340, BR380, BR400, BR420, BR420C, FS280K, FS290, FS360, FS420, FS420L, FS500, FS550, FS550L, MC200, MS200, MS200T, MS240, MS260 MS260C, MS340, MS360, MS360C, MS380, MS381, MS440, MS460, MS650, MS660, MS780, MS880 Kettingzaag.",
+        "Compatibel met Stihl SG17, SG17L, SR320, SR340, SR400, SR420, TS510, TS700, TS760, TS800, 009, 010, 011, 012, 020, 020T, 024, 026, 028, 034, 034, 034. 034. 6, 036 QS, 038, 044, 046, 048, 050, 051, 064, 066, 076, 084, 088, BG17",
+        "Productfunctie: deze vliegwielsleutel bedient de koppeling van de kettingzaag en maakt het mogelijk om de ketting te draaien. Deze sleutels kunnen de prestaties van de apparatuur verlengen.",
+        "Eenvoudig te installeren: direct te installeren zonder aanpassing, vervanging, perfecte compatibiliteit, hoge betrouwbaarheid."
+      ],
+      "checked_at": "2026-11-16T21:44:55.385Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "€ 6,99 bezorging zaterdag, 21 november Of snelste bezorging vrijdag, 20 november. Bestel binnen 1 u 9 m | € 6,99 bezorging zaterdag, 21 november Of snelste bezorging vrijdag, 20 november. Bestel binnen 1 u 9 m | Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-16T21:50:09.082Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B0DQSG7Z2F",
+      "shipping_checked_at": "2026-11-16T21:50:09.082Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase89",
+      "archive_path": "output/phase89/product_checks_amazon_nl.json",
+      "independent_evidence_url": "https://www.gardenhirespares.co.uk/st1120-036-8500-genuine-stihl-woodruff-key-pack-of-3.html",
+      "independent_evidence_title": "GHS_STIHL_PRIMARY",
+      "independent_evidence_checked_at": "2026-10-30T21:05:12.505Z",
+      "independent_evidence_scope": "PART_ONLY",
+      "priority": 3,
+      "listing_observed_at": "2026-11-16T21:44:55.385Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase89",
+          "marketplace": "amazon.nl",
+          "checked_at": "2026-11-16T21:44:55.385Z"
+        },
+        "fields": [
+          {
+            "field": "product_title",
+            "source": "ARCHIVE_ASIN_OBSERVATION",
+            "archive": "output/phase89/product_checks_amazon_nl.json",
+            "checked_at": "2026-11-16T21:44:55.385Z",
+            "reason": "SAME_ASIN_TITLE_NAMES_EXACT_PART_NUMBER"
+          },
+          {
+            "field": "brand",
+            "source": "ARCHIVE_BYLINE",
+            "archive": "output/phase89/product_checks_amazon_nl.json",
+            "checked_at": "2026-11-16T21:44:55.385Z",
+            "value": "ECSiNG",
+            "snippet": null
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "FIRST_DE_DELIVERY_OPTION",
+      "wave10s_category": "NO_DE",
+      "release_note": "NO_DE — Spie (Woodruff) 2x3.7 (part number in title)"
+    },
+    {
+      "part_number": "11210071043",
+      "asin": "B0CJ57F252",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "Schneckengetriebe-Kit kompatibel mit Sti-hl MS260 024 026 MS 240 260 Kettensäge 1121 007 1043",
+      "brand": "Luxuypon",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "11210071043",
+      "searched_part_number": "11210071043",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "Schneckengetriebe-Kit kompatibel mit Sti-hl MS260 024 026 MS 240 260 Kettensäge 1121 007 1043 Typ: Gartenwerkzeugteile Kompatibel mit: Sti-hl MS260 024 026 MS 240 260 Ersatzteil-Nr. Für: 1121 007 1043 Lieferumfang: 1 x Schneckengetriebe, 2 x Ölfilter",
+      "bullets": [
+        "Kompatibel mit: Sti-hl MS260 024 026 MS 240 260",
+        "Ersatzteil-Nr. Für: 1121 007 1043",
+        "Lieferumfang: 1 x Schneckengetriebe, 2 x Ölfilter",
+        "Bitte überprüfen Sie die Bilder sorgfältig auf Kompatibilität vor dem Kauf",
+        "Nach Erhalt der Ware, wenn Sie Fragen haben, kontaktieren Sie uns bitte rechtzeitig. Wir werden Ihnen die zufriedenstellendste Antwort geben. Danke"
+      ],
+      "checked_at": "2026-11-16T16:26:55.287Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "€6 bezorging 7 - 14 december. Gegevens | €6 bezorging 7 - 14 december. Gegevens | Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-16T16:26:55.287Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B0CJ57F252",
+      "shipping_checked_at": "2026-11-16T16:26:55.287Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase88",
+      "archive_path": "output/phase88/product_checks_amazon_de.json",
+      "independent_evidence_url": null,
+      "independent_evidence_title": null,
+      "independent_evidence_checked_at": null,
+      "independent_evidence_scope": null,
+      "priority": 3,
+      "shipping_evidence_description": "€6 bezorging 7 - 14 december. Gegevens | €6 bezorging 7 - 14 december. Gegevens | Bezorgen in Nederland",
+      "listing_observed_at": "2026-11-16T16:26:55.287Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase88",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-16T16:26:55.287Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase88/product_checks_amazon_de.json",
+            "checked_at": "2026-11-16T16:26:55.287Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€6 bezorging 7 - 14 december. Gegevens | €6 bezorging 7 - 14 december. Gegevens | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "FIRST_DE_DELIVERY_OPTION",
+      "wave10s_category": "NO_DE",
+      "release_note": "NO_DE — Ombouwset verstelbare oliepomp (part number in title)"
+    }
+  ]
+}
