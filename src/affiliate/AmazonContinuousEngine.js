@@ -150,19 +150,41 @@ function areOtherPartsCompatibleRefs(targetPart, otherParts, text) {
  */
 const MAX_GERMAN_EVIDENCE_AGE_MS = 30 * 24 * 60 * 60 * 1000;
 
+// Wave 10R §5 — an explicit refusal is a negative delivery fact. A positive
+// flag recorded next to a refusal sentence must never turn into a buy link.
+const DELIVERY_REFUSAL_RE = /(?:kann\s+nicht\s+an|nicht\s+an\s+den\s+ausgew[äa]hlten\s+lieferort|cannot\s+be\s+dispatched|nicht\s+an\s+ihre\s+ausgew[äa]hlte\s+lieferadresse|leider\s+nicht\s+an|kan\s+niet\s+worden\s+verzonden|cannot\s+be\s+shipped|can['’]t\s+be\s+shipped|does\s+not\s+ship\s+to|nicht\s+lieferbar|niet\s+leverbare?\s+aan)/i;
+
+function deliveryTextsFor(candidate) {
+  return [
+    candidate?.delivery_evidence,
+    candidate?.shipping_evidence_description,
+    candidate?.shipping_evidence_nl?.delivery_text,
+    candidate?.shipping_evidence_de?.delivery_text,
+    candidate?.shipping_evidence_de?.availability_text
+  ].filter(Boolean).map(value => String(value)).join(' ');
+}
+
+function hasExplicitDeliveryRefusal(candidate) {
+  if (!candidate || typeof candidate !== 'object') return true;
+  if (candidate.cannotShipNl === true) return true;
+  return DELIVERY_REFUSAL_RE.test(deliveryTextsFor(candidate));
+}
+
 function hasConfirmedNlDeliveryOnDe(candidate) {
   if (!candidate || candidate.cannotShipNl === true || candidate.ships_to_nl === false) return false;
+  if (hasExplicitDeliveryRefusal(candidate)) return false;
   const statusStr = String(candidate.shipping_to_nl_status || '').toUpperCase();
   if (statusStr === 'DOES_NOT_SHIP_TO_NL' || statusStr === 'SHIPPING_REJECTED') return false;
   const deliveryText = String(candidate.delivery_evidence || candidate.shipping_evidence_description || '');
   const explicitlyNl = candidate.ships_to_nl === true
     || statusStr === 'SHIPS_TO_NL_CONFIRMED'
-    || /bezorgen\s+in\s+nederland|lieferung\s+nach\s+(?:den\s+)?niederlande|delivery\s+to\s+the\s+netherlands/i.test(deliveryText);
+    || /bezorgen\s+in\s+nederland|bezorgen\s+aan\s+nl|lieferung\s+nach\s+(?:den\s+)?niederlande|delivery\s+to\s+the\s+netherlands/i.test(deliveryText);
   return explicitlyNl && Boolean(deliveryText || candidate.shipping_evidence_nl || candidate.shipping_evidence_url);
 }
 
 function hasFreshDeDelivery(candidate, nowMs) {
   if (!candidate || candidate.ships_to_de === false) return false;
+  if (hasExplicitDeliveryRefusal(candidate)) return false;
   const statusDe = String(candidate.shipping_status_de || '').toUpperCase();
   if (statusDe === 'DOES_NOT_SHIP_TO_DE' || statusDe === 'SHIPPING_REJECTED_DE') return false;
   const confirmed = candidate.ships_to_de === true || statusDe === 'SHIPS_TO_DE_CONFIRMED';
@@ -493,7 +515,7 @@ export function evaluateAmazonCandidate(input) {
 
   const delivery = String(candidate.delivery_status || '').toUpperCase();
   if (marketplace === 'amazon.nl') {
-    if (delivery !== 'SHIPS' || candidate.cannotShipNl === true || candidate.ships_to_nl === false) {
+    if (delivery !== 'SHIPS' || candidate.cannotShipNl === true || candidate.ships_to_nl === false || hasExplicitDeliveryRefusal(candidate)) {
       return {
         status: AMAZON_QUEUE_STATUSES.NEEDS_EVIDENCE,
         reasons: [candidate.delivery_reason || 'MISSING_DELIVERY_PROOF'],

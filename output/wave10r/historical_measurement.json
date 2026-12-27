@@ -1,0 +1,231 @@
+{
+  "phase": "WAVE10R_HISTORICAL_MEASUREMENT",
+  "generated_at": "2026-12-27T08:46:34.974Z",
+  "current_evaluation_time": "2026-12-27T09:00:00.000Z",
+  "archive_candidates": 9023,
+  "registry_mode": "productionActivationAllowed=true (baseline ACTIVE offers excluded as ALREADY_ACTIVE)",
+  "current_statuses": {
+    "ALREADY_ACTIVE": 2644,
+    "NEEDS_EVIDENCE": 4005,
+    "REJECTED": 56,
+    "READY_FOR_ACTIVATION": 2318
+  },
+  "current_ready_unique_parts": 1063,
+  "current_ready_by_marketplace": {
+    "amazon.nl": 0,
+    "amazon.de": 2318
+  },
+  "attribution": {
+    "ready_body_only": 290,
+    "ready_part_number_source": {
+      "TITLE": 2028,
+      "BULLETS": 83,
+      "DESCRIPTION": 207
+    },
+    "ready_route_b_without_independent_asin_relation": 2318,
+    "ready_without_observed_manufacturer_mpn": 2317,
+    "ready_with_observed_stihl_reference_only": 2317,
+    "ready_unverified_aftermarket": 2140,
+    "ready_multiple_title_parts_allowed": 134,
+    "ready_multiple_listing_parts_allowed": 294,
+    "ready_official_kit_or_multipack_allowed": 7,
+    "ready_official_kit_or_multipack_parts": [
+      "56050071027|5/32\" (4.0mm) Chainsaw ZaagkettingSharpening Kit For 3/8\" Picco",
+      "42307106053|Mes (set van 2) HL-KM 135°",
+      "11480074100|Onderhoudsset 18",
+      "41470074102|Onderhoudsset 41 (Fs 240, 360, 361, 410, 411, 460, 461)",
+      "42820073600|Set Of Pickup Bodies"
+    ],
+    "refusal_rows_total": 101,
+    "refusal_statuses": {
+      "ALREADY_ACTIVE": 29,
+      "NEEDS_EVIDENCE": 72
+    },
+    "refusal_newly_blocked_would_have_passed_before_fix": 67,
+    "already_active_excluded": 2644
+  },
+  "evidence_aging": {
+    "phase116_ready_at_reference": 92,
+    "phase116_ready_at_current": 92,
+    "phase121a_ready_at_reference": 104,
+    "phase121a_ready_at_current": 104,
+    "evidence_aging_shift_rows": 0,
+    "note": "The historical READY sets rest on NL_CONFIRMED delivery observations (no 30-day expiry) and carry no DE ledger rows, so date-window aging moves 0 rows; the fresh 10115 DE ledger merge is reported separately below."
+  },
+  "fresh_de_ledger": {
+    "fresh_de_asins_in_ledgers": 1685,
+    "non_active_ready_rows_with_fresh_de": 2,
+    "parts": [
+      "41341200653",
+      "41374001350"
+    ],
+    "rows": [
+      {
+        "part_number": "41341200653",
+        "asin": "B0HRDDGD48",
+        "marketplace": "amazon.de",
+        "checked_at": "2026-12-07T20:55:21.344Z"
+      },
+      {
+        "part_number": "41374001350",
+        "asin": "B0F66PB94P",
+        "marketplace": "amazon.de",
+        "checked_at": "2026-12-12T19:56:01.541Z"
+      }
+    ]
+  },
+  "top_need_reasons": [
+    [
+      "EXISTING_ACTIVE_OFFER_KEPT",
+      2644
+    ],
+    [
+      "NL_DESTINATION_NOT_EVIDENCED",
+      2309
+    ],
+    [
+      "PACKAGE_QUANTITY_MISMATCH",
+      665
+    ],
+    [
+      "NO_DELIVERY_FACT",
+      292
+    ],
+    [
+      "AMBIGUOUS_KIT_OR_ASSEMBLY",
+      285
+    ],
+    [
+      "AMBIGUOUS_MULTIPLE_PART_NUMBERS",
+      153
+    ],
+    [
+      "NO_DE_OR_NL_DELIVERY_FACT",
+      146
+    ],
+    [
+      "MISSING_DE_OR_NL_DELIVERY_PROOF",
+      67
+    ],
+    [
+      "DESTINATION_NOT_EVIDENCED",
+      56
+    ],
+    [
+      "PRODUCT_TYPE_MISMATCH_COMPLETE_MACHINE",
+      45
+    ],
+    [
+      "TITLE_MISSING_PART_NUMBER",
+      32
+    ],
+    [
+      "PROVEN_MISMATCH_DIFFERENT_PART_NUMBER",
+      9
+    ],
+    [
+      "TITLE_NAMES_41374001300",
+      2
+    ],
+    [
+      "PACKAGING_CLASSIFICATION_CONTRADICTION",
+      2
+    ],
+    [
+      "TITLE_NAMES_00003500504",
+      1
+    ]
+  ],
+  "historical": {
+    "phase116": {
+      "recorded": {
+        "ready_rows": 275,
+        "unique_parts": 249,
+        "activations": 99
+      },
+      "reference_date": "2026-12-14T22:22:17.047Z",
+      "at_reference_date": {
+        "rows": 275,
+        "missing": 0,
+        "statuses": {
+          "READY_FOR_ACTIVATION": 92,
+          "ALREADY_ACTIVE": 169,
+          "NEEDS_EVIDENCE": 14
+        },
+        "reasons": {
+          "EXISTING_ACTIVE_OFFER_KEPT": 169,
+          "MISSING_DE_OR_NL_DELIVERY_PROOF": 14
+        },
+        "refusal_needs_evidence": 14
+      },
+      "at_current_date": {
+        "rows": 275,
+        "missing": 0,
+        "statuses": {
+          "READY_FOR_ACTIVATION": 92,
+          "ALREADY_ACTIVE": 169,
+          "NEEDS_EVIDENCE": 14
+        },
+        "reasons": {
+          "EXISTING_ACTIVE_OFFER_KEPT": 169,
+          "MISSING_DE_OR_NL_DELIVERY_PROOF": 14
+        },
+        "refusal_needs_evidence": 14
+      }
+    },
+    "phase121a": {
+      "recorded": {
+        "route_b_ready_rows": 318,
+        "unique_parts": 288,
+        "marketplaces": {
+          "amazon.de": 318
+        }
+      },
+      "reference_date": "2026-12-17T00:00:00.000Z",
+      "at_reference_date_with_recovery": {
+        "rows": 318,
+        "missing": 0,
+        "statuses": {
+          "ALREADY_ACTIVE": 197,
+          "NEEDS_EVIDENCE": 17,
+          "READY_FOR_ACTIVATION": 104
+        },
+        "reasons": {
+          "EXISTING_ACTIVE_OFFER_KEPT": 197,
+          "MISSING_DE_OR_NL_DELIVERY_PROOF": 17
+        },
+        "refusal_needs_evidence": 15
+      },
+      "at_current_date_with_recovery": {
+        "rows": 318,
+        "missing": 0,
+        "statuses": {
+          "ALREADY_ACTIVE": 197,
+          "NEEDS_EVIDENCE": 17,
+          "READY_FOR_ACTIVATION": 104
+        },
+        "reasons": {
+          "EXISTING_ACTIVE_OFFER_KEPT": 197,
+          "MISSING_DE_OR_NL_DELIVERY_PROOF": 17
+        },
+        "refusal_needs_evidence": 15
+      },
+      "at_reference_date_without_recovery": {
+        "rows": 318,
+        "missing": 0,
+        "statuses": {
+          "ALREADY_ACTIVE": 197,
+          "NEEDS_EVIDENCE": 25,
+          "READY_FOR_ACTIVATION": 96
+        },
+        "reasons": {
+          "EXISTING_ACTIVE_OFFER_KEPT": 197,
+          "DESTINATION_NOT_EVIDENCED": 1,
+          "MISSING_DE_OR_NL_DELIVERY_PROOF": 14,
+          "NO_DE_OR_NL_DELIVERY_FACT": 10
+        },
+        "refusal_needs_evidence": 15
+      }
+    }
+  }
+}
