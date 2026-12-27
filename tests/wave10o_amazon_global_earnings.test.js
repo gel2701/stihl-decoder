@@ -81,11 +81,12 @@ test('Wave 10O/10P: global earnings voegt geen ACTIVE-aanbiedingen toe en scheid
   assert.equal(status.activation_policy.account_registration_is_not_availability_or_shipping_evidence, true);
   assert.equal(status.commercial_opportunities.proven_new_marketplaces, 0);
   assert.equal(status.commercial_opportunities.proven_local_delivery_countries.length, 0);
-  assert.equal(status.measured_revenue_by_country.status, 'OWNER_VERIFIED_PARTNERNET_30D');
-  assert.equal(status.measured_revenue_by_country.total_eur, 4.75);
-  assert.equal(status.measured_revenue_by_country.countries.find((c) => c.country_code === 'NL')?.commission_eur, 3.54);
-  assert.equal(status.measured_revenue_by_country.countries.find((c) => c.country_code === 'DE')?.commission_eur, 1.21);
+  assert.equal(status.measured_revenue_by_country.status, 'OWNER_VERIFIED_PRIVATE_REDACTED_FROM_PUBLIC_API');
+  assert.equal(status.measured_revenue_by_country.total_eur, null);
+  assert.deepEqual(status.measured_revenue_by_country.countries, []);
+  assert.deepEqual(status.measured_revenue_by_country.countries_with_verified_activity, ['NL', 'DE']);
   const serialized = JSON.stringify(status);
+  assert.equal(/3\.54|1\.21|4\.75|€3,54|€1,21|€4,75/.test(serialized), false, 'exact commission amounts must never appear in public API');
   assert.equal(/AMAZON_ASSOCIATE_TAG|aws_secret|access_key|tax_interview|IBAN|bank_account/i.test(serialized), false, 'no credentials, tax data or personal account data in public status');
 });
 
@@ -156,14 +157,13 @@ test('Wave 10O/10P: monitor toont bevestigde PartnerNet-status en 30d commissies
   assert.ok(html.includes('data-amazon-global-earnings-audit'));
   assert.match(html, /Amazon Global Earnings/);
   assert.match(html, /10\/10 landen actief/);
-  assert.match(html, /€4,75/);
-  assert.match(html, /NL €3,54/);
-  assert.match(html, /DE €1,21/);
+  assert.match(html, /NL \+ DE gekoppeld/);
   assert.match(html, /Lokale matches tonen/);
   assert.match(html, /amazon\.com\.be/);
   assert.match(html, /Alleen potentieel/);
   assert.match(html, /srihldecoder2-21/);
   assert.match(html, /srihldecode00-21/);
+  assert.equal(/3[.,]54|1[.,]21|4[.,]75/.test(html), false, 'exact commission amounts must never appear in public monitor HTML');
   assert.equal(/AMAZON_ASSOCIATE_TAG|tax_interview|IBAN|aws_secret/i.test(html), false);
   assert.equal(/extra omzet|gegarandeerde omzet|gegarandeerde levering/i.test(html), false);
 });

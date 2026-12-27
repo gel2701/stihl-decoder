@@ -243,7 +243,8 @@ export const currentProductionSuites = [
   'tests/wave10n_priority_commercial_growth.test.js',
   'tests/wave10o_amazon_global_earnings.test.js',
   'tests/wave10p_commercial_growth.test.js',
-  'tests/clarity1_ux_conversion.test.js'
+  'tests/clarity1_ux_conversion.test.js',
+  'tests/wave10p_commercial_execution.test.js'
 ];
 
 export const SUITE_DURATION_HINTS_MS = {
