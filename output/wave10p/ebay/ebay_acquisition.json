@@ -1,0 +1,3362 @@
+{
+  "schema_version": "wave10p-priority-live-acquisition-v1",
+  "generated_at": "2026-12-27T00:50:31.685Z",
+  "started_at": "2026-12-27T00:47:03.245Z",
+  "campaign_id": "5339245312",
+  "production_snapshot_generated_at": "2026-12-27T00:47:02.542Z",
+  "target_groups": {
+    "SERIAL4_P1_ROTATION": [
+      "48504910101",
+      "52027501400",
+      "52027504700",
+      "52027509001",
+      "52027521000",
+      "52027521100",
+      "52027521201",
+      "52027533501",
+      "52027534001",
+      "52037570600",
+      "52037578900",
+      "52037579410"
+    ],
+    "AMAZON_HANDOVER_ZERO_BUY": [
+      "00883421006",
+      "11330201200",
+      "11480201205",
+      "11480302015",
+      "11484007100",
+      "41281400601",
+      "41470074102",
+      "42410074100",
+      "42441202300",
+      "42827900301",
+      "48117003401",
+      "48127106059",
+      "49505100301",
+      "61517042130"
+    ]
+  },
+  "calls_this_invocation": {
+    "search": 208,
+    "get_item": 15,
+    "get_items": 0,
+    "total": 223
+  },
+  "quota_before": {
+    "measured_at": "2026-12-27T00:47:02.655Z",
+    "source": "eBay Developer Analytics API /developer/analytics/v1_beta/rate_limit",
+    "status": "OK",
+    "http_status": 200,
+    "browse": [
+      {
+        "api": "Browse",
+        "resource": "buy.browse",
+        "count": 2090,
+        "limit": 5000,
+        "remaining": 2910,
+        "reset": "2026-12-27T08:00:00.000Z",
+        "time_window_seconds": 86400
+      },
+      {
+        "api": "Browse",
+        "resource": "buy.browse.item.bulk",
+        "count": 0,
+        "limit": 5000,
+        "remaining": 5000,
+        "reset": "2026-12-27T08:00:00.000Z",
+        "time_window_seconds": 86400
+      }
+    ],
+    "search_quota": {
+      "api": "Browse",
+      "resource": "buy.browse",
+      "count": 2090,
+      "limit": 5000,
+      "remaining": 2910,
+      "reset": "2026-12-27T08:00:00.000Z",
+      "time_window_seconds": 86400
+    },
+    "item_bulk_quota": {
+      "api": "Browse",
+      "resource": "buy.browse.item.bulk",
+      "count": 0,
+      "limit": 5000,
+      "remaining": 5000,
+      "reset": "2026-12-27T08:00:00.000Z",
+      "time_window_seconds": 86400
+    },
+    "blocked": false,
+    "resume_after": "2026-12-27T08:00:00.000Z",
+    "error": null
+  },
+  "quota_after": {
+    "measured_at": "2026-12-27T00:50:31.419Z",
+    "source": "eBay Developer Analytics API /developer/analytics/v1_beta/rate_limit",
+    "status": "OK",
+    "http_status": 200,
+    "browse": [
+      {
+        "api": "Browse",
+        "resource": "buy.browse",
+        "count": 2300,
+        "limit": 5000,
+        "remaining": 2700,
+        "reset": "2026-12-27T08:00:00.000Z",
+        "time_window_seconds": 86400
+      },
+      {
+        "api": "Browse",
+        "resource": "buy.browse.item.bulk",
+        "count": 0,
+        "limit": 5000,
+        "remaining": 5000,
+        "reset": "2026-12-27T08:00:00.000Z",
+        "time_window_seconds": 86400
+      }
+    ],
+    "search_quota": {
+      "api": "Browse",
+      "resource": "buy.browse",
+      "count": 2300,
+      "limit": 5000,
+      "remaining": 2700,
+      "reset": "2026-12-27T08:00:00.000Z",
+      "time_window_seconds": 86400
+    },
+    "item_bulk_quota": {
+      "api": "Browse",
+      "resource": "buy.browse.item.bulk",
+      "count": 0,
+      "limit": 5000,
+      "remaining": 5000,
+      "reset": "2026-12-27T08:00:00.000Z",
+      "time_window_seconds": 86400
+    },
+    "blocked": false,
+    "resume_after": "2026-12-27T08:00:00.000Z",
+    "error": null
+  },
+  "reserve_calls": 400,
+  "max_calls": 320,
+  "selected_count": 26,
+  "parts_processed": 26,
+  "parts_resumed": 0,
+  "stopped_reason": null,
+  "run_store": {
+    "path": "output/wave10p/ebay/run_store_search.json",
+    "active_offers": 7,
+    "active_parts": 5
+  },
+  "parts": [
+    {
+      "part_number": "00883421006",
+      "group": "AMAZON_HANDOVER_ZERO_BUY",
+      "missing_markets": [
+        "nl",
+        "de"
+      ],
+      "status": "REJECT",
+      "complete": true,
+      "api_calls": 8,
+      "search_calls": 8,
+      "get_item_calls": 0,
+      "raw_results": 25,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "active_candidates": [],
+      "review_candidates": [],
+      "rejected_count": 13,
+      "errors": []
+    },
+    {
+      "part_number": "11330201200",
+      "group": "AMAZON_HANDOVER_ZERO_BUY",
+      "missing_markets": [
+        "nl",
+        "de"
+      ],
+      "status": "REVIEW",
+      "complete": true,
+      "api_calls": 9,
+      "search_calls": 8,
+      "get_item_calls": 1,
+      "raw_results": 20,
+      "evidence_enriched": 1,
+      "evidence_reused": 0,
+      "active_candidates": [],
+      "review_candidates": [
+        {
+          "item_id": "v1|396394115177|0",
+          "marketplace": "EBAY_NL",
+          "title": "OEM NOS STIHL Cylinder With Piston 0.44MM 1133-020-1200",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [
+            "DE_AFFILIATE_URL_UNAVAILABLE"
+          ],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "shipping_nl_decision": "SHIPS_TO_NL_CONFIRMED",
+          "shipping_de_decision": "SHIPS_TO_DE_CONFIRMED",
+          "enrichment": {
+            "attempted": true,
+            "source": "GET_ITEM"
+          }
+        }
+      ],
+      "rejected_count": 9,
+      "errors": []
+    },
+    {
+      "part_number": "11480201205",
+      "group": "AMAZON_HANDOVER_ZERO_BUY",
+      "missing_markets": [
+        "nl",
+        "de"
+      ],
+      "status": "REJECT",
+      "complete": true,
+      "api_calls": 8,
+      "search_calls": 8,
+      "get_item_calls": 0,
+      "raw_results": 8,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "active_candidates": [],
+      "review_candidates": [],
+      "rejected_count": 6,
+      "errors": []
+    },
+    {
+      "part_number": "11480302015",
+      "group": "AMAZON_HANDOVER_ZERO_BUY",
+      "missing_markets": [
+        "nl",
+        "de"
+      ],
+      "status": "REVIEW",
+      "complete": true,
+      "api_calls": 9,
+      "search_calls": 8,
+      "get_item_calls": 1,
+      "raw_results": 29,
+      "evidence_enriched": 1,
+      "evidence_reused": 0,
+      "active_candidates": [],
+      "review_candidates": [
+        {
+          "item_id": "v1|168084334597|0",
+          "marketplace": "EBAY_DE",
+          "title": "TŁOK STIHL MS182 39mm ( 1148 030 2015 ) GOLF",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION",
+            "SHIPPING_TO_NL"
+          ],
+          "shipping_nl_decision": "SHIPPING_UNKNOWN",
+          "shipping_de_decision": "SHIPS_TO_DE_CONFIRMED",
+          "enrichment": {
+            "attempted": true,
+            "source": "GET_ITEM"
+          }
+        }
+      ],
+      "rejected_count": 18,
+      "errors": []
+    },
+    {
+      "part_number": "11484007100",
+      "group": "AMAZON_HANDOVER_ZERO_BUY",
+      "missing_markets": [
+        "nl",
+        "de"
+      ],
+      "status": "NO_LISTING_FOUND",
+      "complete": true,
+      "api_calls": 8,
+      "search_calls": 8,
+      "get_item_calls": 0,
+      "raw_results": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "active_candidates": [],
+      "review_candidates": [],
+      "rejected_count": 0,
+      "errors": []
+    },
+    {
+      "part_number": "41281400601",
+      "group": "AMAZON_HANDOVER_ZERO_BUY",
+      "missing_markets": [
+        "nl",
+        "de"
+      ],
+      "status": "REVIEW",
+      "complete": true,
+      "api_calls": 9,
+      "search_calls": 8,
+      "get_item_calls": 1,
+      "raw_results": 1,
+      "evidence_enriched": 1,
+      "evidence_reused": 0,
+      "active_candidates": [],
+      "review_candidates": [
+        {
+          "item_id": "v1|168930977547|0",
+          "marketplace": "EBAY_DE",
+          "title": "TŁUMIK STIHL FS400 ( 4128 140 0601 )",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION",
+            "SHIPPING_TO_NL"
+          ],
+          "shipping_nl_decision": "SHIPPING_UNKNOWN",
+          "shipping_de_decision": "SHIPS_TO_DE_CONFIRMED",
+          "enrichment": {
+            "attempted": true,
+            "source": "GET_ITEM"
+          }
+        }
+      ],
+      "rejected_count": 0,
+      "errors": []
+    },
+    {
+      "part_number": "41470074102",
+      "group": "AMAZON_HANDOVER_ZERO_BUY",
+      "missing_markets": [
+        "nl",
+        "de"
+      ],
+      "status": "REJECT",
+      "complete": true,
+      "api_calls": 8,
+      "search_calls": 8,
+      "get_item_calls": 0,
+      "raw_results": 40,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "active_candidates": [],
+      "review_candidates": [],
+      "rejected_count": 25,
+      "errors": []
+    },
+    {
+      "part_number": "42410074100",
+      "group": "AMAZON_HANDOVER_ZERO_BUY",
+      "missing_markets": [
+        "nl",
+        "de"
+      ],
+      "status": "REJECT",
+      "complete": true,
+      "api_calls": 8,
+      "search_calls": 8,
+      "get_item_calls": 0,
+      "raw_results": 42,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "active_candidates": [],
+      "review_candidates": [],
+      "rejected_count": 24,
+      "errors": []
+    },
+    {
+      "part_number": "42441202300",
+      "group": "AMAZON_HANDOVER_ZERO_BUY",
+      "missing_markets": [
+        "nl",
+        "de"
+      ],
+      "status": "REVIEW",
+      "complete": true,
+      "api_calls": 9,
+      "search_calls": 8,
+      "get_item_calls": 1,
+      "raw_results": 9,
+      "evidence_enriched": 1,
+      "evidence_reused": 1,
+      "active_candidates": [],
+      "review_candidates": [
+        {
+          "item_id": "v1|203604011554|0",
+          "marketplace": "EBAY_NL",
+          "title": "Stihl Spacer Flange BR 350, BR 430, BR 450, SR 450 4244-120-2300",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [
+            "DE_AFFILIATE_URL_UNAVAILABLE"
+          ],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "shipping_nl_decision": "SHIPS_TO_NL_CONFIRMED",
+          "shipping_de_decision": "SHIPS_TO_DE_CONFIRMED",
+          "enrichment": {
+            "attempted": true,
+            "source": "REGISTRY"
+          }
+        },
+        {
+          "item_id": "v1|237013611927|0",
+          "marketplace": "EBAY_NL",
+          "title": "BR430/450/450C Hair Dryer Universal Adapter Flange 4244-120-2300",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [
+            "DE_AFFILIATE_URL_UNAVAILABLE"
+          ],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "shipping_nl_decision": "SHIPS_TO_NL_CONFIRMED",
+          "shipping_de_decision": "SHIPS_TO_DE_CONFIRMED",
+          "enrichment": {
+            "attempted": true,
+            "source": "GET_ITEM"
+          }
+        },
+        {
+          "item_id": "v1|375937266177|0",
+          "marketplace": "EBAY_DE",
+          "title": "STIHL ZWISCHENFLANSCH 4244 120 2300 | 795711617547",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION",
+            "SHIPPING_TO_NL"
+          ],
+          "shipping_nl_decision": "SHIPPING_UNKNOWN",
+          "shipping_de_decision": "SHIPS_TO_DE_CONFIRMED",
+          "enrichment": {
+            "attempted": false
+          }
+        }
+      ],
+      "rejected_count": 2,
+      "errors": []
+    },
+    {
+      "part_number": "42827900301",
+      "group": "AMAZON_HANDOVER_ZERO_BUY",
+      "missing_markets": [
+        "nl",
+        "de"
+      ],
+      "status": "REVIEW",
+      "complete": true,
+      "api_calls": 8,
+      "search_calls": 8,
+      "get_item_calls": 0,
+      "raw_results": 24,
+      "evidence_enriched": 0,
+      "evidence_reused": 2,
+      "active_candidates": [],
+      "review_candidates": [
+        {
+          "item_id": "v1|920146806351|0",
+          "marketplace": "EBAY_NL",
+          "title": "For STIHL BR500 BR600 BR700X BR800X Control Handle Housing 4282 790 0301",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [
+            "DE_AFFILIATE_URL_UNAVAILABLE"
+          ],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "shipping_nl_decision": "SHIPS_TO_NL_CONFIRMED",
+          "shipping_de_decision": "SHIPS_TO_DE_CONFIRMED",
+          "enrichment": {
+            "attempted": false
+          }
+        },
+        {
+          "item_id": "v1|206701687233|0",
+          "marketplace": "EBAY_NL",
+          "title": "For STIHL BR700 BR700X BR800 BR500 BR600 Control Handle Housing 4282 790 0301",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [
+            "DE_AFFILIATE_URL_UNAVAILABLE"
+          ],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "shipping_nl_decision": "SHIPS_TO_NL_CONFIRMED",
+          "shipping_de_decision": "SHIPS_TO_DE_CONFIRMED",
+          "enrichment": {
+            "attempted": false
+          }
+        },
+        {
+          "item_id": "v1|206305647567|0",
+          "marketplace": "EBAY_NL",
+          "title": "4282 790 0301 Control Handle Housing For STIHL BR500 BR600 BR700 BR800 BR800X",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [
+            "DE_AFFILIATE_URL_UNAVAILABLE"
+          ],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "shipping_nl_decision": "SHIPS_TO_NL_CONFIRMED",
+          "shipping_de_decision": "SHIPS_TO_DE_CONFIRMED",
+          "enrichment": {
+            "attempted": false
+          }
+        },
+        {
+          "item_id": "v1|840125107118|0",
+          "marketplace": "EBAY_NL",
+          "title": "Control Handle Housing 4282 790 0301 Fit For STIHL BR500 BR600 BR700 BR800X",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [
+            "DE_AFFILIATE_URL_UNAVAILABLE"
+          ],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "shipping_nl_decision": "SHIPS_TO_NL_CONFIRMED",
+          "shipping_de_decision": "SHIPS_TO_DE_CONFIRMED",
+          "enrichment": {
+            "attempted": false
+          }
+        }
+      ],
+      "rejected_count": 7,
+      "errors": []
+    },
+    {
+      "part_number": "48117003401",
+      "group": "AMAZON_HANDOVER_ZERO_BUY",
+      "missing_markets": [
+        "nl",
+        "de"
+      ],
+      "status": "REVIEW",
+      "complete": true,
+      "api_calls": 9,
+      "search_calls": 8,
+      "get_item_calls": 1,
+      "raw_results": 36,
+      "evidence_enriched": 1,
+      "evidence_reused": 1,
+      "active_candidates": [],
+      "review_candidates": [
+        {
+          "item_id": "v1|820393291309|0",
+          "marketplace": "EBAY_NL",
+          "title": "VENTOLA MOTORE ORIGINALE STIHL PER SHE 81-SHE 71-BE 600-BE 55-  48117003401",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [
+            "DE_AFFILIATE_URL_UNAVAILABLE"
+          ],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "shipping_nl_decision": "SHIPS_TO_NL_CONFIRMED",
+          "shipping_de_decision": "SHIPS_TO_DE_CONFIRMED",
+          "enrichment": {
+            "attempted": true,
+            "source": "REGISTRY"
+          }
+        },
+        {
+          "item_id": "v1|287333322542|0",
+          "marketplace": "EBAY_NL",
+          "title": "Stihl 48117003401 Ventilateur",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [
+            "DE_AFFILIATE_URL_UNAVAILABLE"
+          ],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "shipping_nl_decision": "SHIPS_TO_NL_CONFIRMED",
+          "shipping_de_decision": "SHIPS_TO_DE_CONFIRMED",
+          "enrichment": {
+            "attempted": true,
+            "source": "GET_ITEM"
+          }
+        },
+        {
+          "item_id": "v1|801075031282|0",
+          "marketplace": "EBAY_DE",
+          "title": "Stihl Original Gebläserad BGE 81, 71 und andere - Nr. 4811 700 3401 - NEU",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "shipping_nl_decision": "SHIPS_TO_NL_CONFIRMED",
+          "shipping_de_decision": "SHIPS_TO_DE_CONFIRMED",
+          "enrichment": {
+            "attempted": false
+          }
+        },
+        {
+          "item_id": "v1|820393291309|0",
+          "marketplace": "EBAY_DE",
+          "title": "ORIGINAL STIHL MOTORLÜFTER FÜR SHE 81-SHE 71-BE 600-BE 55- 48117003401",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "shipping_nl_decision": "SHIPS_TO_NL_CONFIRMED",
+          "shipping_de_decision": "SHIPS_TO_DE_CONFIRMED",
+          "enrichment": {
+            "attempted": false
+          }
+        }
+      ],
+      "rejected_count": 13,
+      "errors": []
+    },
+    {
+      "part_number": "48127106059",
+      "group": "AMAZON_HANDOVER_ZERO_BUY",
+      "missing_markets": [
+        "nl",
+        "de"
+      ],
+      "status": "ACCEPT",
+      "complete": true,
+      "api_calls": 10,
+      "search_calls": 8,
+      "get_item_calls": 2,
+      "raw_results": 4,
+      "evidence_enriched": 2,
+      "evidence_reused": 0,
+      "active_candidates": [
+        {
+          "part_number": "48127106059",
+          "marketplace": "EBAY_DE",
+          "marketplaceId": "EBAY_DE",
+          "vendor": "ALL",
+          "decision": "ACCEPT",
+          "status": "ACTIVE",
+          "match_type": "EXACT_MPN",
+          "match_basis": "MPN_EXACT",
+          "item_id": "v1|356283004378|0",
+          "title": "STIHL MESSER 500 MM 4812 710 6059 | 795711908522",
+          "mpn": "4812 710 6059",
+          "brand": "STIHL",
+          "manufacturer": "",
+          "gtin": "795711908522",
+          "seller_name": "kubtec-performance*",
+          "price": 115.01,
+          "item_price": 115.01,
+          "currency": "EUR",
+          "shipping_cost": 6.9,
+          "shipping_cost_nl": null,
+          "shipping_cost_de": 6.9,
+          "ships_to_nl": false,
+          "ships_to_de": true,
+          "shipping_status": "SHIPPING_UNKNOWN",
+          "shipping_status_de": "SHIPS_TO_DE_CONFIRMED",
+          "shipping_destinations_de": [],
+          "shipping_evidence": {
+            "checked_at": "2026-12-27T00:48:39.299Z",
+            "delivery_country": "NL",
+            "confirmed": false,
+            "delivered": false,
+            "confirmed_at": null,
+            "destinations": [],
+            "explicit_destinations": [],
+            "excluded_destinations": [],
+            "browse_delivery": null,
+            "sources": [],
+            "status_source": null
+          },
+          "shipping_evidence_de": {
+            "checked_at": "2026-12-27T00:48:39.299Z",
+            "delivery_country": "DE",
+            "confirmed": true,
+            "delivered": true,
+            "confirmed_at": "2026-12-27T00:48:36.806Z",
+            "destinations": [],
+            "explicit_destinations": [],
+            "excluded_destinations": [],
+            "browse_delivery": {
+              "source": "BROWSE_DELIVERY_COUNTRY_FILTER",
+              "delivery_country": "DE",
+              "filter": "deliveryCountry:DE",
+              "marketplace": "EBAY_DE",
+              "api_status": 200,
+              "confirmed": true,
+              "confirmed_at": "2026-12-27T00:48:36.806Z",
+              "item_count": 1,
+              "queries": [
+                "48127106059"
+              ],
+              "end_user_context": "affiliateCampaignId=5339245312,contextualLocation=country%3DDE%2Czip%3D10115"
+            },
+            "sources": [
+              {
+                "source": "BROWSE_DELIVERY_COUNTRY_FILTER",
+                "delivery_country": "DE",
+                "filter": "deliveryCountry:DE",
+                "marketplace": "EBAY_DE",
+                "api_status": 200,
+                "confirmed": true,
+                "confirmed_at": "2026-12-27T00:48:36.806Z",
+                "reused": true
+              }
+            ],
+            "status_source": "BROWSE_DELIVERY_COUNTRY_FILTER"
+          },
+          "last_shipping_verified_de": "2026-12-27T00:48:36.806Z",
+          "shipping_nl_decision": "SHIPPING_UNKNOWN",
+          "shipping_de_decision": "SHIPS_TO_DE_CONFIRMED",
+          "shipping_nl_evidence": {
+            "checked_at": "2026-12-27T00:48:39.299Z",
+            "delivery_country": "NL",
+            "confirmed": false,
+            "delivered": false,
+            "confirmed_at": null,
+            "destinations": [],
+            "explicit_destinations": [],
+            "excluded_destinations": [],
+            "browse_delivery": null,
+            "sources": [],
+            "status_source": null
+          },
+          "shipping_de_evidence": {
+            "checked_at": "2026-12-27T00:48:39.299Z",
+            "delivery_country": "DE",
+            "confirmed": true,
+            "delivered": true,
+            "confirmed_at": "2026-12-27T00:48:36.806Z",
+            "destinations": [],
+            "explicit_destinations": [],
+            "excluded_destinations": [],
+            "browse_delivery": {
+              "source": "BROWSE_DELIVERY_COUNTRY_FILTER",
+              "delivery_country": "DE",
+              "filter": "deliveryCountry:DE",
+              "marketplace": "EBAY_DE",
+              "api_status": 200,
+              "confirmed": true,
+              "confirmed_at": "2026-12-27T00:48:36.806Z",
+              "item_count": 1,
+              "queries": [
+                "48127106059"
+              ],
+              "end_user_context": "affiliateCampaignId=5339245312,contextualLocation=country%3DDE%2Czip%3D10115"
+            },
+            "sources": [
+              {
+                "source": "BROWSE_DELIVERY_COUNTRY_FILTER",
+                "delivery_country": "DE",
+                "filter": "deliveryCountry:DE",
+                "marketplace": "EBAY_DE",
+                "api_status": 200,
+                "confirmed": true,
+                "confirmed_at": "2026-12-27T00:48:36.806Z",
+                "reused": true
+              }
+            ],
+            "status_source": "BROWSE_DELIVERY_COUNTRY_FILTER"
+          },
+          "shipping_destinations_nl": [],
+          "shipping_nl_publishable": false,
+          "shipping_de_publishable": true,
+          "condition": "Neu",
+          "item_url": "https://www.ebay.de/itm/356283004378?_skw=4812+710+6059&hash=item52f41f35da%3Ag%3AmmMAAeSwv2ZosUQK&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+          "affiliate_url": "https://www.ebay.de/itm/356283004378?_skw=4812+710+6059&hash=item52f41f35da%3Ag%3AmmMAAeSwv2ZosUQK&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+          "affiliate_url_de": "https://www.ebay.de/itm/356283004378?_skw=4812+710+6059&hash=item52f41f35da%3Ag%3AmmMAAeSwv2ZosUQK&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+          "itemAffiliateWebUrl": "https://www.ebay.de/itm/356283004378?_skw=4812+710+6059&hash=item52f41f35da%3Ag%3AmmMAAeSwv2ZosUQK&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+          "evidence": {
+            "product": {
+              "match_type": "EXACT_MPN",
+              "corroboration": [
+                {
+                  "source": "LISTING_MPN",
+                  "detail": "4812 710 6059",
+                  "matched": [
+                    "48127106059"
+                  ]
+                }
+              ],
+              "contradictory_part_numbers": []
+            },
+            "shipping": {
+              "checked_at": "2026-12-27T00:48:39.299Z",
+              "delivery_country": "NL",
+              "confirmed": false,
+              "delivered": false,
+              "confirmed_at": null,
+              "destinations": [],
+              "explicit_destinations": [],
+              "excluded_destinations": [],
+              "browse_delivery": null,
+              "sources": [],
+              "status_source": null
+            },
+            "shipping_de": {
+              "checked_at": "2026-12-27T00:48:39.299Z",
+              "delivery_country": "DE",
+              "confirmed": true,
+              "delivered": true,
+              "confirmed_at": "2026-12-27T00:48:36.806Z",
+              "destinations": [],
+              "explicit_destinations": [],
+              "excluded_destinations": [],
+              "browse_delivery": {
+                "source": "BROWSE_DELIVERY_COUNTRY_FILTER",
+                "delivery_country": "DE",
+                "filter": "deliveryCountry:DE",
+                "marketplace": "EBAY_DE",
+                "api_status": 200,
+                "confirmed": true,
+                "confirmed_at": "2026-12-27T00:48:36.806Z",
+                "item_count": 1,
+                "queries": [
+                  "48127106059"
+                ],
+                "end_user_context": "affiliateCampaignId=5339245312,contextualLocation=country%3DDE%2Czip%3D10115"
+              },
+              "sources": [
+                {
+                  "source": "BROWSE_DELIVERY_COUNTRY_FILTER",
+                  "delivery_country": "DE",
+                  "filter": "deliveryCountry:DE",
+                  "marketplace": "EBAY_DE",
+                  "api_status": 200,
+                  "confirmed": true,
+                  "confirmed_at": "2026-12-27T00:48:36.806Z",
+                  "reused": true
+                }
+              ],
+              "status_source": "BROWSE_DELIVERY_COUNTRY_FILTER"
+            },
+            "affiliate": {
+              "campaign_id": "5339245312",
+              "url_source": "itemAffiliateWebUrl"
+            }
+          },
+          "evidence_gaps": [
+            "SHIPPING_TO_NL"
+          ],
+          "checked_at": "2026-12-27T00:48:39.299Z",
+          "validation_confidence": 0.98,
+          "enrichment": "GET_ITEM",
+          "source": "WAVE10P_LIVE_CHECKPOINT"
+        }
+      ],
+      "review_candidates": [
+        {
+          "item_id": "v1|286989456706|0",
+          "marketplace": "EBAY_NL",
+          "title": "Stihl 48127106059 Lame de Taille-haies",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [
+            "DE_AFFILIATE_URL_UNAVAILABLE"
+          ],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "shipping_nl_decision": "SHIPS_TO_NL_CONFIRMED",
+          "shipping_de_decision": "SHIPS_TO_DE_CONFIRMED",
+          "enrichment": {
+            "attempted": true,
+            "source": "GET_ITEM"
+          }
+        }
+      ],
+      "rejected_count": 0,
+      "errors": []
+    },
+    {
+      "part_number": "49505100301",
+      "group": "AMAZON_HANDOVER_ZERO_BUY",
+      "missing_markets": [
+        "nl",
+        "de"
+      ],
+      "status": "REVIEW",
+      "complete": true,
+      "api_calls": 8,
+      "search_calls": 8,
+      "get_item_calls": 0,
+      "raw_results": 38,
+      "evidence_enriched": 0,
+      "evidence_reused": 2,
+      "active_candidates": [],
+      "review_candidates": [
+        {
+          "item_id": "v1|407394893639|0",
+          "marketplace": "EBAY_NL",
+          "title": "4950 510 0301 kompatible Hochdruckreiniger Steuerung hochwertiges Messingmateria",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [
+            "DE_AFFILIATE_URL_UNAVAILABLE"
+          ],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "shipping_nl_decision": "SHIPS_TO_NL_CONFIRMED",
+          "shipping_de_decision": "SHIPS_TO_DE_CONFIRMED",
+          "enrichment": {
+            "attempted": true,
+            "source": "REGISTRY"
+          }
+        },
+        {
+          "item_id": "v1|398378708921|0",
+          "marketplace": "EBAY_NL",
+          "title": "4950 510 0301 Compatible Pressure Washer Control High-pressure Resistant",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [
+            "DE_AFFILIATE_URL_UNAVAILABLE"
+          ],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "shipping_nl_decision": "SHIPS_TO_NL_CONFIRMED",
+          "shipping_de_decision": "SHIPS_TO_DE_CONFIRMED",
+          "enrichment": {
+            "attempted": true,
+            "source": "REGISTRY"
+          }
+        },
+        {
+          "item_id": "v1|840161424284|0",
+          "marketplace": "EBAY_NL",
+          "title": "RE130 Ersatzsteuerung für KOLBEN für Hochdruckreiniger 4950 510 0301",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [
+            "DE_AFFILIATE_URL_UNAVAILABLE"
+          ],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "shipping_nl_decision": "SHIPS_TO_NL_CONFIRMED",
+          "shipping_de_decision": "SHIPS_TO_DE_CONFIRMED",
+          "enrichment": {
+            "attempted": false
+          }
+        },
+        {
+          "item_id": "v1|137993134492|0",
+          "marketplace": "EBAY_NL",
+          "title": "Messing Hochdruckreiniger Regelventil für RE130 für Kolbensystem 4950 510 0301",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [
+            "DE_AFFILIATE_URL_UNAVAILABLE"
+          ],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "shipping_nl_decision": "SHIPS_TO_NL_CONFIRMED",
+          "shipping_de_decision": "SHIPS_TO_DE_CONFIRMED",
+          "enrichment": {
+            "attempted": false
+          }
+        },
+        {
+          "item_id": "v1|820447593703|0",
+          "marketplace": "EBAY_NL",
+          "title": "4950 510 0301 kompatible Hochdruckreiniger Steuerung hochwertiges Messingmateria",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [
+            "DE_AFFILIATE_URL_UNAVAILABLE"
+          ],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "shipping_nl_decision": "SHIPS_TO_NL_CONFIRMED",
+          "shipping_de_decision": "SHIPS_TO_DE_CONFIRMED",
+          "enrichment": {
+            "attempted": false
+          }
+        },
+        {
+          "item_id": "v1|198787043726|0",
+          "marketplace": "EBAY_NL",
+          "title": "Control for For PISTON for RE130 RE100 RE110 Pressure Washer 4950 510 0301",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION",
+            "SHIPPING_TO_DE"
+          ],
+          "shipping_nl_decision": "SHIPS_TO_NL_CONFIRMED",
+          "shipping_de_decision": "SHIPPING_UNKNOWN",
+          "enrichment": {
+            "attempted": false
+          }
+        },
+        {
+          "item_id": "v1|840140524858|0",
+          "marketplace": "EBAY_NL",
+          "title": "Messing Steuerung für für Kolben Ersatz für RE130 RE100 RE110 4950 510 0301",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [
+            "DE_AFFILIATE_URL_UNAVAILABLE"
+          ],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "shipping_nl_decision": "SHIPS_TO_NL_CONFIRMED",
+          "shipping_de_decision": "SHIPS_TO_DE_CONFIRMED",
+          "enrichment": {
+            "attempted": false
+          }
+        },
+        {
+          "item_id": "v1|298380602426|0",
+          "marketplace": "EBAY_NL",
+          "title": "Brass Control for For PISTON Compatible with RE130 RE100 RE110 4950 510 0301",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [
+            "DE_AFFILIATE_URL_UNAVAILABLE"
+          ],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "shipping_nl_decision": "SHIPS_TO_NL_CONFIRMED",
+          "shipping_de_decision": "SHIPS_TO_DE_CONFIRMED",
+          "enrichment": {
+            "attempted": false
+          }
+        },
+        {
+          "item_id": "v1|960256054473|0",
+          "marketplace": "EBAY_NL",
+          "title": "Messing Steuerung für für Kolben kompatibel zu RE130 RE100 RE110 4950 510 0301",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [
+            "DE_AFFILIATE_URL_UNAVAILABLE"
+          ],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "shipping_nl_decision": "SHIPS_TO_NL_CONFIRMED",
+          "shipping_de_decision": "SHIPS_TO_DE_CONFIRMED",
+          "enrichment": {
+            "attempted": false
+          }
+        },
+        {
+          "item_id": "v1|306980058736|0",
+          "marketplace": "EBAY_NL",
+          "title": "Control for For PISTON for RE130 RE100 RE110 Pressure Washer 4950 510 0301",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION",
+            "SHIPPING_TO_DE"
+          ],
+          "shipping_nl_decision": "SHIPS_TO_NL_CONFIRMED",
+          "shipping_de_decision": "SHIPPING_UNKNOWN",
+          "enrichment": {
+            "attempted": false
+          }
+        },
+        {
+          "item_id": "v1|880108039648|0",
+          "marketplace": "EBAY_NL",
+          "title": "Messing Steuerung für für Kolben kompatibel zu RE130 RE100 RE110 4950 510 0301",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "DE_AFFILIATE_URL_UNAVAILABLE",
+          "reason_codes": [
+            "DE_AFFILIATE_URL_UNAVAILABLE"
+          ],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION",
+            "SHIPPING_TO_NL"
+          ],
+          "shipping_nl_decision": "SHIPPING_UNKNOWN",
+          "shipping_de_decision": "SHIPS_TO_DE_CONFIRMED",
+          "enrichment": {
+            "attempted": false
+          }
+        },
+        {
+          "item_id": "v1|960242976168|0",
+          "marketplace": "EBAY_NL",
+          "title": "RE130 kompatible Steuerung für für KOLBEN Hochdruckreiniger 4950 510 0301 Mess",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "DE_AFFILIATE_URL_UNAVAILABLE",
+          "reason_codes": [
+            "DE_AFFILIATE_URL_UNAVAILABLE"
+          ],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION",
+            "SHIPPING_TO_NL"
+          ],
+          "shipping_nl_decision": "SHIPPING_UNKNOWN",
+          "shipping_de_decision": "SHIPS_TO_DE_CONFIRMED",
+          "enrichment": {
+            "attempted": false
+          }
+        },
+        {
+          "item_id": "v1|820447593703|0",
+          "marketplace": "EBAY_DE",
+          "title": "4950 510 0301 kompatible Hochdruckreiniger Steuerung hochwertiges Messingmateria",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "shipping_nl_decision": "SHIPS_TO_NL_CONFIRMED",
+          "shipping_de_decision": "SHIPS_TO_DE_CONFIRMED",
+          "enrichment": {
+            "attempted": false
+          }
+        },
+        {
+          "item_id": "v1|407394893639|0",
+          "marketplace": "EBAY_DE",
+          "title": "4950 510 0301 kompatible Hochdruckreiniger Steuerung hochwertiges Messingmateria",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "shipping_nl_decision": "SHIPS_TO_NL_CONFIRMED",
+          "shipping_de_decision": "SHIPS_TO_DE_CONFIRMED",
+          "enrichment": {
+            "attempted": false
+          }
+        },
+        {
+          "item_id": "v1|840161424284|0",
+          "marketplace": "EBAY_DE",
+          "title": "RE130 Ersatzsteuerung für KOLBEN für Hochdruckreiniger 4950 510 0301",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "shipping_nl_decision": "SHIPS_TO_NL_CONFIRMED",
+          "shipping_de_decision": "SHIPS_TO_DE_CONFIRMED",
+          "enrichment": {
+            "attempted": false
+          }
+        },
+        {
+          "item_id": "v1|860161045215|0",
+          "marketplace": "EBAY_DE",
+          "title": "RE130 kompatible Steuerung für für KOLBEN Hochdruckreiniger 4950 510 0301 Mess",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "shipping_nl_decision": "SHIPS_TO_NL_CONFIRMED",
+          "shipping_de_decision": "SHIPS_TO_DE_CONFIRMED",
+          "enrichment": {
+            "attempted": false
+          }
+        },
+        {
+          "item_id": "v1|840140524858|0",
+          "marketplace": "EBAY_DE",
+          "title": "Messing Steuerung für für Kolben Ersatz für RE130 RE100 RE110 4950 510 0301",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "shipping_nl_decision": "SHIPS_TO_NL_CONFIRMED",
+          "shipping_de_decision": "SHIPS_TO_DE_CONFIRMED",
+          "enrichment": {
+            "attempted": false
+          }
+        },
+        {
+          "item_id": "v1|960256054473|0",
+          "marketplace": "EBAY_DE",
+          "title": "Messing Steuerung für für Kolben kompatibel zu RE130 RE100 RE110 4950 510 0301",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "shipping_nl_decision": "SHIPS_TO_NL_CONFIRMED",
+          "shipping_de_decision": "SHIPS_TO_DE_CONFIRMED",
+          "enrichment": {
+            "attempted": false
+          }
+        },
+        {
+          "item_id": "v1|880108039648|0",
+          "marketplace": "EBAY_DE",
+          "title": "Messing Steuerung für für Kolben kompatibel zu RE130 RE100 RE110 4950 510 0301",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "shipping_nl_decision": "SHIPS_TO_NL_CONFIRMED",
+          "shipping_de_decision": "SHIPS_TO_DE_CONFIRMED",
+          "enrichment": {
+            "attempted": false
+          }
+        },
+        {
+          "item_id": "v1|960242976168|0",
+          "marketplace": "EBAY_DE",
+          "title": "RE130 kompatible Steuerung für für KOLBEN Hochdruckreiniger 4950 510 0301 Mess",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "shipping_nl_decision": "SHIPS_TO_NL_CONFIRMED",
+          "shipping_de_decision": "SHIPS_TO_DE_CONFIRMED",
+          "enrichment": {
+            "attempted": false
+          }
+        },
+        {
+          "item_id": "v1|137993134492|0",
+          "marketplace": "EBAY_DE",
+          "title": "Messing Hochdruckreiniger Regelventil für RE130 für Kolbensystem 4950 510 0301",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "shipping_nl_decision": "SHIPS_TO_NL_CONFIRMED",
+          "shipping_de_decision": "SHIPS_TO_DE_CONFIRMED",
+          "enrichment": {
+            "attempted": false
+          }
+        }
+      ],
+      "rejected_count": 0,
+      "errors": []
+    },
+    {
+      "part_number": "61517042130",
+      "group": "AMAZON_HANDOVER_ZERO_BUY",
+      "missing_markets": [
+        "nl",
+        "de"
+      ],
+      "status": "REVIEW",
+      "complete": true,
+      "api_calls": 10,
+      "search_calls": 8,
+      "get_item_calls": 2,
+      "raw_results": 72,
+      "evidence_enriched": 2,
+      "evidence_reused": 0,
+      "active_candidates": [],
+      "review_candidates": [
+        {
+          "item_id": "v1|186770760756|0",
+          "marketplace": "EBAY_NL",
+          "title": "ISE® Deck Drive Belt for: Viking MT 790.. Replaces Part Number 6151 704 2130",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION",
+            "SHIPPING_TO_DE"
+          ],
+          "shipping_nl_decision": "SHIPS_TO_NL_CONFIRMED",
+          "shipping_de_decision": "SHIPPING_UNKNOWN",
+          "enrichment": {
+            "attempted": true,
+            "source": "GET_ITEM"
+          }
+        },
+        {
+          "item_id": "v1|203956926799|0",
+          "marketplace": "EBAY_NL",
+          "title": "Viking Stihl Genuine Deck Drive Belt MT790 : 6151 704 2130 ‘J607",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [
+            "DE_AFFILIATE_URL_UNAVAILABLE"
+          ],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "shipping_nl_decision": "SHIPS_TO_NL_CONFIRMED",
+          "shipping_de_decision": "SHIPS_TO_DE_CONFIRMED",
+          "enrichment": {
+            "attempted": false
+          }
+        },
+        {
+          "item_id": "v1|114929620333|0",
+          "marketplace": "EBAY_NL",
+          "title": "ISE® Deck Drive Belt for: Viking MT 790.. Replaces Part Number 6151 704 2130",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [
+            "DE_AFFILIATE_URL_UNAVAILABLE"
+          ],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "shipping_nl_decision": "SHIPS_TO_NL_CONFIRMED",
+          "shipping_de_decision": "SHIPS_TO_DE_CONFIRMED",
+          "enrichment": {
+            "attempted": false
+          }
+        },
+        {
+          "item_id": "v1|274043101339|0",
+          "marketplace": "EBAY_NL",
+          "title": "BRUMAR CINGHIA VIKINGS  MT 790 - MT 795 R.O. 61517042130 BM007637",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [
+            "DE_AFFILIATE_URL_UNAVAILABLE"
+          ],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "shipping_nl_decision": "SHIPS_TO_NL_CONFIRMED",
+          "shipping_de_decision": "SHIPS_TO_DE_CONFIRMED",
+          "enrichment": {
+            "attempted": false
+          }
+        },
+        {
+          "item_id": "v1|940165122550|0",
+          "marketplace": "EBAY_NL",
+          "title": "BRUMAR Band Vikings MT 790 - MT 795 R.o. 61517042130 BM007637",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [
+            "DE_AFFILIATE_URL_UNAVAILABLE"
+          ],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "shipping_nl_decision": "SHIPS_TO_NL_CONFIRMED",
+          "shipping_de_decision": "SHIPS_TO_DE_CONFIRMED",
+          "enrichment": {
+            "attempted": false
+          }
+        },
+        {
+          "item_id": "v1|254727454656|0",
+          "marketplace": "EBAY_NL",
+          "title": "Courroie Moteur Lame Trapezoidale VIKING Tracteurs MT 790 MT 795 61517042130",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION",
+            "SHIPPING_TO_DE"
+          ],
+          "shipping_nl_decision": "SHIPS_TO_NL_CONFIRMED",
+          "shipping_de_decision": "SHIPPING_UNKNOWN",
+          "enrichment": {
+            "attempted": false
+          }
+        },
+        {
+          "item_id": "v1|940183619639|0",
+          "marketplace": "EBAY_NL",
+          "title": "BRUMAR Courroie Vikings MT 790 - MT 795 R.o. 61517042130 BM007637",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION",
+            "SHIPPING_TO_DE"
+          ],
+          "shipping_nl_decision": "SHIPS_TO_NL_CONFIRMED",
+          "shipping_de_decision": "SHIPPING_UNKNOWN",
+          "enrichment": {
+            "attempted": false
+          }
+        },
+        {
+          "item_id": "v1|277107588136|0",
+          "marketplace": "EBAY_NL",
+          "title": "Mähwerks Keilriemen B54 CastelGarden TL122 Viking Honda 35062812 61517042130",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [
+            "DE_AFFILIATE_URL_UNAVAILABLE"
+          ],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "shipping_nl_decision": "SHIPS_TO_NL_CONFIRMED",
+          "shipping_de_decision": "SHIPS_TO_DE_CONFIRMED",
+          "enrichment": {
+            "attempted": false
+          }
+        },
+        {
+          "item_id": "v1|254727457319|0",
+          "marketplace": "EBAY_NL",
+          "title": "Motorriemen Trapezförmig VIKING Rasentraktor MT 790 MT 795 61517042130",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [
+            "DE_AFFILIATE_URL_UNAVAILABLE"
+          ],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "shipping_nl_decision": "SHIPS_TO_NL_CONFIRMED",
+          "shipping_de_decision": "SHIPS_TO_DE_CONFIRMED",
+          "enrichment": {
+            "attempted": false
+          }
+        },
+        {
+          "item_id": "v1|254727273088|0",
+          "marketplace": "EBAY_NL",
+          "title": "Cinghia motore lame trapezoidale VIKING trattorino MT 790 MT 795   61517042130",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "DE_AFFILIATE_URL_UNAVAILABLE",
+          "reason_codes": [
+            "DE_AFFILIATE_URL_UNAVAILABLE"
+          ],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION",
+            "SHIPPING_TO_NL"
+          ],
+          "shipping_nl_decision": "SHIPPING_UNKNOWN",
+          "shipping_de_decision": "SHIPS_TO_DE_CONFIRMED",
+          "enrichment": {
+            "attempted": false
+          }
+        },
+        {
+          "item_id": "v1|256861554398|0",
+          "marketplace": "EBAY_DE",
+          "title": "Keilriemen Mähwerk für Viking MT790 MT795 / 6151 704 2130 Aufsitzmäher Traktor",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION",
+            "SHIPPING_TO_NL"
+          ],
+          "shipping_nl_decision": "SHIPPING_UNKNOWN",
+          "shipping_de_decision": "SHIPS_TO_DE_CONFIRMED",
+          "enrichment": {
+            "attempted": false
+          }
+        },
+        {
+          "item_id": "v1|277107192693|0",
+          "marketplace": "EBAY_DE",
+          "title": "Mähwerks Keilriemen 17x1441 Viking MT780 MT790 MT795 6151-704-2130 2133 2135",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "shipping_nl_decision": "SHIPS_TO_NL_CONFIRMED",
+          "shipping_de_decision": "SHIPS_TO_DE_CONFIRMED",
+          "enrichment": {
+            "attempted": false
+          }
+        },
+        {
+          "item_id": "v1|203956926799|0",
+          "marketplace": "EBAY_DE",
+          "title": "Viking Stihl Original Deck Antriebsriemen MT790 : 6151 704 2130 'J607",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "shipping_nl_decision": "SHIPS_TO_NL_CONFIRMED",
+          "shipping_de_decision": "SHIPS_TO_DE_CONFIRMED",
+          "enrichment": {
+            "attempted": false
+          }
+        },
+        {
+          "item_id": "v1|117368130660|0",
+          "marketplace": "EBAY_DE",
+          "title": "Deck Antriebsriemen für Viking MT790: 6151 704 2130",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION",
+            "SHIPPING_TO_NL"
+          ],
+          "shipping_nl_decision": "SHIPPING_UNKNOWN",
+          "shipping_de_decision": "SHIPS_TO_DE_CONFIRMED",
+          "enrichment": {
+            "attempted": false
+          }
+        },
+        {
+          "item_id": "v1|116482727103|0",
+          "marketplace": "EBAY_DE",
+          "title": "ISE® Deck Antriebsriemen für: Viking MT 790.. ersetzt Teilenummer 6151 704 2130",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION",
+            "SHIPPING_TO_NL"
+          ],
+          "shipping_nl_decision": "SHIPPING_UNKNOWN",
+          "shipping_de_decision": "SHIPS_TO_DE_CONFIRMED",
+          "enrichment": {
+            "attempted": false
+          }
+        },
+        {
+          "item_id": "v1|274043101339|0",
+          "marketplace": "EBAY_DE",
+          "title": "BRUMAR CINGHIA VIKINGS  MT 790 - MT 795 R.O. 61517042130 BM007637",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "shipping_nl_decision": "SHIPS_TO_NL_CONFIRMED",
+          "shipping_de_decision": "SHIPS_TO_DE_CONFIRMED",
+          "enrichment": {
+            "attempted": false
+          }
+        },
+        {
+          "item_id": "v1|940165122550|0",
+          "marketplace": "EBAY_DE",
+          "title": "BRUMAR Band Vikings MT 790 - MT 795 R.o. 61517042130 BM007637",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "shipping_nl_decision": "SHIPS_TO_NL_CONFIRMED",
+          "shipping_de_decision": "SHIPS_TO_DE_CONFIRMED",
+          "enrichment": {
+            "attempted": false
+          }
+        },
+        {
+          "item_id": "v1|254727457319|0",
+          "marketplace": "EBAY_DE",
+          "title": "Motorriemen Trapezförmig VIKING Rasentraktor MT 790 MT 795 61517042130",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "shipping_nl_decision": "SHIPS_TO_NL_CONFIRMED",
+          "shipping_de_decision": "SHIPS_TO_DE_CONFIRMED",
+          "enrichment": {
+            "attempted": false
+          }
+        },
+        {
+          "item_id": "v1|277107588136|0",
+          "marketplace": "EBAY_DE",
+          "title": "Mähwerks Keilriemen B54 CastelGarden TL122 Viking Honda 35062812 61517042130",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "shipping_nl_decision": "SHIPS_TO_NL_CONFIRMED",
+          "shipping_de_decision": "SHIPS_TO_DE_CONFIRMED",
+          "enrichment": {
+            "attempted": false
+          }
+        },
+        {
+          "item_id": "v1|254727273088|0",
+          "marketplace": "EBAY_DE",
+          "title": "Cinghia motore lame trapezoidale VIKING trattorino MT 790 MT 795   61517042130",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "shipping_nl_decision": "SHIPS_TO_NL_CONFIRMED",
+          "shipping_de_decision": "SHIPS_TO_DE_CONFIRMED",
+          "enrichment": {
+            "attempted": false
+          }
+        }
+      ],
+      "rejected_count": 21,
+      "errors": []
+    },
+    {
+      "part_number": "48504910101",
+      "group": "SERIAL4_P1_ROTATION",
+      "missing_markets": [
+        "nl",
+        "de"
+      ],
+      "status": "REJECT",
+      "complete": true,
+      "api_calls": 8,
+      "search_calls": 8,
+      "get_item_calls": 0,
+      "raw_results": 6,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "active_candidates": [],
+      "review_candidates": [],
+      "rejected_count": 4,
+      "errors": []
+    },
+    {
+      "part_number": "52027501400",
+      "group": "SERIAL4_P1_ROTATION",
+      "missing_markets": [
+        "nl",
+        "de"
+      ],
+      "status": "NO_LISTING_FOUND",
+      "complete": true,
+      "api_calls": 8,
+      "search_calls": 8,
+      "get_item_calls": 0,
+      "raw_results": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "active_candidates": [],
+      "review_candidates": [],
+      "rejected_count": 0,
+      "errors": []
+    },
+    {
+      "part_number": "52027504700",
+      "group": "SERIAL4_P1_ROTATION",
+      "missing_markets": [
+        "nl",
+        "de"
+      ],
+      "status": "NO_LISTING_FOUND",
+      "complete": true,
+      "api_calls": 8,
+      "search_calls": 8,
+      "get_item_calls": 0,
+      "raw_results": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "active_candidates": [],
+      "review_candidates": [],
+      "rejected_count": 0,
+      "errors": []
+    },
+    {
+      "part_number": "52027509001",
+      "group": "SERIAL4_P1_ROTATION",
+      "missing_markets": [
+        "nl",
+        "de"
+      ],
+      "status": "ACCEPT",
+      "complete": true,
+      "api_calls": 9,
+      "search_calls": 8,
+      "get_item_calls": 1,
+      "raw_results": 1,
+      "evidence_enriched": 1,
+      "evidence_reused": 0,
+      "active_candidates": [
+        {
+          "part_number": "52027509001",
+          "marketplace": "EBAY_DE",
+          "marketplaceId": "EBAY_DE",
+          "vendor": "ALL",
+          "decision": "ACCEPT",
+          "status": "ACTIVE",
+          "match_type": "EXACT_MPN",
+          "match_basis": "MPN_EXACT",
+          "item_id": "v1|155356317895|0",
+          "title": "Stihl Ersatzteil Regulierschraube 5202-750-9001",
+          "mpn": "5202-750-9001",
+          "brand": "STIHL",
+          "manufacturer": "",
+          "gtin": "795711634872",
+          "seller_name": "hamohg",
+          "price": 12.95,
+          "item_price": 12.95,
+          "currency": "EUR",
+          "shipping_cost": 0,
+          "shipping_cost_nl": null,
+          "shipping_cost_de": 0,
+          "ships_to_nl": false,
+          "ships_to_de": true,
+          "shipping_status": "SHIPPING_UNKNOWN",
+          "shipping_status_de": "SHIPS_TO_DE_CONFIRMED",
+          "shipping_destinations_de": [],
+          "shipping_evidence": {
+            "checked_at": "2026-12-27T00:49:27.464Z",
+            "delivery_country": "NL",
+            "confirmed": false,
+            "delivered": false,
+            "confirmed_at": null,
+            "destinations": [],
+            "explicit_destinations": [],
+            "excluded_destinations": [],
+            "browse_delivery": null,
+            "sources": [],
+            "status_source": null
+          },
+          "shipping_evidence_de": {
+            "checked_at": "2026-12-27T00:49:27.464Z",
+            "delivery_country": "DE",
+            "confirmed": true,
+            "delivered": true,
+            "confirmed_at": "2026-12-27T00:49:24.063Z",
+            "destinations": [],
+            "explicit_destinations": [],
+            "excluded_destinations": [],
+            "browse_delivery": {
+              "source": "BROWSE_DELIVERY_COUNTRY_FILTER",
+              "delivery_country": "DE",
+              "filter": "deliveryCountry:DE",
+              "marketplace": "EBAY_DE",
+              "api_status": 200,
+              "confirmed": true,
+              "confirmed_at": "2026-12-27T00:49:24.063Z",
+              "item_count": 1,
+              "queries": [
+                "5202 750 9001"
+              ],
+              "end_user_context": "affiliateCampaignId=5339245312,contextualLocation=country%3DDE%2Czip%3D10115"
+            },
+            "sources": [
+              {
+                "source": "BROWSE_DELIVERY_COUNTRY_FILTER",
+                "delivery_country": "DE",
+                "filter": "deliveryCountry:DE",
+                "marketplace": "EBAY_DE",
+                "api_status": 200,
+                "confirmed": true,
+                "confirmed_at": "2026-12-27T00:49:24.063Z",
+                "reused": true
+              }
+            ],
+            "status_source": "BROWSE_DELIVERY_COUNTRY_FILTER"
+          },
+          "last_shipping_verified_de": "2026-12-27T00:49:24.063Z",
+          "shipping_nl_decision": "SHIPPING_UNKNOWN",
+          "shipping_de_decision": "SHIPS_TO_DE_CONFIRMED",
+          "shipping_nl_evidence": {
+            "checked_at": "2026-12-27T00:49:27.464Z",
+            "delivery_country": "NL",
+            "confirmed": false,
+            "delivered": false,
+            "confirmed_at": null,
+            "destinations": [],
+            "explicit_destinations": [],
+            "excluded_destinations": [],
+            "browse_delivery": null,
+            "sources": [],
+            "status_source": null
+          },
+          "shipping_de_evidence": {
+            "checked_at": "2026-12-27T00:49:27.464Z",
+            "delivery_country": "DE",
+            "confirmed": true,
+            "delivered": true,
+            "confirmed_at": "2026-12-27T00:49:24.063Z",
+            "destinations": [],
+            "explicit_destinations": [],
+            "excluded_destinations": [],
+            "browse_delivery": {
+              "source": "BROWSE_DELIVERY_COUNTRY_FILTER",
+              "delivery_country": "DE",
+              "filter": "deliveryCountry:DE",
+              "marketplace": "EBAY_DE",
+              "api_status": 200,
+              "confirmed": true,
+              "confirmed_at": "2026-12-27T00:49:24.063Z",
+              "item_count": 1,
+              "queries": [
+                "5202 750 9001"
+              ],
+              "end_user_context": "affiliateCampaignId=5339245312,contextualLocation=country%3DDE%2Czip%3D10115"
+            },
+            "sources": [
+              {
+                "source": "BROWSE_DELIVERY_COUNTRY_FILTER",
+                "delivery_country": "DE",
+                "filter": "deliveryCountry:DE",
+                "marketplace": "EBAY_DE",
+                "api_status": 200,
+                "confirmed": true,
+                "confirmed_at": "2026-12-27T00:49:24.063Z",
+                "reused": true
+              }
+            ],
+            "status_source": "BROWSE_DELIVERY_COUNTRY_FILTER"
+          },
+          "shipping_destinations_nl": [],
+          "shipping_nl_publishable": false,
+          "shipping_de_publishable": true,
+          "condition": "Neu",
+          "item_url": "https://www.ebay.de/itm/155356317895?_skw=5202+750+9001&hash=item242bf548c7%3Ag%3AX3MAAOSwEHJjwRDf&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+          "affiliate_url": "https://www.ebay.de/itm/155356317895?_skw=5202+750+9001&hash=item242bf548c7%3Ag%3AX3MAAOSwEHJjwRDf&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+          "affiliate_url_de": "https://www.ebay.de/itm/155356317895?_skw=5202+750+9001&hash=item242bf548c7%3Ag%3AX3MAAOSwEHJjwRDf&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+          "itemAffiliateWebUrl": "https://www.ebay.de/itm/155356317895?_skw=5202+750+9001&hash=item242bf548c7%3Ag%3AX3MAAOSwEHJjwRDf&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+          "evidence": {
+            "product": {
+              "match_type": "EXACT_MPN",
+              "corroboration": [
+                {
+                  "source": "LISTING_MPN",
+                  "detail": "5202-750-9001",
+                  "matched": [
+                    "52027509001"
+                  ]
+                }
+              ],
+              "contradictory_part_numbers": []
+            },
+            "shipping": {
+              "checked_at": "2026-12-27T00:49:27.464Z",
+              "delivery_country": "NL",
+              "confirmed": false,
+              "delivered": false,
+              "confirmed_at": null,
+              "destinations": [],
+              "explicit_destinations": [],
+              "excluded_destinations": [],
+              "browse_delivery": null,
+              "sources": [],
+              "status_source": null
+            },
+            "shipping_de": {
+              "checked_at": "2026-12-27T00:49:27.464Z",
+              "delivery_country": "DE",
+              "confirmed": true,
+              "delivered": true,
+              "confirmed_at": "2026-12-27T00:49:24.063Z",
+              "destinations": [],
+              "explicit_destinations": [],
+              "excluded_destinations": [],
+              "browse_delivery": {
+                "source": "BROWSE_DELIVERY_COUNTRY_FILTER",
+                "delivery_country": "DE",
+                "filter": "deliveryCountry:DE",
+                "marketplace": "EBAY_DE",
+                "api_status": 200,
+                "confirmed": true,
+                "confirmed_at": "2026-12-27T00:49:24.063Z",
+                "item_count": 1,
+                "queries": [
+                  "5202 750 9001"
+                ],
+                "end_user_context": "affiliateCampaignId=5339245312,contextualLocation=country%3DDE%2Czip%3D10115"
+              },
+              "sources": [
+                {
+                  "source": "BROWSE_DELIVERY_COUNTRY_FILTER",
+                  "delivery_country": "DE",
+                  "filter": "deliveryCountry:DE",
+                  "marketplace": "EBAY_DE",
+                  "api_status": 200,
+                  "confirmed": true,
+                  "confirmed_at": "2026-12-27T00:49:24.063Z",
+                  "reused": true
+                }
+              ],
+              "status_source": "BROWSE_DELIVERY_COUNTRY_FILTER"
+            },
+            "affiliate": {
+              "campaign_id": "5339245312",
+              "url_source": "itemAffiliateWebUrl"
+            }
+          },
+          "evidence_gaps": [
+            "SHIPPING_TO_NL"
+          ],
+          "checked_at": "2026-12-27T00:49:27.464Z",
+          "validation_confidence": 0.98,
+          "enrichment": "GET_ITEM",
+          "source": "WAVE10P_LIVE_CHECKPOINT"
+        }
+      ],
+      "review_candidates": [],
+      "rejected_count": 0,
+      "errors": []
+    },
+    {
+      "part_number": "52027521000",
+      "group": "SERIAL4_P1_ROTATION",
+      "missing_markets": [
+        "nl",
+        "de"
+      ],
+      "status": "REJECT",
+      "complete": true,
+      "api_calls": 8,
+      "search_calls": 8,
+      "get_item_calls": 0,
+      "raw_results": 4,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "active_candidates": [],
+      "review_candidates": [],
+      "rejected_count": 2,
+      "errors": []
+    },
+    {
+      "part_number": "52027521100",
+      "group": "SERIAL4_P1_ROTATION",
+      "missing_markets": [
+        "nl",
+        "de"
+      ],
+      "status": "REJECT",
+      "complete": true,
+      "api_calls": 8,
+      "search_calls": 8,
+      "get_item_calls": 0,
+      "raw_results": 18,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "active_candidates": [],
+      "review_candidates": [],
+      "rejected_count": 12,
+      "errors": []
+    },
+    {
+      "part_number": "52027521201",
+      "group": "SERIAL4_P1_ROTATION",
+      "missing_markets": [
+        "nl",
+        "de"
+      ],
+      "status": "REJECT",
+      "complete": true,
+      "api_calls": 8,
+      "search_calls": 8,
+      "get_item_calls": 0,
+      "raw_results": 1,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "active_candidates": [],
+      "review_candidates": [],
+      "rejected_count": 1,
+      "errors": []
+    },
+    {
+      "part_number": "52027533501",
+      "group": "SERIAL4_P1_ROTATION",
+      "missing_markets": [
+        "nl",
+        "de"
+      ],
+      "status": "ACCEPT",
+      "complete": true,
+      "api_calls": 10,
+      "search_calls": 8,
+      "get_item_calls": 2,
+      "raw_results": 6,
+      "evidence_enriched": 2,
+      "evidence_reused": 0,
+      "active_candidates": [
+        {
+          "part_number": "52027533501",
+          "marketplace": "EBAY_DE",
+          "marketplaceId": "EBAY_DE",
+          "vendor": "ALL",
+          "decision": "ACCEPT",
+          "status": "ACTIVE",
+          "match_type": "EXACT_MPN",
+          "match_basis": "MPN_EXACT",
+          "item_id": "v1|375380945009|0",
+          "title": "STIHL RASTE 5202 753 3501 | 795711633417",
+          "mpn": "5202 753 3501",
+          "brand": "STIHL",
+          "manufacturer": "",
+          "gtin": "795711633417",
+          "seller_name": "kubtec-performance*",
+          "price": 6.34,
+          "item_price": 6.34,
+          "currency": "EUR",
+          "shipping_cost": 5.9,
+          "shipping_cost_nl": null,
+          "shipping_cost_de": 5.9,
+          "ships_to_nl": false,
+          "ships_to_de": true,
+          "shipping_status": "SHIPPING_UNKNOWN",
+          "shipping_status_de": "SHIPS_TO_DE_CONFIRMED",
+          "shipping_destinations_de": [],
+          "shipping_evidence": {
+            "checked_at": "2026-12-27T00:49:59.285Z",
+            "delivery_country": "NL",
+            "confirmed": false,
+            "delivered": false,
+            "confirmed_at": null,
+            "destinations": [],
+            "explicit_destinations": [],
+            "excluded_destinations": [],
+            "browse_delivery": null,
+            "sources": [],
+            "status_source": null
+          },
+          "shipping_evidence_de": {
+            "checked_at": "2026-12-27T00:49:59.285Z",
+            "delivery_country": "DE",
+            "confirmed": true,
+            "delivered": true,
+            "confirmed_at": "2026-12-27T00:49:57.138Z",
+            "destinations": [],
+            "explicit_destinations": [],
+            "excluded_destinations": [],
+            "browse_delivery": {
+              "source": "BROWSE_DELIVERY_COUNTRY_FILTER",
+              "delivery_country": "DE",
+              "filter": "deliveryCountry:DE",
+              "marketplace": "EBAY_DE",
+              "api_status": 200,
+              "confirmed": true,
+              "confirmed_at": "2026-12-27T00:49:57.138Z",
+              "item_count": 2,
+              "queries": [
+                "52027533501"
+              ],
+              "end_user_context": "affiliateCampaignId=5339245312,contextualLocation=country%3DDE%2Czip%3D10115"
+            },
+            "sources": [
+              {
+                "source": "BROWSE_DELIVERY_COUNTRY_FILTER",
+                "delivery_country": "DE",
+                "filter": "deliveryCountry:DE",
+                "marketplace": "EBAY_DE",
+                "api_status": 200,
+                "confirmed": true,
+                "confirmed_at": "2026-12-27T00:49:57.138Z",
+                "reused": true
+              }
+            ],
+            "status_source": "BROWSE_DELIVERY_COUNTRY_FILTER"
+          },
+          "last_shipping_verified_de": "2026-12-27T00:49:57.138Z",
+          "shipping_nl_decision": "SHIPPING_UNKNOWN",
+          "shipping_de_decision": "SHIPS_TO_DE_CONFIRMED",
+          "shipping_nl_evidence": {
+            "checked_at": "2026-12-27T00:49:59.285Z",
+            "delivery_country": "NL",
+            "confirmed": false,
+            "delivered": false,
+            "confirmed_at": null,
+            "destinations": [],
+            "explicit_destinations": [],
+            "excluded_destinations": [],
+            "browse_delivery": null,
+            "sources": [],
+            "status_source": null
+          },
+          "shipping_de_evidence": {
+            "checked_at": "2026-12-27T00:49:59.285Z",
+            "delivery_country": "DE",
+            "confirmed": true,
+            "delivered": true,
+            "confirmed_at": "2026-12-27T00:49:57.138Z",
+            "destinations": [],
+            "explicit_destinations": [],
+            "excluded_destinations": [],
+            "browse_delivery": {
+              "source": "BROWSE_DELIVERY_COUNTRY_FILTER",
+              "delivery_country": "DE",
+              "filter": "deliveryCountry:DE",
+              "marketplace": "EBAY_DE",
+              "api_status": 200,
+              "confirmed": true,
+              "confirmed_at": "2026-12-27T00:49:57.138Z",
+              "item_count": 2,
+              "queries": [
+                "52027533501"
+              ],
+              "end_user_context": "affiliateCampaignId=5339245312,contextualLocation=country%3DDE%2Czip%3D10115"
+            },
+            "sources": [
+              {
+                "source": "BROWSE_DELIVERY_COUNTRY_FILTER",
+                "delivery_country": "DE",
+                "filter": "deliveryCountry:DE",
+                "marketplace": "EBAY_DE",
+                "api_status": 200,
+                "confirmed": true,
+                "confirmed_at": "2026-12-27T00:49:57.138Z",
+                "reused": true
+              }
+            ],
+            "status_source": "BROWSE_DELIVERY_COUNTRY_FILTER"
+          },
+          "shipping_destinations_nl": [],
+          "shipping_nl_publishable": false,
+          "shipping_de_publishable": true,
+          "condition": "Neu",
+          "item_url": "https://www.ebay.de/itm/375380945009?_skw=5202+753+3501&hash=item576672a871%3Ag%3ASl4AAeSwwlxoJXql&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+          "affiliate_url": "https://www.ebay.de/itm/375380945009?_skw=5202+753+3501&hash=item576672a871%3Ag%3ASl4AAeSwwlxoJXql&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+          "affiliate_url_de": "https://www.ebay.de/itm/375380945009?_skw=5202+753+3501&hash=item576672a871%3Ag%3ASl4AAeSwwlxoJXql&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+          "itemAffiliateWebUrl": "https://www.ebay.de/itm/375380945009?_skw=5202+753+3501&hash=item576672a871%3Ag%3ASl4AAeSwwlxoJXql&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+          "evidence": {
+            "product": {
+              "match_type": "EXACT_MPN",
+              "corroboration": [
+                {
+                  "source": "LISTING_MPN",
+                  "detail": "5202 753 3501",
+                  "matched": [
+                    "52027533501"
+                  ]
+                }
+              ],
+              "contradictory_part_numbers": []
+            },
+            "shipping": {
+              "checked_at": "2026-12-27T00:49:59.285Z",
+              "delivery_country": "NL",
+              "confirmed": false,
+              "delivered": false,
+              "confirmed_at": null,
+              "destinations": [],
+              "explicit_destinations": [],
+              "excluded_destinations": [],
+              "browse_delivery": null,
+              "sources": [],
+              "status_source": null
+            },
+            "shipping_de": {
+              "checked_at": "2026-12-27T00:49:59.285Z",
+              "delivery_country": "DE",
+              "confirmed": true,
+              "delivered": true,
+              "confirmed_at": "2026-12-27T00:49:57.138Z",
+              "destinations": [],
+              "explicit_destinations": [],
+              "excluded_destinations": [],
+              "browse_delivery": {
+                "source": "BROWSE_DELIVERY_COUNTRY_FILTER",
+                "delivery_country": "DE",
+                "filter": "deliveryCountry:DE",
+                "marketplace": "EBAY_DE",
+                "api_status": 200,
+                "confirmed": true,
+                "confirmed_at": "2026-12-27T00:49:57.138Z",
+                "item_count": 2,
+                "queries": [
+                  "52027533501"
+                ],
+                "end_user_context": "affiliateCampaignId=5339245312,contextualLocation=country%3DDE%2Czip%3D10115"
+              },
+              "sources": [
+                {
+                  "source": "BROWSE_DELIVERY_COUNTRY_FILTER",
+                  "delivery_country": "DE",
+                  "filter": "deliveryCountry:DE",
+                  "marketplace": "EBAY_DE",
+                  "api_status": 200,
+                  "confirmed": true,
+                  "confirmed_at": "2026-12-27T00:49:57.138Z",
+                  "reused": true
+                }
+              ],
+              "status_source": "BROWSE_DELIVERY_COUNTRY_FILTER"
+            },
+            "affiliate": {
+              "campaign_id": "5339245312",
+              "url_source": "itemAffiliateWebUrl"
+            }
+          },
+          "evidence_gaps": [
+            "SHIPPING_TO_NL"
+          ],
+          "checked_at": "2026-12-27T00:49:59.285Z",
+          "validation_confidence": 0.98,
+          "enrichment": "GET_ITEM",
+          "source": "WAVE10P_LIVE_CHECKPOINT"
+        },
+        {
+          "part_number": "52027533501",
+          "marketplace": "EBAY_DE",
+          "marketplaceId": "EBAY_DE",
+          "vendor": "ALL",
+          "decision": "ACCEPT",
+          "status": "ACTIVE",
+          "match_type": "EXACT_MPN",
+          "match_basis": "MPN_EXACT",
+          "item_id": "v1|296685655810|0",
+          "title": "NEU Original Stihl Raste USG HOS Schwenksupport 5202 753 3501",
+          "mpn": "5202 753 3501  52027533501  5202-753-3501",
+          "brand": "Stihl",
+          "manufacturer": "",
+          "gtin": "Nicht zutreffend",
+          "seller_name": "msg-parts",
+          "price": 6.9,
+          "item_price": 6.9,
+          "currency": "EUR",
+          "shipping_cost": 6.25,
+          "shipping_cost_nl": 6.25,
+          "shipping_cost_de": 6.25,
+          "ships_to_nl": true,
+          "ships_to_de": true,
+          "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+          "shipping_status_de": "SHIPS_TO_DE_CONFIRMED",
+          "shipping_destinations_de": [],
+          "shipping_evidence": {
+            "checked_at": "2026-12-27T00:49:59.666Z",
+            "delivery_country": "NL",
+            "confirmed": true,
+            "delivered": true,
+            "confirmed_at": "2026-12-27T00:49:59.045Z",
+            "destinations": [],
+            "explicit_destinations": [],
+            "excluded_destinations": [],
+            "browse_delivery": {
+              "source": "BROWSE_DELIVERY_COUNTRY_FILTER",
+              "delivery_country": "NL",
+              "filter": "deliveryCountry:NL",
+              "marketplace": "EBAY_DE",
+              "api_status": 200,
+              "confirmed": true,
+              "confirmed_at": "2026-12-27T00:49:59.045Z",
+              "item_count": 1,
+              "queries": [
+                "52027533501"
+              ],
+              "end_user_context": "affiliateCampaignId=5339245312,contextualLocation=country%3DNL%2Czip%3D1017AB"
+            },
+            "sources": [
+              {
+                "source": "BROWSE_DELIVERY_COUNTRY_FILTER",
+                "delivery_country": "NL",
+                "filter": "deliveryCountry:NL",
+                "marketplace": "EBAY_DE",
+                "api_status": 200,
+                "confirmed": true,
+                "confirmed_at": "2026-12-27T00:49:59.045Z",
+                "reused": true
+              }
+            ],
+            "status_source": "BROWSE_DELIVERY_COUNTRY_FILTER"
+          },
+          "shipping_evidence_de": {
+            "checked_at": "2026-12-27T00:49:59.666Z",
+            "delivery_country": "DE",
+            "confirmed": true,
+            "delivered": true,
+            "confirmed_at": "2026-12-27T00:49:57.138Z",
+            "destinations": [],
+            "explicit_destinations": [],
+            "excluded_destinations": [],
+            "browse_delivery": {
+              "source": "BROWSE_DELIVERY_COUNTRY_FILTER",
+              "delivery_country": "DE",
+              "filter": "deliveryCountry:DE",
+              "marketplace": "EBAY_DE",
+              "api_status": 200,
+              "confirmed": true,
+              "confirmed_at": "2026-12-27T00:49:57.138Z",
+              "item_count": 2,
+              "queries": [
+                "52027533501"
+              ],
+              "end_user_context": "affiliateCampaignId=5339245312,contextualLocation=country%3DDE%2Czip%3D10115"
+            },
+            "sources": [
+              {
+                "source": "BROWSE_DELIVERY_COUNTRY_FILTER",
+                "delivery_country": "DE",
+                "filter": "deliveryCountry:DE",
+                "marketplace": "EBAY_DE",
+                "api_status": 200,
+                "confirmed": true,
+                "confirmed_at": "2026-12-27T00:49:57.138Z",
+                "reused": true
+              }
+            ],
+            "status_source": "BROWSE_DELIVERY_COUNTRY_FILTER"
+          },
+          "last_shipping_verified_de": "2026-12-27T00:49:57.138Z",
+          "shipping_nl_decision": "SHIPS_TO_NL_CONFIRMED",
+          "shipping_de_decision": "SHIPS_TO_DE_CONFIRMED",
+          "shipping_nl_evidence": {
+            "checked_at": "2026-12-27T00:49:59.666Z",
+            "delivery_country": "NL",
+            "confirmed": true,
+            "delivered": true,
+            "confirmed_at": "2026-12-27T00:49:59.045Z",
+            "destinations": [],
+            "explicit_destinations": [],
+            "excluded_destinations": [],
+            "browse_delivery": {
+              "source": "BROWSE_DELIVERY_COUNTRY_FILTER",
+              "delivery_country": "NL",
+              "filter": "deliveryCountry:NL",
+              "marketplace": "EBAY_DE",
+              "api_status": 200,
+              "confirmed": true,
+              "confirmed_at": "2026-12-27T00:49:59.045Z",
+              "item_count": 1,
+              "queries": [
+                "52027533501"
+              ],
+              "end_user_context": "affiliateCampaignId=5339245312,contextualLocation=country%3DNL%2Czip%3D1017AB"
+            },
+            "sources": [
+              {
+                "source": "BROWSE_DELIVERY_COUNTRY_FILTER",
+                "delivery_country": "NL",
+                "filter": "deliveryCountry:NL",
+                "marketplace": "EBAY_DE",
+                "api_status": 200,
+                "confirmed": true,
+                "confirmed_at": "2026-12-27T00:49:59.045Z",
+                "reused": true
+              }
+            ],
+            "status_source": "BROWSE_DELIVERY_COUNTRY_FILTER"
+          },
+          "shipping_de_evidence": {
+            "checked_at": "2026-12-27T00:49:59.666Z",
+            "delivery_country": "DE",
+            "confirmed": true,
+            "delivered": true,
+            "confirmed_at": "2026-12-27T00:49:57.138Z",
+            "destinations": [],
+            "explicit_destinations": [],
+            "excluded_destinations": [],
+            "browse_delivery": {
+              "source": "BROWSE_DELIVERY_COUNTRY_FILTER",
+              "delivery_country": "DE",
+              "filter": "deliveryCountry:DE",
+              "marketplace": "EBAY_DE",
+              "api_status": 200,
+              "confirmed": true,
+              "confirmed_at": "2026-12-27T00:49:57.138Z",
+              "item_count": 2,
+              "queries": [
+                "52027533501"
+              ],
+              "end_user_context": "affiliateCampaignId=5339245312,contextualLocation=country%3DDE%2Czip%3D10115"
+            },
+            "sources": [
+              {
+                "source": "BROWSE_DELIVERY_COUNTRY_FILTER",
+                "delivery_country": "DE",
+                "filter": "deliveryCountry:DE",
+                "marketplace": "EBAY_DE",
+                "api_status": 200,
+                "confirmed": true,
+                "confirmed_at": "2026-12-27T00:49:57.138Z",
+                "reused": true
+              }
+            ],
+            "status_source": "BROWSE_DELIVERY_COUNTRY_FILTER"
+          },
+          "shipping_destinations_nl": [],
+          "shipping_nl_publishable": true,
+          "shipping_de_publishable": true,
+          "condition": "Neu",
+          "item_url": "https://www.ebay.de/itm/296685655810?_skw=5202+753+3501&hash=item4513d7d702%3Ag%3AIWgAAeSwYTJpczvU&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+          "affiliate_url": "https://www.ebay.de/itm/296685655810?_skw=5202+753+3501&hash=item4513d7d702%3Ag%3AIWgAAeSwYTJpczvU&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+          "affiliate_url_de": "https://www.ebay.de/itm/296685655810?_skw=5202+753+3501&hash=item4513d7d702%3Ag%3AIWgAAeSwYTJpczvU&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+          "itemAffiliateWebUrl": "https://www.ebay.de/itm/296685655810?_skw=5202+753+3501&hash=item4513d7d702%3Ag%3AIWgAAeSwYTJpczvU&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+          "evidence": {
+            "product": {
+              "match_type": "EXACT_MPN",
+              "corroboration": [
+                {
+                  "source": "LISTING_MPN",
+                  "detail": "5202 753 3501  52027533501  5202-753-3501",
+                  "matched": [
+                    "52027533501"
+                  ]
+                }
+              ],
+              "contradictory_part_numbers": []
+            },
+            "shipping": {
+              "checked_at": "2026-12-27T00:49:59.666Z",
+              "delivery_country": "NL",
+              "confirmed": true,
+              "delivered": true,
+              "confirmed_at": "2026-12-27T00:49:59.045Z",
+              "destinations": [],
+              "explicit_destinations": [],
+              "excluded_destinations": [],
+              "browse_delivery": {
+                "source": "BROWSE_DELIVERY_COUNTRY_FILTER",
+                "delivery_country": "NL",
+                "filter": "deliveryCountry:NL",
+                "marketplace": "EBAY_DE",
+                "api_status": 200,
+                "confirmed": true,
+                "confirmed_at": "2026-12-27T00:49:59.045Z",
+                "item_count": 1,
+                "queries": [
+                  "52027533501"
+                ],
+                "end_user_context": "affiliateCampaignId=5339245312,contextualLocation=country%3DNL%2Czip%3D1017AB"
+              },
+              "sources": [
+                {
+                  "source": "BROWSE_DELIVERY_COUNTRY_FILTER",
+                  "delivery_country": "NL",
+                  "filter": "deliveryCountry:NL",
+                  "marketplace": "EBAY_DE",
+                  "api_status": 200,
+                  "confirmed": true,
+                  "confirmed_at": "2026-12-27T00:49:59.045Z",
+                  "reused": true
+                }
+              ],
+              "status_source": "BROWSE_DELIVERY_COUNTRY_FILTER"
+            },
+            "shipping_de": {
+              "checked_at": "2026-12-27T00:49:59.666Z",
+              "delivery_country": "DE",
+              "confirmed": true,
+              "delivered": true,
+              "confirmed_at": "2026-12-27T00:49:57.138Z",
+              "destinations": [],
+              "explicit_destinations": [],
+              "excluded_destinations": [],
+              "browse_delivery": {
+                "source": "BROWSE_DELIVERY_COUNTRY_FILTER",
+                "delivery_country": "DE",
+                "filter": "deliveryCountry:DE",
+                "marketplace": "EBAY_DE",
+                "api_status": 200,
+                "confirmed": true,
+                "confirmed_at": "2026-12-27T00:49:57.138Z",
+                "item_count": 2,
+                "queries": [
+                  "52027533501"
+                ],
+                "end_user_context": "affiliateCampaignId=5339245312,contextualLocation=country%3DDE%2Czip%3D10115"
+              },
+              "sources": [
+                {
+                  "source": "BROWSE_DELIVERY_COUNTRY_FILTER",
+                  "delivery_country": "DE",
+                  "filter": "deliveryCountry:DE",
+                  "marketplace": "EBAY_DE",
+                  "api_status": 200,
+                  "confirmed": true,
+                  "confirmed_at": "2026-12-27T00:49:57.138Z",
+                  "reused": true
+                }
+              ],
+              "status_source": "BROWSE_DELIVERY_COUNTRY_FILTER"
+            },
+            "affiliate": {
+              "campaign_id": "5339245312",
+              "url_source": "itemAffiliateWebUrl"
+            }
+          },
+          "evidence_gaps": [],
+          "checked_at": "2026-12-27T00:49:59.666Z",
+          "validation_confidence": 0.98,
+          "enrichment": "GET_ITEM",
+          "source": "WAVE10P_LIVE_CHECKPOINT"
+        }
+      ],
+      "review_candidates": [],
+      "rejected_count": 0,
+      "errors": []
+    },
+    {
+      "part_number": "52027534001",
+      "group": "SERIAL4_P1_ROTATION",
+      "missing_markets": [
+        "nl",
+        "de"
+      ],
+      "status": "ACCEPT",
+      "complete": true,
+      "api_calls": 10,
+      "search_calls": 8,
+      "get_item_calls": 2,
+      "raw_results": 2,
+      "evidence_enriched": 2,
+      "evidence_reused": 0,
+      "active_candidates": [
+        {
+          "part_number": "52027534001",
+          "marketplace": "EBAY_DE",
+          "marketplaceId": "EBAY_DE",
+          "vendor": "ALL",
+          "decision": "ACCEPT",
+          "status": "ACTIVE",
+          "match_type": "EXACT_MPN",
+          "match_basis": "MPN_EXACT",
+          "item_id": "v1|165686761136|0",
+          "title": "Stihl Ersatzteil Hebel 5202-753-4001",
+          "mpn": "5202-753-4001",
+          "brand": "STIHL",
+          "manufacturer": "",
+          "gtin": "795711641863",
+          "seller_name": "hamohg",
+          "price": 24.9,
+          "item_price": 24.9,
+          "currency": "EUR",
+          "shipping_cost": 0,
+          "shipping_cost_nl": null,
+          "shipping_cost_de": 0,
+          "ships_to_nl": false,
+          "ships_to_de": true,
+          "shipping_status": "SHIPPING_UNKNOWN",
+          "shipping_status_de": "SHIPS_TO_DE_CONFIRMED",
+          "shipping_destinations_de": [],
+          "shipping_evidence": {
+            "checked_at": "2026-12-27T00:50:07.550Z",
+            "delivery_country": "NL",
+            "confirmed": false,
+            "delivered": false,
+            "confirmed_at": null,
+            "destinations": [],
+            "explicit_destinations": [],
+            "excluded_destinations": [],
+            "browse_delivery": null,
+            "sources": [],
+            "status_source": null
+          },
+          "shipping_evidence_de": {
+            "checked_at": "2026-12-27T00:50:07.550Z",
+            "delivery_country": "DE",
+            "confirmed": true,
+            "delivered": true,
+            "confirmed_at": "2026-12-27T00:50:04.206Z",
+            "destinations": [],
+            "explicit_destinations": [],
+            "excluded_destinations": [],
+            "browse_delivery": {
+              "source": "BROWSE_DELIVERY_COUNTRY_FILTER",
+              "delivery_country": "DE",
+              "filter": "deliveryCountry:DE",
+              "marketplace": "EBAY_DE",
+              "api_status": 200,
+              "confirmed": true,
+              "confirmed_at": "2026-12-27T00:50:04.206Z",
+              "item_count": 2,
+              "queries": [
+                "5202 753 4001"
+              ],
+              "end_user_context": "affiliateCampaignId=5339245312,contextualLocation=country%3DDE%2Czip%3D10115"
+            },
+            "sources": [
+              {
+                "source": "BROWSE_DELIVERY_COUNTRY_FILTER",
+                "delivery_country": "DE",
+                "filter": "deliveryCountry:DE",
+                "marketplace": "EBAY_DE",
+                "api_status": 200,
+                "confirmed": true,
+                "confirmed_at": "2026-12-27T00:50:04.206Z",
+                "reused": true
+              }
+            ],
+            "status_source": "BROWSE_DELIVERY_COUNTRY_FILTER"
+          },
+          "last_shipping_verified_de": "2026-12-27T00:50:04.206Z",
+          "shipping_nl_decision": "SHIPPING_UNKNOWN",
+          "shipping_de_decision": "SHIPS_TO_DE_CONFIRMED",
+          "shipping_nl_evidence": {
+            "checked_at": "2026-12-27T00:50:07.550Z",
+            "delivery_country": "NL",
+            "confirmed": false,
+            "delivered": false,
+            "confirmed_at": null,
+            "destinations": [],
+            "explicit_destinations": [],
+            "excluded_destinations": [],
+            "browse_delivery": null,
+            "sources": [],
+            "status_source": null
+          },
+          "shipping_de_evidence": {
+            "checked_at": "2026-12-27T00:50:07.550Z",
+            "delivery_country": "DE",
+            "confirmed": true,
+            "delivered": true,
+            "confirmed_at": "2026-12-27T00:50:04.206Z",
+            "destinations": [],
+            "explicit_destinations": [],
+            "excluded_destinations": [],
+            "browse_delivery": {
+              "source": "BROWSE_DELIVERY_COUNTRY_FILTER",
+              "delivery_country": "DE",
+              "filter": "deliveryCountry:DE",
+              "marketplace": "EBAY_DE",
+              "api_status": 200,
+              "confirmed": true,
+              "confirmed_at": "2026-12-27T00:50:04.206Z",
+              "item_count": 2,
+              "queries": [
+                "5202 753 4001"
+              ],
+              "end_user_context": "affiliateCampaignId=5339245312,contextualLocation=country%3DDE%2Czip%3D10115"
+            },
+            "sources": [
+              {
+                "source": "BROWSE_DELIVERY_COUNTRY_FILTER",
+                "delivery_country": "DE",
+                "filter": "deliveryCountry:DE",
+                "marketplace": "EBAY_DE",
+                "api_status": 200,
+                "confirmed": true,
+                "confirmed_at": "2026-12-27T00:50:04.206Z",
+                "reused": true
+              }
+            ],
+            "status_source": "BROWSE_DELIVERY_COUNTRY_FILTER"
+          },
+          "shipping_destinations_nl": [],
+          "shipping_nl_publishable": false,
+          "shipping_de_publishable": true,
+          "condition": "Neu",
+          "item_url": "https://www.ebay.de/itm/165686761136?_skw=5202+753+4001&hash=item2693b356b0%3Ag%3AygIAAOSwzqJjKu7k&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+          "affiliate_url": "https://www.ebay.de/itm/165686761136?_skw=5202+753+4001&hash=item2693b356b0%3Ag%3AygIAAOSwzqJjKu7k&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+          "affiliate_url_de": "https://www.ebay.de/itm/165686761136?_skw=5202+753+4001&hash=item2693b356b0%3Ag%3AygIAAOSwzqJjKu7k&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+          "itemAffiliateWebUrl": "https://www.ebay.de/itm/165686761136?_skw=5202+753+4001&hash=item2693b356b0%3Ag%3AygIAAOSwzqJjKu7k&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+          "evidence": {
+            "product": {
+              "match_type": "EXACT_MPN",
+              "corroboration": [
+                {
+                  "source": "LISTING_MPN",
+                  "detail": "5202-753-4001",
+                  "matched": [
+                    "52027534001"
+                  ]
+                }
+              ],
+              "contradictory_part_numbers": []
+            },
+            "shipping": {
+              "checked_at": "2026-12-27T00:50:07.550Z",
+              "delivery_country": "NL",
+              "confirmed": false,
+              "delivered": false,
+              "confirmed_at": null,
+              "destinations": [],
+              "explicit_destinations": [],
+              "excluded_destinations": [],
+              "browse_delivery": null,
+              "sources": [],
+              "status_source": null
+            },
+            "shipping_de": {
+              "checked_at": "2026-12-27T00:50:07.550Z",
+              "delivery_country": "DE",
+              "confirmed": true,
+              "delivered": true,
+              "confirmed_at": "2026-12-27T00:50:04.206Z",
+              "destinations": [],
+              "explicit_destinations": [],
+              "excluded_destinations": [],
+              "browse_delivery": {
+                "source": "BROWSE_DELIVERY_COUNTRY_FILTER",
+                "delivery_country": "DE",
+                "filter": "deliveryCountry:DE",
+                "marketplace": "EBAY_DE",
+                "api_status": 200,
+                "confirmed": true,
+                "confirmed_at": "2026-12-27T00:50:04.206Z",
+                "item_count": 2,
+                "queries": [
+                  "5202 753 4001"
+                ],
+                "end_user_context": "affiliateCampaignId=5339245312,contextualLocation=country%3DDE%2Czip%3D10115"
+              },
+              "sources": [
+                {
+                  "source": "BROWSE_DELIVERY_COUNTRY_FILTER",
+                  "delivery_country": "DE",
+                  "filter": "deliveryCountry:DE",
+                  "marketplace": "EBAY_DE",
+                  "api_status": 200,
+                  "confirmed": true,
+                  "confirmed_at": "2026-12-27T00:50:04.206Z",
+                  "reused": true
+                }
+              ],
+              "status_source": "BROWSE_DELIVERY_COUNTRY_FILTER"
+            },
+            "affiliate": {
+              "campaign_id": "5339245312",
+              "url_source": "itemAffiliateWebUrl"
+            }
+          },
+          "evidence_gaps": [
+            "SHIPPING_TO_NL"
+          ],
+          "checked_at": "2026-12-27T00:50:07.550Z",
+          "validation_confidence": 0.98,
+          "enrichment": "GET_ITEM",
+          "source": "WAVE10P_LIVE_CHECKPOINT"
+        },
+        {
+          "part_number": "52027534001",
+          "marketplace": "EBAY_DE",
+          "marketplaceId": "EBAY_DE",
+          "vendor": "ALL",
+          "decision": "ACCEPT",
+          "status": "ACTIVE",
+          "match_type": "EXACT_MPN",
+          "match_basis": "MPN_EXACT",
+          "item_id": "v1|357034607568|0",
+          "title": "Stihl HEBEL  | 5202 753 4001 | 795711641863",
+          "mpn": "5202 753 4001",
+          "brand": "Stihl",
+          "manufacturer": "",
+          "gtin": "795711641863",
+          "seller_name": "kubtec-performance*",
+          "price": 27.04,
+          "item_price": 27.04,
+          "currency": "EUR",
+          "shipping_cost": 5.9,
+          "shipping_cost_nl": null,
+          "shipping_cost_de": 5.9,
+          "ships_to_nl": false,
+          "ships_to_de": true,
+          "shipping_status": "SHIPPING_UNKNOWN",
+          "shipping_status_de": "SHIPS_TO_DE_CONFIRMED",
+          "shipping_destinations_de": [],
+          "shipping_evidence": {
+            "checked_at": "2026-12-27T00:50:07.878Z",
+            "delivery_country": "NL",
+            "confirmed": false,
+            "delivered": false,
+            "confirmed_at": null,
+            "destinations": [],
+            "explicit_destinations": [],
+            "excluded_destinations": [],
+            "browse_delivery": null,
+            "sources": [],
+            "status_source": null
+          },
+          "shipping_evidence_de": {
+            "checked_at": "2026-12-27T00:50:07.878Z",
+            "delivery_country": "DE",
+            "confirmed": true,
+            "delivered": true,
+            "confirmed_at": "2026-12-27T00:50:04.206Z",
+            "destinations": [],
+            "explicit_destinations": [],
+            "excluded_destinations": [],
+            "browse_delivery": {
+              "source": "BROWSE_DELIVERY_COUNTRY_FILTER",
+              "delivery_country": "DE",
+              "filter": "deliveryCountry:DE",
+              "marketplace": "EBAY_DE",
+              "api_status": 200,
+              "confirmed": true,
+              "confirmed_at": "2026-12-27T00:50:04.206Z",
+              "item_count": 2,
+              "queries": [
+                "5202 753 4001"
+              ],
+              "end_user_context": "affiliateCampaignId=5339245312,contextualLocation=country%3DDE%2Czip%3D10115"
+            },
+            "sources": [
+              {
+                "source": "BROWSE_DELIVERY_COUNTRY_FILTER",
+                "delivery_country": "DE",
+                "filter": "deliveryCountry:DE",
+                "marketplace": "EBAY_DE",
+                "api_status": 200,
+                "confirmed": true,
+                "confirmed_at": "2026-12-27T00:50:04.206Z",
+                "reused": true
+              }
+            ],
+            "status_source": "BROWSE_DELIVERY_COUNTRY_FILTER"
+          },
+          "last_shipping_verified_de": "2026-12-27T00:50:04.206Z",
+          "shipping_nl_decision": "SHIPPING_UNKNOWN",
+          "shipping_de_decision": "SHIPS_TO_DE_CONFIRMED",
+          "shipping_nl_evidence": {
+            "checked_at": "2026-12-27T00:50:07.878Z",
+            "delivery_country": "NL",
+            "confirmed": false,
+            "delivered": false,
+            "confirmed_at": null,
+            "destinations": [],
+            "explicit_destinations": [],
+            "excluded_destinations": [],
+            "browse_delivery": null,
+            "sources": [],
+            "status_source": null
+          },
+          "shipping_de_evidence": {
+            "checked_at": "2026-12-27T00:50:07.878Z",
+            "delivery_country": "DE",
+            "confirmed": true,
+            "delivered": true,
+            "confirmed_at": "2026-12-27T00:50:04.206Z",
+            "destinations": [],
+            "explicit_destinations": [],
+            "excluded_destinations": [],
+            "browse_delivery": {
+              "source": "BROWSE_DELIVERY_COUNTRY_FILTER",
+              "delivery_country": "DE",
+              "filter": "deliveryCountry:DE",
+              "marketplace": "EBAY_DE",
+              "api_status": 200,
+              "confirmed": true,
+              "confirmed_at": "2026-12-27T00:50:04.206Z",
+              "item_count": 2,
+              "queries": [
+                "5202 753 4001"
+              ],
+              "end_user_context": "affiliateCampaignId=5339245312,contextualLocation=country%3DDE%2Czip%3D10115"
+            },
+            "sources": [
+              {
+                "source": "BROWSE_DELIVERY_COUNTRY_FILTER",
+                "delivery_country": "DE",
+                "filter": "deliveryCountry:DE",
+                "marketplace": "EBAY_DE",
+                "api_status": 200,
+                "confirmed": true,
+                "confirmed_at": "2026-12-27T00:50:04.206Z",
+                "reused": true
+              }
+            ],
+            "status_source": "BROWSE_DELIVERY_COUNTRY_FILTER"
+          },
+          "shipping_destinations_nl": [],
+          "shipping_nl_publishable": false,
+          "shipping_de_publishable": true,
+          "condition": "Neu",
+          "item_url": "https://www.ebay.de/itm/357034607568?_skw=5202+753+4001&hash=item5320ebc3d0%3Ag%3AiiwAAeSw0uVoQJle&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+          "affiliate_url": "https://www.ebay.de/itm/357034607568?_skw=5202+753+4001&hash=item5320ebc3d0%3Ag%3AiiwAAeSw0uVoQJle&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+          "affiliate_url_de": "https://www.ebay.de/itm/357034607568?_skw=5202+753+4001&hash=item5320ebc3d0%3Ag%3AiiwAAeSw0uVoQJle&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+          "itemAffiliateWebUrl": "https://www.ebay.de/itm/357034607568?_skw=5202+753+4001&hash=item5320ebc3d0%3Ag%3AiiwAAeSw0uVoQJle&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+          "evidence": {
+            "product": {
+              "match_type": "EXACT_MPN",
+              "corroboration": [
+                {
+                  "source": "LISTING_MPN",
+                  "detail": "5202 753 4001",
+                  "matched": [
+                    "52027534001"
+                  ]
+                }
+              ],
+              "contradictory_part_numbers": []
+            },
+            "shipping": {
+              "checked_at": "2026-12-27T00:50:07.878Z",
+              "delivery_country": "NL",
+              "confirmed": false,
+              "delivered": false,
+              "confirmed_at": null,
+              "destinations": [],
+              "explicit_destinations": [],
+              "excluded_destinations": [],
+              "browse_delivery": null,
+              "sources": [],
+              "status_source": null
+            },
+            "shipping_de": {
+              "checked_at": "2026-12-27T00:50:07.878Z",
+              "delivery_country": "DE",
+              "confirmed": true,
+              "delivered": true,
+              "confirmed_at": "2026-12-27T00:50:04.206Z",
+              "destinations": [],
+              "explicit_destinations": [],
+              "excluded_destinations": [],
+              "browse_delivery": {
+                "source": "BROWSE_DELIVERY_COUNTRY_FILTER",
+                "delivery_country": "DE",
+                "filter": "deliveryCountry:DE",
+                "marketplace": "EBAY_DE",
+                "api_status": 200,
+                "confirmed": true,
+                "confirmed_at": "2026-12-27T00:50:04.206Z",
+                "item_count": 2,
+                "queries": [
+                  "5202 753 4001"
+                ],
+                "end_user_context": "affiliateCampaignId=5339245312,contextualLocation=country%3DDE%2Czip%3D10115"
+              },
+              "sources": [
+                {
+                  "source": "BROWSE_DELIVERY_COUNTRY_FILTER",
+                  "delivery_country": "DE",
+                  "filter": "deliveryCountry:DE",
+                  "marketplace": "EBAY_DE",
+                  "api_status": 200,
+                  "confirmed": true,
+                  "confirmed_at": "2026-12-27T00:50:04.206Z",
+                  "reused": true
+                }
+              ],
+              "status_source": "BROWSE_DELIVERY_COUNTRY_FILTER"
+            },
+            "affiliate": {
+              "campaign_id": "5339245312",
+              "url_source": "itemAffiliateWebUrl"
+            }
+          },
+          "evidence_gaps": [
+            "SHIPPING_TO_NL"
+          ],
+          "checked_at": "2026-12-27T00:50:07.878Z",
+          "validation_confidence": 0.98,
+          "enrichment": "GET_ITEM",
+          "source": "WAVE10P_LIVE_CHECKPOINT"
+        }
+      ],
+      "review_candidates": [],
+      "rejected_count": 0,
+      "errors": []
+    },
+    {
+      "part_number": "52037570600",
+      "group": "SERIAL4_P1_ROTATION",
+      "missing_markets": [
+        "nl",
+        "de"
+      ],
+      "status": "NO_LISTING_FOUND",
+      "complete": true,
+      "api_calls": 8,
+      "search_calls": 8,
+      "get_item_calls": 0,
+      "raw_results": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "active_candidates": [],
+      "review_candidates": [],
+      "rejected_count": 0,
+      "errors": []
+    },
+    {
+      "part_number": "52037578900",
+      "group": "SERIAL4_P1_ROTATION",
+      "missing_markets": [
+        "nl",
+        "de"
+      ],
+      "status": "ACCEPT",
+      "complete": true,
+      "api_calls": 9,
+      "search_calls": 8,
+      "get_item_calls": 1,
+      "raw_results": 4,
+      "evidence_enriched": 1,
+      "evidence_reused": 0,
+      "active_candidates": [
+        {
+          "part_number": "52037578900",
+          "marketplace": "EBAY_DE",
+          "marketplaceId": "EBAY_DE",
+          "vendor": "ALL",
+          "decision": "ACCEPT",
+          "status": "ACTIVE",
+          "match_type": "EXACT_MPN",
+          "match_basis": "MPN_EXACT",
+          "item_id": "v1|305776750073|0",
+          "title": "NEU Original Stihl USG HOS Schutzscheibe 5203 757 8900",
+          "mpn": "5203 757 8900  52037578900  5203-757-8900",
+          "brand": "Stihl",
+          "manufacturer": "",
+          "gtin": "Nicht zutreffend",
+          "seller_name": "msg-parts",
+          "price": 13.95,
+          "item_price": 13.95,
+          "currency": "EUR",
+          "shipping_cost": 6.25,
+          "shipping_cost_nl": 6.25,
+          "shipping_cost_de": 6.25,
+          "ships_to_nl": true,
+          "ships_to_de": true,
+          "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+          "shipping_status_de": "SHIPS_TO_DE_CONFIRMED",
+          "shipping_destinations_de": [],
+          "shipping_evidence": {
+            "checked_at": "2026-12-27T00:50:23.717Z",
+            "delivery_country": "NL",
+            "confirmed": true,
+            "delivered": true,
+            "confirmed_at": "2026-12-27T00:50:23.384Z",
+            "destinations": [],
+            "explicit_destinations": [],
+            "excluded_destinations": [],
+            "browse_delivery": {
+              "source": "BROWSE_DELIVERY_COUNTRY_FILTER",
+              "delivery_country": "NL",
+              "filter": "deliveryCountry:NL",
+              "marketplace": "EBAY_DE",
+              "api_status": 200,
+              "confirmed": true,
+              "confirmed_at": "2026-12-27T00:50:23.384Z",
+              "item_count": 1,
+              "queries": [
+                "52037578900"
+              ],
+              "end_user_context": "affiliateCampaignId=5339245312,contextualLocation=country%3DNL%2Czip%3D1017AB"
+            },
+            "sources": [
+              {
+                "source": "BROWSE_DELIVERY_COUNTRY_FILTER",
+                "delivery_country": "NL",
+                "filter": "deliveryCountry:NL",
+                "marketplace": "EBAY_DE",
+                "api_status": 200,
+                "confirmed": true,
+                "confirmed_at": "2026-12-27T00:50:23.384Z",
+                "reused": true
+              }
+            ],
+            "status_source": "BROWSE_DELIVERY_COUNTRY_FILTER"
+          },
+          "shipping_evidence_de": {
+            "checked_at": "2026-12-27T00:50:23.717Z",
+            "delivery_country": "DE",
+            "confirmed": true,
+            "delivered": true,
+            "confirmed_at": "2026-12-27T00:50:21.331Z",
+            "destinations": [],
+            "explicit_destinations": [],
+            "excluded_destinations": [],
+            "browse_delivery": {
+              "source": "BROWSE_DELIVERY_COUNTRY_FILTER",
+              "delivery_country": "DE",
+              "filter": "deliveryCountry:DE",
+              "marketplace": "EBAY_DE",
+              "api_status": 200,
+              "confirmed": true,
+              "confirmed_at": "2026-12-27T00:50:21.331Z",
+              "item_count": 1,
+              "queries": [
+                "52037578900"
+              ],
+              "end_user_context": "affiliateCampaignId=5339245312,contextualLocation=country%3DDE%2Czip%3D10115"
+            },
+            "sources": [
+              {
+                "source": "BROWSE_DELIVERY_COUNTRY_FILTER",
+                "delivery_country": "DE",
+                "filter": "deliveryCountry:DE",
+                "marketplace": "EBAY_DE",
+                "api_status": 200,
+                "confirmed": true,
+                "confirmed_at": "2026-12-27T00:50:21.331Z",
+                "reused": true
+              }
+            ],
+            "status_source": "BROWSE_DELIVERY_COUNTRY_FILTER"
+          },
+          "last_shipping_verified_de": "2026-12-27T00:50:21.331Z",
+          "shipping_nl_decision": "SHIPS_TO_NL_CONFIRMED",
+          "shipping_de_decision": "SHIPS_TO_DE_CONFIRMED",
+          "shipping_nl_evidence": {
+            "checked_at": "2026-12-27T00:50:23.717Z",
+            "delivery_country": "NL",
+            "confirmed": true,
+            "delivered": true,
+            "confirmed_at": "2026-12-27T00:50:23.384Z",
+            "destinations": [],
+            "explicit_destinations": [],
+            "excluded_destinations": [],
+            "browse_delivery": {
+              "source": "BROWSE_DELIVERY_COUNTRY_FILTER",
+              "delivery_country": "NL",
+              "filter": "deliveryCountry:NL",
+              "marketplace": "EBAY_DE",
+              "api_status": 200,
+              "confirmed": true,
+              "confirmed_at": "2026-12-27T00:50:23.384Z",
+              "item_count": 1,
+              "queries": [
+                "52037578900"
+              ],
+              "end_user_context": "affiliateCampaignId=5339245312,contextualLocation=country%3DNL%2Czip%3D1017AB"
+            },
+            "sources": [
+              {
+                "source": "BROWSE_DELIVERY_COUNTRY_FILTER",
+                "delivery_country": "NL",
+                "filter": "deliveryCountry:NL",
+                "marketplace": "EBAY_DE",
+                "api_status": 200,
+                "confirmed": true,
+                "confirmed_at": "2026-12-27T00:50:23.384Z",
+                "reused": true
+              }
+            ],
+            "status_source": "BROWSE_DELIVERY_COUNTRY_FILTER"
+          },
+          "shipping_de_evidence": {
+            "checked_at": "2026-12-27T00:50:23.717Z",
+            "delivery_country": "DE",
+            "confirmed": true,
+            "delivered": true,
+            "confirmed_at": "2026-12-27T00:50:21.331Z",
+            "destinations": [],
+            "explicit_destinations": [],
+            "excluded_destinations": [],
+            "browse_delivery": {
+              "source": "BROWSE_DELIVERY_COUNTRY_FILTER",
+              "delivery_country": "DE",
+              "filter": "deliveryCountry:DE",
+              "marketplace": "EBAY_DE",
+              "api_status": 200,
+              "confirmed": true,
+              "confirmed_at": "2026-12-27T00:50:21.331Z",
+              "item_count": 1,
+              "queries": [
+                "52037578900"
+              ],
+              "end_user_context": "affiliateCampaignId=5339245312,contextualLocation=country%3DDE%2Czip%3D10115"
+            },
+            "sources": [
+              {
+                "source": "BROWSE_DELIVERY_COUNTRY_FILTER",
+                "delivery_country": "DE",
+                "filter": "deliveryCountry:DE",
+                "marketplace": "EBAY_DE",
+                "api_status": 200,
+                "confirmed": true,
+                "confirmed_at": "2026-12-27T00:50:21.331Z",
+                "reused": true
+              }
+            ],
+            "status_source": "BROWSE_DELIVERY_COUNTRY_FILTER"
+          },
+          "shipping_destinations_nl": [],
+          "shipping_nl_publishable": true,
+          "shipping_de_publishable": true,
+          "condition": "Neu",
+          "item_url": "https://www.ebay.de/itm/305776750073?_skw=5203+757+8900&hash=item4731b6edf9%3Ag%3AmI8AAeSwSSBpw6co&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+          "affiliate_url": "https://www.ebay.de/itm/305776750073?_skw=5203+757+8900&hash=item4731b6edf9%3Ag%3AmI8AAeSwSSBpw6co&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+          "affiliate_url_de": "https://www.ebay.de/itm/305776750073?_skw=5203+757+8900&hash=item4731b6edf9%3Ag%3AmI8AAeSwSSBpw6co&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+          "itemAffiliateWebUrl": "https://www.ebay.de/itm/305776750073?_skw=5203+757+8900&hash=item4731b6edf9%3Ag%3AmI8AAeSwSSBpw6co&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+          "evidence": {
+            "product": {
+              "match_type": "EXACT_MPN",
+              "corroboration": [
+                {
+                  "source": "LISTING_MPN",
+                  "detail": "5203 757 8900  52037578900  5203-757-8900",
+                  "matched": [
+                    "52037578900"
+                  ]
+                }
+              ],
+              "contradictory_part_numbers": []
+            },
+            "shipping": {
+              "checked_at": "2026-12-27T00:50:23.717Z",
+              "delivery_country": "NL",
+              "confirmed": true,
+              "delivered": true,
+              "confirmed_at": "2026-12-27T00:50:23.384Z",
+              "destinations": [],
+              "explicit_destinations": [],
+              "excluded_destinations": [],
+              "browse_delivery": {
+                "source": "BROWSE_DELIVERY_COUNTRY_FILTER",
+                "delivery_country": "NL",
+                "filter": "deliveryCountry:NL",
+                "marketplace": "EBAY_DE",
+                "api_status": 200,
+                "confirmed": true,
+                "confirmed_at": "2026-12-27T00:50:23.384Z",
+                "item_count": 1,
+                "queries": [
+                  "52037578900"
+                ],
+                "end_user_context": "affiliateCampaignId=5339245312,contextualLocation=country%3DNL%2Czip%3D1017AB"
+              },
+              "sources": [
+                {
+                  "source": "BROWSE_DELIVERY_COUNTRY_FILTER",
+                  "delivery_country": "NL",
+                  "filter": "deliveryCountry:NL",
+                  "marketplace": "EBAY_DE",
+                  "api_status": 200,
+                  "confirmed": true,
+                  "confirmed_at": "2026-12-27T00:50:23.384Z",
+                  "reused": true
+                }
+              ],
+              "status_source": "BROWSE_DELIVERY_COUNTRY_FILTER"
+            },
+            "shipping_de": {
+              "checked_at": "2026-12-27T00:50:23.717Z",
+              "delivery_country": "DE",
+              "confirmed": true,
+              "delivered": true,
+              "confirmed_at": "2026-12-27T00:50:21.331Z",
+              "destinations": [],
+              "explicit_destinations": [],
+              "excluded_destinations": [],
+              "browse_delivery": {
+                "source": "BROWSE_DELIVERY_COUNTRY_FILTER",
+                "delivery_country": "DE",
+                "filter": "deliveryCountry:DE",
+                "marketplace": "EBAY_DE",
+                "api_status": 200,
+                "confirmed": true,
+                "confirmed_at": "2026-12-27T00:50:21.331Z",
+                "item_count": 1,
+                "queries": [
+                  "52037578900"
+                ],
+                "end_user_context": "affiliateCampaignId=5339245312,contextualLocation=country%3DDE%2Czip%3D10115"
+              },
+              "sources": [
+                {
+                  "source": "BROWSE_DELIVERY_COUNTRY_FILTER",
+                  "delivery_country": "DE",
+                  "filter": "deliveryCountry:DE",
+                  "marketplace": "EBAY_DE",
+                  "api_status": 200,
+                  "confirmed": true,
+                  "confirmed_at": "2026-12-27T00:50:21.331Z",
+                  "reused": true
+                }
+              ],
+              "status_source": "BROWSE_DELIVERY_COUNTRY_FILTER"
+            },
+            "affiliate": {
+              "campaign_id": "5339245312",
+              "url_source": "itemAffiliateWebUrl"
+            }
+          },
+          "evidence_gaps": [],
+          "checked_at": "2026-12-27T00:50:23.717Z",
+          "validation_confidence": 0.98,
+          "enrichment": "GET_ITEM",
+          "source": "WAVE10P_LIVE_CHECKPOINT"
+        }
+      ],
+      "review_candidates": [],
+      "rejected_count": 0,
+      "errors": []
+    },
+    {
+      "part_number": "52037579410",
+      "group": "SERIAL4_P1_ROTATION",
+      "missing_markets": [
+        "nl",
+        "de"
+      ],
+      "status": "NO_LISTING_FOUND",
+      "complete": true,
+      "api_calls": 8,
+      "search_calls": 8,
+      "get_item_calls": 0,
+      "raw_results": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "active_candidates": [],
+      "review_candidates": [],
+      "rejected_count": 0,
+      "errors": []
+    }
+  ]
+}

@@ -51,6 +51,20 @@ export const DEFAULT_COVERAGE_COOLDOWN_DAYS = 3;
 export const NO_BUY_LINK_MAX_QUERIES_PER_MARKET = 2;
 export const NO_BUY_LINK_MARKET_ORDER = Object.freeze(['DE', 'NL']);
 export const SERIAL4_PRIORITY_RESERVE_SHARE = 0.12;
+// Wave 10P: the reserve is defined on the 250-slot priority window and is
+// spread over the first part of that window, so a measured NO_BUY_LINK budget
+// actually reaches the reserved SERIAL-4 parts. The anchor makes the daily
+// rotation deterministic; step 1 is the first run after the 26-12 baseline.
+export const SERIAL4_PRIORITY_WINDOW_SIZE = 250;
+export const SERIAL4_PRIORITY_SPREAD_FACTOR = 4;
+export const SERIAL4_ROTATION_ANCHOR_UTC = '2026-12-26T00:00:00.000Z';
+export function computeSerial4RotationStep(now = Date.now()) {
+  const anchor = Date.parse(SERIAL4_ROTATION_ANCHOR_UTC);
+  const dayMs = 24 * 60 * 60 * 1000;
+  const t = Number(now);
+  if (!Number.isFinite(t)) return 0;
+  return Math.max(0, Math.floor((t - anchor) / dayMs));
+}
 
 // Names that identify maintenance or wear parts. Fitment section names alone
 // miss parts such as "Onderhoudsset 36" or "Mes" that live in another section.
@@ -226,7 +240,7 @@ export function commercialPartRank(part, meta = {}) {
     .filter(Boolean)
     .join(' ');
   const maintenanceName = meta.maintenance_wear === true || isMaintenanceOrWearName(nameText);
-  const isMaintenance = meta.maintenance === true || maintenanceName || sections.some(s => /maintenance|service|filter|chain|lubric|oil/i.test(String(s)));
+  const isMaintenance = meta.maintenance === true || meta.maintenance_proven_priority === true || maintenanceName || sections.some(s => /maintenance|service|filter|chain|lubric|oil/i.test(String(s)));
   const isRepair = meta.repair === true || sections.some(s => /repair|engine|piston|carburetor|ignition|clutch|starter|handle|housing/i.test(String(s)));
   const impressions = Math.max(0, Number(meta.gsc_impressions) || 0);
   const userDemand = Math.max(0, Number(meta.user_demand_score) || 0);
@@ -235,12 +249,14 @@ export function commercialPartRank(part, meta = {}) {
   // buy link first, then maintenance/wear first links, then GSC model reach.
   const demandTier = exactPartDemand ? 0 : (isMaintenance ? 1 : (hasGsc ? 2 : 3));
   const serial4Priority = meta.serial4_verified_priority === true;
+  const maintenanceProven = meta.maintenance_proven_priority === true;
   const workstockRank = Number(meta.gsc_workstock_rank);
   return {
     demand_tier: demandTier,
     impressions: -impressions,
     user_demand: -userDemand,
     serial4_rank: serial4Priority ? 0 : 1,
+    maintenance_proven_rank: maintenanceProven ? 0 : 1,
     maintenance_rank: isMaintenance ? 0 : 1,
     workstock_rank: Number.isFinite(workstockRank) && workstockRank > 0 ? workstockRank : 999999,
     gsc: hasGsc ? 0 : 1,
@@ -256,6 +272,7 @@ function compareRank(a, b) {
     || (a.rank.impressions - b.rank.impressions)
     || (a.rank.user_demand - b.rank.user_demand)
     || (a.rank.serial4_rank - b.rank.serial4_rank)
+    || (a.rank.maintenance_proven_rank - b.rank.maintenance_proven_rank)
     || (a.rank.maintenance_rank - b.rank.maintenance_rank)
     || (a.rank.workstock_rank - b.rank.workstock_rank)
     || (a.rank.gsc - b.rank.gsc)
@@ -280,7 +297,7 @@ function infoForPart(pn, partMeta) {
     gsc_checkpoint: meta.gsc_checkpoint || null,
     untried_queries: Array.isArray(meta.untried_queries) ? meta.untried_queries : [],
     user_demand_score: Math.max(0, Number(meta.user_demand_score) || 0),
-    maintenance: meta.maintenance === true,
+    maintenance: meta.maintenance === true || meta.maintenance_proven_priority === true,
     maintenance_wear: meta.maintenance_wear === true || isMaintenanceOrWearName(meta.part_names || [meta.part_name, meta.part_name_normalized, meta.part_name_de, meta.part_name_raw].filter(Boolean).join(' ')),
     repair: meta.repair === true,
     part_names: meta.part_names || '',
@@ -291,7 +308,9 @@ function infoForPart(pn, partMeta) {
     open_candidate_gtins: Array.isArray(meta.open_candidate_gtins) ? meta.open_candidate_gtins : [],
     supersession_targets: Array.isArray(meta.supersession_targets) ? meta.supersession_targets : [],
     kb_records: Math.max(0, Number(meta.kb_records) || 0),
-    serial4_verified_priority: meta.serial4_verified_priority === true
+    serial4_verified_priority: meta.serial4_verified_priority === true,
+    maintenance_proven_priority: meta.maintenance_proven_priority === true,
+    maintenance_item_keys: Array.isArray(meta.maintenance_item_keys) ? meta.maintenance_item_keys : []
   };
 }
 
@@ -313,48 +332,102 @@ function queueMetaFields(meta) {
     open_candidate_gtins: Array.isArray(meta.open_candidate_gtins) ? meta.open_candidate_gtins : [],
     supersession_targets: Array.isArray(meta.supersession_targets) ? meta.supersession_targets : [],
     kb_records: Math.max(0, Number(meta.kb_records) || 0),
-    serial4_verified_priority: meta.serial4_verified_priority === true
+    serial4_verified_priority: meta.serial4_verified_priority === true,
+    maintenance_proven_priority: meta.maintenance_proven_priority === true,
+    maintenance_item_keys: Array.isArray(meta.maintenance_item_keys) ? meta.maintenance_item_keys : []
   };
 }
 
 /**
- * Wave 10N — Reserves a bounded share (default 12%) of a queue window for
- * confirmed SERIAL-4 priority parts without displacing the top 88% of
- * GSC/demand/maintenance priorities or increasing total API budget.
+ * Wave 10N/10P — Reserves a bounded share (default 12%) of the 250-slot
+ * priority window for confirmed SERIAL-4 priority parts without displacing
+ * the top 88% of GSC/demand/maintenance priorities or increasing total API
+ * budget. Wave 10P rotates the reserved pool across runs and spreads the
+ * reserved slots over the reachable front of the window, so different
+ * priority parts get a turn and the fixed reserve no longer sits unreachable
+ * at the end of a longer in-memory queue.
+ *
+ * @param {Array<Object>} sortedList
+ * @param {number} limit
+ * @param {number} [share]
+ * @param {Object} [options]
+ * @param {number} [options.rotationStep] deterministic run/day counter
  */
-export function interleaveSerial4PriorityQueue(sortedList, limit, share = SERIAL4_PRIORITY_RESERVE_SHARE) {
+export function interleaveSerial4PriorityQueue(sortedList, limit, share = SERIAL4_PRIORITY_RESERVE_SHARE, options = {}) {
   const list = Array.isArray(sortedList) ? sortedList : [];
-  if (!Number.isFinite(Number(limit)) || limit <= 0 || list.length <= limit) {
-    return Number.isFinite(Number(limit)) ? list.slice(0, Math.max(0, limit)) : list;
+  const numericLimit = Number(limit);
+  if (!Number.isFinite(numericLimit) || numericLimit <= 0) return list;
+  const effectiveLimit = Math.max(0, Math.floor(numericLimit));
+  if (list.length <= effectiveLimit && list.every((e) => e?.serial4_verified_priority !== true)) {
+    return list.slice(0, effectiveLimit);
   }
-  const maxReserve = Math.max(0, Math.min(limit, Math.floor(limit * Math.max(0, Math.min(0.5, Number(share) || 0)))));
-  if (maxReserve === 0) return list.slice(0, limit);
-
+  const priorityWindow = Math.min(effectiveLimit, SERIAL4_PRIORITY_WINDOW_SIZE);
+  const maxReserve = Math.max(0, Math.min(
+    priorityWindow,
+    Math.floor(priorityWindow * Math.max(0, Math.min(0.5, Number(share) || 0)))
+  ));
   const serial4All = list.filter((e) => e?.serial4_verified_priority === true);
-  if (serial4All.length === 0) return list.slice(0, limit);
+  const nonSerial4 = list.filter((e) => e?.serial4_verified_priority !== true);
+  if (maxReserve === 0 || serial4All.length === 0) return list.slice(0, effectiveLimit);
 
-  const baseSlots = limit - maxReserve;
-  const baseHead = list.slice(0, baseSlots);
-  const pickedPns = new Set(baseHead.map((e) => e.part_number));
+  const reserveCount = Math.min(maxReserve, serial4All.length);
+  const baseSlots = priorityWindow - reserveCount;
+  const baseHead = nonSerial4.slice(0, baseSlots);
+  const rotationStepRaw = Number(options?.rotationStep);
+  const rotationStep = Number.isFinite(rotationStepRaw) ? Math.max(0, Math.floor(rotationStepRaw)) : 0;
+  const start = serial4All.length > 0 ? (rotationStep * reserveCount) % serial4All.length : 0;
   const serial4Reserve = [];
-  for (const item of serial4All) {
-    if (serial4Reserve.length >= maxReserve) break;
-    if (!pickedPns.has(item.part_number)) {
-      serial4Reserve.push(item);
-      pickedPns.add(item.part_number);
+  for (let i = 0; i < serial4All.length && serial4Reserve.length < reserveCount; i += 1) {
+    serial4Reserve.push(serial4All[(start + i) % serial4All.length]);
+  }
+
+  // Spread the reserved slots over the front of the priority window so the
+  // measured budget reaches them. All top baseHead (88%) items remain inside
+  // the 250-slot window; only their relative positions shift.
+  const spreadWindow = Math.min(
+    priorityWindow,
+    Math.max(reserveCount, reserveCount * SERIAL4_PRIORITY_SPREAD_FACTOR)
+  );
+  const reservePositions = new Set();
+  for (let j = 0; j < reserveCount; j += 1) {
+    let pos = Math.floor(((j + 0.5) * spreadWindow) / reserveCount);
+    while (reservePositions.has(pos) && pos < spreadWindow - 1) pos += 1;
+    while (reservePositions.has(pos) && pos > 0) pos -= 1;
+    reservePositions.add(pos);
+  }
+  const windowEntries = [];
+  let baseIndex = 0;
+  let reserveIndex = 0;
+  for (let pos = 0; pos < priorityWindow; pos += 1) {
+    if (reservePositions.has(pos) && reserveIndex < serial4Reserve.length) {
+      windowEntries.push(serial4Reserve[reserveIndex]);
+      reserveIndex += 1;
+    } else if (baseIndex < baseHead.length) {
+      windowEntries.push(baseHead[baseIndex]);
+      baseIndex += 1;
+    } else {
+      break;
     }
   }
-  const combined = [...baseHead, ...serial4Reserve];
-  if (combined.length < limit) {
-    for (const item of list.slice(baseSlots)) {
-      if (combined.length >= limit) break;
-      if (!pickedPns.has(item.part_number)) {
-        combined.push(item);
-        pickedPns.add(item.part_number);
-      }
+  while (windowEntries.length < priorityWindow && reserveIndex < serial4Reserve.length) {
+    windowEntries.push(serial4Reserve[reserveIndex]);
+    reserveIndex += 1;
+  }
+  while (windowEntries.length < priorityWindow && baseIndex < nonSerial4.length) {
+    windowEntries.push(nonSerial4[baseIndex]);
+    baseIndex += 1;
+  }
+  const result = windowEntries.slice(0, priorityWindow);
+  if (effectiveLimit > priorityWindow) {
+    // Continue with the remaining non-SERIAL-4 ranking behind the priority
+    // window; the total queue capacity and API budget do not change.
+    const nextStart = nonSerial4.indexOf(baseHead[baseHead.length - 1]) + 1;
+    const tailStart = baseIndex > 0 ? Math.max(baseIndex, nextStart) : 0;
+    for (let i = tailStart; i < nonSerial4.length && result.length < effectiveLimit; i += 1) {
+      result.push(nonSerial4[i]);
     }
   }
-  return combined;
+  return result;
 }
 
 /**
@@ -382,6 +455,7 @@ export function buildCommercialSearchQueues({
   coverage = {},
   productionMarketsByPart = null,
   productionCoverageReliable = null,
+  serial4RotationStep = 0,
   now = Date.now(),
   cooldownDays = DEFAULT_COVERAGE_COOLDOWN_DAYS,
   limitPerQueue = 5000
@@ -587,7 +661,9 @@ export function buildCommercialSearchQueues({
   for (const name of COMMERCIAL_QUEUE_NAMES) {
     queues[name].sort(compareRank);
     if (queueLimit !== null) {
-      queues[name] = interleaveSerial4PriorityQueue(queues[name], queueLimit, SERIAL4_PRIORITY_RESERVE_SHARE);
+      queues[name] = interleaveSerial4PriorityQueue(queues[name], queueLimit, SERIAL4_PRIORITY_RESERVE_SHARE, {
+        rotationStep: serial4RotationStep
+      });
     }
   }
 
