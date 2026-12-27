@@ -1,0 +1,255 @@
+{
+  "schema_version": "wave10v-zero-buy-ebay-targets-v1",
+  "generated_at": "2026-12-27T19:14:05.922Z",
+  "snapshot_generated_at": "2026-12-27T19:14:04.935Z",
+  "production_commit": null,
+  "buyable_parts": 8498,
+  "zero_buy_queue_and_gsc_parts": 523,
+  "skipped_complete_checkpoint_parts": 8,
+  "eligible_parts": 15,
+  "selected_count": 15,
+  "quota_policy": {
+    "daily_limit": 5000,
+    "safety_reserve": 400,
+    "max_batch_budget": 1400
+  },
+  "skipped_complete_sample": [
+    {
+      "part_number": "48504910101",
+      "checkpoint": "output/wave10p/ebay/live_checkpoints/48504910101.json",
+      "decision": "REJECT"
+    },
+    {
+      "part_number": "52027501400",
+      "checkpoint": "output/wave10p/ebay/live_checkpoints/52027501400.json",
+      "decision": "NO_LISTING_FOUND"
+    },
+    {
+      "part_number": "52027504700",
+      "checkpoint": "output/wave10p/ebay/live_checkpoints/52027504700.json",
+      "decision": "NO_LISTING_FOUND"
+    },
+    {
+      "part_number": "52027521000",
+      "checkpoint": "output/wave10p/ebay/live_checkpoints/52027521000.json",
+      "decision": "REJECT"
+    },
+    {
+      "part_number": "52027521100",
+      "checkpoint": "output/wave10p/ebay/live_checkpoints/52027521100.json",
+      "decision": "REJECT"
+    },
+    {
+      "part_number": "52027521201",
+      "checkpoint": "output/wave10p/ebay/live_checkpoints/52027521201.json",
+      "decision": "REJECT"
+    },
+    {
+      "part_number": "52037570600",
+      "checkpoint": "output/wave10p/ebay/live_checkpoints/52037570600.json",
+      "decision": "NO_LISTING_FOUND"
+    },
+    {
+      "part_number": "52037579410",
+      "checkpoint": "output/wave10p/ebay/live_checkpoints/52037579410.json",
+      "decision": "NO_LISTING_FOUND"
+    }
+  ],
+  "selected": [
+    {
+      "part_number": "48504006585",
+      "sources": [
+        "DUAL_MARKET_NO_BUY_LINK"
+      ],
+      "rank": null,
+      "maintenance": false,
+      "serial4": true,
+      "part_name": "AP 300 S Accu met sTIHL connected",
+      "open_queries": 12,
+      "resume_from": null,
+      "replanned_from": null
+    },
+    {
+      "part_number": "48714006520",
+      "sources": [
+        "DUAL_MARKET_NO_BUY_LINK"
+      ],
+      "rank": null,
+      "maintenance": false,
+      "serial4": true,
+      "part_name": "AR 3000 L Accu",
+      "open_queries": 12,
+      "resume_from": null,
+      "replanned_from": null
+    },
+    {
+      "part_number": "52027501701",
+      "sources": [
+        "DUAL_MARKET_NO_BUY_LINK"
+      ],
+      "rank": null,
+      "maintenance": false,
+      "serial4": true,
+      "part_name": "Motorarm",
+      "open_queries": 12,
+      "resume_from": null,
+      "replanned_from": null
+    },
+    {
+      "part_number": "52027507020",
+      "sources": [
+        "DUAL_MARKET_NO_BUY_LINK"
+      ],
+      "rank": null,
+      "maintenance": false,
+      "serial4": true,
+      "part_name": "Profielslijpschijf",
+      "open_queries": 12,
+      "resume_from": null,
+      "replanned_from": null
+    },
+    {
+      "part_number": "52034043404",
+      "sources": [
+        "DUAL_MARKET_NO_BUY_LINK"
+      ],
+      "rank": null,
+      "maintenance": false,
+      "serial4": true,
+      "part_name": "Condensator 230V",
+      "open_queries": 12,
+      "resume_from": null,
+      "replanned_from": null
+    },
+    {
+      "part_number": "52034350805",
+      "sources": [
+        "DUAL_MARKET_NO_BUY_LINK"
+      ],
+      "rank": null,
+      "maintenance": false,
+      "serial4": true,
+      "part_name": "Aan/uit-schakelaar",
+      "open_queries": 12,
+      "resume_from": null,
+      "replanned_from": null
+    },
+    {
+      "part_number": "52034401800",
+      "sources": [
+        "DUAL_MARKET_NO_BUY_LINK"
+      ],
+      "rank": null,
+      "maintenance": false,
+      "serial4": true,
+      "part_name": "Socket",
+      "open_queries": 12,
+      "resume_from": null,
+      "replanned_from": null
+    },
+    {
+      "part_number": "52034482003",
+      "sources": [
+        "DUAL_MARKET_NO_BUY_LINK"
+      ],
+      "rank": null,
+      "maintenance": false,
+      "serial4": true,
+      "part_name": "Kabelwartel",
+      "open_queries": 12,
+      "resume_from": null,
+      "replanned_from": null
+    },
+    {
+      "part_number": "52037501405",
+      "sources": [
+        "DUAL_MARKET_NO_BUY_LINK"
+      ],
+      "rank": null,
+      "maintenance": false,
+      "serial4": true,
+      "part_name": "Zwenkkop",
+      "open_queries": 12,
+      "resume_from": null,
+      "replanned_from": null
+    },
+    {
+      "part_number": "52037501410",
+      "sources": [
+        "DUAL_MARKET_NO_BUY_LINK"
+      ],
+      "rank": null,
+      "maintenance": false,
+      "serial4": true,
+      "part_name": "Zwenkbare steun",
+      "open_queries": 12,
+      "resume_from": null,
+      "replanned_from": null
+    },
+    {
+      "part_number": "52037502800",
+      "sources": [
+        "DUAL_MARKET_NO_BUY_LINK"
+      ],
+      "rank": null,
+      "maintenance": false,
+      "serial4": true,
+      "part_name": "Zwenkkop",
+      "open_queries": 12,
+      "resume_from": null,
+      "replanned_from": null
+    },
+    {
+      "part_number": "52037504602",
+      "sources": [
+        "DUAL_MARKET_NO_BUY_LINK"
+      ],
+      "rank": null,
+      "maintenance": false,
+      "serial4": true,
+      "part_name": "Handgreep",
+      "open_queries": 12,
+      "resume_from": null,
+      "replanned_from": null
+    },
+    {
+      "part_number": "52037528600",
+      "sources": [
+        "DUAL_MARKET_NO_BUY_LINK"
+      ],
+      "rank": null,
+      "maintenance": false,
+      "serial4": true,
+      "part_name": "Veer",
+      "open_queries": 12,
+      "resume_from": null,
+      "replanned_from": null
+    },
+    {
+      "part_number": "52037537400",
+      "sources": [
+        "DUAL_MARKET_NO_BUY_LINK"
+      ],
+      "rank": null,
+      "maintenance": false,
+      "serial4": true,
+      "part_name": "Lager",
+      "open_queries": 12,
+      "resume_from": null,
+      "replanned_from": null
+    },
+    {
+      "part_number": "52037570908",
+      "sources": [
+        "DUAL_MARKET_NO_BUY_LINK"
+      ],
+      "rank": null,
+      "maintenance": false,
+      "serial4": true,
+      "part_name": "Slijpschijf",
+      "open_queries": 12,
+      "resume_from": null,
+      "replanned_from": null
+    }
+  ]
+}
