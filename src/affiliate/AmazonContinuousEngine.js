@@ -53,6 +53,7 @@ import {
   SUPPORTED_INDEPENDENT_EVIDENCE_SCOPE,
   classifyEvidenceRoute,
   isDatedEvidence,
+  listingEvidence,
   routeFieldsForOffer,
   titleMentionsPart as policyTitleMentionsPart
 } from './AmazonMatchingPolicy.js';
@@ -112,11 +113,32 @@ export function titleMentionsPart(text, partNumber) {
 
 function partNumbersInText(text) {
   const found = new Set();
-  for (const match of String(text || '').matchAll(/\b(\d{4})[\s.-]?(\d{3})[\s.-]?(\d{4})\b/g)) {
+  for (const match of String(text || '').matchAll(/(?<!\d)(\d{4})[\s.-]?(\d{3})[\s.-]?(\d{4})(?!\d)/g)) {
     const part = PartNormalizer.normalizePartNumber(`${match[1]}${match[2]}${match[3]}`);
     if (part) found.add(part);
   }
   return [...found];
+}
+
+const COMPATIBILITY_REF_RE = /\b(?:ersetzt|vervangt|replaces|passend\s+f[üu]r|geschikt\s+voor|compatible\s+(?:with|met)|kompatibel\s+(?:mit|zu)|oem(?:\s*[-:]?\s*nr)?|referenz|referentie|vergelijkbaar|kompatibilit[äa]t)\b/i;
+const OFFICIAL_KIT_PART_RE = /\b(?:service\s*kit|onderhoudsset|wartungsset|wartungskit|kit|set|satz|pakket|multipack|dichtsatz)\b/i;
+
+function isOfficialKitOrMultipackPart(partEntry, candidate = {}) {
+  if (candidate.official_kit_part === true) return true;
+  const name = String(partEntry?.part_name || partEntry?.name || '');
+  return OFFICIAL_KIT_PART_RE.test(name);
+}
+
+function isSupersessionPair(partA, partB) {
+  const a = PartCatalogResolver.resolvePartNumber(partA);
+  const b = PartCatalogResolver.resolvePartNumber(partB);
+  return a?.supersession?.replaced_by === partB || b?.supersession?.replaced_by === partA;
+}
+
+function areOtherPartsCompatibleRefs(targetPart, otherParts, text) {
+  if (otherParts.length === 0) return true;
+  if (otherParts.every(other => isSupersessionPair(targetPart, other))) return true;
+  return COMPATIBILITY_REF_RE.test(String(text || ''));
 }
 
 /**
@@ -167,11 +189,12 @@ export function buildContinuousOffer(input) {
   const shippingUrl = candidate.shipping_evidence_url || amazonUrl;
   const shippingCheckedAt = candidate.shipping_checked_at || candidate.checked_at || today(nowMs);
   const observedAt = routeFields.listing_observed_at;
+  const observedStihlRef = routeFields.listing_part_number_source ? formatted : null;
   const sources = [{
     type: 'AMAZON_PRODUCT_PAGE',
     url: amazonUrl,
     title: title.slice(0, 180) || `Amazon ${marketplace} listing ${candidate.asin}`,
-    claim: `De ${marketplace}-vermelding ${candidate.asin} noemt het exacte STIHL-onderdeelnummer ${formatted} in titel of omschrijving${observedAt ? ` (waargenomen ${observedAt})` : ''}.`,
+    claim: `De ${marketplace}-vermelding ${candidate.asin} noemt het exacte STIHL-onderdeelnummer ${formatted} in ${routeFields.listing_part_number_source || 'titel of omschrijving'}${observedAt ? ` (waargenomen ${observedAt})` : ''}.`,
     // Phase 116 — the observation date of the listing is the recorded capture
     // date. It is never replaced by today's date.
     retrieved_at: observedAt
@@ -206,6 +229,7 @@ export function buildContinuousOffer(input) {
     // must say so: it is not an observed page value.
     manufacturer_part_number_source: candidate.manufacturer_part_number_source
       || (classification === 'GENUINE_STIHL' ? 'CANONICAL_STIHL_PART_NUMBER' : null),
+    observed_stihl_reference: observedStihlRef,
     ean_gtin: candidate.ean_gtin || null,
     package_quantity: candidate.package_quantity || 1,
     oem_brand_classification: classification,
@@ -217,9 +241,12 @@ export function buildContinuousOffer(input) {
     listing_observed_at: routeFields.listing_observed_at,
     listing_observation_source: routeFields.listing_observation_source,
     listing_observation_reference: routeFields.listing_observation_reference,
+    listing_part_number_source: routeFields.listing_part_number_source,
+    listing_part_number_observed_text: routeFields.listing_part_number_observed_text,
+    listing_product_type_source: routeFields.listing_product_type_source,
     model_compatibility: Array.isArray(candidate.model_compatibility) ? candidate.model_compatibility : null,
     compatibility_proof: `${marketplace}-vermelding ${candidate.asin} koppelt "${title.slice(0, 110)}" aan STIHL-onderdeel ${formatted}${partName ? ` (${partName})` : ''}.`,
-    asin_product_identity_proof: `De ${marketplace}-productpagina ${candidate.asin} noemt het exacte onderdeelnummer ${formatted} in een controleerbare producttitel of omschrijving.`,
+    asin_product_identity_proof: `De ${marketplace}-productpagina ${candidate.asin} noemt het exacte onderdeelnummer ${formatted} in ${routeFields.listing_part_number_source || 'een controleerbare producttitel of omschrijving'}.`,
     independent_evidence_url: independentUrl,
     // Phase 116 — the route's own evidence fields live on the offer as well, so
     // Two-Gate and the registry can re-check the same facts.
@@ -231,6 +258,7 @@ export function buildContinuousOffer(input) {
       canonical_part_number: candidate.part_number,
       observed_manufacturer_part_number: candidate.manufacturer_part_number || null,
       manufacturer_part_number_source: candidate.manufacturer_part_number_source || null,
+      observed_stihl_reference: observedStihlRef,
       gtin: candidate.ean_gtin || null,
       gtin_source: candidate.gtin_source || null,
       brand_source: candidate.brand_source || 'CANDIDATE_BRAND_FIELD',
@@ -247,6 +275,9 @@ export function buildContinuousOffer(input) {
       listing_observed_at: routeFields.listing_observed_at,
       listing_observation_source: routeFields.listing_observation_source,
       listing_observation_reference: routeFields.listing_observation_reference,
+      listing_part_number_source: routeFields.listing_part_number_source,
+      listing_part_number_observed_text: routeFields.listing_part_number_observed_text,
+      listing_product_type_source: routeFields.listing_product_type_source,
       rules_version: EVIDENCE_RULES_VERSION,
       rules_evaluated_at: new Date(nowMs).toISOString()
     },
@@ -347,11 +378,12 @@ export function evaluateAmazonCandidate(input) {
     }
   }
 
+  const partEntry = PartCatalogResolver.resolvePartNumber(partNumber);
+  const officialKitPart = isOfficialKitOrMultipackPart(partEntry, candidate);
+  const listingInfo = listingEvidence(candidate);
   const title = String(candidate.product_title || '');
   if (!title.trim()) reasons.push('MISSING_PRODUCT_TITLE');
-  if (title.trim() && !titleMentionsPart(title, partNumber)) {
-    // Wave 10C §5 — a missing part number in the title is not proof of a wrong
-    // match. Only a different part number in the title contradicts the match.
+  if (!listingInfo.part_number_named) {
     const otherParts = partNumbersInText(title).filter(part => part !== partNumber);
     if (otherParts.length > 0) {
       return {
@@ -361,20 +393,31 @@ export function evaluateAmazonCandidate(input) {
         evidence: { part_numbers_in_title: otherParts }
       };
     }
-    const bodyText = [candidate.description, ...(Array.isArray(candidate.bullets) ? candidate.bullets : [])].filter(Boolean).join(' ');
-    const partInBody = titleMentionsPart(bodyText, partNumber);
     return {
       status: AMAZON_QUEUE_STATUSES.NEEDS_EVIDENCE,
-      reasons: [partInBody ? 'TITLE_MISSING_PART_NUMBER_BODY_MENTIONS_PART' : 'TITLE_MISSING_PART_NUMBER'],
+      reasons: ['TITLE_MISSING_PART_NUMBER'],
       offer: null,
-      evidence: { part_number_in_body: partInBody, title }
+      evidence: { part_number_in_body: false, title }
     };
   }
   const mentioned = partNumbersInText(title);
-  if (mentioned.length > 1) {
-    // Several part numbers in one title make the match ambiguous, not wrong.
-    // Phase 113A: such a candidate stays in the working stock until the
-    // ambiguity is resolved with new evidence. It is never activated.
+  const otherTitleParts = mentioned.filter(part => part !== partNumber);
+  const fullListingText = [
+    title,
+    candidate.description,
+    ...(Array.isArray(candidate.bullets) ? candidate.bullets : (candidate.bullets ? [candidate.bullets] : [])),
+    typeof candidate.technical_specs === 'string' ? candidate.technical_specs : '',
+    typeof candidate.oem_references === 'string' ? candidate.oem_references : ''
+  ].filter(Boolean).join(' ');
+  if (otherTitleParts.length > 0 && !areOtherPartsCompatibleRefs(partNumber, otherTitleParts, fullListingText)) {
+    if (listingInfo.part_number_source !== 'TITLE') {
+      return {
+        status: AMAZON_QUEUE_STATUSES.REJECTED,
+        reasons: ['PROVEN_MISMATCH_DIFFERENT_PART_NUMBER', `TITLE_NAMES_${otherTitleParts[0]}`],
+        offer: null,
+        evidence: { part_numbers_in_title: otherTitleParts }
+      };
+    }
     return {
       status: AMAZON_QUEUE_STATUSES.NEEDS_EVIDENCE,
       reasons: ['AMBIGUOUS_MULTIPLE_PART_NUMBERS'],
@@ -386,7 +429,7 @@ export function evaluateAmazonCandidate(input) {
     return { status: AMAZON_QUEUE_STATUSES.REJECTED, reasons: ['PRODUCT_TYPE_MISMATCH_COMPLETE_MACHINE'], offer: null, evidence: {} };
   }
 
-  if (MULTI_COMPONENT_SET_RE.test(title)) {
+  if (!officialKitPart && MULTI_COMPONENT_SET_RE.test(title)) {
     return {
       status: AMAZON_QUEUE_STATUSES.NEEDS_EVIDENCE,
       reasons: ['AMBIGUOUS_KIT_OR_ASSEMBLY:MULTI_COMPONENT_SET'],
@@ -396,7 +439,7 @@ export function evaluateAmazonCandidate(input) {
   }
 
   const packaging = classifyPackagingFromText(title, candidate);
-  if (packaging.package_class !== 'SINGLE_UNIT' && packaging.package_class !== 'MULTIPACK') {
+  if (!officialKitPart && packaging.package_class !== 'SINGLE_UNIT' && packaging.package_class !== 'MULTIPACK') {
     // A kit or assembly can contain the part, so the match is not proven wrong.
     // It needs disambiguating evidence and stays out of the ACTIVE stock.
     return {
@@ -406,35 +449,41 @@ export function evaluateAmazonCandidate(input) {
       evidence: { package_class: packaging.package_class }
     };
   }
-  if (packaging.is_multipack) reasons.push('MULTIPACK_LISTING_REVIEW');
+  if (!officialKitPart && packaging.is_multipack) reasons.push('MULTIPACK_LISTING_REVIEW');
 
-  // Wave 10C §4 — brand evidence with provenance. A seller name is not a brand;
-  // a recorded product-brand mention in the title is.
+  // Wave 10C §4 + Wave 10R §3C — brand evidence with provenance. When brand is
+  // unknown on a valid Route B listing, classify honestly as UNVERIFIED_AFTERMARKET
+  // instead of GENUINE_STIHL or blocking.
   const brandEvidence = isManufacturerBrandName(candidate.brand)
     ? { brand: String(candidate.brand).trim(), source: candidate.brand_source || 'CANDIDATE_BRAND_FIELD', status: 'RECORDED' }
-    // A value that is present but is a seller name goes in as the byline, so the
-    // result says STORE_NAME_ONLY instead of MISSING and a product-brand mention
-    // in the title can still supply the brand.
     : deriveBrandEvidence({ ...candidate, byline: candidate.byline || candidate.brand });
-  const brand = String(brandEvidence.brand || '').trim();
-  if (!brand) {
-    const reason = brandEvidence.status === 'STORE_NAME_ONLY' ? 'BRAND_NOT_VERIFIABLE' : 'MISSING_BRAND';
-    return {
-      status: AMAZON_QUEUE_STATUSES.NEEDS_EVIDENCE,
-      reasons: [reason],
-      offer: null,
-      evidence: { missing: [reason], brand_evidence_status: brandEvidence.status, brand_evidence_source: brandEvidence.source || null }
-    };
-  }
-  candidate.brand_source = brandEvidence.source || candidate.brand_source || null;
-  candidate.brand_evidence_status = brandEvidence.status;
-  candidate.brand_evidence_confidence = brandEvidence.confidence || candidate.brand_evidence_confidence || null;
+  let brand = String(brandEvidence.brand || '').trim();
   let classification = 'GENUINE_STIHL';
-  if (!/^stihl$/i.test(brand)) {
-    if (!AFTERMARKET_BRAND_RE.test(brand)) {
-      return { status: AMAZON_QUEUE_STATUSES.NEEDS_EVIDENCE, reasons: ['BRAND_NOT_VERIFIABLE'], offer: null, evidence: { brand } };
+  if (!brand) {
+    if (listingInfo.part_number_named && listingInfo.product_type_named) {
+      brand = 'Aftermarket (compatibel)';
+      classification = 'UNVERIFIED_AFTERMARKET';
+      candidate.brand_source = brandEvidence.source || 'UNSPECIFIED_COMPATIBLE_AFTERMARKET';
+      candidate.brand_evidence_status = brandEvidence.status || 'UNKNOWN_COMPATIBLE';
+      candidate.brand_evidence_confidence = brandEvidence.confidence || null;
+    } else {
+      const reason = brandEvidence.status === 'STORE_NAME_ONLY' ? 'BRAND_NOT_VERIFIABLE' : 'MISSING_BRAND';
+      return {
+        status: AMAZON_QUEUE_STATUSES.NEEDS_EVIDENCE,
+        reasons: [reason],
+        offer: null,
+        evidence: { missing: [reason], brand_evidence_status: brandEvidence.status, brand_evidence_source: brandEvidence.source || null }
+      };
     }
-    classification = 'MANUFACTURER_AFTERMARKET';
+  } else {
+    candidate.brand_source = brandEvidence.source || candidate.brand_source || null;
+    candidate.brand_evidence_status = brandEvidence.status;
+    candidate.brand_evidence_confidence = brandEvidence.confidence || candidate.brand_evidence_confidence || null;
+    if (!/^stihl$/i.test(brand)) {
+      classification = AFTERMARKET_BRAND_RE.test(brand)
+        ? 'MANUFACTURER_AFTERMARKET'
+        : 'UNVERIFIED_AFTERMARKET';
+    }
   }
 
   const gtin = candidate.ean_gtin ? validateGtin(candidate.ean_gtin) : null;
@@ -512,7 +561,6 @@ export function evaluateAmazonCandidate(input) {
   candidate.evidence_route = routeEvidence.route;
   candidate.listing_observed_at = routeEvidence.listing.observed_at;
 
-  const partEntry = PartCatalogResolver.resolvePartNumber(partNumber);
   const partName = partEntry?.part_name || partEntry?.name || null;
   const offer = buildContinuousOffer({
     candidate: { ...candidate, part_number: partNumber, asin, marketplace, ean_gtin: gtin?.valid ? gtin.normalized : null },

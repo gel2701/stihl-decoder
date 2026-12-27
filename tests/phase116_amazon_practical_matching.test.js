@@ -185,9 +185,9 @@ test('Phase 116: an unknown brand is never classified as OEM', () => {
     env: ENV,
     now: NOW
   });
-  assert.equal(unknown.status, AMAZON_QUEUE_STATUSES.NEEDS_EVIDENCE);
-  assert.ok(unknown.reasons.includes('BRAND_NOT_VERIFIABLE'), unknown.reasons.join('; '));
-  assert.equal(unknown.offer, null);
+  assert.equal(unknown.status, AMAZON_QUEUE_STATUSES.READY_FOR_ACTIVATION, unknown.reasons.join('; '));
+  assert.equal(unknown.offer.oem_brand_classification, 'UNVERIFIED_AFTERMARKET');
+  assert.notEqual(unknown.offer.oem_brand_classification, 'GENUINE_STIHL');
 
   const genuine = evaluateAmazonCandidate({
     candidate: listingCandidate({ brand: 'STIHL', product_title: 'STIHL 1123 030 2016 luchtfilter' }),

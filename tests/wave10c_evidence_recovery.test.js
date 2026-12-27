@@ -118,8 +118,9 @@ test('Wave 10C §4: a seller name never becomes a manufacturer brand', () => {
     env: ENV,
     now: NOW
   });
-  assert.equal(result.status, AMAZON_QUEUE_STATUSES.NEEDS_EVIDENCE);
-  assert.ok(result.reasons.includes('BRAND_NOT_VERIFIABLE'), result.reasons.join('; '));
+  assert.equal(result.status, AMAZON_QUEUE_STATUSES.READY_FOR_ACTIVATION, result.reasons.join('; '));
+  assert.equal(result.offer.oem_brand_classification, 'UNVERIFIED_AFTERMARKET');
+  assert.equal(result.offer.evidence_provenance.brand_source, 'UNSPECIFIED_COMPATIBLE_AFTERMARKET');
 
   const recovered = evaluateAmazonCandidate({
     candidate: candidate({
@@ -142,8 +143,8 @@ test('Wave 10C §5: a missing part number in the title is unresolved evidence, n
     env: ENV,
     now: NOW
   });
-  assert.equal(inBody.status, AMAZON_QUEUE_STATUSES.NEEDS_EVIDENCE);
-  assert.ok(inBody.reasons.includes('TITLE_MISSING_PART_NUMBER_BODY_MENTIONS_PART'), inBody.reasons.join('; '));
+  assert.equal(inBody.status, AMAZON_QUEUE_STATUSES.READY_FOR_ACTIVATION, inBody.reasons.join('; '));
+  assert.equal(inBody.offer.listing_part_number_source, 'DESCRIPTION');
 
   const undecided = evaluateAmazonCandidate({
     candidate: candidate({ product_title: 'Originele luchtfilter', description: 'Luchtfilter voor STIHL' }),
