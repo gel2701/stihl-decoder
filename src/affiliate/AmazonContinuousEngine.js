@@ -175,11 +175,18 @@ function hasConfirmedNlDeliveryOnDe(candidate) {
   if (hasExplicitDeliveryRefusal(candidate)) return false;
   const statusStr = String(candidate.shipping_to_nl_status || '').toUpperCase();
   if (statusStr === 'DOES_NOT_SHIP_TO_NL' || statusStr === 'SHIPPING_REJECTED') return false;
-  const deliveryText = String(candidate.delivery_evidence || candidate.shipping_evidence_description || '');
+  const deliveryText = String(
+    candidate.delivery_evidence
+    || candidate.shipping_evidence_description
+    || candidate.shipping_evidence_nl?.delivery_text
+    || ''
+  ).trim();
   const explicitlyNl = candidate.ships_to_nl === true
     || statusStr === 'SHIPS_TO_NL_CONFIRMED'
     || /bezorgen\s+in\s+nederland|bezorgen\s+aan\s+nl|lieferung\s+nach\s+(?:den\s+)?niederlande|delivery\s+to\s+the\s+netherlands/i.test(deliveryText);
-  return explicitlyNl && Boolean(deliveryText || candidate.shipping_evidence_nl || candidate.shipping_evidence_url);
+  // A bare flag or URL without observed delivery text is not delivery proof and
+  // cannot satisfy the registry's verifiable German-offer shipping evidence.
+  return explicitlyNl && Boolean(deliveryText);
 }
 
 function hasFreshDeDelivery(candidate, nowMs) {
