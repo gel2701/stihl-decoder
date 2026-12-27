@@ -674,7 +674,8 @@ async function main() {
       ...row,
       part_number: part,
       category,
-      reviewed: { ...review, category: review.category || category },
+      // Always emit the category recalculated from the fresh snapshot, not the static review label.
+      reviewed: { ...review, category },
       review_flags: reviewFlags
     });
   }
