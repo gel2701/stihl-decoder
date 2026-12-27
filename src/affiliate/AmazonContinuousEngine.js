@@ -175,23 +175,10 @@ function deliveryTextsFor(candidate) {
 
 function hasConfirmedNlDeliveryOnDe(candidate) {
   if (!candidate || typeof candidate !== 'object') return false;
-  // Wave 10T — only a refusal for the Dutch market blocks Dutch delivery; a
-  // refusal for Germany does not touch the separate recorded NL proof.
-  if (explicitDeliveryRefusalFor(candidate, 'NL').refused) return false;
-  const statusStr = String(candidate.shipping_to_nl_status || '').toUpperCase();
-  if (statusStr === 'DOES_NOT_SHIP_TO_NL' || statusStr === 'SHIPPING_REJECTED') return false;
-  const deliveryText = String(
-    candidate.delivery_evidence
-    || candidate.shipping_evidence_description
-    || candidate.shipping_evidence_nl?.delivery_text
-    || ''
-  ).trim();
-  const explicitlyNl = candidate.ships_to_nl === true
-    || statusStr === 'SHIPS_TO_NL_CONFIRMED'
-    || /bezorgen\s+in\s+nederland|bezorgen\s+aan\s+nl|lieferung\s+nach\s+(?:den\s+)?niederlande|delivery\s+to\s+the\s+netherlands/i.test(deliveryText);
-  // A bare flag or URL without observed delivery text is not delivery proof and
-  // cannot satisfy the registry's verifiable German-offer shipping evidence.
-  return explicitlyNl && Boolean(deliveryText);
+  const marketplace = String(candidate.marketplace || 'amazon.de').toLowerCase();
+  if (marketplace !== 'amazon.de') return false;
+  // Wave 10T — reuse the single central policy; no duplicate NL rule here.
+  return evaluateAmazonLocalDelivery({ ...candidate, marketplace }, 'NL')?.confirmed === true;
 }
 
 function hasFreshDeDelivery(candidate, nowMs) {
@@ -257,10 +244,13 @@ export function buildContinuousOffer(input) {
   const nlActual = marketplace === 'amazon.nl' && nlPolicy.basis === ACTUAL_DELIVERY_EVIDENCE;
   const nlConfirmed = marketplace === 'amazon.nl'
     ? nlActual
-    : hasConfirmedNlDeliveryOnDe(candidate);
+    : (marketplace === 'amazon.de' && nlPolicy.confirmed === true);
   const deConfirmed = marketplace === 'amazon.de' && dePolicy.basis === ACTUAL_DELIVERY_EVIDENCE;
-  // Wave 10T: a local marketplace default never invents a shipping check date.
-  const shippingCheckedAt = nlActual ? candidateCheckedAt : null;
+  // Wave 10T: a local marketplace default never invents a shipping check date;
+  // a recorded cross-border NL proof keeps its real recorded date.
+  const shippingCheckedAt = nlPolicy.basis === ACTUAL_DELIVERY_EVIDENCE
+    ? (nlPolicy.evidence_at || null)
+    : null;
   const deliveryBasisNl = marketplace === 'amazon.nl'
     ? (nlActual ? ACTUAL_DELIVERY_EVIDENCE : LOCAL_MARKETPLACE_DEFAULT)
     : (nlConfirmed ? ACTUAL_DELIVERY_EVIDENCE : CROSS_BORDER_UNPROVEN);

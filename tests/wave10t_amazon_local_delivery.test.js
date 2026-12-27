@@ -183,6 +183,35 @@ test('Wave 10T policy: cross-border delivery requires recorded evidence, not a b
   assert.equal(deForNlWithProof.confirmed, true);
   assert.equal(deForNlWithProof.basis, ACTUAL_DELIVERY_EVIDENCE);
 
+  // Archived DE listings recorded an NL delivery text with flag, URL and date,
+  // but often no shipping_to_nl_status field. That is still recorded proof.
+  const archivedProof = evaluateAmazonLocalDelivery({
+    marketplace: 'amazon.de',
+    ships_to_nl: true,
+    delivery_evidence: 'Bezorgen in Nederland',
+    shipping_evidence_url: 'https://www.amazon.de/' + 'dp/B006VYS29A',
+    shipping_evidence_description: 'Bezorgen in Nederland',
+    shipping_checked_at: '2026-11-17T17:38:04.966Z'
+  }, 'NL', NOW);
+  assert.equal(archivedProof.confirmed, true);
+  assert.equal(archivedProof.basis, ACTUAL_DELIVERY_EVIDENCE);
+  assert.equal(archivedProof.evidence_at, '2026-11-17T17:38:04.966Z');
+  const missingDate = evaluateAmazonLocalDelivery({
+    marketplace: 'amazon.de',
+    ships_to_nl: true,
+    delivery_evidence: 'Bezorgen in Nederland',
+    shipping_evidence_url: 'https://www.amazon.de/' + 'dp/B006VYS29A',
+    shipping_evidence_description: 'Bezorgen in Nederland'
+  }, 'NL', NOW);
+  assert.equal(missingDate.confirmed, false, 'cross-border proof without a recorded date stays unconfirmed');
+  const bareFlag = evaluateAmazonLocalDelivery({
+    marketplace: 'amazon.de',
+    ships_to_nl: true,
+    shipping_evidence_url: 'https://www.amazon.de/' + 'dp/B006VYS29A',
+    shipping_checked_at: '2026-11-17T17:38:04.966Z'
+  }, 'NL', NOW);
+  assert.equal(bareFlag.confirmed, false, 'a flag plus URL without a recorded delivery statement is not proof');
+
   const nlForDe = evaluateAmazonLocalDelivery({
     marketplace: 'amazon.nl',
     ships_to_de: true,
@@ -255,6 +284,30 @@ test('Wave 10T engine: local default activates without inventing proof fields; r
   });
   assert.equal(deRefused.status, AMAZON_QUEUE_STATUSES.NEEDS_EVIDENCE);
   assert.ok(deRefused.reasons.includes('DE_DELIVERY_REFUSED_FLAG'), deRefused.reasons.join('; '));
+});
+
+test('Wave 10T engine: archived amazon.de candidate with recorded NL delivery proof keeps its real date and activates', () => {
+  const candidate = deCandidate({
+    asin: 'B006VYS29A',
+    ships_to_de: null,
+    shipping_status_de: null,
+    last_shipping_verified_de: null,
+    delivery_evidence_date: null,
+    delivery_destination_context: null,
+    delivery_status: 'SHIPS',
+    ships_to_nl: true,
+    delivery_evidence: 'Bezorgen in Nederland',
+    shipping_evidence_description: 'Bezorgen in Nederland',
+    shipping_evidence_url: 'https://www.amazon.de/' + 'dp/B006VYS29A',
+    shipping_checked_at: '2026-11-17T17:38:04.966Z'
+  });
+  const result = evaluateAmazonCandidate({ candidate, registry: REGISTRY, env: ENV, now: NOW });
+  assert.equal(result.status, AMAZON_QUEUE_STATUSES.READY_FOR_ACTIVATION, result.reasons.join('; '));
+  assert.equal(result.offer.delivery_basis_nl, ACTUAL_DELIVERY_EVIDENCE);
+  assert.equal(result.offer.shipping_to_nl_status, 'SHIPS_TO_NL_CONFIRMED');
+  assert.equal(result.offer.shipping_checked_at, '2026-11-17T17:38:04.966Z');
+  assert.equal(result.offer.delivery_basis_de, LOCAL_MARKETPLACE_DEFAULT);
+  assert.equal(result.offer.ships_to_de, null, 'no fictional German proof');
 });
 
 test('Wave 10T registry: existing amazon.de offer without proof becomes buyable in DE via LOCAL_MARKETPLACE_DEFAULT, never on NL', () => {

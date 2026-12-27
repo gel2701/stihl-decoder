@@ -183,18 +183,44 @@ export function recordedGermanEvidenceAt(offer, now = Date.now()) {
  */
 export function recordedCrossBorderNlEvidenceAt(offer) {
   if (!offer || typeof offer !== 'object') return null;
+  if (explicitDeliveryRefusalFor(offer, 'NL').refused) return null;
   const status = String(offer.shipping_to_nl_status || offer.shipping_status || '').toUpperCase();
-  if (status !== 'SHIPS_TO_NL_CONFIRMED') return null;
-  // Cross-border delivery needs recorded evidence, not a bare status flag.
+  const deliveryText = [
+    offer.delivery_evidence,
+    offer.shipping_evidence_description,
+    offer.shipping_evidence_nl?.delivery_text,
+    offer.shipping_evidence_nl?.availability_text
+  ].filter(Boolean).map(value => String(value)).join(' ');
+  const nlDeliveryText = /bezorgen\s+in\s+nederland|bezorgen\s+aan\s+nl|lieferung\s+nach\s+(?:den\s+)?niederlande|delivery\s+to\s+the\s+netherlands/i.test(deliveryText);
+  // A bare ships_to_nl flag or URL without a delivery statement is not proof;
+  // either the recorded NL delivery status or an observed NL delivery text is
+  // required, next to a recorded evidence field and date.
+  const shipped = status === 'SHIPS_TO_NL_CONFIRMED' || nlDeliveryText;
+  if (!shipped) return null;
+  // Cross-border delivery needs recorded evidence, not a bare status flag: a
+  // recorded evidence field plus a parseable observation date. Legacy offers
+  // keep their old recorded date (no freshness window) to preserve existing
+  // NL coverage; a missing date is never replaced.
   const hasEvidence = Boolean(
     offer.shipping_evidence_url
     || offer.shipping_evidence_description
+    || offer.delivery_evidence
     || offer.shipping_checked_at
     || offer.last_shipping_verified_nl
     || offer.shipping_evidence_nl
+    || offer.shipping_evidence
   );
   if (!hasEvidence) return null;
-  return offer.shipping_checked_at || offer.last_shipping_verified_nl || offer.shipping_evidence_nl?.checked_at || 'RECORDED';
+  const rawDate = offer.shipping_checked_at
+    || offer.last_shipping_verified_nl
+    || offer.shipping_evidence_nl?.checked_at
+    || offer.shipping_evidence_nl?.confirmed_at
+    || offer.delivery_evidence_date
+    || offer.checked_at
+    || null;
+  const at = parseDeliveryDate(rawDate);
+  if (at === null) return null;
+  return new Date(at).toISOString();
 }
 
 function recordedLocalNlEvidenceAt(offer, now = Date.now()) {
