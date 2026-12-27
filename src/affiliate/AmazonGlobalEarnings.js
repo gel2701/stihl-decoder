@@ -268,16 +268,14 @@ export function buildAmazonGlobalEarningsStatus({
       note: 'De overige acht landen zijn actieve Global Earning-commissielanden en België (BE) is opgenomen als toekomstige OneLink-markt. Er is voor die landen nog geen aparte website-taal, lokaal account, lokale productbeschikbaarheid of levering bewezen.'
     },
     measured_revenue_by_country: {
-      status: 'OWNER_VERIFIED_PARTNERNET_30D',
+      status: 'OWNER_VERIFIED_PRIVATE_REDACTED_FROM_PUBLIC_API',
       verified_on: '2026-12-27',
       period_days: 30,
-      currency: 'EUR',
-      total_eur: 4.75,
-      countries: [
-        { country_code: 'NL', tracking_id: nlTracking.tracking_id, commission_eur: 3.54, is_primary_market: true },
-        { country_code: 'DE', tracking_id: deTracking.tracking_id, commission_eur: 1.21, is_primary_market: false }
-      ],
-      note: 'Eigenaar-bevestigde PartnerNet-commissies over de afgelopen 30 dagen (2026-12-27): Nederland €3,54, Duitsland €1,21, totaal €4,75. Geen fiscale gegevens of persoonsgegevens; overige 8 landen niet bewezen.'
+      consolidated_reporting_active: true,
+      countries_with_verified_activity: ['NL', 'DE'],
+      total_eur: null,
+      countries: [],
+      note: 'Exacte commissies en omzetbedragen zijn verwijderd uit publieke monitorpagina\'s en coverage-API\'s en worden uitsluitend in de private rapportage bewaard. Overige 8 landen niet bewezen.'
     },
     activation_policy: {
       compatibility_first: true,

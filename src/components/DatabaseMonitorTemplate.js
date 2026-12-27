@@ -698,14 +698,6 @@ export function renderDatabaseMonitorHtml(stats, baseUrl = PRIMARY_ORIGIN) {
       const la = age.link_audit || {};
       const markets = Array.isArray(age.markets) ? age.markets : [];
       const tracking = age.tracking_ids || {};
-      const rev = age.measured_revenue_by_country || {};
-      const revTotal = Number.isFinite(rev.total_eur) ? `€${rev.total_eur.toFixed(2).replace('.', ',')}` : 'Niet gemeten';
-      const revCountries = Array.isArray(rev.countries) ? rev.countries : [];
-      const nlRev = revCountries.find((c) => c.country_code === 'NL');
-      const deRev = revCountries.find((c) => c.country_code === 'DE');
-      const revBreakdown = (nlRev && deRev)
-        ? `NL €${nlRev.commission_eur.toFixed(2).replace('.', ',')} · DE €${deRev.commission_eur.toFixed(2).replace('.', ',')} (30d PartnerNet)`
-        : 'Geen geautoriseerde landrapportage';
       const futureMarkets = Array.isArray(age.future_onelink_markets) ? age.future_onelink_markets : [];
       return `
     <section class="bg-gray-900/60 border border-gray-800 rounded-2xl p-5 space-y-3" data-database-coverage="amazon-global-earnings">
@@ -738,9 +730,9 @@ export function renderDatabaseMonitorHtml(stats, baseUrl = PRIMARY_ORIGIN) {
           <span class="text-3xs text-gray-400 block">NL ${tracking.NL?.tracking_id || 'ontbreekt'} · DE ${tracking.DE?.tracking_id || 'ontbreekt'}</span>
         </div>
         <div class="bg-gray-950/60 border border-gray-800 rounded-xl p-3">
-          <span class="text-2xs text-gray-400 block">Commissies (30d PartnerNet)</span>
-          <span class="text-lg font-black text-white font-mono">${revTotal}</span>
-          <span class="text-3xs text-gray-400 block">${revBreakdown}</span>
+          <span class="text-2xs text-gray-400 block">Rapportagekoppeling</span>
+          <span class="text-lg font-black text-white font-mono">NL + DE gekoppeld</span>
+          <span class="text-3xs text-gray-400 block">Exacte omzetbedragen alleen privaat</span>
         </div>
       </div>
       <div class="overflow-x-auto">

@@ -1,0 +1,1117 @@
+{
+  "schema_version": "wave10p-commercial-handoff-v1",
+  "generated_at": "2026-12-27T01:40:27.440Z",
+  "baseline": {
+    "active_offers_total": 19139,
+    "ebay_active_offers_count": 15539,
+    "amazon_active_offers_count": 3600,
+    "unique_parts_count": 8450,
+    "nl_unique_parts_count": 7733,
+    "de_unique_parts_count": 4761
+  },
+  "ebay_daily_run": {
+    "last_completed_run_id": "51965766455",
+    "last_completed_calls": 1396,
+    "last_completed_first_any_links": 12,
+    "last_completed_first_de_links": 108,
+    "next_scheduled_run_utc": "2026-12-27T08:30:00Z",
+    "next_run_status": "PENDING_TARGET_RUN_NOT_YET_AVAILABLE",
+    "duplicate_batch_launched": false,
+    "wave10n_strategies_pending_first_run": [
+      "supersession-compact",
+      "nl-targeted-name",
+      "alt-name"
+    ],
+    "serial4_rotation": {
+      "total_priority_parts": 66,
+      "in_queues": 53,
+      "outside_top250_reserve": 12,
+      "in_valid_cooldown": 1,
+      "cooldown_part": "52030071003"
+    }
+  },
+  "amazon_agent1_handoff": {
+    "creators_api_used": false,
+    "policy": "ROUTE_B_AMAZON_LISTING_COMPATIBLE_NO_REJECTION_FOR_MISSING_INDEPENDENT_ASIN",
+    "priority_parts_enriched": 14,
+    "archive_candidates_evaluated": 52,
+    "listing_ready_except_fresh_shipping": 41,
+    "missing_independent_asin_rejected": 0,
+    "registry_pending_records": 22,
+    "registry_verified_count": 3,
+    "registry_research_required_count": 19,
+    "parts": [
+      {
+        "part_number": "00883421006",
+        "catalog_part_name": "Stihl Function Ergo Trousers (Waist 38\"- 42\") - Design A",
+        "catalog_part_name_de": "Function Ergo Trousers (Waist 38\"- 42\") - Design A",
+        "already_amazon_active": false,
+        "markets": {
+          "amazon.nl": {
+            "candidate_count": 1,
+            "candidates": [
+              {
+                "asin": "B07VXGL2GJ",
+                "product_url": "https://www.amazon.nl/dp/B07VXGL2GJ",
+                "title": "Stihl Werkbroek Function Ergo (nieuw model 2019)",
+                "brand_byline": "Merk: Stihl",
+                "listing_mpn_observed": null,
+                "archive_checked_at": "2026-11-18T16:54:26.855Z",
+                "route_under_policy": "NEEDS_EVIDENCE",
+                "listing_ready_except_fresh_shipping": false,
+                "next_agent1_action": "VERIFY_LISTING_MPN_AND_SHIPPING",
+                "rejected_for_missing_independent_asin": false
+              }
+            ]
+          },
+          "amazon.de": {
+            "candidate_count": 0,
+            "candidates": []
+          }
+        }
+      },
+      {
+        "part_number": "11330201200",
+        "catalog_part_name": "Stihl Cylinder And Piston 44Mm",
+        "catalog_part_name_de": "Cylinder And Piston 44Mm",
+        "already_amazon_active": false,
+        "markets": {
+          "amazon.nl": {
+            "candidate_count": 8,
+            "candidates": [
+              {
+                "asin": "B0CLLT1FGD",
+                "product_url": "https://www.amazon.nl/dp/B0CLLT1FGD",
+                "title": "UNARAY Big Bore NiKasil Cilinder Zuiger Kit 46mm Fit for Stihl MS270 MS270C Kettingzaag PN 1133 020 1203 1133 020 1200",
+                "brand_byline": "Merk: UNARAY",
+                "listing_mpn_observed": true,
+                "archive_checked_at": "2026-12-08T20:57:00.959Z",
+                "route_under_policy": "NEEDS_EVIDENCE",
+                "listing_ready_except_fresh_shipping": true,
+                "next_agent1_action": "FRESH_SHIPPING_CHECK_ONLY_NL_1017AB",
+                "rejected_for_missing_independent_asin": false
+              },
+              {
+                "asin": "B0FHH2DQKB",
+                "product_url": "https://www.amazon.nl/dp/B0FHH2DQKB",
+                "title": "Big Bore NiKasil Cilinder Zuiger Kit 46mm for Stihl MS270 MS270C Kettingzaag PN 1133 020 1203 1133 020 1200",
+                "brand_byline": "Merk: YSDOZMD",
+                "listing_mpn_observed": true,
+                "archive_checked_at": "2026-12-08T20:56:59.225Z",
+                "route_under_policy": "NEEDS_EVIDENCE",
+                "listing_ready_except_fresh_shipping": true,
+                "next_agent1_action": "FRESH_SHIPPING_CHECK_ONLY_NL_1017AB",
+                "rejected_for_missing_independent_asin": false
+              },
+              {
+                "asin": "B0C1H6MR72",
+                "product_url": "https://www.amazon.nl/dp/B0C1H6MR72",
+                "title": "Cilinder Zuiger Kit 46mm for Stihl MS270 MS270C Kettingzaag PN 1133 020 1203 1133 020 1200",
+                "brand_byline": "Merk: Comcapy",
+                "listing_mpn_observed": true,
+                "archive_checked_at": "2026-12-08T20:46:31.982Z",
+                "route_under_policy": "NEEDS_EVIDENCE",
+                "listing_ready_except_fresh_shipping": true,
+                "next_agent1_action": "FRESH_SHIPPING_CHECK_ONLY_NL_1017AB",
+                "rejected_for_missing_independent_asin": false
+              },
+              {
+                "asin": "B0BTVZK5WK",
+                "product_url": "https://www.amazon.nl/dp/B0BTVZK5WK",
+                "title": "Grote Boring NiKasil Cilinder Zuiger Kit 46mm Compatibel Met Stihl MS270 MS270C Kettingzaag PN 1133 020 1203 1133 020 1200",
+                "brand_byline": "Merk: LANOBA",
+                "listing_mpn_observed": true,
+                "archive_checked_at": "2026-12-08T20:46:30.290Z",
+                "route_under_policy": "NEEDS_EVIDENCE",
+                "listing_ready_except_fresh_shipping": true,
+                "next_agent1_action": "FRESH_SHIPPING_CHECK_ONLY_NL_1017AB",
+                "rejected_for_missing_independent_asin": false
+              },
+              {
+                "asin": "B0F5PJ71FY",
+                "product_url": "https://www.amazon.nl/dp/B0F5PJ71FY",
+                "title": "Tuinonderdelen Big Bore NiKasil Cilinder Zuiger Kit 46mm voor Stihl MS270 MS270C Kettingzaag PN 1133 020 1203 1133 020 1200",
+                "brand_byline": "Merk: KXGOZMD",
+                "listing_mpn_observed": true,
+                "archive_checked_at": "2026-12-08T20:46:28.628Z",
+                "route_under_policy": "NEEDS_EVIDENCE",
+                "listing_ready_except_fresh_shipping": true,
+                "next_agent1_action": "FRESH_SHIPPING_CHECK_ONLY_NL_1017AB",
+                "rejected_for_missing_independent_asin": false
+              },
+              {
+                "asin": "B0FG7K8LZ3",
+                "product_url": "https://www.amazon.nl/dp/B0FG7K8LZ3",
+                "title": "Gereedschapsonderdelen Big Bore NiKasil Cilinder Zuiger Kit 46mm voor Stihl MS270 MS270C Kettingzaag PN 1133 020 1203 1133 020 1200",
+                "brand_byline": "Merk: ZXHOZDM",
+                "listing_mpn_observed": true,
+                "archive_checked_at": "2026-12-08T20:46:26.653Z",
+                "route_under_policy": "NEEDS_EVIDENCE",
+                "listing_ready_except_fresh_shipping": true,
+                "next_agent1_action": "FRESH_SHIPPING_CHECK_ONLY_NL_1017AB",
+                "rejected_for_missing_independent_asin": false
+              },
+              {
+                "asin": "B0F6L6XRH7",
+                "product_url": "https://www.amazon.nl/dp/B0F6L6XRH7",
+                "title": "Reparatieonderdelen Big Bore NiKasil Cilinder Zuiger Kit 46mm for Stihl MS270 MS270C Kettingzaag PN 1133 020 1203 1133 020 1200",
+                "brand_byline": "Merk: QHZOZMD",
+                "listing_mpn_observed": true,
+                "archive_checked_at": "2026-12-08T20:46:24.791Z",
+                "route_under_policy": "NEEDS_EVIDENCE",
+                "listing_ready_except_fresh_shipping": true,
+                "next_agent1_action": "FRESH_SHIPPING_CHECK_ONLY_NL_1017AB",
+                "rejected_for_missing_independent_asin": false
+              },
+              {
+                "asin": "B0FG7Y1RYF",
+                "product_url": "https://www.amazon.nl/dp/B0FG7Y1RYF",
+                "title": "Tuingereedschap Onderdelen Big Bore NiKasil Cilinder Zuiger Kit 46mm for Stihl MS270 MS270C Kettingzaag PN 1133 020 1203 1133 020 1200",
+                "brand_byline": "Merk: JLLOZMD",
+                "listing_mpn_observed": true,
+                "archive_checked_at": "2026-11-17T20:27:01.128Z",
+                "route_under_policy": "NEEDS_EVIDENCE",
+                "listing_ready_except_fresh_shipping": true,
+                "next_agent1_action": "FRESH_SHIPPING_CHECK_ONLY_NL_1017AB",
+                "rejected_for_missing_independent_asin": false
+              }
+            ]
+          },
+          "amazon.de": {
+            "candidate_count": 8,
+            "candidates": [
+              {
+                "asin": "B0BL2N6L3G",
+                "product_url": "https://www.amazon.de/dp/B0BL2N6L3G",
+                "title": "Realman 1133-020-1200 1133-020-1203 46 mm große Bohrung Nikasil Zylinderkolbenring Montage Umbausatz für Stihl Kettensäge MS270 MS270 C",
+                "brand_byline": "Besuche den Realman-Store",
+                "listing_mpn_observed": true,
+                "archive_checked_at": "2026-12-08T21:00:33.934Z",
+                "route_under_policy": "NEEDS_EVIDENCE",
+                "listing_ready_except_fresh_shipping": true,
+                "next_agent1_action": "FRESH_SHIPPING_CHECK_ONLY_DE_10115",
+                "rejected_for_missing_independent_asin": false
+              },
+              {
+                "asin": "B0FG7K8LZ3",
+                "product_url": "https://www.amazon.de/dp/B0FG7K8LZ3",
+                "title": "Werkzeugteile Big Bore NiKasil Zylinderkolbensatz 46mm für Stihl MS270 MS270C Kettensäge PN 1133 020 1203 1133 020 1200",
+                "brand_byline": "Marke: ZXHOZDM",
+                "listing_mpn_observed": true,
+                "archive_checked_at": "2026-12-08T20:51:37.728Z",
+                "route_under_policy": "NEEDS_EVIDENCE",
+                "listing_ready_except_fresh_shipping": true,
+                "next_agent1_action": "FRESH_SHIPPING_CHECK_ONLY_DE_10115",
+                "rejected_for_missing_independent_asin": false
+              },
+              {
+                "asin": "B0C1H6MR72",
+                "product_url": "https://www.amazon.de/dp/B0C1H6MR72",
+                "title": "Zylinderkolbensatz 46 mm for Stihl MS270 MS270C Kettensäge PN 1133 020 1203 1133 020 1200",
+                "brand_byline": "Marke: Comcapy",
+                "listing_mpn_observed": true,
+                "archive_checked_at": "2026-12-08T20:51:36.002Z",
+                "route_under_policy": "NEEDS_EVIDENCE",
+                "listing_ready_except_fresh_shipping": true,
+                "next_agent1_action": "FRESH_SHIPPING_CHECK_ONLY_DE_10115",
+                "rejected_for_missing_independent_asin": false
+              },
+              {
+                "asin": "B0FG7Y1RYF",
+                "product_url": "https://www.amazon.de/dp/B0FG7Y1RYF",
+                "title": "Gartengeräte Ersatzteile Big Bore NiKasil Zylinderkolbensatz 46 mm for Stihl MS270 MS270C Kettensäge PN 1133 020 1203 1133 020 1200",
+                "brand_byline": "Marke: JLLOZMD",
+                "listing_mpn_observed": true,
+                "archive_checked_at": "2026-12-08T20:51:32.553Z",
+                "route_under_policy": "NEEDS_EVIDENCE",
+                "listing_ready_except_fresh_shipping": true,
+                "next_agent1_action": "FRESH_SHIPPING_CHECK_ONLY_DE_10115",
+                "rejected_for_missing_independent_asin": false
+              },
+              {
+                "asin": "B0FHH2DQKB",
+                "product_url": "https://www.amazon.de/dp/B0FHH2DQKB",
+                "title": "Big Bore NiKasil Zylinderkolbensatz 46 mm for Stihl MS270 MS270C Kettensäge PN 1133 020 1203 1133 020 1200",
+                "brand_byline": "Marke: YSDOZMD",
+                "listing_mpn_observed": true,
+                "archive_checked_at": "2026-12-08T20:51:30.799Z",
+                "route_under_policy": "NEEDS_EVIDENCE",
+                "listing_ready_except_fresh_shipping": true,
+                "next_agent1_action": "FRESH_SHIPPING_CHECK_ONLY_DE_10115",
+                "rejected_for_missing_independent_asin": false
+              },
+              {
+                "asin": "B0GG9Z6CBJ",
+                "product_url": "https://www.amazon.de/dp/B0GG9Z6CBJ",
+                "title": "Zylinderkolben-Kit für Stihl MS270 MS270C MS280 MS280C 1133 020 1200,1133 020 1201",
+                "brand_byline": "Marke: ICOOYO",
+                "listing_mpn_observed": true,
+                "archive_checked_at": "2026-12-08T20:51:29.107Z",
+                "route_under_policy": "NEEDS_EVIDENCE",
+                "listing_ready_except_fresh_shipping": true,
+                "next_agent1_action": "FRESH_SHIPPING_CHECK_ONLY_DE_10115",
+                "rejected_for_missing_independent_asin": false
+              },
+              {
+                "asin": "B0HPKR7JCP",
+                "product_url": "https://www.amazon.de/dp/B0HPKR7JCP",
+                "title": "46-mm-Zylinderkolbensatz, passend for Stihl MS270 MS280 | For MS270 MS280 46 mm Bohrung 12 mm Stift 1133 020 1200 1133 030 2000 1133 034 3000 1133 020 1203 : Amazon.de: Auto & motor",
+                "brand_byline": "Merk: PANYXCNYG",
+                "listing_mpn_observed": true,
+                "archive_checked_at": "2026-11-20T20:29:11.574Z",
+                "route_under_policy": "NEEDS_EVIDENCE",
+                "listing_ready_except_fresh_shipping": true,
+                "next_agent1_action": "FRESH_SHIPPING_CHECK_ONLY_DE_10115",
+                "rejected_for_missing_independent_asin": false
+              },
+              {
+                "asin": "B0F6L6XRH7",
+                "product_url": "https://www.amazon.de/dp/B0F6L6XRH7",
+                "title": "Ersatzteile Big Bore NiKasil Zylinderkolbensatz 46 mm for Stihl MS270 MS270C Kettensäge PN 1133 020 1203 1133 020 1200",
+                "brand_byline": "STIHL",
+                "listing_mpn_observed": true,
+                "archive_checked_at": null,
+                "route_under_policy": "NEEDS_EVIDENCE",
+                "listing_ready_except_fresh_shipping": true,
+                "next_agent1_action": "FRESH_SHIPPING_CHECK_ONLY_DE_10115",
+                "rejected_for_missing_independent_asin": false
+              }
+            ]
+          }
+        }
+      },
+      {
+        "part_number": "11480201205",
+        "catalog_part_name": "Stihl 11480201205 Cylinder with piston � 39 mm",
+        "catalog_part_name_de": "Ersatzteil 1148 020 1205",
+        "already_amazon_active": false,
+        "markets": {
+          "amazon.nl": {
+            "candidate_count": 0,
+            "candidates": []
+          },
+          "amazon.de": {
+            "candidate_count": 1,
+            "candidates": [
+              {
+                "asin": "B0HQ2RNC7S",
+                "product_url": "https://www.amazon.de/dp/B0HQ2RNC7S",
+                "title": "Passend for STIHL MS182 MS182C Zylinderkolbenringstift-Kit 39 mm",
+                "brand_byline": "Merk: DHSCNOZ",
+                "listing_mpn_observed": null,
+                "archive_checked_at": "2026-11-17T20:13:49.934Z",
+                "route_under_policy": "NEEDS_EVIDENCE",
+                "listing_ready_except_fresh_shipping": false,
+                "next_agent1_action": "VERIFY_LISTING_MPN_AND_SHIPPING",
+                "rejected_for_missing_independent_asin": false
+              }
+            ]
+          }
+        }
+      },
+      {
+        "part_number": "11480302015",
+        "catalog_part_name": "Stihl 11480302015 Piston � 39 mm",
+        "catalog_part_name_de": "Ersatzteil 1148 030 2015",
+        "already_amazon_active": false,
+        "markets": {
+          "amazon.nl": {
+            "candidate_count": 5,
+            "candidates": [
+              {
+                "asin": "B0HFQSBP9N",
+                "product_url": "https://www.amazon.nl/dp/B0HFQSBP9N",
+                "title": "For sti-hl MS182 kwaliteit zuigerveerset OEM 11480302015",
+                "brand_byline": "Merk: ISQJPVF",
+                "listing_mpn_observed": true,
+                "archive_checked_at": "2026-11-18T16:10:47.232Z",
+                "route_under_policy": "NEEDS_EVIDENCE",
+                "listing_ready_except_fresh_shipping": true,
+                "next_agent1_action": "FRESH_SHIPPING_CHECK_ONLY_NL_1017AB",
+                "rejected_for_missing_independent_asin": false
+              },
+              {
+                "asin": "B0HFQQHD2M",
+                "product_url": "https://www.amazon.nl/dp/B0HFQQHD2M",
+                "title": "For sti-hl MS182 kwaliteit zuigerveerset OEM 11480302015",
+                "brand_byline": "Merk: ISQJPVF",
+                "listing_mpn_observed": true,
+                "archive_checked_at": "2026-11-17T20:11:37.678Z",
+                "route_under_policy": "NEEDS_EVIDENCE",
+                "listing_ready_except_fresh_shipping": true,
+                "next_agent1_action": "FRESH_SHIPPING_CHECK_ONLY_NL_1017AB",
+                "rejected_for_missing_independent_asin": false
+              },
+              {
+                "asin": "B0HFQPV81K",
+                "product_url": "https://www.amazon.nl/dp/B0HFQPV81K",
+                "title": "For sti-hl MS182 kwaliteit zuigerveerset OEM 11480302015",
+                "brand_byline": "Merk: ISQJPVF",
+                "listing_mpn_observed": true,
+                "archive_checked_at": "2026-11-17T20:11:37.678Z",
+                "route_under_policy": "NEEDS_EVIDENCE",
+                "listing_ready_except_fresh_shipping": true,
+                "next_agent1_action": "FRESH_SHIPPING_CHECK_ONLY_NL_1017AB",
+                "rejected_for_missing_independent_asin": false
+              },
+              {
+                "asin": "B0HDZ7RZRH",
+                "product_url": "https://www.amazon.nl/dp/B0HDZ7RZRH",
+                "title": "1 Set 39mm Kettingzaag Zuiger Reparatieset 11480302015 Compatibel met Stihl MS182 MS182C 1 Set voor 2-takt kettingzaag",
+                "brand_byline": "Merk: AS Axis Spindleon",
+                "listing_mpn_observed": true,
+                "archive_checked_at": "2026-11-17T20:11:35.398Z",
+                "route_under_policy": "NEEDS_EVIDENCE",
+                "listing_ready_except_fresh_shipping": true,
+                "next_agent1_action": "FRESH_SHIPPING_CHECK_ONLY_NL_1017AB",
+                "rejected_for_missing_independent_asin": false
+              },
+              {
+                "asin": "B0HDPH3QBG",
+                "product_url": "https://www.amazon.nl/dp/B0HDPH3QBG",
+                "title": null,
+                "brand_byline": null,
+                "listing_mpn_observed": null,
+                "archive_checked_at": null,
+                "route_under_policy": "NEEDS_EVIDENCE",
+                "listing_ready_except_fresh_shipping": false,
+                "next_agent1_action": "VERIFY_LISTING_MPN_AND_SHIPPING",
+                "rejected_for_missing_independent_asin": false
+              }
+            ]
+          },
+          "amazon.de": {
+            "candidate_count": 8,
+            "candidates": [
+              {
+                "asin": "B0HQ73YDMK",
+                "product_url": "https://www.amazon.de/dp/B0HQ73YDMK",
+                "title": "MS182 39 Mm Kolbenringsatz Passend for Stihl MS182C",
+                "brand_byline": "Merk: LXJBJHGLZLD",
+                "listing_mpn_observed": true,
+                "archive_checked_at": "2026-11-18T17:52:15.421Z",
+                "route_under_policy": "NEEDS_EVIDENCE",
+                "listing_ready_except_fresh_shipping": true,
+                "next_agent1_action": "FRESH_SHIPPING_CHECK_ONLY_DE_10115",
+                "rejected_for_missing_independent_asin": false
+              },
+              {
+                "asin": "B0HQ7DPFGX",
+                "product_url": "https://www.amazon.de/dp/B0HQ7DPFGX",
+                "title": "MS182 39 Mm Kolbenringsatz Passend for Stihl MS182C",
+                "brand_byline": "Merk: LXJBJHGLZLD",
+                "listing_mpn_observed": true,
+                "archive_checked_at": "2026-11-18T17:52:13.086Z",
+                "route_under_policy": "NEEDS_EVIDENCE",
+                "listing_ready_except_fresh_shipping": true,
+                "next_agent1_action": "FRESH_SHIPPING_CHECK_ONLY_DE_10115",
+                "rejected_for_missing_independent_asin": false
+              },
+              {
+                "asin": "B0HQ7CZ1VN",
+                "product_url": "https://www.amazon.de/dp/B0HQ7CZ1VN",
+                "title": "MS182 39 Mm Kolbenringsatz Passend for Stihl MS182C",
+                "brand_byline": "Merk: LXJBJHGLZLD",
+                "listing_mpn_observed": true,
+                "archive_checked_at": "2026-11-18T17:52:12.173Z",
+                "route_under_policy": "NEEDS_EVIDENCE",
+                "listing_ready_except_fresh_shipping": true,
+                "next_agent1_action": "FRESH_SHIPPING_CHECK_ONLY_DE_10115",
+                "rejected_for_missing_independent_asin": false
+              },
+              {
+                "asin": "B0HFQSBP9N",
+                "product_url": "https://www.amazon.de/dp/B0HFQSBP9N",
+                "title": "For s/t/i/h/l MS182 Qualitätskolbenringsatz OEM 11480302015",
+                "brand_byline": "Merk: ISQJPVF",
+                "listing_mpn_observed": true,
+                "archive_checked_at": "2026-11-18T16:22:05.009Z",
+                "route_under_policy": "NEEDS_EVIDENCE",
+                "listing_ready_except_fresh_shipping": true,
+                "next_agent1_action": "FRESH_SHIPPING_CHECK_ONLY_DE_10115",
+                "rejected_for_missing_independent_asin": false
+              },
+              {
+                "asin": "B0HFQPV81K",
+                "product_url": "https://www.amazon.de/dp/B0HFQPV81K",
+                "title": "For s/t/i/h/l MS182 Qualitätskolbenringsatz OEM 11480302015",
+                "brand_byline": "Merk: ISQJPVF",
+                "listing_mpn_observed": true,
+                "archive_checked_at": "2026-11-18T16:22:03.296Z",
+                "route_under_policy": "NEEDS_EVIDENCE",
+                "listing_ready_except_fresh_shipping": true,
+                "next_agent1_action": "FRESH_SHIPPING_CHECK_ONLY_DE_10115",
+                "rejected_for_missing_independent_asin": false
+              },
+              {
+                "asin": "B0HFQQHD2M",
+                "product_url": "https://www.amazon.de/dp/B0HFQQHD2M",
+                "title": "For s/t/i/h/l MS182 Qualitätskolbenringsatz OEM 11480302015",
+                "brand_byline": "Merk: ISQJPVF",
+                "listing_mpn_observed": true,
+                "archive_checked_at": "2026-11-17T20:13:55.785Z",
+                "route_under_policy": "NEEDS_EVIDENCE",
+                "listing_ready_except_fresh_shipping": true,
+                "next_agent1_action": "FRESH_SHIPPING_CHECK_ONLY_DE_10115",
+                "rejected_for_missing_independent_asin": false
+              },
+              {
+                "asin": "B0HDZ7RZRH",
+                "product_url": "https://www.amazon.de/dp/B0HDZ7RZRH",
+                "title": "1 Set 39 mm Kettensägenkolben-Reparatursatz 11480302015 kompatibel mit Stihl MS182 MS182C 1 Set für 2-Takt-Kettensäge",
+                "brand_byline": "Merk: AS Axis Spindleon",
+                "listing_mpn_observed": true,
+                "archive_checked_at": "2026-11-17T20:13:53.728Z",
+                "route_under_policy": "NEEDS_EVIDENCE",
+                "listing_ready_except_fresh_shipping": true,
+                "next_agent1_action": "FRESH_SHIPPING_CHECK_ONLY_DE_10115",
+                "rejected_for_missing_independent_asin": false
+              },
+              {
+                "asin": "B0HDPH3QBG",
+                "product_url": "https://www.amazon.de/dp/B0HDPH3QBG",
+                "title": "1 Set Kolbenkit Kettensäge 39 mm replace OEM 11480302015 Kompatibel mit Stihl MS182 MS182C 1 Set für 2 Takt Kettensäge",
+                "brand_byline": "Merk: AS Axis Spindleon",
+                "listing_mpn_observed": true,
+                "archive_checked_at": "2026-11-17T20:13:52.992Z",
+                "route_under_policy": "NEEDS_EVIDENCE",
+                "listing_ready_except_fresh_shipping": true,
+                "next_agent1_action": "FRESH_SHIPPING_CHECK_ONLY_DE_10115",
+                "rejected_for_missing_independent_asin": false
+              }
+            ]
+          }
+        }
+      },
+      {
+        "part_number": "11484007100",
+        "catalog_part_name": "Stihl 11484007100 Spark plug boot",
+        "catalog_part_name_de": "Spark plug boot",
+        "already_amazon_active": false,
+        "markets": {
+          "amazon.nl": {
+            "candidate_count": 1,
+            "candidates": [
+              {
+                "asin": "B0CG6QR5HM",
+                "product_url": "https://www.amazon.nl/dp/B0CG6QR5HM",
+                "title": "Bobine fit-for Stihl Kettingzaag (1148-400-7100)",
+                "brand_byline": "Merk: QINYUN",
+                "listing_mpn_observed": true,
+                "archive_checked_at": "2026-11-17T12:31:52.480Z",
+                "route_under_policy": "NEEDS_EVIDENCE",
+                "listing_ready_except_fresh_shipping": true,
+                "next_agent1_action": "FRESH_SHIPPING_CHECK_ONLY_NL_1017AB",
+                "rejected_for_missing_independent_asin": false
+              }
+            ]
+          },
+          "amazon.de": {
+            "candidate_count": 1,
+            "candidates": [
+              {
+                "asin": "B0CG6QR5HM",
+                "product_url": "https://www.amazon.de/dp/B0CG6QR5HM",
+                "title": null,
+                "brand_byline": null,
+                "listing_mpn_observed": null,
+                "archive_checked_at": null,
+                "route_under_policy": "NEEDS_EVIDENCE",
+                "listing_ready_except_fresh_shipping": false,
+                "next_agent1_action": "VERIFY_LISTING_MPN_AND_SHIPPING",
+                "rejected_for_missing_independent_asin": false
+              }
+            ]
+          }
+        }
+      },
+      {
+        "part_number": "41281400601",
+        "catalog_part_name": "Stihl Muffler",
+        "catalog_part_name_de": "Auspuff",
+        "already_amazon_active": false,
+        "markets": {
+          "amazon.nl": {
+            "candidate_count": 1,
+            "candidates": [
+              {
+                "asin": "B0H19FV4GJ",
+                "product_url": "https://www.amazon.nl/dp/B0H19FV4GJ",
+                "title": "4 STUKS Fit for FS400 450 480 Grasmaaier 4128-140-0601 Accessoires",
+                "brand_byline": "Merk: LtRbMZ",
+                "listing_mpn_observed": true,
+                "archive_checked_at": "2026-11-17T17:23:24.830Z",
+                "route_under_policy": "NEEDS_EVIDENCE",
+                "listing_ready_except_fresh_shipping": true,
+                "next_agent1_action": "FRESH_SHIPPING_CHECK_ONLY_NL_1017AB",
+                "rejected_for_missing_independent_asin": false
+              }
+            ]
+          },
+          "amazon.de": {
+            "candidate_count": 1,
+            "candidates": [
+              {
+                "asin": "B0H19FV4GJ",
+                "product_url": "https://www.amazon.de/dp/B0H19FV4GJ",
+                "title": null,
+                "brand_byline": null,
+                "listing_mpn_observed": null,
+                "archive_checked_at": null,
+                "route_under_policy": "NEEDS_EVIDENCE",
+                "listing_ready_except_fresh_shipping": false,
+                "next_agent1_action": "VERIFY_LISTING_MPN_AND_SHIPPING",
+                "rejected_for_missing_independent_asin": false
+              }
+            ]
+          }
+        }
+      },
+      {
+        "part_number": "41470074102",
+        "catalog_part_name": "Stihl Service Kit 41 (Fs 240,360,361,410,411,460,461)",
+        "catalog_part_name_de": "Service Kit 41 (Fs 240,360,361,410,411,460,461)",
+        "already_amazon_active": false,
+        "markets": {
+          "amazon.nl": {
+            "candidate_count": 1,
+            "candidates": [
+              {
+                "asin": "B09R1T6X4D",
+                "product_url": "https://www.amazon.nl/dp/B09R1T6X4D",
+                "title": "Page Not Found",
+                "brand_byline": null,
+                "listing_mpn_observed": null,
+                "archive_checked_at": null,
+                "route_under_policy": "NEEDS_EVIDENCE",
+                "listing_ready_except_fresh_shipping": false,
+                "next_agent1_action": "VERIFY_LISTING_MPN_AND_SHIPPING",
+                "rejected_for_missing_independent_asin": false
+              }
+            ]
+          },
+          "amazon.de": {
+            "candidate_count": 1,
+            "candidates": [
+              {
+                "asin": "B0FB3X8TB5",
+                "product_url": "https://www.amazon.de/dp/B0FB3X8TB5",
+                "title": "Stihl Service Kit 41 voor Stihl bosmaaier FR 410, 460, 480 C-E, FS 240, FS 260, FS 261, FS 360, FS 361, FS 410, FS 411, FS 460, FS 461",
+                "brand_byline": "STIHL",
+                "listing_mpn_observed": null,
+                "archive_checked_at": "2026-11-20T20:28:27.360Z",
+                "route_under_policy": "NEEDS_EVIDENCE",
+                "listing_ready_except_fresh_shipping": false,
+                "next_agent1_action": "VERIFY_LISTING_MPN_AND_SHIPPING",
+                "rejected_for_missing_independent_asin": false
+              }
+            ]
+          }
+        }
+      },
+      {
+        "part_number": "42410074100",
+        "catalog_part_name": "Service Kit 36 (Air Filter, Spark Plug NGK CMR6H, Fuel Filter)",
+        "catalog_part_name_de": null,
+        "already_amazon_active": false,
+        "markets": {
+          "amazon.nl": {
+            "candidate_count": 2,
+            "candidates": [
+              {
+                "asin": "B0FBMFKFCQ",
+                "product_url": "https://www.amazon.nl/dp/B0FBMFKFCQ",
+                "title": "Stihl Serviceset 36 voor Stihl BG56, BG 66, BG 86 (-290821925) en SH56, SH 86 (-290657469)",
+                "brand_byline": "Merk: Stihl",
+                "listing_mpn_observed": null,
+                "archive_checked_at": "2026-12-08T20:56:30.028Z",
+                "route_under_policy": "NEEDS_EVIDENCE",
+                "listing_ready_except_fresh_shipping": false,
+                "next_agent1_action": "VERIFY_LISTING_MPN_AND_SHIPPING",
+                "rejected_for_missing_independent_asin": false
+              },
+              {
+                "asin": "B09R1T61KL",
+                "product_url": "https://www.amazon.nl/dp/B09R1T61KL",
+                "title": "Page Not Found",
+                "brand_byline": null,
+                "listing_mpn_observed": null,
+                "archive_checked_at": null,
+                "route_under_policy": "NEEDS_EVIDENCE",
+                "listing_ready_except_fresh_shipping": false,
+                "next_agent1_action": "VERIFY_LISTING_MPN_AND_SHIPPING",
+                "rejected_for_missing_independent_asin": false
+              }
+            ]
+          },
+          "amazon.de": {
+            "candidate_count": 0,
+            "candidates": []
+          }
+        }
+      },
+      {
+        "part_number": "42441202300",
+        "catalog_part_name": "Stihl Spacer Flange",
+        "catalog_part_name_de": "Spacer Flange",
+        "already_amazon_active": false,
+        "markets": {
+          "amazon.nl": {
+            "candidate_count": 1,
+            "candidates": [
+              {
+                "asin": "B0GCBG4SMM",
+                "product_url": "https://www.amazon.nl/dp/B0GCBG4SMM",
+                "title": "1 stuk flens for de carburateurvoet van de STIHL SR450BR450 haardroger, artikelnummer 4244 120 2300",
+                "brand_byline": "Merk: Generic",
+                "listing_mpn_observed": true,
+                "archive_checked_at": "2026-12-04T21:58:54.597Z",
+                "route_under_policy": "NEEDS_EVIDENCE",
+                "listing_ready_except_fresh_shipping": true,
+                "next_agent1_action": "FRESH_SHIPPING_CHECK_ONLY_NL_1017AB",
+                "rejected_for_missing_independent_asin": false
+              }
+            ]
+          },
+          "amazon.de": {
+            "candidate_count": 1,
+            "candidates": [
+              {
+                "asin": "B0GCBG4SMM",
+                "product_url": "https://www.amazon.de/dp/B0GCBG4SMM",
+                "title": "1 Stück Vergaserfußflansch 4244 120 2300 for STIHL SR450BR450 Haartrockner",
+                "brand_byline": "Marke: Generic",
+                "listing_mpn_observed": true,
+                "archive_checked_at": "2026-12-04T22:07:07.639Z",
+                "route_under_policy": "NEEDS_EVIDENCE",
+                "listing_ready_except_fresh_shipping": true,
+                "next_agent1_action": "FRESH_SHIPPING_CHECK_ONLY_DE_10115",
+                "rejected_for_missing_independent_asin": false
+              }
+            ]
+          }
+        }
+      },
+      {
+        "part_number": "42827900301",
+        "catalog_part_name": "Stihl Handle",
+        "catalog_part_name_de": "Handle",
+        "already_amazon_active": false,
+        "markets": {
+          "amazon.nl": {
+            "candidate_count": 2,
+            "candidates": [
+              {
+                "asin": "B0H5BXF7GZ",
+                "product_url": "https://www.amazon.nl/dp/B0H5BXF7GZ",
+                "title": null,
+                "brand_byline": null,
+                "listing_mpn_observed": null,
+                "archive_checked_at": null,
+                "route_under_policy": "NEEDS_EVIDENCE",
+                "listing_ready_except_fresh_shipping": false,
+                "next_agent1_action": "VERIFY_LISTING_MPN_AND_SHIPPING",
+                "rejected_for_missing_independent_asin": false
+              },
+              {
+                "asin": "B0H25NZ4LK",
+                "product_url": "https://www.amazon.nl/dp/B0H25NZ4LK",
+                "title": null,
+                "brand_byline": null,
+                "listing_mpn_observed": null,
+                "archive_checked_at": null,
+                "route_under_policy": "NEEDS_EVIDENCE",
+                "listing_ready_except_fresh_shipping": false,
+                "next_agent1_action": "VERIFY_LISTING_MPN_AND_SHIPPING",
+                "rejected_for_missing_independent_asin": false
+              }
+            ]
+          },
+          "amazon.de": {
+            "candidate_count": 3,
+            "candidates": [
+              {
+                "asin": "B0H25NZ4LK",
+                "product_url": "https://www.amazon.de/dp/B0H25NZ4LK",
+                "title": "4282 790 0303 Drosselklappengriff für STIHL BR600 BR700 BR800 BR800X | Ersetzt 4282 790 0301 : Amazon.de: Tuin, terras & gazon",
+                "brand_byline": "Merk: madoext",
+                "listing_mpn_observed": true,
+                "archive_checked_at": "2026-11-20T20:23:40.501Z",
+                "route_under_policy": "NEEDS_EVIDENCE",
+                "listing_ready_except_fresh_shipping": true,
+                "next_agent1_action": "FRESH_SHIPPING_CHECK_ONLY_DE_10115",
+                "rejected_for_missing_independent_asin": false
+              },
+              {
+                "asin": "B0H5BXF7GZ",
+                "product_url": "https://www.amazon.de/dp/B0H5BXF7GZ",
+                "title": "4282 790 0301 Drosselklappengriff-Montage passend für Stihl BR600 BR700",
+                "brand_byline": "Merk: Phrymitnn",
+                "listing_mpn_observed": true,
+                "archive_checked_at": "2026-11-20T20:23:34.828Z",
+                "route_under_policy": "NEEDS_EVIDENCE",
+                "listing_ready_except_fresh_shipping": true,
+                "next_agent1_action": "FRESH_SHIPPING_CHECK_ONLY_DE_10115",
+                "rejected_for_missing_independent_asin": false
+              },
+              {
+                "asin": "B0H4QB86FG",
+                "product_url": "https://www.amazon.de/dp/B0H4QB86FG",
+                "title": "4282 790 0301 Drosselklappengriff kompatibel mit STIHL BR600, BR700, BR800, BR800X ersetzt 4282 790 0303",
+                "brand_byline": "STIHL",
+                "listing_mpn_observed": true,
+                "archive_checked_at": null,
+                "route_under_policy": "NEEDS_EVIDENCE",
+                "listing_ready_except_fresh_shipping": true,
+                "next_agent1_action": "FRESH_SHIPPING_CHECK_ONLY_DE_10115",
+                "rejected_for_missing_independent_asin": false
+              }
+            ]
+          }
+        }
+      },
+      {
+        "part_number": "48117003401",
+        "catalog_part_name": "Stihl Fan Wheel for BGE71, BGE81, BE55, BGE60 Blowers - 4811 700 3401",
+        "catalog_part_name_de": "Fan Wheel for BGE71, BGE81, BE55, BGE60 Blowers - 4811 700 3401",
+        "already_amazon_active": false,
+        "markets": {
+          "amazon.nl": {
+            "candidate_count": 1,
+            "candidates": [
+              {
+                "asin": "B08KVV27D5",
+                "product_url": "https://www.amazon.nl/dp/B08KVV27D5",
+                "title": "Stihl Blower Wiel Zuig Shredder SHE 71 SHE 81: 4811 700 3401 l 48047043400 4804 704 3400 Origineel Onderdeel",
+                "brand_byline": "Merk: Stihl",
+                "listing_mpn_observed": true,
+                "archive_checked_at": "2026-11-20T20:15:42.220Z",
+                "route_under_policy": "NEEDS_EVIDENCE",
+                "listing_ready_except_fresh_shipping": true,
+                "next_agent1_action": "FRESH_SHIPPING_CHECK_ONLY_NL_1017AB",
+                "rejected_for_missing_independent_asin": false
+              }
+            ]
+          },
+          "amazon.de": {
+            "candidate_count": 1,
+            "candidates": [
+              {
+                "asin": "B08KVV27D5",
+                "product_url": "https://www.amazon.de/dp/B08KVV27D5",
+                "title": "Stihl Gebläserad Saughäcksler SHE 71 SHE 81 Ersatz: 4811 700 3401 l 48047043400 4804 704 3400 original Ersatzteil",
+                "brand_byline": "Merk: Stihl",
+                "listing_mpn_observed": true,
+                "archive_checked_at": "2026-11-20T20:30:22.440Z",
+                "route_under_policy": "NEEDS_EVIDENCE",
+                "listing_ready_except_fresh_shipping": true,
+                "next_agent1_action": "FRESH_SHIPPING_CHECK_ONLY_DE_10115",
+                "rejected_for_missing_independent_asin": false
+              }
+            ]
+          }
+        }
+      },
+      {
+        "part_number": "48127106059",
+        "catalog_part_name": "Stihl Blade",
+        "catalog_part_name_de": "Messer",
+        "already_amazon_active": false,
+        "markets": {
+          "amazon.nl": {
+            "candidate_count": 0,
+            "candidates": []
+          },
+          "amazon.de": {
+            "candidate_count": 1,
+            "candidates": [
+              {
+                "asin": "B086XG5G4B",
+                "product_url": "https://www.amazon.de/dp/B086XG5G4B",
+                "title": "Stihl HSE 61 Reservemes heggenschaar",
+                "brand_byline": "STIHL",
+                "listing_mpn_observed": true,
+                "archive_checked_at": "2026-11-18T23:41:39.997Z",
+                "route_under_policy": "NEEDS_EVIDENCE",
+                "listing_ready_except_fresh_shipping": true,
+                "next_agent1_action": "FRESH_SHIPPING_CHECK_ONLY_DE_10115",
+                "rejected_for_missing_independent_asin": false
+              }
+            ]
+          }
+        }
+      },
+      {
+        "part_number": "49505100301",
+        "catalog_part_name": "Stihl Control Piston",
+        "catalog_part_name_de": "Control Piston",
+        "already_amazon_active": false,
+        "markets": {
+          "amazon.nl": {
+            "candidate_count": 1,
+            "candidates": [
+              {
+                "asin": "B0HN7SMWL3",
+                "product_url": "https://www.amazon.nl/dp/B0HN7SMWL3",
+                "title": "Messing stuurzuiger voor Nilfisk RE130 RE110 RE100 hogedrukreiniger reserveonderdeel 49505100301 nauwkeurige drukregeling duurzaam eenvoudige montage direct passend",
+                "brand_byline": "Merk: Moliuoly",
+                "listing_mpn_observed": true,
+                "archive_checked_at": "2026-11-17T13:02:14.061Z",
+                "route_under_policy": "NEEDS_EVIDENCE",
+                "listing_ready_except_fresh_shipping": true,
+                "next_agent1_action": "FRESH_SHIPPING_CHECK_ONLY_NL_1017AB",
+                "rejected_for_missing_independent_asin": false
+              }
+            ]
+          },
+          "amazon.de": {
+            "candidate_count": 1,
+            "candidates": [
+              {
+                "asin": "B0HN7SMWL3",
+                "product_url": "https://www.amazon.de/dp/B0HN7SMWL3",
+                "title": "Messing Steuerkolben für Nilfisk RE130 RE110 RE100 Hochdruckreiniger Ersatzteil 49505100301 Präzise Druckregelung Langlebig Einfache Montage Direkt passend",
+                "brand_byline": "Merk: Moliuoly",
+                "listing_mpn_observed": true,
+                "archive_checked_at": "2026-11-17T13:04:41.807Z",
+                "route_under_policy": "NEEDS_EVIDENCE",
+                "listing_ready_except_fresh_shipping": true,
+                "next_agent1_action": "FRESH_SHIPPING_CHECK_ONLY_DE_10115",
+                "rejected_for_missing_independent_asin": false
+              }
+            ]
+          }
+        }
+      },
+      {
+        "part_number": "61517042130",
+        "catalog_part_name": "Stihl V-Belt",
+        "catalog_part_name_de": "Schmalkeilriemen",
+        "already_amazon_active": false,
+        "markets": {
+          "amazon.nl": {
+            "candidate_count": 1,
+            "candidates": [
+              {
+                "asin": "B082K699G1",
+                "product_url": "https://www.amazon.nl/dp/B082K699G1",
+                "title": "140 CM V-riem Viking MT780, MT790, MT795 / 6151 704 2135/6151 704 2130",
+                "brand_byline": "Merk: perfektGarten",
+                "listing_mpn_observed": true,
+                "archive_checked_at": "2026-12-03T19:56:30.689Z",
+                "route_under_policy": "NEEDS_EVIDENCE",
+                "listing_ready_except_fresh_shipping": true,
+                "next_agent1_action": "FRESH_SHIPPING_CHECK_ONLY_NL_1017AB",
+                "rejected_for_missing_independent_asin": false
+              }
+            ]
+          },
+          "amazon.de": {
+            "candidate_count": 0,
+            "candidates": []
+          }
+        }
+      }
+    ],
+    "registry_pending": [
+      {
+        "part_number": "00009302247",
+        "asin": "B0014D86UA",
+        "marketplace": "amazon.nl",
+        "current_status": "RESEARCH_REQUIRED",
+        "ships_to_nl": null,
+        "ships_to_de": null,
+        "next_agent1_action": "ROUTE_B_LISTING_AND_DELIVERY_CHECK"
+      },
+      {
+        "part_number": "00003505812",
+        "asin": "B08F9K47ST",
+        "marketplace": "amazon.nl",
+        "current_status": "RESEARCH_REQUIRED",
+        "ships_to_nl": null,
+        "ships_to_de": null,
+        "next_agent1_action": "ROUTE_B_LISTING_AND_DELIVERY_CHECK"
+      },
+      {
+        "part_number": "00009302298",
+        "asin": "B007X6X5M2",
+        "marketplace": "amazon.nl",
+        "current_status": "RESEARCH_REQUIRED",
+        "ships_to_nl": null,
+        "ships_to_de": null,
+        "next_agent1_action": "ROUTE_B_LISTING_AND_DELIVERY_CHECK"
+      },
+      {
+        "part_number": "41371490600",
+        "asin": "B08HQ8G89Q",
+        "marketplace": "amazon.nl",
+        "current_status": "RESEARCH_REQUIRED",
+        "ships_to_nl": null,
+        "ships_to_de": null,
+        "next_agent1_action": "ROUTE_B_LISTING_AND_DELIVERY_CHECK"
+      },
+      {
+        "part_number": "11281201602",
+        "asin": "B08K8Y1G7W",
+        "marketplace": "amazon.nl",
+        "current_status": "RESEARCH_REQUIRED",
+        "ships_to_nl": null,
+        "ships_to_de": null,
+        "next_agent1_action": "ROUTE_B_LISTING_AND_DELIVERY_CHECK"
+      },
+      {
+        "part_number": "11280292301",
+        "asin": "B08HQ8D33X",
+        "marketplace": "amazon.nl",
+        "current_status": "RESEARCH_REQUIRED",
+        "ships_to_nl": null,
+        "ships_to_de": null,
+        "next_agent1_action": "ROUTE_B_LISTING_AND_DELIVERY_CHECK"
+      },
+      {
+        "part_number": "41471401000",
+        "asin": "B08F9MX991",
+        "marketplace": "amazon.nl",
+        "current_status": "RESEARCH_REQUIRED",
+        "ships_to_nl": null,
+        "ships_to_de": null,
+        "next_agent1_action": "ROUTE_B_LISTING_AND_DELIVERY_CHECK"
+      },
+      {
+        "part_number": "41471402802",
+        "asin": "B08F9MY44P",
+        "marketplace": "amazon.nl",
+        "current_status": "RESEARCH_REQUIRED",
+        "ships_to_nl": null,
+        "ships_to_de": null,
+        "next_agent1_action": "ROUTE_B_LISTING_AND_DELIVERY_CHECK"
+      },
+      {
+        "part_number": "11300074100",
+        "asin": "B09R1T49JK",
+        "marketplace": "amazon.nl",
+        "current_status": "RESEARCH_REQUIRED",
+        "ships_to_nl": null,
+        "ships_to_de": null,
+        "next_agent1_action": "ROUTE_B_LISTING_AND_DELIVERY_CHECK"
+      },
+      {
+        "part_number": "30050003905",
+        "asin": "B003V4L91A",
+        "marketplace": "amazon.nl",
+        "current_status": "RESEARCH_REQUIRED",
+        "ships_to_nl": null,
+        "ships_to_de": null,
+        "next_agent1_action": "ROUTE_B_LISTING_AND_DELIVERY_CHECK"
+      },
+      {
+        "part_number": "11301402800",
+        "asin": "B08HQ7K49P",
+        "marketplace": "amazon.nl",
+        "current_status": "RESEARCH_REQUIRED",
+        "ships_to_nl": null,
+        "ships_to_de": null,
+        "next_agent1_action": "ROUTE_B_LISTING_AND_DELIVERY_CHECK"
+      },
+      {
+        "part_number": "11271241500",
+        "asin": "B08HQ8F22R",
+        "marketplace": "amazon.nl",
+        "current_status": "RESEARCH_REQUIRED",
+        "ships_to_nl": null,
+        "ships_to_de": null,
+        "next_agent1_action": "ROUTE_B_LISTING_AND_DELIVERY_CHECK"
+      },
+      {
+        "part_number": "41400074100",
+        "asin": "B09R1T58LM",
+        "marketplace": "amazon.nl",
+        "current_status": "RESEARCH_REQUIRED",
+        "ships_to_nl": null,
+        "ships_to_de": null,
+        "next_agent1_action": "ROUTE_B_LISTING_AND_DELIVERY_CHECK"
+      },
+      {
+        "part_number": "41401401001",
+        "asin": "B08F9MX12L",
+        "marketplace": "amazon.nl",
+        "current_status": "RESEARCH_REQUIRED",
+        "ships_to_nl": null,
+        "ships_to_de": null,
+        "next_agent1_action": "ROUTE_B_LISTING_AND_DELIVERY_CHECK"
+      },
+      {
+        "part_number": "11231201601",
+        "asin": "B07KJX912L",
+        "marketplace": "amazon.nl",
+        "current_status": "RESEARCH_REQUIRED",
+        "ships_to_nl": null,
+        "ships_to_de": null,
+        "next_agent1_action": "ROUTE_B_LISTING_AND_DELIVERY_CHECK"
+      },
+      {
+        "part_number": "11410071002",
+        "asin": "B000IBWVZ8",
+        "marketplace": "amazon.nl",
+        "current_status": "RESEARCH_REQUIRED",
+        "ships_to_nl": null,
+        "ships_to_de": null,
+        "next_agent1_action": "ROUTE_B_LISTING_AND_DELIVERY_CHECK"
+      },
+      {
+        "part_number": "11231200606",
+        "asin": "B00LAHUJAS",
+        "marketplace": "amazon.de",
+        "current_status": "RESEARCH_REQUIRED",
+        "ships_to_nl": null,
+        "ships_to_de": null,
+        "next_agent1_action": "ROUTE_B_LISTING_AND_DELIVERY_CHECK"
+      },
+      {
+        "part_number": "00003503500",
+        "asin": "B00SVDWDRG",
+        "marketplace": "amazon.de",
+        "current_status": "VERIFIED",
+        "ships_to_nl": null,
+        "ships_to_de": null,
+        "next_agent1_action": "FRESH_DELIVERY_CHECK_FOR_ACTIVATION"
+      },
+      {
+        "part_number": "00004007000",
+        "asin": "B00IKF8TH8",
+        "marketplace": "amazon.nl",
+        "current_status": "RESEARCH_REQUIRED",
+        "ships_to_nl": null,
+        "ships_to_de": null,
+        "next_agent1_action": "ROUTE_B_LISTING_AND_DELIVERY_CHECK"
+      },
+      {
+        "part_number": "36100000055",
+        "asin": "B013KONKZY",
+        "marketplace": "amazon.de",
+        "current_status": "VERIFIED",
+        "ships_to_nl": null,
+        "ships_to_de": null,
+        "next_agent1_action": "FRESH_DELIVERY_CHECK_FOR_ACTIVATION"
+      },
+      {
+        "part_number": "11231201613",
+        "asin": "B00LAHKSDQ",
+        "marketplace": "amazon.de",
+        "current_status": "VERIFIED",
+        "ships_to_nl": null,
+        "ships_to_de": null,
+        "next_agent1_action": "FRESH_DELIVERY_CHECK_FOR_ACTIVATION"
+      },
+      {
+        "part_number": "41470071700",
+        "asin": "B08F9MK91L",
+        "marketplace": "amazon.nl",
+        "current_status": "RESEARCH_REQUIRED",
+        "ships_to_nl": null,
+        "ships_to_de": null,
+        "next_agent1_action": "ROUTE_B_LISTING_AND_DELIVERY_CHECK"
+      }
+    ]
+  }
+}
