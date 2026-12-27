@@ -4,7 +4,7 @@
 **Agent:** Agent 2 (Wave 10P)
 **Branch:** `feat/wave10p-commercial-growth`
 **Basis:** actuele `main` `9f4687aa` (docs-afronding HANDLEIDINGEN-5; productiecommit `9f4687aa` sinds 2026-12-27 00:32Z)
-**Status:** implementatie, gerichte tests en add-only import afgerond; CI, merge, Render-deploy en productievalidatie volgen.
+**Status:** afgerond, gemerged via PR #543 (squash `0321bddb`) en productie gevalideerd na Render-deploy op 2026-12-27 01:20Z.
 
 ## 1. Hoofddoel en uitkomst
 
@@ -12,16 +12,16 @@ Wave 10P maakte meer onderdelen daadwerkelijk koopbaar met de bestaande pipeline
 
 | Onderdeel | Uitkomst |
 |---|---|
-| Nieuwe bewezen ACTIVE-aanbiedingen (import) | **7** add-only eBay-rijen (5 unieke onderdelen); productie na deploy meten |
+| Nieuwe bewezen ACTIVE-aanbiedingen (import) | **7** add-only eBay-rijen (5 unieke onderdelen); productie bevestigd: 19.139 → 19.146 ACTIVE, 8.450 → 8.455 unieke koopbare onderdelen |
 | Nieuwe unieke koopbare onderdelen | **5** in de add-only import: 4 SERIAL-4 P1 + 1 Amazon-handover zero-buy |
-| Eerste kooplinks per markt | **5 nieuwe DE-koopbare onderdelen** na import (waarvan 2 aanbiedingen ook NL-levering bevestigd hebben; productie na deploy meten) |
+| Eerste kooplinks per markt | **2 eerste NL-kooplinks en 5 eerste DE-kooplinks** (5 nieuwe onderdelen: 2 NL+DE, 3 DE-only), productie bevestigd |
 | SERIAL-4 P1-systematiek | 48 P1 + 18 P2 verwerkt; dagelijkse rotatie laat alle 48 P1 over 8 dagen aan de beurt komen; 12 oude buiten-de-top-250 P1 zijn op stap 1 opgenomen |
-| Onderhoudsdekking | Alle 80 bewezen onderhoudsonderdelen geïnventariseerd; 72 hebben beide markten, 8 hebben een gat; 5 gap-onderdelen staan in de top-250 van de nieuwe wachtrijpreview, 3 respecteren een geldige cooldown |
+| Onderhoudsdekking | Alle 80 bewezen onderhoudsonderdelen geïnventariseerd; productie: 75 met kooproute, 72 beide markten, 8 gaten; 5 gap-onderdelen staan in de top-250 van de nieuwe wachtrijpreview, 3 respecteren een geldige cooldown; geen fictieve kits |
 | GSC-prioriteit en SERIAL-4 | 12 voorheen uitgesloten SERIAL-4 P1 gericht live onderzocht; 4 leverden 6 aanbiedingen op (3 nieuwe onderdelen met eerste DE-link) |
 | Automatisch aangevuld productbewijs | 7 gemeten ACCEPT-aanbiedingen via bestaande `EbayResumablePartSearch`/`EbayHighVolumeEngine`; 0 versoepeling van Two-Gate, Route A/B/C of delivery-bewijs |
-| Meetbaar zoekrendement | 223 live calls voor 26 onderdelen; 5 nieuwe koopbare onderdelen = **44,6 calls per nieuw koopbaar onderdeel** (31,9 per nieuwe ACTIVE-rij) |
+| Meetbaar zoekrendement | 223 live calls voor 26 onderdelen; 5 nieuwe koopbare onderdelen = **44,6 calls per nieuw koopbaar onderdeel** (31,9 per nieuwe ACTIVE-rij), bevestigd in productie |
 | Frankrijk | 916 first-party paginaweergaven (3,74× de overige vijf kandidaten), maar lage betrouwbaarheid en geen bevestigde Franse GSC-vraag; `/fr/`-voorstel met hergebruik van bestaande modules, **niets gebouwd** |
-| Amazon-groei | Geen nieuwe ASIN's/ACTIVE-activaties door Agent 2; 147 rijen/56 onderdelen gecontroleerd; alleen gewijzigde records naar Agent 1 (na deploy: `48127106059` krijgt een eBay-kooproute) |
+| Amazon-groei | Geen nieuwe ASIN's/ACTIVE-activaties door Agent 2; 147 rijen/56 onderdelen gecontroleerd; na deploy 43/56 met kooproute, 13 zero-buy, 1 gewijzigd delta-record (`48127106059`) voor Agent 1; 4 geblokkeerde registry-records |
 
 ## 2. Preflight
 
@@ -46,13 +46,17 @@ Live read-only meting op productiecommit `9f4687aa`:
 | NL-only | 3.693 | **3.689** | −4 | HANDLEIDINGEN-5 |
 | DE-only | 715 | **717** | +2 | HANDLEIDINGEN-5 |
 
-De groei van +9 ACTIVE/+2 unieke onderdelen sinds Wave 10O komt volledig van HANDLEIDINGEN-5 (2 nieuwe onderdelen `00004007027`, `00004007029` en 9 add-only aanbiedingen). Wave 10P claimt die groei niet als eigen groei. De eigen Wave 10P-import is hieronder apart gemeten.
+De groei van +9 ACTIVE/+2 unieke onderdelen sinds Wave 10O komt volledig van HANDLEIDINGEN-5 (2 nieuwe onderdelen `00004007027`, `00004007029` en 9 add-only aanbiedingen). Wave 10P claimt die groei niet als eigen groei.
+
+Na deze meting werd main bijgewerkt met de parallelle fase HANDLEIDINGEN-6 (PR #545, squash `02ccfe19`, extra onderhoudsroutes in data/scripts). Die latere groei valt buiten Wave 10P en wordt hier niet geclaimd; alle Wave 10P-cijfers in dit rapport zijn gemeten op `0321bddb`.
+
+**Productie na Wave 10P (gemeten 01:20:32Z op `0321bddb`):** 19.146 ACTIVE (eBay 15.546 / Amazon 3.600), 8.455 unieke koopbare onderdelen, NL 7.735, DE 4.766, beide 4.046, NL-only 3.689, DE-only 720. Dat is **+7 ACTIVE en +5 unieke koopbare onderdelen** ten opzichte van de nulmeting van 27-12 00:50Z; Amazon bleef 3.600. Baselinebehoud: 8.450/8.450 bestaande koopbare onderdelen aanwezig, 0 verlies van leveringsmarkten of marketplaces, 5 nieuwe onderdelen (`output/wave10p/production_preservation.json`).
 
 Bewijs: `output/handleidingen-5/production_after.json` (nameting HANDLEIDINGEN-5), `output/wave10p/maintenance_gap_inventory.json`, `output/wave10p/ebay/ebay_import_receipt.json`.
 
 ## 4. Autonome eBay-dagrun van 27 december
 
-Stand om **2026-12-27 00:23Z**, opnieuw gecontroleerd om 00:52Z:
+Stand om **2026-12-27 00:23Z**, opnieuw gecontroleerd om 00:52Z en 01:22Z (na de Wave 10P-deploy):
 
 - Het dagrunvenster start om 08:00Z; de geplande autonome run start om 08:30Z.
 - `scripts/wave10o_priority_measurement.mjs` is uitgevoerd en rapporteert **`PENDING_TARGET_RUN_NOT_YET_AVAILABLE`**.
@@ -88,7 +92,8 @@ Daarom blijven werkelijk gebruikte dagrun-calls, dagrun-ACTIVE, dagrun-unieke on
 - Stand vóór de Wave 10P-import: 42/56 onderdelen hebben een kooproute (vooral eBay), 14/56 hebben geen enkele kooproute: `00883421006`, `11330201200`, `11480201205`, `11480302015`, `11484007100`, `41281400601`, `41470074102`, `42410074100`, `42441202300`, `42827900301`, `48117003401`, `48127106059`, `49505100301`, `61517042130`.
 - 4 registry-records blijven geblokkeerd (2 `SUSPENDED`, 2 `INCORRECT_MATCH_CONFIRMED`); 0 ACTIVE Amazon-records voor deze 56 onderdelen.
 - Kennisbank: `ACCESS_UNAVAILABLE` in deze omgeving; niets uit de kennisbank geïmporteerd of verzonnen. Onderhoudsdata en supersessies leverden voor deze 56 onderdelen 0 nieuwe bewijskoppelingen.
-- Daarom zijn vóór de eigen eBay-import **0 nieuwe of verbeterde records** aan Agent 1 overgedragen en zijn de 147 ongewijzigde Wave 10K-rijen niet opnieuw verzonden. Na de Wave 10P-import en productiedeploy is `48127106059` niet langer zero-buy (eBay DE); de delta wordt dan opnieuw gemeten en alleen dat gewijzigde record gaat naar Agent 1.
+- De parallelle Wave 10P-update PR #544 heeft op 27-12 in PartnerNet bevestigd dat Global Earning voor 10/10 landen actief is (NL primaire markt, bestaande NL/DE-tracking-ID's voor geconsolideerde rapportage; 30-daagse commissies NL € 3,54 / DE € 1,21). Dit wijzigt geen enkele Amazon-activatie en bewijst geen lokale beschikbaarheid of levering buiten NL/DE.
+- Daarom zijn vóór de eigen eBay-import **0 nieuwe of verbeterde records** aan Agent 1 overgedragen en zijn de 147 ongewijzigde Wave 10K-rijen niet opnieuw verzonden. Na de Wave 10P-import en productiedeploy is `48127106059` niet langer zero-buy (eBay DE); de opnieuw gemeten delta bevat **1 gewijzigd record** (0→DE eBay-kooproute), 146 ongewijzigde Wave 10K-rijen zijn niet opnieuw verzonden, 13 van de 56 onderdelen blijven zero-buy en 43 hebben een kooproute.
 - De 14 zero-buy-onderdelen zijn in de gerichte eBay-run meegenomen: 1 ACCEPT (`48127106059`), 8 REVIEW/56 kandidaten (blijven `NEEDS_EVIDENCE`, niet geactiveerd), 4 REJECT, 1 NO_LISTING_FOUND. REJECT betekent hier een bestaande engine-afwijzing, niet dat Agent 1 een Amazon-ASIN definitief mag afkeuren.
 - Bewijsvoorwaarden ongewijzigd: Compatibility First, Activation First, Two-Gate, Route A/B/C, ontbrekende onafhankelijke ASIN-match is geen afkeurreden, ontbrekend bewijs blijft `NEEDS_EVIDENCE`, alternatieve ASIN's en bestaande ACTIVE blijven behouden, geen versoepeling van markt-/leveringsvoorwaarden.
 
@@ -128,7 +133,8 @@ Uit `data/maintenance_commerce.json` (130 modelpagina's, 80 bewezen onderdeelnum
 - Bewezen onderhoudsonderdelen krijgen `maintenance_proven_priority=true`, `maintenance_item_keys` en het aantal officiële handleidingsreferenties in de bestaande wachtrijmetadata.
 - Binnen de bestaande maintenance-tier rangschikken bewezen onderhoudsonderdelen vóór generieke onderhoudsnamen die alleen op naam matchen. Alleen rangorde; geen wijziging van vraagscore, totale wachtrijgrootte, 12%-reserve, 40%-vloer of quota.
 - Geen fictieve servicekits, smeermiddelen of maaidraden toegevoegd. Officiële handleidingen blijven het compatibiliteitsbewijs binnen het bestaande beleid.
-- Bewijs: `output/wave10p/maintenance_gap_inventory.json`; code: `src/affiliate/MaintenanceCommercialPriority.js`, `src/affiliate/CommercialSearchQueues.js`, `scripts/dual_market_affiliate_expansion.mjs`.
+- Productienameting op `0321bddb`: 80 bewezen onderhoudsonderdelen (NL 73 / DE 74 / unie 75 / beide 72 / zero-buy 5), 8 gaten ongewijzigd; gerenderde onderhoudsknoppen NL 648 / DE 534, unieke directe onderhoudsonderdelen 74; geen extra onderhoudsaanbiedingen in deze golf.
+- Bewijs: `output/wave10p/maintenance_gap_inventory.json`, `output/wave10p/production_after.json`; code: `src/affiliate/MaintenanceCommercialPriority.js`, `src/affiliate/CommercialSearchQueues.js`, `scripts/dual_market_affiliate_expansion.mjs`.
 
 ## 8. Frankrijk als derde markt voorbereiden
 
@@ -208,7 +214,8 @@ Bewijs: `output/wave10p/france_readiness.json`.
 - 7 gemeten aanbiedingen → **7 `READY_TO_ACTIVATE` → 7 add-only toegevoegd**; 0 already active, 0 needs evidence, 0 rejected, 0 conflicts, 0 gate-afwijzingen, 0 updates.
 - eBay-archief: **13.068 → 13.075 ACTIVE**; actieve onderdelen 5.457 → 5.462; NL-marktplaats 7.426 ongewijzigd; DE-marktplaats 5.642 → 5.649.
 - 5 nieuwe koopbare onderdelen: `48127106059`, `52027509001`, `52027533501`, `52027534001`, `52037578900`. Alle 7 rijen zijn nieuw; geen bestaande ACTIVE-rij gewijzigd of verwijderd.
-- Verwachte productiegroei na deploy: **+7 ACTIVE / +5 unieke koopbare onderdelen**; **5 nieuwe eerste DE-kooplinks**; voor `52027533501` en `52037578900` is daarnaast NL-levering in de meting bevestigd (productie na deploy verifiëren). Geen groei geclaimd vóór de productiemeting.
+- Productiegroei na deploy `0321bddb` (01:20:32Z): **19.139 → 19.146 ACTIVE (+7; eBay 15.539 → 15.546, Amazon 3.600 ongewijzigd)** en **8.450 → 8.455 unieke koopbare onderdelen (+5)**; NL 7.733 → 7.735 (+2), DE 4.761 → 4.766 (+5), beide 4.044 → 4.046 (+2), NL-only 3.689 ongewijzigd, DE-only 717 → 720 (+3). Vijf nieuwe onderdelen: `48127106059`, `52027509001` en `52027534001` DE-only; `52027533501` en `52037578900` NL+DE. **2 eerste NL-kooplinks en 5 eerste DE-kooplinks**.
+- Productiebehoud en zichtbaarheid: 8.450/8.450 baseline-onderdelen aanwezig, 0 verlies van leveringsmarkten/marketplaces; 10/10 nieuwe onderdeelspagina's (5 NL `/onderdeelnummer/.../` + 5 DE `/de/ersatzteil/.../`) HTTP 200 met sponsored anchors; 7 nieuwe aanbiedingen bevestigd in de productie-buyablesnapshot (`output/wave10p/production_after.json`, `output/wave10p/production_preservation.json`).
 - Bewijs: `output/wave10p/ebay/ebay_acquisition.json`, `targets.json`, `quota_before_acquisition.json`, `quota_after_acquisition.json`, `ebay_import_receipt.json`, `run_store_search.json`; `data/affiliate/ebay_offers.json` en `data/affiliate/ebay_evidence_registry.json` (add-only).
 
 ## 10. Quotum, betrouwbaarheid en isolatie
@@ -223,7 +230,7 @@ Bewijs: `output/wave10p/france_readiness.json`.
 - Gerichte regressietests: `tests/wave10p_commercial_growth.test.js` (8 tests) + `tests/wave10n_priority_commercial_growth.test.js` + `tests/wave10m_commercial_coverage_acceleration.test.js` + `tests/handleidingen5_maintenance_commerce.test.js`: **28/28 groen**.
 - `npm run test:gate`: **7/7 groen**; `git diff --check` groen.
 - Nieuwe tests geregistreerd in `tests/run_current_production_tests.js`.
-- **CI/merge/deploy:** volgt na commit en PR; zie de definitieve release-uitkomst hieronder (bij te werken na afronding).
+- **Release:** PR #543, head `df02b243773c68a19b4248fb4ba13b1cd6622620`, CI run `52035925254` **10/10 groen** (`quality-gate`, 6× `node-contract-shard`, `node-contract-tests`, `trust-audit`, `browser-e2e`), squash `0321bddb37ea6c2a33599f687e73d6f34516ed93`. Render-productie live sinds 01:20:19Z (`/api/version` commit `0321bddb`, production, database connected/persistent, schema 4). Productievalidatie: 19.146 ACTIVE / 8.455 uniek / 5 nieuwe onderdelen / 8.450 baseline behouden / 10/10 nieuwe pagina's HTTP 200; docs-afronding via follow-up docs-PR.
 
 ## 12. Wat niet is gebouwd, niet geclaimd of nog open
 
@@ -232,4 +239,4 @@ Bewijs: `output/wave10p/france_readiness.json`.
 - Geen fictieve servicekits, smeermiddelen, maaidraden of reinigingsproducten; `lubrication` heeft officiële items zonder onderdeelnummers.
 - Dagrun 27-12 is PENDING; dagrunuitkomsten zijn niet geclaimd.
 - FR-verkeer is niet bevestigd met een recent venster, GSC-landdimensie, GA4-landenrapport of land×pagina-crosstab; FR-levering is niet bewezen.
-- Productiegroei van de Wave 10P-import wordt pas geclaimd na de productiemeting op de nieuwe commit.
+- Productiegroei van de Wave 10P-import is na de productiemeting op `0321bddb` bevestigd: +7 ACTIVE / +5 unieke koopbare onderdelen; dagrun 27-12 en verdere Franse validatie blijven open.
