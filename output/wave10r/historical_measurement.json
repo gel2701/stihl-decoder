@@ -1,33 +1,33 @@
 {
   "phase": "WAVE10R_HISTORICAL_MEASUREMENT",
-  "generated_at": "2026-12-27T08:46:34.974Z",
+  "generated_at": "2026-12-27T09:01:41.533Z",
   "current_evaluation_time": "2026-12-27T09:00:00.000Z",
   "archive_candidates": 9023,
   "registry_mode": "productionActivationAllowed=true (baseline ACTIVE offers excluded as ALREADY_ACTIVE)",
   "current_statuses": {
     "ALREADY_ACTIVE": 2644,
-    "NEEDS_EVIDENCE": 4005,
+    "NEEDS_EVIDENCE": 4223,
     "REJECTED": 56,
-    "READY_FOR_ACTIVATION": 2318
+    "READY_FOR_ACTIVATION": 2100
   },
-  "current_ready_unique_parts": 1063,
+  "current_ready_unique_parts": 1002,
   "current_ready_by_marketplace": {
     "amazon.nl": 0,
-    "amazon.de": 2318
+    "amazon.de": 2100
   },
   "attribution": {
     "ready_body_only": 290,
     "ready_part_number_source": {
-      "TITLE": 2028,
+      "TITLE": 1810,
       "BULLETS": 83,
       "DESCRIPTION": 207
     },
-    "ready_route_b_without_independent_asin_relation": 2318,
-    "ready_without_observed_manufacturer_mpn": 2317,
-    "ready_with_observed_stihl_reference_only": 2317,
-    "ready_unverified_aftermarket": 2140,
-    "ready_multiple_title_parts_allowed": 134,
-    "ready_multiple_listing_parts_allowed": 294,
+    "ready_route_b_without_independent_asin_relation": 2100,
+    "ready_without_observed_manufacturer_mpn": 2099,
+    "ready_with_observed_stihl_reference_only": 2099,
+    "ready_unverified_aftermarket": 1932,
+    "ready_multiple_title_parts_allowed": 127,
+    "ready_multiple_listing_parts_allowed": 287,
     "ready_official_kit_or_multipack_allowed": 7,
     "ready_official_kit_or_multipack_parts": [
       "56050071027|5/32\" (4.0mm) Chainsaw ZaagkettingSharpening Kit For 3/8\" Picco",
@@ -45,8 +45,8 @@
     "already_active_excluded": 2644
   },
   "evidence_aging": {
-    "phase116_ready_at_reference": 92,
-    "phase116_ready_at_current": 92,
+    "phase116_ready_at_reference": 86,
+    "phase116_ready_at_current": 86,
     "phase121a_ready_at_reference": 104,
     "phase121a_ready_at_current": 104,
     "evidence_aging_shift_rows": 0,
@@ -85,7 +85,11 @@
     ],
     [
       "PACKAGE_QUANTITY_MISMATCH",
-      665
+      616
+    ],
+    [
+      "MISSING_DE_OR_NL_DELIVERY_PROOF",
+      334
     ],
     [
       "NO_DELIVERY_FACT",
@@ -102,10 +106,6 @@
     [
       "NO_DE_OR_NL_DELIVERY_FACT",
       146
-    ],
-    [
-      "MISSING_DE_OR_NL_DELIVERY_PROOF",
-      67
     ],
     [
       "DESTINATION_NOT_EVIDENCED",
@@ -148,13 +148,13 @@
         "rows": 275,
         "missing": 0,
         "statuses": {
-          "READY_FOR_ACTIVATION": 92,
-          "ALREADY_ACTIVE": 169,
-          "NEEDS_EVIDENCE": 14
+          "NEEDS_EVIDENCE": 20,
+          "READY_FOR_ACTIVATION": 86,
+          "ALREADY_ACTIVE": 169
         },
         "reasons": {
-          "EXISTING_ACTIVE_OFFER_KEPT": 169,
-          "MISSING_DE_OR_NL_DELIVERY_PROOF": 14
+          "MISSING_DE_OR_NL_DELIVERY_PROOF": 20,
+          "EXISTING_ACTIVE_OFFER_KEPT": 169
         },
         "refusal_needs_evidence": 14
       },
@@ -162,13 +162,13 @@
         "rows": 275,
         "missing": 0,
         "statuses": {
-          "READY_FOR_ACTIVATION": 92,
-          "ALREADY_ACTIVE": 169,
-          "NEEDS_EVIDENCE": 14
+          "NEEDS_EVIDENCE": 20,
+          "READY_FOR_ACTIVATION": 86,
+          "ALREADY_ACTIVE": 169
         },
         "reasons": {
-          "EXISTING_ACTIVE_OFFER_KEPT": 169,
-          "MISSING_DE_OR_NL_DELIVERY_PROOF": 14
+          "MISSING_DE_OR_NL_DELIVERY_PROOF": 20,
+          "EXISTING_ACTIVE_OFFER_KEPT": 169
         },
         "refusal_needs_evidence": 14
       }
@@ -215,13 +215,13 @@
         "missing": 0,
         "statuses": {
           "ALREADY_ACTIVE": 197,
-          "NEEDS_EVIDENCE": 25,
-          "READY_FOR_ACTIVATION": 96
+          "NEEDS_EVIDENCE": 31,
+          "READY_FOR_ACTIVATION": 90
         },
         "reasons": {
           "EXISTING_ACTIVE_OFFER_KEPT": 197,
           "DESTINATION_NOT_EVIDENCED": 1,
-          "MISSING_DE_OR_NL_DELIVERY_PROOF": 14,
+          "MISSING_DE_OR_NL_DELIVERY_PROOF": 20,
           "NO_DE_OR_NL_DELIVERY_FACT": 10
         },
         "refusal_needs_evidence": 15

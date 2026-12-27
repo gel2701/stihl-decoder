@@ -260,4 +260,22 @@ test('Wave 10R §5: an explicit delivery refusal is never overridden by a positi
   });
   assert.equal(onDeProof.status, AMAZON_QUEUE_STATUSES.NEEDS_EVIDENCE);
   assert.ok(onDeProof.reasons.includes('MISSING_DE_OR_NL_DELIVERY_PROOF'));
+
+  const bareNlFlag = evaluateAmazonCandidate({
+    candidate: baseDeCandidate({
+      ships_to_de: null,
+      shipping_status_de: null,
+      last_shipping_verified_de: null,
+      delivery_evidence: null,
+      shipping_evidence_description: null,
+      ships_to_nl: true,
+      shipping_evidence_url: 'https://example.com/listing/B09W10RTST',
+      delivery_destination_context: 'NL_CONFIRMED'
+    }),
+    registry: REGISTRY,
+    env: ENV,
+    now: NOW
+  });
+  assert.equal(bareNlFlag.status, AMAZON_QUEUE_STATUSES.NEEDS_EVIDENCE);
+  assert.ok(bareNlFlag.reasons.includes('MISSING_DE_OR_NL_DELIVERY_PROOF'));
 });
