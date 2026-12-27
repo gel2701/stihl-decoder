@@ -1,0 +1,436 @@
+{
+  "schema_version": "wave10u-production-validation-v1",
+  "generated_at": "2026-12-27T17:01:03.238Z",
+  "production_commit": "2d1923554d19a269f4bdd7e0c1b153901859a689",
+  "branch": "wave10u-first-buy-coverage",
+  "baseline": {
+    "source": "output/wave10u/prod/buyable_before.json",
+    "generated_at": "2026-12-27T15:47:14.663Z",
+    "unique_parts": 8498,
+    "nl": 7747,
+    "de": 5070,
+    "both": 4319,
+    "active_offers_total": 23920,
+    "amazon_overlay": 4790,
+    "amazon_registry": 3579,
+    "ebay_active": 15684,
+    "zero_buy_parts": 9982,
+    "gap_to_50_percent": 742,
+    "amazon_active_total": 8236
+  },
+  "after_deploy_before_apply": {
+    "source": "output/wave10u/prod/buyable_after_deploy.json",
+    "generated_at": "2026-12-27T16:56:25.033Z",
+    "unique_parts": 8497,
+    "nl": 7746,
+    "de": 5070,
+    "both": 4319,
+    "active_offers_total": 23910,
+    "amazon_overlay": 4780,
+    "amazon_registry": 3579,
+    "zero_buy_parts": 9983,
+    "gap_to_50_percent": 743,
+    "ebay_active": 15684,
+    "amazon_active_total": 8226
+  },
+  "after_apply": {
+    "source": "output/wave10u/prod/buyable_after.json",
+    "generated_at": "2026-12-27T16:58:22.099Z",
+    "unique_parts": 8498,
+    "nl": 7746,
+    "de": 5084,
+    "both": 4332,
+    "nl_only": 3414,
+    "de_only": 752,
+    "active_offers_total": 23943,
+    "amazon_overlay": 4813,
+    "amazon_registry": 3579,
+    "ebay_active": 15684,
+    "zero_buy_parts": 9982,
+    "gap_to_50_percent": 742,
+    "coverage_store": 8498,
+    "coverage_published": 8498,
+    "coverage_union": 8498,
+    "coverage_discrepancy": 0,
+    "amazon_active_total": 8259
+  },
+  "delta_vs_baseline": {
+    "unique_parts": 0,
+    "nl": -1,
+    "de": 14,
+    "both": 13,
+    "active_offers_total": 23,
+    "amazon_overlay": 23,
+    "amazon_registry": 0
+  },
+  "released": {
+    "releases": {
+      "wave10u1": {
+        "dry": {
+          "evaluated": 15,
+          "activated": 0,
+          "statuses": [
+            "READY_FOR_ACTIVATION"
+          ]
+        },
+        "apply": {
+          "evaluated": 15,
+          "activated": 15,
+          "already_active": 0,
+          "needs_evidence": 0,
+          "rejected": 0,
+          "statuses": [
+            "ACTIVE"
+          ]
+        }
+      },
+      "wave10u2": {
+        "dry": {
+          "evaluated": 15,
+          "activated": 0,
+          "statuses": [
+            "READY_FOR_ACTIVATION"
+          ]
+        },
+        "apply": {
+          "evaluated": 15,
+          "activated": 15,
+          "already_active": 0,
+          "needs_evidence": 0,
+          "rejected": 0,
+          "statuses": [
+            "ACTIVE"
+          ]
+        }
+      },
+      "wave10u3": {
+        "dry": {
+          "evaluated": 3,
+          "activated": 0,
+          "statuses": [
+            "READY_FOR_ACTIVATION"
+          ]
+        },
+        "apply": {
+          "evaluated": 3,
+          "activated": 3,
+          "already_active": 0,
+          "needs_evidence": 0,
+          "rejected": 0,
+          "statuses": [
+            "ACTIVE"
+          ]
+        }
+      }
+    },
+    "offers": 33,
+    "unique_parts": 29,
+    "categories": {
+      "FIRST_BUY_LINK": 2,
+      "FIRST_DE_BUY": 16,
+      "FIRST_AMAZON_LINK": 4,
+      "PRIORITY_PART": 11
+    },
+    "new_unique_buyable_parts": [
+      "11447901700"
+    ],
+    "lost_parts": [
+      "11484007100"
+    ],
+    "first_in_marketplace_offers": 23,
+    "first_in_marketplace_part_market_pairs": 19,
+    "first_amazon_link_parts": [
+      "11447901700",
+      "11071911201",
+      "11181200601",
+      "11231602001",
+      "11293500806",
+      "11441412300",
+      "11447901702",
+      "11447922901",
+      "40027133003",
+      "42240071012",
+      "11283500850",
+      "11447908100",
+      "11457901024",
+      "59108904500"
+    ],
+    "new_amazon_de_marketplace_parts": [
+      "11447901700",
+      "11071911201",
+      "11181200601",
+      "11231200602",
+      "11231602001",
+      "11293500806",
+      "11441412300",
+      "11447901702",
+      "11447922901",
+      "40027133003",
+      "41197109012",
+      "41441950402",
+      "41801200617",
+      "42240071012",
+      "11283500850",
+      "11447908100",
+      "11457901024",
+      "59108904500",
+      "42411404404"
+    ],
+    "new_amazon_nl_marketplace_parts": [],
+    "new_de_delivery_parts": [
+      "11447901700",
+      "11071911201",
+      "11181200601",
+      "11231200602",
+      "11231602001",
+      "11293500806",
+      "11441412300",
+      "11447901702",
+      "11447922901",
+      "40027133003",
+      "41197109012",
+      "41441950402",
+      "41801200617",
+      "42240071012"
+    ],
+    "new_nl_delivery_parts": [],
+    "amazon_de_marketplace_gain_without_de_delivery_gain": [
+      "11283500850",
+      "11447908100",
+      "11457901024",
+      "59108904500",
+      "42411404404"
+    ]
+  },
+  "qa_effect": {
+    "suspended_offers": 10,
+    "unique_parts_lost": [
+      "11484007100"
+    ],
+    "marketplace_offers_removed": {
+      "overlay_before": 4790,
+      "overlay_after_deploy": 4780,
+      "delta": -10
+    },
+    "per_part": [
+      {
+        "part_number": "30030006113",
+        "before_marketplaces": [
+          "amazon.nl"
+        ],
+        "after_deploy_marketplaces": [
+          "amazon.nl"
+        ],
+        "before_delivery": [
+          "nl"
+        ],
+        "after_deploy_delivery": [
+          "nl"
+        ],
+        "after_release_marketplaces": [
+          "amazon.nl"
+        ],
+        "after_release_delivery": [
+          "nl"
+        ]
+      },
+      {
+        "part_number": "11484007100",
+        "before_marketplaces": [
+          "amazon.nl"
+        ],
+        "after_deploy_marketplaces": [],
+        "before_delivery": [
+          "nl"
+        ],
+        "after_deploy_delivery": [],
+        "after_release_marketplaces": [],
+        "after_release_delivery": []
+      },
+      {
+        "part_number": "11480302015",
+        "before_marketplaces": [
+          "amazon.de",
+          "amazon.nl"
+        ],
+        "after_deploy_marketplaces": [
+          "amazon.de",
+          "amazon.nl"
+        ],
+        "before_delivery": [
+          "nl",
+          "de"
+        ],
+        "after_deploy_delivery": [
+          "nl",
+          "de"
+        ],
+        "after_release_marketplaces": [
+          "amazon.de",
+          "amazon.nl"
+        ],
+        "after_release_delivery": [
+          "nl",
+          "de"
+        ]
+      },
+      {
+        "part_number": "42820071029",
+        "before_marketplaces": [
+          "amazon.de"
+        ],
+        "after_deploy_marketplaces": [
+          "amazon.de"
+        ],
+        "before_delivery": [
+          "nl",
+          "de"
+        ],
+        "after_deploy_delivery": [
+          "nl",
+          "de"
+        ],
+        "after_release_marketplaces": [
+          "amazon.de"
+        ],
+        "after_release_delivery": [
+          "nl",
+          "de"
+        ]
+      },
+      {
+        "part_number": "40087104301",
+        "before_marketplaces": [
+          "amazon.de",
+          "amazon.nl"
+        ],
+        "after_deploy_marketplaces": [
+          "amazon.de",
+          "amazon.nl"
+        ],
+        "before_delivery": [
+          "nl",
+          "de"
+        ],
+        "after_deploy_delivery": [
+          "nl",
+          "de"
+        ],
+        "after_release_marketplaces": [
+          "amazon.de",
+          "amazon.nl"
+        ],
+        "after_release_delivery": [
+          "nl",
+          "de"
+        ]
+      },
+      {
+        "part_number": "11414004738",
+        "before_marketplaces": [
+          "amazon.nl",
+          "ebay.de",
+          "ebay.nl"
+        ],
+        "after_deploy_marketplaces": [
+          "ebay.de",
+          "ebay.nl"
+        ],
+        "before_delivery": [
+          "nl",
+          "de"
+        ],
+        "after_deploy_delivery": [
+          "nl",
+          "de"
+        ],
+        "after_release_marketplaces": [
+          "ebay.de",
+          "ebay.nl"
+        ],
+        "after_release_delivery": [
+          "nl",
+          "de"
+        ]
+      },
+      {
+        "part_number": "11301240800",
+        "before_marketplaces": [
+          "amazon.de",
+          "amazon.nl",
+          "ebay.de",
+          "ebay.nl"
+        ],
+        "after_deploy_marketplaces": [
+          "amazon.de",
+          "amazon.nl",
+          "ebay.de",
+          "ebay.nl"
+        ],
+        "before_delivery": [
+          "nl",
+          "de"
+        ],
+        "after_deploy_delivery": [
+          "nl",
+          "de"
+        ],
+        "after_release_marketplaces": [
+          "amazon.de",
+          "amazon.nl",
+          "ebay.de",
+          "ebay.nl"
+        ],
+        "after_release_delivery": [
+          "nl",
+          "de"
+        ]
+      },
+      {
+        "part_number": "11400302009",
+        "before_marketplaces": [
+          "amazon.de",
+          "amazon.nl"
+        ],
+        "after_deploy_marketplaces": [
+          "amazon.de",
+          "amazon.nl"
+        ],
+        "before_delivery": [
+          "nl",
+          "de"
+        ],
+        "after_deploy_delivery": [
+          "nl",
+          "de"
+        ],
+        "after_release_marketplaces": [
+          "amazon.de",
+          "amazon.nl"
+        ],
+        "after_release_delivery": [
+          "nl",
+          "de"
+        ]
+      }
+    ]
+  },
+  "queue_after": {
+    "source": "output/wave10u/prod/queue_after.json",
+    "generated_at": "2026-12-27T16:58:00.068Z",
+    "queue_total": 9060,
+    "statuses": {
+      "DISCOVERED": 3346,
+      "TECHNICAL_MATCH_ACCEPTED": 0,
+      "NEEDS_EVIDENCE": 674,
+      "READY_FOR_ACTIVATION": 4,
+      "ACTIVE": 4823,
+      "ALREADY_ACTIVE": 198,
+      "REJECTED": 15,
+      "SOURCE_UNAVAILABLE": 0
+    },
+    "new_active_today": 4669,
+    "new_active_today_nl": 2178,
+    "new_active_today_de": 2491
+  }
+}
