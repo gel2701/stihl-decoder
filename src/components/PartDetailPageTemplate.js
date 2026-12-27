@@ -920,6 +920,26 @@ ${supersessionHtml}
             PartCatalogResolver.hasPartsForModel(modelObj, database)
           );
           const safePath = isPublishedPartsModel ? getSafeModelPath(modelObj) : null;
+          const normalizeKey = (value) => String(value || '').toLowerCase().replace(/[^a-z0-9]+/g, '');
+          let fitmentQuery = '';
+          if (safePath) {
+            const summaryConfigs = Array.isArray(m.configurations) ? m.configurations : [];
+            const summaryVariants = Array.isArray(m.variants) ? m.variants : [];
+            if (summaryConfigs.length > 0) {
+              const modelConfigs = PartCatalogResolver.getConfigurationsForModel(modelObj, database) || [];
+              const matchedConfig = modelConfigs.find((config) => summaryConfigs.some((name) =>
+                normalizeKey(name) === normalizeKey(config.display_label) || normalizeKey(name) === normalizeKey(config.configuration_key)
+              )) || (modelConfigs.length === 1 ? modelConfigs[0] : null);
+              if (matchedConfig?.configuration_key) fitmentQuery = `?config=${encodeURIComponent(matchedConfig.configuration_key)}`;
+            }
+            if (!fitmentQuery && summaryVariants.length > 0) {
+              const modelVariants = PartCatalogResolver.getVerifiedVariantsForModel(modelObj, database) || [];
+              const matchedVariant = modelVariants.find((variant) => summaryVariants.some((name) =>
+                normalizeKey(name) === normalizeKey(variant.variant_key) || normalizeKey(name) === normalizeKey(variant.variant_name)
+              )) || (modelVariants.length === 1 ? modelVariants[0] : null);
+              if (matchedVariant?.variant_key) fitmentQuery = `?variant=${encodeURIComponent(matchedVariant.variant_key)}`;
+            }
+          }
           const safeModelId = (m.model_id || '').replace(/'/g, "\\'");
           const safeSectionCtx = (m.sections?.[0] || primarySectionContext || '').replace(/'/g, "\\'");
           const backlinkClick = `if(window.trackStihlEvent){window.trackStihlEvent('part_to_model_click', {part_number: '${resolved.part_number}', model: '${safeModelId}', section_context: '${safeSectionCtx}', seo_tier: '${indexEntry?.seo_tier || (isIndexable ? 'SEO_TIER_A' : 'SEO_TIER_C')}', commercial_tier: '${indexEntry?.commercial_tier || 'COMMERCIAL_UNKNOWN'}', wave_identifier: '${waveIdentifier}', page_path: window.location.pathname});}`;
@@ -943,7 +963,7 @@ ${supersessionHtml}
               ` : ''}
               ${safePath ? `
                 <div class="pt-1">
-                  <a href="${safePath}onderdelen/" class="text-xs font-semibold text-orange-400 hover:underline" onclick="${backlinkClick}">
+                  <a href="${safePath}onderdelen/${fitmentQuery}" class="text-xs font-semibold text-orange-400 hover:underline" onclick="${backlinkClick}">
                     Bekijk alle onderdelen voor ${m.model_name} →
                   </a>
                 </div>

@@ -21,6 +21,7 @@ const { renderGermanModelPage } = await import('../src/components/de/GermanPages
 const { renderPublicPassportHtml } = await import('../src/components/PublicPassportTemplate.js');
 const { renderMaintenancePartsSection, buildMaintenancePassportData, getMaintenanceCommerceModel } = await import('../src/components/MaintenanceParts.js');
 const { DE_PILOT_MODELS } = await import('../src/i18n/dePublication.js');
+const { validateMarketAffiliateUrl } = await import('../src/affiliate/MarketContext.js');
 
 const db = readJson('data/stihl_database.json');
 db.public_evidence = readJson('data/public_evidence_facts.json');
@@ -152,7 +153,9 @@ test('Dutch model pages show the compact maintenance section with proven parts, 
     // Every buy button in the section is direct, market-valid, tagged and min 44px.
     for (const match of section.matchAll(/<a\s+href="([^"]+)"[^>]*rel="sponsored nofollow noopener"[^>]*>/g)) {
       const href = match[1].replace(/&amp;/g, '&');
-      assert.match(href, /^https:\/\/(amazon\.nl|ebay\.nl)\//, `${slug} NL button stays on NL marketplace: ${href}`);
+      const nlMarketValid = validateMarketAffiliateUrl(href, 'NL').valid;
+      const crossBorderDeValid = validateMarketAffiliateUrl(href, 'DE').valid;
+      assert.ok(nlMarketValid || crossBorderDeValid, `${slug} NL button stays on an authorized NL or cross-border DE marketplace: ${href}`);
       assert.match(href, /(?:[?&]tag=|campid=)/, `${slug} NL button keeps affiliate tag: ${href}`);
       assert.match(match[0], /min-h-\[44px\]/, `${slug} button is at least 44px`);
     }
@@ -275,7 +278,9 @@ test('passport API payload respects variant scope and does not add fallback or i
   const baseModel = buildMaintenancePassportData({ slug: 'ms-170', locale: 'nl-NL', variant: 'C' });
   assert.ok(baseModel.items.length > 0);
   assert.ok(baseModel.uncertainty.some((u) => /Een modelhandleiding bevestigt geen individueel bouwjaar/.test(u)));
-  assert.equal(baseModel.items.some((i) => i.parts.some((p) => p.offers.some((o) => /amazon\.de|ebay\.de/.test(o.marketplace || o.url)))), false);
+  const baseOffers = baseModel.items.flatMap((i) => i.parts.flatMap((p) => p.offers));
+  assert.ok(baseOffers.length > 0);
+  assert.ok(baseOffers.every((o) => o.type === 'DIRECT_ASIN' && (validateMarketAffiliateUrl(o.url, 'NL').valid || validateMarketAffiliateUrl(o.url, 'DE').valid)), 'passport offers are direct and market-authorized, including proven NL cross-border DE offers');
   // A model without maintenance data returns an empty, non-error payload.
   const none = buildMaintenancePassportData({ slug: '044', locale: 'nl-NL' });
   assert.equal(none.available, false);
@@ -308,18 +313,23 @@ test('HANDLEIDINGEN-4 expansion adds accurate models, resolved fuel filters, app
   assert.equal(htPart.approved_chain_type, '61PMM3');
   assert.equal(htPart.match_basis, 'MANUAL_APPROVED_CHAIN_TYPE_CODE_IN_PROVEN_FITMENT');
 
-  // Extra proven parts beyond the primary cap stay compact inside a 44px <details>.
+  // HTA-135 now exposes all three proven guide bars directly (cross-border NL offers included).
   const htaNl = extractSection(renderModelPageHtml(bySlug['hta-135'], db));
-  assert.match(htaNl, /<details[^>]*data-maintenance-more="true"/);
-  assert.match(htaNl, /data-maintenance-extra-parts="[^"]+"/);
-  assert.match(htaNl, /<summary[^>]*min-h-\[44px\]/);
-  assert.ok((htaNl.match(/data-maintenance-interval="/g) || []).length <= 4);
-  assert.ok((htaNl.match(/data-maintenance-item="/g) || []).length <= 5);
-  const primaryNl = htaNl.split(/<details[^>]*data-maintenance-more="true"/)[0];
+  const htaParts = [...htaNl.matchAll(/data-maintenance-part="(\d+)"/g)].map((m) => m[1]);
+  for (const pn of ['30050003905', '30050004805', '30050007405']) assert.ok(htaParts.includes(pn), `HTA-135 shows ${pn}`);
+  // Extra proven parts beyond the primary cap stay compact inside a 44px <details>.
+  const extraNl = extractSection(renderModelPageHtml(bySlug['ms-261'], db));
+  assert.match(extraNl, /<details[^>]*data-maintenance-more="true"/);
+  assert.match(extraNl, /data-maintenance-extra-parts="[^"]+"/);
+  assert.match(extraNl, /<summary[^>]*min-h-\[44px\]/);
+  assert.ok((extraNl.match(/data-maintenance-interval="/g) || []).length <= 4);
+  assert.ok((extraNl.match(/data-maintenance-item="/g) || []).length <= 5);
+  const primaryNl = extraNl.split(/<details[^>]*data-maintenance-more="true"/)[0];
   const primaryItems = [...primaryNl.matchAll(/data-maintenance-item="([^"]+)"/g)].map((m) => m[1]);
   assert.ok(primaryItems.length >= 1 && primaryItems.length <= 5);
-  for (const m of htaNl.matchAll(/<a\s+href="([^"]+)"[^>]*rel="sponsored nofollow noopener"[^>]*>/g)) {
-    assert.match(m[1], /^https:\/\/(amazon\.nl|ebay\.nl)\//);
+  for (const m of extraNl.matchAll(/<a\s+href="([^"]+)"[^>]*rel="sponsored nofollow noopener"[^>]*>/g)) {
+    const href = m[1].replace(/&amp;/g, '&');
+    assert.ok(validateMarketAffiliateUrl(href, 'NL').valid || validateMarketAffiliateUrl(href, 'DE').valid);
     assert.match(m[0], /min-h-\[44px\]/);
   }
 

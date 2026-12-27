@@ -825,7 +825,8 @@ const server = http.createServer(async (req, res) => {
             visitor_country_source: visitorGeoParts.source
           }, req.headers['user-agent']);
           sendGermanHtml(renderGermanModelPartsPage(germanModel, database, {
-            variant: urlObj.searchParams.get('variant') || urlObj.searchParams.get('variante') || ''
+            variant: urlObj.searchParams.get('variant') || urlObj.searchParams.get('variante') || '',
+            configurationKey: urlObj.searchParams.get('config') || urlObj.searchParams.get('konfiguration') || ''
           }));
           return;
         }

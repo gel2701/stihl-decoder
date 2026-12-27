@@ -213,13 +213,13 @@ export function renderModelPartsPageHtml(model, database, baseUrl = PRIMARY_ORIG
         Deze onderdelen zijn gedocumenteerd voor de <strong class="text-amber-100">${selectedVariant.variant_name}</strong> uitvoering. Controleer het typeplaatje of serienummer van uw machine voordat u bestelt.
       </p>` : ''}
       <div class="flex flex-wrap gap-2 pt-1">
-        <a href="?" class="px-3 py-1.5 rounded-xl text-xs font-semibold transition border ${!selectedConfig && !selectedVariant ? 'bg-orange-600 text-white border-orange-500 shadow-md shadow-orange-600/30' : 'bg-gray-950 text-gray-300 border-gray-800 hover:border-gray-700'}">
+        <a href="?" class="inline-flex min-h-[44px] items-center px-3 py-1.5 rounded-xl text-xs font-semibold transition border ${!selectedConfig && !selectedVariant ? 'bg-orange-600 text-white border-orange-500 shadow-md shadow-orange-600/30' : 'bg-gray-950 text-gray-300 border-gray-800 hover:border-gray-700'}">
           Standaard / Basisuitvoering
         </a>
         ${configurations.map(c => {
           const isCurrent = selectedConfig === c.configuration_key;
           return `
-            <a href="?config=${encodeURIComponent(c.configuration_key)}" class="px-3 py-1.5 rounded-xl text-xs font-semibold transition border flex items-center gap-1.5 ${isCurrent ? 'bg-orange-600 text-white border-orange-500 shadow-md shadow-orange-600/30' : 'bg-gray-950 text-gray-300 border-gray-800 hover:border-gray-700'}">
+            <a href="?config=${encodeURIComponent(c.configuration_key)}" class="inline-flex min-h-[44px] items-center px-3 py-1.5 rounded-xl text-xs font-semibold transition border gap-1.5 ${isCurrent ? 'bg-orange-600 text-white border-orange-500 shadow-md shadow-orange-600/30' : 'bg-gray-950 text-gray-300 border-gray-800 hover:border-gray-700'}">
               <span>${c.display_label}</span>
               <span class="px-1.5 py-0.2 rounded-full text-2xs ${isCurrent ? 'bg-orange-700 text-white' : 'bg-gray-800 text-gray-400'}">${c.part_count}</span>
             </a>
@@ -228,7 +228,7 @@ export function renderModelPartsPageHtml(model, database, baseUrl = PRIMARY_ORIG
         ${variantViews.map(variant => {
           const isCurrent = Boolean(selectedVariant && selectedVariant.variant_key === variant.variant_key);
           return `
-            <a href="?variant=${encodeURIComponent(variant.variant_key)}" class="px-3 py-1.5 rounded-xl text-xs font-semibold transition border flex items-center gap-1.5 ${isCurrent ? 'bg-orange-600 text-white border-orange-500 shadow-md shadow-orange-600/30' : 'bg-gray-950 text-gray-300 border-gray-800 hover:border-gray-700'}">
+            <a href="?variant=${encodeURIComponent(variant.variant_key)}" class="inline-flex min-h-[44px] items-center px-3 py-1.5 rounded-xl text-xs font-semibold transition border gap-1.5 ${isCurrent ? 'bg-orange-600 text-white border-orange-500 shadow-md shadow-orange-600/30' : 'bg-gray-950 text-gray-300 border-gray-800 hover:border-gray-700'}">
               <span>${variant.display_label}</span>
               <span class="px-1.5 py-0.2 rounded-full text-2xs ${isCurrent ? 'bg-orange-700 text-white' : 'bg-gray-800 text-gray-400'}">${variant.part_count}</span>
             </a>
