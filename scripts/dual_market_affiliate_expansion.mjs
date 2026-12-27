@@ -59,8 +59,10 @@ import {
   settlePhaseBudget,
   modelKey,
   interleaveSerial4PriorityQueue,
-  SERIAL4_PRIORITY_RESERVE_SHARE
+  SERIAL4_PRIORITY_RESERVE_SHARE,
+  computeSerial4RotationStep
 } from '../src/affiliate/CommercialSearchQueues.js';
+import { buildMaintenancePriorityIndex } from '../src/affiliate/MaintenanceCommercialPriority.js';
 import {
   buildDeBrowseDeliveryEvidence,
   evaluateDeActivation,
@@ -112,6 +114,7 @@ const AMAZON_PATH = path.join(ROOT_DIR, 'data/affiliate/verified_amazon_registry
 const CATALOG_PATH = path.join(ROOT_DIR, 'data/parts_catalog.json');
 const SUPERSESSIONS_PATH = path.join(ROOT_DIR, 'data/parts_supersessions.json');
 const FITMENTS_PATH = path.join(ROOT_DIR, 'data/model_part_fitments.json');
+const MAINTENANCE_COMMERCE_PATH = path.join(ROOT_DIR, 'data/maintenance_commerce.json');
 const REPORT_DIR = process.env.DUAL_MARKET_OUTPUT_DIR || path.join(ROOT_DIR, 'output/dual-market');
 const REPORT_PATH = path.join(REPORT_DIR, 'DUAL_MARKET_REPORT.json');
 const DRY_RUN_REPORT_PATH = path.join(REPORT_DIR, 'DUAL_MARKET_DRY_RUN_REPORT.json');
@@ -311,7 +314,7 @@ async function fetchProductionUserDemand() {
   }
 }
 
-function buildQueueSnapshot(commercialQueues, runId) {
+function buildQueueSnapshot(commercialQueues, runId, rotationStep = 0) {
   return {
     schema_version: 'commercial-search-queues-v1',
     generated_at: new Date().toISOString(),
@@ -320,9 +323,15 @@ function buildQueueSnapshot(commercialQueues, runId) {
     queue_totals: commercialQueues.queue_totals,
     skipped_recently_covered: commercialQueues.skipped_recently_covered,
     coverage_counts: commercialQueues.coverage_counts,
+    serial4_rotation: {
+      window_size: 250,
+      share: SERIAL4_PRIORITY_RESERVE_SHARE,
+      rotation_step: rotationStep,
+      note: 'SERIAL-4 reserve rotates deterministically per UTC day; reserved slots are spread over the reachable front of the 250-slot priority window.'
+    },
     queues: Object.fromEntries(COMMERCIAL_QUEUE_NAMES.map(name => [
       name,
-      interleaveSerial4PriorityQueue(commercialQueues.queues[name] || [], 250, SERIAL4_PRIORITY_RESERVE_SHARE)
+      interleaveSerial4PriorityQueue(commercialQueues.queues[name] || [], 250, SERIAL4_PRIORITY_RESERVE_SHARE, { rotationStep })
     ]))
   };
 }
@@ -396,6 +405,8 @@ async function main() {
   const priorityParts = collectGscPriorityPartNumbers(fitmentRows);
   const gscTiers = loadGscModelTiers();
   const catalogDoc = readJsonSafe(CATALOG_PATH, { parts: [] });
+  const maintenanceCommerceDoc = readJsonSafe(MAINTENANCE_COMMERCE_PATH, { models: {} });
+  const serial4RotationStep = computeSerial4RotationStep(now);
   const catalogParts = new Map();
   for (const part of (catalogDoc?.parts || [])) {
     const pn = PartNormalizer.normalizePartNumber(part?.part_number);
@@ -465,6 +476,13 @@ async function main() {
     if (!pn) continue;
     const entry = ensurePartMeta(pn);
     entry.user_demand_score = Math.max(0, Number(score) || 0);
+  }
+  // Wave 10P: proven maintenance parts from official STIHL manuals rank before
+  // generic maintenance-name matches. Ranking only; no offer or budget change.
+  for (const [pn, maint] of buildMaintenancePriorityIndex(maintenanceCommerceDoc).entries()) {
+    const entry = ensurePartMeta(pn);
+    entry.maintenance_proven_priority = true;
+    entry.maintenance_item_keys = maint.item_keys;
   }
   const needsEvidenceDoc = readJsonSafe(NEEDS_EVIDENCE_PATH, { items: {} });
   const openCandidateRecords = Object.values(needsEvidenceDoc?.items || {})
@@ -627,6 +645,7 @@ async function main() {
       quota_after: null,
       requested_budget_cap: requestedBudgetCap,
       enforced_batch_budget_cap: MAX_BATCH_BUDGET_CALLS,
+      serial4_rotation_step: serial4RotationStep,
       rate_limited: false,
       ebay_nl_confirmed_to_de_new: 0,
       ebay_de_direct_confirmed_to_de_new: 0,
@@ -699,6 +718,7 @@ async function main() {
     coverage,
     productionMarketsByPart: queueProductionMarkets,
     productionCoverageReliable: productionAvailable,
+    serial4RotationStep,
     now
   });
   report.execution.commercial_search_queues = normalizeQueueSummaryForReport(commercialQueues);
@@ -718,7 +738,7 @@ async function main() {
     // Wave 10O: a non-live audit/dry-run must never overwrite the live queue
     // snapshot, coverage/search history or ledger used by the next daily run.
     fs.mkdirSync(REPORT_DIR, { recursive: true });
-    fs.writeFileSync(DRY_RUN_QUEUES_PATH, `${JSON.stringify(buildQueueSnapshot(commercialQueues, report.execution.run_id), null, 2)}\n`);
+    fs.writeFileSync(DRY_RUN_QUEUES_PATH, `${JSON.stringify(buildQueueSnapshot(commercialQueues, report.execution.run_id, serial4RotationStep), null, 2)}\n`);
     report.execution.first_buy_queue_file = 'output/dual-market/COMMERCIAL_SEARCH_QUEUES_DRY_RUN.json';
     if (dryRun) report.execution.dry_run = true;
     fs.writeFileSync(DRY_RUN_REPORT_PATH, `${JSON.stringify(report, null, 2)}\n`);
@@ -962,7 +982,7 @@ async function main() {
         fs.writeFileSync(tmp, text, 'utf8');
         fs.renameSync(tmp, filePath);
       };
-      writeAtomic(QUEUES_PATH, `${JSON.stringify(buildQueueSnapshot(commercialQueues, report.execution.run_id), null, 2)}\n`);
+      writeAtomic(QUEUES_PATH, `${JSON.stringify(buildQueueSnapshot(commercialQueues, report.execution.run_id, serial4RotationStep), null, 2)}\n`);
       coverage.updated_at = new Date().toISOString();
       writeAtomic(COVERAGE_PATH, `${JSON.stringify(coverage, null, 2)}\n`);
     } catch (error) {
@@ -2323,7 +2343,7 @@ async function main() {
 
   fs.mkdirSync(REPORT_DIR, { recursive: true });
   if (!dryRun) {
-    fs.writeFileSync(QUEUES_PATH, `${JSON.stringify(buildQueueSnapshot(commercialQueues, report.execution.run_id), null, 2)}\n`);
+    fs.writeFileSync(QUEUES_PATH, `${JSON.stringify(buildQueueSnapshot(commercialQueues, report.execution.run_id, serial4RotationStep), null, 2)}\n`);
     coverage.updated_at = new Date().toISOString();
     fs.writeFileSync(COVERAGE_PATH, `${JSON.stringify(coverage, null, 2)}\n`);
   }
