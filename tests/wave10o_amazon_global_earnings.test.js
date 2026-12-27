@@ -18,16 +18,24 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const root = path.resolve(__dirname, '..');
 
-test('Wave 10O: tien commissielanden, alleen NL en DE als website-taal', () => {
+test('Wave 10O/10P: tien commissielanden actief, Nederland primair, alleen NL en DE als website-taal', () => {
   assert.equal(AMAZON_GLOBAL_EARNINGS_MARKETS.length, 10);
   const codes = AMAZON_GLOBAL_EARNINGS_MARKETS.map((market) => market.country_code).sort();
   assert.deepEqual(codes, ['CA', 'DE', 'ES', 'FR', 'GB', 'IT', 'NL', 'PL', 'SE', 'US']);
   const enabled = AMAZON_GLOBAL_EARNINGS_MARKETS.filter((market) => market.website_language_enabled);
   assert.deepEqual(enabled.map((market) => market.country_code).sort(), ['DE', 'NL']);
-  const status = buildAmazonGlobalEarningsStatus({ env: {}, now: new Date('2026-12-26T22:00:00Z') });
+  const status = buildAmazonGlobalEarningsStatus({ env: {}, now: new Date('2026-12-27T00:56:00Z') });
   assert.deepEqual(status.enabled_website_languages, ['nl-NL', 'de-DE']);
   assert.equal(status.supported_commission_countries.length, 10);
+  assert.equal(status.program.global_earning_countries_active, 10);
+  assert.equal(status.program.global_earning_countries_total, 10);
+  assert.equal(status.program.primary_market, 'NL');
+  assert.equal(status.program.auto_enrolled_nl_creators, true);
+  assert.equal(status.program.existing_links_supported_internationally, true);
+  assert.equal(status.program.consolidated_reporting.linked, true);
+  assert.deepEqual(status.program.consolidated_reporting.linked_store_ids, ['srihldecoder2-21', 'srihldecode00-21']);
   for (const market of status.markets) {
+    assert.equal(market.global_earning_active, true);
     assert.equal(market.local_product_availability, 'NOT_PROVEN');
     assert.equal(market.local_delivery, 'NOT_PROVEN');
     assert.equal(market.international_redirect, 'SUPPORTED_BY_AMAZON_DOCUMENTATION_NOT_TESTED');
@@ -39,31 +47,44 @@ test('Wave 10O: tien commissielanden, alleen NL en DE als website-taal', () => {
   }
   assert.equal(status.tracking_ids.NL.tracking_id, 'srihldecoder2-21');
   assert.equal(status.tracking_ids.DE.tracking_id, 'srihldecode00-21');
-  assert.equal(status.tracking_ids.NL.program_enrollment, 'UNCONFIRMED_NO_ACCOUNT_ACCESS');
-  assert.equal(status.tracking_ids.DE.program_enrollment, 'UNCONFIRMED_NO_ACCOUNT_ACCESS');
+  assert.equal(status.tracking_ids.NL.is_primary_market, true);
+  assert.equal(status.tracking_ids.NL.consolidated_reporting_linked, true);
+  assert.equal(status.tracking_ids.DE.consolidated_reporting_linked, true);
+  assert.equal(status.tracking_ids.NL.program_enrollment, 'CONFIRMED_OWNER_PARTNERNET_2026_12_27');
+  assert.equal(status.tracking_ids.DE.program_enrollment, 'CONFIRMED_OWNER_PARTNERNET_2026_12_27');
+  assert.equal(status.future_onelink_markets.length, 1);
+  assert.equal(status.future_onelink_markets[0].country_code, 'BE');
+  assert.equal(status.future_onelink_markets[0].marketplace, 'amazon.com.be');
+  assert.equal(status.future_onelink_markets[0].account_created, false);
 });
 
-test('Wave 10O: Global Earning en oudere OneLink-feiten blijven gescheiden', () => {
+test('Wave 10O/10P: Exact Match per link via Lokale matches tonen zonder verzonnen URL-parameters', () => {
   const status = buildAmazonGlobalEarningsStatus({ env: {} });
   assert.equal(status.program.new_program_vs_legacy_onelink.length > 30, true);
-  assert.match(status.program.new_program_vs_legacy_onelink, /new Global Earning page/i);
-  assert.match(status.program.new_program_vs_legacy_onelink, /older OneLink documentation/i);
+  assert.match(status.program.new_program_vs_legacy_onelink, /PartnerNet/);
+  assert.match(status.program.new_program_vs_legacy_onelink, /Lokale matches tonen/);
   assert.deepEqual(status.exact_match.legacy_onelink_controls, ['EXACT_MATCH', 'CLOSE_MATCH', 'DO_NOT_REDIRECT']);
   assert.equal(status.exact_match.legacy_default, 'CLOSE_MATCH');
-  assert.equal(status.exact_match.current_setting_per_tracking_id, 'UNCONFIRMED_NO_ACCOUNT_ACCESS');
+  assert.equal(status.exact_match.per_link_control_supported, true);
+  assert.equal(status.exact_match.per_link_toggle_label_nl, 'Lokale matches tonen');
+  assert.deepEqual(status.exact_match.per_link_tools, ['SiteStripe', 'GetLink']);
+  assert.equal(status.exact_match.no_invented_url_parameters, true);
   assert.equal(status.exact_match.redirect_destination_policy, 'NEVER_ACTIVATE_OR_STORE_REDIRECT_DESTINATION_AS_VERIFIED_OFFER');
-  assert.ok(AMAZON_GLOBAL_EARNINGS_UNCONFIRMED.some((line) => /Exact match/.test(line)));
-  assert.ok(AMAZON_GLOBAL_EARNINGS_UNCONFIRMED.some((line) => /belasting/i.test(line)));
+  assert.ok(AMAZON_GLOBAL_EARNINGS_UNCONFIRMED.some((line) => /Lokale matches tonen/.test(line)));
 });
 
-test('Wave 10O: global earnings voegt geen ACTIVE-aanbiedingen of omzetclaims toe', () => {
+test('Wave 10O/10P: global earnings voegt geen ACTIVE-aanbiedingen toe en scheidt accountstatus van beschikbaarheid', () => {
   const status = buildAmazonGlobalEarningsStatus({ env: {} });
   assert.equal(status.activation_policy.new_active_offers_from_international_redirects, 0);
   assert.equal(status.activation_policy.international_redirect_is_not_compatibility_evidence, true);
   assert.equal(status.activation_policy.international_redirect_is_not_delivery_evidence, true);
+  assert.equal(status.activation_policy.account_registration_is_not_availability_or_shipping_evidence, true);
   assert.equal(status.commercial_opportunities.proven_new_marketplaces, 0);
   assert.equal(status.commercial_opportunities.proven_local_delivery_countries.length, 0);
-  assert.equal(status.measured_revenue_by_country.status, 'NOT_AVAILABLE');
+  assert.equal(status.measured_revenue_by_country.status, 'OWNER_VERIFIED_PARTNERNET_30D');
+  assert.equal(status.measured_revenue_by_country.total_eur, 4.75);
+  assert.equal(status.measured_revenue_by_country.countries.find((c) => c.country_code === 'NL')?.commission_eur, 3.54);
+  assert.equal(status.measured_revenue_by_country.countries.find((c) => c.country_code === 'DE')?.commission_eur, 1.21);
   const serialized = JSON.stringify(status);
   assert.equal(/AMAZON_ASSOCIATE_TAG|aws_secret|access_key|tax_interview|IBAN|bank_account/i.test(serialized), false, 'no credentials, tax data or personal account data in public status');
 });
@@ -127,14 +148,19 @@ test('Wave 10O: Amazon-CTA is neutraal en de tooltip bevat nog steeds de bestaan
   assert.match(source, /Lieferung nach Deutschland bestätigt/);
 });
 
-test('Wave 10O: monitor toont Global Earnings zonder omzet- of leveringsclaim en zonder gevoelige gegevens', () => {
+test('Wave 10O/10P: monitor toont bevestigde PartnerNet-status en 30d commissies zonder leveringsclaim of gevoelige gegevens', () => {
   const audit = loadAmazonGlobalEarningsAudit(path.join(root, 'data', 'affiliate', 'amazon_global_earnings_audit.json'));
-  const amazonGlobalEarnings = buildAmazonGlobalEarningsStatus({ env: {}, audit, now: new Date('2026-12-26T22:00:00Z') });
+  const amazonGlobalEarnings = buildAmazonGlobalEarningsStatus({ env: {}, audit, now: new Date('2026-12-27T00:56:00Z') });
   const html = renderDatabaseMonitorHtml({ amazonGlobalEarnings, canonicalPartCount: 18480 });
   assert.ok(html.includes('data-database-coverage="amazon-global-earnings"'));
   assert.ok(html.includes('data-amazon-global-earnings-audit'));
   assert.match(html, /Amazon Global Earnings/);
-  assert.match(html, /Niet gemeten/);
+  assert.match(html, /10\/10 landen actief/);
+  assert.match(html, /€4,75/);
+  assert.match(html, /NL €3,54/);
+  assert.match(html, /DE €1,21/);
+  assert.match(html, /Lokale matches tonen/);
+  assert.match(html, /amazon\.com\.be/);
   assert.match(html, /Alleen potentieel/);
   assert.match(html, /srihldecoder2-21/);
   assert.match(html, /srihldecode00-21/);

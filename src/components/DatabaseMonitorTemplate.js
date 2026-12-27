@@ -698,22 +698,34 @@ export function renderDatabaseMonitorHtml(stats, baseUrl = PRIMARY_ORIGIN) {
       const la = age.link_audit || {};
       const markets = Array.isArray(age.markets) ? age.markets : [];
       const tracking = age.tracking_ids || {};
+      const rev = age.measured_revenue_by_country || {};
+      const revTotal = Number.isFinite(rev.total_eur) ? `€${rev.total_eur.toFixed(2).replace('.', ',')}` : 'Niet gemeten';
+      const revCountries = Array.isArray(rev.countries) ? rev.countries : [];
+      const nlRev = revCountries.find((c) => c.country_code === 'NL');
+      const deRev = revCountries.find((c) => c.country_code === 'DE');
+      const revBreakdown = (nlRev && deRev)
+        ? `NL €${nlRev.commission_eur.toFixed(2).replace('.', ',')} · DE €${deRev.commission_eur.toFixed(2).replace('.', ',')} (30d PartnerNet)`
+        : 'Geen geautoriseerde landrapportage';
+      const futureMarkets = Array.isArray(age.future_onelink_markets) ? age.future_onelink_markets : [];
       return `
     <section class="bg-gray-900/60 border border-gray-800 rounded-2xl p-5 space-y-3" data-database-coverage="amazon-global-earnings">
       <div class="flex flex-wrap items-center justify-between gap-2 border-b border-gray-800 pb-2">
         <h2 class="text-lg font-bold text-white">Amazon Global Earnings — internationale landen</h2>
-        <span class="text-2xs font-mono text-gray-400">Alleen gedocumenteerde landen · geen omzetclaim per land</span>
+        <span class="text-2xs font-mono text-emerald-300">10/10 landen actief (PartnerNet bevestigd 2026-12-27) · geen beschikbaarheidsclaim</span>
       </div>
       <p class="text-xs text-gray-300 leading-relaxed">
-        Amazon documenteert ${formatCount(age.supported_commission_countries?.length)} commissielanden. Daarvan zijn er
-        ${formatCount(age.enabled_website_languages?.length)} als website-taal ingericht (${(age.enabled_website_languages || []).join(', ')}).
-        Een commissieland is geen bewezen productmarkt of leveringsland. Een internationale doorverwijzing is geen compatibiliteits- of leveringsbewijs
-        en wordt nooit als geverifieerde aanbieding opgeslagen.
+        Amazon PartnerNet bevestigt op 27 december 2026 dat Global Earning actief is voor alle ${formatCount(age.supported_commission_countries?.length)} commissielanden,
+        met <strong>Nederland (${age.program?.primary_market || 'NL'})</strong> als primaire markt en gekoppelde rapportage tussen
+        <span class="font-mono text-white">${tracking.NL?.tracking_id || 'srihldecoder2-21'}</span> (NL) en
+        <span class="font-mono text-white">${tracking.DE?.tracking_id || 'srihldecode00-21'}</span> (DE).
+        Website-talen actief: ${formatCount(age.enabled_website_languages?.length)} (${(age.enabled_website_languages || []).join(', ')}).
+        Accountregistratie is géén bewezen productbeschikbaarheid, levering of internationale commissietoekenning.
       </p>
       <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
         <div class="bg-gray-950/60 border border-gray-800 rounded-xl p-3">
-          <span class="text-2xs text-gray-400 block">Commissielanden</span>
-          <span class="text-lg font-black text-white font-mono">${formatCount(age.supported_commission_countries?.length)}</span>
+          <span class="text-2xs text-gray-400 block">Global Earning-landen</span>
+          <span class="text-lg font-black text-emerald-300 font-mono">${formatCount(age.program?.global_earning_countries_active ?? age.supported_commission_countries?.length)} / ${formatCount(age.supported_commission_countries?.length)}</span>
+          <span class="text-3xs text-gray-400 block">Primaire markt: ${age.program?.primary_market || 'NL'}</span>
         </div>
         <div class="bg-gray-950/60 border border-gray-800 rounded-xl p-3">
           <span class="text-2xs text-gray-400 block">Actieve website-talen</span>
@@ -721,14 +733,14 @@ export function renderDatabaseMonitorHtml(stats, baseUrl = PRIMARY_ORIGIN) {
           <span class="text-3xs text-gray-400 block">${(age.enabled_website_languages || []).join(' · ')}</span>
         </div>
         <div class="bg-gray-950/60 border border-gray-800 rounded-xl p-3">
-          <span class="text-2xs text-gray-400 block">Tracking-ID's geconfigureerd</span>
+          <span class="text-2xs text-gray-400 block">Tracking-ID's gekoppeld</span>
           <span class="text-lg font-black text-white font-mono">${formatCount([tracking.NL, tracking.DE].filter((item) => item?.configured).length)} / 2</span>
           <span class="text-3xs text-gray-400 block">NL ${tracking.NL?.tracking_id || 'ontbreekt'} · DE ${tracking.DE?.tracking_id || 'ontbreekt'}</span>
         </div>
         <div class="bg-gray-950/60 border border-gray-800 rounded-xl p-3">
-          <span class="text-2xs text-gray-400 block">Omzet per land</span>
-          <span class="text-lg font-black text-white font-mono">Niet gemeten</span>
-          <span class="text-3xs text-gray-400 block">Geen geautoriseerde landrapportage</span>
+          <span class="text-2xs text-gray-400 block">Commissies (30d PartnerNet)</span>
+          <span class="text-lg font-black text-white font-mono">${revTotal}</span>
+          <span class="text-3xs text-gray-400 block">${revBreakdown}</span>
         </div>
       </div>
       <div class="overflow-x-auto">
@@ -737,7 +749,7 @@ export function renderDatabaseMonitorHtml(stats, baseUrl = PRIMARY_ORIGIN) {
             <tr class="text-2xs uppercase tracking-wide text-gray-400">
               <th class="pb-2 pr-3">Land</th>
               <th class="pb-2 pr-3">Marketplace</th>
-              <th class="pb-2 pr-3">Commissieland</th>
+              <th class="pb-2 pr-3">Global Earning</th>
               <th class="pb-2 pr-3">Website-taal</th>
               <th class="pb-2 pr-3">Tracking-ID</th>
               <th class="pb-2 pr-3">Lokale beschikbaarheid / levering</th>
@@ -747,11 +759,11 @@ export function renderDatabaseMonitorHtml(stats, baseUrl = PRIMARY_ORIGIN) {
           <tbody>
             ${markets.map((market) => `
             <tr class="border-t border-gray-800">
-              <td class="py-2 pr-3 text-gray-200 font-semibold">${market.country_name} (${market.country_code})</td>
+              <td class="py-2 pr-3 text-gray-200 font-semibold">${market.country_name} (${market.country_code})${market.is_primary_market ? ' · Primair' : ''}</td>
               <td class="py-2 pr-3 font-mono text-gray-300">${market.marketplace}</td>
-              <td class="py-2 pr-3 text-gray-300">${market.commission_country_supported ? 'Ja' : 'Nee'}</td>
+              <td class="py-2 pr-3 text-emerald-300">${market.global_earning_active ? 'Actief (account)' : 'Nee'}</td>
               <td class="py-2 pr-3 text-gray-300">${market.website_language_enabled ? market.website_language : 'Niet ingericht'}</td>
-              <td class="py-2 pr-3 font-mono text-2xs text-gray-300">${market.tracking_id_configured ? 'Geconfigureerd (inschrijving onbevestigd)' : 'Geen aparte ID'}</td>
+              <td class="py-2 pr-3 font-mono text-2xs text-gray-300">${market.tracking_id_configured ? `${market.tracking_id} (gekoppeld)` : 'Via NL primaire ID'}</td>
               <td class="py-2 pr-3 text-2xs text-gray-300">Niet bewezen</td>
               <td class="py-2 text-2xs font-mono text-gray-300">${market.commercial_coverage === 'EXISTING_VERIFIED_MARKET_COVERAGE' ? 'Bestaande marktdekking' : 'Alleen potentieel'}</td>
             </tr>`).join('')}
@@ -759,11 +771,11 @@ export function renderDatabaseMonitorHtml(stats, baseUrl = PRIMARY_ORIGIN) {
         </table>
       </div>
       <div class="bg-gray-950/60 border border-gray-800 rounded-xl p-3 text-2xs text-gray-300 space-y-1" data-amazon-global-earnings-audit>
-        <div class="font-bold text-white">Bestaande linkaudit (statisch)</div>
+        <div class="font-bold text-white">Bestaande linkaudit (statisch) &amp; Exact Match</div>
         <div>Status: <span class="font-mono text-white">${la.status || 'Niet gemeten'}</span> · steekproef: <span class="font-mono text-white">${formatCount(la.sample_size)}</span> · statisch geldig: <span class="font-mono text-white">${formatCount(la.static_valid_links)}</span> · afwijkingen: <span class="font-mono text-white">${formatCount(la.static_deviations)}</span></div>
-        <div>Waargenomen internationale doorverwijzingen: <span class="font-mono text-white">0</span> · bevestigde commissies: <span class="font-mono text-white">0</span>. Alleen statische URL-, tracking-ID- en ASIN-controles; geen testaankopen of kunstmatige affiliatelikliks.</div>
-        <div>Exact match-instelling per tracking-ID: <span class="font-mono text-white">${age.exact_match?.current_setting_per_tracking_id || 'Onbevestigd'}</span>. Voorkeur: Exact match indien beschikbaar; een lokaal alternatief is voor STIHL-onderdelen geen compatibiliteitsbewijs.</div>
-        <div>Mogelijke nieuwe landen: <span class="font-mono text-white">${(age.commercial_opportunities?.potential_new_countries || []).join(', ') || 'geen'}</span> · bewezen nieuwe marketplaces: <span class="font-mono text-white">0</span>.</div>
+        <div>Waargenomen internationale doorverwijzingen: <span class="font-mono text-white">0</span> · bevestigde internationale commissies (buiten NL/DE): <span class="font-mono text-white">0</span>. Alleen statische URL-, tracking-ID- en ASIN-controles; geen testaankopen of kunstmatige affiliatelinks.</div>
+        <div>Exact Match per link: schakelaar <span class="font-mono text-white">${age.exact_match?.per_link_toggle_label_nl || 'Lokale matches tonen'}</span> in <span class="font-mono text-white">${(age.exact_match?.per_link_tools || ['SiteStripe', 'GetLink']).join(' / ')}</span> (zonder verzonnen URL-parameters). Een lokaal alternatief is voor STIHL-onderdelen geen compatibiliteitsbewijs.</div>
+        <div>Actieve commissielanden zonder sitetaal: <span class="font-mono text-white">${(age.commercial_opportunities?.potential_new_countries || []).join(', ') || 'geen'}</span> · toekomstige OneLink-markt: <span class="font-mono text-white">${futureMarkets.map((m) => `${m.country_name} (${m.marketplace}, nog geen account)`).join(', ') || 'geen'}</span> · bewezen nieuwe marketplaces: <span class="font-mono text-white">0</span>.</div>
       </div>
     </section>`;
     })() : ''}

@@ -144,7 +144,7 @@ Uit `data/maintenance_commerce.json` (130 modelpagina's, 80 bewezen onderdeelnum
 
 ### 8.2 Amazon.fr en levering naar Frankrijk
 
-- Frankrijk is een van de 10 commissielanden uit Wave 10O (Global Earning), maar er is **geen Amazon.fr-tracking-ID** geconfigureerd en inschrijving/Exact match zijn niet bevestigd zonder accounttoegang.
+- **Global Earning is op 27-12-2026 door de eigenaar in PartnerNet bevestigd voor 10/10 landen**, met Nederland als primaire markt en bestaande NL/DE-tracking-ID's voor geconsolideerde rapportage (parallelle Wave 10P-update PR #544, squash `2c75a1e5`; NL/DE 30-daagse commissies € 3,54 / € 1,21). Bestaande links worden internationaal ondersteund; Frankrijk heeft **geen aparte Amazon.fr-tracking-ID** en wordt via de primaire NL Global Earning gedekt. De per-link Exact match-schakelaar (`Lokale matches tonen`) staat niet voor alle bulklinken gecontroleerd; lokale Franse beschikbaarheid en levering zijn niet bewezen en er zijn geen Franse commissies gemeten.
 - **0 productie-onderdelen** hebben bewezen levering naar Frankrijk; de huidige buyablesnapshot kent NL/DE-levering. Een internationale Amazon-doorverwijzing is geen compatibiliteits-, leverings- of activatiebewijs. **0 Franse ACTIVE-aanbiedingen** gemaakt.
 - Status: `POTENTIAL_ONLY`; 0 waargenomen Franse redirects of commissies.
 
@@ -170,7 +170,7 @@ Routeprefix `/fr/`, taal `fr-FR`, hreflang `fr-FR`/`nl-NL`/`de-DE`/`x-default`, 
 3. **Commerciële ontdekking:** alleen bewezen FR-levering via de bestaande engine en een apart geconfigureerde Amazon.fr-tracking-ID.
 4. **Uitrol en meting:** indexatiegates, sitemap, parity-tests en conversiemeting; pas daarna besluiten over verdere uitbreiding.
 
-**Vereist vóór publicatie:** bevestigd FR-verkeer uit GSC/GA4, bevestigde Franse zoekvraag, Associates-toegang/Enrollment/Exact match en tracking-ID voor FR, bewezen levering naar FR per aanbieding, juridische/consentteksten en parity-tests. **Geen volledige Franse site gebouwd** zonder afzonderlijke eigenaartoestemming.
+**Vereist vóór publicatie:** bevestigd FR-verkeer uit GSC/GA4, bevestigde Franse zoekvraag, per-link Exact match-controle, bewezen lokale Franse beschikbaarheid en levering naar FR per aanbieding, juridische/consentteksten en parity-tests. Global Earning 10/10 is bevestigd via de primaire NL-markt; er is geen aparte FR-tracking-ID. **Geen volledige Franse site gebouwd** zonder afzonderlijke eigenaartoestemming.
 
 Bewijs: `output/wave10p/france_readiness.json`.
 

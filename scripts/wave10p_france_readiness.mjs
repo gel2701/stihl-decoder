@@ -215,16 +215,23 @@ async function main() {
     },
     amazon_fr: {
       commission_country_confirmed: true,
-      source: 'Wave 10O Global Earning: Frankrijk is een van de 10 commissielanden.',
+      source: 'Wave 10O Global Earning + eigenaarbevestiging PartnerNet 2026-12-27 (parallelle Wave 10P-update PR #544): Global Earning 10/10 landen actief, NL primaire markt.',
+      global_earning_status: 'CONFIRMED_10_OF_10_COUNTRIES_ACTIVE',
+      global_earning_verified_on: '2026-12-27',
+      primary_market: 'NL',
       website_language_enabled: false,
       tracking_id_configured: false,
-      enrollment_status: 'UNCONFIRMED_NO_ACCOUNT_ACCESS',
-      exact_match_status: 'UNCONFIRMED_NO_ACCOUNT_ACCESS',
+      covered_by_primary_nl_global_earning: true,
+      enrollment_status: 'CONFIRMED_VIA_PRIMARY_NL_GLOBAL_EARNING',
+      exact_match_status: 'PER_LINK_SETTING_IN_SITESTRIPE_GETLINK_NOT_AUDITED_FOR_ALL_LINKS',
+      local_product_availability: 'NOT_PROVEN',
+      local_delivery: 'NOT_PROVEN',
       proven_product_availability: false,
       proven_delivery_to_fr: false,
       proven_redirects_or_commissions: 0,
+      observed_fr_commissions: 'NOT_MEASURED_NO_FR_COMMISSION_REPORT',
       status: 'POTENTIAL_ONLY',
-      note: 'Amazon.fr heeft geen geconfigureerde tracking-ID in deze repository. Een internationale doorverwijzing is geen compatibiliteits- of leveringsbewijs en mag nooit als Franse ACTIVE-aanbieding worden opgeslagen.'
+      note: 'Global Earning is op 27-12-2026 door de eigenaar in PartnerNet bevestigd voor 10/10 landen; bestaande NL-links worden internationaal ondersteund en Frankrijk heeft geen aparte tracking-ID. Dat bewijst geen lokale Franse productbeschikbaarheid, levering of waargenomen Franse commissies. Een internationale doorverwijzing is geen compatibiliteits- of leveringsbewijs en mag nooit als Franse ACTIVE-aanbieding worden opgeslagen.'
     },
     delivery_to_france: frProof,
     proposal: {
@@ -246,7 +253,7 @@ async function main() {
       required_before_publication: [
         'Bevestig FR-verkeer met GSC-landenexport (FR) en GA4-landenrapport over een bekend venster; leg periode en betrouwbaarheid vast.',
         'Bevestig Franse zoekvraag en top machine-/onderdeelpagina\'s met landspecifieke data.',
-        'Verkrijg Associates-toegang voor Global Earning/OneLink en bevestig Enrollment, Exact match en store-ID-mapping voor een aparte Amazon.fr-tracking-ID.',
+        'Global Earning 10/10 is op 27-12-2026 bevestigd (NL primaire markt, bestaande links internationaal ondersteund); controleer per link de Exact match-schakelaar en bevestig lokale Franse productbeschikbaarheid en levering. Er is geen aparte Amazon.fr-tracking-ID; France wordt via de primaire NL Global Earning gedekt.',
         'Lever bewezen levering naar Frankrijk per aanbieding (bestaande engine/DualMarketShipping) en keur FR-marktregels goed voordat er FR ACTIVE-aanbiedingen komen.',
         'Leg Franse vertaling, juridische teksten, cookie-/consenttekst en hreflang/canonical vast; voer parity-tests uit zoals NL/DE.',
         'Bouw pas daarna een gefaseerde /fr/-variant; geen Franse ACTIVE-aanbiedingen op basis van uitsluitend internationale Amazon-doorverwijzing.'
@@ -254,7 +261,7 @@ async function main() {
       phases: [
         { phase: 0, name: 'Validatie', scope: 'GSC-landenexport, GA4, FR-zoekvraag en FR-leveringsproef; geen publieke FR-pagina\'s.' },
         { phase: 1, name: 'Localizer en fundament', scope: 'Franse vertaallaag, taal/router, hreflang/canonical en read-only machine-/serienummer-/onderdeelpagina\'s zonder affiliate-ACTIVATIE.' },
-        { phase: 2, name: 'Commerciële ontdekking', scope: 'Alleen bewezen FR-levering en een geconfigureerde FR-tracking-ID; bestaande affiliate-engine en Two-Gate ongewijzigd.' },
+        { phase: 2, name: 'Commerciële ontdekking', scope: 'Alleen bewezen FR-levering en lokale beschikbaarheid; bestaande affiliate-engine, Global Earning via de primaire NL-markt en Two-Gate ongewijzigd; geen aparte FR ACTIVE-aanbiedingen op basis van alleen een internationale doorverwijzing.' },
         { phase: 3, name: 'Uitrol en meting', scope: 'Indexatiegates, sitemap, parity-tests en conversiemeting; uitbreiding alleen na gemeten FR-resultaten.' }
       ],
       estimated_reuse_not_estimated_effort: 'Geen nieuwe database of tweede affiliate-engine; hergebruik van bestaande NL/DE-modules staat voorop.',
@@ -263,7 +270,7 @@ async function main() {
     decision: {
       country: 'FR',
       recommendation: 'FR is de eerste kandidaat voor een derde markt op basis van 916 first-party paginaweergaven. Bouw nog geen /fr/-site en maak geen Franse ACTIVE-aanbiedingen zonder aparte eigenaarstoestemming en bewezen FR-verkeer, FR-levering en FR-tracking-ID.',
-      first_priority: 'Valideer de 916 FR-paginaweergaven en Franse zoekvraag met GSC-landen- en GA4-data; bevestig daarna FR-levering en Amazon.fr-tracking.'
+      first_priority: 'Valideer de 916 FR-paginaweergaven en Franse zoekvraag met GSC-landen- en GA4-data; bevestig daarna FR-levering en lokale productbeschikbaarheid (Global Earning 10/10 is al bevestigd).'
     }
   };
   fs.mkdirSync(OUT_DIR, { recursive: true });
