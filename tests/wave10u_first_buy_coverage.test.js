@@ -10,8 +10,12 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
 
+import { collectAmazonActiveOfferSet } from '../src/affiliate/AmazonActiveOfferSet.js';
+import { VerifiedOfferRegistry } from '../src/affiliate/VerifiedOfferRegistry.js';
+import { findQaSuspension } from '../src/affiliate/AmazonQaSuspensions.js';
 import {
   REVIEWED_SELECTION,
   MAX_PER_RELEASE,
@@ -128,6 +132,64 @@ test('Wave 10U: Wave 10T FIRST_DE_BUY explanation uses stale vs real pre-apply s
   assert.equal(result.gained_de_count, 5);
   assert.deepEqual(result.gained_de_parts, ['11224402201', '11236401704', '41401211605', '42384300501', '63367036900']);
   assert.equal(result.after_apply.de_parts - result.real_pre_apply_snapshot.de_parts, 6);
+});
+
+test('Wave 10U: QA suspensions are individual, valid and actually withheld from overlay reads', () => {
+  const doc = readJson('data/affiliate/amazon_qa_suspended_offers.json');
+  const rows = doc.suspended_offers;
+  assert.equal(rows.length, 10);
+  assert.equal(new Set(rows.map(r => `${r.part_number}|${r.marketplace}|${r.asin}`)).size, rows.length);
+  // Every suspension must point to an offer that exists in the Wave 10T releases.
+  const wave10tKeys = new Set();
+  for (const name of fs.readdirSync(path.join(root, 'data/affiliate'))) {
+    if (!/^amazon_owner_release_wave10t\d+\.json$/.test(name)) continue;
+    const release = readJson(`data/affiliate/${name}`);
+    for (const c of release.candidates || []) wave10tKeys.add(`${c.part_number}|${c.marketplace}|${c.asin}`);
+  }
+  for (const row of rows) {
+    assert.match(row.part_number, /^\d{11}$/);
+    assert.ok(['amazon.nl', 'amazon.de'].includes(row.marketplace));
+    assert.match(row.asin, /^[A-Z0-9]{10}$/);
+    assert.ok(row.reason && row.proof && row.proof.length > 40);
+    assert.equal(wave10tKeys.has(`${row.part_number}|${row.marketplace}|${row.asin}`), true, `${row.asin} must be a real Wave 10T offer`);
+    assert.ok(findQaSuspension({ part_number: row.part_number, marketplace: row.marketplace, asin: row.asin }));
+  }
+
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'wave10u-qa-'));
+  try {
+    const suspensionsPath = path.join(tmp, 'qa.json');
+    const registryPath = path.join(tmp, 'registry.json');
+    const overlayPath = path.join(tmp, 'overlay.json');
+    const target = rows[0];
+    fs.writeFileSync(suspensionsPath, JSON.stringify({ suspended_offers: [target] }));
+    fs.writeFileSync(registryPath, JSON.stringify({ offers: [] }));
+    fs.writeFileSync(overlayPath, JSON.stringify({ offers: [{
+      part_number: target.part_number,
+      marketplace: target.marketplace,
+      asin: target.asin,
+      status: 'ACTIVE'
+    }] }));
+
+    const set = collectAmazonActiveOfferSet({
+      registryPath,
+      overlayPath,
+      env: { ...process.env, AMAZON_QA_SUSPENSIONS_PATH: suspensionsPath }
+    });
+    assert.equal(set.overlay_accepted, 0);
+    assert.equal(set.overlay_rejected, 1);
+    assert.ok(set.overlay_rejected_reasons.some(r => String(r.reason).startsWith('QA_SUSPENDED:')));
+
+    const registry = new VerifiedOfferRegistry({ registryPath, productionActivationAllowed: true });
+    let registerCalls = 0;
+    registry.registerOffer = () => { registerCalls += 1; return { success: false }; };
+    process.env.AMAZON_QA_SUSPENSIONS_PATH = suspensionsPath;
+    const imported = registry.importActiveOverlay(overlayPath);
+    delete process.env.AMAZON_QA_SUSPENSIONS_PATH;
+    assert.equal(registerCalls, 0, 'a QA-suspended overlay offer must never reach the runtime registry');
+    assert.equal(imported.rejected, 1);
+  } finally {
+    fs.rmSync(tmp, { recursive: true, force: true });
+  }
 });
 
 test('Wave 10U: committed release documents and eBay handover stay consistent', () => {

@@ -220,11 +220,23 @@ test('Phase 59E.1 — 5. Universal Search Fallback Preserved for Non-Pilot Parts
 
   for (const tp of testParts) {
     const res = resolver.resolveOffers({ partNumber: tp.part, partName: tp.name });
-    assert.strictEqual(res.length, 1);
-    assert.strictEqual(res[0].link_type, 'SEARCH_FALLBACK');
-    assert.ok(res[0].url.includes('amazon.nl/s?k=STIHL'));
-    assert.ok(res[0].url.includes('tag=srihldecoder2-21'));
-    assert.strictEqual(res[0].badge_label, 'Amazon-zoekopdracht');
+    // A non-pilot part always keeps the NL search fallback. Since the dual-market
+    // release an optional DE search fallback is added when AMAZON_ASSOCIATE_TAG_DE
+    // is configured; no direct ASIN or other link type is allowed here.
+    assert.ok(res.length >= 1 && res.length <= 2);
+    assert.ok(res.every(o => o.link_type === 'SEARCH_FALLBACK'));
+    const nl = res.find(o => o.marketplace === 'amazon.nl' || o.url.includes('amazon.nl/'));
+    assert.ok(nl, `expected an amazon.nl search fallback for ${tp.part}`);
+    assert.strictEqual(nl.link_type, 'SEARCH_FALLBACK');
+    assert.ok(nl.url.includes('amazon.nl/s?k=STIHL'));
+    assert.ok(nl.url.includes('tag=srihldecoder2-21'));
+    assert.strictEqual(nl.badge_label, 'Amazon-zoekopdracht');
+    const de = res.find(o => o !== nl);
+    if (de) {
+      assert.strictEqual(de.marketplace, 'amazon.de');
+      assert.ok(de.url.includes('amazon.de/s?k=STIHL'));
+      assert.ok(de.url.includes('tag=srihldecode00-21'));
+    }
   }
 });
 

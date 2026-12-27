@@ -23,6 +23,7 @@ import path from 'node:path';
 import { PartNormalizer } from '../parts/PartNormalizer.js';
 import { TwoGateVerifier } from './TwoGateVerifier.js';
 import { shouldSuspendOverlayOffer } from './AmazonOverlayEvidencePolicy.js';
+import { findQaSuspension } from './AmazonQaSuspensions.js';
 import {
   getAffiliateDataDir,
   getAmazonActiveOverlayPath,
@@ -128,6 +129,19 @@ export function collectAmazonActiveOfferSet(options = {}) {
     if (clean(row.status).toUpperCase() !== 'ACTIVE') {
       rejected += 1;
       rejectedReasons.push({ key, reason: 'NOT_ACTIVE' });
+      continue;
+    }
+    // Wave 10U §6 — individual QA suspension for a concrete proven error in
+    // this exact Wave 10T offer. Only this (part, marketplace, ASIN) is
+    // withheld; the rest of the overlay and the committed registry stay intact.
+    const qaSuspension = findQaSuspension(row, {
+      env: options.env,
+      suspensionsPath: options.suspensionsPath,
+      suspensions: options.suspensions
+    });
+    if (qaSuspension) {
+      rejected += 1;
+      rejectedReasons.push({ key, reason: `QA_SUSPENDED:${qaSuspension.reason || 'CONCRETE_ERROR'}` });
       continue;
     }
     // Wave 10C §6 — an overlay offer whose recorded evidence does not meet the
