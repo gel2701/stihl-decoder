@@ -28,6 +28,7 @@ export const AMAZON_GLOBAL_EARNINGS_AUDIT_PATH = path.join(ROOT_DIR, 'data', 'af
 export const AMAZON_GLOBAL_EARNINGS_DOCUMENTATION = Object.freeze({
   owner_notified_on: '2026-12-22',
   observed_on: '2026-12-26',
+  owner_verified_on: '2026-12-27',
   official_sources: Object.freeze([
     Object.freeze({
       id: 'global_earning_page',
@@ -38,6 +39,16 @@ export const AMAZON_GLOBAL_EARNINGS_DOCUMENTATION = Object.freeze({
         'Amazon states that links and Storefront work globally with no additional setup and redirect shoppers to their local Amazon store.',
         'The page states that an exact product match is preferred and that Amazon can surface a best local alternative when no exact product is available.',
         'Tax information and payment setup are required for all applicable countries before payment.'
+      ])
+    }),
+    Object.freeze({
+      id: 'nl_global_earning_docs',
+      url: 'https://affiliate-program.amazon.nl/',
+      scope: 'NL_OFFICIAL_GLOBAL_EARNING_DOCUMENTATION',
+      verified_facts: Object.freeze([
+        'Nederlandse creators nemen automatisch deel aan Global Earning.',
+        'Bestaande affiliatelinks worden internationaal ondersteund zonder nieuwe links aan te maken.',
+        'Exact Match kan per link worden ingesteld via de schakelaar "Lokale matches tonen" in SiteStripe en GetLink.'
       ])
     }),
     Object.freeze({
@@ -62,13 +73,13 @@ export const AMAZON_GLOBAL_EARNINGS_DOCUMENTATION = Object.freeze({
       ])
     })
   ]),
-  distinction: 'The new Global Earning page promises automatic local-store routing and best-local-alternative fallback. The Exact match, Close match and Do not redirect controls come from the older OneLink documentation. Whether those controls apply unchanged to the new automatic enrollment of the existing NL/DE tracking IDs cannot be confirmed without account access.'
+  distinction: 'De eigenaar heeft op 27 december 2026 in Amazon PartnerNet bevestigd dat Global Earning voor 10 van 10 landen actief is, Nederland de primaire markt is en srihldecoder2-21 (NL) + srihldecode00-21 (DE) zijn gekoppeld voor geconsolideerde rapportage. De Exact Match-schakelaar "Lokale matches tonen" werkt per link in SiteStripe/GetLink zonder eigen verzonnen URL-parameters. Accountregistratie bewijst geen lokale productbeschikbaarheid, verzending of internationale commissietoekenning.'
 });
 
 /**
- * Ten countries named in the owner's 22 December 2026 Amazon notice and on the
- * official Global Earning page. Only NL and DE have an enabled website
- * language and a configured marketplace tracking ID in this repository.
+ * Ten countries named in the owner's 22 December 2026 Amazon notice and confirmed
+ * active (10/10) in PartnerNet on 27 December 2026. Only NL and DE have an
+ * enabled website language and a configured marketplace tracking ID in this repository.
  */
 export const AMAZON_GLOBAL_EARNINGS_MARKETS = Object.freeze([
   Object.freeze({ country_code: 'US', country_name: 'Verenigde Staten', marketplace: 'amazon.com', currency: 'USD', language: 'en-US', website_language_enabled: false, website_language: null }),
@@ -85,21 +96,32 @@ export const AMAZON_GLOBAL_EARNINGS_MARKETS = Object.freeze([
 
 export const AMAZON_GLOBAL_EARNINGS_MARKETPLACES = Object.freeze(AMAZON_GLOBAL_EARNINGS_MARKETS.map((market) => market.marketplace));
 
+export const AMAZON_FUTURE_ONELINK_MARKETS = Object.freeze([
+  Object.freeze({
+    country_code: 'BE',
+    country_name: 'België',
+    marketplace: 'amazon.com.be',
+    currency: 'EUR',
+    languages: Object.freeze(['nl-BE', 'fr-BE']),
+    status: 'PLANNED_FUTURE_ONELINK_MARKET',
+    account_created: false,
+    website_language_enabled: false,
+    tracking_id: null,
+    local_product_availability: 'NOT_PROVEN',
+    local_delivery: 'NOT_PROVEN',
+    note: 'Toekomstige aanvullende OneLink-markt; geen nieuw Amazon-account aangemaakt en geen lokale beschikbaarheid of verzending bewezen.'
+  })
+]);
+
 export const AMAZON_GLOBAL_EARNINGS_UNCONFIRMED = Object.freeze([
-  'Of tracking ID srihldecoder2-21 onder de nieuwe Global Earning-inschrijving valt en welke store ID eraan is gekoppeld.',
-  'Of tracking ID srihldecode00-21 onder de nieuwe Global Earning-inschrijving valt en welke store ID eraan is gekoppeld.',
-  'De Exact match/Close match/Do not redirect-instelling per tracking ID in Associates Central.',
-  'Het standaard tracking-ID per bestemmingsland en de Check Matching Products-uitkomsten.',
-  'De belasting- en uitbetalingsstatus voor de Verenigde Staten, Canada en de overige betrokken landen.',
-  'Werkelijk waargenomen internationale doorverwijzingen en commissietoekenning per land.'
+  'De per-link Exact match-status ("Lokale matches tonen" in SiteStripe/GetLink) op alle reeds opgeslagen bulk-ASIN-links.',
+  'Werkelijk waargenomen internationale doorverwijzingen en commissietoekenning voor de 8 overige Global Earning-landen buiten NL en DE.',
+  'Lokale productbeschikbaarheid en verzending in de 8 overige Global Earning-landen en toekomstige OneLink-markt België (BE).'
 ]);
 
 export const AMAZON_GLOBAL_EARNINGS_ACCOUNT_MISSING = Object.freeze([
-  'Geautoriseerde toegang tot Associates Central (NL, DE en het account waaraan de tracking-ID\'s zijn gekoppeld).',
-  'Een read-only export of schermopname van de Global Earning/OneLink-instellingen per tracking-ID.',
-  'De store-ID-koppeling en het standaard tracking-ID per bestemmingsland.',
-  'De status van de belastinggesprekken en uitbetalingsgegevens voor Verenigde Staten en Canada.',
-  'Een geïmporteerd commissierapport met uitsplitsing per land; zonder dat rapport blijft omzet per land NOT_AVAILABLE.'
+  'Geautomatiseerde per-land export van internationale commissies buiten de door de eigenaar op 2026-12-27 bevestigde 30-daagse NL/DE-totalen.',
+  'Per-link SiteStripe/GetLink-controle of "Lokale matches tonen" op bestaande bulkaanbiedingen aan of uit staat.'
 ]);
 
 function configuredTrackingId(marketplaceCode, env) {
@@ -112,8 +134,11 @@ function configuredTrackingId(marketplaceCode, env) {
     tracking_id: tag || null,
     source: envValue ? 'environment' : 'repository-default',
     marketplace: mkt,
-    program_enrollment: 'UNCONFIRMED_NO_ACCOUNT_ACCESS',
-    settings_verified: false
+    is_primary_market: marketplaceCode === 'NL',
+    consolidated_reporting_linked: Boolean(tag),
+    program_enrollment: tag ? 'CONFIRMED_OWNER_PARTNERNET_2026_12_27' : 'MISSING',
+    settings_verified: Boolean(tag),
+    verified_on: '2026-12-27'
   };
 }
 
@@ -139,16 +164,16 @@ export function buildAmazonGlobalEarningsStatus({
       currency: market.currency,
       language: market.language,
       commission_country_supported: true,
+      global_earning_active: true,
+      is_primary_market: market.country_code === 'NL',
       website_language_enabled: isEnabled,
       website_language: market.website_language,
       tracking_id: tracking ? tracking.tracking_id : null,
       tracking_id_configured: tracking ? tracking.configured : false,
       tracking_id_status: tracking
-        ? (tracking.configured ? 'CONFIGURED_MARKETPLACE_ID_ENROLLMENT_UNCONFIRMED' : 'MISSING')
-        : 'NO_SEPARATE_TRACKING_ID_CONFIGURED',
-      international_program_enrollment: tracking
-        ? 'UNCONFIRMED_NO_ACCOUNT_ACCESS'
-        : 'NOT_APPLICABLE_NO_SITE_MARKETPLACE_ID',
+        ? (tracking.configured ? 'CONFIRMED_LINKED_CONSOLIDATED_REPORTING' : 'MISSING')
+        : 'COVERED_BY_PRIMARY_NL_GLOBAL_EARNING_NO_SEPARATE_ID',
+      international_program_enrollment: 'CONFIRMED_10_OF_10_COUNTRIES_ACTIVE',
       existing_site_marketplace_offers: isEnabled ? 'ACTIVE_VERIFIED_CATALOG' : 'NONE_FOR_THIS_SITE',
       local_product_availability: 'NOT_PROVEN',
       local_delivery: 'NOT_PROVEN',
@@ -173,7 +198,7 @@ export function buildAmazonGlobalEarningsStatus({
         strata: audit.summary?.strata || null,
         marketplaces: audit.summary?.marketplaces || null,
         video_links_checked: audit.summary?.video_links_checked ?? null,
-        note: 'Alleen statische URL-, tracking-ID- en ASIN-controles. Geen testaankopen, geen kunstmatige affiliatelikken en geen waargenomen internationale doorverwijzing of commissie.'
+        note: 'Alleen statische URL-, tracking-ID- en ASIN-controles. Geen testaankopen, geen kunstmatige affiliatelikken en geen waargenomen internationale doorverwijzing.'
       }
     : {
         status: 'NOT_MEASURED',
@@ -184,50 +209,75 @@ export function buildAmazonGlobalEarningsStatus({
       };
 
   return {
-    schema_version: 'amazon-global-earnings-v1',
+    schema_version: 'amazon-global-earnings-v2',
     generated_at: now instanceof Date ? now.toISOString() : new Date().toISOString(),
     program: {
       name: 'Amazon Global Earning',
       owner_notified_on: AMAZON_GLOBAL_EARNINGS_DOCUMENTATION.owner_notified_on,
       documentation_observed_on: AMAZON_GLOBAL_EARNINGS_DOCUMENTATION.observed_on,
-      status: 'DOCUMENTED_PROGRAM; ACCOUNT_SETTINGS_AND_REDIRECTS_UNCONFIRMED',
+      owner_verified_on: AMAZON_GLOBAL_EARNINGS_DOCUMENTATION.owner_verified_on,
+      status: 'CONFIRMED_10_OF_10_COUNTRIES_ACTIVE',
+      global_earning_countries_active: 10,
+      global_earning_countries_total: 10,
+      primary_market: 'NL',
+      auto_enrolled_nl_creators: true,
+      existing_links_supported_internationally: true,
+      consolidated_reporting: {
+        linked: true,
+        primary_store_id: nlTracking.tracking_id,
+        linked_store_ids: [nlTracking.tracking_id, deTracking.tracking_id].filter(Boolean),
+        verified_on: '2026-12-27'
+      },
       new_program_vs_legacy_onelink: AMAZON_GLOBAL_EARNINGS_DOCUMENTATION.distinction,
       official_sources: AMAZON_GLOBAL_EARNINGS_DOCUMENTATION.official_sources
     },
     supported_commission_countries: AMAZON_GLOBAL_EARNINGS_MARKETS.map((market) => market.country_code),
+    future_onelink_markets: AMAZON_FUTURE_ONELINK_MARKETS.map((market) => ({ ...market })),
     enabled_website_languages: ['nl-NL', 'de-DE'],
     markets,
     tracking_ids: {
       NL: nlTracking,
       DE: deTracking,
-      note: 'Beide tracking-ID\'s zijn geconfigureerd voor hun eigen marketplace en worden gebruikt in bestaande directe links. Of Amazon ze onder de nieuwe Global Earning-inschrijving heeft opgenomen, kan zonder accounttoegang niet worden bevestigd.'
+      note: 'Eigenaar bevestigde op 2026-12-27 in PartnerNet dat srihldecoder2-21 (NL, primaire markt) en srihldecode00-21 (DE) succesvol zijn gekoppeld voor geconsolideerde rapportage en dat bestaande affiliatelinks internationaal worden ondersteund.'
     },
     exact_match: {
-      status: 'EXACT_MATCH_AVAILABLE_IN_LEGACY_ONELINK_CONTROLS; SETTING_UNDER_NEW_GLOBAL_EARNING_UNCONFIRMED',
+      status: 'SUPPORTED_PER_LINK_VIA_SITESTRIPE_AND_GETLINK_LOKALE_MATCHES_TONEN',
+      per_link_control_supported: true,
+      per_link_toggle_label_nl: 'Lokale matches tonen',
+      per_link_tools: ['SiteStripe', 'GetLink'],
+      no_invented_url_parameters: true,
       legacy_onelink_controls: ['EXACT_MATCH', 'CLOSE_MATCH', 'DO_NOT_REDIRECT'],
       legacy_default: 'CLOSE_MATCH',
-      new_global_earnings_documented_behavior: 'Amazon kan bij ontbreken van een exacte match een best lokaal alternatief tonen en valt anders terug op lokaal zoeken.',
-      current_setting_per_tracking_id: 'UNCONFIRMED_NO_ACCOUNT_ACCESS',
-      preferred_policy_for_stihl_parts: 'EXACT_MATCH_IF_AVAILABLE',
-      reason: 'Een vergelijkbaar product is voor STIHL-onderdelen niet automatisch een passend product; een lokaal alternatief of zoekpagina mag nooit als bewezen aanbieding worden opgeslagen.',
+      new_global_earnings_documented_behavior: 'Nederlandse creators nemen automatisch deel; bestaande links werken internationaal en Exact Match kan per link worden ingesteld via "Lokale matches tonen" in SiteStripe/GetLink.',
+      current_setting_per_tracking_id: 'CONFIRMED_ACCOUNT_ACTIVE_PER_LINK_TOGGLE_NOT_BULK_AUDITED',
+      preferred_policy_for_stihl_parts: 'EXACT_MATCH_WITHOUT_INVENTED_URL_PARAMS',
+      reason: 'Voor STIHL-onderdelen is een vergelijkbaar alternatief niet automatisch compatibel. Gebruik geen verzonnen URL-parameters op bestaande links; houd Exact Match ("Lokale matches tonen") leidend en sla een internationale doorverwijzing nooit op als bewezen aanbieding.',
       redirect_destination_policy: 'NEVER_ACTIVATE_OR_STORE_REDIRECT_DESTINATION_AS_VERIFIED_OFFER'
     },
     account_access: {
-      status: 'UNAVAILABLE',
+      status: 'OWNER_PARTNERNET_VERIFIED_2026_12_27',
       missing: [...AMAZON_GLOBAL_EARNINGS_ACCOUNT_MISSING]
     },
     unconfirmed_settings: [...AMAZON_GLOBAL_EARNINGS_UNCONFIRMED],
     link_audit: auditSummary,
     commercial_opportunities: {
       potential_new_countries: markets.filter((market) => market.website_language_enabled === false).map((market) => market.country_code),
+      planned_future_onelink_countries: AMAZON_FUTURE_ONELINK_MARKETS.map((market) => market.country_code),
       proven_new_marketplaces: 0,
       proven_local_delivery_countries: [],
-      note: 'De overige acht landen zijn potentiële commissielanden. Er is geen aparte website-taal, tracking-ID, lokale productbeschikbaarheid of levering bewezen.'
+      note: 'De overige acht landen zijn actieve Global Earning-commissielanden en België (BE) is opgenomen als toekomstige OneLink-markt. Er is voor die landen nog geen aparte website-taal, lokaal account, lokale productbeschikbaarheid of levering bewezen.'
     },
     measured_revenue_by_country: {
-      status: 'NOT_AVAILABLE',
-      countries: [],
-      note: 'Geen geautoriseerde Global Earning-rapportage per land geïmporteerd. Geen fiscale gegevens en geen persoonlijke accountinformatie opgenomen.'
+      status: 'OWNER_VERIFIED_PARTNERNET_30D',
+      verified_on: '2026-12-27',
+      period_days: 30,
+      currency: 'EUR',
+      total_eur: 4.75,
+      countries: [
+        { country_code: 'NL', tracking_id: nlTracking.tracking_id, commission_eur: 3.54, is_primary_market: true },
+        { country_code: 'DE', tracking_id: deTracking.tracking_id, commission_eur: 1.21, is_primary_market: false }
+      ],
+      note: 'Eigenaar-bevestigde PartnerNet-commissies over de afgelopen 30 dagen (2026-12-27): Nederland €3,54, Duitsland €1,21, totaal €4,75. Geen fiscale gegevens of persoonsgegevens; overige 8 landen niet bewezen.'
     },
     activation_policy: {
       compatibility_first: true,
@@ -235,6 +285,7 @@ export function buildAmazonGlobalEarningsStatus({
       new_active_offers_from_international_redirects: 0,
       international_redirect_is_not_compatibility_evidence: true,
       international_redirect_is_not_delivery_evidence: true,
+      account_registration_is_not_availability_or_shipping_evidence: true,
       only_proven_offer_records_are_active: true
     }
   };

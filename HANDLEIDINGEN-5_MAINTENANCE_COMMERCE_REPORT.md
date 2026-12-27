@@ -86,7 +86,7 @@ Alleen add-only import via `MeasuredOfferImporter` (geen bestaande ACTIVE-rij ge
 | `11421404401` | MS 462 C-M | NL | **NL+DE** | 2× `EBAY_DE` (`v1\|165575604277\|0`, `v1\|375691743857\|0`) |
 | `42381404401` | TS 420 | NL | **NL+DE** | 2× `EBAY_DE` (`v1\|257484825340\|0`, `v1\|168256222975\|0`) — via officiële handleiding TS 420 |
 
-Totalen na lokale import (productie na deploy nog te meten):
+Totalen na import (bevestigd op productie in §6):
 - Nieuwe ACTIVE-aanbiedingen: **9** (Amazon 0, eBay 9; 9 met DE-levering, waarvan 1 ook NL-levering).
 - Nieuwe unieke koopbare onderhoudsonderdelen: **2** (`00004007027`, `00004007029`).
 - Nieuwe DE-kooproutes: **6** (`00004007027`, `00004007029`, `30050083403`, `41471404400`, `11421404401`, `42381404401`).
@@ -116,7 +116,64 @@ Geen nieuwe reproduceerbare fout in de onderhoudssectie gevonden; daarom is geen
 
 ## 6. Productieverificatie na deploy
 
-Na merge en Render-deploy wordt `scripts/handleidingen5_production_measure.mjs --out output/handleidingen-5/production_after.json` uitgevoerd. Verwachte productieaantallen: **19.139 ACTIVE** (Amazon 3.600, eBay 15.539), **8.450 unieke koopbare onderdelen**, onderhoudsonderdelen NL 73 / DE 74 / beide 72 / unie 75. De werkelijke nameting, behoud van bestaande ACTIVE-aanbiedingen en de gerenderde knoppen op productie worden hieronder na deploy vastgelegd (docs-PR).
+Productie draait op commit `9fe608f5ae47bc397126252370add324d4253205` (PR #541, head `0157df2f242bd8e15aeaf7fbe87d87c55dc31685`, CI 10/10 groen; `/api/version`: environment production, database connected/persistent, schema 4; deployed_at `2026-12-27T00:12:04.074Z`). De nameting is read-only uitgevoerd op `2026-12-27T00:12:18.592Z` met `scripts/handleidingen5_production_measure.mjs` en vastgelegd in `output/handleidingen-5/production_after.json`.
+
+| Maat | Productie vóór (`5392c1ac`) | Productie na (`9fe608f5`) | Verschil |
+| --- | ---: | ---: | ---: |
+| ACTIVE-aanbiedingen totaal | **19.130** | **19.139** | **+9** |
+| — Amazon | 3.600 | 3.600 | 0 |
+| — eBay | 15.530 | 15.539 | +9 |
+| Unieke koopbare onderdelen (NL of DE) | **8.448** | **8.450** | **+2** |
+| — NL | 7.733 | 7.733 | 0 |
+| — DE | 4.755 | 4.761 | +6 |
+| — beide | 4.040 | 4.044 | +4 |
+| — NL-only | 3.693 | 3.689 | −4 |
+| — DE-only | 715 | 717 | +2 |
+
+### Bewezen onderhoudsonderdelen (80)
+
+| Maat | Vóór | Na | Verschil |
+| --- | ---: | ---: | ---: |
+| NL ACTIVE | 73 | 73 | 0 |
+| DE ACTIVE | 68 | **74** | **+6** |
+| Beide | 68 | **72** | **+4** |
+| Unie (NL of DE) | 73 | **75** | **+2** |
+| NL-only | 5 | 1 (`30030006817`) | −4 |
+| DE-only | 0 | 2 (`00004007027`, `00004007029`) | +2 |
+| Geen kooproute (zero-buy) | 7 | **5** (`00004007026`, `00004007028`, `00004007030`, `36100020039`, `48127106062`) | −2 |
+
+### Gerenderde koopknoppen op productie (alle 130 NL- en 130 DE-modelpagina's)
+
+| Maat | NL vóór | NL na | DE vóór | DE na |
+| --- | ---: | ---: | ---: | ---: |
+| Modellen met onderhoudssectie | 130 | 130 | 130 | 130 |
+| Modellen met koopknop | 111 | 111 | 112 | 112 |
+| Koopknoppen in onderhoudssectie | 648 | 648 | 523 | **534 (+11)** |
+| Onderdeelrijen | 363 | 363 | 363 | 363 |
+| Directe onderdeelrijen | 343 | 343 | 345 | **356 (+11)** |
+| Unieke direct gerenderde onderdelen | 64 | 64 | 68 | **74 (+6)** |
+
+- Unieke direct gerenderde onderhoudsonderdelen over NL+DE: 72 → **74** (+2); alle 74 zijn bewezen onderhoudsonderdelen. Geen enkel eerder direct gerenderd onderdeel is verdwenen (0 verlies in de unie, 0 verlies in NL, 0 verlies in DE).
+- De 6 nieuwe DE-directe onderdelen zijn `00004007027`, `00004007029`, `30050083403`, `41471404400`, `11421404401` en `42381404401`.
+- Het ene koopbare onderhoudsonderdeel zonder gerenderde knop in de compacte sectie is `30030006817` (NL-levering via een `amazon.de`-aanbieding); dat was vóór deploy ook zo.
+
+### Behoud van bestaande aanbiedingen en routes
+
+- Productiesnapshot vergeleken (`output/handleidingen-5/production_preservation.json`; baseline `output/handleidingen-5/ebay/buyable_before_acquisition.json` van 23:14:15Z versus nameting 00:13:19Z): alle **8.448** baseline koopbare onderdelen zijn aanwezig, **0** verliezen in leveringsmarkten en **0** verliezen in marketplace-toewijzing; precies 2 nieuwe koopbare onderdelen: `00004007027` en `00004007029`.
+- eBay-archief add-only: 13.059 → 13.068 ACTIVE-rijen (+9); 0 van de 13.059 bestaande composietsleutels (`item_id|marketplace|status`) ontbreekt; de 1.083 bestaande dubbele `item_id`-paren over NL/DE zijn behouden; evidence registry 3.491 → 3.508 records (+17), 0 bestaande gewijzigd/verwijderd.
+- Amazon: register en productieaantal ongewijzigd op 3.600 ACTIVE; 0 nieuwe Amazon-aanbiedingen, geen bestaande Amazon-status gewijzigd.
+
+### Mobiele controle na deploy
+
+Op productie `9fe608f5` is de mobiele kooproute opnieuw in de cloudbrowser gecontroleerd; resultaat in `output/handleidingen-5/mobile/mobile_check_after_final.json`: **84/84 controles groen over 20 paginastaten** (360px en 390px), screenshots in `output/handleidingen-5/mobile/*.png`.
+
+- **NL en DE HS 45, 360/390px:** 4 onderhoudsonderdelen; NL 7 knoppen (Amazon.nl/eBay.nl), DE 5 knoppen (eBay.de/Amazon.de); alle knoppen 44px, `rel="sponsored nofollow noopener"`, NL-tags `srihldecoder2-21`, DE-tags `srihldecode00-21`, eBay `campid=5339245312` en `mkevt=1`; officiële handleidingsbronlinks (https) aanwezig; geen horizontale overflow.
+- **NL en DE MS 271, 360/390px, uitklapbare extra's:** `<details>` start gesloten, opent met extra onderdeelrijen en sluit weer. NL toont 5 directe rijen en 2 extra's (`00004007029`, `00004007030`) zonder knoppen. DE toont nu **6 directe rijen**: `00004007029` staat na deploy als directe rij met eBay.de-knop in de hoofdlijst (was verborgen in extra's); `00004007030` blijft als extra zonder knop. Geen NL-aanbieding voor het DE-only `00004007029`.
+- **Nieuwe DE-routes op hun modelpagina:** `42381404401` op TS 420 (360/390), `11421404401` op MS 462 C-M (360/390), `30050083403` op HT 135 (360/390), `41471404400` op FS 240 (390) en `00004007027` op FS 91 (390) hebben elk een directe eBay.de-knop van 44px; de modelpagina's tonen uitsluitend Duitse marktplaatsen en officiële bronlinks. De 534 gerenderde DE-knoppen sluiten hierop aan.
+- **DE HS 45 onderdelenpagina (`/de/heggenscharen/hs-45/ersatzteile/`), 360/390px:** filterbalk zonder overflow, 11 echte Baugruppe-namen (geen generieke "Baugruppe"), zichtbare bediening 44/48px, koopknoppen 44px met DE-marktplaatsen en correcte affiliateparameters. `Nur direkt bestellbar (182)` reduceert 256 → 182 onderdelen in 11 Baugruppen; statusregel `182 von 256 Teilen in 11 Baugruppen · 182 direkt bestellbar`; de resetknop verschijnt daarna zichtbaar (44px) binnen de filterbalk.
+- **NL HS 45 onderdelenpagina (`/heggenscharen/hs-45/onderdelen/`), 360/390px:** geen overflow; alle knoppen 44px met correcte affiliateparameters; marktplaatslabels komen overeen met de echte host, ook bij duidelijk gelabelde cross-market-alternatieven (bijv. `eBay.de` naast `eBay.nl`).
+
+De screenshots zijn daadwerkelijk bekeken (o.a. DE MS 271 met uitgeklapte extra's, DE TS 420, DE MS 462 C-M, DE HT 135, DE HS 45 360/390, NL HS 45, NL MS 271-uitklap, DE HS 45 koopbaar-filter en NL HS 45 onderdelenpagina). Er is geen nieuwe reproduceerbare UI-fout gevonden; na deploy is geen frontendwijziging nodig. Twee controlescript-aannames zijn gecorrigeerd: de zichtbare merklabels zijn hoofdlettergevoelig (`eBay.de` versus host `ebay.de`) en Amazon gebruikt `tag` in plaats van `campid`; de 18 initiële schijnbare fouten zijn opnieuw gevalideerd uit de opgeslagen buttongegevens (ruwe uitvoer bewaard in `mobile_check_after_final_raw_case_sensitive.json`). Verborgen elementen van 0px hoog (de resetknop vóór filteren) tellen niet als touchdoel; na filteren is de resetknop zichtbaar en 44px.
 
 ## 7. Technische wijzigingen en reproduceerbaarheid
 
@@ -135,13 +192,16 @@ Nieuw (scripts):
 - `scripts/handleidingen5_research.mjs`: inventarisatie van alle 80 onderdelen uit bestaande data en receipts.
 - `scripts/handleidingen5_mobile_check.mjs`: lokale Playwright-mobielcontrole (in deze sandbox zonder systeembibliotheken; visuele controle via cloudbrowser).
 
-Bewijs onder `output/handleidingen-5/`: `targets.json`, live checkpoints, run stores, `ebay_import_receipt.json`, `ebay-round2/ebay_import_receipt.json`, `production_before.json`, `research.json`, `research_all_80_parts.md`, `mobile/*.png` en `mobile/mobile_check_before.json`.
+Bewijs onder `output/handleidingen-5/`: `targets.json`, live checkpoints, run stores, `ebay_import_receipt.json`, `ebay-round2/ebay_import_receipt.json`, `production_before.json`, `production_after.json`, `production_preservation.json`, `research.json`, `research_all_80_parts.md`, `mobile/*.png`, `mobile/mobile_check_before.json` en `mobile/mobile_check_after_final.json`.
 
 Checks voor release:
 - `node --test tests/handleidingen5_maintenance_commerce.test.js tests/handleidingen3_maintenance_commerce.test.js tests/official_stihl_manuals.test.js tests/wave8g_product_identity.test.js tests/phase80_affiliate_activation.test.js tests/phase80_1_activation_pipeline.test.js tests/phase80_2_evidence_recovery.test.js tests/phase107c_public_coverage.test.js`: 82/82 groen (let op: `phase80_affiliate_activation` vereist `env -u EBAY_MARKETPLACE_ID` in deze sandbox omdat de sandboxomgeving `EBAY_MARKETPLACE_ID=EBAY_NL` zet; met de variabele unset 12/12 groen; de fout is een omgevingsvariabele, geen codewijziging).
+- `node --test tests/handleidingen5_maintenance_commerce.test.js`: 3/3 groen met `EBAY_EPN_CAMPAIGN_ID`, `EBAY_MARKETPLACE_ID` en `EBAY_ENABLED` unset (de H5-test initialiseert de campaign-ID zelf).
 - `npm run test:gate`: 7/7 groen.
 - `node --check` op alle gewijzigde/nieuwe scripts en modules: groen.
 - `git diff --check`: schoon.
+- GitHub CI op PR #541 head `0157df2f242bd8e15aeaf7fbe87d87c55dc31685`: 10/10 groen (`quality-gate`, 6× `node-contract-shard`, `node-contract-tests`, `trust-audit`, `browser-e2e`).
+- CI-reviewcorrecties verwerkt: handcorroboratie vereist document- én paginabewijs; H5-tests initialiseren de campaign-ID; de acquisitiescript hervat onvolledige checkpoints/ledgers.
 - Behoud archief: 13.059/13.059 bestaande composietrijen aanwezig en ongewijzigd; 9 nieuwe ACTIVE-rijen; evidence registry 3.491/3.491 bestaande records ongewijzigd, 17 nieuw.
 
 Geen Codex-review en geen herarchitectuur. Agent 1 blijft eigenaar van Amazon-matching en Amazon-activatie; in deze fase zijn geen Amazon-ASIN's geactiveerd.
