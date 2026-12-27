@@ -2487,8 +2487,71 @@ const server = http.createServer(async (req, res) => {
     } catch (error) {
       affiliateOverview = { error: String(error.message || error) };
     }
+    // Wave 10V — read-only queue inspection for the authenticated operator.
+    // Activated only with an explicit ?queue_status= filter; returns the stored
+    // queue items for that status (optionally comma-separated), bounded by
+    // ?queue_limit= (default 50, max 200). No mutation and no state change.
+    let queueItems = null;
+    const queueStatusParam = String(urlObj.searchParams.get('queue_status') || '').trim();
+    if (queueStatusParam) {
+      try {
+        const { loadAmazonQueue, AMAZON_QUEUE_STATUSES } = await import('./src/affiliate/AmazonContinuousQueue.js');
+        const allowed = new Set(Object.values(AMAZON_QUEUE_STATUSES));
+        const wanted = new Set(queueStatusParam.split(',').map(s => s.trim().toUpperCase()).filter(s => allowed.has(s)));
+        const rawLimit = Number(urlObj.searchParams.get('queue_limit') || 50);
+        const limit = Number.isFinite(rawLimit) ? Math.max(1, Math.min(200, Math.trunc(rawLimit))) : 50;
+        const queue = loadAmazonQueue(queuePath);
+        const all = Object.values(queue.items || {});
+        const matched = all.filter(item => wanted.has(String(item?.status || '').toUpperCase()));
+        const items = matched.slice(0, limit).map(item => {
+          const payload = item.source_payload || {};
+          return {
+            key: item.key,
+            part_number: item.part_number,
+            asin: item.asin,
+            marketplace: item.marketplace,
+            status: item.status,
+            sources: item.sources || [],
+            attempts: item.attempts ?? null,
+            max_attempts: item.max_attempts ?? null,
+            last_reasons: item.last_reasons || [],
+            last_error: item.last_error || null,
+            last_evaluated_at: item.last_evaluated_at || null,
+            next_attempt_at: item.next_attempt_at || null,
+            awaiting_new_evidence: item.awaiting_new_evidence === true,
+            parked: item.parked === true,
+            priority: item.priority ?? 0,
+            first_seen_at: item.first_seen_at || null,
+            updated_at: item.updated_at || null,
+            candidate: {
+              product_title: payload.product_title || payload.title || '',
+              brand: payload.brand || '',
+              description: String(payload.description || '').slice(0, 1000),
+              bullets: Array.isArray(payload.bullets) ? payload.bullets.slice(0, 10) : payload.bullets || null,
+              checked_at: payload.checked_at || payload.listing_observed_at || null,
+              listing_observed_at: payload.listing_observed_at || null,
+              source: payload.source || null,
+              archive_path: payload.archive_path || null,
+              delivery_status: payload.delivery_status || null,
+              ships_to_nl: payload.ships_to_nl ?? null,
+              ships_to_de: payload.ships_to_de ?? null
+            }
+          };
+        });
+        queueItems = {
+          read_only: true,
+          filter: [...wanted],
+          matched: matched.length,
+          returned: items.length,
+          limit,
+          items
+        };
+      } catch (error) {
+        queueItems = { read_only: true, error: String(error.message || error), items: [] };
+      }
+    }
     res.writeHead(200, noStore);
-    res.end(JSON.stringify({ ...statusDoc, runtime_activated_offers: overlayTotal, growth, affiliate_overview: affiliateOverview }, null, 2));
+    res.end(JSON.stringify({ ...statusDoc, runtime_activated_offers: overlayTotal, growth, affiliate_overview: affiliateOverview, ...(queueItems ? { queue_items: queueItems } : {}) }, null, 2));
     return;
   }
 

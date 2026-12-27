@@ -165,6 +165,31 @@ test('the SiteStripe batch import is authenticated, bounded and persistent', asy
   assert.equal(wrongTag.json.results[0].reason, 'AFFILIATE_TAG_MISMATCH');
 });
 
+test('the read-only queue inspection is authenticated and returns stored items on request', async () => {
+  const unauth = await request('/intern/amazon-continuous?queue_status=DISCOVERED');
+  assert.equal(unauth.status, 401);
+  assert.ok(!unauth.body.includes('queue_items'));
+
+  const queueFile = path.join(dataDir, 'affiliate', 'amazon_continuous_queue.json');
+  const stored = JSON.parse(fs.readFileSync(queueFile, 'utf8'));
+  const firstItem = Object.values(stored.items || {})[0];
+  assert.ok(firstItem, 'the SiteStripe import created a queue item');
+  const response = await request(`/intern/amazon-continuous?queue_status=${firstItem.status}&queue_limit=5`, {
+    headers: { 'x-admin-key': adminKey }
+  });
+  assert.equal(response.status, 200);
+  assert.equal(response.json.queue_items.read_only, true);
+  assert.deepEqual(response.json.queue_items.filter.sort(), [firstItem.status]);
+  assert.ok(Array.isArray(response.json.queue_items.items));
+  assert.ok(response.json.queue_items.matched >= 1, 'the imported SiteStripe candidate is stored in the queue');
+  const imported = response.json.queue_items.items.find(item => item.key === firstItem.key);
+  assert.ok(imported, 'the read-only view exposes the stored candidate');
+  assert.ok(imported.candidate.product_title.length > 0, 'the stored candidate payload is included');
+
+  const withoutFilter = await request('/intern/amazon-continuous', { headers: { 'x-admin-key': adminKey } });
+  assert.equal(withoutFilter.json.queue_items, undefined, 'the overview stays lean without the explicit filter');
+});
+
 test('the public coverage endpoints report the runtime ACTIVE set', async () => {
   const coverage = await request('/api/database-monitor/coverage.json');
   assert.equal(coverage.status, 200);
