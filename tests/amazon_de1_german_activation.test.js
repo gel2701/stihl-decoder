@@ -97,18 +97,24 @@ function deRecord(overrides = {}) {
   };
 }
 
-await test('an Amazon.de offer with only a Dutch delivery proof stays NEEDS_EVIDENCE for Germany', () => {
+await test('Wave 10T: an Amazon.de offer with only a Dutch proof is deliverable in DE via LOCAL_MARKETPLACE_DEFAULT, without being recorded as German proof', () => {
   const evaluation = evaluateMarketShipping(deRecord(), 'DE');
-  assert.equal(evaluation.confirmed, false, 'no German fact may be inferred from the Dutch proof');
-  assert.equal(evaluation.status, MARKET_SHIPPING_STATUS.NEEDS_EVIDENCE);
+  assert.equal(evaluation.confirmed, true, 'amazon.de is the local German marketplace');
+  assert.equal(evaluation.basis, 'LOCAL_MARKETPLACE_DEFAULT');
+  assert.equal(evaluation.local_marketplace_default, true);
+  assert.equal(evaluation.evidence_at, null, 'the Dutch proof is never inferred as a German proof');
+  assert.equal(evaluation.status, MARKET_SHIPPING_STATUS.CONFIRMED);
   const partitioned = partitionOffersForMarket([deRecord()], 'DE');
-  assert.equal(partitioned.direct_offers.length, 0, 'it may not become a direct German offer');
-  assert.equal(partitioned.needs_evidence.length, 1);
+  assert.equal(partitioned.direct_offers.length, 1, 'amazon.de is deliverable in Germany by default');
+  assert.equal(partitioned.needs_evidence.length, 0);
 });
 
-await test('a German delivery fact without evidence is still not a direct German offer', () => {
+await test('a bare German flag is not proof; recorded German evidence gives ACTUAL_DELIVERY_EVIDENCE', () => {
   const flaggedOnly = deRecord({ ships_to_de: true, shipping_status_de: 'SHIPS_TO_DE_CONFIRMED' });
-  assert.equal(evaluateMarketShipping(flaggedOnly, 'DE').confirmed, false, 'a bare flag is not proof');
+  const bare = evaluateMarketShipping(flaggedOnly, 'DE');
+  assert.equal(bare.confirmed, true);
+  assert.equal(bare.basis, 'LOCAL_MARKETPLACE_DEFAULT', 'a bare flag without a date is not actual proof');
+  assert.equal(bare.evidence_at, null);
 
   const withEvidence = deRecord({
     ships_to_de: true,
@@ -118,6 +124,7 @@ await test('a German delivery fact without evidence is still not a direct German
   });
   const evaluation = evaluateMarketShipping(withEvidence, 'DE');
   assert.equal(evaluation.confirmed, true);
+  assert.equal(evaluation.basis, 'ACTUAL_DELIVERY_EVIDENCE');
   assert.equal(evaluation.status, MARKET_SHIPPING_STATUS.CONFIRMED);
   assert.equal(partitionOffersForMarket([withEvidence], 'DE').direct_offers.length, 1);
   assert.equal(evaluateMarketShipping(withEvidence, 'NL').confirmed, true, 'the Dutch fact stays valid');
@@ -174,7 +181,7 @@ await test('existing Dutch offers are preserved and none of them gained a German
  * also carry a confirmed German delivery fact reach the German buy block.
  */
 function germanDirectOffers(partNumber, registryInstance) {
-  const multiOffer = getPartAffiliateOffers(partNumber, '', { verifiedRegistry: registryInstance });
+  const multiOffer = getPartAffiliateOffers(partNumber, '', { verifiedRegistry: registryInstance, market: 'DE' });
   const candidates = Array.isArray(multiOffer?.direct_offers) ? multiOffer.direct_offers : [];
   const marketConform = candidates.filter(candidate => validateMarketAffiliateUrl(candidate.url, 'DE').valid);
   return {
@@ -197,17 +204,24 @@ await test('the German buy block turns an activated offer into a direct /dp/ lin
   assert.equal(validateMarketAffiliateUrl(url, 'DE').valid, true);
 });
 
-await test('an unproven Amazon.de offer stays a German search link, never a direct one', async () => {
-  const unproven = deActive.find(offer => offer.ships_to_de !== true);
-  assert.ok(unproven, 'an unproven candidate must still exist');
+await test('Wave 10T: an Amazon.de offer without recorded proof is a direct offer via LOCAL_MARKETPLACE_DEFAULT, never labeled as confirmed delivery', async () => {
+  const unproven = deActive.find(offer => evaluateMarketShipping(offer, 'DE').basis === 'LOCAL_MARKETPLACE_DEFAULT');
+  assert.ok(unproven, 'an ACTIVE Amazon.de offer without recorded German proof must still exist');
   const registryInstance = new VerifiedOfferRegistry({ productionActivationAllowed: true });
   registryInstance.importRegistry({ offers: [unproven] });
 
   const { direct } = germanDirectOffers(unproven.part_number, registryInstance);
-  assert.equal(direct.filter(candidate => String(candidate.marketplace).toLowerCase() === 'amazon.de').length, 0,
-    'no direct Amazon.de link without German proof');
-  // `renderGermanOfferBlock` builds the German search fallbacks itself and only
-  // suppresses them for marketplaces that already have a direct offer.
+  const deDirect = direct.filter(candidate => String(candidate.marketplace).toLowerCase() === 'amazon.de');
+  assert.equal(deDirect.length, 1, 'amazon.de is deliverable in Germany by local marketplace rule');
+  assert.equal(deDirect[0].delivery_basis, 'LOCAL_MARKETPLACE_DEFAULT');
+  assert.equal(deDirect[0].local_marketplace_default, true);
+  assert.ok(String(deDirect[0].url).includes('tag=' + DE_TAG), 'the German tag is required');
+
+  // The local default does not invent a German proof on the stored record.
+  const evaluation = evaluateMarketShipping(unproven, 'DE');
+  assert.equal(evaluation.basis, 'LOCAL_MARKETPLACE_DEFAULT');
+  assert.equal(evaluation.evidence_at, null);
+  // The German search fallback remains available as a secondary link.
   const germanSearch = buildMarketSearchOffers({ partNumber: unproven.part_number, market: 'DE' })
     .filter(candidate => String(candidate.marketplace).toLowerCase() === 'amazon.de');
   assert.equal(germanSearch.length, 1, 'the German search fallback must remain available');

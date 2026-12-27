@@ -721,7 +721,6 @@ export function renderRepairSymptomSectionHtml({
   const checksTitle = isGerman ? 'Relevante Kontrollen' : 'Relevante controles';
   const specsTitle = isGerman ? 'Dokumentierte Sollwerte' : 'Gedocumenteerde specificaties';
   const partsTitle = isGerman ? 'Relevante Ersatzteile & Wartungssets' : 'Relevante onderdelen & onderhoudssets';
-  const shippingBadge = isGerman ? 'Lieferstatus DE geprüft' : 'Verzending NL bevestigd';
 
   const cardsHtml = symptoms.slice(0, 8).map((sym) => {
     const causesHtml = (sym.possible_causes || []).slice(0, 3).map((c) => `<li>${escapeRepairHtml(c)}</li>`).join('');
@@ -753,6 +752,12 @@ export function renderRepairSymptomSectionHtml({
               const badge = getPartOriginBadge(item, locale);
               const offers = Array.isArray(item.available_offers) ? item.available_offers : [];
               const directOffers = offers.filter((o) => o && o.is_direct);
+              // Wave 10T — do not claim confirmed delivery when the only basis is
+              // the local-marketplace rule (amazon.nl in NL, amazon.de in DE).
+              const localDefaultOnly = directOffers.some((o) => o && (o.local_marketplace_default === true || o.delivery_basis === 'LOCAL_MARKETPLACE_DEFAULT'));
+              const shippingBadge = localDefaultOnly
+                ? (isGerman ? 'Direkter Kauf möglich' : 'Directe kooplink beschikbaar')
+                : (isGerman ? 'Lieferstatus DE geprüft' : 'Verzending NL bevestigd');
               const buttonsHtml = typeof renderMarketplaceButtons === 'function' && item.part_number && directOffers.length > 0
                 ? `<div class="mt-1.5">${renderMarketplaceButtons(offers, {
                     partNumber: item.part_number,

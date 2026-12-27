@@ -700,6 +700,24 @@ export function collectDatabaseMonitorStats(database = {}, options = {}) {
     ? new Set(allActiveAmazonOffers.map((offer) => normalizePartKey(offer.part_number)))
     : null;
 
+  // Wave 10T — measure the delivery basis per market. An offer on the local
+  // marketplace (amazon.nl in NL, amazon.de in DE) is deliverable by
+  // LOCAL_MARKETPLACE_DEFAULT unless recorded proof exists; cross-border
+  // offers need separate recorded proof.
+  const emptyBasisBucket = () => ({ total: 0, local_marketplace_default: 0, actual_delivery_evidence: 0, explicit_delivery_refusal: 0, cross_border_unproven: 0 });
+  const amazonDeliveryBasis = { nl: emptyBasisBucket(), de: emptyBasisBucket() };
+  const addBasis = (bucket, evaluation) => {
+    if (!bucket || !evaluation) return;
+    bucket.total += 1;
+    if (evaluation.basis === 'LOCAL_MARKETPLACE_DEFAULT') bucket.local_marketplace_default += 1;
+    else if (evaluation.basis === 'ACTUAL_DELIVERY_EVIDENCE') bucket.actual_delivery_evidence += 1;
+    else if (evaluation.basis === 'EXPLICIT_DELIVERY_REFUSAL') bucket.explicit_delivery_refusal += 1;
+    else if (evaluation.basis === 'CROSS_BORDER_UNPROVEN') bucket.cross_border_unproven += 1;
+  };
+  for (const offer of (activeAmazonOffers || [])) addBasis(amazonDeliveryBasis.nl, evaluateMarketShipping(offer, 'NL'));
+  for (const offer of (activeAmazonOffersDe || [])) addBasis(amazonDeliveryBasis.de, evaluateMarketShipping(offer, 'DE'));
+  const amazonLocalMarketplaceDefaultOfferCount = amazonDeliveryBasis.nl.local_marketplace_default + amazonDeliveryBasis.de.local_marketplace_default;
+
   // eBay: lees de persistente store (/var/data op Render, data/ lokaal);
   // alleen aanbiedingen met status ACTIVE tellen als actief. Phase 131A leest
   // de store streamend en projecteert alleen de velden die de publicatie- en
@@ -883,6 +901,8 @@ export function collectDatabaseMonitorStats(database = {}, options = {}) {
     verifiedAmazonOfferCount,
     activeAmazonOfferCount,
     amazonMarketplaceCounts,
+    amazonDeliveryBasis,
+    amazonLocalMarketplaceDefaultOfferCount,
     amazonActiveUniquePartCount: amazonActiveUniqueParts ? amazonActiveUniqueParts.size : null,
     suspendedAmazonCount,
     researchRequiredAmazonCount,
@@ -1339,6 +1359,20 @@ export function collectBuyablePartsSnapshot(options = {}) {
     ebay_active_parts_count: ebayParts.size,
     active_offers_total: allActiveAmazonOffers.length + ebayActiveRows.length,
     amazon_active_offers_count: allActiveAmazonOffers.length,
+    amazon_delivery_policy: 'LOCAL_MARKETPLACE_DEFAULT',
+    amazon_delivery_basis_counts: {
+      nl: {
+        total: activeAmazonOffers.length,
+        local_marketplace_default: activeAmazonOffers.filter(o => o.local_marketplace_default === true || o.delivery_basis === 'LOCAL_MARKETPLACE_DEFAULT').length
+      },
+      de: {
+        total: activeAmazonOffersDe.length,
+        local_marketplace_default: activeAmazonOffersDe.filter(o => o.local_marketplace_default === true || o.delivery_basis === 'LOCAL_MARKETPLACE_DEFAULT').length,
+        actual_delivery_evidence: activeAmazonOffersDe.filter(o => o.delivery_basis === 'ACTUAL_DELIVERY_EVIDENCE').length
+      }
+    },
+    amazon_local_marketplace_default_offers_count: [...activeAmazonOffers, ...activeAmazonOffersDe]
+      .filter(o => o.local_marketplace_default === true || o.delivery_basis === 'LOCAL_MARKETPLACE_DEFAULT').length,
     ebay_active_offers_count: ebayActiveRows.length,
     ebay_store_path_type: fs.existsSync(ebayStorePath) && ebayStorePath !== path.join(ROOT_DIR, 'data', 'affiliate', 'ebay_offers.json')
       ? 'PERSISTENT_STORE'

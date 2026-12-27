@@ -1,0 +1,1314 @@
+{
+  "schema_version": "1.0.0",
+  "phase": "WAVE10T",
+  "approval_id": "WAVE10T-OWNER-RELEASE-2026-12-27-R151",
+  "released_by": "Wave 10T — Amazon Mass Activation & German Delivery Recovery",
+  "released_at": "2026-12-27T12:36:36.262Z",
+  "instruction": "Bounded owner release of max 15 candidates from the full evidence archive under the owner policy Amazon Local Delivery First (LOCAL_MARKETPLACE_DEFAULT). Every candidate is re-evaluated by the central evaluateAmazonCandidate() and runReleasedActivation() at apply time; full archive source fields are preserved.",
+  "policy": "AMAZON_LOCAL_DELIVERY_FIRST_LOCAL_MARKETPLACE_DEFAULT",
+  "delivery_policy_version": "WAVE10T-LOCAL-MARKETPLACE-FIRST-2026-12-27",
+  "evidence_rules_version": "PHASE116-2026-12-14",
+  "matching_policy_version": "WAVE10R-PRACTICAL-MATCHING-V2",
+  "max_candidates": 15,
+  "selection_summary": {
+    "candidates": 15,
+    "categories": {
+      "EXTRA_OFFER": 15
+    }
+  },
+  "candidates": [
+    {
+      "part_number": "41401200623",
+      "asin": "B0GJ2XLHN5",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "Vergaseranlagen Kompatibel Mit Stihl Für FS38 Für FS55 2-MIX 4140 120 0623 C1Q-S282 Motorrad-Power-Spray-Injektor-Vergaser Carb 41401200623",
+      "brand": "MOXSQFT",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "41401200623",
+      "searched_part_number": "41401200623",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "",
+      "bullets": [],
+      "checked_at": "2026-11-17T17:30:20.629Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "€ 3,99 bezorging 30 november - 16 december. Gegevens | € 3,99 bezorging 30 november - 16 december. Gegevens | Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-17T17:30:20.629Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B0GJ2XLHN5",
+      "shipping_checked_at": "2026-11-17T17:30:20.629Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase90",
+      "archive_path": "output/phase90/product_checks_amazon_de.json",
+      "independent_evidence_url": "https://www.gardenhirespares.co.uk/st4140-120-0623-genuine-stihl-fs38-fs55-2-mix-carburettor-4140-120-0623.html",
+      "independent_evidence_title": "GHS_STIHL_PRIMARY",
+      "independent_evidence_checked_at": "2026-10-30T23:20:00.000Z",
+      "independent_evidence_scope": "PART_ONLY",
+      "priority": 6,
+      "shipping_evidence_description": "€ 3,99 bezorging 30 november - 16 december. Gegevens | € 3,99 bezorging 30 november - 16 december. Gegevens | Bezorgen in Nederland",
+      "listing_observed_at": "2026-11-17T17:30:20.629Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase90",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-17T17:30:20.629Z"
+        },
+        "fields": [
+          {
+            "field": "product_title",
+            "source": "ARCHIVE_ASIN_OBSERVATION",
+            "archive": "output/phase90/product_checks_amazon_de.json",
+            "checked_at": "2026-11-17T17:30:20.629Z",
+            "reason": "SAME_ASIN_TITLE_NAMES_EXACT_PART_NUMBER"
+          },
+          {
+            "field": "brand",
+            "source": "ARCHIVE_BYLINE",
+            "archive": "output/phase90/product_checks_amazon_de.json",
+            "checked_at": "2026-11-17T17:30:20.629Z",
+            "value": "MOXSQFT",
+            "snippet": null
+          },
+          {
+            "field": "ships_to_nl",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase90/product_checks_amazon_de.json",
+            "checked_at": "2026-11-17T17:30:20.629Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€ 3,99 bezorging 30 november - 16 december. Gegevens | € 3,99 bezorging 30 november - 16 december. Gegevens | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Carburateur C1Q-S282C (part number in title)"
+    },
+    {
+      "part_number": "41401200623",
+      "asin": "B0GVF56G1M",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "FS38 Vergaser Kit für FS 38, 55R, FS45, FS46, FS55, FS55C, FS55R Freischneider (ab Baujahr 2013-2015), Ersetzt für C1Q-S282 4140-120-0623, mit Zündkerze, Vergaserdichtungssatz, Luftfilter",
+      "brand": "Gubeter",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "41401200623",
+      "searched_part_number": "41401200623",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "",
+      "bullets": [],
+      "checked_at": "2026-11-17T17:30:19.745Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": null,
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-16T22:57:55.473Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B0GVF56G1M",
+      "shipping_checked_at": "2026-11-16T22:57:55.473Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase90",
+      "archive_path": "output/phase90/product_checks_amazon_de.json",
+      "independent_evidence_url": "https://www.gardenhirespares.co.uk/st4140-120-0623-genuine-stihl-fs38-fs55-2-mix-carburettor-4140-120-0623.html",
+      "independent_evidence_title": "GHS_STIHL_PRIMARY",
+      "independent_evidence_checked_at": "2026-10-30T23:20:00.000Z",
+      "independent_evidence_scope": "PART_ONLY",
+      "priority": 6,
+      "shipping_evidence_description": "€ 6,99 bezorging zaterdag, 21 november Of snelste bezorging morgen, 18 november. Bestel binnen 5 u 14 m | € 6,99 bezorging zaterdag, 21 november Of snelste bezorging morgen, 18 november. Bestel binnen 5 u 14 m | Bezorgen in Nederland",
+      "listing_observed_at": "2026-11-17T17:30:19.745Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase90",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-17T17:30:19.745Z"
+        },
+        "fields": [
+          {
+            "field": "product_title",
+            "source": "ARCHIVE_ASIN_OBSERVATION",
+            "archive": "output/phase90/product_checks_amazon_de.json",
+            "checked_at": "2026-11-17T17:30:19.745Z",
+            "reason": "SAME_ASIN_TITLE_NAMES_EXACT_PART_NUMBER"
+          },
+          {
+            "field": "brand",
+            "source": "ARCHIVE_BYLINE",
+            "archive": "output/phase90/product_checks_amazon_de.json",
+            "checked_at": "2026-11-17T17:30:19.745Z",
+            "value": "Gubeter",
+            "snippet": null
+          },
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase90/product_checks_amazon_de.json",
+            "checked_at": "2026-11-17T17:30:19.745Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€ 6,99 bezorging zaterdag, 21 november Of snelste bezorging morgen, 18 november. Bestel binnen 5 u 14 m | € 6,99 bezorging zaterdag, 21 november Of snelste bezorging morgen, 18 november. Bestel binnen 5 u 14 m | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Carburateur C1Q-S282C (part number in title)"
+    },
+    {
+      "part_number": "41401200623",
+      "asin": "B0FT1ZDSNK",
+      "marketplace": "amazon.nl",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "ZAMDOE FS38 41401200623B Carburateur voor Stihl FS 38 FS55R FS45 FS46 FS55 FS55C FS 55R 2-Mix grastrimmer vervanging voor ZAMA C1Q-S282 4140 120 0623 (na 2 013-2 015)",
+      "brand": "ZAMDOE",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "41401200623",
+      "searched_part_number": "41401200623",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "",
+      "bullets": [],
+      "checked_at": "2026-11-17T17:30:18.234Z",
+      "delivery_status": "UNKNOWN",
+      "delivery_evidence": null,
+      "delivery_reason": "NO_DELIVERY_FACT",
+      "delivery_destination_context": null,
+      "delivery_evidence_date": "2026-11-16T13:17:56.335Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": null,
+      "ships_to_de": null,
+      "shipping_evidence_url": null,
+      "shipping_checked_at": null,
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase90",
+      "archive_path": "output/phase90/product_checks_amazon_de.json",
+      "independent_evidence_url": "https://www.gardenhirespares.co.uk/st4140-120-0623-genuine-stihl-fs38-fs55-2-mix-carburettor-4140-120-0623.html",
+      "independent_evidence_title": "GHS_STIHL_PRIMARY",
+      "independent_evidence_checked_at": "2026-10-30T23:20:00.000Z",
+      "independent_evidence_scope": "PART_ONLY",
+      "priority": 6,
+      "listing_observed_at": "2026-11-17T17:30:18.234Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase90",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-17T17:30:18.234Z"
+        },
+        "fields": [
+          {
+            "field": "product_title",
+            "source": "ARCHIVE_ASIN_OBSERVATION",
+            "archive": "output/phase90/product_checks_amazon_de.json",
+            "checked_at": "2026-11-17T17:30:18.234Z",
+            "reason": "SAME_ASIN_TITLE_NAMES_EXACT_PART_NUMBER"
+          },
+          {
+            "field": "brand",
+            "source": "ARCHIVE_BYLINE",
+            "archive": "output/phase90/product_checks_amazon_de.json",
+            "checked_at": "2026-11-17T17:30:18.234Z",
+            "value": "ZAMDOE",
+            "snippet": null
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Carburateur C1Q-S282C (part number in title)"
+    },
+    {
+      "part_number": "11384001300",
+      "asin": "B0DZX4MRMZ",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "Zündspulenmodul für Stihl Kettensäge MS441 Magnum MS 441 Kettensäge, Ersatz für Teilenummer 1138 400 1300",
+      "brand": "DUANXY",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "11384001300",
+      "searched_part_number": "11384001300",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "",
+      "bullets": [],
+      "checked_at": "2026-11-17T17:30:13.311Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": null,
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-16T22:57:46.027Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B0DZX4MRMZ",
+      "shipping_checked_at": "2026-11-16T22:57:46.027Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase90",
+      "archive_path": "output/phase90/product_checks_amazon_de.json",
+      "independent_evidence_url": "https://www.gardenhirespares.co.uk/st1138-400-1300-genuine-stihl-ms441-ignition-coil-1138-400-1300.html",
+      "independent_evidence_title": "GHS_STIHL_PRIMARY",
+      "independent_evidence_checked_at": "2026-10-30T23:20:00.000Z",
+      "independent_evidence_scope": "PART_ONLY",
+      "priority": 6,
+      "shipping_evidence_description": "€ 7,74 bezorging 23 - 24 november. Gegevens | € 7,74 bezorging 23 - 24 november. Gegevens | Bezorgen in Nederland",
+      "listing_observed_at": "2026-11-17T17:30:13.311Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase90",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-17T17:30:13.311Z"
+        },
+        "fields": [
+          {
+            "field": "product_title",
+            "source": "ARCHIVE_ASIN_OBSERVATION",
+            "archive": "output/phase90/product_checks_amazon_de.json",
+            "checked_at": "2026-11-17T17:30:13.311Z",
+            "reason": "SAME_ASIN_TITLE_NAMES_EXACT_PART_NUMBER"
+          },
+          {
+            "field": "brand",
+            "source": "ARCHIVE_BYLINE",
+            "archive": "output/phase90/product_checks_amazon_de.json",
+            "checked_at": "2026-11-17T17:30:13.311Z",
+            "value": "DUANXY",
+            "snippet": null
+          },
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase90/product_checks_amazon_de.json",
+            "checked_at": "2026-11-17T17:30:13.311Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€ 7,74 bezorging 23 - 24 november. Gegevens | € 7,74 bezorging 23 - 24 november. Gegevens | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Ontstekingsmodule (part number in title)"
+    },
+    {
+      "part_number": "11384001300",
+      "asin": "B0CDPT7CXY",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "Zündspulenmodul für Stihl Kettensäge MS441 MAGNUM MS 441 Kettensäge, Ersatz für Teilenummer 1138 400 1300",
+      "brand": "laffoonparts",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "11384001300",
+      "searched_part_number": "11384001300",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "",
+      "bullets": [],
+      "checked_at": "2026-11-17T17:30:09.121Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "€ 14,07 bezorging 9 - 16 december. Gegevens | € 14,07 bezorging 9 - 16 december. Gegevens | Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-17T17:30:09.121Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B0CDPT7CXY",
+      "shipping_checked_at": "2026-11-17T17:30:09.121Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase90",
+      "archive_path": "output/phase90/product_checks_amazon_de.json",
+      "independent_evidence_url": "https://www.gardenhirespares.co.uk/st1138-400-1300-genuine-stihl-ms441-ignition-coil-1138-400-1300.html",
+      "independent_evidence_title": "GHS_STIHL_PRIMARY",
+      "independent_evidence_checked_at": "2026-10-30T23:20:00.000Z",
+      "independent_evidence_scope": "PART_ONLY",
+      "priority": 6,
+      "shipping_evidence_description": "€ 14,07 bezorging 9 - 16 december. Gegevens | € 14,07 bezorging 9 - 16 december. Gegevens | Bezorgen in Nederland",
+      "listing_observed_at": "2026-11-17T17:30:09.121Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase90",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-17T17:30:09.121Z"
+        },
+        "fields": [
+          {
+            "field": "product_title",
+            "source": "ARCHIVE_ASIN_OBSERVATION",
+            "archive": "output/phase90/product_checks_amazon_de.json",
+            "checked_at": "2026-11-17T17:30:09.121Z",
+            "reason": "SAME_ASIN_TITLE_NAMES_EXACT_PART_NUMBER"
+          },
+          {
+            "field": "brand",
+            "source": "ARCHIVE_BYLINE",
+            "archive": "output/phase90/product_checks_amazon_de.json",
+            "checked_at": "2026-11-17T17:30:09.121Z",
+            "value": "laffoonparts",
+            "snippet": null
+          },
+          {
+            "field": "ships_to_nl",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase90/product_checks_amazon_de.json",
+            "checked_at": "2026-11-17T17:30:09.121Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€ 14,07 bezorging 9 - 16 december. Gegevens | € 14,07 bezorging 9 - 16 december. Gegevens | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Ontstekingsmodule (part number in title)"
+    },
+    {
+      "part_number": "11380201201",
+      "asin": "B0FP2L25NC",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "50 mm Nikasil Zylinderkolbenring-Set für Stihl MS441 MS 441 MS441C Kettensäge Big Bore 1138 020 1201 Ersatzteile",
+      "brand": "RUURUU",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "11380201201",
+      "searched_part_number": "11380201201",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "",
+      "bullets": [],
+      "checked_at": "2026-11-17T17:30:06.350Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": null,
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-16T22:57:36.141Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B0FP2L25NC",
+      "shipping_checked_at": "2026-11-16T22:57:36.141Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase90",
+      "archive_path": "output/phase90/product_checks_amazon_de.json",
+      "independent_evidence_url": "https://www.gardenhirespares.co.uk/st1138-020-1201-genuine-stihl-ms441-cylinder-piston-assembly-50mm-bore-1138-020-1201.html",
+      "independent_evidence_title": "GHS_STIHL_PRIMARY",
+      "independent_evidence_checked_at": "2026-10-30T23:20:00.000Z",
+      "independent_evidence_scope": "PART_ONLY",
+      "priority": 6,
+      "shipping_evidence_description": "€ 8,56 bezorging 27 - 28 november. Gegevens | € 8,56 bezorging 27 - 28 november. Gegevens | Bezorgen in Nederland",
+      "listing_observed_at": "2026-11-17T17:30:06.350Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase90",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-17T17:30:06.350Z"
+        },
+        "fields": [
+          {
+            "field": "product_title",
+            "source": "ARCHIVE_ASIN_OBSERVATION",
+            "archive": "output/phase90/product_checks_amazon_de.json",
+            "checked_at": "2026-11-17T17:30:06.350Z",
+            "reason": "SAME_ASIN_TITLE_NAMES_EXACT_PART_NUMBER"
+          },
+          {
+            "field": "brand",
+            "source": "ARCHIVE_BYLINE",
+            "archive": "output/phase90/product_checks_amazon_de.json",
+            "checked_at": "2026-11-17T17:30:06.350Z",
+            "value": "RUURUU",
+            "snippet": null
+          },
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase90/product_checks_amazon_de.json",
+            "checked_at": "2026-11-17T17:30:06.350Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€ 8,56 bezorging 27 - 28 november. Gegevens | € 8,56 bezorging 27 - 28 november. Gegevens | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Cilinder en zuiger 50 mm (part number in title)"
+    },
+    {
+      "part_number": "41344001306",
+      "asin": "B0BZDM8746",
+      "marketplace": "amazon.nl",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "Bobine 4134 400 1306 compatibel met Stihl Brish Cutter FS120 FS200 FS300 FS350 FR350 vervangende ontstekingsmodule 4134-400-1306",
+      "brand": "Generic",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "41344001306",
+      "searched_part_number": "41344001306",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "",
+      "bullets": [],
+      "checked_at": "2026-11-17T17:29:58.320Z",
+      "delivery_status": "UNKNOWN",
+      "delivery_evidence": null,
+      "delivery_reason": "NO_DELIVERY_FACT",
+      "delivery_destination_context": null,
+      "delivery_evidence_date": "2026-11-16T13:17:33.549Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": null,
+      "ships_to_de": null,
+      "shipping_evidence_url": null,
+      "shipping_checked_at": null,
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase90",
+      "archive_path": "output/phase90/product_checks_amazon_de.json",
+      "independent_evidence_url": "https://www.gardenhirespares.co.uk/st4134-400-1306-genuine-stihl-fs120-fs200-fs250-ignition-coil-type-1-4134-400-1306-see-note.html",
+      "independent_evidence_title": "GHS_STIHL_PRIMARY",
+      "independent_evidence_checked_at": "2026-10-30T23:20:00.000Z",
+      "independent_evidence_scope": "PART_ONLY",
+      "priority": 6,
+      "listing_observed_at": "2026-11-17T17:29:58.320Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase90",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-17T17:29:58.320Z"
+        },
+        "fields": [
+          {
+            "field": "product_title",
+            "source": "ARCHIVE_ASIN_OBSERVATION",
+            "archive": "output/phase90/product_checks_amazon_de.json",
+            "checked_at": "2026-11-17T17:29:58.320Z",
+            "reason": "SAME_ASIN_TITLE_NAMES_EXACT_PART_NUMBER"
+          },
+          {
+            "field": "brand",
+            "source": "ARCHIVE_BYLINE",
+            "archive": "output/phase90/product_checks_amazon_de.json",
+            "checked_at": "2026-11-17T17:29:58.320Z",
+            "value": "Generic",
+            "snippet": null
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Ontstekingsmodule Mb-16B (part number in title)"
+    },
+    {
+      "part_number": "41344001306",
+      "asin": "B0BZDM8746",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "Bobine 4134 400 1306 compatibel met Stihl Brish Cutter FS120 FS200 FS300 FS350 FR350 vervangende ontstekingsmodule 4134-400-1306",
+      "brand": "Generic",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "41344001306",
+      "searched_part_number": "41344001306",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "",
+      "bullets": [],
+      "checked_at": "2026-11-17T17:29:58.320Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": null,
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-16T22:57:21.757Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B0BZDM8746",
+      "shipping_checked_at": "2026-11-16T22:57:21.757Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase90",
+      "archive_path": "output/phase90/product_checks_amazon_de.json",
+      "independent_evidence_url": "https://www.gardenhirespares.co.uk/st4134-400-1306-genuine-stihl-fs120-fs200-fs250-ignition-coil-type-1-4134-400-1306-see-note.html",
+      "independent_evidence_title": "GHS_STIHL_PRIMARY",
+      "independent_evidence_checked_at": "2026-10-30T23:20:00.000Z",
+      "independent_evidence_scope": "PART_ONLY",
+      "priority": 6,
+      "shipping_evidence_description": "Bezorgen in Nederland",
+      "listing_observed_at": "2026-11-17T17:29:58.320Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase90",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-17T17:29:58.320Z"
+        },
+        "fields": [
+          {
+            "field": "product_title",
+            "source": "ARCHIVE_ASIN_OBSERVATION",
+            "archive": "output/phase90/product_checks_amazon_de.json",
+            "checked_at": "2026-11-17T17:29:58.320Z",
+            "reason": "SAME_ASIN_TITLE_NAMES_EXACT_PART_NUMBER"
+          },
+          {
+            "field": "brand",
+            "source": "ARCHIVE_BYLINE",
+            "archive": "output/phase90/product_checks_amazon_de.json",
+            "checked_at": "2026-11-17T17:29:58.320Z",
+            "value": "Generic",
+            "snippet": null
+          },
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase90/product_checks_amazon_de.json",
+            "checked_at": "2026-11-17T17:29:58.320Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "Bezorgen in Nederland"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Ontstekingsmodule Mb-16B (part number in title)"
+    },
+    {
+      "part_number": "41344001200",
+      "asin": "B086HHW3HN",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "Schwungrad für Stihl FS120 FS200 FS250 FS300 FS350 Kettensäge 4134 400 1200",
+      "brand": "HUYUR",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "41344001200",
+      "searched_part_number": "41344001200",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "Passend für Stihl FS120 FS200 FS250 FS300 FS350 Kettensäge 4134 400 1200.",
+      "bullets": [
+        "Passend für Stihl FS120 FS200 FS250 FS300 FS350 Kettensägen",
+        "Ersetzt Teilenummer. 4134 400 1200",
+        "Lieferumfang: 1 x Schwungrad",
+        "Hochwertiges Aftermarket-Produkt, passend zur Originalausrüstung",
+        "Stabile Leistung und langlebig."
+      ],
+      "checked_at": "2026-11-17T17:29:48.983Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "€ 7,88 bezorging 28 november - 15 december. Gegevens | € 7,88 bezorging 28 november - 15 december. Gegevens | Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-17T17:29:48.983Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B086HHW3HN",
+      "shipping_checked_at": "2026-11-17T17:29:48.983Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase90",
+      "archive_path": "output/phase90/product_checks_amazon_de.json",
+      "independent_evidence_url": "https://www.gardenhirespares.co.uk/st4134-400-1200-genuine-stihl-fs120-fs200-fs250-fs300-flywheel-4134-400-1200.html",
+      "independent_evidence_title": "GHS_STIHL_PRIMARY",
+      "independent_evidence_checked_at": "2026-10-30T23:20:00.000Z",
+      "independent_evidence_scope": "PART_ONLY",
+      "priority": 6,
+      "shipping_evidence_description": "€ 7,88 bezorging 28 november - 15 december. Gegevens | € 7,88 bezorging 28 november - 15 december. Gegevens | Bezorgen in Nederland",
+      "listing_observed_at": "2026-11-17T17:29:48.983Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase90",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-17T17:29:48.983Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase90/product_checks_amazon_de.json",
+            "checked_at": "2026-11-17T17:29:48.983Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€ 7,88 bezorging 28 november - 15 december. Gegevens | € 7,88 bezorging 28 november - 15 december. Gegevens | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Vliegwiel (part number in title)"
+    },
+    {
+      "part_number": "41344001200",
+      "asin": "B0DZGX5DYR",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "Schwungrad Freischneider Schwungrad Passende Ersatzteile für STIHL FS120 FS200 FS250 Kettensäge 4134 400 1200",
+      "brand": "DUANXY",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "41344001200",
+      "searched_part_number": "41344001200",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "",
+      "bullets": [],
+      "checked_at": "2026-11-17T17:29:48.135Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": null,
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-16T22:57:11.672Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B0DZGX5DYR",
+      "shipping_checked_at": "2026-11-16T22:57:11.672Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase90",
+      "archive_path": "output/phase90/product_checks_amazon_de.json",
+      "independent_evidence_url": "https://www.gardenhirespares.co.uk/st4134-400-1200-genuine-stihl-fs120-fs200-fs250-fs300-flywheel-4134-400-1200.html",
+      "independent_evidence_title": "GHS_STIHL_PRIMARY",
+      "independent_evidence_checked_at": "2026-10-30T23:20:00.000Z",
+      "independent_evidence_scope": "PART_ONLY",
+      "priority": 6,
+      "shipping_evidence_description": "€ 7,78 bezorging 23 - 24 november. Gegevens | € 7,78 bezorging 23 - 24 november. Gegevens | Bezorgen in Nederland",
+      "listing_observed_at": "2026-11-17T17:29:48.135Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase90",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-17T17:29:48.135Z"
+        },
+        "fields": [
+          {
+            "field": "product_title",
+            "source": "ARCHIVE_ASIN_OBSERVATION",
+            "archive": "output/phase90/product_checks_amazon_de.json",
+            "checked_at": "2026-11-17T17:29:48.135Z",
+            "reason": "SAME_ASIN_TITLE_NAMES_EXACT_PART_NUMBER"
+          },
+          {
+            "field": "brand",
+            "source": "ARCHIVE_BYLINE",
+            "archive": "output/phase90/product_checks_amazon_de.json",
+            "checked_at": "2026-11-17T17:29:48.135Z",
+            "value": "DUANXY",
+            "snippet": null
+          },
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase90/product_checks_amazon_de.json",
+            "checked_at": "2026-11-17T17:29:48.135Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€ 7,78 bezorging 23 - 24 november. Gegevens | € 7,78 bezorging 23 - 24 november. Gegevens | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Vliegwiel (part number in title)"
+    },
+    {
+      "part_number": "41344001200",
+      "asin": "B09WN6D3WP",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "Kettingzaag-vliegwiel voor STIHL FS120 FS200 FS250, aluminiumlegering vliegwiel kettingzaag-spinner-tuingereedschap, compatibel met 4134 400 1200",
+      "brand": "",
+      "brand_source": null,
+      "brand_evidence_status": "MISSING",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "41344001200",
+      "searched_part_number": "41344001200",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "",
+      "bullets": [],
+      "checked_at": "2026-11-17T17:29:46.002Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "€ 6,99 bezorging zaterdag, 21 november. Bestel binnen 5 u 30 m | € 6,99 bezorging zaterdag, 21 november. Bestel binnen 5 u 30 m | Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-17T17:29:46.002Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B09WN6D3WP",
+      "shipping_checked_at": "2026-11-17T17:29:46.002Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase90",
+      "archive_path": "output/phase90/product_checks_amazon_de.json",
+      "independent_evidence_url": "https://www.gardenhirespares.co.uk/st4134-400-1200-genuine-stihl-fs120-fs200-fs250-fs300-flywheel-4134-400-1200.html",
+      "independent_evidence_title": "GHS_STIHL_PRIMARY",
+      "independent_evidence_checked_at": "2026-10-30T23:20:00.000Z",
+      "independent_evidence_scope": "PART_ONLY",
+      "priority": 6,
+      "shipping_evidence_description": "€ 6,99 bezorging zaterdag, 21 november. Bestel binnen 5 u 30 m | € 6,99 bezorging zaterdag, 21 november. Bestel binnen 5 u 30 m | Bezorgen in Nederland",
+      "listing_observed_at": "2026-11-17T17:29:46.002Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase90",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-17T17:29:46.002Z"
+        },
+        "fields": [
+          {
+            "field": "product_title",
+            "source": "ARCHIVE_ASIN_OBSERVATION",
+            "archive": "output/phase90/product_checks_amazon_de.json",
+            "checked_at": "2026-11-17T17:29:46.002Z",
+            "reason": "SAME_ASIN_TITLE_NAMES_EXACT_PART_NUMBER"
+          },
+          {
+            "field": "ships_to_nl",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase90/product_checks_amazon_de.json",
+            "checked_at": "2026-11-17T17:29:46.002Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€ 6,99 bezorging zaterdag, 21 november. Bestel binnen 5 u 30 m | € 6,99 bezorging zaterdag, 21 november. Bestel binnen 5 u 30 m | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Vliegwiel (part number in title)"
+    },
+    {
+      "part_number": "41344001200",
+      "asin": "B082F7WPQ7",
+      "marketplace": "amazon.nl",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "Schwungrad für Stihl FS120 FS200 FS250 Trimmer # 4134 400 1200",
+      "brand": "QHALEN",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "41344001200",
+      "searched_part_number": "41344001200",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "",
+      "bullets": [],
+      "checked_at": "2026-11-17T17:29:45.050Z",
+      "delivery_status": "UNKNOWN",
+      "delivery_evidence": null,
+      "delivery_reason": "NO_DELIVERY_FACT",
+      "delivery_destination_context": null,
+      "delivery_evidence_date": "2026-11-16T13:17:29.908Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": null,
+      "ships_to_de": null,
+      "shipping_evidence_url": null,
+      "shipping_checked_at": null,
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase90",
+      "archive_path": "output/phase90/product_checks_amazon_de.json",
+      "independent_evidence_url": "https://www.gardenhirespares.co.uk/st4134-400-1200-genuine-stihl-fs120-fs200-fs250-fs300-flywheel-4134-400-1200.html",
+      "independent_evidence_title": "GHS_STIHL_PRIMARY",
+      "independent_evidence_checked_at": "2026-10-30T23:20:00.000Z",
+      "independent_evidence_scope": "PART_ONLY",
+      "priority": 6,
+      "listing_observed_at": "2026-11-17T17:29:45.050Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase90",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-17T17:29:45.050Z"
+        },
+        "fields": [
+          {
+            "field": "product_title",
+            "source": "ARCHIVE_ASIN_OBSERVATION",
+            "archive": "output/phase90/product_checks_amazon_de.json",
+            "checked_at": "2026-11-17T17:29:45.050Z",
+            "reason": "SAME_ASIN_TITLE_NAMES_EXACT_PART_NUMBER"
+          },
+          {
+            "field": "brand",
+            "source": "ARCHIVE_BYLINE",
+            "archive": "output/phase90/product_checks_amazon_de.json",
+            "checked_at": "2026-11-17T17:29:45.050Z",
+            "value": "QHALEN",
+            "snippet": null
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Vliegwiel (part number in title)"
+    },
+    {
+      "part_number": "41341400652",
+      "asin": "B0GZNNBKW6",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "Mit Dichtung passend for FS120 FS200 FS250 FS200R FS250R 4134-140-0652",
+      "brand": "WGLZGOZP",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "41341400652",
+      "searched_part_number": "41341400652",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "Paket umfassen: 1 Satz",
+      "bullets": [
+        "Mit Dichtung passend for FS120 FS200 FS250 FS200R FS250R 4134-140-0652"
+      ],
+      "checked_at": "2026-11-17T17:29:42.645Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "GRATIS bezorging 11 - 18 december. Gegevens | GRATIS bezorging 11 - 18 december. Gegevens | Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-17T17:29:42.645Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B0GZNNBKW6",
+      "shipping_checked_at": "2026-11-17T17:29:42.645Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase90",
+      "archive_path": "output/phase90/product_checks_amazon_de.json",
+      "independent_evidence_url": "https://www.gardenhirespares.co.uk/st4134-140-0652-genuine-stihl-fs120-fs200-fs250-fs300-fs350-muffler-kit-4134-140-0652.html",
+      "independent_evidence_title": "GHS_STIHL_PRIMARY",
+      "independent_evidence_checked_at": "2026-10-30T23:20:00.000Z",
+      "independent_evidence_scope": "PART_ONLY",
+      "priority": 6,
+      "shipping_evidence_description": "GRATIS bezorging 11 - 18 december. Gegevens | GRATIS bezorging 11 - 18 december. Gegevens | Bezorgen in Nederland",
+      "listing_observed_at": "2026-11-17T17:29:42.645Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase90",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-17T17:29:42.645Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase90/product_checks_amazon_de.json",
+            "checked_at": "2026-11-17T17:29:42.645Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "GRATIS bezorging 11 - 18 december. Gegevens | GRATIS bezorging 11 - 18 december. Gegevens | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Uitlaat (part number in title)"
+    },
+    {
+      "part_number": "41341400652",
+      "asin": "B0FLDHNZZV",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "Mit Dichtung passend for FS120 FS200 FS250 FS200R FS250R 4134-140-0652",
+      "brand": "ERDHFG",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "41341400652",
+      "searched_part_number": "41341400652",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "",
+      "bullets": [],
+      "checked_at": "2026-11-17T17:29:41.977Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": null,
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-16T22:57:06.872Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B0FLDHNZZV",
+      "shipping_checked_at": "2026-11-16T22:57:06.872Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase90",
+      "archive_path": "output/phase90/product_checks_amazon_de.json",
+      "independent_evidence_url": "https://www.gardenhirespares.co.uk/st4134-140-0652-genuine-stihl-fs120-fs200-fs250-fs300-fs350-muffler-kit-4134-140-0652.html",
+      "independent_evidence_title": "GHS_STIHL_PRIMARY",
+      "independent_evidence_checked_at": "2026-10-30T23:20:00.000Z",
+      "independent_evidence_scope": "PART_ONLY",
+      "priority": 6,
+      "shipping_evidence_description": "GRATIS bezorging 11 - 18 december. Gegevens | GRATIS bezorging 11 - 18 december. Gegevens | Bezorgen in Nederland",
+      "listing_observed_at": "2026-11-17T17:29:41.977Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase90",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-17T17:29:41.977Z"
+        },
+        "fields": [
+          {
+            "field": "product_title",
+            "source": "ARCHIVE_ASIN_OBSERVATION",
+            "archive": "output/phase90/product_checks_amazon_de.json",
+            "checked_at": "2026-11-17T17:29:41.977Z",
+            "reason": "SAME_ASIN_TITLE_NAMES_EXACT_PART_NUMBER"
+          },
+          {
+            "field": "brand",
+            "source": "ARCHIVE_BYLINE",
+            "archive": "output/phase90/product_checks_amazon_de.json",
+            "checked_at": "2026-11-17T17:29:41.977Z",
+            "value": "ERDHFG",
+            "snippet": null
+          },
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase90/product_checks_amazon_de.json",
+            "checked_at": "2026-11-17T17:29:41.977Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "GRATIS bezorging 11 - 18 december. Gegevens | GRATIS bezorging 11 - 18 december. Gegevens | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Uitlaat (part number in title)"
+    },
+    {
+      "part_number": "41341400652",
+      "asin": "B0FWWYWN56",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "Mit Dichtung passend for FS120 FS200 FS250 FS200R FS250R 4134-140-0652",
+      "brand": "CTASRIM",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "41341400652",
+      "searched_part_number": "41341400652",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "",
+      "bullets": [],
+      "checked_at": "2026-11-17T17:29:39.389Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "GRATIS bezorging 12 - 19 december. Gegevens | GRATIS bezorging 12 - 19 december. Gegevens | Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-17T17:29:39.389Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B0FWWYWN56",
+      "shipping_checked_at": "2026-11-17T17:29:39.389Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase90",
+      "archive_path": "output/phase90/product_checks_amazon_de.json",
+      "independent_evidence_url": "https://www.gardenhirespares.co.uk/st4134-140-0652-genuine-stihl-fs120-fs200-fs250-fs300-fs350-muffler-kit-4134-140-0652.html",
+      "independent_evidence_title": "GHS_STIHL_PRIMARY",
+      "independent_evidence_checked_at": "2026-10-30T23:20:00.000Z",
+      "independent_evidence_scope": "PART_ONLY",
+      "priority": 6,
+      "shipping_evidence_description": "GRATIS bezorging 12 - 19 december. Gegevens | GRATIS bezorging 12 - 19 december. Gegevens | Bezorgen in Nederland",
+      "listing_observed_at": "2026-11-17T17:29:39.389Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase90",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-17T17:29:39.389Z"
+        },
+        "fields": [
+          {
+            "field": "product_title",
+            "source": "ARCHIVE_ASIN_OBSERVATION",
+            "archive": "output/phase90/product_checks_amazon_de.json",
+            "checked_at": "2026-11-17T17:29:39.389Z",
+            "reason": "SAME_ASIN_TITLE_NAMES_EXACT_PART_NUMBER"
+          },
+          {
+            "field": "brand",
+            "source": "ARCHIVE_BYLINE",
+            "archive": "output/phase90/product_checks_amazon_de.json",
+            "checked_at": "2026-11-17T17:29:39.389Z",
+            "value": "CTASRIM",
+            "snippet": null
+          },
+          {
+            "field": "ships_to_nl",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase90/product_checks_amazon_de.json",
+            "checked_at": "2026-11-17T17:29:39.389Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "GRATIS bezorging 12 - 19 december. Gegevens | GRATIS bezorging 12 - 19 december. Gegevens | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Uitlaat (part number in title)"
+    }
+  ]
+}

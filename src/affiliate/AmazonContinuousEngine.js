@@ -57,6 +57,15 @@ import {
   routeFieldsForOffer,
   titleMentionsPart as policyTitleMentionsPart
 } from './AmazonMatchingPolicy.js';
+import {
+  ACTUAL_DELIVERY_EVIDENCE,
+  CROSS_BORDER_UNPROVEN,
+  EXPLICIT_DELIVERY_REFUSAL,
+  LOCAL_DELIVERY_POLICY_VERSION,
+  LOCAL_MARKETPLACE_DEFAULT,
+  evaluateAmazonLocalDelivery,
+  explicitDeliveryRefusalFor
+} from './AmazonLocalDeliveryPolicy.js';
 
 /**
  * Phase 116 — the evidence rules and the matching policy live in one module.
@@ -164,15 +173,11 @@ function deliveryTextsFor(candidate) {
   ].filter(Boolean).map(value => String(value)).join(' ');
 }
 
-function hasExplicitDeliveryRefusal(candidate) {
-  if (!candidate || typeof candidate !== 'object') return true;
-  if (candidate.cannotShipNl === true) return true;
-  return DELIVERY_REFUSAL_RE.test(deliveryTextsFor(candidate));
-}
-
 function hasConfirmedNlDeliveryOnDe(candidate) {
-  if (!candidate || candidate.cannotShipNl === true || candidate.ships_to_nl === false) return false;
-  if (hasExplicitDeliveryRefusal(candidate)) return false;
+  if (!candidate || typeof candidate !== 'object') return false;
+  // Wave 10T — only a refusal for the Dutch market blocks Dutch delivery; a
+  // refusal for Germany does not touch the separate recorded NL proof.
+  if (explicitDeliveryRefusalFor(candidate, 'NL').refused) return false;
   const statusStr = String(candidate.shipping_to_nl_status || '').toUpperCase();
   if (statusStr === 'DOES_NOT_SHIP_TO_NL' || statusStr === 'SHIPPING_REJECTED') return false;
   const deliveryText = String(
@@ -191,7 +196,7 @@ function hasConfirmedNlDeliveryOnDe(candidate) {
 
 function hasFreshDeDelivery(candidate, nowMs) {
   if (!candidate || candidate.ships_to_de === false) return false;
-  if (hasExplicitDeliveryRefusal(candidate)) return false;
+  if (explicitDeliveryRefusalFor(candidate, 'DE').refused) return false;
   const statusDe = String(candidate.shipping_status_de || '').toUpperCase();
   if (statusDe === 'DOES_NOT_SHIP_TO_DE' || statusDe === 'SHIPPING_REJECTED_DE') return false;
   const confirmed = candidate.ships_to_de === true || statusDe === 'SHIPS_TO_DE_CONFIRMED';
@@ -216,7 +221,7 @@ export function buildContinuousOffer(input) {
   const amazonUrl = `https://www.${marketplace}/dp/${candidate.asin}`;
   const independentUrl = candidate.independent_evidence_url || null;
   const shippingUrl = candidate.shipping_evidence_url || amazonUrl;
-  const shippingCheckedAt = candidate.shipping_checked_at || candidate.checked_at || today(nowMs);
+  const candidateCheckedAt = candidate.shipping_checked_at || candidate.checked_at || null;
   const observedAt = routeFields.listing_observed_at;
   const observedStihlRef = routeFields.listing_part_number_source ? formatted : null;
   const sources = [{
@@ -240,10 +245,28 @@ export function buildContinuousOffer(input) {
     });
   }
 
+  // Wave 10T — Amazon Local Delivery First. The local marketplace is
+  // deliverable by default; recorded proof is kept when present, a recorded
+  // refusal blocks only that market, and cross-border delivery still needs its
+  // own proof. No postcode check or proof is invented for the local default.
+  const policyCandidate = { ...candidate, marketplace };
+  const nlPolicy = evaluateAmazonLocalDelivery(policyCandidate, 'NL', nowMs) || {};
+  const dePolicy = evaluateAmazonLocalDelivery(policyCandidate, 'DE', nowMs) || {};
+  const nlRefused = nlPolicy.refused === true;
+  const deRefused = dePolicy.refused === true;
+  const nlActual = marketplace === 'amazon.nl' && nlPolicy.basis === ACTUAL_DELIVERY_EVIDENCE;
   const nlConfirmed = marketplace === 'amazon.nl'
-    ? (candidate.cannotShipNl !== true && candidate.ships_to_nl !== false)
+    ? nlActual
     : hasConfirmedNlDeliveryOnDe(candidate);
-  const deConfirmed = marketplace === 'amazon.de' && hasFreshDeDelivery(candidate, nowMs);
+  const deConfirmed = marketplace === 'amazon.de' && dePolicy.basis === ACTUAL_DELIVERY_EVIDENCE;
+  // Wave 10T: a local marketplace default never invents a shipping check date.
+  const shippingCheckedAt = nlActual ? candidateCheckedAt : null;
+  const deliveryBasisNl = marketplace === 'amazon.nl'
+    ? (nlActual ? ACTUAL_DELIVERY_EVIDENCE : LOCAL_MARKETPLACE_DEFAULT)
+    : (nlConfirmed ? ACTUAL_DELIVERY_EVIDENCE : CROSS_BORDER_UNPROVEN);
+  const deliveryBasisDe = marketplace === 'amazon.de'
+    ? (deConfirmed ? ACTUAL_DELIVERY_EVIDENCE : (deRefused ? EXPLICIT_DELIVERY_REFUSAL : LOCAL_MARKETPLACE_DEFAULT))
+    : null;
 
   const offer = {
     part_number: candidate.part_number,
@@ -282,6 +305,11 @@ export function buildContinuousOffer(input) {
     independent_evidence_scope: candidate.independent_evidence_scope || null,
     independent_evidence_checked_at: candidate.independent_evidence_checked_at || null,
     delivery_destination_context: candidate.delivery_destination_context || null,
+    delivery_basis_nl: deliveryBasisNl,
+    delivery_basis_de: deliveryBasisDe,
+    local_marketplace_default_nl: marketplace === 'amazon.nl' && !nlActual && !nlRefused,
+    local_marketplace_default_de: marketplace === 'amazon.de' && !deConfirmed && !deRefused,
+    delivery_policy_version: LOCAL_DELIVERY_POLICY_VERSION,
     evidence_provenance: {
       searched_part_number: candidate.searched_part_number || null,
       canonical_part_number: candidate.part_number,
@@ -296,7 +324,11 @@ export function buildContinuousOffer(input) {
       independent_evidence_scope: candidate.independent_evidence_scope || null,
       independent_evidence_checked_at: candidate.independent_evidence_checked_at || null,
       delivery_destination_context: candidate.delivery_destination_context || null,
-      delivery_evidence_date: candidate.delivery_evidence_date || candidate.checked_at || null,
+      delivery_basis_nl: deliveryBasisNl,
+      delivery_basis_de: deliveryBasisDe,
+      delivery_policy_version: LOCAL_DELIVERY_POLICY_VERSION,
+      delivery_evidence_date: candidate.delivery_evidence_date
+        || ((nlActual || deConfirmed) ? candidate.checked_at || null : null),
       evidence_route: routeFields.evidence_route,
       evidence_route_label: routeFields.evidence_route_label,
       matching_policy_version: routeFields.matching_policy_version,
@@ -314,25 +346,31 @@ export function buildContinuousOffer(input) {
     verification_date: today(nowMs),
     verification_status: 'VERIFIED_EXACT_MATCH',
     verification_method: 'CONTINUOUS_EVIDENCE_ARCHIVE_REUSE',
-    ships_to_nl: nlConfirmed ? true : (candidate.ships_to_nl === false || candidate.cannotShipNl === true ? false : null),
-    shipping_to_nl_status: nlConfirmed
-      ? 'SHIPS_TO_NL_CONFIRMED'
-      : (candidate.ships_to_nl === false || candidate.cannotShipNl === true
-          ? 'DOES_NOT_SHIP_TO_NL'
-          : (candidate.shipping_to_nl_status || 'SHIPPING_UNKNOWN')),
+    ships_to_nl: marketplace === 'amazon.nl'
+      ? (nlActual ? true : (nlRefused ? false : null))
+      : (nlConfirmed ? true : (nlRefused || candidate.ships_to_nl === false ? false : null)),
+    shipping_to_nl_status: marketplace === 'amazon.nl'
+      ? (nlRefused ? 'DOES_NOT_SHIP_TO_NL' : (nlActual ? 'SHIPS_TO_NL_CONFIRMED' : LOCAL_MARKETPLACE_DEFAULT))
+      : (nlConfirmed ? 'SHIPS_TO_NL_CONFIRMED' : (nlRefused ? 'DOES_NOT_SHIP_TO_NL' : 'SHIPPING_UNKNOWN')),
     shipping_checked_at: shippingCheckedAt,
-    shipping_evidence_url: nlConfirmed ? shippingUrl : (candidate.shipping_evidence_url || null),
+    shipping_evidence_url: (marketplace === 'amazon.nl' ? nlActual : nlConfirmed) ? shippingUrl : (candidate.shipping_evidence_url || null),
     shipping_evidence_description: candidate.delivery_evidence || candidate.shipping_evidence_description || null,
     package_type: 'Enkelstuks',
     status: 'READY_FOR_ACTIVATION'
   };
 
-  if (deConfirmed) {
+  if (marketplace === 'amazon.de' && deRefused) {
+    // An explicit refusal blocks only the German market; the offer may still
+    // stay active for the Dutch market when a separate NL proof exists.
+    offer.ships_to_de = false;
+    offer.shipping_status_de = 'DOES_NOT_SHIP_TO_DE';
+    offer.last_shipping_verified_de = null;
+  } else if (deConfirmed) {
     const deVerifiedAt = candidate.last_shipping_verified_de
       || candidate.shipping_checked_at_de
       || candidate.shipping_evidence_de?.confirmed_at
       || candidate.shipping_evidence_de?.checked_at
-      || shippingCheckedAt;
+      || candidateCheckedAt;
     offer.ships_to_de = true;
     offer.shipping_status_de = 'SHIPS_TO_DE_CONFIRMED';
     offer.last_shipping_verified_de = deVerifiedAt;
@@ -348,6 +386,12 @@ export function buildContinuousOffer(input) {
           confirmed: true,
           confirmed_at: deVerifiedAt
         };
+  } else if (marketplace === 'amazon.de') {
+    // Local marketplace default: deliverable in Germany without claiming a
+    // recorded German proof or verification date.
+    offer.ships_to_de = null;
+    offer.shipping_status_de = null;
+    offer.last_shipping_verified_de = null;
   }
 
   return offer;
@@ -521,46 +565,31 @@ export function evaluateAmazonCandidate(input) {
   }
 
   const delivery = String(candidate.delivery_status || '').toUpperCase();
+  // Wave 10T — Amazon Local Delivery First. A local marketplace is deliverable
+  // by default without a separate shipping proof. Only an explicit recorded
+  // refusal blocks that delivery market. Cross-border delivery (an Amazon.de
+  // offer for NL) still requires its own recorded NL proof.
   if (marketplace === 'amazon.nl') {
-    if (delivery !== 'SHIPS' || candidate.cannotShipNl === true || candidate.ships_to_nl === false || hasExplicitDeliveryRefusal(candidate)) {
+    const nlRefusal = explicitDeliveryRefusalFor(candidate, 'NL');
+    if (nlRefusal.refused) {
       return {
         status: AMAZON_QUEUE_STATUSES.NEEDS_EVIDENCE,
-        reasons: [candidate.delivery_reason || 'MISSING_DELIVERY_PROOF'],
+        reasons: [candidate.delivery_reason || nlRefusal.reason || 'NL_DELIVERY_REFUSED'],
         offer: null,
-        evidence: { delivery_status: delivery || null, marketplace }
-      };
-    }
-    // Wave 10B §8 Problem C: a delivery block on amazon.nl only proves Dutch
-    // delivery when the destination is recorded (postcode or country).
-    const nlDestinationProven = candidate.ships_to_nl === true
-      || String(candidate.delivery_destination_context || '').toUpperCase() === 'NL_CONFIRMED'
-      || /(?:bezorg(?:ing|en|d)?|levering|verzonden?|geleverd?)[^.]{0,40}(?:in|naar)\s+nederland|\bnederland\b|\b1017\s?[a-z]{2}\b/i.test(String(candidate.delivery_evidence || ''));
-    if (!nlDestinationProven) {
-      return {
-        status: AMAZON_QUEUE_STATUSES.NEEDS_EVIDENCE,
-        reasons: ['NL_DESTINATION_NOT_EVIDENCED'],
-        offer: null,
-        evidence: { delivery_status: delivery || null, marketplace, delivery_evidence: candidate.delivery_evidence || null }
-      };
-    }
-    const nlEvidenceAt = Date.parse(String(candidate.delivery_evidence_date || candidate.checked_at || ''));
-    if (Number.isFinite(nlEvidenceAt) && (nowMs - nlEvidenceAt) > 30 * 24 * 60 * 60 * 1000) {
-      return {
-        status: AMAZON_QUEUE_STATUSES.NEEDS_EVIDENCE,
-        reasons: ['NL_DELIVERY_EVIDENCE_STALE'],
-        offer: null,
-        evidence: { delivery_status: delivery || null, marketplace, delivery_evidence_date: candidate.delivery_evidence_date || candidate.checked_at }
+        evidence: { delivery_status: delivery || null, marketplace, delivery_refusal: nlRefusal.reason }
       };
     }
   } else if (marketplace === 'amazon.de') {
-    const deOk = hasFreshDeDelivery(candidate, nowMs);
-    const nlOk = hasConfirmedNlDeliveryOnDe(candidate);
+    const deRefusal = explicitDeliveryRefusalFor(candidate, 'DE');
+    const nlRefusal = explicitDeliveryRefusalFor(candidate, 'NL');
+    const deOk = !deRefusal.refused;
+    const nlOk = !nlRefusal.refused && hasConfirmedNlDeliveryOnDe(candidate);
     if (!deOk && !nlOk) {
       return {
         status: AMAZON_QUEUE_STATUSES.NEEDS_EVIDENCE,
-        reasons: [candidate.delivery_reason || 'MISSING_DE_OR_NL_DELIVERY_PROOF'],
+        reasons: [deRefusal.reason || candidate.delivery_reason || 'DE_DELIVERY_REFUSED'],
         offer: null,
-        evidence: { delivery_status: delivery || null, ships_to_de: Boolean(candidate.ships_to_de), ships_to_nl: Boolean(candidate.ships_to_nl), marketplace }
+        evidence: { delivery_status: delivery || null, ships_to_de: false, ships_to_nl: Boolean(nlOk), marketplace, delivery_refusal: deRefusal.reason }
       };
     }
   }

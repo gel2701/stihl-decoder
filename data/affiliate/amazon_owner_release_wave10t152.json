@@ -1,0 +1,1319 @@
+{
+  "schema_version": "1.0.0",
+  "phase": "WAVE10T",
+  "approval_id": "WAVE10T-OWNER-RELEASE-2026-12-27-R152",
+  "released_by": "Wave 10T — Amazon Mass Activation & German Delivery Recovery",
+  "released_at": "2026-12-27T12:36:36.262Z",
+  "instruction": "Bounded owner release of max 15 candidates from the full evidence archive under the owner policy Amazon Local Delivery First (LOCAL_MARKETPLACE_DEFAULT). Every candidate is re-evaluated by the central evaluateAmazonCandidate() and runReleasedActivation() at apply time; full archive source fields are preserved.",
+  "policy": "AMAZON_LOCAL_DELIVERY_FIRST_LOCAL_MARKETPLACE_DEFAULT",
+  "delivery_policy_version": "WAVE10T-LOCAL-MARKETPLACE-FIRST-2026-12-27",
+  "evidence_rules_version": "PHASE116-2026-12-14",
+  "matching_policy_version": "WAVE10R-PRACTICAL-MATCHING-V2",
+  "max_candidates": 15,
+  "selection_summary": {
+    "candidates": 15,
+    "categories": {
+      "EXTRA_OFFER": 15
+    }
+  },
+  "candidates": [
+    {
+      "part_number": "41341200651",
+      "asin": "B0DP6YKX9S",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "Vergaser kompatibel mit Stihl FS120 FS200 FS250 FR350 OEM 4134 120 0651",
+      "brand": "Luxuyvarna",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "41341200651",
+      "searched_part_number": "41341200651",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "Produktbeschreibung: Vergaser kompatibel mit FS120 FS200 FS250 FR350 OEM 4134 120 0651 Typ: Gartenwerkzeugteile. Kompatibel mit FS120, FS200, FS250, FR350. Ersatzteilnummer: Für 4134, 120, 0651. Lieferumfang: 1 x Vergaser",
+      "bullets": [
+        "Vergaser kompatibel mit FS120 FS200 FS250 FR350 OEM 4134 120 0651",
+        "Kompatibel mit FS120, FS200, FS250, FR350, Ersatzteil-Nr. Für 4134, 120, 0651",
+        "Lieferumfang: 1 x Vergaser",
+        "Bitte überprüfen Sie sorgfältig, ob sie mit Ihrer Maschine kompatibel sind.",
+        "Wenn Sie Fragen haben, kontaktieren Sie uns bitte rechtzeitig. Wir werden Ihnen die zufriedenstellendste Antwort geben. Vielen Dank!"
+      ],
+      "checked_at": "2026-11-17T17:29:37.030Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "€5 bezorging 5 - 12 december. Gegevens | €5 bezorging 5 - 12 december. Gegevens | Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-17T17:29:37.030Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B0DP6YKX9S",
+      "shipping_checked_at": "2026-11-17T17:29:37.030Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase90",
+      "archive_path": "output/phase90/product_checks_amazon_de.json",
+      "independent_evidence_url": "https://www.gardenhirespares.co.uk/st4134-120-0651-genuine-stihl-fs120-fs200-fs250-fs300-carburettor-c1q-s51-4134-120-0651.html",
+      "independent_evidence_title": "GHS_STIHL_PRIMARY",
+      "independent_evidence_checked_at": "2026-10-30T23:20:00.000Z",
+      "independent_evidence_scope": "PART_ONLY",
+      "priority": 6,
+      "shipping_evidence_description": "€5 bezorging 5 - 12 december. Gegevens | €5 bezorging 5 - 12 december. Gegevens | Bezorgen in Nederland",
+      "listing_observed_at": "2026-11-17T17:29:37.030Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase90",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-17T17:29:37.030Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase90/product_checks_amazon_de.json",
+            "checked_at": "2026-11-17T17:29:37.030Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€5 bezorging 5 - 12 december. Gegevens | €5 bezorging 5 - 12 december. Gegevens | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Carburateur C1Q-S51D (part number in title)"
+    },
+    {
+      "part_number": "41341200651",
+      "asin": "B0GVH6LC6M",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "C1Q-S51, 4134 120 0651 Vergaser passend for STIHL FS120 FS120R FS200 FS200R FS020 FS202 TS200 FS250 FS250R FS300 FS350(WHITE)",
+      "brand": "PJFSQAD",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "41341200651",
+      "searched_part_number": "41341200651",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "",
+      "bullets": [],
+      "checked_at": "2026-11-17T17:29:36.509Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "€ 6,06 bezorging 27 november - 3 december. Gegevens | € 6,06 bezorging 27 november - 3 december. Gegevens | Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-17T17:29:36.509Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B0GVH6LC6M",
+      "shipping_checked_at": "2026-11-17T17:29:36.509Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase90",
+      "archive_path": "output/phase90/product_checks_amazon_de.json",
+      "independent_evidence_url": "https://www.gardenhirespares.co.uk/st4134-120-0651-genuine-stihl-fs120-fs200-fs250-fs300-carburettor-c1q-s51-4134-120-0651.html",
+      "independent_evidence_title": "GHS_STIHL_PRIMARY",
+      "independent_evidence_checked_at": "2026-10-30T23:20:00.000Z",
+      "independent_evidence_scope": "PART_ONLY",
+      "priority": 6,
+      "shipping_evidence_description": "€ 6,06 bezorging 27 november - 3 december. Gegevens | € 6,06 bezorging 27 november - 3 december. Gegevens | Bezorgen in Nederland",
+      "listing_observed_at": "2026-11-17T17:29:36.509Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase90",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-17T17:29:36.509Z"
+        },
+        "fields": [
+          {
+            "field": "product_title",
+            "source": "ARCHIVE_ASIN_OBSERVATION",
+            "archive": "output/phase90/product_checks_amazon_de.json",
+            "checked_at": "2026-11-17T17:29:36.509Z",
+            "reason": "SAME_ASIN_TITLE_NAMES_EXACT_PART_NUMBER"
+          },
+          {
+            "field": "brand",
+            "source": "ARCHIVE_BYLINE",
+            "archive": "output/phase90/product_checks_amazon_de.json",
+            "checked_at": "2026-11-17T17:29:36.509Z",
+            "value": "PJFSQAD",
+            "snippet": null
+          },
+          {
+            "field": "ships_to_nl",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase90/product_checks_amazon_de.json",
+            "checked_at": "2026-11-17T17:29:36.509Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€ 6,06 bezorging 27 november - 3 december. Gegevens | € 6,06 bezorging 27 november - 3 december. Gegevens | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Carburateur C1Q-S51D (part number in title)"
+    },
+    {
+      "part_number": "41341200651",
+      "asin": "B0BR3VS19G",
+      "marketplace": "amazon.nl",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "Vergaser passend für Sti-hl FS120 FS200 FS250 FS300 FS350 FR350 ersetzt Zama C1Q-S51, 4134 120 0651",
+      "brand": "Luxuypon",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "41341200651",
+      "searched_part_number": "41341200651",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "",
+      "bullets": [],
+      "checked_at": "2026-11-17T17:29:33.929Z",
+      "delivery_status": "UNKNOWN",
+      "delivery_evidence": null,
+      "delivery_reason": "NO_DELIVERY_FACT",
+      "delivery_destination_context": null,
+      "delivery_evidence_date": "2026-11-16T13:17:25.222Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": null,
+      "ships_to_de": null,
+      "shipping_evidence_url": null,
+      "shipping_checked_at": null,
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase90",
+      "archive_path": "output/phase90/product_checks_amazon_de.json",
+      "independent_evidence_url": "https://www.gardenhirespares.co.uk/st4134-120-0651-genuine-stihl-fs120-fs200-fs250-fs300-carburettor-c1q-s51-4134-120-0651.html",
+      "independent_evidence_title": "GHS_STIHL_PRIMARY",
+      "independent_evidence_checked_at": "2026-10-30T23:20:00.000Z",
+      "independent_evidence_scope": "PART_ONLY",
+      "priority": 6,
+      "listing_observed_at": "2026-11-17T17:29:33.929Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase90",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-17T17:29:33.929Z"
+        },
+        "fields": [
+          {
+            "field": "product_title",
+            "source": "ARCHIVE_ASIN_OBSERVATION",
+            "archive": "output/phase90/product_checks_amazon_de.json",
+            "checked_at": "2026-11-17T17:29:33.929Z",
+            "reason": "SAME_ASIN_TITLE_NAMES_EXACT_PART_NUMBER"
+          },
+          {
+            "field": "brand",
+            "source": "ARCHIVE_BYLINE",
+            "archive": "output/phase90/product_checks_amazon_de.json",
+            "checked_at": "2026-11-17T17:29:33.929Z",
+            "value": "Luxuypon",
+            "snippet": null
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Carburateur C1Q-S51D (part number in title)"
+    },
+    {
+      "part_number": "41341200651",
+      "asin": "B0BR3VS19G",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "Vergaser passend für Sti-hl FS120 FS200 FS250 FS300 FS350 FR350 ersetzt Zama C1Q-S51, 4134 120 0651",
+      "brand": "Luxuypon",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "41341200651",
+      "searched_part_number": "41341200651",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "",
+      "bullets": [],
+      "checked_at": "2026-11-17T17:29:33.929Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": null,
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-16T22:56:54.262Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B0BR3VS19G",
+      "shipping_checked_at": "2026-11-16T22:56:54.262Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase90",
+      "archive_path": "output/phase90/product_checks_amazon_de.json",
+      "independent_evidence_url": "https://www.gardenhirespares.co.uk/st4134-120-0651-genuine-stihl-fs120-fs200-fs250-fs300-carburettor-c1q-s51-4134-120-0651.html",
+      "independent_evidence_title": "GHS_STIHL_PRIMARY",
+      "independent_evidence_checked_at": "2026-10-30T23:20:00.000Z",
+      "independent_evidence_scope": "PART_ONLY",
+      "priority": 6,
+      "shipping_evidence_description": "€6 bezorging 1 - 17 december. Gegevens | €6 bezorging 1 - 17 december. Gegevens | Bezorgen in Nederland",
+      "listing_observed_at": "2026-11-17T17:29:33.929Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase90",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-17T17:29:33.929Z"
+        },
+        "fields": [
+          {
+            "field": "product_title",
+            "source": "ARCHIVE_ASIN_OBSERVATION",
+            "archive": "output/phase90/product_checks_amazon_de.json",
+            "checked_at": "2026-11-17T17:29:33.929Z",
+            "reason": "SAME_ASIN_TITLE_NAMES_EXACT_PART_NUMBER"
+          },
+          {
+            "field": "brand",
+            "source": "ARCHIVE_BYLINE",
+            "archive": "output/phase90/product_checks_amazon_de.json",
+            "checked_at": "2026-11-17T17:29:33.929Z",
+            "value": "Luxuypon",
+            "snippet": null
+          },
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase90/product_checks_amazon_de.json",
+            "checked_at": "2026-11-17T17:29:33.929Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€6 bezorging 1 - 17 december. Gegevens | €6 bezorging 1 - 17 december. Gegevens | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Carburateur C1Q-S51D (part number in title)"
+    },
+    {
+      "part_number": "11406401703",
+      "asin": "B0HJGXNHDT",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "1140 640 1703 Kettensägen-Kettenrad-Kupplungsabdeckung",
+      "brand": "ZAPYVET",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "11406401703",
+      "searched_part_number": "11406401703",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "",
+      "bullets": [],
+      "checked_at": "2026-11-17T17:29:31.248Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": null,
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-16T22:56:49.714Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B0HJGXNHDT",
+      "shipping_checked_at": "2026-11-16T22:56:49.714Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase90",
+      "archive_path": "output/phase90/product_checks_amazon_de.json",
+      "independent_evidence_url": "https://www.gardenhirespares.co.uk/st1140-640-1703-genuine-stihl-ms362-ms400-chain-sprocket-cover-1140-640-1703.html",
+      "independent_evidence_title": "GHS_STIHL_PRIMARY",
+      "independent_evidence_checked_at": "2026-10-30T23:20:00.000Z",
+      "independent_evidence_scope": "PART_ONLY",
+      "priority": 6,
+      "shipping_evidence_description": "€3 bezorging 1 - 17 december. Gegevens | €3 bezorging 1 - 17 december. Gegevens | Bezorgen in Nederland",
+      "listing_observed_at": "2026-11-17T17:29:31.248Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase90",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-17T17:29:31.248Z"
+        },
+        "fields": [
+          {
+            "field": "product_title",
+            "source": "ARCHIVE_ASIN_OBSERVATION",
+            "archive": "output/phase90/product_checks_amazon_de.json",
+            "checked_at": "2026-11-17T17:29:31.248Z",
+            "reason": "SAME_ASIN_TITLE_NAMES_EXACT_PART_NUMBER"
+          },
+          {
+            "field": "brand",
+            "source": "ARCHIVE_BYLINE",
+            "archive": "output/phase90/product_checks_amazon_de.json",
+            "checked_at": "2026-11-17T17:29:31.248Z",
+            "value": "ZAPYVET",
+            "snippet": null
+          },
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase90/product_checks_amazon_de.json",
+            "checked_at": "2026-11-17T17:29:31.248Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€3 bezorging 1 - 17 december. Gegevens | €3 bezorging 1 - 17 december. Gegevens | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Kettingwieldeksel (part number in title)"
+    },
+    {
+      "part_number": "11406401703",
+      "asin": "B0DQ3Y5SX7",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "1140 640 1703 Kettensäge Ritzel Kupplungsdeckel für Stihl MS362 MS362C Kettensägen ersetzt 1140-640-1703",
+      "brand": "Yiekea",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "11406401703",
+      "searched_part_number": "11406401703",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "",
+      "bullets": [],
+      "checked_at": "2026-11-17T17:29:27.883Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "€ 13,14 bezorging 27 november - 14 december. Gegevens | € 13,14 bezorging 27 november - 14 december. Gegevens | Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-17T17:29:27.883Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B0DQ3Y5SX7",
+      "shipping_checked_at": "2026-11-17T17:29:27.883Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase90",
+      "archive_path": "output/phase90/product_checks_amazon_de.json",
+      "independent_evidence_url": "https://www.gardenhirespares.co.uk/st1140-640-1703-genuine-stihl-ms362-ms400-chain-sprocket-cover-1140-640-1703.html",
+      "independent_evidence_title": "GHS_STIHL_PRIMARY",
+      "independent_evidence_checked_at": "2026-10-30T23:20:00.000Z",
+      "independent_evidence_scope": "PART_ONLY",
+      "priority": 6,
+      "shipping_evidence_description": "€ 13,14 bezorging 27 november - 14 december. Gegevens | € 13,14 bezorging 27 november - 14 december. Gegevens | Bezorgen in Nederland",
+      "listing_observed_at": "2026-11-17T17:29:27.883Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase90",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-17T17:29:27.883Z"
+        },
+        "fields": [
+          {
+            "field": "product_title",
+            "source": "ARCHIVE_ASIN_OBSERVATION",
+            "archive": "output/phase90/product_checks_amazon_de.json",
+            "checked_at": "2026-11-17T17:29:27.883Z",
+            "reason": "SAME_ASIN_TITLE_NAMES_EXACT_PART_NUMBER"
+          },
+          {
+            "field": "brand",
+            "source": "ARCHIVE_BYLINE",
+            "archive": "output/phase90/product_checks_amazon_de.json",
+            "checked_at": "2026-11-17T17:29:27.883Z",
+            "value": "Yiekea",
+            "snippet": null
+          },
+          {
+            "field": "ships_to_nl",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase90/product_checks_amazon_de.json",
+            "checked_at": "2026-11-17T17:29:27.883Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€ 13,14 bezorging 27 november - 14 december. Gegevens | € 13,14 bezorging 27 november - 14 december. Gegevens | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Kettingwieldeksel (part number in title)"
+    },
+    {
+      "part_number": "11404001302",
+      "asin": "B0C4V7572Q",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "1140 400 1302 Zündmodul passend für Stihl Kettensäge MS362 Spulen AB-IC-ST0033",
+      "brand": "",
+      "brand_source": null,
+      "brand_evidence_status": "MISSING",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "11404001302",
+      "searched_part_number": "11404001302",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "",
+      "bullets": [],
+      "checked_at": "2026-11-17T17:29:21.269Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": null,
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-16T22:56:34.085Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B0C4V7572Q",
+      "shipping_checked_at": "2026-11-16T22:56:34.085Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase90",
+      "archive_path": "output/phase90/product_checks_amazon_de.json",
+      "independent_evidence_url": "https://www.gardenhirespares.co.uk/st1140-400-1302-genuine-stihl-ms362-ignition-coil-pre-2013-1140-400-1302-see-note.html",
+      "independent_evidence_title": "GHS_STIHL_PRIMARY",
+      "independent_evidence_checked_at": "2026-10-30T23:20:00.000Z",
+      "independent_evidence_scope": "PART_ONLY",
+      "priority": 6,
+      "shipping_evidence_description": "Bezorgen in Nederland",
+      "listing_observed_at": "2026-11-17T17:29:21.269Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase90",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-17T17:29:21.269Z"
+        },
+        "fields": [
+          {
+            "field": "product_title",
+            "source": "ARCHIVE_ASIN_OBSERVATION",
+            "archive": "output/phase90/product_checks_amazon_de.json",
+            "checked_at": "2026-11-17T17:29:21.269Z",
+            "reason": "SAME_ASIN_TITLE_NAMES_EXACT_PART_NUMBER"
+          },
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase90/product_checks_amazon_de.json",
+            "checked_at": "2026-11-17T17:29:21.269Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "Bezorgen in Nederland"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Ontstekingsmodule (part number in title)"
+    },
+    {
+      "part_number": "41804001308",
+      "asin": "B07JWD5L99",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "Zündspule 4180-400-1308 für Stihl HL100 HL95 HT101 HT100 KM100 KM130 FS87 FS90 FS100 Rasentrimmer Motorsense",
+      "brand": "Hippotech",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "41804001308",
+      "searched_part_number": "41804001308",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "",
+      "bullets": [],
+      "checked_at": "2026-11-17T17:29:06.336Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "€ 6,99 bezorging 14 - 17 januari | € 6,99 bezorging 14 - 17 januari | Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-17T17:29:06.336Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B07JWD5L99",
+      "shipping_checked_at": "2026-11-17T17:29:06.336Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase90",
+      "archive_path": "output/phase90/product_checks_amazon_de.json",
+      "independent_evidence_url": "https://www.gardenhirespares.co.uk/4180-400-1308-genuine-stihl-fc100-fs100-ft100-ht100-ignition-module.html",
+      "independent_evidence_title": "GHS_STIHL_PRIMARY",
+      "independent_evidence_checked_at": "2026-10-30T21:03:34.161Z",
+      "independent_evidence_scope": "PART_ONLY",
+      "priority": 6,
+      "shipping_evidence_description": "€ 6,99 bezorging 14 - 17 januari | € 6,99 bezorging 14 - 17 januari | Bezorgen in Nederland",
+      "listing_observed_at": "2026-11-17T17:29:06.336Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase90",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-17T17:29:06.336Z"
+        },
+        "fields": [
+          {
+            "field": "product_title",
+            "source": "ARCHIVE_ASIN_OBSERVATION",
+            "archive": "output/phase90/product_checks_amazon_de.json",
+            "checked_at": "2026-11-17T17:29:06.336Z",
+            "reason": "SAME_ASIN_TITLE_NAMES_EXACT_PART_NUMBER"
+          },
+          {
+            "field": "brand",
+            "source": "ARCHIVE_BYLINE",
+            "archive": "output/phase90/product_checks_amazon_de.json",
+            "checked_at": "2026-11-17T17:29:06.336Z",
+            "value": "Hippotech",
+            "snippet": null
+          },
+          {
+            "field": "ships_to_nl",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase90/product_checks_amazon_de.json",
+            "checked_at": "2026-11-17T17:29:06.336Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€ 6,99 bezorging 14 - 17 januari | € 6,99 bezorging 14 - 17 januari | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Ontstekingsmodule (part number in title)"
+    },
+    {
+      "part_number": "41804001308",
+      "asin": "B0G2K2J16K",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "Bobine compatibel met Stihl HL HT KM 90 95 100 101 110 130 131 kettingzaag 4180-400-1308",
+      "brand": "perfektGarten",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "41804001308",
+      "searched_part_number": "41804001308",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "",
+      "bullets": [],
+      "checked_at": "2026-11-17T17:29:02.276Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": null,
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-16T22:56:09.778Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B0G2K2J16K",
+      "shipping_checked_at": "2026-11-16T22:56:09.778Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase90",
+      "archive_path": "output/phase90/product_checks_amazon_de.json",
+      "independent_evidence_url": "https://www.gardenhirespares.co.uk/4180-400-1308-genuine-stihl-fc100-fs100-ft100-ht100-ignition-module.html",
+      "independent_evidence_title": "GHS_STIHL_PRIMARY",
+      "independent_evidence_checked_at": "2026-10-30T21:03:34.161Z",
+      "independent_evidence_scope": "PART_ONLY",
+      "priority": 6,
+      "shipping_evidence_description": "Bezorgen in Nederland",
+      "listing_observed_at": "2026-11-17T17:29:02.276Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase90",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-17T17:29:02.276Z"
+        },
+        "fields": [
+          {
+            "field": "product_title",
+            "source": "ARCHIVE_ASIN_OBSERVATION",
+            "archive": "output/phase90/product_checks_amazon_de.json",
+            "checked_at": "2026-11-17T17:29:02.276Z",
+            "reason": "SAME_ASIN_TITLE_NAMES_EXACT_PART_NUMBER"
+          },
+          {
+            "field": "brand",
+            "source": "ARCHIVE_BYLINE",
+            "archive": "output/phase90/product_checks_amazon_de.json",
+            "checked_at": "2026-11-17T17:29:02.276Z",
+            "value": "perfektGarten",
+            "snippet": null
+          },
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase90/product_checks_amazon_de.json",
+            "checked_at": "2026-11-17T17:29:02.276Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "Bezorgen in Nederland"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Ontstekingsmodule (part number in title)"
+    },
+    {
+      "part_number": "41801904000",
+      "asin": "B0HLKQ9T3Y",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "Rückstoßstarter, Kompatibel Für Stihl, FS 87 90 100 110 130 FR 130T FS87 FS90 FS100 FS110 FS130 FR130T Ersetzt 4180 190 4000 41801904000",
+      "brand": "Shiketong",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "41801904000",
+      "searched_part_number": "41801904000",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "",
+      "bullets": [],
+      "checked_at": "2026-11-17T17:29:00.392Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": null,
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-16T22:56:08.532Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B0HLKQ9T3Y",
+      "shipping_checked_at": "2026-11-16T22:56:08.532Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase90",
+      "archive_path": "output/phase90/product_checks_amazon_de.json",
+      "independent_evidence_url": "https://www.gardenhirespares.co.uk/genuine-stihl-km100-c-rewind-starter-fuel-tank.html",
+      "independent_evidence_title": "GHS_STIHL_PRIMARY",
+      "independent_evidence_checked_at": "2026-10-30T21:04:32.893Z",
+      "independent_evidence_scope": "PART_ONLY",
+      "priority": 6,
+      "shipping_evidence_description": "GRATIS bezorging 8 - 11 december. Gegevens | GRATIS bezorging 8 - 11 december. Gegevens | Bezorgen in Nederland",
+      "listing_observed_at": "2026-11-17T17:29:00.392Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase90",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-17T17:29:00.392Z"
+        },
+        "fields": [
+          {
+            "field": "product_title",
+            "source": "ARCHIVE_ASIN_OBSERVATION",
+            "archive": "output/phase90/product_checks_amazon_de.json",
+            "checked_at": "2026-11-17T17:29:00.392Z",
+            "reason": "SAME_ASIN_TITLE_NAMES_EXACT_PART_NUMBER"
+          },
+          {
+            "field": "brand",
+            "source": "ARCHIVE_BYLINE",
+            "archive": "output/phase90/product_checks_amazon_de.json",
+            "checked_at": "2026-11-17T17:29:00.392Z",
+            "value": "Shiketong",
+            "snippet": null
+          },
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase90/product_checks_amazon_de.json",
+            "checked_at": "2026-11-17T17:29:00.392Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "GRATIS bezorging 8 - 11 december. Gegevens | GRATIS bezorging 8 - 11 december. Gegevens | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Handstarter (part number in title)"
+    },
+    {
+      "part_number": "41801904000",
+      "asin": "B004HSFE5C",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "Stens - 150-727 Seilzugstarter-Montage, Stihl 4180 190 4000, ea, 1",
+      "brand": "Stens",
+      "brand_source": "TITLE_AFTERMARKET_BRAND_MENTION",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": "Stens - 150-727 Seilzugstarter-Montage,",
+      "brand_evidence_confidence": "EXPLICIT_BRAND_MENTION",
+      "canonical_part_number": "41801904000",
+      "searched_part_number": "41801904000",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "",
+      "bullets": [],
+      "checked_at": "2026-11-17T17:28:59.213Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": null,
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-16T22:56:05.141Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B004HSFE5C",
+      "shipping_checked_at": "2026-11-16T22:56:05.141Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase90",
+      "archive_path": "output/phase90/product_checks_amazon_de.json",
+      "independent_evidence_url": "https://www.gardenhirespares.co.uk/genuine-stihl-km100-c-rewind-starter-fuel-tank.html",
+      "independent_evidence_title": "GHS_STIHL_PRIMARY",
+      "independent_evidence_checked_at": "2026-10-30T21:04:32.893Z",
+      "independent_evidence_scope": "PART_ONLY",
+      "priority": 6,
+      "shipping_evidence_description": "€ 6,99 bezorging zaterdag, 21 november. Bestel binnen 5 u 30 m | € 6,99 bezorging zaterdag, 21 november. Bestel binnen 5 u 30 m | Bezorgen in Nederland",
+      "listing_observed_at": "2026-11-17T17:28:59.213Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase90",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-17T17:28:59.213Z"
+        },
+        "fields": [
+          {
+            "field": "product_title",
+            "source": "ARCHIVE_ASIN_OBSERVATION",
+            "archive": "output/phase90/product_checks_amazon_de.json",
+            "checked_at": "2026-11-17T17:28:59.213Z",
+            "reason": "SAME_ASIN_TITLE_NAMES_EXACT_PART_NUMBER"
+          },
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase90/product_checks_amazon_de.json",
+            "checked_at": "2026-11-17T17:28:59.213Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€ 6,99 bezorging zaterdag, 21 november. Bestel binnen 5 u 30 m | € 6,99 bezorging zaterdag, 21 november. Bestel binnen 5 u 30 m | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Handstarter (part number in title)"
+    },
+    {
+      "part_number": "41801904000",
+      "asin": "B07CK1GSL6",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "Recoil Starter Versammlung Ersatz für Stihl FS90 FS110 FS130 Rasentrimmer Motorsense ersetzt Stihl 4180 190 4000",
+      "brand": "QHALEN",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "41801904000",
+      "searched_part_number": "41801904000",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "",
+      "bullets": [],
+      "checked_at": "2026-11-17T17:28:57.112Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "€ 7,73 bezorging 28 november - 15 december. Gegevens | € 7,73 bezorging 28 november - 15 december. Gegevens | Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-17T17:28:57.112Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B07CK1GSL6",
+      "shipping_checked_at": "2026-11-17T17:28:57.112Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase90",
+      "archive_path": "output/phase90/product_checks_amazon_de.json",
+      "independent_evidence_url": "https://www.gardenhirespares.co.uk/genuine-stihl-km100-c-rewind-starter-fuel-tank.html",
+      "independent_evidence_title": "GHS_STIHL_PRIMARY",
+      "independent_evidence_checked_at": "2026-10-30T21:04:32.893Z",
+      "independent_evidence_scope": "PART_ONLY",
+      "priority": 6,
+      "shipping_evidence_description": "€ 7,73 bezorging 28 november - 15 december. Gegevens | € 7,73 bezorging 28 november - 15 december. Gegevens | Bezorgen in Nederland",
+      "listing_observed_at": "2026-11-17T17:28:57.112Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase90",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-17T17:28:57.112Z"
+        },
+        "fields": [
+          {
+            "field": "product_title",
+            "source": "ARCHIVE_ASIN_OBSERVATION",
+            "archive": "output/phase90/product_checks_amazon_de.json",
+            "checked_at": "2026-11-17T17:28:57.112Z",
+            "reason": "SAME_ASIN_TITLE_NAMES_EXACT_PART_NUMBER"
+          },
+          {
+            "field": "brand",
+            "source": "ARCHIVE_BYLINE",
+            "archive": "output/phase90/product_checks_amazon_de.json",
+            "checked_at": "2026-11-17T17:28:57.112Z",
+            "value": "QHALEN",
+            "snippet": null
+          },
+          {
+            "field": "ships_to_nl",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase90/product_checks_amazon_de.json",
+            "checked_at": "2026-11-17T17:28:57.112Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€ 7,73 bezorging 28 november - 15 december. Gegevens | € 7,73 bezorging 28 november - 15 december. Gegevens | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Handstarter (part number in title)"
+    },
+    {
+      "part_number": "41801400603",
+      "asin": "B0HFDLXTYB",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "OEM Schalldämpfer für FC100 FC110 Modell 4180-140-0603(Muffler+Washer)",
+      "brand": "",
+      "brand_source": null,
+      "brand_evidence_status": "STORE_NAME_ONLY",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "41801400603",
+      "searched_part_number": "41801400603",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "Eigenschaften: * Speziell für FC100- und FC110-Modelle entwickelt, gewährleistet dieser OEM-Schalldämpfer eine präzise Passform und optimiert die Motorleistung und Langlebigkeit. * Verbesserter Durchfluss: Dieser Schalldämpfer wurde entwickelt, um den Durchfluss zu verbessern, was dazu beiträgt, Emissionen zu reduzieren und die Gesamteffizienz Ihrer Ausrüstung zu verbessern. * Konstruktion: Hergestellt aus hochwertigen Materialien, ist dieser Schalldämpfer so gebaut, dass er den Strapazen des Außeneinsatzes standhält und im Laufe der Zeit zuverlässig bleibt. * Geräuschreduzierung: Das Design dieses Schalldämpfers minimiert effektiv den Geräuschpegel und bietet eine leisere Betriebsumgebung während der Arbeit. * Einfache Installation: Dieser Schalldämpfer wird mit notwendigen Komponenten fü",
+      "bullets": [
+        "PERFEKTE PASSFORM: Dieser OEM-Schalldämpfer wurde speziell für die Modelle FC100 und FC110 entwickelt. Er gewährleistet eine präzise Montage und optimiert die Motorleistung sowie die Ihres Geräts erheblich.",
+        "GERÄUSCHREDUZIERUNG: Das durchdachte Design minimiert effektiv die Lautstärke beim Betrieb. Genießen Sie eine ruhigere Arbeitsumgebung beim Rasenmähen oder bei anderen Gartenarbeiten ohne störenden Lärm.",
+        "HOCHWERTIGE KONSTRUKTION: Gefertigt aus robustem Metall, ist dieser Auspufftopf darauf ausgelegt, den rauen Bedingungen im Freien standzuhalten. Er bleibt über Jahre hinweg zuverlässig und widerstandsfähig.",
+        "OPTIMIERTER GASFLUSS: Ingenieurtechnisch verbessert fördert dieser Schalldämpfer den Abgasfluss. Dies hilft, Emissionen zu reduzieren und die Gesamteffizienz Ihrer Ausrüstung nachhaltig zu steigern.",
+        "EINFACHE INSTALLATION: Das Paket enthält für alle notwendigen Komponenten für einen unkomplizierten Austausch. Ersetzen Sie Ihr altes Teil schnell und nehmen Sie Ihre Arbeit ohne lange Verzögerungen wieder auf."
+      ],
+      "checked_at": "2026-11-17T17:28:54.074Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "€ 7,80 bezorging 30 november - 16 december. Gegevens | € 7,80 bezorging 30 november - 16 december. Gegevens | Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-17T17:28:54.074Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B0HFDLXTYB",
+      "shipping_checked_at": "2026-11-17T17:28:54.074Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase90",
+      "archive_path": "output/phase90/product_checks_amazon_de.json",
+      "independent_evidence_url": "https://www.gardenhirespares.co.uk/genuine-stihl-km100-d-muffler-air-filter.html",
+      "independent_evidence_title": "GHS_STIHL_PRIMARY",
+      "independent_evidence_checked_at": "2026-10-30T21:04:33.083Z",
+      "independent_evidence_scope": "PART_ONLY",
+      "priority": 6,
+      "shipping_evidence_description": "€ 7,80 bezorging 30 november - 16 december. Gegevens | € 7,80 bezorging 30 november - 16 december. Gegevens | Bezorgen in Nederland",
+      "listing_observed_at": "2026-11-17T17:28:54.074Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase90",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-17T17:28:54.074Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase90/product_checks_amazon_de.json",
+            "checked_at": "2026-11-17T17:28:54.074Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€ 7,80 bezorging 30 november - 16 december. Gegevens | € 7,80 bezorging 30 november - 16 december. Gegevens | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Uitlaat (part number in title)"
+    },
+    {
+      "part_number": "41801400603",
+      "asin": "B0HFF6Y9TH",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "OEM Schalldämpfer für FC100 FC110 4180-140-0603 Metall(Muffler set)",
+      "brand": "",
+      "brand_source": null,
+      "brand_evidence_status": "STORE_NAME_ONLY",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "41801400603",
+      "searched_part_number": "41801400603",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "Eigenschaften: * Speziell für FC100- und FC110-Modelle entwickelt, gewährleistet dieser OEM-Schalldämpfer eine präzise Passform und optimiert die Motorleistung und Langlebigkeit. * Verbesserter Durchfluss: Dieser Schalldämpfer wurde entwickelt, um den Durchfluss zu verbessern, was dazu beiträgt, Emissionen zu reduzieren und die Gesamteffizienz Ihrer Ausrüstung zu verbessern. * Konstruktion: Hergestellt aus hochwertigen Materialien, ist dieser Schalldämpfer so gebaut, dass er den Strapazen des Außeneinsatzes standhält und im Laufe der Zeit zuverlässig bleibt. * Geräuschreduzierung: Das Design dieses Schalldämpfers minimiert effektiv den Geräuschpegel und bietet eine leisere Betriebsumgebung während der Arbeit. * Einfache Installation: Dieser Schalldämpfer wird mit notwendigen Komponenten fü",
+      "bullets": [
+        "Perfekte Passform: Dieser OEM-Schalldämpfer wurde speziell für die Modelle FC100 und FC110 entwickelt und garantiert eine exakte Montage sowie optimale Motorleistung und Langlebigkeit Ihrer Maschine.",
+        "Leistungssteigerung: Durch die verbesserte Strömungsführung reduziert dieser Auspuff schädliche Emissionen und steigert die allgemeine Effizienz Ihres Geräts für einen kraftvolleren Betrieb im Freien.",
+        "Geräuschreduzierung: Das durchdachte Design minimiert effektiv die Lautstärke während des Betriebs, was für eine ruhigere Arbeitsumgebung sorgt und Ihre Ohren bei langen Einsätzen schont.",
+        "für robuste Qualität: Gefertigt aus hochwertigem Metall, ist dieser Schalldämpfer extrem widerstandsfähig gegen Witterungseinflüsse, Korrosion und die harten Bedingungen beim täglichen Garteneinsatz.",
+        "Einfache Installation: Das Paket enthält für alle notwendigen Komponenten für einen schnellen Austausch. Ersetzen Sie Ihr altes Teil mühelos und nehmen Sie Ihre Arbeit ohne lange Verzögerungen wieder auf."
+      ],
+      "checked_at": "2026-11-17T17:28:53.809Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "€ 7,80 bezorging 2 - 18 december. Gegevens | € 7,80 bezorging 2 - 18 december. Gegevens | Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-17T17:28:53.809Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B0HFF6Y9TH",
+      "shipping_checked_at": "2026-11-17T17:28:53.809Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase90",
+      "archive_path": "output/phase90/product_checks_amazon_de.json",
+      "independent_evidence_url": "https://www.gardenhirespares.co.uk/genuine-stihl-km100-d-muffler-air-filter.html",
+      "independent_evidence_title": "GHS_STIHL_PRIMARY",
+      "independent_evidence_checked_at": "2026-10-30T21:04:33.083Z",
+      "independent_evidence_scope": "PART_ONLY",
+      "priority": 6,
+      "shipping_evidence_description": "€ 7,80 bezorging 2 - 18 december. Gegevens | € 7,80 bezorging 2 - 18 december. Gegevens | Bezorgen in Nederland",
+      "listing_observed_at": "2026-11-17T17:28:53.809Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase90",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-17T17:28:53.809Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase90/product_checks_amazon_de.json",
+            "checked_at": "2026-11-17T17:28:53.809Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€ 7,80 bezorging 2 - 18 december. Gegevens | € 7,80 bezorging 2 - 18 december. Gegevens | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Uitlaat (part number in title)"
+    },
+    {
+      "part_number": "41801400603",
+      "asin": "B0HJ1R19F3",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "OEM Schalldämpfer für FC100 FC110 4180-140-0603 Metall (Schalldämpfer-Set)",
+      "brand": "HEIBTENY",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "41801400603",
+      "searched_part_number": "41801400603",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "",
+      "bullets": [],
+      "checked_at": "2026-11-17T17:28:51.060Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "€ 13,30 bezorging 12 - 31 december. Gegevens | € 13,30 bezorging 12 - 31 december. Gegevens | Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-17T17:28:51.060Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B0HJ1R19F3",
+      "shipping_checked_at": "2026-11-17T17:28:51.060Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase90",
+      "archive_path": "output/phase90/product_checks_amazon_de.json",
+      "independent_evidence_url": "https://www.gardenhirespares.co.uk/genuine-stihl-km100-d-muffler-air-filter.html",
+      "independent_evidence_title": "GHS_STIHL_PRIMARY",
+      "independent_evidence_checked_at": "2026-10-30T21:04:33.083Z",
+      "independent_evidence_scope": "PART_ONLY",
+      "priority": 6,
+      "shipping_evidence_description": "€ 13,30 bezorging 12 - 31 december. Gegevens | € 13,30 bezorging 12 - 31 december. Gegevens | Bezorgen in Nederland",
+      "listing_observed_at": "2026-11-17T17:28:51.060Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase90",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-17T17:28:51.060Z"
+        },
+        "fields": [
+          {
+            "field": "product_title",
+            "source": "ARCHIVE_ASIN_OBSERVATION",
+            "archive": "output/phase90/product_checks_amazon_de.json",
+            "checked_at": "2026-11-17T17:28:51.060Z",
+            "reason": "SAME_ASIN_TITLE_NAMES_EXACT_PART_NUMBER"
+          },
+          {
+            "field": "brand",
+            "source": "ARCHIVE_BYLINE",
+            "archive": "output/phase90/product_checks_amazon_de.json",
+            "checked_at": "2026-11-17T17:28:51.060Z",
+            "value": "HEIBTENY",
+            "snippet": null
+          },
+          {
+            "field": "ships_to_nl",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase90/product_checks_amazon_de.json",
+            "checked_at": "2026-11-17T17:28:51.060Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€ 13,30 bezorging 12 - 31 december. Gegevens | € 13,30 bezorging 12 - 31 december. Gegevens | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Uitlaat (part number in title)"
+    }
+  ]
+}

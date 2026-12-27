@@ -154,9 +154,18 @@ test('technical match, wrong part, wrong product type, missing brand and missing
   assert.equal(noBrand.offer.oem_brand_classification, 'UNVERIFIED_AFTERMARKET');
   assert.notEqual(noBrand.offer.brand, 'STIHL');
 
+  // Wave 10T — Amazon Local Delivery First: amazon.nl is deliverable in NL by
+  // default without a separate shipping proof; only an explicit refusal blocks.
   const noDelivery = evaluateAmazonCandidate({ candidate: fullCandidate({ delivery_status: 'UNKNOWN' }), registry, env });
-  assert.equal(noDelivery.status, AMAZON_QUEUE_STATUSES.NEEDS_EVIDENCE);
-  assert.deepEqual(noDelivery.reasons, ['MISSING_DELIVERY_PROOF']);
+  assert.equal(noDelivery.status, AMAZON_QUEUE_STATUSES.READY_FOR_ACTIVATION, noDelivery.reasons.join('; '));
+  assert.equal(noDelivery.offer.delivery_basis_nl, 'LOCAL_MARKETPLACE_DEFAULT');
+  assert.equal(noDelivery.offer.local_marketplace_default_nl, true);
+  assert.equal(noDelivery.offer.ships_to_nl, null, 'the local default never invents a recorded NL proof');
+  assert.equal(noDelivery.offer.shipping_checked_at, null, 'the local default never invents a check date');
+
+  const refused = evaluateAmazonCandidate({ candidate: fullCandidate({ cannotShipNl: true }), registry, env });
+  assert.equal(refused.status, AMAZON_QUEUE_STATUSES.NEEDS_EVIDENCE);
+  assert.ok(refused.reasons.includes('NL_DELIVERY_REFUSED_FLAG'), refused.reasons.join('; '));
 });
 
 test('ambiguous part numbers and kits need evidence instead of a final rejection', () => {

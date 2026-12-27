@@ -16,6 +16,7 @@ import { fileURLToPath } from 'url';
 
 import { PartNormalizer } from '../parts/PartNormalizer.js';
 import { evaluateMarketShipping, readMarketShippingFact } from './MarketContext.js';
+import { LOCAL_DELIVERY_POLICY_VERSION, evaluateAmazonLocalDelivery } from './AmazonLocalDeliveryPolicy.js';
 import { TwoGateVerifier, VALID_OFFER_STATUSES, classifyPackagingFromText } from './TwoGateVerifier.js';
 import { getAmazonActiveOverlayPath } from './AffiliateStoragePaths.js';
 import { directOfferCtaLabel, productLabelForOffer } from './OfferCtaCopy.js';
@@ -101,21 +102,18 @@ export function isGermanDeliveryFactFresh(offer, now = Date.now()) {
 
 export function isOfferConfirmedInMarket(offer, marketCode = 'NL', now = Date.now()) {
   if (!offer || typeof offer !== 'object') return false;
-  const market = String(marketCode || 'NL').toUpperCase();
-  if (market === 'DE') {
-    if (!isGermanDeliveryFactFresh(offer, now)) return false;
-    return evaluateMarketShipping(offer, 'DE').confirmed === true;
-  }
-  const mkt = (offer.marketplace || 'amazon.nl').toLowerCase();
-  if (mkt === 'amazon.de') return offer.shipping_to_nl_status === 'SHIPS_TO_NL_CONFIRMED';
-  return offer.shipping_to_nl_status !== 'DOES_NOT_SHIP_TO_NL';
+  // Wave 10T — one central policy decides every Amazon market. Amazon.de is
+  // deliverable in DE by default unless explicitly refused; a cross-border
+  // amazon.de offer on NL still needs its recorded NL delivery proof.
+  return evaluateMarketShipping(offer, marketCode, now).confirmed === true;
 }
 
 function isOfferDeliverable(offer, marketCode = 'NL') {
   if (!offer || offer.status !== 'ACTIVE') return false;
   const market = String(marketCode || 'NL').toUpperCase();
   const mkt = (offer.marketplace || 'amazon.nl').toLowerCase();
-  if (market === 'DE') return mkt === 'amazon.de' && isOfferConfirmedInMarket(offer, 'DE');
+  if (market === 'DE') return (mkt === 'amazon.de' && isOfferConfirmedInMarket(offer, 'DE'))
+    || isOfferConfirmedInMarket(offer, 'NL');
   return isOfferConfirmedInMarket(offer, 'NL');
 }
 
@@ -330,6 +328,13 @@ export class VerifiedOfferRegistry {
       ? (process.env.AMAZON_ASSOCIATE_TAG_DE || 'srihldecode00-21')
       : (process.env.AMAZON_ASSOCIATE_TAG_NL || process.env.AMAZON_ASSOCIATE_TAG || 'srihldecoder2-21');
 
+    // Wave 10T — central Local Delivery First evaluation. A local marketplace
+    // is deliverable by default; the record stores that basis without inventing
+    // a proof, a postcode check or a verification date.
+    const localEvaluation = evaluateAmazonLocalDelivery({ ...offer, marketplace: mkt }, mkt === 'amazon.de' ? 'DE' : 'NL');
+    const evaluatedBasis = localEvaluation && localEvaluation.confirmed ? localEvaluation.basis : null;
+    const evaluatedLocalDefault = Boolean(localEvaluation && localEvaluation.confirmed && localEvaluation.local_marketplace_default === true);
+
     const record = {
       part_number: normPart,
       asin: cleanAsin,
@@ -357,6 +362,12 @@ export class VerifiedOfferRegistry {
       independent_evidence_scope: offer.independent_evidence_scope || null,
       independent_evidence_checked_at: offer.independent_evidence_checked_at || null,
       delivery_destination_context: offer.delivery_destination_context || null,
+      delivery_basis: offer.delivery_basis || offer.delivery_basis_de || offer.delivery_basis_nl || evaluatedBasis,
+      delivery_basis_nl: offer.delivery_basis_nl || (mkt === 'amazon.nl' ? evaluatedBasis : null),
+      delivery_basis_de: offer.delivery_basis_de || (mkt === 'amazon.de' ? evaluatedBasis : null),
+      local_marketplace_default_nl: offer.local_marketplace_default_nl === true || (mkt === 'amazon.nl' && evaluatedLocalDefault),
+      local_marketplace_default_de: offer.local_marketplace_default_de === true || (mkt === 'amazon.de' && evaluatedLocalDefault),
+      delivery_policy_version: offer.delivery_policy_version || LOCAL_DELIVERY_POLICY_VERSION,
       evidence_provenance: (offer.evidence_provenance && typeof offer.evidence_provenance === 'object')
         ? offer.evidence_provenance
         : null,
@@ -368,7 +379,13 @@ export class VerifiedOfferRegistry {
       focus_model: offer.focus_model || null,
       shipping_to_nl_status: shippingStatus || (mkt === 'amazon.nl' ? 'SHIPS_TO_NL_CONFIRMED' : null),
       shipping_destination_country: offer.shipping_destination_country || 'NL',
-      shipping_checked_at: offer.shipping_checked_at || (shippingStatus === 'SHIPS_TO_NL_CONFIRMED' ? (offer.verification_date || new Date().toISOString().split('T')[0]) : null),
+      // Wave 10T: never fabricate a shipping check date for a local default or
+      // bare status. Only a recorded check date or a status backed by recorded
+      // evidence keeps a check date.
+      shipping_checked_at: offer.shipping_checked_at || (shippingStatus === 'SHIPS_TO_NL_CONFIRMED'
+        && (offer.shipping_evidence_url || offer.shipping_evidence_description || offer.shipping_evidence_nl || offer.delivery_evidence)
+        ? (offer.verification_date || new Date().toISOString().split('T')[0])
+        : null),
       shipping_evidence_url: offer.shipping_evidence_url || null,
       shipping_evidence_description: offer.shipping_evidence_description || null,
       fulfillment_context: offer.fulfillment_context || null,
@@ -801,13 +818,14 @@ export class VerifiedOfferRegistry {
         if (countActive > maxAllowed) continue;
       }
 
-      if (!isOfferConfirmedInMarket(offer, 'DE')) continue;
+      const delivery = evaluateMarketShipping(offer, 'DE');
+      if (!delivery.confirmed) continue;
 
       const verification = TwoGateVerifier.verifyOffer(offer);
       if (!verification.passed) continue;
 
       seenKeys.add(dedupeKey);
-      activeOffers.push(offer);
+      activeOffers.push({ ...offer, delivery_basis: delivery.basis, local_marketplace_default: delivery.local_marketplace_default === true, delivery_market_status: delivery.status });
     }
 
     return activeOffers;
@@ -855,7 +873,7 @@ export class VerifiedOfferRegistry {
         }
       }
 
-      if (targetMarketplace === 'amazon.de' && offer.shipping_to_nl_status !== 'SHIPS_TO_NL_CONFIRMED') {
+      if (targetMarketplace === 'amazon.de' && !isOfferConfirmedInMarket(offer, 'NL')) {
         continue;
       }
 
@@ -863,7 +881,8 @@ export class VerifiedOfferRegistry {
       if (!verification.passed) {
         continue;
       }
-      return offer;
+      const delivery = evaluateMarketShipping(offer, 'NL');
+      return { ...offer, delivery_basis: delivery.basis, local_marketplace_default: delivery.local_marketplace_default === true, delivery_market_status: delivery.status };
     }
 
     return null;
@@ -905,15 +924,16 @@ export class VerifiedOfferRegistry {
         if (countActive > maxAllowed) continue;
       }
 
-      if (targetMarketplace === 'amazon.de' && offer.shipping_to_nl_status !== 'SHIPS_TO_NL_CONFIRMED') {
+      if (targetMarketplace === 'amazon.de' && !isOfferConfirmedInMarket(offer, 'NL')) {
         continue;
       }
 
       const verification = TwoGateVerifier.verifyOffer(offer);
       if (!verification.passed) continue;
 
+      const delivery = evaluateMarketShipping(offer, 'NL');
       seenKeys.add(dedupeKey);
-      activeOffers.push(offer);
+      activeOffers.push({ ...offer, delivery_basis: delivery.basis, local_marketplace_default: delivery.local_marketplace_default === true, delivery_market_status: delivery.status });
     }
 
     return activeOffers;

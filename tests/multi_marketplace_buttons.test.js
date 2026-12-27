@@ -62,6 +62,9 @@ function makeAmazonRecord(partNumber, asin, marketplace, status = 'ACTIVE', ship
     oem_brand_classification: 'OEM_SUPPLIER_EQUIVALENT',
     status,
     shipping_to_nl_status: shippingStatus,
+    shipping_checked_at: '2026-11-17',
+    shipping_evidence_url: `https://${marketplace}/product/${asin}`,
+    shipping_evidence_description: 'Gecontroleerde levering naar Nederland (1017AB).',
     kill_switch_id: `KILL_PILOT_${partNumber}`,
     kill_switch_active: false,
     verifiable_evidence_sources: [

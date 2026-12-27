@@ -1,0 +1,1218 @@
+{
+  "schema_version": "1.0.0",
+  "phase": "WAVE10T",
+  "approval_id": "WAVE10T-OWNER-RELEASE-2026-12-27-R184",
+  "released_by": "Wave 10T — Amazon Mass Activation & German Delivery Recovery",
+  "released_at": "2026-12-27T12:36:36.262Z",
+  "instruction": "Bounded owner release of max 15 candidates from the full evidence archive under the owner policy Amazon Local Delivery First (LOCAL_MARKETPLACE_DEFAULT). Every candidate is re-evaluated by the central evaluateAmazonCandidate() and runReleasedActivation() at apply time; full archive source fields are preserved.",
+  "policy": "AMAZON_LOCAL_DELIVERY_FIRST_LOCAL_MARKETPLACE_DEFAULT",
+  "delivery_policy_version": "WAVE10T-LOCAL-MARKETPLACE-FIRST-2026-12-27",
+  "evidence_rules_version": "PHASE116-2026-12-14",
+  "matching_policy_version": "WAVE10R-PRACTICAL-MATCHING-V2",
+  "max_candidates": 15,
+  "selection_summary": {
+    "candidates": 15,
+    "categories": {
+      "EXTRA_OFFER": 15
+    }
+  },
+  "candidates": [
+    {
+      "part_number": "41281200607",
+      "asin": "B0CBHTBW3K",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "Carburateur Carburateur 4128 120 0607 voor FS 400 450 480 SP 400 450 FS400 FS450 FS480 SP400 SP450",
+      "brand": "",
+      "brand_source": null,
+      "brand_evidence_status": "STORE_NAME_ONLY",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "41281200607",
+      "searched_part_number": "41281200607",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "Productbeschrijving Vergaser Vergaser, Vergaser 4128 120 0607 für FS 400 450 480 SP 400 450 FS400 FS450 FS480 SP400 SP450 NÜTZLICHES ANODISIEREN: Die Oberfläche wird nach dem Eloxieren bearbeitet und sorgt so für hohe Korrosionsbeständigkeit und hohe Härte. EFFIZIENTER ALUMINIUMDRUCKGUSS: Hergestellt aus Aluminium. Hochwertiger Druckguss, effizient und langlebig , besitzt eine lange Lebensdauer TEILENUMMER 4128 120 0607: Dies ist ein perfekter Ersatz, einfach auszutauschen und einfach zu verwenden, die Ersatzteilnummer des Teils lautet 4128 120 0607 Spezifikation: Artikeltyp: Vergaser Material: Aluminiumdruckguss Oberflächenbehandlung: Eloxierte Oberfläche Packliste : 1 x Vergaser Hinweis: Bitte passen Sie vor der Verwendung das entsprechende Modell an.",
+      "bullets": [
+        "Nuttig geanodiseerd: het oppervlak wordt na anodisering bewerkt, wat een hoge corrosiebestendigheid en hoge hardheid oplevert",
+        "Draagbaar en handig: deze carburateur vervanging is klein en gemakkelijk mee te nemen, wat zorgt voor hogere prestaties van de trimmer",
+        "EFFICIËNTE ALUMINIUM RUCKGITEN: Gemaakt van hoogwaardig gegoten aluminium, efficiënt en duurzaam, met een lange levensduur",
+        "4128 120 0607 Onderdeelnummer: Dit is een perfecte vervanging, gemakkelijk te vervangen en gemakkelijk te gebruiken, het onderdeelnummer is 4128 120 0607",
+        "Voor -modellen: de carburateur vervanging is ontworpen voor FS 400 450 480 SP 400 450 FS400 FS450 FS480 SP400 SP450 Trimmer"
+      ],
+      "checked_at": "2026-11-17T11:43:29.047Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "€ 6,10 bezorging 30 november - 2 december. Gegevens | € 6,10 bezorging 30 november - 2 december. Gegevens | Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-17T11:43:29.047Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B0CBHTBW3K",
+      "shipping_checked_at": "2026-11-17T11:43:29.047Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase89",
+      "archive_path": "output/phase89/product_checks_amazon_de.json",
+      "independent_evidence_url": null,
+      "independent_evidence_title": null,
+      "independent_evidence_checked_at": null,
+      "independent_evidence_scope": null,
+      "priority": 6,
+      "shipping_evidence_description": "€ 6,10 bezorging 30 november - 2 december. Gegevens | € 6,10 bezorging 30 november - 2 december. Gegevens | Bezorgen in Nederland",
+      "listing_observed_at": "2026-11-17T11:43:29.047Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase89",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-17T11:43:29.047Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase89/product_checks_amazon_de.json",
+            "checked_at": "2026-11-17T11:43:29.047Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€ 6,10 bezorging 30 november - 2 december. Gegevens | € 6,10 bezorging 30 november - 2 december. Gegevens | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Carburateur C1Q-S154B (part number in title)"
+    },
+    {
+      "part_number": "41194001201",
+      "asin": "B0HB54JD1H",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "Schwungradbaugruppe passend for Stihl FS160 FS180 FS220 FS280 Trimmer Freischneider Weedeater ersetzt OEM 4119 400 1201 Ersatzteile",
+      "brand": "CTASRIM",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "41194001201",
+      "searched_part_number": "41194001201",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "Paket: 1 Stück Herkunft: Festlandchina",
+      "bullets": [
+        "Schwungradbaugruppe passend for Stihl FS160 FS180 FS220 FS280 Trimmer Freischneider Weedeater ersetzt OEM 4119 400 1201 Ersatzteile"
+      ],
+      "checked_at": "2026-11-17T11:43:20.371Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "GRATIS bezorging 12 - 19 december. Gegevens | GRATIS bezorging 12 - 19 december. Gegevens | Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-17T11:43:20.371Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B0HB54JD1H",
+      "shipping_checked_at": "2026-11-17T11:43:20.371Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase89",
+      "archive_path": "output/phase89/product_checks_amazon_de.json",
+      "independent_evidence_url": null,
+      "independent_evidence_title": null,
+      "independent_evidence_checked_at": null,
+      "independent_evidence_scope": null,
+      "priority": 6,
+      "shipping_evidence_description": "GRATIS bezorging 12 - 19 december. Gegevens | GRATIS bezorging 12 - 19 december. Gegevens | Bezorgen in Nederland",
+      "listing_observed_at": "2026-11-17T11:43:20.371Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase89",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-17T11:43:20.371Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase89/product_checks_amazon_de.json",
+            "checked_at": "2026-11-17T11:43:20.371Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "GRATIS bezorging 12 - 19 december. Gegevens | GRATIS bezorging 12 - 19 december. Gegevens | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Vliegwiel (part number in title)"
+    },
+    {
+      "part_number": "41194001201",
+      "asin": "B0F6LHF19L",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "[Ersatz] Schwungradbaugruppe for Stihl FS160 FS180 FS220 FS280 OEM # 4119 400 1201 Trimmer Ersatzteile",
+      "brand": "WHDNTCV",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "41194001201",
+      "searched_part_number": "41194001201",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "Schwungradbaugruppe für Stihl FS160 FS180 FS220 FS280 OEM # 4119 400 1201 Trimmer Ersatzteile SpezifikationDie Artikel, die Sie kaufen, sind Schwungräder, die für Stihl FS160 FS180 FS220 FS280 passen Eigenschaften Fit für Stihl FS160 FS180 FS220 FS280 Trimmer Ersetzen Sie OEM für 4119 400 1201 Farbe: Silber Lieferumfang: 1 x Schwungrad Bitte überprüfen Sie das Bild sorgfältig, bevor Sie bestellen, um sicherzustellen, dass dieses Teil zu Ihnen passt",
+      "bullets": [
+        "100% nagelneu und hohe Qualität.",
+        "Hergestellt aus hochwertigem Material, langlebig und praktisch in der Anwendung.",
+        "Zart und exquisit, passt gut zur Ausstattung.",
+        "Solide und langlebig, lange Lebensdauer.",
+        "Einfach zu installieren und zuverlässig in der Anwendung.",
+        "Es besteht aus hochwertigem Material, ist robust, korrosionsbeständig und langlebig und hat eine lange Lebensdauer."
+      ],
+      "checked_at": "2026-11-17T11:43:18.821Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "€5 bezorging 1 - 17 december. Gegevens | €5 bezorging 1 - 17 december. Gegevens | Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-17T11:43:18.821Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B0F6LHF19L",
+      "shipping_checked_at": "2026-11-17T11:43:18.821Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase89",
+      "archive_path": "output/phase89/product_checks_amazon_de.json",
+      "independent_evidence_url": null,
+      "independent_evidence_title": null,
+      "independent_evidence_checked_at": null,
+      "independent_evidence_scope": null,
+      "priority": 6,
+      "shipping_evidence_description": "€5 bezorging 1 - 17 december. Gegevens | €5 bezorging 1 - 17 december. Gegevens | Bezorgen in Nederland",
+      "listing_observed_at": "2026-11-17T11:43:18.821Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase89",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-17T11:43:18.821Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase89/product_checks_amazon_de.json",
+            "checked_at": "2026-11-17T11:43:18.821Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€5 bezorging 1 - 17 december. Gegevens | €5 bezorging 1 - 17 december. Gegevens | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Vliegwiel (part number in title)"
+    },
+    {
+      "part_number": "41191201606",
+      "asin": "B0GYKYZMJ2",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "Luftfilter passend for FS160, FS180, FS220, FR220, FS280, FS290, Ersatzteil OEM 4119 120 1606",
+      "brand": "LUZDYJYG",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "41191201606",
+      "searched_part_number": "41191201606",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "Verpackungseinheit: 1 Stück",
+      "bullets": [
+        "Luftfilter passend for FS160, FS180, FS220, FR220, FS280, FS290, Ersatzteil OEM 4119 120 1606"
+      ],
+      "checked_at": "2026-11-17T11:42:59.371Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "GRATIS bezorging 11 - 18 december. Gegevens | GRATIS bezorging 11 - 18 december. Gegevens | Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-17T11:42:59.371Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B0GYKYZMJ2",
+      "shipping_checked_at": "2026-11-17T11:42:59.371Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase89",
+      "archive_path": "output/phase89/product_checks_amazon_de.json",
+      "independent_evidence_url": "https://www.gardenhirespares.co.uk/st4119-120-1606-genuine-stihl-fs280-fs280k-air-filter-4119-120-1606.html",
+      "independent_evidence_title": "GHS_STIHL_PRIMARY",
+      "independent_evidence_checked_at": "2026-10-30T23:20:00.000Z",
+      "independent_evidence_scope": "PART_ONLY",
+      "priority": 6,
+      "shipping_evidence_description": "GRATIS bezorging 11 - 18 december. Gegevens | GRATIS bezorging 11 - 18 december. Gegevens | Bezorgen in Nederland",
+      "listing_observed_at": "2026-11-17T11:42:59.371Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase89",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-17T11:42:59.371Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase89/product_checks_amazon_de.json",
+            "checked_at": "2026-11-17T11:42:59.371Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "GRATIS bezorging 11 - 18 december. Gegevens | GRATIS bezorging 11 - 18 december. Gegevens | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Luchtfilter (part number in title)"
+    },
+    {
+      "part_number": "41191201606",
+      "asin": "B0G3XCR61Y",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "Air Fit for FS160 FS180 FS220 FR220 FS280 FS290 Ersatzteil 4119 120 1606",
+      "brand": "UZZSYCNLJ",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "41191201606",
+      "searched_part_number": "41191201606",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "Verpackungsmenge: 1 x Luft",
+      "bullets": [
+        "Effiziente Filtration, die Staub und Verunreinigungen zurückhält",
+        "Gute Belüftung, beeinträchtigt nicht die Ansaugleistung",
+        "Material staubabweisend, geeignet für staubige Außenumgebungen",
+        "Einfache Demontage und Montage, geringe Wartungskosten",
+        "Hohe Anpassungsfähigkeit, passend für verschiedene Rasenmähermodelle"
+      ],
+      "checked_at": "2026-11-17T11:42:58.088Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "€ 7,56 bezorging 7 - 8 december. Gegevens | € 7,56 bezorging 7 - 8 december. Gegevens | Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-17T11:42:58.088Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B0G3XCR61Y",
+      "shipping_checked_at": "2026-11-17T11:42:58.088Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase89",
+      "archive_path": "output/phase89/product_checks_amazon_de.json",
+      "independent_evidence_url": "https://www.gardenhirespares.co.uk/st4119-120-1606-genuine-stihl-fs280-fs280k-air-filter-4119-120-1606.html",
+      "independent_evidence_title": "GHS_STIHL_PRIMARY",
+      "independent_evidence_checked_at": "2026-10-30T23:20:00.000Z",
+      "independent_evidence_scope": "PART_ONLY",
+      "priority": 6,
+      "shipping_evidence_description": "€ 7,56 bezorging 7 - 8 december. Gegevens | € 7,56 bezorging 7 - 8 december. Gegevens | Bezorgen in Nederland",
+      "listing_observed_at": "2026-11-17T11:42:58.088Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase89",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-17T11:42:58.088Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase89/product_checks_amazon_de.json",
+            "checked_at": "2026-11-17T11:42:58.088Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€ 7,56 bezorging 7 - 8 december. Gegevens | € 7,56 bezorging 7 - 8 december. Gegevens | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Luchtfilter (part number in title)"
+    },
+    {
+      "part_number": "41190302004",
+      "asin": "B0FPMTR935",
+      "marketplace": "amazon.nl",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "40 mm FS280 Kolbenringkäfig-Lagerdichtungssatz passend for S-t-i-H-L FS220K FS280K FS290 Freischneider-Trimmerteile OEM 4119 030 2004",
+      "brand": "DORFEY",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "41190302004",
+      "searched_part_number": "41190302004",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "OEM 4119 030 2004 Pakketinhoud: 1 set x zuigerkit + kooilager + pakkingen Afdichting en lekkagepreventie: Onze ket-kit zorgt voor oliekeerringen bij kettingzagen bij de verbinding tussen de geleideplaat en de behuizing om lekkage van smeermiddel of brandstof te voorkomen. Schokabsorptie en buffering: De carburateuronderdelen, de carburateurmembraanpakking en het kettingzaagaccessoire absorberen de trillingen van de zaagketting tijdens het werken op hoge snelheid, verminderen het geluid en minimaliseren de slijtage van de componenten. Afstelling van de carburateurspleet: Deze carburateurmontagepakking voor kettingzaag, bladblazer en grastrimmer compenseert de montagetolerantie tussen de geleideplaat en het tandwiel om een soepele werking van de zaagketting te garanderen. Isolatiebescherming",
+      "bullets": [
+        "Geschikt voor: S-t-i-H-L FS220K FS280K FS290 bosmaaier-trimmeronderdelen.",
+        "Afdichting en lekkagepreventie: Onze ket-kit zorgt voor oliekeerringen bij kettingzagen bij de verbinding tussen de geleideplaat en de behuizing om lekkage van smeermiddel of brandstof te voorkomen.",
+        "Schokabsorptie en buffering: De carburateuronderdelen, de carburateurmembraanpakking en het kettingzaagaccessoire absorberen de trillingen van de zaagketting tijdens het werken op hoge snelheid, verminderen het geluid en minimaliseren de slijtage van de componenten.",
+        "Afstelling van de carburateurspleet: Deze carburateurmontagepakking voor kettingzaag, bladblazer en grastrimmer compenseert de montagetolerantie tussen de geleideplaat en het tandwiel om een soepele werking van de zaagketting te garanderen.",
+        "Isolatiebescherming: Carburateurmembraan, membraanpakking en carburateuronderdelen voor kettingzaagreparaties vermijden direct contact tussen metalen componenten om elektrochemische corrosie of wrijvingsschade te voorkomen."
+      ],
+      "checked_at": "2026-11-17T11:42:52.123Z",
+      "delivery_status": "UNKNOWN",
+      "delivery_evidence": "€ 0,20 bezorging 10 - 15 december. Gegevens | € 0,20 bezorging 10 - 15 december. Gegevens | Bezorgen aan NL",
+      "delivery_reason": "NL_DESTINATION_NOT_EVIDENCED",
+      "delivery_destination_context": "MARKETPLACE_DEFAULT_ONLY",
+      "delivery_evidence_date": "2026-11-17T11:39:12.850Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": null,
+      "ships_to_de": null,
+      "shipping_evidence_url": null,
+      "shipping_checked_at": null,
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase89",
+      "archive_path": "output/phase89/product_checks_amazon_de.json",
+      "independent_evidence_url": "https://www.gardenhirespares.co.uk/st4119-030-2004-genuine-stihl-fs280-fs280k-piston-40mm-4119-030-2004.html",
+      "independent_evidence_title": "GHS_STIHL_PRIMARY",
+      "independent_evidence_checked_at": "2026-10-30T23:20:00.000Z",
+      "independent_evidence_scope": "PART_ONLY",
+      "priority": 6,
+      "listing_observed_at": "2026-11-17T11:42:52.123Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase89",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-17T11:42:52.123Z"
+        },
+        "fields": [
+          {
+            "field": "product_title",
+            "source": "ARCHIVE_ASIN_OBSERVATION",
+            "archive": "output/phase89/product_checks_amazon_de.json",
+            "checked_at": "2026-11-17T11:42:52.123Z",
+            "reason": "SAME_ASIN_TITLE_NAMES_EXACT_PART_NUMBER"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Zuiger 40 mm (part number in title)"
+    },
+    {
+      "part_number": "41190300400",
+      "asin": "B0D2WMTHJF",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "Kurbelwelle Kurbelwelle for FS160 FS220 FS280 Trimmer Freischneider Ersatz Ersatzteile OEM 41190300400",
+      "brand": "FEREOWNQ",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "41190300400",
+      "searched_part_number": "41190300400",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "Besonderheit: 1) Hohe Qualität, langlebig. 2) Passt perfekt zur Originalmaschine. 3) Einfache Installation. 4) Stabile Eigenschaften, hohe Zuverlässigkeit. 5) Strenge Kontrolle vor dem Versand for jeden einzelnen Artikel.",
+      "bullets": [
+        "*Hergestellt aus hochwertigen Materialien, langlebig und praktisch.",
+        "*Exquisit und exquisit, sehr gut auf die Originalausrüstung abgestimmt.",
+        "*Robust und langlebig, lange Lebensdauer.",
+        "*Einfach zu installieren und zuverlässig zu verwenden.",
+        "*Jedes Produkt wird einer Qualitätsprüfung unterzogen, bevor es das Werk verlässt."
+      ],
+      "checked_at": "2026-11-17T11:42:49.514Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "€ 7,56 bezorging 4 - 8 december. Gegevens | € 7,56 bezorging 4 - 8 december. Gegevens | Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-17T11:42:49.514Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B0D2WMTHJF",
+      "shipping_checked_at": "2026-11-17T11:42:49.514Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase89",
+      "archive_path": "output/phase89/product_checks_amazon_de.json",
+      "independent_evidence_url": null,
+      "independent_evidence_title": null,
+      "independent_evidence_checked_at": null,
+      "independent_evidence_scope": null,
+      "priority": 6,
+      "shipping_evidence_description": "€ 7,56 bezorging 4 - 8 december. Gegevens | € 7,56 bezorging 4 - 8 december. Gegevens | Bezorgen in Nederland",
+      "listing_observed_at": "2026-11-17T11:42:49.514Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase89",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-17T11:42:49.514Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase89/product_checks_amazon_de.json",
+            "checked_at": "2026-11-17T11:42:49.514Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€ 7,56 bezorging 4 - 8 december. Gegevens | € 7,56 bezorging 4 - 8 december. Gegevens | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Krukas (part number in title)"
+    },
+    {
+      "part_number": "41190302004",
+      "asin": "B0FGXRN3QK",
+      "marketplace": "amazon.nl",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "40 mm FS280 Kolbenringkäfig-Lagerdichtungssatz passend for Stihl FS220K FS280K FS290 Freischneider-Trimmerteile OEM for 4119 030 2004",
+      "brand": "Saharuse",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "41190302004",
+      "searched_part_number": "41190302004",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "40mm FS280 zuigerveer kooilager pakkingset geschikt for Stihl FS220K FS280K FS290 bosmaaier trimmer onderdelen OEM for 4119 030 2004 Pakketinhoud: 1 set x zuigerkit + kooilager + pakkingen",
+      "bullets": [
+        "40mm FS280 zuigerveer kooilager pakkingset geschikt for Stihl FS220K FS280K FS290 bosmaaier trimmer onderdelen OEM for 4119 030 2004",
+        "Pakketinhoud: 1 set x zuigerkit + kooilager + pakkingen"
+      ],
+      "checked_at": "2026-11-17T11:42:49.447Z",
+      "delivery_status": "UNKNOWN",
+      "delivery_evidence": "GRATIS bezorging 9 - 14 december. Gegevens | GRATIS bezorging 9 - 14 december. Gegevens | Bezorgen aan NL",
+      "delivery_reason": "NL_DESTINATION_NOT_EVIDENCED",
+      "delivery_destination_context": "MARKETPLACE_DEFAULT_ONLY",
+      "delivery_evidence_date": "2026-11-17T11:39:10.063Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": null,
+      "ships_to_de": null,
+      "shipping_evidence_url": null,
+      "shipping_checked_at": null,
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase89",
+      "archive_path": "output/phase89/product_checks_amazon_de.json",
+      "independent_evidence_url": "https://www.gardenhirespares.co.uk/st4119-030-2004-genuine-stihl-fs280-fs280k-piston-40mm-4119-030-2004.html",
+      "independent_evidence_title": "GHS_STIHL_PRIMARY",
+      "independent_evidence_checked_at": "2026-10-30T23:20:00.000Z",
+      "independent_evidence_scope": "PART_ONLY",
+      "priority": 6,
+      "listing_observed_at": "2026-11-17T11:42:49.447Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase89",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-17T11:42:49.447Z"
+        },
+        "fields": [
+          {
+            "field": "product_title",
+            "source": "ARCHIVE_ASIN_OBSERVATION",
+            "archive": "output/phase89/product_checks_amazon_de.json",
+            "checked_at": "2026-11-17T11:42:49.447Z",
+            "reason": "SAME_ASIN_TITLE_NAMES_EXACT_PART_NUMBER"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Zuiger 40 mm (part number in title)"
+    },
+    {
+      "part_number": "41190302004",
+      "asin": "B0FGXRN3QK",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "40 mm FS280 Kolbenringkäfig-Lagerdichtungssatz passend for Stihl FS220K FS280K FS290 Freischneider-Trimmerteile OEM for 4119 030 2004",
+      "brand": "Saharuse",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "41190302004",
+      "searched_part_number": "41190302004",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "40 mm FS280 Kolbenringkäfig-Lagerdichtungssatz passend for Stihl FS220K FS280K FS290 Freischneider-Trimmerteile OEM for 4119 030 2004 Packungsinhalt: 1 Set x Kolbensatz + Käfiglager + Dichtungen",
+      "bullets": [
+        "40 mm FS280 Kolbenringkäfig-Lagerdichtungssatz passend for Stihl FS220K FS280K FS290 Freischneider-Trimmerteile OEM for 4119 030 2004",
+        "Packungsinhalt: 1 Set x Kolbensatz + Käfiglager + Dichtungen"
+      ],
+      "checked_at": "2026-11-17T11:42:49.447Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "€ 7,56 bezorging 10 - 17 december. Gegevens | € 7,56 bezorging 10 - 17 december. Gegevens | Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-17T11:42:49.447Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B0FGXRN3QK",
+      "shipping_checked_at": "2026-11-17T11:42:49.447Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase89",
+      "archive_path": "output/phase89/product_checks_amazon_de.json",
+      "independent_evidence_url": "https://www.gardenhirespares.co.uk/st4119-030-2004-genuine-stihl-fs280-fs280k-piston-40mm-4119-030-2004.html",
+      "independent_evidence_title": "GHS_STIHL_PRIMARY",
+      "independent_evidence_checked_at": "2026-10-30T23:20:00.000Z",
+      "independent_evidence_scope": "PART_ONLY",
+      "priority": 6,
+      "shipping_evidence_description": "€ 7,56 bezorging 10 - 17 december. Gegevens | € 7,56 bezorging 10 - 17 december. Gegevens | Bezorgen in Nederland",
+      "listing_observed_at": "2026-11-17T11:42:49.447Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase89",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-17T11:42:49.447Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase89/product_checks_amazon_de.json",
+            "checked_at": "2026-11-17T11:42:49.447Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€ 7,56 bezorging 10 - 17 december. Gegevens | € 7,56 bezorging 10 - 17 december. Gegevens | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Zuiger 40 mm (part number in title)"
+    },
+    {
+      "part_number": "41190300400",
+      "asin": "B0GKPNVH63",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "Kurbelwelle Kurbelwelle Passend for S-t-i-H-L FS160 FS220 FS280 Trimmer Freischneider Ersatzteile OEM 41190300400",
+      "brand": "DORFEY",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "41190300400",
+      "searched_part_number": "41190300400",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "Typ: Garten Werkzeug Teile Verwendung: Heimwerken Materialstruktur: Unsere Kettensägenkurbelwelle besteht aus einem Verbundwerkstoff aus hochkohlenstoffhaltigem Chromlegierungsstahl, der mit einem Aufkohlungs- und Abschreckverfahren behandelt wurde. Der Kern behält seine Zähigkeit bei. Power Balance Performance: Die Kettensägen-Kurbelwelle Pleuel Kurbelwelle zu Verformung und Bruch unter extremen Arbeitsbedingungen, mit hoher Steifigkeit, Ermüdungsfestigkeit und Verschleißfestigkeit. Kosteneinsparungen: Diese Kurbelwellen-Kettensäge ersetzt die Oberflächenbeschichtung des fünfachsigen CNC-Kalibrierungszapfens für die dynamische Balance und übernimmt eine verschleißfeste Beschichtung, um die Lebensdauer zu verlängern. Universelle Kompatibilität: Das Design des Ersatzteils für Pleuel, Kurbel",
+      "bullets": [
+        "Modellnummer: FS160 FS220 FS280.",
+        "Materialstruktur: Unsere Kettensägenkurbelwelle besteht aus einem Verbundwerkstoff aus hochkohlenstoffhaltigem Chromlegierungsstahl, der mit einem Aufkohlungs- und Abschreckverfahren behandelt wurde. Der Kern behält seine Zähigkeit bei.",
+        "Power Balance Performance: Die Kettensägen-Kurbelwelle Pleuel Kurbelwelle zu Verformung und Bruch unter extremen Arbeitsbedingungen, mit hoher Steifigkeit, Ermüdungsfestigkeit und Verschleißfestigkeit.",
+        "Kosteneinsparungen: Diese Kurbelwellen-Kettensäge ersetzt die Oberflächenbeschichtung des fünfachsigen CNC-Kalibrierungszapfens für die dynamische Balance und übernimmt eine verschleißfeste Beschichtung, um die Lebensdauer zu verlängern.",
+        "Universelle Kompatibilität: Das Design des Ersatzteils für Pleuel, Kurbelwelle, Kettensäge, Benzin-Kettensäge, Kurbelwelle entspricht den gängigen Kettensägenmarken und OEM-Spezifikationen und erleichtert so den Austausch."
+      ],
+      "checked_at": "2026-11-17T11:42:46.747Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "€ 0,20 bezorging 7 - 10 december. Gegevens | € 0,20 bezorging 7 - 10 december. Gegevens | Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-17T11:42:46.747Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B0GKPNVH63",
+      "shipping_checked_at": "2026-11-17T11:42:46.747Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase89",
+      "archive_path": "output/phase89/product_checks_amazon_de.json",
+      "independent_evidence_url": null,
+      "independent_evidence_title": null,
+      "independent_evidence_checked_at": null,
+      "independent_evidence_scope": null,
+      "priority": 6,
+      "shipping_evidence_description": "€ 0,20 bezorging 7 - 10 december. Gegevens | € 0,20 bezorging 7 - 10 december. Gegevens | Bezorgen in Nederland",
+      "listing_observed_at": "2026-11-17T11:42:46.747Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase89",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-17T11:42:46.747Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase89/product_checks_amazon_de.json",
+            "checked_at": "2026-11-17T11:42:46.747Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€ 0,20 bezorging 7 - 10 december. Gegevens | € 0,20 bezorging 7 - 10 december. Gegevens | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Krukas (part number in title)"
+    },
+    {
+      "part_number": "41190201207",
+      "asin": "B0GJRJ5L47",
+      "marketplace": "amazon.nl",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "Zylinderkolbensätze 40 mm für Stihl FS280 Freischneider 4119 020 1207 Rasenmäherteile",
+      "brand": "YCSOZMM",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "41190201207",
+      "searched_part_number": "41190201207",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "Cilinderzuigerset voor bosmaaier PN:4119 020 1207 Geschikt voor: FS280",
+      "bullets": [
+        "Vervaardigd uit hoogwaardige materialen voor extra duurzaamheid.",
+        "100% nieuw",
+        "Duurzaam, voortreffelijk en delicaat",
+        "Perfecte match met uw machine",
+        "Gemakkelijk te gebruiken en te installeren",
+        "Lange levensduur"
+      ],
+      "checked_at": "2026-11-17T11:42:43.845Z",
+      "delivery_status": "UNKNOWN",
+      "delivery_evidence": "€5 bezorging 2 - 5 december. Gegevens | €5 bezorging 2 - 5 december. Gegevens | Bezorgen aan NL",
+      "delivery_reason": "NL_DESTINATION_NOT_EVIDENCED",
+      "delivery_destination_context": "MARKETPLACE_DEFAULT_ONLY",
+      "delivery_evidence_date": "2026-11-17T11:39:06.491Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": null,
+      "ships_to_de": null,
+      "shipping_evidence_url": null,
+      "shipping_checked_at": null,
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase89",
+      "archive_path": "output/phase89/product_checks_amazon_de.json",
+      "independent_evidence_url": "https://www.gardenhirespares.co.uk/st4119-020-1207-genuine-stihl-fs280-cylinder-piston-assembly-40mm-bore-4119-020-1207.html",
+      "independent_evidence_title": "GHS_STIHL_PRIMARY",
+      "independent_evidence_checked_at": "2026-10-30T23:20:00.000Z",
+      "independent_evidence_scope": "PART_ONLY",
+      "priority": 6,
+      "listing_observed_at": "2026-11-17T11:42:43.845Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase89",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-17T11:42:43.845Z"
+        },
+        "fields": [
+          {
+            "field": "product_title",
+            "source": "ARCHIVE_ASIN_OBSERVATION",
+            "archive": "output/phase89/product_checks_amazon_de.json",
+            "checked_at": "2026-11-17T11:42:43.845Z",
+            "reason": "SAME_ASIN_TITLE_NAMES_EXACT_PART_NUMBER"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Cilinder en zuiger 40 mm (part number in title)"
+    },
+    {
+      "part_number": "41190201207",
+      "asin": "B0GJRJ5L47",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "Zylinderkolbensätze 40 mm für Stihl FS280 Freischneider 4119 020 1207 Rasenmäherteile",
+      "brand": "YCSOZMM",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "41190201207",
+      "searched_part_number": "41190201207",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "Zylinderkolbensatz für Freischneider PN:4119 020 1207 Passend für: FS280",
+      "bullets": [
+        "Aus hochwertigen Materialien gefertigt für verbesserte Haltbarkeit.",
+        "100% nagelneu",
+        "Langlebig, exquisit und zart",
+        "Passt perfekt zu Ihrer Maschine",
+        "Einfach zu bedienen und zu installieren",
+        "Lange Lebensdauer"
+      ],
+      "checked_at": "2026-11-17T11:42:43.845Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "€3 bezorging 1 - 17 december. Gegevens | €3 bezorging 1 - 17 december. Gegevens | Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-17T11:42:43.845Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B0GJRJ5L47",
+      "shipping_checked_at": "2026-11-17T11:42:43.845Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase89",
+      "archive_path": "output/phase89/product_checks_amazon_de.json",
+      "independent_evidence_url": "https://www.gardenhirespares.co.uk/st4119-020-1207-genuine-stihl-fs280-cylinder-piston-assembly-40mm-bore-4119-020-1207.html",
+      "independent_evidence_title": "GHS_STIHL_PRIMARY",
+      "independent_evidence_checked_at": "2026-10-30T23:20:00.000Z",
+      "independent_evidence_scope": "PART_ONLY",
+      "priority": 6,
+      "shipping_evidence_description": "€3 bezorging 1 - 17 december. Gegevens | €3 bezorging 1 - 17 december. Gegevens | Bezorgen in Nederland",
+      "listing_observed_at": "2026-11-17T11:42:43.845Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase89",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-17T11:42:43.845Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase89/product_checks_amazon_de.json",
+            "checked_at": "2026-11-17T11:42:43.845Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€3 bezorging 1 - 17 december. Gegevens | €3 bezorging 1 - 17 december. Gegevens | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Cilinder en zuiger 40 mm (part number in title)"
+    },
+    {
+      "part_number": "11291400602",
+      "asin": "B01N6JH7TE",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "Schalldämpfer + Dichtung für Motorsäge STIHL MS200T 020T 020 MS200 REP 1129 140 0601, 1129 140 0602",
+      "brand": "RA",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "11291400602",
+      "searched_part_number": "11291400602",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": "744750989115",
+      "gtin_source": "ARCHIVE_TECHSPECS_LABEL_VALIDATED",
+      "description": "Schalldämpfer mit Dichtung für Stihl Kettensägen Ersetzt folgende OEM: Marke: Stihl OEM: 1129 140 0601, 1129 140 0602 passend für die folgenden Modelle: Marke: Stihl Modell: MS200T 020T Kontaktieren Sie uns für Fragen zu diesem Artikel.",
+      "bullets": [
+        "Ersetzt folgende Marken OEM: Marke: Stihl OEM: 1129 140 0601 , 1129 140 0602",
+        "Passend für folgende Markenmodelle: Marke: Stihl Modell: MS200T 020T"
+      ],
+      "checked_at": "2026-11-17T11:42:32.556Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "Dit item kan niet worden verzonden naar jouw geselecteerde bezorglocatie. Kies een andere bezorglocatie. | Dit item kan niet worden verzonden naar jouw geselecteerde bezorglocatie. Kies een andere bezorglocatie. | Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-17T11:42:32.556Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B01N6JH7TE",
+      "shipping_checked_at": "2026-11-17T11:42:32.556Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase89",
+      "archive_path": "output/phase89/product_checks_amazon_de.json",
+      "independent_evidence_url": null,
+      "independent_evidence_title": null,
+      "independent_evidence_checked_at": null,
+      "independent_evidence_scope": null,
+      "priority": 6,
+      "shipping_evidence_description": "Dit item kan niet worden verzonden naar jouw geselecteerde bezorglocatie. Kies een andere bezorglocatie. | Dit item kan niet worden verzonden naar jouw geselecteerde bezorglocatie. Kies een andere bezorglocatie. | Bezorgen in Nederland",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase95",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-20T20:37:28.247Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase95/product_checks_amazon_de.json",
+            "checked_at": "2026-11-20T20:37:28.247Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "Dit item kan niet worden verzonden naar jouw geselecteerde bezorglocatie. Kies een andere bezorglocatie. | Dit item kan niet worden verzonden naar jouw geselecteerde bezorglocatie. Kies een andere bezorglocatie. | Bezorgen in Nederland"
+          },
+          {
+            "field": "ean_gtin",
+            "source": "ARCHIVE_TECHSPECS_LABEL_VALIDATED",
+            "archive": "output/phase95/product_checks_amazon_de.json",
+            "checked_at": "2026-11-20T20:37:28.247Z",
+            "value": "744750989115"
+          }
+        ]
+      },
+      "listing_observed_at": "2026-11-17T11:42:32.556Z",
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Uitlaat (part number in title)"
+    },
+    {
+      "part_number": "41160300400",
+      "asin": "B0FG7QBG6Z",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "Gartengeräte Ersatzteile 4116 030 0400 Kurbelwelle for Stihl Gebläse BR340 BR380 BR420 Nebelgebläse SR420 Benzin-Freischneidesäge FS360 FS420 FS500 FS550",
+      "brand": "JLLOZMD",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "41160300400",
+      "searched_part_number": "41160300400",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "Lieferinhalt: 1 Stück Kurbelwellenbaugruppe. Die Qualität ist garantiert, sie kann nicht leicht beschädigt werden und hat eine lange Lebensdauer.",
+      "bullets": [
+        "100% nagelneu",
+        "Langlebig, exquisit und zart",
+        "Passt perfekt zu Ihrer Maschine",
+        "Einfach zu bedienen und zu installieren",
+        "Lange Lebensdauer",
+        "Aus hochwertigem Material gefertigt, langlebiger."
+      ],
+      "checked_at": "2026-11-17T11:42:29.768Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "GRATIS bezorging 1 - 17 december. Gegevens | GRATIS bezorging 1 - 17 december. Gegevens | Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-17T11:42:29.768Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B0FG7QBG6Z",
+      "shipping_checked_at": "2026-11-17T11:42:29.768Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase89",
+      "archive_path": "output/phase89/product_checks_amazon_de.json",
+      "independent_evidence_url": null,
+      "independent_evidence_title": null,
+      "independent_evidence_checked_at": null,
+      "independent_evidence_scope": null,
+      "priority": 6,
+      "shipping_evidence_description": "GRATIS bezorging 1 - 17 december. Gegevens | GRATIS bezorging 1 - 17 december. Gegevens | Bezorgen in Nederland",
+      "listing_observed_at": "2026-11-17T11:42:29.768Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase89",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-17T11:42:29.768Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase89/product_checks_amazon_de.json",
+            "checked_at": "2026-11-17T11:42:29.768Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "GRATIS bezorging 1 - 17 december. Gegevens | GRATIS bezorging 1 - 17 december. Gegevens | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Krukas (part number in title)"
+    },
+    {
+      "part_number": "41160300400",
+      "asin": "B0B4KGV28Y",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "Realman 4116 030 0400 Kurbelwelle Montage für Stihl Rucksack Laubbläser BR340 BR380 BR420 Nebelgebläse SR420 Benzin-Reinigungssäge FS360 FS420 FS500 FS550",
+      "brand": "",
+      "brand_source": null,
+      "brand_evidence_status": "STORE_NAME_ONLY",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "41160300400",
+      "searched_part_number": "41160300400",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "Hochwertige Kurbelwellen-Assy für Stihl Trimmer, Gebläse, OEM-Teilenummer: : 4116 030 0400 4116-030-0400 Passend für folgende Stihl Maschinen: BR340 Rucksack Laubbläser BR380 Rucksack Laubbläser BR420 Rucksack Laubbläser SR420 Nebelgebläse FS360 Benzin Räumsäge FS420 Rasentrimmer mit geradem Schaft. FS500 Benzin Räumsäge FS550 Benzin Räumsäge Bitte überprüfen und bestätigen Sie uns, wenn Sie sich nicht sicher sind, bevor Sie kaufen.",
+      "bullets": [],
+      "checked_at": "2026-11-17T11:42:28.320Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "€ 8,18 bezorging 26 november - 12 december. Gegevens | € 8,18 bezorging 26 november - 12 december. Gegevens | Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-17T11:42:28.320Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B0B4KGV28Y",
+      "shipping_checked_at": "2026-11-17T11:42:28.320Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase89",
+      "archive_path": "output/phase89/product_checks_amazon_de.json",
+      "independent_evidence_url": null,
+      "independent_evidence_title": null,
+      "independent_evidence_checked_at": null,
+      "independent_evidence_scope": null,
+      "priority": 6,
+      "shipping_evidence_description": "€ 8,18 bezorging 26 november - 12 december. Gegevens | € 8,18 bezorging 26 november - 12 december. Gegevens | Bezorgen in Nederland",
+      "listing_observed_at": "2026-11-17T11:42:28.320Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase89",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-17T11:42:28.320Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase89/product_checks_amazon_de.json",
+            "checked_at": "2026-11-17T11:42:28.320Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€ 8,18 bezorging 26 november - 12 december. Gegevens | € 8,18 bezorging 26 november - 12 december. Gegevens | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Krukas (part number in title)"
+    }
+  ]
+}

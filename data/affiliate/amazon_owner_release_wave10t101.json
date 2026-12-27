@@ -1,0 +1,1227 @@
+{
+  "schema_version": "1.0.0",
+  "phase": "WAVE10T",
+  "approval_id": "WAVE10T-OWNER-RELEASE-2026-12-27-R101",
+  "released_by": "Wave 10T — Amazon Mass Activation & German Delivery Recovery",
+  "released_at": "2026-12-27T12:36:36.262Z",
+  "instruction": "Bounded owner release of max 15 candidates from the full evidence archive under the owner policy Amazon Local Delivery First (LOCAL_MARKETPLACE_DEFAULT). Every candidate is re-evaluated by the central evaluateAmazonCandidate() and runReleasedActivation() at apply time; full archive source fields are preserved.",
+  "policy": "AMAZON_LOCAL_DELIVERY_FIRST_LOCAL_MARKETPLACE_DEFAULT",
+  "delivery_policy_version": "WAVE10T-LOCAL-MARKETPLACE-FIRST-2026-12-27",
+  "evidence_rules_version": "PHASE116-2026-12-14",
+  "matching_policy_version": "WAVE10R-PRACTICAL-MATCHING-V2",
+  "max_candidates": 15,
+  "selection_summary": {
+    "candidates": 15,
+    "categories": {
+      "EXTRA_OFFER": 15
+    }
+  },
+  "candidates": [
+    {
+      "part_number": "11371200650",
+      "asin": "B0GDFCQM16",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "Vergaser, for STIHL, Kettensäge MS192 MS192C MS192C-E Z MS192T MS192TC MS192TC-E MS192T-Z PN 1137 120 0650 Vergaser-Ersatzteilsatz",
+      "brand": "XUBOR",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "11371200650",
+      "searched_part_number": "11371200650",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "Vergaser for Kettensäge MS192 MS192C MS192CE MS192CE Z MS192T MS192TC MS192TC-E MS192TC-E Z MS192TZ PN 1137 120 0650 Vergaser for Kettensäge für PN:1137 120 0650; für Zama PN:C1QS258; Passend for Kettensäge MS192 MS192C MS192CE MS192CE Z MS192T MS192TC MS192TC-E MS192TC-E Z MS192TZ; Paket: 1 x Vergaser Stellt eine reibungslose Kraftstoffzufuhr wieder her: Dieses Vergaser-Ersatzteilset für Rasenmäher hilft bei der Behebung von Problemen mit dem Kraftstoff-Luft-Gemisch, die durch verschlissene oder verstopfte Komponenten verursacht werden. Es stellt den ordnungsgemäßen Kraftstofffluss für Motor wieder her und verbessert so den Start, die Leerlaufstabilität und die Gesamtleistung Ideal für die routinemäßige Motorwartung: Egal, ob es um schwierige Starts oder eine schlechte Gasannahme geht, di",
+      "bullets": [
+        "Passend für: for Kettensäge MS192 MS192C MS192CE MS192CE Z MS192T MS192TC MS192TC-E MS192TC-E Z MS192TZ PN 1137 120 0650.",
+        "Stellt eine reibungslose Kraftstoffzufuhr wieder her: Dieses Vergaser-Ersatzteilset für Rasenmäher hilft bei der Behebung von Problemen mit dem Kraftstoff-Luft-Gemisch, die durch verschlissene oder verstopfte Komponenten verursacht werden. Es stellt den ordnungsgemäßen Kraftstofffluss für Motor wieder her und verbessert so den Start, die Leerlaufstabilität und die Gesamtleistung",
+        "Ideal für die routinemäßige Motorwartung: Egal, ob es um schwierige Starts oder eine schlechte Gasannahme geht, dieses Vergaser-Reparaturset für Gartenmotoren ist eine zuverlässige Lösung. Es eignet sich für regelmäßige Wartungsarbeiten und verlängert die Lebensdauer Ihrer Gartengeräte",
+        "Unterstützt eine sauberere Verbrennung und Effizienz: Mit verbesserter interner Abdichtung und Dosierung trägt dieses Vergaser-Umbauset für Kleinmotoren dazu bei, unverbrannten Kraftstoff und Rauch zu reduzieren. Es verbessert die Kraftstoffeffizienz und fördert einen saubereren Betrieb unter unterschiedlichen Arbeitsbedingungen",
+        "Einfache Installation mit präziser Passform: Dieses Rasenmäher-Vergaser-Ersatzset enthält gut aufeinander abgestimmte Komponenten für eine unkomplizierte Reparatur. Es ist auf Kompatibilität mit gängigen Gartenmaschinen ausgelegt und lässt sich mit einfachen Werkzeugen in kürzester Zeit einfach installieren"
+      ],
+      "checked_at": "2026-11-18T16:20:37.223Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-18T16:20:37.223Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B0GDFCQM16",
+      "shipping_checked_at": "2026-11-18T16:20:37.223Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase92",
+      "archive_path": "output/phase92/product_checks_amazon_de.json",
+      "independent_evidence_url": null,
+      "independent_evidence_title": null,
+      "independent_evidence_checked_at": null,
+      "independent_evidence_scope": null,
+      "priority": 6,
+      "shipping_evidence_description": "Bezorgen in Nederland",
+      "listing_observed_at": "2026-11-18T16:20:37.223Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase92",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-18T16:20:37.223Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase92/product_checks_amazon_de.json",
+            "checked_at": "2026-11-18T16:20:37.223Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "Bezorgen in Nederland"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Carburateur C1Q-S257A (part number in title)"
+    },
+    {
+      "part_number": "11370802108",
+      "asin": "B0FD9JZ5T7",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "Rückstoß-Zugstarter, Rücklauf-Zugstarter, passend for STIHL, Kettensäge MS191T, MS192T, MS192TC, MS193T. Ersetzt OEM-Nr. 1137 080 2108 und 1137 080 2100 Seilzugstarter",
+      "brand": "JOVERI",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "11370802108",
+      "searched_part_number": "11370802108",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "Ausstattung: for Kettensäge MS191T MS192T MS192TC MS193T OEM-Nr. 1137 080 2108 1137 080 2100 Zuverlässiger Motorstart: Dieser Seilzugstarter sorgt für eine gleichmäßige und sanfte Motorzündung mit einer einfachen Zugbewegung. Er ermöglicht einen schnellen Start von Gartengeräten und stellt sicher, dass Ihre Geräte unter verschiedenen Außenbedingungen effizient einsatzbereit sind. Stabiler Rückstoß: Als Starter für Gartengeräte konzipiert, zeichnet sich das Gerät durch zuverlässige Seilspannung und -rückzug aus. Diese Konsistenz reduziert Durchhang und Verklemmen, erhöht die Startzuverlässigkeit und reduziert den Kraftaufwand beim wiederholten Ziehen. Komfortables Zugerlebnis: Der Seilzugstarter bietet kontrollierten Widerstand für eine einfachere Handhabung. Sein ergonomisches Design minim",
+      "bullets": [
+        "Ausstattung: for Kettensäge MS191T MS192T MS192TC MS193T",
+        "Zuverlässiger Motorstart: Dieser Seilzugstarter sorgt für eine gleichmäßige und sanfte Motorzündung mit einer einfachen Zugbewegung. Er ermöglicht einen schnellen Start von Gartengeräten und stellt sicher, dass Ihre Geräte unter verschiedenen Außenbedingungen effizient einsatzbereit sind.",
+        "Stabiler Rückstoß: Als Starter für Gartengeräte konzipiert, zeichnet sich das Gerät durch zuverlässige Seilspannung und -rückzug aus. Diese Konsistenz reduziert Durchhang und Verklemmen, erhöht die Startzuverlässigkeit und reduziert den Kraftaufwand beim wiederholten Ziehen.",
+        "Komfortables Zugerlebnis: Der Seilzugstarter bietet kontrollierten Widerstand für eine einfachere Handhabung. Sein ergonomisches Design minimiert die Belastung und ermöglicht einen reibungslosen Betrieb und eine bessere Kontrolle bei häufigem Einsatz von Gartengeräten.",
+        "Schnelle und einfache Installation: Diese Motorstart-Rücklaufeinheit passt auf Standardhalterungen und lässt sich mit einfachem Werkzeug installieren. Das Starterseilgehäuse ermöglicht einen schnellen Austausch und eine nahtlose Integration und hilft, die Startfunktion ohne komplexe Schritte wiederherzustellen."
+      ],
+      "checked_at": "2026-11-18T16:20:36.808Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "€3 bezorging 7 - 10 december. Gegevens | €3 bezorging 7 - 10 december. Gegevens | Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-18T16:20:36.808Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B0FD9JZ5T7",
+      "shipping_checked_at": "2026-11-18T16:20:36.808Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase92",
+      "archive_path": "output/phase92/product_checks_amazon_de.json",
+      "independent_evidence_url": null,
+      "independent_evidence_title": null,
+      "independent_evidence_checked_at": null,
+      "independent_evidence_scope": null,
+      "priority": 6,
+      "shipping_evidence_description": "€3 bezorging 7 - 10 december. Gegevens | €3 bezorging 7 - 10 december. Gegevens | Bezorgen in Nederland",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase92",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-18T16:20:36.808Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase92/product_checks_amazon_de.json",
+            "checked_at": "2026-11-18T16:20:36.808Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€3 bezorging 7 - 10 december. Gegevens | €3 bezorging 7 - 10 december. Gegevens | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "listing_observed_at": "2026-11-18T16:20:36.808Z",
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Ventilatorhuis met handstarter (part number in title)"
+    },
+    {
+      "part_number": "11370201203",
+      "asin": "B0H7J2G7DH",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "Stahlzylinder-Set, kompatibel mit Stihl MS192 MS192T MS192TC, Ersatz für Kolbenbaugruppe 1137 020 1203 für Kettensägenreparatur",
+      "brand": "Gettimore",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "11370201203",
+      "searched_part_number": "11370201203",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "Merkmal: *Kompatibilität:Diese Zylinderbaugruppe wurde speziell entwickelt, um die Teile von MS192 MS192T MS192TC MS192TZ Modellen zu ersetzen, eine und nahtlose Integration mit Ihrer Kettensäge. *Konstruktion: Hergestellt aus robusten Materialien, bietet diese Zylinderbaugruppe eine verbesserte Haltbarkeit und Langlebigkeit, die den anspruchsvollen Bedingungen des Außeneinsatzes standhält. *Verbesserte Leistung: Durch den Austausch des Zylinders können Sie die Leistung Ihrer Kettensäge wiederherstellen, was ein effizientes Schneiden und eine verbesserte Leistungsabgabe während des *Einfache Installation: Das unkomplizierte Design ermöglicht einen problemlosen Installationsprozess, sodass es sowohl für erfahrene Benutzer als auch für Anfänger zugänglich ist, das Teil ohne professionelle Hi",
+      "bullets": [
+        "[Spezielle Kompatibilität] Dieses Zylinder-Set ist für MS192T, MS192TC und MS192TZ Kettensägenmodelle zugeschnitten und gewährleistet eine präzise Passform für einen effektiven Betrieb.",
+        "Robuste Materialien: Hergestellt aus hochfesten Materialien, die die Haltbarkeit erhöhen, kann diese Baugruppe harte Bedingungen im Freien mit Leichtigkeit bewältigen.",
+        "[Verbesserte Schnittleistung] Durch den Austausch des Zylinders können Sie die Schnittleistung und die Gesamteffizienz Ihrer Kettensäge während des Gebrauchs erheblich verbessern.",
+        "Benutzerfreundliche Installation: Dieses Set wurde für eine einfache Installation entwickelt und ist sowohl für Anfänger als auch für erfahrene Benutzer gleichermaßen zugänglich, ohne Werkzeug.",
+        "[Strenge Konstruktionsstandards] Gebaut, um strengen technischen Standards zu entsprechen, sorgt dieses Ersatzteil für zuverlässigen Betrieb und gleichbleibende Leistung."
+      ],
+      "checked_at": "2026-11-18T16:20:30.876Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-18T16:20:30.876Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B0H7J2G7DH",
+      "shipping_checked_at": "2026-11-18T16:20:30.876Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase92",
+      "archive_path": "output/phase92/product_checks_amazon_de.json",
+      "independent_evidence_url": null,
+      "independent_evidence_title": null,
+      "independent_evidence_checked_at": null,
+      "independent_evidence_scope": null,
+      "priority": 6,
+      "shipping_evidence_description": "Bezorgen in Nederland",
+      "listing_observed_at": "2026-11-18T16:20:30.876Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase92",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-18T16:20:30.876Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase92/product_checks_amazon_de.json",
+            "checked_at": "2026-11-18T16:20:30.876Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "Bezorgen in Nederland"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Cilinder en zuiger 37 mm (part number in title)"
+    },
+    {
+      "part_number": "11370201203",
+      "asin": "B0CPHST5P9",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "(37 mm) Zylinder-Set, kompatibel mit Sti-hl MS192T MS 192T 1137 020 1203, 11370201203",
+      "brand": "Luxuypon",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "11370201203",
+      "searched_part_number": "11370201203",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "Ersatzzylinder-Set (37 mm), kompatibel mit Sti-hl MS192T MS 192T 1137 020 1203, 11370201203 Typ: Gartenwerkzeugteile Passend für: Sti-hl MS192T MS 192T Zylinderdurchmesser: 37 mm. Ersatzteil-Nr. Für: 1137 020 1203, 11370201203 Lieferumfang: 1 x Zylinder, 1 x Kolben, 1 x Stift, 2 x Ring, 2 x Sicherungsring.",
+      "bullets": [
+        "Passend für: Sti-hl MS192T MS 192T",
+        "Ersatzteil-Nr. Für: 1137 020 1203, 11370201203",
+        "Zylinderdurchmesser: 37 mm",
+        "Bitte überprüfen Sie die Bilder sorgfältig auf Kompatibilität vor dem Kauf",
+        "Nach Erhalt der Ware, wenn Sie Fragen haben, kontaktieren Sie uns bitte rechtzeitig. Wir werden Ihnen die zufriedenstellendste Antwort geben. Danke"
+      ],
+      "checked_at": "2026-11-18T16:20:30.610Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "€5 bezorging 2 - 18 december. Gegevens | €5 bezorging 2 - 18 december. Gegevens | Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-18T16:20:30.610Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B0CPHST5P9",
+      "shipping_checked_at": "2026-11-18T16:20:30.610Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase92",
+      "archive_path": "output/phase92/product_checks_amazon_de.json",
+      "independent_evidence_url": null,
+      "independent_evidence_title": null,
+      "independent_evidence_checked_at": null,
+      "independent_evidence_scope": null,
+      "priority": 6,
+      "shipping_evidence_description": "€5 bezorging 2 - 18 december. Gegevens | €5 bezorging 2 - 18 december. Gegevens | Bezorgen in Nederland",
+      "listing_observed_at": "2026-11-18T16:20:30.610Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase92",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-18T16:20:30.610Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase92/product_checks_amazon_de.json",
+            "checked_at": "2026-11-18T16:20:30.610Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€5 bezorging 2 - 18 december. Gegevens | €5 bezorging 2 - 18 december. Gegevens | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Cilinder en zuiger 37 mm (part number in title)"
+    },
+    {
+      "part_number": "11370201203",
+      "asin": "B0C65LKBP3",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "Ersatz-Zylinder-Set (37 mm) kompatibel mit Sti-hl MS192T MS 192T 1137 020 1203, 11370201203",
+      "brand": "Luxuypon",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "11370201203",
+      "searched_part_number": "11370201203",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "Ersatz-Zylinder-Set, 37 mm, kompatibel mit Sti-hl MS192T MS 192T 1137 020 1203, 11370201203 Typ: Gartenwerkzeug-Teile. Geeignet für: Sti-hl MS192T MS 192T. Zylinderdurchmesser: 37 mm. Ersatzteil-Nr. Für: 1137 020 1203, 11370201203 Lieferumfang: 1 x Zylinder, 1 x Kolben, 1 x Stift, 2 x Ring, 2 x Sicherungsring.",
+      "bullets": [
+        "Geeignet für: Sti-hl MS192T MS 192T",
+        "Ersatzteil-Nr. Für: 1137 020 1203, 11370201203",
+        "Zylinderdurchmesser: 37 mm",
+        "Bitte überprüfen Sie die Bilder sorgfältig auf Kompatibilität vor dem Kauf",
+        "Nach Erhalt der Ware, wenn Sie irgendwelche Fragen haben, kontaktieren Sie uns bitte rechtzeitig. Wir werden Ihnen die zufriedenstellendste Antwort geben. Danke"
+      ],
+      "checked_at": "2026-11-18T16:20:28.271Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "€6 bezorging 9 - 16 december. Gegevens | €6 bezorging 9 - 16 december. Gegevens | Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-18T16:20:28.271Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B0C65LKBP3",
+      "shipping_checked_at": "2026-11-18T16:20:28.271Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase92",
+      "archive_path": "output/phase92/product_checks_amazon_de.json",
+      "independent_evidence_url": null,
+      "independent_evidence_title": null,
+      "independent_evidence_checked_at": null,
+      "independent_evidence_scope": null,
+      "priority": 6,
+      "shipping_evidence_description": "€6 bezorging 9 - 16 december. Gegevens | €6 bezorging 9 - 16 december. Gegevens | Bezorgen in Nederland",
+      "listing_observed_at": "2026-11-18T16:20:28.271Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase92",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-18T16:20:28.271Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase92/product_checks_amazon_de.json",
+            "checked_at": "2026-11-18T16:20:28.271Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€6 bezorging 9 - 16 december. Gegevens | €6 bezorging 9 - 16 december. Gegevens | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Cilinder en zuiger 37 mm (part number in title)"
+    },
+    {
+      "part_number": "11374001306",
+      "asin": "B0GGHZL93P",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "Zündspule für MS193, MS193 T, MS193 TC, 1137 400 1306 – Ersatzteil für Motorsäge, passend für Stihl Modelle",
+      "brand": "URPIZY",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "11374001306",
+      "searched_part_number": "11374001306",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "Beschreibung: * und *Einfache Installation und *Perfekter Ersatz für die Zündspule *Für MS193, MS193 T, MS193 TC, 1137, 400, 1306. Lieferumfang: 1 x Zündspule Hinweis: 1. Wir stellen klare Bilder und, wo möglich, Maße zur Verfügung. Bitte prüfen Sie diese sorgfältig, um sicherzustellen, dass der Artikel Ihren Anfürderungen entspricht. 2. Bitte erlauben Sie aufgrund manueller Messung eine Abweichung von 0,5–1 Zoll (1 Zoll = 2,54 cm). 3. Dieser Bausatz enthält keine Anleitung. Wenn Sie wissen möchten, wie Sie ihn verwenden oder installieren, kontaktieren Sie uns bitte per E-Mail. Wir helfen Ihnen gerne weiter.",
+      "bullets": [
+        "【Einfache Installation】- Diese Zündspule ist für eine einfache Installation und einen problemlosen Austausch konzipiert.",
+        "【】- Hergestellt aus hochwertigen Materialien, ist diese Zündspule auf Langlebigkeit ausgelegt und bietet eine lang anhaltende Leistung.",
+        "【Perfekter Ersatz】- Diese Zündspule ist ein perfekter Ersatz für die MS193 MS193 T MS193 TC 1137 400 1306 und bietet das gleiche Leistungsniveau und die gleiche Kompatibilität.",
+        "【Verbesserte Leistung】- Mit dieser Zündspule können Sie eine verbesserte Motorleistung und eine zuverlässige Zündung sowie einen reibungslosen Betrieb Ihrer Elektrowerkzeuge erwarten.",
+        "【Lieferumfang】- Jeder Kauf beinhaltet 1 Zündspule und bietet Ihnen somit alles, was Sie für einen reibungslosen Austausch benötigen."
+      ],
+      "checked_at": "2026-11-18T16:20:21.038Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "€ 7,50 bezorging 5 - 22 december. Gegevens | € 7,50 bezorging 5 - 22 december. Gegevens | Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-18T16:20:21.038Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B0GGHZL93P",
+      "shipping_checked_at": "2026-11-18T16:20:21.038Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase92",
+      "archive_path": "output/phase92/product_checks_amazon_de.json",
+      "independent_evidence_url": null,
+      "independent_evidence_title": null,
+      "independent_evidence_checked_at": null,
+      "independent_evidence_scope": null,
+      "priority": 6,
+      "shipping_evidence_description": "€ 7,50 bezorging 5 - 22 december. Gegevens | € 7,50 bezorging 5 - 22 december. Gegevens | Bezorgen in Nederland",
+      "listing_observed_at": "2026-11-18T16:20:21.038Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase92",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-18T16:20:21.038Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase92/product_checks_amazon_de.json",
+            "checked_at": "2026-11-18T16:20:21.038Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€ 7,50 bezorging 5 - 22 december. Gegevens | € 7,50 bezorging 5 - 22 december. Gegevens | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Ontstekingsmodule (part number in title)"
+    },
+    {
+      "part_number": "11374001306",
+      "asin": "B0BXSZW61R",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "DAZZLEEX Kettensägen-Zündspule für STIHL MS193 MS193T MS193 TC 1137 400 1306",
+      "brand": "",
+      "brand_source": null,
+      "brand_evidence_status": "STORE_NAME_ONLY",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "11374001306",
+      "searched_part_number": "11374001306",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "",
+      "bullets": [],
+      "checked_at": "2026-11-18T16:20:19.967Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "€ 9,90 bezorging 7 - 23 december. Gegevens | € 9,90 bezorging 7 - 23 december. Gegevens | Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-18T16:20:19.967Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B0BXSZW61R",
+      "shipping_checked_at": "2026-11-18T16:20:19.967Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase92",
+      "archive_path": "output/phase92/product_checks_amazon_de.json",
+      "independent_evidence_url": null,
+      "independent_evidence_title": null,
+      "independent_evidence_checked_at": null,
+      "independent_evidence_scope": null,
+      "priority": 6,
+      "shipping_evidence_description": "€ 9,90 bezorging 7 - 23 december. Gegevens | € 9,90 bezorging 7 - 23 december. Gegevens | Bezorgen in Nederland",
+      "listing_observed_at": "2026-11-18T16:20:19.967Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase92",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-18T16:20:19.967Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase92/product_checks_amazon_de.json",
+            "checked_at": "2026-11-18T16:20:19.967Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€ 9,90 bezorging 7 - 23 december. Gegevens | € 9,90 bezorging 7 - 23 december. Gegevens | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Ontstekingsmodule (part number in title)"
+    },
+    {
+      "part_number": "11374001306",
+      "asin": "B0GVQ74YK7",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "For Stihl MS193C MS193T MS193TC Replaces 1137-400-1306 2-Stroke Chainsaw Part Ignition Coil",
+      "brand": "Generic",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "11374001306",
+      "searched_part_number": "11374001306",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "Fits: for Stihl MS193C MS193T MS193TC; Please check the pictures for compatibility before ordering it.",
+      "bullets": [
+        "New high quality replacement Ignition Coil;",
+        "Fits: for Stihl MS193C MS193T MS193TC;",
+        "Replaces for Stihl 1137-400-1306;"
+      ],
+      "checked_at": "2026-11-18T16:20:17.889Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "€ 9,70 bezorging 3 - 19 december. Gegevens | € 9,70 bezorging 3 - 19 december. Gegevens | Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-18T16:20:17.889Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B0GVQ74YK7",
+      "shipping_checked_at": "2026-11-18T16:20:17.889Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase92",
+      "archive_path": "output/phase92/product_checks_amazon_de.json",
+      "independent_evidence_url": null,
+      "independent_evidence_title": null,
+      "independent_evidence_checked_at": null,
+      "independent_evidence_scope": null,
+      "priority": 6,
+      "shipping_evidence_description": "€ 9,70 bezorging 3 - 19 december. Gegevens | € 9,70 bezorging 3 - 19 december. Gegevens | Bezorgen in Nederland",
+      "listing_observed_at": "2026-11-18T16:20:17.889Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase92",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-18T16:20:17.889Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase92/product_checks_amazon_de.json",
+            "checked_at": "2026-11-18T16:20:17.889Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€ 9,70 bezorging 3 - 19 december. Gegevens | € 9,70 bezorging 3 - 19 december. Gegevens | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Ontstekingsmodule (part number in title)"
+    },
+    {
+      "part_number": "11374001306",
+      "asin": "B0DPGX5DN7",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "Zündspulenmodul mit Zündkerze 1137 400 1305, 1137 400 1306 für Stihl Kettensäge MS193 MS193T MS193TC",
+      "brand": "Hujago",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "11374001306",
+      "searched_part_number": "11374001306",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "Hinweis: Nicht kompatibel mit 1137 1305 B. 1. Ersatzteilnummer: 1137 400 1305 1137 400 1306 Für Stihl Kettensäge: MS193 MS193 T MS193 TC. Im Lieferumfang enthalten: 1 x Zündspulenmodul. 1 x Zündkerze.",
+      "bullets": [
+        "Austauschteilnummer 1137 400 1305 1137 400 1306",
+        "Hinweis: Nicht kompatibel mit 1137 1305 B. 1.",
+        "Für Stihl Kettensäge: MS193, MS193T, MS193TC",
+        "Lieferumfang: 1 x Zündspulenmodul, 1 x Zündkerze."
+      ],
+      "checked_at": "2026-11-18T16:20:17.159Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "€ 7,74 bezorging 27 november - 14 december. Gegevens | € 7,74 bezorging 27 november - 14 december. Gegevens | Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-18T16:20:17.159Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B0DPGX5DN7",
+      "shipping_checked_at": "2026-11-18T16:20:17.159Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase92",
+      "archive_path": "output/phase92/product_checks_amazon_de.json",
+      "independent_evidence_url": null,
+      "independent_evidence_title": null,
+      "independent_evidence_checked_at": null,
+      "independent_evidence_scope": null,
+      "priority": 6,
+      "shipping_evidence_description": "€ 7,74 bezorging 27 november - 14 december. Gegevens | € 7,74 bezorging 27 november - 14 december. Gegevens | Bezorgen in Nederland",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase92",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-18T16:20:17.159Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase92/product_checks_amazon_de.json",
+            "checked_at": "2026-11-18T16:20:17.159Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€ 7,74 bezorging 27 november - 14 december. Gegevens | € 7,74 bezorging 27 november - 14 december. Gegevens | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "listing_observed_at": "2026-11-18T16:20:17.159Z",
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Ontstekingsmodule (part number in title)"
+    },
+    {
+      "part_number": "11374001306",
+      "asin": "B0GHR9FJP9",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "Zündspule kompatibel für sti-hl MS193 MS193 T MS193 TC Kettensägen, Modell 1137 400 1306 Outdoor-Power-Ausrüstungsteil für zuverlässigen Motorstart",
+      "brand": "Generisch",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "11374001306",
+      "searched_part_number": "11374001306",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "Beschreibung: - und Einfache Installation und Ein perfekter Ersatzteil. *ForMS193 MS193 T MS193 TC 1137 400 1306 Im Lieferumfang enthalten: 1 x Zündspule.",
+      "bullets": [
+        "【Einfache Installation und 】Diese Zündspule ist für eine einfache Installation konzipiert und bietet eine hohe und langlebige Leistung.",
+        "Perfekter Aftermarket-Ersatz: Es dient als perfekter Aftermarket-Ersatz für MS193, MS193 T, MS193 TC, und die spezifische Teilenummer 1137 400",
+        "【Gewährleistet eine effiziente Zündung】Mit der zuverlässigen Zündspule wird Ihre Ausrüstung konsequent eine effiziente Zündung erleben und einen reibungslosen Betrieb bieten.",
+        "Verbesserte Leistung und Zuverlässigkeit: Diese Zündspule wurde entwickelt, um eine verbesserte Leistung und mehr Zuverlässigkeit zu bieten, sodass Ihre Ausrüstung optimal funktioniert.",
+        "Lieferumfang: Sie erhalten 1 Zündspule, die Ihnen alle notwendigen Komponenten bietet, um Ihre Ausrüstung der MS193-Serie effizient in Betrieb zu nehmen."
+      ],
+      "checked_at": "2026-11-18T16:20:15.340Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "€14 bezorging 7 - 14 december. Gegevens | €14 bezorging 7 - 14 december. Gegevens | Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-18T16:20:15.340Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B0GHR9FJP9",
+      "shipping_checked_at": "2026-11-18T16:20:15.340Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase92",
+      "archive_path": "output/phase92/product_checks_amazon_de.json",
+      "independent_evidence_url": null,
+      "independent_evidence_title": null,
+      "independent_evidence_checked_at": null,
+      "independent_evidence_scope": null,
+      "priority": 6,
+      "shipping_evidence_description": "€14 bezorging 7 - 14 december. Gegevens | €14 bezorging 7 - 14 december. Gegevens | Bezorgen in Nederland",
+      "listing_observed_at": "2026-11-18T16:20:15.340Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase92",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-18T16:20:15.340Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase92/product_checks_amazon_de.json",
+            "checked_at": "2026-11-18T16:20:15.340Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€14 bezorging 7 - 14 december. Gegevens | €14 bezorging 7 - 14 december. Gegevens | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Ontstekingsmodule (part number in title)"
+    },
+    {
+      "part_number": "41441904014",
+      "asin": "B0G64FBKY8",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "QOXEZY Rückspulstarter für Stihl FS 70C-E & FS 70RC-E, Easy2Start Technologie, Teil 4144-190-4014",
+      "brand": "QOXEZY",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "41441904014",
+      "searched_part_number": "41441904014",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "Merkmal: *Kompatibilität: Diese Rückspulstarter-Baugruppe wurde speziell für die Modelle FS 70C-E und FS 70RC-E entwickelt, eine perfekte Übereinstimmung für einen nahtlosen Betrieb. * Einfacher Startmechanismus: Mit der ERGO for for Easy2start-Technologie vereinfacht diese Starter-Baugruppe den Startprozess und macht sie für Benutzer aller Erfahrungsstufen zugänglicher. *Konstruktion: Hergestellt aus robusten Materialien, ist diese Baugruppe gebaut, um den Strapazen des Außeneinsatzes standzuhalten und bietet Langlebigkeit und Zuverlässigkeit bei verschiedenen Aufgaben. * Teilenummern-Überprüfung: Identifiziert durch Teilenummer 4144-190-4014,41441904014,4144 190 4014, ermöglicht dieses Produkt einen einfachen Austausch und Kompatibilitätsprüfungen und optimiert Ihren Wartungsprozess. *Ef",
+      "bullets": [
+        "[Kompatibilität mit FS70C-E und FS70RC-E] Diese Rückspulstarter-Baugruppe wurde speziell für die Modelle FS 70C E und FS 70RC E entwickelt, ein nahtloser Betrieb für Ihre Gartengeräte.",
+        "Benutzerfreundlicher Startmechanismus: Entwickelt mit fortschrittlicher Technologie, vereinfacht diese Montage den Startprozess und macht sie für Benutzer aller Erfahrungsstufen zugänglich.",
+        "Konstruktion: Hergestellt aus robusten Materialien, ist diese Starter-Baugruppe gebaut, um den Herausforderungen des Außeneinsatzes standzuhalten und bietet Zuverlässigkeit für verschiedene Gartenaufgaben.",
+        "Überprüfung der Teilenummern: Überprüfen Sie einfach die Kompatibilität mit den Teilenummern 4144, 190, 40144, 41441904014 und 4144, 190, 40144, optimiert Ihren Wartungs- und Austauschprozess.",
+        "[Verbesserte Leistung] Entwickelt, um die Leistung Ihrer Ausrüstung zu optimieren, trägt diese Starter-Baugruppe zu einem reibungslosen Betrieb und einer verbesserten Effizienz bei Landschaftsbauprojekten bei."
+      ],
+      "checked_at": "2026-11-18T16:20:14.793Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "€ 8,99 bezorging 2 - 18 december. Gegevens | € 8,99 bezorging 2 - 18 december. Gegevens | Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-18T16:20:14.793Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B0G64FBKY8",
+      "shipping_checked_at": "2026-11-18T16:20:14.793Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase92",
+      "archive_path": "output/phase92/product_checks_amazon_de.json",
+      "independent_evidence_url": null,
+      "independent_evidence_title": null,
+      "independent_evidence_checked_at": null,
+      "independent_evidence_scope": null,
+      "priority": 6,
+      "shipping_evidence_description": "€ 8,99 bezorging 2 - 18 december. Gegevens | € 8,99 bezorging 2 - 18 december. Gegevens | Bezorgen in Nederland",
+      "listing_observed_at": "2026-11-18T16:20:14.793Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase92",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-18T16:20:14.793Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase92/product_checks_amazon_de.json",
+            "checked_at": "2026-11-18T16:20:14.793Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€ 8,99 bezorging 2 - 18 december. Gegevens | € 8,99 bezorging 2 - 18 december. Gegevens | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Handstarter (part number in title)"
+    },
+    {
+      "part_number": "42441900305",
+      "asin": "B0HKWBRGQ9",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "Ersetzt Teil 4244-190-0305 für Zweitaakt-Motoren",
+      "brand": "zeroupshop",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "42441900305",
+      "searched_part_number": "42441900305",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "Eigenschaften: *Präzise Kompatibilität: Der 4244 190 0305 Rückstoßstarter ist perfekt für die Modelle BR350, BR430, BR450 Zweitaktmaschinen sowie BR600 und BR700 Rucksackgebläse ausgelegt, für sorgen für eine nahtlose Integration mit Ihrer Ausrüstung. * Materialien: Hergestellt aus hochfesten Materialien, einschließlich einer robusten Rückholfeder und verstärkt für geflochtene Zugschnur, ist dieser Starter so gebaut, dass für er rauen Außenbedingungen und häufigem Gebrauch standhält und Langlebigkeit und konstante Leistung . * Glattere Starts: Der Rückstoßstarter erleichtert einfache Starten Ihrer Zweitaktgeräte ohne Verrutschen oder für freilauf, was ihn zu einer ausgezeichneten für Wahl für umfangreiche Laubräumaufgaben und die Verbesserung Ihrer Bedienung machtonal Effizienz. * Einfache",
+      "bullets": [
+        "Exakte Passform: Dieser Rückzugstarter (Teilenummer 4244 190 0305) wurde speziell für die Modelle BR350, BR430, BR450, BR600 und BR700 entwickelt. für er garantiert eine nahtlose Integration und ersetzt Ihr defektes Originalteil ohne Anpassungen.",
+        "für robuste Materialien: Gefertigt aus hochfestem Kunststoff mit einer verstärkten Zugfeder und einem geflochtenen Reißseil. Diese Komponenten sind darauf ausgelegt, harten Witterungsbedingungen und intensiver Nutzung im Gartenbau standzuhalten.",
+        "Verbesserter Startkomfort: Der optimierte Mechanismus ermöglicht ein leichtes und sicheres Starten Ihrer Zweitakt-Geräte. für er verhindert effektiv Durchrutschen oder für freilauf, was Ihre Arbeitsabläufe beim Laubblasen deutlich effizienter macht.",
+        "Einfache Installation: Konzipiert als direkter Ersatz für beschädigte Anlasser. Die Montage ist unkompliziert und behebt typische Probleme wie schwache Rückzugskraft, schwieriges Starten oder störende Betriebsgeräusche im Inneren des Geräts.",
+        "Umfangreicher Lieferumfang: Paket enthält 1x hochwertigen Rückzugstarter in Schwarz/ für weiß. Bitte beachten Sie, dass Farbabweichungen durch Monitoreinstellungen möglich sind und minimale Maßtoleranzen durch manuelle Fertigung auftreten können."
+      ],
+      "checked_at": "2026-11-18T16:20:11.895Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "€ 5,63 bezorging 18 - 28 december. Gegevens | € 5,63 bezorging 18 - 28 december. Gegevens | Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-18T16:20:11.895Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B0HKWBRGQ9",
+      "shipping_checked_at": "2026-11-18T16:20:11.895Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase92",
+      "archive_path": "output/phase92/product_checks_amazon_de.json",
+      "independent_evidence_url": null,
+      "independent_evidence_title": null,
+      "independent_evidence_checked_at": null,
+      "independent_evidence_scope": null,
+      "priority": 6,
+      "shipping_evidence_description": "€ 5,63 bezorging 18 - 28 december. Gegevens | € 5,63 bezorging 18 - 28 december. Gegevens | Bezorgen in Nederland",
+      "listing_observed_at": "2026-11-18T16:20:11.895Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase92",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-18T16:20:11.895Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase92/product_checks_amazon_de.json",
+            "checked_at": "2026-11-18T16:20:11.895Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€ 5,63 bezorging 18 - 28 december. Gegevens | € 5,63 bezorging 18 - 28 december. Gegevens | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Starterdeksel met handstarter (part number in title)"
+    },
+    {
+      "part_number": "42441900305",
+      "asin": "B0HB6Z5C4W",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "Rücklaufstarter 42441900305 für BR350 BR430 Laubbläser",
+      "brand": "Sawhamale",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "42441900305",
+      "searched_part_number": "42441900305",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "Eigenschaften: *Präzise Kompatibilität: Der 4244 190 0305 Rückstoßstarter ist perfekt für die Modelle BR350, BR430, BR450 Zweitaktmaschinen sowie BR600 und BR700 Rucksackgebläse ausgelegt, für sorgen für eine nahtlose Integration mit Ihrer Ausrüstung. * Materialien: Hergestellt aus hochfesten Materialien, einschließlich einer robusten Rückholfeder und verstärkt für geflochtene Zugschnur, ist dieser Starter so gebaut, dass er rauen Außenbedingungen und häufigem Gebrauch standhält und Langlebigkeit und konstante Leistung garantiert. * Glattere Starts: Der Rückstoßstarter erleichtert das einfache Starten Ihrer Zweitaktgeräte ohne Verrutschen oder Freilauf, was ihn zu einer ausgezeichneten für Wahl für umfangreiche Laubräumaufgaben und die Verbesserung Ihrer Bedienung machtonal Effizienz. * Ei",
+      "bullets": [
+        "Perfekte Kompatibilität: Dieser Rücklaufstarter (Teilenummer 42441900305) passt exakt auf Laubbläser Modelle BR350, BR430, BR450 sowie BR600 und BR700. Er gewährleistet eine nahtlose Integration und ersetzt beschädigte ohne Anpassungsprobleme.",
+        "Verstärkte Materialien: Gefertigt aus hochfestem Kunststoff mit einer robusten Rückholfeder und einem verstärkten, geflochtenen Zugseil. Diese Konstruktion widersteht harten Außeneinsätzen und häufiger Nutzung, was eine lange garantiert.",
+        "Zuverlässiger Startvorgang: Der Seilzugstarter ermöglicht ein müheloses Anwerfen Ihrer 2-Takt-Geräte ohne Durchrutschen oder Freilauf. für ideal für umfangreiche Laubarbeiten, da er die Betriebseffizienz deutlich steigert und Startschwierigkeiten beseitigt.",
+        "Einfache Installation: Designed als direkter Ersatz für defekte Anlasser. Beheben Sie Probleme wie schwache Rückholkraft, schweres Starten oder interne Geräusche selbst. Kein spezielles Werkzeug erforderlich, perfekt für Heimwerker und Profis.",
+        "Umfangreiche für anwendung: Neben Laubbläsern auch kompatibel mit Freischneidern, Heckenscheren, Motorsägen und Betontrennsägen. Ein unverzichtbares Ersatzteil für die Wartung Ihrer gesamten Garten-Elektrowerkzeug-Flotte."
+      ],
+      "checked_at": "2026-11-18T16:20:11.463Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "€ 5,68 bezorging 27 november - 14 december. Gegevens | € 5,68 bezorging 27 november - 14 december. Gegevens | Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-18T16:20:11.463Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B0HB6Z5C4W",
+      "shipping_checked_at": "2026-11-18T16:20:11.463Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase92",
+      "archive_path": "output/phase92/product_checks_amazon_de.json",
+      "independent_evidence_url": null,
+      "independent_evidence_title": null,
+      "independent_evidence_checked_at": null,
+      "independent_evidence_scope": null,
+      "priority": 6,
+      "shipping_evidence_description": "€ 5,68 bezorging 27 november - 14 december. Gegevens | € 5,68 bezorging 27 november - 14 december. Gegevens | Bezorgen in Nederland",
+      "listing_observed_at": "2026-11-18T16:20:11.463Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase92",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-18T16:20:11.463Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase92/product_checks_amazon_de.json",
+            "checked_at": "2026-11-18T16:20:11.463Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€ 5,68 bezorging 27 november - 14 december. Gegevens | € 5,68 bezorging 27 november - 14 december. Gegevens | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Starterdeksel met handstarter (part number in title)"
+    },
+    {
+      "part_number": "42441900305",
+      "asin": "B0HKWQB4VD",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "Seilzugstarter Ersatzteil 42441900305 Robustes Design",
+      "brand": "zeroupshop",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "42441900305",
+      "searched_part_number": "42441900305",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "Eigenschaften: *Präzise Kompatibilität: Der 4244 190 0305 Rückstoßstarter ist perfekt für die Modelle BR350, BR430, BR450 Zweitaktmaschinen sowie BR600 und BR700 Rucksackgebläse ausgelegt, für sorgen für eine nahtlose Integration mit Ihrer Ausrüstung. * Materialien: Hergestellt aus hochfesten Materialien, einschließlich einer robusten Rückholfeder und verstärkt für geflochtene Zugschnur, ist dieser Starter so gebaut, dass für er rauen Außenbedingungen und häufigem Gebrauch standhält und Langlebigkeit und konstante Leistung . * Glattere Starts: Der Rückstoßstarter erleichtert einfache Starten Ihrer Zweitaktgeräte ohne Verrutschen oder für freilauf, was ihn zu einer ausgezeichneten für Wahl für umfangreiche Laubräumaufgaben und die Verbesserung Ihrer Bedienung machtonal Effizienz. * Einfache",
+      "bullets": [
+        "Perfekte Passform: Dieser Rücklaufstarter (Teilenummer 4244 190 0305) wurde speziell für die Modelle BR350, BR430, BR450 sowie die Rucksackgebläse BR600 und BR700 entwickelt, um eine nahtlose Integration und sofortige Einsatzbereitschaft zu gewährleisten.",
+        "für robuste Materialien: Gefertigt aus hochfestem Kunststoff mit einer verstärkten Rückholfeder und einem geflochtenen Zugseil, widersteht dieser Anlasser harten Außenbedingungen und häufigem Gebrauch für eine lange .",
+        "Leichter und Sicherer Start: Der Mechanismus ermöglicht ein müheloses Anziehen ohne Durchrutschen oder für freilauf. für ideal für umfangreiche Laubreinigungsarbeiten, da für er die operative Effizienz Ihrer Geräte spürbar steigert.",
+        "Einfache Installation: Konzipiert als direkter Ersatz für beschädigte Starterkomponenten. Beheben Sie Probleme wie schwache Rückholkraft, schwieriges Starten oder interne Geräusche ohne spezielles Werkzeug.",
+        "Umfangreiche Kompatibilität: Dient als zuverlässige Alternative zu den Originalteilen 42441900305 und 4244-190-0305. Bitte überprüfen Sie vor der Bestellung Ihre Modellnummer, um die richtige Kompatibilität für Ihr Gartengerät sicherzustellen."
+      ],
+      "checked_at": "2026-11-18T16:20:09.729Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "€ 5,63 bezorging 18 - 28 december. Gegevens | € 5,63 bezorging 18 - 28 december. Gegevens | Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-18T16:20:09.729Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B0HKWQB4VD",
+      "shipping_checked_at": "2026-11-18T16:20:09.729Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase92",
+      "archive_path": "output/phase92/product_checks_amazon_de.json",
+      "independent_evidence_url": null,
+      "independent_evidence_title": null,
+      "independent_evidence_checked_at": null,
+      "independent_evidence_scope": null,
+      "priority": 6,
+      "shipping_evidence_description": "€ 5,63 bezorging 18 - 28 december. Gegevens | € 5,63 bezorging 18 - 28 december. Gegevens | Bezorgen in Nederland",
+      "listing_observed_at": "2026-11-18T16:20:09.729Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase92",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-18T16:20:09.729Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase92/product_checks_amazon_de.json",
+            "checked_at": "2026-11-18T16:20:09.729Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€ 5,63 bezorging 18 - 28 december. Gegevens | € 5,63 bezorging 18 - 28 december. Gegevens | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Starterdeksel met handstarter (part number in title)"
+    },
+    {
+      "part_number": "11470292300",
+      "asin": "B0HPKR4R7P",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "Zylinderkopfdichtung Metall für Stihl MS500i Kettensäge Ersatzteil 1147 029 2300 Dichtung Zylinder Kopf Passgenau Robust Langlebig Motor Abdichtung Wartung Zubehör 1 Stück",
+      "brand": "Moliuoly",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "11470292300",
+      "searched_part_number": "11470292300",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "Van het merk Neuheiten Neuheiten Neuheiten Neuheiten",
+      "bullets": [
+        "PRÄZISE PASSFORM: Ersetzt OEM 1147 029 2300 für MS500i Kettensägen und gewährleistet eine dichte Verbindung ohne Leckagen",
+        "LANGLEBIGES METALL: Robuste Zylinderkopfdichtung aus hochwertigem Metall widersteht hohen Temperaturen und starkem Verschleiß",
+        "OPTIMIERTE LEISTUNG: Stellt die volle Motorkraft Ihrer Säge wieder her und sorgt für effizientes Arbeiten unter hoher Last",
+        "SCHNELLE MONTAGE: Einfacher Austausch der Dichtung minimiert Ausfallzeiten damit Sie Ihre Schnittarbeiten sofort fortsetzen",
+        "UMFASSENDE KOMPATIBILITät: Unverzichtbares Ersatzteil für Wartungsarbeiten an MS500i Modellen zur Instandhaltung Ihres Geräts"
+      ],
+      "checked_at": "2026-11-18T16:20:08.910Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "€ 18,80 bezorging 8 - 15 december. Gegevens | € 18,80 bezorging 8 - 15 december. Gegevens | Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-18T16:20:08.910Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B0HPKR4R7P",
+      "shipping_checked_at": "2026-11-18T16:20:08.910Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase92",
+      "archive_path": "output/phase92/product_checks_amazon_de.json",
+      "independent_evidence_url": null,
+      "independent_evidence_title": null,
+      "independent_evidence_checked_at": null,
+      "independent_evidence_scope": null,
+      "priority": 6,
+      "shipping_evidence_description": "€ 18,80 bezorging 8 - 15 december. Gegevens | € 18,80 bezorging 8 - 15 december. Gegevens | Bezorgen in Nederland",
+      "listing_observed_at": "2026-11-18T16:20:08.910Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase92",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-18T16:20:08.910Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase92/product_checks_amazon_de.json",
+            "checked_at": "2026-11-18T16:20:08.910Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€ 18,80 bezorging 8 - 15 december. Gegevens | € 18,80 bezorging 8 - 15 december. Gegevens | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Cilinderpakking (part number in title)"
+    }
+  ]
+}

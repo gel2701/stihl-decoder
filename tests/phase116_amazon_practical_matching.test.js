@@ -241,14 +241,17 @@ test('Phase 116: a known historical mismatch stays blocked', () => {
   assert.ok(result.reasons.some(reason => reason.startsWith('HISTORICAL_MISMATCH')), result.reasons.join('; '));
 });
 
-test('Phase 116: an unknown shipping destination still blocks', () => {
+test('Phase 116 & Wave 10T: an unknown local destination uses LOCAL_MARKETPLACE_DEFAULT; an explicit refusal still blocks', () => {
   const result = evaluateAmazonCandidate({
     candidate: listingCandidate({ delivery_destination_context: null, delivery_evidence: 'GRATIS bezorging donderdag' }),
     env: ENV,
     now: NOW
   });
-  assert.equal(result.status, AMAZON_QUEUE_STATUSES.NEEDS_EVIDENCE);
-  assert.ok(result.reasons.includes('NL_DESTINATION_NOT_EVIDENCED'), result.reasons.join('; '));
+  assert.equal(result.status, AMAZON_QUEUE_STATUSES.READY_FOR_ACTIVATION, result.reasons.join('; '));
+  assert.equal(result.offer.delivery_basis_nl, 'LOCAL_MARKETPLACE_DEFAULT');
+  assert.equal(result.offer.local_marketplace_default_nl, true);
+  assert.equal(result.offer.ships_to_nl, null, 'the local default never invents a recorded NL proof');
+  assert.equal(result.offer.shipping_checked_at, null, 'the local default never invents a check date');
 
   const deUnknown = evaluateAmazonCandidate({
     candidate: listingCandidate({
@@ -262,7 +265,34 @@ test('Phase 116: an unknown shipping destination still blocks', () => {
     env: ENV,
     now: NOW
   });
-  assert.equal(deUnknown.status, AMAZON_QUEUE_STATUSES.NEEDS_EVIDENCE);
+  assert.equal(deUnknown.status, AMAZON_QUEUE_STATUSES.READY_FOR_ACTIVATION, deUnknown.reasons.join('; '));
+  assert.equal(deUnknown.offer.delivery_basis_de, 'LOCAL_MARKETPLACE_DEFAULT');
+  assert.equal(deUnknown.offer.ships_to_de, null);
+  assert.equal(deUnknown.offer.shipping_status_de, null);
+
+  const refusedNl = evaluateAmazonCandidate({
+    candidate: listingCandidate({ cannotShipNl: true, delivery_destination_context: null }),
+    env: ENV,
+    now: NOW
+  });
+  assert.equal(refusedNl.status, AMAZON_QUEUE_STATUSES.NEEDS_EVIDENCE);
+  assert.ok(refusedNl.reasons.includes('NL_DELIVERY_REFUSED_FLAG'), refusedNl.reasons.join('; '));
+
+  const refusedDe = evaluateAmazonCandidate({
+    candidate: listingCandidate({
+      marketplace: 'amazon.de',
+      ships_to_de: false,
+      shipping_status_de: 'DOES_NOT_SHIP_TO_DE',
+      delivery_destination_context: null,
+      delivery_evidence: null,
+      delivery_status: 'UNKNOWN',
+      ships_to_nl: null
+    }),
+    env: ENV,
+    now: NOW
+  });
+  assert.equal(refusedDe.status, AMAZON_QUEUE_STATUSES.NEEDS_EVIDENCE);
+  assert.ok(refusedDe.reasons.includes('DE_DELIVERY_REFUSED_FLAG'), refusedDe.reasons.join('; '));
 });
 
 test('Phase 116: an existing ACTIVE offer is kept, never re-opened', () => {

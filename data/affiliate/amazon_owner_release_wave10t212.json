@@ -1,0 +1,1283 @@
+{
+  "schema_version": "1.0.0",
+  "phase": "WAVE10T",
+  "approval_id": "WAVE10T-OWNER-RELEASE-2026-12-27-R212",
+  "released_by": "Wave 10T — Amazon Mass Activation & German Delivery Recovery",
+  "released_at": "2026-12-27T12:36:36.262Z",
+  "instruction": "Bounded owner release of max 15 candidates from the full evidence archive under the owner policy Amazon Local Delivery First (LOCAL_MARKETPLACE_DEFAULT). Every candidate is re-evaluated by the central evaluateAmazonCandidate() and runReleasedActivation() at apply time; full archive source fields are preserved.",
+  "policy": "AMAZON_LOCAL_DELIVERY_FIRST_LOCAL_MARKETPLACE_DEFAULT",
+  "delivery_policy_version": "WAVE10T-LOCAL-MARKETPLACE-FIRST-2026-12-27",
+  "evidence_rules_version": "PHASE116-2026-12-14",
+  "matching_policy_version": "WAVE10R-PRACTICAL-MATCHING-V2",
+  "max_candidates": 15,
+  "selection_summary": {
+    "candidates": 15,
+    "categories": {
+      "EXTRA_OFFER": 15
+    }
+  },
+  "candidates": [
+    {
+      "part_number": "59108930801",
+      "asin": "B0GJ1367QD",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "EMSea Kettensägen-Schwungradabzieher 8 Mm Spezialwerkzeug 5910-893-0801 Kompatibel mit Stihl TS400 SR200 SH86 MS390 MS310",
+      "brand": "EMSea",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "59108930801",
+      "searched_part_number": "59108930801",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "",
+      "bullets": [],
+      "checked_at": "2026-11-16T23:02:31.991Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "€ 6,99 bezorging zaterdag, 21 november Of snelste bezorging morgen, 18 november | € 6,99 bezorging zaterdag, 21 november Of snelste bezorging morgen, 18 november | Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-16T23:02:31.991Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B0GJ1367QD",
+      "shipping_checked_at": "2026-11-16T23:02:31.991Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase89",
+      "archive_path": "output/phase89/product_checks_amazon_de.json",
+      "independent_evidence_url": "https://www.gardenhirespares.co.uk/2841-stihl-ts400-flywheel-puller.html",
+      "independent_evidence_title": "GHS_STIHL_PRIMARY",
+      "independent_evidence_checked_at": "2026-10-30T21:03:29.369Z",
+      "independent_evidence_scope": "PART_ONLY",
+      "priority": 6,
+      "shipping_evidence_description": "€ 6,99 bezorging zaterdag, 21 november Of snelste bezorging morgen, 18 november | € 6,99 bezorging zaterdag, 21 november Of snelste bezorging morgen, 18 november | Bezorgen in Nederland",
+      "listing_observed_at": "2026-11-16T23:02:31.991Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase89",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-16T23:02:31.991Z"
+        },
+        "fields": [
+          {
+            "field": "product_title",
+            "source": "ARCHIVE_ASIN_OBSERVATION",
+            "archive": "output/phase89/product_checks_amazon_de.json",
+            "checked_at": "2026-11-16T23:02:31.991Z",
+            "reason": "SAME_ASIN_TITLE_NAMES_EXACT_PART_NUMBER"
+          },
+          {
+            "field": "brand",
+            "source": "ARCHIVE_BYLINE",
+            "archive": "output/phase89/product_checks_amazon_de.json",
+            "checked_at": "2026-11-16T23:02:31.991Z",
+            "value": "EMSea",
+            "snippet": null
+          },
+          {
+            "field": "ships_to_nl",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase89/product_checks_amazon_de.json",
+            "checked_at": "2026-11-16T23:02:31.991Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€ 6,99 bezorging zaterdag, 21 november Of snelste bezorging morgen, 18 november | € 6,99 bezorging zaterdag, 21 november Of snelste bezorging morgen, 18 november | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Vliegwieltrekker (part number in title)"
+    },
+    {
+      "part_number": "41400201203",
+      "asin": "B0CP5LQGPQ",
+      "marketplace": "amazon.nl",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "ICOOYO Cilinderzuigerset voor Stihl FS38 2-Mix FS55 2-Mix FS55R 2-Mix 4140 020 1203",
+      "brand": "ICOOYO",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "41400201203",
+      "searched_part_number": "41400201203",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "",
+      "bullets": [],
+      "checked_at": "2026-11-16T23:02:13.119Z",
+      "delivery_status": "UNKNOWN",
+      "delivery_evidence": null,
+      "delivery_reason": "NO_DELIVERY_FACT",
+      "delivery_destination_context": null,
+      "delivery_evidence_date": "2026-11-16T13:17:45.969Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": null,
+      "ships_to_de": null,
+      "shipping_evidence_url": null,
+      "shipping_checked_at": null,
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase89",
+      "archive_path": "output/phase89/product_checks_amazon_de.json",
+      "independent_evidence_url": null,
+      "independent_evidence_title": null,
+      "independent_evidence_checked_at": null,
+      "independent_evidence_scope": null,
+      "priority": 6,
+      "listing_observed_at": "2026-11-16T23:02:13.119Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase89",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-16T23:02:13.119Z"
+        },
+        "fields": [
+          {
+            "field": "product_title",
+            "source": "ARCHIVE_ASIN_OBSERVATION",
+            "archive": "output/phase89/product_checks_amazon_de.json",
+            "checked_at": "2026-11-16T23:02:13.119Z",
+            "reason": "SAME_ASIN_TITLE_NAMES_EXACT_PART_NUMBER"
+          },
+          {
+            "field": "brand",
+            "source": "ARCHIVE_BYLINE",
+            "archive": "output/phase89/product_checks_amazon_de.json",
+            "checked_at": "2026-11-16T23:02:13.119Z",
+            "value": "ICOOYO",
+            "snippet": null
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Cilinder en zuiger 34 mm (part number in title)"
+    },
+    {
+      "part_number": "41341900601",
+      "asin": "B0GT1CFRT9",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "cyclingcolors feder starterfeder rückholfeder Rasenmäher Traktor Freischneider kompatibel mit Stihl FS120, 200, 250, 300, 350, 400, 450, 480 4134 190 0601",
+      "brand": "cyclingcolors",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "41341900601",
+      "searched_part_number": "41341900601",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "",
+      "bullets": [],
+      "checked_at": "2026-11-16T23:02:05.133Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "€ 4,95 bezorging 11 - 30 december. Bestel binnen 6 u 57 m. Gegevens | € 4,95 bezorging 11 - 30 december. Bestel binnen 6 u 57 m. Gegevens | Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-16T23:02:05.133Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B0GT1CFRT9",
+      "shipping_checked_at": "2026-11-16T23:02:05.133Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase89",
+      "archive_path": "output/phase89/product_checks_amazon_de.json",
+      "independent_evidence_url": "https://www.gardenhirespares.co.uk/2593-stihl-fs300-fs350-fs400-fs450-recoil-starter-spring.html",
+      "independent_evidence_title": "GHS_STIHL_PRIMARY",
+      "independent_evidence_checked_at": "2026-10-30T21:03:29.888Z",
+      "independent_evidence_scope": "PART_ONLY",
+      "priority": 6,
+      "shipping_evidence_description": "€ 4,95 bezorging 11 - 30 december. Bestel binnen 6 u 57 m. Gegevens | € 4,95 bezorging 11 - 30 december. Bestel binnen 6 u 57 m. Gegevens | Bezorgen in Nederland",
+      "listing_observed_at": "2026-11-16T23:02:05.133Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase89",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-16T23:02:05.133Z"
+        },
+        "fields": [
+          {
+            "field": "product_title",
+            "source": "ARCHIVE_ASIN_OBSERVATION",
+            "archive": "output/phase89/product_checks_amazon_de.json",
+            "checked_at": "2026-11-16T23:02:05.133Z",
+            "reason": "SAME_ASIN_TITLE_NAMES_EXACT_PART_NUMBER"
+          },
+          {
+            "field": "brand",
+            "source": "ARCHIVE_BYLINE",
+            "archive": "output/phase89/product_checks_amazon_de.json",
+            "checked_at": "2026-11-16T23:02:05.133Z",
+            "value": "cyclingcolors",
+            "snippet": null
+          },
+          {
+            "field": "ships_to_nl",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase89/product_checks_amazon_de.json",
+            "checked_at": "2026-11-16T23:02:05.133Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€ 4,95 bezorging 11 - 30 december. Bestel binnen 6 u 57 m. Gegevens | € 4,95 bezorging 11 - 30 december. Bestel binnen 6 u 57 m. Gegevens | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Terugloopveer (part number in title)"
+    },
+    {
+      "part_number": "41340201219",
+      "asin": "B0H15RGGRN",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "Original Zylinderkit FS250 40 mm 4134-020-1219 für FR250 HT250 HL250 HL250 40CC Kolben-Segmentsatz für Spindelmontage (Original 41340201219)",
+      "brand": "SPOTIUA",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "41340201219",
+      "searched_part_number": "41340201219",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "ANFRAGEN: GEEIGNET FS250 FR/HL-250 & MORE2MIX 402CC Benzin Rasentrimmer Querverweis Ersetzt OEM-Teile: 4134-020-1214, 4134-020-1219 Lieferumfang: 1 x Zylindermontage. ============ Sehr besorgniserregende Chemikalie: keine. Material: Karbid. is_customized: Ja Modellnummer:FS250 FR250 HT250 40,2CC 2-MIX Typ: Gartenwerkzeugteile. Bohrung: 40 mm x 32 mm. Teilenummer des Herstellers: 4134 020 1214. MPN2:4134 020 1219",
+      "bullets": [
+        "Neue Ersatzteile",
+        "Langlebig, exquisit und zart",
+        "Perfekte Übereinstimmung mit Ihrer Maschine",
+        "Einfach zu bedienen und zu installieren",
+        "Lange Lebensdauer"
+      ],
+      "checked_at": "2026-11-16T23:01:50.969Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "GRATIS bezorging 5 - 9 december. Gegevens | GRATIS bezorging 5 - 9 december. Gegevens | Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-16T23:01:50.969Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B0H15RGGRN",
+      "shipping_checked_at": "2026-11-16T23:01:50.969Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase89",
+      "archive_path": "output/phase89/product_checks_amazon_de.json",
+      "independent_evidence_url": null,
+      "independent_evidence_title": null,
+      "independent_evidence_checked_at": null,
+      "independent_evidence_scope": null,
+      "priority": 6,
+      "shipping_evidence_description": "GRATIS bezorging 5 - 9 december. Gegevens | GRATIS bezorging 5 - 9 december. Gegevens | Bezorgen in Nederland",
+      "listing_observed_at": "2026-11-16T23:01:50.969Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase89",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-16T23:01:50.969Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase89/product_checks_amazon_de.json",
+            "checked_at": "2026-11-16T23:01:50.969Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "GRATIS bezorging 5 - 9 december. Gegevens | GRATIS bezorging 5 - 9 december. Gegevens | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Cilinder met zuiger Ø 40 mm (part number in title)"
+    },
+    {
+      "part_number": "41266427600",
+      "asin": "B07VNN3LJS",
+      "marketplace": "amazon.nl",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "5er Packung 10 mm x 1,0 Linksgewinde Bürstenblatt-Schraubenmutter für Stihl FS44 FS55 FS80 KM FS75 FS83 FS85 FS90 FS100 FS120 FS130 200 FS250 4126 642 7600",
+      "brand": "Hippotech",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "41266427600",
+      "searched_part_number": "41266427600",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "Vervangt MPN 4126 642 7600 Past voor Stihl Model: FS44 FS55 FS80 KM FS75 FS83 FS85 FS90 FS100 FS120 FS130 200 FS250 Grootte: 10mmx1mm",
+      "bullets": [
+        "Vervangt MPN 4126 642 7600",
+        "Past voor Stihl Model: FS44 FS55 FS80 KM FS75 FS83 FS85 FS90 FS100 FS120 FS130 200 FS250",
+        "Grootte: 10mmx1mm"
+      ],
+      "checked_at": "2026-11-16T23:01:42.544Z",
+      "delivery_status": "UNKNOWN",
+      "delivery_evidence": "GRATIS bezorging donderdag, 19 november bij je eerste bestelling Of snelste bezorging morgen, 17 november. Bestel binnen 4 u 39 m | GRATIS bezorging donderdag, 19 november bij je eerste bestelling Of snelste bezorging morgen, 17 november. Bestel binnen 4 u 39 m | Bezorgen aan Schoonebeek 7761 - Locatie bijwerken",
+      "delivery_reason": "NL_DESTINATION_NOT_EVIDENCED",
+      "delivery_destination_context": "MARKETPLACE_DEFAULT_ONLY",
+      "delivery_evidence_date": "2026-11-16T13:15:34.702Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": null,
+      "ships_to_de": null,
+      "shipping_evidence_url": null,
+      "shipping_checked_at": null,
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase89",
+      "archive_path": "output/phase89/product_checks_amazon_de.json",
+      "independent_evidence_url": "https://www.gardenhirespares.co.uk/genuine-stihl-fs-a-gear-head.html",
+      "independent_evidence_title": "GHS_STIHL_PRIMARY",
+      "independent_evidence_checked_at": "2026-10-30T21:04:27.440Z",
+      "independent_evidence_scope": "PART_ONLY",
+      "priority": 6,
+      "listing_observed_at": "2026-11-16T23:01:42.544Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase89",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-16T23:01:42.544Z"
+        },
+        "fields": [
+          {
+            "field": "product_title",
+            "source": "ARCHIVE_ASIN_OBSERVATION",
+            "archive": "output/phase89/product_checks_amazon_de.json",
+            "checked_at": "2026-11-16T23:01:42.544Z",
+            "reason": "SAME_ASIN_TITLE_NAMES_EXACT_PART_NUMBER"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Kraagmoer voor mes M10x1 linksdraad voor FS, FR en FSA bosmaaiers (part number in title)"
+    },
+    {
+      "part_number": "41120071060",
+      "asin": "B0G1SJDZVH",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "10sets /5sets/1set Vergaser Reparatur Kit Für FS80AV FS850AVE FS80AVR FS80AVRE Teil Nummer 4112-007-1060 41120071060",
+      "brand": "MCFHSH",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "41120071060",
+      "searched_part_number": "41120071060",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "",
+      "bullets": [],
+      "checked_at": "2026-11-16T23:01:35.339Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "€ 4,99 bezorging 10 - 17 december. Gegevens | € 4,99 bezorging 10 - 17 december. Gegevens | Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-16T23:01:35.339Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B0G1SJDZVH",
+      "shipping_checked_at": "2026-11-16T23:01:35.339Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase89",
+      "archive_path": "output/phase89/product_checks_amazon_de.json",
+      "independent_evidence_url": null,
+      "independent_evidence_title": null,
+      "independent_evidence_checked_at": null,
+      "independent_evidence_scope": null,
+      "priority": 6,
+      "shipping_evidence_description": "€ 4,99 bezorging 10 - 17 december. Gegevens | € 4,99 bezorging 10 - 17 december. Gegevens | Bezorgen in Nederland",
+      "listing_observed_at": "2026-11-16T23:01:35.339Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase89",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-16T23:01:35.339Z"
+        },
+        "fields": [
+          {
+            "field": "product_title",
+            "source": "ARCHIVE_ASIN_OBSERVATION",
+            "archive": "output/phase89/product_checks_amazon_de.json",
+            "checked_at": "2026-11-16T23:01:35.339Z",
+            "reason": "SAME_ASIN_TITLE_NAMES_EXACT_PART_NUMBER"
+          },
+          {
+            "field": "brand",
+            "source": "ARCHIVE_BYLINE",
+            "archive": "output/phase89/product_checks_amazon_de.json",
+            "checked_at": "2026-11-16T23:01:35.339Z",
+            "value": "MCFHSH",
+            "snippet": null
+          },
+          {
+            "field": "ships_to_nl",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase89/product_checks_amazon_de.json",
+            "checked_at": "2026-11-16T23:01:35.339Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€ 4,99 bezorging 10 - 17 december. Gegevens | € 4,99 bezorging 10 - 17 december. Gegevens | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Carburateur-revisieset (part number in title)"
+    },
+    {
+      "part_number": "11236479400",
+      "asin": "B0GP6ZJQTK",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "Ölschlauch kompatibel mit Stihl 021 023 025/1123-647-9400 11236479400 Kettensägen",
+      "brand": "perfektGarten",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "11236479400",
+      "searched_part_number": "11236479400",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "1 x Ölschlauch Kompatibel mit Stihl: - 021 - 023 - 025 - MS210 - MS230 - MS250 - MS210 C - MS210 C-B - MS210 C-BE Z - MS210 C-BE Z WoodBoss - MS210 Z - MS210 Z WoodBoss - MS230 C - MS230 C-B - MS230 C-B Z - MS230 C-BE - MS230 C-BE Z - MS230 Z - MS250 C - MS250 C-B - MS250 C-B Z - MS250 C-BE Z - MS250 Z - MS250 CBE Ersetzt: 11236479400, 1123 647 9400, 1123-647-9400 Wir fügen detaillierte Abmessungen in Galeriefotos hinzu.",
+      "bullets": [
+        "Kompatibel mit Stihl: 021, 023, 025, MS210, MS230, MS250, MS210 C, MS210 C-B, MS210 C-BE Z, MS210 C-BE Z WoodBoss, MS210 Z, MS210 Z WoodBoss, MS230 C, MS230 C-B, MS230 C-B Z, MS230 C-BE, MS230 C-BE Z, MS230 Z, MS250 C, MS250 C-B, MS250 C-B Z, MS250 C-BE Z, MS250 Z, MS250 CBE",
+        "Ersetzt: 11236479400, 1123 647 9400, 1123-647-9400"
+      ],
+      "checked_at": "2026-11-16T23:01:20.638Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "€ 5,99 bezorging 24 - 25 november. Bestel binnen 12 u 58 m. Gegevens | € 5,99 bezorging 24 - 25 november. Bestel binnen 12 u 58 m. Gegevens | Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-16T23:01:20.638Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B0GP6ZJQTK",
+      "shipping_checked_at": "2026-11-16T23:01:20.638Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase89",
+      "archive_path": "output/phase89/product_checks_amazon_de.json",
+      "independent_evidence_url": "https://www.gardenhirespares.co.uk/st1123-647-9400-genuine-stihl-ms210-ms230-ms250-oil-hose-1123-647-9400.html",
+      "independent_evidence_title": "GHS_STIHL_PRIMARY",
+      "independent_evidence_checked_at": "2026-10-30T23:20:00.000Z",
+      "independent_evidence_scope": "PART_ONLY",
+      "priority": 6,
+      "shipping_evidence_description": "€ 5,99 bezorging 24 - 25 november. Bestel binnen 12 u 58 m. Gegevens | € 5,99 bezorging 24 - 25 november. Bestel binnen 12 u 58 m. Gegevens | Bezorgen in Nederland",
+      "listing_observed_at": "2026-11-16T23:01:20.638Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase89",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-16T23:01:20.638Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase89/product_checks_amazon_de.json",
+            "checked_at": "2026-11-16T23:01:20.638Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€ 5,99 bezorging 24 - 25 november. Bestel binnen 12 u 58 m. Gegevens | € 5,99 bezorging 24 - 25 november. Bestel binnen 12 u 58 m. Gegevens | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Slang (part number in title)"
+    },
+    {
+      "part_number": "11407911703",
+      "asin": "B0DK19GPM1",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "1140 791 1703 Lenker für Stihl Kettensäge MS311 MS362 MS362C MS391 MS400 MS400C",
+      "brand": "Mliong",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "11407911703",
+      "searched_part_number": "11407911703",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "",
+      "bullets": [],
+      "checked_at": "2026-11-16T23:01:11.402Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "Dit item kan niet worden verzonden naar jouw geselecteerde bezorglocatie. Kies een andere bezorglocatie. | Dit item kan niet worden verzonden naar jouw geselecteerde bezorglocatie. Kies een andere bezorglocatie. | Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-16T23:01:11.402Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B0DK19GPM1",
+      "shipping_checked_at": "2026-11-16T23:01:11.402Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase89",
+      "archive_path": "output/phase89/product_checks_amazon_de.json",
+      "independent_evidence_url": null,
+      "independent_evidence_title": null,
+      "independent_evidence_checked_at": null,
+      "independent_evidence_scope": null,
+      "priority": 6,
+      "shipping_evidence_description": "Dit item kan niet worden verzonden naar jouw geselecteerde bezorglocatie. Kies een andere bezorglocatie. | Dit item kan niet worden verzonden naar jouw geselecteerde bezorglocatie. Kies een andere bezorglocatie. | Bezorgen in Nederland",
+      "listing_observed_at": "2026-11-16T23:01:11.402Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase89",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-16T23:01:11.402Z"
+        },
+        "fields": [
+          {
+            "field": "product_title",
+            "source": "ARCHIVE_ASIN_OBSERVATION",
+            "archive": "output/phase89/product_checks_amazon_de.json",
+            "checked_at": "2026-11-16T23:01:11.402Z",
+            "reason": "SAME_ASIN_TITLE_NAMES_EXACT_PART_NUMBER"
+          },
+          {
+            "field": "brand",
+            "source": "ARCHIVE_BYLINE",
+            "archive": "output/phase89/product_checks_amazon_de.json",
+            "checked_at": "2026-11-16T23:01:11.402Z",
+            "value": "Mliong",
+            "snippet": null
+          },
+          {
+            "field": "ships_to_nl",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase89/product_checks_amazon_de.json",
+            "checked_at": "2026-11-16T23:01:11.402Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "Dit item kan niet worden verzonden naar jouw geselecteerde bezorglocatie. Kies een andere bezorglocatie. | Dit item kan niet worden verzonden naar jouw geselecteerde bezorglocatie. Kies een andere bezorglocatie. | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Beugelhandgreep (part number in title)"
+    },
+    {
+      "part_number": "11401200600",
+      "asin": "B0B7BZ8FFS",
+      "marketplace": "amazon.nl",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "Arunee MS 311 Carburateurset voor Stihl MS311 MS311C MS391 MS391C MS362 MS362C lucht-brandstoffilter, reserveonderdeel 1140 120 0600",
+      "brand": "Atunee",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "11401200600",
+      "searched_part_number": "11401200600",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "Carburateur Focus Kit voor Stihl MS311 MS311C MS391 MS391C MS362 MS362C.",
+      "bullets": [
+        "Carburateur Focus Kit voor Stihl MS311 MS311C MS391 MS391C MS362 MS362C.",
+        "Vervang voor WTE-8, vervang onderdeel voor 1140-120-0600.",
+        "Er zijn verschillende soorten carburateursets, zorg ervoor dat je precies wat je nodig hebt voordat je bestelt.",
+        "Je ontvangt 1 x carburateur, 2 x carburateurafdichting, 1 x luchtfilter, 1 x brandstoffilter, 1 x brandstofleiding, 1 x bougie.",
+        "Welkom om voor of na uw aankoop contact met ons op te Onze warme en verantwoordelijke klantenservice staat altijd voor je klaar."
+      ],
+      "checked_at": "2026-11-16T23:01:01.620Z",
+      "delivery_status": "UNKNOWN",
+      "delivery_evidence": "GRATIS bezorging zaterdag, 21 november Of snelste bezorging op z'n vroegst op vrijdag, 20 november, 18:00 - 22:00. Bestel binnen 6 u 7 m | GRATIS bezorging zaterdag, 21 november Of snelste bezorging op z'n vroegst op vrijdag, 20 november, 18:00 - 22:00. Bestel binnen 6 u 7 m | Bezorgen aan NL",
+      "delivery_reason": "NL_DESTINATION_NOT_EVIDENCED",
+      "delivery_destination_context": "MARKETPLACE_DEFAULT_ONLY",
+      "delivery_evidence_date": "2026-11-16T19:47:55.136Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": null,
+      "ships_to_de": null,
+      "shipping_evidence_url": null,
+      "shipping_checked_at": null,
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase89",
+      "archive_path": "output/phase89/product_checks_amazon_de.json",
+      "independent_evidence_url": null,
+      "independent_evidence_title": null,
+      "independent_evidence_checked_at": null,
+      "independent_evidence_scope": null,
+      "priority": 6,
+      "listing_observed_at": "2026-11-16T23:01:01.620Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase89",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-16T23:01:01.620Z"
+        },
+        "fields": [
+          {
+            "field": "product_title",
+            "source": "ARCHIVE_ASIN_OBSERVATION",
+            "archive": "output/phase89/product_checks_amazon_de.json",
+            "checked_at": "2026-11-16T23:01:01.620Z",
+            "reason": "SAME_ASIN_TITLE_NAMES_EXACT_PART_NUMBER"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Carburateur Wte-8B (part number in title)"
+    },
+    {
+      "part_number": "11401200600",
+      "asin": "B0B7BZ8FFS",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "Arunee MS 311 Carburateurset voor Stihl MS311 MS311C MS391 MS391C MS362 MS362C lucht-brandstoffilter, reserveonderdeel 1140 120 0600",
+      "brand": "Atunee",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "11401200600",
+      "searched_part_number": "11401200600",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "",
+      "bullets": [],
+      "checked_at": "2026-11-16T23:01:01.620Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "€ 6,99 bezorging zondag, 22 november | € 6,99 bezorging zondag, 22 november | Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-16T23:01:01.620Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B0B7BZ8FFS",
+      "shipping_checked_at": "2026-11-16T23:01:01.620Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase89",
+      "archive_path": "output/phase89/product_checks_amazon_de.json",
+      "independent_evidence_url": null,
+      "independent_evidence_title": null,
+      "independent_evidence_checked_at": null,
+      "independent_evidence_scope": null,
+      "priority": 6,
+      "shipping_evidence_description": "€ 6,99 bezorging zondag, 22 november | € 6,99 bezorging zondag, 22 november | Bezorgen in Nederland",
+      "listing_observed_at": "2026-11-16T23:01:01.620Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase89",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-16T23:01:01.620Z"
+        },
+        "fields": [
+          {
+            "field": "product_title",
+            "source": "ARCHIVE_ASIN_OBSERVATION",
+            "archive": "output/phase89/product_checks_amazon_de.json",
+            "checked_at": "2026-11-16T23:01:01.620Z",
+            "reason": "SAME_ASIN_TITLE_NAMES_EXACT_PART_NUMBER"
+          },
+          {
+            "field": "brand",
+            "source": "ARCHIVE_BYLINE",
+            "archive": "output/phase89/product_checks_amazon_de.json",
+            "checked_at": "2026-11-16T23:01:01.620Z",
+            "value": "Atunee",
+            "snippet": null
+          },
+          {
+            "field": "ships_to_nl",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase89/product_checks_amazon_de.json",
+            "checked_at": "2026-11-16T23:01:01.620Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€ 6,99 bezorging zondag, 22 november | € 6,99 bezorging zondag, 22 november | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Carburateur Wte-8B (part number in title)"
+    },
+    {
+      "part_number": "11400802103",
+      "asin": "B0DZ68L8VQ",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "Seilzugstarter für Stihl MS362 MS362C Kettensägen, ersetzt 1140-080-2103",
+      "brand": "DUANXY",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "11400802103",
+      "searched_part_number": "11400802103",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "Ersetzt OEM: 1140 080 2103. Lieferumfang: 1 x Seilzugstarter Ausrüstungstyp: Kettensägen Passend für folgende Stihl-Modelle: MS362, MS362C",
+      "bullets": [
+        "Lieferumfang: 1 x Seilzugstarter",
+        "Hochwertiges Material, nicht leicht zu beschädigen",
+        "Ersetzt OEM-Teil: 1140 080 2103, 11400802103",
+        "Passend für folgende Modelle: Stihl MS362 und MS362C Kettensägen",
+        "DUANXY Bietet Ihnen einen besseren Service"
+      ],
+      "checked_at": "2026-11-16T23:00:59.975Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "€ 7,90 bezorging 25 - 26 november. Gegevens | € 7,90 bezorging 25 - 26 november. Gegevens | Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-16T23:00:59.975Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B0DZ68L8VQ",
+      "shipping_checked_at": "2026-11-16T23:00:59.975Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase89",
+      "archive_path": "output/phase89/product_checks_amazon_de.json",
+      "independent_evidence_url": null,
+      "independent_evidence_title": null,
+      "independent_evidence_checked_at": null,
+      "independent_evidence_scope": null,
+      "priority": 6,
+      "shipping_evidence_description": "€ 7,90 bezorging 25 - 26 november. Gegevens | € 7,90 bezorging 25 - 26 november. Gegevens | Bezorgen in Nederland",
+      "listing_observed_at": "2026-11-16T23:00:59.975Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase89",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-16T23:00:59.975Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase89/product_checks_amazon_de.json",
+            "checked_at": "2026-11-16T23:00:59.975Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€ 7,90 bezorging 25 - 26 november. Gegevens | € 7,90 bezorging 25 - 26 november. Gegevens | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Ventilatorhuis met handstarter (part number in title)"
+    },
+    {
+      "part_number": "11400802103",
+      "asin": "B0CNBX31XJ",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "Seilzugstarter kompatibel mit Sti-hl MS362 MS 362 Kettensäge 1140 080 2103",
+      "brand": "Luxuypon",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "11400802103",
+      "searched_part_number": "11400802103",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "Produktbeschreibung: Ersatz-Zugstarter. Typ: Gartenwerkzeugteile Passend für: Sti-hl MS362 MS 362. OEM für: 1140 080 2103 Lieferumfang: 1 x Seilzugstarter.",
+      "bullets": [
+        "Ersatz-Zugstarter, kompatibel mit Sti-hl MS362 MS 362 Kettensäge, Ersatzteile 1140 080 2103",
+        "Passend für: Sti-hl MS362 MS 362",
+        "OEM für: 1140 080 2103",
+        "Bitte überprüfen Sie die Bilder sorgfältig auf Kompatibilität vor dem Kauf",
+        "Nach Erhalt der Ware, wenn Sie Fragen haben, kontaktieren Sie uns bitte rechtzeitig. Wir werden Ihnen die zufriedenstellendste Antwort geben. Danke"
+      ],
+      "checked_at": "2026-11-16T23:00:57.393Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "€5 bezorging 1 - 17 december. Gegevens | €5 bezorging 1 - 17 december. Gegevens | Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-16T23:00:57.393Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B0CNBX31XJ",
+      "shipping_checked_at": "2026-11-16T23:00:57.393Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase89",
+      "archive_path": "output/phase89/product_checks_amazon_de.json",
+      "independent_evidence_url": null,
+      "independent_evidence_title": null,
+      "independent_evidence_checked_at": null,
+      "independent_evidence_scope": null,
+      "priority": 6,
+      "shipping_evidence_description": "€5 bezorging 1 - 17 december. Gegevens | €5 bezorging 1 - 17 december. Gegevens | Bezorgen in Nederland",
+      "listing_observed_at": "2026-11-16T23:00:57.393Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase89",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-16T23:00:57.393Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase89/product_checks_amazon_de.json",
+            "checked_at": "2026-11-16T23:00:57.393Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€5 bezorging 1 - 17 december. Gegevens | €5 bezorging 1 - 17 december. Gegevens | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Ventilatorhuis met handstarter (part number in title)"
+    },
+    {
+      "part_number": "11400802103",
+      "asin": "B0HHF2CW3H",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "Anlasser-Zugplatte 1140 080 2103 für Stihl MS362 MS362C Kettensäge Weiß",
+      "brand": "UTTASU",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "11400802103",
+      "searched_part_number": "11400802103",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "",
+      "bullets": [],
+      "checked_at": "2026-11-16T23:00:54.798Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "€ 12,98 bezorging 27 november - 14 december. Gegevens | € 12,98 bezorging 27 november - 14 december. Gegevens | Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-16T23:00:54.798Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B0HHF2CW3H",
+      "shipping_checked_at": "2026-11-16T23:00:54.798Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase89",
+      "archive_path": "output/phase89/product_checks_amazon_de.json",
+      "independent_evidence_url": null,
+      "independent_evidence_title": null,
+      "independent_evidence_checked_at": null,
+      "independent_evidence_scope": null,
+      "priority": 6,
+      "shipping_evidence_description": "€ 12,98 bezorging 27 november - 14 december. Gegevens | € 12,98 bezorging 27 november - 14 december. Gegevens | Bezorgen in Nederland",
+      "listing_observed_at": "2026-11-16T23:00:54.798Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase89",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-16T23:00:54.798Z"
+        },
+        "fields": [
+          {
+            "field": "product_title",
+            "source": "ARCHIVE_ASIN_OBSERVATION",
+            "archive": "output/phase89/product_checks_amazon_de.json",
+            "checked_at": "2026-11-16T23:00:54.798Z",
+            "reason": "SAME_ASIN_TITLE_NAMES_EXACT_PART_NUMBER"
+          },
+          {
+            "field": "brand",
+            "source": "ARCHIVE_BYLINE",
+            "archive": "output/phase89/product_checks_amazon_de.json",
+            "checked_at": "2026-11-16T23:00:54.798Z",
+            "value": "UTTASU",
+            "snippet": null
+          },
+          {
+            "field": "ships_to_nl",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase89/product_checks_amazon_de.json",
+            "checked_at": "2026-11-16T23:00:54.798Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€ 12,98 bezorging 27 november - 14 december. Gegevens | € 12,98 bezorging 27 november - 14 december. Gegevens | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Ventilatorhuis met handstarter (part number in title)"
+    },
+    {
+      "part_number": "11400300405",
+      "asin": "B0HK2N45GX",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "For sti-hl 1140 030 0405 Kurbel Pleuel Assy Brg O/S Kt MS362/MS362C",
+      "brand": "ISQJPVF",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "11400300405",
+      "searched_part_number": "11400300405",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "### Product Introduction - Product Name: Kurbelwelle Pleuel Montage - OEM No.: 1140 030 0405 - Fit: For sti-hl MS362, MS362C Benzin Kettensäge - Package Contents: 1 x Kurbelwelle, Lager, Öldichtung, Nadellager ### Item Basic Params - Besonders besorgniserregende Chemikalie: Keine - Herkunft: Festland - Material: Eisen-Nickel-Legierung - Kernarbeitsleistung: Stellt die normale Motordrehung wieder her und stoppt das Austreten von Kurbelgehäuseöl bei Benzin-Kettensägen-Antriebsgeräten. - Technische Daten und OEM-Kompatibilität: Entspricht dem ursprünglichen Spezifikationsstandard und passt auf die werkseitige Montagegröße für Benzin-Holzsägemaschinen. - Installationsvorgang: Passt die Position der Motorbaugruppe an, um den Teileaustausch ohne zusätzliche Gehäusemodifikationen abzuschließen. -",
+      "bullets": [
+        "Passform: for sti-hl ms362 OEM-Nr. 1140 030 0405. Weitere Informationen zur Anpassung finden Sie wie folgt.",
+        "Kernarbeitsleistung: Dieses Kettensägen-Kurbelwellenlager-Öldichtungsset stellt die normale Motordrehung wieder her und stoppt das Austreten von Kurbelgehäuseöl bei Benzin-Kettensägen-Antriebsgeräten.",
+        "Technische Daten und OEM-Kompatibilität: Dieses Kettensägen-Kurbelwellen-Ersatzset entspricht dem ursprünglichen Spezifikationsstandard und passt auf die werkseitige Montagegröße für Benzin-Holzsägemaschinen.",
+        "Installationsvorgang: Diese Baugruppe zur Überholung des Kettensägen-Kurbelgehäuses passt die Position der Motorbaugruppe an, um den Teileaustausch ohne zusätzliche Gehäusemodifikationen abzuschließen.",
+        "Interne Strukturkomponenten: Dieses Servicepaket für die Motorüberholung einer Kettensäge umfasst Kurbelwellenlager und Öldichtungen für die Rotationsabdichtung und Lastaufnahme des Motors.",
+        "Produktionshandwerk: Dieses Zweitakt-Kettensägen-Kurbel-Reparaturset nutzt Präzisionsbearbeitung, um den Bedarf an Ersatzteilen für die Überholung von Elektrowerkzeugen im Aftermarket zu decken."
+      ],
+      "checked_at": "2026-11-16T23:00:54.176Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "€ 2,97 bezorging 5 - 9 december. Gegevens | € 2,97 bezorging 5 - 9 december. Gegevens | Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-16T23:00:54.176Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B0HK2N45GX",
+      "shipping_checked_at": "2026-11-16T23:00:54.176Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase89",
+      "archive_path": "output/phase89/product_checks_amazon_de.json",
+      "independent_evidence_url": null,
+      "independent_evidence_title": null,
+      "independent_evidence_checked_at": null,
+      "independent_evidence_scope": null,
+      "priority": 6,
+      "shipping_evidence_description": "€ 2,97 bezorging 5 - 9 december. Gegevens | € 2,97 bezorging 5 - 9 december. Gegevens | Bezorgen in Nederland",
+      "listing_observed_at": "2026-11-16T23:00:54.176Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase89",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-16T23:00:54.176Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase89/product_checks_amazon_de.json",
+            "checked_at": "2026-11-16T23:00:54.176Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€ 2,97 bezorging 5 - 9 december. Gegevens | € 2,97 bezorging 5 - 9 december. Gegevens | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Krukas (part number in title)"
+    },
+    {
+      "part_number": "11400300405",
+      "asin": "B0HK2WYSPG",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "For sti-hl 1140 030 0405 Kurbel Pleuel Assy Brg O/S Kt MS362/MS362C",
+      "brand": "ISQJPVF",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "11400300405",
+      "searched_part_number": "11400300405",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "### Product Introduction - Product Name: Kurbelwelle Pleuel Montage - OEM No.: 1140 030 0405 - Fit: For sti-hl MS362, MS362C Benzin Kettensäge - Package Contents: 1 x Kurbelwelle, Lager, Öldichtung, Nadellager ### Item Basic Params - Besonders besorgniserregende Chemikalie: Keine - Herkunft: Festland - Material: Eisen-Nickel-Legierung - Kernarbeitsleistung: Stellt die normale Motordrehung wieder her und stoppt das Austreten von Kurbelgehäuseöl bei Benzin-Kettensägen-Antriebsgeräten. - Technische Daten und OEM-Kompatibilität: Entspricht dem ursprünglichen Spezifikationsstandard und passt auf die werkseitige Montagegröße für Benzin-Holzsägemaschinen. - Installationsvorgang: Passt die Position der Motorbaugruppe an, um den Teileaustausch ohne zusätzliche Gehäusemodifikationen abzuschließen. -",
+      "bullets": [
+        "Passform: for sti-hl ms362 OEM-Nr. 1140 030 0405. Weitere Informationen zur Anpassung finden Sie wie folgt.",
+        "Kernarbeitsleistung: Dieses Kettensägen-Kurbelwellenlager-Öldichtungsset stellt die normale Motordrehung wieder her und stoppt das Austreten von Kurbelgehäuseöl bei Benzin-Kettensägen-Antriebsgeräten.",
+        "Technische Daten und OEM-Kompatibilität: Dieses Kettensägen-Kurbelwellen-Ersatzset entspricht dem ursprünglichen Spezifikationsstandard und passt auf die werkseitige Montagegröße für Benzin-Holzsägemaschinen.",
+        "Installationsvorgang: Diese Baugruppe zur Überholung des Kettensägen-Kurbelgehäuses passt die Position der Motorbaugruppe an, um den Teileaustausch ohne zusätzliche Gehäusemodifikationen abzuschließen.",
+        "Interne Strukturkomponenten: Dieses Servicepaket für die Motorüberholung einer Kettensäge umfasst Kurbelwellenlager und Öldichtungen für die Rotationsabdichtung und Lastaufnahme des Motors.",
+        "Produktionshandwerk: Dieses Zweitakt-Kettensägen-Kurbel-Reparaturset nutzt Präzisionsbearbeitung, um den Bedarf an Ersatzteilen für die Überholung von Elektrowerkzeugen im Aftermarket zu decken."
+      ],
+      "checked_at": "2026-11-16T23:00:51.426Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "€ 2,97 bezorging 5 - 9 december. Gegevens | € 2,97 bezorging 5 - 9 december. Gegevens | Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-16T23:00:51.426Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B0HK2WYSPG",
+      "shipping_checked_at": "2026-11-16T23:00:51.426Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase89",
+      "archive_path": "output/phase89/product_checks_amazon_de.json",
+      "independent_evidence_url": null,
+      "independent_evidence_title": null,
+      "independent_evidence_checked_at": null,
+      "independent_evidence_scope": null,
+      "priority": 6,
+      "shipping_evidence_description": "€ 2,97 bezorging 5 - 9 december. Gegevens | € 2,97 bezorging 5 - 9 december. Gegevens | Bezorgen in Nederland",
+      "listing_observed_at": "2026-11-16T23:00:51.426Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase89",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-16T23:00:51.426Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase89/product_checks_amazon_de.json",
+            "checked_at": "2026-11-16T23:00:51.426Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€ 2,97 bezorging 5 - 9 december. Gegevens | € 2,97 bezorging 5 - 9 december. Gegevens | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Krukas (part number in title)"
+    }
+  ]
+}

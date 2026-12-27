@@ -1,0 +1,1220 @@
+{
+  "schema_version": "1.0.0",
+  "phase": "WAVE10T",
+  "approval_id": "WAVE10T-OWNER-RELEASE-2026-12-27-R144",
+  "released_by": "Wave 10T — Amazon Mass Activation & German Delivery Recovery",
+  "released_at": "2026-12-27T12:36:36.262Z",
+  "instruction": "Bounded owner release of max 15 candidates from the full evidence archive under the owner policy Amazon Local Delivery First (LOCAL_MARKETPLACE_DEFAULT). Every candidate is re-evaluated by the central evaluateAmazonCandidate() and runReleasedActivation() at apply time; full archive source fields are preserved.",
+  "policy": "AMAZON_LOCAL_DELIVERY_FIRST_LOCAL_MARKETPLACE_DEFAULT",
+  "delivery_policy_version": "WAVE10T-LOCAL-MARKETPLACE-FIRST-2026-12-27",
+  "evidence_rules_version": "PHASE116-2026-12-14",
+  "matching_policy_version": "WAVE10R-PRACTICAL-MATCHING-V2",
+  "max_candidates": 15,
+  "selection_summary": {
+    "candidates": 15,
+    "categories": {
+      "EXTRA_OFFER": 15
+    }
+  },
+  "candidates": [
+    {
+      "part_number": "41280302005",
+      "asin": "B0H2SP39TB",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "40 mm 42 mm 44 mm Kolbenring-Sicherungsring-Kit-Set passend for STIHL FS400 SP400 SP450 FR450 FS450 FS480 Strimmer-Gebläsezylinder 4128 030 2005(42mm FS450)",
+      "brand": "SAANICH",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "41280302005",
+      "searched_part_number": "41280302005",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "Ersetzen Sie die Teilenummern 4128 030 2005 Packungsinhalt: 1X Kolben (42 mm oder 45 mm je nach Bedarf) 2Xringe 1X Handgelenkstift 2XC-Clips. Zuverlässige Qualität: Unser Austausch des Zylinder- und Kolbensatzes für den Kettensägenmotor-Umbau besteht aus hochwertigen Metall- und Gummimaterialien und weist eine hervorragende Verschleißfestigkeit, hohe Temperaturbeständigkeit und Haltbarkeit auf. Überragende Leistung: Mit dieser Trennsäge für Zylinder-Kolben-Dichtungen am oberen Ende kann der Hubraum und die Leistung des Motors erheblich erhöht werden. Durch die Optimierung des Lufteinlasses kann schneller und arbeitssparender geschnitten werden. Einfach auszutauschen: Das Superteil des Kettensägen-Zylinderkopfs sowie des Kolben- und Ring-Montagesatzes ist einfach zu installieren und zu bedi",
+      "bullets": [
+        "Einrichtung: Für FS450, FR450, SP450, SP451, FS400, FS480, SP400 CUTTER TRIMMER-Motoren und mehr.",
+        "Zuverlässige Qualität: Unser Austausch des Zylinder- und Kolbensatzes für den Kettensägenmotor-Umbau besteht aus hochwertigen Metall- und Gummimaterialien und weist eine hervorragende Verschleißfestigkeit, hohe Temperaturbeständigkeit und Haltbarkeit auf.",
+        "Überragende Leistung: Mit dieser Trennsäge für Zylinder-Kolben-Dichtungen am oberen Ende kann der Hubraum und die Leistung des Motors erheblich erhöht werden. Durch die Optimierung des Lufteinlasses kann schneller und arbeitssparender geschnitten werden.",
+        "Einfach auszutauschen: Das Superteil des Kettensägen-Zylinderkopfs sowie des Kolben- und Ring-Montagesatzes ist einfach zu installieren und zu bedienen, so schnell wie möglich, was Ihnen Zeit und Mühe spart.",
+        "Mit Herz dienen: Wir werden den Service der Qualität und des Service der Zylinderlaufbuchsen für Kettensägen-Rasenmäher-Zylinder mit großer Bohrung kontinuierlich verbessern, um jeden Kunden aufrichtig zu behandeln."
+      ],
+      "checked_at": "2026-11-17T17:38:44.494Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "€ 2,99 bezorging 3 - 7 december. Gegevens | € 2,99 bezorging 3 - 7 december. Gegevens | Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-17T17:38:44.494Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B0H2SP39TB",
+      "shipping_checked_at": "2026-11-17T17:38:44.494Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase90",
+      "archive_path": "output/phase90/product_checks_amazon_de.json",
+      "independent_evidence_url": null,
+      "independent_evidence_title": null,
+      "independent_evidence_checked_at": null,
+      "independent_evidence_scope": null,
+      "priority": 6,
+      "shipping_evidence_description": "€ 2,99 bezorging 3 - 7 december. Gegevens | € 2,99 bezorging 3 - 7 december. Gegevens | Bezorgen in Nederland",
+      "listing_observed_at": "2026-11-17T17:38:44.494Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase90",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-17T17:38:44.494Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase90/product_checks_amazon_de.json",
+            "checked_at": "2026-11-17T17:38:44.494Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€ 2,99 bezorging 3 - 7 december. Gegevens | € 2,99 bezorging 3 - 7 december. Gegevens | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Zuiger 42 mm (part number in title)"
+    },
+    {
+      "part_number": "41280302005",
+      "asin": "B0CK6GL98T",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "UNARAY 40 mm 42 mm 44 mm zuigerring borgring set, geschikt voor STIHL FS400 SP400 SP450 FR450 FS450 FS480 grastrimmer blazercilinder 4128 030 2005 (maat: 40 mm FS400)",
+      "brand": "UNARAY",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "41280302005",
+      "searched_part_number": "41280302005",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "Hoogwaardige materialen: de zuigerboutringenset is gemaakt van hoogwaardig legeringsmateriaal, dat een sterke roest- en corrosiebestendigheid, slijtvastheid en een lange levensduur heeft. Kenmerken: de zuigerring heeft stabiele prestaties, is een perfect kettingzaagaccessoire en heeft een hoge hardheid, waardoor de prestaties van de kettingzaag effectief kunnen worden verbeterd. Service: Controleer voordat u onderdelen bestelt of het model en het onderdeelnummer van de zuigerbout set overeenkomen met de onze. Als je vragen hebt, neem dan contact met ons op via e-mail. Wij zullen je binnen 24 uur een bevredigend antwoord geven Uitrusting: Geschikt voor STIHL FS400 SP400 SP450 FR450 FS450 FS480 grastrimmer-blazercilinder 4128 030 2005 Vervang Stihl-onderdeelnummers: 4128 030 2005 Inhoud van",
+      "bullets": [
+        "Vervang Stihl-onderdeelnummers: 4128 030 2005",
+        "Uitrusting: Geschikt voor STIHL FS400 SP400 SP450 FR450 FS450 FS480 grastrimmer-blazercilinder 4128 030 2005",
+        "Hoogwaardige materialen: de zuigerboutringenset is gemaakt van hoogwaardig legeringsmateriaal, dat een sterke roest- en corrosiebestendigheid, slijtvastheid en een lange levensduur heeft.",
+        "Kenmerken: de zuigerring heeft stabiele prestaties, is een perfect kettingzaagaccessoire en heeft een hoge hardheid, waardoor de prestaties van de kettingzaag effectief kunnen worden verbeterd.",
+        "Service: Controleer voordat u onderdelen bestelt of het model en het onderdeelnummer van de zuigerbout set overeenkomen met de onze. Als je vragen hebt, neem dan contact met ons op via e-mail. Wij zullen je binnen 24 uur een bevredigend antwoord geven"
+      ],
+      "checked_at": "2026-11-17T17:38:41.814Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "€ 4,99 bezorging 11 - 18 december. Gegevens | € 4,99 bezorging 11 - 18 december. Gegevens | Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-17T17:38:41.814Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B0CK6GL98T",
+      "shipping_checked_at": "2026-11-17T17:38:41.814Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase90",
+      "archive_path": "output/phase90/product_checks_amazon_de.json",
+      "independent_evidence_url": null,
+      "independent_evidence_title": null,
+      "independent_evidence_checked_at": null,
+      "independent_evidence_scope": null,
+      "priority": 6,
+      "shipping_evidence_description": "€ 4,99 bezorging 11 - 18 december. Gegevens | € 4,99 bezorging 11 - 18 december. Gegevens | Bezorgen in Nederland",
+      "listing_observed_at": "2026-11-17T17:38:41.814Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase90",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-17T17:38:41.814Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase90/product_checks_amazon_de.json",
+            "checked_at": "2026-11-17T17:38:41.814Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€ 4,99 bezorging 11 - 18 december. Gegevens | € 4,99 bezorging 11 - 18 december. Gegevens | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Zuiger 42 mm (part number in title)"
+    },
+    {
+      "part_number": "11426403200",
+      "asin": "B0FHGQNBHD",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "Ölpumpe Kettensäge für STIHL 1142 640 3200 MS382 MS462",
+      "brand": "BSHYDLM",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "11426403200",
+      "searched_part_number": "11426403200",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "Ölpumpe Kettensäge für STIHL 1142 640 3200 MS382 MS462",
+      "bullets": [
+        "100 % brandneu und hochwertig.",
+        "Hergestellt aus hochwertigem Material, langlebig und praktisch in der Anwendung.",
+        "Zart und exquisit, passt hervorragend zur Ausstattung.",
+        "Solide und langlebig, lange Lebensdauer.",
+        "Einfach zu installieren und zuverlässig im Gebrauch."
+      ],
+      "checked_at": "2026-11-17T17:38:32.219Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "GRATIS bezorging 1 - 17 december. Gegevens | GRATIS bezorging 1 - 17 december. Gegevens | Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-17T17:38:32.219Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B0FHGQNBHD",
+      "shipping_checked_at": "2026-11-17T17:38:32.219Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase90",
+      "archive_path": "output/phase90/product_checks_amazon_de.json",
+      "independent_evidence_url": null,
+      "independent_evidence_title": null,
+      "independent_evidence_checked_at": null,
+      "independent_evidence_scope": null,
+      "priority": 6,
+      "shipping_evidence_description": "GRATIS bezorging 1 - 17 december. Gegevens | GRATIS bezorging 1 - 17 december. Gegevens | Bezorgen in Nederland",
+      "listing_observed_at": "2026-11-17T17:38:32.219Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase90",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-17T17:38:32.219Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase90/product_checks_amazon_de.json",
+            "checked_at": "2026-11-17T17:38:32.219Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "GRATIS bezorging 1 - 17 december. Gegevens | GRATIS bezorging 1 - 17 december. Gegevens | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Oliepomp (part number in title)"
+    },
+    {
+      "part_number": "11426403200",
+      "asin": "B0GS66T5P3",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "Motorsäge Metall Ölpumpe für Stihl-MS382 MS462 MS500i ersetzt 1142 640 3200",
+      "brand": "UrbanHui",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "11426403200",
+      "searched_part_number": "11426403200",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "Merkmal: * Kompatibilität mit mehreren Modellen: Diese Ölpumpe wurde speziell für eine Vielzahl von Kettensägenmodellen entwickelt, einschließlich ForMS 382, ForMS 462, ForMS 500i, für eine nahtlose Integration und optimale Leistung. * Langlebige Metallkonstruktion: Hergestellt aus robusten Metallmaterialien, bietet diese Ölpumpe eine verbesserte Haltbarkeit und Verschleißfestigkeit, was sie zu einer zuverlässigen Komponente für die Wartung Ihrer Kettensäge macht. * Einfache Installation: Die Ölpumpe verfügt über ein benutzerfreundliches Design, das eine einfache Installation ermöglicht, sodass Benutzer sie ohne professionelle Hilfe ersetzen können. *OEM-Präzision: Mit der OEM-Nummer 1142 640 3200 garantiert dieses Teil Kompatibilität und Leistung, die den Standards des Geräteherstellers e",
+      "bullets": [
+        "Präzise konstruierte Kompatibilität: Diese Ölpumpe ist ein direkter Ersatz für eine Vielzahl von Kettensägenmodellen, einschließlich MS382, MS462, MS462 C-M (und alle Varianten), MS500i und MS500i-W. Es ist nach OEM-Spezifikationen für nahtlose Integration gefertigt.",
+        "Robuste Metallkonstruktion: Hergestellt aus hochfestem Metall, bietet diese Ölpumpe zuverlässige Leistung und Verschleißfestigkeit. Es ist gebaut, um den hohen Anforderungen des Schmiersystems Ihrer Kettensäge standzuhalten, für einen konsistenten Betrieb.",
+        "Authentisches OEM-Ersatzteil: Als direkter Ersatz für die OEM-Teilenummer 1142 640 3200 garantiert dieses Bauteil eine perfekte Passform und stellt die ursprünglichen Funktionalitäts- und Leistungsstandards Ihrer Ausrüstung wieder her.",
+        "Konsistente und effiziente Schmierung: Entwickelt, um einen gleichmäßigen und zuverlässigen Ölfluss zu liefern, stellt diese Pumpe sicher, dass die Stange und die Kette Ihrer Kettensäge richtig geschmiert sind. Dieses effiziente Ölzufuhrsystem sorgt für ein reibungsloses Schneiden und verlängert die Lebensdauer Ihrer Führungsstange.",
+        "Einfache Installation: Diese Ölpumpe wurde für einen problemlosen Austausch entwickelt und verfügt über ein unkompliziertes Design, das es dem Benutzer ermöglicht, sie schnell zu installieren und ihre Ausrüstung mit minimalen Ausfallzeiten wieder in Ordnung zu bringen."
+      ],
+      "checked_at": "2026-11-17T17:38:32.153Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "€ 10,99 bezorging 22 - 31 december. Gegevens | € 10,99 bezorging 22 - 31 december. Gegevens | Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-17T17:38:32.153Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B0GS66T5P3",
+      "shipping_checked_at": "2026-11-17T17:38:32.153Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase90",
+      "archive_path": "output/phase90/product_checks_amazon_de.json",
+      "independent_evidence_url": null,
+      "independent_evidence_title": null,
+      "independent_evidence_checked_at": null,
+      "independent_evidence_scope": null,
+      "priority": 6,
+      "shipping_evidence_description": "€ 10,99 bezorging 22 - 31 december. Gegevens | € 10,99 bezorging 22 - 31 december. Gegevens | Bezorgen in Nederland",
+      "listing_observed_at": "2026-11-17T17:38:32.153Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase90",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-17T17:38:32.153Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase90/product_checks_amazon_de.json",
+            "checked_at": "2026-11-17T17:38:32.153Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€ 10,99 bezorging 22 - 31 december. Gegevens | € 10,99 bezorging 22 - 31 december. Gegevens | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Oliepomp (part number in title)"
+    },
+    {
+      "part_number": "11426403200",
+      "asin": "B0H4FBSD6T",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "OEM Metall Ölpumpe ersetzt 1142 640 3200 für Stihl Kettensäge MS382 MS462 MS500i, robuste Konstruktion sorgt für gleichbleibenden Ölfluss und lange Lebensdauer",
+      "brand": "Zenthia",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "11426403200",
+      "searched_part_number": "11426403200",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "Merkmal: * Kompatibilität mit mehreren Modellen: Diese Ölpumpe wurde speziell für eine Vielzahl von Kettensägenmodellen entwickelt, einschließlich ForMS 382, ForMS 462, ForMS 500i, für eine nahtlose Integration und optimale Leistung. * Langlebige Metallkonstruktion: Hergestellt aus robusten Metallmaterialien, bietet diese Ölpumpe eine verbesserte Haltbarkeit und Verschleißfestigkeit, was sie zu einer zuverlässigen Komponente für die Wartung Ihrer Kettensäge macht. * Einfache Installation: Die Ölpumpe verfügt über ein benutzerfreundliches Design, das eine einfache Installation ermöglicht, sodass Benutzer sie ohne professionelle Hilfe ersetzen können. *OEM-Präzision: Mit der OEM-Nummer 1142 640 3200 garantiert dieses Teil Kompatibilität und Leistung, die den Standards des Geräteherstellers e",
+      "bullets": [
+        "OEM-Exakte Passform für ForMS Kettensägen: Kompatibel mit ForMS 382, 462 (einschließlich C M, C M R, C M RVWZ, C M Z) und 500i (einschließlich W) Modellen – entwickelt, um den Spezifikationen der Originalausrüstung mit OEM-Teilenummer 1142 640 3200 zu entsprechen.",
+        "Robuste Metallkonstruktion: Präzisionsguss-Metallgehäuse und interne Komponenten widerstehen Verformung und Verschleiß unter Hochdruckbetrieb und unterstützen zuverlässige Leistung bei längerem Schneiden.",
+        "Konsistente Schmierung: Liefert einen gleichmäßigen Ölfluss zur Führungsschiene und Kette, reduziert Reibung, verhindert Überhitzung und verlängert die Lebensdauer der Stange/Kette bei verschiedenen Schnittbedingungen.",
+        "Stromlinienförmiges Ersatzdesign: Mit intuitiver Montagegeometrie und direkter Anschraub-Kompatibilität – entworfen für einfachen Austausch ohne Werkzeug oder technisches Fachwissen.",
+        "Verifizierte modellspezifische Kompatibilität: Bestätigte Passform nur für die aufgeführten Formsägen. Bitte überprüfen Sie vor dem Kauf das Modell-Etikett Ihres Geräts – beziehen Sie sich auf die Größe Ihrer eigenen Kettensäge, nicht die Amazon-Größentabelle."
+      ],
+      "checked_at": "2026-11-17T17:38:29.472Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "€ 9,99 bezorging 4 - 8 december. Gegevens | € 9,99 bezorging 4 - 8 december. Gegevens | Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-17T17:38:29.472Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B0H4FBSD6T",
+      "shipping_checked_at": "2026-11-17T17:38:29.472Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase90",
+      "archive_path": "output/phase90/product_checks_amazon_de.json",
+      "independent_evidence_url": null,
+      "independent_evidence_title": null,
+      "independent_evidence_checked_at": null,
+      "independent_evidence_scope": null,
+      "priority": 6,
+      "shipping_evidence_description": "€ 9,99 bezorging 4 - 8 december. Gegevens | € 9,99 bezorging 4 - 8 december. Gegevens | Bezorgen in Nederland",
+      "listing_observed_at": "2026-11-17T17:38:29.472Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase90",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-17T17:38:29.472Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase90/product_checks_amazon_de.json",
+            "checked_at": "2026-11-17T17:38:29.472Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€ 9,99 bezorging 4 - 8 december. Gegevens | € 9,99 bezorging 4 - 8 december. Gegevens | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Oliepomp (part number in title)"
+    },
+    {
+      "part_number": "11426403200",
+      "asin": "B0GY7KTQ44",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "Metall-Ölpumpe 1142 640 3200 kompatibel mit Stihl MS382 MS462 MS500i, robuste Kettensägen-Ersatzteil für effiziente Ölzufuhr und einfache Montage",
+      "brand": "NEIQIUWING",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "11426403200",
+      "searched_part_number": "11426403200",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "Merkmale: *Kompatibilität mit verschiedenen Modellen: Diese Ölpumpe ist speziell für eine Vielzahl von Kettensägenmodellen entwickelt, darunter MS 382, MS 462 und MS 500i, und gewährleistet so eine nahtlose Integration und optimale Leistung. *Langlebige Metallkonstruktion: Hergestellt aus robusten Metallmaterialien, bietet diese Ölpumpe erhöhte Langlebigkeit und Verschleißfestigkeit und ist somit eine zuverlässige Komponente für die Wartung Ihrer Kettensäge. *Einfache Installation: Die Ölpumpe verfügt über ein benutzerfreundliches Design, das eine einfache Installation ermöglicht. Der Austausch kann vom Benutzer ohne professionelle Hilfe durchgeführt werden. *OEM-Präzision: Mit der OEM-Nummer 1142 640 3200 garantiert dieses Teil Kompatibilität und Leistung gemäß den Standards des Geräteher",
+      "bullets": [
+        "OEM-geprüfte Kompatibilität: Direkter Ersatz für die Ölpumpe mit der Teilenummer 1142 640 3200, entwickelt für eine nahtlose Passfürm an den Kettensägen fürMS 382, fürMS 462 (einschließlich der Varianten CM, CMR, CM RVWZ, CMZ) und fürMS 500i (einschließlich der Variante W).",
+        "Robuste Metallkonstruktion: Die präzisionsgegossene Metallkonstruktion gewährleistet Stabilität auch bei starkem Vibrationseinsatz der Kettensäge und sorgt so für zuverlässige Leistung bei wiederholtem Gebrauch.",
+        "Gleichmäßiger Schmierstofffluss: Die optimierte Innengeometrie gewährleistet eine gleichmäßige Ölzufuhr zur Führungsschiene und Kette, was einen reibungsloseren Schnittvorgang unterstützt und vorzeitigen Verschleiß reduziert.",
+        "Werkseitig angepasstes Design: Entspricht den Gerätespezifikationen für präzise Montage, Zahnradausrichtung und Druckreaktion – beim Austausch sind keine Modifikationen erfürderlich.",
+        "Optimiertes Wartungs-Upgrade: Konzipiert für die einfache Integration in routinemäßige Wartungsintervalle; hilft, die optimale Ölschmierfunktion wiederherzustellen, wenn Pumpen Anzeichen von Durchflussungleichmäßigkeiten oder Leckagen aufweisen."
+      ],
+      "checked_at": "2026-11-17T17:38:29.468Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "€ 9,99 bezorging 11 - 30 december. Gegevens | € 9,99 bezorging 11 - 30 december. Gegevens | Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-17T17:38:29.468Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B0GY7KTQ44",
+      "shipping_checked_at": "2026-11-17T17:38:29.468Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase90",
+      "archive_path": "output/phase90/product_checks_amazon_de.json",
+      "independent_evidence_url": null,
+      "independent_evidence_title": null,
+      "independent_evidence_checked_at": null,
+      "independent_evidence_scope": null,
+      "priority": 6,
+      "shipping_evidence_description": "€ 9,99 bezorging 11 - 30 december. Gegevens | € 9,99 bezorging 11 - 30 december. Gegevens | Bezorgen in Nederland",
+      "listing_observed_at": "2026-11-17T17:38:29.468Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase90",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-17T17:38:29.468Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase90/product_checks_amazon_de.json",
+            "checked_at": "2026-11-17T17:38:29.468Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€ 9,99 bezorging 11 - 30 december. Gegevens | € 9,99 bezorging 11 - 30 december. Gegevens | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Oliepomp (part number in title)"
+    },
+    {
+      "part_number": "11426401705",
+      "asin": "B0DSD9V3N7",
+      "marketplace": "amazon.nl",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "deawater 1 x Metall-Kupplungsabdeckung für Stihl MS462 MS462c-m MS500i 1142-640-1705",
+      "brand": "deawater",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "11426401705",
+      "searched_part_number": "11426401705",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "Onderdeelnummer: 1142-640-1705 / 1142 640 1705 / 11426401705 Geschikt voor Stihl MS 462, MS 462 C-M, MS 500i kettingzaag Pakket omvat: 1* tandwiel koppeling deksel",
+      "bullets": [
+        "Onderdeelnummer: 1142-640-1705 / 1142 640 1705 / 11426401705",
+        "Geschikt voor Stihl MS 462, MS 462 C-M, MS 500i kettingzaag",
+        "Pakket omvat: 1* Tandwiel Koppeling Cover"
+      ],
+      "checked_at": "2026-11-17T17:38:26.902Z",
+      "delivery_status": "UNKNOWN",
+      "delivery_evidence": "GRATIS bezorging 25 november - 1 december. Gegevens | GRATIS bezorging 25 november - 1 december. Gegevens | Bezorgen aan NL",
+      "delivery_reason": "NL_DESTINATION_NOT_EVIDENCED",
+      "delivery_destination_context": "MARKETPLACE_DEFAULT_ONLY",
+      "delivery_evidence_date": "2026-11-17T17:23:44.491Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": null,
+      "ships_to_de": null,
+      "shipping_evidence_url": null,
+      "shipping_checked_at": null,
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase90",
+      "archive_path": "output/phase90/product_checks_amazon_de.json",
+      "independent_evidence_url": null,
+      "independent_evidence_title": null,
+      "independent_evidence_checked_at": null,
+      "independent_evidence_scope": null,
+      "priority": 6,
+      "listing_observed_at": "2026-11-17T17:38:26.902Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase90",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-17T17:38:26.902Z"
+        },
+        "fields": [
+          {
+            "field": "product_title",
+            "source": "ARCHIVE_ASIN_OBSERVATION",
+            "archive": "output/phase90/product_checks_amazon_de.json",
+            "checked_at": "2026-11-17T17:38:26.902Z",
+            "reason": "SAME_ASIN_TITLE_NAMES_EXACT_PART_NUMBER"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Kettingwieldeksel (part number in title)"
+    },
+    {
+      "part_number": "11426401705",
+      "asin": "B0DSD9V3N7",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "deawater 1 x Metall-Kupplungsabdeckung für Stihl MS462 MS462c-m MS500i 1142-640-1705",
+      "brand": "deawater",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "11426401705",
+      "searched_part_number": "11426401705",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "Teilenummer: 1142-640-1705 / 1142 640 1705 / 11426401705 Passend für Stihl MS 462, MS 462 C-M, MS 500i Kettensäge. Lieferumfang: 1 x Ritzelkupplungsdeckel",
+      "bullets": [
+        "Teilenummer: 1142-640-1705 / 1142 640 1705 / 11426401705",
+        "Passend für Stihl MS 462, MS 462 C-M, MS 500i Kettensäge",
+        "Lieferumfang: 1 x Ritzelkupplungsabdeckung"
+      ],
+      "checked_at": "2026-11-17T17:38:26.902Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "€ 7,72 bezorging 27 november - 1 december. Gegevens | € 7,72 bezorging 27 november - 1 december. Gegevens | Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-17T17:38:26.902Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B0DSD9V3N7",
+      "shipping_checked_at": "2026-11-17T17:38:26.902Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase90",
+      "archive_path": "output/phase90/product_checks_amazon_de.json",
+      "independent_evidence_url": null,
+      "independent_evidence_title": null,
+      "independent_evidence_checked_at": null,
+      "independent_evidence_scope": null,
+      "priority": 6,
+      "shipping_evidence_description": "€ 7,72 bezorging 27 november - 1 december. Gegevens | € 7,72 bezorging 27 november - 1 december. Gegevens | Bezorgen in Nederland",
+      "listing_observed_at": "2026-11-17T17:38:26.902Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase90",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-17T17:38:26.902Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase90/product_checks_amazon_de.json",
+            "checked_at": "2026-11-17T17:38:26.902Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€ 7,72 bezorging 27 november - 1 december. Gegevens | € 7,72 bezorging 27 november - 1 december. Gegevens | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Kettingwieldeksel (part number in title)"
+    },
+    {
+      "part_number": "11426401705",
+      "asin": "B0H3NZ345K",
+      "marketplace": "amazon.nl",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "Kupplungsdeckel Ersatz Kompatibel mit Stihl MS462 MS462C-M MS500i Kettensäge ersetzt 11426401705 1142-640-1705",
+      "brand": "",
+      "brand_source": null,
+      "brand_evidence_status": "STORE_NAME_ONLY",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "11426401705",
+      "searched_part_number": "11426401705",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "Kenmerk: 【Brede compatibiliteit】 Deze kettingzaag koppeling tandwiel cover met schroeven kit is breed compatibel met Stihl MS462, MS462C-M en MS500i kettingzagen. Controleer de overeenkomsten van uw machinemodel voordat u koopt. 【Stevig en slijtvast】Gemaakt van goede kwaliteit ABS en nylon materialen, deze kettingzaag ketting remkoppeling cover set zorgt voor voldoende sterkte en slagvastheid. Dit maakt het mogelijk om de structurele stabiliteit te behouden onder de continue trillingen en zware werkomstandigheden van een kettingzaag, bestand tegen vervorming of snelle slijtage. 【Pakketverpakking】Deze set bevat 1 stuk 1142-640-1705 kettingzaag koppeling tandwiel cover en 2 stuks schroeven. Dit verpakkingsformaat maakt eenvoudige montage mogelijk met een enkele aankoop. 【Eenvoudige vervangin",
+      "bullets": [
+        "Brede compatibiliteit: deze kettingzaag koppelingtandwiel cover met schroeven kit is breed compatibel met Stihl MS462, MS462C-M en MS500i kettingzagen. Controleer de overeenkomsten van uw machinemodel voordat u koopt",
+        "Stevig en slijtvast: deze kettingzaagketting remkoppelingsset is gemaakt van goede kwaliteit ABS en nylon materialen en zorgt voor voldoende sterkte en slagvastheid. Dit maakt het mogelijk om de structurele stabiliteit te behouden onder de continue trilling en zware werkomstandigheden van een kettingzaag, bestand tegen vervorming of snelle slijtage",
+        "Kit Verpakking: Deze kit bevat 1 stuk 1142-640-1705 kettingzaag koppeling tandwiel cover en 2 stuks schroeven. Dit verpakkingsformaat maakt eenvoudige montage mogelijk met een enkele aankoop",
+        "Eenvoudige vervanging: Dit koppelingstandwiel afdekdeel is ontworpen om OE-nummer 1142-640-1705, 1142 640 1705, 11426401705 te vervangen. Wanneer de oude remgreep beschadigd is, kunt u ons product direct gebruiken voor onmiddellijke vervanging. De bediening is uiterst handig en moeiteloos",
+        "Eenvoudige installatie: met een eenvoudig, intuïtief ontwerp is de installatie van dit kettingzaagonderdeel met schroevenset moeiteloos. Meestal zijn alleen gewone huishoudelijke gereedschappen zoals een schroevendraaier nodig voor eenvoudige vervanging"
+      ],
+      "checked_at": "2026-11-17T17:38:26.657Z",
+      "delivery_status": "UNKNOWN",
+      "delivery_evidence": "GRATIS bezorging 3 - 7 december. Gegevens | GRATIS bezorging 3 - 7 december. Gegevens | Bezorgen aan NL",
+      "delivery_reason": "NL_DESTINATION_NOT_EVIDENCED",
+      "delivery_destination_context": "MARKETPLACE_DEFAULT_ONLY",
+      "delivery_evidence_date": "2026-11-17T12:46:56.236Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": null,
+      "ships_to_de": null,
+      "shipping_evidence_url": null,
+      "shipping_checked_at": null,
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase90",
+      "archive_path": "output/phase90/product_checks_amazon_de.json",
+      "independent_evidence_url": null,
+      "independent_evidence_title": null,
+      "independent_evidence_checked_at": null,
+      "independent_evidence_scope": null,
+      "priority": 6,
+      "listing_observed_at": "2026-11-17T17:38:26.657Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase90",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-17T17:38:26.657Z"
+        },
+        "fields": [
+          {
+            "field": "product_title",
+            "source": "ARCHIVE_ASIN_OBSERVATION",
+            "archive": "output/phase90/product_checks_amazon_de.json",
+            "checked_at": "2026-11-17T17:38:26.657Z",
+            "reason": "SAME_ASIN_TITLE_NAMES_EXACT_PART_NUMBER"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Kettingwieldeksel (part number in title)"
+    },
+    {
+      "part_number": "11426401705",
+      "asin": "B0H3NZ345K",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "Kupplungsdeckel Ersatz Kompatibel mit Stihl MS462 MS462C-M MS500i Kettensäge ersetzt 11426401705 1142-640-1705",
+      "brand": "",
+      "brand_source": null,
+      "brand_evidence_status": "STORE_NAME_ONLY",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "11426401705",
+      "searched_part_number": "11426401705",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "Merkmal: 【Breite Kompatibilität】 Diese Kettensägen-Kupplungszahnkranzabdeckung mit Schrauben-Set ist weithin kompatibel mit Stihl MS462, MS462C-M und MS500i Kettensägen. Bitte überprüfen Sie vor dem Kauf, ob Ihr Maschinenmodell übereinstimmt. 【Robust und verschleißfest】Hergestellt aus hochwertigen ABS- und Nylonmaterialien, sorgt dieses Kettensägen-Kettenbremskupplungsdeckel-Set für ausreichende Festigkeit und Schlagfestigkeit. Dies ermöglicht es, die strukturelle Stabilität unter den kontinuierlichen Vibrationen und rauen Arbeitsbedingungen einer Kettensäge aufrechtzuerhalten, die Verformung oder schnellem Verschleiß widersteht. 【Kit-Verpackung】Dieses Kit enthält 1 Stück 1142-640-1705 Kettensägen-Kupplungsritzelabdeckung und 2 Stück Schrauben. Dieses Verpackungsformat ermöglicht eine einf",
+      "bullets": [
+        "【Breite Kompatibilität】 Diese Kettensägen-Kupplungsritzelabdeckung mit Schraubensatz ist weithin kompatibel mit Stihl MS462, MS462C-M und MS500i Kettensägen. Bitte überprüfen Sie vor dem Kauf, ob Ihr Maschinenmodell übereinstimmt",
+        "【Robust und verschleißfest】Hergestellt aus hochwertigen ABS- und Nylon-Materialien, sorgt dieses Kettensägen-Kettenbremskupplungsdeckel-Set für ausreichende Festigkeit und Schlagfestigkeit. Dadurch kann die strukturelle Stabilität unter den kontinuierlichen Vibrationen und rauen Arbeitsbedingungen einer Kettensäge aufrechterhalten und Verformung oder schnellem Verschleiß standhalten",
+        "Kit Verpackung Dieses Kit enthält 1 Stück 1142-640-1705 Kettensägen-Kupplungsritzelabdeckung und 2 Stück Schrauben. Dieses Verpackungsformat ermöglicht eine einfache Montage mit einem einzigen Kauf",
+        "【Einfacher Austausch】 Dieses Kupplungsritzelabdeckungsteil wurde entwickelt, um die OE-Nummer 1142-640-1705, 1142 640 1705, 11426401705 zu ersetzen. Wenn der alte Bremsgriff beschädigt ist, können Sie unser Produkt direkt zum sofortigen Austausch verwenden. Die Bedienung ist äußerst bequem und mühelos",
+        "【Einfache Installation】 Mit einem unkomplizierten, intuitiven Design ist die Installation dieses Kettensägenteils mit Schrauben-Kit mühelos. Typischerweise werden nur gängige Haushaltswerkzeuge wie ein Schraubendreher für einen einfachen Austausch benötigt"
+      ],
+      "checked_at": "2026-11-17T17:38:26.657Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "€ 1,51 bezorging 24 - 27 november. Gegevens | € 1,51 bezorging 24 - 27 november. Gegevens | Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-17T17:38:26.657Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B0H3NZ345K",
+      "shipping_checked_at": "2026-11-17T17:38:26.657Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase90",
+      "archive_path": "output/phase90/product_checks_amazon_de.json",
+      "independent_evidence_url": null,
+      "independent_evidence_title": null,
+      "independent_evidence_checked_at": null,
+      "independent_evidence_scope": null,
+      "priority": 6,
+      "shipping_evidence_description": "€ 1,51 bezorging 24 - 27 november. Gegevens | € 1,51 bezorging 24 - 27 november. Gegevens | Bezorgen in Nederland",
+      "listing_observed_at": "2026-11-17T17:38:26.657Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase90",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-17T17:38:26.657Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase90/product_checks_amazon_de.json",
+            "checked_at": "2026-11-17T17:38:26.657Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€ 1,51 bezorging 24 - 27 november. Gegevens | € 1,51 bezorging 24 - 27 november. Gegevens | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Kettingwieldeksel (part number in title)"
+    },
+    {
+      "part_number": "11426401705",
+      "asin": "B0HHF4Q4HG",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "Metall Kupplungsdeckel für Stihl MS 462 500i Ersatzteil 1142-640-1705",
+      "brand": "UTTASU",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "11426401705",
+      "searched_part_number": "11426401705",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "Features: *Sturdy Metal Construction: The MS462 Metal Clutch Cover is made of metal material, providing durability and long-lasting performance. It ensures the for protection of the clutch and engine components, any potential damage. * For MS462 500i: Specifically designed for MS 462 500i chainsaws, this clutch cover offers a precise and impeccable fit. It seamlessly integrates with the for chainsaw, optimal functionality and performance. *Reliable Replacement Part: The 1142-640-1705 11426401705 clutch cover serves as a dependable replacement for your worn-out or damaged clutch cover. It restores the proper functioning of your for chainsaw, allowing for smooth and efficient . *Easy Installation: With its user-friendly design, the clutch cover can be easily installed without the need for an",
+      "bullets": [
+        "[ROBUST METAL CONSTRUCTION] Built with sturdy metal material, this clutch cover provides lasting durability and safeguards against potential engine damage.",
+        "[DESIGNED FOR 500I CHAINSAWS] Custom-made for the 462 500i series, it integrates perfectly with your equipment to for ensure peak performance.",
+        "[DEPENDABLE REPLACEMENT PART] The part number 1142 640 1705 is an solution for replacing old or damaged covers, restoring proper functionality to your for chainsaw.",
+        "[EFFORTLESS INSTALLATION PROCESS] Its intuitive design allows you to easily install the clutch cover without tools; just follow the simple guidelines provided.",
+        "[ PROTECTION ENHANCEMENT] Offering enhanced protection against external elements and impacts, this metal cover helps prolong the life of your for chainsaw."
+      ],
+      "checked_at": "2026-11-17T17:38:23.931Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-17T17:38:23.931Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B0HHF4Q4HG",
+      "shipping_checked_at": "2026-11-17T17:38:23.931Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase90",
+      "archive_path": "output/phase90/product_checks_amazon_de.json",
+      "independent_evidence_url": null,
+      "independent_evidence_title": null,
+      "independent_evidence_checked_at": null,
+      "independent_evidence_scope": null,
+      "priority": 6,
+      "shipping_evidence_description": "Bezorgen in Nederland",
+      "listing_observed_at": "2026-11-17T17:38:23.931Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase90",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-17T17:38:23.931Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase90/product_checks_amazon_de.json",
+            "checked_at": "2026-11-17T17:38:23.931Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "Bezorgen in Nederland"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Kettingwieldeksel (part number in title)"
+    },
+    {
+      "part_number": "11426401705",
+      "asin": "B0DJGRNR6N",
+      "marketplace": "amazon.nl",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "1142-640-1705 Kupplungsdeckel für Stihl MS462 MS462C-M MS500i",
+      "brand": "Mliong",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "11426401705",
+      "searched_part_number": "11426401705",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "Geschikt voor Stihl MS462 MS462C-M MS500i",
+      "bullets": [
+        "Onderdeelnummer vervangen: 1142-640-1705, 1142 640 1705, 11426401705",
+        "Geschikt voor Stihl MS462 MS462C-M MS500i",
+        "Eenvoudig te installeren, hoge kwaliteit en gloednieuwe producten",
+        "Pakket omvat: 1x Clutch Cover"
+      ],
+      "checked_at": "2026-11-17T17:38:23.665Z",
+      "delivery_status": "UNKNOWN",
+      "delivery_evidence": "€ 8,30 bezorging 5 - 10 december. Gegevens | € 8,30 bezorging 5 - 10 december. Gegevens | Bezorgen aan NL",
+      "delivery_reason": "NL_DESTINATION_NOT_EVIDENCED",
+      "delivery_destination_context": "MARKETPLACE_DEFAULT_ONLY",
+      "delivery_evidence_date": "2026-11-17T12:46:58.217Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": null,
+      "ships_to_de": null,
+      "shipping_evidence_url": null,
+      "shipping_checked_at": null,
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase90",
+      "archive_path": "output/phase90/product_checks_amazon_de.json",
+      "independent_evidence_url": null,
+      "independent_evidence_title": null,
+      "independent_evidence_checked_at": null,
+      "independent_evidence_scope": null,
+      "priority": 6,
+      "listing_observed_at": "2026-11-17T17:38:23.665Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase90",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-17T17:38:23.665Z"
+        },
+        "fields": [
+          {
+            "field": "product_title",
+            "source": "ARCHIVE_ASIN_OBSERVATION",
+            "archive": "output/phase90/product_checks_amazon_de.json",
+            "checked_at": "2026-11-17T17:38:23.665Z",
+            "reason": "SAME_ASIN_TITLE_NAMES_EXACT_PART_NUMBER"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Kettingwieldeksel (part number in title)"
+    },
+    {
+      "part_number": "11426401705",
+      "asin": "B0DJGRNR6N",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "1142-640-1705 Kupplungsdeckel für Stihl MS462 MS462C-M MS500i",
+      "brand": "Mliong",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "11426401705",
+      "searched_part_number": "11426401705",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "Passend für Stihl MS462, MS462C-M, MS500i",
+      "bullets": [
+        "Ersatzteilnummer: 1142-640-1705, 1142 640 1705, 11426401705",
+        "Passend für Stihl MS462, MS462C-M, MS500i",
+        "Einfach zu installieren, hohe Qualität",
+        "Lieferumfang: 1 x Kupplungsdeckel"
+      ],
+      "checked_at": "2026-11-17T17:38:23.665Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "€ 13,59 bezorging 27 november - 14 december. Gegevens | € 13,59 bezorging 27 november - 14 december. Gegevens | Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-17T17:38:23.665Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B0DJGRNR6N",
+      "shipping_checked_at": "2026-11-17T17:38:23.665Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase90",
+      "archive_path": "output/phase90/product_checks_amazon_de.json",
+      "independent_evidence_url": null,
+      "independent_evidence_title": null,
+      "independent_evidence_checked_at": null,
+      "independent_evidence_scope": null,
+      "priority": 6,
+      "shipping_evidence_description": "€ 13,59 bezorging 27 november - 14 december. Gegevens | € 13,59 bezorging 27 november - 14 december. Gegevens | Bezorgen in Nederland",
+      "listing_observed_at": "2026-11-17T17:38:23.665Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase90",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-17T17:38:23.665Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase90/product_checks_amazon_de.json",
+            "checked_at": "2026-11-17T17:38:23.665Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€ 13,59 bezorging 27 november - 14 december. Gegevens | € 13,59 bezorging 27 november - 14 december. Gegevens | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Kettingwieldeksel (part number in title)"
+    },
+    {
+      "part_number": "11291401902",
+      "asin": "B0GX81SMJ7",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "Ersatz Durable Chainsaw Air Filter Cover for Stihl MS200 MS200T-1129 140 1902 Repair Tool Parts Zubehör",
+      "brand": "Supkancl",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "11291401902",
+      "searched_part_number": "11291401902",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "Ersatz Durable Chainsaw Air Filter Cover für Stihl MS200 MS200T-1129 140 1902 Repair Tool Parts Zubehör Die Luftfilterabdeckung ist langlebig und praktisch in der Anwendung, die aus Material besteht. Passend für Stihl-Kettensägen-Luftfilterabdeckung 1129 140 1902 Passend für folgende Modelle; MS200 MS200T Packungsinhalt: 1 * Luftfilterabdeckung Anmerkung 1. Die tatsächliche Farbe des Artikels kann geringfügig von den Bildern abweichen auf Websites angezeigt, was durch viele Faktoren wie Helligkeit verursacht wird Ihr Monitor und die Lichtintensität. 2. Bitte erlauben Sie eine geringfügige manuelle Messabweichung für die Daten.",
+      "bullets": [
+        "Ersatz Durable Chainsaw Air Filter Cover für Stihl MS200 MS200T-1129 140 1902 Repair Tool Parts Zubehör"
+      ],
+      "checked_at": "2026-11-17T17:38:20.605Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-17T17:38:20.605Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B0GX81SMJ7",
+      "shipping_checked_at": "2026-11-17T17:38:20.605Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase90",
+      "archive_path": "output/phase90/product_checks_amazon_de.json",
+      "independent_evidence_url": null,
+      "independent_evidence_title": null,
+      "independent_evidence_checked_at": null,
+      "independent_evidence_scope": null,
+      "priority": 6,
+      "shipping_evidence_description": "Bezorgen in Nederland",
+      "listing_observed_at": "2026-11-17T17:38:20.605Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase90",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-17T17:38:20.605Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase90/product_checks_amazon_de.json",
+            "checked_at": "2026-11-17T17:38:20.605Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "Bezorgen in Nederland"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Carburateurdeksel (part number in title)"
+    },
+    {
+      "part_number": "11291401902",
+      "asin": "B0BLVDVMPB",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "Kunststoff Luftfilter & Abdeckung 1129 140 1902 Fit für Stihl MS200 MS200T 020T Kettensäge",
+      "brand": "LETAOSK",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "11291401902",
+      "searched_part_number": "11291401902",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "Zustand: 100% neu Farbe: Orange & Schwarz & Gelb Material: Plastik Größe: Wie das Bild zeigt MPN: 1129 140 1902 Lieferumfang: 1 x Luftfilter 1 x Abdeckung Kompatibel mit: kompatibel mit Stihl MS200 MS200T 020T Kettensäge Dies ist Aftermarket-Ersatzartikel, aber nicht echt Anmerkung: 1) Alle Abmessungen werden von Hand gemessen, es kann zu kleinen Abweichungen kommen. 2) Die Farbe kann aufgrund der Farbeinstellung jedes einzelnen Monitors leicht variieren. Merkmal: 1) Gemäß den ursprünglichen Werksspezifikationen. 2) Perfekte Übereinstimmung mit dem Original. 3) Einfache Installation. 4) Stabile Eigenschaften, hohe Zuverlässigkeit.",
+      "bullets": [
+        "Passend für Stihl MS200 MS200T 020T Motorsäge.",
+        "Hergestellt aus hochwertigem Kunststoff, langlebig für den Einsatz.",
+        "Nach den originalen Werksspezifikationen.",
+        "MPN: 1129 140 1902",
+        "Perfekte Übereinstimmung mit dem Original."
+      ],
+      "checked_at": "2026-11-17T17:38:18.402Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "€ 5,50 bezorging 7 - 10 december. Gegevens | € 5,50 bezorging 7 - 10 december. Gegevens | Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-17T17:38:18.402Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B0BLVDVMPB",
+      "shipping_checked_at": "2026-11-17T17:38:18.402Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase90",
+      "archive_path": "output/phase90/product_checks_amazon_de.json",
+      "independent_evidence_url": null,
+      "independent_evidence_title": null,
+      "independent_evidence_checked_at": null,
+      "independent_evidence_scope": null,
+      "priority": 6,
+      "shipping_evidence_description": "€ 5,50 bezorging 7 - 10 december. Gegevens | € 5,50 bezorging 7 - 10 december. Gegevens | Bezorgen in Nederland",
+      "listing_observed_at": "2026-11-17T17:38:18.402Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase90",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-17T17:38:18.402Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase90/product_checks_amazon_de.json",
+            "checked_at": "2026-11-17T17:38:18.402Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€ 5,50 bezorging 7 - 10 december. Gegevens | € 5,50 bezorging 7 - 10 december. Gegevens | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Carburateurdeksel (part number in title)"
+    }
+  ]
+}

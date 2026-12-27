@@ -1,0 +1,1224 @@
+{
+  "schema_version": "1.0.0",
+  "phase": "WAVE10T",
+  "approval_id": "WAVE10T-OWNER-RELEASE-2026-12-27-R83",
+  "released_by": "Wave 10T — Amazon Mass Activation & German Delivery Recovery",
+  "released_at": "2026-12-27T12:36:36.262Z",
+  "instruction": "Bounded owner release of max 15 candidates from the full evidence archive under the owner policy Amazon Local Delivery First (LOCAL_MARKETPLACE_DEFAULT). Every candidate is re-evaluated by the central evaluateAmazonCandidate() and runReleasedActivation() at apply time; full archive source fields are preserved.",
+  "policy": "AMAZON_LOCAL_DELIVERY_FIRST_LOCAL_MARKETPLACE_DEFAULT",
+  "delivery_policy_version": "WAVE10T-LOCAL-MARKETPLACE-FIRST-2026-12-27",
+  "evidence_rules_version": "PHASE116-2026-12-14",
+  "matching_policy_version": "WAVE10R-PRACTICAL-MATCHING-V2",
+  "max_candidates": 15,
+  "selection_summary": {
+    "candidates": 15,
+    "categories": {
+      "EXTRA_OFFER": 15
+    }
+  },
+  "candidates": [
+    {
+      "part_number": "11257929100",
+      "asin": "B086HCB7QM",
+      "marketplace": "amazon.nl",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "Ersatz-Kettenbremshebel für Stihl MS360 036 034 Motorsäge 1125 792 9100",
+      "brand": "HUYUR",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "11257929100",
+      "searched_part_number": "11257929100",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "Voor Stihl MS360 036 034 kettingzaag Kleur: Zwart Materiaal: Kunststof Onderdeelnummer: 1125 792 9100 Omvang levering: 1 x remgreep",
+      "bullets": [
+        "Geschikt voor Stihl MS360 036 034 kettingzagen.",
+        "Onderdeelnummer van de fabrikant: 1125 792 9100.",
+        "Omvang levering: 1 x remgreep.",
+        "Hoogwaardige kwaliteit.",
+        "Vergelijk vóór het bestellen het uiterlijk, de vorm en de grootte van het artikel met je originele onderdelen."
+      ],
+      "checked_at": "2026-11-18T18:26:10.208Z",
+      "delivery_status": "UNKNOWN",
+      "delivery_evidence": "€ 3,39 bezorging 9 - 14 december. Gegevens | € 3,39 bezorging 9 - 14 december. Gegevens | Bezorgen aan NL",
+      "delivery_reason": "NL_DESTINATION_NOT_EVIDENCED",
+      "delivery_destination_context": "MARKETPLACE_DEFAULT_ONLY",
+      "delivery_evidence_date": "2026-11-18T18:24:29.505Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": null,
+      "ships_to_de": null,
+      "shipping_evidence_url": null,
+      "shipping_checked_at": null,
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase92",
+      "archive_path": "output/phase92/product_checks_amazon_de.json",
+      "independent_evidence_url": null,
+      "independent_evidence_title": null,
+      "independent_evidence_checked_at": null,
+      "independent_evidence_scope": null,
+      "priority": 6,
+      "listing_observed_at": "2026-11-18T18:26:10.208Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase92",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-18T18:26:10.208Z"
+        },
+        "fields": [
+          {
+            "field": "product_title",
+            "source": "ARCHIVE_ASIN_OBSERVATION",
+            "archive": "output/phase92/product_checks_amazon_de.json",
+            "checked_at": "2026-11-18T18:26:10.208Z",
+            "reason": "SAME_ASIN_TITLE_NAMES_EXACT_PART_NUMBER"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Handbescherming (part number in title)"
+    },
+    {
+      "part_number": "11257929100",
+      "asin": "B086HCB7QM",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "Ersatz-Kettenbremshebel für Stihl MS360 036 034 Motorsäge 1125 792 9100",
+      "brand": "HUYUR",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "11257929100",
+      "searched_part_number": "11257929100",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "Für Stihl MS360 036 034 Kettensäge Farbe: Schwarz Material: Kunststoff Hersteller-Teilenummer: 1125 792 9100 Lieferumfang: 1 x Bremsgriff",
+      "bullets": [
+        "Passend für Stihl MS360 036 034 Kettensägen.",
+        "Teilenummer des Herstellers: 1125 792 9100.",
+        "Lieferumfang: 1 x Bremsgriff.",
+        "Qualitativ hochwertig.",
+        "Bitte vergleichen Sie das Aussehen, die Form und die Größe des Artikels vor der Bestellung mit Ihren Originalteilen."
+      ],
+      "checked_at": "2026-11-18T18:26:10.208Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "€ 7,76 bezorging 1 - 17 december. Gegevens | € 7,76 bezorging 1 - 17 december. Gegevens | Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-18T18:26:10.208Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B086HCB7QM",
+      "shipping_checked_at": "2026-11-18T18:26:10.208Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase92",
+      "archive_path": "output/phase92/product_checks_amazon_de.json",
+      "independent_evidence_url": null,
+      "independent_evidence_title": null,
+      "independent_evidence_checked_at": null,
+      "independent_evidence_scope": null,
+      "priority": 6,
+      "shipping_evidence_description": "€ 7,76 bezorging 1 - 17 december. Gegevens | € 7,76 bezorging 1 - 17 december. Gegevens | Bezorgen in Nederland",
+      "listing_observed_at": "2026-11-18T18:26:10.208Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase92",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-18T18:26:10.208Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase92/product_checks_amazon_de.json",
+            "checked_at": "2026-11-18T18:26:10.208Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€ 7,76 bezorging 1 - 17 december. Gegevens | € 7,76 bezorging 1 - 17 december. Gegevens | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Handbescherming (part number in title)"
+    },
+    {
+      "part_number": "11251852002",
+      "asin": "B0H32CDBWB",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "Aftermarket Fit for Stihl MS360 036 MS340 034 Kettensäge Choke Rod 1125 185 2002",
+      "brand": "OZBMDHXLSD",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "11251852002",
+      "searched_part_number": "11251852002",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "OEM: 1125 185 2002 Verpackungsmenge: 1 Stück Herkunft: Festlandchina",
+      "bullets": [
+        "Stabiler Betrieb, Reduzierung von Jitter und Rauschen.",
+        "Verschleißfestes Material, verlängert die Lebensdauer.",
+        "Schlagfest, Anti-Aging, geeignet für komplexe Arbeitsbedingungen.",
+        "Einfach zu installieren, für den schnellen Austausch sind keine professionellen Werkzeuge erforderlich.",
+        "Kompatibel mit mehreren Rasenmähermodellen und kompatibel mit mehreren Markenmodellen."
+      ],
+      "checked_at": "2026-11-18T18:26:05.505Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "GRATIS bezorging 14 - 21 december. Gegevens | GRATIS bezorging 14 - 21 december. Gegevens | Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-18T18:26:05.505Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B0H32CDBWB",
+      "shipping_checked_at": "2026-11-18T18:26:05.505Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase92",
+      "archive_path": "output/phase92/product_checks_amazon_de.json",
+      "independent_evidence_url": "https://www.gardenhirespares.co.uk/st1125-185-2002-genuine-stihl-ms340-ms360-choke-rod-1125-185-2002.html",
+      "independent_evidence_title": "GHS_STIHL_PRIMARY",
+      "independent_evidence_checked_at": "2026-10-30T23:20:00.000Z",
+      "independent_evidence_scope": "PART_ONLY",
+      "priority": 6,
+      "shipping_evidence_description": "GRATIS bezorging 14 - 21 december. Gegevens | GRATIS bezorging 14 - 21 december. Gegevens | Bezorgen in Nederland",
+      "listing_observed_at": "2026-11-18T18:26:05.505Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase92",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-18T18:26:05.505Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase92/product_checks_amazon_de.json",
+            "checked_at": "2026-11-18T18:26:05.505Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "GRATIS bezorging 14 - 21 december. Gegevens | GRATIS bezorging 14 - 21 december. Gegevens | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Chokestang (part number in title)"
+    },
+    {
+      "part_number": "11250290500",
+      "asin": "B0DB1B5BN8",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "5 teile/los Kurbelgehäusedichtung for Stihl MS360 MS340 036 034 Kettensäge 1125 029 0500 Kettensäge Ersatzteile",
+      "brand": "LAERNPU",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "11250290500",
+      "searched_part_number": "11250290500",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "For Stihl MS360 MS340 036 034 Kettensäge Ersetzen for OEM 1125 029 0500 Inklusive 5 x Kurbelgehäusedichtung",
+      "bullets": [
+        "5 teile/los Kurbelgehäusedichtung for Stihl MS360 MS340 036 034 Kettensäge 1125 029 0500 Kettensäge Ersatzteile"
+      ],
+      "checked_at": "2026-11-18T18:26:02.144Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "GRATIS bezorging 7 - 10 december. Gegevens | GRATIS bezorging 7 - 10 december. Gegevens | Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-18T18:26:02.144Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B0DB1B5BN8",
+      "shipping_checked_at": "2026-11-18T18:26:02.144Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase92",
+      "archive_path": "output/phase92/product_checks_amazon_de.json",
+      "independent_evidence_url": null,
+      "independent_evidence_title": null,
+      "independent_evidence_checked_at": null,
+      "independent_evidence_scope": null,
+      "priority": 6,
+      "shipping_evidence_description": "GRATIS bezorging 7 - 10 december. Gegevens | GRATIS bezorging 7 - 10 december. Gegevens | Bezorgen in Nederland",
+      "listing_observed_at": "2026-11-18T18:26:02.144Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase92",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-18T18:26:02.144Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase92/product_checks_amazon_de.json",
+            "checked_at": "2026-11-18T18:26:02.144Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "GRATIS bezorging 7 - 10 december. Gegevens | GRATIS bezorging 7 - 10 december. Gegevens | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Pakking (part number in title)"
+    },
+    {
+      "part_number": "11250071050",
+      "asin": "B0FJS63S3J",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "​​RUURUU Kurbelgehäuse Zylinder Schalldämpfer Dichtung Öldichtungssatz für Stihl MS340 MS360 034 036 Kettensäge Ersatz 1125 007 1050​",
+      "brand": "RUURUU",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "11250071050",
+      "searched_part_number": "11250071050",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "Das komplette Dichtungsset von RUURUU liefert wesentlichen Ersatz für professionelle Stihl-Kettensägenmodelle. Inklusive präzisionsgeschnittenen Dichtungen und Öldichtungen, die nach OEM-Spezifikationen hergestellt werden, um die Integrität des Kurbelgehäuses bei anspruchsvollen Schneidvorgängen zu erhalten. Komplette Lösung sorgt für eine leckagefreie Motorleistung und hält gleichzeitig hohen Temperaturbedingungen stand. Die direkte Installation erfordert mechanische Expertise. Sie erhalten: 1 x Kurbelgehäusedichtung, 1 x Zylinderdichtung, 1 x Schalldämpferdichtung, 1 x Öldichtungssatz. Kettensägen-Kompatibilität: Präzise Passform für Stihl MS340, MS360, 034, 036 Modelle OEM-Ersatz: direkter Ersatz für Original-Teilenummer 1125 007 1050. Komplette Dichtungslösung: inklusive Kurbelgehäuse,",
+      "bullets": [
+        "Kettensägen-Kompatibilität: Präzise Passform für Stihl MS340, MS360, 034, 036 Modelle",
+        "OEM-Ersatz: direkter Ersatz für Original-Teilenummer 1125 007 1050",
+        "Komplette Dichtungslösung: inklusive Kurbelgehäuse, Zylinder, Schalldämpferdichtungen und Öldichtungssatz",
+        "Motorintegrität: Erhält die Kurbelgehäusekompression während des Kettensägenbetriebs aufrecht",
+        "Hitzebeständigkeit: Materialien widerstehen Temperaturen der Auspuffanlage"
+      ],
+      "checked_at": "2026-11-18T18:25:59.062Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-18T18:25:59.062Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B0FJS63S3J",
+      "shipping_checked_at": "2026-11-18T18:25:59.062Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase92",
+      "archive_path": "output/phase92/product_checks_amazon_de.json",
+      "independent_evidence_url": null,
+      "independent_evidence_title": null,
+      "independent_evidence_checked_at": null,
+      "independent_evidence_scope": null,
+      "priority": 6,
+      "shipping_evidence_description": "Bezorgen in Nederland",
+      "listing_observed_at": "2026-11-18T18:25:59.062Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase92",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-18T18:25:59.062Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase92/product_checks_amazon_de.json",
+            "checked_at": "2026-11-18T18:25:59.062Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "Bezorgen in Nederland"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Pakkingset (part number in title)"
+    },
+    {
+      "part_number": "11210071050",
+      "asin": "B0G5328WXC",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "Dichtungssatz und Öldichtungssatz für Stihl 024, MS 240, 026, MS 260 Kettensägen - OEM 1121 007 1050",
+      "brand": "Gettimore",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "11210071050",
+      "searched_part_number": "11210071050",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "Details: Dichtungssatz und Öldichtung für 024 für MS 240 026 für MS 260 Kettensägen # 1112 007 1050. Hochwertiges Produkt. Aus hochwertigem Material. Passend für Kettensägen 024, 026, MS 260. *OEM-Teilenummer: 1121 007 1050 Farbe: wie abgebildet. Paket beinhaltet: 1 Satz Dichtung. 1 Set Öldichtung. Hinweis: Die tatsächliche Artikelfarbe kann möglicherweise geringfügig von den Abbildungen auf der Website abweichen. Dies kann durch viele Faktoren verursacht werden, wie die Helligkeit des Computerbildschirms oder die Beleuchtungshelligkeit.",
+      "bullets": [
+        "Komplettes Dichtungsset: Dieses Set enthält alle notwendigen Dichtungen und eine Öldichtung, die speziell für MS 240, 026 und MS 260 Kettensägen entwickelt wurde, eine zuverlässige Passform für Ihre Maschine.",
+        "[Hochwertige Materialien] Hergestellt aus Materialien, die den Strapazen des Kettensägenbetriebs standhalten, ist dieses Dichtungsset gebaut, um lange zu halten und eine optimale Leistung zu erhalten.",
+        "Einfache Installation: Entworfen für eine unkomplizierte Installation, so dass es sowohl für professionelle Mechaniker als auch für Heimwerker geeignet ist, die ihre Kettensägen mit minimalem Aufwand warten möchten.",
+        "OEM-Teilenummer: OEM-Teilenummer 1121 007 1050, garantiert Kompatibilität mit Ihrem spezifischen Kettensägenmodell für nahtlose Integration.",
+        "[Größenerinnerung] Bitte überprüfen Sie vor dem Kauf Ihr Kettensägenmodell mit den angegebenen Spezifikationen."
+      ],
+      "checked_at": "2026-11-18T18:25:51.229Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "€ 13,10 bezorging 22 - 31 december. Gegevens | € 13,10 bezorging 22 - 31 december. Gegevens | Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-18T18:25:51.229Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B0G5328WXC",
+      "shipping_checked_at": "2026-11-18T18:25:51.229Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase92",
+      "archive_path": "output/phase92/product_checks_amazon_de.json",
+      "independent_evidence_url": "https://www.gardenhirespares.co.uk/1121-007-1050-genuine-stihl-set-of-gaskets.html",
+      "independent_evidence_title": "GHS_STIHL_PRIMARY",
+      "independent_evidence_checked_at": "2026-10-30T21:03:14.211Z",
+      "independent_evidence_scope": "PART_ONLY",
+      "priority": 6,
+      "shipping_evidence_description": "€ 13,10 bezorging 22 - 31 december. Gegevens | € 13,10 bezorging 22 - 31 december. Gegevens | Bezorgen in Nederland",
+      "listing_observed_at": "2026-11-18T18:25:51.229Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase92",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-18T18:25:51.229Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase92/product_checks_amazon_de.json",
+            "checked_at": "2026-11-18T18:25:51.229Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€ 13,10 bezorging 22 - 31 december. Gegevens | € 13,10 bezorging 22 - 31 december. Gegevens | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Pakkingset (part number in title)"
+    },
+    {
+      "part_number": "11201290506",
+      "asin": "B0HRP6XR3B",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "für reed Ventil Dichtung 1120-129-0506 für Modelle 009 010",
+      "brand": "Rackumic",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "11201290506",
+      "searched_part_number": "11201290506",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "Eigenschaften: * Kompatibilität: Diese Reedventil-Abstandshalterdichtung wurde speziell für die Modelle 009, 010, 011 und 012 entwickelt, um eine perfekte Passform und optimale Leistung für Ihre Ausrüstung zu gewährleisten. * Langlebigkeit: Diese Dichtung ist so konstruiert, dass sie den Strapazen des Außeneinsatzes standhält und unter verschiedenen Bedingungen lang anhaltende Zuverlässigkeit bietet. * Verbesserte Leistung: Durch die Aufrechterhaltung der richtigen Abdichtung in der Reedventilbaugruppe trägt diese Dichtung zu einer verbesserten Motoreffizienz und -leistung bei und hilft Ihrem Werkzeug, reibungslos zu laufen. * Einfache Installation: Diese Dichtung wurde für eine einfache Installation entwickelt und ermöglicht einen schnellen Austausch, minimiert Ausfallzeiten und bringt Ih",
+      "bullets": [
+        "Perfekte Kompatibilität: Diese Dichtung ist speziell für die Modelle 009, 010, 011 und 012 entwickelt. Sie garantiert eine exakte Passform und stellt sicher, dass Ihr Gerät wieder optimal funktioniert.",
+        "Hochleistungsmaterial: Gefertigt aus robustem Material, hält diese Dichtung extremen Bedingungen im Freien stand. Sie bietet langfristige Zuverlässigkeit und widersteht Verschleiß durch häufige Nutzung.",
+        "Verbesserte Effizienz: Durch die perfekte Abdichtung des für reed-Ventils wird die Motorleistung gesteigert. Ihr Werkzeug läuft ruhiger und effizienter, was die Arbeitsqualität deutlich verbessert.",
+        "Einfache Installation: Design ermöglicht einen schnellen und unkomplizierten Austausch. Minimieren Sie Ausfallzeiten und bringen Sie Ihre Ausrüstung ohne speziellen Werkzeugaufwand schnell zurück Spiel.",
+        "Preiswertes 2er-Set: Die Lieferung umfasst zwei Dichtungen, was eine kostengünstige Lösung für die Wartung darstellt. Beugen Sie teuren Folgereparaturen vor und verlängern Sie die Ihrer Werkzeuge erheblich."
+      ],
+      "checked_at": "2026-11-18T18:25:49.664Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "€ 5,99 bezorging 3 - 19 december. Gegevens | € 5,99 bezorging 3 - 19 december. Gegevens | Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-18T18:25:49.664Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B0HRP6XR3B",
+      "shipping_checked_at": "2026-11-18T18:25:49.664Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase92",
+      "archive_path": "output/phase92/product_checks_amazon_de.json",
+      "independent_evidence_url": null,
+      "independent_evidence_title": null,
+      "independent_evidence_checked_at": null,
+      "independent_evidence_scope": null,
+      "priority": 6,
+      "shipping_evidence_description": "€ 5,99 bezorging 3 - 19 december. Gegevens | € 5,99 bezorging 3 - 19 december. Gegevens | Bezorgen in Nederland",
+      "listing_observed_at": "2026-11-18T18:25:49.664Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase92",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-18T18:25:49.664Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase92/product_checks_amazon_de.json",
+            "checked_at": "2026-11-18T18:25:49.664Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€ 5,99 bezorging 3 - 19 december. Gegevens | € 5,99 bezorging 3 - 19 december. Gegevens | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Pakking (part number in title)"
+    },
+    {
+      "part_number": "11201290506",
+      "asin": "B0HQTLHWHS",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "für robuste Membranventil Dichtung 1120-129-0506 für Geräte",
+      "brand": "Durashmall",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "11201290506",
+      "searched_part_number": "11201290506",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "Eigenschaften: * Kompatibilität: Diese Reedventil-Abstandshalterdichtung wurde speziell für die Modelle 009, 010, 011 und 012 entwickelt, um eine perfekte Passform und optimale Leistung für Ihre Ausrüstung zu gewährleisten. * Langlebigkeit: Diese Dichtung ist so konstruiert, dass sie den Strapazen des Außeneinsatzes standhält und unter verschiedenen Bedingungen lang anhaltende Zuverlässigkeit bietet. * Verbesserte Leistung: Durch die Aufrechterhaltung der richtigen Abdichtung in der Reedventilbaugruppe trägt diese Dichtung zu einer verbesserten Motoreffizienz und -leistung bei und hilft Ihrem Werkzeug, reibungslos zu laufen. * Einfache Installation: Diese Dichtung wurde für eine einfache Installation entwickelt und ermöglicht einen schnellen Austausch, minimiert Ausfallzeiten und bringt Ih",
+      "bullets": [
+        "Perfekte Passform: Diese Membranventil-Dichtung (1120-129-0506) wurde speziell für die Modelle 009, 010, 011 und 012 entwickelt, um eine exakte Abdichtung und optimale Motorleistung zu gewährleisten.",
+        "Hohe Haltbarkeit: Gefertigt aus widerstandsfähigem Material, hält diese Dichtung den Strapazen des Außeneinsatzes stand und bietet langfristige Zuverlässigkeit unter verschiedenen Wetterbedingungen.",
+        "Leistungssteigerung: Durch die Aufrechterhaltung einer perfekten Abdichtung im für reed-Ventil-System verbessert dieses Teil die Motoreneffizienz und sorgt für einen gleichmäßigen, kraftvollen Lauf Ihres Werkzeugs.",
+        "Einfache Installation: Design ermöglicht einen schnellen und unkomplizierten Austausch, minimiert Stillstandszeiten und bringt Ihr Gerät wieder in den Einsatzbetrieb.",
+        "Wirtschaftliches 2er-Set: Die Lieferung umfasst zwei Dichtungen als kosteneffiziente Lösung zur vorbeugenden Wartung, die teure Folgereparaturen verhindert und die Ihrer Geräte verlängert."
+      ],
+      "checked_at": "2026-11-18T18:25:47.004Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "€ 7,51 bezorging 2 - 18 december. Gegevens | € 7,51 bezorging 2 - 18 december. Gegevens | Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-18T18:25:47.004Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B0HQTLHWHS",
+      "shipping_checked_at": "2026-11-18T18:25:47.004Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase92",
+      "archive_path": "output/phase92/product_checks_amazon_de.json",
+      "independent_evidence_url": null,
+      "independent_evidence_title": null,
+      "independent_evidence_checked_at": null,
+      "independent_evidence_scope": null,
+      "priority": 6,
+      "shipping_evidence_description": "€ 7,51 bezorging 2 - 18 december. Gegevens | € 7,51 bezorging 2 - 18 december. Gegevens | Bezorgen in Nederland",
+      "listing_observed_at": "2026-11-18T18:25:47.004Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase92",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-18T18:25:47.004Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase92/product_checks_amazon_de.json",
+            "checked_at": "2026-11-18T18:25:47.004Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€ 7,51 bezorging 2 - 18 december. Gegevens | € 7,51 bezorging 2 - 18 december. Gegevens | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Pakking (part number in title)"
+    },
+    {
+      "part_number": "11201290506",
+      "asin": "B0HRC9BF13",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "2er Pack für reed Valve Dichtung Ersatzteil 1120-129-0506 2er",
+      "brand": "PureBowlic",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "11201290506",
+      "searched_part_number": "11201290506",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "Eigenschaften: * Kompatibilität: Diese Reedventil-Abstandshalterdichtung wurde speziell für die Modelle 009, 010, 011 und 012 entwickelt, um eine perfekte Passform und optimale Leistung für Ihre Ausrüstung zu gewährleisten. * Langlebigkeit: Diese Dichtung ist so konstruiert, dass sie den Strapazen des Außeneinsatzes standhält und unter verschiedenen Bedingungen lang anhaltende Zuverlässigkeit bietet. * Verbesserte Leistung: Durch die Aufrechterhaltung der richtigen Abdichtung in der Reedventilbaugruppe trägt diese Dichtung zu einer verbesserten Motoreffizienz und -leistung bei und hilft Ihrem Werkzeug, reibungslos zu laufen. * Einfache Installation: Diese Dichtung wurde für eine einfache Installation entwickelt und ermöglicht einen schnellen Austausch, minimiert Ausfallzeiten und bringt Ih",
+      "bullets": [
+        "PERFEKTE KOMPATIBILITÄT: Diese für reed Valve Spacer Dichtung wurde speziell für die Modelle 009, 010, 011 und 012 entwickelt. Sie gewährleistet eine präzise Passform und stellt sicher, dass Ihr Gerät wieder optimal arbeitet, ohne Anpassungen oder Kompromisse bei der Leistung.",
+        "LANGLEBIGE KONSTRUKTION: Hergestellt aus widerstandsfähigem Material, den harten Bedingungen im Außenbereich standhält. Die Dichtung bleibt auch unter hoher thermischer Belastung und Vibration formstabil, was für eine langfristige Zuverlässigkeit Ihrer Werkzeuge sorgt.",
+        "OPTIMIERTE MOTORLEISTUNG: Durch die Wiederherstellung einer perfekten Abdichtung im für reed-Ventil-System verbessert dieses Teil die Motoreffizienz erheblich. Es sorgt für einen gleichmäßigen Lauf, besseren Kraftstoffverbrauch und maximale Power bei jeder für anwendung.",
+        "SCHNELLE UND EINFACHE für montage: Design ermöglicht einen unkomplizierten Austausch ohne spezielles Fachwissen. Minimieren Sie Ihre Maschinenstillstände und bringen Sie Ihre Geräte schnell wieder zum Einsatz, um Arbeitsunterbrechungen effektiv zu vermeiden.",
+        "UMFANGREICHES SET & WERT: Paket enthält 2 hochwertige Dichtungen, sodass Sie immer einen Ersatz vorrätig haben. Dies ist eine kosteneffektive Lösung, um teure Folgereparaturen zu verhindern und die Gesamtlebensdauer Ihrer wertvollen Geräte zu verlängern."
+      ],
+      "checked_at": "2026-11-18T18:25:47.004Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "€ 13,99 bezorging 1 - 17 december. Gegevens | € 13,99 bezorging 1 - 17 december. Gegevens | Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-18T18:25:47.004Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B0HRC9BF13",
+      "shipping_checked_at": "2026-11-18T18:25:47.004Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase92",
+      "archive_path": "output/phase92/product_checks_amazon_de.json",
+      "independent_evidence_url": null,
+      "independent_evidence_title": null,
+      "independent_evidence_checked_at": null,
+      "independent_evidence_scope": null,
+      "priority": 6,
+      "shipping_evidence_description": "€ 13,99 bezorging 1 - 17 december. Gegevens | € 13,99 bezorging 1 - 17 december. Gegevens | Bezorgen in Nederland",
+      "listing_observed_at": "2026-11-18T18:25:47.004Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase92",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-18T18:25:47.004Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase92/product_checks_amazon_de.json",
+            "checked_at": "2026-11-18T18:25:47.004Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€ 13,99 bezorging 1 - 17 december. Gegevens | € 13,99 bezorging 1 - 17 december. Gegevens | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Pakking (part number in title)"
+    },
+    {
+      "part_number": "11181820900",
+      "asin": "B0CB7LPKRB",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "Nieuwe Stop-Control-Schacht Schacht Gereedschap, geschikt voor S-ti-hl 028 AV WB 038 MS380 MS381 1118 182 0900",
+      "brand": "TENREV",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "11181820900",
+      "searched_part_number": "11181820900",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "Staat: 100% gloednieuw Kleur: Zwart Zwart Materiaal: kunststof. Afmetingen: ca. 9,4 cm. Onderdeelnummer fabrikant: 1118 182 0900 Bij de levering inbegrepen: 1 x regelschakelaar as Als je problemen ondervindt bij de aankoop, kun je contact met ons opnemen, wij zullen je zo snel mogelijk antwoorden.",
+      "bullets": [
+        "Onderhoudsset, stabiele prestaties en hoge betrouwbaarheid. Breng nieuwe ervaringen mee.",
+        "Hoge hardheid, goede sterkte, betrouwbare prestaties en lange levensduur.",
+        "Gemaakt van hoogwaardig materiaal, zeer duurzaam.",
+        "Eenvoudige installatie: de installatie is eenvoudig en vereist geen ingewikkelde processen, wat tijd en moeite bespaart",
+        "Vergelijk vóór de bestelling het uiterlijk, de vorm en de grootte van de goederen met je originele producten."
+      ],
+      "checked_at": "2026-11-18T18:25:43.997Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "GRATIS bezorging 10 - 14 december. Gegevens | GRATIS bezorging 10 - 14 december. Gegevens | Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-18T18:25:43.997Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B0CB7LPKRB",
+      "shipping_checked_at": "2026-11-18T18:25:43.997Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase92",
+      "archive_path": "output/phase92/product_checks_amazon_de.json",
+      "independent_evidence_url": "https://www.gardenhirespares.co.uk/st1118-182-0900-genuine-stihl-ms380-ms381-switch-shaft-1118-182-0900.html",
+      "independent_evidence_title": "GHS_STIHL_PRIMARY",
+      "independent_evidence_checked_at": "2026-10-30T23:20:00.000Z",
+      "independent_evidence_scope": "PART_ONLY",
+      "priority": 6,
+      "shipping_evidence_description": "GRATIS bezorging 10 - 14 december. Gegevens | GRATIS bezorging 10 - 14 december. Gegevens | Bezorgen in Nederland",
+      "listing_observed_at": "2026-11-18T18:25:43.997Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase92",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-18T18:25:43.997Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase92/product_checks_amazon_de.json",
+            "checked_at": "2026-11-18T18:25:43.997Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "GRATIS bezorging 10 - 14 december. Gegevens | GRATIS bezorging 10 - 14 december. Gegevens | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Schakelas (part number in title)"
+    },
+    {
+      "part_number": "00003500509",
+      "asin": "B0BVDG88FJ",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "Jardiaffaires Tankdeckel passend für Stihl ersetzt 0000 350 0509",
+      "brand": "Jardiaffaires",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "00003500509",
+      "searched_part_number": "00003500509",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "Hochwertiger anpassbarer Tankdeckel für Kettensäge passend für Stihl 066, 088, MS650, MS660 Dieser Tankdeckel ersetzt die Originalnummern 0000 350 0509, 0000 350 0531 und wird anstelle des Originals ohne Änderung montiert. Gewindedurchmesser ca. 38,5 mm ACHTUNG - Bitte vergewissern Sie sich Ihre Referenz und vergleichen Sie sie mit unseren Bildern (mehrere Stopfenmontagen möglich)",
+      "bullets": [],
+      "checked_at": "2026-11-18T18:25:40.605Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "€14 bezorging 25 - 28 november. Bestel binnen 11 u 34 m. Gegevens | €14 bezorging 25 - 28 november. Bestel binnen 11 u 34 m. Gegevens | Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-18T18:25:40.605Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B0BVDG88FJ",
+      "shipping_checked_at": "2026-11-18T18:25:40.605Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase92",
+      "archive_path": "output/phase92/product_checks_amazon_de.json",
+      "independent_evidence_url": "https://www.gardenhirespares.co.uk/4637-stihl-rope-rotor-1122-195-0400.html",
+      "independent_evidence_title": "GHS_STIHL_PRIMARY",
+      "independent_evidence_checked_at": "2026-10-30T21:03:37.522Z",
+      "independent_evidence_scope": "PART_ONLY",
+      "priority": 6,
+      "shipping_evidence_description": "€14 bezorging 25 - 28 november. Bestel binnen 11 u 34 m. Gegevens | €14 bezorging 25 - 28 november. Bestel binnen 11 u 34 m. Gegevens | Bezorgen in Nederland",
+      "listing_observed_at": "2026-11-18T18:25:40.605Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase92",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-18T18:25:40.605Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase92/product_checks_amazon_de.json",
+            "checked_at": "2026-11-18T18:25:40.605Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€14 bezorging 25 - 28 november. Bestel binnen 11 u 34 m. Gegevens | €14 bezorging 25 - 28 november. Bestel binnen 11 u 34 m. Gegevens | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Tankdop (part number in title)"
+    },
+    {
+      "part_number": "11277929100",
+      "asin": "B0HN64DP5Y",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "Bremshebel-Handschutz 1127 792 9100, Passend für STIHL, 029 039",
+      "brand": "Qklyxr",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "11277929100",
+      "searched_part_number": "11277929100",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "Einrichtung: for 029 039 MS290 MS310 MS390 Schützt den vorderen Handbereich: Ein Kettensägen-Handschutz bildet die Barriere vor dem vorderen Griff und funktioniert neben der entworfenen Steuerungsanordnung der Säge. Ersetzen Sie einen gerissenen oder fehlenden Schutz, bevor Sie das Werkzeug wieder in Betrieb nehmen, und stellen Sie sicher, dass das Teil den Kettenbremsmechanismus nicht behindert. Überprüfen Sie die Unterstützt die Inspektion nach einem Aufprall. Sorgfältig: Wenn eine Kettensäge fallen gelassen wurde oder der Frontschutz getroffen wurde, überprüfen Sie den Schutz, den Griff und das Bremsgestänge auf sichtbare Schäden. Ein Ersatzhandschutz sollte nur dann angebracht werden, wenn seine Kontur und Befestigungspunkte mit der vorhandenen Baugruppe der Säge übereinstimmen Erneuer",
+      "bullets": [
+        "Einrichtung: for 029 039 MS290 MS310 MS390",
+        "Schützt den vorderen Handbereich: Ein Kettensägen-Handschutz bildet die Barriere vor dem vorderen Griff und funktioniert neben der entworfenen Steuerungsanordnung der Säge. Ersetzen Sie einen gerissenen oder fehlenden Schutz, bevor Sie das Werkzeug wieder in Betrieb nehmen, und stellen Sie sicher, dass das Teil den Kettenbremsmechanismus nicht behindert. Überprüfen Sie die",
+        "Unterstützt die Inspektion nach einem Aufprall. Sorgfältig: Wenn eine Kettensäge fallen gelassen wurde oder der Frontschutz getroffen wurde, überprüfen Sie den Schutz, den Griff und das Bremsgestänge auf sichtbare Schäden. Ein Ersatzhandschutz sollte nur dann angebracht werden, wenn seine Kontur und Befestigungspunkte mit der vorhandenen Baugruppe der Säge übereinstimmen",
+        "Erneuert eine beschädigte Schutzplatte: Ein gespaltener oder verformter Handschutz sitzt möglicherweise nicht mehr richtig um den vorderen Griff. Durch den Austausch der betroffenen Platte wird die Schutzkomponente erneuert, die gesamte Säge wird jedoch nicht zertifiziert und es ersetzt auch nicht die Überprüfung der Kettenbremse, des Griffs und der zugehörigen Bedienelemente. Überprüfen Sie die",
+        "Prüfen Sie das Spiel des Bremsgestänges sorgfältig: Vergleichen Sie vor der Bestellung eines vorderen Handschutzes der Kettensäge die Befestigungslöcher, die Schutzkontur, die Griffverbindung und das Spiel um das Kettenbremsgestänge. Der Schutz muss für jeweiligen Sägelayout passen und sich mit dem vorgesehenen Mechanismus bewegen, ohne dass dies zu Einschränkungen führt"
+      ],
+      "checked_at": "2026-11-18T18:25:36.369Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "€3 bezorging 3 - 19 december. Gegevens | €3 bezorging 3 - 19 december. Gegevens | Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-18T18:25:36.369Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B0HN64DP5Y",
+      "shipping_checked_at": "2026-11-18T18:25:36.369Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase92",
+      "archive_path": "output/phase92/product_checks_amazon_de.json",
+      "independent_evidence_url": "https://www.gardenhirespares.co.uk/genuine-stihl-ms310-d-chain-brake-muffler.html",
+      "independent_evidence_title": "GHS_STIHL_PRIMARY",
+      "independent_evidence_checked_at": "2026-10-30T21:04:55.494Z",
+      "independent_evidence_scope": "PART_ONLY",
+      "priority": 6,
+      "shipping_evidence_description": "€3 bezorging 3 - 19 december. Gegevens | €3 bezorging 3 - 19 december. Gegevens | Bezorgen in Nederland",
+      "listing_observed_at": "2026-11-18T18:25:36.369Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase92",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-18T18:25:36.369Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase92/product_checks_amazon_de.json",
+            "checked_at": "2026-11-18T18:25:36.369Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€3 bezorging 3 - 19 december. Gegevens | €3 bezorging 3 - 19 december. Gegevens | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Handbescherming (part number in title)"
+    },
+    {
+      "part_number": "11277929100",
+      "asin": "B0F5PV6N5J",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "Bremshebel-Handschutz 1127 792 9100, for STIHL, 029 039 MS290 MS310 MS390 Kettensägen Kettenbremsen-Handschutz",
+      "brand": "ZEMNLO",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "11277929100",
+      "searched_part_number": "11277929100",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "Einrichtung: for 029 039 MS290 MS310 MS390 Integrierte Sicherheitsbremse: Dieser Kettenbremsen-Handschutz dient gleichzeitig als Schutzschild und Bremshebel für Ihre Kettensäge. Bei einem Rückschlag oder einer plötzlichen Bewegung wird die Kettenbremse schnell aktiviert, um die Kette zu stoppen und schwere Verletzungen oder Geräteschäden zu vermeiden. Ergonomisches Design: Dieser Schutz schützt Ihre vordere Hand beim Schneiden und bietet wichtigen Schutz vor herumfliegenden Teilen, Kettenabrissen und Werkzeugrutschen. Der strukturierte Griff verbessert die Kontrolle und Handhabung sowohl bei nassen als auch bei trockenen Schneidbedingungen. Schlagfestes, hitzebeständiges Material: Der Bremsgriff aus verstärktem ABS oder Nylon-Verbundwerkstoff ist bruchfest und behält auch bei hoher Reibung",
+      "bullets": [
+        "Einrichtung: for 029 039 MS290 MS310 MS390",
+        "Integrierte Sicherheitsbremse: Dieser Kettenbremsen-Handschutz dient gleichzeitig als Schutzschild und Bremshebel für Ihre Kettensäge. Bei einem Rückschlag oder einer plötzlichen Bewegung wird die Kettenbremse schnell aktiviert, um die Kette zu stoppen und schwere Verletzungen oder Geräteschäden zu vermeiden.",
+        "Ergonomisches Design: Dieser Schutz schützt Ihre vordere Hand beim Schneiden und bietet wichtigen Schutz vor herumfliegenden Teilen, Kettenabrissen und Werkzeugrutschen. Der strukturierte Griff verbessert die Kontrolle und Handhabung sowohl bei nassen als auch bei trockenen Schneidbedingungen.",
+        "Schlagfestes, hitzebeständiges Material: Der Bremsgriff aus verstärktem ABS oder Nylon-Verbundwerkstoff ist bruchfest und behält auch bei hoher Reibung seine Form. Perfekt für professionelle Forstarbeiten oder Heimwerkerarbeiten, die Sicherheit und Zuverlässigkeit erfordern.",
+        "Einfache Installation. OEM-Passform: Passend für die Original-Befestigungspunkte vieler beliebter Benzin- und Elektrokettensägen. Ob Sie einen beschädigten Handschutz ersetzen oder die Bremsfunktion wiederherstellen möchten – die Installation ist schnell und sicher, ohne dass Änderungen erforderlich sind."
+      ],
+      "checked_at": "2026-11-18T18:25:34.925Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "€3 bezorging 3 - 19 december. Gegevens | €3 bezorging 3 - 19 december. Gegevens | Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-18T18:25:34.925Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B0F5PV6N5J",
+      "shipping_checked_at": "2026-11-18T18:25:34.925Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase92",
+      "archive_path": "output/phase92/product_checks_amazon_de.json",
+      "independent_evidence_url": "https://www.gardenhirespares.co.uk/genuine-stihl-ms310-d-chain-brake-muffler.html",
+      "independent_evidence_title": "GHS_STIHL_PRIMARY",
+      "independent_evidence_checked_at": "2026-10-30T21:04:55.494Z",
+      "independent_evidence_scope": "PART_ONLY",
+      "priority": 6,
+      "shipping_evidence_description": "€3 bezorging 3 - 19 december. Gegevens | €3 bezorging 3 - 19 december. Gegevens | Bezorgen in Nederland",
+      "listing_observed_at": "2026-11-18T18:25:34.925Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase92",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-18T18:25:34.925Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase92/product_checks_amazon_de.json",
+            "checked_at": "2026-11-18T18:25:34.925Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€3 bezorging 3 - 19 december. Gegevens | €3 bezorging 3 - 19 december. Gegevens | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Handbescherming (part number in title)"
+    },
+    {
+      "part_number": "11277929100",
+      "asin": "B08B5JJTH7",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "ProPart Handschutz-Bremsgriff für Stihl 029 039 MS290 MS310 MS390 Kettensäge ersetzt 1127 792 9100 und 11277929100",
+      "brand": "ProPart",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "11277929100",
+      "searched_part_number": "11277929100",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "Handschutz-Bremsgriff für Stihl 029 039 MS 310 MS 290 MS 390 Kettensäge. Ersetzt Teilenummer P/N: 1127 792 9100, 11277929100",
+      "bullets": [
+        "Hochwertiges Aftermarket-Produkt; erfüllt oder übertrifft die OEM-Spezifikationen.",
+        "Versand aus den USA.",
+        "Ersatz-Handschutz und Bremshebel.",
+        "Ersetzt OEM-Teilenummer 1127 792 9100 und 11277929100.",
+        "Kompatible Modelle: Stihl 029 039 MS310 MS290 MS390 Kettensägen."
+      ],
+      "checked_at": "2026-11-18T18:25:33.234Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "€ 13,28 bezorging 27 november - 14 december. Gegevens | € 13,28 bezorging 27 november - 14 december. Gegevens | Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-18T18:25:33.234Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B08B5JJTH7",
+      "shipping_checked_at": "2026-11-18T18:25:33.234Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase92",
+      "archive_path": "output/phase92/product_checks_amazon_de.json",
+      "independent_evidence_url": "https://www.gardenhirespares.co.uk/genuine-stihl-ms310-d-chain-brake-muffler.html",
+      "independent_evidence_title": "GHS_STIHL_PRIMARY",
+      "independent_evidence_checked_at": "2026-10-30T21:04:55.494Z",
+      "independent_evidence_scope": "PART_ONLY",
+      "priority": 6,
+      "shipping_evidence_description": "€ 13,28 bezorging 27 november - 14 december. Gegevens | € 13,28 bezorging 27 november - 14 december. Gegevens | Bezorgen in Nederland",
+      "listing_observed_at": "2026-11-18T18:25:33.234Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase92",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-18T18:25:33.234Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase92/product_checks_amazon_de.json",
+            "checked_at": "2026-11-18T18:25:33.234Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€ 13,28 bezorging 27 november - 14 december. Gegevens | € 13,28 bezorging 27 november - 14 december. Gegevens | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Handbescherming (part number in title)"
+    },
+    {
+      "part_number": "11270212500",
+      "asin": "B0FS1DL8T5",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "Rasenmäherteile Schraubensatz for die untere Zylinderabdeckung for Stihl 029 031 039 MS290 MS310 MS390 Garten-Kettensägen-Ersatzteile 1127 021 2500",
+      "brand": "YCSOZMM",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "11270212500",
+      "searched_part_number": "11270212500",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "Schraubensatz für die untere Zylinderabdeckung für Stihl 029 031 039 MS290 MS310 MS390 Garten-Kettensägen-Ersatzteile 1127 021 2500 Für Stihl 029 031 039 MS290 MS310 MS390 Gartenkettensäge Ersetzen Sie OEM für 1127 021 2500 Packungsinhalt: 1 X Zylinderbodenabdeckung, 4 X Bolzen.",
+      "bullets": [
+        "100% nagelneu und hohe Qualität.",
+        "Sehr gut abgestimmt auf das Originalgerät",
+        "Aus hochwertigem Material, langlebiger.",
+        "Einfache Installation, ein direkter Ersatz für beschädigte und defekte Teile.",
+        "Die Qualität ist garantiert, nicht leicht zu beschädigen und hat eine lange Lebensdauer."
+      ],
+      "checked_at": "2026-11-18T18:25:26.083Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "€3 bezorging 2 - 18 december. Gegevens | €3 bezorging 2 - 18 december. Gegevens | Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-18T18:25:26.083Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B0FS1DL8T5",
+      "shipping_checked_at": "2026-11-18T18:25:26.083Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase92",
+      "archive_path": "output/phase92/product_checks_amazon_de.json",
+      "independent_evidence_url": "https://www.gardenhirespares.co.uk/genuine-stihl-ms310-a-cylinder.html",
+      "independent_evidence_title": "GHS_STIHL_PRIMARY",
+      "independent_evidence_checked_at": "2026-10-30T21:04:54.871Z",
+      "independent_evidence_scope": "PART_ONLY",
+      "priority": 6,
+      "shipping_evidence_description": "€3 bezorging 2 - 18 december. Gegevens | €3 bezorging 2 - 18 december. Gegevens | Bezorgen in Nederland",
+      "listing_observed_at": "2026-11-18T18:25:26.083Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase92",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-18T18:25:26.083Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase92/product_checks_amazon_de.json",
+            "checked_at": "2026-11-18T18:25:26.083Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€3 bezorging 2 - 18 december. Gegevens | €3 bezorging 2 - 18 december. Gegevens | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Motorcarterplaat (part number in title)"
+    }
+  ]
+}

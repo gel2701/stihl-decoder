@@ -324,8 +324,22 @@ test('German buy buttons get German tooltips and never advertise Dutch delivery'
   };
 
   const germanDirect = renderMultiMarketplaceButtonsHtml({ direct_offers: [directOffer], search_offers: [] }, { locale: 'de-DE', partNumber: '1121 021 0800' });
-  assert.match(germanDirect, /Lieferung nach Deutschland bestätigt/, 'German direct buttons must state the confirmed German delivery');
+  assert.match(germanDirect, /Lieferung innerhalb Deutschlands/, 'German direct buttons state local German delivery');
+  assert.doesNotMatch(germanDirect, /Lieferung nach Deutschland bestätigt/, 'no confirmed-delivery claim when delivery rests only on the owner rule');
   assert.doesNotMatch(germanDirect, /verzending|Duitse marketplace|zoekopdracht|geen vooraf bevestigd/i, 'German direct buttons must not carry Dutch copy');
+
+  const germanProven = renderMultiMarketplaceButtonsHtml({
+    direct_offers: [{
+      ...directOffer,
+      delivery_basis: 'ACTUAL_DELIVERY_EVIDENCE',
+      delivery_basis_de: 'ACTUAL_DELIVERY_EVIDENCE',
+      local_marketplace_default_de: false,
+      ships_to_de: true,
+      last_shipping_verified_de: '2026-12-01T10:00:00.000Z'
+    }],
+    search_offers: []
+  }, { locale: 'de-DE', partNumber: '1121 021 0800' });
+  assert.match(germanProven, /Lieferung nach Deutschland bestätigt/, 'a recorded German proof keeps the existing wording');
 
   const germanSearch = renderMultiMarketplaceButtonsHtml({ direct_offers: [], search_offers: [searchOffer] }, { locale: 'de-DE', partNumber: '1121 021 0800' });
   assert.match(germanSearch, /Suchanfrage/, 'German search buttons must be labelled as a search in German');

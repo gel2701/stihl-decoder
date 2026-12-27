@@ -1,0 +1,1215 @@
+{
+  "schema_version": "1.0.0",
+  "phase": "WAVE10T",
+  "approval_id": "WAVE10T-OWNER-RELEASE-2026-12-27-R243",
+  "released_by": "Wave 10T — Amazon Mass Activation & German Delivery Recovery",
+  "released_at": "2026-12-27T12:36:36.262Z",
+  "instruction": "Bounded owner release of max 15 candidates from the full evidence archive under the owner policy Amazon Local Delivery First (LOCAL_MARKETPLACE_DEFAULT). Every candidate is re-evaluated by the central evaluateAmazonCandidate() and runReleasedActivation() at apply time; full archive source fields are preserved.",
+  "policy": "AMAZON_LOCAL_DELIVERY_FIRST_LOCAL_MARKETPLACE_DEFAULT",
+  "delivery_policy_version": "WAVE10T-LOCAL-MARKETPLACE-FIRST-2026-12-27",
+  "evidence_rules_version": "PHASE116-2026-12-14",
+  "matching_policy_version": "WAVE10R-PRACTICAL-MATCHING-V2",
+  "max_candidates": 15,
+  "selection_summary": {
+    "candidates": 15,
+    "categories": {
+      "EXTRA_OFFER": 15
+    }
+  },
+  "candidates": [
+    {
+      "part_number": "11351400650",
+      "asin": "B0HJZYKDMH",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "Auspuff Schalldämpfer Kit für Stihl MS341 MS361 MS361C Kettensäge, Ersatzteil OEM 1135 140 0650, Metall Schwarz, Geräuschreduzierung & Effizienzsteigerung",
+      "brand": "Wlinfetity",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "11351400650",
+      "searched_part_number": "11351400650",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "Features: *Soundless for Chainsaw Accessories: d chain saw accessories are designed to enhance the performance and functionality of your chain saw. They are specifically designed to optimize for Exhaust, reduce noise levels and increase overall efficiency. *Enhanced Noise Reduction: These accessories use advanced noise reduction technology to effectively reduce excessive noise and create a quieter operating environment. This improves comfort during prolonged use and reduces disruption to nearby people. * IMPROVED for Exhaust EFFICIENCY: With these accessories, Your for Chainsaw's for Exhaust is optimized for maximum efficiency. They help smoother airflow and minimize back pressure, thereby improving engine performance and reducing fuel consumption. * MATERIALS: These muffler chain saw acce",
+      "bullets": [
+        "OPTIMIERTE ABGASFÜHRUNG: Steigern Sie die Motorleistung für MS341 und MS361 durch reduzierten Gegendruck und verbesserten Luftstrom für effizienteres Arbeiten",
+        "ERHEBLICHE LÄRMREDUZIERUNG: Schaffen Sie eine ruhigere Arbeitsumgebung bei langen Einsätzen dank fortschrittlicher Dämpfungstechnologie in diesem Schalldämpfer-Set",
+        "LANG ANHALTENDE QUALITÄT: Gefertigt aus robustem Metall widersteht dieses Ersatzteil harschen Bedingungen und garantiert zuverlässige Ergebnisse über Jahre hinweg",
+        "EINFACHE MONTAGE: Tauschen Sie den alten Auspuff schnell ohne Spezialwerkzeug aus, da das Kit präzise für diverse Kettensägenmodelle konzipiert wurde",
+        "KOMPATIBLE PASSFORM: Dieses Teil entspricht den OEM Nummern 1135 140 0650 bis 0653 und ist perfekt abgestimmt für Ihre Stihl MS341 oder MS361C"
+      ],
+      "checked_at": "2026-11-16T16:26:33.685Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "€ 9,49 bezorging 3 - 19 december. Gegevens | € 9,49 bezorging 3 - 19 december. Gegevens | Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-16T16:26:33.685Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B0HJZYKDMH",
+      "shipping_checked_at": "2026-11-16T16:26:33.685Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase88",
+      "archive_path": "output/phase88/product_checks_amazon_de.json",
+      "independent_evidence_url": null,
+      "independent_evidence_title": null,
+      "independent_evidence_checked_at": null,
+      "independent_evidence_scope": null,
+      "priority": 6,
+      "shipping_evidence_description": "€ 9,49 bezorging 3 - 19 december. Gegevens | € 9,49 bezorging 3 - 19 december. Gegevens | Bezorgen in Nederland",
+      "listing_observed_at": "2026-11-16T16:26:33.685Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase88",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-16T16:26:33.685Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase88/product_checks_amazon_de.json",
+            "checked_at": "2026-11-16T16:26:33.685Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€ 9,49 bezorging 3 - 19 december. Gegevens | € 9,49 bezorging 3 - 19 december. Gegevens | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Uitlaat (part number in title)"
+    },
+    {
+      "part_number": "11414001331",
+      "asin": "B0GSS3BZ6P",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "cyclingcolors Zündspule Rasenmäher Traktor Kettensäge Freischneider kompatibel mit Stihl MS261 1141-400-1331",
+      "brand": "cyclingcolors",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "11414001331",
+      "searched_part_number": "11414001331",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "cyclingcolors Zündspule Rasenmäher Traktor Kettensäge Freischneider kompatibel mit Stihl MS261 1141-400-1331",
+      "bullets": [
+        "cyclingcolors Zündspule Rasenmäher Traktor Kettensäge Freischneider kompatibel mit Stihl MS261 1141-400-1331"
+      ],
+      "checked_at": "2026-11-16T16:26:28.646Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "€ 6,95 bezorging 11 - 30 december. Bestel binnen 13 u 33 m. Gegevens | € 6,95 bezorging 11 - 30 december. Bestel binnen 13 u 33 m. Gegevens | Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-16T16:26:28.646Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B0GSS3BZ6P",
+      "shipping_checked_at": "2026-11-16T16:26:28.646Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase88",
+      "archive_path": "output/phase88/product_checks_amazon_de.json",
+      "independent_evidence_url": "https://www.gardenhirespares.co.uk/st1141-400-1331-genuine-stihl-ms261-ms261c-ignition-coil-1141-400-1302.html",
+      "independent_evidence_title": "GHS_STIHL_PRIMARY",
+      "independent_evidence_checked_at": "2026-10-30T23:20:00.000Z",
+      "independent_evidence_scope": "PART_ONLY",
+      "priority": 6,
+      "shipping_evidence_description": "€ 6,95 bezorging 11 - 30 december. Bestel binnen 13 u 33 m. Gegevens | € 6,95 bezorging 11 - 30 december. Bestel binnen 13 u 33 m. Gegevens | Bezorgen in Nederland",
+      "listing_observed_at": "2026-11-16T16:26:28.646Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase88",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-16T16:26:28.646Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase88/product_checks_amazon_de.json",
+            "checked_at": "2026-11-16T16:26:28.646Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€ 6,95 bezorging 11 - 30 december. Bestel binnen 13 u 33 m. Gegevens | € 6,95 bezorging 11 - 30 december. Bestel binnen 13 u 33 m. Gegevens | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Ontstekingsmodule (part number in title)"
+    },
+    {
+      "part_number": "11411200610",
+      "asin": "B0FG7PVNHR",
+      "marketplace": "amazon.nl",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "Motorradteile Für Stihl MS261 C MS271 C MS291C Kettensägenvergaser 1141 120 0610 C1Q-S212",
+      "brand": "JXKYGMD",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "11411200610",
+      "searched_part_number": "11411200610",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "Bekijk alle afbeeldingen en vergelijk met uw gebruikte onderdeel om er zeker van te zijn dat het past U kunt de maat bij ons bevestigen Onderdelenbeschrijving: Voor Stihl MS261 C MS271 C MS291C Kettingzaag Carburateur 1141 120 0610 C1Q-S212 De kwaliteit is gegarandeerd, niet gemakkelijk te beschadigen en heeft een lange levensduur.",
+      "bullets": [
+        "100% nieuw en van hoge kwaliteit.",
+        "Zeer goed afgestemd op het originele apparaat",
+        "Gemaakt van hoogwaardig materiaal, duurzamer.",
+        "Eenvoudige installatie, een directe vervanging voor de beschadigde en kapotte onderdelen.",
+        "De kwaliteit is gegarandeerd, niet gemakkelijk te beschadigen en heeft een lange levensduur.",
+        "Eenvoudige installatie, een directe vervanging voor de beschadigde en kapotte onderdelen."
+      ],
+      "checked_at": "2026-11-16T16:26:27.179Z",
+      "delivery_status": "UNKNOWN",
+      "delivery_evidence": "€5 bezorging 1 - 4 december. Gegevens | €5 bezorging 1 - 4 december. Gegevens | Bezorgen aan NL",
+      "delivery_reason": "NL_DESTINATION_NOT_EVIDENCED",
+      "delivery_destination_context": "MARKETPLACE_DEFAULT_ONLY",
+      "delivery_evidence_date": "2026-11-16T16:19:11.654Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": null,
+      "ships_to_de": null,
+      "shipping_evidence_url": null,
+      "shipping_checked_at": null,
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase88",
+      "archive_path": "output/phase88/product_checks_amazon_de.json",
+      "independent_evidence_url": "https://www.gardenhirespares.co.uk/1141-120-0610-genuine-stihl-carburettor-c1q-s212.html",
+      "independent_evidence_title": "GHS_STIHL_PRIMARY",
+      "independent_evidence_checked_at": "2026-10-30T21:03:16.841Z",
+      "independent_evidence_scope": "PART_ONLY",
+      "priority": 6,
+      "listing_observed_at": "2026-11-16T16:26:27.179Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase88",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-16T16:26:27.179Z"
+        },
+        "fields": [
+          {
+            "field": "product_title",
+            "source": "ARCHIVE_ASIN_OBSERVATION",
+            "archive": "output/phase88/product_checks_amazon_de.json",
+            "checked_at": "2026-11-16T16:26:27.179Z",
+            "reason": "SAME_ASIN_TITLE_NAMES_EXACT_PART_NUMBER"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Carburateur C1Q-S212B (part number in title)"
+    },
+    {
+      "part_number": "11411200610",
+      "asin": "B0FG7PVNHR",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "Motorradteile Für Stihl MS261 C MS271 C MS291C Kettensägenvergaser 1141 120 0610 C1Q-S212",
+      "brand": "JXKYGMD",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "11411200610",
+      "searched_part_number": "11411200610",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "Bitte überprüfen Sie alle Bilder und vergleichen Sie sie mit Ihrem Gebrauchtteil, um sicherzustellen, dass es passt bzw Sie können die Größe mit uns bestätigen Teilebeschreibung: Für Stihl MS261 C MS271 C MS291C Kettensägenvergaser 1141 120 0610 C1Q-S212 Die Qualität ist garantiert, sie sind nicht leicht zu beschädigen und haben eine lange Lebensdauer.",
+      "bullets": [
+        "100% nagelneu und hohe Qualität.",
+        "Sehr gut auf das Originalgerät abgestimmt",
+        "Hergestellt aus hochwertigem Material, langlebiger.",
+        "Einfache Installation, direkter Ersatz für beschädigte und defekte Teile.",
+        "Die Qualität ist garantiert, nicht leicht zu beschädigen und hat eine lange Lebensdauer.",
+        "Einfache Installation, direkter Ersatz für beschädigte und defekte Teile."
+      ],
+      "checked_at": "2026-11-16T16:26:27.179Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "€5 bezorging 30 november - 16 december. Gegevens | €5 bezorging 30 november - 16 december. Gegevens | Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-16T16:26:27.179Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B0FG7PVNHR",
+      "shipping_checked_at": "2026-11-16T16:26:27.179Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase88",
+      "archive_path": "output/phase88/product_checks_amazon_de.json",
+      "independent_evidence_url": "https://www.gardenhirespares.co.uk/1141-120-0610-genuine-stihl-carburettor-c1q-s212.html",
+      "independent_evidence_title": "GHS_STIHL_PRIMARY",
+      "independent_evidence_checked_at": "2026-10-30T21:03:16.841Z",
+      "independent_evidence_scope": "PART_ONLY",
+      "priority": 6,
+      "shipping_evidence_description": "€5 bezorging 30 november - 16 december. Gegevens | €5 bezorging 30 november - 16 december. Gegevens | Bezorgen in Nederland",
+      "listing_observed_at": "2026-11-16T16:26:27.179Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase88",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-16T16:26:27.179Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase88/product_checks_amazon_de.json",
+            "checked_at": "2026-11-16T16:26:27.179Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€5 bezorging 30 november - 16 december. Gegevens | €5 bezorging 30 november - 16 december. Gegevens | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Carburateur C1Q-S212B (part number in title)"
+    },
+    {
+      "part_number": "11411200610",
+      "asin": "B0F4QQ2JXF",
+      "marketplace": "amazon.nl",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "Motorradteile Für Stihl MS261 C MS271 C MS291C Kettensägenvergaser 1141 120 0610 C1Q-S212",
+      "brand": "KXGOZMD",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "11411200610",
+      "searched_part_number": "11411200610",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "Bekijk alle afbeeldingen en vergelijk met uw gebruikte onderdeel om er zeker van te zijn dat het past U kunt de maat bij ons bevestigen Onderdelenbeschrijving: Voor Stihl MS261 C MS271 C MS291C Kettingzaag Carburateur 1141 120 0610 C1Q-S212 Klein en verfijnd uiterlijk, met prachtig design.",
+      "bullets": [
+        "100% nieuw en van hoge kwaliteit.",
+        "Zeer goed afgestemd op het originele apparaat",
+        "Gemaakt van hoogwaardig materiaal, duurzamer.",
+        "Eenvoudige installatie, een directe vervanging voor de beschadigde en kapotte onderdelen.",
+        "De kwaliteit is gegarandeerd, niet gemakkelijk te beschadigen en heeft een lange levensduur.",
+        "Om de bruikbaarheid en duurzaamheid te garanderen."
+      ],
+      "checked_at": "2026-11-16T16:26:26.468Z",
+      "delivery_status": "UNKNOWN",
+      "delivery_evidence": "€5 bezorging 28 november - 2 december. Gegevens | €5 bezorging 28 november - 2 december. Gegevens | Bezorgen aan NL",
+      "delivery_reason": "NL_DESTINATION_NOT_EVIDENCED",
+      "delivery_destination_context": "MARKETPLACE_DEFAULT_ONLY",
+      "delivery_evidence_date": "2026-11-16T16:19:10.956Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": null,
+      "ships_to_de": null,
+      "shipping_evidence_url": null,
+      "shipping_checked_at": null,
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase88",
+      "archive_path": "output/phase88/product_checks_amazon_de.json",
+      "independent_evidence_url": "https://www.gardenhirespares.co.uk/1141-120-0610-genuine-stihl-carburettor-c1q-s212.html",
+      "independent_evidence_title": "GHS_STIHL_PRIMARY",
+      "independent_evidence_checked_at": "2026-10-30T21:03:16.841Z",
+      "independent_evidence_scope": "PART_ONLY",
+      "priority": 6,
+      "listing_observed_at": "2026-11-16T16:26:26.468Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase88",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-16T16:26:26.468Z"
+        },
+        "fields": [
+          {
+            "field": "product_title",
+            "source": "ARCHIVE_ASIN_OBSERVATION",
+            "archive": "output/phase88/product_checks_amazon_de.json",
+            "checked_at": "2026-11-16T16:26:26.468Z",
+            "reason": "SAME_ASIN_TITLE_NAMES_EXACT_PART_NUMBER"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Carburateur C1Q-S212B (part number in title)"
+    },
+    {
+      "part_number": "11411200610",
+      "asin": "B0F4QQ2JXF",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "Motorradteile Für Stihl MS261 C MS271 C MS291C Kettensägenvergaser 1141 120 0610 C1Q-S212",
+      "brand": "KXGOZMD",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "11411200610",
+      "searched_part_number": "11411200610",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "Bitte überprüfen Sie alle Bilder und vergleichen Sie sie mit Ihrem Gebrauchtteil, um sicherzustellen, dass es passt bzw Sie können die Größe mit uns bestätigen Teilebeschreibung: Für Stihl MS261 C MS271 C MS291C Kettensägenvergaser 1141 120 0610 C1Q-S212 Kleines und exquisites Erscheinungsbild mit wunderschönem Design.",
+      "bullets": [
+        "100% nagelneu und hohe Qualität.",
+        "Sehr gut auf das Originalgerät abgestimmt",
+        "Hergestellt aus hochwertigem Material, langlebiger.",
+        "Einfache Installation, direkter Ersatz für beschädigte und defekte Teile.",
+        "Die Qualität ist garantiert, nicht leicht zu beschädigen und hat eine lange Lebensdauer.",
+        "Um die Funktionalität und Haltbarkeit zu gewährleisten."
+      ],
+      "checked_at": "2026-11-16T16:26:26.468Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "€5 bezorging 28 november - 15 december. Gegevens | €5 bezorging 28 november - 15 december. Gegevens | Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-16T16:26:26.468Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B0F4QQ2JXF",
+      "shipping_checked_at": "2026-11-16T16:26:26.468Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase88",
+      "archive_path": "output/phase88/product_checks_amazon_de.json",
+      "independent_evidence_url": "https://www.gardenhirespares.co.uk/1141-120-0610-genuine-stihl-carburettor-c1q-s212.html",
+      "independent_evidence_title": "GHS_STIHL_PRIMARY",
+      "independent_evidence_checked_at": "2026-10-30T21:03:16.841Z",
+      "independent_evidence_scope": "PART_ONLY",
+      "priority": 6,
+      "shipping_evidence_description": "€5 bezorging 28 november - 15 december. Gegevens | €5 bezorging 28 november - 15 december. Gegevens | Bezorgen in Nederland",
+      "listing_observed_at": "2026-11-16T16:26:26.468Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase88",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-16T16:26:26.468Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase88/product_checks_amazon_de.json",
+            "checked_at": "2026-11-16T16:26:26.468Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€5 bezorging 28 november - 15 december. Gegevens | €5 bezorging 28 november - 15 december. Gegevens | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Carburateur C1Q-S212B (part number in title)"
+    },
+    {
+      "part_number": "11410201200",
+      "asin": "B0HPL69W6B",
+      "marketplace": "amazon.nl",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "Zylinder Kit Kompatibel mit Stihl MS261 MS261C 1141 020 1200 Zylinderbaugruppe Metall Präzision für Motorsäge Ersatzteil Robust Langlebig Einfache Montage Verbesserte Leistung Set",
+      "brand": "Moliuoly",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "11410201200",
+      "searched_part_number": "11410201200",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "Kenmerken: *Compatibiliteit: Deze cilindermontage is speciaal ontworpen voor de MS261 en MS261C-modellen, een perfecte match en naadloze integratie met je voor kettingzaag. * Precisietechniek: vervaardigd met hoge precisie, deze cilindermontage garandeert optimale prestaties en duurzaamheid, waardoor efficiënt is tijdens veeleisende taken. * Materialen: Gemaakt van robuuste materialen, het is gebouwd om de ontberingen van zwaar gebruik, betrouwbaarheid en duurzaamheid in verschillende werkomstandigheden te weerstaan. * Eenvoudige installatie: ontworpen voor eenvoudige installatie, deze cilindermontage stelt gebruikers in staat om oude of beschadigde onderdelen snel te vervangen zonder uitgebreide mechanische kennis. * Verbeterde prestaties: het upgraden naar deze compatibele cilindermontag",
+      "bullets": [
+        "COMPATIBILITEIT MS261: Past precies op MS261 en MS261C kettingzagen voor naadloze vervanging zonder aanpassing aan de cilinder",
+        "HOGE PRESTATIES: Optimaliseert het verbrandingsproces voor efficiënt zagen bij zware werkzaamheden in dagelijks gebruik",
+        "DUURZAAM MATERIAAL: Robuuste metalen constructie is bestand tegen hoge hitte en zorgt voor een lange levensduur van de motor",
+        "EENVOUDIGE INSTALLATIE: Snelle installatie van de cilinderset maakt onmiddellijke reparatie mogelijk zonder speciaal gereedschap of kennis",
+        "Betrouwbare vervanging: herstelt de volledige snijkracht van uw zaag en is een ideale oplossing voor onderhoud"
+      ],
+      "checked_at": "2026-11-16T16:26:10.737Z",
+      "delivery_status": "UNKNOWN",
+      "delivery_evidence": "€ 7,99 bezorging 30 november - 4 december. Gegevens | € 7,99 bezorging 30 november - 4 december. Gegevens | Bezorgen aan Schoonebeek 7761 - Locatie bijwerken",
+      "delivery_reason": "NL_DESTINATION_NOT_EVIDENCED",
+      "delivery_destination_context": "MARKETPLACE_DEFAULT_ONLY",
+      "delivery_evidence_date": "2026-11-16T13:14:44.735Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": null,
+      "ships_to_de": null,
+      "shipping_evidence_url": null,
+      "shipping_checked_at": null,
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase88",
+      "archive_path": "output/phase88/product_checks_amazon_de.json",
+      "independent_evidence_url": "https://www.gardenhirespares.co.uk/st1141-020-1200-genuine-stihl-ms261-cylinder-piston-assy-44-7mm-bore-1141-020-1200.html",
+      "independent_evidence_title": "GHS_STIHL_PRIMARY",
+      "independent_evidence_checked_at": "2026-10-30T23:20:00.000Z",
+      "independent_evidence_scope": "PART_ONLY",
+      "priority": 6,
+      "listing_observed_at": "2026-11-16T16:26:10.737Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase88",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-16T16:26:10.737Z"
+        },
+        "fields": [
+          {
+            "field": "product_title",
+            "source": "ARCHIVE_ASIN_OBSERVATION",
+            "archive": "output/phase88/product_checks_amazon_de.json",
+            "checked_at": "2026-11-16T16:26:10.737Z",
+            "reason": "SAME_ASIN_TITLE_NAMES_EXACT_PART_NUMBER"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Cilinder en zuiger 44.7 mm (part number in title)"
+    },
+    {
+      "part_number": "11410201200",
+      "asin": "B0HPL69W6B",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "Zylinder Kit Kompatibel mit Stihl MS261 MS261C 1141 020 1200 Zylinderbaugruppe Metall Präzision für Motorsäge Ersatzteil Robust Langlebig Einfache Montage Verbesserte Leistung Set",
+      "brand": "Moliuoly",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "11410201200",
+      "searched_part_number": "11410201200",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "Features: *Compatibility: This cylinder assembly is specifically designed to fit for the MS261 and MS261C models, a perfect match and seamless integration with your for chainsaw. *Precision Engineering: Manufactured with high precision, this cylinder assembly guarantees optimal performance and longevity, allowing for efficient during demanding tasks. *Materials: Constructed from for robust materials, it is built to withstand the rigors of heavy use, reliability and durability in various working conditions. *Easy Installation: Designed for straightforward installation, this cylinder assembly allows users to quickly replace old or damaged parts without extensive mechanical knowledge. *Enhanced Performance: Upgrading to this compatible cylinder assembly can improve your for chainsaw's cutting",
+      "bullets": [
+        "KOMPATIBILITÄT MS261: Passt exakt auf MS261 und MS261C Kettensägen für nahtlosen Austausch ohne Modifikation am Zylinder",
+        "HOHE LEISTUNG: Optimiert den Verbrennungsprozess für effizientes Sägen bei schweren Arbeiten im täglichen Einsatz",
+        "LANGLEBIGES MATERIAL: Robuste Metallkonstruktion widersteht hoher Hitze und sorgt für eine lange Lebensdauer des Motors",
+        "EINFACHE MONTAGE: Schneller Einbau des Zylindersatzes ermöglicht sofortige Reparatur ohne spezielles Werkzeug oder Wissen",
+        "ZUVERLÄSSIGER ERSATZ: Stellt die volle Schnittkraft Ihrer Säge wieder her und ist eine ideale Lösung für Wartung"
+      ],
+      "checked_at": "2026-11-16T16:26:10.737Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "€ 18,80 bezorging 5 - 12 december. Gegevens | € 18,80 bezorging 5 - 12 december. Gegevens | Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-16T16:26:10.737Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B0HPL69W6B",
+      "shipping_checked_at": "2026-11-16T16:26:10.737Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase88",
+      "archive_path": "output/phase88/product_checks_amazon_de.json",
+      "independent_evidence_url": "https://www.gardenhirespares.co.uk/st1141-020-1200-genuine-stihl-ms261-cylinder-piston-assy-44-7mm-bore-1141-020-1200.html",
+      "independent_evidence_title": "GHS_STIHL_PRIMARY",
+      "independent_evidence_checked_at": "2026-10-30T23:20:00.000Z",
+      "independent_evidence_scope": "PART_ONLY",
+      "priority": 6,
+      "shipping_evidence_description": "€ 18,80 bezorging 5 - 12 december. Gegevens | € 18,80 bezorging 5 - 12 december. Gegevens | Bezorgen in Nederland",
+      "listing_observed_at": "2026-11-16T16:26:10.737Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase88",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-16T16:26:10.737Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase88/product_checks_amazon_de.json",
+            "checked_at": "2026-11-16T16:26:10.737Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€ 18,80 bezorging 5 - 12 december. Gegevens | € 18,80 bezorging 5 - 12 december. Gegevens | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Cilinder en zuiger 44.7 mm (part number in title)"
+    },
+    {
+      "part_number": "11350302005",
+      "asin": "B0FHH32RBL",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "47 mm Kolbenkit for Stihl MS361 Kettensäge 1135 030 2005 Nadelkurbellager Dekompressionsventil Öldichtungsringe Zündkerze",
+      "brand": "YSDOZMD",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "11350302005",
+      "searched_part_number": "11350302005",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "47 mm Kolbenkit für Stihl MS361 Kettensäge 1135 030 2005 Nadelkurbellager Dekompressionsventil Öldichtungsringe Zündkerze Beschreibung: Für stihl MS361 Kettensägenteile Ersetzen OEM Für 1135 030 2005, 9523 003 42666 Kolbendurchmesser 47 mm Lieferinhalt: 1 x Kolben, 1 x Pin, 2 x Circlips, 2 x Ringe, 2 x Öldichtungen, 1 x Nadellager, 1 x Kurbellager, 1 x Dekompressionsventil, 1 x Zündkerze",
+      "bullets": [
+        "100% nagelneu und hohe Qualität.",
+        "Stark mit dem ursprünglichen Gerät übereinstimmen",
+        "Hergestellt aus hochwertigem Material, haltbarer.",
+        "Einfache Installation, ein direkter Austausch für die beschädigten und kaputten Teile.",
+        "Die Qualität ist garantiert, nicht leicht beschädigt und hat eine lange Lebensdauer."
+      ],
+      "checked_at": "2026-11-16T16:26:02.527Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "€5 bezorging 28 november - 15 december. Gegevens | €5 bezorging 28 november - 15 december. Gegevens | Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-16T16:26:02.527Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B0FHH32RBL",
+      "shipping_checked_at": "2026-11-16T16:26:02.527Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase88",
+      "archive_path": "output/phase88/product_checks_amazon_de.json",
+      "independent_evidence_url": null,
+      "independent_evidence_title": null,
+      "independent_evidence_checked_at": null,
+      "independent_evidence_scope": null,
+      "priority": 6,
+      "shipping_evidence_description": "€5 bezorging 28 november - 15 december. Gegevens | €5 bezorging 28 november - 15 december. Gegevens | Bezorgen in Nederland",
+      "listing_observed_at": "2026-11-16T16:26:02.527Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase88",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-16T16:26:02.527Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase88/product_checks_amazon_de.json",
+            "checked_at": "2026-11-16T16:26:02.527Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€5 bezorging 28 november - 15 december. Gegevens | €5 bezorging 28 november - 15 december. Gegevens | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Zuiger 47 mm (part number in title)"
+    },
+    {
+      "part_number": "11351200601",
+      "asin": "B0D5GW9CBG",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "11351200601 MS361 Vergaser für Stihl MS341 MS361C Kettensäge ersetzt Stihl 1135 120 0601 Walbro HD-34 HD-35 HD-34A Vergaser",
+      "brand": "ZHAOYIJIE",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "11351200601",
+      "searched_part_number": "11351200601",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "Material: Metall. Nur der oben genannte Lieferumfang, andere Produkte sind nicht im Lieferumfang enthalten. Hinweis: Aufgrund von Lichtverhältnissen und verschiedenen Bildschirmeinstellungen kann die Farbe auf der Abbildung geringfügig vom tatsächlichen Produkt abweichen. Messabweichungen von +/- 1 - 3 cm sind möglich. Wenn Sie mehr über die verfügbaren Modelle für dieses Produkt erfahren möchten, kontaktieren Sie uns bitte und wir werden unser Bestes versuchen, alle Probleme zu lösen und Ihnen den besten Kundenservice zu bieten.",
+      "bullets": [
+        "Qualitativ hochwertig.",
+        "Solide und langlebig, lange Lebensdauer.",
+        "Aus hochwertigem Material, langlebig und praktisch zu verwenden.",
+        "Zart und exquisit, passt hervorragend zur Originalausrüstung."
+      ],
+      "checked_at": "2026-11-16T16:26:02.191Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "€ 7,89 bezorging 1 - 4 december. Gegevens | € 7,89 bezorging 1 - 4 december. Gegevens | Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-16T16:26:02.191Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B0D5GW9CBG",
+      "shipping_checked_at": "2026-11-16T16:26:02.191Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase88",
+      "archive_path": "output/phase88/product_checks_amazon_de.json",
+      "independent_evidence_url": "https://www.gardenhirespares.co.uk/1135-120-0601-genuine-stihl-carburettor-hd-34b.html",
+      "independent_evidence_title": "GHS_STIHL_PRIMARY",
+      "independent_evidence_checked_at": "2026-10-30T23:20:00.000Z",
+      "independent_evidence_scope": "PART_ONLY",
+      "priority": 6,
+      "shipping_evidence_description": "€ 7,89 bezorging 1 - 4 december. Gegevens | € 7,89 bezorging 1 - 4 december. Gegevens | Bezorgen in Nederland",
+      "listing_observed_at": "2026-11-16T16:26:02.191Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase88",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-16T16:26:02.191Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase88/product_checks_amazon_de.json",
+            "checked_at": "2026-11-16T16:26:02.191Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€ 7,89 bezorging 1 - 4 december. Gegevens | € 7,89 bezorging 1 - 4 december. Gegevens | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Carburateur Hd-34B (part number in title)"
+    },
+    {
+      "part_number": "11351200601",
+      "asin": "B0G52Z1Y6B",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "Vergaser kompatibel mit Stihl MS341 und MS361 Kettensägen, Ersatz für HD-34A 1135-120-0601",
+      "brand": "Gettimore",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "11351200601",
+      "searched_part_number": "11351200601",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "Beschreibung: Qualitativ hochwertig. Aus hochwertigem Material, praktisch zu verwenden. *Vergaser passend für MS 341 361 MS341 MS361 für HD-34A 1135-120-0601 Einfach anzubringen. *Es sind keine Teile enthalten. Produktmerkmale: Material: Metall. Farbe: wie abgebildet. Ersetzt Artikelnummer 1135 120 0601 Kompatibel mit: MS341, MS361. Paket enthalten: 1 x Vergaser. Anmerkung: . Die tatsächliche Artikelfarbe kann möglicherweise geringfügig von den Abbildungen auf der Website abweichen. Dies kann durch viele Faktoren verursacht werden, wie die Helligkeit des Computerbildschirms oder die Beleuchtungshelligkeit. 2. Kleinere Abweichungen bezüglich der Größe sind möglich.",
+      "bullets": [
+        "[Entwickelt für MS-Serie] Dieser Vergaser ist kompatibel mit MS341- und MS361-Modellen, außergewöhnliche Leistung in Ihren Outdoor-Werkzeugen.",
+        "Robustes Metallmaterial: Hergestellt aus hochwertigem Metall, verspricht es Haltbarkeit und Widerstandsfähigkeit unter allen Betriebsbedingungen.",
+        "Ersatzteilnummern: Ersetzt einfach die Artikelnummer 1135 120 0601, wodurch die Wartung einfach und effizient ist.",
+        "Optimierte Funktionalität: Verbessert die Kraftstoffeffizienz und Leistung Ihrer Ausrüstung für einen verbesserten Betrieb.",
+        "[Größenerinnerung] Überprüfen Sie vor dem Kauf bitte Ihre spezifischen Modellanforderungen."
+      ],
+      "checked_at": "2026-11-16T16:26:00.848Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "€ 13,10 bezorging 19 - 29 december. Gegevens | € 13,10 bezorging 19 - 29 december. Gegevens | Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-16T16:26:00.848Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B0G52Z1Y6B",
+      "shipping_checked_at": "2026-11-16T16:26:00.848Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase88",
+      "archive_path": "output/phase88/product_checks_amazon_de.json",
+      "independent_evidence_url": "https://www.gardenhirespares.co.uk/1135-120-0601-genuine-stihl-carburettor-hd-34b.html",
+      "independent_evidence_title": "GHS_STIHL_PRIMARY",
+      "independent_evidence_checked_at": "2026-10-30T23:20:00.000Z",
+      "independent_evidence_scope": "PART_ONLY",
+      "priority": 6,
+      "shipping_evidence_description": "€ 13,10 bezorging 19 - 29 december. Gegevens | € 13,10 bezorging 19 - 29 december. Gegevens | Bezorgen in Nederland",
+      "listing_observed_at": "2026-11-16T16:26:00.848Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase88",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-16T16:26:00.848Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase88/product_checks_amazon_de.json",
+            "checked_at": "2026-11-16T16:26:00.848Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€ 13,10 bezorging 19 - 29 december. Gegevens | € 13,10 bezorging 19 - 29 december. Gegevens | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Carburateur Hd-34B (part number in title)"
+    },
+    {
+      "part_number": "11350300400",
+      "asin": "B0BLLWHWVN",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "Kurbelwelle Kurbelwelle passend for Stihl MS341 MS361 MS 341 361 Kettensäge Ersatzteile # 1135 030 0400",
+      "brand": "Comcapy",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "11350300400",
+      "searched_part_number": "11350300400",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "Kurbelwelle Kurbelwelle passend für Stihl MS341 MS361 MS 341 361 Kettensäge Ersatzteile # 1135 030 0400 PASST: für Stihl MS341 MS361 OEM: 1135 030 0400 Einkaufsnotizen 1. Bitte vergleichen Sie vor der Bestellung das Aussehen, die Form und die Größe der Ware mit Ihren Originalteilen. 2. Aufgrund der unterschiedlichen Farbauflösungseinstellungen des Displays können die Kunststoffteile Farbunterschiede aufweisen. Bitte haben Sie Verständnis.",
+      "bullets": [
+        "Kurbelwelle Kurbelwelle passend für Stihl MS341 MS361 MS 341 361 Kettensäge Ersatzteile # 1135 030 0400"
+      ],
+      "checked_at": "2026-11-16T16:25:58.377Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "€ 7,50 bezorging 8 - 15 december. Gegevens | € 7,50 bezorging 8 - 15 december. Gegevens | Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-16T16:25:58.377Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B0BLLWHWVN",
+      "shipping_checked_at": "2026-11-16T16:25:58.377Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase88",
+      "archive_path": "output/phase88/product_checks_amazon_de.json",
+      "independent_evidence_url": null,
+      "independent_evidence_title": null,
+      "independent_evidence_checked_at": null,
+      "independent_evidence_scope": null,
+      "priority": 6,
+      "shipping_evidence_description": "€ 7,50 bezorging 8 - 15 december. Gegevens | € 7,50 bezorging 8 - 15 december. Gegevens | Bezorgen in Nederland",
+      "listing_observed_at": "2026-11-16T16:25:58.377Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase88",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-16T16:25:58.377Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase88/product_checks_amazon_de.json",
+            "checked_at": "2026-11-16T16:25:58.377Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€ 7,50 bezorging 8 - 15 december. Gegevens | € 7,50 bezorging 8 - 15 december. Gegevens | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Krukas (part number in title)"
+    },
+    {
+      "part_number": "11350300400",
+      "asin": "B0GXKRZKLN",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "Kurbelwelle passend for Stihl MS341 MS361 MS 341 361 Kettensäge Ersatzteile # 1135 030 0400",
+      "brand": "Supkancl",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "11350300400",
+      "searched_part_number": "11350300400",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "Kurbelwelle Kurbelwelle passend für Stihl MS341 MS361 MS 341 361 Kettensäge Ersatzteile # 1135 030 0400",
+      "bullets": [
+        "Kurbelwelle Kurbelwelle passend für Stihl MS341 MS361 MS 341 361 Kettensäge Ersatzteile # 1135 030 0400"
+      ],
+      "checked_at": "2026-11-16T16:25:58.377Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "€ 7,56 bezorging 8 - 15 december. Gegevens | € 7,56 bezorging 8 - 15 december. Gegevens | Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-16T16:25:58.377Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B0GXKRZKLN",
+      "shipping_checked_at": "2026-11-16T16:25:58.377Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase88",
+      "archive_path": "output/phase88/product_checks_amazon_de.json",
+      "independent_evidence_url": null,
+      "independent_evidence_title": null,
+      "independent_evidence_checked_at": null,
+      "independent_evidence_scope": null,
+      "priority": 6,
+      "shipping_evidence_description": "€ 7,56 bezorging 8 - 15 december. Gegevens | € 7,56 bezorging 8 - 15 december. Gegevens | Bezorgen in Nederland",
+      "listing_observed_at": "2026-11-16T16:25:58.377Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase88",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-16T16:25:58.377Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase88/product_checks_amazon_de.json",
+            "checked_at": "2026-11-16T16:25:58.377Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€ 7,56 bezorging 8 - 15 december. Gegevens | € 7,56 bezorging 8 - 15 december. Gegevens | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Krukas (part number in title)"
+    },
+    {
+      "part_number": "11350292300",
+      "asin": "B0C1ZZ88Y4",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "10 Teile/los Zylinderkopf Dichtungssatz Fit for Stihl MS361 MS341 MS 361 341 Kettensäge Ersatz Ersatzteil 1135 029 2300",
+      "brand": "SEEDDFF",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "11350292300",
+      "searched_part_number": "11350292300",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "Ersetzen Sie OEM für 1135 029 2300 Paket beinhaltet 10 x Zylinderdichtung Bevorzugtes Material: Unsere Kettensäge Zylinderdichtung und Kurbelwellendichtung Vergaser Membran Kit besteht aus hochwertigem massivem Blech, das gute Elastizität, Hitzebeständigkeit und Korrosionsbeständigkeit hat und wiederverwendet werden kann. Überlegene Leistung: Daher kann der Kettensäge-Carbon-Dichtungsadapter die Unebenheiten der Gelenkoberfläche besser ausgleichen und dadurch die Dichtung und Lebensdauer zwischen Teilen sicherstellen. Professionelle Installation: Die Montage der Kettensäge Kurbelwellendichtungsdichtungsgruppe und der Öldichtungslagergruppe Vergaser Dichtungsgruppe ist sehr streng. Wir empfehlen, dass professionelles Personal für die Installation eingesetzt wird. Sorgfältiger Service: Nur k",
+      "bullets": [
+        "Passform: Für Stihl MS361 MS341 Kettensägenteil.",
+        "Bevorzugtes Material: Unsere Kettensäge Zylinderdichtung und Kurbelwellendichtung Vergaser Membran Kit besteht aus hochwertigem massivem Blech, das gute Elastizität, Hitzebeständigkeit und Korrosionsbeständigkeit hat und wiederverwendet werden kann.",
+        "Überlegene Leistung: Daher kann der Kettensäge-Carbon-Dichtungsadapter die Unebenheiten der Gelenkoberfläche besser ausgleichen und dadurch die Dichtung und Lebensdauer zwischen Teilen sicherstellen.",
+        "Professionelle Installation: Die Montage der Kettensäge Kurbelwellendichtungsdichtungsgruppe und der Öldichtungslagergruppe Vergaser Dichtungsgruppe ist sehr streng. Wir empfehlen, dass professionelles Personal für die Installation eingesetzt wird.",
+        "Sorgfältiger Service: Nur kontinuierliche Verbesserung der Kettensäge Kurbelgehäuse Zylinder Schalldämpfer Dichtungssatz, Kurbelgehäuse Dichtung und Zylinderdichtung. Nur durch die Bereitstellung von Qualität und Verkaufsservice können mehr Kunden sicher sein, dass sie kaufen und verwenden."
+      ],
+      "checked_at": "2026-11-16T16:25:57.434Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "€ 2,99 bezorging 3 - 7 december. Gegevens | € 2,99 bezorging 3 - 7 december. Gegevens | Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-16T16:25:57.434Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B0C1ZZ88Y4",
+      "shipping_checked_at": "2026-11-16T16:25:57.434Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase88",
+      "archive_path": "output/phase88/product_checks_amazon_de.json",
+      "independent_evidence_url": null,
+      "independent_evidence_title": null,
+      "independent_evidence_checked_at": null,
+      "independent_evidence_scope": null,
+      "priority": 6,
+      "shipping_evidence_description": "€ 2,99 bezorging 3 - 7 december. Gegevens | € 2,99 bezorging 3 - 7 december. Gegevens | Bezorgen in Nederland",
+      "listing_observed_at": "2026-11-16T16:25:57.434Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase88",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-16T16:25:57.434Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase88/product_checks_amazon_de.json",
+            "checked_at": "2026-11-16T16:25:57.434Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€ 2,99 bezorging 3 - 7 december. Gegevens | € 2,99 bezorging 3 - 7 december. Gegevens | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Cilinderpakking 0.5 mm (part number in title)"
+    },
+    {
+      "part_number": "11350292300",
+      "asin": "B0D3KHS7DY",
+      "marketplace": "amazon.nl",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "10 Teile/los Zylinderkopf Dichtungssatz for Stihl MS361 MS341 MS 361 341 Kettensäge Ersatz Ersatzteil Werkzeug Teil 1135 029 2300",
+      "brand": "Manoud",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "11350292300",
+      "searched_part_number": "11350292300",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "10 stks/partij Koppakking Kit Voor Stihl MS361 MS341 MS 361 341 Kettingzaag Vervanging Reservegereedschap Deel 1135 029 2300 Voor Stihl MS361 MS341 kettingzaag deel Vervang OEM voor 1135 029 2300 Pakket omvat 10 x Cilinder Pakking:",
+      "bullets": [
+        "10 stks/partij Koppakking Kit Voor Stihl MS361 MS341 MS 361 341 Kettingzaag Vervanging Reservegereedschap Deel 1135 029 2300 Voor Stihl MS361 MS341 kettingzaag deel"
+      ],
+      "checked_at": "2026-11-16T16:25:55.420Z",
+      "delivery_status": "UNKNOWN",
+      "delivery_evidence": "GRATIS bezorging 3 - 8 december. Gegevens | GRATIS bezorging 3 - 8 december. Gegevens | Bezorgen aan NL",
+      "delivery_reason": "NL_DESTINATION_NOT_EVIDENCED",
+      "delivery_destination_context": "MARKETPLACE_DEFAULT_ONLY",
+      "delivery_evidence_date": "2026-11-16T16:18:43.927Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": null,
+      "ships_to_de": null,
+      "shipping_evidence_url": null,
+      "shipping_checked_at": null,
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase88",
+      "archive_path": "output/phase88/product_checks_amazon_de.json",
+      "independent_evidence_url": null,
+      "independent_evidence_title": null,
+      "independent_evidence_checked_at": null,
+      "independent_evidence_scope": null,
+      "priority": 6,
+      "listing_observed_at": "2026-11-16T16:25:55.420Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase88",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-16T16:25:55.420Z"
+        },
+        "fields": [
+          {
+            "field": "product_title",
+            "source": "ARCHIVE_ASIN_OBSERVATION",
+            "archive": "output/phase88/product_checks_amazon_de.json",
+            "checked_at": "2026-11-16T16:25:55.420Z",
+            "reason": "SAME_ASIN_TITLE_NAMES_EXACT_PART_NUMBER"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Cilinderpakking 0.5 mm (part number in title)"
+    }
+  ]
+}

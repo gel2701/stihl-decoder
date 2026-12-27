@@ -1,0 +1,1201 @@
+{
+  "schema_version": "1.0.0",
+  "phase": "WAVE10T",
+  "approval_id": "WAVE10T-OWNER-RELEASE-2026-12-27-R284",
+  "released_by": "Wave 10T — Amazon Mass Activation & German Delivery Recovery",
+  "released_at": "2026-12-27T12:36:36.262Z",
+  "instruction": "Bounded owner release of max 15 candidates from the full evidence archive under the owner policy Amazon Local Delivery First (LOCAL_MARKETPLACE_DEFAULT). Every candidate is re-evaluated by the central evaluateAmazonCandidate() and runReleasedActivation() at apply time; full archive source fields are preserved.",
+  "policy": "AMAZON_LOCAL_DELIVERY_FIRST_LOCAL_MARKETPLACE_DEFAULT",
+  "delivery_policy_version": "WAVE10T-LOCAL-MARKETPLACE-FIRST-2026-12-27",
+  "evidence_rules_version": "PHASE116-2026-12-14",
+  "matching_policy_version": "WAVE10R-PRACTICAL-MATCHING-V2",
+  "max_candidates": 15,
+  "selection_summary": {
+    "candidates": 15,
+    "categories": {
+      "EXTRA_OFFER": 15
+    }
+  },
+  "candidates": [
+    {
+      "part_number": "11170071014",
+      "asin": "B09W1B26ZN",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "Seilrotor Rücklauf Starterscheibe für Stihl 070 08S TS08S TS08 TS350 TS360 TS510 TS760 BT360 MS380 MS381 FS410 Schneckenkettensäge Freischneider",
+      "brand": "Cancanle",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "11170071014",
+      "searched_part_number": "11170071014",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "Nicht originale Ersatzteile Seilrotor Teil Nr. 11170071014 Passend für Stihl Modelle: 038 041AV 041FB 042AV 045 048 050 051 070 08S TS08S TS08 TS350 TS350AVE TS360 TS510 TS760 BT360 MS380 MS381 FS410 Paket beinhaltet: 1x Seilrotor",
+      "bullets": [
+        "Nicht originale Ersatzteile",
+        "Seilrotor Teile-Nr. 11170071014",
+        "Passend für Stihl-Modelle: 038, 041AV, 041FB, 042AV, 045, 048, 050, 051, 070, 08S, TS08S, TS08, TS350, TS350AVE, TS360, TS510, TS760, BT360, MS380, MS381, FS410",
+        "Lieferumfang: 1 Seilrotor"
+      ],
+      "checked_at": "2026-11-18T18:04:49.157Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "€ 10,75 bezorging 1 - 17 december. Gegevens | € 10,75 bezorging 1 - 17 december. Gegevens | Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-18T18:04:49.157Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B09W1B26ZN",
+      "shipping_checked_at": "2026-11-18T18:04:49.157Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase92",
+      "archive_path": "output/phase92/product_checks_amazon_de.json",
+      "independent_evidence_url": "https://www.gardenhirespares.co.uk/st1117-007-1014-genuine-stihl-ms380-ms381-recoil-pulley-1117-007-1014-only-5-left.html",
+      "independent_evidence_title": "GHS_STIHL_PRIMARY",
+      "independent_evidence_checked_at": "2026-10-30T23:20:00.000Z",
+      "independent_evidence_scope": "PART_ONLY",
+      "priority": 6,
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase92",
+          "marketplace": "amazon.nl",
+          "checked_at": "2026-11-18T18:03:47.290Z"
+        },
+        "fields": [
+          {
+            "field": "brand",
+            "source": "ARCHIVE_BYLINE",
+            "archive": "output/phase92/product_checks_amazon_nl.json",
+            "checked_at": "2026-11-18T18:03:47.290Z",
+            "value": "Cancanle",
+            "snippet": null
+          }
+        ]
+      },
+      "listing_observed_at": "2026-11-18T18:04:49.157Z",
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Startrolset (part number in description)"
+    },
+    {
+      "part_number": "41341200652",
+      "asin": "B082XWJW8F",
+      "marketplace": "amazon.nl",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "Carburateur voor Stihl FS 120 200 250 300 350 380 400 480/BT 120C 121 bosmaaier",
+      "brand": "perfektGarten",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "41341200652",
+      "searched_part_number": "41341200652",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "1 x bosmaaier / bosmaaier carburateur (Zama vervanging) Geschikt voor: Stihl. FS120, FS120R, FS200, FS200R, FS250, FS250R, FS300, FS350, FS380, FS400, FS480, BT120C, BT121 Vervangt: 41341200603, 41341200652 Hoogwaardige afwerking",
+      "bullets": [
+        "Zama vervanging",
+        "Geschikt voor: STIHL FS120, FS120R, FS200, FS200R, FS250, FS250R, FS300, FS350, FS380, FS400, FS480, BT120C, BT121",
+        "Vervangt: 41341200603, 41341200652"
+      ],
+      "checked_at": "2026-11-18T18:03:56.241Z",
+      "delivery_status": "UNKNOWN",
+      "delivery_evidence": "€6 bezorging 25 - 26 november. Gegevens | €6 bezorging 25 - 26 november. Gegevens | Bezorgen aan NL",
+      "delivery_reason": "NL_DESTINATION_NOT_EVIDENCED",
+      "delivery_destination_context": "MARKETPLACE_DEFAULT_ONLY",
+      "delivery_evidence_date": "2026-11-18T18:03:56.241Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": null,
+      "ships_to_de": null,
+      "shipping_evidence_url": null,
+      "shipping_checked_at": null,
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase92",
+      "archive_path": "output/phase92/product_checks_amazon_nl.json",
+      "independent_evidence_url": null,
+      "independent_evidence_title": null,
+      "independent_evidence_checked_at": null,
+      "independent_evidence_scope": null,
+      "priority": 6,
+      "listing_observed_at": "2026-11-18T18:03:56.241Z",
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Carburateur C1Q-S161B (part number in description)"
+    },
+    {
+      "part_number": "11301820900",
+      "asin": "B07G1RF2BG",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "Schakelas gashendel set voor Stihl 017 018 MS170 MS180",
+      "brand": "",
+      "brand_source": null,
+      "brand_evidence_status": "STORE_NAME_ONLY",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "11301820900",
+      "searched_part_number": "11301820900",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "Van het merk HAISHINE Toegewijd aan hoogwaardige reserveonderdelen, zodat je machine goed werkt Haishine is een winkel voor reserveonderdelen voor grasmaaiers, kettingzagen, carburateurs, bougies, luchtfilters en meer. We hebben een volledig assortiment producten en verschillende soorten onderdelen. Wij zijn gespecialiseerd in accessoires voor tuingereedschap en bedienen onze klanten van harte Voorzie klanten van hoogwaardige onderdelen en streeft ernaar om je betrouwbare merkleverancier te worden. Wie zijn wij Wij zijn gespecialiseerd in accessoires voor tuingereedschap en dienen onze klanten van harte zodat hun grasmaaiers, kettingzagen, generatoren, trimmer en meer weer als nieuw lopen. Waarom kiezen voor Haishine Store: Onze producten bestaan uit hoogwaardige materialen, die duurzaam z",
+      "bullets": [
+        "Productcompatibiliteit: reparatieset geschikt voor Stihl 017, 017C, 018, 018C, MS170, MS170C, MS180, MS180C kettingzagen.",
+        "OEM vervangen: Vervanging voor OEM-nummers 1130 182 0900.",
+        "Complete set: 1 x schakelas, 1 x gashendel, 1 x choke-staaf, 1 x contactveer.",
+        "Duurzaamheid: onze producten zijn gemaakt van hoogwaardige materialen om een lange levensduur te garanderen.",
+        "Eenvoudige installatie: snelle vervanging zonder speciaal gereedschap, perfect voor zelfreparatie, bespaart werkplaatskosten."
+      ],
+      "checked_at": "2026-11-18T17:53:32.308Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "€ 6,99 bezorging zondag, 22 november Of snelste bezorging morgen, 19 november. Bestel binnen 2 u 16 m | € 6,99 bezorging zondag, 22 november Of snelste bezorging morgen, 19 november. Bestel binnen 2 u 16 m | Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-18T17:53:32.308Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B07G1RF2BG",
+      "shipping_checked_at": "2026-11-18T17:53:32.308Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase92",
+      "archive_path": "output/phase92/product_checks_amazon_de.json",
+      "independent_evidence_url": null,
+      "independent_evidence_title": null,
+      "independent_evidence_checked_at": null,
+      "independent_evidence_scope": null,
+      "priority": 6,
+      "shipping_evidence_description": "€ 6,99 bezorging zondag, 22 november Of snelste bezorging morgen, 19 november. Bestel binnen 2 u 16 m | € 6,99 bezorging zondag, 22 november Of snelste bezorging morgen, 19 november. Bestel binnen 2 u 16 m | Bezorgen in Nederland",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase92",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-18T17:53:32.308Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase92/product_checks_amazon_de.json",
+            "checked_at": "2026-11-18T17:53:32.308Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€ 6,99 bezorging zondag, 22 november Of snelste bezorging morgen, 19 november. Bestel binnen 2 u 16 m | € 6,99 bezorging zondag, 22 november Of snelste bezorging morgen, 19 november. Bestel binnen 2 u 16 m | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "listing_observed_at": "2026-11-18T17:53:32.308Z",
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Schakelas (part number in bullets)"
+    },
+    {
+      "part_number": "11210201217",
+      "asin": "B0CZNPNFGG",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "ICOOYO Cilinderzuigerset voor Stihl 026 026C 026W 026PRO 026WVH 026Artic MS260 MS260Artic MS260C MS260C-B MS260C-BW MS260C-BZ MS260D MS260DW MS260N MS260PRO MS260VW MS60VWZ MS. 260Z MS260ZPRO",
+      "brand": "ICOOYO",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "11210201217",
+      "searched_part_number": "11210201217",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "Cilinderzuigerset voor Stihl kettingzaag, onderdeelnummer 1121 020 1203 1121 020 1217 Geschikt voor Stihl 026 026C 026W 026PRO 026WVH 026Artic MS260 MS260Artic MS260C MS260C-B MS260C-BW MS260C-BZ MS260D MS260DW MS260N MS260PRO MS260VW MS260VW. Z MS260 Z MS260ZPRO MS260 VWZ Arctic",
+      "bullets": [
+        "Cilinderzuigerset voor Stihl-kettingzaag, onderdeelnummer 1121 020 1203 1121 020 1217",
+        "Geschikt voor Stihl 026 026C 026W 026PRO 026WVH 026Artic MS260 MS260Artic MS260C MS260C-B MS260C-BW MS260C-BZ MS260D MS260DW MS260N MS260PRO MS260VW MS260VW. Z MS260 Z MS260ZPRO MS260 VWZ Arctic",
+        "Pakket: 1 x cilinder, 1 x zuigerset, 1 x cilinderafdichting, 1 x uitlaatafdichting, 1 x bougie, 2 x olieafdichtingen, 1 x naaldkooi, 1 x decompressie, 1 x cilinderstekker",
+        "Echte OEM-kwaliteit. Wij streven ernaar om onze klanten kwaliteitsproducten en een uitstekende klantenservice te bieden.",
+        "Lees de beschrijving en de waarschuwingen voor de aankoop zorgvuldig door. Vooral \"Waarschuwing\"! Als u vragen heeft, neem dan tijdig contact met ons op, wij zullen u binnen 24 uur antwoorden"
+      ],
+      "checked_at": "2026-11-18T17:52:39.307Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-18T17:52:39.307Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B0CZNPNFGG",
+      "shipping_checked_at": "2026-11-18T17:52:39.307Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase92",
+      "archive_path": "output/phase92/product_checks_amazon_de.json",
+      "independent_evidence_url": "https://www.gardenhirespares.co.uk/st1121-020-1217-genuine-stihl-ms260-cyld-w-piston-44-7mm-1121-020-1217.html",
+      "independent_evidence_title": "GHS_STIHL_PRIMARY",
+      "independent_evidence_checked_at": "2026-10-30T23:20:00.000Z",
+      "independent_evidence_scope": "PART_ONLY",
+      "priority": 6,
+      "shipping_evidence_description": "Bezorgen in Nederland",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase92",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-18T17:52:39.307Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase92/product_checks_amazon_de.json",
+            "checked_at": "2026-11-18T17:52:39.307Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "Bezorgen in Nederland"
+          }
+        ]
+      },
+      "listing_observed_at": "2026-11-18T17:52:39.307Z",
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Cilinder en zuiger 44.7 mm (part number in description)"
+    },
+    {
+      "part_number": "40087104301",
+      "asin": "B0FGCZSSY3",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "C2-2 Ersatz Trimmerkopf und Spulen für Stihl FSA 56 Unkrautfresserkopf",
+      "brand": "",
+      "brand_source": null,
+      "brand_evidence_status": "STORE_NAME_ONLY",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "40087104301",
+      "searched_part_number": "40087104301",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "Productbeschrijving",
+      "bullets": [
+        "Kompatibles Modell: FSA 56 Trimmerkopf & Spule für Stihl FSA 56 C2-2 Rasentrimmer, Trimmerkopf ersetzt Teilenummer: 4008 710 2103 Spule ersetzt Teilenummer: 4008 710 4301 /4008-710-4301/ 40087104301 Bitte überprüfen Sie Ihr Maschinenmodell vor dem Kauf",
+        "【Premium-Qualität】 Das C2-2-Ersatzteil ist aus strapazierfähigem ABS-Material für eine dauerhafte Nutzung gefertigt und bietet eine zuverlässige Lösung für Ihre Rasenpflegebedürfnisse",
+        "【Einfache Installation】C2-2 Trimmerkopfmontage ist einfach zu installieren, mit einfachen Schritten für Montage und Demontage, keine zusätzlichen Werkzeuge erforderlich",
+        "Gewindegröße: für AutoCut 2-2, überprüfen Sie bitte die Größe Modellnummer, um die Gewindegröße vor der Bestellung zu bestätigen",
+        "Lieferumfang: 1 x Trimmerkopf-Ersatz, Teilenummer: 4008 710 2103. 3 x Spulenschnur. Spule ersetzt Teilenummer: 4008 710 4301 /4008-710-4301/ 40087104301"
+      ],
+      "checked_at": "2026-11-18T17:52:04.259Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "€ 6,99 bezorging zondag, 22 november Of snelste bezorging morgen, 19 november. Bestel binnen 4 u 22 m | € 6,99 bezorging zondag, 22 november Of snelste bezorging morgen, 19 november. Bestel binnen 4 u 22 m | Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-18T17:52:04.259Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B0FGCZSSY3",
+      "shipping_checked_at": "2026-11-18T17:52:04.259Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase92",
+      "archive_path": "output/phase92/product_checks_amazon_de.json",
+      "independent_evidence_url": null,
+      "independent_evidence_title": null,
+      "independent_evidence_checked_at": null,
+      "independent_evidence_scope": null,
+      "priority": 6,
+      "shipping_evidence_description": "€ 6,99 bezorging zondag, 22 november Of snelste bezorging morgen, 19 november. Bestel binnen 4 u 22 m | € 6,99 bezorging zondag, 22 november Of snelste bezorging morgen, 19 november. Bestel binnen 4 u 22 m | Bezorgen in Nederland",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase92",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-18T17:52:04.259Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase92/product_checks_amazon_de.json",
+            "checked_at": "2026-11-18T17:52:04.259Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€ 6,99 bezorging zondag, 22 november Of snelste bezorging morgen, 19 november. Bestel binnen 4 u 22 m | € 6,99 bezorging zondag, 22 november Of snelste bezorging morgen, 19 november. Bestel binnen 4 u 22 m | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "listing_observed_at": "2026-11-18T17:52:04.259Z",
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Maaidraadspoel (part number in bullets)"
+    },
+    {
+      "part_number": "40087104301",
+      "asin": "B0GYXXZTSH",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "C2-2 vervangende trimkop voor Stihl 40087102103",
+      "brand": "HUAREW",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "40087104301",
+      "searched_part_number": "40087104301",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "Reservespoel compatibel met Stihl AutoCut maaikop 2-2, voor Stihl FSA 56 trimmer Geschikt voor Stihl bosmaaiers FSA 56, FSE 52 Compatibiliteit: AutoCut 2-2, AutoCut 3-2, FSE 31 Trimmerkop vervangt onderdeelnummer: 4008 710 2103 Spoel vervangt onderdeelnummer: 4008 710 4301 Inhoud levering: 1 x C2-2 trimmerkop-vervanging. 3 x C2-2 spoelkoord.",
+      "bullets": [
+        "Perfect compatibel: reservespoel compatibel met Stihl AutoCut maaikop 2-2, voor Stihl FSA 56 trimmer. Trimmerkop vervangt onderdeelnummer: 4008 710 2103, spoel vervangt onderdeelnummer: 4008 710 4301",
+        "Duurzame kunststof constructie: het materiaal van de behuizing is hoogwaardig ABS-kunststof om duurzame prestaties en betrouwbaarheid te garanderen",
+        "Efficiënte snijprestaties: de snijkabel is polyamide-nylonkoord, levert een glad, effectief trimmen voor het onderhoud van gazons en tuingebieden met gemak",
+        "Eenvoudige installatie: het gebruiksvriendelijke ontwerp maakt een snelle en probleemloze installatie mogelijk, zodat je in een mum van tijd weer kunt beginnen met het trimmen van je gazon. Schroefdraaddiameter: 2mm, totale lengte: 2m",
+        "Inhoud levering: 1 x C2-2 trimmerkop, 3 x C2-2 spoelkoord, die je een goede oplossing biedt die ervoor zorgt dat je een back-up bij de hand hebt als je hem nodig hebt"
+      ],
+      "checked_at": "2026-11-18T17:52:01.008Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "€ 6,99 bezorging zondag, 22 november Of snelste bezorging morgen, 19 november. Bestel binnen 4 u 22 m | € 6,99 bezorging zondag, 22 november Of snelste bezorging morgen, 19 november. Bestel binnen 4 u 22 m | Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-18T17:52:01.008Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B0GYXXZTSH",
+      "shipping_checked_at": "2026-11-18T17:52:01.008Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase92",
+      "archive_path": "output/phase92/product_checks_amazon_de.json",
+      "independent_evidence_url": null,
+      "independent_evidence_title": null,
+      "independent_evidence_checked_at": null,
+      "independent_evidence_scope": null,
+      "priority": 6,
+      "shipping_evidence_description": "€ 6,99 bezorging zondag, 22 november Of snelste bezorging morgen, 19 november. Bestel binnen 4 u 22 m | € 6,99 bezorging zondag, 22 november Of snelste bezorging morgen, 19 november. Bestel binnen 4 u 22 m | Bezorgen in Nederland",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase92",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-18T17:52:01.008Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase92/product_checks_amazon_de.json",
+            "checked_at": "2026-11-18T17:52:01.008Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€ 6,99 bezorging zondag, 22 november Of snelste bezorging morgen, 19 november. Bestel binnen 4 u 22 m | € 6,99 bezorging zondag, 22 november Of snelste bezorging morgen, 19 november. Bestel binnen 4 u 22 m | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "listing_observed_at": "2026-11-18T17:52:01.008Z",
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Maaidraadspoel (part number in description)"
+    },
+    {
+      "part_number": "11236407102",
+      "asin": "B07L18K3NL",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "Stihl slak olieschroef oliepompaandrijving MS 170 180 210 211 230 231 250 251 190",
+      "brand": "STIHL",
+      "brand_source": "TITLE_PRODUCT_BRAND_MENTION",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": "Stihl slak olieschroef oliepompaandrijvi",
+      "brand_evidence_confidence": "LEADING_PRODUCT_MENTION",
+      "canonical_part_number": "11236407102",
+      "searched_part_number": "11236407102",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "Stihl Originele 11236407102 oliepompkop Vervangt het oude onderdeelnummer 11236407105 De slak past op de volgende Stihl motorzagen: MS 170 MS 171 MS 180 MS 181 MS 210 MS 211 MS 230 MS 231 MS 250 MS 250 MS 51 MS 1. 71 C MS 180 C MS 181 C MS 210 C MS 211 C MS 230 C MS 231 C MS 250 C MS 251 C MS 190 T MS 021 MS 023 MS 025 Centrale boring ca. 15 mm",
+      "bullets": [
+        "Originele Stihl slak voor oliepomp",
+        "11236407102 vervangt het oude artikelnummer 11236407105",
+        "MS 170 MS 171 MS 180 MS 181 MS 210 MS 211 MS 230 MS 231 MS 250 MS 251",
+        "MS 171 C MS 180 C MS 181 C MS 210 C MS 211 C MS 230 C MS 231 C MS 250 C MS 251 C",
+        "MS 190 T MS 021 MS 023 MS 025"
+      ],
+      "checked_at": "2026-11-18T17:51:07.446Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-18T17:51:07.446Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B07L18K3NL",
+      "shipping_checked_at": "2026-11-18T17:51:07.446Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase92",
+      "archive_path": "output/phase92/product_checks_amazon_de.json",
+      "independent_evidence_url": null,
+      "independent_evidence_title": null,
+      "independent_evidence_checked_at": null,
+      "independent_evidence_scope": null,
+      "priority": 6,
+      "shipping_evidence_description": "Bezorgen in Nederland",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase92",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-18T17:51:07.446Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase92/product_checks_amazon_de.json",
+            "checked_at": "2026-11-18T17:51:07.446Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "Bezorgen in Nederland"
+          }
+        ]
+      },
+      "listing_observed_at": "2026-11-18T17:51:07.446Z",
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Wormwiel (part number in description)"
+    },
+    {
+      "part_number": "41341200652",
+      "asin": "B082XWJW8F",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "Carburateur voor STIHL FS 120 200 250 300 350 380 400 480 / BT 120C 121 bosmaaier",
+      "brand": "perfektGarten",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "41341200652",
+      "searched_part_number": "41341200652",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "1 x bosmaaier / bosmaaier carburateur (Zama vervanging) Geschikt voor: Stihl. FS120, FS120R, FS200, FS200R, FS250, FS250R, FS300, FS350, FS380, FS400, FS480, BT120C, BT121 Vervangt: 41341200603, 41341200652 Hoogwaardige afwerking",
+      "bullets": [
+        "Zama vervanging",
+        "Geschikt voor: STIHL FS120, FS120R, FS200, FS200R, FS250, FS250R, FS300, FS350, FS380, FS400, FS480, BT120C, BT121",
+        "Vervangt: 41341200603, 41341200652"
+      ],
+      "checked_at": "2026-11-18T17:50:48.143Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "€ 5,99 bezorging 26 - 27 november. Gegevens | € 5,99 bezorging 26 - 27 november. Gegevens | Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-18T17:50:48.143Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B082XWJW8F",
+      "shipping_checked_at": "2026-11-18T17:50:48.143Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase92",
+      "archive_path": "output/phase92/product_checks_amazon_de.json",
+      "independent_evidence_url": null,
+      "independent_evidence_title": null,
+      "independent_evidence_checked_at": null,
+      "independent_evidence_scope": null,
+      "priority": 6,
+      "shipping_evidence_description": "€ 5,99 bezorging 26 - 27 november. Gegevens | € 5,99 bezorging 26 - 27 november. Gegevens | Bezorgen in Nederland",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase92",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-18T17:50:48.143Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase92/product_checks_amazon_de.json",
+            "checked_at": "2026-11-18T17:50:48.143Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€ 5,99 bezorging 26 - 27 november. Gegevens | € 5,99 bezorging 26 - 27 november. Gegevens | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "listing_observed_at": "2026-11-18T17:50:48.143Z",
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Carburateur C1Q-S161B (part number in description)"
+    },
+    {
+      "part_number": "42230209400",
+      "asin": "B0HRYKWKD9",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "Dekompressionsfreigabe passend for Stihl TS400 TS410",
+      "brand": "BJHGWANGM",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "42230209400",
+      "searched_part_number": "42230209400",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "Herkunft: Festlandchina Paket beinhaltet: 1 x Dekompression",
+      "bullets": [
+        "Dekompressionsfreigabe passend for Stihl TS400 TS410 TS420 TS460 TS700 TS800 Trennsäge 4223 020 9400"
+      ],
+      "checked_at": "2026-11-18T17:50:47.351Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "GRATIS bezorging 14 - 21 december. Gegevens | GRATIS bezorging 14 - 21 december. Gegevens | Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-18T17:50:47.351Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B0HRYKWKD9",
+      "shipping_checked_at": "2026-11-18T17:50:47.351Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase92",
+      "archive_path": "output/phase92/product_checks_amazon_de.json",
+      "independent_evidence_url": "https://www.gardenhirespares.co.uk/1360-10-stihl-ts400-ts410-ts420-decompressor-valve-pack-of-10.html",
+      "independent_evidence_title": "GHS_STIHL_PRIMARY",
+      "independent_evidence_checked_at": "2026-10-30T21:03:26.827Z",
+      "independent_evidence_scope": "PART_ONLY",
+      "priority": 6,
+      "shipping_evidence_description": "GRATIS bezorging 14 - 21 december. Gegevens | GRATIS bezorging 14 - 21 december. Gegevens | Bezorgen in Nederland",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase92",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-18T17:50:47.351Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase92/product_checks_amazon_de.json",
+            "checked_at": "2026-11-18T17:50:47.351Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "GRATIS bezorging 14 - 21 december. Gegevens | GRATIS bezorging 14 - 21 december. Gegevens | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "listing_observed_at": "2026-11-18T17:50:47.351Z",
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Decompressieventiel (part number in bullets)"
+    },
+    {
+      "part_number": "41801201800",
+      "asin": "B0HRK6LSS3",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "Luftfiltereinsatz Für Stihl HL100 HL90 HL95 HT100 HT101",
+      "brand": "Generic",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "41801201800",
+      "searched_part_number": "41801201800",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "Luftfilter für Stihl HL100 HL90 HL95 HT100 HT101 HT130 für HT131 KM100 KM110 KM90 SP90 ersetzt 4180-120-1800 Teilenummer ersetzen: Für STIHL 4180-120-1800 Passend für folgende Modelle: Für FC100 FC110 FC90 FC95 FR130 FT100 Für FX130 FS87 FS90 FS90R FS100 Für FS100ARX FS110 FS130 FS310 Für HL100 HL90 HL95 HT100 HT101 HT130 Für HT131 KM100 KM110 KM90 SP90Produktstatus: Völlig neues Produkt Artikeltyp: Luftfilter und -systeme Teilenummer ersetzen: Für STIHL 4180-120-1800",
+      "bullets": [
+        "Für STIHL-Modelle Dieser Dbyuau-Luftfilter ist als Ersatz für STIHL 4180-120-1800 konzipiert und gewährleistet die Kompatibilität mit den Modellen HL100, HL90, HL95, HT100, HT101, HT130, HT131, KM100, KM110, KM90 und SP90 für zuverlässige Leistung.",
+        "Filter Dieser aus langlebigen Materialien gefertigte Luftfilter verhindert wirksam das Eindringen von Staub und Schmutz in den Motor und trägt so zur Aufrechterhaltung einer optimalen Motorfunktion und einer längeren Lebensdauer der Ausrüstung bei.",
+        "Die mehrschichtige Filterstruktur hilft, feine Partikel abzufangen und so den abrasiven Verschleiß an internen Motorkomponenten zu reduzieren.",
+        "Dieser Filter ist so gefertigt, dass er in das Luftfiltergehäuse passt, und kann ohne zusätzliches Zuschneiden oder Modifizieren korrekt positioniert werden.",
+        "Bevor Sie Ihre Bestellung aufgeben, müssen Sie die Größe und Modelleignung prüfen. Sollten nach Ihrem Kauf Probleme auftreten, können Sie sich an uns wenden."
+      ],
+      "checked_at": "2026-11-18T17:50:21.023Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "GRATIS bezorging 5 - 9 december. Gegevens | GRATIS bezorging 5 - 9 december. Gegevens | Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-18T17:50:21.023Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B0HRK6LSS3",
+      "shipping_checked_at": "2026-11-18T17:50:21.023Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase92",
+      "archive_path": "output/phase92/product_checks_amazon_de.json",
+      "independent_evidence_url": "https://www.gardenhirespares.co.uk/menu-parts-diagrams/stihl-parts-breakdowns/stihl-pole-pruner-parts-breakdowns/stihl-petrol-pole-pruners-parts-breakdowns/ht131-pole-pruner-parts.html",
+      "independent_evidence_title": "GHS_STIHL_PRIMARY",
+      "independent_evidence_checked_at": "2026-10-30T21:05:08.903Z",
+      "independent_evidence_scope": "PART_ONLY",
+      "priority": 6,
+      "shipping_evidence_description": "GRATIS bezorging 5 - 9 december. Gegevens | GRATIS bezorging 5 - 9 december. Gegevens | Bezorgen in Nederland",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase92",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-18T17:50:21.023Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase92/product_checks_amazon_de.json",
+            "checked_at": "2026-11-18T17:50:21.023Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "GRATIS bezorging 5 - 9 december. Gegevens | GRATIS bezorging 5 - 9 december. Gegevens | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "listing_observed_at": "2026-11-18T17:50:21.023Z",
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Filter (part number in description)"
+    },
+    {
+      "part_number": "41801201800",
+      "asin": "B0HRKJXFW1",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "Luftfiltereinsatz Für Stihl HL100 HL90 HL95 HT100 HT101",
+      "brand": "Generic",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "41801201800",
+      "searched_part_number": "41801201800",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "Luftfilter für Stihl HL100 HL90 HL95 HT100 HT101 HT130 für HT131 KM100 KM110 KM90 SP90 ersetzt 4180-120-1800 Teilenummer ersetzen: Für STIHL 4180-120-1800 Passend für folgende Modelle: Für FC100 FC110 FC90 FC95 FR130 FT100 Für FX130 FS87 FS90 FS90R FS100 Für FS100ARX FS110 FS130 FS310 Für HL100 HL90 HL95 HT100 HT101 HT130 Für HT131 KM100 KM110 KM90 SP90Produktstatus: Völlig neues Produkt Artikeltyp: Luftfilter und -systeme Teilenummer ersetzen: Für STIHL 4180-120-1800",
+      "bullets": [
+        "Für STIHL-Modelle Dieser Dbyuau-Luftfilter ist als Ersatz für STIHL 4180-120-1800 konzipiert und gewährleistet die Kompatibilität mit den Modellen HL100, HL90, HL95, HT100, HT101, HT130, HT131, KM100, KM110, KM90 und SP90 für zuverlässige Leistung.",
+        "Filter Dieser aus langlebigen Materialien gefertigte Luftfilter verhindert wirksam das Eindringen von Staub und Schmutz in den Motor und trägt so zur Aufrechterhaltung einer optimalen Motorfunktion und einer längeren Lebensdauer der Ausrüstung bei.",
+        "Die mehrschichtige Filterstruktur hilft, feine Partikel abzufangen und so den abrasiven Verschleiß an internen Motorkomponenten zu reduzieren.",
+        "Dieser Filter ist so gefertigt, dass er in das Luftfiltergehäuse passt, und kann ohne zusätzliches Zuschneiden oder Modifizieren korrekt positioniert werden.",
+        "Bevor Sie Ihre Bestellung aufgeben, müssen Sie die Größe und Modelleignung prüfen. Sollten nach Ihrem Kauf Probleme auftreten, können Sie sich an uns wenden."
+      ],
+      "checked_at": "2026-11-18T17:50:19.919Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "GRATIS bezorging 5 - 9 december. Gegevens | GRATIS bezorging 5 - 9 december. Gegevens | Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-18T17:50:19.919Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B0HRKJXFW1",
+      "shipping_checked_at": "2026-11-18T17:50:19.919Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase92",
+      "archive_path": "output/phase92/product_checks_amazon_de.json",
+      "independent_evidence_url": "https://www.gardenhirespares.co.uk/menu-parts-diagrams/stihl-parts-breakdowns/stihl-pole-pruner-parts-breakdowns/stihl-petrol-pole-pruners-parts-breakdowns/ht131-pole-pruner-parts.html",
+      "independent_evidence_title": "GHS_STIHL_PRIMARY",
+      "independent_evidence_checked_at": "2026-10-30T21:05:08.903Z",
+      "independent_evidence_scope": "PART_ONLY",
+      "priority": 6,
+      "shipping_evidence_description": "GRATIS bezorging 5 - 9 december. Gegevens | GRATIS bezorging 5 - 9 december. Gegevens | Bezorgen in Nederland",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase92",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-18T17:50:19.919Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase92/product_checks_amazon_de.json",
+            "checked_at": "2026-11-18T17:50:19.919Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "GRATIS bezorging 5 - 9 december. Gegevens | GRATIS bezorging 5 - 9 december. Gegevens | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "listing_observed_at": "2026-11-18T17:50:19.919Z",
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Filter (part number in description)"
+    },
+    {
+      "part_number": "11401200603",
+      "asin": "B0H9RQ366Q",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "Vergaser für Stihl",
+      "brand": "WPHYGMK",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "11401200603",
+      "searched_part_number": "11401200603",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "Teilebeschreibung Vergaser für Kettensäge 391 MS311 MS391 Kettensäge 1140 120 0603 Beschreibung: Ersatzteilnummer: 1140 120 0603 Passend für Kettensägenmodelle MS391 und MS311. Material: Stahl",
+      "bullets": [
+        "Gute Textur und lange Lebensdauer.",
+        "Sorgen Sie für Praktikabilität und Haltbarkeit",
+        "Einfache Montage und gute Verarbeitung",
+        "Einfache Bedienung und gute Leistung",
+        "Kann ein direkter Ersatz für alte oder beschädigte Produkte sein"
+      ],
+      "checked_at": "2026-11-18T17:50:00.914Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "€5 bezorging 3 - 19 december. Gegevens | €5 bezorging 3 - 19 december. Gegevens | Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-18T17:50:00.914Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B0H9RQ366Q",
+      "shipping_checked_at": "2026-11-18T17:50:00.914Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase92",
+      "archive_path": "output/phase92/product_checks_amazon_de.json",
+      "independent_evidence_url": null,
+      "independent_evidence_title": null,
+      "independent_evidence_checked_at": null,
+      "independent_evidence_scope": null,
+      "priority": 6,
+      "shipping_evidence_description": "€5 bezorging 3 - 19 december. Gegevens | €5 bezorging 3 - 19 december. Gegevens | Bezorgen in Nederland",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase92",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-18T17:50:00.914Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase92/product_checks_amazon_de.json",
+            "checked_at": "2026-11-18T17:50:00.914Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€5 bezorging 3 - 19 december. Gegevens | €5 bezorging 3 - 19 december. Gegevens | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "listing_observed_at": "2026-11-18T17:50:00.914Z",
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Carburateur Wte-16B (part number in description)"
+    },
+    {
+      "part_number": "40067104001",
+      "asin": "B0FXWZTXPY",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "C5-2 trimmerkop voor Stihl AutoCut C5-2 M8x1,25 FS38 FS40 FS45 FS46 FS50 bosmaaier, met maaitouw + schroefveer, vervanging 4006-710-2106",
+      "brand": "Adefol",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "40067104001",
+      "searched_part_number": "40067104001",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "Productbeschrijving",
+      "bullets": [
+        "OEM-nummer: voor 4006, 710, 2126, 4006, 710, 2106.",
+        "Compatibel met: voor Autocut C5-2 maaikop past op verschillende modellen zoals FS38, FS40, FS45, FS46, FS50, FSE60, FSE71, FSE81, TE600, TE700 en TE1000.",
+        "Reserveonderdeelset: 1 x C5-2 trimmerkop, 1 x 2 mm ronde draad voor trimmer - 0009302336, 1 x C5-2 trimmerkop-schroefveer - 4006 710 4001.",
+        "Hoogwaardige onderdelen: de Adefol trimmerkoppen zijn gemaakt van hoogwaardige materialen. De belangrijkste functie is om een soepele werking van je trimmer te garanderen, de spanning stabiel te houden en losraken of vastklemmen te voorkomen. Hoogwaardige trimmerkoppen verbeteren de trimmerfunctie en verminderen geluiden.",
+        "Eenvoudig te installeren: al onze reserveonderdelen zijn gebaseerd op het originele ontwerp en zijn nauwkeurig gedimensioneerd om een perfecte pasvorm en een soepele werking te garanderen."
+      ],
+      "checked_at": "2026-11-18T17:49:40.490Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "€ 6,99 bezorging zondag, 22 november. Bestel binnen 5 u 10 m | € 6,99 bezorging zondag, 22 november. Bestel binnen 5 u 10 m | Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-18T17:49:40.490Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B0FXWZTXPY",
+      "shipping_checked_at": "2026-11-18T17:49:40.490Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase92",
+      "archive_path": "output/phase92/product_checks_amazon_de.json",
+      "independent_evidence_url": null,
+      "independent_evidence_title": null,
+      "independent_evidence_checked_at": null,
+      "independent_evidence_scope": null,
+      "priority": 6,
+      "shipping_evidence_description": "€ 6,99 bezorging zondag, 22 november. Bestel binnen 5 u 10 m | € 6,99 bezorging zondag, 22 november. Bestel binnen 5 u 10 m | Bezorgen in Nederland",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase92",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-18T17:49:40.490Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase92/product_checks_amazon_de.json",
+            "checked_at": "2026-11-18T17:49:40.490Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€ 6,99 bezorging zondag, 22 november. Bestel binnen 5 u 10 m | € 6,99 bezorging zondag, 22 november. Bestel binnen 5 u 10 m | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "listing_observed_at": "2026-11-18T17:49:40.490Z",
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Dop (part number in bullets)"
+    },
+    {
+      "part_number": "61407020100",
+      "asin": "B086XG8GKX",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "Vervangingsmes voor grastrictor STIHL RT 4082",
+      "brand": "",
+      "brand_source": null,
+      "brand_evidence_status": "MISSING",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "61407020100",
+      "searched_part_number": "61407020100",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "Reservemes geschikt voor grastrictor Stihl RT 4082. Maaibreedte: 80 cm. STIHL origineel onderdeelnummer: 6140 702 0100.",
+      "bullets": [
+        "Origineel reservemes | voor grastrictor STIHL RT 4082 | 6140 702 0100 | Maaibreedte: 80 cm"
+      ],
+      "checked_at": "2026-11-18T17:49:05.303Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "€ 14,23 bezorging 26 - 30 november. Gegevens | € 14,23 bezorging 26 - 30 november. Gegevens | Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-18T17:49:05.303Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B086XG8GKX",
+      "shipping_checked_at": "2026-11-18T17:49:05.303Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase92",
+      "archive_path": "output/phase92/product_checks_amazon_de.json",
+      "independent_evidence_url": "https://www.gardenhirespares.co.uk/6140-702-0100-genuine-stihl-blade.html",
+      "independent_evidence_title": "GHS_STIHL_PRIMARY",
+      "independent_evidence_checked_at": "2026-10-30T21:03:51.764Z",
+      "independent_evidence_scope": "PART_ONLY",
+      "priority": 6,
+      "shipping_evidence_description": "€ 14,23 bezorging 26 - 30 november. Gegevens | € 14,23 bezorging 26 - 30 november. Gegevens | Bezorgen in Nederland",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase92",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-18T17:49:05.303Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase92/product_checks_amazon_de.json",
+            "checked_at": "2026-11-18T17:49:05.303Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€ 14,23 bezorging 26 - 30 november. Gegevens | € 14,23 bezorging 26 - 30 november. Gegevens | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "listing_observed_at": "2026-11-18T17:49:05.303Z",
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Mes (part number in description)"
+    },
+    {
+      "part_number": "42830300401",
+      "asin": "B0HR595JHG",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "Passend for Stihl BR800 BR800X BR800C Rucksackgebläse",
+      "brand": "LXJBJHGLZLD",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "42830300401",
+      "searched_part_number": "42830300401",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "Herkunft: Festlandchina Verpackungsmenge: 1 Satz",
+      "bullets": [
+        "OEM: 4283 030 0401",
+        "Kurbelwellenkolbensatz 50 mm Montage passend for Stihl BR800 BR800X BR800C Rucksackgebläse Gartengeräte Zubehör 4283 030 0401"
+      ],
+      "checked_at": "2026-11-18T17:48:49.184Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "GRATIS bezorging 12 - 19 december. Gegevens | GRATIS bezorging 12 - 19 december. Gegevens | Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-18T17:48:49.184Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B0HR595JHG",
+      "shipping_checked_at": "2026-11-18T17:48:49.184Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase92",
+      "archive_path": "output/phase92/product_checks_amazon_de.json",
+      "independent_evidence_url": null,
+      "independent_evidence_title": null,
+      "independent_evidence_checked_at": null,
+      "independent_evidence_scope": null,
+      "priority": 6,
+      "shipping_evidence_description": "GRATIS bezorging 12 - 19 december. Gegevens | GRATIS bezorging 12 - 19 december. Gegevens | Bezorgen in Nederland",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase92",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-18T17:48:49.184Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase92/product_checks_amazon_de.json",
+            "checked_at": "2026-11-18T17:48:49.184Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "GRATIS bezorging 12 - 19 december. Gegevens | GRATIS bezorging 12 - 19 december. Gegevens | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "listing_observed_at": "2026-11-18T17:48:49.184Z",
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Krukas (part number in bullets)"
+    }
+  ]
+}

@@ -1,0 +1,1263 @@
+{
+  "schema_version": "1.0.0",
+  "phase": "WAVE10T",
+  "approval_id": "WAVE10T-OWNER-RELEASE-2026-12-27-R58",
+  "released_by": "Wave 10T — Amazon Mass Activation & German Delivery Recovery",
+  "released_at": "2026-12-27T12:36:36.262Z",
+  "instruction": "Bounded owner release of max 15 candidates from the full evidence archive under the owner policy Amazon Local Delivery First (LOCAL_MARKETPLACE_DEFAULT). Every candidate is re-evaluated by the central evaluateAmazonCandidate() and runReleasedActivation() at apply time; full archive source fields are preserved.",
+  "policy": "AMAZON_LOCAL_DELIVERY_FIRST_LOCAL_MARKETPLACE_DEFAULT",
+  "delivery_policy_version": "WAVE10T-LOCAL-MARKETPLACE-FIRST-2026-12-27",
+  "evidence_rules_version": "PHASE116-2026-12-14",
+  "matching_policy_version": "WAVE10R-PRACTICAL-MATCHING-V2",
+  "max_candidates": 15,
+  "selection_summary": {
+    "candidates": 15,
+    "categories": {
+      "EXTRA_OFFER": 15
+    }
+  },
+  "candidates": [
+    {
+      "part_number": "96400031191",
+      "asin": "B0HKFCDS7K",
+      "marketplace": "amazon.nl",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "For sti-hl 9640 003 1191 Krukaskeerringset MS200 MS200T 020T",
+      "brand": "ISQJPVF",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "96400031191",
+      "searched_part_number": "96400031191",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "",
+      "bullets": [],
+      "checked_at": "2026-12-01T01:40:43.241Z",
+      "delivery_status": "UNKNOWN",
+      "delivery_evidence": null,
+      "delivery_reason": "NO_DELIVERY_FACT",
+      "delivery_destination_context": null,
+      "delivery_evidence_date": "2026-11-19T01:06:30.639Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": null,
+      "ships_to_de": null,
+      "shipping_evidence_url": null,
+      "shipping_checked_at": null,
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase100_amazon",
+      "archive_path": "output/phase100_amazon/product_checks_amazon_nl.json",
+      "independent_evidence_url": null,
+      "independent_evidence_title": null,
+      "independent_evidence_checked_at": null,
+      "independent_evidence_scope": null,
+      "priority": 6,
+      "listing_observed_at": "2026-12-01T01:40:43.241Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase100_amazon",
+          "marketplace": "amazon.nl",
+          "checked_at": "2026-12-01T01:40:43.241Z"
+        },
+        "fields": [
+          {
+            "field": "product_title",
+            "source": "ARCHIVE_ASIN_OBSERVATION",
+            "archive": "output/phase100_amazon/product_checks_amazon_nl.json",
+            "checked_at": "2026-12-01T01:40:43.241Z",
+            "reason": "SAME_ASIN_TITLE_NAMES_EXACT_PART_NUMBER"
+          },
+          {
+            "field": "brand",
+            "source": "ARCHIVE_BYLINE",
+            "archive": "output/phase100_amazon/product_checks_amazon_nl.json",
+            "checked_at": "2026-12-01T01:40:43.241Z",
+            "value": "ISQJPVF",
+            "snippet": null
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Keerring 12x20x5 (part number in title)"
+    },
+    {
+      "part_number": "96400031191",
+      "asin": "B0HKM4XG41",
+      "marketplace": "amazon.nl",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "For sti-hl 9640 003 1191 Crank Keerring Set MS200 MS200T 020T",
+      "brand": "ISQJPVF",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "96400031191",
+      "searched_part_number": "96400031191",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "",
+      "bullets": [],
+      "checked_at": "2026-12-01T01:40:39.808Z",
+      "delivery_status": "UNKNOWN",
+      "delivery_evidence": null,
+      "delivery_reason": "NO_DELIVERY_FACT",
+      "delivery_destination_context": null,
+      "delivery_evidence_date": "2026-11-19T01:06:29.772Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": null,
+      "ships_to_de": null,
+      "shipping_evidence_url": null,
+      "shipping_checked_at": null,
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase100_amazon",
+      "archive_path": "output/phase100_amazon/product_checks_amazon_nl.json",
+      "independent_evidence_url": null,
+      "independent_evidence_title": null,
+      "independent_evidence_checked_at": null,
+      "independent_evidence_scope": null,
+      "priority": 6,
+      "listing_observed_at": "2026-12-01T01:40:39.808Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase100_amazon",
+          "marketplace": "amazon.nl",
+          "checked_at": "2026-12-01T01:40:39.808Z"
+        },
+        "fields": [
+          {
+            "field": "product_title",
+            "source": "ARCHIVE_ASIN_OBSERVATION",
+            "archive": "output/phase100_amazon/product_checks_amazon_nl.json",
+            "checked_at": "2026-12-01T01:40:39.808Z",
+            "reason": "SAME_ASIN_TITLE_NAMES_EXACT_PART_NUMBER"
+          },
+          {
+            "field": "brand",
+            "source": "ARCHIVE_BYLINE",
+            "archive": "output/phase100_amazon/product_checks_amazon_nl.json",
+            "checked_at": "2026-12-01T01:40:39.808Z",
+            "value": "ISQJPVF",
+            "snippet": null
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Keerring 12x20x5 (part number in title)"
+    },
+    {
+      "part_number": "42323500411",
+      "asin": "B07SB318GG",
+      "marketplace": "amazon.nl",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "Brandstof Gas Tank voor STIHL FS38 FS45 FS46 FS55 KM55 Kettingzaag 4232 350 0411",
+      "brand": "QHALEN",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "42323500411",
+      "searched_part_number": "42323500411",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": "705526373774",
+      "gtin_source": "ARCHIVE_TECHSPECS_LABEL_VALIDATED",
+      "description": "",
+      "bullets": [],
+      "checked_at": "2026-12-01T01:40:32.527Z",
+      "delivery_status": "UNKNOWN",
+      "delivery_evidence": null,
+      "delivery_reason": "NO_DELIVERY_FACT",
+      "delivery_destination_context": null,
+      "delivery_evidence_date": "2026-11-19T00:05:06.649Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": null,
+      "ships_to_de": null,
+      "shipping_evidence_url": null,
+      "shipping_checked_at": null,
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase100_amazon",
+      "archive_path": "output/phase100_amazon/product_checks_amazon_nl.json",
+      "independent_evidence_url": "https://www.gardenhirespares.co.uk/genuine-stihl-mm55-c-e-z-f-air-filter-fuel-tank.html",
+      "independent_evidence_title": "GHS_STIHL_PRIMARY",
+      "independent_evidence_checked_at": "2026-10-30T21:04:52.867Z",
+      "independent_evidence_scope": "PART_ONLY",
+      "priority": 6,
+      "listing_observed_at": "2026-12-01T01:40:32.527Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase100_amazon",
+          "marketplace": "amazon.nl",
+          "checked_at": "2026-12-01T01:40:32.527Z"
+        },
+        "fields": [
+          {
+            "field": "product_title",
+            "source": "ARCHIVE_ASIN_OBSERVATION",
+            "archive": "output/phase100_amazon/product_checks_amazon_nl.json",
+            "checked_at": "2026-12-01T01:40:32.527Z",
+            "reason": "SAME_ASIN_TITLE_NAMES_EXACT_PART_NUMBER"
+          },
+          {
+            "field": "brand",
+            "source": "ARCHIVE_BYLINE",
+            "archive": "output/phase100_amazon/product_checks_amazon_nl.json",
+            "checked_at": "2026-12-01T01:40:32.527Z",
+            "value": "QHALEN",
+            "snippet": null
+          },
+          {
+            "field": "ean_gtin",
+            "source": "ARCHIVE_TECHSPECS_LABEL_VALIDATED",
+            "archive": "output/phase100_amazon/product_checks_amazon_nl.json",
+            "checked_at": "2026-12-01T01:40:32.527Z",
+            "value": "705526373774"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Brandstoftank (part number in title)"
+    },
+    {
+      "part_number": "42323500411",
+      "asin": "B086V6Z77B",
+      "marketplace": "amazon.nl",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "Gas Brandstof Tank Montage voor STIHL Trimmer FS38 FS45 FS46 FS55 KM55 Vervangt 4232 350 0411",
+      "brand": "CULMKARI",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "42323500411",
+      "searched_part_number": "42323500411",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": "791290817088",
+      "gtin_source": "ARCHIVE_TECHSPECS_LABEL_VALIDATED",
+      "description": "",
+      "bullets": [],
+      "checked_at": "2026-12-01T01:40:28.863Z",
+      "delivery_status": "UNKNOWN",
+      "delivery_evidence": null,
+      "delivery_reason": "NO_DELIVERY_FACT",
+      "delivery_destination_context": null,
+      "delivery_evidence_date": "2026-11-19T00:05:05.975Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": null,
+      "ships_to_de": null,
+      "shipping_evidence_url": null,
+      "shipping_checked_at": null,
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase100_amazon",
+      "archive_path": "output/phase100_amazon/product_checks_amazon_nl.json",
+      "independent_evidence_url": "https://www.gardenhirespares.co.uk/genuine-stihl-mm55-c-e-z-f-air-filter-fuel-tank.html",
+      "independent_evidence_title": "GHS_STIHL_PRIMARY",
+      "independent_evidence_checked_at": "2026-10-30T21:04:52.867Z",
+      "independent_evidence_scope": "PART_ONLY",
+      "priority": 6,
+      "listing_observed_at": "2026-12-01T01:40:28.863Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase100_amazon",
+          "marketplace": "amazon.nl",
+          "checked_at": "2026-12-01T01:40:28.863Z"
+        },
+        "fields": [
+          {
+            "field": "product_title",
+            "source": "ARCHIVE_ASIN_OBSERVATION",
+            "archive": "output/phase100_amazon/product_checks_amazon_nl.json",
+            "checked_at": "2026-12-01T01:40:28.863Z",
+            "reason": "SAME_ASIN_TITLE_NAMES_EXACT_PART_NUMBER"
+          },
+          {
+            "field": "brand",
+            "source": "ARCHIVE_BYLINE",
+            "archive": "output/phase100_amazon/product_checks_amazon_nl.json",
+            "checked_at": "2026-12-01T01:40:28.863Z",
+            "value": "CULMKARI",
+            "snippet": null
+          },
+          {
+            "field": "ean_gtin",
+            "source": "ARCHIVE_TECHSPECS_LABEL_VALIDATED",
+            "archive": "output/phase100_amazon/product_checks_amazon_nl.json",
+            "checked_at": "2026-12-01T01:40:28.863Z",
+            "value": "791290817088"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Brandstoftank (part number in title)"
+    },
+    {
+      "part_number": "42323500411",
+      "asin": "B07KVRHPGC",
+      "marketplace": "amazon.nl",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "Vervanging Brandstoftank voor Stihl FS38 FS45 FS45C FS45L FS46 FS46C FS55 FS55R FS55T FC55 HL45 KM55 KM55R Filfeel Motoren String Trimmer Grastrimmers Borstel Onderdelen Cutters OEM 4232 350 0411 4232",
+      "brand": "shiosheng",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "42323500411",
+      "searched_part_number": "42323500411",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "",
+      "bullets": [],
+      "checked_at": "2026-12-01T01:40:25.264Z",
+      "delivery_status": "UNKNOWN",
+      "delivery_evidence": null,
+      "delivery_reason": "NO_DELIVERY_FACT",
+      "delivery_destination_context": null,
+      "delivery_evidence_date": "2026-11-19T00:05:05.345Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": null,
+      "ships_to_de": null,
+      "shipping_evidence_url": null,
+      "shipping_checked_at": null,
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase100_amazon",
+      "archive_path": "output/phase100_amazon/product_checks_amazon_nl.json",
+      "independent_evidence_url": "https://www.gardenhirespares.co.uk/genuine-stihl-mm55-c-e-z-f-air-filter-fuel-tank.html",
+      "independent_evidence_title": "GHS_STIHL_PRIMARY",
+      "independent_evidence_checked_at": "2026-10-30T21:04:52.867Z",
+      "independent_evidence_scope": "PART_ONLY",
+      "priority": 6,
+      "listing_observed_at": "2026-12-01T01:40:25.264Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase100_amazon",
+          "marketplace": "amazon.nl",
+          "checked_at": "2026-12-01T01:40:25.264Z"
+        },
+        "fields": [
+          {
+            "field": "product_title",
+            "source": "ARCHIVE_ASIN_OBSERVATION",
+            "archive": "output/phase100_amazon/product_checks_amazon_nl.json",
+            "checked_at": "2026-12-01T01:40:25.264Z",
+            "reason": "SAME_ASIN_TITLE_NAMES_EXACT_PART_NUMBER"
+          },
+          {
+            "field": "brand",
+            "source": "ARCHIVE_BYLINE",
+            "archive": "output/phase100_amazon/product_checks_amazon_nl.json",
+            "checked_at": "2026-12-01T01:40:25.264Z",
+            "value": "shiosheng",
+            "snippet": null
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Brandstoftank (part number in title)"
+    },
+    {
+      "part_number": "41343500400",
+      "asin": "B07W849C7L",
+      "marketplace": "amazon.nl",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "Brandstoftank met dop vervanging voor STIHL FS120 FS200 FS250 FS300 FS350 BT120C String Trimmer OEM 4134 350 0400",
+      "brand": "MamimamiH",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "41343500400",
+      "searched_part_number": "41343500400",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": "705526378694",
+      "gtin_source": "ARCHIVE_TECHSPECS_LABEL_VALIDATED",
+      "description": "",
+      "bullets": [],
+      "checked_at": "2026-12-01T01:40:17.718Z",
+      "delivery_status": "UNKNOWN",
+      "delivery_evidence": null,
+      "delivery_reason": "NO_DELIVERY_FACT",
+      "delivery_destination_context": null,
+      "delivery_evidence_date": "2026-11-19T00:05:04.158Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": null,
+      "ships_to_de": null,
+      "shipping_evidence_url": null,
+      "shipping_checked_at": null,
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase100_amazon",
+      "archive_path": "output/phase100_amazon/product_checks_amazon_nl.json",
+      "independent_evidence_url": null,
+      "independent_evidence_title": null,
+      "independent_evidence_checked_at": null,
+      "independent_evidence_scope": null,
+      "priority": 6,
+      "listing_observed_at": "2026-12-01T01:40:17.718Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase100_amazon",
+          "marketplace": "amazon.nl",
+          "checked_at": "2026-12-01T01:40:17.718Z"
+        },
+        "fields": [
+          {
+            "field": "product_title",
+            "source": "ARCHIVE_ASIN_OBSERVATION",
+            "archive": "output/phase100_amazon/product_checks_amazon_nl.json",
+            "checked_at": "2026-12-01T01:40:17.718Z",
+            "reason": "SAME_ASIN_TITLE_NAMES_EXACT_PART_NUMBER"
+          },
+          {
+            "field": "brand",
+            "source": "ARCHIVE_BYLINE",
+            "archive": "output/phase100_amazon/product_checks_amazon_nl.json",
+            "checked_at": "2026-12-01T01:40:17.718Z",
+            "value": "MamimamiH",
+            "snippet": null
+          },
+          {
+            "field": "ean_gtin",
+            "source": "ARCHIVE_TECHSPECS_LABEL_VALIDATED",
+            "archive": "output/phase100_amazon/product_checks_amazon_nl.json",
+            "checked_at": "2026-12-01T01:40:17.718Z",
+            "value": "705526378694"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Brandstoftank (part number in title)"
+    },
+    {
+      "part_number": "41343500400",
+      "asin": "B0F93WH14V",
+      "marketplace": "amazon.nl",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "Voor 4134 350 0400 Forfuel Fortank voor STIHL BT120 BT121 BT121Z FR350 FR450 FR480C FR480 FS120 FS200 FS200 FS250 FS300 FS350 HT250 SP200",
+      "brand": "JFQYGMD",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "41343500400",
+      "searched_part_number": "41343500400",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "",
+      "bullets": [],
+      "checked_at": "2026-12-01T01:40:14.169Z",
+      "delivery_status": "UNKNOWN",
+      "delivery_evidence": null,
+      "delivery_reason": "NO_DELIVERY_FACT",
+      "delivery_destination_context": null,
+      "delivery_evidence_date": "2026-11-19T00:05:03.499Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": null,
+      "ships_to_de": null,
+      "shipping_evidence_url": null,
+      "shipping_checked_at": null,
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase100_amazon",
+      "archive_path": "output/phase100_amazon/product_checks_amazon_nl.json",
+      "independent_evidence_url": null,
+      "independent_evidence_title": null,
+      "independent_evidence_checked_at": null,
+      "independent_evidence_scope": null,
+      "priority": 6,
+      "listing_observed_at": "2026-12-01T01:40:14.169Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase100_amazon",
+          "marketplace": "amazon.nl",
+          "checked_at": "2026-12-01T01:40:14.169Z"
+        },
+        "fields": [
+          {
+            "field": "product_title",
+            "source": "ARCHIVE_ASIN_OBSERVATION",
+            "archive": "output/phase100_amazon/product_checks_amazon_nl.json",
+            "checked_at": "2026-12-01T01:40:14.169Z",
+            "reason": "SAME_ASIN_TITLE_NAMES_EXACT_PART_NUMBER"
+          },
+          {
+            "field": "brand",
+            "source": "ARCHIVE_BYLINE",
+            "archive": "output/phase100_amazon/product_checks_amazon_nl.json",
+            "checked_at": "2026-12-01T01:40:14.169Z",
+            "value": "JFQYGMD",
+            "snippet": null
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Brandstoftank (part number in title)"
+    },
+    {
+      "part_number": "41343500400",
+      "asin": "B0BRSG47B2",
+      "marketplace": "amazon.nl",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "Brandstoftank Vervanging voor STIHL FS120 FS200 FS250 FS300 FS350 BT120C String Trimmer 4134 350 0400",
+      "brand": "SUUFOO",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "41343500400",
+      "searched_part_number": "41343500400",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "",
+      "bullets": [],
+      "checked_at": "2026-12-01T01:40:10.502Z",
+      "delivery_status": "UNKNOWN",
+      "delivery_evidence": null,
+      "delivery_reason": "NO_DELIVERY_FACT",
+      "delivery_destination_context": null,
+      "delivery_evidence_date": "2026-11-19T00:05:02.258Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": null,
+      "ships_to_de": null,
+      "shipping_evidence_url": null,
+      "shipping_checked_at": null,
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase100_amazon",
+      "archive_path": "output/phase100_amazon/product_checks_amazon_nl.json",
+      "independent_evidence_url": null,
+      "independent_evidence_title": null,
+      "independent_evidence_checked_at": null,
+      "independent_evidence_scope": null,
+      "priority": 6,
+      "listing_observed_at": "2026-12-01T01:40:10.502Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase100_amazon",
+          "marketplace": "amazon.nl",
+          "checked_at": "2026-12-01T01:40:10.502Z"
+        },
+        "fields": [
+          {
+            "field": "product_title",
+            "source": "ARCHIVE_ASIN_OBSERVATION",
+            "archive": "output/phase100_amazon/product_checks_amazon_nl.json",
+            "checked_at": "2026-12-01T01:40:10.502Z",
+            "reason": "SAME_ASIN_TITLE_NAMES_EXACT_PART_NUMBER"
+          },
+          {
+            "field": "brand",
+            "source": "ARCHIVE_BYLINE",
+            "archive": "output/phase100_amazon/product_checks_amazon_nl.json",
+            "checked_at": "2026-12-01T01:40:10.502Z",
+            "value": "SUUFOO",
+            "snippet": null
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Brandstoftank (part number in title)"
+    },
+    {
+      "part_number": "41343500400",
+      "asin": "B0F183HL13",
+      "marketplace": "amazon.nl",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "4134 350 0400 Gas Brandstoftank Vervangende Onderdelen Past Voor Stihl FS120 FS200 FS250 FT250 SP200 FS200R Borstelsnijder/Trimmers",
+      "brand": "DUANXY",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "41343500400",
+      "searched_part_number": "41343500400",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "",
+      "bullets": [],
+      "checked_at": "2026-12-01T01:40:06.887Z",
+      "delivery_status": "UNKNOWN",
+      "delivery_evidence": null,
+      "delivery_reason": "NO_DELIVERY_FACT",
+      "delivery_destination_context": null,
+      "delivery_evidence_date": "2026-11-19T00:05:01.993Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": null,
+      "ships_to_de": null,
+      "shipping_evidence_url": null,
+      "shipping_checked_at": null,
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase100_amazon",
+      "archive_path": "output/phase100_amazon/product_checks_amazon_nl.json",
+      "independent_evidence_url": null,
+      "independent_evidence_title": null,
+      "independent_evidence_checked_at": null,
+      "independent_evidence_scope": null,
+      "priority": 6,
+      "listing_observed_at": "2026-12-01T01:40:06.887Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase100_amazon",
+          "marketplace": "amazon.nl",
+          "checked_at": "2026-12-01T01:40:06.887Z"
+        },
+        "fields": [
+          {
+            "field": "product_title",
+            "source": "ARCHIVE_ASIN_OBSERVATION",
+            "archive": "output/phase100_amazon/product_checks_amazon_nl.json",
+            "checked_at": "2026-12-01T01:40:06.887Z",
+            "reason": "SAME_ASIN_TITLE_NAMES_EXACT_PART_NUMBER"
+          },
+          {
+            "field": "brand",
+            "source": "ARCHIVE_BYLINE",
+            "archive": "output/phase100_amazon/product_checks_amazon_nl.json",
+            "checked_at": "2026-12-01T01:40:06.887Z",
+            "value": "DUANXY",
+            "snippet": null
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Brandstoftank (part number in title)"
+    },
+    {
+      "part_number": "41343500400",
+      "asin": "B0CP85SQ7C",
+      "marketplace": "amazon.nl",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "Brandstoftank/benzinetank compatibel met STIHL FT250 SP200 BT121 / 41343500400 4134 350 0400 bosmaaier",
+      "brand": "perfektGarten",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "41343500400",
+      "searched_part_number": "41343500400",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "",
+      "bullets": [],
+      "checked_at": "2026-12-01T01:40:03.254Z",
+      "delivery_status": "UNKNOWN",
+      "delivery_evidence": null,
+      "delivery_reason": "NO_DELIVERY_FACT",
+      "delivery_destination_context": null,
+      "delivery_evidence_date": "2026-11-19T00:05:01.658Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": null,
+      "ships_to_de": null,
+      "shipping_evidence_url": null,
+      "shipping_checked_at": null,
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase100_amazon",
+      "archive_path": "output/phase100_amazon/product_checks_amazon_nl.json",
+      "independent_evidence_url": null,
+      "independent_evidence_title": null,
+      "independent_evidence_checked_at": null,
+      "independent_evidence_scope": null,
+      "priority": 6,
+      "listing_observed_at": "2026-12-01T01:40:03.254Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase100_amazon",
+          "marketplace": "amazon.nl",
+          "checked_at": "2026-12-01T01:40:03.254Z"
+        },
+        "fields": [
+          {
+            "field": "product_title",
+            "source": "ARCHIVE_ASIN_OBSERVATION",
+            "archive": "output/phase100_amazon/product_checks_amazon_nl.json",
+            "checked_at": "2026-12-01T01:40:03.254Z",
+            "reason": "SAME_ASIN_TITLE_NAMES_EXACT_PART_NUMBER"
+          },
+          {
+            "field": "brand",
+            "source": "ARCHIVE_BYLINE",
+            "archive": "output/phase100_amazon/product_checks_amazon_nl.json",
+            "checked_at": "2026-12-01T01:40:03.254Z",
+            "value": "perfektGarten",
+            "snippet": null
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Brandstoftank (part number in title)"
+    },
+    {
+      "part_number": "41343500400",
+      "asin": "B07CK2Z6C4",
+      "marketplace": "amazon.nl",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "Brandstoftank met dop voor STIHL FS120 FS200 FS250 FS300 FS350 BT120C String Trimmer # 4134 350 0400",
+      "brand": "QHALEN",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "41343500400",
+      "searched_part_number": "41343500400",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": "747946985496",
+      "gtin_source": "ARCHIVE_TECHSPECS_LABEL_VALIDATED",
+      "description": "",
+      "bullets": [],
+      "checked_at": "2026-12-01T01:39:56.207Z",
+      "delivery_status": "UNKNOWN",
+      "delivery_evidence": null,
+      "delivery_reason": "NO_DELIVERY_FACT",
+      "delivery_destination_context": null,
+      "delivery_evidence_date": "2026-11-19T00:04:59.993Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": null,
+      "ships_to_de": null,
+      "shipping_evidence_url": null,
+      "shipping_checked_at": null,
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase100_amazon",
+      "archive_path": "output/phase100_amazon/product_checks_amazon_nl.json",
+      "independent_evidence_url": null,
+      "independent_evidence_title": null,
+      "independent_evidence_checked_at": null,
+      "independent_evidence_scope": null,
+      "priority": 6,
+      "listing_observed_at": "2026-12-01T01:39:56.207Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase100_amazon",
+          "marketplace": "amazon.nl",
+          "checked_at": "2026-12-01T01:39:56.207Z"
+        },
+        "fields": [
+          {
+            "field": "product_title",
+            "source": "ARCHIVE_ASIN_OBSERVATION",
+            "archive": "output/phase100_amazon/product_checks_amazon_nl.json",
+            "checked_at": "2026-12-01T01:39:56.207Z",
+            "reason": "SAME_ASIN_TITLE_NAMES_EXACT_PART_NUMBER"
+          },
+          {
+            "field": "brand",
+            "source": "ARCHIVE_BYLINE",
+            "archive": "output/phase100_amazon/product_checks_amazon_nl.json",
+            "checked_at": "2026-12-01T01:39:56.207Z",
+            "value": "QHALEN",
+            "snippet": null
+          },
+          {
+            "field": "ean_gtin",
+            "source": "ARCHIVE_TECHSPECS_LABEL_VALIDATED",
+            "archive": "output/phase100_amazon/product_checks_amazon_nl.json",
+            "checked_at": "2026-12-01T01:39:56.207Z",
+            "value": "747946985496"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Brandstoftank (part number in title)"
+    },
+    {
+      "part_number": "41371821701",
+      "asin": "B0F6LLM3KF",
+      "marketplace": "amazon.nl",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "Aan/Uit Schuifschakelaar Fit FS85 FS90 FS75 FS80 FC75 FC90 41371821701 Trimmer Bosmaaier Vervangende Onderdelen",
+      "brand": "ORTUNVC",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "41371821701",
+      "searched_part_number": "41371821701",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "",
+      "bullets": [],
+      "checked_at": "2026-12-01T01:39:33.599Z",
+      "delivery_status": "UNKNOWN",
+      "delivery_evidence": null,
+      "delivery_reason": "NO_DELIVERY_FACT",
+      "delivery_destination_context": null,
+      "delivery_evidence_date": "2026-11-18T17:40:07.933Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": null,
+      "ships_to_de": null,
+      "shipping_evidence_url": null,
+      "shipping_checked_at": null,
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase100_amazon",
+      "archive_path": "output/phase100_amazon/product_checks_amazon_nl.json",
+      "independent_evidence_url": "https://www.gardenhirespares.co.uk/genuine-stihl-km100-r-m-handle.html",
+      "independent_evidence_title": "GHS_STIHL_PRIMARY",
+      "independent_evidence_checked_at": "2026-10-30T21:04:34.024Z",
+      "independent_evidence_scope": "PART_ONLY",
+      "priority": 6,
+      "listing_observed_at": "2026-12-01T01:39:33.599Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase100_amazon",
+          "marketplace": "amazon.nl",
+          "checked_at": "2026-12-01T01:39:33.599Z"
+        },
+        "fields": [
+          {
+            "field": "product_title",
+            "source": "ARCHIVE_ASIN_OBSERVATION",
+            "archive": "output/phase100_amazon/product_checks_amazon_nl.json",
+            "checked_at": "2026-12-01T01:39:33.599Z",
+            "reason": "SAME_ASIN_TITLE_NAMES_EXACT_PART_NUMBER"
+          },
+          {
+            "field": "brand",
+            "source": "ARCHIVE_BYLINE",
+            "archive": "output/phase100_amazon/product_checks_amazon_nl.json",
+            "checked_at": "2026-12-01T01:39:33.599Z",
+            "value": "ORTUNVC",
+            "snippet": null
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Schuifbediening (part number in title)"
+    },
+    {
+      "part_number": "00003500520",
+      "asin": "B01A9F2XRS",
+      "marketplace": "amazon.nl",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "STENS 610-296 tankdeksel, vervangt Stihl 0000 350 0520",
+      "brand": "Stens",
+      "brand_source": "TITLE_AFTERMARKET_BRAND_MENTION",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": "STENS 610-296 tankdeksel, vervangt Stihl",
+      "brand_evidence_confidence": "EXPLICIT_BRAND_MENTION",
+      "canonical_part_number": "00003500520",
+      "searched_part_number": "00003500520",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": "023899436088",
+      "gtin_source": "ARCHIVE_TECHSPECS_LABEL_VALIDATED",
+      "description": "",
+      "bullets": [],
+      "checked_at": "2026-12-01T01:39:26.470Z",
+      "delivery_status": "UNKNOWN",
+      "delivery_evidence": null,
+      "delivery_reason": "NO_DELIVERY_FACT",
+      "delivery_destination_context": null,
+      "delivery_evidence_date": "2026-11-18T17:40:01.280Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": null,
+      "ships_to_de": null,
+      "shipping_evidence_url": null,
+      "shipping_checked_at": null,
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase100_amazon",
+      "archive_path": "output/phase100_amazon/product_checks_amazon_nl.json",
+      "independent_evidence_url": "https://www.gardenhirespares.co.uk/1366-stihl-026-039-fuel-tank-cap.html",
+      "independent_evidence_title": "GHS_STIHL_PRIMARY",
+      "independent_evidence_checked_at": "2026-10-30T23:20:00.000Z",
+      "independent_evidence_scope": "PART_ONLY",
+      "priority": 6,
+      "listing_observed_at": "2026-12-01T01:39:26.470Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase100_amazon",
+          "marketplace": "amazon.nl",
+          "checked_at": "2026-12-01T01:39:26.470Z"
+        },
+        "fields": [
+          {
+            "field": "product_title",
+            "source": "ARCHIVE_ASIN_OBSERVATION",
+            "archive": "output/phase100_amazon/product_checks_amazon_nl.json",
+            "checked_at": "2026-12-01T01:39:26.470Z",
+            "reason": "SAME_ASIN_TITLE_NAMES_EXACT_PART_NUMBER"
+          },
+          {
+            "field": "ean_gtin",
+            "source": "ARCHIVE_TECHSPECS_LABEL_VALIDATED",
+            "archive": "output/phase100_amazon/product_checks_amazon_nl.json",
+            "checked_at": "2026-12-01T01:39:26.470Z",
+            "value": "023899436088"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Tankdop (part number in title)"
+    },
+    {
+      "part_number": "41470800401",
+      "asin": "B0HNWKZLMW",
+      "marketplace": "amazon.nl",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "Spark Cover 4147 080 0401 Compatibel met FS240 FS260 FS360 FS361",
+      "brand": "EcoLivzen",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "41470800401",
+      "searched_part_number": "41470800401",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "",
+      "bullets": [],
+      "checked_at": "2026-12-01T01:39:11.773Z",
+      "delivery_status": "UNKNOWN",
+      "delivery_evidence": null,
+      "delivery_reason": "NO_DELIVERY_FACT",
+      "delivery_destination_context": null,
+      "delivery_evidence_date": "2026-11-17T20:42:23.168Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": null,
+      "ships_to_de": null,
+      "shipping_evidence_url": null,
+      "shipping_checked_at": null,
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase100_amazon",
+      "archive_path": "output/phase100_amazon/product_checks_amazon_nl.json",
+      "independent_evidence_url": null,
+      "independent_evidence_title": null,
+      "independent_evidence_checked_at": null,
+      "independent_evidence_scope": null,
+      "priority": 6,
+      "listing_observed_at": "2026-12-01T01:39:11.773Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase100_amazon",
+          "marketplace": "amazon.nl",
+          "checked_at": "2026-12-01T01:39:11.773Z"
+        },
+        "fields": [
+          {
+            "field": "product_title",
+            "source": "ARCHIVE_ASIN_OBSERVATION",
+            "archive": "output/phase100_amazon/product_checks_amazon_nl.json",
+            "checked_at": "2026-12-01T01:39:11.773Z",
+            "reason": "SAME_ASIN_TITLE_NAMES_EXACT_PART_NUMBER"
+          },
+          {
+            "field": "brand",
+            "source": "ARCHIVE_BYLINE",
+            "archive": "output/phase100_amazon/product_checks_amazon_nl.json",
+            "checked_at": "2026-12-01T01:39:11.773Z",
+            "value": "EcoLivzen",
+            "snippet": null
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Kap (part number in title)"
+    },
+    {
+      "part_number": "11296640500",
+      "asin": "B0D9J6SM4S",
+      "marketplace": "amazon.nl",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "1129 664 0500 Metalen Bumper Spike Felling Hond & Schroef voor Stihl MS170 MS180 MS200 MS201 MS210 MS230 MS250 MS171 MS181 MS211 017 018 020 021 021 021 020 021 020 021 03 025 019T MS190T MS192T",
+      "brand": "FarShiller",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "11296640500",
+      "searched_part_number": "11296640500",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "",
+      "bullets": [],
+      "checked_at": "2026-12-01T01:39:08.326Z",
+      "delivery_status": "UNKNOWN",
+      "delivery_evidence": null,
+      "delivery_reason": "NO_DELIVERY_FACT",
+      "delivery_destination_context": null,
+      "delivery_evidence_date": "2026-11-17T20:42:22.833Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": null,
+      "ships_to_de": null,
+      "shipping_evidence_url": null,
+      "shipping_checked_at": null,
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase100_amazon",
+      "archive_path": "output/phase100_amazon/product_checks_amazon_nl.json",
+      "independent_evidence_url": null,
+      "independent_evidence_title": null,
+      "independent_evidence_checked_at": null,
+      "independent_evidence_scope": null,
+      "priority": 6,
+      "listing_observed_at": "2026-12-01T01:39:08.326Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase100_amazon",
+          "marketplace": "amazon.nl",
+          "checked_at": "2026-12-01T01:39:08.326Z"
+        },
+        "fields": [
+          {
+            "field": "product_title",
+            "source": "ARCHIVE_ASIN_OBSERVATION",
+            "archive": "output/phase100_amazon/product_checks_amazon_nl.json",
+            "checked_at": "2026-12-01T01:39:08.326Z",
+            "reason": "SAME_ASIN_TITLE_NAMES_EXACT_PART_NUMBER"
+          },
+          {
+            "field": "brand",
+            "source": "ARCHIVE_BYLINE",
+            "archive": "output/phase100_amazon/product_checks_amazon_nl.json",
+            "checked_at": "2026-12-01T01:39:08.326Z",
+            "value": "FarShiller",
+            "snippet": null
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Schorssteun (part number in title)"
+    }
+  ]
+}

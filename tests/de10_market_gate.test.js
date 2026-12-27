@@ -103,15 +103,32 @@ function test(name, fn) {
 const deBuyable = (registry, part) => registry.getActiveOffersForMarket(part, 'DE');
 const nlBuyable = (registry, part) => registry.getActiveOffers(part);
 
-// 1. Dutch delivery only.
-test('1. Dutch delivery confirmed, German not: buyable in NL only', () => {
+// 1. Dutch delivery only / Wave 10T local marketplace default.
+test('1. amazon.de without German proof is buyable in DE via LOCAL_MARKETPLACE_DEFAULT; its NL proof stays separate', () => {
   const offer = dutchOnlyDeOffer();
   const registry = freshRegistry([offer]);
   const part = offer.part_number;
 
-  assert.equal(evaluateMarketShipping(offer, 'DE').confirmed, false, 'a Dutch proof is not a German proof');
-  assert.equal(nlBuyable(registry, part).length, 1, 'the Dutch market may buy it');
-  assert.equal(deBuyable(registry, part).length, 0, 'the German market may not');
+  const deView = evaluateMarketShipping(offer, 'DE');
+  assert.equal(deView.confirmed, true);
+  assert.equal(deView.basis, 'LOCAL_MARKETPLACE_DEFAULT');
+  assert.equal(deView.local_marketplace_default, true);
+  assert.equal(deView.evidence_at, null, 'the Dutch proof is not a German proof');
+  assert.equal(deBuyable(registry, part).length, 1, 'amazon.de is deliverable in Germany by default');
+  assert.equal(nlBuyable(registry, part).length, 1, 'its recorded NL cross-border proof keeps NL buyable');
+
+  // Cross-border from amazon.nl to DE still requires separate German proof.
+  const nl = {
+    ...nlTemplate,
+    ships_to_de: undefined,
+    shipping_status_de: undefined,
+    last_shipping_verified_de: undefined,
+    shipping_evidence_de: undefined
+  };
+  const crossBorder = evaluateMarketShipping(nl, 'DE');
+  assert.equal(crossBorder.confirmed, false, 'NL local default never proves German delivery');
+  assert.equal(crossBorder.basis, 'CROSS_BORDER_UNPROVEN');
+  assert.equal(freshRegistry([nl]).getActiveOffersForMarket(nl.part_number, 'DE').length, 0);
 });
 
 // 2. German delivery only.
@@ -138,15 +155,18 @@ test('3. Both markets confirmed: buyable in both', () => {
   assert.equal(de.affiliate_tag, 'srihldecode00-21', 'the German tag belongs on the German link');
 });
 
-// 4. Neither confirmed.
-test('4. No confirmed delivery in either market: no direct button', () => {
-  const offer = dutchOnlyDeOffer({ shipping_to_nl_status: 'SHIPPING_UNKNOWN' });
+// 4. Explicit German refusal and no NL delivery.
+test('4. Explicit German refusal and no NL proof: no direct button, never ACTIVE', () => {
+  const offer = dutchOnlyDeOffer({
+    shipping_to_nl_status: 'SHIPPING_UNKNOWN',
+    ships_to_de: false,
+    shipping_status_de: 'DOES_NOT_SHIP_TO_DE'
+  });
   const registry = new VerifiedOfferRegistry({ productionActivationAllowed: true });
 
   const activeAttempt = registry.registerOffer({ ...offer, status: 'ACTIVE' });
-  assert.equal(activeAttempt.success, false, 'an offer without any confirmed delivery may not become ACTIVE');
-  assert.ok(activeAttempt.errors.join(' ').includes('no confirmed German delivery fact') === false,
-    'the refusal must be the combined market gate, not a German-only gate');
+  assert.equal(activeAttempt.success, false, 'an offer refused in DE without NL proof may not become ACTIVE');
+  assert.ok(activeAttempt.errors.join(' ').includes('Cannot register German offer as ACTIVE'));
 
   const verified = registry.registerOffer({ ...offer, status: 'VERIFIED' });
   assert.equal(verified.success, true, 'it may stay in the registry as VERIFIED');
@@ -171,7 +191,7 @@ test('5. Valid delivery but failed Two-Gate: not activated', () => {
 });
 
 // 6. Expired German proof.
-test('6. Expired German delivery proof: no confirmed German button', () => {
+test('6. Expired German proof: buyable via LOCAL_MARKETPLACE_DEFAULT, not presented as actual evidence', () => {
   const offer = { ...deTemplate, shipping_to_nl_status: 'SHIPS_TO_NL_CONFIRMED' };
   const registry = freshRegistry([offer]);
   const part = offer.part_number;
@@ -183,7 +203,11 @@ test('6. Expired German delivery proof: no confirmed German button', () => {
   record.shipping_evidence_de = { ...record.shipping_evidence_de, checked_at: expired };
 
   assert.equal(isGermanDeliveryFactFresh(record), false, 'the German fact is older than the allowed window');
-  assert.equal(deBuyable(registry, part).length, 0, 'expired proof fails closed');
+  const deView = evaluateMarketShipping(record, 'DE');
+  assert.equal(deView.confirmed, true, 'the local marketplace default still makes it deliverable');
+  assert.equal(deView.basis, 'LOCAL_MARKETPLACE_DEFAULT', 'expired proof is not current actual evidence');
+  assert.equal(deView.evidence_at, null);
+  assert.equal(deBuyable(registry, part).length, 1);
   assert.equal(nlBuyable(registry, part).length, 1, 'the Dutch proof is unaffected');
 });
 
@@ -246,11 +270,18 @@ test('a Dutch rejection no longer demotes a German offer that has its own German
   assert.equal(result.offer.status, 'ACTIVE', 'the German ask is independent of the Dutch answer');
   assert.equal(deBuyable(registry, part).length, 1);
 
-  const dutchOnly = freshRegistry([dutchOnlyDeOffer()]);
-  const secondPart = dutchOnlyDeOffer().part_number;
-  const demoted = dutchOnly.setShippingStatus(secondPart, 'amazon.de', deTemplate.asin, 'DOES_NOT_SHIP_TO_NL', {});
+  // With an explicit German refusal there is no delivery market left once NL is
+  // also refused, so the offer must demote.
+  const refusedBoth = dutchOnlyDeOffer({
+    shipping_to_nl_status: 'SHIPS_TO_NL_CONFIRMED',
+    ships_to_de: false,
+    shipping_status_de: 'DOES_NOT_SHIP_TO_DE'
+  });
+  const dutchOnly = freshRegistry([refusedBoth]);
+  const secondPart = refusedBoth.part_number;
+  const demoted = dutchOnly.setShippingStatus(secondPart, 'amazon.de', refusedBoth.asin, 'DOES_NOT_SHIP_TO_NL', {});
   assert.equal(demoted.success, true);
-  assert.equal(demoted.offer.status, 'VERIFIED', 'without any delivery proof left it must demote');
+  assert.equal(demoted.offer.status, 'VERIFIED', 'with DE refused and NL refused it must demote');
 });
 
 // Data invariants of the DE-10 activation batch.

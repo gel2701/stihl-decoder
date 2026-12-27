@@ -20,6 +20,7 @@
  */
 
 import { EVIDENCE_ROUTES, classifyEvidenceRoute } from './AmazonMatchingPolicy.js';
+import { explicitDeliveryRefusalFor, recordedCrossBorderNlEvidenceAt } from './AmazonLocalDeliveryPolicy.js';
 
 export const OVERLAY_EVIDENCE_OUTCOMES = Object.freeze({
   FULLY_PROVEN: 'FULLY_PROVEN',
@@ -57,15 +58,21 @@ export function reviewOverlayOfferEvidence(offer = {}) {
     missing.push(route.reason || 'EVIDENCE_ROUTE_UNRESOLVED');
   }
 
-  const destinationContext = String(offer?.delivery_destination_context || provenance.delivery_destination_context || '').toUpperCase();
   const marketplace = String(offer?.marketplace || '').toLowerCase();
+  // Wave 10T — Amazon Local Delivery First. The local marketplace (amazon.nl in
+  // NL, amazon.de in DE) needs no separate local shipping proof; only an
+  // explicit refusal blocks it. An amazon.de offer on the NL page is
+  // cross-border delivery and still needs its recorded NL proof.
   if (marketplace === 'amazon.nl') {
-    if (offer?.cannotShipNl === true || offer?.ships_to_nl === false) missing.push('NL_DELIVERY_REFUSED');
-    else if (destinationContext !== 'NL_CONFIRMED') missing.push('NL_DESTINATION_NOT_EVIDENCED');
+    if (explicitDeliveryRefusalFor(offer, 'NL').refused) missing.push('NL_DELIVERY_REFUSED');
   }
   if (marketplace === 'amazon.de') {
-    const deOk = offer?.ships_to_de === true && Boolean(offer?.last_shipping_verified_de || offer?.shipping_evidence_de);
-    if (!deOk) missing.push('DE_DELIVERY_NOT_EVIDENCED');
+    if (explicitDeliveryRefusalFor(offer, 'DE').refused) missing.push('DE_DELIVERY_REFUSED');
+    const nlRefused = explicitDeliveryRefusalFor(offer, 'NL').refused;
+    if (nlRefused) missing.push('NL_DELIVERY_REFUSED');
+    else if (!recordedCrossBorderNlEvidenceAt(offer) && String(offer?.shipping_to_nl_status || '').toUpperCase() !== 'SHIPS_TO_NL_CONFIRMED') {
+      missing.push('NL_DESTINATION_NOT_EVIDENCED');
+    }
   }
   if (missing.length === 0) {
     return { outcome: OVERLAY_EVIDENCE_OUTCOMES.FULLY_PROVEN, gap: false, reason: null, missing, evidence_route: route.route };

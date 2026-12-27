@@ -1,0 +1,1191 @@
+{
+  "schema_version": "1.0.0",
+  "phase": "WAVE10T",
+  "approval_id": "WAVE10T-OWNER-RELEASE-2026-12-27-R116",
+  "released_by": "Wave 10T — Amazon Mass Activation & German Delivery Recovery",
+  "released_at": "2026-12-27T12:36:36.262Z",
+  "instruction": "Bounded owner release of max 15 candidates from the full evidence archive under the owner policy Amazon Local Delivery First (LOCAL_MARKETPLACE_DEFAULT). Every candidate is re-evaluated by the central evaluateAmazonCandidate() and runReleasedActivation() at apply time; full archive source fields are preserved.",
+  "policy": "AMAZON_LOCAL_DELIVERY_FIRST_LOCAL_MARKETPLACE_DEFAULT",
+  "delivery_policy_version": "WAVE10T-LOCAL-MARKETPLACE-FIRST-2026-12-27",
+  "evidence_rules_version": "PHASE116-2026-12-14",
+  "matching_policy_version": "WAVE10R-PRACTICAL-MATCHING-V2",
+  "max_candidates": 15,
+  "selection_summary": {
+    "candidates": 15,
+    "categories": {
+      "EXTRA_OFFER": 15
+    }
+  },
+  "candidates": [
+    {
+      "part_number": "11220201219",
+      "asin": "B0BFXGGBGZ",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "Realman 1122 020 1219 54 mm Zylinderkolbenring-Set für Stihl Kettensäge MS650 MS650-Magnum MS650-Magnum-BR MS650R Magnum",
+      "brand": "",
+      "brand_source": null,
+      "brand_evidence_status": "STORE_NAME_ONLY",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "11220201219",
+      "searched_part_number": "11220201219",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "Hochwertiger Zylinderkolbenring-Montagesatz für Stihl Kettensäge OEM-Teilenummer : 1122 020 1219 Passend für Stihl-Kettensägenmodelle unten: MS650 MS650 Magnum MS650 Magnum BR MS650 R Magnum Zylinderbohrung: Ø 54 mm. Bitte überprüfen und bestätigen Sie mit uns, wenn Sie sich nicht sicher sind, bevor Sie kaufen, jede Frage wird innerhalb von 24 Stunden beantwortet.",
+      "bullets": [
+        "Zylinderkolbenring-Reparatursatz für Stihl-Kettensäge, OEM-Qualität, MPN: 1122 020 1219",
+        "Passend für Stihl Kettensäge: MS650 MS650-Magnum MS650-Magnum-BR MS650R Magnum",
+        "Zylinderbohrung: Ø 54 mm",
+        "Lieferumfang: 1 x 54 mm Zylinder, 1 x 54 mm Kolben, 2 x Kolbenringe, 1 x Kolbenbolzen und 2 x Sicherungsringe",
+        "Perfekte Wahl für Reparatur und Ersatz, hohe Leistung wie das Original.",
+        "Freight Prepaid and Quick Shipment by SPECIAL POST line or Yun Express , and takes about 7 to 10 working days .",
+        "Qualitätsgarantie: 180 Tage ab Kaufdatum, problemlose Rückgabe & Rückerstattung nach Service garantiert von Amazon."
+      ],
+      "checked_at": "2026-11-17T20:16:05.588Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "€ 8,60 bezorging 26 november - 12 december. Gegevens | € 8,60 bezorging 26 november - 12 december. Gegevens | Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-17T20:16:05.588Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B0BFXGGBGZ",
+      "shipping_checked_at": "2026-11-17T20:16:05.588Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase90",
+      "archive_path": "output/phase90/product_checks_amazon_de.json",
+      "independent_evidence_url": null,
+      "independent_evidence_title": null,
+      "independent_evidence_checked_at": null,
+      "independent_evidence_scope": null,
+      "priority": 6,
+      "shipping_evidence_description": "€ 8,60 bezorging 26 november - 12 december. Gegevens | € 8,60 bezorging 26 november - 12 december. Gegevens | Bezorgen in Nederland",
+      "listing_observed_at": "2026-11-17T20:16:05.588Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase90",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-17T20:16:05.588Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase90/product_checks_amazon_de.json",
+            "checked_at": "2026-11-17T20:16:05.588Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€ 8,60 bezorging 26 november - 12 december. Gegevens | € 8,60 bezorging 26 november - 12 december. Gegevens | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Cilinder en zuiger 52 mm (part number in title)"
+    },
+    {
+      "part_number": "11304001300",
+      "asin": "B0CJ2FTX7S",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "Realman 1130 400 1300 Zündspule Modul für Stihl Kettensäge 017 017C (vor Seriennr.: 244076105) Nur",
+      "brand": "",
+      "brand_source": null,
+      "brand_evidence_status": "STORE_NAME_ONLY",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "11304001300",
+      "searched_part_number": "11304001300",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "Hochwertiges Zündspulen-Modul für Stihl-Kettensäge Teilenummer: : 1130 400 1300 Passend für Stihl-Kettensäge (vor Serien-Nr. : 244076105) : 017 017C Lieferumfang: 1 x Zündspulenmodul. Bitte überprüfen und bestätigen Sie mit uns, wenn Sie sich vor dem Kauf nicht sicher sind, jede Frage wird innerhalb von 24 Stunden beantwortet.",
+      "bullets": [],
+      "checked_at": "2026-11-17T20:15:56.864Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "€ 7,76 bezorging 26 november - 12 december. Gegevens | € 7,76 bezorging 26 november - 12 december. Gegevens | Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-17T20:15:56.864Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B0CJ2FTX7S",
+      "shipping_checked_at": "2026-11-17T20:15:56.864Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase90",
+      "archive_path": "output/phase90/product_checks_amazon_de.json",
+      "independent_evidence_url": "https://www.gardenhirespares.co.uk/shop-by-product/electrical-electrical-items/electrical-ignition-coils/electrical-stihl-ignition-coils.html",
+      "independent_evidence_title": "GHS_STIHL_PRIMARY",
+      "independent_evidence_checked_at": "2026-10-30T21:05:09.517Z",
+      "independent_evidence_scope": "PART_ONLY",
+      "priority": 6,
+      "shipping_evidence_description": "€ 7,76 bezorging 26 november - 12 december. Gegevens | € 7,76 bezorging 26 november - 12 december. Gegevens | Bezorgen in Nederland",
+      "listing_observed_at": "2026-11-17T20:15:56.864Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase90",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-17T20:15:56.864Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase90/product_checks_amazon_de.json",
+            "checked_at": "2026-11-17T20:15:56.864Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€ 7,76 bezorging 26 november - 12 december. Gegevens | € 7,76 bezorging 26 november - 12 december. Gegevens | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Ontstekingsmodule (part number in title)"
+    },
+    {
+      "part_number": "11304001300",
+      "asin": "B0CSFHXKR1",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "Zündspule 1130 400 1300 für Stihl 017 017C (vor Seriennummer: 244076105) nur Kettensäge",
+      "brand": "Latuwa",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "11304001300",
+      "searched_part_number": "11304001300",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "Ersatzteilnummer für Stihl Kettensäge: 1130, 400, 1300. Passend für Stihl-Kettensäge (vor Seriennr. Nur 244076105). 017. 017C Im Lieferumfang enthalten: 1 x Zündspulenmodul. Bitte zögern Sie nicht, uns zu konsultieren, wenn Sie sich nicht sicher sind, bevor Sie eine Bestellung aufgeben. Jede Frage wird in 12 Stunden beantwortet.",
+      "bullets": [
+        "Passend für Stihl-Kettensäge (vor Seriennr. : 244076105) : nur 017 017C",
+        "Ersatzteilnummer: Für Stihl Kettensäge: 1130, 400, 1300",
+        "Lieferumfang: 1 x Zündspule"
+      ],
+      "checked_at": "2026-11-17T20:15:54.024Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "€ 7,76 bezorging 26 november - 12 december. Gegevens | € 7,76 bezorging 26 november - 12 december. Gegevens | Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-17T20:15:54.024Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B0CSFHXKR1",
+      "shipping_checked_at": "2026-11-17T20:15:54.024Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase90",
+      "archive_path": "output/phase90/product_checks_amazon_de.json",
+      "independent_evidence_url": "https://www.gardenhirespares.co.uk/shop-by-product/electrical-electrical-items/electrical-ignition-coils/electrical-stihl-ignition-coils.html",
+      "independent_evidence_title": "GHS_STIHL_PRIMARY",
+      "independent_evidence_checked_at": "2026-10-30T21:05:09.517Z",
+      "independent_evidence_scope": "PART_ONLY",
+      "priority": 6,
+      "shipping_evidence_description": "€ 7,76 bezorging 26 november - 12 december. Gegevens | € 7,76 bezorging 26 november - 12 december. Gegevens | Bezorgen in Nederland",
+      "listing_observed_at": "2026-11-17T20:15:54.024Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase90",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-17T20:15:54.024Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase90/product_checks_amazon_de.json",
+            "checked_at": "2026-11-17T20:15:54.024Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€ 7,76 bezorging 26 november - 12 december. Gegevens | € 7,76 bezorging 26 november - 12 december. Gegevens | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Ontstekingsmodule (part number in title)"
+    },
+    {
+      "part_number": "11390201202",
+      "asin": "B0HLBGJPC1",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "C·T·S Zylinderbaugruppe für Stihl MS211 Zylinderbohrung 40mm ersetzt Stihl 1139-020-1202",
+      "brand": "",
+      "brand_source": null,
+      "brand_evidence_status": "STORE_NAME_ONLY",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "11390201202",
+      "searched_part_number": "11390201202",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "Inklusive Zylinder, Kolben, Kolbenring (2 Stück), Kolbenbolzen, Sprengringe (2 Stück); Zylinderbohrung 40 mm; passend für Stihl MS211. Bitte überprüfen Sie die Bilder vor der Bestellung auf Kompatibilität.",
+      "bullets": [
+        "Passend für: Stihl MS211",
+        "Zylinderbohrung: 40 mm",
+        "Inklusive Zylinderkolben-Kolbenring (2 Stück), Kolbenbolzensprengringe (2 Stück)",
+        "Ersetzt Stihl 1139-020-1202"
+      ],
+      "checked_at": "2026-11-17T20:15:30.698Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "€ 19,26 bezorging 1 - 17 december. Gegevens | € 19,26 bezorging 1 - 17 december. Gegevens | Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-17T20:15:30.698Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B0HLBGJPC1",
+      "shipping_checked_at": "2026-11-17T20:15:30.698Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase90",
+      "archive_path": "output/phase90/product_checks_amazon_de.json",
+      "independent_evidence_url": null,
+      "independent_evidence_title": null,
+      "independent_evidence_checked_at": null,
+      "independent_evidence_scope": null,
+      "priority": 6,
+      "shipping_evidence_description": "€ 19,26 bezorging 1 - 17 december. Gegevens | € 19,26 bezorging 1 - 17 december. Gegevens | Bezorgen in Nederland",
+      "listing_observed_at": "2026-11-17T20:15:30.698Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase90",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-17T20:15:30.698Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase90/product_checks_amazon_de.json",
+            "checked_at": "2026-11-17T20:15:30.698Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€ 19,26 bezorging 1 - 17 december. Gegevens | € 19,26 bezorging 1 - 17 december. Gegevens | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Cilinder en zuiger 40 mm (part number in title)"
+    },
+    {
+      "part_number": "40017133801",
+      "asin": "B08TRK5B62",
+      "marketplace": "amazon.nl",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "Stihl OEM-Teile Rasenschneidemesser 230-4 Trimmer FS55, FS56 Freischneider - 4001 713 3801, 4001-713-3801, 40017133801",
+      "brand": "Stihl",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "40017133801",
+      "searched_part_number": "40017133801",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "Gras Snijmes 230-4 Trimmer voor Stihl FS55, FS56 Bosmaaiers Echt Stihl Deel OEM nr. 4001 713 3801 Geschikt voor de volgende toepassingen: FR125, FR145, FS55, FS56, FS70, FS80, FS85, FS87, FS90, FS94, FS100, FS110, FS120, FS130, FS250, FS240, AFS240, AFS120, FS130, FS250, FS240, AFS110, FS120, FS250, 90, KMm 130",
+      "bullets": [
+        "Originele STIHL OEM Fabriek Deel",
+        "Product van hoge kwaliteit"
+      ],
+      "checked_at": "2026-11-17T20:15:22.767Z",
+      "delivery_status": "UNKNOWN",
+      "delivery_evidence": "GRATIS bezorging 24 - 26 november. Gegevens | GRATIS bezorging 24 - 26 november. Gegevens | Bezorgen aan NL",
+      "delivery_reason": "NL_DESTINATION_NOT_EVIDENCED",
+      "delivery_destination_context": "MARKETPLACE_DEFAULT_ONLY",
+      "delivery_evidence_date": "2026-11-17T20:12:13.934Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": null,
+      "ships_to_de": null,
+      "shipping_evidence_url": null,
+      "shipping_checked_at": null,
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase90",
+      "archive_path": "output/phase90/product_checks_amazon_de.json",
+      "independent_evidence_url": null,
+      "independent_evidence_title": null,
+      "independent_evidence_checked_at": null,
+      "independent_evidence_scope": null,
+      "priority": 6,
+      "listing_observed_at": "2026-11-17T20:15:22.767Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase90",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-17T20:15:22.767Z"
+        },
+        "fields": [
+          {
+            "field": "product_title",
+            "source": "ARCHIVE_ASIN_OBSERVATION",
+            "archive": "output/phase90/product_checks_amazon_de.json",
+            "checked_at": "2026-11-17T20:15:22.767Z",
+            "reason": "SAME_ASIN_TITLE_NAMES_EXACT_PART_NUMBER"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Grasmaaimes 230mm (4b) (part number in title)"
+    },
+    {
+      "part_number": "11331200607",
+      "asin": "B0H1QZRB3J",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "HD32A Vergaser für Stihl für MS270 MS270C MS280C Kettensäge 1133-120-0607",
+      "brand": "JLLOZMD",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "11331200607",
+      "searched_part_number": "11331200607",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "Teilebeschreibung HD32A Vergaser für MS270 MS270C MS280C Kettensäge 1133-120-0607 Artikelgewicht: 145 g Artikelhöhe: 1 Zoll Material: Aluminium",
+      "bullets": [
+        "100 % brandneu und hochwertig.",
+        "Sehr gut auf das Originalgerät abgestimmt",
+        "Hergestellt aus hochwertigem Material, langlebiger.",
+        "Einfache Installation, direkter Ersatz für beschädigte und defekte Teile.",
+        "Die Qualität ist garantiert, nicht leicht zu beschädigen und hat eine lange Lebensdauer."
+      ],
+      "checked_at": "2026-11-17T20:15:03.023Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "€5 bezorging 1 - 17 december. Gegevens | €5 bezorging 1 - 17 december. Gegevens | Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-17T20:15:03.023Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B0H1QZRB3J",
+      "shipping_checked_at": "2026-11-17T20:15:03.023Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase90",
+      "archive_path": "output/phase90/product_checks_amazon_de.json",
+      "independent_evidence_url": null,
+      "independent_evidence_title": null,
+      "independent_evidence_checked_at": null,
+      "independent_evidence_scope": null,
+      "priority": 6,
+      "shipping_evidence_description": "€5 bezorging 1 - 17 december. Gegevens | €5 bezorging 1 - 17 december. Gegevens | Bezorgen in Nederland",
+      "listing_observed_at": "2026-11-17T20:15:03.023Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase90",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-17T20:15:03.023Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase90/product_checks_amazon_de.json",
+            "checked_at": "2026-11-17T20:15:03.023Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€5 bezorging 1 - 17 december. Gegevens | €5 bezorging 1 - 17 december. Gegevens | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Carburateur Hd-32 (part number in title)"
+    },
+    {
+      "part_number": "95030039860",
+      "asin": "B076H3NX64",
+      "marketplace": "amazon.nl",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "Kogellager geschikt voor Stihl BT45 (95030039860)",
+      "brand": "",
+      "brand_source": null,
+      "brand_evidence_status": "STORE_NAME_ONLY",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "95030039860",
+      "searched_part_number": "95030039860",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "\"De naam van de merken voor de onderdelenwinkel vindt plaats op grond van § 23 MarkenG (Markengesetz) en noemen niet de fabrikant van het aangeboden goederen.\"",
+      "bullets": [],
+      "checked_at": "2026-11-17T20:14:36.142Z",
+      "delivery_status": "UNKNOWN",
+      "delivery_evidence": "€12 bezorging 21 - 24 november. Gegevens | €12 bezorging 21 - 24 november. Gegevens | Bezorgen aan NL",
+      "delivery_reason": "NL_DESTINATION_NOT_EVIDENCED",
+      "delivery_destination_context": "MARKETPLACE_DEFAULT_ONLY",
+      "delivery_evidence_date": "2026-11-17T20:11:50.651Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": null,
+      "ships_to_de": null,
+      "shipping_evidence_url": null,
+      "shipping_checked_at": null,
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase90",
+      "archive_path": "output/phase90/product_checks_amazon_de.json",
+      "independent_evidence_url": "https://www.gardenhirespares.co.uk/genuine-stihl-ht-km-g-gear-head-42-2005.html",
+      "independent_evidence_title": "GHS_STIHL_PRIMARY",
+      "independent_evidence_checked_at": "2026-10-30T21:04:32.073Z",
+      "independent_evidence_scope": "PART_ONLY",
+      "priority": 6,
+      "listing_observed_at": "2026-11-17T20:14:36.142Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase90",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-17T20:14:36.142Z"
+        },
+        "fields": [
+          {
+            "field": "product_title",
+            "source": "ARCHIVE_ASIN_OBSERVATION",
+            "archive": "output/phase90/product_checks_amazon_de.json",
+            "checked_at": "2026-11-17T20:14:36.142Z",
+            "reason": "SAME_ASIN_TITLE_NAMES_EXACT_PART_NUMBER"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Groefkogellager DIN 625-609-2Rs (part number in title)"
+    },
+    {
+      "part_number": "95030039860",
+      "asin": "B076H3NX64",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "Kogellager geschikt voor Stihl BT45 (95030039860)",
+      "brand": "",
+      "brand_source": null,
+      "brand_evidence_status": "STORE_NAME_ONLY",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "95030039860",
+      "searched_part_number": "95030039860",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "\"De aanduiding van de merken voor de verkoop van reserveonderdelen geschiedt op grond van § 23 MarkenG (Markengesetz) en duiden niet op de fabrikant van de aangeboden goederen",
+      "bullets": [],
+      "checked_at": "2026-11-17T20:14:36.142Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "€ 13,80 bezorging 1 - 2 december. Bestel binnen 9 u 45 m. Gegevens | € 13,80 bezorging 1 - 2 december. Bestel binnen 9 u 45 m. Gegevens | Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-17T20:14:36.142Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B076H3NX64",
+      "shipping_checked_at": "2026-11-17T20:14:36.142Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase90",
+      "archive_path": "output/phase90/product_checks_amazon_de.json",
+      "independent_evidence_url": "https://www.gardenhirespares.co.uk/genuine-stihl-ht-km-g-gear-head-42-2005.html",
+      "independent_evidence_title": "GHS_STIHL_PRIMARY",
+      "independent_evidence_checked_at": "2026-10-30T21:04:32.073Z",
+      "independent_evidence_scope": "PART_ONLY",
+      "priority": 6,
+      "shipping_evidence_description": "€ 13,80 bezorging 1 - 2 december. Bestel binnen 9 u 45 m. Gegevens | € 13,80 bezorging 1 - 2 december. Bestel binnen 9 u 45 m. Gegevens | Bezorgen in Nederland",
+      "listing_observed_at": "2026-11-17T20:14:36.142Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase90",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-17T20:14:36.142Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase90/product_checks_amazon_de.json",
+            "checked_at": "2026-11-17T20:14:36.142Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€ 13,80 bezorging 1 - 2 december. Bestel binnen 9 u 45 m. Gegevens | € 13,80 bezorging 1 - 2 december. Bestel binnen 9 u 45 m. Gegevens | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Groefkogellager DIN 625-609-2Rs (part number in title)"
+    },
+    {
+      "part_number": "95030039860",
+      "asin": "B076H3WLC3",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "Kugellager passend für Stihl HT70, HT75 (95030039860)",
+      "brand": "",
+      "brand_source": null,
+      "brand_evidence_status": "STORE_NAME_ONLY",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "95030039860",
+      "searched_part_number": "95030039860",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "",
+      "bullets": [],
+      "checked_at": "2026-11-17T20:14:35.568Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "€ 13,80 bezorging 1 - 2 december. Bestel binnen 9 u 45 m. Gegevens | € 13,80 bezorging 1 - 2 december. Bestel binnen 9 u 45 m. Gegevens | Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-17T20:14:35.568Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B076H3WLC3",
+      "shipping_checked_at": "2026-11-17T20:14:35.568Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase90",
+      "archive_path": "output/phase90/product_checks_amazon_de.json",
+      "independent_evidence_url": "https://www.gardenhirespares.co.uk/genuine-stihl-ht-km-g-gear-head-42-2005.html",
+      "independent_evidence_title": "GHS_STIHL_PRIMARY",
+      "independent_evidence_checked_at": "2026-10-30T21:04:32.073Z",
+      "independent_evidence_scope": "PART_ONLY",
+      "priority": 6,
+      "shipping_evidence_description": "€ 13,80 bezorging 1 - 2 december. Bestel binnen 9 u 45 m. Gegevens | € 13,80 bezorging 1 - 2 december. Bestel binnen 9 u 45 m. Gegevens | Bezorgen in Nederland",
+      "listing_observed_at": "2026-11-17T20:14:35.568Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase90",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-17T20:14:35.568Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase90/product_checks_amazon_de.json",
+            "checked_at": "2026-11-17T20:14:35.568Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€ 13,80 bezorging 1 - 2 december. Bestel binnen 9 u 45 m. Gegevens | € 13,80 bezorging 1 - 2 december. Bestel binnen 9 u 45 m. Gegevens | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Groefkogellager DIN 625-609-2Rs (part number in title)"
+    },
+    {
+      "part_number": "95030039860",
+      "asin": "B076H3CQ84",
+      "marketplace": "amazon.nl",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "Kugellager an Kurbelwelle passend für Stihl HT70 HT75 (95030039860)",
+      "brand": "",
+      "brand_source": null,
+      "brand_evidence_status": "STORE_NAME_ONLY",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "95030039860",
+      "searched_part_number": "95030039860",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "\"De naam van de merken voor de onderdelenwinkel vindt plaats op grond van § 23 MarkenG (Markengesetz) en noemen niet de fabrikant van het aangeboden goederen.\"",
+      "bullets": [],
+      "checked_at": "2026-11-17T20:14:33.053Z",
+      "delivery_status": "UNKNOWN",
+      "delivery_evidence": "€12 bezorging 21 - 24 november. Gegevens | €12 bezorging 21 - 24 november. Gegevens | Bezorgen aan NL",
+      "delivery_reason": "NL_DESTINATION_NOT_EVIDENCED",
+      "delivery_destination_context": "MARKETPLACE_DEFAULT_ONLY",
+      "delivery_evidence_date": "2026-11-17T20:11:48.599Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": null,
+      "ships_to_de": null,
+      "shipping_evidence_url": null,
+      "shipping_checked_at": null,
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase90",
+      "archive_path": "output/phase90/product_checks_amazon_de.json",
+      "independent_evidence_url": "https://www.gardenhirespares.co.uk/genuine-stihl-ht-km-g-gear-head-42-2005.html",
+      "independent_evidence_title": "GHS_STIHL_PRIMARY",
+      "independent_evidence_checked_at": "2026-10-30T21:04:32.073Z",
+      "independent_evidence_scope": "PART_ONLY",
+      "priority": 6,
+      "listing_observed_at": "2026-11-17T20:14:33.053Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase90",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-17T20:14:33.053Z"
+        },
+        "fields": [
+          {
+            "field": "product_title",
+            "source": "ARCHIVE_ASIN_OBSERVATION",
+            "archive": "output/phase90/product_checks_amazon_de.json",
+            "checked_at": "2026-11-17T20:14:33.053Z",
+            "reason": "SAME_ASIN_TITLE_NAMES_EXACT_PART_NUMBER"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Groefkogellager DIN 625-609-2Rs (part number in title)"
+    },
+    {
+      "part_number": "36100000050",
+      "asin": "B0754GXQZJ",
+      "marketplace": "amazon.nl",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "Stihl Oilomatic zaagketting Picco Micro Mini 3 (PMM3) halve beitel 3/8'P 1,1 mm 35 cm (3610 000 0050)",
+      "brand": "Stihl",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "36100000050",
+      "searched_part_number": "36100000050",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "Inhoud: - 2 x STIHL Oilomatic zaagketting Picco Micro Mini 3 (PMM3) 3/8'P 1,1 mm 35 cm (3610 000 0050) Productomschrijving: Deze zaagketting voor de instapklasse is robuust, trillingsarm en belastbaar. De ketting heeft een smalle snit en is daardoor zeer schokbestendig en uiterst snijsterk. Het Oilomatic smeersysteem van Stihl zorgt voor nog minder wrijving en slijtage. Technische specificaties: Verdeling: 3/8' Dikte aandrijfschakel: 1,1 mm Aandrijfschakels: 50 stuks Snijlengte: 35 cm Snijtand: halfbeitel Let bij commercieel gebruik op de bouwvoorschriften!",
+      "bullets": [
+        "Steek: 3/8\"",
+        "Dikte van de aandrijfschakel: 1,1 mm",
+        "Drive links: 50 stuks",
+        "Snijlengte: 35 cm",
+        "Snijtand: halve beitel"
+      ],
+      "checked_at": "2026-11-17T20:14:30.375Z",
+      "delivery_status": "UNKNOWN",
+      "delivery_evidence": "GRATIS bezorging donderdag, 19 november Of snelste bezorging morgen, 17 november. Bestel binnen 3 u 11 m | GRATIS bezorging donderdag, 19 november Of snelste bezorging morgen, 17 november. Bestel binnen 3 u 11 m | Bezorgen aan NL",
+      "delivery_reason": "NL_DESTINATION_NOT_EVIDENCED",
+      "delivery_destination_context": "MARKETPLACE_DEFAULT_ONLY",
+      "delivery_evidence_date": "2026-11-16T19:48:37.996Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": null,
+      "ships_to_de": null,
+      "shipping_evidence_url": null,
+      "shipping_checked_at": null,
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase90",
+      "archive_path": "output/phase90/product_checks_amazon_de.json",
+      "independent_evidence_url": null,
+      "independent_evidence_title": null,
+      "independent_evidence_checked_at": null,
+      "independent_evidence_scope": null,
+      "priority": 6,
+      "listing_observed_at": "2026-11-17T20:14:30.375Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase90",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-17T20:14:30.375Z"
+        },
+        "fields": [
+          {
+            "field": "product_title",
+            "source": "ARCHIVE_ASIN_OBSERVATION",
+            "archive": "output/phase90/product_checks_amazon_de.json",
+            "checked_at": "2026-11-17T20:14:30.375Z",
+            "reason": "SAME_ASIN_TITLE_NAMES_EXACT_PART_NUMBER"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — 14-inch Zaagketting3/8 P 043 50 schakels 3610 000 0050 Picco Micro Mini 3 (part number in title)"
+    },
+    {
+      "part_number": "36100000050",
+      "asin": "B004U7B80K",
+      "marketplace": "amazon.nl",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "Stihl PMMC3 3610 000 0050 Zaagketting 3/8 inch 1,1 50 GL, 35 cm",
+      "brand": "Stihl",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "36100000050",
+      "searched_part_number": "36100000050",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "Inhoud van de verpakking: - 1 x Stihl Oilomatic zaagketting Picco Micro Mini 3 (PMM3) 1 cm P 1,1 mm 35 cm (3610 000 0050). Productomschrijving: Deze instapzaagketting is robuust, trillingsarm en veerkrachtig. De ketting heeft een smalle snit en is daardoor zeer low-kickback en extreem gesneden. Het Oilomatic-smeersysteem van Stihl zorgt voor nog minder wrijving en slijtage. Technische gegevens: Standplaats: 1 cm. Dikte schijfverbinding: 1,1 mm. Drive links: 50 stuks. Snijlengte: 35 cm. Snijtand: halve beitel. Houd bij commercieel gebruik de bouwvoorschriften in acht",
+      "bullets": [
+        "Stihl Zaagketting 3/8\" 1,1 mm 50 GL - 35 cm"
+      ],
+      "checked_at": "2026-11-17T20:14:26.754Z",
+      "delivery_status": "UNKNOWN",
+      "delivery_evidence": "GRATIS bezorging donderdag, 19 november bij je eerste bestelling Of snelste bezorging morgen, 17 november. Bestel binnen 4 u 46 m | GRATIS bezorging donderdag, 19 november bij je eerste bestelling Of snelste bezorging morgen, 17 november. Bestel binnen 4 u 46 m | Bezorgen aan NL",
+      "delivery_reason": "NL_DESTINATION_NOT_EVIDENCED",
+      "delivery_destination_context": "MARKETPLACE_DEFAULT_ONLY",
+      "delivery_evidence_date": "2026-11-16T18:13:07.122Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": null,
+      "ships_to_de": null,
+      "shipping_evidence_url": null,
+      "shipping_checked_at": null,
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase90",
+      "archive_path": "output/phase90/product_checks_amazon_de.json",
+      "independent_evidence_url": null,
+      "independent_evidence_title": null,
+      "independent_evidence_checked_at": null,
+      "independent_evidence_scope": null,
+      "priority": 6,
+      "listing_observed_at": "2026-11-17T20:14:26.754Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase90",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-17T20:14:26.754Z"
+        },
+        "fields": [
+          {
+            "field": "product_title",
+            "source": "ARCHIVE_ASIN_OBSERVATION",
+            "archive": "output/phase90/product_checks_amazon_de.json",
+            "checked_at": "2026-11-17T20:14:26.754Z",
+            "reason": "SAME_ASIN_TITLE_NAMES_EXACT_PART_NUMBER"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — 14-inch Zaagketting3/8 P 043 50 schakels 3610 000 0050 Picco Micro Mini 3 (part number in title)"
+    },
+    {
+      "part_number": "41806400114",
+      "asin": "B0FSPV11M2",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "Getriebegehäuse Montage 4180 640 0114 für Stihl FS 56 RC-E, FS 91 R, FS 90",
+      "brand": "Aporozona",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "41806400114",
+      "searched_part_number": "41806400114",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "Getriebegehäuse Asy Trimmer für FS 94 R",
+      "bullets": [
+        "Das 4180 640 0114 Ersatz-Trimmerkopf-Getriebe ersetzt Teil 4180 640 0104 4180 641 0304",
+        "Teile für Stihl Rasentrimmer FS 75, FS 75 R FS 90 R, FS 90 FS 100 R, FS 100 FS 110, FS 110 R FS 120, FS 120 R, FS 120 2-MIX FS 130, FS 130 R FS 2 00, FS 200 R FS 230, FS 235, FS 235 R FS 240, FS 240 R, FS 240 C-E, FS 240 RC-E FS 250, FS 250 R FS 260 R, FS 260 RC-E FR 131 T, FR 235, FR 410 C-E, FR 460 TC-E,FSA 130, FSA 130 R, FSA 135, FSA 135 R",
+        "Getriebekopf 4180 641 0304 für Stihl FS91R FS94 FS94R FS111 FS111R Trimmer",
+        "Ersatz für 4180 640 0114, Trimmer Getriebekopf / Getriebekopf Montage passt für Stihl FS56RC FS70R FS91R FS94R FS111R FS131 FS131R FS56 RC Rasentrimmer & Freischneider - ersetzt Teilenummer: 4180‑640‑0114",
+        "Trimmer-Getriebegehäusekopf, passend für Stihl FS FS-R 130, 131, 111, 110, 91, 240, 260 Garten-Elektrowerkzeug-Ersatzteile",
+        "Trimmerkopf Getriebekopf passend für Stihl Motorsense FS111 FS111R FS120 FS120R 2-Mix FS131 FS235 FS240 FS240RC FS250 FS260 FSA130 FAS135 FS-KM PN. : 4180 640 0114, 4180 640 0104",
+        "Getriebegehäusekopf für FS FS-R 89 91 94 111 131 240 260 Trimmermodelle – Ersatzgetriebe",
+        "Aftermarket-Teile für Stihl FS94, FS94 C, FS94R, FS94RC Freischneider Ersatzteile"
+      ],
+      "checked_at": "2026-11-17T20:14:16.721Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "Dit item kan niet worden verzonden naar jouw geselecteerde bezorglocatie. Kies een andere bezorglocatie. | Dit item kan niet worden verzonden naar jouw geselecteerde bezorglocatie. Kies een andere bezorglocatie. | Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-17T20:14:16.721Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B0FSPV11M2",
+      "shipping_checked_at": "2026-11-17T20:14:16.721Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase90",
+      "archive_path": "output/phase90/product_checks_amazon_de.json",
+      "independent_evidence_url": "https://www.gardenhirespares.co.uk/genuine-stihl-fs-a-gear-head.html",
+      "independent_evidence_title": "GHS_STIHL_PRIMARY",
+      "independent_evidence_checked_at": "2026-10-30T21:04:27.440Z",
+      "independent_evidence_scope": "PART_ONLY",
+      "priority": 6,
+      "shipping_evidence_description": "Dit item kan niet worden verzonden naar jouw geselecteerde bezorglocatie. Kies een andere bezorglocatie. | Dit item kan niet worden verzonden naar jouw geselecteerde bezorglocatie. Kies een andere bezorglocatie. | Bezorgen in Nederland",
+      "listing_observed_at": "2026-11-17T20:14:16.721Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase90",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-17T20:14:16.721Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase90/product_checks_amazon_de.json",
+            "checked_at": "2026-11-17T20:14:16.721Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "Dit item kan niet worden verzonden naar jouw geselecteerde bezorglocatie. Kies een andere bezorglocatie. | Dit item kan niet worden verzonden naar jouw geselecteerde bezorglocatie. Kies een andere bezorglocatie. | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Hoekoverbrenging (part number in title)"
+    },
+    {
+      "part_number": "41806400114",
+      "asin": "B0BMLGS431",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "Gartenwerkzeug, 4180 640 0114, Getriebe für Stihl FS-KM FS75 FS80 FS85 FS91 FS200 FS250, Silber, AC_DC",
+      "brand": "Gabasinover",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "41806400114",
+      "searched_part_number": "41806400114",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "Passend für Trimmer-Modell: FS44, FS65-4, FS72-FS74, FS75, FS76, FS80, FS80R, FS83, FS83T, FS85, FS85R, FS85T, FS85RX, FR85T, FR85, FS87, FS87R, FS90, FS100. FS100R. FS100X FS100RX FT100 FS120 FS120R FS130T FS130R FR220 FS240C FS240RC FS200 FS250 FS250R FS260C FS260RC FR350 FS460C FS460RC FR480RC FR450",
+      "bullets": [
+        "Lieferumfang: 1 x Getriebekoffer (Getriebekopf/Getriebekasten)",
+        "Ersetzt OEM-Nummer: Stihl 4180 640 0114,4180 007 1038",
+        "Passend für FS89 FS91 FS111 FS131, 4180 640 0114, 4180 007 1038 Trimmer Motorsense Arbeitskopf",
+        "Passend für Trimmer-Modell: FS44, FS65-4, FS72-FS74, FS75, FS76, FS80, FS80R, FS83, FS83T, FS85, FS85R, FS85T, FS85RX, FR85T, FR85, FS87, FS87R, FS90, FS100. FS100R. FS100X FS100RX FT100 FS120 FS120R FS130T FS130R FR220 FS240C FS240RC FS200 FS250 FS250R FS260C FS260RC FR350 FS460C FS460RC FR480RC FR450",
+        "Qualität kommt aus Details, Qualität kommt von Spezialität, Profis erledigen professionelle Dinge. Ideal für Reparatur und Ersatz"
+      ],
+      "checked_at": "2026-11-17T20:14:16.064Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "Dit item kan niet worden verzonden naar jouw geselecteerde bezorglocatie. Kies een andere bezorglocatie. | Dit item kan niet worden verzonden naar jouw geselecteerde bezorglocatie. Kies een andere bezorglocatie. | Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-17T20:14:16.064Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B0BMLGS431",
+      "shipping_checked_at": "2026-11-17T20:14:16.064Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase90",
+      "archive_path": "output/phase90/product_checks_amazon_de.json",
+      "independent_evidence_url": "https://www.gardenhirespares.co.uk/genuine-stihl-fs-a-gear-head.html",
+      "independent_evidence_title": "GHS_STIHL_PRIMARY",
+      "independent_evidence_checked_at": "2026-10-30T21:04:27.440Z",
+      "independent_evidence_scope": "PART_ONLY",
+      "priority": 6,
+      "shipping_evidence_description": "Dit item kan niet worden verzonden naar jouw geselecteerde bezorglocatie. Kies een andere bezorglocatie. | Dit item kan niet worden verzonden naar jouw geselecteerde bezorglocatie. Kies een andere bezorglocatie. | Bezorgen in Nederland",
+      "listing_observed_at": "2026-11-17T20:14:16.064Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase90",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-17T20:14:16.064Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase90/product_checks_amazon_de.json",
+            "checked_at": "2026-11-17T20:14:16.064Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "Dit item kan niet worden verzonden naar jouw geselecteerde bezorglocatie. Kies een andere bezorglocatie. | Dit item kan niet worden verzonden naar jouw geselecteerde bezorglocatie. Kies een andere bezorglocatie. | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Hoekoverbrenging (part number in title)"
+    },
+    {
+      "part_number": "41801201800",
+      "asin": "B07DB819NF",
+      "marketplace": "amazon.de",
+      "source": "EVIDENCE_ARCHIVE",
+      "product_title": "Luchtfilter-bougieset voor Stihl KM HL HT FC SP 87 FS90 FS100 FS110 bosmaaier, vervanging voor 4180 120 1800, incl. brandstoffilter en luchtfilterwatten",
+      "brand": "",
+      "brand_source": null,
+      "brand_evidence_status": "STORE_NAME_ONLY",
+      "brand_evidence_snippet": null,
+      "brand_evidence_confidence": null,
+      "canonical_part_number": "41801201800",
+      "searched_part_number": "41801201800",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "description": "Productbeschrijving",
+      "bullets": [
+        "Vervanging: luchtfilter vervangt 4180-120-1800.",
+        "Compatibel: voor Stihl KM HL HT SP 87 FS90 FS100 FS110 FS130 bosmaaier.",
+        "➤【Inhoud levering】2 x luchtfilter, 2 x brandstoffilter, 2 x bougies.",
+        "Hoogwaardige materialen: ons duurzame luchtfilter van gemengde vezels biedt een betere filterprestaties en een lagere luchtstroomweerstand. Hij maximaliseert de opname van fijne deeltjes in de lucht en verlengt zo de levensduur van je apparaat.",
+        "➤【Klantenservice】 Neem gerust contact met ons op voor of na je aankoop. Ons vriendelijke en competente klantenserviceteam staat altijd voor je klaar."
+      ],
+      "checked_at": "2026-11-17T20:14:09.971Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "€ 6,99 bezorging zaterdag, 21 november Of snelste bezorging vrijdag, 20 november. Bestel binnen 2 u 45 m | € 6,99 bezorging zaterdag, 21 november Of snelste bezorging vrijdag, 20 november. Bestel binnen 2 u 45 m | Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-17T20:14:09.971Z",
+      "delivery_warnings": [
+        "EVIDENCE_STALE"
+      ],
+      "cannotShipNl": false,
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B07DB819NF",
+      "shipping_checked_at": "2026-11-17T20:14:09.971Z",
+      "shipping_evidence_de": null,
+      "last_shipping_verified_de": null,
+      "archive_phase": "phase90",
+      "archive_path": "output/phase90/product_checks_amazon_de.json",
+      "independent_evidence_url": "https://www.gardenhirespares.co.uk/menu-parts-diagrams/stihl-parts-breakdowns/stihl-pole-pruner-parts-breakdowns/stihl-petrol-pole-pruners-parts-breakdowns/ht131-pole-pruner-parts.html",
+      "independent_evidence_title": "GHS_STIHL_PRIMARY",
+      "independent_evidence_checked_at": "2026-10-30T21:05:08.903Z",
+      "independent_evidence_scope": "PART_ONLY",
+      "priority": 6,
+      "shipping_evidence_description": "€ 6,99 bezorging zaterdag, 21 november Of snelste bezorging vrijdag, 20 november. Bestel binnen 2 u 45 m | € 6,99 bezorging zaterdag, 21 november Of snelste bezorging vrijdag, 20 november. Bestel binnen 2 u 45 m | Bezorgen in Nederland",
+      "listing_observed_at": "2026-11-17T20:14:09.971Z",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase90",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-17T20:14:09.971Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase90/product_checks_amazon_de.json",
+            "checked_at": "2026-11-17T20:14:09.971Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€ 6,99 bezorging zaterdag, 21 november Of snelste bezorging vrijdag, 20 november. Bestel binnen 2 u 45 m | € 6,99 bezorging zaterdag, 21 november Of snelste bezorging vrijdag, 20 november. Bestel binnen 2 u 45 m | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "evidence_route_expected": "AMAZON_LISTING_COMPATIBLE",
+      "priority_label": "EXTRA_CORRECT_OFFER",
+      "wave10t_category": "EXTRA_OFFER",
+      "wave10t_flags": {
+        "firstBuyLink": false,
+        "firstGermanBuy": false,
+        "firstDutchBuy": false,
+        "firstAmazonLink": false,
+        "maintenancePart": false,
+        "gscPriorityPart": false,
+        "priorityPart": false
+      },
+      "release_note": "EXTRA_OFFER — Filter (part number in title)"
+    }
+  ]
+}

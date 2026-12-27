@@ -137,7 +137,9 @@ test('Wave 10R §9.6 & §9.7: German 10115 delivery and Dutch delivery proofs st
   assert.equal(deOnly.offer.shipping_status_de, 'SHIPS_TO_DE_CONFIRMED');
   assert.equal(deOnly.offer.ships_to_nl, null);
 
-  // NL-only delivery proof on amazon.nl must not be satisfied by DE proof
+  // Wave 10T — Amazon Local Delivery First: amazon.nl is deliverable in NL by
+  // the local-marketplace rule. A German 10115 observation never becomes a
+  // recorded Dutch proof; the basis stays LOCAL_MARKETPLACE_DEFAULT.
   const nlMissing = evaluateAmazonCandidate({
     candidate: baseDeCandidate({
       marketplace: 'amazon.nl',
@@ -149,8 +151,11 @@ test('Wave 10R §9.6 & §9.7: German 10115 delivery and Dutch delivery proofs st
     env: ENV,
     now: NOW
   });
-  assert.equal(nlMissing.status, AMAZON_QUEUE_STATUSES.NEEDS_EVIDENCE);
-  assert.ok(nlMissing.reasons.includes('NL_DESTINATION_NOT_EVIDENCED'));
+  assert.equal(nlMissing.status, AMAZON_QUEUE_STATUSES.READY_FOR_ACTIVATION, nlMissing.reasons.join('; '));
+  assert.equal(nlMissing.offer.delivery_basis_nl, 'LOCAL_MARKETPLACE_DEFAULT');
+  assert.equal(nlMissing.offer.local_marketplace_default_nl, true);
+  assert.equal(nlMissing.offer.ships_to_nl, null, 'German delivery proof is never reused as Dutch proof');
+  assert.equal(nlMissing.offer.shipping_to_nl_status, 'LOCAL_MARKETPLACE_DEFAULT');
 });
 
 test('Wave 10R §9.8: complete machines, wrong part numbers, and accidental digit runs remain blocked', () => {
@@ -212,23 +217,8 @@ test('Wave 10R §9.9 & §7: existing ACTIVE offers are preserved and official ki
   assert.equal(evidence.product_type_source, 'TITLE');
 });
 
-test('Wave 10R §5: an explicit delivery refusal is never overridden by a positive flag', () => {
+test('Wave 10R §5 & Wave 10T: an explicit delivery refusal blocks that market and is never overridden by a positive flag', () => {
   const refusalNl = 'Dit item kan niet worden verzonden naar jouw geselecteerde bezorglocatie. Kies een andere bezorglocatie.';
-  const onDe = evaluateAmazonCandidate({
-    candidate: baseDeCandidate({
-      ships_to_de: null,
-      shipping_status_de: null,
-      last_shipping_verified_de: null,
-      delivery_destination_context: 'NL_CONFIRMED',
-      delivery_evidence: refusalNl
-    }),
-    registry: REGISTRY,
-    env: ENV,
-    now: NOW
-  });
-  assert.equal(onDe.status, AMAZON_QUEUE_STATUSES.NEEDS_EVIDENCE);
-  assert.ok(onDe.reasons.includes('MISSING_DE_OR_NL_DELIVERY_PROOF'));
-
   const onNl = evaluateAmazonCandidate({
     candidate: baseDeCandidate({
       marketplace: 'amazon.nl',
@@ -241,10 +231,17 @@ test('Wave 10R §5: an explicit delivery refusal is never overridden by a positi
     now: NOW
   });
   assert.equal(onNl.status, AMAZON_QUEUE_STATUSES.NEEDS_EVIDENCE);
-  assert.ok(onNl.reasons.includes('MISSING_DELIVERY_PROOF'));
+  assert.ok(onNl.reasons.includes('NL_DELIVERY_REFUSAL_TEXT'), onNl.reasons.join('; '));
 
+  // A German refusal next to a positive evidence flag blocks the German
+  // marketplace. Without separate NL proof the candidate has no delivery market.
   const onDeProof = evaluateAmazonCandidate({
     candidate: baseDeCandidate({
+      ships_to_de: null,
+      shipping_status_de: null,
+      last_shipping_verified_de: null,
+      delivery_destination_context: 'NL_CONFIRMED',
+      delivery_evidence: 'Dieser Artikel kann nicht an den ausgewählten Lieferort geliefert werden.',
       shipping_evidence_de: {
         source: 'LIVE_PRODUCT_PAGE_DELIVERY_CHECK',
         deliverable: false,
@@ -259,23 +256,24 @@ test('Wave 10R §5: an explicit delivery refusal is never overridden by a positi
     now: NOW
   });
   assert.equal(onDeProof.status, AMAZON_QUEUE_STATUSES.NEEDS_EVIDENCE);
-  assert.ok(onDeProof.reasons.includes('MISSING_DE_OR_NL_DELIVERY_PROOF'));
+  assert.ok(onDeProof.reasons.includes('DE_DELIVERY_REFUSAL_TEXT'), onDeProof.reasons.join('; '));
 
-  const bareNlFlag = evaluateAmazonCandidate({
+  // A Dutch refusal never blocks the separate German local marketplace.
+  const nlRefusalOnDe = evaluateAmazonCandidate({
     candidate: baseDeCandidate({
       ships_to_de: null,
       shipping_status_de: null,
       last_shipping_verified_de: null,
-      delivery_evidence: null,
-      shipping_evidence_description: null,
-      ships_to_nl: true,
-      shipping_evidence_url: 'https://example.com/listing/B09W10RTST',
-      delivery_destination_context: 'NL_CONFIRMED'
+      delivery_destination_context: 'NL_CONFIRMED',
+      delivery_evidence: refusalNl
     }),
     registry: REGISTRY,
     env: ENV,
     now: NOW
   });
-  assert.equal(bareNlFlag.status, AMAZON_QUEUE_STATUSES.NEEDS_EVIDENCE);
-  assert.ok(bareNlFlag.reasons.includes('MISSING_DE_OR_NL_DELIVERY_PROOF'));
+  assert.equal(nlRefusalOnDe.status, AMAZON_QUEUE_STATUSES.READY_FOR_ACTIVATION, nlRefusalOnDe.reasons.join('; '));
+  assert.equal(nlRefusalOnDe.offer.delivery_basis_de, 'LOCAL_MARKETPLACE_DEFAULT');
+  assert.equal(nlRefusalOnDe.offer.shipping_to_nl_status, 'DOES_NOT_SHIP_TO_NL');
+  assert.equal(nlRefusalOnDe.offer.ships_to_nl, false);
+  assert.equal(nlRefusalOnDe.offer.ships_to_de, null, 'the local default never invents a German proof');
 });
