@@ -211,3 +211,53 @@ test('Wave 10R §9.9 & §7: existing ACTIVE offers are preserved and official ki
   assert.equal(evidence.product_type_named, true);
   assert.equal(evidence.product_type_source, 'TITLE');
 });
+
+test('Wave 10R §5: an explicit delivery refusal is never overridden by a positive flag', () => {
+  const refusalNl = 'Dit item kan niet worden verzonden naar jouw geselecteerde bezorglocatie. Kies een andere bezorglocatie.';
+  const onDe = evaluateAmazonCandidate({
+    candidate: baseDeCandidate({
+      ships_to_de: null,
+      shipping_status_de: null,
+      last_shipping_verified_de: null,
+      delivery_destination_context: 'NL_CONFIRMED',
+      delivery_evidence: refusalNl
+    }),
+    registry: REGISTRY,
+    env: ENV,
+    now: NOW
+  });
+  assert.equal(onDe.status, AMAZON_QUEUE_STATUSES.NEEDS_EVIDENCE);
+  assert.ok(onDe.reasons.includes('MISSING_DE_OR_NL_DELIVERY_PROOF'));
+
+  const onNl = evaluateAmazonCandidate({
+    candidate: baseDeCandidate({
+      marketplace: 'amazon.nl',
+      ships_to_nl: true,
+      delivery_destination_context: 'NL_CONFIRMED',
+      delivery_evidence: refusalNl
+    }),
+    registry: REGISTRY,
+    env: ENV,
+    now: NOW
+  });
+  assert.equal(onNl.status, AMAZON_QUEUE_STATUSES.NEEDS_EVIDENCE);
+  assert.ok(onNl.reasons.includes('MISSING_DELIVERY_PROOF'));
+
+  const onDeProof = evaluateAmazonCandidate({
+    candidate: baseDeCandidate({
+      shipping_evidence_de: {
+        source: 'LIVE_PRODUCT_PAGE_DELIVERY_CHECK',
+        deliverable: false,
+        delivery_location: '10115 Berlin',
+        delivery_text: 'Dieser Artikel kann nicht an den ausgewählten Lieferort geliefert werden.',
+        checked_at: '2026-12-20T10:00:00Z',
+        confirmed: true
+      }
+    }),
+    registry: REGISTRY,
+    env: ENV,
+    now: NOW
+  });
+  assert.equal(onDeProof.status, AMAZON_QUEUE_STATUSES.NEEDS_EVIDENCE);
+  assert.ok(onDeProof.reasons.includes('MISSING_DE_OR_NL_DELIVERY_PROOF'));
+});
