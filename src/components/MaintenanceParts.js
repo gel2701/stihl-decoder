@@ -202,7 +202,14 @@ function directOffersForPart(partNumber, partName, market) {
   try {
     const multi = getPartAffiliateOffers(partNumber, partName || '', { market });
     const candidates = Array.isArray(multi?.direct_offers) ? multi.direct_offers : [];
-    const valid = candidates.filter((o) => o && o.url && validateMarketAffiliateUrl(o.url, market).valid);
+    // Cross-border rule (same as databaseMonitor): a Dutch visitor may buy an
+    // Amazon.de/eBay.de offer that is proven to ship to NL, but a German visitor
+    // must never receive a non-DE marketplace link.
+    const valid = candidates.filter((o) => o && o.url && (
+      market === 'DE'
+        ? validateMarketAffiliateUrl(o.url, 'DE').valid
+        : (validateMarketAffiliateUrl(o.url, 'NL').valid || validateMarketAffiliateUrl(o.url, 'DE').valid)
+    ));
     const sorted = sortOffersForMarket(partitionOffersForMarket(valid, market).direct_offers, market);
     // Keep the maintenance section compact: one primary direct button per
     // provider/brand/package slot. Extra alternative listings of the same part

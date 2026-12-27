@@ -394,14 +394,14 @@ function findModelForCompatEntry(entry, database = {}) {
   }) || null;
 }
 
-function resolveGermanSectionsForModel(model, database, variantKey = null) {
-  let sections = variantKey
-    ? PartCatalogResolver.getSectionsForModel(model, variantKey, null, database)
+function resolveGermanSectionsForModel(model, database, variantKey = null, configurationKey = null) {
+  let sections = (variantKey || configurationKey)
+    ? PartCatalogResolver.getSectionsForModel(model, variantKey || null, configurationKey || null, database)
     : PartCatalogResolver.getSectionsForModel(model, null, null, database);
-  if (sections.length === 0 && variantKey) {
+  if (sections.length === 0 && variantKey && !configurationKey) {
     sections = PartCatalogResolver.getSectionsForModel(model, null, null, database);
   }
-  if (sections.length === 0) {
+  if (sections.length === 0 && !variantKey && !configurationKey) {
     const configs = PartCatalogResolver.getConfigurationsForModel(model, database);
     if (configs.length > 0 && configs[0].configuration_key) {
       sections = PartCatalogResolver.getSectionsForModel(model, null, configs[0].configuration_key, database);
@@ -1578,12 +1578,28 @@ export function renderGermanModelPartsPage(model, database = {}, options = {}) {
   const modelPath = getDeModelPath(model);
   const categorySlug = getSafeCategorySlug(model);
   const requestedVariant = String(options.variant || '').trim().slice(0, 40);
+  const requestedConfig = String(options.configurationKey || options.config || '').trim().slice(0, 60);
   const variantKey = (value) => String(value || '').toLowerCase().replace(/[^a-z0-9]+/g, '');
   const variantViews = PartCatalogResolver.getVerifiedVariantsForModel(model, database) || [];
+  const configurations = PartCatalogResolver.getConfigurationsForModel(model, database) || [];
   const selectedVariant = requestedVariant
     ? (variantViews.find((variant) => variantKey(variant.variant_key) === variantKey(requestedVariant) || variantKey(variant.variant_name) === variantKey(requestedVariant)) || null)
     : null;
-  const sections = resolveGermanSectionsForModel(model, database, selectedVariant?.variant_key || null);
+  const selectedConfigEntry = requestedConfig
+    ? (configurations.find((config) => variantKey(config.configuration_key) === variantKey(requestedConfig) || variantKey(config.display_label) === variantKey(requestedConfig)) || null)
+    : null;
+  const requestedConfigKey = selectedConfigEntry?.configuration_key || requestedConfig || null;
+  const baseSections = resolveGermanSectionsForModel(model, database, selectedVariant?.variant_key || null, requestedConfigKey);
+  const autoConfig = !requestedConfigKey && !selectedVariant && baseSections.length === 0 && configurations.length > 0
+    ? configurations[0].configuration_key
+    : null;
+  const selectedConfig = requestedConfigKey || autoConfig;
+  const selectedConfigLabel = selectedConfigEntry?.display_label || configurations.find((config) => config.configuration_key === autoConfig)?.display_label || requestedConfigKey;
+  const sections = selectedVariant
+    ? PartCatalogResolver.getSectionsForModel(model, selectedVariant.variant_key, requestedConfigKey, database)
+    : (autoConfig
+      ? PartCatalogResolver.getSectionsForModel(model, null, autoConfig, database)
+      : baseSections);
   const totalParts = sections.reduce((total, section) => total + (section.parts || []).length, 0);
   const selectedVariantLabel = selectedVariant?.variant_name || selectedVariant?.variant_key || requestedVariant;
   const variantNoticeHtml = requestedVariant
@@ -1591,9 +1607,45 @@ export function renderGermanModelPartsPage(model, database = {}, options = {}) {
         <p>${selectedVariant
           ? `Diese Ersatzteile sind für die Ausführung <strong class="text-white">${escapeHtml(selectedVariantLabel)}</strong> dokumentiert. Prüfe Typenschild oder Seriennummer deiner Maschine vor der Bestellung.`
           : `Die Ausführung <strong class="text-white">${escapeHtml(requestedVariant)}</strong> wurde nicht als separate Katalogvariante gefunden. Die Teile unten gelten für das Basismodell; prüfe dein Typenschild.`}</p>
-        <a href="${escapeHtml(path)}" class="inline-flex items-center text-orange-300 hover:underline">Alle Varianten dieser Modellseite anzeigen →</a>
+        <a href="${escapeHtml(path)}" class="inline-flex min-h-[44px] items-center text-orange-300 hover:underline">Alle Varianten dieser Modellseite anzeigen →</a>
       </div>`
     : '';
+  const configNoticeHtml = requestedConfigKey
+    ? `<div class="rounded-2xl border ${selectedConfigEntry ? 'border-orange-500/40 bg-orange-950/20 text-orange-100' : 'border-amber-500/40 bg-amber-950/20 text-amber-100'} p-4 text-xs space-y-2" data-de-config-selected="${escapeHtml(selectedConfigEntry?.configuration_key || requestedConfigKey)}"${selectedConfigEntry ? '' : ' data-de-config-unmatched="true"'}>
+        <p>${selectedConfigEntry
+          ? `Diese Ersatzteile sind für die Konfiguration <strong class="text-white">${escapeHtml(selectedConfigLabel)}</strong> dokumentiert. Prüfe Typenschild oder Seriennummer deiner Maschine vor der Bestellung.`
+          : `Die Konfiguration <strong class="text-white">${escapeHtml(requestedConfigKey)}</strong> wurde nicht als separate Katalogkonfiguration gefunden. Wähle eine dokumentierte Konfiguration oder die Basisausführung.`}</p>
+        <a href="${escapeHtml(path)}" class="inline-flex min-h-[44px] items-center text-orange-300 hover:underline">Alle Ausführungen dieser Modellseite anzeigen →</a>
+      </div>`
+    : '';
+  const configSelectorHtml = (configurations.length > 0 || variantViews.length > 0) ? `
+    <section class="bg-gray-900 border border-gray-800 rounded-2xl p-4 space-y-3" data-de-variant-selector="true" aria-label="Ausführung und Konfiguration wählen">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <h2 class="text-sm font-bold text-white">⚙️ Verfügbare Ausführungen &amp; Konfigurationen</h2>
+        <span class="text-2xs font-mono text-orange-400 bg-orange-500/10 px-2 py-0.5 rounded">${configurations.length + variantViews.length} Ausführungen</span>
+      </div>
+      <p class="text-2xs text-gray-400 leading-relaxed">Für die STIHL ${escapeHtml(model.model_name)} sind verschiedene Produktionsversionen oder Konfigurationen dokumentiert. Wähle deine genaue Ausführung, um nur die passenden Ersatzteile zu sehen.</p>
+      <div class="flex flex-wrap gap-2">
+        <a href="${escapeHtml(path)}" data-de-base-tab="true" class="inline-flex min-h-[44px] items-center px-3 py-1.5 rounded-xl text-xs font-semibold transition border ${!selectedConfig && !selectedVariant ? 'bg-orange-600 text-white border-orange-500 shadow-md shadow-orange-600/30' : 'bg-gray-950 text-gray-300 border-gray-800 hover:border-gray-700'}">
+          Standard / Basisausführung
+        </a>
+        ${configurations.map((config) => {
+          const isCurrent = selectedConfig === config.configuration_key;
+          return `<a href="${escapeHtml(path)}?config=${encodeURIComponent(config.configuration_key)}" data-de-config-tab="${escapeHtml(config.configuration_key)}" class="inline-flex min-h-[44px] items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold transition border ${isCurrent ? 'bg-orange-600 text-white border-orange-500 shadow-md shadow-orange-600/30' : 'bg-gray-950 text-gray-300 border-gray-800 hover:border-gray-700'}">
+            <span>${escapeHtml(config.display_label)}</span>
+            <span class="px-1.5 py-0.2 rounded-full text-2xs ${isCurrent ? 'bg-orange-700 text-white' : 'bg-gray-800 text-gray-400'}">${config.part_count}</span>
+          </a>`;
+        }).join('')}
+        ${variantViews.map((variant) => {
+          const isCurrent = Boolean(selectedVariant && selectedVariant.variant_key === variant.variant_key);
+          return `<a href="${escapeHtml(path)}?variant=${encodeURIComponent(variant.variant_key)}" data-de-variant-tab="${escapeHtml(variant.variant_key)}" class="inline-flex min-h-[44px] items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold transition border ${isCurrent ? 'bg-orange-600 text-white border-orange-500 shadow-md shadow-orange-600/30' : 'bg-gray-950 text-gray-300 border-gray-800 hover:border-gray-700'}">
+            <span>${escapeHtml(variant.display_label || variant.variant_name || variant.variant_key)}</span>
+            <span class="px-1.5 py-0.2 rounded-full text-2xs ${isCurrent ? 'bg-orange-700 text-white' : 'bg-gray-800 text-gray-400'}">${variant.part_count}</span>
+          </a>`;
+        }).join('')}
+      </div>
+    </section>
+  ` : '';
   const hasCatalogParts = totalParts > 0 || PartCatalogResolver.hasPartsForModel(model, database);
 
   const breadcrumbItems = [
@@ -1882,7 +1934,9 @@ export function renderGermanModelPartsPage(model, database = {}, options = {}) {
     </section>
 
     ${chainInstructionVideoHtml}
+    ${configSelectorHtml}
     ${variantNoticeHtml}
+    ${configNoticeHtml}
 
     <section class="bg-gray-900/60 border border-gray-800 rounded-2xl p-4 space-y-1 text-2xs text-gray-300">
       <p>${escapeHtml(t('parts.diagramHint'))}</p>
