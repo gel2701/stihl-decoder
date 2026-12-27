@@ -2,7 +2,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { buildObservationIndex, recoverCandidateEvidence } from '../src/affiliate/AmazonEvidenceRecovery.js';
-import { classifyEvidenceRoute } from '../src/affiliate/AmazonMatchingPolicy.js';
+import { evaluateAmazonCandidate } from '../src/affiliate/AmazonContinuousEngine.js';
+import { AMAZON_QUEUE_STATUSES } from '../src/affiliate/AmazonContinuousQueue.js';
 import { TwoGateVerifier } from '../src/affiliate/TwoGateVerifier.js';
 import { isGermanDeliveryFactFresh } from '../src/affiliate/VerifiedOfferRegistry.js';
 
@@ -88,40 +89,42 @@ async function main() {
         const merged = rec.candidate || cand;
         const shipsNl = mkt === 'amazon.nl' && merged.ships_to_nl === true && (c.archive_age_days ?? 999) <= 30;
         const shipsDe = mkt === 'amazon.de' && merged.ships_to_de === true && (c.archive_age_days ?? 999) <= 30;
-
-        const routeRes = classifyEvidenceRoute({
+        const evalCand = {
+          part_number: part.part_number,
           asin: c.asin,
           marketplace: mkt,
-          part_number: part.part_number,
-          canonical_part_name: nlName,
-          title: merged.product_title || c.title,
-          brand: merged.brand,
-          observed_mpn: merged.manufacturer_part_number || null,
-          product_type: merged.product_title || c.title,
-          source: (c.archive_sources || [])[0] || 'archive_capture',
-          observed_at: merged.shipping_checked_at || c.archive_checked_at,
-          ships_to_nl: shipsNl,
-          ships_to_de: shipsDe,
-          listing_url: c.product_url
-        });
-
-        const gate = TwoGateVerifier.verifyOffer({
-          part_number: part.part_number,
-          canonical_part_name: nlName,
-          asin: c.asin,
-          marketplace: mkt,
+          product_url: c.product_url,
           product_title: merged.product_title || c.title,
-          brand: merged.brand,
+          description: merged.description || c.description || null,
+          bullets: merged.bullets || c.bullets || null,
+          technical_specs: merged.technical_specs || c.technical_specs || null,
+          oem_references: merged.oem_references || c.oem_references || null,
+          brand: merged.brand || c.brand_byline || null,
           manufacturer: merged.manufacturer || null,
           manufacturer_part_number: merged.manufacturer_part_number || null,
+          ean_gtin: merged.ean_gtin || null,
+          listing_observed_at: merged.listing_observed_at || merged.shipping_checked_at || c.archive_checked_at || null,
+          checked_at: merged.shipping_checked_at || c.archive_checked_at || null,
+          delivery_status: (shipsNl || shipsDe) ? 'SHIPS' : (merged.delivery_status || 'UNKNOWN'),
           ships_to_nl: shipsNl,
           ships_to_de: shipsDe,
-          shipping_to_nl_status: shipsNl ? 'CONFIRMED' : 'SHIPPING_UNKNOWN',
-          evidence_date: merged.shipping_checked_at || c.archive_checked_at,
-          direct_affiliate_url: c.product_url
+          shipping_status_de: shipsDe ? 'SHIPS_TO_DE_CONFIRMED' : (merged.shipping_status_de || null),
+          last_shipping_verified_de: shipsDe ? (merged.last_shipping_verified_de || merged.shipping_checked_at || c.archive_checked_at) : null,
+          delivery_evidence_date: merged.delivery_evidence_date || merged.shipping_checked_at || c.archive_checked_at || null,
+          delivery_destination_context: shipsNl ? 'NL_CONFIRMED' : (shipsDe ? 'DE_CONFIRMED' : null)
+        };
+        const evalEnv = {
+          ...process.env,
+          AMAZON_ASSOCIATE_TAG_NL: process.env.AMAZON_ASSOCIATE_TAG_NL || 'srihldecoder2-21',
+          AMAZON_ASSOCIATE_TAG_DE: process.env.AMAZON_ASSOCIATE_TAG_DE || 'srihldecode00-21'
+        };
+        const evalRes = evaluateAmazonCandidate({
+          candidate: evalCand,
+          registry: { getOffer: () => null },
+          env: evalEnv
         });
 
-        if (gate.passed) p1TwoGateReady += 1;
+        if (evalRes.status === AMAZON_QUEUE_STATUSES.READY_FOR_ACTIVATION) p1TwoGateReady += 1;
 
         const pairKey = `${c.asin}:${targetCountry}`;
         if (!hasAnyBuyLink && !seenOwnerKeys.has(pairKey)) {
@@ -133,9 +136,10 @@ async function main() {
             marketplace: mkt,
             clean_product_url: `https://www.${mkt}/dp/${c.asin}`,
             target_delivery_country: targetCountry,
-            exact_missing_evidence_step: !merged.manufacturer_part_number
-              ? `OBSERVED_MPN_AND_FRESH_${targetCountry}_DELIVERY_PROOF`
-              : `FRESH_${targetCountry}_DELIVERY_PROOF_AND_BUYBOX`
+            evaluation_status: evalRes.status,
+            exact_missing_evidence_step: evalRes.status === AMAZON_QUEUE_STATUSES.READY_FOR_ACTIVATION
+              ? 'READY_FOR_ACTIVATION'
+              : (evalRes.reasons || []).join(' + ') || 'NEEDS_EVIDENCE'
           });
         }
       }

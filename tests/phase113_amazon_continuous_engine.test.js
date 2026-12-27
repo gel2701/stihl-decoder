@@ -150,8 +150,9 @@ test('technical match, wrong part, wrong product type, missing brand and missing
     registry,
     env
   });
-  assert.equal(noBrand.status, AMAZON_QUEUE_STATUSES.NEEDS_EVIDENCE);
-  assert.deepEqual(noBrand.reasons, ['MISSING_BRAND']);
+  assert.equal(noBrand.status, AMAZON_QUEUE_STATUSES.READY_FOR_ACTIVATION, noBrand.reasons.join('; '));
+  assert.equal(noBrand.offer.oem_brand_classification, 'UNVERIFIED_AFTERMARKET');
+  assert.notEqual(noBrand.offer.brand, 'STIHL');
 
   const noDelivery = evaluateAmazonCandidate({ candidate: fullCandidate({ delivery_status: 'UNKNOWN' }), registry, env });
   assert.equal(noDelivery.status, AMAZON_QUEUE_STATUSES.NEEDS_EVIDENCE);

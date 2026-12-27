@@ -348,9 +348,14 @@ export class TwoGateVerifier {
       errors.push(`Invalid OEM brand classification: "${candidate.oem_brand_classification}". Must be one of: ${Array.from(VALID_OEM_BRAND_CLASSIFICATIONS).join(', ')}`);
     }
 
-    // 2. Manufacturer MPN Proof
+    // 2. Manufacturer MPN Proof (or Route B observed STIHL OEM reference for aftermarket)
     const mpn = candidate.manufacturer_part_number || candidate.mpn || (candidate.oem_brand_classification === 'GENUINE_STIHL' ? candidate.part_number : null);
-    if (typeof mpn === 'string' && mpn.trim().length > 0) {
+    const observedStihlRef = candidate.observed_stihl_reference || candidate.evidence_provenance?.observed_stihl_reference || null;
+    const isRouteB = candidate.evidence_route === EVIDENCE_ROUTES.AMAZON_LISTING_COMPATIBLE || isAmazonListingCompatible;
+    const hasObservedStihlRef = isRouteB
+      && typeof observedStihlRef === 'string'
+      && PartNormalizer.normalizePartNumber(observedStihlRef) === PartNormalizer.normalizePartNumber(candidate.part_number);
+    if ((typeof mpn === 'string' && mpn.trim().length > 0) || hasObservedStihlRef) {
       checks.manufacturer_mpn_proof = true;
     } else {
       errors.push('Missing manufacturer MPN / stock number proof.');

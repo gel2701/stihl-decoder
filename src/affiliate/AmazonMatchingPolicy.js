@@ -116,12 +116,28 @@ export function listingUrlFor(marketplace, asin) {
  * @param {string} partNumber
  * @returns {boolean}
  */
+function partNumberRegex(partNumber) {
+  const part = PartNormalizer.normalizePartNumber(partNumber);
+  if (!part || part.length !== 11) return null;
+  return new RegExp(`(?<!\\d)${part.slice(0, 4)}[\\s.-]?${part.slice(4, 7)}[\\s.-]?${part.slice(7)}(?!\\d)`);
+}
+
 export function titleMentionsPart(text, partNumber) {
   const value = typeof text === 'string' ? text : '';
-  const part = PartNormalizer.normalizePartNumber(partNumber);
-  if (!part || part.length !== 11) return false;
-  const pattern = new RegExp(`\\b${part.slice(0, 4)}\\s?-?\\s?${part.slice(4, 7)}\\s?-?\\s?${part.slice(7)}\\b`);
-  return pattern.test(value) || value.replace(/[^0-9]/g, '').includes(part);
+  const pattern = partNumberRegex(partNumber);
+  if (!pattern) return false;
+  return pattern.test(value);
+}
+
+export function findPartMentionSnippet(text, partNumber) {
+  const value = typeof text === 'string' ? text : '';
+  const pattern = partNumberRegex(partNumber);
+  if (!pattern) return null;
+  const match = value.match(pattern);
+  if (!match || match.index === undefined) return null;
+  const start = Math.max(0, match.index - 40);
+  const end = Math.min(value.length, match.index + match[0].length + 60);
+  return value.slice(start, end).trim();
 }
 
 /**
@@ -166,11 +182,35 @@ export function independentRelationEvidence(candidate = {}) {
   };
 }
 
+function normalizeFieldText(value) {
+  if (!value) return '';
+  if (typeof value === 'string') return value.trim();
+  if (Array.isArray(value)) return value.map(normalizeFieldText).filter(Boolean).join(' | ');
+  if (typeof value === 'object') {
+    return Object.entries(value)
+      .map(([k, v]) => `${k}: ${normalizeFieldText(v)}`)
+      .filter(Boolean)
+      .join(' | ');
+  }
+  return String(value).trim();
+}
+
+export function collectListingFields(candidate = {}) {
+  const fields = [
+    { source: 'TITLE', text: normalizeFieldText(candidate.product_title || candidate.title || candidate.matched_title) },
+    { source: 'DESCRIPTION', text: normalizeFieldText(candidate.description || candidate.product_description) },
+    { source: 'BULLETS', text: normalizeFieldText(candidate.bullets || candidate.features) },
+    { source: 'TECHNICAL_SPECS', text: normalizeFieldText(candidate.technical_specs || candidate.specs || candidate.product_details || candidate.technical_details) },
+    { source: 'OEM_REFERENCE', text: normalizeFieldText(candidate.oem_references || candidate.oem_cross_references || candidate.oem_part_numbers || candidate.observed_stihl_reference) }
+  ];
+  return fields.filter(f => f.text.length > 0);
+}
+
 /**
  * Route B evidence: the recorded, dated capture of the Amazon listing itself.
  *
  * @param {Object} candidate
- * @returns {{ url: string|null, observed_at: string|null, source: string|null, reference: string|null, part_number_named: boolean, product_type_named: boolean }}
+ * @returns {{ url: string|null, observed_at: string|null, source: string|null, reference: string|null, part_number_named: boolean, part_number_source: string|null, part_number_observed_text: string|null, product_type_named: boolean, product_type_source: string|null, product_type_observed_text: string|null }}
  */
 export function listingEvidence(candidate = {}) {
   const provenance = candidate.evidence_provenance || {};
@@ -181,7 +221,23 @@ export function listingEvidence(candidate = {}) {
     || provenance.listing_observed_at
     || candidate.checked_at
     || null;
-  const title = String(candidate.product_title || candidate.title || candidate.matched_title || '');
+  const fields = collectListingFields(candidate);
+  let partMatch = null;
+  for (const field of fields) {
+    const snippet = findPartMentionSnippet(field.text, candidate.part_number);
+    if (snippet) {
+      partMatch = { source: field.source, observed_text: snippet };
+      break;
+    }
+  }
+  let typeMatch = null;
+  for (const field of fields) {
+    if (field.source === 'OEM_REFERENCE') continue;
+    if (physicalProductTypeNamed(field.text)) {
+      typeMatch = { source: field.source, observed_text: field.text.slice(0, 200) };
+      break;
+    }
+  }
   const source = candidate.listing_observed_at || provenance.listing_observed_at
     ? 'RECORDED_LISTING_OBSERVATION'
     : (candidate.checked_at ? 'ARCHIVE_LISTING_CAPTURE' : null);
@@ -190,8 +246,12 @@ export function listingEvidence(candidate = {}) {
     observed_at: isDatedEvidence(observedAt) ? observedAt : null,
     source,
     reference: candidate.archive_path || candidate.evidence_archive || null,
-    part_number_named: titleMentionsPart(title, candidate.part_number),
-    product_type_named: physicalProductTypeNamed(title)
+    part_number_named: Boolean(partMatch),
+    part_number_source: partMatch?.source || null,
+    part_number_observed_text: partMatch?.observed_text || null,
+    product_type_named: Boolean(typeMatch),
+    product_type_source: typeMatch?.source || null,
+    product_type_observed_text: typeMatch?.observed_text || null
   };
 }
 
@@ -252,6 +312,9 @@ export function routeFieldsForOffer(classification = {}) {
     listing_url: classification.listing?.url || null,
     listing_observed_at: classification.listing?.observed_at || null,
     listing_observation_source: classification.listing?.source || null,
-    listing_observation_reference: classification.listing?.reference || null
+    listing_observation_reference: classification.listing?.reference || null,
+    listing_part_number_source: classification.listing?.part_number_source || null,
+    listing_part_number_observed_text: classification.listing?.part_number_observed_text || null,
+    listing_product_type_source: classification.listing?.product_type_source || null
   };
 }
