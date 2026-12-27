@@ -1,0 +1,77 @@
+{
+  "phase": "113",
+  "generated_at": "2026-12-27T15:41:48.680Z",
+  "queue_total": 9027,
+  "statuses": {
+    "DISCOVERED": 2863,
+    "TECHNICAL_MATCH_ACCEPTED": 0,
+    "NEEDS_EVIDENCE": 1155,
+    "READY_FOR_ACTIVATION": 4,
+    "ACTIVE": 4790,
+    "ALREADY_ACTIVE": 198,
+    "REJECTED": 17,
+    "SOURCE_UNAVAILABLE": 0
+  },
+  "processed_today": 4975,
+  "new_active_today": 4636,
+  "new_active_today_nl": 2177,
+  "new_active_today_de": 2459,
+  "new_active_7d": 4636,
+  "new_unique_parts_with_buy_link": 1388,
+  "needs_additional_evidence": 1155,
+  "awaiting_new_evidence": 1154,
+  "top_blocked_reasons": [
+    {
+      "reason": "BRAND_NOT_VERIFIABLE",
+      "count": 479
+    },
+    {
+      "reason": "MISSING_BRAND",
+      "count": 261
+    },
+    {
+      "reason": "NL_DESTINATION_NOT_EVIDENCED",
+      "count": 131
+    },
+    {
+      "reason": "TITLE_MISSING_PART_NUMBER_BODY_MENTIONS_PART",
+      "count": 75
+    },
+    {
+      "reason": "AMBIGUOUS_MULTIPLE_PART_NUMBERS",
+      "count": 67
+    },
+    {
+      "reason": "NO_DELIVERY_FACT",
+      "count": 23
+    },
+    {
+      "reason": "AMBIGUOUS_KIT_OR_ASSEMBLY:COMPLETE_ASSEMBLY",
+      "count": 22
+    },
+    {
+      "reason": "AMBIGUOUS_KIT_OR_ASSEMBLY:MULTI_COMPONENT_SET",
+      "count": 17
+    },
+    {
+      "reason": "AMBIGUOUS_KIT_OR_ASSEMBLY:TUNE_UP_KIT",
+      "count": 15
+    },
+    {
+      "reason": "AMBIGUOUS_KIT_OR_ASSEMBLY:REPAIR_KIT",
+      "count": 13
+    },
+    {
+      "reason": "PACKAGE_QUANTITY_MISMATCH: Product description indicates a multi-pack, but candidate package_quantity is 1.",
+      "count": 13
+    },
+    {
+      "reason": "Missing manufacturer MPN / stock number proof.",
+      "count": 12
+    }
+  ],
+  "daily_limit": 200,
+  "daily_processed": 4975,
+  "last_cycle_reason": "DAILY_LIMIT_REACHED",
+  "production_activation_allowed": false
+}

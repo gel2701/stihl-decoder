@@ -1,0 +1,160 @@
+{
+  "schema_version": "wave10u-wave10t-qa-findings-v1",
+  "generated_at": "2026-12-27T16:25:38.667Z",
+  "scope": "Wave 10T Amazon offers activated in waves wave10t1..297",
+  "population": 4448,
+  "sample_size": 137,
+  "sample_group_counts": {
+    "all_first_buy": 6,
+    "description_only": 30,
+    "first_de": 20,
+    "first_amazon_link": 15,
+    "priority_part": 15,
+    "service_kits": 25,
+    "multipacks": 25,
+    "aftermarket": 25,
+    "original_stihl": 25,
+    "flagged_other_part_numbers": 25
+  },
+  "strata_counts": {
+    "total": 4448,
+    "original_stihl": 160,
+    "aftermarket": 4288,
+    "service_kit_listing": 128,
+    "multipack_listing": 880,
+    "description_only": 441,
+    "part_in_title": 4007,
+    "part_only_in_description_or_bullets": 441,
+    "part_not_found": 0,
+    "other_catalog_part_numbers": 517,
+    "engine_not_ready_now": 0,
+    "conflict_parts_in_release": 0,
+    "marketplace": {
+      "amazon.nl": 2177,
+      "amazon.de": 2271
+    },
+    "categories": {
+      "FIRST_BUY_LINK": 6,
+      "FIRST_DE_BUY": 327,
+      "EXTRA_OFFER": 3907,
+      "FIRST_AMAZON_LINK": 24,
+      "PRIORITY_PART": 184
+    }
+  },
+  "population_flag_counts": {
+    "MULTIPACK_LISTING": 880,
+    "OTHER_PART_NUMBERS": 517,
+    "DESCRIPTION_ONLY": 441,
+    "SERVICE_KIT_LISTING_VS_SINGLE_PART": 36
+  },
+  "sample_flag_counts": {
+    "MULTIPACK_LISTING": 67,
+    "OTHER_PART_NUMBERS": 80,
+    "DESCRIPTION_ONLY": 56,
+    "SERVICE_KIT_LISTING_VS_SINGLE_PART": 14
+  },
+  "sample_offers_with_a_flag": 127,
+  "sample_offers_flagged_in_suspended_set": 10,
+  "concrete_error_count": 10,
+  "concrete_error_part_count": 8,
+  "concrete_errors": [
+    {
+      "part_number": "30030006113",
+      "marketplace": "amazon.nl",
+      "asin": "B01AAWVNA8",
+      "wave10t_category": "FIRST_DE_BUY",
+      "reason": "WRONG_PRODUCT_TYPE",
+      "proof": "Catalogue part 3003 000 6113 is a 16-inch 3/8 inch guide bar. Listing title/description deliver 3 tallox 16-inch saw chains (60 drive links), no guide bar. The listing only uses 3003 000 6113 as a compatible model reference.",
+      "sampled": true
+    },
+    {
+      "part_number": "11484007100",
+      "marketplace": "amazon.nl",
+      "asin": "B0CG6QR5HM",
+      "wave10t_category": "FIRST_BUY_LINK",
+      "reason": "WRONG_PRODUCT_TYPE",
+      "proof": "Catalogue/official part 1148 400 7100 is the spark plug boot (Zündleitungsstecker) for MS 162/172/182/212. Listing title and bullets describe an ignition coil/module: 'Bobine', 'Ontsteker module', 'ontsteking module'; no spark plug boot is mentioned.",
+      "sampled": true
+    },
+    {
+      "part_number": "11480302015",
+      "marketplace": "amazon.de",
+      "asin": "B0HQ73YDMK",
+      "wave10t_category": "FIRST_DE_BUY",
+      "reason": "WRONG_PRODUCT_TYPE",
+      "proof": "Catalogue part 1148 030 2015 is the 39 mm piston (aftermarket sold as piston kit). Listing title/description are a 'Kolbenringsatz' (piston ring set) for MS182C; no piston is mentioned.",
+      "sampled": true
+    },
+    {
+      "part_number": "11480302015",
+      "marketplace": "amazon.de",
+      "asin": "B0HQ7DPFGX",
+      "wave10t_category": "FIRST_DE_BUY",
+      "reason": "WRONG_PRODUCT_TYPE",
+      "proof": "Duplicate marketplace variant of the same piston ring set: catalogue part is a 39 mm piston, listing is a 'Kolbenringsatz' (piston ring set) without piston.",
+      "sampled": true
+    },
+    {
+      "part_number": "42820071029",
+      "marketplace": "amazon.de",
+      "asin": "B0HH977CCG",
+      "wave10t_category": "FIRST_DE_BUY",
+      "reason": "WRONG_PRODUCT_TYPE",
+      "proof": "Catalogue/official part 4282 007 1029 is the valve clearance setting kit (includes setting gauge, gasket and sealing ring). Listing title/description sell only a valve-cover gasket set ('Dichtungssatz für Gebläseventildeckel'); no setting gauge is included. Listing bullets also contain unrelated tyre-cover text.",
+      "sampled": true
+    },
+    {
+      "part_number": "42820071029",
+      "marketplace": "amazon.de",
+      "asin": "B0HJQCJ8DB",
+      "wave10t_category": "FIRST_DE_BUY",
+      "reason": "WRONG_PRODUCT_TYPE",
+      "proof": "Catalogue/official part 4282 007 1029 is the valve clearance setting kit (includes setting gauge, gasket and sealing ring). Listing title is 'Ventildeckeldichtung Satz' (valve-cover gasket set) and does not offer the setting gauge.",
+      "sampled": true
+    },
+    {
+      "part_number": "40087104301",
+      "marketplace": "amazon.de",
+      "asin": "B0GYXXZTSH",
+      "wave10t_category": "EXTRA_OFFER",
+      "reason": "WRONG_PRODUCT_TYPE",
+      "proof": "Catalogue part 4008 710 4301 is the AutoCut 2-2 line spool (2.0 mm). Listing title sells a C2-2 replacement trimmer head for 4008 710 2103; description's delivered contents are 1 trimmer head + 3 pieces of trimmer line, with no spool.",
+      "sampled": true
+    },
+    {
+      "part_number": "11414004738",
+      "marketplace": "amazon.nl",
+      "asin": "B08JLN7YKV",
+      "wave10t_category": "FIRST_AMAZON_LINK",
+      "reason": "PROVEN_INCOMPATIBILITY",
+      "proof": "Catalogue part 1141 400 4738 is the later control unit. Listing is the older 1141 400 1302 non-Mtronic coil and explicitly states in the description that it is NOT compatible with '11 41 400 4738'.",
+      "sampled": true
+    },
+    {
+      "part_number": "11301240800",
+      "marketplace": "amazon.de",
+      "asin": "B0FP2M5KDP",
+      "wave10t_category": "PRIORITY_PART",
+      "reason": "CONFLICTING_LISTING_EVIDENCE",
+      "proof": "Catalogue part 1130 124 0800 is the air filter fleece. Listing title/bullets describe an ignition coil kit for STIHL 015 (1114 404 3200), while the description describes 3 air-filter repair sets replacing 1130 124 0800. Title and description identify different products and part numbers.",
+      "sampled": true
+    },
+    {
+      "part_number": "11400302009",
+      "marketplace": "amazon.de",
+      "asin": "B0DNDJX937",
+      "wave10t_category": "FIRST_DE_BUY",
+      "reason": "WRONG_PRODUCT_TYPE",
+      "proof": "Catalogue part 1140 030 2009 is the 47 mm piston. Listing title/description sell a 6-piece 'Kolbenringstift-Set' (piston ring and pin set) for MS311; no piston is included, unlike the three other Wave 10T listings for this part that explicitly include '1 x Kolben'.",
+      "sampled": true
+    }
+  ],
+  "collective_suspension": false,
+  "policy": "Existing Two-Gate and matching policy unchanged; only individual proven errors suspended.",
+  "limitations": [
+    "Sample covers 137 offers (6 FIRST_BUY_LINK, 20 FIRST_DE_BUY, 15 FIRST_AMAZON_LINK, 15 PRIORITY_PART, 25 service kits, 25 multipacks, 25 aftermarket, 25 original, 30 description-only, 25 other-part-number rows; overlaps deduplicated).",
+    "Heuristic flags (multipack regex, other part numbers) are review prompts, not verdicts; a flag alone is not an error.",
+    "Multipacks and composite kits that contain the exact target part remain allowed under the existing policy and were not suspended.",
+    "Findings are limited to the sample and concrete evidence; no full re-audit of all 4,448 offers was done."
+  ]
+}

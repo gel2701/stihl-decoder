@@ -1,0 +1,4085 @@
+{
+  "schema_version": "wave10u-wave10t-qa-sample-v1",
+  "generated_at": "2026-12-27T16:25:38.665Z",
+  "population": 4448,
+  "strata_counts": {
+    "total": 4448,
+    "original_stihl": 160,
+    "aftermarket": 4288,
+    "service_kit_listing": 128,
+    "multipack_listing": 880,
+    "description_only": 441,
+    "part_in_title": 4007,
+    "part_only_in_description_or_bullets": 441,
+    "part_not_found": 0,
+    "other_catalog_part_numbers": 517,
+    "engine_not_ready_now": 0,
+    "conflict_parts_in_release": 0,
+    "marketplace": {
+      "amazon.nl": 2177,
+      "amazon.de": 2271
+    },
+    "categories": {
+      "FIRST_BUY_LINK": 6,
+      "FIRST_DE_BUY": 327,
+      "EXTRA_OFFER": 3907,
+      "FIRST_AMAZON_LINK": 24,
+      "PRIORITY_PART": 184
+    }
+  },
+  "population_flag_counts": {
+    "MULTIPACK_LISTING": 880,
+    "OTHER_PART_NUMBERS": 517,
+    "DESCRIPTION_ONLY": 441,
+    "SERVICE_KIT_LISTING_VS_SINGLE_PART": 36
+  },
+  "sample_size": 137,
+  "sample_group_counts": {
+    "all_first_buy": 6,
+    "description_only": 30,
+    "first_de": 20,
+    "first_amazon_link": 15,
+    "priority_part": 15,
+    "service_kits": 25,
+    "multipacks": 25,
+    "aftermarket": 25,
+    "original_stihl": 25,
+    "flagged_other_part_numbers": 25
+  },
+  "sample_flag_counts": {
+    "MULTIPACK_LISTING": 67,
+    "OTHER_PART_NUMBERS": 80,
+    "DESCRIPTION_ONLY": 56,
+    "SERVICE_KIT_LISTING_VS_SINGLE_PART": 14
+  },
+  "sample": [
+    {
+      "part_number": "42410074100",
+      "part_name": "Service Kit 36 (Air Filter, Spark Plug NGK CMR6H, Fuel Filter)",
+      "marketplace": "amazon.nl",
+      "asin": "B0FBMFKFCQ",
+      "wave10t_category": "FIRST_BUY_LINK",
+      "release_file": "amazon_owner_release_wave10t1.json",
+      "brand": "Stihl",
+      "original": true,
+      "aftermarket": false,
+      "service_kit": false,
+      "multipack": true,
+      "part_number_source": "DESCRIPTION",
+      "other_part_numbers": [
+        "42419000908"
+      ],
+      "product_type_named": true,
+      "engine_status": "READY_FOR_ACTIVATION",
+      "engine_reasons": [],
+      "flags": [
+        "MULTIPACK_LISTING",
+        "OTHER_PART_NUMBERS:1",
+        "DESCRIPTION_ONLY"
+      ],
+      "qa_strata": [
+        "all_first_buy",
+        "description_only",
+        "multipacks",
+        "flagged_other_part_numbers"
+      ],
+      "risk_score": 265,
+      "title": "Stihl Serviceset 36 voor Stihl BG56, BG 66, BG 86 (-290821925) en SH56, SH 86 (-290657469)",
+      "description_snippet": "Fabrikant ‎Stihl | Onderdeelnummer ‎4241-900-0908-A.H.20 | Afmetingen pakket ‎20,8 x 10,6 x 4,2 cm; 80 g | Modelnummer item ‎42410074100 | Energiebron ‎Fuel_powered | Meegeleverde componenten ‎Bougie, Brandstoffilter, Brandstoffilter., bougie, vliesfilter | Batterijen inbegrepen? ‎Nee | Batterijen v"
+    },
+    {
+      "part_number": "42443500407",
+      "part_name": "Stihl Fuel Tank",
+      "marketplace": "amazon.nl",
+      "asin": "B0HMKB74DQ",
+      "wave10t_category": "FIRST_DE_BUY",
+      "release_file": "amazon_owner_release_wave10t22.json",
+      "brand": "Todikaper",
+      "original": false,
+      "aftermarket": true,
+      "service_kit": false,
+      "multipack": true,
+      "part_number_source": "BULLETS",
+      "other_part_numbers": [
+        "42443510601"
+      ],
+      "product_type_named": true,
+      "engine_status": "READY_FOR_ACTIVATION",
+      "engine_reasons": [],
+      "flags": [
+        "MULTIPACK_LISTING",
+        "OTHER_PART_NUMBERS:1",
+        "DESCRIPTION_ONLY"
+      ],
+      "qa_strata": [
+        "description_only",
+        "first_de",
+        "multipacks",
+        "flagged_other_part_numbers"
+      ],
+      "risk_score": 255,
+      "title": "voor robuuste kunststof fles voor Spiritus modellen SR430 voor",
+      "description_snippet": "Merk ‎Todikaper | Modelnummer ‎OmkJiYN99NtpD97fMQC9 | Kleur ‎Zoals op de afbeelding. | Productafmetingen ‎24 x 15 x 10 cm; 462 g | Fabrikant ‎Todikaper | Modelnummer item ‎ggV0KpNBjpjpOPoLDi7T | ASIN ‎B0HMKB74DQ | Gegarandeerde software-updates tot ‎onbekend | Datum eerste beschikbaarheid 9 november"
+    },
+    {
+      "part_number": "41341410500",
+      "part_name": "Stihl Filter Cover",
+      "marketplace": "amazon.nl",
+      "asin": "B0HR7L65FD",
+      "wave10t_category": "FIRST_DE_BUY",
+      "release_file": "amazon_owner_release_wave10t22.json",
+      "brand": "Nexbrill",
+      "original": false,
+      "aftermarket": true,
+      "service_kit": true,
+      "multipack": false,
+      "part_number_source": "BULLETS",
+      "other_part_numbers": [],
+      "product_type_named": true,
+      "engine_status": "READY_FOR_ACTIVATION",
+      "engine_reasons": [],
+      "flags": [
+        "SERVICE_KIT_LISTING_VS_SINGLE_PART",
+        "DESCRIPTION_ONLY"
+      ],
+      "qa_strata": [
+        "description_only",
+        "first_de",
+        "service_kits"
+      ],
+      "risk_score": 250,
+      "title": "Vervangende luchtfilterafdekking voor FS120 FS200 bosmaaier",
+      "description_snippet": "Merk Nexbrill | Fabrikant Nexbrill | Artikelhoogtepunt Inclusief luchtafdekking, zitting en filter, complete 3-delige set voor onmiddellijke vervangingsbehoeften Inclusief luchtafdekking, zitting en filter, complete 3-delige set voor onmiddellijke vervangingsbehoeften | Merknaam Nexbrill | Modelnumm"
+    },
+    {
+      "part_number": "41371290900",
+      "part_name": "Stihl Gasket",
+      "marketplace": "amazon.nl",
+      "asin": "B07VV42C28",
+      "wave10t_category": "EXTRA_OFFER",
+      "release_file": "amazon_owner_release_wave10t297.json",
+      "brand": "AUMEL",
+      "original": false,
+      "aftermarket": true,
+      "service_kit": true,
+      "multipack": true,
+      "part_number_source": "DESCRIPTION",
+      "other_part_numbers": [
+        "41370201202"
+      ],
+      "product_type_named": true,
+      "engine_status": "READY_FOR_ACTIVATION",
+      "engine_reasons": [],
+      "flags": [
+        "MULTIPACK_LISTING",
+        "OTHER_PART_NUMBERS:1",
+        "DESCRIPTION_ONLY"
+      ],
+      "qa_strata": [
+        "description_only",
+        "service_kits",
+        "multipacks",
+        "flagged_other_part_numbers"
+      ],
+      "risk_score": 240,
+      "title": "34 mm cilinderbout afdichtingsset geschikt voor Stihl FS75 FS80 FS85 FC75 FC85 FH75 FR85 HL75 HL75K HT70 HT75 KA85 KR85 KW85 SP81 SP85 trimmer vervangen # 4137 020 1202.",
+      "description_snippet": "Hoogwaardige producten en uitstekende service, die u kunt verdienen! OEM vervangt voor: 4137 020 1202 4137 129 0900. Voor Stihl FS75 FS80 FS85 FC75 FC85 FH75 FR85 HL75 HL75K HT70 HT75 KA85 KR85 KW85 SP81 SP85 Trimmer Onderdelen Inhoud van de verpakking: 1 x cilinder. 1 x zuiger (34 mm). 2 x zuigerve"
+    },
+    {
+      "part_number": "11401200601",
+      "part_name": "Stihl Carburettor Wte-9A",
+      "marketplace": "amazon.de",
+      "asin": "B0HJCFHKV2",
+      "wave10t_category": "EXTRA_OFFER",
+      "release_file": "amazon_owner_release_wave10t274.json",
+      "brand": "CCXOZSR",
+      "original": false,
+      "aftermarket": true,
+      "service_kit": true,
+      "multipack": true,
+      "part_number_source": "DESCRIPTION",
+      "other_part_numbers": [],
+      "product_type_named": true,
+      "engine_status": "READY_FOR_ACTIVATION",
+      "engine_reasons": [],
+      "flags": [
+        "SERVICE_KIT_LISTING_VS_SINGLE_PART",
+        "MULTIPACK_LISTING",
+        "DESCRIPTION_ONLY"
+      ],
+      "qa_strata": [
+        "description_only",
+        "service_kits",
+        "multipacks"
+      ],
+      "risk_score": 240,
+      "title": "Vergaser-Tuning-Luft-Kraftstofffilter-Dichtungssatz für Stihl MS311",
+      "description_snippet": "Merk CCXOZSR | Productafmetingen 10D x 10B x 10H millimeter | Aantal exemplaren 1.0 stück | Fabrikant CCXOZSR | Aantal artikelen 1 | Merknaam CCXOZSR | Modelnummer CCXOZSR313 | Aantal eenheden 1.0 stück | Fabrikant CCXOZSR | Aantal items 1 | Artikelhoogtepunt Für MS391 MS362 MS 311 391 Kettensäge 11"
+    },
+    {
+      "part_number": "11227909101",
+      "part_name": "Stihl Hand Guard",
+      "marketplace": "amazon.nl",
+      "asin": "B0HRVPY1ZP",
+      "wave10t_category": "FIRST_DE_BUY",
+      "release_file": "amazon_owner_release_wave10t23.json",
+      "brand": "Vectzeta",
+      "original": false,
+      "aftermarket": true,
+      "service_kit": false,
+      "multipack": true,
+      "part_number_source": "BULLETS",
+      "other_part_numbers": [],
+      "product_type_named": true,
+      "engine_status": "READY_FOR_ACTIVATION",
+      "engine_reasons": [],
+      "flags": [
+        "MULTIPACK_LISTING",
+        "DESCRIPTION_ONLY"
+      ],
+      "qa_strata": [
+        "description_only",
+        "first_de",
+        "multipacks"
+      ],
+      "risk_score": 230,
+      "title": "Kettingremhendelband, voor STIHL, 066 MS660 MS650 Kettingzaag",
+      "description_snippet": "ProductomschrijvingVervangende pasvorm Onderdeelnr.:340 340 E 345 345 E 350 350 EPA 353 357 359 Geschikt for Onderdeelnr.: 445, 445E, 445 E II, 450, 450 E, 450 E II, 455 voor RANCHER geschikt for -onderdeel: 537107803 geschikt for -onderdeel: 503736601 503727401 geschikt for -onderdeel: 544097902 54"
+    },
+    {
+      "part_number": "42231901001",
+      "part_name": "Stihl Rope Rotor",
+      "marketplace": "amazon.nl",
+      "asin": "B0897456Q4",
+      "wave10t_category": "FIRST_DE_BUY",
+      "release_file": "amazon_owner_release_wave10t21.json",
+      "brand": "Powerful",
+      "original": false,
+      "aftermarket": true,
+      "service_kit": false,
+      "multipack": true,
+      "part_number_source": "DESCRIPTION",
+      "other_part_numbers": [],
+      "product_type_named": true,
+      "engine_status": "READY_FOR_ACTIVATION",
+      "engine_reasons": [],
+      "flags": [
+        "MULTIPACK_LISTING",
+        "DESCRIPTION_ONLY"
+      ],
+      "qa_strata": [
+        "description_only",
+        "first_de",
+        "multipacks"
+      ],
+      "risk_score": 230,
+      "title": "Krachtige Gereedschappen Recoil Touw Rotor Starter Reparatie Kit Voor Stihl TS410 TS400 Cut Off Saw Pull Pulley",
+      "description_snippet": "Merk ‎Powerful | Modelnummer ‎894256 | Kleur ‎Zwart | Afmetingen pakket ‎16,9 x 13,3 x 2,7 cm; 30 g | Fabrikant ‎Powerful Tools | Fabrikantreferentie ‎894256 | ASIN ‎B0897456Q4 | Gegarandeerde software-updates tot ‎onbekend | Klantenrecensies 3,7 3,7 van 5 sterren (3) 3,7 van 5 sterren | Datum eerst"
+    },
+    {
+      "part_number": "42414001200",
+      "part_name": "Stihl Flywheel",
+      "marketplace": "amazon.de",
+      "asin": "B0HJC1JCKR",
+      "wave10t_category": "FIRST_DE_BUY",
+      "release_file": "amazon_owner_release_wave10t22.json",
+      "brand": "",
+      "original": false,
+      "aftermarket": true,
+      "service_kit": false,
+      "multipack": true,
+      "part_number_source": "DESCRIPTION",
+      "other_part_numbers": [],
+      "product_type_named": true,
+      "engine_status": "READY_FOR_ACTIVATION",
+      "engine_reasons": [],
+      "flags": [
+        "MULTIPACK_LISTING",
+        "DESCRIPTION_ONLY"
+      ],
+      "qa_strata": [
+        "description_only",
+        "first_de",
+        "multipacks"
+      ],
+      "risk_score": 230,
+      "title": "Schwungrad Ersatz für BG56 BG86 SH56 Laubbläser Schwungrad",
+      "description_snippet": "Fabrikant ‎ZAMETTER | Merk ‎ZAMETTER | Model ‎Replacement Flywheel | Itemgewicht ‎289 g | Productafmetingen ‎12,5 x 12,5 x 6 cm; 289 g | Fabrikantreferentie ‎76fDE9122y8yoelphdAy | Onderdeelnummer van fabrikant ‎76fDE9122y8yoelphdAy | Gegarandeerde software-updates tot ‎onbekend | ASIN B0HJC1JCKR | "
+    },
+    {
+      "part_number": "42820071001",
+      "part_name": "Stihl Valve Clearance Setting Kit",
+      "marketplace": "amazon.nl",
+      "asin": "B0HR7CYV1X",
+      "wave10t_category": "FIRST_DE_BUY",
+      "release_file": "amazon_owner_release_wave10t22.json",
+      "brand": "Nexbrill",
+      "original": false,
+      "aftermarket": true,
+      "service_kit": false,
+      "multipack": true,
+      "part_number_source": "DESCRIPTION",
+      "other_part_numbers": [],
+      "product_type_named": true,
+      "engine_status": "READY_FOR_ACTIVATION",
+      "engine_reasons": [],
+      "flags": [
+        "MULTIPACK_LISTING",
+        "DESCRIPTION_ONLY"
+      ],
+      "qa_strata": [
+        "description_only",
+        "first_de",
+        "multipacks"
+      ],
+      "risk_score": 230,
+      "title": "Precisie Valve Clearance Kit voor BR500 tot BR700 Modellen",
+      "description_snippet": "Merk ‎Nexbrill | Modelnummer ‎M7JkFeDDiLolkLBRBnOn | Kleur ‎Zoals getoond | Productafmetingen ‎5 x 3 x 1 cm; 10 g | Fabrikant ‎Nexbrill | Modelnummer item ‎mXvRW4qx8mGg5Crbh5tO | ASIN ‎B0HR7CYV1X | Gegarandeerde software-updates tot ‎onbekend | Datum eerste beschikbaarheid 11 november 2026 | Merk ‎N"
+    },
+    {
+      "part_number": "11231200620",
+      "part_name": "Stihl Carburettor C1Q S92",
+      "marketplace": "amazon.de",
+      "asin": "B0HC2CJDPR",
+      "wave10t_category": "FIRST_DE_BUY",
+      "release_file": "amazon_owner_release_wave10t22.json",
+      "brand": "Lapiglo",
+      "original": false,
+      "aftermarket": true,
+      "service_kit": false,
+      "multipack": true,
+      "part_number_source": "DESCRIPTION",
+      "other_part_numbers": [],
+      "product_type_named": true,
+      "engine_status": "READY_FOR_ACTIVATION",
+      "engine_reasons": [],
+      "flags": [
+        "MULTIPACK_LISTING",
+        "DESCRIPTION_ONLY"
+      ],
+      "qa_strata": [
+        "description_only",
+        "first_de",
+        "multipacks"
+      ],
+      "risk_score": 230,
+      "title": "Vergaser C1Q-S92 für 021 023 025 Säge C1Q-S92 Vergaser f",
+      "description_snippet": "Merk ‎Lapiglo | Modelnummer ‎A2cgvQyhE6yrFRIqBI5C | Kleur ‎Wie abgebildet | Productafmetingen ‎8 x 5 x 4 cm; 103 g | Itemgewicht ‎103 g | Gegarandeerde software-updates tot ‎onbekend | ASIN B0HC2CJDPR | Datum eerste beschikbaarheid 30 juli 2026 | Merk ‎Lapiglo | Modelnummer ‎A2cgvQyhE6yrFRIqBI5C | K"
+    },
+    {
+      "part_number": "42827900301",
+      "part_name": "Stihl Handle",
+      "marketplace": "amazon.de",
+      "asin": "B0H25NZ4LK",
+      "wave10t_category": "FIRST_BUY_LINK",
+      "release_file": "amazon_owner_release_wave10t1.json",
+      "brand": "madoext",
+      "original": false,
+      "aftermarket": true,
+      "service_kit": false,
+      "multipack": false,
+      "part_number_source": "DESCRIPTION",
+      "other_part_numbers": [
+        "42827900303"
+      ],
+      "product_type_named": true,
+      "engine_status": "READY_FOR_ACTIVATION",
+      "engine_reasons": [],
+      "flags": [
+        "OTHER_PART_NUMBERS:1",
+        "DESCRIPTION_ONLY"
+      ],
+      "qa_strata": [
+        "all_first_buy",
+        "description_only",
+        "flagged_other_part_numbers"
+      ],
+      "risk_score": 225,
+      "title": "4282 790 0303 Drosselklappengriff für STIHL BR600 BR700 BR800 BR800X",
+      "description_snippet": "[Ersatzteilnummern]: 4282 790 0301, 4282 790 0303. Es sorgt für eine perfekte Passform und einen nahtlosen Betrieb. Kompatibel mit: Der Drosselklappengriff ist kompatibel mit Stihl BR600 BR700 BR800 BR800X Rucksackgebläse [Funktion] Dieser Drosselklappensteuergriff liefert eine reibungslose, präzise"
+    },
+    {
+      "part_number": "40027102169",
+      "part_name": "Stihl AutoCut C 26-2 Brush Cutter Strimmer Bump Feed Spool Mowing Head 40027102169",
+      "marketplace": "amazon.de",
+      "asin": "B0D8Q6W8G4",
+      "wave10t_category": "PRIORITY_PART",
+      "release_file": "amazon_owner_release_wave10t36.json",
+      "brand": "RUNQIN OUTDOOR",
+      "original": false,
+      "aftermarket": true,
+      "service_kit": false,
+      "multipack": true,
+      "part_number_source": "DESCRIPTION",
+      "other_part_numbers": [
+        "40027102137"
+      ],
+      "product_type_named": true,
+      "engine_status": "READY_FOR_ACTIVATION",
+      "engine_reasons": [],
+      "flags": [
+        "MULTIPACK_LISTING",
+        "OTHER_PART_NUMBERS:1",
+        "DESCRIPTION_ONLY"
+      ],
+      "qa_strata": [
+        "description_only",
+        "priority_part",
+        "multipacks",
+        "flagged_other_part_numbers"
+      ],
+      "risk_score": 225,
+      "title": "Autocut C26-2 Maaikop voor Stihl bosmaaier FS 55RT/56R/70R/74/76/80/85/87/89/90/94/91/111/120/131/240/250/260 4002 710 2137, C 2137 6-2 draden. spoel accessoires, trimmerkop draadkop reserveonderdelen",
+      "description_snippet": "Trimkop geschikt voor Stihl Autocut C26-2 FS 55/56/70/90/94/91/100/111/130/130T/131/240 4002 710 2137 460TC-EM bosmaaier, concave en convexe toevoer bosmaaier kop spoel en automatisch Trimmerkopwissel Kenmerken: Staat: gloednieuw Materiaal: kunststof. Kleur: zoals afgebeeld. Afgebeeld vervangend OEM"
+    },
+    {
+      "part_number": "40027102169",
+      "part_name": "Stihl AutoCut C 26-2 Brush Cutter Strimmer Bump Feed Spool Mowing Head 40027102169",
+      "marketplace": "amazon.de",
+      "asin": "B0FFMVNH4Y",
+      "wave10t_category": "PRIORITY_PART",
+      "release_file": "amazon_owner_release_wave10t33.json",
+      "brand": "ZAMDOE",
+      "original": false,
+      "aftermarket": true,
+      "service_kit": false,
+      "multipack": true,
+      "part_number_source": "DESCRIPTION",
+      "other_part_numbers": [
+        "40027102137"
+      ],
+      "product_type_named": true,
+      "engine_status": "READY_FOR_ACTIVATION",
+      "engine_reasons": [],
+      "flags": [
+        "MULTIPACK_LISTING",
+        "OTHER_PART_NUMBERS:1",
+        "DESCRIPTION_ONLY"
+      ],
+      "qa_strata": [
+        "description_only",
+        "priority_part",
+        "multipacks",
+        "flagged_other_part_numbers"
+      ],
+      "risk_score": 225,
+      "title": "ZAMDOE C26-2 Trimmerkop voor AutoCut C26-2 voor Stihl FS55 FS56 FS70 FS85 FS89 FS90 FS91 FS94 FS90R FS100 FS111 FS120 FS130 FS131 FS240 FS250 FS266 0R FR13. 1 FR 410 FS-KM FS-MM FSA130 bosmaaier",
+      "description_snippet": "Afmetingen pakket ‎5 x 2 x 1 cm; 20 g | Partnummer ‎WA-NL-1520 | Fabrikant ‎ZAMDOE | Modelnummer (item) ‎WA-NL-1520 | ASIN ‎B0FFMVNH4Y | Gegarandeerde software-updates tot ‎onbekend | Datum eerste beschikbaarheid 26 juni 2025 | Plaats op Amazon-bestsellerlijst #222.278 in Tuin, terras & gazon (Top 1"
+    },
+    {
+      "part_number": "42820071029",
+      "part_name": "Stihl Valve Clearance Setting Kit",
+      "marketplace": "amazon.de",
+      "asin": "B0HH977CCG",
+      "wave10t_category": "FIRST_DE_BUY",
+      "release_file": "amazon_owner_release_wave10t22.json",
+      "brand": "FACAIIO",
+      "original": false,
+      "aftermarket": true,
+      "service_kit": true,
+      "multipack": false,
+      "part_number_source": "DESCRIPTION",
+      "other_part_numbers": [],
+      "product_type_named": true,
+      "engine_status": "READY_FOR_ACTIVATION",
+      "engine_reasons": [],
+      "flags": [
+        "DESCRIPTION_ONLY"
+      ],
+      "qa_strata": [
+        "description_only",
+        "first_de",
+        "service_kits"
+      ],
+      "risk_score": 225,
+      "title": "FACAIIO Dichtungssatz für Gebläseventildeckel für Stihl BR500 BR600 BR700",
+      "description_snippet": "Merkmal: *Kompatibilität: Dieses Kit wurde speziell für die Verwendung mit BR600, BR700 und BR500 Rucksackgebläsen entwickelt, was fit und zuverlässige Leistung für Ihre Outdoor-Aufgaben macht. Ersatznummer 4282 007 1029 *Umfassendes Set: Das Paket enthält alle notwendigen Komponenten, um die Funkti"
+    },
+    {
+      "part_number": "11301240800",
+      "part_name": "Air filter fleece",
+      "marketplace": "amazon.de",
+      "asin": "B0CY4P54MF",
+      "wave10t_category": "PRIORITY_PART",
+      "release_file": "amazon_owner_release_wave10t35.json",
+      "brand": "",
+      "original": false,
+      "aftermarket": true,
+      "service_kit": true,
+      "multipack": false,
+      "part_number_source": "DESCRIPTION",
+      "other_part_numbers": [],
+      "product_type_named": true,
+      "engine_status": "READY_FOR_ACTIVATION",
+      "engine_reasons": [],
+      "flags": [
+        "SERVICE_KIT_LISTING_VS_SINGLE_PART",
+        "DESCRIPTION_ONLY"
+      ],
+      "qa_strata": [
+        "description_only",
+        "priority_part",
+        "service_kits"
+      ],
+      "risk_score": 220,
+      "title": "MS170 MS180 C1Q-S57A Carburateur voor Stihl 017 018 MS 170 180 180C MS170 MS180 MS170C MS180C, kettingzaagaccessoires met oliefilter, afdichting, bougie",
+      "description_snippet": "Productkenmerken: Kleur: zoals afgebeeld. Materiaal: kunststof, spons. Producteigenschappen: Carburateur voor Stihl 017 018 MS170 MS180 MS170C MS180C kettingzaag / grasmaaier carburateur vervangen: Zama C1Q-S57A C1Q-S57B C1Q-S57 Carburateur vervanging: 1130 120 060. Luchtfilter vervangen: 1130 124 0"
+    },
+    {
+      "part_number": "11301240800",
+      "part_name": "Air filter fleece",
+      "marketplace": "amazon.de",
+      "asin": "B0FP2M5KDP",
+      "wave10t_category": "PRIORITY_PART",
+      "release_file": "amazon_owner_release_wave10t34.json",
+      "brand": "RUURUU",
+      "original": false,
+      "aftermarket": true,
+      "service_kit": true,
+      "multipack": false,
+      "part_number_source": "DESCRIPTION",
+      "other_part_numbers": [
+        "11144043200"
+      ],
+      "product_type_named": true,
+      "engine_status": "READY_FOR_ACTIVATION",
+      "engine_reasons": [],
+      "flags": [
+        "SERVICE_KIT_LISTING_VS_SINGLE_PART",
+        "OTHER_PART_NUMBERS:1",
+        "DESCRIPTION_ONLY"
+      ],
+      "qa_strata": [
+        "description_only",
+        "priority_part",
+        "service_kits",
+        "flagged_other_part_numbers"
+      ],
+      "risk_score": 220,
+      "title": "Zündspule Magneto Kit für STIHL 015, 015AV, 015L Kettensägen Ersatz 1114-404-3200 11144043200",
+      "description_snippet": "RUURUU 3 Sets Doppelschicht Luftfilter Reparatursatz für Stihl MS180, für MS180C, für MS170, für 018, für 017 Gas Kettensägen ersetzt 11301240800 Stihl-Kompatibilität mit mehreren Modellen: Speziell entwickelt für Kettensägenmodelle, einschließlich MS180, MS180C, MS170, 018, 017. Präziser OEM-Ersatz"
+    },
+    {
+      "part_number": "41800071035",
+      "part_name": "Stihl Set Of Carburettor Parts",
+      "marketplace": "amazon.nl",
+      "asin": "B0HRFB6GHC",
+      "wave10t_category": "EXTRA_OFFER",
+      "release_file": "amazon_owner_release_wave10t279.json",
+      "brand": "Tufgo",
+      "original": false,
+      "aftermarket": true,
+      "service_kit": true,
+      "multipack": true,
+      "part_number_source": "DESCRIPTION",
+      "other_part_numbers": [],
+      "product_type_named": true,
+      "engine_status": "READY_FOR_ACTIVATION",
+      "engine_reasons": [],
+      "flags": [
+        "MULTIPACK_LISTING",
+        "DESCRIPTION_ONLY"
+      ],
+      "qa_strata": [
+        "description_only",
+        "service_kits",
+        "multipacks"
+      ],
+      "risk_score": 215,
+      "title": "9-delige carburateur revisie kit voor HT102 HT132 FS131 Modellen",
+      "description_snippet": "Merk ‎Tufgo | Modelnummer ‎eNI7ndyumuCkIYHsNDgl | Kleur ‎Zoals getoond | Productafmetingen ‎2 x 1 x 1 cm; 10 g | Fabrikant ‎Tufgo | Modelnummer item ‎Wh5UDYhpYEYOzwcmte5w | ASIN ‎B0HRFB6GHC | Gegarandeerde software-updates tot ‎onbekend | Datum eerste beschikbaarheid 12 november 2026 | Merk ‎Tufgo |"
+    },
+    {
+      "part_number": "11240071060",
+      "part_name": "Stihl Set Of Carburettor Parts",
+      "marketplace": "amazon.nl",
+      "asin": "B0DS21LJV1",
+      "wave10t_category": "EXTRA_OFFER",
+      "release_file": "amazon_owner_release_wave10t295.json",
+      "brand": "",
+      "original": false,
+      "aftermarket": true,
+      "service_kit": true,
+      "multipack": true,
+      "part_number_source": "BULLETS",
+      "other_part_numbers": [],
+      "product_type_named": true,
+      "engine_status": "READY_FOR_ACTIVATION",
+      "engine_reasons": [],
+      "flags": [
+        "MULTIPACK_LISTING",
+        "DESCRIPTION_ONLY"
+      ],
+      "qa_strata": [
+        "description_only",
+        "service_kits",
+        "multipacks"
+      ],
+      "risk_score": 215,
+      "title": "SG Store 2Set Carburateur Reparatieset RK-28HS Compatibel met Stihl 088 TS400 TS460 TS510 TS760 Carb Kit Kettingzaag Onderdelen",
+      "description_snippet": "Productbeschrijving Specificaties van het item Hoofdkleur: Zwart, Grijs Hoofdvorm: rond Hoeveelheid: 16 stuks Pakket 2x Pompmembranen 2x Pomp Pakkingen 2x Bruine Vierkante Diafragma's 2x Zwarte Pakkingen"
+    },
+    {
+      "part_number": "41800071015",
+      "part_name": "Stihl Set Of Gaskets",
+      "marketplace": "amazon.de",
+      "asin": "B0HRPV9MQX",
+      "wave10t_category": "EXTRA_OFFER",
+      "release_file": "amazon_owner_release_wave10t278.json",
+      "brand": "HaloModora",
+      "original": false,
+      "aftermarket": true,
+      "service_kit": true,
+      "multipack": true,
+      "part_number_source": "DESCRIPTION",
+      "other_part_numbers": [],
+      "product_type_named": true,
+      "engine_status": "READY_FOR_ACTIVATION",
+      "engine_reasons": [],
+      "flags": [
+        "MULTIPACK_LISTING",
+        "DESCRIPTION_ONLY"
+      ],
+      "qa_strata": [
+        "description_only",
+        "service_kits",
+        "multipacks"
+      ],
+      "risk_score": 215,
+      "title": "Reparaturdichtungssatz für FS90 für fs100 HT130 Grasschneider Reparatur",
+      "description_snippet": "Merk ‎HaloModora | Modelnummer ‎ZeKfaslCvGhUuPKqoJUH | Kleur ‎Silberfarben/Schwarz | Productafmetingen ‎12 x 9 x 1 cm; 25 g | Itemgewicht ‎25 g | Gegarandeerde software-updates tot ‎onbekend | ASIN B0HRPV9MQX | Datum eerste beschikbaarheid 17 november 2026 | Merk ‎HaloModora | Modelnummer ‎ZeKfaslCv"
+    },
+    {
+      "part_number": "11240071060",
+      "part_name": "Stihl Set Of Carburettor Parts",
+      "marketplace": "amazon.de",
+      "asin": "B0DS21LJV1",
+      "wave10t_category": "EXTRA_OFFER",
+      "release_file": "amazon_owner_release_wave10t276.json",
+      "brand": "",
+      "original": false,
+      "aftermarket": true,
+      "service_kit": true,
+      "multipack": true,
+      "part_number_source": "DESCRIPTION",
+      "other_part_numbers": [],
+      "product_type_named": true,
+      "engine_status": "READY_FOR_ACTIVATION",
+      "engine_reasons": [],
+      "flags": [
+        "MULTIPACK_LISTING",
+        "DESCRIPTION_ONLY"
+      ],
+      "qa_strata": [
+        "description_only",
+        "service_kits",
+        "multipacks"
+      ],
+      "risk_score": 215,
+      "title": "SG Store 2 Set Vergaser-Reparatursatz RK-28HS kompatibel mit Stihl 088 TS400 TS460 TS510 TS760 Vergaser-Kit Kettensägen-Teilen",
+      "description_snippet": "Fabrikant ‎SG Store | Onderdeelnummer ‎RK-28HS 1124 007 1060 | Afmetingen pakket ‎11,9 x 7,9 x 0,8 cm; 10 g | Modelnummer (item) ‎HO951W | Batterijen inbegrepen? ‎Nee | Batterijen vereist? ‎Nee | Itemgewicht ‎10 g | Gegarandeerde software-updates tot ‎onbekend | ASIN B0DS21LJV1 | Klantenrecensies 4,"
+    },
+    {
+      "part_number": "11251290500",
+      "part_name": "Stihl Gasket",
+      "marketplace": "amazon.nl",
+      "asin": "B0GW46KWL6",
+      "wave10t_category": "FIRST_DE_BUY",
+      "release_file": "amazon_owner_release_wave10t8.json",
+      "brand": "VGOL",
+      "original": false,
+      "aftermarket": true,
+      "service_kit": true,
+      "multipack": true,
+      "part_number_source": "TITLE",
+      "other_part_numbers": [],
+      "product_type_named": true,
+      "engine_status": "READY_FOR_ACTIVATION",
+      "engine_reasons": [],
+      "flags": [
+        "MULTIPACK_LISTING"
+      ],
+      "qa_strata": [
+        "first_de",
+        "service_kits",
+        "multipacks"
+      ],
+      "risk_score": 205,
+      "title": "VGOL 4 stks Grasmaaier Carburateur Pakkingen 1125-129-0500 Compatibel met Stihl",
+      "description_snippet": "Item Beschrijvingen: -Pakkingset: Inclusief 4 carburateurpakkingen voor betrouwbare afdichting en verbeterde motorprestaties. -Perfecte pasvorm: Ontworpen om 1125-129-0500 te vervangen, compatibel met Stihl carburateurinstallatie. -Duurzaam materiaal: hoogwaardig pakkingmateriaal is bestand tegen br"
+    },
+    {
+      "part_number": "61517042130",
+      "part_name": "Stihl V-Belt",
+      "marketplace": "amazon.nl",
+      "asin": "B082K699G1",
+      "wave10t_category": "FIRST_BUY_LINK",
+      "release_file": "amazon_owner_release_wave10t1.json",
+      "brand": "perfektGarten",
+      "original": false,
+      "aftermarket": true,
+      "service_kit": false,
+      "multipack": true,
+      "part_number_source": "TITLE",
+      "other_part_numbers": [
+        "61517042135"
+      ],
+      "product_type_named": true,
+      "engine_status": "READY_FOR_ACTIVATION",
+      "engine_reasons": [],
+      "flags": [
+        "MULTIPACK_LISTING",
+        "OTHER_PART_NUMBERS:1"
+      ],
+      "qa_strata": [
+        "all_first_buy",
+        "multipacks",
+        "flagged_other_part_numbers"
+      ],
+      "risk_score": 205,
+      "title": "140 CM V-riem Viking MT780, MT790, MT795 / 6151 704 2135/6151 704 2130",
+      "description_snippet": "Merk perfektGarten | Productafmetingen 144,1L x 1,7B centimeter | Riemstijl V-stijl | Compatibele apparaten grasmaaier (Viking MT780, MT790, MT795) | Aantal artikelen 1 | Fabrikant perfektGarten | Aantal verpakkingen 1 | Merknaam perfektGarten | Aantal items 1 | Fabrikant perfektGarten | Aantal verp"
+    },
+    {
+      "part_number": "30050003905",
+      "part_name": "Stihl 30050003905 Chainsaw Guide Bar - Light 01 - 12\" / 30cm, 1.1mm, 3/8\" for Picco Micro Mini 3 & Picco Super 3 Pro Cha",
+      "marketplace": "amazon.de",
+      "asin": "B0F99C8NZG",
+      "wave10t_category": "PRIORITY_PART",
+      "release_file": "amazon_owner_release_wave10t34.json",
+      "brand": "",
+      "original": false,
+      "aftermarket": true,
+      "service_kit": false,
+      "multipack": true,
+      "part_number_source": "BULLETS",
+      "other_part_numbers": [],
+      "product_type_named": true,
+      "engine_status": "READY_FOR_ACTIVATION",
+      "engine_reasons": [],
+      "flags": [
+        "MULTIPACK_LISTING",
+        "DESCRIPTION_ONLY"
+      ],
+      "qa_strata": [
+        "description_only",
+        "priority_part",
+        "multipacks"
+      ],
+      "risk_score": 200,
+      "title": "SAVIOR 2-delige zaagketting van 30 cm met zwaard en zwaardbescherming voor",
+      "description_snippet": "Merk Savior | Type ketting Semi-beitel | Lengte item 40 Centimeter | Kettinglengte 30 cm | Compatibele apparaten Stihl 017, 018, 019T, MS 170, MS 171, MS 180, MS 190T, MS 192T, MS194 T, MSE 170 | Merknaam Savior | Modelnummer Bar + 2 Ketten 30cm 44TG 1,1mm | Aantal verpakkingen 2 | Aantal items 2 | "
+    },
+    {
+      "part_number": "41471410300",
+      "part_name": "Stihl Air Filter",
+      "marketplace": "amazon.nl",
+      "asin": "B07P4MQK83",
+      "wave10t_category": "PRIORITY_PART",
+      "release_file": "amazon_owner_release_wave10t36.json",
+      "brand": "vhbw",
+      "original": false,
+      "aftermarket": true,
+      "service_kit": false,
+      "multipack": true,
+      "part_number_source": "BULLETS",
+      "other_part_numbers": [],
+      "product_type_named": true,
+      "engine_status": "READY_FOR_ACTIVATION",
+      "engine_reasons": [],
+      "flags": [
+        "MULTIPACK_LISTING",
+        "DESCRIPTION_ONLY"
+      ],
+      "qa_strata": [
+        "description_only",
+        "priority_part",
+        "multipacks"
+      ],
+      "risk_score": 200,
+      "title": "vhbw Filter geschikt voor Stihl FR 410 C-E, FR 460 TC-E, FR 460 TC-EFM, FR 460 TC-EM motorzaag, scheidslijper; 8,8 x 7,8 x 2,1 cm luchtfilter.",
+      "description_snippet": "Compatibele, precies passende luchtfilter voor je motorzaag, grasmaaier, motorsenses of je scheidingsslijper. Alleen met een schoon luchtfilter levert je tuingereedschap volledige prestaties. Dankzij de nauwkeurige productie is de filterwisseling met dit reservefilter van vhbw eenvoudig en comfortab"
+    },
+    {
+      "part_number": "41471410300",
+      "part_name": "Stihl Air Filter",
+      "marketplace": "amazon.de",
+      "asin": "B07NY72BN2",
+      "wave10t_category": "PRIORITY_PART",
+      "release_file": "amazon_owner_release_wave10t35.json",
+      "brand": "Vhbw",
+      "original": false,
+      "aftermarket": true,
+      "service_kit": false,
+      "multipack": true,
+      "part_number_source": "BULLETS",
+      "other_part_numbers": [],
+      "product_type_named": true,
+      "engine_status": "READY_FOR_ACTIVATION",
+      "engine_reasons": [],
+      "flags": [
+        "MULTIPACK_LISTING",
+        "DESCRIPTION_ONLY"
+      ],
+      "qa_strata": [
+        "description_only",
+        "priority_part",
+        "multipacks"
+      ],
+      "risk_score": 200,
+      "title": "vhbw Filter compatibel met Stihl FS 410 C-E K, FS 410 C-E KZ, FS 410 C-E L, FS 410 C-EM motorzaag, 8,8 x 7,8 x 2,1 cm - luchtfilter",
+      "description_snippet": "Van het merk Reparieren und austauschen Immer das passende Ersatzteil von vhbw Staubsauger De store bezoeken Werkzeug De store bezoeken Notebook De store bezoeken Smartphone De store bezoeken Haushalt De store bezoeken Reparieren statt wegwerfen Haben Sie ein neues Projekt? Egal ob große Reparatur o"
+    },
+    {
+      "part_number": "41471410300",
+      "part_name": "Stihl Air Filter",
+      "marketplace": "amazon.de",
+      "asin": "B07QRGC4D4",
+      "wave10t_category": "PRIORITY_PART",
+      "release_file": "amazon_owner_release_wave10t35.json",
+      "brand": "Vhbw",
+      "original": false,
+      "aftermarket": true,
+      "service_kit": false,
+      "multipack": true,
+      "part_number_source": "BULLETS",
+      "other_part_numbers": [],
+      "product_type_named": true,
+      "engine_status": "READY_FOR_ACTIVATION",
+      "engine_reasons": [],
+      "flags": [
+        "MULTIPACK_LISTING",
+        "DESCRIPTION_ONLY"
+      ],
+      "qa_strata": [
+        "description_only",
+        "priority_part",
+        "multipacks"
+      ],
+      "risk_score": 200,
+      "title": "vhbw Filter compatibel met Stihl FS 460 C-EM L, FS 460 C-EM LZ, FS 460 C-EM Z, FS 460 RC-EM motorzaag, 8,8 x 7,8 x 2,1 cm - luchtfilter",
+      "description_snippet": "Van het merk Reparieren und austauschen Immer das passende Ersatzteil von vhbw Staubsauger De store bezoeken Werkzeug De store bezoeken Notebook De store bezoeken Smartphone De store bezoeken Haushalt De store bezoeken Reparieren statt wegwerfen Haben Sie ein neues Projekt? Egal ob große Reparatur o"
+    },
+    {
+      "part_number": "41471410300",
+      "part_name": "Stihl Air Filter",
+      "marketplace": "amazon.nl",
+      "asin": "B0HCBWL64L",
+      "wave10t_category": "PRIORITY_PART",
+      "release_file": "amazon_owner_release_wave10t33.json",
+      "brand": "BOLOJAU",
+      "original": false,
+      "aftermarket": true,
+      "service_kit": false,
+      "multipack": true,
+      "part_number_source": "DESCRIPTION",
+      "other_part_numbers": [],
+      "product_type_named": true,
+      "engine_status": "READY_FOR_ACTIVATION",
+      "engine_reasons": [],
+      "flags": [
+        "MULTIPACK_LISTING",
+        "DESCRIPTION_ONLY"
+      ],
+      "qa_strata": [
+        "description_only",
+        "priority_part",
+        "multipacks"
+      ],
+      "risk_score": 200,
+      "title": "FS240 luchtfilter vervanging voor Stihl FS260CE FS360 FS410 FS460",
+      "description_snippet": "Merk BOLOJAU | OEM-onderdeelnummer 4147-141-0300 | Aantal artikelen 1 | Fabrikant BOLOJAU | Artikelhoogtepunt Voor FR410 FR460 FS240R FS240CE FS260CE FS260RC FS360CE FS460CEM FR460TCEM bosmaaier voor code 4147 141 0300 Voor FR410 FR460 FS240R FS240CE FS260CE FS260RC FS360CE FS460CEM FR460TC… Meer be"
+    },
+    {
+      "part_number": "40027102169",
+      "part_name": "Stihl AutoCut C 26-2 Brush Cutter Strimmer Bump Feed Spool Mowing Head 40027102169",
+      "marketplace": "amazon.de",
+      "asin": "B09NVJ7J2X",
+      "wave10t_category": "PRIORITY_PART",
+      "release_file": "amazon_owner_release_wave10t37.json",
+      "brand": "",
+      "original": false,
+      "aftermarket": true,
+      "service_kit": false,
+      "multipack": true,
+      "part_number_source": "DESCRIPTION",
+      "other_part_numbers": [],
+      "product_type_named": true,
+      "engine_status": "READY_FOR_ACTIVATION",
+      "engine_reasons": [],
+      "flags": [
+        "MULTIPACK_LISTING",
+        "DESCRIPTION_ONLY"
+      ],
+      "qa_strata": [
+        "description_only",
+        "priority_part",
+        "multipacks"
+      ],
+      "risk_score": 200,
+      "title": "Vervang de maaikop AutoCut C26-2 Voor Stihl FS55 FS56 FS55RT FS56R FS70 FS70R FS74 FS76 FS80 FS85 FS80R FS90 FS94 FS90R FS94R FS100RX FS110 onderdelen # 4000 2 x 710 cm. 2169",
+      "description_snippet": "Productbeschrijving Ausgezeichnetes Nylonmaterial, geeignete Größe. Langlebiger, hochwertiger und bruchfester für Stihl AutoCut C26-2 PN: 4002 710 2169 Gewindeaufnahme: M10 x 1mm Linke Griffhülse Fassungsvermögen:2,4 mm x 2.5 m 2,4 mm x 2.5 m Mähfaden, für Rasenbesatz, um Bäume, zwischen Sträuchern,"
+    },
+    {
+      "part_number": "11301240800",
+      "part_name": "Air filter fleece",
+      "marketplace": "amazon.de",
+      "asin": "B0HQJ6THYT",
+      "wave10t_category": "PRIORITY_PART",
+      "release_file": "amazon_owner_release_wave10t36.json",
+      "brand": "GKBJHGPAXL",
+      "original": false,
+      "aftermarket": true,
+      "service_kit": false,
+      "multipack": true,
+      "part_number_source": "BULLETS",
+      "other_part_numbers": [],
+      "product_type_named": true,
+      "engine_status": "READY_FOR_ACTIVATION",
+      "engine_reasons": [],
+      "flags": [
+        "MULTIPACK_LISTING",
+        "DESCRIPTION_ONLY"
+      ],
+      "qa_strata": [
+        "description_only",
+        "priority_part",
+        "multipacks"
+      ],
+      "risk_score": 200,
+      "title": "Luftfilter passend for Stihl MS180 MS180C MS170 018 017",
+      "description_snippet": "Lieferumfang: 2 Stück / 3 Stück / 5 Stück / 10 Stück x Doppelschicht-Luftfilter Herkunft: Festlandchina Merkmal: 2-Takt, Einzylinder, Andere Antriebstyp: Benzin/Gas"
+    },
+    {
+      "part_number": "11301240800",
+      "part_name": "Air filter fleece",
+      "marketplace": "amazon.de",
+      "asin": "B07P17GNRW",
+      "wave10t_category": "PRIORITY_PART",
+      "release_file": "amazon_owner_release_wave10t26.json",
+      "brand": "Vhbw",
+      "original": false,
+      "aftermarket": true,
+      "service_kit": true,
+      "multipack": true,
+      "part_number_source": "TITLE",
+      "other_part_numbers": [],
+      "product_type_named": true,
+      "engine_status": "READY_FOR_ACTIVATION",
+      "engine_reasons": [],
+      "flags": [
+        "SERVICE_KIT_LISTING_VS_SINGLE_PART",
+        "MULTIPACK_LISTING"
+      ],
+      "qa_strata": [
+        "priority_part",
+        "service_kits",
+        "multipacks"
+      ],
+      "risk_score": 200,
+      "title": "vhbw Filterset vervanging voor Stihl 1130 124 0800 voor motorzaag, doorslijpmachine, 9,2 x 6,6 x 0,4 cm - luchtfilter",
+      "description_snippet": "vhbw - the clever way. Compatibele luchtfilterset voor je motorzaag, bosmaaier, bosmaaier of je slijpmachine. Alleen met een schoon luchtfilter levert je tuingereedschap volledige prestaties. Dankzij de nauwkeurige productie is de filtervervanging met deze reservefilters van vhbw eenvoudig en comfor"
+    },
+    {
+      "part_number": "41471410300",
+      "part_name": "Stihl Air Filter",
+      "marketplace": "amazon.de",
+      "asin": "B07P4MQK83",
+      "wave10t_category": "PRIORITY_PART",
+      "release_file": "amazon_owner_release_wave10t33.json",
+      "brand": "Vhbw",
+      "original": false,
+      "aftermarket": true,
+      "service_kit": false,
+      "multipack": true,
+      "part_number_source": "DESCRIPTION",
+      "other_part_numbers": [],
+      "product_type_named": true,
+      "engine_status": "READY_FOR_ACTIVATION",
+      "engine_reasons": [],
+      "flags": [
+        "MULTIPACK_LISTING",
+        "DESCRIPTION_ONLY"
+      ],
+      "qa_strata": [
+        "description_only",
+        "priority_part"
+      ],
+      "risk_score": 200,
+      "title": "vhbw Filter compatibel met Stihl FR 410 C-E, FR 460 TC-E, FR 460 TC-EFM, FR 460 TC-EM motorzaag, 8,8 x 7,8 x 2,1 cm - luchtfilter",
+      "description_snippet": "Productkwaliteit Reserveonderdeel | Merk vhbw | Type model Voertuigspecifieke pasvorm | Productafmetingen 8,8L x 7,8B x 2,1H centimeter | Beschikbaarheidsduur reserveonderdelen in de EU 2 Jaren | Merknaam vhbw | Modelnummer VHBW4251476778214 | OEM-equivalent onderdeelnummer 4147 141 0300, 4147141030"
+    },
+    {
+      "part_number": "00003503504",
+      "part_name": "Fuel pickup body",
+      "marketplace": "amazon.de",
+      "asin": "B0DS1TY237",
+      "wave10t_category": "PRIORITY_PART",
+      "release_file": "amazon_owner_release_wave10t35.json",
+      "brand": "",
+      "original": false,
+      "aftermarket": true,
+      "service_kit": false,
+      "multipack": true,
+      "part_number_source": "BULLETS",
+      "other_part_numbers": [],
+      "product_type_named": true,
+      "engine_status": "READY_FOR_ACTIVATION",
+      "engine_reasons": [],
+      "flags": [
+        "MULTIPACK_LISTING",
+        "DESCRIPTION_ONLY"
+      ],
+      "qa_strata": [
+        "description_only",
+        "priority_part"
+      ],
+      "risk_score": 200,
+      "title": "VGOL 1 set van gas-brandstoflijn slang combo kit met brandstoffilter, compatibel met Stihl 028 029 034 036 039 MS290 MS340 MS390 kettingzaag zwart",
+      "description_snippet": "Productbeschrijving Item Specifications Farbe:Schwarz Material:Gummi, Kunststoff Anwendbar:Kettensäge Package 2 x Kraftstoffleitungen 1 X Unterdruckrohr 1 X Rohr 1 X Ölfilter"
+    },
+    {
+      "part_number": "41471410300",
+      "part_name": "Stihl Air Filter",
+      "marketplace": "amazon.nl",
+      "asin": "B07NY6R8RT",
+      "wave10t_category": "PRIORITY_PART",
+      "release_file": "amazon_owner_release_wave10t34.json",
+      "brand": "vhbw",
+      "original": false,
+      "aftermarket": true,
+      "service_kit": false,
+      "multipack": true,
+      "part_number_source": "DESCRIPTION",
+      "other_part_numbers": [],
+      "product_type_named": true,
+      "engine_status": "READY_FOR_ACTIVATION",
+      "engine_reasons": [],
+      "flags": [
+        "MULTIPACK_LISTING",
+        "DESCRIPTION_ONLY"
+      ],
+      "qa_strata": [
+        "description_only",
+        "priority_part"
+      ],
+      "risk_score": 200,
+      "title": "vhbw Filter geschikt voor Stihl FS 410 C-EM K, FS 410 C-EM KZ, FS 410 C-EM L, FS 460 C-EM motorzaag, scheidslijper; 8,8 x 7,8 x 2,1 cm luchtfilter.",
+      "description_snippet": "Productkwaliteit Reserveonderdeel | Merk vhbw | Type model Voertuigspecifieke pasvorm | Productafmetingen 8,8L x 7,8B x 2,1H centimeter | OEM-onderdeelnummer 41471410300, 4147 141 0300 | Aantal artikelen 1 | Aantal verpakkingen 1 | Fabrikant vhbw | Automobiel pasvorm type Voertuigspecifieke pasvorm "
+    },
+    {
+      "part_number": "42371602001",
+      "part_name": "Stihl Clutch",
+      "marketplace": "amazon.de",
+      "asin": "B07RGNJ345",
+      "wave10t_category": "FIRST_DE_BUY",
+      "release_file": "amazon_owner_release_wave10t21.json",
+      "brand": "",
+      "original": false,
+      "aftermarket": true,
+      "service_kit": false,
+      "multipack": false,
+      "part_number_source": "DESCRIPTION",
+      "other_part_numbers": [
+        "42371602000"
+      ],
+      "product_type_named": true,
+      "engine_status": "READY_FOR_ACTIVATION",
+      "engine_reasons": [],
+      "flags": [
+        "OTHER_PART_NUMBERS:1",
+        "DESCRIPTION_ONLY"
+      ],
+      "qa_strata": [
+        "first_de",
+        "flagged_other_part_numbers"
+      ],
+      "risk_score": 195,
+      "title": "Kupplung für Stihl HS81 HS86 HS82 HS87 Heckenschere",
+      "description_snippet": "Merk Cancanle | Kleur Grau | Materiaal Metall | Bladmateriaal Hochgekohlter Stahl | Aantal exemplaren 1.0 stück | Merknaam Cancanle | Modelnummer 4237 160 2001 | Aantal eenheden 1.0 stück | Aantal verpakkingen 1 | Aantal items 1 | Land van herkomst China | Fabrikant Suzhou Cancanle Trading Co., Ltd."
+    },
+    {
+      "part_number": "42381900302",
+      "part_name": "Stihl Starter Cover With Rewind Starter",
+      "marketplace": "amazon.nl",
+      "asin": "B0842V4TJN",
+      "wave10t_category": "FIRST_DE_BUY",
+      "release_file": "amazon_owner_release_wave10t22.json",
+      "brand": "perfektGarten",
+      "original": false,
+      "aftermarket": true,
+      "service_kit": false,
+      "multipack": false,
+      "part_number_source": "DESCRIPTION",
+      "other_part_numbers": [
+        "42381900300"
+      ],
+      "product_type_named": true,
+      "engine_status": "READY_FOR_ACTIVATION",
+      "engine_reasons": [],
+      "flags": [
+        "OTHER_PART_NUMBERS:1",
+        "DESCRIPTION_ONLY"
+      ],
+      "qa_strata": [
+        "first_de",
+        "flagged_other_part_numbers"
+      ],
+      "risk_score": 195,
+      "title": "Trekstarter voor STIHL TS410 TS410Z TS420 TS420Z TS480i TS510i scheidingslijper",
+      "description_snippet": "1 x trekstarter. Geschikt voor: Stihl. TS410, TS410Z, TS420, TS420Z, TS480i, TS510i We raden aan om het uiterlijk van je onderdeel te vergelijken met ons onderdeel voordat je bestelt. 5% van de modellen (oudere modellen) hierboven genoemde gebruikt verschillende startertypes. Vervangt: 42381900300, "
+    },
+    {
+      "part_number": "40087104301",
+      "part_name": "Stihl 40087104301 Line Spool for FSE 52 / FSA 57 (AutoCut 2-2) - 2.0 mm",
+      "marketplace": "amazon.de",
+      "asin": "B0GYXXZTSH",
+      "wave10t_category": "EXTRA_OFFER",
+      "release_file": "amazon_owner_release_wave10t284.json",
+      "brand": "HUAREW",
+      "original": false,
+      "aftermarket": true,
+      "service_kit": false,
+      "multipack": true,
+      "part_number_source": "DESCRIPTION",
+      "other_part_numbers": [
+        "40087102103"
+      ],
+      "product_type_named": true,
+      "engine_status": "READY_FOR_ACTIVATION",
+      "engine_reasons": [],
+      "flags": [
+        "MULTIPACK_LISTING",
+        "OTHER_PART_NUMBERS:1",
+        "DESCRIPTION_ONLY"
+      ],
+      "qa_strata": [
+        "flagged_other_part_numbers"
+      ],
+      "risk_score": 185,
+      "title": "C2-2 vervangende trimkop voor Stihl 40087102103",
+      "description_snippet": "Reservespoel compatibel met Stihl AutoCut maaikop 2-2, voor Stihl FSA 56 trimmer Geschikt voor Stihl bosmaaiers FSA 56, FSE 52 Compatibiliteit: AutoCut 2-2, AutoCut 3-2, FSE 31 Trimmerkop vervangt onderdeelnummer: 4008 710 2103 Spoel vervangt onderdeelnummer: 4008 710 4301 Inhoud levering: 1 x C2-2 "
+    },
+    {
+      "part_number": "11250201215",
+      "part_name": "Stihl Cylinder And Piston 48Mm",
+      "marketplace": "amazon.de",
+      "asin": "B0HQPBJ193",
+      "wave10t_category": "EXTRA_OFFER",
+      "release_file": "amazon_owner_release_wave10t276.json",
+      "brand": "BildeeMait",
+      "original": false,
+      "aftermarket": true,
+      "service_kit": false,
+      "multipack": true,
+      "part_number_source": "DESCRIPTION",
+      "other_part_numbers": [
+        "11250201213"
+      ],
+      "product_type_named": true,
+      "engine_status": "READY_FOR_ACTIVATION",
+      "engine_reasons": [],
+      "flags": [
+        "MULTIPACK_LISTING",
+        "OTHER_PART_NUMBERS:1",
+        "DESCRIPTION_ONLY"
+      ],
+      "qa_strata": [
+        "flagged_other_part_numbers"
+      ],
+      "risk_score": 185,
+      "title": "48mm Zylinder Kolben Satz 034 036 MS360 Kettensäge 48mm Zylinder",
+      "description_snippet": "Merk ‎BildeeMait | Modelnummer ‎j76f8Vhc15LCszIKCokT | Kleur ‎Silber | Productafmetingen ‎13 x 10 x 10 cm; 880 g | Itemgewicht ‎880 g | Gegarandeerde software-updates tot ‎onbekend | ASIN B0HQPBJ193 | Datum eerste beschikbaarheid 6 november 2026 | Merk ‎BildeeMait | Modelnummer ‎j76f8Vhc15LCszIKCokT"
+    },
+    {
+      "part_number": "41284051000",
+      "part_name": "Stihl Spark Plug Boot",
+      "marketplace": "amazon.nl",
+      "asin": "B0DKHG57NV",
+      "wave10t_category": "EXTRA_OFFER",
+      "release_file": "amazon_owner_release_wave10t276.json",
+      "brand": "Create idea",
+      "original": false,
+      "aftermarket": true,
+      "service_kit": false,
+      "multipack": true,
+      "part_number_source": "BULLETS",
+      "other_part_numbers": [
+        "00009970604"
+      ],
+      "product_type_named": true,
+      "engine_status": "READY_FOR_ACTIVATION",
+      "engine_reasons": [],
+      "flags": [
+        "MULTIPACK_LISTING",
+        "OTHER_PART_NUMBERS:1",
+        "DESCRIPTION_ONLY"
+      ],
+      "qa_strata": [
+        "flagged_other_part_numbers"
+      ],
+      "risk_score": 185,
+      "title": "Create idea 2 sets bougiestekkers en veerstekker-afdekkapsets compatibel met Stihl BT120C BT121 grondboren FR350 FR450 FR480 grastrimmers",
+      "description_snippet": "Fabrikant ‎Create idea | Onderdeelnummer ‎440-HO | Afmetingen pakket ‎8 x 8 x 3,3 cm; 30 g | Modelnummer item ‎440-HO | Batterijen vereist? ‎Nee | Fabrikant ‎Create idea | ASIN ‎B0DKHG57NV | Gegarandeerde software-updates tot ‎onbekend | Klantenrecensies 4,7 4,7 van 5 sterren (5) 4,7 van 5 sterren |"
+    },
+    {
+      "part_number": "42323500411",
+      "part_name": "Stihl Fuel Tank",
+      "marketplace": "amazon.de",
+      "asin": "B0HHF8JQKV",
+      "wave10t_category": "EXTRA_OFFER",
+      "release_file": "amazon_owner_release_wave10t278.json",
+      "brand": "Mthxzy",
+      "original": false,
+      "aftermarket": true,
+      "service_kit": false,
+      "multipack": true,
+      "part_number_source": "DESCRIPTION",
+      "other_part_numbers": [
+        "42323500401",
+        "41403510400"
+      ],
+      "product_type_named": true,
+      "engine_status": "READY_FOR_ACTIVATION",
+      "engine_reasons": [],
+      "flags": [
+        "MULTIPACK_LISTING",
+        "OTHER_PART_NUMBERS:2",
+        "DESCRIPTION_ONLY"
+      ],
+      "qa_strata": [
+        "flagged_other_part_numbers"
+      ],
+      "risk_score": 185,
+      "title": "Gaskraftstofftank-Set, Passend für STIHL, FS38 FS45 FS46 FS55",
+      "description_snippet": "Merk Mthxzy | Kleur One Color | Afmetingen van item (L x B x H) 10 x 10 x 10 millimeter | Artikelhoogtepunt FC55 KM55 MM55 4232 350 0411 4232 350 0401 4140 351 0400 | Fabrikant Mthxzy Store | Merknaam Mthxzy | Modelnummer Mthxzy Store | Partnummer Mthxzy Store | Fabrikant Mthxzy Store | Aantal eenhe"
+    },
+    {
+      "part_number": "11271401900",
+      "part_name": "Stihl Carburettor Box Cover",
+      "marketplace": "amazon.nl",
+      "asin": "B0HRNDXYMZ",
+      "wave10t_category": "EXTRA_OFFER",
+      "release_file": "amazon_owner_release_wave10t283.json",
+      "brand": "Rackumic",
+      "original": false,
+      "aftermarket": true,
+      "service_kit": false,
+      "multipack": true,
+      "part_number_source": "DESCRIPTION",
+      "other_part_numbers": [
+        "11271411041"
+      ],
+      "product_type_named": true,
+      "engine_status": "READY_FOR_ACTIVATION",
+      "engine_reasons": [],
+      "flags": [
+        "MULTIPACK_LISTING",
+        "OTHER_PART_NUMBERS:1",
+        "DESCRIPTION_ONLY"
+      ],
+      "qa_strata": [
+        "flagged_other_part_numbers"
+      ],
+      "risk_score": 185,
+      "title": "voor kettingzaag Air Filter Cover Past 029 039 voor m90 MS310 MS390 Saw",
+      "description_snippet": "Merk ‎Rackumic | Modelnummer ‎LQPfDi2hPGkvFdypJshZ | Kleur ‎Zwart | Productafmetingen ‎14 x 13 x 7 cm; 120 g | Fabrikant ‎Rackumic | Modelnummer item ‎zZVOrWn5btTPO7Vqw3E3 | ASIN ‎B0HRNDXYMZ | Gegarandeerde software-updates tot ‎onbekend | Datum eerste beschikbaarheid 13 november 2026 | Merk ‎Rackum"
+    },
+    {
+      "part_number": "42323500411",
+      "part_name": "Stihl Fuel Tank",
+      "marketplace": "amazon.de",
+      "asin": "B0HFWHRJF8",
+      "wave10t_category": "EXTRA_OFFER",
+      "release_file": "amazon_owner_release_wave10t278.json",
+      "brand": "ZAPYVET",
+      "original": false,
+      "aftermarket": true,
+      "service_kit": false,
+      "multipack": true,
+      "part_number_source": "DESCRIPTION",
+      "other_part_numbers": [
+        "42323500401",
+        "41403510400"
+      ],
+      "product_type_named": true,
+      "engine_status": "READY_FOR_ACTIVATION",
+      "engine_reasons": [],
+      "flags": [
+        "MULTIPACK_LISTING",
+        "OTHER_PART_NUMBERS:2",
+        "DESCRIPTION_ONLY"
+      ],
+      "qa_strata": [
+        "flagged_other_part_numbers"
+      ],
+      "risk_score": 185,
+      "title": "Gaskraftstofftank-Set, Passend für STIHL, FS38 FS45 FS46 FS55",
+      "description_snippet": "Merk ZAPYVET | Afmetingen van item (L x B x H) 10 x 10 x 1 millimeter | Artikelhoogtepunt FC55 KM55 MM55 4232 350 0411 4232 350 0401 4140 351 0400 | Fabrikant ZAPYVET Store | Aantal artikelen 1 | Merknaam ZAPYVET | Partnummer ZAPYVET Store | Artikelhoogtepunt FC55 KM55 MM55 4232 350 0411 4232 350 04"
+    },
+    {
+      "part_number": "11201201600",
+      "part_name": "Stihl Air Filter",
+      "marketplace": "amazon.de",
+      "asin": "B0BN3YPPL8",
+      "wave10t_category": "EXTRA_OFFER",
+      "release_file": "amazon_owner_release_wave10t291.json",
+      "brand": "VOANZO",
+      "original": false,
+      "aftermarket": true,
+      "service_kit": false,
+      "multipack": true,
+      "part_number_source": "DESCRIPTION",
+      "other_part_numbers": [
+        "11201240800"
+      ],
+      "product_type_named": true,
+      "engine_status": "READY_FOR_ACTIVATION",
+      "engine_reasons": [],
+      "flags": [
+        "MULTIPACK_LISTING",
+        "OTHER_PART_NUMBERS:1",
+        "DESCRIPTION_ONLY"
+      ],
+      "qa_strata": [
+        "flagged_other_part_numbers"
+      ],
+      "risk_score": 185,
+      "title": "Gasaangedreven kettingzaagdelen carburateur accessoires luchtbrandstoffilter bougie voor STIHL FS 009 010 011 012",
+      "description_snippet": "Beschrijving: Gemaakt van hoogwaardige materialen, zijn ze duurzaam en goed afgewerkt en zijn ze het perfecte alternatief voor het origineel. Eenvoudig te installeren, geen ingewikkelde stappen nodig, bespaart geld en moeite. Specificaties: Compatibiliteit: voor Stihl FS 009 010 011 012 Reserveonder"
+    },
+    {
+      "part_number": "11281400600",
+      "part_name": "Stihl Muffler",
+      "marketplace": "amazon.de",
+      "asin": "B0HQHD2HMJ",
+      "wave10t_category": "EXTRA_OFFER",
+      "release_file": "amazon_owner_release_wave10t282.json",
+      "brand": "Durashmall",
+      "original": false,
+      "aftermarket": true,
+      "service_kit": false,
+      "multipack": true,
+      "part_number_source": "DESCRIPTION",
+      "other_part_numbers": [
+        "11251400612"
+      ],
+      "product_type_named": true,
+      "engine_status": "READY_FOR_ACTIVATION",
+      "engine_reasons": [],
+      "flags": [
+        "MULTIPACK_LISTING",
+        "OTHER_PART_NUMBERS:1",
+        "DESCRIPTION_ONLY"
+      ],
+      "qa_strata": [
+        "flagged_other_part_numbers"
+      ],
+      "risk_score": 185,
+      "title": "Zweitakt Auspuff 044 046 MS440 MS460 Komplettset Zweitakt Auspuff(muffler set)",
+      "description_snippet": "Merk Durashmall | Afmetingen van item (L x B x H) 10 x 10 x 8 centimeter | Gewicht van item 323 Gram | Fabrikant Durashmall | Automobiel pasvorm type Universele pasvorm | Merknaam Durashmall | Partnummer MW41LI5IOKOU0CSLZGAQYMUD2Y | Fabrikant Durashmall | Land van herkomst China | Inbegrepen compone"
+    },
+    {
+      "part_number": "41376400100",
+      "part_name": "Stihl Gear Head",
+      "marketplace": "amazon.de",
+      "asin": "B0BLNRGHY7",
+      "wave10t_category": "EXTRA_OFFER",
+      "release_file": "amazon_owner_release_wave10t293.json",
+      "brand": "perfektGarten",
+      "original": false,
+      "aftermarket": true,
+      "service_kit": false,
+      "multipack": true,
+      "part_number_source": "DESCRIPTION",
+      "other_part_numbers": [
+        "41306400100"
+      ],
+      "product_type_named": true,
+      "engine_status": "READY_FOR_ACTIVATION",
+      "engine_reasons": [],
+      "flags": [
+        "MULTIPACK_LISTING",
+        "OTHER_PART_NUMBERS:1",
+        "DESCRIPTION_ONLY"
+      ],
+      "qa_strata": [
+        "flagged_other_part_numbers"
+      ],
+      "risk_score": 185,
+      "title": "Transmissie compatibel met Stihl FR 85 220 350 450 480 FT 100 FS25-4 bosmaaier 41306400100",
+      "description_snippet": "1 x Sensenopzetstuk voor aandrijving. - Voor bosmaaier met 25,5 mm golfbuis, - As: 5 x 5 mm (vierkantas), - Schroefdraad: M10 x 1,00 (linkse schroefdraad). Compatibel met: Stijl: FS36, FS40, FS44, FS55, FS72, FS74, FS75, FS76, FS80, FS80R, FS83, FS83T, FS85, FS85R, FS85T, FS85RX, FS87, FS87R, FS90R,"
+    },
+    {
+      "part_number": "42411200607",
+      "part_name": "Stihl Carburettor C1M-S203A",
+      "marketplace": "amazon.nl",
+      "asin": "B0HPTYRVYZ",
+      "wave10t_category": "EXTRA_OFFER",
+      "release_file": "amazon_owner_release_wave10t277.json",
+      "brand": "PureBowlic",
+      "original": false,
+      "aftermarket": true,
+      "service_kit": false,
+      "multipack": true,
+      "part_number_source": "DESCRIPTION",
+      "other_part_numbers": [
+        "42411200616"
+      ],
+      "product_type_named": true,
+      "engine_status": "READY_FOR_ACTIVATION",
+      "engine_reasons": [],
+      "flags": [
+        "MULTIPACK_LISTING",
+        "OTHER_PART_NUMBERS:1",
+        "DESCRIPTION_ONLY"
+      ],
+      "qa_strata": [
+        "flagged_other_part_numbers"
+      ],
+      "risk_score": 185,
+      "title": "Carburateur Kit voor SH56 SH86 Blowers C1M-S261B Vervanging",
+      "description_snippet": "Merk ‎PureBowlic | Modelnummer ‎1dUxoxBAc1eeGSCBHuJe | Kleur ‎Kleurrijk | Productafmetingen ‎15 x 10 x 4 cm; 240 g | Fabrikant ‎PureBowlic | Modelnummer item ‎ZRDg2MvayDi9cj4BMBmv | ASIN ‎B0HPTYRVYZ | Gegarandeerde software-updates tot ‎onbekend | Datum eerste beschikbaarheid 1 november 2026 | Merk "
+    },
+    {
+      "part_number": "63097020102",
+      "part_name": "Stihl Blade",
+      "marketplace": "amazon.nl",
+      "asin": "B09HSCW9K1",
+      "wave10t_category": "EXTRA_OFFER",
+      "release_file": "amazon_owner_release_wave10t275.json",
+      "brand": "perfektGarten",
+      "original": false,
+      "aftermarket": true,
+      "service_kit": false,
+      "multipack": true,
+      "part_number_source": "BULLETS",
+      "other_part_numbers": [
+        "63097020100",
+        "63097020101",
+        "69097020100",
+        "69097020101"
+      ],
+      "product_type_named": true,
+      "engine_status": "READY_FOR_ACTIVATION",
+      "engine_reasons": [],
+      "flags": [
+        "MULTIPACK_LISTING",
+        "OTHER_PART_NUMBERS:4",
+        "DESCRIPTION_ONLY"
+      ],
+      "qa_strata": [
+        "flagged_other_part_numbers"
+      ],
+      "risk_score": 185,
+      "title": "2 x 28 cm grasmaaiermessen, compatibel met Stihl iMOW RMI 632 632C 632P 632PC",
+      "description_snippet": "Fabrikant ‎perfektGarten | Stopgezet door fabrikant ‎Nee | Batterijen inbegrepen? ‎Nee | Batterijen vereist? ‎Nee | Fabrikant ‎perfektGarten | ASIN ‎B09HSCW9K1 | Gegarandeerde software-updates tot ‎onbekend | Klantenrecensies 4,2 4,2 van 5 sterren (49) 4,2 van 5 sterren | Plaats in bestsellerlijst #"
+    },
+    {
+      "part_number": "00003500525",
+      "part_name": "FS87, FS87R, FS90 Fuel Tank Cap",
+      "marketplace": "amazon.de",
+      "asin": "B08F2C1XRX",
+      "wave10t_category": "EXTRA_OFFER",
+      "release_file": "amazon_owner_release_wave10t296.json",
+      "brand": "Poweka",
+      "original": false,
+      "aftermarket": true,
+      "service_kit": false,
+      "multipack": true,
+      "part_number_source": "DESCRIPTION",
+      "other_part_numbers": [
+        "00003500526"
+      ],
+      "product_type_named": true,
+      "engine_status": "READY_FOR_ACTIVATION",
+      "engine_reasons": [],
+      "flags": [
+        "MULTIPACK_LISTING",
+        "OTHER_PART_NUMBERS:1",
+        "DESCRIPTION_ONLY"
+      ],
+      "qa_strata": [
+        "flagged_other_part_numbers"
+      ],
+      "risk_score": 185,
+      "title": "Vervangende benzine- en olietankdop compatibel met STIHL MS210 MS230",
+      "description_snippet": "Productbeschrijving Vervangende benzine- en olietankdeksel voor Stihl kettingzagen. Deze set van 2 tankdeksels (benzine + olie) is speciaal ontwikkeld om defecte of verloren originele onderdelen te vervangen. Het zorgt voor een dichte sluiting en een betrouwbare afdichting van je brandstof- en oliet"
+    },
+    {
+      "part_number": "11281400600",
+      "part_name": "Stihl Muffler",
+      "marketplace": "amazon.de",
+      "asin": "B0HRJDC939",
+      "wave10t_category": "EXTRA_OFFER",
+      "release_file": "amazon_owner_release_wave10t282.json",
+      "brand": "Rackumic",
+      "original": false,
+      "aftermarket": true,
+      "service_kit": false,
+      "multipack": true,
+      "part_number_source": "DESCRIPTION",
+      "other_part_numbers": [
+        "11251400612"
+      ],
+      "product_type_named": true,
+      "engine_status": "READY_FOR_ACTIVATION",
+      "engine_reasons": [],
+      "flags": [
+        "MULTIPACK_LISTING",
+        "OTHER_PART_NUMBERS:1",
+        "DESCRIPTION_ONLY"
+      ],
+      "qa_strata": [
+        "flagged_other_part_numbers"
+      ],
+      "risk_score": 185,
+      "title": "Auspufftopf 044 046 MS440 MS460 Zweifach Auspufftopf 044 046(muffler)",
+      "description_snippet": "Fabrikant ‎Rackumic | Merk ‎Rackumic | Itemgewicht ‎300 g | Productafmetingen ‎10 x 10 x 8 cm; 300 g | Modelnummer (item) ‎SAK0J2Y3GSBL7539I7QWQHS35Z | Onderdeelnummer van fabrikant ‎SAK0J2Y3GSBL7539I7QWQHS35Z | Gegarandeerde software-updates tot ‎onbekend | ASIN B0HRJDC939 | Datum eerste beschikbaa"
+    },
+    {
+      "part_number": "11256402004",
+      "part_name": "Stihl Chain Sprocket 3/8\" 7T",
+      "marketplace": "amazon.nl",
+      "asin": "B07Y9QY7BP",
+      "wave10t_category": "EXTRA_OFFER",
+      "release_file": "amazon_owner_release_wave10t275.json",
+      "brand": "Adefol",
+      "original": false,
+      "aftermarket": true,
+      "service_kit": false,
+      "multipack": true,
+      "part_number_source": "DESCRIPTION",
+      "other_part_numbers": [
+        "11251602002",
+        "11256402000"
+      ],
+      "product_type_named": true,
+      "engine_status": "READY_FOR_ACTIVATION",
+      "engine_reasons": [],
+      "flags": [
+        "MULTIPACK_LISTING",
+        "OTHER_PART_NUMBERS:2",
+        "DESCRIPTION_ONLY"
+      ],
+      "qa_strata": [
+        "flagged_other_part_numbers"
+      ],
+      "risk_score": 185,
+      "title": "7-tanden tandwiel en koppelingstrommel voor Stihl MS310 MS390 029 039, ADEFOL 3/8\" tandwiel + koppelingsassemblage + tandwiellager + E-clip + ring + bougie + wormwiel reserveonderdelen kit",
+      "description_snippet": "Fabrikant ‎Adefol | Afmetingen pakket ‎15,24 x 10,16 x 3,05 cm; 362,87 g | Energiebron ‎handleiding | Aantal items in pakket ‎1 | Batterijen inbegrepen? ‎Nee | Batterijen vereist? ‎Nee | Gewicht ‎12,8 Ons | Fabrikant ‎Adefol | ASIN ‎B07Y9QY7BP | Gegarandeerde software-updates tot ‎onbekend | Klanten"
+    },
+    {
+      "part_number": "41286400101",
+      "part_name": "Stihl Gear Head",
+      "marketplace": "amazon.nl",
+      "asin": "B0BLSXPQWL",
+      "wave10t_category": "EXTRA_OFFER",
+      "release_file": "amazon_owner_release_wave10t294.json",
+      "brand": "perfektGarten",
+      "original": false,
+      "aftermarket": true,
+      "service_kit": false,
+      "multipack": true,
+      "part_number_source": "DESCRIPTION",
+      "other_part_numbers": [
+        "41286400125"
+      ],
+      "product_type_named": true,
+      "engine_status": "READY_FOR_ACTIVATION",
+      "engine_reasons": [],
+      "flags": [
+        "MULTIPACK_LISTING",
+        "OTHER_PART_NUMBERS:1",
+        "DESCRIPTION_ONLY"
+      ],
+      "qa_strata": [
+        "flagged_other_part_numbers"
+      ],
+      "risk_score": 185,
+      "title": "Transmissie compatibel met Stihl FS 310 350 380 400 450 480 motormaaier 4128 640 0125",
+      "description_snippet": "1 x tandwielopzetstuk - voor bosmaaier met 28 mm schachtbuis, - As: 6 x 6 mm (vierkantgolf), - Schroefdraad: M12 x 1,50 (linkse schroefdraad) Compatibel met: Stijl: FS160, FS180, FS220, FS220K, FS280, FS280K, FS290, FS300, FS310, FS350, FS380, FS400, FS450, FS480 Vervangt: 4128 640 0101, 4128 640 01"
+    },
+    {
+      "part_number": "11231418600",
+      "part_name": "Stihl Impulse Hose",
+      "marketplace": "amazon.de",
+      "asin": "B07G9T5MRT",
+      "wave10t_category": "EXTRA_OFFER",
+      "release_file": "amazon_owner_release_wave10t276.json",
+      "brand": "Haishine",
+      "original": false,
+      "aftermarket": true,
+      "service_kit": true,
+      "multipack": false,
+      "part_number_source": "BULLETS",
+      "other_part_numbers": [
+        "11233587701"
+      ],
+      "product_type_named": true,
+      "engine_status": "READY_FOR_ACTIVATION",
+      "engine_reasons": [],
+      "flags": [
+        "SERVICE_KIT_LISTING_VS_SINGLE_PART",
+        "OTHER_PART_NUMBERS:1",
+        "DESCRIPTION_ONLY"
+      ],
+      "qa_strata": [
+        "service_kits"
+      ],
+      "risk_score": 180,
+      "title": "Brandstofslang set voor Stihl MS250 MS230 MS210 025 023 021 kettingzaag",
+      "description_snippet": "Merk Haishine | Materiaal Rubber | Kleur Zwart | Nominale wanddikte 1 stuks | Buitendiameter 3,18 Millimeter | UPC 712804506007 | Fabrikant Haishine | Aantal verpakkingen 1 | Setnaam Brandstofimpuls-slangfilterset | Artikelhoogtepunt Haishine 1123 358 7701 Brandstofimpulsslang, filterset, met brands"
+    },
+    {
+      "part_number": "11210071043",
+      "part_name": "Stihl Conversion Kit Oil Pump, Adjustable",
+      "marketplace": "amazon.nl",
+      "asin": "B0GNCKL26H",
+      "wave10t_category": "FIRST_DE_BUY",
+      "release_file": "amazon_owner_release_wave10t14.json",
+      "brand": "DGWMLSDPP",
+      "original": false,
+      "aftermarket": true,
+      "service_kit": false,
+      "multipack": true,
+      "part_number_source": "TITLE",
+      "other_part_numbers": [
+        "11411602902"
+      ],
+      "product_type_named": true,
+      "engine_status": "READY_FOR_ACTIVATION",
+      "engine_reasons": [],
+      "flags": [
+        "MULTIPACK_LISTING",
+        "OTHER_PART_NUMBERS:1"
+      ],
+      "qa_strata": [
+        "first_de"
+      ],
+      "risk_score": 175,
+      "title": "11411602902 A 1121 007 1043 Clutch Drum Oil Rim Sprocket Kits Fit For Stihl MS260 MS270 MS280 MS261 MS271 MS291 Chainsaw",
+      "description_snippet": "Engine Type: 2-Stroke Origin : Mainland China Package inclued: 1 x Clutch Assy, 1 x Clutch Drum, 2 x Rim Sprocket, 1 x Clutch Washer,1 x Needle Bearing, 1 x E-clip,1 x Worm Gear,1 x Oil ."
+    },
+    {
+      "part_number": "94900007850",
+      "part_name": "Stihl Narrow V-Belt 9.7X850",
+      "marketplace": "amazon.nl",
+      "asin": "B00D9THW28",
+      "wave10t_category": "FIRST_DE_BUY",
+      "release_file": "amazon_owner_release_wave10t2.json",
+      "brand": "Silver Streak",
+      "original": false,
+      "aftermarket": true,
+      "service_kit": false,
+      "multipack": true,
+      "part_number_source": "TITLE",
+      "other_part_numbers": [
+        "94900007840"
+      ],
+      "product_type_named": true,
+      "engine_status": "READY_FOR_ACTIVATION",
+      "engine_reasons": [],
+      "flags": [
+        "MULTIPACK_LISTING",
+        "OTHER_PART_NUMBERS:1"
+      ],
+      "qa_strata": [
+        "first_de"
+      ],
+      "risk_score": 175,
+      "title": "Silver Streak # 265672 Oem Spec Riem voor STIHL 9490 000 7850, STIHL 9490 000 7840STIHL 9490 0",
+      "description_snippet": "Merk Silver Streak | Fabrikant Silver Streak | UPC 034888106813 | Merknaam Silver Streak | Fabrikant Silver Streak | UPC 034888106813 | Onderdeelnummer 265672 | ASIN B00D9THW28 | Productafmetingen ‏ : ‎ 12,7 x 12,7 x 60,96 cm; 45,36 g | Datum eerste beschikbaarheid ‏ : ‎ 15 januari 2020 | Fabrikant "
+    },
+    {
+      "part_number": "11400302009",
+      "part_name": "Stihl Piston 47Mm",
+      "marketplace": "amazon.de",
+      "asin": "B09Z8X2TRS",
+      "wave10t_category": "FIRST_DE_BUY",
+      "release_file": "amazon_owner_release_wave10t9.json",
+      "brand": "Luxuypon",
+      "original": false,
+      "aftermarket": true,
+      "service_kit": false,
+      "multipack": true,
+      "part_number_source": "TITLE",
+      "other_part_numbers": [
+        "11400302002"
+      ],
+      "product_type_named": true,
+      "engine_status": "READY_FOR_ACTIVATION",
+      "engine_reasons": [],
+      "flags": [
+        "MULTIPACK_LISTING",
+        "OTHER_PART_NUMBERS:1"
+      ],
+      "qa_strata": [
+        "first_de"
+      ],
+      "risk_score": 175,
+      "title": "47 mm Kolbenring-Öldichtungslagersatz für Stihl MS311 MS 311 Kettensäge, Ersatzteil, 1140 030 2002 1140 030 2009",
+      "description_snippet": "Passend für Stihl MS311 Kettensäge. Ersatzteilnummer für: 1140 030 2002, 1140 030 2009. Lieferumfang: 1 x Kolben, 1 x Stift, 2 x Ring, 2 x Sicherungsring, 1 x Nadellager, 1 x Öldichtung."
+    },
+    {
+      "part_number": "40027139608",
+      "part_name": "Stihl Top",
+      "marketplace": "amazon.nl",
+      "asin": "B0DVZM8186",
+      "wave10t_category": "FIRST_DE_BUY",
+      "release_file": "amazon_owner_release_wave10t3.json",
+      "brand": "C·T·S",
+      "original": false,
+      "aftermarket": true,
+      "service_kit": false,
+      "multipack": true,
+      "part_number_source": "TITLE",
+      "other_part_numbers": [
+        "40027102108",
+        "40027102191"
+      ],
+      "product_type_named": true,
+      "engine_status": "READY_FOR_ACTIVATION",
+      "engine_reasons": [],
+      "flags": [
+        "MULTIPACK_LISTING",
+        "OTHER_PART_NUMBERS:2"
+      ],
+      "qa_strata": [
+        "first_de"
+      ],
+      "risk_score": 175,
+      "title": "C·T·S Trimmer Hoofd Voor Stihl FS44 FS55 FS70 FS80 FS83 FS85 FS90 FS100 FS120 FS130 FS200 FS250 KM55 KM56 KM85 KM90 KM110 KM130 Vervangt Stihl 4002-710-2108 4002-710-2191 4002-713-9608",
+      "description_snippet": "Fabrikant ‎C·T·S | Fabrikantreferentie ‎TH-005 | Afmetingen pakket ‎15 x 15 x 4 cm; 440 g | ASIN ‎B0DVZM8186 | Gegarandeerde software-updates tot ‎onbekend | Fabrikant ‎C·T·S | Fabrikantreferentie ‎TH-005 | Afmetingen pakket ‎15 x 15 x 4 cm; 440 g | ASIN ‎B0DVZM8186 | Gegarandeerde software-updates "
+    },
+    {
+      "part_number": "11400302009",
+      "part_name": "Stihl Piston 47Mm",
+      "marketplace": "amazon.de",
+      "asin": "B0GHVNL8HV",
+      "wave10t_category": "FIRST_DE_BUY",
+      "release_file": "amazon_owner_release_wave10t7.json",
+      "brand": "GTWSQQ",
+      "original": false,
+      "aftermarket": true,
+      "service_kit": false,
+      "multipack": true,
+      "part_number_source": "TITLE",
+      "other_part_numbers": [
+        "11400302002"
+      ],
+      "product_type_named": true,
+      "engine_status": "READY_FOR_ACTIVATION",
+      "engine_reasons": [],
+      "flags": [
+        "MULTIPACK_LISTING",
+        "OTHER_PART_NUMBERS:1"
+      ],
+      "qa_strata": [
+        "first_de"
+      ],
+      "risk_score": 175,
+      "title": "47 mm Kolbenring-Öldichtungs-Lagersatz for S=tihl MS311 MS 311 Kettensägen-Ersatzteil 1140 030 2002 1140 030 2009",
+      "description_snippet": "Ersetzen Sie OEM for 1140 030 2002, 1140 030 2009. Lieferumfang: 1 x Kolben, 1 x Stift, 2 x Ring, 2 x Sicherungsring, 1 x Nadellager, 1 x Öldichtung. Merkmal: 2-Takt. Premium-Materialien: Kolbensatz für Kettensägen-Kettensägenteile bestehen aus echten, reinen Premium-Materialien und wurden ordnungsg"
+    },
+    {
+      "part_number": "11414004738",
+      "part_name": "Stihl Control Unit",
+      "marketplace": "amazon.nl",
+      "asin": "B08JLN7YKV",
+      "wave10t_category": "FIRST_AMAZON_LINK",
+      "release_file": "amazon_owner_release_wave10t24.json",
+      "brand": "ICOOYO",
+      "original": false,
+      "aftermarket": true,
+      "service_kit": false,
+      "multipack": false,
+      "part_number_source": "BULLETS",
+      "other_part_numbers": [
+        "11414001302",
+        "11414004701",
+        "11414004702",
+        "11414004731",
+        "11414001304"
+      ],
+      "product_type_named": true,
+      "engine_status": "READY_FOR_ACTIVATION",
+      "engine_reasons": [],
+      "flags": [
+        "OTHER_PART_NUMBERS:5",
+        "DESCRIPTION_ONLY"
+      ],
+      "qa_strata": [
+        "first_amazon_link"
+      ],
+      "risk_score": 175,
+      "title": "1141 400 1302 Bobine Voor Stihl MS261 MS261C MS261CBE MS261CQ MS261CQZ MS261VW MS261VWZ MS261Z Kettingzaag",
+      "description_snippet": "Bobine voor kettingzaag Stihl MS261 MS261C MS261CBE MS261CQ MS261CQZ MS261VW MS261VWZ MS261Z 1141 400 1302 Hoogwaardige bobine voor Stihl kettingzaag MPN 1141 400 1302. Let op: Deze haspel is een oudere versie met Non-Mtronic en een enkele mannelijke lus. Het is niet compatibel met Stihl MS261C-M, S"
+    },
+    {
+      "part_number": "11410292302",
+      "part_name": "Stihl Cylinder Gasket",
+      "marketplace": "amazon.nl",
+      "asin": "B0D11BV3D7",
+      "wave10t_category": "PRIORITY_PART",
+      "release_file": "amazon_owner_release_wave10t32.json",
+      "brand": "Manoud",
+      "original": false,
+      "aftermarket": true,
+      "service_kit": true,
+      "multipack": true,
+      "part_number_source": "TITLE",
+      "other_part_numbers": [],
+      "product_type_named": true,
+      "engine_status": "READY_FOR_ACTIVATION",
+      "engine_reasons": [],
+      "flags": [
+        "MULTIPACK_LISTING"
+      ],
+      "qa_strata": [
+        "service_kits"
+      ],
+      "risk_score": 175,
+      "title": "Cilinder Uitlaatpakking Set for Stihl MS261C MS 261 MS261 Kettingzaag 11410292302 1141 029 2302 Vervangende Onderdelen",
+      "description_snippet": "PRODUCT BESCHRIJVING Pakkingset Past voor Stihl MS261, MS261C Kettingzaag: Vervang onderdeel # voor 11410292302, 1141 029 2302 U ontvangt: 5 x cilinderpakking, 5 x pakking."
+    },
+    {
+      "part_number": "11480302015",
+      "part_name": "Stihl 11480302015 Piston � 39 mm",
+      "marketplace": "amazon.de",
+      "asin": "B0HQ73YDMK",
+      "wave10t_category": "FIRST_DE_BUY",
+      "release_file": "amazon_owner_release_wave10t22.json",
+      "brand": "LXJBJHGLZLD",
+      "original": false,
+      "aftermarket": true,
+      "service_kit": false,
+      "multipack": false,
+      "part_number_source": "BULLETS",
+      "other_part_numbers": [],
+      "product_type_named": true,
+      "engine_status": "READY_FOR_ACTIVATION",
+      "engine_reasons": [],
+      "flags": [
+        "DESCRIPTION_ONLY"
+      ],
+      "qa_strata": [
+        "first_de"
+      ],
+      "risk_score": 170,
+      "title": "MS182 39 Mm Kolbenringsatz Passend for Stihl MS182C",
+      "description_snippet": "Herkunft: Festlandchina Verpackungsmenge: 1/2/5 Set"
+    },
+    {
+      "part_number": "11480302015",
+      "part_name": "Stihl 11480302015 Piston � 39 mm",
+      "marketplace": "amazon.de",
+      "asin": "B0HQ7DPFGX",
+      "wave10t_category": "FIRST_DE_BUY",
+      "release_file": "amazon_owner_release_wave10t22.json",
+      "brand": "LXJBJHGLZLD",
+      "original": false,
+      "aftermarket": true,
+      "service_kit": false,
+      "multipack": false,
+      "part_number_source": "BULLETS",
+      "other_part_numbers": [],
+      "product_type_named": true,
+      "engine_status": "READY_FOR_ACTIVATION",
+      "engine_reasons": [],
+      "flags": [
+        "DESCRIPTION_ONLY"
+      ],
+      "qa_strata": [
+        "first_de"
+      ],
+      "risk_score": 170,
+      "title": "MS182 39 Mm Kolbenringsatz Passend for Stihl MS182C",
+      "description_snippet": "Herkunft: Festlandchina Verpackungsmenge: 1/2/5 Set"
+    },
+    {
+      "part_number": "42820071029",
+      "part_name": "Stihl Valve Clearance Setting Kit",
+      "marketplace": "amazon.de",
+      "asin": "B0HJQCJ8DB",
+      "wave10t_category": "FIRST_DE_BUY",
+      "release_file": "amazon_owner_release_wave10t22.json",
+      "brand": "UTTASU",
+      "original": false,
+      "aftermarket": true,
+      "service_kit": false,
+      "multipack": false,
+      "part_number_source": "BULLETS",
+      "other_part_numbers": [],
+      "product_type_named": true,
+      "engine_status": "READY_FOR_ACTIVATION",
+      "engine_reasons": [],
+      "flags": [
+        "DESCRIPTION_ONLY"
+      ],
+      "qa_strata": [
+        "first_de"
+      ],
+      "risk_score": 170,
+      "title": "Ventildeckeldichtung Satz für Stihl BR600 BR700 BR500",
+      "description_snippet": "Eigenschaften: *Umfassendes Set: Das Paket enthält alle notwendigen Komponenten, um die Funktionalität Ihres Gebläses zu verbessern und Ihnen alles zu bieten, was für eine effiziente Funktion direkt nach dem Auspacken er derlich ist. *Einfache Montage: Dieses Sets wurde für eine einfache Einrichtung"
+    },
+    {
+      "part_number": "30030006113",
+      "part_name": "16\" - Guide Bar 3/8\" - 063\" - 3003 000 6113 - (D025)",
+      "marketplace": "amazon.nl",
+      "asin": "B01AAWVNA8",
+      "wave10t_category": "FIRST_DE_BUY",
+      "release_file": "amazon_owner_release_wave10t21.json",
+      "brand": "tallox",
+      "original": false,
+      "aftermarket": true,
+      "service_kit": false,
+      "multipack": false,
+      "part_number_source": "DESCRIPTION",
+      "other_part_numbers": [],
+      "product_type_named": true,
+      "engine_status": "READY_FOR_ACTIVATION",
+      "engine_reasons": [],
+      "flags": [
+        "DESCRIPTION_ONLY"
+      ],
+      "qa_strata": [
+        "first_de"
+      ],
+      "risk_score": 170,
+      "title": "3 tallox zaagkettingen 3/8\" pitch .063\"/1,6 mm Gauge 60 Links 16\" 40 cm past op Stihl Kettingzagen",
+      "description_snippet": "Merk tallox | Type ketting Volledige beitel | Gauge 0.063 | Lengte item 16 Inch | Kettinglengte 16 Inches | Compatibele apparaten Stihl kettingzagen | Aandrijfkettingaantal 60 | Aantal verpakkingen 3 | Aantal artikelen 3 | Fabrikant tallox | Merknaam tallox | Modelnummer 3003-000-6113 | Aantal verpa"
+    },
+    {
+      "part_number": "11250302001",
+      "part_name": "Stihl Piston 48Mm",
+      "marketplace": "amazon.de",
+      "asin": "B0F24T978J",
+      "wave10t_category": "EXTRA_OFFER",
+      "release_file": "amazon_owner_release_wave10t173.json",
+      "brand": "RUURUU",
+      "original": false,
+      "aftermarket": true,
+      "service_kit": true,
+      "multipack": true,
+      "part_number_source": "TITLE",
+      "other_part_numbers": [],
+      "product_type_named": true,
+      "engine_status": "READY_FOR_ACTIVATION",
+      "engine_reasons": [],
+      "flags": [
+        "SERVICE_KIT_LISTING_VS_SINGLE_PART",
+        "MULTIPACK_LISTING"
+      ],
+      "qa_strata": [
+        "service_kits"
+      ],
+      "risk_score": 160,
+      "title": "48 mm Kolbensatz für Stihl MS360 MS340 036 034 Super Pro Kettensäge – OEM 1125-030-2001",
+      "description_snippet": "Produktbeschreibung: Das 48-mm-Kolben-Set von RUURUU bietet einen OEM-kompatiblen Ersatz (1125-030-2001) für Stihl MS360, MS340, 036, 034 Super-Pro-Kettensägen. Entwickelt zur Wiederherstellung der Motorkompression und Leistungsabgabe für professionelle Forstwirtschaft. Bullet Points: Exakte Passfor"
+    },
+    {
+      "part_number": "41801200604",
+      "part_name": "Stihl Carburettor C1Q-S110E",
+      "marketplace": "amazon.nl",
+      "asin": "B0GVCS6KCR",
+      "wave10t_category": "EXTRA_OFFER",
+      "release_file": "amazon_owner_release_wave10t165.json",
+      "brand": "Hoypeyfiy",
+      "original": false,
+      "aftermarket": true,
+      "service_kit": true,
+      "multipack": true,
+      "part_number_source": "TITLE",
+      "other_part_numbers": [],
+      "product_type_named": true,
+      "engine_status": "READY_FOR_ACTIVATION",
+      "engine_reasons": [],
+      "flags": [
+        "SERVICE_KIT_LISTING_VS_SINGLE_PART",
+        "MULTIPACK_LISTING"
+      ],
+      "qa_strata": [
+        "service_kits"
+      ],
+      "risk_score": 160,
+      "title": "Hoypeyfiy 4180-120-0604 carburateurvervangingsset, vervanging voor STIHL FS87 FS90 FS100 FS110 FS130 KM90 KM100 KM110 KM130, vervanging voor ZAMA C1Q-S174 C1Q-S173 C1Q-S176 C1Q-S131 kg",
+      "description_snippet": "Productbeschrijving Veelzijdige carburateur reparatieset Meegeleverde accessoires: 1 x carburateur, 1 x bougie 2 x afdichtingen 2 x brandstoffilter 1 x brandstofleiding 1 x instelgereedschap 3 x reinigingsborstels 1 x primer lamp 1 x schroevendraaier 2 x beschermkapjes Meer zoals op de afbeelding te"
+    },
+    {
+      "part_number": "41261200600",
+      "part_name": "Stihl Carburettor WT-45",
+      "marketplace": "amazon.de",
+      "asin": "B0F6V3HBSR",
+      "wave10t_category": "EXTRA_OFFER",
+      "release_file": "amazon_owner_release_wave10t73.json",
+      "brand": "KPJFZFEY",
+      "original": false,
+      "aftermarket": true,
+      "service_kit": true,
+      "multipack": true,
+      "part_number_source": "TITLE",
+      "other_part_numbers": [],
+      "product_type_named": true,
+      "engine_status": "READY_FOR_ACTIVATION",
+      "engine_reasons": [],
+      "flags": [
+        "SERVICE_KIT_LISTING_VS_SINGLE_PART",
+        "MULTIPACK_LISTING"
+      ],
+      "qa_strata": [
+        "service_kits"
+      ],
+      "risk_score": 160,
+      "title": "Vergaser-Kit, Vergaser for Stihl Trimmer, Vergaser-Ersatz, 4126 120 0600, Kraftstoffleitung, Zündkerze und Filter-Set for Stihl",
+      "description_snippet": "Fabrikant ‎KPJFZFEY | Onderdeelnummer ‎KPJFZFEY | Productafmetingen ‎1 x 1 x 1 cm; 50 g | Modelnummer (item) ‎KPJFZFEY | Grootte ‎Einheitsgröße | Kleur ‎One Color | Energiebron ‎ac | Aantal items in pakket ‎1 | Batterijen vereist? ‎Nee | Itemgewicht ‎50 g | Gegarandeerde software-updates tot ‎onbeke"
+    },
+    {
+      "part_number": "41441490600",
+      "part_name": "Stihl Muffler Gasket",
+      "marketplace": "amazon.de",
+      "asin": "B0HRMKVG3D",
+      "wave10t_category": "EXTRA_OFFER",
+      "release_file": "amazon_owner_release_wave10t155.json",
+      "brand": "PureBowlic",
+      "original": false,
+      "aftermarket": true,
+      "service_kit": true,
+      "multipack": true,
+      "part_number_source": "TITLE",
+      "other_part_numbers": [
+        "42291406905"
+      ],
+      "product_type_named": true,
+      "engine_status": "READY_FOR_ACTIVATION",
+      "engine_reasons": [],
+      "flags": [
+        "MULTIPACK_LISTING",
+        "OTHER_PART_NUMBERS:1"
+      ],
+      "qa_strata": [
+        "service_kits"
+      ],
+      "risk_score": 160,
+      "title": "Motorteile Kit 4229-140-6905 4144-149-0600 2-teilig",
+      "description_snippet": "Eigenschaften: * Kompatibilität: Dieser Funkenfänger und Dichtungssatz ist kompatibel mit den Modellen BG56, BG86, SH56 und SH86. * Teilenummern: 4229-140-6905 (Funkenfänger) und 4144-149-0600 (Schalldämpferdichtung). * Leistungsoptimierung: Durch die Optimierung des for Silencer Systems trägt diese"
+    },
+    {
+      "part_number": "41261200600",
+      "part_name": "Stihl Carburettor WT-45",
+      "marketplace": "amazon.nl",
+      "asin": "B0F6V3HBSR",
+      "wave10t_category": "EXTRA_OFFER",
+      "release_file": "amazon_owner_release_wave10t73.json",
+      "brand": "KPJFZFEY",
+      "original": false,
+      "aftermarket": true,
+      "service_kit": true,
+      "multipack": true,
+      "part_number_source": "TITLE",
+      "other_part_numbers": [],
+      "product_type_named": true,
+      "engine_status": "READY_FOR_ACTIVATION",
+      "engine_reasons": [],
+      "flags": [
+        "SERVICE_KIT_LISTING_VS_SINGLE_PART",
+        "MULTIPACK_LISTING"
+      ],
+      "qa_strata": [
+        "service_kits"
+      ],
+      "risk_score": 160,
+      "title": "Vergaser-Kit, Vergaser for Stihl Trimmer, Vergaser-Ersatz, 4126 120 0600, Kraftstoffleitung, Zündkerze und Filter-Set for Stihl",
+      "description_snippet": "Fabrikant ‎KPJFZFEY | Onderdeelnummer ‎KPJFZFEY | Productafmetingen ‎1 x 1 x 1 cm; 50 g | Modelnummer item ‎KPJFZFEY | Grootte ‎One Size | Kleur ‎One Color | Energiebron ‎ac | Aantal items in pakket ‎1 | Batterijen vereist? ‎Nee | Afdeling ‎unisex-adult | Fabrikant ‎KPJFZFEY | ASIN ‎B0F6V3HBSR | Geg"
+    },
+    {
+      "part_number": "11211400606",
+      "part_name": "Stihl Muffler",
+      "marketplace": "amazon.de",
+      "asin": "B0F99C18JL",
+      "wave10t_category": "EXTRA_OFFER",
+      "release_file": "amazon_owner_release_wave10t179.json",
+      "brand": "",
+      "original": false,
+      "aftermarket": true,
+      "service_kit": true,
+      "multipack": true,
+      "part_number_source": "TITLE",
+      "other_part_numbers": [],
+      "product_type_named": true,
+      "engine_status": "READY_FOR_ACTIVATION",
+      "engine_reasons": [],
+      "flags": [
+        "SERVICE_KIT_LISTING_VS_SINGLE_PART",
+        "MULTIPACK_LISTING"
+      ],
+      "qa_strata": [
+        "service_kits"
+      ],
+      "risk_score": 160,
+      "title": "Hoypeyfiy 1121 140 0606 geluiddemper met afdichting, vervanging voor STIHL 024 026 MS240 MS260, geluiddemper afdichtingsset met schroef",
+      "description_snippet": "Productbeschrijving Schalldämpfer mit Dichtung Schalldämpfer mit Dichtung Das Paket enthält: 1 x Schalldämpfer 1x Dichtung 4x Schrauben Schalldämpfer mit Dichtung Schalldämpfungssatz Dieser Schalldämpfer-Dichtungssatz reduziert effektiv die Motorgeräusche für einen leiseren Kettensägenbetrieb. Es wu"
+    },
+    {
+      "part_number": "95030036676",
+      "part_name": "Stihl Grooved Ball Bearing Din625-6203",
+      "marketplace": "amazon.de",
+      "asin": "B0HJPC3JR7",
+      "wave10t_category": "EXTRA_OFFER",
+      "release_file": "amazon_owner_release_wave10t98.json",
+      "brand": "ISQJPVF",
+      "original": false,
+      "aftermarket": true,
+      "service_kit": true,
+      "multipack": true,
+      "part_number_source": "TITLE",
+      "other_part_numbers": [
+        "96400031850"
+      ],
+      "product_type_named": true,
+      "engine_status": "READY_FOR_ACTIVATION",
+      "engine_reasons": [],
+      "flags": [
+        "SERVICE_KIT_LISTING_VS_SINGLE_PART",
+        "MULTIPACK_LISTING",
+        "OTHER_PART_NUMBERS:1"
+      ],
+      "qa_strata": [
+        "service_kits"
+      ],
+      "risk_score": 160,
+      "title": "For sti-hl 96400031850 95030036676 MS660 MS650 066 Kompletter Dichtungssatz",
+      "description_snippet": "FTIS: for sti-hl 066 MS660 KETTENSÄGEN 1 STÜCK 6203: 12X40X17MM 1 STÜCK 6203: 14X40X17MM Das Paket beinhaltet: 2 x Lager + 2 Dichtungen + 1 Satz Dichtungen Kernarbeitsleistung: Dieses Kettensägen-Kurbelwellenlager-Öldichtungsset stellt die normale Motordrehung wieder her und stoppt das Austreten von"
+    },
+    {
+      "part_number": "11201201600",
+      "part_name": "Stihl Air Filter",
+      "marketplace": "amazon.nl",
+      "asin": "B0G4FJG9C1",
+      "wave10t_category": "EXTRA_OFFER",
+      "release_file": "amazon_owner_release_wave10t188.json",
+      "brand": "QOXEZY",
+      "original": false,
+      "aftermarket": true,
+      "service_kit": true,
+      "multipack": true,
+      "part_number_source": "TITLE",
+      "other_part_numbers": [
+        "11201240800"
+      ],
+      "product_type_named": true,
+      "engine_status": "READY_FOR_ACTIVATION",
+      "engine_reasons": [],
+      "flags": [
+        "SERVICE_KIT_LISTING_VS_SINGLE_PART",
+        "MULTIPACK_LISTING",
+        "OTHER_PART_NUMBERS:1"
+      ],
+      "qa_strata": [
+        "service_kits"
+      ],
+      "risk_score": 160,
+      "title": "QOXEZY Luftfilter und Service-Kit für Stihl 009 009L 010 011 012 Kettensäge – Ersatz 1120 120 1600 inkl. Kraftstofffilterleitung, Tank, Entlüftung",
+      "description_snippet": "Functies Product van hoge kwaliteit. * Eenvoudige installatie en *Een perfecte aftermarket vervanging * Nieuwe Hoge Kwaliteit Aftermarket Luchtfilter Brandstoffilter Brandstofleiding Grommet Service kit * Voor 009 009L 010 011 012 Kettingzaag *Vervangnummer: 1120 120 1600, 1120 124 0800 Pakket Inlcu"
+    },
+    {
+      "part_number": "41341410300",
+      "part_name": "Stihl 41341410300 Filter For FS120 FS250 FS300 FS350 FS400 FS450 FS480",
+      "marketplace": "amazon.nl",
+      "asin": "B088K93BVZ",
+      "wave10t_category": "EXTRA_OFFER",
+      "release_file": "amazon_owner_release_wave10t255.json",
+      "brand": "AUMEL",
+      "original": false,
+      "aftermarket": true,
+      "service_kit": true,
+      "multipack": true,
+      "part_number_source": "TITLE",
+      "other_part_numbers": [],
+      "product_type_named": true,
+      "engine_status": "READY_FOR_ACTIVATION",
+      "engine_reasons": [],
+      "flags": [
+        "SERVICE_KIT_LISTING_VS_SINGLE_PART",
+        "MULTIPACK_LISTING"
+      ],
+      "qa_strata": [
+        "service_kits"
+      ],
+      "risk_score": 160,
+      "title": "Luchtbrandstof Filter Lijn Carburateur Reparatie Kit voor Stihl FS120 FS200 FS250 FS300 FS350 Trimmer Vervangen 4134 141 0300",
+      "description_snippet": "\"Hoogwaardige producten en uitstekende service, u kunt het verdienen! Voor Stihl FS120 FS200 FS250 FS300 FS350 trimmer motoronderdeel Vervang OEM voor 4134 141 NL-POSTAL-89 Brandstoflijn functie Ongeveer 2,5 mm (2,5 mm) x 3/16\" (5 mm) U ontvangt: 1 x luchtfilter, 2 x brandstoffilter, 2 x primerlamp,"
+    },
+    {
+      "part_number": "41340071060",
+      "part_name": "Stihl Set Of Carburettor Parts",
+      "marketplace": "amazon.de",
+      "asin": "B07PFHLPHM",
+      "wave10t_category": "EXTRA_OFFER",
+      "release_file": "amazon_owner_release_wave10t286.json",
+      "brand": "QAZAKY",
+      "original": false,
+      "aftermarket": true,
+      "service_kit": true,
+      "multipack": false,
+      "part_number_source": "DESCRIPTION",
+      "other_part_numbers": [],
+      "product_type_named": true,
+      "engine_status": "READY_FOR_ACTIVATION",
+      "engine_reasons": [],
+      "flags": [
+        "DESCRIPTION_ONLY"
+      ],
+      "qa_strata": [
+        "service_kits"
+      ],
+      "risk_score": 155,
+      "title": "RB-40 carburateur reparatieset vervanging voor ZAMA RB-85 C1Q-S33 C1Q-S3ACA C1Q-S33B C1Q-S34 C1Q-S34A C1Q-S34B C1Q-S34C C1Q-S34D C1Q-S34E C1Q-S34F C1Q-S34F C1Q-S3Q-S34F 3H C1q. -S34E -S35 C1Q",
+      "description_snippet": "Specificaties: 100% gloednieuwe en hoogwaardige carburateur reparatieset. Vervangt het Zama-nummer: RB-40, RB-85. Vervangt onderdeelnummer: 4134-007-1060, 41340071060. Voor carburateurs uit de serie Zama C1Q. Pakket inclusief 2 sets carburateur ombouwkits. (zoals afgebeeld). Vervanging voor: BR106 B"
+    },
+    {
+      "part_number": "41340071060",
+      "part_name": "Stihl Set Of Carburettor Parts",
+      "marketplace": "amazon.nl",
+      "asin": "B07PFHJTPW",
+      "wave10t_category": "EXTRA_OFFER",
+      "release_file": "amazon_owner_release_wave10t280.json",
+      "brand": "QAZAKY",
+      "original": false,
+      "aftermarket": true,
+      "service_kit": true,
+      "multipack": false,
+      "part_number_source": "DESCRIPTION",
+      "other_part_numbers": [],
+      "product_type_named": true,
+      "engine_status": "READY_FOR_ACTIVATION",
+      "engine_reasons": [],
+      "flags": [
+        "DESCRIPTION_ONLY"
+      ],
+      "qa_strata": [
+        "service_kits"
+      ],
+      "risk_score": 155,
+      "title": "5st Carburateur Diafragma Pakking Herbouwen Reparatie Kit voor Stihl FS106 FS108 FS120 FS200 FS250 FS300 FS350 FS400 FS450 Zama RB-40 RB-85 C1Q-S33 C1Q-S34 C1Q-S35 C1Q-S36 C1Q-SK5 C1Q-SK6 C1Q-SK7",
+      "description_snippet": "Merk QAZAKY | Type voertuigservice Scooter | Fabrikant QAZAKY | Merknaam QAZAKY | Modelnummer Z9204-PUK-MFN | Fabrikant QAZAKY | Partnummer C1Q-S30 C1Q-S30A C1Q-S30B C1Q-S30C | ASIN B07PFHJTPW | Klantenrecensies 4,5 4,5 van 5 sterren (18) 4,5 van 5 sterren | Compatibel met het Voertuigtype Scooter |"
+    },
+    {
+      "part_number": "95030036462",
+      "part_name": "Stihl 95030036462 Grooved Ball Bearing Din 625-6201-2Z FS83, FS83T Brushcutter Parts FS87, FS87R / FS90, FS90R  FS100, F",
+      "marketplace": "amazon.nl",
+      "asin": "B0DSZTWZMS",
+      "wave10t_category": "FIRST_AMAZON_LINK",
+      "release_file": "amazon_owner_release_wave10t24.json",
+      "brand": "Create idea",
+      "original": false,
+      "aftermarket": true,
+      "service_kit": false,
+      "multipack": true,
+      "part_number_source": "TITLE",
+      "other_part_numbers": [
+        "95030036461"
+      ],
+      "product_type_named": true,
+      "engine_status": "READY_FOR_ACTIVATION",
+      "engine_reasons": [],
+      "flags": [
+        "MULTIPACK_LISTING",
+        "OTHER_PART_NUMBERS:1"
+      ],
+      "qa_strata": [
+        "first_amazon_link"
+      ],
+      "risk_score": 155,
+      "title": "Create idea 2 Stks String Trimmers Koppeling Behuizing Lager 9503 003 6462 Vervangen 9503 003 6461, 12x32x10mm Lager Compatibel met Stihl FS87 FS90 FS100 FS110",
+      "description_snippet": "Item Beschrijvingen: -Vervangt onderdeelnummer: 9503 003 6462, 95030036462, 9503 003 6461, 95030036461. Afmetingen: 12 x 32 x 10 mm. -Compatibiliteit: Compatibel met Stihl FS87, FS87R, FS90, FS90R, FS100, FS100R, FS100RX, FS110, FS110R, FS110X, FS110XR, FR125, FR135, FR145, FC90, FC95, FC100, FC110 "
+    },
+    {
+      "part_number": "42827900301",
+      "part_name": "Stihl Handle",
+      "marketplace": "amazon.de",
+      "asin": "B0H5BXF7GZ",
+      "wave10t_category": "FIRST_BUY_LINK",
+      "release_file": "amazon_owner_release_wave10t1.json",
+      "brand": "Phrymitnn",
+      "original": false,
+      "aftermarket": true,
+      "service_kit": false,
+      "multipack": false,
+      "part_number_source": "TITLE",
+      "other_part_numbers": [
+        "42827900303"
+      ],
+      "product_type_named": true,
+      "engine_status": "READY_FOR_ACTIVATION",
+      "engine_reasons": [],
+      "flags": [
+        "OTHER_PART_NUMBERS:1"
+      ],
+      "qa_strata": [
+        "all_first_buy",
+        "aftermarket"
+      ],
+      "risk_score": 145,
+      "title": "4282 790 0301 Drosselklappengriff-Montage passend für Stihl BR600 BR700",
+      "description_snippet": "Ersatz: für 282 790 0301, 4282-790-0301, 42827900301, 4282 790 0303, 4282-790-0303, 42827900303 Kompatibilität: Drosselklappengriff-Montage passend für Stihl BR600 BR700 BR800 BR800X Rucksackgebläseauslösergriff Warum Sie uns wählen sollten: Präzise Fertigung, Herstellung aus hochwertigen Materialie"
+    },
+    {
+      "part_number": "11061900600",
+      "part_name": "Stihl Rewind Spring",
+      "marketplace": "amazon.nl",
+      "asin": "B0HDJHJM8B",
+      "wave10t_category": "FIRST_AMAZON_LINK",
+      "release_file": "amazon_owner_release_wave10t24.json",
+      "brand": "HaloModora",
+      "original": false,
+      "aftermarket": true,
+      "service_kit": false,
+      "multipack": true,
+      "part_number_source": "TITLE",
+      "other_part_numbers": [],
+      "product_type_named": true,
+      "engine_status": "READY_FOR_ACTIVATION",
+      "engine_reasons": [],
+      "flags": [
+        "MULTIPACK_LISTING"
+      ],
+      "qa_strata": [
+        "first_amazon_link"
+      ],
+      "risk_score": 130,
+      "title": "2 Stks Terugslag Start Lente 11061900600 voor Kettingzaag",
+      "description_snippet": "Kenmerken: *Compatibiliteit: deze terugslagveer is speciaal ontworpen voor gebruik met kettingzagen 08S, 070, 076 en MS720, naadloze integratie en optimale prestaties met uw apparatuur. * Constructie: Ontworpen met materialen, deze veer is gebouwd om de strenge omstandigheden van gebruik buitenshuis"
+    },
+    {
+      "part_number": "11131411805",
+      "part_name": "Stihl Sleeve",
+      "marketplace": "amazon.nl",
+      "asin": "B0GL9KQHJQ",
+      "wave10t_category": "FIRST_AMAZON_LINK",
+      "release_file": "amazon_owner_release_wave10t23.json",
+      "brand": "",
+      "original": false,
+      "aftermarket": true,
+      "service_kit": false,
+      "multipack": true,
+      "part_number_source": "TITLE",
+      "other_part_numbers": [],
+      "product_type_named": true,
+      "engine_status": "READY_FOR_ACTIVATION",
+      "engine_reasons": [],
+      "flags": [
+        "MULTIPACK_LISTING"
+      ],
+      "qa_strata": [
+        "first_amazon_link"
+      ],
+      "risk_score": 130,
+      "title": "SG Store 2 stks Kettingzaag inlaat mouw connectoren 1113 141 1805 compatibel met Stihl MS200T MS441 MS260 026 028 031 032 020",
+      "description_snippet": "Fabrikant ‎SG Store | Onderdeelnummer ‎1113 141 1805 | Afmetingen pakket ‎8 x 6 x 1 cm; 10 g | Modelnummer item ‎HE504_M | Batterijen inbegrepen? ‎Nee | Batterijen vereist? ‎Nee | Fabrikant ‎SG Store | ASIN ‎B0GL9KQHJQ | Gegarandeerde software-updates tot ‎onbekend | Datum eerste beschikbaarheid 3 f"
+    },
+    {
+      "part_number": "90223411300",
+      "part_name": "Stihl Spline Screw Is-M6X20",
+      "marketplace": "amazon.de",
+      "asin": "B0GRX2L5NK",
+      "wave10t_category": "FIRST_AMAZON_LINK",
+      "release_file": "amazon_owner_release_wave10t24.json",
+      "brand": "YINETTECH",
+      "original": false,
+      "aftermarket": true,
+      "service_kit": false,
+      "multipack": true,
+      "part_number_source": "TITLE",
+      "other_part_numbers": [],
+      "product_type_named": true,
+      "engine_status": "READY_FOR_ACTIVATION",
+      "engine_reasons": [],
+      "flags": [
+        "MULTIPACK_LISTING"
+      ],
+      "qa_strata": [
+        "first_amazon_link"
+      ],
+      "risk_score": 130,
+      "title": "YINETTECH 10 Stks M6x20 Bout T27 Spline Schroeven 9022 341 1300 90223411300 Compatibel met Stihl",
+      "description_snippet": ""
+    },
+    {
+      "part_number": "11180292306",
+      "part_name": "Stihl Cylinder Gasket 0.5Mm",
+      "marketplace": "amazon.de",
+      "asin": "B0BWSVT7NG",
+      "wave10t_category": "FIRST_AMAZON_LINK",
+      "release_file": "amazon_owner_release_wave10t24.json",
+      "brand": "Gubeter",
+      "original": false,
+      "aftermarket": true,
+      "service_kit": false,
+      "multipack": true,
+      "part_number_source": "TITLE",
+      "other_part_numbers": [],
+      "product_type_named": true,
+      "engine_status": "READY_FOR_ACTIVATION",
+      "engine_reasons": [],
+      "flags": [
+        "MULTIPACK_LISTING"
+      ],
+      "qa_strata": [
+        "first_amazon_link"
+      ],
+      "risk_score": 130,
+      "title": "5 Stks Cilinder Base Hoofd Pakking Kit, Voor Stihl 024 Ms240 026 Ms260 028 Kettingzaag Deel, 1118 029 2306",
+      "description_snippet": "Ga naar Hoofdinhoud Over dit item Koopopties Recensies Sneltoetsen Zoeken alt + / Winkelwagen shift + alt + C Home shift + alt + H Bestellingen shift + alt + O In winkelwagen leggen shift + alt + K Sneltoetsen tonen/verbergen shift + alt + Z Gebruik de pijltjestoetsen omhoog of omlaag om tussen item"
+    },
+    {
+      "part_number": "11180292306",
+      "part_name": "Stihl Cylinder Gasket 0.5Mm",
+      "marketplace": "amazon.nl",
+      "asin": "B0GLJYFXJB",
+      "wave10t_category": "FIRST_AMAZON_LINK",
+      "release_file": "amazon_owner_release_wave10t23.json",
+      "brand": "VGOL",
+      "original": false,
+      "aftermarket": true,
+      "service_kit": false,
+      "multipack": true,
+      "part_number_source": "TITLE",
+      "other_part_numbers": [],
+      "product_type_named": true,
+      "engine_status": "READY_FOR_ACTIVATION",
+      "engine_reasons": [],
+      "flags": [
+        "MULTIPACK_LISTING"
+      ],
+      "qa_strata": [
+        "first_amazon_link"
+      ],
+      "risk_score": 130,
+      "title": "VGOL 2 stks Kettingzaag Cilinder Base Afdichting Pakking 11180292306 Compatibel met STIHL 024 026 028 MS240 MS260",
+      "description_snippet": "Fabrikant ‎VGOL | Onderdeelnummer ‎11180292306 | Afmetingen pakket ‎8 x 6 x 0,7 cm; 10 g | Modelnummer item ‎HE346_M | Batterijen inbegrepen? ‎Nee | Batterijen vereist? ‎Nee | Fabrikant ‎VGOL | ASIN ‎B0GLJYFXJB | Gegarandeerde software-updates tot ‎onbekend | Klantenrecensies 4,5 4,5 van 5 sterren ("
+    },
+    {
+      "part_number": "90223411300",
+      "part_name": "Stihl Spline Screw Is-M6X20",
+      "marketplace": "amazon.nl",
+      "asin": "B0GRX2L5NK",
+      "wave10t_category": "FIRST_AMAZON_LINK",
+      "release_file": "amazon_owner_release_wave10t24.json",
+      "brand": "YINETTECH",
+      "original": false,
+      "aftermarket": true,
+      "service_kit": false,
+      "multipack": true,
+      "part_number_source": "TITLE",
+      "other_part_numbers": [],
+      "product_type_named": true,
+      "engine_status": "READY_FOR_ACTIVATION",
+      "engine_reasons": [],
+      "flags": [
+        "MULTIPACK_LISTING"
+      ],
+      "qa_strata": [
+        "first_amazon_link"
+      ],
+      "risk_score": 130,
+      "title": "YINETTECH 10 Stks M6x20 Bout T27 Spline Schroeven 9022 341 1300 90223411300 Compatibel met Stihl",
+      "description_snippet": "Fabrikant ‎YINETTECH | Onderdeelnummer ‎9022 341 1300 90223411300 | Afmetingen pakket ‎12,6 x 7,6 x 1,7 cm; 60 g | Modelnummer item ‎HE853_M | Batterijen inbegrepen? ‎Nee | Batterijen vereist? ‎Nee | Fabrikant ‎YINETTECH | ASIN ‎B0GRX2L5NK | Gegarandeerde software-updates tot ‎onbekend | Klantenrece"
+    },
+    {
+      "part_number": "00009975600",
+      "part_name": "Stihl Tension Spring",
+      "marketplace": "amazon.nl",
+      "asin": "B0F7WCRBP9",
+      "wave10t_category": "FIRST_AMAZON_LINK",
+      "release_file": "amazon_owner_release_wave10t24.json",
+      "brand": "Briny River",
+      "original": false,
+      "aftermarket": true,
+      "service_kit": false,
+      "multipack": true,
+      "part_number_source": "TITLE",
+      "other_part_numbers": [],
+      "product_type_named": true,
+      "engine_status": "READY_FOR_ACTIVATION",
+      "engine_reasons": [],
+      "flags": [
+        "MULTIPACK_LISTING"
+      ],
+      "qa_strata": [
+        "first_amazon_link"
+      ],
+      "risk_score": 130,
+      "title": "Briny River 3 stks Kettingzaag Koppeling Veer 00009975600 0000-997-5600 Compatibel met STIHL MS261 MS271 MS29",
+      "description_snippet": "Fabrikant ‎Briny River | Onderdeelnummer ‎0000 997 5600 00009975600 0000-997-5600 | Afmetingen pakket ‎12,1 x 8,9 x 1,9 cm; 10 g | Modelnummer item ‎752-HBW | Batterijen inbegrepen? ‎Nee | Batterijen vereist? ‎Nee | Fabrikant ‎Briny River | ASIN ‎B0F7WCRBP9 | Gegarandeerde software-updates tot ‎onbe"
+    },
+    {
+      "part_number": "11180292306",
+      "part_name": "Stihl Cylinder Gasket 0.5Mm",
+      "marketplace": "amazon.nl",
+      "asin": "B0B3XD717Q",
+      "wave10t_category": "FIRST_AMAZON_LINK",
+      "release_file": "amazon_owner_release_wave10t24.json",
+      "brand": "Luxuypon",
+      "original": false,
+      "aftermarket": true,
+      "service_kit": false,
+      "multipack": true,
+      "part_number_source": "TITLE",
+      "other_part_numbers": [],
+      "product_type_named": true,
+      "engine_status": "READY_FOR_ACTIVATION",
+      "engine_reasons": [],
+      "flags": [
+        "MULTIPACK_LISTING"
+      ],
+      "qa_strata": [
+        "first_amazon_link"
+      ],
+      "risk_score": 130,
+      "title": "10 stks/partij Cilinder Pakking Fit voor STIHL 024 026 031 032 MS240 MS260 028 028AV 028 Super Kettingzaag Onderdelen 1118 029 2306",
+      "description_snippet": "Fit STIHL 024 026 031 032 MS240 MS260 028 028AV 028 Super kettingzaag Onderdeelnummer vervangen. voor 1118 029 2306, 11180292306 Een lot omvatten: 10 x Cilinder Pakking"
+    },
+    {
+      "part_number": "41341900600",
+      "part_name": "Stihl Rewind Spring",
+      "marketplace": "amazon.nl",
+      "asin": "B00LO9GS20",
+      "wave10t_category": "FIRST_AMAZON_LINK",
+      "release_file": "amazon_owner_release_wave10t24.json",
+      "brand": "Stihl",
+      "original": true,
+      "aftermarket": false,
+      "service_kit": false,
+      "multipack": false,
+      "part_number_source": "DESCRIPTION",
+      "other_part_numbers": [],
+      "product_type_named": true,
+      "engine_status": "READY_FOR_ACTIVATION",
+      "engine_reasons": [],
+      "flags": [
+        "DESCRIPTION_ONLY"
+      ],
+      "qa_strata": [
+        "first_amazon_link"
+      ],
+      "risk_score": 130,
+      "title": "Vroege Type Recoil Lente Past op Stihl BT120C, FR350, FR450, FR480, FR480C, FS120",
+      "description_snippet": "Een hoogwaardige niet-echte terugslagveer voor Stihl modellen BT120C, FR350, FR450, FR480, FR480C, FS120, FS120R, FS200, FS200R, FS250, FS250R, FS300, FS350, FS450, SP400 & SP450. Controleer de lente met de afbeelding zoals deze voorjaar bij de eerdere modellen past, de veer die bij de latere modell"
+    },
+    {
+      "part_number": "48117003401",
+      "part_name": "Stihl Fan Wheel for BGE71, BGE81, BE55, BGE60 Blowers - 4811 700 3401",
+      "marketplace": "amazon.nl",
+      "asin": "B08KVV27D5",
+      "wave10t_category": "FIRST_BUY_LINK",
+      "release_file": "amazon_owner_release_wave10t1.json",
+      "brand": "Stihl",
+      "original": true,
+      "aftermarket": false,
+      "service_kit": false,
+      "multipack": false,
+      "part_number_source": "TITLE",
+      "other_part_numbers": [
+        "48047043400"
+      ],
+      "product_type_named": true,
+      "engine_status": "READY_FOR_ACTIVATION",
+      "engine_reasons": [],
+      "flags": [
+        "OTHER_PART_NUMBERS:1"
+      ],
+      "qa_strata": [
+        "all_first_buy",
+        "original_stihl"
+      ],
+      "risk_score": 125,
+      "title": "Stihl Blower Wiel Zuig Shredder SHE 71 SHE 81: 4811 700 3401 l 48047043400 4804 704 3400 Origineel Onderdeel",
+      "description_snippet": "Maat 20 Zoll | Afwerking buitenkant Zilver | Merk Stihl | Grootte van wiel 20 Inch | Materiaal metaal of kunststof | Diameter van steekcirkel 20 Inch | Velgmaat 20 Inch | Type voertuigservice ATV | Belastingsindex 65 | UPC 886661490110 | Grootte 20 Zoll | Wielmaat 20 Inch | Hoogte Cirkeldiameter 20 "
+    },
+    {
+      "part_number": "11110071051",
+      "part_name": "Stihl Set Of Gaskets",
+      "marketplace": "amazon.nl",
+      "asin": "B0BMLQMJZW",
+      "wave10t_category": "FIRST_AMAZON_LINK",
+      "release_file": "amazon_owner_release_wave10t23.json",
+      "brand": "Generic",
+      "original": false,
+      "aftermarket": true,
+      "service_kit": true,
+      "multipack": false,
+      "part_number_source": "TITLE",
+      "other_part_numbers": [],
+      "product_type_named": true,
+      "engine_status": "READY_FOR_ACTIVATION",
+      "engine_reasons": [],
+      "flags": [],
+      "qa_strata": [
+        "first_amazon_link"
+      ],
+      "risk_score": 125,
+      "title": "Pakkingset 11110071051 1111 007 1051 1111-007-1051 Compatibel met Stihl 075 076 TS510 TS760 Afsnijzaag",
+      "description_snippet": "11110071051 Pakking Set met Oliekeerring Voor 075 076 TS510 TS760 Afgesneden Zaag"
+    },
+    {
+      "part_number": "11484007100",
+      "part_name": "Stihl 11484007100 Spark plug boot",
+      "marketplace": "amazon.nl",
+      "asin": "B0CG6QR5HM",
+      "wave10t_category": "FIRST_BUY_LINK",
+      "release_file": "amazon_owner_release_wave10t1.json",
+      "brand": "QINYUN",
+      "original": false,
+      "aftermarket": true,
+      "service_kit": false,
+      "multipack": false,
+      "part_number_source": "TITLE",
+      "other_part_numbers": [],
+      "product_type_named": true,
+      "engine_status": "READY_FOR_ACTIVATION",
+      "engine_reasons": [],
+      "flags": [],
+      "qa_strata": [
+        "all_first_buy",
+        "aftermarket"
+      ],
+      "risk_score": 120,
+      "title": "Bobine fit-for Stihl Kettingzaag (1148-400-7100)",
+      "description_snippet": "Bobine 1148 400"
+    },
+    {
+      "part_number": "41800801819",
+      "part_name": "Stihl Fan Housing",
+      "marketplace": "amazon.de",
+      "asin": "B0FGHRFB78",
+      "wave10t_category": "FIRST_DE_BUY",
+      "release_file": "amazon_owner_release_wave10t17.json",
+      "brand": "deawater",
+      "original": false,
+      "aftermarket": true,
+      "service_kit": false,
+      "multipack": false,
+      "part_number_source": "TITLE",
+      "other_part_numbers": [
+        "41800801811"
+      ],
+      "product_type_named": true,
+      "engine_status": "READY_FOR_ACTIVATION",
+      "engine_reasons": [],
+      "flags": [
+        "OTHER_PART_NUMBERS:1"
+      ],
+      "qa_strata": [
+        "aftermarket"
+      ],
+      "risk_score": 115,
+      "title": "deawater Kupplungstrommel Gehäuse Montage für Stihl FS91R, FC91, FS111RX, FS131, FS131R Trimmer - Ersatzteil 4180-080-1811, 4180-080-1819",
+      "description_snippet": "Productbeschrijving 【Teilenummern & Breite Kompatibilität】OEM-Teilenummern 4180-080-1811 und 4180-080-1819. Kompatibel mit Stihl FS91R, FC91, FS111RX, FS131, FS131R Trimmern, um eine perfekte Passform für Ihre Ausrüstung und zuverlässige Leistung zu gewährleisten. 【Hochwertiges Ersatzteil】 Diese Kup"
+    },
+    {
+      "part_number": "41474004718",
+      "part_name": "Stihl Control Unit",
+      "marketplace": "amazon.nl",
+      "asin": "B0C6F6LB9X",
+      "wave10t_category": "FIRST_DE_BUY",
+      "release_file": "amazon_owner_release_wave10t4.json",
+      "brand": "QINYUN",
+      "original": false,
+      "aftermarket": true,
+      "service_kit": false,
+      "multipack": false,
+      "part_number_source": "TITLE",
+      "other_part_numbers": [
+        "41514001310"
+      ],
+      "product_type_named": true,
+      "engine_status": "READY_FOR_ACTIVATION",
+      "engine_reasons": [],
+      "flags": [
+        "OTHER_PART_NUMBERS:1"
+      ],
+      "qa_strata": [
+        "aftermarket"
+      ],
+      "risk_score": 115,
+      "title": "4147 400 4718 Ontstekingsmodule Spoel fit-voor Stihl Bosmaaier FS460 C-EM",
+      "description_snippet": "Merk QINYUN | Type voertuigservice Grasmaaier | Geslacht van connector Vrouwelijk-naar-mannelijk | Type installatie Vastschroevend | Aantal exemplaren 1 Aantal | Aantal verpakkingen 1 | Fabrikant QINYUN | Automobiel pasvorm type Voertuigspecifieke pasvorm | Aantal artikelen 1 | OEM-onderdeelnummer 4"
+    },
+    {
+      "part_number": "11354001203",
+      "part_name": "Stihl Flywheel",
+      "marketplace": "amazon.nl",
+      "asin": "B0C2DF9YT4",
+      "wave10t_category": "FIRST_DE_BUY",
+      "release_file": "amazon_owner_release_wave10t20.json",
+      "brand": "IWBR",
+      "original": false,
+      "aftermarket": true,
+      "service_kit": false,
+      "multipack": false,
+      "part_number_source": "TITLE",
+      "other_part_numbers": [
+        "11354001300"
+      ],
+      "product_type_named": true,
+      "engine_status": "READY_FOR_ACTIVATION",
+      "engine_reasons": [],
+      "flags": [
+        "OTHER_PART_NUMBERS:1"
+      ],
+      "qa_strata": [
+        "aftermarket"
+      ],
+      "risk_score": 115,
+      "title": "IWBR Bobine Draden Vliegwiel Spiebaan Bougie Kit Fit for Stihl Kettingzaag MS361 Vervangen Onderdeelnummer 1135 400 1203",
+      "description_snippet": "Functies: Pakket lijst: 1 ST VLIEGWIEL (Vervang OEM 1135 400 1203) 1 ST BOBINE MET DRADEN (Vervang OEM 1135-400-1300) 1 ST SLEUTEL 1 ST BOUGIE Regelmatige vervanging: Vervang de kettingzaag vliegwiel assy pal op tijd om de apparatuur soepel te laten lopen, waardoor het brandstofverbruik van de appar"
+    },
+    {
+      "part_number": "40027139608",
+      "part_name": "Stihl Top",
+      "marketplace": "amazon.nl",
+      "asin": "B0CNT3KYT4",
+      "wave10t_category": "FIRST_DE_BUY",
+      "release_file": "amazon_owner_release_wave10t2.json",
+      "brand": "Luxuypon",
+      "original": false,
+      "aftermarket": true,
+      "service_kit": false,
+      "multipack": false,
+      "part_number_source": "TITLE",
+      "other_part_numbers": [
+        "40027102168",
+        "40027102191"
+      ],
+      "product_type_named": true,
+      "engine_status": "READY_FOR_ACTIVATION",
+      "engine_reasons": [],
+      "flags": [
+        "OTHER_PART_NUMBERS:2"
+      ],
+      "qa_strata": [
+        "aftermarket"
+      ],
+      "risk_score": 115,
+      "title": "Weed Eater Trimmer Hoofd Compatibel met Sti-hl FS 44 55 56 70 80 FS90R FS100R FS130R FS110R FS240R Rep 4002 713 9608",
+      "description_snippet": "Gegarandeerde software-updates tot ‎onbekend | ASIN B0CNT3KYT4 | Fabrikantreferentie 7B00492 | Datum eerste beschikbaarheid 22 november 2023 | Gegarandeerde software-updates tot ‎onbekend | ASIN B0CNT3KYT4 | Fabrikantreferentie 7B00492 | Datum eerste beschikbaarheid 22 november 2023 | Vervangende on"
+    },
+    {
+      "part_number": "42371200618",
+      "part_name": "Stihl Carburettor C1Q-S225B",
+      "marketplace": "amazon.nl",
+      "asin": "B0HLBJ4K27",
+      "wave10t_category": "FIRST_DE_BUY",
+      "release_file": "amazon_owner_release_wave10t16.json",
+      "brand": "C·T·S",
+      "original": false,
+      "aftermarket": true,
+      "service_kit": false,
+      "multipack": false,
+      "part_number_source": "TITLE",
+      "other_part_numbers": [
+        "42371200603",
+        "42371200601",
+        "42371200604",
+        "42371200605"
+      ],
+      "product_type_named": true,
+      "engine_status": "READY_FOR_ACTIVATION",
+      "engine_reasons": [],
+      "flags": [
+        "OTHER_PART_NUMBERS:4"
+      ],
+      "qa_strata": [
+        "aftermarket"
+      ],
+      "risk_score": 115,
+      "title": "Carburateur Voor Stihl HS81R HS86T heggenschaar vervangt ZAMA C1Q-S105 C1Q-S116 C1Q-S196 C1Q-S218 PN# Stihl 4237-120-0603 4237-120-0618",
+      "description_snippet": "PN# Stihl 4237-120-0601, 4237-120-0603, 4237-120-0604, 4237-120-0605, 4237-120-0618; Zonder compensator; Past op: Stihl HS81R, HS81T, HS86R, HS86T HE randtrimmer; Vervangt ZAMA carburateur C1Q-S105, C1Q-S111, C1Q-S115, C1Q-S116, C1Q-S196, C1Q-S197, C1Q-S218, C1Q-S225; Controleer de afbeeldingen voor"
+    },
+    {
+      "part_number": "42411200632",
+      "part_name": "Stihl Carburetor 4241/32",
+      "marketplace": "amazon.nl",
+      "asin": "B0D2J6RCKD",
+      "wave10t_category": "FIRST_DE_BUY",
+      "release_file": "amazon_owner_release_wave10t14.json",
+      "brand": "Qiuwanzia",
+      "original": false,
+      "aftermarket": true,
+      "service_kit": false,
+      "multipack": false,
+      "part_number_source": "TITLE",
+      "other_part_numbers": [
+        "42411200615",
+        "42411200622"
+      ],
+      "product_type_named": true,
+      "engine_status": "READY_FOR_ACTIVATION",
+      "engine_reasons": [],
+      "flags": [
+        "OTHER_PART_NUMBERS:2"
+      ],
+      "qa_strata": [
+        "aftermarket"
+      ],
+      "risk_score": 115,
+      "title": "Qiuwanzia Carburateur voor Stihl BG56 BG56C SH56 bladblazer, vervangt voor ZAMA C1M-S260B 4241-120-0615 4241-120-0632 4241-120-0622 motor : Amazon.nl: Tuin, terras & gazon",
+      "description_snippet": ""
+    },
+    {
+      "part_number": "40027139608",
+      "part_name": "Stihl Top",
+      "marketplace": "amazon.nl",
+      "asin": "B0DLZPK4QH",
+      "wave10t_category": "FIRST_DE_BUY",
+      "release_file": "amazon_owner_release_wave10t2.json",
+      "brand": "Luxuyvarna",
+      "original": false,
+      "aftermarket": true,
+      "service_kit": false,
+      "multipack": false,
+      "part_number_source": "TITLE",
+      "other_part_numbers": [
+        "40027102168",
+        "40027102191"
+      ],
+      "product_type_named": true,
+      "engine_status": "READY_FOR_ACTIVATION",
+      "engine_reasons": [],
+      "flags": [
+        "OTHER_PART_NUMBERS:2"
+      ],
+      "qa_strata": [
+        "aftermarket"
+      ],
+      "risk_score": 115,
+      "title": "Weed Eater Trimmer Hoofd Compatibel met Stihl FS 44 55 56 70 80 FS90R FS100R FS130R FS110R FS240R 4002 713 9608",
+      "description_snippet": "Fabrikant ‎Luxuyvarna | Fabrikantreferentie ‎BLB0298 | ASIN ‎B0DLZPK4QH | Gegarandeerde software-updates tot ‎onbekend | Fabrikant ‎Luxuyvarna | Fabrikantreferentie ‎BLB0298 | ASIN ‎B0DLZPK4QH | Gegarandeerde software-updates tot ‎onbekend | Datum eerste beschikbaarheid ‏ : ‎ 6 november 2024 | Fabri"
+    },
+    {
+      "part_number": "11400302009",
+      "part_name": "Stihl Piston 47Mm",
+      "marketplace": "amazon.de",
+      "asin": "B0DNDJX937",
+      "wave10t_category": "FIRST_DE_BUY",
+      "release_file": "amazon_owner_release_wave10t7.json",
+      "brand": "LATOOR",
+      "original": false,
+      "aftermarket": true,
+      "service_kit": false,
+      "multipack": false,
+      "part_number_source": "TITLE",
+      "other_part_numbers": [
+        "11400302002"
+      ],
+      "product_type_named": true,
+      "engine_status": "READY_FOR_ACTIVATION",
+      "engine_reasons": [],
+      "flags": [
+        "OTHER_PART_NUMBERS:1"
+      ],
+      "qa_strata": [
+        "aftermarket"
+      ],
+      "risk_score": 115,
+      "title": "6-teiliges 47-mm-Kolbenringstift-Set for Stihl MS311 MS 311 Kettensäge, ersetzt 1140 030 2009 1140 030 2002",
+      "description_snippet": "6-teiliges 47-mm-Kolbenringstift-Set für Stihl MS311 MS 311 Kettensäge, ersetzt 1140 030 2009 1140 030 2002"
+    },
+    {
+      "part_number": "41444001303",
+      "part_name": "Stihl Ignition Module",
+      "marketplace": "amazon.nl",
+      "asin": "B0DYTC2ZZS",
+      "wave10t_category": "FIRST_DE_BUY",
+      "release_file": "amazon_owner_release_wave10t10.json",
+      "brand": "ZAPYVET",
+      "original": false,
+      "aftermarket": true,
+      "service_kit": false,
+      "multipack": false,
+      "part_number_source": "TITLE",
+      "other_part_numbers": [
+        "41444001316"
+      ],
+      "product_type_named": true,
+      "engine_status": "READY_FOR_ACTIVATION",
+      "engine_reasons": [],
+      "flags": [
+        "OTHER_PART_NUMBERS:1"
+      ],
+      "qa_strata": [
+        "aftermarket"
+      ],
+      "risk_score": 115,
+      "title": "FS56 bobinemodule compatibel, for STIHL, FS40 FS40C FS50 FS56 FS56C FS56R FS56RC FS70R KM56 56R HT56C trimmer/onkruidverdelger, vervang 41444001303 41444001316 4144-400-NL-POSTAL-IG-A00166 Tuino",
+      "description_snippet": "Functie: Verenigbaarheid: Vervang OEM-fabricageonderdeelnummer: # 41444001303 41444001316 4144-400-NL-POSTAL-IG-A00166 Geschikt for de volgende machines FC56 C Kantsnijder FC56 Kantensnijder FS50 Bosmaaier FS55 Bosmaaier FS56 BOSMAAIER HT56C Hoogsnoeier KM56 CE-motor KM56 RC-E-motor KM56 RC-E Z-moto"
+    },
+    {
+      "part_number": "11201490601",
+      "part_name": "Stihl Muffler Gasket",
+      "marketplace": "amazon.de",
+      "asin": "B0H8QDPWTL",
+      "wave10t_category": "FIRST_DE_BUY",
+      "release_file": "amazon_owner_release_wave10t16.json",
+      "brand": "ECSiNG",
+      "original": false,
+      "aftermarket": true,
+      "service_kit": false,
+      "multipack": false,
+      "part_number_source": "TITLE",
+      "other_part_numbers": [
+        "11201490600"
+      ],
+      "product_type_named": true,
+      "engine_status": "READY_FOR_ACTIVATION",
+      "engine_reasons": [],
+      "flags": [
+        "OTHER_PART_NUMBERS:1"
+      ],
+      "qa_strata": [
+        "aftermarket"
+      ],
+      "risk_score": 115,
+      "title": "ECSiNG Kettingzaag Demper Pakking Hoge Temperatuur Composiet Vervangen OEM 1120-149-0601 Compatibel met Stihl 009 010 011 012",
+      "description_snippet": "Productbeschrijving Item Specifications Teilenummer:11201490601 Farbe:Grau Menge:1 Package 1 × Auspuffdichtung Ersatz"
+    },
+    {
+      "part_number": "11400302009",
+      "part_name": "Stihl Piston 47Mm",
+      "marketplace": "amazon.de",
+      "asin": "B0FP2X89PJ",
+      "wave10t_category": "FIRST_DE_BUY",
+      "release_file": "amazon_owner_release_wave10t9.json",
+      "brand": "RUURUU",
+      "original": false,
+      "aftermarket": true,
+      "service_kit": false,
+      "multipack": false,
+      "part_number_source": "TITLE",
+      "other_part_numbers": [
+        "11400302002"
+      ],
+      "product_type_named": true,
+      "engine_status": "READY_FOR_ACTIVATION",
+      "engine_reasons": [],
+      "flags": [
+        "OTHER_PART_NUMBERS:1"
+      ],
+      "qa_strata": [
+        "aftermarket"
+      ],
+      "risk_score": 115,
+      "title": "47 mm Kolbenring-Öldichtungslagersatz für Stihl MS311 MS 311 Kettensäge, Ersatzteil 1140 030 2002 1140 030 2009",
+      "description_snippet": "RUURUU 47 mm Kolbenring-Öldichtungslagersatz für Stihl MS311, für Stihl MS 311 Kettensäge, Ersatz 1140 030 2002, 1140 030 2009 Präzise Motorkompatibilität: Gewährleistet optimale Passform für Stihl MS311 Kettensägen bei anspruchsvollen Freischneidereinsätzen in professionellen Umgebungen. Direkter O"
+    },
+    {
+      "part_number": "11441200610",
+      "part_name": "Stihl Carburettor Wj-134A",
+      "marketplace": "amazon.nl",
+      "asin": "B0FPV8Y4M7",
+      "wave10t_category": "FIRST_DE_BUY",
+      "release_file": "amazon_owner_release_wave10t19.json",
+      "brand": "HACFDRT",
+      "original": false,
+      "aftermarket": true,
+      "service_kit": false,
+      "multipack": false,
+      "part_number_source": "TITLE",
+      "other_part_numbers": [
+        "11441200600"
+      ],
+      "product_type_named": true,
+      "engine_status": "READY_FOR_ACTIVATION",
+      "engine_reasons": [],
+      "flags": [
+        "OTHER_PART_NUMBERS:1"
+      ],
+      "qa_strata": [
+        "aftermarket"
+      ],
+      "risk_score": 115,
+      "title": "Auto-onderdelen Carburateur Voor Stihl MS661 MS661C Kettingzaag 1144 120 0600, 1144 120 0610",
+      "description_snippet": "OEM-nummer: 1144 120 0600, 1144 120 0610 Naam: Carburateur Staat: 100% gloednieuw materiaal: metaal Kleur: Zoals afgebeeld Inhoud van het pakket: 1*carburateur De carburateur kan automatisch de overeenkomstige concentratie aanpassen en de overeenkomstige hoeveelheid gemengd gas afgeven om het gemeng"
+    },
+    {
+      "part_number": "42411200632",
+      "part_name": "Stihl Carburetor 4241/32",
+      "marketplace": "amazon.nl",
+      "asin": "B0DFPC5L5H",
+      "wave10t_category": "FIRST_DE_BUY",
+      "release_file": "amazon_owner_release_wave10t15.json",
+      "brand": "Kurihina",
+      "original": false,
+      "aftermarket": true,
+      "service_kit": false,
+      "multipack": false,
+      "part_number_source": "TITLE",
+      "other_part_numbers": [
+        "42411200615",
+        "42411200622",
+        "42141201800"
+      ],
+      "product_type_named": true,
+      "engine_status": "READY_FOR_ACTIVATION",
+      "engine_reasons": [],
+      "flags": [
+        "OTHER_PART_NUMBERS:3"
+      ],
+      "qa_strata": [
+        "aftermarket"
+      ],
+      "risk_score": 115,
+      "title": "Compatibel met BG56C 4241-120-0615 Carburateur Vervangt ZAMA C1M-S260B, C1M-S260, 4241-120-0632, 4241-120-0622 voor STIHL BG56 Bladblazers",
+      "description_snippet": "BG56C Carburateur Vervangt ZAMA C1M-S260B, C1M-S260, 4241 120 0632, 4241 120 0622, 4241 120 0615 voor STIHL BG56, BG56C, SH56 Bladblazers Carburateur Vervangt STIHL 4241 120 0632, 4241 120 0622, 4241 120 0615; Carburateur Vervangt ZAMA C1M-260, C1M-S260B; Luchtfilterelement Vervangt Stihl 4214 120 1"
+    },
+    {
+      "part_number": "42444001303",
+      "part_name": "Stihl Ignition Module",
+      "marketplace": "amazon.de",
+      "asin": "B0BZ5313S3",
+      "wave10t_category": "FIRST_DE_BUY",
+      "release_file": "amazon_owner_release_wave10t11.json",
+      "brand": "Generic",
+      "original": false,
+      "aftermarket": true,
+      "service_kit": false,
+      "multipack": false,
+      "part_number_source": "TITLE",
+      "other_part_numbers": [
+        "42444001307"
+      ],
+      "product_type_named": true,
+      "engine_status": "READY_FOR_ACTIVATION",
+      "engine_reasons": [],
+      "flags": [
+        "OTHER_PART_NUMBERS:1"
+      ],
+      "qa_strata": [
+        "aftermarket"
+      ],
+      "risk_score": 115,
+      "title": "4244 400 1303 Zündspule passend für Stihl BR350, BR450 Rucksackgebläse-Zündermodul, Ersatz-Zündmodul 4244 400 1307",
+      "description_snippet": "4244 400 1303"
+    },
+    {
+      "part_number": "41800801819",
+      "part_name": "Stihl Fan Housing",
+      "marketplace": "amazon.nl",
+      "asin": "B0FGHRFB78",
+      "wave10t_category": "FIRST_DE_BUY",
+      "release_file": "amazon_owner_release_wave10t17.json",
+      "brand": "deawater",
+      "original": false,
+      "aftermarket": true,
+      "service_kit": false,
+      "multipack": false,
+      "part_number_source": "TITLE",
+      "other_part_numbers": [
+        "41800801811"
+      ],
+      "product_type_named": true,
+      "engine_status": "READY_FOR_ACTIVATION",
+      "engine_reasons": [],
+      "flags": [
+        "OTHER_PART_NUMBERS:1"
+      ],
+      "qa_strata": [
+        "aftermarket"
+      ],
+      "risk_score": 115,
+      "title": "deawater Koppelingstrommel behuizing montage voor Stihl FS91R, FC91, FS111RX, FS131, FS131R Trimmers - Vervangend onderdeel 4180-080-1811, 4180-080-1819",
+      "description_snippet": "Onderdeelnummers en brede compatibiliteit: OEM-onderdeelnummers 4180-080-1811 en 4180-080-1819. Compatibel met Stihl FS91R, FC91, FS111RX, FS131, FS131R trimmers, voor een perfecte pasvorm voor uw apparatuur en betrouwbare prestaties. Hoogwaardig vervangingsonderdeel: deze koppelingstrommel behuizin"
+    },
+    {
+      "part_number": "11217909909",
+      "part_name": "Stihl Annular Buffer",
+      "marketplace": "amazon.nl",
+      "asin": "B005KQWTRG",
+      "wave10t_category": "FIRST_DE_BUY",
+      "release_file": "amazon_owner_release_wave10t6.json",
+      "brand": "Rotary",
+      "original": false,
+      "aftermarket": true,
+      "service_kit": false,
+      "multipack": false,
+      "part_number_source": "TITLE",
+      "other_part_numbers": [
+        "11217909906"
+      ],
+      "product_type_named": true,
+      "engine_status": "READY_FOR_ACTIVATION",
+      "engine_reasons": [],
+      "flags": [
+        "OTHER_PART_NUMBERS:1"
+      ],
+      "qa_strata": [
+        "aftermarket"
+      ],
+      "risk_score": 115,
+      "title": "Mount Av Stihl vervangt Stihl 1121-790-9906, Stihl 1121-790-9909",
+      "description_snippet": ""
+    },
+    {
+      "part_number": "11441200610",
+      "part_name": "Stihl Carburettor Wj-134A",
+      "marketplace": "amazon.nl",
+      "asin": "B0HGDHNW7T",
+      "wave10t_category": "FIRST_DE_BUY",
+      "release_file": "amazon_owner_release_wave10t19.json",
+      "brand": "ZGEUHSOZ",
+      "original": false,
+      "aftermarket": true,
+      "service_kit": false,
+      "multipack": false,
+      "part_number_source": "TITLE",
+      "other_part_numbers": [
+        "11441200600"
+      ],
+      "product_type_named": true,
+      "engine_status": "READY_FOR_ACTIVATION",
+      "engine_reasons": [],
+      "flags": [
+        "OTHER_PART_NUMBERS:1"
+      ],
+      "qa_strata": [
+        "aftermarket"
+      ],
+      "risk_score": 115,
+      "title": "Carburateur Voor Stihl MS661 MS661C Kettingzaag 1144 120 0600, 1144 120 0610 Motoronderdelen",
+      "description_snippet": "OEM-nummer: 1144 120 0600, 1144 120 0610 Naam: Carburateur Staat: 100% gloednieuw materiaal: metaal Kleur: Zoals afgebeeld Inhoud van het pakket: 1*carburateur Schakel vóór installatie de brandstofleidingschakelaar uit, tap eventuele resterende brandstof af en draai de bevestigingsschroeven gelijkma"
+    },
+    {
+      "part_number": "11354001203",
+      "part_name": "Stihl Flywheel",
+      "marketplace": "amazon.nl",
+      "asin": "B0BVGBWNY1",
+      "wave10t_category": "FIRST_DE_BUY",
+      "release_file": "amazon_owner_release_wave10t20.json",
+      "brand": "IWBR",
+      "original": false,
+      "aftermarket": true,
+      "service_kit": false,
+      "multipack": false,
+      "part_number_source": "TITLE",
+      "other_part_numbers": [
+        "11354001300"
+      ],
+      "product_type_named": true,
+      "engine_status": "READY_FOR_ACTIVATION",
+      "engine_reasons": [],
+      "flags": [
+        "OTHER_PART_NUMBERS:1"
+      ],
+      "qa_strata": [
+        "aftermarket"
+      ],
+      "risk_score": 115,
+      "title": "IWBR Kettingzaag Bobine Draden Vliegwiel Spiebaan Bougie Kit Fit for Stihl Ms361 Kettingzaag Vervangen Deel 1135 400 1203",
+      "description_snippet": "Pakket lijst: 1 ST VLIEGWIEL (Vervang nummer 1135 400 1203) 1 ST BOBINE MET DRADEN (Vervang OEM 1135-400-1300) 1 PC SLEUTELWEG 1 ST BOUGIE Zorgvuldig gemaakt: de onderdelen van de bobine zijn speciaal ontworpen voor exacte OEM-normen, deze bobine is gebouwd door een team van ingenieurs om perfect bi"
+    },
+    {
+      "part_number": "40027139608",
+      "part_name": "Stihl Top",
+      "marketplace": "amazon.nl",
+      "asin": "B0CSFRGB5T",
+      "wave10t_category": "FIRST_DE_BUY",
+      "release_file": "amazon_owner_release_wave10t2.json",
+      "brand": "Luxuypon",
+      "original": false,
+      "aftermarket": true,
+      "service_kit": false,
+      "multipack": false,
+      "part_number_source": "TITLE",
+      "other_part_numbers": [
+        "40027102168",
+        "40027102191"
+      ],
+      "product_type_named": true,
+      "engine_status": "READY_FOR_ACTIVATION",
+      "engine_reasons": [],
+      "flags": [
+        "OTHER_PART_NUMBERS:2"
+      ],
+      "qa_strata": [
+        "aftermarket"
+      ],
+      "risk_score": 115,
+      "title": "Trimmerkop compatibel met Sti-hl FS 44 55 56 70 80 FS90R FS100R FS130R FS110R FS240R Rep 4002 713 9608",
+      "description_snippet": "Fabrikant ‎Zs.Global | Fabrikantreferentie ‎2111111111116140 | ASIN ‎B0CSFRGB5T | Gegarandeerde software-updates tot ‎onbekend | Fabrikant ‎Zs.Global | Fabrikantreferentie ‎2111111111116140 | ASIN ‎B0CSFRGB5T | Gegarandeerde software-updates tot ‎onbekend | Datum eerste beschikbaarheid ‏ : ‎ 16 janu"
+    },
+    {
+      "part_number": "42371602001",
+      "part_name": "Stihl Clutch",
+      "marketplace": "amazon.de",
+      "asin": "B0FKTK4MGF",
+      "wave10t_category": "FIRST_DE_BUY",
+      "release_file": "amazon_owner_release_wave10t16.json",
+      "brand": "Latuwa",
+      "original": false,
+      "aftermarket": true,
+      "service_kit": false,
+      "multipack": false,
+      "part_number_source": "TITLE",
+      "other_part_numbers": [
+        "42371602000"
+      ],
+      "product_type_named": true,
+      "engine_status": "READY_FOR_ACTIVATION",
+      "engine_reasons": [],
+      "flags": [
+        "OTHER_PART_NUMBERS:1"
+      ],
+      "qa_strata": [
+        "aftermarket"
+      ],
+      "risk_score": 115,
+      "title": "4237 160 2000, 4237 160 2001 Kupplungsbaugruppe für Stihl Heckenschere HS81 HS81R HS81RC HS81T HS82 HS82R HS82RC HS86 HS86R HS86T HS87 HS87R HS87T",
+      "description_snippet": "Ersatzteil-Nr. : 4237 160 2000 4237 160 2001 Passend für Stihl Heckenschere: HS81 HS81 R HS81 RC HS81 T HS82 HS82 R HS82 RC HS86 HS86 R HS86 T HS87 HS87 R HS87 T Im Lieferumfang enthalten: 1 x Kupplungsbaugruppe."
+    },
+    {
+      "part_number": "40027139608",
+      "part_name": "Stihl Top",
+      "marketplace": "amazon.nl",
+      "asin": "B0DP651D1K",
+      "wave10t_category": "FIRST_DE_BUY",
+      "release_file": "amazon_owner_release_wave10t2.json",
+      "brand": "Luxuyvarna",
+      "original": false,
+      "aftermarket": true,
+      "service_kit": false,
+      "multipack": false,
+      "part_number_source": "TITLE",
+      "other_part_numbers": [
+        "40027102168",
+        "40027102191"
+      ],
+      "product_type_named": true,
+      "engine_status": "READY_FOR_ACTIVATION",
+      "engine_reasons": [],
+      "flags": [
+        "OTHER_PART_NUMBERS:2"
+      ],
+      "qa_strata": [
+        "aftermarket"
+      ],
+      "risk_score": 115,
+      "title": "Trimmerkop compatibel met Stihl FS 44 55 56 70 80 FS90R FS100R FS130R FS110R FS240R 4002 713 9608",
+      "description_snippet": "Fabrikant ‎Luxuyvarna | Fabrikantreferentie ‎HPP5337 | ASIN ‎B0DP651D1K | Gegarandeerde software-updates tot ‎onbekend | Fabrikant ‎Luxuyvarna | Fabrikantreferentie ‎HPP5337 | ASIN ‎B0DP651D1K | Gegarandeerde software-updates tot ‎onbekend | Datum eerste beschikbaarheid ‏ : ‎ 28 november 2024 | Fabr"
+    },
+    {
+      "part_number": "40027139608",
+      "part_name": "Stihl Top",
+      "marketplace": "amazon.nl",
+      "asin": "B0BWY9V2Y1",
+      "wave10t_category": "FIRST_DE_BUY",
+      "release_file": "amazon_owner_release_wave10t2.json",
+      "brand": "Luxuypon",
+      "original": false,
+      "aftermarket": true,
+      "service_kit": false,
+      "multipack": false,
+      "part_number_source": "TITLE",
+      "other_part_numbers": [
+        "40027102168",
+        "40027102191"
+      ],
+      "product_type_named": true,
+      "engine_status": "READY_FOR_ACTIVATION",
+      "engine_reasons": [],
+      "flags": [
+        "OTHER_PART_NUMBERS:2"
+      ],
+      "qa_strata": [
+        "aftermarket"
+      ],
+      "risk_score": 115,
+      "title": "Vervangende wieteter trimmerkop compatibel met Sti-hl FS 44 55 56 70 80 FS90R FS100R FS130R FS110R FS240R Rep 4002 713 9608",
+      "description_snippet": "Gegarandeerde software-updates tot ‎onbekend | ASIN B0BWY9V2Y1 | Modelnummer item ZSH-0365 | Datum eerste beschikbaarheid 27 februari 2023 | Gegarandeerde software-updates tot ‎onbekend | ASIN B0BWY9V2Y1 | Modelnummer item ZSH-0365 | Datum eerste beschikbaarheid 27 februari 2023 | Vervangende wietet"
+    },
+    {
+      "part_number": "11354001203",
+      "part_name": "Stihl Flywheel",
+      "marketplace": "amazon.nl",
+      "asin": "B0BK59T4W8",
+      "wave10t_category": "FIRST_DE_BUY",
+      "release_file": "amazon_owner_release_wave10t18.json",
+      "brand": "SEEDDFF",
+      "original": false,
+      "aftermarket": true,
+      "service_kit": false,
+      "multipack": false,
+      "part_number_source": "TITLE",
+      "other_part_numbers": [
+        "11354001300"
+      ],
+      "product_type_named": true,
+      "engine_status": "READY_FOR_ACTIVATION",
+      "engine_reasons": [],
+      "flags": [
+        "OTHER_PART_NUMBERS:1"
+      ],
+      "qa_strata": [
+        "aftermarket"
+      ],
+      "risk_score": 115,
+      "title": "Kettensägen-Zündspulen-Drähte Schwungrad-Nut-Zündkerzen-Kit, passend for Stihl MS361-Kettensäge, Ersatzteil 1135 400 1203",
+      "description_snippet": "Pakket lijst: 1 ST VLIEGWIEL (Vervang nummer 1135 400 1203) 1 ST BOBINE MET DRADEN (Vervang OEM 1135-400-1300) 1 PC SLEUTELWEG 1 ST BOUGIE Prestaties voorop: bobine, gemaakt van hoogwaardig materiaal, dus het is duurzaam en langdurig, en brengt de motor tot 100% prestaties, lost de problemen op die "
+    },
+    {
+      "part_number": "42371200618",
+      "part_name": "Stihl Carburettor C1Q-S225B",
+      "marketplace": "amazon.de",
+      "asin": "B0HLBJ4K27",
+      "wave10t_category": "FIRST_DE_BUY",
+      "release_file": "amazon_owner_release_wave10t16.json",
+      "brand": "STIHL",
+      "original": true,
+      "aftermarket": false,
+      "service_kit": false,
+      "multipack": false,
+      "part_number_source": "TITLE",
+      "other_part_numbers": [
+        "42371200603",
+        "42371200601",
+        "42371200604",
+        "42371200605"
+      ],
+      "product_type_named": true,
+      "engine_status": "READY_FOR_ACTIVATION",
+      "engine_reasons": [],
+      "flags": [
+        "OTHER_PART_NUMBERS:4"
+      ],
+      "qa_strata": [
+        "original_stihl"
+      ],
+      "risk_score": 95,
+      "title": "Vergaser für Stihl HS81R HS86T Heckenschere ersetzt ZAMA C1Q-S105 C1Q-S116 C1Q-S196 C1Q-S218 PN# Stihl 4237-120-0603 4237-120-0618",
+      "description_snippet": "PN# Stihl 4237-120-0601, 4237-120-0603, 4237-120-0604, 4237-120-0605, 4237-120-0618; ohne Kompensator; passend für: Stihl HS81R, HS81T, HS81T, HS81T. 86R, HS88 6T Heckenschere; ersetzt ZAMA Vergaser C1Q-S105, C1Q-S111, C1Q-S115, C1Q-S116, C1Q-S196, C1Q-S197, C1Q-S218, C1Q-S225; Bitte überprüfen Sie "
+    },
+    {
+      "part_number": "11427909101",
+      "part_name": "Stihl Hand Guard",
+      "marketplace": "amazon.nl",
+      "asin": "B0F7R8QRD7",
+      "wave10t_category": "FIRST_AMAZON_LINK",
+      "release_file": "amazon_owner_release_wave10t23.json",
+      "brand": "XEBRAD",
+      "original": false,
+      "aftermarket": true,
+      "service_kit": false,
+      "multipack": false,
+      "part_number_source": "TITLE",
+      "other_part_numbers": [
+        "11427909102"
+      ],
+      "product_type_named": true,
+      "engine_status": "READY_FOR_ACTIVATION",
+      "engine_reasons": [],
+      "flags": [
+        "OTHER_PART_NUMBERS:1"
+      ],
+      "qa_strata": [
+        "first_amazon_link"
+      ],
+      "risk_score": 95,
+      "title": "1142 790 9102 Kettingrem Handgreepbescherming, for STIHL, MS462 MS462C MS462CM MS462CMR MS462R Kettingzagen Vervangt 1142 790 9101 Handbescherming voor tuinkettingzagen",
+      "description_snippet": "Fabrikant ‎XEBRAD Store | Merk ‎XEBRAD | Model ‎XEBRAD Store | Afmetingen pakket ‎2,54 x 2,54 x 2,54 cm; 50 g | Modelnummer item ‎XEBRAD Store | Buitenkant ‎Brushed | Onderdeelnummer van fabrikant ‎XEBRAD Store | Itemgewicht ‎50 g | Materiaal aan buitenkant ‎paper | Formaat ‎One Size | Kleur ‎One Co"
+    },
+    {
+      "part_number": "41801200619",
+      "part_name": "Stihl Carburetor 4180/19",
+      "marketplace": "amazon.de",
+      "asin": "B08TRKPCQ4",
+      "wave10t_category": "FIRST_DE_BUY",
+      "release_file": "amazon_owner_release_wave10t18.json",
+      "brand": "Stihl",
+      "original": true,
+      "aftermarket": false,
+      "service_kit": false,
+      "multipack": false,
+      "part_number_source": "TITLE",
+      "other_part_numbers": [
+        "41801200614"
+      ],
+      "product_type_named": true,
+      "engine_status": "READY_FOR_ACTIVATION",
+      "engine_reasons": [],
+      "flags": [
+        "OTHER_PART_NUMBERS:1"
+      ],
+      "qa_strata": [
+        "original_stihl"
+      ],
+      "risk_score": 95,
+      "title": "STIHL VERGASER 4180/19 4180 120 0619 / 886661710744",
+      "description_snippet": "Vergaser Original Stihl Teil OEM-Nr. 4180 120 0614 Passend für folgende Anwendungen: KM 131, KM 131 R, BT 131, HT 132, HT 133, FS 131, FS 131 R, FS 311, FR 131 T"
+    },
+    {
+      "part_number": "11427909101",
+      "part_name": "Stihl Hand Guard",
+      "marketplace": "amazon.nl",
+      "asin": "B0F86RT89F",
+      "wave10t_category": "FIRST_AMAZON_LINK",
+      "release_file": "amazon_owner_release_wave10t23.json",
+      "brand": "Jodriva",
+      "original": false,
+      "aftermarket": true,
+      "service_kit": false,
+      "multipack": false,
+      "part_number_source": "TITLE",
+      "other_part_numbers": [
+        "11427909102"
+      ],
+      "product_type_named": true,
+      "engine_status": "READY_FOR_ACTIVATION",
+      "engine_reasons": [],
+      "flags": [
+        "OTHER_PART_NUMBERS:1"
+      ],
+      "qa_strata": [
+        "first_amazon_link"
+      ],
+      "risk_score": 95,
+      "title": "1142 790 9102 Kettingrem Handgreepbescherming, for STIHL, MS462 MS462C MS462CM MS462CMR MS462R Kettingzagen Vervangt 1142 790 9101 Handbescherming voor kettingzaag",
+      "description_snippet": "Fabrikant ‎Jodriva Store | Merk ‎Jodriva | Model ‎Jodriva Store | Afmetingen pakket ‎2,54 x 2,54 x 2,54 cm; 50 g | Modelnummer item ‎Jodriva Store | Buitenkant ‎Brushed | Onderdeelnummer van fabrikant ‎Jodriva Store | Itemgewicht ‎50 g | Materiaal aan buitenkant ‎paper | Formaat ‎One Size | Kleur ‎O"
+    },
+    {
+      "part_number": "11427909101",
+      "part_name": "Stihl Hand Guard",
+      "marketplace": "amazon.nl",
+      "asin": "B0F6XZX7RX",
+      "wave10t_category": "FIRST_AMAZON_LINK",
+      "release_file": "amazon_owner_release_wave10t23.json",
+      "brand": "WUPEDI",
+      "original": false,
+      "aftermarket": true,
+      "service_kit": false,
+      "multipack": false,
+      "part_number_source": "TITLE",
+      "other_part_numbers": [
+        "11427909102"
+      ],
+      "product_type_named": true,
+      "engine_status": "READY_FOR_ACTIVATION",
+      "engine_reasons": [],
+      "flags": [
+        "OTHER_PART_NUMBERS:1"
+      ],
+      "qa_strata": [
+        "first_amazon_link"
+      ],
+      "risk_score": 95,
+      "title": "1142 790 9102 Kettingrem Handgreepbescherming, for STIHL, MS462 MS462C MS462CM MS462CMR MS462R Kettingzagen Vervangt 1142 790 9101 Handbescherming voor kettingzaag",
+      "description_snippet": "Fabrikant ‎WUPEDI Store | Merk ‎WUPEDI | Model ‎WUPEDI Store | Afmetingen pakket ‎2,54 x 2,54 x 2,54 cm; 50 g | Modelnummer item ‎WUPEDI Store | Buitenkant ‎Brushed | Onderdeelnummer van fabrikant ‎WUPEDI Store | Itemgewicht ‎50 g | Materiaal aan buitenkant ‎paper | Formaat ‎One Size | Kleur ‎One Co"
+    },
+    {
+      "part_number": "41800801819",
+      "part_name": "Stihl Fan Housing",
+      "marketplace": "amazon.de",
+      "asin": "B08TRM2C15",
+      "wave10t_category": "FIRST_DE_BUY",
+      "release_file": "amazon_owner_release_wave10t18.json",
+      "brand": "STIHL",
+      "original": true,
+      "aftermarket": false,
+      "service_kit": false,
+      "multipack": false,
+      "part_number_source": "TITLE",
+      "other_part_numbers": [
+        "41800801811"
+      ],
+      "product_type_named": true,
+      "engine_status": "READY_FOR_ACTIVATION",
+      "engine_reasons": [],
+      "flags": [
+        "OTHER_PART_NUMBERS:1"
+      ],
+      "qa_strata": [
+        "original_stihl"
+      ],
+      "risk_score": 95,
+      "title": "Stihl Lüftergehäuse 4180 080 1819 ersetzt 4180 080 1811",
+      "description_snippet": "Gebläsegehäuse für Stihl FS91 Benzin Motorsense Original Stihl Teil OEM-Nr. 4180 080 1811 Geeignet für folgende Anwendungen: FS89, FS89R, FS91, FS91R, FS111, FS111R, FS111RX, FS131, FS13R, KM19R, KM111R, KM131R"
+    },
+    {
+      "part_number": "00001205111",
+      "part_name": "Stihl Solenoid Valve",
+      "marketplace": "amazon.de",
+      "asin": "B08TRHHS5R",
+      "wave10t_category": "FIRST_AMAZON_LINK",
+      "release_file": "amazon_owner_release_wave10t24.json",
+      "brand": "STIHL",
+      "original": true,
+      "aftermarket": false,
+      "service_kit": false,
+      "multipack": false,
+      "part_number_source": "TITLE",
+      "other_part_numbers": [
+        "00001205110"
+      ],
+      "product_type_named": true,
+      "engine_status": "READY_FOR_ACTIVATION",
+      "engine_reasons": [],
+      "flags": [
+        "OTHER_PART_NUMBERS:1"
+      ],
+      "qa_strata": [
+        "original_stihl"
+      ],
+      "risk_score": 75,
+      "title": "Stihl OEM Parts Magnetventil FS460-0000 120 5110, 0000-120-5111, 00001205111",
+      "description_snippet": "Magnetventil von Stihl, Originalteil, OEM-Nr. 0000 120 5110 Geeignet für folgende Anwendungen: MS201, MS201C, MS201T, MS241C, MS261, MS261C, MS362, MS362C, MS441, MS441C, MS661, MS661C, FS360C, FS460C, FS490C, FS490C C, FS5100 C, FS560C, FR410C, FR410TC."
+    },
+    {
+      "part_number": "42231901001",
+      "part_name": "Stihl Rope Rotor",
+      "marketplace": "amazon.nl",
+      "asin": "B01HGQT5UG",
+      "wave10t_category": "FIRST_DE_BUY",
+      "release_file": "amazon_owner_release_wave10t1.json",
+      "brand": "Stihl",
+      "original": true,
+      "aftermarket": false,
+      "service_kit": false,
+      "multipack": false,
+      "part_number_source": "TITLE",
+      "other_part_numbers": [],
+      "product_type_named": true,
+      "engine_status": "READY_FOR_ACTIVATION",
+      "engine_reasons": [],
+      "flags": [],
+      "qa_strata": [
+        "original_stihl"
+      ],
+      "risk_score": 70,
+      "title": "Echte Stihl TS400 TS410 ROPE ROTOR STARTER PULLEY 4223 190 1001",
+      "description_snippet": "Stihl TS400 Stihl TS410, TS420 (vóór 2009) Origineel onderdeel, 1 x 4223 190 1001 ROPE ROTOR (startkabel)"
+    },
+    {
+      "part_number": "41470300403",
+      "part_name": "Stihl Crankshaft",
+      "marketplace": "amazon.nl",
+      "asin": "B0GJT6VR3T",
+      "wave10t_category": "FIRST_DE_BUY",
+      "release_file": "amazon_owner_release_wave10t19.json",
+      "brand": "",
+      "original": true,
+      "aftermarket": false,
+      "service_kit": false,
+      "multipack": false,
+      "part_number_source": "TITLE",
+      "other_part_numbers": [],
+      "product_type_named": true,
+      "engine_status": "READY_FOR_ACTIVATION",
+      "engine_reasons": [],
+      "flags": [],
+      "qa_strata": [
+        "original_stihl"
+      ],
+      "risk_score": 70,
+      "title": "DORFEY Originele krukas geschikt for S-t-i-H-L FS240 FS240R FS240C FS 240 240R 240C maaier/bosmaaier vervangende onderdelen 4147-030-0403 : Amazon.nl: Tuin, terras & gazon",
+      "description_snippet": ""
+    },
+    {
+      "part_number": "40057102107",
+      "part_name": "[NO LONGER AVAILABLE] Stihl 40057102107 AutoCut 56-2 2.7 mm Mowing Head For FS 561 Clearing Saw Brush Cutter",
+      "marketplace": "amazon.nl",
+      "asin": "B01BBVB6AY",
+      "wave10t_category": "FIRST_DE_BUY",
+      "release_file": "amazon_owner_release_wave10t4.json",
+      "brand": "Stihl",
+      "original": true,
+      "aftermarket": false,
+      "service_kit": false,
+      "multipack": false,
+      "part_number_source": "TITLE",
+      "other_part_numbers": [],
+      "product_type_named": true,
+      "engine_status": "READY_FOR_ACTIVATION",
+      "engine_reasons": [],
+      "flags": [],
+      "qa_strata": [
+        "original_stihl"
+      ],
+      "risk_score": 70,
+      "title": "Stihl 40057102107 Automatisch gesneden 56—2 m 14 L 2,7 mm",
+      "description_snippet": "Merk Stihl | Stroombron Gas aangedreven | Kleur Zwart | Snijbreedte 56,2 cm | Productafmetingen 13,2L x 9,4B centimeter | Snelheid 7500 RPM | Montage vereist Ja | GTIN 00886661168231 | Draadloos? Ja | Aantal artikelen 1 | Energiebron Gas aangedreven | Snijbreedte 56,2 cm | Snelheid 7500 RPM | Is het"
+    },
+    {
+      "part_number": "11470802101",
+      "part_name": "Stihl Fan Housing With Rewind Starter",
+      "marketplace": "amazon.nl",
+      "asin": "B0G69ZMB43",
+      "wave10t_category": "FIRST_DE_BUY",
+      "release_file": "amazon_owner_release_wave10t11.json",
+      "brand": "QOXEZY",
+      "original": true,
+      "aftermarket": false,
+      "service_kit": false,
+      "multipack": false,
+      "part_number_source": "TITLE",
+      "other_part_numbers": [],
+      "product_type_named": true,
+      "engine_status": "READY_FOR_ACTIVATION",
+      "engine_reasons": [],
+      "flags": [],
+      "qa_strata": [
+        "original_stihl"
+      ],
+      "risk_score": 70,
+      "title": "QOXEZY MS5800i Starter-Baugruppe 1147 080 2101 für Stihl Kettensäge, Werks-Originalteil mit einfacher Montage",
+      "description_snippet": "Kenmerken: *Fabriek-Origineel Deel: De MS5800i Starter Assembly is een fabrieksdeel, perfecte compatibiliteit en betrouwbare prestaties met uw apparatuur. *voor PRECISION Engineering: Ontworpen met nauwgezette aandacht voor detail, garandeert deze starterassemblage een soepele werking, waardoor de e"
+    },
+    {
+      "part_number": "42821801100",
+      "part_name": "Stihl Throttle Cable",
+      "marketplace": "amazon.nl",
+      "asin": "B005FC6XM2",
+      "wave10t_category": "FIRST_DE_BUY",
+      "release_file": "amazon_owner_release_wave10t12.json",
+      "brand": "STIHL",
+      "original": true,
+      "aftermarket": false,
+      "service_kit": false,
+      "multipack": false,
+      "part_number_source": "TITLE",
+      "other_part_numbers": [],
+      "product_type_named": true,
+      "engine_status": "READY_FOR_ACTIVATION",
+      "engine_reasons": [],
+      "flags": [],
+      "qa_strata": [
+        "original_stihl"
+      ],
+      "risk_score": 70,
+      "title": "Gaszug für Stihl ersetzt Stihl 4282-180-1100",
+      "description_snippet": ""
+    },
+    {
+      "part_number": "40067104003",
+      "part_name": "Stihl 40067104003 Bump Cap Knob for AutoCut C6-2 Trimmer Head",
+      "marketplace": "amazon.nl",
+      "asin": "B079H2R56N",
+      "wave10t_category": "FIRST_DE_BUY",
+      "release_file": "amazon_owner_release_wave10t9.json",
+      "brand": "Stihl",
+      "original": true,
+      "aftermarket": false,
+      "service_kit": false,
+      "multipack": false,
+      "part_number_source": "TITLE",
+      "other_part_numbers": [],
+      "product_type_named": true,
+      "engine_status": "READY_FOR_ACTIVATION",
+      "engine_reasons": [],
+      "flags": [],
+      "qa_strata": [
+        "original_stihl"
+      ],
+      "risk_score": 70,
+      "title": "STIHL AUTOCUT Dunstabzugshaube C6-2 40067104003",
+      "description_snippet": "Origineel onderdeel voor draadkoppen freesnijder Geschikt voor draadkop AutoCut C 6-2"
+    },
+    {
+      "part_number": "42291201800",
+      "part_name": "Stihl 42291201800 Air filter for SH55 SH85 BG45 BG55 BG85 BG85-DZ BR4C",
+      "marketplace": "amazon.de",
+      "asin": "B09Z67P4XQ",
+      "wave10t_category": "PRIORITY_PART",
+      "release_file": "amazon_owner_release_wave10t30.json",
+      "brand": "STIHL",
+      "original": true,
+      "aftermarket": false,
+      "service_kit": false,
+      "multipack": false,
+      "part_number_source": "TITLE",
+      "other_part_numbers": [
+        "42291241500"
+      ],
+      "product_type_named": true,
+      "engine_status": "READY_FOR_ACTIVATION",
+      "engine_reasons": [],
+      "flags": [
+        "OTHER_PART_NUMBERS:1"
+      ],
+      "qa_strata": [
+        "original_stihl"
+      ],
+      "risk_score": 65,
+      "title": "Trade-Shop Schuim/vlies luchtfilter vervanging voor vele Stihl bladblazers zoals BG45 vervangt 4229-120-1800 4229-124-1500/4229 120 1800 4229 124 1500 : Amazon.de: Tuin, terras & gazon",
+      "description_snippet": ""
+    },
+    {
+      "part_number": "00001201653",
+      "part_name": "Stihl Air Filter, Wire Mesh",
+      "marketplace": "amazon.nl",
+      "asin": "B07C19V74Q",
+      "wave10t_category": "PRIORITY_PART",
+      "release_file": "amazon_owner_release_wave10t32.json",
+      "brand": "STIHL",
+      "original": true,
+      "aftermarket": false,
+      "service_kit": false,
+      "multipack": false,
+      "part_number_source": "TITLE",
+      "other_part_numbers": [
+        "00001201654"
+      ],
+      "product_type_named": true,
+      "engine_status": "READY_FOR_ACTIVATION",
+      "engine_reasons": [],
+      "flags": [
+        "OTHER_PART_NUMBERS:1"
+      ],
+      "qa_strata": [
+        "original_stihl"
+      ],
+      "risk_score": 65,
+      "title": "CTS Luchtfilter Voor Stihl 044 MS440 046 MS460 066 MS660 Vervangt Stihl 0000-120-1653 0000-120-1654 : Amazon.nl: Tuin, terras & gazon",
+      "description_snippet": ""
+    },
+    {
+      "part_number": "30030005217",
+      "part_name": "18\" - Pro Guide Bar 3/8\" - 063\" - 3003 000 5217 - (D025)",
+      "marketplace": "amazon.nl",
+      "asin": "B00977L5N8",
+      "wave10t_category": "PRIORITY_PART",
+      "release_file": "amazon_owner_release_wave10t26.json",
+      "brand": "Stihl",
+      "original": true,
+      "aftermarket": false,
+      "service_kit": false,
+      "multipack": false,
+      "part_number_source": "TITLE",
+      "other_part_numbers": [],
+      "product_type_named": true,
+      "engine_status": "READY_FOR_ACTIVATION",
+      "engine_reasons": [],
+      "flags": [],
+      "qa_strata": [
+        "original_stihl"
+      ],
+      "risk_score": 40,
+      "title": "Stihl 11 Z 3003 000 5217-45 cm x 1,6 mm",
+      "description_snippet": "Stihl kettinggeleider Stihl Rollomatic E met 11 aandrijfschakels. Maat: 45 cm x 1,6 mm. Nr. 3003 000 5217 Hoogwaardige kettinggeleiding voor professioneel en incidenteel gebruik. Voor alle snelle kettingzagen. Perfect voor het snijden van boomstammen, in de landbouw, tuinbouw en voor het kappen en s"
+    },
+    {
+      "part_number": "41401242800",
+      "part_name": "Air filter felt",
+      "marketplace": "amazon.nl",
+      "asin": "B078TG3XP2",
+      "wave10t_category": "PRIORITY_PART",
+      "release_file": "amazon_owner_release_wave10t31.json",
+      "brand": "Mountfield",
+      "original": true,
+      "aftermarket": false,
+      "service_kit": false,
+      "multipack": false,
+      "part_number_source": "TITLE",
+      "other_part_numbers": [],
+      "product_type_named": true,
+      "engine_status": "READY_FOR_ACTIVATION",
+      "engine_reasons": [],
+      "flags": [],
+      "qa_strata": [
+        "original_stihl"
+      ],
+      "risk_score": 40,
+      "title": "Mountfield Origineel Stihl HS45 HL45 Heggenschaar Luchtfilter en Plug Serviceset Onderdeelnummer 4140 124 2800",
+      "description_snippet": "Dit zijn echte vervangingsonderdelen van Stihl en NGK, dit luchtfilter, schuim voorfilter en NGK plug past op de volgende modellen van tuinmachines Geschikte modellen zijn als volgt Hegetrimmers HL45 HS45 FC55 FS38 FS45 FS46 FS55 KM55 Onderdeelnummers ST41401242800 ST42800 12415 00 BPM7A Outdoor Spa"
+    },
+    {
+      "part_number": "63407020100",
+      "part_name": "Stihl 63407020100 43cm Mower Blade For RM545 RME545 MB545 MB455",
+      "marketplace": "amazon.de",
+      "asin": "B0912M232N",
+      "wave10t_category": "EXTRA_OFFER",
+      "release_file": "amazon_owner_release_wave10t205.json",
+      "brand": "",
+      "original": true,
+      "aftermarket": false,
+      "service_kit": false,
+      "multipack": false,
+      "part_number_source": "TITLE",
+      "other_part_numbers": [
+        "61037020102"
+      ],
+      "product_type_named": true,
+      "engine_status": "READY_FOR_ACTIVATION",
+      "engine_reasons": [],
+      "flags": [
+        "OTHER_PART_NUMBERS:1"
+      ],
+      "qa_strata": [
+        "original_stihl"
+      ],
+      "risk_score": 25,
+      "title": "GREENSTAR – Viking maaimes – vervangt origineel 6340-702-0100/6103-702-0102 – L. 425 mm – boring: 18,2 mm – asafstand 65/94 mm – gatdiameter 8,7/10,4 mm",
+      "description_snippet": "Al bijna 30 jaar is ons gespecialiseerde Franse bedrijf actief in de verkoop van originele of aanpasbare onderdelen, accessoires, persoonlijke beschermingsmiddelen (PBM), kleding en motorfietsverbruiksartikelen en biedt deze tegen zeer concurrerende prijzen. Dankzij een geoptimaliseerde structuur en"
+    },
+    {
+      "part_number": "42211404400",
+      "part_name": "Stihl Air Filter",
+      "marketplace": "amazon.nl",
+      "asin": "B0HM1VMT62",
+      "wave10t_category": "EXTRA_OFFER",
+      "release_file": "amazon_owner_release_wave10t199.json",
+      "brand": "STIHL",
+      "original": true,
+      "aftermarket": false,
+      "service_kit": false,
+      "multipack": false,
+      "part_number_source": "TITLE",
+      "other_part_numbers": [
+        "42211410300"
+      ],
+      "product_type_named": true,
+      "engine_status": "READY_FOR_ACTIVATION",
+      "engine_reasons": [],
+      "flags": [
+        "OTHER_PART_NUMBERS:1"
+      ],
+      "qa_strata": [
+        "original_stihl"
+      ],
+      "risk_score": 25,
+      "title": "Trade-Shop Luchtfilter voor motoren - compatibel met Stihl 4221 140 4400, 4221 141 0300, 42211404400, 42211410300 - waterpompen, trilplaten",
+      "description_snippet": "- Vervangend luchtfilter voor je motor (trilplaten, slijpmachines enz.) - Houdt grove vuildeeltjes terug en voorkomt vervuiling van de motor. - Filtert aerosolen en andere zwevende stoffen en gassen uit de lucht. - Afmetingen (hoogte): ca. 5,7 cm. - Diameter (opening): ca. 5,1 cm. - Diameter (buiten"
+    },
+    {
+      "part_number": "11230802116",
+      "part_name": "Stihl Fan Housing With Rewind Starter",
+      "marketplace": "amazon.de",
+      "asin": "B08TRMZK6P",
+      "wave10t_category": "EXTRA_OFFER",
+      "release_file": "amazon_owner_release_wave10t266.json",
+      "brand": "STIHL",
+      "original": true,
+      "aftermarket": false,
+      "service_kit": false,
+      "multipack": false,
+      "part_number_source": "TITLE",
+      "other_part_numbers": [
+        "11230802108"
+      ],
+      "product_type_named": true,
+      "engine_status": "READY_FOR_ACTIVATION",
+      "engine_reasons": [],
+      "flags": [
+        "OTHER_PART_NUMBERS:1"
+      ],
+      "qa_strata": [
+        "original_stihl"
+      ],
+      "risk_score": 25,
+      "title": "Stihl OEM-Teile Recoil Assembly (ErgoStart) MS210, MS230, MS250-1123 080 2108, 1123-080-2116, 11230802116",
+      "description_snippet": "Lüftergehäuse mit Rücklaufstarter/Rücklaufmontage Original Stihl-Teil OEM-Teilenummer 1123 080 2108 Geeignet für folgende Anwendungen: MS230, MS230C, MS210, MS210C, MS250, MS250C"
+    },
+    {
+      "part_number": "42381400610",
+      "part_name": "Stihl Muffler",
+      "marketplace": "amazon.nl",
+      "asin": "B0FTT13QV7",
+      "wave10t_category": "EXTRA_OFFER",
+      "release_file": "amazon_owner_release_wave10t65.json",
+      "brand": "DORFEY",
+      "original": true,
+      "aftermarket": false,
+      "service_kit": false,
+      "multipack": false,
+      "part_number_source": "TITLE",
+      "other_part_numbers": [
+        "42381400611"
+      ],
+      "product_type_named": true,
+      "engine_status": "READY_FOR_ACTIVATION",
+      "engine_reasons": [],
+      "flags": [
+        "OTHER_PART_NUMBERS:1"
+      ],
+      "qa_strata": [
+        "original_stihl"
+      ],
+      "risk_score": 25,
+      "title": "Ts420 Uitlaatdemper 42381400611 Geschikt for S-t-i-H-L Ts410 Ts440 Ts500i Betonzaag Uitlaatdemper Hitteschild Pakking Bout Schroeven 42381400610(Original Muffler Kit)",
+      "description_snippet": "Merknaam DORFEY | Partnummer DORFEY Store | Fabrikant DORFEY Store | Land van herkomst China | Modelnummer DORFEY Store | Aantal eenheden 1.0 Gram | ASIN B0FTT13QV7 | Elke set wordt geleverd met een demper, een pakking, een koelplaat en 2 bouten. Past op S---t-i-H-L Ts410 Ts420 Ts440 Ts500i&More afk"
+    },
+    {
+      "part_number": "36520000066",
+      "part_name": "18\" - Chain 3/8\" - 063\" - 66 Links - 3652 000 0066 (Rapid Micro)",
+      "marketplace": "amazon.nl",
+      "asin": "B005EBBCBG",
+      "wave10t_category": "EXTRA_OFFER",
+      "release_file": "amazon_owner_release_wave10t121.json",
+      "brand": "Stihl",
+      "original": true,
+      "aftermarket": false,
+      "service_kit": false,
+      "multipack": false,
+      "part_number_source": "TITLE",
+      "other_part_numbers": [
+        "36520030066"
+      ],
+      "product_type_named": true,
+      "engine_status": "READY_FOR_ACTIVATION",
+      "engine_reasons": [],
+      "flags": [
+        "OTHER_PART_NUMBERS:1"
+      ],
+      "qa_strata": [
+        "original_stihl"
+      ],
+      "risk_score": 25,
+      "title": "Stihl 3652 000 0066 zaagketting 3/8\" 1, 6 mm 66 GL - 45 cm halfbeitel Rmc, 1 W, 1 V",
+      "description_snippet": "Stihl Originele vervangende kettingring voor RMC 3/8 063: Onderdeelnummer fabrikant: 3652 003 0066. Gemaakt en ontwikkeld als reserveonderdeel voor specifieke producten. Controleer altijd in de gebruiksaanwijzing of op de website van de fabrikant of het reserveonderdeel geschikt is voor je apparaat."
+    },
+    {
+      "part_number": "00009302287",
+      "part_name": "Stihl 00009302287 Line Round � 3.3 mm x 137,0 m Black",
+      "marketplace": "amazon.nl",
+      "asin": "B007TJKHV2",
+      "wave10t_category": "EXTRA_OFFER",
+      "release_file": "amazon_owner_release_wave10t79.json",
+      "brand": "Stihl",
+      "original": true,
+      "aftermarket": false,
+      "service_kit": false,
+      "multipack": false,
+      "part_number_source": "TITLE",
+      "other_part_numbers": [
+        "79571111717"
+      ],
+      "product_type_named": true,
+      "engine_status": "READY_FOR_ACTIVATION",
+      "engine_reasons": [],
+      "flags": [
+        "OTHER_PART_NUMBERS:1"
+      ],
+      "qa_strata": [
+        "original_stihl"
+      ],
+      "risk_score": 25,
+      "title": "STIHL 0000 930 2287 Maaidraden Trimmerdraad Rond 3,3 mm x 142 meter in de kleur zwart",
+      "description_snippet": "Stihl bosmaaier spoel draad rond 3,3 142 m. 00009302287 79571111717 Draad Stihl originele spoel 142 MT diameter 3,3 mm kleur zwart doorsnede"
+    },
+    {
+      "part_number": "41340201219",
+      "part_name": "Stihl Cylinder With Piston � 40Mm",
+      "marketplace": "amazon.de",
+      "asin": "B0H15RGGRN",
+      "wave10t_category": "EXTRA_OFFER",
+      "release_file": "amazon_owner_release_wave10t212.json",
+      "brand": "SPOTIUA",
+      "original": true,
+      "aftermarket": false,
+      "service_kit": false,
+      "multipack": false,
+      "part_number_source": "TITLE",
+      "other_part_numbers": [
+        "41340201214"
+      ],
+      "product_type_named": true,
+      "engine_status": "READY_FOR_ACTIVATION",
+      "engine_reasons": [],
+      "flags": [
+        "OTHER_PART_NUMBERS:1"
+      ],
+      "qa_strata": [
+        "original_stihl"
+      ],
+      "risk_score": 25,
+      "title": "Original Zylinderkit FS250 40 mm 4134-020-1219 für FR250 HT250 HL250 HL250 40CC Kolben-Segmentsatz für Spindelmontage (Original 41340201219)",
+      "description_snippet": "ANFRAGEN: GEEIGNET FS250 FR/HL-250 & MORE2MIX 402CC Benzin Rasentrimmer Querverweis Ersetzt OEM-Teile: 4134-020-1214, 4134-020-1219 Lieferumfang: 1 x Zylindermontage. ============ Sehr besorgniserregende Chemikalie: keine. Material: Karbid. is_customized: Ja Modellnummer:FS250 FR250 HT250 40,2CC 2-M"
+    },
+    {
+      "part_number": "41441904004",
+      "part_name": "Stihl Rewind Starter",
+      "marketplace": "amazon.de",
+      "asin": "B08TRLV7V6",
+      "wave10t_category": "EXTRA_OFFER",
+      "release_file": "amazon_owner_release_wave10t167.json",
+      "brand": "STIHL",
+      "original": true,
+      "aftermarket": false,
+      "service_kit": false,
+      "multipack": false,
+      "part_number_source": "TITLE",
+      "other_part_numbers": [
+        "41441904000"
+      ],
+      "product_type_named": true,
+      "engine_status": "READY_FOR_ACTIVATION",
+      "engine_reasons": [],
+      "flags": [
+        "OTHER_PART_NUMBERS:1"
+      ],
+      "qa_strata": [
+        "original_stihl"
+      ],
+      "risk_score": 25,
+      "title": "Stihl OEM Parts Rücklaufstarter (nicht Ergostart) FS40, FS50, FS56-4144 190 4000, 4144-190-4004, 41441904004",
+      "description_snippet": "Rücklaufstarter (nicht für die 'C'-Version) Original Stihl-Teilenummer 4144 190 4000, 4144 190 4004 Geeignet für folgende Anwendungen: FS40, FS50, FS56, FS56R."
+    },
+    {
+      "part_number": "30050004809",
+      "part_name": "14\" Light 04 - Guide Bar 3/8\" LP - 050\" - 3005 000 4809 - (A074)",
+      "marketplace": "amazon.de",
+      "asin": "B088W9RW45",
+      "wave10t_category": "EXTRA_OFFER",
+      "release_file": "amazon_owner_release_wave10t176.json",
+      "brand": "STIHL",
+      "original": true,
+      "aftermarket": false,
+      "service_kit": false,
+      "multipack": false,
+      "part_number_source": "TITLE",
+      "other_part_numbers": [
+        "30058254809"
+      ],
+      "product_type_named": true,
+      "engine_status": "READY_FOR_ACTIVATION",
+      "engine_reasons": [],
+      "flags": [
+        "OTHER_PART_NUMBERS:1"
+      ],
+      "qa_strata": [
+        "original_stihl"
+      ],
+      "risk_score": 25,
+      "title": "Stihl Geleiderail zwaard 3005/4809 3/8 inch, 1,3 mm, lengte 35 cm, 1 stuk, 30058254809/30050004809",
+      "description_snippet": "Rondom bar voor incidentee, middelgrote of professionele gebruikers. De middelste plaat is grotendeels uitgehold. Het voordeel is een uitstekende stabiliteit en tegelijkertijd een laag gewicht. Geschikt voor kettingzagen tot 3,5 kW3005 825 4809 /3005 000 4809 1 x Stihl 35 cm Rollomatic E-kettingzaag"
+    },
+    {
+      "part_number": "00003500532",
+      "part_name": "Stihl 00003500532 Fuel Tank Cap For MS261 MS271 MS291 FS56 HS82",
+      "marketplace": "amazon.nl",
+      "asin": "B007TK1CFG",
+      "wave10t_category": "EXTRA_OFFER",
+      "release_file": "amazon_owner_release_wave10t239.json",
+      "brand": "Stihl",
+      "original": true,
+      "aftermarket": false,
+      "service_kit": false,
+      "multipack": false,
+      "part_number_source": "TITLE",
+      "other_part_numbers": [
+        "00003500504"
+      ],
+      "product_type_named": true,
+      "engine_status": "READY_FOR_ACTIVATION",
+      "engine_reasons": [],
+      "flags": [
+        "OTHER_PART_NUMBERS:1"
+      ],
+      "qa_strata": [
+        "original_stihl"
+      ],
+      "risk_score": 25,
+      "title": "Stihl Originele 0000 350 0504/0000 350 0532 vuldop",
+      "description_snippet": "Vuldop - Geschikt voor de volgende modellen: MS 261 Kettingzaag, MS 271 Kettingzaag, MS 291 Kettingzaag, FS 70 C-E bosmaaiers, FS 70 RC-E bosmaaiers, FS 70 RC-E Z bosmaaiers, FS 40 (nieuwer) bosmaaiers, FS 40 C-E Z bosmaaiers, FS 40 C-E Z bosmaaiers, FS 40 C-E Z bosmaaiers, FS 40 C-E Z bosmaaiers, F"
+    }
+  ]
+}

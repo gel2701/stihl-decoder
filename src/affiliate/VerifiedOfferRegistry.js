@@ -19,6 +19,7 @@ import { evaluateMarketShipping, readMarketShippingFact } from './MarketContext.
 import { LOCAL_DELIVERY_POLICY_VERSION, evaluateAmazonLocalDelivery } from './AmazonLocalDeliveryPolicy.js';
 import { TwoGateVerifier, VALID_OFFER_STATUSES, classifyPackagingFromText } from './TwoGateVerifier.js';
 import { getAmazonActiveOverlayPath } from './AffiliateStoragePaths.js';
+import { findQaSuspension } from './AmazonQaSuspensions.js';
 import { directOfferCtaLabel, productLabelForOffer } from './OfferCtaCopy.js';
 import {
   AMAZON_MATCH_TYPES,
@@ -1369,6 +1370,9 @@ export class VerifiedOfferRegistry {
     if (!doc || !Array.isArray(doc.offers)) return result;
     for (const item of doc.offers) {
       if (!item || typeof item !== 'object') { result.rejected += 1; continue; }
+      // Wave 10U §6 — withhold an individually QA-suspended offer from the
+      // runtime registry used by the public product pages.
+      if (findQaSuspension(item)) { result.rejected += 1; continue; }
       const normPart = PartNormalizer.normalizePartNumber(item.part_number);
       const mkt = (item.marketplace || 'amazon.nl').trim().toLowerCase();
       const asin = (item.asin || '').trim().toUpperCase();

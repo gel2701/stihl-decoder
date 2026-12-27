@@ -1,0 +1,686 @@
+{
+  "phase": "WAVE10U",
+  "generated_at": "2026-12-27T16:00:30.487Z",
+  "evaluation_time": "2026-12-27T15:59:54.157Z",
+  "snapshot": {
+    "path": "output/wave10u/prod/buyable_before.json",
+    "generated_at": "2026-12-27T15:47:14.663Z"
+  },
+  "policy": {
+    "amazon_local_delivery_first": true,
+    "local_marketplace_default": true,
+    "cross_border_needs_evidence": true,
+    "matching_policy_changed": false,
+    "regex_reverted_to_head": true,
+    "engine_delta": "none; scripts/_wave10u_probe*.mjs are removed before commit"
+  },
+  "baseline": {
+    "catalog_parts": 18480,
+    "buyable_parts": 8498,
+    "zero_buy_parts": 9982,
+    "coverage_percent": 45.98,
+    "target_50_percent_parts": 9240,
+    "gap_to_50_percent_parts": 742,
+    "nl_buyable_parts": 7747,
+    "de_buyable_parts": 5070,
+    "both_markets_parts": 4319,
+    "active_offers_total": 23920,
+    "amazon_active_offers": 8236,
+    "amazon_overlay_offers": 4790,
+    "amazon_registry_offers": 3579,
+    "ebay_active_offers": 15684,
+    "unique_parts_count": 8498
+  },
+  "archive_evaluation": {
+    "rows": 9023,
+    "prior_owner_release_files": 355,
+    "prior_owner_release_keys": 4990,
+    "statuses": {
+      "ALREADY_ACTIVE": 2644,
+      "READY_FOR_ACTIVATION": 4794,
+      "NEEDS_EVIDENCE": 1530,
+      "REJECTED": 55
+    },
+    "ready_rows_proven_conflict": 8,
+    "ready_proven_conflict_parts": [
+      "11216402001",
+      "41440300400",
+      "49505100301",
+      "00006421206",
+      "12066421301"
+    ],
+    "ready_rows_already_in_prior_release": 4786,
+    "fresh_ready_rows": 0,
+    "fresh_ready_parts": 0,
+    "fresh_ready_by_category": {},
+    "fresh_ready_parts_by_category": {},
+    "needs_rows_by_need": {
+      "NL_ALREADY_HAS_NL": 666,
+      "DE_ALREADY_HAS_DE": 786,
+      "DE_ONLY_NEEDS_NL": 1,
+      "NL_ONLY_NEEDS_DE": 73,
+      "ZERO_BUY": 4
+    },
+    "needs_parts_by_need": {
+      "NL_ALREADY_HAS_NL": 386,
+      "DE_ALREADY_HAS_DE": 421,
+      "DE_ONLY_NEEDS_NL": 1,
+      "NL_ONLY_NEEDS_DE": 57,
+      "ZERO_BUY": 4
+    },
+    "needs_top_reasons": [
+      [
+        "PACKAGE_QUANTITY_MISMATCH",
+        1063
+      ],
+      [
+        "AMBIGUOUS_KIT_OR_ASSEMBLY",
+        280
+      ],
+      [
+        "AMBIGUOUS_MULTIPLE_PART_NUMBERS",
+        153
+      ],
+      [
+        "TITLE_MISSING_PART_NUMBER",
+        32
+      ],
+      [
+        "LISTING_PRODUCT_TYPE_NOT_NAMED",
+        1
+      ],
+      [
+        "SUSPICIOUS_SEQUENTIAL_GTIN",
+        1
+      ]
+    ],
+    "conflict_parts": [
+      "49505100301"
+    ],
+    "conflict_asins": [
+      "41440300400|B075GHJH5J",
+      "00006421206|B0GJTSM5CF",
+      "11216402001|B0BLGVNQPQ",
+      "12066421301|B0HRJ8B959"
+    ]
+  },
+  "search_hit_archive": {
+    "files": 37,
+    "raw_groups": 22960,
+    "part_asin_marketplace_pairs": 16060,
+    "statuses": {
+      "NEEDS_EVIDENCE": 5152,
+      "READY_FOR_ACTIVATION": 7992,
+      "ALREADY_ACTIVE": 2804,
+      "REJECTED": 112
+    },
+    "new_outside_product_check_archive": {
+      "pairs": 8692,
+      "statuses": {
+        "NEEDS_EVIDENCE": 3774,
+        "READY_FOR_ACTIVATION": 4253,
+        "REJECTED": 72,
+        "ALREADY_ACTIVE": 593
+      },
+      "ready_rows_by_category": {
+        "FIRST_AMAZON_LINK": 128,
+        "EXTRA_OFFER": 3933,
+        "PRIORITY_PART": 87,
+        "FIRST_BUY_LINK": 2,
+        "FIRST_DE_BUY": 102,
+        "FIRST_NL_BUY": 1
+      },
+      "ready_parts": 1103
+    },
+    "ready_rows": 7992,
+    "ready_parts": 1540,
+    "ready_rows_by_category": {
+      "FIRST_AMAZON_LINK": 139,
+      "EXTRA_OFFER": 7569,
+      "PRIORITY_PART": 176,
+      "FIRST_BUY_LINK": 4,
+      "FIRST_DE_BUY": 103,
+      "FIRST_NL_BUY": 1
+    },
+    "ready_parts_by_category": {
+      "FIRST_AMAZON_LINK": 72,
+      "EXTRA_OFFER": 1386,
+      "PRIORITY_PART": 40,
+      "FIRST_BUY_LINK": 2,
+      "FIRST_DE_BUY": 54,
+      "FIRST_NL_BUY": 1
+    },
+    "ready_rows_in_product_check_archive": 3739,
+    "ready_rows_new_outside_product_check_archive": 4253,
+    "ready_rows_without_review_flags": 6267,
+    "ready_rows_with_review_flags": 1725,
+    "reviewed_selected_rows": 33,
+    "reviewed_selected_parts": 29,
+    "reviewed_new_unique_parts": [
+      "11447901700"
+    ],
+    "reviewed_new_de_parts": [
+      "11447901700",
+      "11447901702",
+      "11447922901",
+      "11441412300",
+      "11293500806",
+      "41441950402",
+      "42240071012",
+      "11071911201",
+      "11181200601",
+      "11231602001",
+      "41197109012",
+      "41801200617",
+      "11231200602",
+      "40027133003"
+    ],
+    "reviewed_new_amazon_link_parts": [
+      "11447901700",
+      "11447901702",
+      "11447922901",
+      "11441412300",
+      "11293500806",
+      "42240071012",
+      "11071911201",
+      "11181200601",
+      "11231602001",
+      "40027133003",
+      "11457901024",
+      "59108904500",
+      "11447908100",
+      "11283500850"
+    ],
+    "reviewed_new_nl_parts": [],
+    "reviewed_skipped": [],
+    "reviewed_categories": {
+      "FIRST_BUY_LINK": 2,
+      "FIRST_DE_BUY": 16,
+      "FIRST_AMAZON_LINK": 4,
+      "PRIORITY_PART": 11
+    },
+    "reviewed_rows": [
+      {
+        "part_number": "11447901700",
+        "part_name": "MS651, MS661 Handlebar",
+        "marketplace": "amazon.de",
+        "asin": "B0DHZGQR9H",
+        "category": "FIRST_BUY_LINK",
+        "checked_at": "2026-12-01T00:54:25.952Z",
+        "archive_path": "output/phase100_amazon/search_hits_amazon_de.json",
+        "title": "1144 790 1702 Lenker für Stihl MS661 MS661C MS661C-M Kettensäge ersetzt 1144 790 1700",
+        "review_note": "Handlebar listing states 1144 790 1702 replaces 1144 790 1700; exact title capture",
+        "priority_source": null
+      },
+      {
+        "part_number": "11447901700",
+        "part_name": "MS651, MS661 Handlebar",
+        "marketplace": "amazon.de",
+        "asin": "B0DSVPNSC4",
+        "category": "FIRST_BUY_LINK",
+        "checked_at": "2026-12-01T00:54:25.952Z",
+        "archive_path": "output/phase100_amazon/search_hits_amazon_de.json",
+        "title": "AUTOKAY 1144 790 1702 Lenker passend für Stihl MS661 MS661C MS661C-M Kettensäge Re# 1144 790 1700 mit 4 Schrauben",
+        "review_note": "AUTOKAY handlebar listing names 1144 790 1700 as replaced part; exact title capture",
+        "priority_source": null
+      },
+      {
+        "part_number": "11447901702",
+        "part_name": "Stihl Handlebar",
+        "marketplace": "amazon.de",
+        "asin": "B0DHZGQR9H",
+        "category": "FIRST_DE_BUY",
+        "checked_at": "2026-12-01T00:54:27.981Z",
+        "archive_path": "output/phase100_amazon/search_hits_amazon_de.json",
+        "title": "1144 790 1702 Lenker für Stihl MS661 MS661C MS661C-M Kettensäge ersetzt 1144 790 1700",
+        "review_note": "Handlebar 1144 790 1702 listing; exact part number in title",
+        "priority_source": null
+      },
+      {
+        "part_number": "11447901702",
+        "part_name": "Stihl Handlebar",
+        "marketplace": "amazon.de",
+        "asin": "B0DSVPNSC4",
+        "category": "FIRST_DE_BUY",
+        "checked_at": "2026-12-01T00:54:27.981Z",
+        "archive_path": "output/phase100_amazon/search_hits_amazon_de.json",
+        "title": "AUTOKAY 1144 790 1702 Lenker passend für Stihl MS661 MS661C MS661C-M Kettensäge Re# 1144 790 1700 mit 4 Schrauben",
+        "review_note": "Handlebar 1144 790 1702 listing; exact part number in title",
+        "priority_source": null
+      },
+      {
+        "part_number": "11447922901",
+        "part_name": "Stihl Av Mount",
+        "marketplace": "amazon.de",
+        "asin": "B0HK8TMWDY",
+        "category": "FIRST_DE_BUY",
+        "checked_at": "2026-12-02T08:57:34.745Z",
+        "archive_path": "output/phase101_amazon/search_hits_amazon_de.json",
+        "title": "Vibrationsisolator für Motorsäge MS661 OEM 1144 792 2901",
+        "review_note": "Vibration isolator / AV mount for MS661; single unit",
+        "priority_source": null
+      },
+      {
+        "part_number": "11447922901",
+        "part_name": "Stihl Av Mount",
+        "marketplace": "amazon.de",
+        "asin": "B0HSCS7VWF",
+        "category": "FIRST_DE_BUY",
+        "checked_at": "2026-12-02T08:57:34.745Z",
+        "archive_path": "output/phase101_amazon/search_hits_amazon_de.json",
+        "title": "Spring Buffer Mount MS661 MS661C Replace Part 1144 792 2901",
+        "review_note": "Spring buffer mount / AV mount for MS661; single unit",
+        "priority_source": null
+      },
+      {
+        "part_number": "11441412300",
+        "part_name": "Stihl 11441412300 Twist Lock MS651 MS661 / MS661C MS500i Chainsaw Parts",
+        "marketplace": "amazon.de",
+        "asin": "B0H2DJSD55",
+        "category": "FIRST_DE_BUY",
+        "checked_at": "2026-12-02T08:59:53.360Z",
+        "archive_path": "output/phase101_amazon/search_hits_amazon_de.json",
+        "title": "1x Kettensäge Filterdeckel Knopf ersetzt oem 1144-141-2300 Kompatibel mit Stihl MS500i MS661 MS661 C-MR",
+        "review_note": "Filter cover twist-lock knob 1144 141 2300; single piece",
+        "priority_source": null
+      },
+      {
+        "part_number": "11293500806",
+        "part_name": "Stihl Tank Housing",
+        "marketplace": "amazon.de",
+        "asin": "B0G3HW3GHW",
+        "category": "FIRST_DE_BUY",
+        "checked_at": "2026-12-02T21:28:46.268Z",
+        "archive_path": "output/phase102_amazon/search_hits_amazon_de.json",
+        "title": "Kraftstoffgehäuse passend for MS200T und MS200T 020T Kettensägen. Ersetzt OEM 11293500853 und 11293500806.",
+        "review_note": "Fuel tank housing for MS200T; replaces 1129 350 0853 and 1129 350 0806",
+        "priority_source": null
+      },
+      {
+        "part_number": "11293500806",
+        "part_name": "Stihl Tank Housing",
+        "marketplace": "amazon.de",
+        "asin": "B0GXC3CF9B",
+        "category": "FIRST_DE_BUY",
+        "checked_at": "2026-12-02T21:28:46.268Z",
+        "archive_path": "output/phase102_amazon/search_hits_amazon_de.json",
+        "title": "Kraftstoffgehäuse passend for MS200T und MS200T 020T Kettensägen. Ersetzt OEM 11293500853 und 11293500806.",
+        "review_note": "Fuel tank housing for MS200T; replaces 1129 350 0853 and 1129 350 0806",
+        "priority_source": null
+      },
+      {
+        "part_number": "41441950402",
+        "part_name": "Stihl Rope Rotor",
+        "marketplace": "amazon.de",
+        "asin": "B0HLW22P56",
+        "category": "FIRST_DE_BUY",
+        "checked_at": "2026-12-03T09:57:38.705Z",
+        "archive_path": "output/phase104_amazon/search_hits_amazon_de.json",
+        "title": "Starterseilrolle für FS40 FS56 FS70 FC70 4144-195-0402 Robust(1pc)",
+        "review_note": "Starter rope rotor, explicitly 1 pc, exact part number",
+        "priority_source": null
+      },
+      {
+        "part_number": "42240071012",
+        "part_name": "Stihl Set Of Gaskets",
+        "marketplace": "amazon.de",
+        "asin": "B0H2YXC69D",
+        "category": "FIRST_DE_BUY",
+        "checked_at": "2026-12-05T22:02:35.613Z",
+        "archive_path": "output/phase110_amazon/search_hits_amazon_de.json",
+        "title": "4224 007 1012 für STIHL Dichtungssatz Öldichtungssatz TS700 TS800 Trennsäge 2-Takt-Motor",
+        "review_note": "Official set of gaskets 4224 007 1012; product type is a catalogue set",
+        "priority_source": null
+      },
+      {
+        "part_number": "11071911201",
+        "part_name": "Stihl Crankshaft Locking Screw",
+        "marketplace": "amazon.de",
+        "asin": "B0BKQ66FMJ",
+        "category": "FIRST_DE_BUY",
+        "checked_at": "2026-12-05T22:02:35.613Z",
+        "archive_path": "output/phase110_amazon/search_hits_amazon_de.json",
+        "title": "Zuigerstop-gereedschap voor Stihl 1107 191 1201 Husqvarna Echo voor het verwijderen van het kettingwiel op kettingzaag trimmer-blazerdeel met 14 mm schroefdraad",
+        "review_note": "GSC priority part; piston-stop crankshaft locking tool 1107 191 1201, 14 mm thread",
+        "priority_source": "GSC"
+      },
+      {
+        "part_number": "11181200601",
+        "part_name": "Stihl Carburettor WT 16",
+        "marketplace": "amazon.de",
+        "asin": "B0G1RQ1ZZB",
+        "category": "FIRST_DE_BUY",
+        "checked_at": "2026-12-05T22:02:35.613Z",
+        "archive_path": "output/phase110_amazon/search_hits_amazon_de.json",
+        "title": "1118 120 0601 Vergaser für Stihl Kettensäge 028 028AV 028WB 028Q",
+        "review_note": "Carburettor WT-16 for 028 series; exact part number only",
+        "priority_source": null
+      },
+      {
+        "part_number": "11231602001",
+        "part_name": "Clutch",
+        "marketplace": "amazon.de",
+        "asin": "B0GGGY4X99",
+        "category": "FIRST_DE_BUY",
+        "checked_at": "2026-12-05T22:02:35.613Z",
+        "archive_path": "output/phase110_amazon/search_hits_amazon_de.json",
+        "title": "Kupplung kompatibel mit Stihl MS 211 212 230 231 241 250 251 C-BE C-E Z C-M / 1123-160-2001",
+        "review_note": "Clutch for MS211-MS251; title names 1123 160 2001 only",
+        "priority_source": null
+      },
+      {
+        "part_number": "41197109012",
+        "part_name": "Stihl 41197109012 Harness for KM85 SP85 SP90 FS72 FS62 FS108 FS460C FS120 FS2",
+        "marketplace": "amazon.de",
+        "asin": "B0DBKKTR3T",
+        "category": "FIRST_DE_BUY",
+        "checked_at": "2026-11-18T17:21:07.099Z",
+        "archive_path": "output/phase92/search_hits_amazon_de.json",
+        "title": "Trimmer/Freischneidergeschirr, gepolsterte Schultern, 4119-710-9012/4119-710-9001, kompatibel mit Stihl",
+        "review_note": "Padded trimmer/brushcutter harness; catalogue harness part",
+        "priority_source": null
+      },
+      {
+        "part_number": "41801200617",
+        "part_name": "Carburetor 4180/17",
+        "marketplace": "amazon.de",
+        "asin": "B0HJ99PL88",
+        "category": "FIRST_DE_BUY",
+        "checked_at": "2026-11-17T12:45:08.280Z",
+        "archive_path": "output/phase89/search_hits_amazon_de.json",
+        "title": "Hochleistungs-Vergaser 4180-120-0617 für Stihl FS131",
+        "review_note": "Carburettor 4180 120 0617 for FS131; title names target part only",
+        "priority_source": null
+      },
+      {
+        "part_number": "11231200602",
+        "part_name": "Stihl Carburettor C1Q S75",
+        "marketplace": "amazon.de",
+        "asin": "B0FC41FQ88",
+        "category": "FIRST_DE_BUY",
+        "checked_at": "2026-11-18T20:20:24.571Z",
+        "archive_path": "output/phase93/search_hits_amazon_de.json",
+        "title": "Vergaser für STI HL MS230C-BE MS250C-BE Säge PN STI HL 1123-120-0602 11231200618 1123-120-0626 11231200632 ersetzt ZAMA Vergaser C1Q-S75 C1 Q-S84 C1Q-S107",
+        "review_note": "Carburettor for MS230C-BE/MS250C-BE; explicit OEM/ ZAMA cross-reference in title",
+        "priority_source": null
+      },
+      {
+        "part_number": "40027133003",
+        "part_name": "Stihl Spool Insert",
+        "marketplace": "amazon.de",
+        "asin": "B0C9R4XXDV",
+        "category": "FIRST_DE_BUY",
+        "checked_at": "2026-12-03T10:36:14.725Z",
+        "archive_path": "output/phase104_amazon/search_hits_amazon_de.json",
+        "title": "Bump Knobspool Insert Spule mit Nylonschnur 4002 713 3003 passend für Stihl AutoCut C25-2 Mähkopf 40027104301 FS90R FS100RX FS110R FS120R FS130R FS240R",
+        "review_note": "Spool insert with nylon line for AutoCut C25-2; exact part number in title",
+        "priority_source": null
+      },
+      {
+        "part_number": "11457901024",
+        "part_name": "Stihl Handle Housing",
+        "marketplace": "amazon.de",
+        "asin": "B0GS3M4S2V",
+        "category": "FIRST_AMAZON_LINK",
+        "checked_at": "2026-12-05T22:02:35.613Z",
+        "archive_path": "output/phase110_amazon/search_hits_amazon_de.json",
+        "title": "Original Lenkergehäuse kompatibel mit Stihl 1145-790-1024",
+        "review_note": "Handle housing for 1145 790 1024; exact part number only",
+        "priority_source": null
+      },
+      {
+        "part_number": "59108904500",
+        "part_name": "Stihl Puller",
+        "marketplace": "amazon.de",
+        "asin": "B0HT7JXJ2H",
+        "category": "FIRST_AMAZON_LINK",
+        "checked_at": "2026-12-01T01:27:05.444Z",
+        "archive_path": "output/phase100_amazon/search_hits_amazon_de.json",
+        "title": "Schwungradabzieher MS201T 5910 890 4500 Kettensäge",
+        "review_note": "Flywheel puller 5910 890 4500 for MS201T; tool product",
+        "priority_source": null
+      },
+      {
+        "part_number": "11447908100",
+        "part_name": "Stihl Retainer",
+        "marketplace": "amazon.de",
+        "asin": "B0HSFKGZMX",
+        "category": "FIRST_AMAZON_LINK",
+        "checked_at": "2026-12-02T08:57:18.717Z",
+        "archive_path": "output/phase101_amazon/search_hits_amazon_de.json",
+        "title": "Stahl Federhalterung für MS661C Sägen OEM 1144 790 8100",
+        "review_note": "Spring retainer for MS661C, OEM 1144 790 8100; exact part number only",
+        "priority_source": null
+      },
+      {
+        "part_number": "11283500850",
+        "part_name": "Stihl Tank Housing",
+        "marketplace": "amazon.de",
+        "asin": "B0GH69VWL5",
+        "category": "FIRST_AMAZON_LINK",
+        "checked_at": "2026-12-01T02:41:09.858Z",
+        "archive_path": "output/phase100_amazon/search_hits_amazon_de.json",
+        "title": "Kraftstofftank Hinteres Griffgehäuse Montage für sti-hl MS440 044 Kettensäge, Teil kompatibel für OEM 1128 350 0850 1128 350 0833",
+        "review_note": "Fuel tank / rear handle housing for MS440; replaces 1128 350 0850 and 1128 350 0833",
+        "priority_source": null
+      },
+      {
+        "part_number": "42411404404",
+        "part_name": "Stihl 42411404404 HD2 Air Filter For BG86 BG86C SH86 SH86C",
+        "marketplace": "amazon.de",
+        "asin": "B0HLBCD3W6",
+        "category": "PRIORITY_PART",
+        "checked_at": "2026-11-16T18:11:02.944Z",
+        "archive_path": "output/phase88/search_hits_amazon_de.json",
+        "title": "Luftfilter für Stihl BG86 BG86C SH86 SH86C ersetzt Stihl 4241-140-4404",
+        "review_note": "Maintenance air filter HD2 for BG86/SH86; replaces 4241 140 4404 only",
+        "priority_source": "MAINTENANCE"
+      },
+      {
+        "part_number": "42031410301",
+        "part_name": "Stihl Air Filter",
+        "marketplace": "amazon.nl",
+        "asin": "B001OK8S86",
+        "category": "PRIORITY_PART",
+        "checked_at": "2026-11-16T23:21:15.653Z",
+        "archive_path": "output/phase89/search_hits_amazon_nl.json",
+        "title": "Stens 102-414 Luchtfilter vervangt Stihl 4203 141 0301",
+        "review_note": "Maintenance air filter; Stens 102-414 replaces 4203 141 0301 only",
+        "priority_source": "MAINTENANCE"
+      },
+      {
+        "part_number": "41801410300",
+        "part_name": "Stihl 41801410300 Air Filter For FS91 FS111 FS131 HT103 HT105 HT131 KM131",
+        "marketplace": "amazon.de",
+        "asin": "B0FMT93XKL",
+        "category": "PRIORITY_PART",
+        "checked_at": "2026-11-16T23:07:47.198Z",
+        "archive_path": "output/phase89/search_hits_amazon_de.json",
+        "title": "C·T·S Luftfilter für Stihl FS89 FS91 FS111 FS235 FS311 FR235 KM91R KM131 ersetzt Stihl 4180-141-0300",
+        "review_note": "Maintenance air filter; replaces 4180 141 0300 only",
+        "priority_source": "MAINTENANCE"
+      },
+      {
+        "part_number": "11421404402",
+        "part_name": "Stihl Air Filter Hd2",
+        "marketplace": "amazon.de",
+        "asin": "B0FBTX9W5R",
+        "category": "PRIORITY_PART",
+        "checked_at": "2026-11-17T12:43:00.560Z",
+        "archive_path": "output/phase89/search_hits_amazon_de.json",
+        "title": "Luftfilter 1142-140-4402 Benzin-Kettensägen, Ersatzteil, kompatibel mit Stihl MS462 MS462C MS462CM",
+        "review_note": "Maintenance air filter for MS462; exact part number 1142 140 4402",
+        "priority_source": "MAINTENANCE"
+      },
+      {
+        "part_number": "11351201600",
+        "part_name": "Stihl Air Filter, Fleece",
+        "marketplace": "amazon.de",
+        "asin": "B09ZTZXBCG",
+        "category": "PRIORITY_PART",
+        "checked_at": "2026-11-16T18:27:02.310Z",
+        "archive_path": "output/phase88/search_hits_amazon_de.json",
+        "title": "Trade-Shop Vervangingsluchtfilter compatibel met Stihl MS 341, MS 361 kettingzaag kettingzaag vervangt 1135-120-1600 1135-120-1601",
+        "review_note": "Maintenance fleece air filter; replaces 1135 120 1600 and 1135 120 1601",
+        "priority_source": "MAINTENANCE"
+      },
+      {
+        "part_number": "11351201601",
+        "part_name": "Stihl Air Filter",
+        "marketplace": "amazon.de",
+        "asin": "B0CBKP9WS4",
+        "category": "PRIORITY_PART",
+        "checked_at": "2026-11-16T18:27:02.736Z",
+        "archive_path": "output/phase88/search_hits_amazon_de.json",
+        "title": "Trade-Shop Luftfilter kompatibel mit Stihl MS341, MS361 Kettensäge ersetzt 1135-120-1600 1135-120-1601",
+        "review_note": "Maintenance air filter; replaces 1135 120 1600 and 1135 120 1601",
+        "priority_source": "MAINTENANCE"
+      },
+      {
+        "part_number": "41161201602",
+        "part_name": "Stihl Air Filter",
+        "marketplace": "amazon.de",
+        "asin": "B0B9ZPBG4R",
+        "category": "PRIORITY_PART",
+        "checked_at": "2026-11-16T23:42:55.673Z",
+        "archive_path": "output/phase89/search_hits_amazon_de.json",
+        "title": "ISE Ersatz-Luftfilter für Stihl ersetzt Teilenummer 4116 120 1602, passend für Stihl FS360, FS420, FS500, FS550L",
+        "review_note": "Maintenance air filter for FS360-FS550; replaces 4116 120 1602 only",
+        "priority_source": "MAINTENANCE"
+      },
+      {
+        "part_number": "11271201620",
+        "part_name": "Stihl Air Filter",
+        "marketplace": "amazon.de",
+        "asin": "B0B9T2MZDP",
+        "category": "PRIORITY_PART",
+        "checked_at": "2026-11-16T18:07:18.196Z",
+        "archive_path": "output/phase88/search_hits_amazon_de.json",
+        "title": "ISE Ersatz-Luftfilter für Stihl ersetzt Teilenummer 1127 120 1620, passend für Stihl MS290, MS310, MS390, 029,039",
+        "review_note": "Maintenance air filter for MS290/310/390; replaces 1127 120 1620 only",
+        "priority_source": "MAINTENANCE"
+      },
+      {
+        "part_number": "42231410300",
+        "part_name": "Stihl 42231410300 Air Filter TS400 Disc Cutter Parts Filters BR350 Blower Parts  SR 430, SR 450 Mistblower Parts SR 430-",
+        "marketplace": "amazon.de",
+        "asin": "B002TW7XN4",
+        "category": "PRIORITY_PART",
+        "checked_at": "2026-11-16T23:59:20.566Z",
+        "archive_path": "output/phase89/search_hits_amazon_de.json",
+        "title": "LUFTFILTER Ersatzteil für stihl - 4223-141-0300",
+        "review_note": "Maintenance air filter for TS400; exact part number 4223 141 0300",
+        "priority_source": "MAINTENANCE"
+      },
+      {
+        "part_number": "40027102169",
+        "part_name": "Stihl AutoCut C 26-2 Brush Cutter Strimmer Bump Feed Spool Mowing Head 40027102169",
+        "marketplace": "amazon.de",
+        "asin": "B0H93NW12J",
+        "category": "PRIORITY_PART",
+        "checked_at": "2026-11-17T17:56:07.464Z",
+        "archive_path": "output/phase90/search_hits_amazon_de.json",
+        "title": "C26-2 Trimmerkopf 4002 710 2169 für Stihl AutoCut C26-2 FS55R FS55 FS56 FS56RC FS70 FS70R FS80 FS85 FS90 FS90R FS91 FS91R FS94 FS94R FS110 FS111R FS111RX FS130 FS120 Dual Line Rasentrimmer",
+        "review_note": "Maintenance AutoCut C26-2 trimmer head 4002 710 2169; exact part number",
+        "priority_source": "MAINTENANCE"
+      },
+      {
+        "part_number": "40028202302",
+        "part_name": "Stihl 40028202302 AutoCut 27-2 2.4mm Mowing Head",
+        "marketplace": "amazon.de",
+        "asin": "B0FM3PGZMM",
+        "category": "PRIORITY_PART",
+        "checked_at": "2026-11-17T17:56:08.077Z",
+        "archive_path": "output/phase90/search_hits_amazon_de.json",
+        "title": "4002-820-2302 Trimmerkopf 27-2 FS85 FS90 Neues Ersatzteil kompatibel mit Stihl",
+        "review_note": "Maintenance AutoCut 27-2 trimmer head 4002 820 2302; exact part number",
+        "priority_source": "MAINTENANCE"
+      }
+    ]
+  },
+  "releases": {
+    "max_per_release": 15,
+    "count": 3,
+    "names": [
+      "wave10u1",
+      "wave10u2",
+      "wave10u3"
+    ],
+    "release_files": [
+      "data/affiliate/amazon_owner_release_wave10u1.json",
+      "data/affiliate/amazon_owner_release_wave10u2.json",
+      "data/affiliate/amazon_owner_release_wave10u3.json"
+    ],
+    "candidates": 33,
+    "categories": {
+      "FIRST_BUY_LINK": 2,
+      "FIRST_DE_BUY": 16,
+      "FIRST_AMAZON_LINK": 4,
+      "PRIORITY_PART": 11
+    },
+    "written": true
+  },
+  "wave10t_label_explanation": {
+    "release_files": 297,
+    "labeled_first_de_parts": 123,
+    "labeled_first_de_rows": 327,
+    "stale_snapshot": {
+      "generated_at": "2026-12-27T12:25:13.503Z",
+      "label_parts_without_de": 123,
+      "label_parts_with_de": 0,
+      "unique_parts": 8463,
+      "nl_parts": 7742,
+      "de_parts": 4803
+    },
+    "real_pre_apply_snapshot": {
+      "generated_at": "2026-12-27T13:11:44.957Z",
+      "unique_parts": 8493,
+      "nl_parts": 7743,
+      "de_parts": 5064,
+      "label_parts_already_de": 82,
+      "label_parts_still_nl_only": 41
+    },
+    "still_nl_only_breakdown": {
+      "only_amazon_nl_rows": 36,
+      "with_amazon_de_row": 5,
+      "amazon_de_row_parts": [
+        "11224402201",
+        "11236401704",
+        "41401211605",
+        "42384300501",
+        "63367036900"
+      ]
+    },
+    "gained_de_parts": [
+      "11224402201",
+      "11236401704",
+      "41401211605",
+      "42384300501",
+      "63367036900"
+    ],
+    "gained_de_count": 5,
+    "after_apply": {
+      "generated_at": "2026-12-27T14:29:54.567Z",
+      "unique_parts": 8498,
+      "nl_parts": 7747,
+      "de_parts": 5070
+    },
+    "explanation": "Wave 10T labelled FIRST_DE_BUY from the 12:25Z snapshot. In the real 13:11Z pre-apply snapshot, 82 of the 123 parts already had German delivery. Of the 41 truly NL-only parts, 36 had only amazon.nl rows (which do not add German delivery), and the 5 parts with an amazon.de row gained DE after apply. Category flags must use the fresh snapshot and the candidate marketplace effect."
+  },
+  "ebay_workstock_coordination": {
+    "zero_buy_parts": 9982,
+    "stale_exposed_rows_now_buyable": 30,
+    "open_evidence_items_on_buyable_parts": 254,
+    "autonomous_daily_run_changed": false,
+    "quota_terms_unchanged": {
+      "daily_limit": 5000,
+      "safety_reserve": 400,
+      "dispatch_budget": 1400,
+      "batch_size": 1400,
+      "source": [
+        "src/affiliate/WorkflowCoordinator.js",
+        "src/affiliate/EbayDispatchWatchdog.js"
+      ]
+    }
+  }
+}
