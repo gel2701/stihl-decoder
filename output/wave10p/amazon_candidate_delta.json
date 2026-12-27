@@ -1,0 +1,720 @@
+{
+  "schema_version": "wave10p-amazon-candidate-delta-v1",
+  "generated_at": "2026-12-27T00:43:32.485Z",
+  "owner": "Agent 1",
+  "prepared_by": "Agent 2 (Wave 10P)",
+  "production": {
+    "commit": "9f4687aa9102461259db919618bc4c62be8d44e5",
+    "deployed_at": "2026-12-27T00:43:31.938Z",
+    "environment": "production"
+  },
+  "sources": {
+    "wave10k_handover": "output/wave10k/wave10k_amazon_handover.json",
+    "wave10m_evidence_pack": "output/wave10m/wave10m_amazon_evidence_pack.json",
+    "registry": "data/affiliate/verified_amazon_registry.json",
+    "ebay_offers_rows": 13068,
+    "maintenance_dataset": "data/maintenance_commerce.json",
+    "supersessions": "data/parts_supersessions.json",
+    "knowledge_bank_status": "ACCESS_UNAVAILABLE"
+  },
+  "invariants": {
+    "amazon_creators_api_used": false,
+    "amazon_activation_performed_by_agent2": false,
+    "agent1_still_owner": true,
+    "missing_independent_asin_is_not_rejection": true,
+    "route_a_b_c_unchanged": true,
+    "two_gate_unchanged": true,
+    "compatibility_first_preserved": true,
+    "activation_first_preserved": true,
+    "unchanged_records_resent": false
+  },
+  "summary": {
+    "wave10k_rows_processed": 147,
+    "wave10k_parts_processed": 56,
+    "wave10m_priority_zero_buy_parts_at_handover": 14,
+    "current_zero_buy_parts": 14,
+    "current_zero_buy_part_numbers": [
+      "00883421006",
+      "11330201200",
+      "11480201205",
+      "11480302015",
+      "11484007100",
+      "41281400601",
+      "41470074102",
+      "42410074100",
+      "42441202300",
+      "42827900301",
+      "48117003401",
+      "48127106059",
+      "49505100301",
+      "61517042130"
+    ],
+    "current_parts_with_any_buy_route": 42,
+    "parts_with_changed_status_since_wave10m": 0,
+    "row_updates_new_or_improved": 0,
+    "unchanged_rows_not_resent": 147,
+    "amazon_active_records_for_handover_parts": 0,
+    "amazon_blocked_registry_records": 4,
+    "new_maintenance_evidence_parts": 0,
+    "new_supersession_evidence_parts": 0,
+    "knowledge_bank_access": "ACCESS_UNAVAILABLE",
+    "status": "NO_NEW_OR_IMPROVED_RECORDS"
+  },
+  "changed_parts": [],
+  "delta_rows": [],
+  "unchanged_parts_reference": [
+    {
+      "part_number": "00003503503",
+      "status": "UNCHANGED_SINCE_WAVE10M_NOT_RESENT",
+      "current_zero_buy": false,
+      "current_delivery_markets": [
+        "de",
+        "nl"
+      ],
+      "wave10m_archive_candidates_already_delivered": 0
+    },
+    {
+      "part_number": "00006421206",
+      "status": "UNCHANGED_SINCE_WAVE10M_NOT_RESENT",
+      "current_zero_buy": false,
+      "current_delivery_markets": [
+        "nl"
+      ],
+      "wave10m_archive_candidates_already_delivered": 0
+    },
+    {
+      "part_number": "00006642413",
+      "status": "UNCHANGED_SINCE_WAVE10M_NOT_RESENT",
+      "current_zero_buy": false,
+      "current_delivery_markets": [
+        "de",
+        "nl"
+      ],
+      "wave10m_archive_candidates_already_delivered": 0
+    },
+    {
+      "part_number": "00007913104",
+      "status": "UNCHANGED_SINCE_WAVE10M_NOT_RESENT",
+      "current_zero_buy": false,
+      "current_delivery_markets": [
+        "de",
+        "nl"
+      ],
+      "wave10m_archive_candidates_already_delivered": 0
+    },
+    {
+      "part_number": "00009302268",
+      "status": "UNCHANGED_SINCE_WAVE10M_NOT_RESENT",
+      "current_zero_buy": false,
+      "current_delivery_markets": [
+        "de",
+        "nl"
+      ],
+      "wave10m_archive_candidates_already_delivered": 0
+    },
+    {
+      "part_number": "00009926305",
+      "status": "UNCHANGED_SINCE_WAVE10M_NOT_RESENT",
+      "current_zero_buy": false,
+      "current_delivery_markets": [
+        "nl"
+      ],
+      "wave10m_archive_candidates_already_delivered": 0
+    },
+    {
+      "part_number": "00009970628",
+      "status": "UNCHANGED_SINCE_WAVE10M_NOT_RESENT",
+      "current_zero_buy": false,
+      "current_delivery_markets": [
+        "de",
+        "nl"
+      ],
+      "wave10m_archive_candidates_already_delivered": 0
+    },
+    {
+      "part_number": "00009975605",
+      "status": "UNCHANGED_SINCE_WAVE10M_NOT_RESENT",
+      "current_zero_buy": false,
+      "current_delivery_markets": [
+        "de",
+        "nl"
+      ],
+      "wave10m_archive_candidates_already_delivered": 0
+    },
+    {
+      "part_number": "00009975816",
+      "status": "UNCHANGED_SINCE_WAVE10M_NOT_RESENT",
+      "current_zero_buy": false,
+      "current_delivery_markets": [
+        "de",
+        "nl"
+      ],
+      "wave10m_archive_candidates_already_delivered": 0
+    },
+    {
+      "part_number": "00009975902",
+      "status": "UNCHANGED_SINCE_WAVE10M_NOT_RESENT",
+      "current_zero_buy": false,
+      "current_delivery_markets": [
+        "nl"
+      ],
+      "wave10m_archive_candidates_already_delivered": 0
+    },
+    {
+      "part_number": "00009976101",
+      "status": "UNCHANGED_SINCE_WAVE10M_NOT_RESENT",
+      "current_zero_buy": false,
+      "current_delivery_markets": [
+        "de",
+        "nl"
+      ],
+      "wave10m_archive_candidates_already_delivered": 0
+    },
+    {
+      "part_number": "00883421006",
+      "status": "UNCHANGED_SINCE_WAVE10M_NOT_RESENT",
+      "current_zero_buy": true,
+      "current_delivery_markets": [],
+      "wave10m_archive_candidates_already_delivered": 1
+    },
+    {
+      "part_number": "11060292300",
+      "status": "UNCHANGED_SINCE_WAVE10M_NOT_RESENT",
+      "current_zero_buy": false,
+      "current_delivery_markets": [
+        "nl"
+      ],
+      "wave10m_archive_candidates_already_delivered": 0
+    },
+    {
+      "part_number": "11101214800",
+      "status": "UNCHANGED_SINCE_WAVE10M_NOT_RESENT",
+      "current_zero_buy": false,
+      "current_delivery_markets": [
+        "de",
+        "nl"
+      ],
+      "wave10m_archive_candidates_already_delivered": 0
+    },
+    {
+      "part_number": "11111291100",
+      "status": "UNCHANGED_SINCE_WAVE10M_NOT_RESENT",
+      "current_zero_buy": false,
+      "current_delivery_markets": [
+        "nl"
+      ],
+      "wave10m_archive_candidates_already_delivered": 0
+    },
+    {
+      "part_number": "11131411805",
+      "status": "UNCHANGED_SINCE_WAVE10M_NOT_RESENT",
+      "current_zero_buy": false,
+      "current_delivery_markets": [
+        "de",
+        "nl"
+      ],
+      "wave10m_archive_candidates_already_delivered": 0
+    },
+    {
+      "part_number": "11180292306",
+      "status": "UNCHANGED_SINCE_WAVE10M_NOT_RESENT",
+      "current_zero_buy": false,
+      "current_delivery_markets": [
+        "de",
+        "nl"
+      ],
+      "wave10m_archive_candidates_already_delivered": 0
+    },
+    {
+      "part_number": "11201290500",
+      "status": "UNCHANGED_SINCE_WAVE10M_NOT_RESENT",
+      "current_zero_buy": false,
+      "current_delivery_markets": [
+        "nl"
+      ],
+      "wave10m_archive_candidates_already_delivered": 0
+    },
+    {
+      "part_number": "11211226600",
+      "status": "UNCHANGED_SINCE_WAVE10M_NOT_RESENT",
+      "current_zero_buy": false,
+      "current_delivery_markets": [
+        "de",
+        "nl"
+      ],
+      "wave10m_archive_candidates_already_delivered": 0
+    },
+    {
+      "part_number": "11211605500",
+      "status": "UNCHANGED_SINCE_WAVE10M_NOT_RESENT",
+      "current_zero_buy": false,
+      "current_delivery_markets": [
+        "de",
+        "nl"
+      ],
+      "wave10m_archive_candidates_already_delivered": 0
+    },
+    {
+      "part_number": "11220292305",
+      "status": "UNCHANGED_SINCE_WAVE10M_NOT_RESENT",
+      "current_zero_buy": false,
+      "current_delivery_markets": [
+        "nl"
+      ],
+      "wave10m_archive_candidates_already_delivered": 0
+    },
+    {
+      "part_number": "11220841405",
+      "status": "UNCHANGED_SINCE_WAVE10M_NOT_RESENT",
+      "current_zero_buy": false,
+      "current_delivery_markets": [
+        "de",
+        "nl"
+      ],
+      "wave10m_archive_candidates_already_delivered": 0
+    },
+    {
+      "part_number": "11224402201",
+      "status": "UNCHANGED_SINCE_WAVE10M_NOT_RESENT",
+      "current_zero_buy": false,
+      "current_delivery_markets": [
+        "nl"
+      ],
+      "wave10m_archive_candidates_already_delivered": 0
+    },
+    {
+      "part_number": "11241418603",
+      "status": "UNCHANGED_SINCE_WAVE10M_NOT_RESENT",
+      "current_zero_buy": false,
+      "current_delivery_markets": [
+        "de",
+        "nl"
+      ],
+      "wave10m_archive_candidates_already_delivered": 0
+    },
+    {
+      "part_number": "11247929110",
+      "status": "UNCHANGED_SINCE_WAVE10M_NOT_RESENT",
+      "current_zero_buy": false,
+      "current_delivery_markets": [
+        "nl"
+      ],
+      "wave10m_archive_candidates_already_delivered": 0
+    },
+    {
+      "part_number": "11250292301",
+      "status": "UNCHANGED_SINCE_WAVE10M_NOT_RESENT",
+      "current_zero_buy": false,
+      "current_delivery_markets": [
+        "de",
+        "nl"
+      ],
+      "wave10m_archive_candidates_already_delivered": 0
+    },
+    {
+      "part_number": "11250343003",
+      "status": "UNCHANGED_SINCE_WAVE10M_NOT_RESENT",
+      "current_zero_buy": false,
+      "current_delivery_markets": [
+        "nl"
+      ],
+      "wave10m_archive_candidates_already_delivered": 0
+    },
+    {
+      "part_number": "11251229001",
+      "status": "UNCHANGED_SINCE_WAVE10M_NOT_RESENT",
+      "current_zero_buy": false,
+      "current_delivery_markets": [
+        "de",
+        "nl"
+      ],
+      "wave10m_archive_candidates_already_delivered": 0
+    },
+    {
+      "part_number": "11251290500",
+      "status": "UNCHANGED_SINCE_WAVE10M_NOT_RESENT",
+      "current_zero_buy": false,
+      "current_delivery_markets": [
+        "nl"
+      ],
+      "wave10m_archive_candidates_already_delivered": 0
+    },
+    {
+      "part_number": "11254421601",
+      "status": "UNCHANGED_SINCE_WAVE10M_NOT_RESENT",
+      "current_zero_buy": false,
+      "current_delivery_markets": [
+        "de",
+        "nl"
+      ],
+      "wave10m_archive_candidates_already_delivered": 0
+    },
+    {
+      "part_number": "11271217000",
+      "status": "UNCHANGED_SINCE_WAVE10M_NOT_RESENT",
+      "current_zero_buy": false,
+      "current_delivery_markets": [
+        "de",
+        "nl"
+      ],
+      "wave10m_archive_candidates_already_delivered": 0
+    },
+    {
+      "part_number": "11281400600",
+      "status": "UNCHANGED_SINCE_WAVE10M_NOT_RESENT",
+      "current_zero_buy": false,
+      "current_delivery_markets": [
+        "de",
+        "nl"
+      ],
+      "wave10m_archive_candidates_already_delivered": 0
+    },
+    {
+      "part_number": "11283507600",
+      "status": "UNCHANGED_SINCE_WAVE10M_NOT_RESENT",
+      "current_zero_buy": false,
+      "current_delivery_markets": [
+        "de",
+        "nl"
+      ],
+      "wave10m_archive_candidates_already_delivered": 0
+    },
+    {
+      "part_number": "11286409100",
+      "status": "UNCHANGED_SINCE_WAVE10M_NOT_RESENT",
+      "current_zero_buy": false,
+      "current_delivery_markets": [
+        "de",
+        "nl"
+      ],
+      "wave10m_archive_candidates_already_delivered": 0
+    },
+    {
+      "part_number": "11287928500",
+      "status": "UNCHANGED_SINCE_WAVE10M_NOT_RESENT",
+      "current_zero_buy": false,
+      "current_delivery_markets": [
+        "de",
+        "nl"
+      ],
+      "wave10m_archive_candidates_already_delivered": 0
+    },
+    {
+      "part_number": "11330201200",
+      "status": "UNCHANGED_SINCE_WAVE10M_NOT_RESENT",
+      "current_zero_buy": true,
+      "current_delivery_markets": [],
+      "wave10m_archive_candidates_already_delivered": 16
+    },
+    {
+      "part_number": "11350202913",
+      "status": "UNCHANGED_SINCE_WAVE10M_NOT_RESENT",
+      "current_zero_buy": false,
+      "current_delivery_markets": [
+        "nl"
+      ],
+      "wave10m_archive_candidates_already_delivered": 0
+    },
+    {
+      "part_number": "11357913100",
+      "status": "UNCHANGED_SINCE_WAVE10M_NOT_RESENT",
+      "current_zero_buy": false,
+      "current_delivery_markets": [
+        "de",
+        "nl"
+      ],
+      "wave10m_archive_candidates_already_delivered": 0
+    },
+    {
+      "part_number": "11480201205",
+      "status": "UNCHANGED_SINCE_WAVE10M_NOT_RESENT",
+      "current_zero_buy": true,
+      "current_delivery_markets": [],
+      "wave10m_archive_candidates_already_delivered": 1
+    },
+    {
+      "part_number": "11480302015",
+      "status": "UNCHANGED_SINCE_WAVE10M_NOT_RESENT",
+      "current_zero_buy": true,
+      "current_delivery_markets": [],
+      "wave10m_archive_candidates_already_delivered": 13
+    },
+    {
+      "part_number": "11484007100",
+      "status": "UNCHANGED_SINCE_WAVE10M_NOT_RESENT",
+      "current_zero_buy": true,
+      "current_delivery_markets": [],
+      "wave10m_archive_candidates_already_delivered": 2
+    },
+    {
+      "part_number": "36860000056",
+      "status": "UNCHANGED_SINCE_WAVE10M_NOT_RESENT",
+      "current_zero_buy": false,
+      "current_delivery_markets": [
+        "de",
+        "nl"
+      ],
+      "wave10m_archive_candidates_already_delivered": 0
+    },
+    {
+      "part_number": "41281400601",
+      "status": "UNCHANGED_SINCE_WAVE10M_NOT_RESENT",
+      "current_zero_buy": true,
+      "current_delivery_markets": [],
+      "wave10m_archive_candidates_already_delivered": 2
+    },
+    {
+      "part_number": "41340343003",
+      "status": "UNCHANGED_SINCE_WAVE10M_NOT_RESENT",
+      "current_zero_buy": false,
+      "current_delivery_markets": [
+        "de"
+      ],
+      "wave10m_archive_candidates_already_delivered": 0
+    },
+    {
+      "part_number": "41401290904",
+      "status": "UNCHANGED_SINCE_WAVE10M_NOT_RESENT",
+      "current_zero_buy": false,
+      "current_delivery_markets": [
+        "de"
+      ],
+      "wave10m_archive_candidates_already_delivered": 0
+    },
+    {
+      "part_number": "41470074102",
+      "status": "UNCHANGED_SINCE_WAVE10M_NOT_RESENT",
+      "current_zero_buy": true,
+      "current_delivery_markets": [],
+      "wave10m_archive_candidates_already_delivered": 2
+    },
+    {
+      "part_number": "41800343002",
+      "status": "UNCHANGED_SINCE_WAVE10M_NOT_RESENT",
+      "current_zero_buy": false,
+      "current_delivery_markets": [
+        "nl"
+      ],
+      "wave10m_archive_candidates_already_delivered": 0
+    },
+    {
+      "part_number": "42410074100",
+      "status": "UNCHANGED_SINCE_WAVE10M_NOT_RESENT",
+      "current_zero_buy": true,
+      "current_delivery_markets": [],
+      "wave10m_archive_candidates_already_delivered": 2
+    },
+    {
+      "part_number": "42441202300",
+      "status": "UNCHANGED_SINCE_WAVE10M_NOT_RESENT",
+      "current_zero_buy": true,
+      "current_delivery_markets": [],
+      "wave10m_archive_candidates_already_delivered": 2
+    },
+    {
+      "part_number": "42827900301",
+      "status": "UNCHANGED_SINCE_WAVE10M_NOT_RESENT",
+      "current_zero_buy": true,
+      "current_delivery_markets": [],
+      "wave10m_archive_candidates_already_delivered": 5
+    },
+    {
+      "part_number": "48117003401",
+      "status": "UNCHANGED_SINCE_WAVE10M_NOT_RESENT",
+      "current_zero_buy": true,
+      "current_delivery_markets": [],
+      "wave10m_archive_candidates_already_delivered": 2
+    },
+    {
+      "part_number": "48127106059",
+      "status": "UNCHANGED_SINCE_WAVE10M_NOT_RESENT",
+      "current_zero_buy": true,
+      "current_delivery_markets": [],
+      "wave10m_archive_candidates_already_delivered": 1
+    },
+    {
+      "part_number": "49505100301",
+      "status": "UNCHANGED_SINCE_WAVE10M_NOT_RESENT",
+      "current_zero_buy": true,
+      "current_delivery_markets": [],
+      "wave10m_archive_candidates_already_delivered": 2
+    },
+    {
+      "part_number": "61517042130",
+      "status": "UNCHANGED_SINCE_WAVE10M_NOT_RESENT",
+      "current_zero_buy": true,
+      "current_delivery_markets": [],
+      "wave10m_archive_candidates_already_delivered": 1
+    },
+    {
+      "part_number": "94606240600",
+      "status": "UNCHANGED_SINCE_WAVE10M_NOT_RESENT",
+      "current_zero_buy": false,
+      "current_delivery_markets": [
+        "de"
+      ],
+      "wave10m_archive_candidates_already_delivered": 0
+    },
+    {
+      "part_number": "95030030510",
+      "status": "UNCHANGED_SINCE_WAVE10M_NOT_RESENT",
+      "current_zero_buy": false,
+      "current_delivery_markets": [
+        "nl"
+      ],
+      "wave10m_archive_candidates_already_delivered": 0
+    }
+  ],
+  "agent1_priority_parts": [
+    {
+      "part_number": "00883421006",
+      "catalog_part_name": "Stihl Function Ergo Trousers (Waist 38\"- 42\") - Design A",
+      "wave10k_rows": 1,
+      "wave10m_archive_candidates_already_delivered": 1,
+      "registry_blocking_records": [],
+      "evidence_status": "NEEDS_EVIDENCE",
+      "next_step": "Agent 1 beoordeelt bestaande archiefkandidaten onder Route B en bestaande Route A-bronnen; geen nieuwe ASIN verzonnen en geen Creators API gebruikt."
+    },
+    {
+      "part_number": "11330201200",
+      "catalog_part_name": "Stihl Cylinder And Piston 44Mm",
+      "wave10k_rows": 1,
+      "wave10m_archive_candidates_already_delivered": 16,
+      "registry_blocking_records": [
+        {
+          "marketplace": "amazon.nl",
+          "asin": "B0FHH2DQKB",
+          "status": "INCORRECT_MATCH_CONFIRMED"
+        },
+        {
+          "marketplace": "amazon.de",
+          "asin": "B0BL2N6L3G",
+          "status": "INCORRECT_MATCH_CONFIRMED"
+        }
+      ],
+      "evidence_status": "NEEDS_EVIDENCE",
+      "next_step": "Agent 1 beoordeelt bestaande archiefkandidaten onder Route B en bestaande Route A-bronnen; geen nieuwe ASIN verzonnen en geen Creators API gebruikt."
+    },
+    {
+      "part_number": "11480201205",
+      "catalog_part_name": "Stihl 11480201205 Cylinder with piston � 39 mm",
+      "wave10k_rows": 1,
+      "wave10m_archive_candidates_already_delivered": 1,
+      "registry_blocking_records": [],
+      "evidence_status": "NEEDS_EVIDENCE",
+      "next_step": "Agent 1 beoordeelt bestaande archiefkandidaten onder Route B en bestaande Route A-bronnen; geen nieuwe ASIN verzonnen en geen Creators API gebruikt."
+    },
+    {
+      "part_number": "11480302015",
+      "catalog_part_name": "Stihl 11480302015 Piston � 39 mm",
+      "wave10k_rows": 12,
+      "wave10m_archive_candidates_already_delivered": 13,
+      "registry_blocking_records": [],
+      "evidence_status": "NEEDS_EVIDENCE",
+      "next_step": "Agent 1 beoordeelt bestaande archiefkandidaten onder Route B en bestaande Route A-bronnen; geen nieuwe ASIN verzonnen en geen Creators API gebruikt."
+    },
+    {
+      "part_number": "11484007100",
+      "catalog_part_name": "Stihl 11484007100 Spark plug boot",
+      "wave10k_rows": 1,
+      "wave10m_archive_candidates_already_delivered": 2,
+      "registry_blocking_records": [],
+      "evidence_status": "NEEDS_EVIDENCE",
+      "next_step": "Agent 1 beoordeelt bestaande archiefkandidaten onder Route B en bestaande Route A-bronnen; geen nieuwe ASIN verzonnen en geen Creators API gebruikt."
+    },
+    {
+      "part_number": "41281400601",
+      "catalog_part_name": "Stihl Muffler",
+      "wave10k_rows": 1,
+      "wave10m_archive_candidates_already_delivered": 2,
+      "registry_blocking_records": [],
+      "evidence_status": "NEEDS_EVIDENCE",
+      "next_step": "Agent 1 beoordeelt bestaande archiefkandidaten onder Route B en bestaande Route A-bronnen; geen nieuwe ASIN verzonnen en geen Creators API gebruikt."
+    },
+    {
+      "part_number": "41470074102",
+      "catalog_part_name": "Stihl Service Kit 41 (Fs 240,360,361,410,411,460,461)",
+      "wave10k_rows": 1,
+      "wave10m_archive_candidates_already_delivered": 2,
+      "registry_blocking_records": [
+        {
+          "marketplace": "amazon.nl",
+          "asin": "B09R1T6X4D",
+          "status": "SUSPENDED"
+        }
+      ],
+      "evidence_status": "NEEDS_EVIDENCE",
+      "next_step": "Agent 1 beoordeelt bestaande archiefkandidaten onder Route B en bestaande Route A-bronnen; geen nieuwe ASIN verzonnen en geen Creators API gebruikt."
+    },
+    {
+      "part_number": "42410074100",
+      "catalog_part_name": "Service Kit 36 (Air Filter, Spark Plug NGK CMR6H, Fuel Filter)",
+      "wave10k_rows": 1,
+      "wave10m_archive_candidates_already_delivered": 2,
+      "registry_blocking_records": [
+        {
+          "marketplace": "amazon.nl",
+          "asin": "B09R1T61KL",
+          "status": "SUSPENDED"
+        }
+      ],
+      "evidence_status": "NEEDS_EVIDENCE",
+      "next_step": "Agent 1 beoordeelt bestaande archiefkandidaten onder Route B en bestaande Route A-bronnen; geen nieuwe ASIN verzonnen en geen Creators API gebruikt."
+    },
+    {
+      "part_number": "42441202300",
+      "catalog_part_name": "Stihl Spacer Flange",
+      "wave10k_rows": 2,
+      "wave10m_archive_candidates_already_delivered": 2,
+      "registry_blocking_records": [],
+      "evidence_status": "NEEDS_EVIDENCE",
+      "next_step": "Agent 1 beoordeelt bestaande archiefkandidaten onder Route B en bestaande Route A-bronnen; geen nieuwe ASIN verzonnen en geen Creators API gebruikt."
+    },
+    {
+      "part_number": "42827900301",
+      "catalog_part_name": "Stihl Handle",
+      "wave10k_rows": 1,
+      "wave10m_archive_candidates_already_delivered": 5,
+      "registry_blocking_records": [],
+      "evidence_status": "NEEDS_EVIDENCE",
+      "next_step": "Agent 1 beoordeelt bestaande archiefkandidaten onder Route B en bestaande Route A-bronnen; geen nieuwe ASIN verzonnen en geen Creators API gebruikt."
+    },
+    {
+      "part_number": "48117003401",
+      "catalog_part_name": "Stihl Fan Wheel for BGE71, BGE81, BE55, BGE60 Blowers - 4811 700 3401",
+      "wave10k_rows": 2,
+      "wave10m_archive_candidates_already_delivered": 2,
+      "registry_blocking_records": [],
+      "evidence_status": "NEEDS_EVIDENCE",
+      "next_step": "Agent 1 beoordeelt bestaande archiefkandidaten onder Route B en bestaande Route A-bronnen; geen nieuwe ASIN verzonnen en geen Creators API gebruikt."
+    },
+    {
+      "part_number": "48127106059",
+      "catalog_part_name": "Stihl Blade",
+      "wave10k_rows": 1,
+      "wave10m_archive_candidates_already_delivered": 1,
+      "registry_blocking_records": [],
+      "evidence_status": "NEEDS_EVIDENCE",
+      "next_step": "Agent 1 beoordeelt bestaande archiefkandidaten onder Route B en bestaande Route A-bronnen; geen nieuwe ASIN verzonnen en geen Creators API gebruikt."
+    },
+    {
+      "part_number": "49505100301",
+      "catalog_part_name": "Stihl Control Piston",
+      "wave10k_rows": 2,
+      "wave10m_archive_candidates_already_delivered": 2,
+      "registry_blocking_records": [],
+      "evidence_status": "NEEDS_EVIDENCE",
+      "next_step": "Agent 1 beoordeelt bestaande archiefkandidaten onder Route B en bestaande Route A-bronnen; geen nieuwe ASIN verzonnen en geen Creators API gebruikt."
+    },
+    {
+      "part_number": "61517042130",
+      "catalog_part_name": "Stihl V-Belt",
+      "wave10k_rows": 1,
+      "wave10m_archive_candidates_already_delivered": 1,
+      "registry_blocking_records": [],
+      "evidence_status": "NEEDS_EVIDENCE",
+      "next_step": "Agent 1 beoordeelt bestaande archiefkandidaten onder Route B en bestaande Route A-bronnen; geen nieuwe ASIN verzonnen en geen Creators API gebruikt."
+    }
+  ],
+  "note": "De gedeelde kennisbank is in deze omgeving niet gemount (ACCESS_UNAVAILABLE). Er zijn geen feiten uit de kennisbank geïmporteerd of verzonnen. De lokale GSC-, onderhouds- en supersessiedata leverden voor deze 56 onderdelen geen nieuwe koppelingen op; daarom blijven ongewijzigde Wave 10K/10M-records ongemoeid."
+}

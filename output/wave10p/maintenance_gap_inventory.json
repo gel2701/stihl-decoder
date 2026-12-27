@@ -1,0 +1,4250 @@
+{
+  "schema_version": "wave10p-maintenance-gap-inventory-v1",
+  "generated_at": "2026-12-27T00:47:01.968Z",
+  "source": {
+    "maintenance_dataset": "data/maintenance_commerce.json",
+    "production_snapshot_url": "https://www.stihldecoder.nl/api/database-monitor/buyable-parts.json",
+    "queue_preview": "output/dual-market/COMMERCIAL_SEARCH_QUEUES_DRY_RUN.json",
+    "queue_preview_generated_at": "2026-12-27T00:40:32.946Z",
+    "queue_preview_rotation": {
+      "window_size": 250,
+      "share": 0.12,
+      "rotation_step": 1,
+      "note": "SERIAL-4 reserve rotates deterministically per UTC day; reserved slots are spread over the reachable front of the 250-slot priority window."
+    }
+  },
+  "definitions": {
+    "proven_maintenance_part": "Uniek canoniek onderdeelnummer met expliciete model-partrelatie uit een officiële STIHL-handleiding (document, revisie, pagina) in data/maintenance_commerce.json.",
+    "direct_buy_route": "Productielevering NL of DE volgens de live buyable-parts snapshot; een internationale Amazon-doorverwijzing telt hier niet als kooproute.",
+    "queue_priority": "Bewezen onderhoudsonderdelen krijgen maintenance_proven_priority=true en rangschikken binnen de bestaande maintenance-tier vóór generieke onderhoudsnamen; totale queuegrootte, 12%-SERIAL-4-reserve, quota 5.000/reserve 400/batch 1.400 en de 40%-vloer blijven ongewijzigd."
+  },
+  "summary": {
+    "proven_maintenance_parts": 80,
+    "production_commit": "9f4687aa9102461259db919618bc4c62be8d44e5",
+    "measured_at": "2026-12-27T00:47:01.967Z",
+    "production_active_offers": 19139,
+    "amazon_active_offers": 3600,
+    "ebay_active_offers": 15539,
+    "parts_with_both_markets": 72,
+    "parts_with_one_market": 3,
+    "parts_without_any_buy_route": 5,
+    "gap_parts_total": 8,
+    "gap_by_type": {
+      "NO_BUY_ROUTE": [
+        "00004007028",
+        "00004007026",
+        "48127106062",
+        "36100020039",
+        "00004007030"
+      ],
+      "NL_ONLY_MISSING_DE": [
+        "30030006817"
+      ],
+      "DE_ONLY_MISSING_NL": [
+        "00004007027",
+        "00004007029"
+      ]
+    },
+    "gap_parts_in_top250_preview": [
+      {
+        "part_number": "00004007027",
+        "queue": "NO_NL_LINK",
+        "position": 5,
+        "rotation_step": 1
+      },
+      {
+        "part_number": "00004007028",
+        "queue": "NO_BUY_LINK",
+        "position": 2,
+        "rotation_step": 1
+      },
+      {
+        "part_number": "48127106062",
+        "queue": "NO_BUY_LINK",
+        "position": 1,
+        "rotation_step": 1
+      },
+      {
+        "part_number": "36100020039",
+        "queue": "NO_BUY_LINK",
+        "position": 4,
+        "rotation_step": 1
+      },
+      {
+        "part_number": "30030006817",
+        "queue": "NO_DE_LINK",
+        "position": 1,
+        "rotation_step": 1
+      }
+    ],
+    "gap_parts_respecting_cooldown": [
+      {
+        "part_number": "00004007026",
+        "queue": "NO_BUY_LINK",
+        "next_eligible_at": "2026-12-28T09:00:36.690Z",
+        "active": true
+      },
+      {
+        "part_number": "00004007029",
+        "queue": "NO_BUY_LINK",
+        "next_eligible_at": "2026-12-28T09:00:24.512Z",
+        "active": true
+      },
+      {
+        "part_number": "00004007030",
+        "queue": "NO_BUY_LINK",
+        "next_eligible_at": "2026-12-28T09:00:25.466Z",
+        "active": true
+      }
+    ],
+    "maintenance_accessories_catalog": {
+      "products": 3,
+      "categories": [
+        "cleaning"
+      ],
+      "affiliate_admissions": [
+        "NEEDS_EVIDENCE",
+        "CENTRAL_REGISTRY"
+      ],
+      "new_active_offers": 0
+    }
+  },
+  "categories": {
+    "spark_plug": {
+      "proven_parts": 9,
+      "parts_with_buy_route_nl": 4,
+      "parts_with_buy_route_de": 6,
+      "parts_without_full_two_market_route": 5,
+      "gap_part_numbers": [
+        "00004007027",
+        "00004007028",
+        "00004007026",
+        "00004007029",
+        "00004007030"
+      ]
+    },
+    "air_filter": {
+      "proven_parts": 46,
+      "parts_with_buy_route_nl": 46,
+      "parts_with_buy_route_de": 46,
+      "parts_without_full_two_market_route": 0,
+      "gap_part_numbers": []
+    },
+    "fuel_filter": {
+      "proven_parts": 4,
+      "parts_with_buy_route_nl": 4,
+      "parts_with_buy_route_de": 4,
+      "parts_without_full_two_market_route": 0,
+      "gap_part_numbers": []
+    },
+    "chain": {
+      "proven_parts": 3,
+      "parts_with_buy_route_nl": 2,
+      "parts_with_buy_route_de": 2,
+      "parts_without_full_two_market_route": 1,
+      "gap_part_numbers": [
+        "36100020039"
+      ]
+    },
+    "guide_bar": {
+      "proven_parts": 9,
+      "parts_with_buy_route_nl": 9,
+      "parts_with_buy_route_de": 8,
+      "parts_without_full_two_market_route": 1,
+      "gap_part_numbers": [
+        "30030006817"
+      ]
+    },
+    "cutting_blade": {
+      "proven_parts": 6,
+      "parts_with_buy_route_nl": 5,
+      "parts_with_buy_route_de": 5,
+      "parts_without_full_two_market_route": 1,
+      "gap_part_numbers": [
+        "48127106062"
+      ]
+    },
+    "mowing_head": {
+      "proven_parts": 3,
+      "parts_with_buy_route_nl": 3,
+      "parts_with_buy_route_de": 3,
+      "parts_without_full_two_market_route": 0,
+      "gap_part_numbers": []
+    },
+    "lubrication": {
+      "proven_parts": 0,
+      "parts_with_buy_route_nl": 0,
+      "parts_with_buy_route_de": 0,
+      "parts_without_full_two_market_route": 0,
+      "gap_part_numbers": [],
+      "data_status": "OFFICIAL_LUBRICATION_ITEMS_WITHOUT_PART_NUMBERS",
+      "note": "De officiële onderhoudsdataset bevat 22 lubrication-items uit de handleidingen, maar 0 daarvan met een expliciet canoniek onderdeelnummer; daarom geen bewezen smeermiddelenonderdeel aan de wachtrij toegevoegd en geen fictieve kit of product verzonnen."
+    },
+    "service_kit": {
+      "proven_parts": 0,
+      "parts_with_buy_route_nl": 0,
+      "parts_with_buy_route_de": 0,
+      "parts_without_full_two_market_route": 0,
+      "gap_part_numbers": [],
+      "data_status": "NOT_IN_PROVEN_MAINTENANCE_DATASET",
+      "note": "Servicekits zijn geen onderdeel van de 80 bewezen onderhoudsonderdelen in data/maintenance_commerce.json; bestaande servicekit-aanbiedingen blijven via de bestaande affiliate-engine lopen."
+    },
+    "cleaning_maintenance": {
+      "proven_parts": 0,
+      "parts_with_buy_route_nl": 0,
+      "parts_with_buy_route_de": 0,
+      "parts_without_full_two_market_route": 0,
+      "gap_part_numbers": [],
+      "data_status": "NOT_IN_PROVEN_MAINTENANCE_DATASET",
+      "note": "De officiële onderhoudsdataset bevat geen bewezen reinigings-/onderhoudsproducten; data/maintenance_accessories.json bevat 3 producten (affiliateAdmission NEEDS_EVIDENCE/CENTRAL_REGISTRY) en 0 nieuwe ACTIVE."
+    },
+    "trimmer_line": {
+      "proven_parts": 0,
+      "parts_with_buy_route_nl": 0,
+      "parts_with_buy_route_de": 0,
+      "parts_without_full_two_market_route": 0,
+      "gap_part_numbers": [],
+      "data_status": "NOT_IN_PROVEN_MAINTENANCE_DATASET",
+      "note": "Maaidraden (trimmer line) hebben geen aparte itemkey of bewezen onderdeelnummers in data/maintenance_commerce.json; geen fictieve koppeling toegevoegd."
+    }
+  },
+  "gaps": [
+    {
+      "part_number": "00004007027",
+      "names": [
+        "Bougie STIHL ZK H 10 (1=set van 10)",
+        "Spark plug STIHL ZK H 10 (1=set of 10)"
+      ],
+      "item_keys": [
+        "spark_plug"
+      ],
+      "model_count": 1,
+      "models": [
+        "FS 91"
+      ],
+      "production_delivery_markets": [
+        "de"
+      ],
+      "gap_type": "DE_ONLY_MISSING_NL",
+      "queue_preview": {
+        "queue": "NO_NL_LINK",
+        "position": 5,
+        "rotation_step": 1
+      },
+      "cooldown": null,
+      "official_manual_refs": [
+        {
+          "model": "FS 91",
+          "document_id": "STIHL-DVS_STIHL-ZBA-ZBA-0458-426-8601-A_ZBA_03_01",
+          "revision": "0458-426-8601-A",
+          "date": "2026-10-19",
+          "page": 48,
+          "page_url": "https://ssc.stihl.com/tsa/techdoc-documents/DVS_STIHL%2FZBA%2FZBA%2F0458-426-8601-A_ZBA_03_01.pdf#page=48"
+        }
+      ],
+      "priority_added_to_queue_ranking": true,
+      "note": "Aantoonbaar onderhoudsonderdeel met officiële handleidingsreferentie; krijgt voorrang in de bestaande wachtrijrangorde zonder quota- of gatewijziging."
+    },
+    {
+      "part_number": "00004007028",
+      "names": [
+        "Bougie STIHL ZK H 10",
+        "Spark plug STIHL ZK H 10, pack of 40"
+      ],
+      "item_keys": [
+        "spark_plug"
+      ],
+      "model_count": 1,
+      "models": [
+        "FS 91"
+      ],
+      "production_delivery_markets": [],
+      "gap_type": "NO_BUY_ROUTE",
+      "queue_preview": {
+        "queue": "NO_BUY_LINK",
+        "position": 2,
+        "rotation_step": 1
+      },
+      "cooldown": null,
+      "official_manual_refs": [
+        {
+          "model": "FS 91",
+          "document_id": "STIHL-DVS_STIHL-ZBA-ZBA-0458-426-8601-A_ZBA_03_01",
+          "revision": "0458-426-8601-A",
+          "date": "2026-10-19",
+          "page": 48,
+          "page_url": "https://ssc.stihl.com/tsa/techdoc-documents/DVS_STIHL%2FZBA%2FZBA%2F0458-426-8601-A_ZBA_03_01.pdf#page=48"
+        }
+      ],
+      "priority_added_to_queue_ranking": true,
+      "note": "Aantoonbaar onderhoudsonderdeel met officiële handleidingsreferentie; krijgt voorrang in de bestaande wachtrijrangorde zonder quota- of gatewijziging."
+    },
+    {
+      "part_number": "00004007026",
+      "names": [
+        "Bougie STIHL ZK C 10 (1= set van 40)",
+        "Spark plug STIHL ZK C 10 (1= set of 40)"
+      ],
+      "item_keys": [
+        "spark_plug"
+      ],
+      "model_count": 1,
+      "models": [
+        "HS 82 R"
+      ],
+      "production_delivery_markets": [],
+      "gap_type": "NO_BUY_ROUTE",
+      "queue_preview": null,
+      "cooldown": {
+        "queue": "NO_BUY_LINK",
+        "next_eligible_at": "2026-12-28T09:00:36.690Z",
+        "active": true
+      },
+      "official_manual_refs": [
+        {
+          "model": "HS 82 R",
+          "document_id": "STIHL-DVS_STIHL-ZBA-ZBA-0458-448-7621-C_ZBA_05_01",
+          "revision": "0458-448-7621-C",
+          "date": "2026-05-13",
+          "page": 20,
+          "page_url": "https://ssc.stihl.com/tsa/techdoc-documents/DVS_STIHL%2FZBA%2FZBA%2F0458-448-7621-C_ZBA_05_01.pdf#page=20"
+        }
+      ],
+      "priority_added_to_queue_ranking": true,
+      "note": "Bestaande geldige cooldown blijft gerespecteerd; onderdeel komt na afloop weer in aanmerking."
+    },
+    {
+      "part_number": "48127106062",
+      "names": [
+        "Blade (Set Of 2)",
+        "Messenset (2 stuks)"
+      ],
+      "item_keys": [
+        "cutting_blade"
+      ],
+      "model_count": 1,
+      "models": [
+        "HSE 71"
+      ],
+      "production_delivery_markets": [],
+      "gap_type": "NO_BUY_ROUTE",
+      "queue_preview": {
+        "queue": "NO_BUY_LINK",
+        "position": 1,
+        "rotation_step": 1
+      },
+      "cooldown": null,
+      "official_manual_refs": [
+        {
+          "model": "HSE 71",
+          "document_id": "STIHL-DVS_STIHL-ZBA-ZBA-0458-279-9901-A_ZBA_04_01",
+          "revision": "0458-279-9901-A",
+          "date": "2026-05-11",
+          "page": 11,
+          "page_url": "https://ssc.stihl.com/tsa/techdoc-documents/DVS_STIHL%2FZBA%2FZBA%2F0458-279-9901-A_ZBA_04_01.pdf#page=11"
+        }
+      ],
+      "priority_added_to_queue_ranking": true,
+      "note": "Aantoonbaar onderhoudsonderdeel met officiële handleidingsreferentie; krijgt voorrang in de bestaande wachtrijrangorde zonder quota- of gatewijziging."
+    },
+    {
+      "part_number": "36100020039",
+      "names": [
+        "61 PMM3 Picco Micro Mini Chain",
+        "61 PMM3 Picco Micro Mini Zaagketting"
+      ],
+      "item_keys": [
+        "chain"
+      ],
+      "model_count": 1,
+      "models": [
+        "HT 135"
+      ],
+      "production_delivery_markets": [],
+      "gap_type": "NO_BUY_ROUTE",
+      "queue_preview": {
+        "queue": "NO_BUY_LINK",
+        "position": 4,
+        "rotation_step": 1
+      },
+      "cooldown": null,
+      "official_manual_refs": [
+        {
+          "model": "HT 135",
+          "document_id": "STIHL-DVS_STIHL-ZBA-ZBA-0458-699-9421-B_ZBA_07_01",
+          "revision": "0458-699-9421-B",
+          "date": "2026-06-10",
+          "page": 103,
+          "page_url": "https://ssc.stihl.com/tsa/techdoc-documents/DVS_STIHL%2FZBA%2FZBA%2F0458-699-9421-B_ZBA_07_01.pdf#page=103"
+        }
+      ],
+      "priority_added_to_queue_ranking": true,
+      "note": "Aantoonbaar onderhoudsonderdeel met officiële handleidingsreferentie; krijgt voorrang in de bestaande wachtrijrangorde zonder quota- of gatewijziging."
+    },
+    {
+      "part_number": "30030006817",
+      "names": [
+        "18\" Zaagblad.325\" - 063\" - 3003 000 6817 - (D025)"
+      ],
+      "item_keys": [
+        "guide_bar"
+      ],
+      "model_count": 1,
+      "models": [
+        "MS 260"
+      ],
+      "production_delivery_markets": [
+        "nl"
+      ],
+      "gap_type": "NL_ONLY_MISSING_DE",
+      "queue_preview": {
+        "queue": "NO_DE_LINK",
+        "position": 1,
+        "rotation_step": 1
+      },
+      "cooldown": null,
+      "official_manual_refs": [
+        {
+          "model": "MS 260",
+          "document_id": "STIHL-DVS_STIHL-ZBA-ZBA-0458-172-0021_ZBA_07_02",
+          "revision": "0458-172-0021",
+          "date": "2019-01-15",
+          "page": 53,
+          "page_url": "https://ssc.stihl.com/tsa/techdoc-documents/DVS_STIHL%2FZBA%2FZBA%2F0458-172-0021_ZBA_07_02.pdf#page=53"
+        }
+      ],
+      "priority_added_to_queue_ranking": true,
+      "note": "Aantoonbaar onderhoudsonderdeel met officiële handleidingsreferentie; krijgt voorrang in de bestaande wachtrijrangorde zonder quota- of gatewijziging."
+    },
+    {
+      "part_number": "00004007029",
+      "names": [
+        "Bougie STIHL ZK C 14 (1=set van 10)",
+        "Spark plug STIHL ZK C 14 (1=set of 10)"
+      ],
+      "item_keys": [
+        "spark_plug"
+      ],
+      "model_count": 2,
+      "models": [
+        "MS 271",
+        "MS 291"
+      ],
+      "production_delivery_markets": [
+        "de"
+      ],
+      "gap_type": "DE_ONLY_MISSING_NL",
+      "queue_preview": null,
+      "cooldown": {
+        "queue": "NO_BUY_LINK",
+        "next_eligible_at": "2026-12-28T09:00:24.512Z",
+        "active": true
+      },
+      "official_manual_refs": [
+        {
+          "model": "MS 271",
+          "document_id": "STIHL-DVS_STIHL-ZBA-ZBA-0458-574-7621-D_ZBA_05_01",
+          "revision": "0458-574-7621-D",
+          "date": "2026-08-25",
+          "page": 43,
+          "page_url": "https://ssc.stihl.com/tsa/techdoc-documents/DVS_STIHL%2FZBA%2FZBA%2F0458-574-7621-D_ZBA_05_01.pdf#page=43"
+        },
+        {
+          "model": "MS 291",
+          "document_id": "STIHL-DVS_STIHL-ZBA-ZBA-0458-574-7621-D_ZBA_05_01",
+          "revision": "0458-574-7621-D",
+          "date": "2026-08-25",
+          "page": 43,
+          "page_url": "https://ssc.stihl.com/tsa/techdoc-documents/DVS_STIHL%2FZBA%2FZBA%2F0458-574-7621-D_ZBA_05_01.pdf#page=43"
+        }
+      ],
+      "priority_added_to_queue_ranking": true,
+      "note": "Aantoonbaar onderhoudsonderdeel met officiële handleidingsreferentie; krijgt voorrang in de bestaande wachtrijrangorde zonder quota- of gatewijziging."
+    },
+    {
+      "part_number": "00004007030",
+      "names": [
+        "Bougie STIHL ZK C 14 (1=set van 40)",
+        "Spark plug STIHL ZK C 14 (1=set of 40)"
+      ],
+      "item_keys": [
+        "spark_plug"
+      ],
+      "model_count": 2,
+      "models": [
+        "MS 271",
+        "MS 291"
+      ],
+      "production_delivery_markets": [],
+      "gap_type": "NO_BUY_ROUTE",
+      "queue_preview": null,
+      "cooldown": {
+        "queue": "NO_BUY_LINK",
+        "next_eligible_at": "2026-12-28T09:00:25.466Z",
+        "active": true
+      },
+      "official_manual_refs": [
+        {
+          "model": "MS 271",
+          "document_id": "STIHL-DVS_STIHL-ZBA-ZBA-0458-574-7621-D_ZBA_05_01",
+          "revision": "0458-574-7621-D",
+          "date": "2026-08-25",
+          "page": 43,
+          "page_url": "https://ssc.stihl.com/tsa/techdoc-documents/DVS_STIHL%2FZBA%2FZBA%2F0458-574-7621-D_ZBA_05_01.pdf#page=43"
+        },
+        {
+          "model": "MS 291",
+          "document_id": "STIHL-DVS_STIHL-ZBA-ZBA-0458-574-7621-D_ZBA_05_01",
+          "revision": "0458-574-7621-D",
+          "date": "2026-08-25",
+          "page": 43,
+          "page_url": "https://ssc.stihl.com/tsa/techdoc-documents/DVS_STIHL%2FZBA%2FZBA%2F0458-574-7621-D_ZBA_05_01.pdf#page=43"
+        }
+      ],
+      "priority_added_to_queue_ranking": true,
+      "note": "Bestaande geldige cooldown blijft gerespecteerd; onderdeel komt na afloop weer in aanmerking."
+    }
+  ],
+  "parts": [
+    {
+      "part_number": "11104007005",
+      "names": [
+        "Bougie Bosch WSR6F"
+      ],
+      "item_keys": [
+        "spark_plug"
+      ],
+      "model_count": 42,
+      "models": [
+        "BG 55",
+        "BG 85",
+        "BR 420",
+        "FS 38",
+        "FS 45",
+        "FS 450",
+        "FS 480",
+        "FS 55",
+        "FS 55 R",
+        "HL 45",
+        "HS 45",
+        "MS 170",
+        "MS 180",
+        "MS 200 T",
+        "MS 210",
+        "MS 230",
+        "MS 250",
+        "MS 260",
+        "MS 261",
+        "MS 261 C-M",
+        "MS 271",
+        "MS 291",
+        "MS 310",
+        "MS 311",
+        "MS 341"
+      ],
+      "official_manual_refs_count": 42,
+      "official_manual_refs": [
+        {
+          "model": "BG 55",
+          "document_id": "STIHL-DVS_STIHL-ZBA-ZBA-0458-295-8621-A_ZBA_01_01",
+          "revision": "0458-295-8621-A",
+          "date": "2015-01-13",
+          "page": 29,
+          "page_url": "https://ssc.stihl.com/tsa/techdoc-documents/DVS_STIHL%2FZBA%2FZBA%2F0458-295-8621-A_ZBA_01_01.pdf#page=29"
+        },
+        {
+          "model": "BG 85",
+          "document_id": "STIHL-DVS_STIHL-ZBA-ZBA-0458-295-8621-A_ZBA_01_01",
+          "revision": "0458-295-8621-A",
+          "date": "2015-01-13",
+          "page": 29,
+          "page_url": "https://ssc.stihl.com/tsa/techdoc-documents/DVS_STIHL%2FZBA%2FZBA%2F0458-295-8621-A_ZBA_01_01.pdf#page=29"
+        },
+        {
+          "model": "SH 55",
+          "document_id": "STIHL-Legacy-L000016652",
+          "revision": null,
+          "date": "2008-01-21",
+          "page": 89,
+          "page_url": "https://ssc.stihl.com/tsa/techdoc-documents-legacy/Legacy%2FL000016652.pdf#page=89"
+        }
+      ],
+      "production_delivery_markets": [
+        "de",
+        "nl"
+      ],
+      "gap_type": null,
+      "queue_preview": {
+        "queue": "EXTRA_OFFER",
+        "position": 32,
+        "rotation_step": 1
+      },
+      "cooldown": {
+        "queue": "NO_DE_LINK",
+        "next_eligible_at": "2026-12-29T15:16:23.144Z",
+        "active": true
+      }
+    },
+    {
+      "part_number": "42291201800",
+      "names": [
+        "Air filter for SH55 SH85 BG45 BG55 BG85 BG85-DZ BR4C",
+        "Luchtfilter"
+      ],
+      "item_keys": [
+        "air_filter"
+      ],
+      "model_count": 4,
+      "models": [
+        "BG 55",
+        "BG 85",
+        "SH 55",
+        "SH 85"
+      ],
+      "official_manual_refs_count": 4,
+      "official_manual_refs": [
+        {
+          "model": "BG 55",
+          "document_id": "STIHL-DVS_STIHL-ZBA-ZBA-0458-295-8621-A_ZBA_01_01",
+          "revision": "0458-295-8621-A",
+          "date": "2015-01-13",
+          "page": 25,
+          "page_url": "https://ssc.stihl.com/tsa/techdoc-documents/DVS_STIHL%2FZBA%2FZBA%2F0458-295-8621-A_ZBA_01_01.pdf#page=25"
+        },
+        {
+          "model": "BG 85",
+          "document_id": "STIHL-DVS_STIHL-ZBA-ZBA-0458-295-8621-A_ZBA_01_01",
+          "revision": "0458-295-8621-A",
+          "date": "2015-01-13",
+          "page": 25,
+          "page_url": "https://ssc.stihl.com/tsa/techdoc-documents/DVS_STIHL%2FZBA%2FZBA%2F0458-295-8621-A_ZBA_01_01.pdf#page=25"
+        },
+        {
+          "model": "SH 55",
+          "document_id": "STIHL-DVS_STIHL-ZBA-ZBA-0458-295-8621-A_ZBA_01_01",
+          "revision": "0458-295-8621-A",
+          "date": "2015-01-13",
+          "page": 25,
+          "page_url": "https://ssc.stihl.com/tsa/techdoc-documents/DVS_STIHL%2FZBA%2FZBA%2F0458-295-8621-A_ZBA_01_01.pdf#page=25"
+        }
+      ],
+      "production_delivery_markets": [
+        "de",
+        "nl"
+      ],
+      "gap_type": null,
+      "queue_preview": {
+        "queue": "EXTRA_OFFER",
+        "position": 70,
+        "rotation_step": 1
+      },
+      "cooldown": null
+    },
+    {
+      "part_number": "42411404401",
+      "names": [
+        "Luchtfilter",
+        "Luftfilter"
+      ],
+      "item_keys": [
+        "air_filter"
+      ],
+      "model_count": 5,
+      "models": [
+        "BG 56",
+        "BG 86",
+        "BR 200",
+        "SH 56",
+        "SR 200"
+      ],
+      "official_manual_refs_count": 5,
+      "official_manual_refs": [
+        {
+          "model": "BG 56",
+          "document_id": "STIHL-DVS_STIHL-ZBA-ZBA-0458-296-7621-G_ZBA_03_01",
+          "revision": "0458-296-7621-G",
+          "date": "2026-05-06",
+          "page": 59,
+          "page_url": "https://ssc.stihl.com/tsa/techdoc-documents/DVS_STIHL%2FZBA%2FZBA%2F0458-296-7621-G_ZBA_03_01.pdf#page=59"
+        },
+        {
+          "model": "SH 56",
+          "document_id": "STIHL-DVS_STIHL-ZBA-ZBA-0458-296-7621-G_ZBA_03_01",
+          "revision": "0458-296-7621-G",
+          "date": "2026-05-06",
+          "page": 59,
+          "page_url": "https://ssc.stihl.com/tsa/techdoc-documents/DVS_STIHL%2FZBA%2FZBA%2F0458-296-7621-G_ZBA_03_01.pdf#page=59"
+        },
+        {
+          "model": "BG 86",
+          "document_id": "STIHL-DVS_STIHL-ZBA-ZBA-0458-296-8621-E_ZBA_05_01",
+          "revision": "0458-296-8621-E",
+          "date": "2026-10-19",
+          "page": 24,
+          "page_url": "https://ssc.stihl.com/tsa/techdoc-documents/DVS_STIHL%2FZBA%2FZBA%2F0458-296-8621-E_ZBA_05_01.pdf#page=24"
+        }
+      ],
+      "production_delivery_markets": [
+        "de",
+        "nl"
+      ],
+      "gap_type": null,
+      "queue_preview": {
+        "queue": "EXTRA_OFFER",
+        "position": 21,
+        "rotation_step": 1
+      },
+      "cooldown": null
+    },
+    {
+      "part_number": "42411404404",
+      "names": [
+        "HD2 Air Filter For BG86 BG86C SH86 SH86C",
+        "HD2 luchtfilter"
+      ],
+      "item_keys": [
+        "air_filter"
+      ],
+      "model_count": 2,
+      "models": [
+        "BG 86",
+        "SH 86"
+      ],
+      "official_manual_refs_count": 2,
+      "official_manual_refs": [
+        {
+          "model": "SH 86",
+          "document_id": "STIHL-DVS_STIHL-ZBA-ZBA-0458-296-7621-G_ZBA_03_01",
+          "revision": "0458-296-7621-G",
+          "date": "2026-05-06",
+          "page": 59,
+          "page_url": "https://ssc.stihl.com/tsa/techdoc-documents/DVS_STIHL%2FZBA%2FZBA%2F0458-296-7621-G_ZBA_03_01.pdf#page=59"
+        },
+        {
+          "model": "BG 86",
+          "document_id": "STIHL-DVS_STIHL-ZBA-ZBA-0458-296-8621-E_ZBA_05_01",
+          "revision": "0458-296-8621-E",
+          "date": "2026-10-19",
+          "page": 24,
+          "page_url": "https://ssc.stihl.com/tsa/techdoc-documents/DVS_STIHL%2FZBA%2FZBA%2F0458-296-8621-E_ZBA_05_01.pdf#page=24"
+        }
+      ],
+      "production_delivery_markets": [
+        "de",
+        "nl"
+      ],
+      "gap_type": null,
+      "queue_preview": {
+        "queue": "EXTRA_OFFER",
+        "position": 14,
+        "rotation_step": 1
+      },
+      "cooldown": null
+    },
+    {
+      "part_number": "00003503502",
+      "names": [
+        "Pickup Body",
+        "Zuigkop"
+      ],
+      "item_keys": [
+        "fuel_filter"
+      ],
+      "model_count": 39,
+      "models": [
+        "BR 200",
+        "BR 350",
+        "BR 420",
+        "BR 430",
+        "BR 450",
+        "BT 121",
+        "BT 130",
+        "FC 110",
+        "FS 100",
+        "FS 130",
+        "FS 250",
+        "FS 300",
+        "FS 310",
+        "FS 350",
+        "FS 38",
+        "FS 40",
+        "FS 45",
+        "FS 450",
+        "FS 480",
+        "FS 50",
+        "FS 55",
+        "FS 55 R",
+        "FS 550",
+        "FS 56",
+        "FS 87"
+      ],
+      "official_manual_refs_count": 39,
+      "official_manual_refs": [
+        {
+          "model": "BR 200",
+          "document_id": "STIHL-DVS_STIHL-ZBA-ZBA-0458-455-9421-D_ZBA_03_01",
+          "revision": "0458-455-9421-D",
+          "date": "2026-05-21",
+          "page": 49,
+          "page_url": "https://ssc.stihl.com/tsa/techdoc-documents/DVS_STIHL%2FZBA%2FZBA%2F0458-455-9421-D_ZBA_03_01.pdf#page=49"
+        },
+        {
+          "model": "BR 350",
+          "document_id": "STIHL-DVS_STIHL-ZBA-ZBA-0458-456-9421-E_ZBA_03_01",
+          "revision": "0458-456-9421-E",
+          "date": "2026-05-21",
+          "page": 61,
+          "page_url": "https://ssc.stihl.com/tsa/techdoc-documents/DVS_STIHL%2FZBA%2FZBA%2F0458-456-9421-E_ZBA_03_01.pdf#page=61"
+        },
+        {
+          "model": "BR 430",
+          "document_id": "STIHL-DVS_STIHL-ZBA-ZBA-0458-456-9421-E_ZBA_03_01",
+          "revision": "0458-456-9421-E",
+          "date": "2026-05-21",
+          "page": 61,
+          "page_url": "https://ssc.stihl.com/tsa/techdoc-documents/DVS_STIHL%2FZBA%2FZBA%2F0458-456-9421-E_ZBA_03_01.pdf#page=61"
+        }
+      ],
+      "production_delivery_markets": [
+        "de",
+        "nl"
+      ],
+      "gap_type": null,
+      "queue_preview": null,
+      "cooldown": {
+        "queue": "EXTRA_OFFER",
+        "next_eligible_at": "2026-12-28T09:06:40.890Z",
+        "active": true
+      }
+    },
+    {
+      "part_number": "42231410300",
+      "names": [
+        "Air Filter TS400 Disc Cutter Parts Filters BR350 Blower Parts  SR 430, SR 450 Mistblower Parts SR 430-",
+        "Luchtfilter TS400"
+      ],
+      "item_keys": [
+        "air_filter"
+      ],
+      "model_count": 5,
+      "models": [
+        "BR 350",
+        "BR 430",
+        "BR 450",
+        "SR 430",
+        "SR 450"
+      ],
+      "official_manual_refs_count": 5,
+      "official_manual_refs": [
+        {
+          "model": "BR 350",
+          "document_id": "STIHL-DVS_STIHL-ZBA-ZBA-0458-456-9421-E_ZBA_03_01",
+          "revision": "0458-456-9421-E",
+          "date": "2026-05-21",
+          "page": 61,
+          "page_url": "https://ssc.stihl.com/tsa/techdoc-documents/DVS_STIHL%2FZBA%2FZBA%2F0458-456-9421-E_ZBA_03_01.pdf#page=61"
+        },
+        {
+          "model": "BR 430",
+          "document_id": "STIHL-DVS_STIHL-ZBA-ZBA-0458-456-9421-E_ZBA_03_01",
+          "revision": "0458-456-9421-E",
+          "date": "2026-05-21",
+          "page": 61,
+          "page_url": "https://ssc.stihl.com/tsa/techdoc-documents/DVS_STIHL%2FZBA%2FZBA%2F0458-456-9421-E_ZBA_03_01.pdf#page=61"
+        },
+        {
+          "model": "BR 450",
+          "document_id": "STIHL-DVS_STIHL-ZBA-ZBA-0458-391-9421-B_ZBA_05_01",
+          "revision": "0458-391-9421-B",
+          "date": "2026-05-20",
+          "page": 58,
+          "page_url": "https://ssc.stihl.com/tsa/techdoc-documents/DVS_STIHL%2FZBA%2FZBA%2F0458-391-9421-B_ZBA_05_01.pdf#page=58"
+        }
+      ],
+      "production_delivery_markets": [
+        "de",
+        "nl"
+      ],
+      "gap_type": null,
+      "queue_preview": {
+        "queue": "EXTRA_OFFER",
+        "position": 69,
+        "rotation_step": 1
+      },
+      "cooldown": null
+    },
+    {
+      "part_number": "42031410301",
+      "names": [
+        "Luchtfilter",
+        "Luftfilter"
+      ],
+      "item_keys": [
+        "air_filter"
+      ],
+      "model_count": 2,
+      "models": [
+        "BR 420",
+        "SR 420"
+      ],
+      "official_manual_refs_count": 2,
+      "official_manual_refs": [
+        {
+          "model": "BR 420",
+          "document_id": "STIHL-DVS_STIHL-ZBA-ZBA-0458-373-9421-C_ZBA_01_01",
+          "revision": "0458-373-9421-C",
+          "date": "2022-07-04",
+          "page": 17,
+          "page_url": "https://ssc.stihl.com/tsa/techdoc-documents/DVS_STIHL%2FZBA%2FZBA%2F0458-373-9421-C_ZBA_01_01.pdf#page=17"
+        },
+        {
+          "model": "SR 420",
+          "document_id": "STIHL-DVS_STIHL-ZBA-ZBA-0458-372-9421-C_ZBA_01_01",
+          "revision": "0458-372-9421-C",
+          "date": "2022-05-30",
+          "page": 72,
+          "page_url": "https://ssc.stihl.com/tsa/techdoc-documents/DVS_STIHL%2FZBA%2FZBA%2F0458-372-9421-C_ZBA_01_01.pdf#page=72"
+        }
+      ],
+      "production_delivery_markets": [
+        "de",
+        "nl"
+      ],
+      "gap_type": null,
+      "queue_preview": {
+        "queue": "EXTRA_OFFER",
+        "position": 66,
+        "rotation_step": 1
+      },
+      "cooldown": null
+    },
+    {
+      "part_number": "42821410300",
+      "names": [
+        "Luchtfilter",
+        "Luftfilter"
+      ],
+      "item_keys": [
+        "air_filter"
+      ],
+      "model_count": 4,
+      "models": [
+        "BR 500",
+        "BR 550",
+        "BR 600",
+        "BR 700"
+      ],
+      "official_manual_refs_count": 4,
+      "official_manual_refs": [
+        {
+          "model": "BR 500",
+          "document_id": "STIHL-DVS_STIHL-ZBA-ZBA-0458-452-8621-K_ZBA_04_01",
+          "revision": "0458-452-8621-K",
+          "date": "2026-10-19",
+          "page": 21,
+          "page_url": "https://ssc.stihl.com/tsa/techdoc-documents/DVS_STIHL%2FZBA%2FZBA%2F0458-452-8621-K_ZBA_04_01.pdf#page=21"
+        },
+        {
+          "model": "BR 600",
+          "document_id": "STIHL-DVS_STIHL-ZBA-ZBA-0458-452-8621-K_ZBA_04_01",
+          "revision": "0458-452-8621-K",
+          "date": "2026-10-19",
+          "page": 21,
+          "page_url": "https://ssc.stihl.com/tsa/techdoc-documents/DVS_STIHL%2FZBA%2FZBA%2F0458-452-8621-K_ZBA_04_01.pdf#page=21"
+        },
+        {
+          "model": "BR 550",
+          "document_id": "STIHL-DVS_STIHL-ZBA-ZBA-0458-452-8621-H_ZBA_11_01",
+          "revision": "0458-452-8621-H",
+          "date": "2020-11-24",
+          "page": 30,
+          "page_url": "https://ssc.stihl.com/tsa/techdoc-documents/DVS_STIHL%2FZBA%2FZBA%2F0458-452-8621-H_ZBA_11_01.pdf#page=30"
+        }
+      ],
+      "production_delivery_markets": [
+        "de",
+        "nl"
+      ],
+      "gap_type": null,
+      "queue_preview": {
+        "queue": "EXTRA_OFFER",
+        "position": 18,
+        "rotation_step": 1
+      },
+      "cooldown": null
+    },
+    {
+      "part_number": "41801410300",
+      "names": [
+        "Air Filter For FS91 FS111 FS131 HT103 HT105 HT131 KM131",
+        "Luchtfilter"
+      ],
+      "item_keys": [
+        "air_filter"
+      ],
+      "model_count": 11,
+      "models": [
+        "BT 131",
+        "FS 111",
+        "FS 131",
+        "FS 89",
+        "FS 91",
+        "HT 103",
+        "HT 105",
+        "HT 131",
+        "HT 133",
+        "HT 135",
+        "KM 131"
+      ],
+      "official_manual_refs_count": 11,
+      "official_manual_refs": [
+        {
+          "model": "BT 131",
+          "document_id": "STIHL-DVS_STIHL-ZBA-ZBA-0458-529-9421-C_ZBA_03_01",
+          "revision": "0458-529-9421-C",
+          "date": "2026-05-05",
+          "page": 57,
+          "page_url": "https://ssc.stihl.com/tsa/techdoc-documents/DVS_STIHL%2FZBA%2FZBA%2F0458-529-9421-C_ZBA_03_01.pdf#page=57"
+        },
+        {
+          "model": "FS 111",
+          "document_id": "STIHL-DVS_STIHL-ZBA-ZBA-0458-430-9421-B_ZBA_07_01",
+          "revision": "0458-430-9421-B",
+          "date": "2025-08-25",
+          "page": 116,
+          "page_url": "https://ssc.stihl.com/tsa/techdoc-documents/DVS_STIHL%2FZBA%2FZBA%2F0458-430-9421-B_ZBA_07_01.pdf#page=116"
+        },
+        {
+          "model": "FS 131",
+          "document_id": "STIHL-DVS_STIHL-ZBA-ZBA-0458-432-8601-A_ZBA_04_01",
+          "revision": "0458-432-8601-A",
+          "date": "2026-12-17",
+          "page": 46,
+          "page_url": "https://ssc.stihl.com/tsa/techdoc-documents/DVS_STIHL%2FZBA%2FZBA%2F0458-432-8601-A_ZBA_04_01.pdf#page=46"
+        }
+      ],
+      "production_delivery_markets": [
+        "de",
+        "nl"
+      ],
+      "gap_type": null,
+      "queue_preview": {
+        "queue": "EXTRA_OFFER",
+        "position": 77,
+        "rotation_step": 1
+      },
+      "cooldown": null
+    },
+    {
+      "part_number": "40027102169",
+      "names": [
+        "AutoCut C 26-2 Brush Cutter Strimmer Bump Feed Spool Mowing Head 40027102169",
+        "AutoCut C 26-2 maaikop met bumpvoedingspoel voor bosmaaier"
+      ],
+      "item_keys": [
+        "mowing_head"
+      ],
+      "model_count": 5,
+      "models": [
+        "FS 111",
+        "FS 131",
+        "FS 240",
+        "FS 91",
+        "FSA 135"
+      ],
+      "official_manual_refs_count": 5,
+      "official_manual_refs": [
+        {
+          "model": "FS 111",
+          "document_id": "STIHL-DVS_STIHL-ZBA-ZBA-0458-430-9421-B_ZBA_07_01",
+          "revision": "0458-430-9421-B",
+          "date": "2025-08-25",
+          "page": 93,
+          "page_url": "https://ssc.stihl.com/tsa/techdoc-documents/DVS_STIHL%2FZBA%2FZBA%2F0458-430-9421-B_ZBA_07_01.pdf#page=93"
+        },
+        {
+          "model": "FS 131",
+          "document_id": "STIHL-DVS_STIHL-ZBA-ZBA-0458-432-8601-A_ZBA_04_01",
+          "revision": "0458-432-8601-A",
+          "date": "2026-12-17",
+          "page": 19,
+          "page_url": "https://ssc.stihl.com/tsa/techdoc-documents/DVS_STIHL%2FZBA%2FZBA%2F0458-432-8601-A_ZBA_04_01.pdf#page=19"
+        },
+        {
+          "model": "FS 240",
+          "document_id": "STIHL-DVS_STIHL-ZBA-ZBA-0458-860-7602-A_ZBA_04_01",
+          "revision": "0458-860-7602-A",
+          "date": "2026-12-17",
+          "page": 23,
+          "page_url": "https://ssc.stihl.com/tsa/techdoc-documents/DVS_STIHL%2FZBA%2FZBA%2F0458-860-7602-A_ZBA_04_01.pdf#page=23"
+        }
+      ],
+      "production_delivery_markets": [
+        "de",
+        "nl"
+      ],
+      "gap_type": null,
+      "queue_preview": {
+        "queue": "EXTRA_OFFER",
+        "position": 78,
+        "rotation_step": 1
+      },
+      "cooldown": null
+    },
+    {
+      "part_number": "40028202302",
+      "names": [
+        "AutoCut 27-2 2.4mm Maaikop",
+        "AutoCut 27-2 2.4mm Mowing Head"
+      ],
+      "item_keys": [
+        "mowing_head"
+      ],
+      "model_count": 5,
+      "models": [
+        "FS 111",
+        "FS 131",
+        "FS 240",
+        "FS 91",
+        "FSA 135"
+      ],
+      "official_manual_refs_count": 5,
+      "official_manual_refs": [
+        {
+          "model": "FS 111",
+          "document_id": "STIHL-DVS_STIHL-ZBA-ZBA-0458-430-9421-B_ZBA_07_01",
+          "revision": "0458-430-9421-B",
+          "date": "2025-08-25",
+          "page": 93,
+          "page_url": "https://ssc.stihl.com/tsa/techdoc-documents/DVS_STIHL%2FZBA%2FZBA%2F0458-430-9421-B_ZBA_07_01.pdf#page=93"
+        },
+        {
+          "model": "FS 131",
+          "document_id": "STIHL-DVS_STIHL-ZBA-ZBA-0458-432-8601-A_ZBA_04_01",
+          "revision": "0458-432-8601-A",
+          "date": "2026-12-17",
+          "page": 19,
+          "page_url": "https://ssc.stihl.com/tsa/techdoc-documents/DVS_STIHL%2FZBA%2FZBA%2F0458-432-8601-A_ZBA_04_01.pdf#page=19"
+        },
+        {
+          "model": "FS 240",
+          "document_id": "STIHL-DVS_STIHL-ZBA-ZBA-0458-860-7602-A_ZBA_04_01",
+          "revision": "0458-860-7602-A",
+          "date": "2026-12-17",
+          "page": 23,
+          "page_url": "https://ssc.stihl.com/tsa/techdoc-documents/DVS_STIHL%2FZBA%2FZBA%2F0458-860-7602-A_ZBA_04_01.pdf#page=23"
+        }
+      ],
+      "production_delivery_markets": [
+        "de",
+        "nl"
+      ],
+      "gap_type": null,
+      "queue_preview": {
+        "queue": "EXTRA_OFFER",
+        "position": 76,
+        "rotation_step": 1
+      },
+      "cooldown": null
+    },
+    {
+      "part_number": "41471404400",
+      "names": [
+        "Luchtfilter",
+        "Luftfilter"
+      ],
+      "item_keys": [
+        "air_filter"
+      ],
+      "model_count": 2,
+      "models": [
+        "FS 240",
+        "FS 460 C-EM"
+      ],
+      "official_manual_refs_count": 2,
+      "official_manual_refs": [
+        {
+          "model": "FS 240",
+          "document_id": "STIHL-DVS_STIHL-ZBA-ZBA-0458-860-7602-A_ZBA_04_01",
+          "revision": "0458-860-7602-A",
+          "date": "2026-12-17",
+          "page": 21,
+          "page_url": "https://ssc.stihl.com/tsa/techdoc-documents/DVS_STIHL%2FZBA%2FZBA%2F0458-860-7602-A_ZBA_04_01.pdf#page=21"
+        },
+        {
+          "model": "FS 460 C-EM",
+          "document_id": "STIHL-DVS_STIHL-ZBA-ZBA-0458-746-8621-C_ZBA_09_02",
+          "revision": "0458-746-8621-C",
+          "date": "2020-09-14",
+          "page": 47,
+          "page_url": "https://ssc.stihl.com/tsa/techdoc-documents/DVS_STIHL%2FZBA%2FZBA%2F0458-746-8621-C_ZBA_09_02.pdf#page=47"
+        }
+      ],
+      "production_delivery_markets": [
+        "de",
+        "nl"
+      ],
+      "gap_type": null,
+      "queue_preview": {
+        "queue": "EXTRA_OFFER",
+        "position": 73,
+        "rotation_step": 1
+      },
+      "cooldown": null
+    },
+    {
+      "part_number": "41471410300",
+      "names": [
+        "Luchtfilter",
+        "Luftfilter"
+      ],
+      "item_keys": [
+        "air_filter"
+      ],
+      "model_count": 2,
+      "models": [
+        "FS 240",
+        "FS 460 C-EM"
+      ],
+      "official_manual_refs_count": 2,
+      "official_manual_refs": [
+        {
+          "model": "FS 240",
+          "document_id": "STIHL-DVS_STIHL-ZBA-ZBA-0458-860-7602-A_ZBA_04_01",
+          "revision": "0458-860-7602-A",
+          "date": "2026-12-17",
+          "page": 21,
+          "page_url": "https://ssc.stihl.com/tsa/techdoc-documents/DVS_STIHL%2FZBA%2FZBA%2F0458-860-7602-A_ZBA_04_01.pdf#page=21"
+        },
+        {
+          "model": "FS 460 C-EM",
+          "document_id": "STIHL-DVS_STIHL-ZBA-ZBA-0458-746-8621-C_ZBA_09_02",
+          "revision": "0458-746-8621-C",
+          "date": "2020-09-14",
+          "page": 47,
+          "page_url": "https://ssc.stihl.com/tsa/techdoc-documents/DVS_STIHL%2FZBA%2FZBA%2F0458-746-8621-C_ZBA_09_02.pdf#page=47"
+        }
+      ],
+      "production_delivery_markets": [
+        "de",
+        "nl"
+      ],
+      "gap_type": null,
+      "queue_preview": {
+        "queue": "EXTRA_OFFER",
+        "position": 7,
+        "rotation_step": 1
+      },
+      "cooldown": null
+    },
+    {
+      "part_number": "41281410310",
+      "names": [
+        "Luchtfilter",
+        "Luftfilter"
+      ],
+      "item_keys": [
+        "air_filter"
+      ],
+      "model_count": 4,
+      "models": [
+        "FS 300",
+        "FS 350",
+        "FS 450",
+        "FS 480"
+      ],
+      "official_manual_refs_count": 4,
+      "official_manual_refs": [
+        {
+          "model": "FS 300",
+          "document_id": "STIHL-DVS_STIHL-ZBA-ZBA-0458-255-0021-A_ZBA_01_01",
+          "revision": "0458-255-0021-A",
+          "date": "2010-03-24",
+          "page": 34,
+          "page_url": "https://ssc.stihl.com/tsa/techdoc-documents/DVS_STIHL%2FZBA%2FZBA%2F0458-255-0021-A_ZBA_01_01.pdf#page=34"
+        },
+        {
+          "model": "FS 350",
+          "document_id": "STIHL-DVS_STIHL-ZBA-ZBA-0458-255-0021-A_ZBA_01_01",
+          "revision": "0458-255-0021-A",
+          "date": "2010-03-24",
+          "page": 34,
+          "page_url": "https://ssc.stihl.com/tsa/techdoc-documents/DVS_STIHL%2FZBA%2FZBA%2F0458-255-0021-A_ZBA_01_01.pdf#page=34"
+        },
+        {
+          "model": "FS 480",
+          "document_id": "STIHL-DVS_STIHL-ZBA-ZBA-0458-255-0021-A_ZBA_01_01",
+          "revision": "0458-255-0021-A",
+          "date": "2010-03-24",
+          "page": 34,
+          "page_url": "https://ssc.stihl.com/tsa/techdoc-documents/DVS_STIHL%2FZBA%2FZBA%2F0458-255-0021-A_ZBA_01_01.pdf#page=34"
+        }
+      ],
+      "production_delivery_markets": [
+        "de",
+        "nl"
+      ],
+      "gap_type": null,
+      "queue_preview": {
+        "queue": "EXTRA_OFFER",
+        "position": 65,
+        "rotation_step": 1
+      },
+      "cooldown": null
+    },
+    {
+      "part_number": "00004007000",
+      "names": [
+        "Bougie NGK BPMR7A"
+      ],
+      "item_keys": [
+        "spark_plug"
+      ],
+      "model_count": 29,
+      "models": [
+        "FS 38",
+        "FS 45",
+        "FS 450",
+        "FS 480",
+        "FS 55",
+        "FS 55 R",
+        "HL 45",
+        "HS 45",
+        "HT 75",
+        "MS 170",
+        "MS 180",
+        "MS 260",
+        "MS 261",
+        "MS 261 C-M",
+        "MS 271",
+        "MS 291",
+        "MS 310",
+        "MS 311",
+        "MS 341",
+        "MS 361",
+        "MS 381",
+        "MS 390",
+        "MS 391",
+        "MS 440",
+        "MS 441"
+      ],
+      "official_manual_refs_count": 29,
+      "official_manual_refs": [
+        {
+          "model": "FS 480",
+          "document_id": "STIHL-DVS_STIHL-ZBA-ZBA-0458-255-0021-A_ZBA_01_01",
+          "revision": "0458-255-0021-A",
+          "date": "2010-03-24",
+          "page": 39,
+          "page_url": "https://ssc.stihl.com/tsa/techdoc-documents/DVS_STIHL%2FZBA%2FZBA%2F0458-255-0021-A_ZBA_01_01.pdf#page=39"
+        },
+        {
+          "model": "FS 38",
+          "document_id": "STIHL-DVS_STIHL-ZBA-ZBA-0458-234-8601-B_ZBA_05_01",
+          "revision": "0458-234-8601-B",
+          "date": "2025-09-12",
+          "page": 32,
+          "page_url": "https://ssc.stihl.com/tsa/techdoc-documents/DVS_STIHL%2FZBA%2FZBA%2F0458-234-8601-B_ZBA_05_01.pdf#page=32"
+        },
+        {
+          "model": "FS 45",
+          "document_id": "STIHL-DVS_STIHL-ZBA-ZBA-0458-232-8621-C_ZBA_01_01",
+          "revision": "0458-232-8621-C",
+          "date": "2011-08-23",
+          "page": 38,
+          "page_url": "https://ssc.stihl.com/tsa/techdoc-documents/DVS_STIHL%2FZBA%2FZBA%2F0458-232-8621-C_ZBA_01_01.pdf#page=38"
+        }
+      ],
+      "production_delivery_markets": [
+        "de",
+        "nl"
+      ],
+      "gap_type": null,
+      "queue_preview": {
+        "queue": "EXTRA_OFFER",
+        "position": 30,
+        "rotation_step": 1
+      },
+      "cooldown": null
+    },
+    {
+      "part_number": "40037102115",
+      "names": [
+        "AutoCut 46-2 - 2.7 mm Maaikop",
+        "AutoCut 46-2 - 2.7 mm Mowing Head"
+      ],
+      "item_keys": [
+        "mowing_head"
+      ],
+      "model_count": 2,
+      "models": [
+        "FS 310",
+        "FS 450"
+      ],
+      "official_manual_refs_count": 2,
+      "official_manual_refs": [
+        {
+          "model": "FS 310",
+          "document_id": "STIHL-DVS_STIHL-ZBA-ZBA-0458-273-0021-D_ZBA_07_01",
+          "revision": "0458-273-0021-D",
+          "date": "2016-04-20",
+          "page": 16,
+          "page_url": "https://ssc.stihl.com/tsa/techdoc-documents/DVS_STIHL%2FZBA%2FZBA%2F0458-273-0021-D_ZBA_07_01.pdf#page=16"
+        },
+        {
+          "model": "FS 450",
+          "document_id": "STIHL-DVS_STIHL-ZBA-ZBA-0458-255-9421-B_ZBA_06_02",
+          "revision": "0458-255-9421-B",
+          "date": "2019-12-10",
+          "page": 16,
+          "page_url": "https://ssc.stihl.com/tsa/techdoc-documents/DVS_STIHL%2FZBA%2FZBA%2F0458-255-9421-B_ZBA_06_02.pdf#page=16"
+        }
+      ],
+      "production_delivery_markets": [
+        "de",
+        "nl"
+      ],
+      "gap_type": null,
+      "queue_preview": {
+        "queue": "EXTRA_OFFER",
+        "position": 79,
+        "rotation_step": 1
+      },
+      "cooldown": null
+    },
+    {
+      "part_number": "41401242800",
+      "names": [
+        "Air filter felt"
+      ],
+      "item_keys": [
+        "air_filter"
+      ],
+      "model_count": 6,
+      "models": [
+        "FS 38",
+        "FS 45",
+        "FS 55",
+        "FS 55 R",
+        "HL 45",
+        "HS 45"
+      ],
+      "official_manual_refs_count": 6,
+      "official_manual_refs": [
+        {
+          "model": "FS 38",
+          "document_id": "STIHL-DVS_STIHL-ZBA-ZBA-0458-234-8601-B_ZBA_05_01",
+          "revision": "0458-234-8601-B",
+          "date": "2025-09-12",
+          "page": 30,
+          "page_url": "https://ssc.stihl.com/tsa/techdoc-documents/DVS_STIHL%2FZBA%2FZBA%2F0458-234-8601-B_ZBA_05_01.pdf#page=30"
+        },
+        {
+          "model": "FS 45",
+          "document_id": "STIHL-DVS_STIHL-ZBA-ZBA-0458-232-8621-C_ZBA_01_01",
+          "revision": "0458-232-8621-C",
+          "date": "2011-08-23",
+          "page": 34,
+          "page_url": "https://ssc.stihl.com/tsa/techdoc-documents/DVS_STIHL%2FZBA%2FZBA%2F0458-232-8621-C_ZBA_01_01.pdf#page=34"
+        },
+        {
+          "model": "FS 55",
+          "document_id": "STIHL-DVS_STIHL-ZBA-ZBA-0458-233-0021-E_ZBA_01_01",
+          "revision": "0458-233-0021-E",
+          "date": "2013-04-04",
+          "page": 34,
+          "page_url": "https://ssc.stihl.com/tsa/techdoc-documents/DVS_STIHL%2FZBA%2FZBA%2F0458-233-0021-E_ZBA_01_01.pdf#page=34"
+        }
+      ],
+      "production_delivery_markets": [
+        "de",
+        "nl"
+      ],
+      "gap_type": null,
+      "queue_preview": {
+        "queue": "EXTRA_OFFER",
+        "position": 71,
+        "rotation_step": 1
+      },
+      "cooldown": null
+    },
+    {
+      "part_number": "41161201602",
+      "names": [
+        "Luchtfilter",
+        "Luftfilter"
+      ],
+      "item_keys": [
+        "air_filter"
+      ],
+      "model_count": 1,
+      "models": [
+        "FS 550"
+      ],
+      "official_manual_refs_count": 1,
+      "official_manual_refs": [
+        {
+          "model": "FS 550",
+          "document_id": "STIHL-DVS_STIHL-ZBA-ZBA-0458-398-8621_ZBA_01_01",
+          "revision": "0458-398-8621",
+          "date": "2011-10-18",
+          "page": 41,
+          "page_url": "https://ssc.stihl.com/tsa/techdoc-documents/DVS_STIHL%2FZBA%2FZBA%2F0458-398-8621_ZBA_01_01.pdf#page=41"
+        }
+      ],
+      "production_delivery_markets": [
+        "de",
+        "nl"
+      ],
+      "gap_type": null,
+      "queue_preview": {
+        "queue": "EXTRA_OFFER",
+        "position": 64,
+        "rotation_step": 1
+      },
+      "cooldown": null
+    },
+    {
+      "part_number": "00004007009",
+      "names": [
+        "Bougie Bosch Usr7Ac"
+      ],
+      "item_keys": [
+        "spark_plug"
+      ],
+      "model_count": 6,
+      "models": [
+        "FS 87",
+        "HL 100",
+        "HL 95",
+        "HT 103",
+        "HT 105",
+        "KM 100"
+      ],
+      "official_manual_refs_count": 6,
+      "official_manual_refs": [
+        {
+          "model": "FS 87",
+          "document_id": "STIHL-DVS_STIHL-ZBA-ZBA-0458-274-9421-C_ZBA_05_01",
+          "revision": "0458-274-9421-C",
+          "date": "2015-12-11",
+          "page": 132,
+          "page_url": "https://ssc.stihl.com/tsa/techdoc-documents/DVS_STIHL%2FZBA%2FZBA%2F0458-274-9421-C_ZBA_05_01.pdf#page=132"
+        },
+        {
+          "model": "HL 100",
+          "document_id": "STIHL-DVS_STIHL-ZBA-ZBA-0458-388-0021-E_ZBA_05_01",
+          "revision": "0458-388-0021-E",
+          "date": "2016-05-10",
+          "page": 30,
+          "page_url": "https://ssc.stihl.com/tsa/techdoc-documents/DVS_STIHL%2FZBA%2FZBA%2F0458-388-0021-E_ZBA_05_01.pdf#page=30"
+        },
+        {
+          "model": "HL 95",
+          "document_id": "STIHL-DVS_STIHL-ZBA-ZBA-0458-388-9421-E_ZBA_05_01",
+          "revision": "0458-388-9421-E",
+          "date": "2015-01-01",
+          "page": 93,
+          "page_url": "https://ssc.stihl.com/tsa/techdoc-documents/DVS_STIHL%2FZBA%2FZBA%2F0458-388-9421-E_ZBA_05_01.pdf#page=93"
+        }
+      ],
+      "production_delivery_markets": [
+        "de",
+        "nl"
+      ],
+      "gap_type": null,
+      "queue_preview": {
+        "queue": "EXTRA_OFFER",
+        "position": 49,
+        "rotation_step": 1
+      },
+      "cooldown": null
+    },
+    {
+      "part_number": "00004007027",
+      "names": [
+        "Bougie STIHL ZK H 10 (1=set van 10)",
+        "Spark plug STIHL ZK H 10 (1=set of 10)"
+      ],
+      "item_keys": [
+        "spark_plug"
+      ],
+      "model_count": 1,
+      "models": [
+        "FS 91"
+      ],
+      "official_manual_refs_count": 1,
+      "official_manual_refs": [
+        {
+          "model": "FS 91",
+          "document_id": "STIHL-DVS_STIHL-ZBA-ZBA-0458-426-8601-A_ZBA_03_01",
+          "revision": "0458-426-8601-A",
+          "date": "2026-10-19",
+          "page": 48,
+          "page_url": "https://ssc.stihl.com/tsa/techdoc-documents/DVS_STIHL%2FZBA%2FZBA%2F0458-426-8601-A_ZBA_03_01.pdf#page=48"
+        }
+      ],
+      "production_delivery_markets": [
+        "de"
+      ],
+      "gap_type": "DE_ONLY_MISSING_NL",
+      "queue_preview": {
+        "queue": "NO_NL_LINK",
+        "position": 5,
+        "rotation_step": 1
+      },
+      "cooldown": null
+    },
+    {
+      "part_number": "00004007028",
+      "names": [
+        "Bougie STIHL ZK H 10",
+        "Spark plug STIHL ZK H 10, pack of 40"
+      ],
+      "item_keys": [
+        "spark_plug"
+      ],
+      "model_count": 1,
+      "models": [
+        "FS 91"
+      ],
+      "official_manual_refs_count": 1,
+      "official_manual_refs": [
+        {
+          "model": "FS 91",
+          "document_id": "STIHL-DVS_STIHL-ZBA-ZBA-0458-426-8601-A_ZBA_03_01",
+          "revision": "0458-426-8601-A",
+          "date": "2026-10-19",
+          "page": 48,
+          "page_url": "https://ssc.stihl.com/tsa/techdoc-documents/DVS_STIHL%2FZBA%2FZBA%2F0458-426-8601-A_ZBA_03_01.pdf#page=48"
+        }
+      ],
+      "production_delivery_markets": [],
+      "gap_type": "NO_BUY_ROUTE",
+      "queue_preview": {
+        "queue": "NO_BUY_LINK",
+        "position": 2,
+        "rotation_step": 1
+      },
+      "cooldown": null
+    },
+    {
+      "part_number": "42287106050",
+      "names": [
+        "Messenset 450mm / 18\""
+      ],
+      "item_keys": [
+        "cutting_blade"
+      ],
+      "model_count": 1,
+      "models": [
+        "HS 45"
+      ],
+      "official_manual_refs_count": 1,
+      "official_manual_refs": [
+        {
+          "model": "HS 45",
+          "document_id": "STIHL-DVS_STIHL-ZBA-ZBA-0458-253-8601-B_ZBA_03_01",
+          "revision": "0458-253-8601-B",
+          "date": "2025-07-09",
+          "page": 21,
+          "page_url": "https://ssc.stihl.com/tsa/techdoc-documents/DVS_STIHL%2FZBA%2FZBA%2F0458-253-8601-B_ZBA_03_01.pdf#page=21"
+        }
+      ],
+      "production_delivery_markets": [
+        "de",
+        "nl"
+      ],
+      "gap_type": null,
+      "queue_preview": {
+        "queue": "EXTRA_OFFER",
+        "position": 51,
+        "rotation_step": 1
+      },
+      "cooldown": null
+    },
+    {
+      "part_number": "00004007011",
+      "names": [
+        "Bougie Ngk Cmr6H",
+        "Spark Plug Ngk Cmr6H"
+      ],
+      "item_keys": [
+        "spark_plug"
+      ],
+      "model_count": 19,
+      "models": [
+        "HS 46",
+        "HS 82 R",
+        "HT 131",
+        "HT 133",
+        "HT 135",
+        "KM 130",
+        "KM 131",
+        "MS 171",
+        "MS 181",
+        "MS 182",
+        "MS 201 TC-M",
+        "MS 211",
+        "MS 212",
+        "MS 231",
+        "MS 251",
+        "MS 362 C-M",
+        "MS 400 C-M",
+        "MS 462 C-M",
+        "MS 500i"
+      ],
+      "official_manual_refs_count": 19,
+      "official_manual_refs": [
+        {
+          "model": "HS 46",
+          "document_id": "STIHL-DVS_STIHL-ZBA-ZBA-0458-447-9421-D_ZBA_02_01",
+          "revision": "0458-447-9421-D",
+          "date": "2025-08-05",
+          "page": 20,
+          "page_url": "https://ssc.stihl.com/tsa/techdoc-documents/DVS_STIHL%2FZBA%2FZBA%2F0458-447-9421-D_ZBA_02_01.pdf#page=20"
+        },
+        {
+          "model": "HS 82 R",
+          "document_id": "STIHL-DVS_STIHL-ZBA-ZBA-0458-448-7621-C_ZBA_05_01",
+          "revision": "0458-448-7621-C",
+          "date": "2026-05-13",
+          "page": 20,
+          "page_url": "https://ssc.stihl.com/tsa/techdoc-documents/DVS_STIHL%2FZBA%2FZBA%2F0458-448-7621-C_ZBA_05_01.pdf#page=20"
+        },
+        {
+          "model": "HT 133",
+          "document_id": "STIHL-DVS_STIHL-ZBA-ZBA-0458-435-9421-A_ZBA_05_02",
+          "revision": "0458-435-9421-A",
+          "date": "2020-09-30",
+          "page": 114,
+          "page_url": "https://ssc.stihl.com/tsa/techdoc-documents/DVS_STIHL%2FZBA%2FZBA%2F0458-435-9421-A_ZBA_05_02.pdf#page=114"
+        }
+      ],
+      "production_delivery_markets": [
+        "de",
+        "nl"
+      ],
+      "gap_type": null,
+      "queue_preview": {
+        "queue": "EXTRA_OFFER",
+        "position": 3,
+        "rotation_step": 1
+      },
+      "cooldown": null
+    },
+    {
+      "part_number": "00004007026",
+      "names": [
+        "Bougie STIHL ZK C 10 (1= set van 40)",
+        "Spark plug STIHL ZK C 10 (1= set of 40)"
+      ],
+      "item_keys": [
+        "spark_plug"
+      ],
+      "model_count": 1,
+      "models": [
+        "HS 82 R"
+      ],
+      "official_manual_refs_count": 1,
+      "official_manual_refs": [
+        {
+          "model": "HS 82 R",
+          "document_id": "STIHL-DVS_STIHL-ZBA-ZBA-0458-448-7621-C_ZBA_05_01",
+          "revision": "0458-448-7621-C",
+          "date": "2026-05-13",
+          "page": 20,
+          "page_url": "https://ssc.stihl.com/tsa/techdoc-documents/DVS_STIHL%2FZBA%2FZBA%2F0458-448-7621-C_ZBA_05_01.pdf#page=20"
+        }
+      ],
+      "production_delivery_markets": [],
+      "gap_type": "NO_BUY_ROUTE",
+      "queue_preview": null,
+      "cooldown": {
+        "queue": "NO_BUY_LINK",
+        "next_eligible_at": "2026-12-28T09:00:36.690Z",
+        "active": true
+      }
+    },
+    {
+      "part_number": "42377106053",
+      "names": [
+        "Blade (Set Of 2)",
+        "Messenset (2 stuks)"
+      ],
+      "item_keys": [
+        "cutting_blade"
+      ],
+      "model_count": 1,
+      "models": [
+        "HS 82 R"
+      ],
+      "official_manual_refs_count": 1,
+      "official_manual_refs": [
+        {
+          "model": "HS 82 R",
+          "document_id": "STIHL-DVS_STIHL-ZBA-ZBA-0458-448-8621-C_ZBA_06_01",
+          "revision": "0458-448-8621-C",
+          "date": "2026-10-19",
+          "page": 25,
+          "page_url": "https://ssc.stihl.com/tsa/techdoc-documents/DVS_STIHL%2FZBA%2FZBA%2F0458-448-8621-C_ZBA_06_01.pdf#page=25"
+        }
+      ],
+      "production_delivery_markets": [
+        "de",
+        "nl"
+      ],
+      "gap_type": null,
+      "queue_preview": {
+        "queue": "EXTRA_OFFER",
+        "position": 67,
+        "rotation_step": 1
+      },
+      "cooldown": null
+    },
+    {
+      "part_number": "42377106054",
+      "names": [
+        "Blade (Set Of 2)",
+        "Messenset (2 stuks)"
+      ],
+      "item_keys": [
+        "cutting_blade"
+      ],
+      "model_count": 1,
+      "models": [
+        "HS 82 R"
+      ],
+      "official_manual_refs_count": 1,
+      "official_manual_refs": [
+        {
+          "model": "HS 82 R",
+          "document_id": "STIHL-DVS_STIHL-ZBA-ZBA-0458-448-8621-C_ZBA_06_01",
+          "revision": "0458-448-8621-C",
+          "date": "2026-10-19",
+          "page": 25,
+          "page_url": "https://ssc.stihl.com/tsa/techdoc-documents/DVS_STIHL%2FZBA%2FZBA%2F0458-448-8621-C_ZBA_06_01.pdf#page=25"
+        }
+      ],
+      "production_delivery_markets": [
+        "de",
+        "nl"
+      ],
+      "gap_type": null,
+      "queue_preview": {
+        "queue": "EXTRA_OFFER",
+        "position": 68,
+        "rotation_step": 1
+      },
+      "cooldown": null
+    },
+    {
+      "part_number": "48517106054",
+      "names": [
+        "24\" 620mm Blade Pair for HSA86 Hedge Trimmer",
+        "Messenset 620mm 24\""
+      ],
+      "item_keys": [
+        "cutting_blade"
+      ],
+      "model_count": 1,
+      "models": [
+        "HSA 86"
+      ],
+      "official_manual_refs_count": 1,
+      "official_manual_refs": [
+        {
+          "model": "HSA 86",
+          "document_id": "STIHL-DVS_STIHL-ZBA-ZBA-0458-703-9821-F_ZBA_01_01",
+          "revision": "0458-703-9821-F",
+          "date": "2021-11-30",
+          "page": 12,
+          "page_url": "https://ssc.stihl.com/tsa/techdoc-documents/DVS_STIHL%2FZBA%2FZBA%2F0458-703-9821-F_ZBA_01_01.pdf#page=12"
+        }
+      ],
+      "production_delivery_markets": [
+        "de",
+        "nl"
+      ],
+      "gap_type": null,
+      "queue_preview": {
+        "queue": "EXTRA_OFFER",
+        "position": 54,
+        "rotation_step": 1
+      },
+      "cooldown": null
+    },
+    {
+      "part_number": "48517106056",
+      "names": [
+        "18\" Blade Pair for HSA86 Hedge Trimmer",
+        "Messenset 18\""
+      ],
+      "item_keys": [
+        "cutting_blade"
+      ],
+      "model_count": 1,
+      "models": [
+        "HSA 86"
+      ],
+      "official_manual_refs_count": 1,
+      "official_manual_refs": [
+        {
+          "model": "HSA 86",
+          "document_id": "STIHL-DVS_STIHL-ZBA-ZBA-0458-703-9821-F_ZBA_01_01",
+          "revision": "0458-703-9821-F",
+          "date": "2021-11-30",
+          "page": 12,
+          "page_url": "https://ssc.stihl.com/tsa/techdoc-documents/DVS_STIHL%2FZBA%2FZBA%2F0458-703-9821-F_ZBA_01_01.pdf#page=12"
+        }
+      ],
+      "production_delivery_markets": [
+        "de",
+        "nl"
+      ],
+      "gap_type": null,
+      "queue_preview": {
+        "queue": "EXTRA_OFFER",
+        "position": 55,
+        "rotation_step": 1
+      },
+      "cooldown": null
+    },
+    {
+      "part_number": "48127106062",
+      "names": [
+        "Blade (Set Of 2)",
+        "Messenset (2 stuks)"
+      ],
+      "item_keys": [
+        "cutting_blade"
+      ],
+      "model_count": 1,
+      "models": [
+        "HSE 71"
+      ],
+      "official_manual_refs_count": 1,
+      "official_manual_refs": [
+        {
+          "model": "HSE 71",
+          "document_id": "STIHL-DVS_STIHL-ZBA-ZBA-0458-279-9901-A_ZBA_04_01",
+          "revision": "0458-279-9901-A",
+          "date": "2026-05-11",
+          "page": 11,
+          "page_url": "https://ssc.stihl.com/tsa/techdoc-documents/DVS_STIHL%2FZBA%2FZBA%2F0458-279-9901-A_ZBA_04_01.pdf#page=11"
+        }
+      ],
+      "production_delivery_markets": [],
+      "gap_type": "NO_BUY_ROUTE",
+      "queue_preview": {
+        "queue": "NO_BUY_LINK",
+        "position": 1,
+        "rotation_step": 1
+      },
+      "cooldown": null
+    },
+    {
+      "part_number": "30050003905",
+      "names": [
+        "Chainsaw Guide Bar - Light 01 - 12\" / 30cm, 1.1mm, 3/8\" for Picco Micro Mini 3 & Picco Super 3 Pro Cha",
+        "Chainsaw Zaagblad- Light 01 - 12\" / 30cm, 1.1mm, 3/8\" for Picco Micro Mini 3 & Picco Super 3 Pro Cha"
+      ],
+      "item_keys": [
+        "guide_bar"
+      ],
+      "model_count": 11,
+      "models": [
+        "HT 101",
+        "HT 131",
+        "HT 75",
+        "HTA 135",
+        "HTA 150",
+        "HTA 160",
+        "MS 170",
+        "MS 171",
+        "MS 180",
+        "MS 181",
+        "MS 211"
+      ],
+      "official_manual_refs_count": 11,
+      "official_manual_refs": [
+        {
+          "model": "HT 101",
+          "document_id": "STIHL-DVS_STIHL-ZBA-ZBA-0458-246-9421-E_ZBA_01_01",
+          "revision": "0458-246-9421-E",
+          "date": "2015-04-07",
+          "page": 41,
+          "page_url": "https://ssc.stihl.com/tsa/techdoc-documents/DVS_STIHL%2FZBA%2FZBA%2F0458-246-9421-E_ZBA_01_01.pdf#page=41"
+        },
+        {
+          "model": "HT 131",
+          "document_id": "STIHL-DVS_STIHL-ZBA-ZBA-0458-496-8621-A_ZBA_04_02",
+          "revision": "0458-496-8621-A",
+          "date": "2022-05-05",
+          "page": 45,
+          "page_url": "https://ssc.stihl.com/tsa/techdoc-documents/DVS_STIHL%2FZBA%2FZBA%2F0458-496-8621-A_ZBA_04_02.pdf#page=45"
+        },
+        {
+          "model": "HT 75",
+          "document_id": "STIHL-DVS_STIHL-ZBA-ZBA-0458-390-0021-B_ZBA_01_01",
+          "revision": "0458-390-0021-B",
+          "date": "2014-11-18",
+          "page": 42,
+          "page_url": "https://ssc.stihl.com/tsa/techdoc-documents/DVS_STIHL%2FZBA%2FZBA%2F0458-390-0021-B_ZBA_01_01.pdf#page=42"
+        }
+      ],
+      "production_delivery_markets": [
+        "de",
+        "nl"
+      ],
+      "gap_type": null,
+      "queue_preview": {
+        "queue": "EXTRA_OFFER",
+        "position": 40,
+        "rotation_step": 1
+      },
+      "cooldown": null
+    },
+    {
+      "part_number": "30050083403",
+      "names": [
+        "Chainsaw Guide Bar - Light 01 - 10\"/25cm,1.1mm,1/4\" for Picco Micro 3 Saw Chain",
+        "Chainsaw Zaagblad- Light 01 - 10\"/25cm,1.1mm,1/4\""
+      ],
+      "item_keys": [
+        "guide_bar"
+      ],
+      "model_count": 4,
+      "models": [
+        "HT 103",
+        "HT 105",
+        "HT 133",
+        "HT 135"
+      ],
+      "official_manual_refs_count": 4,
+      "official_manual_refs": [
+        {
+          "model": "HT 103",
+          "document_id": "STIHL-DVS_STIHL-ZBA-ZBA-0458-435-9421-A_ZBA_05_02",
+          "revision": "0458-435-9421-A",
+          "date": "2020-09-30",
+          "page": 36,
+          "page_url": "https://ssc.stihl.com/tsa/techdoc-documents/DVS_STIHL%2FZBA%2FZBA%2F0458-435-9421-A_ZBA_05_02.pdf#page=36"
+        },
+        {
+          "model": "HT 133",
+          "document_id": "STIHL-DVS_STIHL-ZBA-ZBA-0458-435-9421-A_ZBA_05_02",
+          "revision": "0458-435-9421-A",
+          "date": "2020-09-30",
+          "page": 36,
+          "page_url": "https://ssc.stihl.com/tsa/techdoc-documents/DVS_STIHL%2FZBA%2FZBA%2F0458-435-9421-A_ZBA_05_02.pdf#page=36"
+        },
+        {
+          "model": "HT 105",
+          "document_id": "STIHL-DVS_STIHL-ZBA-ZBA-0458-699-9421-B_ZBA_07_01",
+          "revision": "0458-699-9421-B",
+          "date": "2026-06-10",
+          "page": 103,
+          "page_url": "https://ssc.stihl.com/tsa/techdoc-documents/DVS_STIHL%2FZBA%2FZBA%2F0458-699-9421-B_ZBA_07_01.pdf#page=103"
+        }
+      ],
+      "production_delivery_markets": [
+        "de",
+        "nl"
+      ],
+      "gap_type": null,
+      "queue_preview": {
+        "queue": "EXTRA_OFFER",
+        "position": 75,
+        "rotation_step": 1
+      },
+      "cooldown": null
+    },
+    {
+      "part_number": "30050083405",
+      "names": [
+        "Guide Bar Light 01 12\"/30cm 1.1mm 1/4\"  for Picco Micro 3 / HT 131/ HT 133",
+        "Zaagblad Light 01 12\"/30cm 1.1mm 1/4\""
+      ],
+      "item_keys": [
+        "guide_bar"
+      ],
+      "model_count": 4,
+      "models": [
+        "HT 103",
+        "HT 105",
+        "HT 133",
+        "HT 135"
+      ],
+      "official_manual_refs_count": 4,
+      "official_manual_refs": [
+        {
+          "model": "HT 103",
+          "document_id": "STIHL-DVS_STIHL-ZBA-ZBA-0458-435-9421-A_ZBA_05_02",
+          "revision": "0458-435-9421-A",
+          "date": "2020-09-30",
+          "page": 36,
+          "page_url": "https://ssc.stihl.com/tsa/techdoc-documents/DVS_STIHL%2FZBA%2FZBA%2F0458-435-9421-A_ZBA_05_02.pdf#page=36"
+        },
+        {
+          "model": "HT 133",
+          "document_id": "STIHL-DVS_STIHL-ZBA-ZBA-0458-435-9421-A_ZBA_05_02",
+          "revision": "0458-435-9421-A",
+          "date": "2020-09-30",
+          "page": 36,
+          "page_url": "https://ssc.stihl.com/tsa/techdoc-documents/DVS_STIHL%2FZBA%2FZBA%2F0458-435-9421-A_ZBA_05_02.pdf#page=36"
+        },
+        {
+          "model": "HT 105",
+          "document_id": "STIHL-DVS_STIHL-ZBA-ZBA-0458-699-9421-B_ZBA_07_01",
+          "revision": "0458-699-9421-B",
+          "date": "2026-06-10",
+          "page": 103,
+          "page_url": "https://ssc.stihl.com/tsa/techdoc-documents/DVS_STIHL%2FZBA%2FZBA%2F0458-699-9421-B_ZBA_07_01.pdf#page=103"
+        }
+      ],
+      "production_delivery_markets": [
+        "de",
+        "nl"
+      ],
+      "gap_type": null,
+      "queue_preview": {
+        "queue": "EXTRA_OFFER",
+        "position": 74,
+        "rotation_step": 1
+      },
+      "cooldown": null
+    },
+    {
+      "part_number": "36100020039",
+      "names": [
+        "61 PMM3 Picco Micro Mini Chain",
+        "61 PMM3 Picco Micro Mini Zaagketting"
+      ],
+      "item_keys": [
+        "chain"
+      ],
+      "model_count": 1,
+      "models": [
+        "HT 135"
+      ],
+      "official_manual_refs_count": 1,
+      "official_manual_refs": [
+        {
+          "model": "HT 135",
+          "document_id": "STIHL-DVS_STIHL-ZBA-ZBA-0458-699-9421-B_ZBA_07_01",
+          "revision": "0458-699-9421-B",
+          "date": "2026-06-10",
+          "page": 103,
+          "page_url": "https://ssc.stihl.com/tsa/techdoc-documents/DVS_STIHL%2FZBA%2FZBA%2F0458-699-9421-B_ZBA_07_01.pdf#page=103"
+        }
+      ],
+      "production_delivery_markets": [],
+      "gap_type": "NO_BUY_ROUTE",
+      "queue_preview": {
+        "queue": "NO_BUY_LINK",
+        "position": 4,
+        "rotation_step": 1
+      },
+      "cooldown": null
+    },
+    {
+      "part_number": "30050004805",
+      "names": [
+        "Chainsaw Guide Bar - Light 04 - 12\" / 30cm, 1.3mm, 3/8\" for MS 181 Chainsaws",
+        "Chainsaw Zaagblad- Light 04 - 12\" / 30cm, 1.3mm, 3/8\""
+      ],
+      "item_keys": [
+        "guide_bar"
+      ],
+      "model_count": 5,
+      "models": [
+        "HTA 135",
+        "MS 200 T",
+        "MS 201 TC-M",
+        "MS 210",
+        "MS 230"
+      ],
+      "official_manual_refs_count": 5,
+      "official_manual_refs": [
+        {
+          "model": "HTA 135",
+          "document_id": "STIHL-DVS_STIHL-ZBA-ZBA-0458-698-9621-B_ZBA_04_01",
+          "revision": "0458-698-9621-B",
+          "date": "2023-03-30",
+          "page": 26,
+          "page_url": "https://ssc.stihl.com/tsa/techdoc-documents/DVS_STIHL%2FZBA%2FZBA%2F0458-698-9621-B_ZBA_04_01.pdf#page=26"
+        },
+        {
+          "model": "MS 200 T",
+          "document_id": "STIHL-DVS_STIHL-ZBA-ZBA-0458-162-9421_ZBA_01_01",
+          "revision": null,
+          "date": "2011-01-28",
+          "page": 124,
+          "page_url": "https://ssc.stihl.com/tsa/techdoc-documents/DVS_STIHL%2FZBA%2FZBA%2F0458-162-9421_ZBA_01_01.pdf#page=124"
+        },
+        {
+          "model": "MS 201 TC-M",
+          "document_id": "STIHL-DVS_STIHL-ZBA-ZBA-0458-599-7621-C_ZBA_06_01",
+          "revision": "0458-599-7621-C",
+          "date": "2026-04-29",
+          "page": 32,
+          "page_url": "https://ssc.stihl.com/tsa/techdoc-documents/DVS_STIHL%2FZBA%2FZBA%2F0458-599-7621-C_ZBA_06_01.pdf#page=32"
+        }
+      ],
+      "production_delivery_markets": [
+        "de",
+        "nl"
+      ],
+      "gap_type": null,
+      "queue_preview": {
+        "queue": "EXTRA_OFFER",
+        "position": 28,
+        "rotation_step": 1
+      },
+      "cooldown": null
+    },
+    {
+      "part_number": "30050007405",
+      "names": [
+        "Chainsaw Guide Bar - Light 04 - 12\" / 30cm, 1.3 mm, 3/8\"  for Picco Duro, Picco Super, Picco Super 3 a",
+        "Chainsaw Zaagblad- Light 04 - 12\" / 30cm, 1.3 mm, 3/8\""
+      ],
+      "item_keys": [
+        "guide_bar"
+      ],
+      "model_count": 5,
+      "models": [
+        "HTA 135",
+        "MS 200 T",
+        "MS 201 TC-M",
+        "MS 210",
+        "MS 230"
+      ],
+      "official_manual_refs_count": 5,
+      "official_manual_refs": [
+        {
+          "model": "HTA 135",
+          "document_id": "STIHL-DVS_STIHL-ZBA-ZBA-0458-698-9621-B_ZBA_04_01",
+          "revision": "0458-698-9621-B",
+          "date": "2023-03-30",
+          "page": 26,
+          "page_url": "https://ssc.stihl.com/tsa/techdoc-documents/DVS_STIHL%2FZBA%2FZBA%2F0458-698-9621-B_ZBA_04_01.pdf#page=26"
+        },
+        {
+          "model": "MS 200 T",
+          "document_id": "STIHL-DVS_STIHL-ZBA-ZBA-0458-162-9421_ZBA_01_01",
+          "revision": null,
+          "date": "2011-01-28",
+          "page": 124,
+          "page_url": "https://ssc.stihl.com/tsa/techdoc-documents/DVS_STIHL%2FZBA%2FZBA%2F0458-162-9421_ZBA_01_01.pdf#page=124"
+        },
+        {
+          "model": "MS 201 TC-M",
+          "document_id": "STIHL-DVS_STIHL-ZBA-ZBA-0458-599-7621-C_ZBA_06_01",
+          "revision": "0458-599-7621-C",
+          "date": "2026-04-29",
+          "page": 32,
+          "page_url": "https://ssc.stihl.com/tsa/techdoc-documents/DVS_STIHL%2FZBA%2FZBA%2F0458-599-7621-C_ZBA_06_01.pdf#page=32"
+        }
+      ],
+      "production_delivery_markets": [
+        "de",
+        "nl"
+      ],
+      "gap_type": null,
+      "queue_preview": {
+        "queue": "EXTRA_OFFER",
+        "position": 29,
+        "rotation_step": 1
+      },
+      "cooldown": null
+    },
+    {
+      "part_number": "11301240800",
+      "names": [
+        "Vliesluchtfilter"
+      ],
+      "item_keys": [
+        "air_filter"
+      ],
+      "model_count": 2,
+      "models": [
+        "MS 170",
+        "MS 180"
+      ],
+      "official_manual_refs_count": 2,
+      "official_manual_refs": [
+        {
+          "model": "MS 170",
+          "document_id": "STIHL-DVS_STIHL-ZBA-ZBA-0458-207-8621-C_ZBA_11_02",
+          "revision": "0458-207-8621-C",
+          "date": "2022-11-09",
+          "page": 53,
+          "page_url": "https://ssc.stihl.com/tsa/techdoc-documents/DVS_STIHL%2FZBA%2FZBA%2F0458-207-8621-C_ZBA_11_02.pdf#page=53"
+        },
+        {
+          "model": "MS 180",
+          "document_id": "STIHL-DVS_STIHL-ZBA-ZBA-0458-207-8621-C_ZBA_11_02",
+          "revision": "0458-207-8621-C",
+          "date": "2022-11-09",
+          "page": 53,
+          "page_url": "https://ssc.stihl.com/tsa/techdoc-documents/DVS_STIHL%2FZBA%2FZBA%2F0458-207-8621-C_ZBA_11_02.pdf#page=53"
+        }
+      ],
+      "production_delivery_markets": [
+        "de",
+        "nl"
+      ],
+      "gap_type": null,
+      "queue_preview": {
+        "queue": "EXTRA_OFFER",
+        "position": 36,
+        "rotation_step": 1
+      },
+      "cooldown": null
+    },
+    {
+      "part_number": "00003503500",
+      "names": [
+        "Pickup Body",
+        "Zuigkop"
+      ],
+      "item_keys": [
+        "fuel_filter"
+      ],
+      "model_count": 12,
+      "models": [
+        "MS 170",
+        "MS 171",
+        "MS 180",
+        "MS 181",
+        "MS 182",
+        "MS 200 T",
+        "MS 210",
+        "MS 211",
+        "MS 212",
+        "MS 230",
+        "MS 310",
+        "MS 390"
+      ],
+      "official_manual_refs_count": 12,
+      "official_manual_refs": [
+        {
+          "model": "MS 170",
+          "document_id": "STIHL-DVS_STIHL-ZBA-ZBA-0458-207-8621-C_ZBA_11_02",
+          "revision": "0458-207-8621-C",
+          "date": "2022-11-09",
+          "page": 53,
+          "page_url": "https://ssc.stihl.com/tsa/techdoc-documents/DVS_STIHL%2FZBA%2FZBA%2F0458-207-8621-C_ZBA_11_02.pdf#page=53"
+        },
+        {
+          "model": "MS 180",
+          "document_id": "STIHL-DVS_STIHL-ZBA-ZBA-0458-207-8621-C_ZBA_11_02",
+          "revision": "0458-207-8621-C",
+          "date": "2022-11-09",
+          "page": 53,
+          "page_url": "https://ssc.stihl.com/tsa/techdoc-documents/DVS_STIHL%2FZBA%2FZBA%2F0458-207-8621-C_ZBA_11_02.pdf#page=53"
+        },
+        {
+          "model": "MS 171",
+          "document_id": "STIHL-DVS_STIHL-ZBA-ZBA-0458-533-9421-E_ZBA_03_01",
+          "revision": "0458-533-9421-E",
+          "date": "2023-12-08",
+          "page": 136,
+          "page_url": "https://ssc.stihl.com/tsa/techdoc-documents/DVS_STIHL%2FZBA%2FZBA%2F0458-533-9421-E_ZBA_03_01.pdf#page=136"
+        }
+      ],
+      "production_delivery_markets": [
+        "de",
+        "nl"
+      ],
+      "gap_type": null,
+      "queue_preview": {
+        "queue": "EXTRA_OFFER",
+        "position": 26,
+        "rotation_step": 1
+      },
+      "cooldown": null
+    },
+    {
+      "part_number": "11391201602",
+      "names": [
+        "Air Filter For MS171 MS181 MS181 C-BE MS211 MS211 C-BE",
+        "Luchtfilter"
+      ],
+      "item_keys": [
+        "air_filter"
+      ],
+      "model_count": 3,
+      "models": [
+        "MS 171",
+        "MS 181",
+        "MS 211"
+      ],
+      "official_manual_refs_count": 3,
+      "official_manual_refs": [
+        {
+          "model": "MS 171",
+          "document_id": "STIHL-DVS_STIHL-ZBA-ZBA-0458-533-9421-E_ZBA_03_01",
+          "revision": "0458-533-9421-E",
+          "date": "2023-12-08",
+          "page": 136,
+          "page_url": "https://ssc.stihl.com/tsa/techdoc-documents/DVS_STIHL%2FZBA%2FZBA%2F0458-533-9421-E_ZBA_03_01.pdf#page=136"
+        },
+        {
+          "model": "MS 181",
+          "document_id": "STIHL-DVS_STIHL-ZBA-ZBA-0458-533-9421-E_ZBA_03_01",
+          "revision": "0458-533-9421-E",
+          "date": "2023-12-08",
+          "page": 136,
+          "page_url": "https://ssc.stihl.com/tsa/techdoc-documents/DVS_STIHL%2FZBA%2FZBA%2F0458-533-9421-E_ZBA_03_01.pdf#page=136"
+        },
+        {
+          "model": "MS 211",
+          "document_id": "STIHL-DVS_STIHL-ZBA-ZBA-0458-533-9421-E_ZBA_03_01",
+          "revision": "0458-533-9421-E",
+          "date": "2023-12-08",
+          "page": 136,
+          "page_url": "https://ssc.stihl.com/tsa/techdoc-documents/DVS_STIHL%2FZBA%2FZBA%2F0458-533-9421-E_ZBA_03_01.pdf#page=136"
+        }
+      ],
+      "production_delivery_markets": [
+        "de",
+        "nl"
+      ],
+      "gap_type": null,
+      "queue_preview": {
+        "queue": "EXTRA_OFFER",
+        "position": 45,
+        "rotation_step": 1
+      },
+      "cooldown": null
+    },
+    {
+      "part_number": "11391201601",
+      "names": [
+        "Luchtfilter",
+        "Luftfilter"
+      ],
+      "item_keys": [
+        "air_filter"
+      ],
+      "model_count": 2,
+      "models": [
+        "MS 181",
+        "MS 211"
+      ],
+      "official_manual_refs_count": 2,
+      "official_manual_refs": [
+        {
+          "model": "MS 181",
+          "document_id": "STIHL-DVS_STIHL-ZBA-ZBA-0458-533-9421-E_ZBA_03_01",
+          "revision": "0458-533-9421-E",
+          "date": "2023-12-08",
+          "page": 136,
+          "page_url": "https://ssc.stihl.com/tsa/techdoc-documents/DVS_STIHL%2FZBA%2FZBA%2F0458-533-9421-E_ZBA_03_01.pdf#page=136"
+        },
+        {
+          "model": "MS 211",
+          "document_id": "STIHL-DVS_STIHL-ZBA-ZBA-0458-533-9421-E_ZBA_03_01",
+          "revision": "0458-533-9421-E",
+          "date": "2023-12-08",
+          "page": 136,
+          "page_url": "https://ssc.stihl.com/tsa/techdoc-documents/DVS_STIHL%2FZBA%2FZBA%2F0458-533-9421-E_ZBA_03_01.pdf#page=136"
+        }
+      ],
+      "production_delivery_markets": [
+        "de",
+        "nl"
+      ],
+      "gap_type": null,
+      "queue_preview": {
+        "queue": "EXTRA_OFFER",
+        "position": 44,
+        "rotation_step": 1
+      },
+      "cooldown": null
+    },
+    {
+      "part_number": "11481404404",
+      "names": [
+        "Luchtfilter",
+        "Luftfilter"
+      ],
+      "item_keys": [
+        "air_filter"
+      ],
+      "model_count": 2,
+      "models": [
+        "MS 182",
+        "MS 212"
+      ],
+      "official_manual_refs_count": 2,
+      "official_manual_refs": [
+        {
+          "model": "MS 182",
+          "document_id": "STIHL-DVS_STIHL-ZBA-ZBA-0458-221-0002-A_ZBA_02_01",
+          "revision": "0458-221-0002-A",
+          "date": "2026-07-27",
+          "page": 28,
+          "page_url": "https://ssc.stihl.com/tsa/techdoc-documents/DVS_STIHL%2FZBA%2FZBA%2F0458-221-0002-A_ZBA_02_01.pdf#page=28"
+        },
+        {
+          "model": "MS 212",
+          "document_id": "STIHL-DVS_STIHL-ZBA-ZBA-0458-221-7621-A_ZBA_05_01",
+          "revision": "0458-221-7621-A",
+          "date": "2026-04-29",
+          "page": 94,
+          "page_url": "https://ssc.stihl.com/tsa/techdoc-documents/DVS_STIHL%2FZBA%2FZBA%2F0458-221-7621-A_ZBA_05_01.pdf#page=94"
+        }
+      ],
+      "production_delivery_markets": [
+        "de",
+        "nl"
+      ],
+      "gap_type": null,
+      "queue_preview": {
+        "queue": "EXTRA_OFFER",
+        "position": 59,
+        "rotation_step": 1
+      },
+      "cooldown": null
+    },
+    {
+      "part_number": "11291201602",
+      "names": [
+        "Luchtfilter",
+        "Luftfilter"
+      ],
+      "item_keys": [
+        "air_filter"
+      ],
+      "model_count": 1,
+      "models": [
+        "MS 200 T"
+      ],
+      "official_manual_refs_count": 1,
+      "official_manual_refs": [
+        {
+          "model": "MS 200 T",
+          "document_id": "STIHL-DVS_STIHL-ZBA-ZBA-0458-162-8621_ZBA_01_00",
+          "revision": "0458-162-8621",
+          "date": "2011-04-19",
+          "page": 44,
+          "page_url": "https://ssc.stihl.com/tsa/techdoc-documents/DVS_STIHL%2FZBA%2FZBA%2F0458-162-8621_ZBA_01_00.pdf#page=44"
+        }
+      ],
+      "production_delivery_markets": [
+        "de",
+        "nl"
+      ],
+      "gap_type": null,
+      "queue_preview": {
+        "queue": "EXTRA_OFFER",
+        "position": 12,
+        "rotation_step": 1
+      },
+      "cooldown": null
+    },
+    {
+      "part_number": "11291201603",
+      "names": [
+        "Luchtfilter",
+        "Luftfilter"
+      ],
+      "item_keys": [
+        "air_filter"
+      ],
+      "model_count": 1,
+      "models": [
+        "MS 200 T"
+      ],
+      "official_manual_refs_count": 1,
+      "official_manual_refs": [
+        {
+          "model": "MS 200 T",
+          "document_id": "STIHL-DVS_STIHL-ZBA-ZBA-0458-162-8621_ZBA_01_00",
+          "revision": "0458-162-8621",
+          "date": "2011-04-19",
+          "page": 44,
+          "page_url": "https://ssc.stihl.com/tsa/techdoc-documents/DVS_STIHL%2FZBA%2FZBA%2F0458-162-8621_ZBA_01_00.pdf#page=44"
+        }
+      ],
+      "production_delivery_markets": [
+        "de",
+        "nl"
+      ],
+      "gap_type": null,
+      "queue_preview": {
+        "queue": "EXTRA_OFFER",
+        "position": 16,
+        "rotation_step": 1
+      },
+      "cooldown": null
+    },
+    {
+      "part_number": "00003503518",
+      "names": [
+        "Pickup Body for MS200 MS231 MS380 MS400 MS440 MS441",
+        "Zuigkop"
+      ],
+      "item_keys": [
+        "fuel_filter"
+      ],
+      "model_count": 23,
+      "models": [
+        "MS 200 T",
+        "MS 231",
+        "MS 251",
+        "MS 260",
+        "MS 261 C-M",
+        "MS 271",
+        "MS 291",
+        "MS 311",
+        "MS 341",
+        "MS 361",
+        "MS 362 C-M",
+        "MS 381",
+        "MS 391",
+        "MS 400 C-M",
+        "MS 440",
+        "MS 441",
+        "MS 461",
+        "MS 462 C-M",
+        "MS 500i",
+        "MS 650",
+        "MS 660",
+        "MS 880",
+        "MS 881"
+      ],
+      "official_manual_refs_count": 23,
+      "official_manual_refs": [
+        {
+          "model": "MS 200 T",
+          "document_id": "STIHL-DVS_STIHL-ZBA-ZBA-0458-162-8621_ZBA_01_00",
+          "revision": "0458-162-8621",
+          "date": "2011-04-19",
+          "page": 44,
+          "page_url": "https://ssc.stihl.com/tsa/techdoc-documents/DVS_STIHL%2FZBA%2FZBA%2F0458-162-8621_ZBA_01_00.pdf#page=44"
+        },
+        {
+          "model": "MS 231",
+          "document_id": "STIHL-DVS_STIHL-ZBA-ZBA-0458-737-7621-C_ZBA_05_01",
+          "revision": "0458-737-7621-C",
+          "date": "2026-04-29",
+          "page": 39,
+          "page_url": "https://ssc.stihl.com/tsa/techdoc-documents/DVS_STIHL%2FZBA%2FZBA%2F0458-737-7621-C_ZBA_05_01.pdf#page=39"
+        },
+        {
+          "model": "MS 251",
+          "document_id": "STIHL-DVS_STIHL-ZBA-ZBA-0458-737-7621-C_ZBA_05_01",
+          "revision": "0458-737-7621-C",
+          "date": "2026-04-29",
+          "page": 39,
+          "page_url": "https://ssc.stihl.com/tsa/techdoc-documents/DVS_STIHL%2FZBA%2FZBA%2F0458-737-7621-C_ZBA_05_01.pdf#page=39"
+        }
+      ],
+      "production_delivery_markets": [
+        "de",
+        "nl"
+      ],
+      "gap_type": null,
+      "queue_preview": null,
+      "cooldown": {
+        "queue": "EXTRA_OFFER",
+        "next_eligible_at": "2026-12-29T15:26:11.555Z",
+        "active": true
+      }
+    },
+    {
+      "part_number": "36360000050",
+      "names": [
+        "14\" - Chainsaw Zaagketting3/8\"LP - 050\" - 50 schakels"
+      ],
+      "item_keys": [
+        "chain"
+      ],
+      "model_count": 4,
+      "models": [
+        "MS 200 T",
+        "MS 201 TC-M",
+        "MS 210",
+        "MS 230"
+      ],
+      "official_manual_refs_count": 4,
+      "official_manual_refs": [
+        {
+          "model": "MS 200 T",
+          "document_id": "STIHL-DVS_STIHL-ZBA-ZBA-0458-162-9421_ZBA_01_01",
+          "revision": null,
+          "date": "2011-01-28",
+          "page": 124,
+          "page_url": "https://ssc.stihl.com/tsa/techdoc-documents/DVS_STIHL%2FZBA%2FZBA%2F0458-162-9421_ZBA_01_01.pdf#page=124"
+        },
+        {
+          "model": "MS 201 TC-M",
+          "document_id": "STIHL-DVS_STIHL-ZBA-ZBA-0458-599-8621-C_ZBA_10_01",
+          "revision": "0458-599-8621-C",
+          "date": "2026-10-23",
+          "page": 47,
+          "page_url": "https://ssc.stihl.com/tsa/techdoc-documents/DVS_STIHL%2FZBA%2FZBA%2F0458-599-8621-C_ZBA_10_01.pdf#page=47"
+        },
+        {
+          "model": "MS 210",
+          "document_id": "STIHL-DVS_STIHL-ZBA-ZBA-0458-208-1721-A_ZBA_04_01",
+          "revision": "0458-208-1721-A",
+          "date": "2018-11-26",
+          "page": 54,
+          "page_url": "https://ssc.stihl.com/tsa/techdoc-documents/DVS_STIHL%2FZBA%2FZBA%2F0458-208-1721-A_ZBA_04_01.pdf#page=54"
+        }
+      ],
+      "production_delivery_markets": [
+        "de",
+        "nl"
+      ],
+      "gap_type": null,
+      "queue_preview": {
+        "queue": "EXTRA_OFFER",
+        "position": 25,
+        "rotation_step": 1
+      },
+      "cooldown": null
+    },
+    {
+      "part_number": "11451404404",
+      "names": [
+        "Air Filter for MS 201 TC-M Chainsaw",
+        "Luchtfilter"
+      ],
+      "item_keys": [
+        "air_filter"
+      ],
+      "model_count": 1,
+      "models": [
+        "MS 201 TC-M"
+      ],
+      "official_manual_refs_count": 1,
+      "official_manual_refs": [
+        {
+          "model": "MS 201 TC-M",
+          "document_id": "STIHL-DVS_STIHL-ZBA-ZBA-0458-599-8621-C_ZBA_10_01",
+          "revision": "0458-599-8621-C",
+          "date": "2026-10-23",
+          "page": 43,
+          "page_url": "https://ssc.stihl.com/tsa/techdoc-documents/DVS_STIHL%2FZBA%2FZBA%2F0458-599-8621-C_ZBA_10_01.pdf#page=43"
+        }
+      ],
+      "production_delivery_markets": [
+        "de",
+        "nl"
+      ],
+      "gap_type": null,
+      "queue_preview": {
+        "queue": "EXTRA_OFFER",
+        "position": 8,
+        "rotation_step": 1
+      },
+      "cooldown": null
+    },
+    {
+      "part_number": "11451404406",
+      "names": [
+        "Luchtfilter",
+        "Luftfilter"
+      ],
+      "item_keys": [
+        "air_filter"
+      ],
+      "model_count": 1,
+      "models": [
+        "MS 201 TC-M"
+      ],
+      "official_manual_refs_count": 1,
+      "official_manual_refs": [
+        {
+          "model": "MS 201 TC-M",
+          "document_id": "STIHL-DVS_STIHL-ZBA-ZBA-0458-599-8621-C_ZBA_10_01",
+          "revision": "0458-599-8621-C",
+          "date": "2026-10-23",
+          "page": 43,
+          "page_url": "https://ssc.stihl.com/tsa/techdoc-documents/DVS_STIHL%2FZBA%2FZBA%2F0458-599-8621-C_ZBA_10_01.pdf#page=43"
+        }
+      ],
+      "production_delivery_markets": [
+        "de",
+        "nl"
+      ],
+      "gap_type": null,
+      "queue_preview": {
+        "queue": "EXTRA_OFFER",
+        "position": 9,
+        "rotation_step": 1
+      },
+      "cooldown": null
+    },
+    {
+      "part_number": "11451404401",
+      "names": [
+        "Luchtfilter",
+        "Luftfilter"
+      ],
+      "item_keys": [
+        "air_filter"
+      ],
+      "model_count": 1,
+      "models": [
+        "MS 201 TC-M"
+      ],
+      "official_manual_refs_count": 1,
+      "official_manual_refs": [
+        {
+          "model": "MS 201 TC-M",
+          "document_id": "STIHL-DVS_STIHL-ZBA-ZBA-0458-599-8621-C_ZBA_10_01",
+          "revision": "0458-599-8621-C",
+          "date": "2026-10-23",
+          "page": 43,
+          "page_url": "https://ssc.stihl.com/tsa/techdoc-documents/DVS_STIHL%2FZBA%2FZBA%2F0458-599-8621-C_ZBA_10_01.pdf#page=43"
+        }
+      ],
+      "production_delivery_markets": [
+        "de",
+        "nl"
+      ],
+      "gap_type": null,
+      "queue_preview": {
+        "queue": "EXTRA_OFFER",
+        "position": 5,
+        "rotation_step": 1
+      },
+      "cooldown": null
+    },
+    {
+      "part_number": "11451404403",
+      "names": [
+        "Luchtfilter",
+        "Luftfilter"
+      ],
+      "item_keys": [
+        "air_filter"
+      ],
+      "model_count": 1,
+      "models": [
+        "MS 201 TC-M"
+      ],
+      "official_manual_refs_count": 1,
+      "official_manual_refs": [
+        {
+          "model": "MS 201 TC-M",
+          "document_id": "STIHL-DVS_STIHL-ZBA-ZBA-0458-599-8621-C_ZBA_10_01",
+          "revision": "0458-599-8621-C",
+          "date": "2026-10-23",
+          "page": 43,
+          "page_url": "https://ssc.stihl.com/tsa/techdoc-documents/DVS_STIHL%2FZBA%2FZBA%2F0458-599-8621-C_ZBA_10_01.pdf#page=43"
+        }
+      ],
+      "production_delivery_markets": [
+        "de",
+        "nl"
+      ],
+      "gap_type": null,
+      "queue_preview": {
+        "queue": "EXTRA_OFFER",
+        "position": 6,
+        "rotation_step": 1
+      },
+      "cooldown": null
+    },
+    {
+      "part_number": "36160000050",
+      "names": [
+        "14\" Zaagketting3/8\" LP - 050\" - 50 schakels - 3616 000 0050 (Picco Super)"
+      ],
+      "item_keys": [
+        "chain"
+      ],
+      "model_count": 1,
+      "models": [
+        "MS 201 TC-M"
+      ],
+      "official_manual_refs_count": 1,
+      "official_manual_refs": [
+        {
+          "model": "MS 201 TC-M",
+          "document_id": "STIHL-DVS_STIHL-ZBA-ZBA-0458-599-8621-C_ZBA_10_01",
+          "revision": "0458-599-8621-C",
+          "date": "2026-10-23",
+          "page": 47,
+          "page_url": "https://ssc.stihl.com/tsa/techdoc-documents/DVS_STIHL%2FZBA%2FZBA%2F0458-599-8621-C_ZBA_10_01.pdf#page=47"
+        }
+      ],
+      "production_delivery_markets": [
+        "de",
+        "nl"
+      ],
+      "gap_type": null,
+      "queue_preview": {
+        "queue": "EXTRA_OFFER",
+        "position": 13,
+        "rotation_step": 1
+      },
+      "cooldown": null
+    },
+    {
+      "part_number": "11231201612",
+      "names": [
+        "Luchtfilter",
+        "Luftfilter"
+      ],
+      "item_keys": [
+        "air_filter"
+      ],
+      "model_count": 3,
+      "models": [
+        "MS 210",
+        "MS 230",
+        "MS 250"
+      ],
+      "official_manual_refs_count": 3,
+      "official_manual_refs": [
+        {
+          "model": "MS 210",
+          "document_id": "STIHL-DVS_STIHL-ZBA-ZBA-0458-208-1721-A_ZBA_04_01",
+          "revision": "0458-208-1721-A",
+          "date": "2018-11-26",
+          "page": 49,
+          "page_url": "https://ssc.stihl.com/tsa/techdoc-documents/DVS_STIHL%2FZBA%2FZBA%2F0458-208-1721-A_ZBA_04_01.pdf#page=49"
+        },
+        {
+          "model": "MS 230",
+          "document_id": "STIHL-DVS_STIHL-ZBA-ZBA-0458-208-1721-A_ZBA_04_01",
+          "revision": "0458-208-1721-A",
+          "date": "2018-11-26",
+          "page": 49,
+          "page_url": "https://ssc.stihl.com/tsa/techdoc-documents/DVS_STIHL%2FZBA%2FZBA%2F0458-208-1721-A_ZBA_04_01.pdf#page=49"
+        },
+        {
+          "model": "MS 250",
+          "document_id": "STIHL-DVS_STIHL-ZBA-ZBA-0458-208-8621-D_ZBA_03_01",
+          "revision": "0458-208-8621-D",
+          "date": "2025-07-04",
+          "page": 50,
+          "page_url": "https://ssc.stihl.com/tsa/techdoc-documents/DVS_STIHL%2FZBA%2FZBA%2F0458-208-8621-D_ZBA_03_01.pdf#page=50"
+        }
+      ],
+      "production_delivery_markets": [
+        "de",
+        "nl"
+      ],
+      "gap_type": null,
+      "queue_preview": {
+        "queue": "EXTRA_OFFER",
+        "position": 22,
+        "rotation_step": 1
+      },
+      "cooldown": null
+    },
+    {
+      "part_number": "11231201650",
+      "names": [
+        "Luchtfilter",
+        "Luftfilter"
+      ],
+      "item_keys": [
+        "air_filter"
+      ],
+      "model_count": 3,
+      "models": [
+        "MS 210",
+        "MS 230",
+        "MS 250"
+      ],
+      "official_manual_refs_count": 3,
+      "official_manual_refs": [
+        {
+          "model": "MS 210",
+          "document_id": "STIHL-DVS_STIHL-ZBA-ZBA-0458-208-1721-A_ZBA_04_01",
+          "revision": "0458-208-1721-A",
+          "date": "2018-11-26",
+          "page": 49,
+          "page_url": "https://ssc.stihl.com/tsa/techdoc-documents/DVS_STIHL%2FZBA%2FZBA%2F0458-208-1721-A_ZBA_04_01.pdf#page=49"
+        },
+        {
+          "model": "MS 230",
+          "document_id": "STIHL-DVS_STIHL-ZBA-ZBA-0458-208-1721-A_ZBA_04_01",
+          "revision": "0458-208-1721-A",
+          "date": "2018-11-26",
+          "page": 49,
+          "page_url": "https://ssc.stihl.com/tsa/techdoc-documents/DVS_STIHL%2FZBA%2FZBA%2F0458-208-1721-A_ZBA_04_01.pdf#page=49"
+        },
+        {
+          "model": "MS 250",
+          "document_id": "STIHL-DVS_STIHL-ZBA-ZBA-0458-208-8621-D_ZBA_03_01",
+          "revision": "0458-208-8621-D",
+          "date": "2025-07-04",
+          "page": 50,
+          "page_url": "https://ssc.stihl.com/tsa/techdoc-documents/DVS_STIHL%2FZBA%2FZBA%2F0458-208-8621-D_ZBA_03_01.pdf#page=50"
+        }
+      ],
+      "production_delivery_markets": [
+        "de",
+        "nl"
+      ],
+      "gap_type": null,
+      "queue_preview": {
+        "queue": "EXTRA_OFFER",
+        "position": 20,
+        "rotation_step": 1
+      },
+      "cooldown": {
+        "queue": "NO_DE_LINK",
+        "next_eligible_at": "2026-12-29T15:15:51.190Z",
+        "active": true
+      }
+    },
+    {
+      "part_number": "11411201600",
+      "names": [
+        "HD2 luchtfilter"
+      ],
+      "item_keys": [
+        "air_filter"
+      ],
+      "model_count": 8,
+      "models": [
+        "MS 231",
+        "MS 251",
+        "MS 261",
+        "MS 261 C-M",
+        "MS 271",
+        "MS 291",
+        "MS 311",
+        "MS 391"
+      ],
+      "official_manual_refs_count": 8,
+      "official_manual_refs": [
+        {
+          "model": "MS 231",
+          "document_id": "STIHL-DVS_STIHL-ZBA-ZBA-0458-737-7621-C_ZBA_05_01",
+          "revision": "0458-737-7621-C",
+          "date": "2026-04-29",
+          "page": 40,
+          "page_url": "https://ssc.stihl.com/tsa/techdoc-documents/DVS_STIHL%2FZBA%2FZBA%2F0458-737-7621-C_ZBA_05_01.pdf#page=40"
+        },
+        {
+          "model": "MS 251",
+          "document_id": "STIHL-DVS_STIHL-ZBA-ZBA-0458-737-7621-C_ZBA_05_01",
+          "revision": "0458-737-7621-C",
+          "date": "2026-04-29",
+          "page": 40,
+          "page_url": "https://ssc.stihl.com/tsa/techdoc-documents/DVS_STIHL%2FZBA%2FZBA%2F0458-737-7621-C_ZBA_05_01.pdf#page=40"
+        },
+        {
+          "model": "MS 261",
+          "document_id": "STIHL-DVS_STIHL-ZBA-ZBA-0458-573-7521-B_ZBA_03_01",
+          "revision": "0458-573-7521-B",
+          "date": "2026-04-29",
+          "page": 39,
+          "page_url": "https://ssc.stihl.com/tsa/techdoc-documents/DVS_STIHL%2FZBA%2FZBA%2F0458-573-7521-B_ZBA_03_01.pdf#page=39"
+        }
+      ],
+      "production_delivery_markets": [
+        "de",
+        "nl"
+      ],
+      "gap_type": null,
+      "queue_preview": null,
+      "cooldown": {
+        "queue": "EXTRA_OFFER",
+        "next_eligible_at": "2026-12-28T09:06:26.967Z",
+        "active": true
+      }
+    },
+    {
+      "part_number": "11211201617",
+      "names": [
+        "Luchtfilter",
+        "Luftfilter"
+      ],
+      "item_keys": [
+        "air_filter"
+      ],
+      "model_count": 1,
+      "models": [
+        "MS 260"
+      ],
+      "official_manual_refs_count": 1,
+      "official_manual_refs": [
+        {
+          "model": "MS 260",
+          "document_id": "STIHL-DVS_STIHL-ZBA-ZBA-0458-172-0021_ZBA_07_02",
+          "revision": "0458-172-0021",
+          "date": "2019-01-15",
+          "page": 49,
+          "page_url": "https://ssc.stihl.com/tsa/techdoc-documents/DVS_STIHL%2FZBA%2FZBA%2F0458-172-0021_ZBA_07_02.pdf#page=49"
+        }
+      ],
+      "production_delivery_markets": [
+        "de",
+        "nl"
+      ],
+      "gap_type": null,
+      "queue_preview": {
+        "queue": "EXTRA_OFFER",
+        "position": 63,
+        "rotation_step": 1
+      },
+      "cooldown": null
+    },
+    {
+      "part_number": "30030006817",
+      "names": [
+        "18\" Zaagblad.325\" - 063\" - 3003 000 6817 - (D025)"
+      ],
+      "item_keys": [
+        "guide_bar"
+      ],
+      "model_count": 1,
+      "models": [
+        "MS 260"
+      ],
+      "official_manual_refs_count": 1,
+      "official_manual_refs": [
+        {
+          "model": "MS 260",
+          "document_id": "STIHL-DVS_STIHL-ZBA-ZBA-0458-172-0021_ZBA_07_02",
+          "revision": "0458-172-0021",
+          "date": "2019-01-15",
+          "page": 53,
+          "page_url": "https://ssc.stihl.com/tsa/techdoc-documents/DVS_STIHL%2FZBA%2FZBA%2F0458-172-0021_ZBA_07_02.pdf#page=53"
+        }
+      ],
+      "production_delivery_markets": [
+        "nl"
+      ],
+      "gap_type": "NL_ONLY_MISSING_DE",
+      "queue_preview": {
+        "queue": "NO_DE_LINK",
+        "position": 1,
+        "rotation_step": 1
+      },
+      "cooldown": null
+    },
+    {
+      "part_number": "11411201602",
+      "names": [
+        "Luchtfilter",
+        "Luftfilter"
+      ],
+      "item_keys": [
+        "air_filter"
+      ],
+      "model_count": 4,
+      "models": [
+        "MS 261",
+        "MS 261 C-M",
+        "MS 362 C-M",
+        "MS 400 C-M"
+      ],
+      "official_manual_refs_count": 4,
+      "official_manual_refs": [
+        {
+          "model": "MS 261",
+          "document_id": "STIHL-DVS_STIHL-ZBA-ZBA-0458-573-7521-B_ZBA_03_01",
+          "revision": "0458-573-7521-B",
+          "date": "2026-04-29",
+          "page": 39,
+          "page_url": "https://ssc.stihl.com/tsa/techdoc-documents/DVS_STIHL%2FZBA%2FZBA%2F0458-573-7521-B_ZBA_03_01.pdf#page=39"
+        },
+        {
+          "model": "MS 261 C-M",
+          "document_id": "STIHL-DVS_STIHL-ZBA-ZBA-0458-153-7621-C_ZBA_03_01",
+          "revision": "0458-153-7621-C",
+          "date": "2025-07-09",
+          "page": 39,
+          "page_url": "https://ssc.stihl.com/tsa/techdoc-documents/DVS_STIHL%2FZBA%2FZBA%2F0458-153-7621-C_ZBA_03_01.pdf#page=39"
+        },
+        {
+          "model": "MS 362 C-M",
+          "document_id": "STIHL-DVS_STIHL-ZBA-ZBA-0458-154-7621-C_ZBA_03_01",
+          "revision": "0458-154-7621-C",
+          "date": "2025-07-11",
+          "page": 37,
+          "page_url": "https://ssc.stihl.com/tsa/techdoc-documents/DVS_STIHL%2FZBA%2FZBA%2F0458-154-7621-C_ZBA_03_01.pdf#page=37"
+        }
+      ],
+      "production_delivery_markets": [
+        "de",
+        "nl"
+      ],
+      "gap_type": null,
+      "queue_preview": {
+        "queue": "EXTRA_OFFER",
+        "position": 17,
+        "rotation_step": 1
+      },
+      "cooldown": null
+    },
+    {
+      "part_number": "11411404400",
+      "names": [
+        "Air Filter For MS241 MS261 MS271 MS291 MS311 MS362 MS391 MS400",
+        "Luchtfilter"
+      ],
+      "item_keys": [
+        "air_filter"
+      ],
+      "model_count": 9,
+      "models": [
+        "MS 261",
+        "MS 261 C-M",
+        "MS 271",
+        "MS 291",
+        "MS 311",
+        "MS 362",
+        "MS 362 C-M",
+        "MS 391",
+        "MS 400 C-M"
+      ],
+      "official_manual_refs_count": 9,
+      "official_manual_refs": [
+        {
+          "model": "MS 261",
+          "document_id": "STIHL-DVS_STIHL-ZBA-ZBA-0458-573-7521-B_ZBA_03_01",
+          "revision": "0458-573-7521-B",
+          "date": "2026-04-29",
+          "page": 39,
+          "page_url": "https://ssc.stihl.com/tsa/techdoc-documents/DVS_STIHL%2FZBA%2FZBA%2F0458-573-7521-B_ZBA_03_01.pdf#page=39"
+        },
+        {
+          "model": "MS 261 C-M",
+          "document_id": "STIHL-DVS_STIHL-ZBA-ZBA-0458-153-7621-C_ZBA_03_01",
+          "revision": "0458-153-7621-C",
+          "date": "2025-07-09",
+          "page": 39,
+          "page_url": "https://ssc.stihl.com/tsa/techdoc-documents/DVS_STIHL%2FZBA%2FZBA%2F0458-153-7621-C_ZBA_03_01.pdf#page=39"
+        },
+        {
+          "model": "MS 271",
+          "document_id": "STIHL-DVS_STIHL-ZBA-ZBA-0458-574-7621-D_ZBA_05_01",
+          "revision": "0458-574-7621-D",
+          "date": "2026-08-25",
+          "page": 40,
+          "page_url": "https://ssc.stihl.com/tsa/techdoc-documents/DVS_STIHL%2FZBA%2FZBA%2F0458-574-7621-D_ZBA_05_01.pdf#page=40"
+        }
+      ],
+      "production_delivery_markets": [
+        "de",
+        "nl"
+      ],
+      "gap_type": null,
+      "queue_preview": {
+        "queue": "EXTRA_OFFER",
+        "position": 24,
+        "rotation_step": 1
+      },
+      "cooldown": null
+    },
+    {
+      "part_number": "00003503504",
+      "names": [
+        "Brandstofzuigkop",
+        "Kraftstofffilter"
+      ],
+      "item_keys": [
+        "fuel_filter"
+      ],
+      "model_count": 1,
+      "models": [
+        "MS 261 C-M"
+      ],
+      "official_manual_refs_count": 1,
+      "official_manual_refs": [
+        {
+          "model": "MS 261 C-M",
+          "document_id": "STIHL-DVS_STIHL-ZBA-ZBA-0458-153-7621-C_ZBA_03_01",
+          "revision": "0458-153-7621-C",
+          "date": "2025-07-09",
+          "page": 39,
+          "page_url": "https://ssc.stihl.com/tsa/techdoc-documents/DVS_STIHL%2FZBA%2FZBA%2F0458-153-7621-C_ZBA_03_01.pdf#page=39"
+        }
+      ],
+      "production_delivery_markets": [
+        "de",
+        "nl"
+      ],
+      "gap_type": null,
+      "queue_preview": {
+        "queue": "EXTRA_OFFER",
+        "position": 1,
+        "rotation_step": 1
+      },
+      "cooldown": null
+    },
+    {
+      "part_number": "00004007029",
+      "names": [
+        "Bougie STIHL ZK C 14 (1=set van 10)",
+        "Spark plug STIHL ZK C 14 (1=set of 10)"
+      ],
+      "item_keys": [
+        "spark_plug"
+      ],
+      "model_count": 2,
+      "models": [
+        "MS 271",
+        "MS 291"
+      ],
+      "official_manual_refs_count": 2,
+      "official_manual_refs": [
+        {
+          "model": "MS 271",
+          "document_id": "STIHL-DVS_STIHL-ZBA-ZBA-0458-574-7621-D_ZBA_05_01",
+          "revision": "0458-574-7621-D",
+          "date": "2026-08-25",
+          "page": 43,
+          "page_url": "https://ssc.stihl.com/tsa/techdoc-documents/DVS_STIHL%2FZBA%2FZBA%2F0458-574-7621-D_ZBA_05_01.pdf#page=43"
+        },
+        {
+          "model": "MS 291",
+          "document_id": "STIHL-DVS_STIHL-ZBA-ZBA-0458-574-7621-D_ZBA_05_01",
+          "revision": "0458-574-7621-D",
+          "date": "2026-08-25",
+          "page": 43,
+          "page_url": "https://ssc.stihl.com/tsa/techdoc-documents/DVS_STIHL%2FZBA%2FZBA%2F0458-574-7621-D_ZBA_05_01.pdf#page=43"
+        }
+      ],
+      "production_delivery_markets": [
+        "de"
+      ],
+      "gap_type": "DE_ONLY_MISSING_NL",
+      "queue_preview": null,
+      "cooldown": {
+        "queue": "NO_BUY_LINK",
+        "next_eligible_at": "2026-12-28T09:00:24.512Z",
+        "active": true
+      }
+    },
+    {
+      "part_number": "00004007030",
+      "names": [
+        "Bougie STIHL ZK C 14 (1=set van 40)",
+        "Spark plug STIHL ZK C 14 (1=set of 40)"
+      ],
+      "item_keys": [
+        "spark_plug"
+      ],
+      "model_count": 2,
+      "models": [
+        "MS 271",
+        "MS 291"
+      ],
+      "official_manual_refs_count": 2,
+      "official_manual_refs": [
+        {
+          "model": "MS 271",
+          "document_id": "STIHL-DVS_STIHL-ZBA-ZBA-0458-574-7621-D_ZBA_05_01",
+          "revision": "0458-574-7621-D",
+          "date": "2026-08-25",
+          "page": 43,
+          "page_url": "https://ssc.stihl.com/tsa/techdoc-documents/DVS_STIHL%2FZBA%2FZBA%2F0458-574-7621-D_ZBA_05_01.pdf#page=43"
+        },
+        {
+          "model": "MS 291",
+          "document_id": "STIHL-DVS_STIHL-ZBA-ZBA-0458-574-7621-D_ZBA_05_01",
+          "revision": "0458-574-7621-D",
+          "date": "2026-08-25",
+          "page": 43,
+          "page_url": "https://ssc.stihl.com/tsa/techdoc-documents/DVS_STIHL%2FZBA%2FZBA%2F0458-574-7621-D_ZBA_05_01.pdf#page=43"
+        }
+      ],
+      "production_delivery_markets": [],
+      "gap_type": "NO_BUY_ROUTE",
+      "queue_preview": null,
+      "cooldown": {
+        "queue": "NO_BUY_LINK",
+        "next_eligible_at": "2026-12-28T09:00:25.466Z",
+        "active": true
+      }
+    },
+    {
+      "part_number": "11271201620",
+      "names": [
+        "Luchtfilter",
+        "Luftfilter"
+      ],
+      "item_keys": [
+        "air_filter"
+      ],
+      "model_count": 2,
+      "models": [
+        "MS 310",
+        "MS 390"
+      ],
+      "official_manual_refs_count": 2,
+      "official_manual_refs": [
+        {
+          "model": "MS 310",
+          "document_id": "STIHL-DVS_STIHL-ZBA-ZBA-0458-209-9421_ZBA_01_00",
+          "revision": "0458-209-9421",
+          "date": "2014-01-10",
+          "page": 154,
+          "page_url": "https://ssc.stihl.com/tsa/techdoc-documents/DVS_STIHL%2FZBA%2FZBA%2F0458-209-9421_ZBA_01_00.pdf#page=154"
+        },
+        {
+          "model": "MS 390",
+          "document_id": "STIHL-DVS_STIHL-ZBA-ZBA-0458-209-9421_ZBA_01_00",
+          "revision": "0458-209-9421",
+          "date": "2014-01-10",
+          "page": 154,
+          "page_url": "https://ssc.stihl.com/tsa/techdoc-documents/DVS_STIHL%2FZBA%2FZBA%2F0458-209-9421_ZBA_01_00.pdf#page=154"
+        }
+      ],
+      "production_delivery_markets": [
+        "de",
+        "nl"
+      ],
+      "gap_type": null,
+      "queue_preview": {
+        "queue": "EXTRA_OFFER",
+        "position": 46,
+        "rotation_step": 1
+      },
+      "cooldown": null
+    },
+    {
+      "part_number": "11271201621",
+      "names": [
+        "Air Filter, Fleece",
+        "Luchtfilter (vlies)"
+      ],
+      "item_keys": [
+        "air_filter"
+      ],
+      "model_count": 2,
+      "models": [
+        "MS 310",
+        "MS 390"
+      ],
+      "official_manual_refs_count": 2,
+      "official_manual_refs": [
+        {
+          "model": "MS 310",
+          "document_id": "STIHL-DVS_STIHL-ZBA-ZBA-0458-209-9421_ZBA_01_00",
+          "revision": "0458-209-9421",
+          "date": "2014-01-10",
+          "page": 154,
+          "page_url": "https://ssc.stihl.com/tsa/techdoc-documents/DVS_STIHL%2FZBA%2FZBA%2F0458-209-9421_ZBA_01_00.pdf#page=154"
+        },
+        {
+          "model": "MS 390",
+          "document_id": "STIHL-DVS_STIHL-ZBA-ZBA-0458-209-9421_ZBA_01_00",
+          "revision": "0458-209-9421",
+          "date": "2014-01-10",
+          "page": 154,
+          "page_url": "https://ssc.stihl.com/tsa/techdoc-documents/DVS_STIHL%2FZBA%2FZBA%2F0458-209-9421_ZBA_01_00.pdf#page=154"
+        }
+      ],
+      "production_delivery_markets": [
+        "de",
+        "nl"
+      ],
+      "gap_type": null,
+      "queue_preview": {
+        "queue": "EXTRA_OFFER",
+        "position": 48,
+        "rotation_step": 1
+      },
+      "cooldown": null
+    },
+    {
+      "part_number": "11401404401",
+      "names": [
+        "Air Filter, Fleece",
+        "Luchtfilter (vlies)"
+      ],
+      "item_keys": [
+        "air_filter"
+      ],
+      "model_count": 4,
+      "models": [
+        "MS 311",
+        "MS 362",
+        "MS 362 C-M",
+        "MS 391"
+      ],
+      "official_manual_refs_count": 4,
+      "official_manual_refs": [
+        {
+          "model": "MS 311",
+          "document_id": "STIHL-DVS_STIHL-ZBA-ZBA-0458-542-7621-D_ZBA_05_01",
+          "revision": "0458-542-7621-D",
+          "date": "2026-05-06",
+          "page": 36,
+          "page_url": "https://ssc.stihl.com/tsa/techdoc-documents/DVS_STIHL%2FZBA%2FZBA%2F0458-542-7621-D_ZBA_05_01.pdf#page=36"
+        },
+        {
+          "model": "MS 391",
+          "document_id": "STIHL-DVS_STIHL-ZBA-ZBA-0458-542-7621-D_ZBA_05_01",
+          "revision": "0458-542-7621-D",
+          "date": "2026-05-06",
+          "page": 36,
+          "page_url": "https://ssc.stihl.com/tsa/techdoc-documents/DVS_STIHL%2FZBA%2FZBA%2F0458-542-7621-D_ZBA_05_01.pdf#page=36"
+        },
+        {
+          "model": "MS 362",
+          "document_id": "STIHL-DVS_STIHL-ZBA-ZBA-0458-553-8621-G_ZBA_03_01",
+          "revision": "0458-553-8621-G",
+          "date": "2025-06-25",
+          "page": 52,
+          "page_url": "https://ssc.stihl.com/tsa/techdoc-documents/DVS_STIHL%2FZBA%2FZBA%2F0458-553-8621-G_ZBA_03_01.pdf#page=52"
+        }
+      ],
+      "production_delivery_markets": [
+        "de",
+        "nl"
+      ],
+      "gap_type": null,
+      "queue_preview": {
+        "queue": "EXTRA_OFFER",
+        "position": 33,
+        "rotation_step": 1
+      },
+      "cooldown": null
+    },
+    {
+      "part_number": "11401404402",
+      "names": [
+        "Air Filter Pa"
+      ],
+      "item_keys": [
+        "air_filter"
+      ],
+      "model_count": 2,
+      "models": [
+        "MS 311",
+        "MS 391"
+      ],
+      "official_manual_refs_count": 2,
+      "official_manual_refs": [
+        {
+          "model": "MS 311",
+          "document_id": "STIHL-DVS_STIHL-ZBA-ZBA-0458-542-7621-D_ZBA_05_01",
+          "revision": "0458-542-7621-D",
+          "date": "2026-05-06",
+          "page": 36,
+          "page_url": "https://ssc.stihl.com/tsa/techdoc-documents/DVS_STIHL%2FZBA%2FZBA%2F0458-542-7621-D_ZBA_05_01.pdf#page=36"
+        },
+        {
+          "model": "MS 391",
+          "document_id": "STIHL-DVS_STIHL-ZBA-ZBA-0458-542-7621-D_ZBA_05_01",
+          "revision": "0458-542-7621-D",
+          "date": "2026-05-06",
+          "page": 36,
+          "page_url": "https://ssc.stihl.com/tsa/techdoc-documents/DVS_STIHL%2FZBA%2FZBA%2F0458-542-7621-D_ZBA_05_01.pdf#page=36"
+        }
+      ],
+      "production_delivery_markets": [
+        "de",
+        "nl"
+      ],
+      "gap_type": null,
+      "queue_preview": {
+        "queue": "EXTRA_OFFER",
+        "position": 34,
+        "rotation_step": 1
+      },
+      "cooldown": null
+    },
+    {
+      "part_number": "11351201600",
+      "names": [
+        "Air Filter, Fleece",
+        "Luchtfilter (vlies)"
+      ],
+      "item_keys": [
+        "air_filter"
+      ],
+      "model_count": 2,
+      "models": [
+        "MS 341",
+        "MS 361"
+      ],
+      "official_manual_refs_count": 2,
+      "official_manual_refs": [
+        {
+          "model": "MS 341",
+          "document_id": "STIHL-DVS_STIHL-ZBA-ZBA-0458-212-0021-A_ZBA_01_00",
+          "revision": "0458-212-0021-A",
+          "date": "2011-12-22",
+          "page": 43,
+          "page_url": "https://ssc.stihl.com/tsa/techdoc-documents/DVS_STIHL%2FZBA%2FZBA%2F0458-212-0021-A_ZBA_01_00.pdf#page=43"
+        },
+        {
+          "model": "MS 361",
+          "document_id": "STIHL-DVS_STIHL-ZBA-ZBA-0458-212-0021-A_ZBA_01_00",
+          "revision": "0458-212-0021-A",
+          "date": "2011-12-22",
+          "page": 43,
+          "page_url": "https://ssc.stihl.com/tsa/techdoc-documents/DVS_STIHL%2FZBA%2FZBA%2F0458-212-0021-A_ZBA_01_00.pdf#page=43"
+        }
+      ],
+      "production_delivery_markets": [
+        "de",
+        "nl"
+      ],
+      "gap_type": null,
+      "queue_preview": {
+        "queue": "EXTRA_OFFER",
+        "position": 41,
+        "rotation_step": 1
+      },
+      "cooldown": null
+    },
+    {
+      "part_number": "11351201601",
+      "names": [
+        "Luchtfilter",
+        "Luftfilter"
+      ],
+      "item_keys": [
+        "air_filter"
+      ],
+      "model_count": 2,
+      "models": [
+        "MS 341",
+        "MS 361"
+      ],
+      "official_manual_refs_count": 2,
+      "official_manual_refs": [
+        {
+          "model": "MS 341",
+          "document_id": "STIHL-DVS_STIHL-ZBA-ZBA-0458-212-0021-A_ZBA_01_00",
+          "revision": "0458-212-0021-A",
+          "date": "2011-12-22",
+          "page": 43,
+          "page_url": "https://ssc.stihl.com/tsa/techdoc-documents/DVS_STIHL%2FZBA%2FZBA%2F0458-212-0021-A_ZBA_01_00.pdf#page=43"
+        },
+        {
+          "model": "MS 361",
+          "document_id": "STIHL-DVS_STIHL-ZBA-ZBA-0458-212-0021-A_ZBA_01_00",
+          "revision": "0458-212-0021-A",
+          "date": "2011-12-22",
+          "page": 43,
+          "page_url": "https://ssc.stihl.com/tsa/techdoc-documents/DVS_STIHL%2FZBA%2FZBA%2F0458-212-0021-A_ZBA_01_00.pdf#page=43"
+        }
+      ],
+      "production_delivery_markets": [
+        "de",
+        "nl"
+      ],
+      "gap_type": null,
+      "queue_preview": {
+        "queue": "EXTRA_OFFER",
+        "position": 42,
+        "rotation_step": 1
+      },
+      "cooldown": null
+    },
+    {
+      "part_number": "11191201625",
+      "names": [
+        "Luchtfilter (compleet)"
+      ],
+      "item_keys": [
+        "air_filter"
+      ],
+      "model_count": 1,
+      "models": [
+        "MS 381"
+      ],
+      "official_manual_refs_count": 1,
+      "official_manual_refs": [
+        {
+          "model": "MS 381",
+          "document_id": "STIHL-DVS_STIHL-ZBA-ZBA-0458-538-9421-A_ZBA_01_01",
+          "revision": "0458-538-9421-A",
+          "date": "2015-05-26",
+          "page": 149,
+          "page_url": "https://ssc.stihl.com/tsa/techdoc-documents/DVS_STIHL%2FZBA%2FZBA%2F0458-538-9421-A_ZBA_01_01.pdf#page=149"
+        }
+      ],
+      "production_delivery_markets": [
+        "de",
+        "nl"
+      ],
+      "gap_type": null,
+      "queue_preview": {
+        "queue": "EXTRA_OFFER",
+        "position": 56,
+        "rotation_step": 1
+      },
+      "cooldown": null
+    },
+    {
+      "part_number": "11281201602",
+      "names": [
+        "Luchtfilter",
+        "Luftfilter"
+      ],
+      "item_keys": [
+        "air_filter"
+      ],
+      "model_count": 1,
+      "models": [
+        "MS 440"
+      ],
+      "official_manual_refs_count": 1,
+      "official_manual_refs": [
+        {
+          "model": "MS 440",
+          "document_id": "STIHL-DVS_STIHL-ZBA-ZBA-0458-175-0021_ZBA_01_00",
+          "revision": "0458-175-0021",
+          "date": "2014-02-20",
+          "page": 47,
+          "page_url": "https://ssc.stihl.com/tsa/techdoc-documents/DVS_STIHL%2FZBA%2FZBA%2F0458-175-0021_ZBA_01_00.pdf#page=47"
+        }
+      ],
+      "production_delivery_markets": [
+        "de",
+        "nl"
+      ],
+      "gap_type": null,
+      "queue_preview": {
+        "queue": "EXTRA_OFFER",
+        "position": 2,
+        "rotation_step": 1
+      },
+      "cooldown": null
+    },
+    {
+      "part_number": "11281201603",
+      "names": [
+        "Luchtfilter",
+        "Luftfilter"
+      ],
+      "item_keys": [
+        "air_filter"
+      ],
+      "model_count": 1,
+      "models": [
+        "MS 440"
+      ],
+      "official_manual_refs_count": 1,
+      "official_manual_refs": [
+        {
+          "model": "MS 440",
+          "document_id": "STIHL-DVS_STIHL-ZBA-ZBA-0458-175-0021_ZBA_01_00",
+          "revision": "0458-175-0021",
+          "date": "2014-02-20",
+          "page": 47,
+          "page_url": "https://ssc.stihl.com/tsa/techdoc-documents/DVS_STIHL%2FZBA%2FZBA%2F0458-175-0021_ZBA_01_00.pdf#page=47"
+        }
+      ],
+      "production_delivery_markets": [
+        "de",
+        "nl"
+      ],
+      "gap_type": null,
+      "queue_preview": {
+        "queue": "EXTRA_OFFER",
+        "position": 4,
+        "rotation_step": 1
+      },
+      "cooldown": null
+    },
+    {
+      "part_number": "11281201604",
+      "names": [
+        "Luchtfilter",
+        "Luftfilter"
+      ],
+      "item_keys": [
+        "air_filter"
+      ],
+      "model_count": 1,
+      "models": [
+        "MS 440"
+      ],
+      "official_manual_refs_count": 1,
+      "official_manual_refs": [
+        {
+          "model": "MS 440",
+          "document_id": "STIHL-DVS_STIHL-ZBA-ZBA-0458-175-0021_ZBA_01_00",
+          "revision": "0458-175-0021",
+          "date": "2014-02-20",
+          "page": 47,
+          "page_url": "https://ssc.stihl.com/tsa/techdoc-documents/DVS_STIHL%2FZBA%2FZBA%2F0458-175-0021_ZBA_01_00.pdf#page=47"
+        }
+      ],
+      "production_delivery_markets": [
+        "de",
+        "nl"
+      ],
+      "gap_type": null,
+      "queue_preview": {
+        "queue": "EXTRA_OFFER",
+        "position": 10,
+        "rotation_step": 1
+      },
+      "cooldown": null
+    },
+    {
+      "part_number": "00001201653",
+      "names": [
+        "Air Filter, Wire Mesh",
+        "Luchtfilter (gaas)"
+      ],
+      "item_keys": [
+        "air_filter"
+      ],
+      "model_count": 5,
+      "models": [
+        "MS 441",
+        "MS 650",
+        "MS 660",
+        "MS 880",
+        "MS 881"
+      ],
+      "official_manual_refs_count": 5,
+      "official_manual_refs": [
+        {
+          "model": "MS 441",
+          "document_id": "STIHL-DVS_STIHL-ZBA-ZBA-0458-219-0021-A_ZBA_01_01",
+          "revision": "0458-219-0021-A",
+          "date": "2012-06-26",
+          "page": 43,
+          "page_url": "https://ssc.stihl.com/tsa/techdoc-documents/DVS_STIHL%2FZBA%2FZBA%2F0458-219-0021-A_ZBA_01_01.pdf#page=43"
+        },
+        {
+          "model": "MS 650",
+          "document_id": "STIHL-DVS_STIHL-ZBA-ZBA-0458-178-9421-A_ZBA_08_01",
+          "revision": "0458-178-9421-A",
+          "date": "2018-06-25",
+          "page": 146,
+          "page_url": "https://ssc.stihl.com/tsa/techdoc-documents/DVS_STIHL%2FZBA%2FZBA%2F0458-178-9421-A_ZBA_08_01.PDF#page=146"
+        },
+        {
+          "model": "MS 660",
+          "document_id": "STIHL-DVS_STIHL-ZBA-ZBA-0458-178-9421-A_ZBA_08_01",
+          "revision": "0458-178-9421-A",
+          "date": "2018-06-25",
+          "page": 146,
+          "page_url": "https://ssc.stihl.com/tsa/techdoc-documents/DVS_STIHL%2FZBA%2FZBA%2F0458-178-9421-A_ZBA_08_01.PDF#page=146"
+        }
+      ],
+      "production_delivery_markets": [
+        "de",
+        "nl"
+      ],
+      "gap_type": null,
+      "queue_preview": {
+        "queue": "EXTRA_OFFER",
+        "position": 37,
+        "rotation_step": 1
+      },
+      "cooldown": null
+    },
+    {
+      "part_number": "00001404407",
+      "names": [
+        "Air Filter Hd2",
+        "HD2-luchtfilter"
+      ],
+      "item_keys": [
+        "air_filter"
+      ],
+      "model_count": 6,
+      "models": [
+        "MS 441",
+        "MS 461",
+        "MS 650",
+        "MS 660",
+        "MS 880",
+        "MS 881"
+      ],
+      "official_manual_refs_count": 6,
+      "official_manual_refs": [
+        {
+          "model": "MS 441",
+          "document_id": "STIHL-DVS_STIHL-ZBA-ZBA-0458-219-0021-A_ZBA_01_01",
+          "revision": "0458-219-0021-A",
+          "date": "2012-06-26",
+          "page": 43,
+          "page_url": "https://ssc.stihl.com/tsa/techdoc-documents/DVS_STIHL%2FZBA%2FZBA%2F0458-219-0021-A_ZBA_01_01.pdf#page=43"
+        },
+        {
+          "model": "MS 461",
+          "document_id": "STIHL-DVS_STIHL-ZBA-ZBA-0458-773-7521-A_ZBA_04_01",
+          "revision": "0458-773-7521-A",
+          "date": "2018-07-03",
+          "page": 45,
+          "page_url": "https://ssc.stihl.com/tsa/techdoc-documents/DVS_STIHL%2FZBA%2FZBA%2F0458-773-7521-A_ZBA_04_01.PDF#page=45"
+        },
+        {
+          "model": "MS 650",
+          "document_id": "STIHL-DVS_STIHL-ZBA-ZBA-0458-178-9421-A_ZBA_08_01",
+          "revision": "0458-178-9421-A",
+          "date": "2018-06-25",
+          "page": 146,
+          "page_url": "https://ssc.stihl.com/tsa/techdoc-documents/DVS_STIHL%2FZBA%2FZBA%2F0458-178-9421-A_ZBA_08_01.PDF#page=146"
+        }
+      ],
+      "production_delivery_markets": [
+        "de",
+        "nl"
+      ],
+      "gap_type": null,
+      "queue_preview": {
+        "queue": "EXTRA_OFFER",
+        "position": 38,
+        "rotation_step": 1
+      },
+      "cooldown": null
+    },
+    {
+      "part_number": "11421404401",
+      "names": [
+        "Air Filter Pa"
+      ],
+      "item_keys": [
+        "air_filter"
+      ],
+      "model_count": 1,
+      "models": [
+        "MS 462 C-M"
+      ],
+      "official_manual_refs_count": 1,
+      "official_manual_refs": [
+        {
+          "model": "MS 462 C-M",
+          "document_id": "STIHL-DVS_STIHL-ZBA-ZBA-0458-790-7621-B_ZBA_07_01",
+          "revision": "0458-790-7621-B",
+          "date": "2026-08-20",
+          "page": 27,
+          "page_url": "https://ssc.stihl.com/tsa/techdoc-documents/DVS_STIHL%2FZBA%2FZBA%2F0458-790-7621-B_ZBA_07_01.pdf#page=27"
+        }
+      ],
+      "production_delivery_markets": [
+        "de",
+        "nl"
+      ],
+      "gap_type": null,
+      "queue_preview": {
+        "queue": "EXTRA_OFFER",
+        "position": 50,
+        "rotation_step": 1
+      },
+      "cooldown": {
+        "queue": "NO_DE_LINK",
+        "next_eligible_at": "2026-12-29T15:21:39.798Z",
+        "active": true
+      }
+    },
+    {
+      "part_number": "11421404402",
+      "names": [
+        "Air Filter Hd2",
+        "HD2-luchtfilter"
+      ],
+      "item_keys": [
+        "air_filter"
+      ],
+      "model_count": 1,
+      "models": [
+        "MS 462 C-M"
+      ],
+      "official_manual_refs_count": 1,
+      "official_manual_refs": [
+        {
+          "model": "MS 462 C-M",
+          "document_id": "STIHL-DVS_STIHL-ZBA-ZBA-0458-790-7621-B_ZBA_07_01",
+          "revision": "0458-790-7621-B",
+          "date": "2026-08-20",
+          "page": 27,
+          "page_url": "https://ssc.stihl.com/tsa/techdoc-documents/DVS_STIHL%2FZBA%2FZBA%2F0458-790-7621-B_ZBA_07_01.pdf#page=27"
+        }
+      ],
+      "production_delivery_markets": [
+        "de",
+        "nl"
+      ],
+      "gap_type": null,
+      "queue_preview": {
+        "queue": "EXTRA_OFFER",
+        "position": 57,
+        "rotation_step": 1
+      },
+      "cooldown": null
+    },
+    {
+      "part_number": "11441404402",
+      "names": [
+        "Air Filter Chainsaw Parts Filters Filter Finder Hd2 MS651 MS661 MS661C MS500i .",
+        "Luchtfilter"
+      ],
+      "item_keys": [
+        "air_filter"
+      ],
+      "model_count": 1,
+      "models": [
+        "MS 500i"
+      ],
+      "official_manual_refs_count": 1,
+      "official_manual_refs": [
+        {
+          "model": "MS 500i",
+          "document_id": "STIHL-DVS_STIHL-ZBA-ZBA-0458-809-7621-B_ZBA_11_01",
+          "revision": "0458-809-7621-B",
+          "date": "2026-08-25",
+          "page": 25,
+          "page_url": "https://ssc.stihl.com/tsa/techdoc-documents/DVS_STIHL%2FZBA%2FZBA%2F0458-809-7621-B_ZBA_11_01.pdf#page=25"
+        }
+      ],
+      "production_delivery_markets": [
+        "de",
+        "nl"
+      ],
+      "gap_type": null,
+      "queue_preview": {
+        "queue": "EXTRA_OFFER",
+        "position": 58,
+        "rotation_step": 1
+      },
+      "cooldown": null
+    },
+    {
+      "part_number": "30030005217",
+      "names": [
+        "18\" - Pro Zaagblad3/8\" - 063\" - 3003 000 5217 - (D025)"
+      ],
+      "item_keys": [
+        "guide_bar"
+      ],
+      "model_count": 1,
+      "models": [
+        "MS 650"
+      ],
+      "official_manual_refs_count": 1,
+      "official_manual_refs": [
+        {
+          "model": "MS 650",
+          "document_id": "STIHL-DVS_STIHL-ZBA-ZBA-0458-178-9421-A_ZBA_08_01",
+          "revision": "0458-178-9421-A",
+          "date": "2018-06-25",
+          "page": 150,
+          "page_url": "https://ssc.stihl.com/tsa/techdoc-documents/DVS_STIHL%2FZBA%2FZBA%2F0458-178-9421-A_ZBA_08_01.PDF#page=150"
+        }
+      ],
+      "production_delivery_markets": [
+        "de",
+        "nl"
+      ],
+      "gap_type": null,
+      "queue_preview": {
+        "queue": "EXTRA_OFFER",
+        "position": 60,
+        "rotation_step": 1
+      },
+      "cooldown": null
+    },
+    {
+      "part_number": "30030005221",
+      "names": [
+        "20\" - Pro Zaagblad3/8\" - 063\" - 3003 000 5221 - (D025)"
+      ],
+      "item_keys": [
+        "guide_bar"
+      ],
+      "model_count": 1,
+      "models": [
+        "MS 650"
+      ],
+      "official_manual_refs_count": 1,
+      "official_manual_refs": [
+        {
+          "model": "MS 650",
+          "document_id": "STIHL-DVS_STIHL-ZBA-ZBA-0458-178-9421-A_ZBA_08_01",
+          "revision": "0458-178-9421-A",
+          "date": "2018-06-25",
+          "page": 150,
+          "page_url": "https://ssc.stihl.com/tsa/techdoc-documents/DVS_STIHL%2FZBA%2FZBA%2F0458-178-9421-A_ZBA_08_01.PDF#page=150"
+        }
+      ],
+      "production_delivery_markets": [
+        "de",
+        "nl"
+      ],
+      "gap_type": null,
+      "queue_preview": {
+        "queue": "EXTRA_OFFER",
+        "position": 61,
+        "rotation_step": 1
+      },
+      "cooldown": null
+    },
+    {
+      "part_number": "30030009731",
+      "names": [
+        "25\" - Pro Zaagblad.404\" - 063\" - 3003 000 9731 - (D025)"
+      ],
+      "item_keys": [
+        "guide_bar"
+      ],
+      "model_count": 2,
+      "models": [
+        "MS 650",
+        "MS 660"
+      ],
+      "official_manual_refs_count": 2,
+      "official_manual_refs": [
+        {
+          "model": "MS 650",
+          "document_id": "STIHL-DVS_STIHL-ZBA-ZBA-0458-178-9421-A_ZBA_08_01",
+          "revision": "0458-178-9421-A",
+          "date": "2018-06-25",
+          "page": 150,
+          "page_url": "https://ssc.stihl.com/tsa/techdoc-documents/DVS_STIHL%2FZBA%2FZBA%2F0458-178-9421-A_ZBA_08_01.PDF#page=150"
+        },
+        {
+          "model": "MS 660",
+          "document_id": "STIHL-DVS_STIHL-ZBA-ZBA-0458-178-9421-A_ZBA_08_01",
+          "revision": "0458-178-9421-A",
+          "date": "2018-06-25",
+          "page": 150,
+          "page_url": "https://ssc.stihl.com/tsa/techdoc-documents/DVS_STIHL%2FZBA%2FZBA%2F0458-178-9421-A_ZBA_08_01.PDF#page=150"
+        }
+      ],
+      "production_delivery_markets": [
+        "de",
+        "nl"
+      ],
+      "gap_type": null,
+      "queue_preview": {
+        "queue": "EXTRA_OFFER",
+        "position": 72,
+        "rotation_step": 1
+      },
+      "cooldown": null
+    },
+    {
+      "part_number": "42381401800",
+      "names": [
+        "Main air filter"
+      ],
+      "item_keys": [
+        "air_filter"
+      ],
+      "model_count": 1,
+      "models": [
+        "TS 420"
+      ],
+      "official_manual_refs_count": 1,
+      "official_manual_refs": [
+        {
+          "model": "TS 420",
+          "document_id": "STIHL-DVS_STIHL-ZBA-ZBA-0458-370-7621-I_ZBA_02_01",
+          "revision": "0458-370-7621-I",
+          "date": "2026-05-19",
+          "page": 33,
+          "page_url": "https://ssc.stihl.com/tsa/techdoc-documents/DVS_STIHL%2FZBA%2FZBA%2F0458-370-7621-I_ZBA_02_01.pdf#page=33"
+        }
+      ],
+      "production_delivery_markets": [
+        "de",
+        "nl"
+      ],
+      "gap_type": null,
+      "queue_preview": {
+        "queue": "EXTRA_OFFER",
+        "position": 52,
+        "rotation_step": 1
+      },
+      "cooldown": null
+    },
+    {
+      "part_number": "42381404401",
+      "names": [
+        "Auxiliary air filter"
+      ],
+      "item_keys": [
+        "air_filter"
+      ],
+      "model_count": 1,
+      "models": [
+        "TS 420"
+      ],
+      "official_manual_refs_count": 1,
+      "official_manual_refs": [
+        {
+          "model": "TS 420",
+          "document_id": "STIHL-DVS_STIHL-ZBA-ZBA-0458-370-7621-I_ZBA_02_01",
+          "revision": "0458-370-7621-I",
+          "date": "2026-05-19",
+          "page": 33,
+          "page_url": "https://ssc.stihl.com/tsa/techdoc-documents/DVS_STIHL%2FZBA%2FZBA%2F0458-370-7621-I_ZBA_02_01.pdf#page=33"
+        }
+      ],
+      "production_delivery_markets": [
+        "de",
+        "nl"
+      ],
+      "gap_type": null,
+      "queue_preview": {
+        "queue": "EXTRA_OFFER",
+        "position": 53,
+        "rotation_step": 1
+      },
+      "cooldown": {
+        "queue": "NO_DE_LINK",
+        "next_eligible_at": "2026-12-29T15:23:25.856Z",
+        "active": true
+      }
+    },
+    {
+      "part_number": "42241410300",
+      "names": [
+        "Luchtfilter",
+        "Luftfilter"
+      ],
+      "item_keys": [
+        "air_filter"
+      ],
+      "model_count": 2,
+      "models": [
+        "TS 700",
+        "TS 800"
+      ],
+      "official_manual_refs_count": 2,
+      "official_manual_refs": [
+        {
+          "model": "TS 700",
+          "document_id": "STIHL-DVS_STIHL-ZBA-ZBA-0458-572-8621-G_ZBA_04_01",
+          "revision": "0458-572-8621-G",
+          "date": "2025-07-08",
+          "page": 49,
+          "page_url": "https://ssc.stihl.com/tsa/techdoc-documents/DVS_STIHL%2FZBA%2FZBA%2F0458-572-8621-G_ZBA_04_01.pdf#page=49"
+        },
+        {
+          "model": "TS 800",
+          "document_id": "STIHL-DVS_STIHL-ZBA-ZBA-0458-572-8621-G_ZBA_04_01",
+          "revision": "0458-572-8621-G",
+          "date": "2025-07-08",
+          "page": 49,
+          "page_url": "https://ssc.stihl.com/tsa/techdoc-documents/DVS_STIHL%2FZBA%2FZBA%2F0458-572-8621-G_ZBA_04_01.pdf#page=49"
+        }
+      ],
+      "production_delivery_markets": [
+        "de",
+        "nl"
+      ],
+      "gap_type": null,
+      "queue_preview": {
+        "queue": "EXTRA_OFFER",
+        "position": 62,
+        "rotation_step": 1
+      },
+      "cooldown": null
+    }
+  ]
+}

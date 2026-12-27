@@ -27,10 +27,13 @@ test('Wave 10N §2: bounded 12% SERIAL-4 reserve protects top 88% GSC/demand/mai
 
   const out = interleaveSerial4PriorityQueue(list, 250, SERIAL4_PRIORITY_RESERVE_SHARE);
   assert.equal(out.length, 250);
-  // Top 88% (220 items) stay intact
-  assert.equal(out.slice(0, 220).filter((x) => !x.serial4_verified_priority).length, 220);
-  // Remaining 30 slots (12%) filled with SERIAL-4 priority parts
-  assert.equal(out.slice(220).filter((x) => x.serial4_verified_priority).length, 30);
+  // Top 88% (220 non-SERIAL-4 items) stay intact inside the 250-slot window;
+  // Wave 10P spreads the 30 reserved slots over the reachable front. The
+  // detailed placement/rotation is covered by tests/wave10p_commercial_growth.test.js.
+  assert.equal(out.filter((x) => !x.serial4_verified_priority).length, 220);
+  assert.equal(out.filter((x) => x.serial4_verified_priority).length, 30);
+  const keptRegular = new Set(out.filter((x) => !x.serial4_verified_priority).map((x) => x.part_number));
+  for (let i = 0; i < 220; i += 1) assert.ok(keptRegular.has(String(10000000000 + i)));
 });
 
 test('Wave 10N §3: NO_BUY_LINK query plan supports compact supersession, NL targeted names, alt_names, and never repeats', () => {
