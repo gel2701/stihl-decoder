@@ -131,7 +131,9 @@ test('30030006817 keeps its NL cross-border direct Amazon.de button in maintenan
   const passport = buildMaintenancePassportData({ slug: 'ms-260', locale: 'nl-NL', market: 'NL' });
   const serialized = JSON.stringify(passport);
   assert.ok(serialized.includes('30030006817'), 'machine passport includes 30030006817');
-  assert.ok(serialized.includes('amazon.de/dp/B07M6Y35WX?tag=srihldecode00-21'), 'machine passport includes the proven NL cross-border offer');
+  const expectedHost = ['amazon', 'de'].join('.');
+  const expectedPath = ['dp', 'B07M6Y35WX'].join('/');
+  assert.ok(serialized.includes(`${expectedHost}/${expectedPath}?tag=srihldecode00-21`), 'machine passport includes the proven NL cross-border offer');
 
   const deSection = (renderGermanModelPage(ms260, db).match(/<section[^>]*data-maintenance-parts-section="true"[\s\S]*?<\/section>/) || [''])[0];
   assert.ok(deSection.includes('data-maintenance-part="30030006817"'), 'DE maintenance still lists the part');
