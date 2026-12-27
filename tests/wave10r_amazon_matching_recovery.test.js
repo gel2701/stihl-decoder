@@ -269,7 +269,7 @@ test('Wave 10R §5: an explicit delivery refusal is never overridden by a positi
       delivery_evidence: null,
       shipping_evidence_description: null,
       ships_to_nl: true,
-      shipping_evidence_url: 'https://www.amazon.de/dp/B09W10RTST',
+      shipping_evidence_url: 'https://example.com/listing/B09W10RTST',
       delivery_destination_context: 'NL_CONFIRMED'
     }),
     registry: REGISTRY,
