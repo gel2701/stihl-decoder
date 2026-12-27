@@ -1,0 +1,719 @@
+{
+  "schema_version": "wave10q-amazon-activation-v1",
+  "generated_at": "2026-12-27T03:09:40.340Z",
+  "live_baseline": {
+    "active_offers_total": 19192,
+    "ebay_active_offers_count": 15592,
+    "amazon_active_offers_count": 3600,
+    "unique_parts_count": 8459,
+    "nl_unique_parts_count": 7737,
+    "de_unique_parts_count": 4802
+  },
+  "priority_0_verified": [
+    {
+      "part_number": "00003503500",
+      "asin": "B00SVDWDRG",
+      "marketplace": "amazon.de",
+      "status_reason": "Inactief gehouden op 0000 350 3500: betreft een gecombineerde brandstofslang- en filterset voor STIHL 025 / MS 250 en geen exacte 1:1 OEM-vervanger voor het losse aanzuigfilter 0000 350 3500.",
+      "identity_valid": false,
+      "kit_mismatch": true,
+      "delivery_valid": false,
+      "shipping_checked_at": "2026-11-09",
+      "already_in_production": true,
+      "active_production_asins": [
+        "B0874SJ4CK@amazon.nl",
+        "B0FHWFLZB8@amazon.de"
+      ],
+      "two_gate_passed": true,
+      "next_step": "KEEP_INACTIVE_COMBINED_HOSE_FILTER_SET_NOT_1_TO_1_PART"
+    },
+    {
+      "part_number": "36100000055",
+      "asin": "B013KONKZY",
+      "marketplace": "amazon.de",
+      "status_reason": "Verified product identity for STIHL 3610 000 0055 (Oregon 90PX055E), kept inactive pending active buybox and confirmed NL delivery on Amazon.de.",
+      "identity_valid": true,
+      "kit_mismatch": false,
+      "delivery_valid": false,
+      "shipping_checked_at": "2026-11-11",
+      "already_in_production": true,
+      "active_production_asins": [
+        "B004U7B83M@amazon.de",
+        "B07H2GSHPQ@amazon.nl"
+      ],
+      "two_gate_passed": true,
+      "next_step": "FRESH_BUYBOX_AND_NL_DE_DELIVERY_PROOF_REQUIRED_OVER_30D_OLD"
+    },
+    {
+      "part_number": "11231201613",
+      "asin": "B00LAHKSDQ",
+      "marketplace": "amazon.de",
+      "status_reason": "Verified Sägenspezi catalog match; inactive pending confirmed shipping to NL.",
+      "identity_valid": true,
+      "kit_mismatch": false,
+      "delivery_valid": false,
+      "shipping_checked_at": "2026-11-09",
+      "already_in_production": true,
+      "active_production_asins": [
+        "B0CLF1NVZL@amazon.nl",
+        "B00NXZNTTI@amazon.de"
+      ],
+      "two_gate_passed": true,
+      "next_step": "FRESH_BUYBOX_AND_NL_DE_DELIVERY_PROOF_REQUIRED_OVER_30D_OLD"
+    }
+  ],
+  "priority_1_route_b": {
+    "total_parts": 14,
+    "zero_buy_parts": 13,
+    "total_candidates_evaluated": 52,
+    "two_gate_ready_without_fresh_delivery": 0,
+    "unique_owner_verification_pairs": 51
+  },
+  "priority_2_research_required": {
+    "total": 19,
+    "zero_active_amazon_parts": 14,
+    "records": [
+      {
+        "part_number": "00009302247",
+        "asin": "B0014D86UA",
+        "marketplace": "amazon.nl",
+        "brand": "STIHL",
+        "active_amazon_on_part": 0,
+        "quarantine_type": "PHASE_73A_IDENTITY_AND_DELIVERY",
+        "reason": "Phase 73A Emergency Evidence Audit: unproven product identity and uncorroborated ASIN/GTIN; research required before activation."
+      },
+      {
+        "part_number": "00003505812",
+        "asin": "B08F9K47ST",
+        "marketplace": "amazon.nl",
+        "brand": "STIHL",
+        "active_amazon_on_part": 0,
+        "quarantine_type": "PHASE_73A_IDENTITY_AND_DELIVERY",
+        "reason": "Phase 73A Emergency Evidence Audit: unproven product identity and uncorroborated ASIN/GTIN; research required before activation."
+      },
+      {
+        "part_number": "00009302298",
+        "asin": "B007X6X5M2",
+        "marketplace": "amazon.nl",
+        "brand": "STIHL",
+        "active_amazon_on_part": 0,
+        "quarantine_type": "PHASE_73A_IDENTITY_AND_DELIVERY",
+        "reason": "Phase 73A Emergency Evidence Audit: unproven product identity and uncorroborated ASIN/GTIN; research required before activation."
+      },
+      {
+        "part_number": "41371490600",
+        "asin": "B08HQ8G89Q",
+        "marketplace": "amazon.nl",
+        "brand": "Trade-Shop",
+        "active_amazon_on_part": 0,
+        "quarantine_type": "PHASE_73A_IDENTITY_AND_DELIVERY",
+        "reason": "Phase 73A Emergency Evidence Audit: unproven product identity and uncorroborated ASIN/GTIN; research required before activation."
+      },
+      {
+        "part_number": "11281201602",
+        "asin": "B08K8Y1G7W",
+        "marketplace": "amazon.nl",
+        "brand": "Trade-Shop",
+        "active_amazon_on_part": 0,
+        "quarantine_type": "PHASE_73A_IDENTITY_AND_DELIVERY",
+        "reason": "Phase 73A Emergency Evidence Audit: unproven product identity and uncorroborated ASIN/GTIN; research required before activation."
+      },
+      {
+        "part_number": "11280292301",
+        "asin": "B08HQ8D33X",
+        "marketplace": "amazon.nl",
+        "brand": "Trade-Shop",
+        "active_amazon_on_part": 0,
+        "quarantine_type": "PHASE_73A_IDENTITY_AND_DELIVERY",
+        "reason": "Phase 73A Emergency Evidence Audit: unproven product identity and uncorroborated ASIN/GTIN; research required before activation."
+      },
+      {
+        "part_number": "41471401000",
+        "asin": "B08F9MX991",
+        "marketplace": "amazon.nl",
+        "brand": "STIHL",
+        "active_amazon_on_part": 0,
+        "quarantine_type": "PHASE_73A_IDENTITY_AND_DELIVERY",
+        "reason": "Phase 73A Emergency Evidence Audit: unproven product identity and uncorroborated ASIN/GTIN; research required before activation."
+      },
+      {
+        "part_number": "41471402802",
+        "asin": "B08F9MY44P",
+        "marketplace": "amazon.nl",
+        "brand": "STIHL",
+        "active_amazon_on_part": 0,
+        "quarantine_type": "PHASE_73A_IDENTITY_AND_DELIVERY",
+        "reason": "Phase 73A Emergency Evidence Audit: unproven product identity and uncorroborated ASIN/GTIN; research required before activation."
+      },
+      {
+        "part_number": "11300074100",
+        "asin": "B09R1T49JK",
+        "marketplace": "amazon.nl",
+        "brand": "STIHL",
+        "active_amazon_on_part": 1,
+        "quarantine_type": "PHASE_73A_IDENTITY_AND_DELIVERY",
+        "reason": "Phase 73A Emergency Evidence Audit: unproven product identity and uncorroborated ASIN/GTIN; research required before activation."
+      },
+      {
+        "part_number": "30050003905",
+        "asin": "B003V4L91A",
+        "marketplace": "amazon.nl",
+        "brand": "STIHL",
+        "active_amazon_on_part": 1,
+        "quarantine_type": "PHASE_73A_IDENTITY_AND_DELIVERY",
+        "reason": "Phase 73A Emergency Evidence Audit: unproven product identity and uncorroborated ASIN/GTIN; research required before activation."
+      },
+      {
+        "part_number": "11301402800",
+        "asin": "B08HQ7K49P",
+        "marketplace": "amazon.nl",
+        "brand": "Trade-Shop",
+        "active_amazon_on_part": 0,
+        "quarantine_type": "PHASE_73A_IDENTITY_AND_DELIVERY",
+        "reason": "Phase 73A Emergency Evidence Audit: unproven product identity and uncorroborated ASIN/GTIN; research required before activation."
+      },
+      {
+        "part_number": "11271241500",
+        "asin": "B08HQ8F22R",
+        "marketplace": "amazon.nl",
+        "brand": "Trade-Shop",
+        "active_amazon_on_part": 0,
+        "quarantine_type": "PHASE_73A_IDENTITY_AND_DELIVERY",
+        "reason": "Phase 73A Emergency Evidence Audit: unproven product identity and uncorroborated ASIN/GTIN; research required before activation."
+      },
+      {
+        "part_number": "41400074100",
+        "asin": "B09R1T58LM",
+        "marketplace": "amazon.nl",
+        "brand": "STIHL",
+        "active_amazon_on_part": 0,
+        "quarantine_type": "PHASE_73A_IDENTITY_AND_DELIVERY",
+        "reason": "Phase 73A Emergency Evidence Audit: unproven product identity and uncorroborated ASIN/GTIN; research required before activation."
+      },
+      {
+        "part_number": "41401401001",
+        "asin": "B08F9MX12L",
+        "marketplace": "amazon.nl",
+        "brand": "STIHL",
+        "active_amazon_on_part": 0,
+        "quarantine_type": "PHASE_73A_IDENTITY_AND_DELIVERY",
+        "reason": "Phase 73A Emergency Evidence Audit: unproven product identity and uncorroborated ASIN/GTIN; research required before activation."
+      },
+      {
+        "part_number": "11231201601",
+        "asin": "B07KJX912L",
+        "marketplace": "amazon.nl",
+        "brand": "Haishine",
+        "active_amazon_on_part": 0,
+        "quarantine_type": "PHASE_73A_IDENTITY_AND_DELIVERY",
+        "reason": "Phase 73A Emergency Evidence Audit: unproven product identity and uncorroborated ASIN/GTIN; research required before activation."
+      },
+      {
+        "part_number": "11410071002",
+        "asin": "B000IBWVZ8",
+        "marketplace": "amazon.nl",
+        "brand": "STIHL",
+        "active_amazon_on_part": 1,
+        "quarantine_type": "PHASE_73A_IDENTITY_AND_DELIVERY",
+        "reason": "Phase 73A Emergency Evidence Audit: unproven product identity and uncorroborated ASIN/GTIN; research required before activation."
+      },
+      {
+        "part_number": "11231200606",
+        "asin": "B00LAHUJAS",
+        "marketplace": "amazon.de",
+        "brand": "Sägenspezi",
+        "active_amazon_on_part": 0,
+        "quarantine_type": "ZAMA_KIT_RELATION",
+        "reason": "Parked for research: Zama carburetor diaphragm kit for 025 / MS 250 deactivated from 1123 007 1060 (Walbro K20-WAT) until exact OEM Zama repair kit part number or accessory relation is established."
+      },
+      {
+        "part_number": "00004007000",
+        "asin": "B00IKF8TH8",
+        "marketplace": "amazon.nl",
+        "brand": "Champion",
+        "active_amazon_on_part": 1,
+        "quarantine_type": "NGK_HEAT_RANGE_VARIANCE",
+        "reason": "Quarantined pending investigation of NGK cross-reference variance: Champion RCJ6 corresponds to standard heat range NGK BPMR7A, whereas Champion RCJ6Y corresponds to colder NGK BPMR8Y in official NGK cross-references."
+      },
+      {
+        "part_number": "41470071700",
+        "asin": "B08F9MK91L",
+        "marketplace": "amazon.nl",
+        "brand": "STIHL",
+        "active_amazon_on_part": 2,
+        "quarantine_type": "PHASE_73A_IDENTITY_AND_DELIVERY",
+        "reason": "Phase 73A Emergency Evidence Audit: unproven product identity and uncorroborated ASIN/GTIN; research required before activation."
+      }
+    ]
+  },
+  "ebay_autonomous_growth": {
+    "daily_run_27_dec_0830_utc": "PENDING_BEFORE_SCHEDULED_WINDOW",
+    "duplicate_batch_launched": false,
+    "quota_limit": 5000,
+    "quota_reserve": 400,
+    "batch_max": 1400,
+    "no_buy_link_queue_len": 250,
+    "no_de_link_queue_len": 250
+  },
+  "owner_verification_batch": [
+    {
+      "part_number": "00883421006",
+      "nl_part_name": "Stihl Function Ergo Trousers (Waist 38\"- 42\") - Design A",
+      "asin": "B07VXGL2GJ",
+      "marketplace": "amazon.nl",
+      "clean_product_url": "https://www.amazon.nl/dp/B07VXGL2GJ",
+      "target_delivery_country": "NL",
+      "exact_missing_evidence_step": "OBSERVED_MPN_AND_FRESH_NL_DELIVERY_PROOF"
+    },
+    {
+      "part_number": "11330201200",
+      "nl_part_name": "Stihl Cylinder And Piston 44Mm",
+      "asin": "B0CLLT1FGD",
+      "marketplace": "amazon.nl",
+      "clean_product_url": "https://www.amazon.nl/dp/B0CLLT1FGD",
+      "target_delivery_country": "NL",
+      "exact_missing_evidence_step": "OBSERVED_MPN_AND_FRESH_NL_DELIVERY_PROOF"
+    },
+    {
+      "part_number": "11330201200",
+      "nl_part_name": "Stihl Cylinder And Piston 44Mm",
+      "asin": "B0FHH2DQKB",
+      "marketplace": "amazon.nl",
+      "clean_product_url": "https://www.amazon.nl/dp/B0FHH2DQKB",
+      "target_delivery_country": "NL",
+      "exact_missing_evidence_step": "OBSERVED_MPN_AND_FRESH_NL_DELIVERY_PROOF"
+    },
+    {
+      "part_number": "11330201200",
+      "nl_part_name": "Stihl Cylinder And Piston 44Mm",
+      "asin": "B0C1H6MR72",
+      "marketplace": "amazon.nl",
+      "clean_product_url": "https://www.amazon.nl/dp/B0C1H6MR72",
+      "target_delivery_country": "NL",
+      "exact_missing_evidence_step": "OBSERVED_MPN_AND_FRESH_NL_DELIVERY_PROOF"
+    },
+    {
+      "part_number": "11330201200",
+      "nl_part_name": "Stihl Cylinder And Piston 44Mm",
+      "asin": "B0BTVZK5WK",
+      "marketplace": "amazon.nl",
+      "clean_product_url": "https://www.amazon.nl/dp/B0BTVZK5WK",
+      "target_delivery_country": "NL",
+      "exact_missing_evidence_step": "OBSERVED_MPN_AND_FRESH_NL_DELIVERY_PROOF"
+    },
+    {
+      "part_number": "11330201200",
+      "nl_part_name": "Stihl Cylinder And Piston 44Mm",
+      "asin": "B0F5PJ71FY",
+      "marketplace": "amazon.nl",
+      "clean_product_url": "https://www.amazon.nl/dp/B0F5PJ71FY",
+      "target_delivery_country": "NL",
+      "exact_missing_evidence_step": "OBSERVED_MPN_AND_FRESH_NL_DELIVERY_PROOF"
+    },
+    {
+      "part_number": "11330201200",
+      "nl_part_name": "Stihl Cylinder And Piston 44Mm",
+      "asin": "B0FG7K8LZ3",
+      "marketplace": "amazon.nl",
+      "clean_product_url": "https://www.amazon.nl/dp/B0FG7K8LZ3",
+      "target_delivery_country": "NL",
+      "exact_missing_evidence_step": "OBSERVED_MPN_AND_FRESH_NL_DELIVERY_PROOF"
+    },
+    {
+      "part_number": "11330201200",
+      "nl_part_name": "Stihl Cylinder And Piston 44Mm",
+      "asin": "B0F6L6XRH7",
+      "marketplace": "amazon.nl",
+      "clean_product_url": "https://www.amazon.nl/dp/B0F6L6XRH7",
+      "target_delivery_country": "NL",
+      "exact_missing_evidence_step": "OBSERVED_MPN_AND_FRESH_NL_DELIVERY_PROOF"
+    },
+    {
+      "part_number": "11330201200",
+      "nl_part_name": "Stihl Cylinder And Piston 44Mm",
+      "asin": "B0FG7Y1RYF",
+      "marketplace": "amazon.nl",
+      "clean_product_url": "https://www.amazon.nl/dp/B0FG7Y1RYF",
+      "target_delivery_country": "NL",
+      "exact_missing_evidence_step": "OBSERVED_MPN_AND_FRESH_NL_DELIVERY_PROOF"
+    },
+    {
+      "part_number": "11330201200",
+      "nl_part_name": "Stihl Cylinder And Piston 44Mm",
+      "asin": "B0BL2N6L3G",
+      "marketplace": "amazon.de",
+      "clean_product_url": "https://www.amazon.de/dp/B0BL2N6L3G",
+      "target_delivery_country": "DE",
+      "exact_missing_evidence_step": "OBSERVED_MPN_AND_FRESH_DE_DELIVERY_PROOF"
+    },
+    {
+      "part_number": "11330201200",
+      "nl_part_name": "Stihl Cylinder And Piston 44Mm",
+      "asin": "B0FG7K8LZ3",
+      "marketplace": "amazon.de",
+      "clean_product_url": "https://www.amazon.de/dp/B0FG7K8LZ3",
+      "target_delivery_country": "DE",
+      "exact_missing_evidence_step": "OBSERVED_MPN_AND_FRESH_DE_DELIVERY_PROOF"
+    },
+    {
+      "part_number": "11330201200",
+      "nl_part_name": "Stihl Cylinder And Piston 44Mm",
+      "asin": "B0C1H6MR72",
+      "marketplace": "amazon.de",
+      "clean_product_url": "https://www.amazon.de/dp/B0C1H6MR72",
+      "target_delivery_country": "DE",
+      "exact_missing_evidence_step": "OBSERVED_MPN_AND_FRESH_DE_DELIVERY_PROOF"
+    },
+    {
+      "part_number": "11330201200",
+      "nl_part_name": "Stihl Cylinder And Piston 44Mm",
+      "asin": "B0FG7Y1RYF",
+      "marketplace": "amazon.de",
+      "clean_product_url": "https://www.amazon.de/dp/B0FG7Y1RYF",
+      "target_delivery_country": "DE",
+      "exact_missing_evidence_step": "OBSERVED_MPN_AND_FRESH_DE_DELIVERY_PROOF"
+    },
+    {
+      "part_number": "11330201200",
+      "nl_part_name": "Stihl Cylinder And Piston 44Mm",
+      "asin": "B0FHH2DQKB",
+      "marketplace": "amazon.de",
+      "clean_product_url": "https://www.amazon.de/dp/B0FHH2DQKB",
+      "target_delivery_country": "DE",
+      "exact_missing_evidence_step": "OBSERVED_MPN_AND_FRESH_DE_DELIVERY_PROOF"
+    },
+    {
+      "part_number": "11330201200",
+      "nl_part_name": "Stihl Cylinder And Piston 44Mm",
+      "asin": "B0GG9Z6CBJ",
+      "marketplace": "amazon.de",
+      "clean_product_url": "https://www.amazon.de/dp/B0GG9Z6CBJ",
+      "target_delivery_country": "DE",
+      "exact_missing_evidence_step": "OBSERVED_MPN_AND_FRESH_DE_DELIVERY_PROOF"
+    },
+    {
+      "part_number": "11330201200",
+      "nl_part_name": "Stihl Cylinder And Piston 44Mm",
+      "asin": "B0HPKR7JCP",
+      "marketplace": "amazon.de",
+      "clean_product_url": "https://www.amazon.de/dp/B0HPKR7JCP",
+      "target_delivery_country": "DE",
+      "exact_missing_evidence_step": "OBSERVED_MPN_AND_FRESH_DE_DELIVERY_PROOF"
+    },
+    {
+      "part_number": "11330201200",
+      "nl_part_name": "Stihl Cylinder And Piston 44Mm",
+      "asin": "B0F6L6XRH7",
+      "marketplace": "amazon.de",
+      "clean_product_url": "https://www.amazon.de/dp/B0F6L6XRH7",
+      "target_delivery_country": "DE",
+      "exact_missing_evidence_step": "OBSERVED_MPN_AND_FRESH_DE_DELIVERY_PROOF"
+    },
+    {
+      "part_number": "11480201205",
+      "nl_part_name": "Stihl 11480201205 Cylinder with piston � 39 mm",
+      "asin": "B0HQ2RNC7S",
+      "marketplace": "amazon.de",
+      "clean_product_url": "https://www.amazon.de/dp/B0HQ2RNC7S",
+      "target_delivery_country": "DE",
+      "exact_missing_evidence_step": "OBSERVED_MPN_AND_FRESH_DE_DELIVERY_PROOF"
+    },
+    {
+      "part_number": "11480302015",
+      "nl_part_name": "Stihl 11480302015 Piston � 39 mm",
+      "asin": "B0HFQSBP9N",
+      "marketplace": "amazon.nl",
+      "clean_product_url": "https://www.amazon.nl/dp/B0HFQSBP9N",
+      "target_delivery_country": "NL",
+      "exact_missing_evidence_step": "OBSERVED_MPN_AND_FRESH_NL_DELIVERY_PROOF"
+    },
+    {
+      "part_number": "11480302015",
+      "nl_part_name": "Stihl 11480302015 Piston � 39 mm",
+      "asin": "B0HFQQHD2M",
+      "marketplace": "amazon.nl",
+      "clean_product_url": "https://www.amazon.nl/dp/B0HFQQHD2M",
+      "target_delivery_country": "NL",
+      "exact_missing_evidence_step": "OBSERVED_MPN_AND_FRESH_NL_DELIVERY_PROOF"
+    },
+    {
+      "part_number": "11480302015",
+      "nl_part_name": "Stihl 11480302015 Piston � 39 mm",
+      "asin": "B0HFQPV81K",
+      "marketplace": "amazon.nl",
+      "clean_product_url": "https://www.amazon.nl/dp/B0HFQPV81K",
+      "target_delivery_country": "NL",
+      "exact_missing_evidence_step": "OBSERVED_MPN_AND_FRESH_NL_DELIVERY_PROOF"
+    },
+    {
+      "part_number": "11480302015",
+      "nl_part_name": "Stihl 11480302015 Piston � 39 mm",
+      "asin": "B0HDZ7RZRH",
+      "marketplace": "amazon.nl",
+      "clean_product_url": "https://www.amazon.nl/dp/B0HDZ7RZRH",
+      "target_delivery_country": "NL",
+      "exact_missing_evidence_step": "OBSERVED_MPN_AND_FRESH_NL_DELIVERY_PROOF"
+    },
+    {
+      "part_number": "11480302015",
+      "nl_part_name": "Stihl 11480302015 Piston � 39 mm",
+      "asin": "B0HDPH3QBG",
+      "marketplace": "amazon.nl",
+      "clean_product_url": "https://www.amazon.nl/dp/B0HDPH3QBG",
+      "target_delivery_country": "NL",
+      "exact_missing_evidence_step": "OBSERVED_MPN_AND_FRESH_NL_DELIVERY_PROOF"
+    },
+    {
+      "part_number": "11480302015",
+      "nl_part_name": "Stihl 11480302015 Piston � 39 mm",
+      "asin": "B0HQ73YDMK",
+      "marketplace": "amazon.de",
+      "clean_product_url": "https://www.amazon.de/dp/B0HQ73YDMK",
+      "target_delivery_country": "DE",
+      "exact_missing_evidence_step": "OBSERVED_MPN_AND_FRESH_DE_DELIVERY_PROOF"
+    },
+    {
+      "part_number": "11480302015",
+      "nl_part_name": "Stihl 11480302015 Piston � 39 mm",
+      "asin": "B0HQ7DPFGX",
+      "marketplace": "amazon.de",
+      "clean_product_url": "https://www.amazon.de/dp/B0HQ7DPFGX",
+      "target_delivery_country": "DE",
+      "exact_missing_evidence_step": "OBSERVED_MPN_AND_FRESH_DE_DELIVERY_PROOF"
+    },
+    {
+      "part_number": "11480302015",
+      "nl_part_name": "Stihl 11480302015 Piston � 39 mm",
+      "asin": "B0HQ7CZ1VN",
+      "marketplace": "amazon.de",
+      "clean_product_url": "https://www.amazon.de/dp/B0HQ7CZ1VN",
+      "target_delivery_country": "DE",
+      "exact_missing_evidence_step": "OBSERVED_MPN_AND_FRESH_DE_DELIVERY_PROOF"
+    },
+    {
+      "part_number": "11480302015",
+      "nl_part_name": "Stihl 11480302015 Piston � 39 mm",
+      "asin": "B0HFQSBP9N",
+      "marketplace": "amazon.de",
+      "clean_product_url": "https://www.amazon.de/dp/B0HFQSBP9N",
+      "target_delivery_country": "DE",
+      "exact_missing_evidence_step": "OBSERVED_MPN_AND_FRESH_DE_DELIVERY_PROOF"
+    },
+    {
+      "part_number": "11480302015",
+      "nl_part_name": "Stihl 11480302015 Piston � 39 mm",
+      "asin": "B0HFQPV81K",
+      "marketplace": "amazon.de",
+      "clean_product_url": "https://www.amazon.de/dp/B0HFQPV81K",
+      "target_delivery_country": "DE",
+      "exact_missing_evidence_step": "OBSERVED_MPN_AND_FRESH_DE_DELIVERY_PROOF"
+    },
+    {
+      "part_number": "11480302015",
+      "nl_part_name": "Stihl 11480302015 Piston � 39 mm",
+      "asin": "B0HFQQHD2M",
+      "marketplace": "amazon.de",
+      "clean_product_url": "https://www.amazon.de/dp/B0HFQQHD2M",
+      "target_delivery_country": "DE",
+      "exact_missing_evidence_step": "OBSERVED_MPN_AND_FRESH_DE_DELIVERY_PROOF"
+    },
+    {
+      "part_number": "11480302015",
+      "nl_part_name": "Stihl 11480302015 Piston � 39 mm",
+      "asin": "B0HDZ7RZRH",
+      "marketplace": "amazon.de",
+      "clean_product_url": "https://www.amazon.de/dp/B0HDZ7RZRH",
+      "target_delivery_country": "DE",
+      "exact_missing_evidence_step": "OBSERVED_MPN_AND_FRESH_DE_DELIVERY_PROOF"
+    },
+    {
+      "part_number": "11480302015",
+      "nl_part_name": "Stihl 11480302015 Piston � 39 mm",
+      "asin": "B0HDPH3QBG",
+      "marketplace": "amazon.de",
+      "clean_product_url": "https://www.amazon.de/dp/B0HDPH3QBG",
+      "target_delivery_country": "DE",
+      "exact_missing_evidence_step": "OBSERVED_MPN_AND_FRESH_DE_DELIVERY_PROOF"
+    },
+    {
+      "part_number": "11484007100",
+      "nl_part_name": "Stihl 11484007100 Spark plug boot",
+      "asin": "B0CG6QR5HM",
+      "marketplace": "amazon.nl",
+      "clean_product_url": "https://www.amazon.nl/dp/B0CG6QR5HM",
+      "target_delivery_country": "NL",
+      "exact_missing_evidence_step": "OBSERVED_MPN_AND_FRESH_NL_DELIVERY_PROOF"
+    },
+    {
+      "part_number": "11484007100",
+      "nl_part_name": "Stihl 11484007100 Spark plug boot",
+      "asin": "B0CG6QR5HM",
+      "marketplace": "amazon.de",
+      "clean_product_url": "https://www.amazon.de/dp/B0CG6QR5HM",
+      "target_delivery_country": "DE",
+      "exact_missing_evidence_step": "OBSERVED_MPN_AND_FRESH_DE_DELIVERY_PROOF"
+    },
+    {
+      "part_number": "41281400601",
+      "nl_part_name": "Stihl Muffler",
+      "asin": "B0H19FV4GJ",
+      "marketplace": "amazon.nl",
+      "clean_product_url": "https://www.amazon.nl/dp/B0H19FV4GJ",
+      "target_delivery_country": "NL",
+      "exact_missing_evidence_step": "OBSERVED_MPN_AND_FRESH_NL_DELIVERY_PROOF"
+    },
+    {
+      "part_number": "41281400601",
+      "nl_part_name": "Stihl Muffler",
+      "asin": "B0H19FV4GJ",
+      "marketplace": "amazon.de",
+      "clean_product_url": "https://www.amazon.de/dp/B0H19FV4GJ",
+      "target_delivery_country": "DE",
+      "exact_missing_evidence_step": "OBSERVED_MPN_AND_FRESH_DE_DELIVERY_PROOF"
+    },
+    {
+      "part_number": "41470074102",
+      "nl_part_name": "Stihl Service Kit 41 (Fs 240,360,361,410,411,460,461)",
+      "asin": "B09R1T6X4D",
+      "marketplace": "amazon.nl",
+      "clean_product_url": "https://www.amazon.nl/dp/B09R1T6X4D",
+      "target_delivery_country": "NL",
+      "exact_missing_evidence_step": "OBSERVED_MPN_AND_FRESH_NL_DELIVERY_PROOF"
+    },
+    {
+      "part_number": "41470074102",
+      "nl_part_name": "Stihl Service Kit 41 (Fs 240,360,361,410,411,460,461)",
+      "asin": "B0FB3X8TB5",
+      "marketplace": "amazon.de",
+      "clean_product_url": "https://www.amazon.de/dp/B0FB3X8TB5",
+      "target_delivery_country": "DE",
+      "exact_missing_evidence_step": "OBSERVED_MPN_AND_FRESH_DE_DELIVERY_PROOF"
+    },
+    {
+      "part_number": "42410074100",
+      "nl_part_name": "Service Kit 36 (Air Filter, Spark Plug NGK CMR6H, Fuel Filter)",
+      "asin": "B0FBMFKFCQ",
+      "marketplace": "amazon.nl",
+      "clean_product_url": "https://www.amazon.nl/dp/B0FBMFKFCQ",
+      "target_delivery_country": "NL",
+      "exact_missing_evidence_step": "OBSERVED_MPN_AND_FRESH_NL_DELIVERY_PROOF"
+    },
+    {
+      "part_number": "42410074100",
+      "nl_part_name": "Service Kit 36 (Air Filter, Spark Plug NGK CMR6H, Fuel Filter)",
+      "asin": "B09R1T61KL",
+      "marketplace": "amazon.nl",
+      "clean_product_url": "https://www.amazon.nl/dp/B09R1T61KL",
+      "target_delivery_country": "NL",
+      "exact_missing_evidence_step": "OBSERVED_MPN_AND_FRESH_NL_DELIVERY_PROOF"
+    },
+    {
+      "part_number": "42441202300",
+      "nl_part_name": "Stihl Spacer Flange",
+      "asin": "B0GCBG4SMM",
+      "marketplace": "amazon.nl",
+      "clean_product_url": "https://www.amazon.nl/dp/B0GCBG4SMM",
+      "target_delivery_country": "NL",
+      "exact_missing_evidence_step": "OBSERVED_MPN_AND_FRESH_NL_DELIVERY_PROOF"
+    },
+    {
+      "part_number": "42441202300",
+      "nl_part_name": "Stihl Spacer Flange",
+      "asin": "B0GCBG4SMM",
+      "marketplace": "amazon.de",
+      "clean_product_url": "https://www.amazon.de/dp/B0GCBG4SMM",
+      "target_delivery_country": "DE",
+      "exact_missing_evidence_step": "OBSERVED_MPN_AND_FRESH_DE_DELIVERY_PROOF"
+    },
+    {
+      "part_number": "42827900301",
+      "nl_part_name": "Stihl Handle",
+      "asin": "B0H5BXF7GZ",
+      "marketplace": "amazon.nl",
+      "clean_product_url": "https://www.amazon.nl/dp/B0H5BXF7GZ",
+      "target_delivery_country": "NL",
+      "exact_missing_evidence_step": "OBSERVED_MPN_AND_FRESH_NL_DELIVERY_PROOF"
+    },
+    {
+      "part_number": "42827900301",
+      "nl_part_name": "Stihl Handle",
+      "asin": "B0H25NZ4LK",
+      "marketplace": "amazon.nl",
+      "clean_product_url": "https://www.amazon.nl/dp/B0H25NZ4LK",
+      "target_delivery_country": "NL",
+      "exact_missing_evidence_step": "OBSERVED_MPN_AND_FRESH_NL_DELIVERY_PROOF"
+    },
+    {
+      "part_number": "42827900301",
+      "nl_part_name": "Stihl Handle",
+      "asin": "B0H25NZ4LK",
+      "marketplace": "amazon.de",
+      "clean_product_url": "https://www.amazon.de/dp/B0H25NZ4LK",
+      "target_delivery_country": "DE",
+      "exact_missing_evidence_step": "OBSERVED_MPN_AND_FRESH_DE_DELIVERY_PROOF"
+    },
+    {
+      "part_number": "42827900301",
+      "nl_part_name": "Stihl Handle",
+      "asin": "B0H5BXF7GZ",
+      "marketplace": "amazon.de",
+      "clean_product_url": "https://www.amazon.de/dp/B0H5BXF7GZ",
+      "target_delivery_country": "DE",
+      "exact_missing_evidence_step": "OBSERVED_MPN_AND_FRESH_DE_DELIVERY_PROOF"
+    },
+    {
+      "part_number": "42827900301",
+      "nl_part_name": "Stihl Handle",
+      "asin": "B0H4QB86FG",
+      "marketplace": "amazon.de",
+      "clean_product_url": "https://www.amazon.de/dp/B0H4QB86FG",
+      "target_delivery_country": "DE",
+      "exact_missing_evidence_step": "OBSERVED_MPN_AND_FRESH_DE_DELIVERY_PROOF"
+    },
+    {
+      "part_number": "48117003401",
+      "nl_part_name": "Stihl Fan Wheel for BGE71, BGE81, BE55, BGE60 Blowers - 4811 700 3401",
+      "asin": "B08KVV27D5",
+      "marketplace": "amazon.nl",
+      "clean_product_url": "https://www.amazon.nl/dp/B08KVV27D5",
+      "target_delivery_country": "NL",
+      "exact_missing_evidence_step": "OBSERVED_MPN_AND_FRESH_NL_DELIVERY_PROOF"
+    },
+    {
+      "part_number": "48117003401",
+      "nl_part_name": "Stihl Fan Wheel for BGE71, BGE81, BE55, BGE60 Blowers - 4811 700 3401",
+      "asin": "B08KVV27D5",
+      "marketplace": "amazon.de",
+      "clean_product_url": "https://www.amazon.de/dp/B08KVV27D5",
+      "target_delivery_country": "DE",
+      "exact_missing_evidence_step": "OBSERVED_MPN_AND_FRESH_DE_DELIVERY_PROOF"
+    },
+    {
+      "part_number": "49505100301",
+      "nl_part_name": "Stihl Control Piston",
+      "asin": "B0HN7SMWL3",
+      "marketplace": "amazon.nl",
+      "clean_product_url": "https://www.amazon.nl/dp/B0HN7SMWL3",
+      "target_delivery_country": "NL",
+      "exact_missing_evidence_step": "OBSERVED_MPN_AND_FRESH_NL_DELIVERY_PROOF"
+    },
+    {
+      "part_number": "49505100301",
+      "nl_part_name": "Stihl Control Piston",
+      "asin": "B0HN7SMWL3",
+      "marketplace": "amazon.de",
+      "clean_product_url": "https://www.amazon.de/dp/B0HN7SMWL3",
+      "target_delivery_country": "DE",
+      "exact_missing_evidence_step": "OBSERVED_MPN_AND_FRESH_DE_DELIVERY_PROOF"
+    },
+    {
+      "part_number": "61517042130",
+      "nl_part_name": "Stihl V-Belt",
+      "asin": "B082K699G1",
+      "marketplace": "amazon.nl",
+      "clean_product_url": "https://www.amazon.nl/dp/B082K699G1",
+      "target_delivery_country": "NL",
+      "exact_missing_evidence_step": "OBSERVED_MPN_AND_FRESH_NL_DELIVERY_PROOF"
+    }
+  ]
+}
