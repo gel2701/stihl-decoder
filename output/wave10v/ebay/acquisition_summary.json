@@ -1,0 +1,85 @@
+{
+  "schema_version": "wave10v-ebay-acquisition-summary-v1",
+  "generated_at": "2026-12-27T19:43:31.380Z",
+  "source_snapshot": "output/wave10v_buyable_probe.json (2026-12-27T18:17:42Z)",
+  "quota_policy": {
+    "daily_limit": 5000,
+    "safety_reserve": 400,
+    "max_batch_budget": 1400,
+    "reset": "2026-12-28T08:00:00.000Z"
+  },
+  "workstock": {
+    "zero_buy_parts": 9982,
+    "queue_no_buy_link_zero_buy_parts": 220,
+    "queue_maintenance_zero_buy_parts": 7,
+    "target_map_parts": 523,
+    "complete_checkpoints_skipped_before_run": 78,
+    "eligible_parts_before_runs": 445
+  },
+  "runs": [
+    {
+      "session": "round1_batch1",
+      "processed_parts": 12,
+      "calls": {
+        "total": 52,
+        "search": 48,
+        "get_item": 4
+      },
+      "quota_after": 3090,
+      "active_candidates": 0,
+      "note": "existing checkpoints resumed; one formatted query per marketplace; log overwritten by later batch in acquisition_round1.json, totals from session summary"
+    },
+    {
+      "session": "round1_batch2",
+      "processed_parts": 70,
+      "calls": {
+        "total": 295,
+        "search": 280,
+        "get_item": 15,
+        "get_items": 0
+      },
+      "quota_after": 2800,
+      "active_candidates": 0,
+      "stop_reason": "MAX_PARTS_REACHED"
+    },
+    {
+      "session": "round3_serial4_full_plan",
+      "processed_parts": 15,
+      "calls": {
+        "total": 183,
+        "search": 180,
+        "get_item": 3,
+        "get_items": 0
+      },
+      "quota_after": 2620,
+      "active_candidates": 0,
+      "stop_reason": null,
+      "note": "15 remaining serial4 zero-buy parts; exact 3-query ladder (formatted, compact, STIHL compact) after replanning never-executed one-query checkpoints"
+    }
+  ],
+  "totals": {
+    "processed_parts": 97,
+    "complete_checkpoints": 97,
+    "checkpoints_by_decision": {
+      "REVIEW": 24,
+      "NO_LISTING_FOUND": 47,
+      "REJECT": 26
+    },
+    "http_calls": 530,
+    "search_calls": 508,
+    "get_item_calls": 22,
+    "active_candidates": 0,
+    "quota_before": 3140,
+    "quota_after": 2620,
+    "search_quota_used": 520,
+    "remaining_eligible_parts": 348
+  },
+  "quota_after_measurement": {
+    "remaining": 2620,
+    "limit": 5000,
+    "count": 2380,
+    "reset": "2026-12-28T08:00:00.000Z",
+    "blocked": false
+  },
+  "note": "Zero active candidates: 24 REVIEW rows fail the existing identity gate (LISTING_MPN / MODEL_COMPATIBILITY_CORROBORATION), 47 NO_LISTING_FOUND, 26 REJECT. Complete checkpoints were skipped; no completed search was repeated and no complete checkpoint was overwritten. The autonomous daily run and quota terms are unchanged."
+}

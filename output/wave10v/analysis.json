@@ -345,32 +345,23 @@
     "keys": 5023
   },
   "ebay_zero_buy_run": {
-    "runs": [
-      {
-        "file": "output/wave10v/ebay/acquisition_round1.json",
-        "processed_parts": 70,
-        "calls": null,
-        "quota_remaining": null,
-        "active_candidates_total": 0
-      },
-      {
-        "file": "output/wave10v/ebay/acquisition.json",
-        "processed_parts": 15,
-        "calls": null,
-        "quota_remaining": null,
-        "active_candidates_total": 0
-      }
-    ],
+    "summary_file": "output/wave10v/ebay/acquisition_summary.json",
+    "processed_parts": 97,
+    "http_calls": 530,
+    "active_candidates": 0,
     "checkpoints": {
       "REVIEW": 24,
-      "total": 97,
       "NO_LISTING_FOUND": 47,
       "REJECT": 26
     },
-    "active_candidates": 0,
-    "target_workstock_parts": 523,
-    "skipped_complete_checkpoint_parts": 8,
-    "eligible_remaining_parts": 15
+    "checkpoint_total": 97,
+    "workstock_parts": 523,
+    "skipped_complete_checkpoints_before_run": 78,
+    "eligible_parts_before_runs": 445,
+    "remaining_eligible_parts": 348,
+    "quota_before": 3140,
+    "quota_after": 2620,
+    "quota_reset": "2026-12-28T08:00:00.000Z"
   },
   "qa_suspensions": {
     "suspended_offers": 10,
