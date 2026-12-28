@@ -1,0 +1,579 @@
+{
+  "schema_version": "wave10w-ebay-acquisition-v1",
+  "generated_at": "2026-12-28T19:42:21.704Z",
+  "started_at": "2026-12-28T19:39:48.120Z",
+  "snapshot_generated_at": "2026-12-28T19:39:46.837Z",
+  "production_commit": null,
+  "campaign_id": "5339245312",
+  "reserve_calls": 400,
+  "max_calls": 380,
+  "call_budget": 380,
+  "stop_reason": null,
+  "processed_parts": 18,
+  "planned_parts": 18,
+  "calls_this_invocation": {
+    "total": 162,
+    "search": 152,
+    "get_item": 10,
+    "get_items": 0
+  },
+  "quota_before": {
+    "measured_at": "2026-12-28T19:39:47.422Z",
+    "remaining": 3040,
+    "limit": 5000,
+    "count": 1960,
+    "reset": "2026-12-29T08:00:00.000Z",
+    "blocked": false
+  },
+  "quota_after": {
+    "measured_at": "2026-12-28T19:42:21.448Z",
+    "remaining": 2890,
+    "limit": 5000,
+    "count": 2110,
+    "reset": "2026-12-29T08:00:00.000Z",
+    "blocked": false
+  },
+  "quota_terms_unchanged": {
+    "daily_limit": 5000,
+    "safety_reserve": 400,
+    "max_batch_budget": 1400
+  },
+  "stage_metrics": {
+    "kit-recovery": {
+      "parts": 2,
+      "calls": 12,
+      "search_calls": 8,
+      "enrich_calls": 4,
+      "active_offers": 2,
+      "active_parts": [
+        "11291209701"
+      ],
+      "active_parts_count": 1,
+      "offers_per_call": 0.1667
+    },
+    "supersession": {
+      "parts": 5,
+      "calls": 43,
+      "search_calls": 40,
+      "enrich_calls": 3,
+      "active_offers": 12,
+      "active_parts": [
+        "11291201606",
+        "42037006306",
+        "42037006310"
+      ],
+      "active_parts_count": 3,
+      "offers_per_call": 0.2791
+    },
+    "arm-a": {
+      "parts": 6,
+      "calls": 25,
+      "search_calls": 24,
+      "enrich_calls": 1,
+      "active_offers": 0,
+      "active_parts": [],
+      "active_parts_count": 0,
+      "offers_per_call": 0
+    },
+    "arm-b": {
+      "parts": 5,
+      "calls": 82,
+      "search_calls": 80,
+      "enrich_calls": 2,
+      "active_offers": 1,
+      "active_parts": [
+        "11256643201"
+      ],
+      "active_parts_count": 1,
+      "offers_per_call": 0.0122
+    }
+  },
+  "active_candidates_total": 15,
+  "active_parts_total": 5,
+  "results": [
+    {
+      "stage": "kit-recovery",
+      "part_number": "11291209701",
+      "sources": [
+        "WAVE10W_KIT_RECOVERY"
+      ],
+      "plan": [
+        "1129 120 9701"
+      ],
+      "status": "ACCEPT",
+      "complete": true,
+      "api_calls": 6,
+      "raw_results": 11,
+      "active_candidates": [
+        {
+          "item_id": "v1|355161887152|0",
+          "marketplace": "EBAY_NL",
+          "match_type": "EXACT_MPN",
+          "title": "STIHL 1129-120-9701 Pump Piston Kit for Sthl MC200 Chainsaws",
+          "price": 28.23,
+          "ships_to_nl": true,
+          "ships_to_de": false
+        },
+        {
+          "item_id": "v1|158214528173|0",
+          "marketplace": "EBAY_NL",
+          "match_type": "EXACT_MPN",
+          "title": "STIHL 1129-120-9701 Pump Piston Kit for Sthl MC200 Chainsaws",
+          "price": 27.1,
+          "ships_to_nl": true,
+          "ships_to_de": false
+        }
+      ],
+      "review_count": 3,
+      "rejected_count": 1,
+      "errors": []
+    },
+    {
+      "stage": "kit-recovery",
+      "part_number": "11298901400",
+      "sources": [
+        "WAVE10W_KIT_RECOVERY"
+      ],
+      "plan": [
+        "1129 890 1400"
+      ],
+      "status": "REVIEW",
+      "complete": true,
+      "api_calls": 6,
+      "raw_results": 4,
+      "active_candidates": [],
+      "review_count": 2,
+      "rejected_count": 0,
+      "errors": []
+    },
+    {
+      "stage": "supersession",
+      "part_number": "42267922700",
+      "sources": [
+        "WAVE10W_SUPERSESSION"
+      ],
+      "plan": [
+        "4226 792 2700",
+        "4226 792 2701"
+      ],
+      "status": "REJECT",
+      "complete": true,
+      "api_calls": 8,
+      "raw_results": 4,
+      "active_candidates": [],
+      "review_count": 0,
+      "rejected_count": 2,
+      "errors": []
+    },
+    {
+      "stage": "supersession",
+      "part_number": "42267922701",
+      "sources": [
+        "WAVE10W_SUPERSESSION"
+      ],
+      "plan": [
+        "4226 792 2701",
+        "4226 792 2700"
+      ],
+      "status": "REJECT",
+      "complete": true,
+      "api_calls": 8,
+      "raw_results": 4,
+      "active_candidates": [],
+      "review_count": 0,
+      "rejected_count": 2,
+      "errors": []
+    },
+    {
+      "stage": "supersession",
+      "part_number": "11291201606",
+      "sources": [
+        "WAVE10W_SUPERSESSION"
+      ],
+      "plan": [
+        "1129 120 1606",
+        "1129 120 1607"
+      ],
+      "status": "ACCEPT",
+      "complete": true,
+      "api_calls": 10,
+      "raw_results": 47,
+      "active_candidates": [
+        {
+          "item_id": "v1|233972696273|0",
+          "marketplace": "EBAY_NL",
+          "match_type": "VERIFIED_REPLACEMENT",
+          "title": "Stihl Air Filter \"Fleece\" 020T 200T OEM 020 200 1129-120-1607 #GM-E4B1",
+          "price": 13.27,
+          "ships_to_nl": true,
+          "ships_to_de": false
+        },
+        {
+          "item_id": "v1|840028148337|0",
+          "marketplace": "EBAY_NL",
+          "match_type": "VERIFIED_REPLACEMENT",
+          "title": "STIHL Air Filter Fleece MS200T 020T 1129-120-1607 Genuine OEM",
+          "price": 15.76,
+          "ships_to_nl": true,
+          "ships_to_de": false
+        },
+        {
+          "item_id": "v1|820066171368|0",
+          "marketplace": "EBAY_NL",
+          "match_type": "VERIFIED_REPLACEMENT",
+          "title": "Stihl Part # 1129 120 1607  Air Filter oem new st13",
+          "price": 20.33,
+          "ships_to_nl": true,
+          "ships_to_de": false
+        },
+        {
+          "item_id": "v1|406734980992|0",
+          "marketplace": "EBAY_NL",
+          "match_type": "VERIFIED_REPLACEMENT",
+          "title": "Genuine Stihl Air Filter 1129 120 1607 11291201607 OEM Chainsaw Replacement",
+          "price": 19.18,
+          "ships_to_nl": true,
+          "ships_to_de": false
+        },
+        {
+          "item_id": "v1|324057800500|0",
+          "marketplace": "EBAY_NL",
+          "match_type": "VERIFIED_REPLACEMENT",
+          "title": "Luftfilter für Stihl 020 020T MS200 MS200T 1129 120 1607 Motorsäge",
+          "price": 7.9,
+          "ships_to_nl": true,
+          "ships_to_de": false
+        },
+        {
+          "item_id": "v1|157853443178|0",
+          "marketplace": "EBAY_NL",
+          "match_type": "VERIFIED_REPLACEMENT",
+          "title": "STIHL Part # 1129 120 1607 Fleece Air Filter",
+          "price": 16.93,
+          "ships_to_nl": true,
+          "ships_to_de": false
+        },
+        {
+          "item_id": "v1|177655070936|0",
+          "marketplace": "EBAY_NL",
+          "match_type": "VERIFIED_REPLACEMENT",
+          "title": "OEM AIR FILTER FOR STIHL 020T MS200T CHAINSAW 1129 120 1607/ Bin 82",
+          "price": 28.83,
+          "ships_to_nl": true,
+          "ships_to_de": false
+        },
+        {
+          "item_id": "v1|324057800500|0",
+          "marketplace": "EBAY_DE",
+          "match_type": "VERIFIED_REPLACEMENT",
+          "title": "Luftfilter für Stihl 020 020T MS200 MS200T 1129 120 1607 Motorsäge",
+          "price": 7.9,
+          "ships_to_nl": true,
+          "ships_to_de": true
+        },
+        {
+          "item_id": "v1|155090923700|0",
+          "marketplace": "EBAY_DE",
+          "match_type": "VERIFIED_REPLACEMENT",
+          "title": "Stihl Ersatzteil Luftfilter Vlies 1129-120-1607",
+          "price": 12.95,
+          "ships_to_nl": false,
+          "ships_to_de": true
+        },
+        {
+          "item_id": "v1|116461320229|0",
+          "marketplace": "EBAY_DE",
+          "match_type": "VERIFIED_REPLACEMENT",
+          "title": "ISE Ersatz Luftfilter für Stihl ersetzt Teilenummer 1129 120 1607 passend",
+          "price": 10.84,
+          "ships_to_nl": false,
+          "ships_to_de": true
+        }
+      ],
+      "review_count": 3,
+      "rejected_count": 14,
+      "errors": []
+    },
+    {
+      "stage": "supersession",
+      "part_number": "42037006306",
+      "sources": [
+        "WAVE10W_SUPERSESSION"
+      ],
+      "plan": [
+        "4203 700 6306",
+        "4203 700 6310"
+      ],
+      "status": "ACCEPT",
+      "complete": true,
+      "api_calls": 9,
+      "raw_results": 3,
+      "active_candidates": [
+        {
+          "item_id": "v1|165876391043|0",
+          "marketplace": "EBAY_DE",
+          "match_type": "EXACT_MPN",
+          "title": "Stihl Ersatzteil Düse 4203-700-6306",
+          "price": 19.9,
+          "ships_to_nl": false,
+          "ships_to_de": true
+        }
+      ],
+      "review_count": 0,
+      "rejected_count": 1,
+      "errors": []
+    },
+    {
+      "stage": "supersession",
+      "part_number": "42037006310",
+      "sources": [
+        "WAVE10W_SUPERSESSION"
+      ],
+      "plan": [
+        "4203 700 6310",
+        "4203 700 6306"
+      ],
+      "status": "ACCEPT",
+      "complete": true,
+      "api_calls": 8,
+      "raw_results": 3,
+      "active_candidates": [
+        {
+          "item_id": "v1|165876391043|0",
+          "marketplace": "EBAY_DE",
+          "match_type": "VERIFIED_REPLACEMENT",
+          "title": "Stihl Ersatzteil Düse 4203-700-6306",
+          "price": 19.9,
+          "ships_to_nl": false,
+          "ships_to_de": true
+        }
+      ],
+      "review_count": 0,
+      "rejected_count": 1,
+      "errors": []
+    },
+    {
+      "stage": "arm-a",
+      "part_number": "11221400603",
+      "sources": [
+        "DUAL_MARKET_NO_BUY_LINK"
+      ],
+      "plan": [
+        "1122 140 0603"
+      ],
+      "status": "REJECT",
+      "complete": true,
+      "api_calls": 5,
+      "raw_results": 32,
+      "active_candidates": [],
+      "review_count": 0,
+      "rejected_count": 17,
+      "errors": []
+    },
+    {
+      "stage": "arm-a",
+      "part_number": "11244001314",
+      "sources": [
+        "DUAL_MARKET_NO_BUY_LINK"
+      ],
+      "plan": [
+        "1124 400 1314"
+      ],
+      "status": "REJECT",
+      "complete": true,
+      "api_calls": 4,
+      "raw_results": 18,
+      "active_candidates": [],
+      "review_count": 0,
+      "rejected_count": 11,
+      "errors": []
+    },
+    {
+      "stage": "arm-a",
+      "part_number": "11371407400",
+      "sources": [
+        "DUAL_MARKET_NO_BUY_LINK"
+      ],
+      "plan": [
+        "1137 140 7400"
+      ],
+      "status": "REJECT",
+      "complete": true,
+      "api_calls": 4,
+      "raw_results": 16,
+      "active_candidates": [],
+      "review_count": 0,
+      "rejected_count": 14,
+      "errors": []
+    },
+    {
+      "stage": "arm-a",
+      "part_number": "11383502750",
+      "sources": [
+        "DUAL_MARKET_NO_BUY_LINK"
+      ],
+      "plan": [
+        "1138 350 2750"
+      ],
+      "status": "REJECT",
+      "complete": true,
+      "api_calls": 4,
+      "raw_results": 14,
+      "active_candidates": [],
+      "review_count": 0,
+      "rejected_count": 10,
+      "errors": []
+    },
+    {
+      "stage": "arm-a",
+      "part_number": "11421620800",
+      "sources": [
+        "DUAL_MARKET_NO_BUY_LINK"
+      ],
+      "plan": [
+        "1142 162 0800"
+      ],
+      "status": "NO_LISTING_FOUND",
+      "complete": true,
+      "api_calls": 4,
+      "raw_results": 0,
+      "active_candidates": [],
+      "review_count": 0,
+      "rejected_count": 0,
+      "errors": []
+    },
+    {
+      "stage": "arm-a",
+      "part_number": "95030036771",
+      "sources": [
+        "DUAL_MARKET_NO_BUY_LINK"
+      ],
+      "plan": [
+        "9503 003 6771"
+      ],
+      "status": "NO_LISTING_FOUND",
+      "complete": true,
+      "api_calls": 4,
+      "raw_results": 0,
+      "active_candidates": [],
+      "review_count": 0,
+      "rejected_count": 0,
+      "errors": []
+    },
+    {
+      "stage": "arm-b",
+      "part_number": "11241400607",
+      "sources": [
+        "DUAL_MARKET_NO_BUY_LINK"
+      ],
+      "plan": [
+        "1124 140 0607",
+        "11241400607",
+        "1124-140-0607",
+        "STIHL 11241400607"
+      ],
+      "status": "REVIEW",
+      "complete": true,
+      "api_calls": 17,
+      "raw_results": 18,
+      "active_candidates": [],
+      "review_count": 1,
+      "rejected_count": 8,
+      "errors": []
+    },
+    {
+      "stage": "arm-b",
+      "part_number": "11256643201",
+      "sources": [
+        "DUAL_MARKET_NO_BUY_LINK"
+      ],
+      "plan": [
+        "1125 664 3201",
+        "11256643201",
+        "1125-664-3201",
+        "STIHL 11256643201"
+      ],
+      "status": "ACCEPT",
+      "complete": true,
+      "api_calls": 17,
+      "raw_results": 3,
+      "active_candidates": [
+        {
+          "item_id": "v1|377758618437|0",
+          "marketplace": "EBAY_DE",
+          "match_type": "EXACT_MPN",
+          "title": "Stihl STIHL STIRNRAD  | 1125 664 3201 | 886661019021",
+          "price": 6.12,
+          "ships_to_nl": false,
+          "ships_to_de": true
+        }
+      ],
+      "review_count": 0,
+      "rejected_count": 1,
+      "errors": []
+    },
+    {
+      "stage": "arm-b",
+      "part_number": "11381419600",
+      "sources": [
+        "DUAL_MARKET_NO_BUY_LINK"
+      ],
+      "plan": [
+        "1138 141 9600",
+        "11381419600",
+        "1138-141-9600",
+        "STIHL 11381419600"
+      ],
+      "status": "REJECT",
+      "complete": true,
+      "api_calls": 16,
+      "raw_results": 10,
+      "active_candidates": [],
+      "review_count": 0,
+      "rejected_count": 6,
+      "errors": []
+    },
+    {
+      "stage": "arm-b",
+      "part_number": "11401400610",
+      "sources": [
+        "DUAL_MARKET_NO_BUY_LINK"
+      ],
+      "plan": [
+        "1140 140 0610",
+        "11401400610",
+        "1140-140-0610",
+        "STIHL 11401400610"
+      ],
+      "status": "REJECT",
+      "complete": true,
+      "api_calls": 16,
+      "raw_results": 21,
+      "active_candidates": [],
+      "review_count": 0,
+      "rejected_count": 13,
+      "errors": []
+    },
+    {
+      "stage": "arm-b",
+      "part_number": "11421628000",
+      "sources": [
+        "DUAL_MARKET_NO_BUY_LINK"
+      ],
+      "plan": [
+        "1142 162 8000",
+        "11421628000",
+        "1142-162-8000",
+        "STIHL 11421628000"
+      ],
+      "status": "REJECT",
+      "complete": true,
+      "api_calls": 16,
+      "raw_results": 5,
+      "active_candidates": [],
+      "review_count": 0,
+      "rejected_count": 3,
+      "errors": []
+    }
+  ]
+}

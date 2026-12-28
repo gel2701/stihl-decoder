@@ -243,6 +243,7 @@ export class EbayResumablePartSearch {
       }]
       : [];
     const classification = this.engine.classifyPart(part, knownParts);
+    const verifiedReplacements = Array.isArray(params.verifiedReplacements) ? params.verifiedReplacements : [];
 
     const errors = [];
     const quota = {};
@@ -280,7 +281,8 @@ export class EbayResumablePartSearch {
               seller: 'ALL',
               limit: 10,
               query: entry.query,
-              catalogPartName: knownParts[0]?.description || ''
+              catalogPartName: knownParts[0]?.description || '',
+              ...(verifiedReplacements.length ? { verifiedReplacements } : {})
             });
           } else {
             res = await this.apiClient.searchItems({
@@ -290,6 +292,7 @@ export class EbayResumablePartSearch {
               limit: 10,
               catalogModels: classification.models,
               catalogPartName: classification.catalog_name,
+              ...(verifiedReplacements.length ? { verifiedReplacements } : {}),
               queryPlan: [entry.query],
               ...(target.deliveryCountry ? { deliveryCountry: target.deliveryCountry } : {}),
               ...(this.diagnostics ? { diagnostics: true } : {})
@@ -331,6 +334,7 @@ export class EbayResumablePartSearch {
         for (const item of (Array.isArray(res.items) ? res.items : [])) {
           collected.push({
             ...item,
+            ...(verifiedReplacements.length ? { verified_replacements: item.verified_replacements || verifiedReplacements } : {}),
             marketplace: item.marketplace || marketplace,
             marketplaceId: item.marketplaceId || marketplace,
             delivery_country: res.delivery_country || target.deliveryCountry || item.delivery_country || null,

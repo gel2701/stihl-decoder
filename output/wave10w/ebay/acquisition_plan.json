@@ -1,0 +1,351 @@
+{
+  "schema_version": "wave10w-ebay-acquisition-plan-v1",
+  "generated_at": "2026-12-28T19:39:47.339Z",
+  "production_snapshot": {
+    "generated_at": "2026-12-28T19:39:46.837Z",
+    "commit": null,
+    "buyable_parts": 8498
+  },
+  "quota_policy": {
+    "daily_limit": 5000,
+    "safety_reserve": 400,
+    "max_batch_budget": 1400
+  },
+  "exclusions": {
+    "dayrun_parts": 97,
+    "offline_recovered_parts": 5,
+    "recent_search_history_parts": 2161,
+    "candidates_with_complete_or_existing_checkpoint": 205
+  },
+  "eligible_fresh_parts": 11,
+  "planned_search_calls": 152,
+  "estimated_upper_calls_with_enrichments": 188,
+  "stages": {
+    "kit-recovery": [
+      {
+        "part_number": "11291209701",
+        "part_name": "Stihl Pump Piston Kit",
+        "models": [],
+        "sources": [
+          "WAVE10W_KIT_RECOVERY"
+        ],
+        "rank": null,
+        "maintenance": false,
+        "serial4": false,
+        "previously_complete_checkpoint": true
+      },
+      {
+        "part_number": "11298901400",
+        "part_name": "Stihl Set Of Tools",
+        "models": [],
+        "sources": [
+          "WAVE10W_KIT_RECOVERY"
+        ],
+        "rank": null,
+        "maintenance": false,
+        "serial4": false,
+        "previously_complete_checkpoint": true
+      }
+    ],
+    "supersession": [
+      {
+        "part_number": "42267922700",
+        "part_name": "Cover",
+        "models": [],
+        "sources": [
+          "WAVE10W_SUPERSESSION"
+        ],
+        "rank": null,
+        "maintenance": false,
+        "serial4": false,
+        "replacement_numbers": [
+          "42267922701"
+        ],
+        "verified_replacements": [
+          {
+            "part_number": "42267922700",
+            "replacement_part_number": "42267922701",
+            "verified": true
+          }
+        ]
+      },
+      {
+        "part_number": "42267922701",
+        "part_name": "Stihl Cover",
+        "models": [],
+        "sources": [
+          "WAVE10W_SUPERSESSION"
+        ],
+        "rank": null,
+        "maintenance": false,
+        "serial4": false,
+        "replacement_numbers": [
+          "42267922700"
+        ],
+        "verified_replacements": [
+          {
+            "part_number": "42267922701",
+            "replacement_part_number": "42267922700",
+            "verified": true
+          }
+        ]
+      },
+      {
+        "part_number": "11291201606",
+        "part_name": "Air filter",
+        "models": [],
+        "sources": [
+          "WAVE10W_SUPERSESSION"
+        ],
+        "rank": null,
+        "maintenance": false,
+        "serial4": false,
+        "replacement_numbers": [
+          "11291201607"
+        ],
+        "verified_replacements": [
+          {
+            "part_number": "11291201606",
+            "replacement_part_number": "11291201607",
+            "verified": true
+          }
+        ]
+      },
+      {
+        "part_number": "42037006306",
+        "part_name": "Standard nozzle",
+        "models": [],
+        "sources": [
+          "WAVE10W_SUPERSESSION"
+        ],
+        "rank": null,
+        "maintenance": false,
+        "serial4": false,
+        "replacement_numbers": [
+          "42037006310"
+        ],
+        "verified_replacements": [
+          {
+            "part_number": "42037006306",
+            "replacement_part_number": "42037006310",
+            "verified": true
+          }
+        ]
+      },
+      {
+        "part_number": "42037006310",
+        "part_name": "Standard nozzle",
+        "models": [],
+        "sources": [
+          "WAVE10W_SUPERSESSION"
+        ],
+        "rank": null,
+        "maintenance": false,
+        "serial4": false,
+        "replacement_numbers": [
+          "42037006306"
+        ],
+        "verified_replacements": [
+          {
+            "part_number": "42037006310",
+            "replacement_part_number": "42037006306",
+            "verified": true
+          }
+        ]
+      }
+    ],
+    "arm-a": [
+      {
+        "part_number": "11221400603",
+        "sources": [
+          "DUAL_MARKET_NO_BUY_LINK"
+        ],
+        "rank": null,
+        "part_name": "Uitlaat",
+        "models": [
+          "066"
+        ],
+        "maintenance": false,
+        "serial4": false,
+        "plan": [
+          "1122 140 0603"
+        ]
+      },
+      {
+        "part_number": "11244001314",
+        "sources": [
+          "DUAL_MARKET_NO_BUY_LINK"
+        ],
+        "rank": null,
+        "part_name": "Ontstekingsmodule",
+        "models": [
+          "MS 881"
+        ],
+        "maintenance": false,
+        "serial4": false,
+        "plan": [
+          "1124 400 1314"
+        ]
+      },
+      {
+        "part_number": "11371407400",
+        "sources": [
+          "DUAL_MARKET_NO_BUY_LINK"
+        ],
+        "rank": null,
+        "part_name": "Uitlaat-keerplaat",
+        "models": [
+          "MS 192"
+        ],
+        "maintenance": false,
+        "serial4": false,
+        "plan": [
+          "1137 140 7400"
+        ]
+      },
+      {
+        "part_number": "11383502750",
+        "sources": [
+          "DUAL_MARKET_NO_BUY_LINK"
+        ],
+        "rank": null,
+        "part_name": "Brandstofslang",
+        "models": [
+          "MS 441"
+        ],
+        "maintenance": false,
+        "serial4": false,
+        "plan": [
+          "1138 350 2750"
+        ]
+      },
+      {
+        "part_number": "11421620800",
+        "sources": [
+          "DUAL_MARKET_NO_BUY_LINK"
+        ],
+        "rank": null,
+        "part_name": "Koppelingsschoen",
+        "models": [
+          "MS 462"
+        ],
+        "maintenance": false,
+        "serial4": false,
+        "plan": [
+          "1142 162 0800"
+        ]
+      },
+      {
+        "part_number": "95030036771",
+        "sources": [
+          "DUAL_MARKET_NO_BUY_LINK"
+        ],
+        "rank": null,
+        "part_name": "Kogellager 6204-2z",
+        "models": [],
+        "maintenance": false,
+        "serial4": false,
+        "plan": [
+          "9503 003 6771"
+        ]
+      }
+    ],
+    "arm-b": [
+      {
+        "part_number": "11241400607",
+        "sources": [
+          "DUAL_MARKET_NO_BUY_LINK"
+        ],
+        "rank": null,
+        "part_name": "Uitlaat",
+        "models": [
+          "MS 881"
+        ],
+        "maintenance": false,
+        "serial4": false,
+        "plan": [
+          "1124 140 0607",
+          "11241400607",
+          "1124-140-0607",
+          "STIHL 11241400607"
+        ]
+      },
+      {
+        "part_number": "11256643201",
+        "sources": [
+          "DUAL_MARKET_NO_BUY_LINK"
+        ],
+        "rank": null,
+        "part_name": "Tandwiel",
+        "models": [
+          "GS 461"
+        ],
+        "maintenance": false,
+        "serial4": false,
+        "plan": [
+          "1125 664 3201",
+          "11256643201",
+          "1125-664-3201",
+          "STIHL 11256643201"
+        ]
+      },
+      {
+        "part_number": "11381419600",
+        "sources": [
+          "DUAL_MARKET_NO_BUY_LINK"
+        ],
+        "rank": null,
+        "part_name": "Rubberen demper",
+        "models": [
+          "MS 441"
+        ],
+        "maintenance": false,
+        "serial4": false,
+        "plan": [
+          "1138 141 9600",
+          "11381419600",
+          "1138-141-9600",
+          "STIHL 11381419600"
+        ]
+      },
+      {
+        "part_number": "11401400610",
+        "sources": [
+          "DUAL_MARKET_NO_BUY_LINK"
+        ],
+        "rank": null,
+        "part_name": "Uitlaat",
+        "models": [
+          "MS 400"
+        ],
+        "maintenance": false,
+        "serial4": false,
+        "plan": [
+          "1140 140 0610",
+          "11401400610",
+          "1140-140-0610",
+          "STIHL 11401400610"
+        ]
+      },
+      {
+        "part_number": "11421628000",
+        "sources": [
+          "DUAL_MARKET_NO_BUY_LINK"
+        ],
+        "rank": null,
+        "part_name": "Slang",
+        "models": [
+          "MS 462"
+        ],
+        "maintenance": false,
+        "serial4": false,
+        "plan": [
+          "1142 162 8000",
+          "11421628000",
+          "1142-162-8000",
+          "STIHL 11421628000"
+        ]
+      }
+    ]
+  }
+}
