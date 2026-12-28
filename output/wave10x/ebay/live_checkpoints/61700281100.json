@@ -1,0 +1,160 @@
+{
+  "part_number": "61700281100",
+  "planned_at": "2026-12-28T20:56:02.851Z",
+  "plan": [
+    "6170 028 1100"
+  ],
+  "marketplaces": {
+    "EBAY_DE:DE": {
+      "planned_queries": [
+        {
+          "query": "6170 028 1100",
+          "status": "DONE",
+          "attempts": 1,
+          "last_attempt_at": "2026-12-28T20:56:02.851Z",
+          "completed_at": "2026-12-28T20:56:03.514Z"
+        },
+        {
+          "query": "61700281100",
+          "status": "DONE",
+          "attempts": 1,
+          "last_attempt_at": "2026-12-28T20:56:04.503Z",
+          "completed_at": "2026-12-28T20:56:05.507Z"
+        }
+      ],
+      "answered_queries": [
+        "6170 028 1100",
+        "61700281100"
+      ],
+      "open_queries": 0,
+      "api_calls": 2,
+      "raw_results": 0,
+      "client_passed": 0,
+      "client_rejected": 0,
+      "client_rejection_reasons": {},
+      "rejected_items": [],
+      "items_seen": 0,
+      "errors": [],
+      "last_error": null,
+      "last_attempt_at": "2026-12-28T20:56:04.503Z"
+    },
+    "EBAY_NL:NL": {
+      "planned_queries": [
+        {
+          "query": "6170 028 1100",
+          "status": "DONE",
+          "attempts": 1,
+          "last_attempt_at": "2026-12-28T20:56:03.514Z",
+          "completed_at": "2026-12-28T20:56:04.503Z"
+        },
+        {
+          "query": "61700281100",
+          "status": "DONE",
+          "attempts": 1,
+          "last_attempt_at": "2026-12-28T20:56:05.507Z",
+          "completed_at": "2026-12-28T20:56:06.503Z"
+        }
+      ],
+      "answered_queries": [
+        "6170 028 1100",
+        "61700281100"
+      ],
+      "open_queries": 0,
+      "api_calls": 2,
+      "raw_results": 0,
+      "client_passed": 0,
+      "client_rejected": 0,
+      "client_rejection_reasons": {},
+      "rejected_items": [],
+      "items_seen": 0,
+      "errors": [],
+      "last_error": null,
+      "last_attempt_at": "2026-12-28T20:56:05.507Z"
+    }
+  },
+  "candidates": {
+    "active": [],
+    "review": [],
+    "rejected": []
+  },
+  "complete": true,
+  "decision": "NO_LISTING_FOUND",
+  "mode": "alternatives",
+  "updated_at": "2026-12-28T20:56:06.503Z",
+  "source": "WAVE10X_FRESH_ADAPTIVE",
+  "priority_rank": 64,
+  "catalog_name": "Stihl Plug",
+  "models": [
+    "HB 455 2",
+    "HB 585 1",
+    "HB 685 1",
+    "MH 445 0",
+    "MH 445 1",
+    "MH 585 0",
+    "MH 685 0",
+    "MT 4097 0",
+    "MT 4097 1",
+    "MT 4112 0",
+    "MT 4112 1",
+    "MT 5097 0",
+    "MT 5097 1",
+    "MT 5112 1",
+    "MT 6112 0",
+    "MT 6112 1",
+    "MT 6127 0",
+    "MT 6127 1",
+    "RT 4097 0",
+    "RT 4097 1",
+    "RT 4112 0",
+    "RT 5097 0",
+    "RT 5097 1",
+    "RT 5112 0",
+    "RT 5112 1",
+    "RT 6112 0",
+    "RT 6112 1",
+    "RT 6127 0",
+    "RT 6127 1"
+  ],
+  "status": "COMPLETED_LIVE",
+  "wave10x_stage": "adaptive",
+  "wave10x_live_updated_at": "2026-12-28T20:56:06.503Z",
+  "wave10x_live": {
+    "timestamp": "2026-12-28T20:56:06.503Z",
+    "stage": "adaptive",
+    "query_plan": [
+      "6170 028 1100",
+      "61700281100"
+    ],
+    "targets": [
+      "EBAY_DE:DE",
+      "EBAY_NL:NL"
+    ],
+    "attempts": [
+      {
+        "phase": "initial",
+        "queries": [
+          "6170 028 1100"
+        ],
+        "calls": 2,
+        "decision": "NO_LISTING_FOUND",
+        "raw_results": 0
+      },
+      {
+        "phase": "alternatives",
+        "queries": [
+          "61700281100"
+        ],
+        "calls": 2,
+        "decision": "NO_LISTING_FOUND",
+        "raw_results": 0
+      }
+    ],
+    "api_calls_this_attempt": 4,
+    "raw_results": 0,
+    "client_passed": 0,
+    "client_rejected": 0,
+    "evidence_enriched": 0,
+    "evidence_reused": 0,
+    "errors": []
+  }
+}

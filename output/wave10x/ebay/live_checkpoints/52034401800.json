@@ -1,0 +1,133 @@
+{
+  "part_number": "52034401800",
+  "planned_at": "2026-12-28T21:02:10.675Z",
+  "plan": [
+    "52034401800"
+  ],
+  "marketplaces": {
+    "EBAY_DE:DE": {
+      "planned_queries": [
+        {
+          "query": "52034401800",
+          "status": "DONE",
+          "attempts": 1,
+          "last_attempt_at": "2026-12-28T21:02:10.675Z",
+          "completed_at": "2026-12-28T21:02:11.685Z"
+        },
+        {
+          "query": "5203-440-1800",
+          "status": "DONE",
+          "attempts": 1,
+          "last_attempt_at": "2026-12-28T21:02:12.630Z",
+          "completed_at": "2026-12-28T21:02:13.738Z"
+        }
+      ],
+      "answered_queries": [
+        "52034401800",
+        "5203-440-1800"
+      ],
+      "open_queries": 0,
+      "api_calls": 2,
+      "raw_results": 0,
+      "client_passed": 0,
+      "client_rejected": 0,
+      "client_rejection_reasons": {},
+      "rejected_items": [],
+      "items_seen": 0,
+      "errors": [],
+      "last_error": null,
+      "last_attempt_at": "2026-12-28T21:02:12.630Z"
+    },
+    "EBAY_NL:NL": {
+      "planned_queries": [
+        {
+          "query": "52034401800",
+          "status": "DONE",
+          "attempts": 1,
+          "last_attempt_at": "2026-12-28T21:02:11.685Z",
+          "completed_at": "2026-12-28T21:02:12.630Z"
+        },
+        {
+          "query": "5203-440-1800",
+          "status": "DONE",
+          "attempts": 1,
+          "last_attempt_at": "2026-12-28T21:02:13.738Z",
+          "completed_at": "2026-12-28T21:02:14.688Z"
+        }
+      ],
+      "answered_queries": [
+        "52034401800",
+        "5203-440-1800"
+      ],
+      "open_queries": 0,
+      "api_calls": 2,
+      "raw_results": 0,
+      "client_passed": 0,
+      "client_rejected": 0,
+      "client_rejection_reasons": {},
+      "rejected_items": [],
+      "items_seen": 0,
+      "errors": [],
+      "last_error": null,
+      "last_attempt_at": "2026-12-28T21:02:13.738Z"
+    }
+  },
+  "candidates": {
+    "active": [],
+    "review": [],
+    "rejected": []
+  },
+  "complete": true,
+  "decision": "NO_LISTING_FOUND",
+  "mode": "alternatives",
+  "updated_at": "2026-12-28T21:02:14.688Z",
+  "source": "WAVE10X_FRESH_WAVE10V-NO-LISTING",
+  "priority_rank": null,
+  "catalog_name": "Socket",
+  "models": [
+    "USG",
+    "usg"
+  ],
+  "status": "COMPLETED_LIVE",
+  "wave10x_stage": "wave10v-no-listing",
+  "wave10x_live_updated_at": "2026-12-28T21:02:14.688Z",
+  "wave10x_live": {
+    "timestamp": "2026-12-28T21:02:14.688Z",
+    "stage": "wave10v-no-listing",
+    "query_plan": [
+      "52034401800",
+      "5203-440-1800"
+    ],
+    "targets": [
+      "EBAY_DE:DE",
+      "EBAY_NL:NL"
+    ],
+    "attempts": [
+      {
+        "phase": "initial",
+        "queries": [
+          "52034401800"
+        ],
+        "calls": 2,
+        "decision": "NO_LISTING_FOUND",
+        "raw_results": 0
+      },
+      {
+        "phase": "alternatives",
+        "queries": [
+          "5203-440-1800"
+        ],
+        "calls": 2,
+        "decision": "NO_LISTING_FOUND",
+        "raw_results": 0
+      }
+    ],
+    "api_calls_this_attempt": 4,
+    "raw_results": 0,
+    "client_passed": 0,
+    "client_rejected": 0,
+    "evidence_enriched": 0,
+    "evidence_reused": 0,
+    "errors": []
+  }
+}

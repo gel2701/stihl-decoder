@@ -1,0 +1,141 @@
+{
+  "part_number": "90270681830",
+  "planned_at": "2026-12-28T21:03:45.044Z",
+  "plan": [
+    "9027 068 1830"
+  ],
+  "marketplaces": {
+    "EBAY_DE:DE": {
+      "planned_queries": [
+        {
+          "query": "9027 068 1830",
+          "status": "DONE",
+          "attempts": 1,
+          "last_attempt_at": "2026-12-28T21:03:45.044Z",
+          "completed_at": "2026-12-28T21:03:46.102Z"
+        }
+      ],
+      "answered_queries": [
+        "9027 068 1830"
+      ],
+      "open_queries": 0,
+      "api_calls": 1,
+      "raw_results": 3,
+      "client_passed": 3,
+      "client_rejected": 0,
+      "client_rejection_reasons": {},
+      "rejected_items": [],
+      "items_seen": 0,
+      "errors": [],
+      "last_error": null,
+      "last_attempt_at": "2026-12-28T21:03:45.044Z"
+    }
+  },
+  "candidates": {
+    "active": [],
+    "review": [],
+    "rejected": [
+      {
+        "part_number": "90270681830",
+        "marketplace": "EBAY_DE",
+        "vendor": "ALL",
+        "item_id": "v1|206338961706|0",
+        "title": "Temperatursensor für Mazda 3 6 CX-5 Toyota Corolla TOPRAN HANS PRIES 502 912",
+        "mpn": "",
+        "reason": "validation_failed",
+        "primary_reason": "PART_NUMBER_MISMATCH",
+        "reason_codes": [
+          "PART_NUMBER_MISMATCH"
+        ],
+        "match_type": "CONTRADICTORY_MATCH",
+        "status": "REJECTED"
+      },
+      {
+        "part_number": "90270681830",
+        "marketplace": "EBAY_DE",
+        "vendor": "ALL",
+        "item_id": "v1|237282092959|0",
+        "title": "Für TOPRAN HANS PRIES 502 912 TEMP. SENSOR",
+        "mpn": "",
+        "reason": "validation_failed",
+        "primary_reason": "PART_NUMBER_MISMATCH",
+        "reason_codes": [
+          "PART_NUMBER_MISMATCH"
+        ],
+        "match_type": "CONTRADICTORY_MATCH",
+        "status": "REJECTED"
+      },
+      {
+        "part_number": "90270681830",
+        "marketplace": "EBAY_DE",
+        "vendor": "ALL",
+        "item_id": "v1|237054562206|0",
+        "title": "Für TOPRAN HANS PRIES 502 912 TEMP. SENSOR",
+        "mpn": "",
+        "reason": "validation_failed",
+        "primary_reason": "PART_NUMBER_MISMATCH",
+        "reason_codes": [
+          "PART_NUMBER_MISMATCH"
+        ],
+        "match_type": "CONTRADICTORY_MATCH",
+        "status": "REJECTED"
+      }
+    ]
+  },
+  "complete": true,
+  "decision": "REJECT",
+  "mode": "exact",
+  "updated_at": "2026-12-28T21:03:46.102Z",
+  "source": "WAVE10X_FRESH_DE1",
+  "priority_rank": 345,
+  "catalog_name": "Stihl Flat Head Screw M8X25",
+  "models": [
+    "AZ 4000",
+    "MR 345",
+    "MR 385",
+    "MR 4082 0",
+    "MR 4082 1",
+    "MR 4082 2",
+    "MT 545",
+    "MT 580",
+    "MT 585",
+    "MT 740",
+    "MT 745",
+    "MT 780",
+    "MT 785",
+    "MT 795",
+    "RT 4082 0",
+    "RT 4082 1"
+  ],
+  "status": "COMPLETED_LIVE",
+  "wave10x_stage": "de1",
+  "wave10x_live_updated_at": "2026-12-28T21:03:46.102Z",
+  "wave10x_live": {
+    "timestamp": "2026-12-28T21:03:46.102Z",
+    "stage": "de1",
+    "query_plan": [
+      "9027 068 1830"
+    ],
+    "targets": [
+      "EBAY_DE:DE"
+    ],
+    "attempts": [
+      {
+        "phase": "initial",
+        "queries": [
+          "9027 068 1830"
+        ],
+        "calls": 1,
+        "decision": "REJECT",
+        "raw_results": 3
+      }
+    ],
+    "api_calls_this_attempt": 1,
+    "raw_results": 3,
+    "client_passed": 3,
+    "client_rejected": 0,
+    "evidence_enriched": 0,
+    "evidence_reused": 0,
+    "errors": []
+  }
+}

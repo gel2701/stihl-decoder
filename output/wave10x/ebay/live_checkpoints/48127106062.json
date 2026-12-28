@@ -1,0 +1,148 @@
+{
+  "part_number": "48127106062",
+  "planned_at": "2026-12-28T21:02:02.690Z",
+  "plan": [
+    "48127106062"
+  ],
+  "marketplaces": {
+    "EBAY_DE:DE": {
+      "planned_queries": [
+        {
+          "query": "48127106062",
+          "status": "DONE",
+          "attempts": 1,
+          "last_attempt_at": "2026-12-28T21:02:02.690Z",
+          "completed_at": "2026-12-28T21:02:03.726Z"
+        },
+        {
+          "query": "4812-710-6062",
+          "status": "DONE",
+          "attempts": 1,
+          "last_attempt_at": "2026-12-28T21:02:04.620Z",
+          "completed_at": "2026-12-28T21:02:05.759Z"
+        }
+      ],
+      "answered_queries": [
+        "48127106062",
+        "4812-710-6062"
+      ],
+      "open_queries": 0,
+      "api_calls": 2,
+      "raw_results": 1,
+      "client_passed": 1,
+      "client_rejected": 0,
+      "client_rejection_reasons": {},
+      "rejected_items": [],
+      "items_seen": 0,
+      "errors": [],
+      "last_error": null,
+      "last_attempt_at": "2026-12-28T21:02:04.620Z"
+    },
+    "EBAY_NL:NL": {
+      "planned_queries": [
+        {
+          "query": "48127106062",
+          "status": "DONE",
+          "attempts": 1,
+          "last_attempt_at": "2026-12-28T21:02:03.726Z",
+          "completed_at": "2026-12-28T21:02:04.619Z"
+        },
+        {
+          "query": "4812-710-6062",
+          "status": "DONE",
+          "attempts": 1,
+          "last_attempt_at": "2026-12-28T21:02:05.759Z",
+          "completed_at": "2026-12-28T21:02:06.647Z"
+        }
+      ],
+      "answered_queries": [
+        "48127106062",
+        "4812-710-6062"
+      ],
+      "open_queries": 0,
+      "api_calls": 2,
+      "raw_results": 0,
+      "client_passed": 0,
+      "client_rejected": 0,
+      "client_rejection_reasons": {},
+      "rejected_items": [],
+      "items_seen": 0,
+      "errors": [],
+      "last_error": null,
+      "last_attempt_at": "2026-12-28T21:02:05.759Z"
+    }
+  },
+  "candidates": {
+    "active": [],
+    "review": [],
+    "rejected": [
+      {
+        "part_number": "48127106062",
+        "marketplace": "EBAY_DE",
+        "vendor": "ALL",
+        "item_id": "v1|272587970085|0",
+        "title": "4812 6062 Original Stihl Messer Messersatz HSE 71 HSE71 700mm RESTPOSTEN",
+        "mpn": "",
+        "reason": "validation_failed",
+        "primary_reason": "PART_NUMBER_MISMATCH",
+        "reason_codes": [
+          "PART_NUMBER_MISMATCH"
+        ],
+        "match_type": "CONTRADICTORY_MATCH",
+        "status": "REJECTED"
+      }
+    ]
+  },
+  "complete": true,
+  "decision": "REJECT",
+  "mode": "alternatives",
+  "updated_at": "2026-12-28T21:02:06.647Z",
+  "source": "WAVE10X_FRESH_WAVE10V-NO-LISTING",
+  "priority_rank": null,
+  "catalog_name": "Messenset (2 stuks)",
+  "models": [
+    "HSE 71"
+  ],
+  "status": "COMPLETED_LIVE",
+  "wave10x_stage": "wave10v-no-listing",
+  "wave10x_live_updated_at": "2026-12-28T21:02:06.647Z",
+  "wave10x_live": {
+    "timestamp": "2026-12-28T21:02:06.647Z",
+    "stage": "wave10v-no-listing",
+    "query_plan": [
+      "48127106062",
+      "4812-710-6062"
+    ],
+    "targets": [
+      "EBAY_DE:DE",
+      "EBAY_NL:NL"
+    ],
+    "attempts": [
+      {
+        "phase": "initial",
+        "queries": [
+          "48127106062"
+        ],
+        "calls": 2,
+        "decision": "REJECT",
+        "raw_results": 1
+      },
+      {
+        "phase": "alternatives",
+        "queries": [
+          "4812-710-6062"
+        ],
+        "calls": 2,
+        "decision": "REJECT",
+        "raw_results": 1
+      }
+    ],
+    "api_calls_this_attempt": 4,
+    "raw_results": 1,
+    "client_passed": 1,
+    "client_rejected": 0,
+    "evidence_enriched": 0,
+    "evidence_reused": 0,
+    "errors": []
+  }
+}

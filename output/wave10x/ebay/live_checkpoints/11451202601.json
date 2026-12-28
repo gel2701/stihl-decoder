@@ -1,0 +1,133 @@
+{
+  "part_number": "11451202601",
+  "planned_at": "2026-12-28T21:03:20.719Z",
+  "plan": [
+    "11451202601"
+  ],
+  "marketplaces": {
+    "EBAY_DE:DE": {
+      "planned_queries": [
+        {
+          "query": "11451202601",
+          "status": "DONE",
+          "attempts": 1,
+          "last_attempt_at": "2026-12-28T21:03:20.719Z",
+          "completed_at": "2026-12-28T21:03:21.657Z"
+        },
+        {
+          "query": "1145-120-2601",
+          "status": "DONE",
+          "attempts": 1,
+          "last_attempt_at": "2026-12-28T21:03:22.775Z",
+          "completed_at": "2026-12-28T21:03:23.740Z"
+        }
+      ],
+      "answered_queries": [
+        "11451202601",
+        "1145-120-2601"
+      ],
+      "open_queries": 0,
+      "api_calls": 2,
+      "raw_results": 0,
+      "client_passed": 0,
+      "client_rejected": 0,
+      "client_rejection_reasons": {},
+      "rejected_items": [],
+      "items_seen": 0,
+      "errors": [],
+      "last_error": null,
+      "last_attempt_at": "2026-12-28T21:03:22.775Z"
+    },
+    "EBAY_NL:NL": {
+      "planned_queries": [
+        {
+          "query": "11451202601",
+          "status": "DONE",
+          "attempts": 1,
+          "last_attempt_at": "2026-12-28T21:03:21.657Z",
+          "completed_at": "2026-12-28T21:03:22.774Z"
+        },
+        {
+          "query": "1145-120-2601",
+          "status": "DONE",
+          "attempts": 1,
+          "last_attempt_at": "2026-12-28T21:03:23.740Z",
+          "completed_at": "2026-12-28T21:03:24.782Z"
+        }
+      ],
+      "answered_queries": [
+        "11451202601",
+        "1145-120-2601"
+      ],
+      "open_queries": 0,
+      "api_calls": 2,
+      "raw_results": 0,
+      "client_passed": 0,
+      "client_rejected": 0,
+      "client_rejection_reasons": {},
+      "rejected_items": [],
+      "items_seen": 0,
+      "errors": [],
+      "last_error": null,
+      "last_attempt_at": "2026-12-28T21:03:23.740Z"
+    }
+  },
+  "candidates": {
+    "active": [],
+    "review": [],
+    "rejected": []
+  },
+  "complete": true,
+  "decision": "NO_LISTING_FOUND",
+  "mode": "alternatives",
+  "updated_at": "2026-12-28T21:03:24.782Z",
+  "source": "WAVE10X_FRESH_GSC-ALT",
+  "priority_rank": 261,
+  "catalog_name": "Stihl Pump Cover",
+  "models": [
+    "MS 201",
+    "MS 201 TC-M"
+  ],
+  "status": "COMPLETED_LIVE",
+  "wave10x_stage": "gsc-alt",
+  "wave10x_live_updated_at": "2026-12-28T21:03:24.782Z",
+  "wave10x_live": {
+    "timestamp": "2026-12-28T21:03:24.782Z",
+    "stage": "gsc-alt",
+    "query_plan": [
+      "11451202601",
+      "1145-120-2601"
+    ],
+    "targets": [
+      "EBAY_DE:DE",
+      "EBAY_NL:NL"
+    ],
+    "attempts": [
+      {
+        "phase": "initial",
+        "queries": [
+          "11451202601"
+        ],
+        "calls": 2,
+        "decision": "NO_LISTING_FOUND",
+        "raw_results": 0
+      },
+      {
+        "phase": "alternatives",
+        "queries": [
+          "1145-120-2601"
+        ],
+        "calls": 2,
+        "decision": "NO_LISTING_FOUND",
+        "raw_results": 0
+      }
+    ],
+    "api_calls_this_attempt": 4,
+    "raw_results": 0,
+    "client_passed": 0,
+    "client_rejected": 0,
+    "evidence_enriched": 0,
+    "evidence_reused": 0,
+    "errors": []
+  }
+}

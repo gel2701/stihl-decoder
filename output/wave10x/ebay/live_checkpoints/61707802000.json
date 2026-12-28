@@ -1,0 +1,114 @@
+{
+  "part_number": "61707802000",
+  "planned_at": "2026-12-28T21:14:02.370Z",
+  "plan": [
+    "6170 780 2000"
+  ],
+  "marketplaces": {
+    "EBAY_DE:DE": {
+      "planned_queries": [
+        {
+          "query": "6170 780 2000",
+          "status": "DONE",
+          "attempts": 1,
+          "last_attempt_at": "2026-12-28T21:14:02.371Z",
+          "completed_at": "2026-12-28T21:14:03.440Z"
+        }
+      ],
+      "answered_queries": [
+        "6170 780 2000"
+      ],
+      "open_queries": 0,
+      "api_calls": 1,
+      "raw_results": 2,
+      "client_passed": 2,
+      "client_rejected": 0,
+      "client_rejection_reasons": {},
+      "rejected_items": [],
+      "items_seen": 0,
+      "errors": [],
+      "last_error": null,
+      "last_attempt_at": "2026-12-28T21:14:02.371Z"
+    }
+  },
+  "candidates": {
+    "active": [],
+    "review": [],
+    "rejected": [
+      {
+        "part_number": "61707802000",
+        "marketplace": "EBAY_DE",
+        "vendor": "ALL",
+        "item_id": "v1|860158525783|0",
+        "title": "QUERLENKER LENKER RADAUFHÄNGUNG VORNE LINKS NIEDRIGER MEYLE 16-16 050 0079 A",
+        "mpn": "",
+        "reason": "validation_failed",
+        "primary_reason": "PART_NUMBER_MISMATCH",
+        "reason_codes": [
+          "PART_NUMBER_MISMATCH"
+        ],
+        "match_type": "CONTRADICTORY_MATCH",
+        "status": "REJECTED"
+      },
+      {
+        "part_number": "61707802000",
+        "marketplace": "EBAY_DE",
+        "vendor": "ALL",
+        "item_id": "v1|860108491433|0",
+        "title": "16-16 050 0079 QUERLENKER LENKER RADAUFHÄNGUNG VORNE LINKS NIEDRIGER MEYLE NEU",
+        "mpn": "",
+        "reason": "validation_failed",
+        "primary_reason": "PART_NUMBER_MISMATCH",
+        "reason_codes": [
+          "PART_NUMBER_MISMATCH"
+        ],
+        "match_type": "CONTRADICTORY_MATCH",
+        "status": "REJECTED"
+      }
+    ]
+  },
+  "complete": true,
+  "decision": "REJECT",
+  "mode": "exact",
+  "updated_at": "2026-12-28T21:14:03.441Z",
+  "source": "WAVE10X_FRESH_DE1",
+  "priority_rank": 1541,
+  "catalog_name": "Stihl Cover",
+  "models": [
+    "MT 5097 1",
+    "MT 5112 1",
+    "MT 6112 1",
+    "MT 6127 1"
+  ],
+  "status": "COMPLETED_LIVE",
+  "wave10x_stage": "de1",
+  "wave10x_live_updated_at": "2026-12-28T21:14:03.441Z",
+  "wave10x_live": {
+    "timestamp": "2026-12-28T21:14:03.441Z",
+    "stage": "de1",
+    "query_plan": [
+      "6170 780 2000"
+    ],
+    "targets": [
+      "EBAY_DE:DE"
+    ],
+    "attempts": [
+      {
+        "phase": "initial",
+        "queries": [
+          "6170 780 2000"
+        ],
+        "calls": 1,
+        "decision": "REJECT",
+        "raw_results": 2
+      }
+    ],
+    "api_calls_this_attempt": 1,
+    "raw_results": 2,
+    "client_passed": 2,
+    "client_rejected": 0,
+    "evidence_enriched": 0,
+    "evidence_reused": 0,
+    "errors": []
+  }
+}

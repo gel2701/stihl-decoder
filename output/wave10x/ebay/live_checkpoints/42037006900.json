@@ -1,0 +1,116 @@
+{
+  "part_number": "42037006900",
+  "planned_at": "2026-12-28T21:13:02.973Z",
+  "plan": [
+    "4203 700 6900"
+  ],
+  "marketplaces": {
+    "EBAY_DE:DE": {
+      "planned_queries": [
+        {
+          "query": "4203 700 6900",
+          "status": "DONE",
+          "attempts": 1,
+          "last_attempt_at": "2026-12-28T21:13:02.974Z",
+          "completed_at": "2026-12-28T21:13:04.078Z"
+        }
+      ],
+      "answered_queries": [
+        "4203 700 6900"
+      ],
+      "open_queries": 0,
+      "api_calls": 1,
+      "raw_results": 2,
+      "client_passed": 2,
+      "client_rejected": 0,
+      "client_rejection_reasons": {},
+      "rejected_items": [],
+      "items_seen": 0,
+      "errors": [],
+      "last_error": null,
+      "last_attempt_at": "2026-12-28T21:13:02.974Z"
+    }
+  },
+  "candidates": {
+    "active": [],
+    "review": [],
+    "rejected": [
+      {
+        "part_number": "42037006900",
+        "marketplace": "EBAY_DE",
+        "vendor": "ALL",
+        "item_id": "v1|940121771696|0",
+        "title": "STOSSDAMPFER STOßDÄMPFER 2 STÜCK PAAR HINTEN DACO GERMANY 561311 2PCS P NEU",
+        "mpn": "",
+        "reason": "validation_failed",
+        "primary_reason": "PART_NUMBER_MISMATCH",
+        "reason_codes": [
+          "PART_NUMBER_MISMATCH",
+          "BUNDLE_OR_KIT"
+        ],
+        "match_type": "CONTRADICTORY_MATCH",
+        "status": "REJECTED"
+      },
+      {
+        "part_number": "42037006900",
+        "marketplace": "EBAY_DE",
+        "vendor": "ALL",
+        "item_id": "v1|820391330861|0",
+        "title": "STOSSDAMPFER STOßDÄMPFER 2 STÜCK PAAR DACO GERMANY 561311 2PCS P FÜR KIA",
+        "mpn": "",
+        "reason": "validation_failed",
+        "primary_reason": "PART_NUMBER_MISMATCH",
+        "reason_codes": [
+          "PART_NUMBER_MISMATCH",
+          "BUNDLE_OR_KIT"
+        ],
+        "match_type": "CONTRADICTORY_MATCH",
+        "status": "REJECTED"
+      }
+    ]
+  },
+  "complete": true,
+  "decision": "REJECT",
+  "mode": "exact",
+  "updated_at": "2026-12-28T21:13:04.078Z",
+  "source": "WAVE10X_FRESH_DE1",
+  "priority_rank": 1309,
+  "catalog_name": "Stihl Elbow",
+  "models": [
+    "SR 320",
+    "SR 340",
+    "SR 400",
+    "SR 420"
+  ],
+  "status": "COMPLETED_LIVE",
+  "wave10x_stage": "de1",
+  "wave10x_live_updated_at": "2026-12-28T21:13:04.078Z",
+  "wave10x_live": {
+    "timestamp": "2026-12-28T21:13:04.078Z",
+    "stage": "de1",
+    "query_plan": [
+      "4203 700 6900"
+    ],
+    "targets": [
+      "EBAY_DE:DE"
+    ],
+    "attempts": [
+      {
+        "phase": "initial",
+        "queries": [
+          "4203 700 6900"
+        ],
+        "calls": 1,
+        "decision": "REJECT",
+        "raw_results": 2
+      }
+    ],
+    "api_calls_this_attempt": 1,
+    "raw_results": 2,
+    "client_passed": 2,
+    "client_rejected": 0,
+    "evidence_enriched": 0,
+    "evidence_reused": 0,
+    "errors": []
+  }
+}

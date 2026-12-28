@@ -1,0 +1,175 @@
+{
+  "part_number": "42277007105",
+  "planned_at": "2026-12-28T21:01:02.694Z",
+  "plan": [
+    "42277007105"
+  ],
+  "marketplaces": {
+    "EBAY_DE:DE": {
+      "planned_queries": [
+        {
+          "query": "42277007105",
+          "status": "DONE",
+          "attempts": 1,
+          "last_attempt_at": "2026-12-28T21:01:02.695Z",
+          "completed_at": "2026-12-28T21:01:03.686Z"
+        },
+        {
+          "query": "4227-700-7105",
+          "status": "DONE",
+          "attempts": 1,
+          "last_attempt_at": "2026-12-28T21:01:04.593Z",
+          "completed_at": "2026-12-28T21:01:05.749Z"
+        }
+      ],
+      "answered_queries": [
+        "42277007105",
+        "4227-700-7105"
+      ],
+      "open_queries": 0,
+      "api_calls": 2,
+      "raw_results": 0,
+      "client_passed": 0,
+      "client_rejected": 0,
+      "client_rejection_reasons": {},
+      "rejected_items": [],
+      "items_seen": 0,
+      "errors": [],
+      "last_error": null,
+      "last_attempt_at": "2026-12-28T21:01:04.593Z"
+    },
+    "EBAY_NL:NL": {
+      "planned_queries": [
+        {
+          "query": "42277007105",
+          "status": "DONE",
+          "attempts": 1,
+          "last_attempt_at": "2026-12-28T21:01:03.686Z",
+          "completed_at": "2026-12-28T21:01:04.593Z"
+        },
+        {
+          "query": "4227-700-7105",
+          "status": "DONE",
+          "attempts": 1,
+          "last_attempt_at": "2026-12-28T21:01:05.749Z",
+          "completed_at": "2026-12-28T21:01:06.726Z"
+        }
+      ],
+      "answered_queries": [
+        "42277007105",
+        "4227-700-7105"
+      ],
+      "open_queries": 0,
+      "api_calls": 2,
+      "raw_results": 2,
+      "client_passed": 2,
+      "client_rejected": 0,
+      "client_rejection_reasons": {},
+      "rejected_items": [],
+      "items_seen": 0,
+      "errors": [],
+      "last_error": null,
+      "last_attempt_at": "2026-12-28T21:01:05.749Z"
+    }
+  },
+  "candidates": {
+    "active": [],
+    "review": [],
+    "rejected": [
+      {
+        "part_number": "42277007105",
+        "marketplace": "EBAY_NL",
+        "vendor": "ALL",
+        "item_id": "v1|307211239327|0",
+        "title": "NOS OEM STIHL Leaf Blower Hose Clip Clamp SH BG 45 46 55 56 85 86 BGE 61 81 T100",
+        "mpn": "",
+        "reason": "validation_failed",
+        "primary_reason": "PART_NUMBER_MISMATCH",
+        "reason_codes": [
+          "PART_NUMBER_MISMATCH"
+        ],
+        "match_type": "CONTRADICTORY_MATCH",
+        "status": "REJECTED"
+      },
+      {
+        "part_number": "42277007105",
+        "marketplace": "EBAY_NL",
+        "vendor": "ALL",
+        "item_id": "v1|166786601054|0",
+        "title": "NEW OEM STIHL Leaf Blower Hose Clip Clamp SH BG 45 46 55 56 85 86 BGE 61 81 READ",
+        "mpn": "",
+        "reason": "validation_failed",
+        "primary_reason": "PART_NUMBER_MISMATCH",
+        "reason_codes": [
+          "PART_NUMBER_MISMATCH"
+        ],
+        "match_type": "CONTRADICTORY_MATCH",
+        "status": "REJECTED"
+      }
+    ]
+  },
+  "complete": true,
+  "decision": "REJECT",
+  "mode": "alternatives",
+  "updated_at": "2026-12-28T21:01:06.726Z",
+  "source": "WAVE10X_FRESH_WAVE10V-NO-LISTING",
+  "priority_rank": 149,
+  "catalog_name": "Stihl Hose Clip",
+  "models": [
+    "BE 55",
+    "BG 45",
+    "BG 55",
+    "BG 56",
+    "BG 75",
+    "BG 85",
+    "BG 86",
+    "BGE 71",
+    "SH 55",
+    "SH 56",
+    "SH 85",
+    "SH 86",
+    "SHE 71"
+  ],
+  "status": "COMPLETED_LIVE",
+  "wave10x_stage": "wave10v-no-listing",
+  "wave10x_live_updated_at": "2026-12-28T21:01:06.726Z",
+  "wave10x_live": {
+    "timestamp": "2026-12-28T21:01:06.726Z",
+    "stage": "wave10v-no-listing",
+    "query_plan": [
+      "42277007105",
+      "4227-700-7105"
+    ],
+    "targets": [
+      "EBAY_DE:DE",
+      "EBAY_NL:NL"
+    ],
+    "attempts": [
+      {
+        "phase": "initial",
+        "queries": [
+          "42277007105"
+        ],
+        "calls": 2,
+        "decision": "REJECT",
+        "raw_results": 2
+      },
+      {
+        "phase": "alternatives",
+        "queries": [
+          "4227-700-7105"
+        ],
+        "calls": 2,
+        "decision": "REJECT",
+        "raw_results": 2
+      }
+    ],
+    "api_calls_this_attempt": 4,
+    "raw_results": 2,
+    "client_passed": 2,
+    "client_rejected": 0,
+    "evidence_enriched": 0,
+    "evidence_reused": 0,
+    "errors": []
+  }
+}

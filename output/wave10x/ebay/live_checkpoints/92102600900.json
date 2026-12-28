@@ -1,0 +1,127 @@
+{
+  "part_number": "92102600900",
+  "planned_at": "2026-12-28T20:47:50.939Z",
+  "plan": [
+    "9210 260 0900"
+  ],
+  "marketplaces": {
+    "EBAY_DE:DE": {
+      "planned_queries": [
+        {
+          "query": "9210 260 0900",
+          "status": "DONE",
+          "attempts": 1,
+          "last_attempt_at": "2026-12-28T20:47:50.939Z",
+          "completed_at": "2026-12-28T20:47:51.957Z"
+        }
+      ],
+      "answered_queries": [
+        "9210 260 0900"
+      ],
+      "open_queries": 0,
+      "api_calls": 1,
+      "raw_results": 1,
+      "client_passed": 1,
+      "client_rejected": 0,
+      "client_rejection_reasons": {},
+      "rejected_items": [],
+      "items_seen": 0,
+      "errors": [],
+      "last_error": null,
+      "last_attempt_at": "2026-12-28T20:47:50.939Z"
+    }
+  },
+  "candidates": {
+    "active": [],
+    "review": [],
+    "rejected": [
+      {
+        "part_number": "92102600900",
+        "marketplace": "EBAY_DE",
+        "vendor": "ALL",
+        "item_id": "v1|366781213330|0",
+        "title": "Innenraumluftfilter Pollenfilter für FIAT Panda II 500 Ypsilon Ka VEMO",
+        "mpn": "",
+        "reason": "validation_failed",
+        "primary_reason": "PART_NUMBER_MISMATCH",
+        "reason_codes": [
+          "PART_NUMBER_MISMATCH"
+        ],
+        "match_type": "CONTRADICTORY_MATCH",
+        "status": "REJECTED"
+      }
+    ]
+  },
+  "complete": true,
+  "decision": "REJECT",
+  "mode": "exact",
+  "updated_at": "2026-12-28T20:47:51.957Z",
+  "source": "WAVE10X_FRESH_DE1",
+  "priority_rank": 57,
+  "catalog_name": "Stihl Hexagon Nut Din934-M6-8",
+  "models": [
+    "AB 4080",
+    "GB 370",
+    "GE 101",
+    "KGA 770",
+    "MB 756 0",
+    "MR 345",
+    "MR 385",
+    "MR 4082 0",
+    "MR 4082 1",
+    "MR 4082 2",
+    "MT 5097 0",
+    "MT 545",
+    "MT 580",
+    "MT 585",
+    "MT 6112 0",
+    "MT 6127 0",
+    "MT 640",
+    "MT 740",
+    "MT 745",
+    "MT 780",
+    "MT 785",
+    "MT 795",
+    "RE 142",
+    "RE 162",
+    "RT 4082 0",
+    "RT 4082 1",
+    "RT 4097 1",
+    "RT 5097 1",
+    "TE 1000",
+    "TE 600",
+    "TE 700",
+    "VH 550"
+  ],
+  "status": "COMPLETED_LIVE",
+  "wave10x_stage": "de1",
+  "wave10x_live_updated_at": "2026-12-28T20:47:51.957Z",
+  "wave10x_live": {
+    "timestamp": "2026-12-28T20:47:51.957Z",
+    "stage": "de1",
+    "query_plan": [
+      "9210 260 0900"
+    ],
+    "targets": [
+      "EBAY_DE:DE"
+    ],
+    "attempts": [
+      {
+        "phase": "initial",
+        "queries": [
+          "9210 260 0900"
+        ],
+        "calls": 1,
+        "decision": "REJECT",
+        "raw_results": 1
+      }
+    ],
+    "api_calls_this_attempt": 1,
+    "raw_results": 1,
+    "client_passed": 1,
+    "client_rejected": 0,
+    "evidence_enriched": 0,
+    "evidence_reused": 0,
+    "errors": []
+  }
+}

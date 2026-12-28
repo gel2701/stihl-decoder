@@ -1,0 +1,133 @@
+{
+  "part_number": "11451226700",
+  "planned_at": "2026-12-28T21:03:24.783Z",
+  "plan": [
+    "11451226700"
+  ],
+  "marketplaces": {
+    "EBAY_DE:DE": {
+      "planned_queries": [
+        {
+          "query": "11451226700",
+          "status": "DONE",
+          "attempts": 1,
+          "last_attempt_at": "2026-12-28T21:03:24.783Z",
+          "completed_at": "2026-12-28T21:03:25.693Z"
+        },
+        {
+          "query": "1145-122-6700",
+          "status": "DONE",
+          "attempts": 1,
+          "last_attempt_at": "2026-12-28T21:03:26.719Z",
+          "completed_at": "2026-12-28T21:03:27.715Z"
+        }
+      ],
+      "answered_queries": [
+        "11451226700",
+        "1145-122-6700"
+      ],
+      "open_queries": 0,
+      "api_calls": 2,
+      "raw_results": 0,
+      "client_passed": 0,
+      "client_rejected": 0,
+      "client_rejection_reasons": {},
+      "rejected_items": [],
+      "items_seen": 0,
+      "errors": [],
+      "last_error": null,
+      "last_attempt_at": "2026-12-28T21:03:26.719Z"
+    },
+    "EBAY_NL:NL": {
+      "planned_queries": [
+        {
+          "query": "11451226700",
+          "status": "DONE",
+          "attempts": 1,
+          "last_attempt_at": "2026-12-28T21:03:25.693Z",
+          "completed_at": "2026-12-28T21:03:26.718Z"
+        },
+        {
+          "query": "1145-122-6700",
+          "status": "DONE",
+          "attempts": 1,
+          "last_attempt_at": "2026-12-28T21:03:27.715Z",
+          "completed_at": "2026-12-28T21:03:28.678Z"
+        }
+      ],
+      "answered_queries": [
+        "11451226700",
+        "1145-122-6700"
+      ],
+      "open_queries": 0,
+      "api_calls": 2,
+      "raw_results": 0,
+      "client_passed": 0,
+      "client_rejected": 0,
+      "client_rejection_reasons": {},
+      "rejected_items": [],
+      "items_seen": 0,
+      "errors": [],
+      "last_error": null,
+      "last_attempt_at": "2026-12-28T21:03:27.715Z"
+    }
+  },
+  "candidates": {
+    "active": [],
+    "review": [],
+    "rejected": []
+  },
+  "complete": true,
+  "decision": "NO_LISTING_FOUND",
+  "mode": "alternatives",
+  "updated_at": "2026-12-28T21:03:28.678Z",
+  "source": "WAVE10X_FRESH_GSC-ALT",
+  "priority_rank": 263,
+  "catalog_name": "Stihl High Speed Screw",
+  "models": [
+    "MS 201",
+    "MS 201 TC-M"
+  ],
+  "status": "COMPLETED_LIVE",
+  "wave10x_stage": "gsc-alt",
+  "wave10x_live_updated_at": "2026-12-28T21:03:28.678Z",
+  "wave10x_live": {
+    "timestamp": "2026-12-28T21:03:28.678Z",
+    "stage": "gsc-alt",
+    "query_plan": [
+      "11451226700",
+      "1145-122-6700"
+    ],
+    "targets": [
+      "EBAY_DE:DE",
+      "EBAY_NL:NL"
+    ],
+    "attempts": [
+      {
+        "phase": "initial",
+        "queries": [
+          "11451226700"
+        ],
+        "calls": 2,
+        "decision": "NO_LISTING_FOUND",
+        "raw_results": 0
+      },
+      {
+        "phase": "alternatives",
+        "queries": [
+          "1145-122-6700"
+        ],
+        "calls": 2,
+        "decision": "NO_LISTING_FOUND",
+        "raw_results": 0
+      }
+    ],
+    "api_calls_this_attempt": 4,
+    "raw_results": 0,
+    "client_passed": 0,
+    "client_rejected": 0,
+    "evidence_enriched": 0,
+    "evidence_reused": 0,
+    "errors": []
+  }
+}

@@ -1,0 +1,133 @@
+{
+  "part_number": "42411402802",
+  "planned_at": "2026-12-28T21:02:22.697Z",
+  "plan": [
+    "42411402802"
+  ],
+  "marketplaces": {
+    "EBAY_DE:DE": {
+      "planned_queries": [
+        {
+          "query": "42411402802",
+          "status": "DONE",
+          "attempts": 1,
+          "last_attempt_at": "2026-12-28T21:02:22.697Z",
+          "completed_at": "2026-12-28T21:02:23.729Z"
+        },
+        {
+          "query": "4241-140-2802",
+          "status": "DONE",
+          "attempts": 1,
+          "last_attempt_at": "2026-12-28T21:02:24.672Z",
+          "completed_at": "2026-12-28T21:02:25.795Z"
+        }
+      ],
+      "answered_queries": [
+        "42411402802",
+        "4241-140-2802"
+      ],
+      "open_queries": 0,
+      "api_calls": 2,
+      "raw_results": 0,
+      "client_passed": 0,
+      "client_rejected": 0,
+      "client_rejection_reasons": {},
+      "rejected_items": [],
+      "items_seen": 0,
+      "errors": [],
+      "last_error": null,
+      "last_attempt_at": "2026-12-28T21:02:24.672Z"
+    },
+    "EBAY_NL:NL": {
+      "planned_queries": [
+        {
+          "query": "42411402802",
+          "status": "DONE",
+          "attempts": 1,
+          "last_attempt_at": "2026-12-28T21:02:23.729Z",
+          "completed_at": "2026-12-28T21:02:24.672Z"
+        },
+        {
+          "query": "4241-140-2802",
+          "status": "DONE",
+          "attempts": 1,
+          "last_attempt_at": "2026-12-28T21:02:25.795Z",
+          "completed_at": "2026-12-28T21:02:26.768Z"
+        }
+      ],
+      "answered_queries": [
+        "42411402802",
+        "4241-140-2802"
+      ],
+      "open_queries": 0,
+      "api_calls": 2,
+      "raw_results": 0,
+      "client_passed": 0,
+      "client_rejected": 0,
+      "client_rejection_reasons": {},
+      "rejected_items": [],
+      "items_seen": 0,
+      "errors": [],
+      "last_error": null,
+      "last_attempt_at": "2026-12-28T21:02:25.795Z"
+    }
+  },
+  "candidates": {
+    "active": [],
+    "review": [],
+    "rejected": []
+  },
+  "complete": true,
+  "decision": "NO_LISTING_FOUND",
+  "mode": "alternatives",
+  "updated_at": "2026-12-28T21:02:26.768Z",
+  "source": "WAVE10X_FRESH_GSC-ALT",
+  "priority_rank": 77,
+  "catalog_name": "Stihl Filter Housing",
+  "models": [
+    "BG 86",
+    "SH 86"
+  ],
+  "status": "COMPLETED_LIVE",
+  "wave10x_stage": "gsc-alt",
+  "wave10x_live_updated_at": "2026-12-28T21:02:26.768Z",
+  "wave10x_live": {
+    "timestamp": "2026-12-28T21:02:26.768Z",
+    "stage": "gsc-alt",
+    "query_plan": [
+      "42411402802",
+      "4241-140-2802"
+    ],
+    "targets": [
+      "EBAY_DE:DE",
+      "EBAY_NL:NL"
+    ],
+    "attempts": [
+      {
+        "phase": "initial",
+        "queries": [
+          "42411402802"
+        ],
+        "calls": 2,
+        "decision": "NO_LISTING_FOUND",
+        "raw_results": 0
+      },
+      {
+        "phase": "alternatives",
+        "queries": [
+          "4241-140-2802"
+        ],
+        "calls": 2,
+        "decision": "NO_LISTING_FOUND",
+        "raw_results": 0
+      }
+    ],
+    "api_calls_this_attempt": 4,
+    "raw_results": 0,
+    "client_passed": 0,
+    "client_rejected": 0,
+    "evidence_enriched": 0,
+    "evidence_reused": 0,
+    "errors": []
+  }
+}

@@ -1,0 +1,208 @@
+{
+  "part_number": "00007918400",
+  "planned_at": "2026-12-28T21:02:46.693Z",
+  "plan": [
+    "00007918400"
+  ],
+  "marketplaces": {
+    "EBAY_DE:DE": {
+      "planned_queries": [
+        {
+          "query": "00007918400",
+          "status": "DONE",
+          "attempts": 1,
+          "last_attempt_at": "2026-12-28T21:02:46.693Z",
+          "completed_at": "2026-12-28T21:02:47.794Z"
+        },
+        {
+          "query": "0000-791-8400",
+          "status": "DONE",
+          "attempts": 1,
+          "last_attempt_at": "2026-12-28T21:02:48.638Z",
+          "completed_at": "2026-12-28T21:02:49.813Z"
+        }
+      ],
+      "answered_queries": [
+        "00007918400",
+        "0000-791-8400"
+      ],
+      "open_queries": 0,
+      "api_calls": 2,
+      "raw_results": 2,
+      "client_passed": 2,
+      "client_rejected": 0,
+      "client_rejection_reasons": {},
+      "rejected_items": [],
+      "items_seen": 0,
+      "errors": [],
+      "last_error": null,
+      "last_attempt_at": "2026-12-28T21:02:48.638Z"
+    },
+    "EBAY_NL:NL": {
+      "planned_queries": [
+        {
+          "query": "00007918400",
+          "status": "DONE",
+          "attempts": 1,
+          "last_attempt_at": "2026-12-28T21:02:47.794Z",
+          "completed_at": "2026-12-28T21:02:48.638Z"
+        },
+        {
+          "query": "0000-791-8400",
+          "status": "DONE",
+          "attempts": 1,
+          "last_attempt_at": "2026-12-28T21:02:49.813Z",
+          "completed_at": "2026-12-28T21:02:50.649Z"
+        }
+      ],
+      "answered_queries": [
+        "00007918400",
+        "0000-791-8400"
+      ],
+      "open_queries": 0,
+      "api_calls": 2,
+      "raw_results": 3,
+      "client_passed": 3,
+      "client_rejected": 0,
+      "client_rejection_reasons": {},
+      "rejected_items": [],
+      "items_seen": 0,
+      "errors": [],
+      "last_error": null,
+      "last_attempt_at": "2026-12-28T21:02:49.813Z"
+    }
+  },
+  "candidates": {
+    "active": [],
+    "review": [],
+    "rejected": [
+      {
+        "part_number": "00007918400",
+        "marketplace": "EBAY_DE",
+        "vendor": "ALL",
+        "item_id": "v1|256162438777|0",
+        "title": "8400 Stihl 2x Ring für Fangsack BGE BG SHE SH 45 46 55 56 65 71 72 75 81 85 86",
+        "mpn": "",
+        "reason": "validation_failed",
+        "primary_reason": "PART_NUMBER_MISMATCH",
+        "reason_codes": [
+          "PART_NUMBER_MISMATCH"
+        ],
+        "match_type": "CONTRADICTORY_MATCH",
+        "status": "REJECTED"
+      },
+      {
+        "part_number": "00007918400",
+        "marketplace": "EBAY_DE",
+        "vendor": "ALL",
+        "item_id": "v1|273695959026|0",
+        "title": "8400 Stihl 2x Ring für Fangsack BGE BG SHE SH 45 46 55 56 65 71 72 75 81 85 86",
+        "mpn": "",
+        "reason": "validation_failed",
+        "primary_reason": "PART_NUMBER_MISMATCH",
+        "reason_codes": [
+          "PART_NUMBER_MISMATCH"
+        ],
+        "match_type": "CONTRADICTORY_MATCH",
+        "status": "REJECTED"
+      },
+      {
+        "part_number": "00007918400",
+        "marketplace": "EBAY_NL",
+        "vendor": "ALL",
+        "item_id": "v1|256162438777|0",
+        "title": "8400 Stihl 2x Ring für Fangsack BGE BG SHE SH 45 46 55 56 65 71 72 75 81 85 86",
+        "mpn": "",
+        "reason": "validation_failed",
+        "primary_reason": "PART_NUMBER_MISMATCH",
+        "reason_codes": [
+          "PART_NUMBER_MISMATCH"
+        ],
+        "match_type": "CONTRADICTORY_MATCH",
+        "status": "REJECTED"
+      },
+      {
+        "part_number": "00007918400",
+        "marketplace": "EBAY_NL",
+        "vendor": "ALL",
+        "item_id": "v1|227482794302|0",
+        "title": "Stihl Ring 2-Pack 0000 791 8400 OEM",
+        "mpn": "",
+        "reason": "validation_failed",
+        "primary_reason": "BUNDLE_OR_KIT",
+        "reason_codes": [
+          "BUNDLE_OR_KIT"
+        ],
+        "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+        "status": "REJECTED"
+      },
+      {
+        "part_number": "00007918400",
+        "marketplace": "EBAY_NL",
+        "vendor": "ALL",
+        "item_id": "v1|116227928088|0",
+        "title": "STIHL RING 2 Pack 0000 791 8400 (S33)",
+        "mpn": "",
+        "reason": "validation_failed",
+        "primary_reason": "BUNDLE_OR_KIT",
+        "reason_codes": [
+          "BUNDLE_OR_KIT"
+        ],
+        "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+        "status": "REJECTED"
+      }
+    ]
+  },
+  "complete": true,
+  "decision": "REJECT",
+  "mode": "alternatives",
+  "updated_at": "2026-12-28T21:02:50.649Z",
+  "source": "WAVE10X_FRESH_GSC-ALT",
+  "priority_rank": 161,
+  "catalog_name": "Stihl Ring",
+  "models": [
+    "BG 86"
+  ],
+  "status": "COMPLETED_LIVE",
+  "wave10x_stage": "gsc-alt",
+  "wave10x_live_updated_at": "2026-12-28T21:02:50.649Z",
+  "wave10x_live": {
+    "timestamp": "2026-12-28T21:02:50.649Z",
+    "stage": "gsc-alt",
+    "query_plan": [
+      "00007918400",
+      "0000-791-8400"
+    ],
+    "targets": [
+      "EBAY_DE:DE",
+      "EBAY_NL:NL"
+    ],
+    "attempts": [
+      {
+        "phase": "initial",
+        "queries": [
+          "00007918400"
+        ],
+        "calls": 2,
+        "decision": "REJECT",
+        "raw_results": 3
+      },
+      {
+        "phase": "alternatives",
+        "queries": [
+          "0000-791-8400"
+        ],
+        "calls": 2,
+        "decision": "REJECT",
+        "raw_results": 5
+      }
+    ],
+    "api_calls_this_attempt": 4,
+    "raw_results": 5,
+    "client_passed": 5,
+    "client_rejected": 0,
+    "evidence_enriched": 0,
+    "evidence_reused": 0,
+    "errors": []
+  }
+}

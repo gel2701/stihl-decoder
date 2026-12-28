@@ -1,0 +1,135 @@
+{
+  "part_number": "11291213301",
+  "planned_at": "2026-12-28T20:59:50.674Z",
+  "plan": [
+    "11291213301"
+  ],
+  "marketplaces": {
+    "EBAY_DE:DE": {
+      "planned_queries": [
+        {
+          "query": "11291213301",
+          "status": "DONE",
+          "attempts": 1,
+          "last_attempt_at": "2026-12-28T20:59:50.674Z",
+          "completed_at": "2026-12-28T20:59:51.683Z"
+        },
+        {
+          "query": "1129-121-3301",
+          "status": "DONE",
+          "attempts": 1,
+          "last_attempt_at": "2026-12-28T20:59:52.609Z",
+          "completed_at": "2026-12-28T20:59:53.749Z"
+        }
+      ],
+      "answered_queries": [
+        "11291213301",
+        "1129-121-3301"
+      ],
+      "open_queries": 0,
+      "api_calls": 2,
+      "raw_results": 0,
+      "client_passed": 0,
+      "client_rejected": 0,
+      "client_rejection_reasons": {},
+      "rejected_items": [],
+      "items_seen": 0,
+      "errors": [],
+      "last_error": null,
+      "last_attempt_at": "2026-12-28T20:59:52.609Z"
+    },
+    "EBAY_NL:NL": {
+      "planned_queries": [
+        {
+          "query": "11291213301",
+          "status": "DONE",
+          "attempts": 1,
+          "last_attempt_at": "2026-12-28T20:59:51.683Z",
+          "completed_at": "2026-12-28T20:59:52.609Z"
+        },
+        {
+          "query": "1129-121-3301",
+          "status": "DONE",
+          "attempts": 1,
+          "last_attempt_at": "2026-12-28T20:59:53.749Z",
+          "completed_at": "2026-12-28T20:59:54.680Z"
+        }
+      ],
+      "answered_queries": [
+        "11291213301",
+        "1129-121-3301"
+      ],
+      "open_queries": 0,
+      "api_calls": 2,
+      "raw_results": 0,
+      "client_passed": 0,
+      "client_rejected": 0,
+      "client_rejection_reasons": {},
+      "rejected_items": [],
+      "items_seen": 0,
+      "errors": [],
+      "last_error": null,
+      "last_attempt_at": "2026-12-28T20:59:53.749Z"
+    }
+  },
+  "candidates": {
+    "active": [],
+    "review": [],
+    "rejected": []
+  },
+  "complete": true,
+  "decision": "NO_LISTING_FOUND",
+  "mode": "alternatives",
+  "updated_at": "2026-12-28T20:59:54.680Z",
+  "source": "WAVE10X_FRESH_WAVE10V-NO-LISTING",
+  "priority_rank": 80,
+  "catalog_name": "Stihl Throttle Shutter",
+  "models": [
+    "MC 200",
+    "MS 200",
+    "MS 200 / 020 T",
+    "MS 200 T"
+  ],
+  "status": "COMPLETED_LIVE",
+  "wave10x_stage": "wave10v-no-listing",
+  "wave10x_live_updated_at": "2026-12-28T20:59:54.680Z",
+  "wave10x_live": {
+    "timestamp": "2026-12-28T20:59:54.680Z",
+    "stage": "wave10v-no-listing",
+    "query_plan": [
+      "11291213301",
+      "1129-121-3301"
+    ],
+    "targets": [
+      "EBAY_DE:DE",
+      "EBAY_NL:NL"
+    ],
+    "attempts": [
+      {
+        "phase": "initial",
+        "queries": [
+          "11291213301"
+        ],
+        "calls": 2,
+        "decision": "NO_LISTING_FOUND",
+        "raw_results": 0
+      },
+      {
+        "phase": "alternatives",
+        "queries": [
+          "1129-121-3301"
+        ],
+        "calls": 2,
+        "decision": "NO_LISTING_FOUND",
+        "raw_results": 0
+      }
+    ],
+    "api_calls_this_attempt": 4,
+    "raw_results": 0,
+    "client_passed": 0,
+    "client_rejected": 0,
+    "evidence_enriched": 0,
+    "evidence_reused": 0,
+    "errors": []
+  }
+}

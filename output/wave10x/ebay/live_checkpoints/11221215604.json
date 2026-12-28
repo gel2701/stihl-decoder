@@ -1,0 +1,137 @@
+{
+  "part_number": "11221215604",
+  "planned_at": "2026-12-28T20:59:54.681Z",
+  "plan": [
+    "11221215604"
+  ],
+  "marketplaces": {
+    "EBAY_DE:DE": {
+      "planned_queries": [
+        {
+          "query": "11221215604",
+          "status": "DONE",
+          "attempts": 1,
+          "last_attempt_at": "2026-12-28T20:59:54.681Z",
+          "completed_at": "2026-12-28T20:59:55.654Z"
+        },
+        {
+          "query": "1122-121-5604",
+          "status": "DONE",
+          "attempts": 1,
+          "last_attempt_at": "2026-12-28T20:59:56.620Z",
+          "completed_at": "2026-12-28T20:59:57.784Z"
+        }
+      ],
+      "answered_queries": [
+        "11221215604",
+        "1122-121-5604"
+      ],
+      "open_queries": 0,
+      "api_calls": 2,
+      "raw_results": 0,
+      "client_passed": 0,
+      "client_rejected": 0,
+      "client_rejection_reasons": {},
+      "rejected_items": [],
+      "items_seen": 0,
+      "errors": [],
+      "last_error": null,
+      "last_attempt_at": "2026-12-28T20:59:56.620Z"
+    },
+    "EBAY_NL:NL": {
+      "planned_queries": [
+        {
+          "query": "11221215604",
+          "status": "DONE",
+          "attempts": 1,
+          "last_attempt_at": "2026-12-28T20:59:55.654Z",
+          "completed_at": "2026-12-28T20:59:56.620Z"
+        },
+        {
+          "query": "1122-121-5604",
+          "status": "DONE",
+          "attempts": 1,
+          "last_attempt_at": "2026-12-28T20:59:57.784Z",
+          "completed_at": "2026-12-28T20:59:58.685Z"
+        }
+      ],
+      "answered_queries": [
+        "11221215604",
+        "1122-121-5604"
+      ],
+      "open_queries": 0,
+      "api_calls": 2,
+      "raw_results": 0,
+      "client_passed": 0,
+      "client_rejected": 0,
+      "client_rejection_reasons": {},
+      "rejected_items": [],
+      "items_seen": 0,
+      "errors": [],
+      "last_error": null,
+      "last_attempt_at": "2026-12-28T20:59:57.784Z"
+    }
+  },
+  "candidates": {
+    "active": [],
+    "review": [],
+    "rejected": []
+  },
+  "complete": true,
+  "decision": "NO_LISTING_FOUND",
+  "mode": "alternatives",
+  "updated_at": "2026-12-28T20:59:58.685Z",
+  "source": "WAVE10X_FRESH_WAVE10V-NO-LISTING",
+  "priority_rank": 89,
+  "catalog_name": "Stihl Fixed Jet 0.64",
+  "models": [
+    "044",
+    "066",
+    "MS 440",
+    "MS 441",
+    "MS 461",
+    "MS 660"
+  ],
+  "status": "COMPLETED_LIVE",
+  "wave10x_stage": "wave10v-no-listing",
+  "wave10x_live_updated_at": "2026-12-28T20:59:58.685Z",
+  "wave10x_live": {
+    "timestamp": "2026-12-28T20:59:58.685Z",
+    "stage": "wave10v-no-listing",
+    "query_plan": [
+      "11221215604",
+      "1122-121-5604"
+    ],
+    "targets": [
+      "EBAY_DE:DE",
+      "EBAY_NL:NL"
+    ],
+    "attempts": [
+      {
+        "phase": "initial",
+        "queries": [
+          "11221215604"
+        ],
+        "calls": 2,
+        "decision": "NO_LISTING_FOUND",
+        "raw_results": 0
+      },
+      {
+        "phase": "alternatives",
+        "queries": [
+          "1122-121-5604"
+        ],
+        "calls": 2,
+        "decision": "NO_LISTING_FOUND",
+        "raw_results": 0
+      }
+    ],
+    "api_calls_this_attempt": 4,
+    "raw_results": 0,
+    "client_passed": 0,
+    "client_rejected": 0,
+    "evidence_enriched": 0,
+    "evidence_reused": 0,
+    "errors": []
+  }
+}

@@ -1,0 +1,112 @@
+{
+  "part_number": "42307107101",
+  "planned_at": "2026-12-28T21:19:10.841Z",
+  "plan": [
+    "4230 710 7101"
+  ],
+  "marketplaces": {
+    "EBAY_DE:DE": {
+      "planned_queries": [
+        {
+          "query": "4230 710 7101",
+          "status": "DONE",
+          "attempts": 1,
+          "last_attempt_at": "2026-12-28T21:19:10.842Z",
+          "completed_at": "2026-12-28T21:19:11.762Z"
+        }
+      ],
+      "answered_queries": [
+        "4230 710 7101"
+      ],
+      "open_queries": 0,
+      "api_calls": 1,
+      "raw_results": 2,
+      "client_passed": 2,
+      "client_rejected": 0,
+      "client_rejection_reasons": {},
+      "rejected_items": [],
+      "items_seen": 0,
+      "errors": [],
+      "last_error": null,
+      "last_attempt_at": "2026-12-28T21:19:10.842Z"
+    }
+  },
+  "candidates": {
+    "active": [],
+    "review": [],
+    "rejected": [
+      {
+        "part_number": "42307107101",
+        "marketplace": "EBAY_DE",
+        "vendor": "ALL",
+        "item_id": "v1|374488810966|0",
+        "title": "ORIGINAL ZANUSSI ZDC37100W & ZDC37200W ZDC5377W ANTRIEBSRIEMEN WÄSCHETROCKNER 125828810",
+        "mpn": "",
+        "reason": "validation_failed",
+        "primary_reason": "PART_NUMBER_MISMATCH",
+        "reason_codes": [
+          "PART_NUMBER_MISMATCH"
+        ],
+        "match_type": "CONTRADICTORY_MATCH",
+        "status": "REJECTED"
+      },
+      {
+        "part_number": "42307107101",
+        "marketplace": "EBAY_DE",
+        "vendor": "ALL",
+        "item_id": "v1|374955570320|0",
+        "title": "ZANUSSI & ELECTROLUX ANTRIEBSRIEMEN FÜR WÄSCHETROCKNER GRÖSSE 1975 H7 EQUIV 1258287",
+        "mpn": "",
+        "reason": "validation_failed",
+        "primary_reason": "PART_NUMBER_MISMATCH",
+        "reason_codes": [
+          "PART_NUMBER_MISMATCH"
+        ],
+        "match_type": "CONTRADICTORY_MATCH",
+        "status": "REJECTED"
+      }
+    ]
+  },
+  "complete": true,
+  "decision": "REJECT",
+  "mode": "exact",
+  "updated_at": "2026-12-28T21:19:11.762Z",
+  "source": "WAVE10X_FRESH_DE1",
+  "priority_rank": 2757,
+  "catalog_name": "Stihl Drive Tube",
+  "models": [
+    "FH 75",
+    "HL 75"
+  ],
+  "status": "COMPLETED_LIVE",
+  "wave10x_stage": "de1",
+  "wave10x_live_updated_at": "2026-12-28T21:19:11.762Z",
+  "wave10x_live": {
+    "timestamp": "2026-12-28T21:19:11.762Z",
+    "stage": "de1",
+    "query_plan": [
+      "4230 710 7101"
+    ],
+    "targets": [
+      "EBAY_DE:DE"
+    ],
+    "attempts": [
+      {
+        "phase": "initial",
+        "queries": [
+          "4230 710 7101"
+        ],
+        "calls": 1,
+        "decision": "REJECT",
+        "raw_results": 2
+      }
+    ],
+    "api_calls_this_attempt": 1,
+    "raw_results": 2,
+    "client_passed": 2,
+    "client_rejected": 0,
+    "evidence_enriched": 0,
+    "evidence_reused": 0,
+    "errors": []
+  }
+}

@@ -1,0 +1,185 @@
+{
+  "part_number": "49005030201",
+  "planned_at": "2026-12-28T20:57:08.445Z",
+  "plan": [
+    "4900 503 0201"
+  ],
+  "marketplaces": {
+    "EBAY_DE:DE": {
+      "planned_queries": [
+        {
+          "query": "4900 503 0201",
+          "status": "DONE",
+          "attempts": 1,
+          "last_attempt_at": "2026-12-28T20:57:08.445Z",
+          "completed_at": "2026-12-28T20:57:09.544Z"
+        },
+        {
+          "query": "49005030201",
+          "status": "DONE",
+          "attempts": 1,
+          "last_attempt_at": "2026-12-28T20:57:10.537Z",
+          "completed_at": "2026-12-28T20:57:11.509Z"
+        }
+      ],
+      "answered_queries": [
+        "4900 503 0201",
+        "49005030201"
+      ],
+      "open_queries": 0,
+      "api_calls": 2,
+      "raw_results": 0,
+      "client_passed": 0,
+      "client_rejected": 0,
+      "client_rejection_reasons": {},
+      "rejected_items": [],
+      "items_seen": 0,
+      "errors": [],
+      "last_error": null,
+      "last_attempt_at": "2026-12-28T20:57:10.537Z"
+    },
+    "EBAY_NL:NL": {
+      "planned_queries": [
+        {
+          "query": "4900 503 0201",
+          "status": "DONE",
+          "attempts": 1,
+          "last_attempt_at": "2026-12-28T20:57:09.544Z",
+          "completed_at": "2026-12-28T20:57:10.537Z"
+        },
+        {
+          "query": "49005030201",
+          "status": "DONE",
+          "attempts": 1,
+          "last_attempt_at": "2026-12-28T20:57:11.509Z",
+          "completed_at": "2026-12-28T20:57:12.400Z"
+        }
+      ],
+      "answered_queries": [
+        "4900 503 0201",
+        "49005030201"
+      ],
+      "open_queries": 0,
+      "api_calls": 2,
+      "raw_results": 2,
+      "client_passed": 2,
+      "client_rejected": 0,
+      "client_rejection_reasons": {},
+      "rejected_items": [],
+      "items_seen": 0,
+      "errors": [],
+      "last_error": null,
+      "last_attempt_at": "2026-12-28T20:57:11.509Z"
+    }
+  },
+  "candidates": {
+    "active": [],
+    "review": [],
+    "rejected": [
+      {
+        "part_number": "49005030201",
+        "marketplace": "EBAY_NL",
+        "vendor": "ALL",
+        "item_id": "v1|327477374177|0",
+        "title": "2x Fits KNECHT OC 115 Oil Filter  ⭐UK Stock⭐",
+        "mpn": "",
+        "reason": "validation_failed",
+        "primary_reason": "PART_NUMBER_MISMATCH",
+        "reason_codes": [
+          "PART_NUMBER_MISMATCH"
+        ],
+        "match_type": "CONTRADICTORY_MATCH",
+        "status": "REJECTED"
+      },
+      {
+        "part_number": "49005030201",
+        "marketplace": "EBAY_NL",
+        "vendor": "ALL",
+        "item_id": "v1|336830567107|0",
+        "title": "✅Fits KNECHT OC 115 Oil Filter  ⭐UK Seller⭐",
+        "mpn": "",
+        "reason": "validation_failed",
+        "primary_reason": "PART_NUMBER_MISMATCH",
+        "reason_codes": [
+          "PART_NUMBER_MISMATCH"
+        ],
+        "match_type": "CONTRADICTORY_MATCH",
+        "status": "REJECTED"
+      }
+    ]
+  },
+  "complete": true,
+  "decision": "REJECT",
+  "mode": "alternatives",
+  "updated_at": "2026-12-28T20:57:12.400Z",
+  "source": "WAVE10X_FRESH_ADAPTIVE",
+  "priority_rank": 140,
+  "catalog_name": "Stihl Union Nut",
+  "models": [
+    "RE 100",
+    "RE 107",
+    "RE 108",
+    "RE 109",
+    "RE 110",
+    "RE 116",
+    "RE 117",
+    "RE 118",
+    "RE 119",
+    "RE 120",
+    "RE 126",
+    "RE 127",
+    "RE 128",
+    "RE 129",
+    "RE 130",
+    "RE 141",
+    "RE 142",
+    "RE 143",
+    "RE 161",
+    "RE 162",
+    "RE 88",
+    "RE 90",
+    "RE 98"
+  ],
+  "status": "COMPLETED_LIVE",
+  "wave10x_stage": "adaptive",
+  "wave10x_live_updated_at": "2026-12-28T20:57:12.400Z",
+  "wave10x_live": {
+    "timestamp": "2026-12-28T20:57:12.400Z",
+    "stage": "adaptive",
+    "query_plan": [
+      "4900 503 0201",
+      "49005030201"
+    ],
+    "targets": [
+      "EBAY_DE:DE",
+      "EBAY_NL:NL"
+    ],
+    "attempts": [
+      {
+        "phase": "initial",
+        "queries": [
+          "4900 503 0201"
+        ],
+        "calls": 2,
+        "decision": "REJECT",
+        "raw_results": 2
+      },
+      {
+        "phase": "alternatives",
+        "queries": [
+          "49005030201"
+        ],
+        "calls": 2,
+        "decision": "REJECT",
+        "raw_results": 2
+      }
+    ],
+    "api_calls_this_attempt": 4,
+    "raw_results": 2,
+    "client_passed": 2,
+    "client_rejected": 0,
+    "evidence_enriched": 0,
+    "evidence_reused": 0,
+    "errors": []
+  }
+}

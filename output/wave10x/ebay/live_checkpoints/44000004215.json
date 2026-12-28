@@ -1,0 +1,113 @@
+{
+  "part_number": "44000004215",
+  "planned_at": "2026-12-28T21:19:41.593Z",
+  "plan": [
+    "4400 000 4215"
+  ],
+  "marketplaces": {
+    "EBAY_DE:DE": {
+      "planned_queries": [
+        {
+          "query": "4400 000 4215",
+          "status": "DONE",
+          "attempts": 1,
+          "last_attempt_at": "2026-12-28T21:19:41.593Z",
+          "completed_at": "2026-12-28T21:19:42.692Z"
+        }
+      ],
+      "answered_queries": [
+        "4400 000 4215"
+      ],
+      "open_queries": 0,
+      "api_calls": 1,
+      "raw_results": 2,
+      "client_passed": 2,
+      "client_rejected": 0,
+      "client_rejection_reasons": {},
+      "rejected_items": [],
+      "items_seen": 0,
+      "errors": [],
+      "last_error": null,
+      "last_attempt_at": "2026-12-28T21:19:41.593Z"
+    }
+  },
+  "candidates": {
+    "active": [],
+    "review": [],
+    "rejected": [
+      {
+        "part_number": "44000004215",
+        "marketplace": "EBAY_DE",
+        "vendor": "ALL",
+        "item_id": "v1|257138058559|0",
+        "title": "Set Beläge Schuhe Bremsbeläge Vorne für Ssangyong Rexton SPORTS ( Qk )",
+        "mpn": "",
+        "reason": "validation_failed",
+        "primary_reason": "PART_NUMBER_MISMATCH",
+        "reason_codes": [
+          "PART_NUMBER_MISMATCH",
+          "BUNDLE_OR_KIT"
+        ],
+        "match_type": "CONTRADICTORY_MATCH",
+        "status": "REJECTED"
+      },
+      {
+        "part_number": "44000004215",
+        "marketplace": "EBAY_DE",
+        "vendor": "ALL",
+        "item_id": "v1|146865147302|0",
+        "title": "BREMSBELAGSATZ SCHEIBENBREMSE ADBP420144 FÜR MERCEDES-BENZ GLC M274.920 2.0L ",
+        "mpn": "",
+        "reason": "validation_failed",
+        "primary_reason": "PART_NUMBER_MISMATCH",
+        "reason_codes": [
+          "PART_NUMBER_MISMATCH"
+        ],
+        "match_type": "CONTRADICTORY_MATCH",
+        "status": "REJECTED"
+      }
+    ]
+  },
+  "complete": true,
+  "decision": "REJECT",
+  "mode": "exact",
+  "updated_at": "2026-12-28T21:19:42.693Z",
+  "source": "WAVE10X_FRESH_DE1",
+  "priority_rank": 2877,
+  "catalog_name": "Stihl 44000004215 150 mm x 700 mm Earth Auger for BT 360",
+  "models": [
+    "BT 308",
+    "BT 360"
+  ],
+  "status": "COMPLETED_LIVE",
+  "wave10x_stage": "de1",
+  "wave10x_live_updated_at": "2026-12-28T21:19:42.693Z",
+  "wave10x_live": {
+    "timestamp": "2026-12-28T21:19:42.693Z",
+    "stage": "de1",
+    "query_plan": [
+      "4400 000 4215"
+    ],
+    "targets": [
+      "EBAY_DE:DE"
+    ],
+    "attempts": [
+      {
+        "phase": "initial",
+        "queries": [
+          "4400 000 4215"
+        ],
+        "calls": 1,
+        "decision": "REJECT",
+        "raw_results": 2
+      }
+    ],
+    "api_calls_this_attempt": 1,
+    "raw_results": 2,
+    "client_passed": 2,
+    "client_rejected": 0,
+    "evidence_enriched": 0,
+    "evidence_reused": 0,
+    "errors": []
+  }
+}

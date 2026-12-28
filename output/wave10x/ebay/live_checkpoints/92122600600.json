@@ -1,0 +1,159 @@
+{
+  "part_number": "92122600600",
+  "planned_at": "2026-12-28T20:56:10.420Z",
+  "plan": [
+    "9212 260 0600"
+  ],
+  "marketplaces": {
+    "EBAY_DE:DE": {
+      "planned_queries": [
+        {
+          "query": "9212 260 0600",
+          "status": "DONE",
+          "attempts": 1,
+          "last_attempt_at": "2026-12-28T20:56:10.420Z",
+          "completed_at": "2026-12-28T20:56:11.572Z"
+        },
+        {
+          "query": "92122600600",
+          "status": "DONE",
+          "attempts": 1,
+          "last_attempt_at": "2026-12-28T20:56:12.463Z",
+          "completed_at": "2026-12-28T20:56:13.514Z"
+        }
+      ],
+      "answered_queries": [
+        "9212 260 0600",
+        "92122600600"
+      ],
+      "open_queries": 0,
+      "api_calls": 2,
+      "raw_results": 0,
+      "client_passed": 0,
+      "client_rejected": 0,
+      "client_rejection_reasons": {},
+      "rejected_items": [],
+      "items_seen": 0,
+      "errors": [],
+      "last_error": null,
+      "last_attempt_at": "2026-12-28T20:56:12.463Z"
+    },
+    "EBAY_NL:NL": {
+      "planned_queries": [
+        {
+          "query": "9212 260 0600",
+          "status": "DONE",
+          "attempts": 1,
+          "last_attempt_at": "2026-12-28T20:56:11.572Z",
+          "completed_at": "2026-12-28T20:56:12.462Z"
+        },
+        {
+          "query": "92122600600",
+          "status": "DONE",
+          "attempts": 1,
+          "last_attempt_at": "2026-12-28T20:56:13.514Z",
+          "completed_at": "2026-12-28T20:56:14.439Z"
+        }
+      ],
+      "answered_queries": [
+        "9212 260 0600",
+        "92122600600"
+      ],
+      "open_queries": 0,
+      "api_calls": 2,
+      "raw_results": 0,
+      "client_passed": 0,
+      "client_rejected": 0,
+      "client_rejection_reasons": {},
+      "rejected_items": [],
+      "items_seen": 0,
+      "errors": [],
+      "last_error": null,
+      "last_attempt_at": "2026-12-28T20:56:13.514Z"
+    }
+  },
+  "candidates": {
+    "active": [],
+    "review": [],
+    "rejected": []
+  },
+  "complete": true,
+  "decision": "NO_LISTING_FOUND",
+  "mode": "alternatives",
+  "updated_at": "2026-12-28T20:56:14.439Z",
+  "source": "WAVE10X_FRESH_ADAPTIVE",
+  "priority_rank": 72,
+  "catalog_name": "Stihl Hexagon Nut M4",
+  "models": [
+    "GB 350",
+    "GE 110",
+    "GE 210",
+    "GE 220",
+    "GE 230",
+    "MB 650 0",
+    "MB 655 0",
+    "MB 655 1",
+    "MB 750 0",
+    "MB 755 0",
+    "MT 4097 1",
+    "MT 4112 1",
+    "MT 5097 0",
+    "MT 5097 1",
+    "MT 5112 1",
+    "MT 6112 0",
+    "MT 6127 0",
+    "MT 640",
+    "MT 680",
+    "MT 780",
+    "RMA 765 0",
+    "RT 4097 0",
+    "RT 4097 1",
+    "RT 4112 0",
+    "RT 5097 0",
+    "RT 5097 1",
+    "RT 5112 0",
+    "RT 5112 1"
+  ],
+  "status": "COMPLETED_LIVE",
+  "wave10x_stage": "adaptive",
+  "wave10x_live_updated_at": "2026-12-28T20:56:14.440Z",
+  "wave10x_live": {
+    "timestamp": "2026-12-28T20:56:14.440Z",
+    "stage": "adaptive",
+    "query_plan": [
+      "9212 260 0600",
+      "92122600600"
+    ],
+    "targets": [
+      "EBAY_DE:DE",
+      "EBAY_NL:NL"
+    ],
+    "attempts": [
+      {
+        "phase": "initial",
+        "queries": [
+          "9212 260 0600"
+        ],
+        "calls": 2,
+        "decision": "NO_LISTING_FOUND",
+        "raw_results": 0
+      },
+      {
+        "phase": "alternatives",
+        "queries": [
+          "92122600600"
+        ],
+        "calls": 2,
+        "decision": "NO_LISTING_FOUND",
+        "raw_results": 0
+      }
+    ],
+    "api_calls_this_attempt": 4,
+    "raw_results": 0,
+    "client_passed": 0,
+    "client_rejected": 0,
+    "evidence_enriched": 0,
+    "evidence_reused": 0,
+    "errors": []
+  }
+}

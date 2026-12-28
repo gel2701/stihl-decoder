@@ -1,0 +1,99 @@
+{
+  "part_number": "42555103903",
+  "planned_at": "2026-12-28T21:13:13.261Z",
+  "plan": [
+    "4255 510 3903"
+  ],
+  "marketplaces": {
+    "EBAY_DE:DE": {
+      "planned_queries": [
+        {
+          "query": "4255 510 3903",
+          "status": "DONE",
+          "attempts": 1,
+          "last_attempt_at": "2026-12-28T21:13:13.261Z",
+          "completed_at": "2026-12-28T21:13:13.740Z"
+        }
+      ],
+      "answered_queries": [
+        "4255 510 3903"
+      ],
+      "open_queries": 0,
+      "api_calls": 1,
+      "raw_results": 1,
+      "client_passed": 1,
+      "client_rejected": 0,
+      "client_rejection_reasons": {},
+      "rejected_items": [],
+      "items_seen": 0,
+      "errors": [],
+      "last_error": null,
+      "last_attempt_at": "2026-12-28T21:13:13.261Z"
+    }
+  },
+  "candidates": {
+    "active": [],
+    "review": [],
+    "rejected": [
+      {
+        "part_number": "42555103903",
+        "marketplace": "EBAY_DE",
+        "vendor": "ALL",
+        "item_id": "v1|406838761060|0",
+        "title": "BOSCH 2x Bremsscheibe vorne Ø280.3 mm belüftet Innenbelüftet für Renault Captur",
+        "mpn": "",
+        "reason": "validation_failed",
+        "primary_reason": "PART_NUMBER_MISMATCH",
+        "reason_codes": [
+          "PART_NUMBER_MISMATCH"
+        ],
+        "match_type": "CONTRADICTORY_MATCH",
+        "status": "REJECTED"
+      }
+    ]
+  },
+  "complete": true,
+  "decision": "REJECT",
+  "mode": "exact",
+  "updated_at": "2026-12-28T21:13:13.741Z",
+  "source": "WAVE10X_FRESH_DE1",
+  "priority_rank": 1345,
+  "catalog_name": "Stihl Lever",
+  "models": [
+    "SG 31",
+    "SG 51",
+    "SG 71",
+    "SGA 85"
+  ],
+  "status": "COMPLETED_LIVE",
+  "wave10x_stage": "de1",
+  "wave10x_live_updated_at": "2026-12-28T21:13:13.741Z",
+  "wave10x_live": {
+    "timestamp": "2026-12-28T21:13:13.741Z",
+    "stage": "de1",
+    "query_plan": [
+      "4255 510 3903"
+    ],
+    "targets": [
+      "EBAY_DE:DE"
+    ],
+    "attempts": [
+      {
+        "phase": "initial",
+        "queries": [
+          "4255 510 3903"
+        ],
+        "calls": 1,
+        "decision": "REJECT",
+        "raw_results": 1
+      }
+    ],
+    "api_calls_this_attempt": 1,
+    "raw_results": 1,
+    "client_passed": 1,
+    "client_rejected": 0,
+    "evidence_enriched": 0,
+    "evidence_reused": 0,
+    "errors": []
+  }
+}

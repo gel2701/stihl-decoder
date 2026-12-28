@@ -1,0 +1,158 @@
+{
+  "part_number": "90083191830",
+  "planned_at": "2026-12-28T20:56:27.133Z",
+  "plan": [
+    "9008 319 1830"
+  ],
+  "marketplaces": {
+    "EBAY_DE:DE": {
+      "planned_queries": [
+        {
+          "query": "9008 319 1830",
+          "status": "DONE",
+          "attempts": 1,
+          "last_attempt_at": "2026-12-28T20:56:27.133Z",
+          "completed_at": "2026-12-28T20:56:27.601Z"
+        },
+        {
+          "query": "90083191830",
+          "status": "DONE",
+          "attempts": 1,
+          "last_attempt_at": "2026-12-28T20:56:28.440Z",
+          "completed_at": "2026-12-28T20:56:29.507Z"
+        }
+      ],
+      "answered_queries": [
+        "9008 319 1830",
+        "90083191830"
+      ],
+      "open_queries": 0,
+      "api_calls": 2,
+      "raw_results": 0,
+      "client_passed": 0,
+      "client_rejected": 0,
+      "client_rejection_reasons": {},
+      "rejected_items": [],
+      "items_seen": 0,
+      "errors": [],
+      "last_error": null,
+      "last_attempt_at": "2026-12-28T20:56:28.440Z"
+    },
+    "EBAY_NL:NL": {
+      "planned_queries": [
+        {
+          "query": "9008 319 1830",
+          "status": "DONE",
+          "attempts": 1,
+          "last_attempt_at": "2026-12-28T20:56:27.601Z",
+          "completed_at": "2026-12-28T20:56:28.440Z"
+        },
+        {
+          "query": "90083191830",
+          "status": "DONE",
+          "attempts": 1,
+          "last_attempt_at": "2026-12-28T20:56:29.507Z",
+          "completed_at": "2026-12-28T20:56:30.398Z"
+        }
+      ],
+      "answered_queries": [
+        "9008 319 1830",
+        "90083191830"
+      ],
+      "open_queries": 0,
+      "api_calls": 2,
+      "raw_results": 0,
+      "client_passed": 0,
+      "client_rejected": 0,
+      "client_rejection_reasons": {},
+      "rejected_items": [],
+      "items_seen": 0,
+      "errors": [],
+      "last_error": null,
+      "last_attempt_at": "2026-12-28T20:56:29.507Z"
+    }
+  },
+  "candidates": {
+    "active": [],
+    "review": [],
+    "rejected": []
+  },
+  "complete": true,
+  "decision": "NO_LISTING_FOUND",
+  "mode": "alternatives",
+  "updated_at": "2026-12-28T20:56:30.398Z",
+  "source": "WAVE10X_FRESH_ADAPTIVE",
+  "priority_rank": 88,
+  "catalog_name": "Stihl Screw",
+  "models": [
+    "090",
+    "BC 40",
+    "FG 2",
+    "FW 20",
+    "FW",
+    "MR 345",
+    "MR 385",
+    "MT 545",
+    "MT 580",
+    "MT 585",
+    "MT 640",
+    "MT 680",
+    "MT 780",
+    "RB 220",
+    "RE 600",
+    "RE 630",
+    "RE 640",
+    "RE 661",
+    "RE 840",
+    "TS 350",
+    "TS 360",
+    "TS 400",
+    "TS 460",
+    "TS 510",
+    "TS 760",
+    "VH 400",
+    "VH 500"
+  ],
+  "status": "COMPLETED_LIVE",
+  "wave10x_stage": "adaptive",
+  "wave10x_live_updated_at": "2026-12-28T20:56:30.398Z",
+  "wave10x_live": {
+    "timestamp": "2026-12-28T20:56:30.398Z",
+    "stage": "adaptive",
+    "query_plan": [
+      "9008 319 1830",
+      "90083191830"
+    ],
+    "targets": [
+      "EBAY_DE:DE",
+      "EBAY_NL:NL"
+    ],
+    "attempts": [
+      {
+        "phase": "initial",
+        "queries": [
+          "9008 319 1830"
+        ],
+        "calls": 2,
+        "decision": "NO_LISTING_FOUND",
+        "raw_results": 0
+      },
+      {
+        "phase": "alternatives",
+        "queries": [
+          "90083191830"
+        ],
+        "calls": 2,
+        "decision": "NO_LISTING_FOUND",
+        "raw_results": 0
+      }
+    ],
+    "api_calls_this_attempt": 4,
+    "raw_results": 0,
+    "client_passed": 0,
+    "client_rejected": 0,
+    "evidence_enriched": 0,
+    "evidence_reused": 0,
+    "errors": []
+  }
+}

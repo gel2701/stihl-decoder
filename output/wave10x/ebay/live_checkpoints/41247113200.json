@@ -1,0 +1,100 @@
+{
+  "part_number": "41247113200",
+  "planned_at": "2026-12-28T21:11:26.593Z",
+  "plan": [
+    "4124 711 3200"
+  ],
+  "marketplaces": {
+    "EBAY_DE:DE": {
+      "planned_queries": [
+        {
+          "query": "4124 711 3200",
+          "status": "DONE",
+          "attempts": 1,
+          "last_attempt_at": "2026-12-28T21:11:26.593Z",
+          "completed_at": "2026-12-28T21:11:27.774Z"
+        }
+      ],
+      "answered_queries": [
+        "4124 711 3200"
+      ],
+      "open_queries": 0,
+      "api_calls": 1,
+      "raw_results": 1,
+      "client_passed": 1,
+      "client_rejected": 0,
+      "client_rejection_reasons": {},
+      "rejected_items": [],
+      "items_seen": 0,
+      "errors": [],
+      "last_error": null,
+      "last_attempt_at": "2026-12-28T21:11:26.593Z"
+    }
+  },
+  "candidates": {
+    "active": [],
+    "review": [],
+    "rejected": [
+      {
+        "part_number": "41247113200",
+        "marketplace": "EBAY_DE",
+        "vendor": "ALL",
+        "item_id": "v1|336663902097|0",
+        "title": "ESEN SKV 23SKV703 Bremssattel hinten links passend für NISSAN RENAULT",
+        "mpn": "",
+        "reason": "validation_failed",
+        "primary_reason": "PART_NUMBER_MISMATCH",
+        "reason_codes": [
+          "PART_NUMBER_MISMATCH"
+        ],
+        "match_type": "CONTRADICTORY_MATCH",
+        "status": "REJECTED"
+      }
+    ]
+  },
+  "complete": true,
+  "decision": "REJECT",
+  "mode": "exact",
+  "updated_at": "2026-12-28T21:11:27.775Z",
+  "source": "WAVE10X_FRESH_DE1",
+  "priority_rank": 929,
+  "catalog_name": "[NO LONGER AVAILABLE] Stihl Drive Shaft",
+  "models": [
+    "FS 72",
+    "FS 74",
+    "FS 76",
+    "FS 81",
+    "FS 88"
+  ],
+  "status": "COMPLETED_LIVE",
+  "wave10x_stage": "de1",
+  "wave10x_live_updated_at": "2026-12-28T21:11:27.775Z",
+  "wave10x_live": {
+    "timestamp": "2026-12-28T21:11:27.775Z",
+    "stage": "de1",
+    "query_plan": [
+      "4124 711 3200"
+    ],
+    "targets": [
+      "EBAY_DE:DE"
+    ],
+    "attempts": [
+      {
+        "phase": "initial",
+        "queries": [
+          "4124 711 3200"
+        ],
+        "calls": 1,
+        "decision": "REJECT",
+        "raw_results": 1
+      }
+    ],
+    "api_calls_this_attempt": 1,
+    "raw_results": 1,
+    "client_passed": 1,
+    "client_rejected": 0,
+    "evidence_enriched": 0,
+    "evidence_reused": 0,
+    "errors": []
+  }
+}

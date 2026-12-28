@@ -1,0 +1,141 @@
+{
+  "part_number": "42827910900",
+  "planned_at": "2026-12-28T21:01:50.671Z",
+  "plan": [
+    "42827910900"
+  ],
+  "marketplaces": {
+    "EBAY_DE:DE": {
+      "planned_queries": [
+        {
+          "query": "42827910900",
+          "status": "DONE",
+          "attempts": 1,
+          "last_attempt_at": "2026-12-28T21:01:50.671Z",
+          "completed_at": "2026-12-28T21:01:51.644Z"
+        },
+        {
+          "query": "4282-791-0900",
+          "status": "DONE",
+          "attempts": 1,
+          "last_attempt_at": "2026-12-28T21:01:52.611Z",
+          "completed_at": "2026-12-28T21:01:53.747Z"
+        }
+      ],
+      "answered_queries": [
+        "42827910900",
+        "4282-791-0900"
+      ],
+      "open_queries": 0,
+      "api_calls": 2,
+      "raw_results": 0,
+      "client_passed": 0,
+      "client_rejected": 0,
+      "client_rejection_reasons": {},
+      "rejected_items": [],
+      "items_seen": 0,
+      "errors": [],
+      "last_error": null,
+      "last_attempt_at": "2026-12-28T21:01:52.611Z"
+    },
+    "EBAY_NL:NL": {
+      "planned_queries": [
+        {
+          "query": "42827910900",
+          "status": "DONE",
+          "attempts": 1,
+          "last_attempt_at": "2026-12-28T21:01:51.644Z",
+          "completed_at": "2026-12-28T21:01:52.611Z"
+        },
+        {
+          "query": "4282-791-0900",
+          "status": "DONE",
+          "attempts": 1,
+          "last_attempt_at": "2026-12-28T21:01:53.747Z",
+          "completed_at": "2026-12-28T21:01:54.663Z"
+        }
+      ],
+      "answered_queries": [
+        "42827910900",
+        "4282-791-0900"
+      ],
+      "open_queries": 0,
+      "api_calls": 2,
+      "raw_results": 0,
+      "client_passed": 0,
+      "client_rejected": 0,
+      "client_rejection_reasons": {},
+      "rejected_items": [],
+      "items_seen": 0,
+      "errors": [],
+      "last_error": null,
+      "last_attempt_at": "2026-12-28T21:01:53.747Z"
+    }
+  },
+  "candidates": {
+    "active": [],
+    "review": [],
+    "rejected": []
+  },
+  "complete": true,
+  "decision": "NO_LISTING_FOUND",
+  "mode": "alternatives",
+  "updated_at": "2026-12-28T21:01:54.663Z",
+  "source": "WAVE10X_FRESH_WAVE10V-NO-LISTING",
+  "priority_rank": 181,
+  "catalog_name": "Stihl Clamp",
+  "models": [
+    "BGA 300 0",
+    "BGA 300 1",
+    "BR 350",
+    "BR 430",
+    "BR 450",
+    "BR 500",
+    "BR 550",
+    "BR 600",
+    "BR 700",
+    "BR 800"
+  ],
+  "status": "COMPLETED_LIVE",
+  "wave10x_stage": "wave10v-no-listing",
+  "wave10x_live_updated_at": "2026-12-28T21:01:54.663Z",
+  "wave10x_live": {
+    "timestamp": "2026-12-28T21:01:54.663Z",
+    "stage": "wave10v-no-listing",
+    "query_plan": [
+      "42827910900",
+      "4282-791-0900"
+    ],
+    "targets": [
+      "EBAY_DE:DE",
+      "EBAY_NL:NL"
+    ],
+    "attempts": [
+      {
+        "phase": "initial",
+        "queries": [
+          "42827910900"
+        ],
+        "calls": 2,
+        "decision": "NO_LISTING_FOUND",
+        "raw_results": 0
+      },
+      {
+        "phase": "alternatives",
+        "queries": [
+          "4282-791-0900"
+        ],
+        "calls": 2,
+        "decision": "NO_LISTING_FOUND",
+        "raw_results": 0
+      }
+    ],
+    "api_calls_this_attempt": 4,
+    "raw_results": 0,
+    "client_passed": 0,
+    "client_rejected": 0,
+    "evidence_enriched": 0,
+    "evidence_reused": 0,
+    "errors": []
+  }
+}

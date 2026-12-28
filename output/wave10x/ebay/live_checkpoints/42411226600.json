@@ -1,0 +1,155 @@
+{
+  "part_number": "42411226600",
+  "planned_at": "2026-12-28T20:59:34.705Z",
+  "plan": [
+    "42411226600"
+  ],
+  "marketplaces": {
+    "EBAY_DE:DE": {
+      "planned_queries": [
+        {
+          "query": "42411226600",
+          "status": "DONE",
+          "attempts": 1,
+          "last_attempt_at": "2026-12-28T20:59:34.706Z",
+          "completed_at": "2026-12-28T20:59:35.701Z"
+        },
+        {
+          "query": "4241-122-6600",
+          "status": "DONE",
+          "attempts": 1,
+          "last_attempt_at": "2026-12-28T20:59:36.606Z",
+          "completed_at": "2026-12-28T20:59:37.809Z"
+        }
+      ],
+      "answered_queries": [
+        "42411226600",
+        "4241-122-6600"
+      ],
+      "open_queries": 0,
+      "api_calls": 2,
+      "raw_results": 0,
+      "client_passed": 0,
+      "client_rejected": 0,
+      "client_rejection_reasons": {},
+      "rejected_items": [],
+      "items_seen": 0,
+      "errors": [],
+      "last_error": null,
+      "last_attempt_at": "2026-12-28T20:59:36.606Z"
+    },
+    "EBAY_NL:NL": {
+      "planned_queries": [
+        {
+          "query": "42411226600",
+          "status": "DONE",
+          "attempts": 1,
+          "last_attempt_at": "2026-12-28T20:59:35.701Z",
+          "completed_at": "2026-12-28T20:59:36.606Z"
+        },
+        {
+          "query": "4241-122-6600",
+          "status": "DONE",
+          "attempts": 1,
+          "last_attempt_at": "2026-12-28T20:59:37.809Z",
+          "completed_at": "2026-12-28T20:59:38.656Z"
+        }
+      ],
+      "answered_queries": [
+        "42411226600",
+        "4241-122-6600"
+      ],
+      "open_queries": 0,
+      "api_calls": 2,
+      "raw_results": 0,
+      "client_passed": 0,
+      "client_rejected": 0,
+      "client_rejection_reasons": {},
+      "rejected_items": [],
+      "items_seen": 0,
+      "errors": [],
+      "last_error": null,
+      "last_attempt_at": "2026-12-28T20:59:37.809Z"
+    }
+  },
+  "candidates": {
+    "active": [],
+    "review": [],
+    "rejected": []
+  },
+  "complete": true,
+  "decision": "NO_LISTING_FOUND",
+  "mode": "alternatives",
+  "updated_at": "2026-12-28T20:59:38.656Z",
+  "source": "WAVE10X_FRESH_WAVE10V-NO-LISTING",
+  "priority_rank": 45,
+  "catalog_name": "[NO LONGER AVAILABLE] Stihl Collar Screw",
+  "models": [
+    "BG 56",
+    "BG 66",
+    "BG 86",
+    "BR 200",
+    "BR 350",
+    "BR 430",
+    "FS 38",
+    "FS 50",
+    "FS 55",
+    "FS 56",
+    "FS 70",
+    "KM 56 RC E",
+    "KM 56",
+    "MS 201",
+    "MS 261",
+    "MS 271 C BE",
+    "MS 271",
+    "MS 271P",
+    "MS 291",
+    "MS 291P",
+    "SH 56",
+    "SH 86",
+    "SR 430",
+    "SR 450"
+  ],
+  "status": "COMPLETED_LIVE",
+  "wave10x_stage": "wave10v-no-listing",
+  "wave10x_live_updated_at": "2026-12-28T20:59:38.656Z",
+  "wave10x_live": {
+    "timestamp": "2026-12-28T20:59:38.656Z",
+    "stage": "wave10v-no-listing",
+    "query_plan": [
+      "42411226600",
+      "4241-122-6600"
+    ],
+    "targets": [
+      "EBAY_DE:DE",
+      "EBAY_NL:NL"
+    ],
+    "attempts": [
+      {
+        "phase": "initial",
+        "queries": [
+          "42411226600"
+        ],
+        "calls": 2,
+        "decision": "NO_LISTING_FOUND",
+        "raw_results": 0
+      },
+      {
+        "phase": "alternatives",
+        "queries": [
+          "4241-122-6600"
+        ],
+        "calls": 2,
+        "decision": "NO_LISTING_FOUND",
+        "raw_results": 0
+      }
+    ],
+    "api_calls_this_attempt": 4,
+    "raw_results": 0,
+    "client_passed": 0,
+    "client_rejected": 0,
+    "evidence_enriched": 0,
+    "evidence_reused": 0,
+    "errors": []
+  }
+}

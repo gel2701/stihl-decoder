@@ -1,0 +1,114 @@
+{
+  "part_number": "46000071004",
+  "planned_at": "2026-12-28T21:13:16.206Z",
+  "plan": [
+    "4600 007 1004"
+  ],
+  "marketplaces": {
+    "EBAY_DE:DE": {
+      "planned_queries": [
+        {
+          "query": "4600 007 1004",
+          "status": "DONE",
+          "attempts": 1,
+          "last_attempt_at": "2026-12-28T21:13:16.206Z",
+          "completed_at": "2026-12-28T21:13:16.768Z"
+        }
+      ],
+      "answered_queries": [
+        "4600 007 1004"
+      ],
+      "open_queries": 0,
+      "api_calls": 1,
+      "raw_results": 2,
+      "client_passed": 2,
+      "client_rejected": 0,
+      "client_rejection_reasons": {},
+      "rejected_items": [],
+      "items_seen": 0,
+      "errors": [],
+      "last_error": null,
+      "last_attempt_at": "2026-12-28T21:13:16.206Z"
+    }
+  },
+  "candidates": {
+    "active": [],
+    "review": [],
+    "rejected": [
+      {
+        "part_number": "46000071004",
+        "marketplace": "EBAY_DE",
+        "vendor": "ALL",
+        "item_id": "v1|365451793108|0",
+        "title": "SKF VKMC 06020 Wasserpumpe + Zahnriemensatz für DACIA,LADA,NISSAN,RENAULT",
+        "mpn": "",
+        "reason": "validation_failed",
+        "primary_reason": "PART_NUMBER_MISMATCH",
+        "reason_codes": [
+          "PART_NUMBER_MISMATCH"
+        ],
+        "match_type": "CONTRADICTORY_MATCH",
+        "status": "REJECTED"
+      },
+      {
+        "part_number": "46000071004",
+        "marketplace": "EBAY_DE",
+        "vendor": "ALL",
+        "item_id": "v1|287371792198|0",
+        "title": "1x SKF VKMC 06020 Wasserpumpe + Zahnriemensatz für Renault Nissan Dacia Lada",
+        "mpn": "",
+        "reason": "validation_failed",
+        "primary_reason": "PART_NUMBER_MISMATCH",
+        "reason_codes": [
+          "PART_NUMBER_MISMATCH"
+        ],
+        "match_type": "CONTRADICTORY_MATCH",
+        "status": "REJECTED"
+      }
+    ]
+  },
+  "complete": true,
+  "decision": "REJECT",
+  "mode": "exact",
+  "updated_at": "2026-12-28T21:13:16.768Z",
+  "source": "WAVE10X_FRESH_DE1",
+  "priority_rank": 1357,
+  "catalog_name": "Stihl Worm Set",
+  "models": [
+    "BC 35",
+    "BC KM",
+    "BF POWER TOOL ATTACHMENTS",
+    "BF"
+  ],
+  "status": "COMPLETED_LIVE",
+  "wave10x_stage": "de1",
+  "wave10x_live_updated_at": "2026-12-28T21:13:16.768Z",
+  "wave10x_live": {
+    "timestamp": "2026-12-28T21:13:16.768Z",
+    "stage": "de1",
+    "query_plan": [
+      "4600 007 1004"
+    ],
+    "targets": [
+      "EBAY_DE:DE"
+    ],
+    "attempts": [
+      {
+        "phase": "initial",
+        "queries": [
+          "4600 007 1004"
+        ],
+        "calls": 1,
+        "decision": "REJECT",
+        "raw_results": 2
+      }
+    ],
+    "api_calls_this_attempt": 1,
+    "raw_results": 2,
+    "client_passed": 2,
+    "client_rejected": 0,
+    "evidence_enriched": 0,
+    "evidence_reused": 0,
+    "errors": []
+  }
+}

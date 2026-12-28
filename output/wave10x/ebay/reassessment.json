@@ -1,0 +1,947 @@
+{
+  "schema_version": "wave10x-ebay-reassessment-v1",
+  "generated_at": "2026-12-28T20:43:33.511Z",
+  "source": "output/wave10v/ebay/live_checkpoints",
+  "checkpoints_scanned": 97,
+  "candidates_scanned": 270,
+  "decision_counts": {
+    "REVIEW": 24,
+    "NO_LISTING_FOUND": 47,
+    "REJECT": 26
+  },
+  "recovery": {
+    "new_offers": [
+      {
+        "decision": "ACCEPT",
+        "status": "ACTIVE",
+        "match_type": "VERIFIED_REPLACEMENT",
+        "match_basis": null,
+        "item_id": "v1|165876391043|0",
+        "title": "Stihl Ersatzteil Düse 4203-700-6306",
+        "mpn": "4203-700-6306",
+        "brand": "STIHL",
+        "manufacturer": "",
+        "gtin": "nichtzutreffend",
+        "seller_name": "hamohg",
+        "price": 19.9,
+        "item_price": 19.9,
+        "currency": "EUR",
+        "shipping_cost": null,
+        "shipping_cost_nl": null,
+        "shipping_cost_de": null,
+        "ships_to_nl": false,
+        "ships_to_de": true,
+        "shipping_status": "SHIPPING_UNKNOWN",
+        "shipping_status_de": "SHIPS_TO_DE_CONFIRMED",
+        "shipping_destinations_de": [],
+        "shipping_evidence": {
+          "checked_at": "2026-12-28T20:43:34.636Z",
+          "delivery_country": "NL",
+          "confirmed": false,
+          "delivered": false,
+          "confirmed_at": null,
+          "destinations": [],
+          "explicit_destinations": [],
+          "excluded_destinations": [],
+          "browse_delivery": null,
+          "sources": [],
+          "status_source": null
+        },
+        "shipping_evidence_de": {
+          "checked_at": "2026-12-28T20:43:34.636Z",
+          "delivery_country": "DE",
+          "confirmed": true,
+          "delivered": true,
+          "confirmed_at": "2026-12-28T19:40:35.441Z",
+          "destinations": [],
+          "explicit_destinations": [],
+          "excluded_destinations": [],
+          "browse_delivery": {
+            "source": "BROWSE_DELIVERY_COUNTRY_FILTER",
+            "delivery_country": "DE",
+            "filter": "deliveryCountry:DE",
+            "marketplace": "EBAY_DE",
+            "api_status": 200,
+            "confirmed": true,
+            "confirmed_at": "2026-12-28T19:40:35.441Z",
+            "item_count": 1,
+            "queries": [
+              "4203 700 6306"
+            ],
+            "end_user_context": "affiliateCampaignId=5339245312,contextualLocation=country%3DDE%2Czip%3D10115"
+          },
+          "sources": [
+            {
+              "source": "BROWSE_DELIVERY_COUNTRY_FILTER",
+              "delivery_country": "DE",
+              "filter": "deliveryCountry:DE",
+              "marketplace": "EBAY_DE",
+              "api_status": 200,
+              "confirmed": true,
+              "confirmed_at": "2026-12-28T19:40:35.441Z",
+              "reused": true
+            }
+          ],
+          "status_source": "BROWSE_DELIVERY_COUNTRY_FILTER"
+        },
+        "last_shipping_verified_de": "2026-12-28T19:40:35.441Z",
+        "shipping_nl_decision": "SHIPPING_UNKNOWN",
+        "shipping_de_decision": "SHIPS_TO_DE_CONFIRMED",
+        "shipping_nl_evidence": {
+          "checked_at": "2026-12-28T20:43:34.636Z",
+          "delivery_country": "NL",
+          "confirmed": false,
+          "delivered": false,
+          "confirmed_at": null,
+          "destinations": [],
+          "explicit_destinations": [],
+          "excluded_destinations": [],
+          "browse_delivery": null,
+          "sources": [],
+          "status_source": null
+        },
+        "shipping_de_evidence": {
+          "checked_at": "2026-12-28T20:43:34.636Z",
+          "delivery_country": "DE",
+          "confirmed": true,
+          "delivered": true,
+          "confirmed_at": "2026-12-28T19:40:35.441Z",
+          "destinations": [],
+          "explicit_destinations": [],
+          "excluded_destinations": [],
+          "browse_delivery": {
+            "source": "BROWSE_DELIVERY_COUNTRY_FILTER",
+            "delivery_country": "DE",
+            "filter": "deliveryCountry:DE",
+            "marketplace": "EBAY_DE",
+            "api_status": 200,
+            "confirmed": true,
+            "confirmed_at": "2026-12-28T19:40:35.441Z",
+            "item_count": 1,
+            "queries": [
+              "4203 700 6306"
+            ],
+            "end_user_context": "affiliateCampaignId=5339245312,contextualLocation=country%3DDE%2Czip%3D10115"
+          },
+          "sources": [
+            {
+              "source": "BROWSE_DELIVERY_COUNTRY_FILTER",
+              "delivery_country": "DE",
+              "filter": "deliveryCountry:DE",
+              "marketplace": "EBAY_DE",
+              "api_status": 200,
+              "confirmed": true,
+              "confirmed_at": "2026-12-28T19:40:35.441Z",
+              "reused": true
+            }
+          ],
+          "status_source": "BROWSE_DELIVERY_COUNTRY_FILTER"
+        },
+        "shipping_destinations_nl": [],
+        "shipping_nl_publishable": false,
+        "shipping_de_publishable": true,
+        "condition": "Neu",
+        "marketplace": "EBAY_DE",
+        "marketplaceId": "EBAY_DE",
+        "item_url": "https://www.ebay.de/itm/165876391043?_skw=4203+700+6306&hash=item269f00dc83%3Ag%3AdxYAAOSwSAtju%7Erl&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+        "affiliate_url": "https://www.ebay.de/itm/165876391043?_skw=4203+700+6306&hash=item269f00dc83%3Ag%3AdxYAAOSwSAtju%7Erl&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+        "affiliate_url_de": "https://www.ebay.de/itm/165876391043?_skw=4203+700+6306&hash=item269f00dc83%3Ag%3AdxYAAOSwSAtju%7Erl&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+        "itemAffiliateWebUrl": "https://www.ebay.de/itm/165876391043?_skw=4203+700+6306&hash=item269f00dc83%3Ag%3AdxYAAOSwSAtju%7Erl&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+        "evidence": {
+          "product": {
+            "match_type": "VERIFIED_REPLACEMENT",
+            "corroboration": [
+              {
+                "source": "VERIFIED_REPLACEMENT_REGISTRY",
+                "detail": "verified replacement 42037006306 for 42037006310",
+                "matched": [
+                  "42037006306"
+                ]
+              }
+            ],
+            "contradictory_part_numbers": []
+          },
+          "shipping": {
+            "checked_at": "2026-12-28T20:43:34.636Z",
+            "delivery_country": "NL",
+            "confirmed": false,
+            "delivered": false,
+            "confirmed_at": null,
+            "destinations": [],
+            "explicit_destinations": [],
+            "excluded_destinations": [],
+            "browse_delivery": null,
+            "sources": [],
+            "status_source": null
+          },
+          "shipping_de": {
+            "checked_at": "2026-12-28T20:43:34.636Z",
+            "delivery_country": "DE",
+            "confirmed": true,
+            "delivered": true,
+            "confirmed_at": "2026-12-28T19:40:35.441Z",
+            "destinations": [],
+            "explicit_destinations": [],
+            "excluded_destinations": [],
+            "browse_delivery": {
+              "source": "BROWSE_DELIVERY_COUNTRY_FILTER",
+              "delivery_country": "DE",
+              "filter": "deliveryCountry:DE",
+              "marketplace": "EBAY_DE",
+              "api_status": 200,
+              "confirmed": true,
+              "confirmed_at": "2026-12-28T19:40:35.441Z",
+              "item_count": 1,
+              "queries": [
+                "4203 700 6306"
+              ],
+              "end_user_context": "affiliateCampaignId=5339245312,contextualLocation=country%3DDE%2Czip%3D10115"
+            },
+            "sources": [
+              {
+                "source": "BROWSE_DELIVERY_COUNTRY_FILTER",
+                "delivery_country": "DE",
+                "filter": "deliveryCountry:DE",
+                "marketplace": "EBAY_DE",
+                "api_status": 200,
+                "confirmed": true,
+                "confirmed_at": "2026-12-28T19:40:35.441Z",
+                "reused": true
+              }
+            ],
+            "status_source": "BROWSE_DELIVERY_COUNTRY_FILTER"
+          },
+          "affiliate": {
+            "campaign_id": "5339245312",
+            "url_source": "itemAffiliateWebUrl"
+          }
+        },
+        "evidence_gaps": [
+          "SHIPPING_TO_NL"
+        ],
+        "checked_at": "2026-12-28T20:43:34.636Z",
+        "validation_confidence": 0.95,
+        "part_number": "42037006310",
+        "marketplace_id": "EBAY_DE",
+        "source": "WAVE10X_OFFLINE_RECOVERY",
+        "wave10x_origin": "wave10v_reassessment"
+      }
+    ],
+    "new_unique_parts": [
+      "42037006310"
+    ],
+    "recovered_parts": [
+      "42037006310"
+    ]
+  },
+  "review": {
+    "scanned_candidates": 41,
+    "still_needs_evidence": 41,
+    "recovered_active": 0,
+    "reason_counts": {
+      "DE_AFFILIATE_URL_UNAVAILABLE": 26
+    }
+  },
+  "reject": {
+    "scanned_candidates": 229,
+    "still_rejected": 229,
+    "reinterpreted_needs_evidence": 0,
+    "recovered_active": 0,
+    "reason_counts": {
+      "PART_NUMBER_MISMATCH": 225,
+      "CONFLICTING_TITLE_PART_NUMBER": 26,
+      "CONTRADICTORY_MATCH": 28,
+      "BUNDLE_OR_KIT": 33,
+      "CONFLICTING_MPN": 2
+    },
+    "interpretation_check": [
+      {
+        "part_number": "11298901400",
+        "item_id": "v1|277068543962|0",
+        "marketplace": "EBAY_NL",
+        "old_reasons": [
+          "BUNDLE_OR_KIT"
+        ],
+        "new_decision": "REVIEW",
+        "new_reason_codes": [],
+        "recovered": false
+      },
+      {
+        "part_number": "11298901400",
+        "item_id": "v1|920294772666|0",
+        "marketplace": "EBAY_NL",
+        "old_reasons": [
+          "BUNDLE_OR_KIT"
+        ],
+        "new_decision": "REVIEW",
+        "new_reason_codes": [],
+        "recovered": false
+      }
+    ]
+  },
+  "no_listing_found": {
+    "parts": [
+      {
+        "part_number": "11211625205",
+        "part_name": "Stihl Bolt",
+        "models": [
+          "024",
+          "026",
+          "034",
+          "036",
+          "044",
+          "046",
+          "064",
+          "066"
+        ],
+        "gsc_priority_rank": 16,
+        "previous_checkpoint": "output/wave10v/ebay/live_checkpoints/11211625205.json"
+      },
+      {
+        "part_number": "11321212901",
+        "part_name": "Stihl Choke Shutter",
+        "models": [
+          "017",
+          "018",
+          "019",
+          "MS 170",
+          "MS 180",
+          "MS 190",
+          "MS 210",
+          "MS 230"
+        ],
+        "gsc_priority_rank": 18,
+        "previous_checkpoint": "output/wave10v/ebay/live_checkpoints/11321212901.json"
+      },
+      {
+        "part_number": "11231226801",
+        "part_name": "Stihl Low Speed Screw",
+        "models": [
+          "021",
+          "023",
+          "025",
+          "FS 75",
+          "FS 80",
+          "FS 85",
+          "MS 210",
+          "MS 230"
+        ],
+        "gsc_priority_rank": 20,
+        "previous_checkpoint": "output/wave10v/ebay/live_checkpoints/11231226801.json"
+      },
+      {
+        "part_number": "11231223202",
+        "part_name": "Stihl Torsion Spring",
+        "models": [
+          "MS 210",
+          "MS 230",
+          "MS 250"
+        ],
+        "gsc_priority_rank": 35,
+        "previous_checkpoint": "output/wave10v/ebay/live_checkpoints/11231223202.json"
+      },
+      {
+        "part_number": "42411226600",
+        "part_name": "[NO LONGER AVAILABLE] Stihl Collar Screw",
+        "models": [
+          "BG 56",
+          "BG 66",
+          "BG 86",
+          "BR 200",
+          "BR 350",
+          "BR 430",
+          "FS 38",
+          "FS 50"
+        ],
+        "gsc_priority_rank": 45,
+        "previous_checkpoint": "output/wave10v/ebay/live_checkpoints/42411226600.json"
+      },
+      {
+        "part_number": "90764780210",
+        "part_name": "Stihl Self-Tapping Screw Is-A2,5X16",
+        "models": [
+          "FR 460",
+          "FS 360",
+          "FS 361",
+          "FS 410",
+          "FS 411 0",
+          "FS 411",
+          "FS 460",
+          "FS 461"
+        ],
+        "gsc_priority_rank": 62,
+        "previous_checkpoint": "output/wave10v/ebay/live_checkpoints/90764780210.json"
+      },
+      {
+        "part_number": "41801218601",
+        "part_name": "Stihl Washer",
+        "models": [
+          "BR 500",
+          "BR 550",
+          "BR 600",
+          "BR 700",
+          "BT 130",
+          "BT 131",
+          "FC 100",
+          "FC 110"
+        ],
+        "gsc_priority_rank": 71,
+        "previous_checkpoint": "output/wave10v/ebay/live_checkpoints/41801218601.json"
+      },
+      {
+        "part_number": "41801223601",
+        "part_name": "Stihl Sealing Ring",
+        "models": [
+          "BR 500",
+          "BR 550",
+          "BR 600",
+          "BR 700",
+          "BT 130",
+          "BT 131",
+          "FC 100",
+          "FC 110"
+        ],
+        "gsc_priority_rank": 72,
+        "previous_checkpoint": "output/wave10v/ebay/live_checkpoints/41801223601.json"
+      },
+      {
+        "part_number": "11291213301",
+        "part_name": "Stihl Throttle Shutter",
+        "models": [
+          "MC 200",
+          "MS 200",
+          "MS 200 / 020 T",
+          "MS 200 T"
+        ],
+        "gsc_priority_rank": 80,
+        "previous_checkpoint": "output/wave10v/ebay/live_checkpoints/11291213301.json"
+      },
+      {
+        "part_number": "11221215604",
+        "part_name": "Stihl Fixed Jet 0.64",
+        "models": [
+          "044",
+          "066",
+          "MS 440",
+          "MS 441",
+          "MS 461",
+          "MS 660"
+        ],
+        "gsc_priority_rank": 89,
+        "previous_checkpoint": "output/wave10v/ebay/live_checkpoints/11221215604.json"
+      },
+      {
+        "part_number": "30036506502",
+        "part_name": "Stihl Depth Limiter Kit",
+        "models": [
+          "044",
+          "046",
+          "MS 440",
+          "MS 461"
+        ],
+        "gsc_priority_rank": 92,
+        "previous_checkpoint": "output/wave10v/ebay/live_checkpoints/30036506502.json"
+      },
+      {
+        "part_number": "90643411860",
+        "part_name": "Stihl Countersunk Screw Din7991-M8X30-10.9",
+        "models": [
+          "044",
+          "046",
+          "MS 440",
+          "MS 461",
+          "MS 462",
+          "MT 640"
+        ],
+        "gsc_priority_rank": 95,
+        "previous_checkpoint": "output/wave10v/ebay/live_checkpoints/90643411860.json"
+      },
+      {
+        "part_number": "93090210110",
+        "part_name": "Stihl Washer Din7349-5.3",
+        "models": [
+          "044",
+          "046",
+          "FS 260",
+          "FS 360",
+          "FS 410",
+          "FS 460",
+          "FS 490",
+          "FS 510"
+        ],
+        "gsc_priority_rank": 97,
+        "previous_checkpoint": "output/wave10v/ebay/live_checkpoints/93090210110.json"
+      },
+      {
+        "part_number": "41801218600",
+        "part_name": "Stihl Washer",
+        "models": [
+          "BR 500",
+          "BR 550",
+          "BR 600",
+          "BR 700",
+          "BT 130",
+          "FC 100",
+          "FC 110",
+          "FR 130"
+        ],
+        "gsc_priority_rank": 98,
+        "previous_checkpoint": "output/wave10v/ebay/live_checkpoints/41801218600.json"
+      },
+      {
+        "part_number": "41801227101",
+        "part_name": "Stihl Screw",
+        "models": [
+          "BR 500",
+          "BR 550",
+          "BR 600",
+          "BR 700",
+          "BT 130",
+          "FC 100",
+          "FC 110",
+          "FR 130"
+        ],
+        "gsc_priority_rank": 100,
+        "previous_checkpoint": "output/wave10v/ebay/live_checkpoints/41801227101.json"
+      },
+      {
+        "part_number": "41801210803",
+        "part_name": "Stihl End Cover",
+        "models": [
+          "BR 500",
+          "BR 600",
+          "BR 700",
+          "BR 800",
+          "BT 131",
+          "FR 131",
+          "FS 111",
+          "FS 131"
+        ],
+        "gsc_priority_rank": 103,
+        "previous_checkpoint": "output/wave10v/ebay/live_checkpoints/41801210803.json"
+      },
+      {
+        "part_number": "41801214802",
+        "part_name": "Stihl Pump Diaphragm",
+        "models": [
+          "BR 500",
+          "BR 600",
+          "BR 700",
+          "BR 800",
+          "BT 131",
+          "FR 131",
+          "FS 111",
+          "FS 131"
+        ],
+        "gsc_priority_rank": 104,
+        "previous_checkpoint": "output/wave10v/ebay/live_checkpoints/41801214802.json"
+      },
+      {
+        "part_number": "41801218602",
+        "part_name": "Stihl Washer",
+        "models": [
+          "BR 500",
+          "BR 600",
+          "BR 700",
+          "BR 800",
+          "BT 131",
+          "FR 131",
+          "FS 111",
+          "FS 131"
+        ],
+        "gsc_priority_rank": 105,
+        "previous_checkpoint": "output/wave10v/ebay/live_checkpoints/41801218602.json"
+      },
+      {
+        "part_number": "41801290908",
+        "part_name": "Stihl Gasket",
+        "models": [
+          "BR 500",
+          "BR 600",
+          "BR 700",
+          "BR 800",
+          "BT 131",
+          "FR 131",
+          "FS 111",
+          "FS 131"
+        ],
+        "gsc_priority_rank": 107,
+        "previous_checkpoint": "output/wave10v/ebay/live_checkpoints/41801290908.json"
+      },
+      {
+        "part_number": "42421227100",
+        "part_name": "Stihl Screw",
+        "models": [
+          "BR 500",
+          "BR 600",
+          "BR 700",
+          "BR 800",
+          "BT 131",
+          "FR 131",
+          "FS 111",
+          "FS 131"
+        ],
+        "gsc_priority_rank": 108,
+        "previous_checkpoint": "output/wave10v/ebay/live_checkpoints/42421227100.json"
+      },
+      {
+        "part_number": "42411210800",
+        "part_name": "Stihl End Cover",
+        "models": [
+          "BG 56",
+          "BG 66",
+          "BG 86",
+          "BR 200",
+          "FS 50",
+          "FS 56",
+          "FS 70",
+          "KM 56 RC E"
+        ],
+        "gsc_priority_rank": 111,
+        "previous_checkpoint": "output/wave10v/ebay/live_checkpoints/42411210800.json"
+      },
+      {
+        "part_number": "11291226702",
+        "part_name": "Stihl High Speed Screw",
+        "models": [
+          "MC 200",
+          "MS 200",
+          "MS 200 / 020 T",
+          "MS 200 T"
+        ],
+        "gsc_priority_rank": 126,
+        "previous_checkpoint": "output/wave10v/ebay/live_checkpoints/11291226702.json"
+      },
+      {
+        "part_number": "11293500807",
+        "part_name": "Stihl Tank Housing",
+        "models": [
+          "MC 200",
+          "MS 200",
+          "MS 200 / 020 T",
+          "MS 200 T"
+        ],
+        "gsc_priority_rank": 131,
+        "previous_checkpoint": "output/wave10v/ebay/live_checkpoints/11293500807.json"
+      },
+      {
+        "part_number": "42381223600",
+        "part_name": "Stihl Sealing Ring",
+        "models": [
+          "BR 500",
+          "BR 550",
+          "BR 600",
+          "BR 700",
+          "BR 800",
+          "TS 410",
+          "TS 420",
+          "TS 440"
+        ],
+        "gsc_priority_rank": 144,
+        "previous_checkpoint": "output/wave10v/ebay/live_checkpoints/42381223600.json"
+      },
+      {
+        "part_number": "42821226801",
+        "part_name": "Stihl Low Speed Screw",
+        "models": [
+          "BR 500",
+          "BR 600",
+          "BR 700",
+          "BR 800",
+          "BT 130",
+          "BT 131",
+          "FR 131",
+          "FS 130"
+        ],
+        "gsc_priority_rank": 145,
+        "previous_checkpoint": "output/wave10v/ebay/live_checkpoints/42821226801.json"
+      },
+      {
+        "part_number": "41401226800",
+        "part_name": "Stihl Low Speed Screw",
+        "models": [
+          "BG 86",
+          "BR 200",
+          "FC 55",
+          "FS 38",
+          "FS 45",
+          "FS 55",
+          "HL 45",
+          "KM 55"
+        ],
+        "gsc_priority_rank": 148,
+        "previous_checkpoint": "output/wave10v/ebay/live_checkpoints/41401226800.json"
+      },
+      {
+        "part_number": "42277007105",
+        "part_name": "Stihl Hose Clip",
+        "models": [
+          "BE 55",
+          "BG 45",
+          "BG 55",
+          "BG 56",
+          "BG 75",
+          "BG 85",
+          "BG 86",
+          "BGE 71"
+        ],
+        "gsc_priority_rank": 149,
+        "previous_checkpoint": "output/wave10v/ebay/live_checkpoints/42277007105.json"
+      },
+      {
+        "part_number": "42277086905",
+        "part_name": "Stihl 42277086905 Elbow BG45, BG46, BG65 Blower Parts  BG56, BG56C Blower Parts  Stihl BGE71, BGE81 Parts  BE55, BGE60 /",
+        "models": [
+          "BE 55",
+          "BG 45",
+          "BG 55",
+          "BG 56",
+          "BG 75",
+          "BG 85",
+          "BG 86",
+          "BGE 71"
+        ],
+        "gsc_priority_rank": 151,
+        "previous_checkpoint": "output/wave10v/ebay/live_checkpoints/42277086905.json"
+      },
+      {
+        "part_number": "42411226702",
+        "part_name": "Stihl High Speed Screw",
+        "models": [
+          "BG 66",
+          "BG 86",
+          "BR 200",
+          "FS 38",
+          "FS 55",
+          "HS 45",
+          "SH 86"
+        ],
+        "gsc_priority_rank": 156,
+        "previous_checkpoint": "output/wave10v/ebay/live_checkpoints/42411226702.json"
+      },
+      {
+        "part_number": "42417080100",
+        "part_name": "Stihl Adaptor",
+        "models": [
+          "BG 45",
+          "BG 55",
+          "BG 56",
+          "BG 85",
+          "BG 86",
+          "BGE 71",
+          "SH 55",
+          "SH 56"
+        ],
+        "gsc_priority_rank": 157,
+        "previous_checkpoint": "output/wave10v/ebay/live_checkpoints/42417080100.json"
+      },
+      {
+        "part_number": "30036506503",
+        "part_name": "Stihl Depth Limiter Kit",
+        "models": [
+          "MS 440",
+          "MS 460",
+          "MS 462",
+          "MS 460 / 046 Magnum"
+        ],
+        "gsc_priority_rank": 160,
+        "previous_checkpoint": "output/wave10v/ebay/live_checkpoints/30036506503.json"
+      },
+      {
+        "part_number": "00009677232",
+        "part_name": "Stihl Warning Pictogram Bg",
+        "models": [
+          "BG 86"
+        ],
+        "gsc_priority_rank": 162,
+        "previous_checkpoint": "output/wave10v/ebay/live_checkpoints/00009677232.json"
+      },
+      {
+        "part_number": "42419671505",
+        "part_name": "Stihl Model Plate Bg 86 C",
+        "models": [
+          "BG 86"
+        ],
+        "gsc_priority_rank": 165,
+        "previous_checkpoint": "output/wave10v/ebay/live_checkpoints/42419671505.json"
+      },
+      {
+        "part_number": "41197186310",
+        "part_name": "Stihl Slide",
+        "models": [
+          "FR 106",
+          "FR 108",
+          "FS 100",
+          "FS 106",
+          "FS 108",
+          "FS 111",
+          "FS 120",
+          "FS 130"
+        ],
+        "gsc_priority_rank": 169,
+        "previous_checkpoint": "output/wave10v/ebay/live_checkpoints/41197186310.json"
+      },
+      {
+        "part_number": "42821213300",
+        "part_name": "Stihl Throttle Shutter",
+        "models": [
+          "BR 500",
+          "BR 550",
+          "BR 600",
+          "BR 700",
+          "BR 800"
+        ],
+        "gsc_priority_rank": 172,
+        "previous_checkpoint": "output/wave10v/ebay/live_checkpoints/42821213300.json"
+      },
+      {
+        "part_number": "42821213500",
+        "part_name": "Stihl Throttle Lever",
+        "models": [
+          "BR 500",
+          "BR 550",
+          "BR 600",
+          "BR 700",
+          "BR 800"
+        ],
+        "gsc_priority_rank": 173,
+        "previous_checkpoint": "output/wave10v/ebay/live_checkpoints/42821213500.json"
+      },
+      {
+        "part_number": "42821225000",
+        "part_name": "Stihl Spacer Sleeve",
+        "models": [
+          "BR 500",
+          "BR 550",
+          "BR 600",
+          "BR 700",
+          "BR 800"
+        ],
+        "gsc_priority_rank": 175,
+        "previous_checkpoint": "output/wave10v/ebay/live_checkpoints/42821225000.json"
+      },
+      {
+        "part_number": "42821226707",
+        "part_name": "Stihl High Speed Screw",
+        "models": [
+          "BR 500",
+          "BR 550",
+          "BR 600",
+          "BR 700",
+          "BR 800"
+        ],
+        "gsc_priority_rank": 176,
+        "previous_checkpoint": "output/wave10v/ebay/live_checkpoints/42821226707.json"
+      },
+      {
+        "part_number": "42827910900",
+        "part_name": "Stihl Clamp",
+        "models": [
+          "BGA 300 0",
+          "BGA 300 1",
+          "BR 350",
+          "BR 430",
+          "BR 450",
+          "BR 500",
+          "BR 550",
+          "BR 600"
+        ],
+        "gsc_priority_rank": 181,
+        "previous_checkpoint": "output/wave10v/ebay/live_checkpoints/42827910900.json"
+      },
+      {
+        "part_number": "42827910901",
+        "part_name": "Stihl Clamp",
+        "models": [
+          "BGA 300 0",
+          "BGA 300 1",
+          "BR 350",
+          "BR 430",
+          "BR 450",
+          "BR 500",
+          "BR 550",
+          "BR 600"
+        ],
+        "gsc_priority_rank": 182,
+        "previous_checkpoint": "output/wave10v/ebay/live_checkpoints/42827910901.json"
+      },
+      {
+        "part_number": "42827917300",
+        "part_name": "Stihl Plug",
+        "models": [
+          "BGA 300 0",
+          "BGA 300 1",
+          "BR 350",
+          "BR 430",
+          "BR 450",
+          "BR 500",
+          "BR 550",
+          "BR 600"
+        ],
+        "gsc_priority_rank": 183,
+        "previous_checkpoint": "output/wave10v/ebay/live_checkpoints/42827917300.json"
+      },
+      {
+        "part_number": "48127106062",
+        "part_name": "Messenset (2 stuks)",
+        "models": [
+          "HSE 71"
+        ],
+        "gsc_priority_rank": null,
+        "previous_checkpoint": "output/wave10v/ebay/live_checkpoints/48127106062.json"
+      },
+      {
+        "part_number": "52027507020",
+        "part_name": "Profielslijpschijf",
+        "models": [
+          "USG SHARPENERS",
+          "HOS",
+          "USG",
+          "hos",
+          "usg"
+        ],
+        "gsc_priority_rank": null,
+        "previous_checkpoint": "output/wave10v/ebay/live_checkpoints/52027507020.json"
+      },
+      {
+        "part_number": "52034401800",
+        "part_name": "Socket",
+        "models": [
+          "USG",
+          "usg"
+        ],
+        "gsc_priority_rank": null,
+        "previous_checkpoint": "output/wave10v/ebay/live_checkpoints/52034401800.json"
+      },
+      {
+        "part_number": "52037501405",
+        "part_name": "Zwenkkop",
+        "models": [
+          "USG SHARPENERS",
+          "USG",
+          "usg"
+        ],
+        "gsc_priority_rank": null,
+        "previous_checkpoint": "output/wave10v/ebay/live_checkpoints/52037501405.json"
+      },
+      {
+        "part_number": "52037504602",
+        "part_name": "Handgreep",
+        "models": [
+          "HOS SHARPENERS",
+          "USG SHARPENERS",
+          "USG",
+          "usg"
+        ],
+        "gsc_priority_rank": null,
+        "previous_checkpoint": "output/wave10v/ebay/live_checkpoints/52037504602.json"
+      }
+    ],
+    "alternative_strategy": "local2 exact compact query first, dashed fallback only when the compact pass is not ACCEPT; max 4 search calls per part"
+  },
+  "wave10w_recheck": {
+    "checkpoints_scanned": 14,
+    "candidates_scanned": 91,
+    "recovered_offers": 1
+  }
+}

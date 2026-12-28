@@ -1,0 +1,123 @@
+{
+  "part_number": "91030211850",
+  "planned_at": "2026-12-28T21:08:08.005Z",
+  "plan": [
+    "9103 021 1850"
+  ],
+  "marketplaces": {
+    "EBAY_DE:DE": {
+      "planned_queries": [
+        {
+          "query": "9103 021 1850",
+          "status": "DONE",
+          "attempts": 1,
+          "last_attempt_at": "2026-12-28T21:08:08.005Z",
+          "completed_at": "2026-12-28T21:08:08.600Z"
+        }
+      ],
+      "answered_queries": [
+        "9103 021 1850"
+      ],
+      "open_queries": 0,
+      "api_calls": 1,
+      "raw_results": 2,
+      "client_passed": 2,
+      "client_rejected": 0,
+      "client_rejection_reasons": {},
+      "rejected_items": [],
+      "items_seen": 0,
+      "errors": [],
+      "last_error": null,
+      "last_attempt_at": "2026-12-28T21:08:08.005Z"
+    }
+  },
+  "candidates": {
+    "active": [],
+    "review": [],
+    "rejected": [
+      {
+        "part_number": "91030211850",
+        "marketplace": "EBAY_DE",
+        "vendor": "ALL",
+        "item_id": "v1|405871798694|0",
+        "title": "MANN Inspektionspaket 10L MANNOL Longlife 504/507 5W-30 für Mercedes S203",
+        "mpn": "",
+        "reason": "validation_failed",
+        "primary_reason": "PART_NUMBER_MISMATCH",
+        "reason_codes": [
+          "PART_NUMBER_MISMATCH"
+        ],
+        "match_type": "CONTRADICTORY_MATCH",
+        "status": "REJECTED"
+      },
+      {
+        "part_number": "91030211850",
+        "marketplace": "EBAY_DE",
+        "vendor": "ALL",
+        "item_id": "v1|405902775429|0",
+        "title": "MANN Inspektionspaket 11L MANNOL Ceramic Pro 10W-40 für Mercedes-Benz C-Klasse",
+        "mpn": "",
+        "reason": "validation_failed",
+        "primary_reason": "PART_NUMBER_MISMATCH",
+        "reason_codes": [
+          "PART_NUMBER_MISMATCH"
+        ],
+        "match_type": "CONTRADICTORY_MATCH",
+        "status": "REJECTED"
+      }
+    ]
+  },
+  "complete": true,
+  "decision": "REJECT",
+  "mode": "exact",
+  "updated_at": "2026-12-28T21:08:08.600Z",
+  "source": "WAVE10X_FRESH_DE1",
+  "priority_rank": 141,
+  "catalog_name": "Stihl Self-Tapping Screw Din7981-3,9X19",
+  "models": [
+    "GE 110",
+    "GE 210",
+    "GE 220",
+    "GE 230",
+    "GE 320",
+    "GE 330",
+    "GE 335",
+    "GEGARDEN",
+    "KG 550",
+    "KG 770 0",
+    "KG 770",
+    "KGA 770 0",
+    "KGA 770"
+  ],
+  "status": "COMPLETED_LIVE",
+  "wave10x_stage": "de1",
+  "wave10x_live_updated_at": "2026-12-28T21:08:08.600Z",
+  "wave10x_live": {
+    "timestamp": "2026-12-28T21:08:08.600Z",
+    "stage": "de1",
+    "query_plan": [
+      "9103 021 1850"
+    ],
+    "targets": [
+      "EBAY_DE:DE"
+    ],
+    "attempts": [
+      {
+        "phase": "initial",
+        "queries": [
+          "9103 021 1850"
+        ],
+        "calls": 1,
+        "decision": "REJECT",
+        "raw_results": 2
+      }
+    ],
+    "api_calls_this_attempt": 1,
+    "raw_results": 2,
+    "client_passed": 2,
+    "client_rejected": 0,
+    "evidence_enriched": 0,
+    "evidence_reused": 0,
+    "errors": []
+  }
+}

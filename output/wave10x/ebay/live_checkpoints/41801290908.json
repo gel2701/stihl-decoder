@@ -1,0 +1,167 @@
+{
+  "part_number": "41801290908",
+  "planned_at": "2026-12-28T21:00:30.664Z",
+  "plan": [
+    "41801290908"
+  ],
+  "marketplaces": {
+    "EBAY_DE:DE": {
+      "planned_queries": [
+        {
+          "query": "41801290908",
+          "status": "DONE",
+          "attempts": 1,
+          "last_attempt_at": "2026-12-28T21:00:30.664Z",
+          "completed_at": "2026-12-28T21:00:31.806Z"
+        },
+        {
+          "query": "4180-129-0908",
+          "status": "DONE",
+          "attempts": 1,
+          "last_attempt_at": "2026-12-28T21:00:32.613Z",
+          "completed_at": "2026-12-28T21:00:33.800Z"
+        }
+      ],
+      "answered_queries": [
+        "41801290908",
+        "4180-129-0908"
+      ],
+      "open_queries": 0,
+      "api_calls": 2,
+      "raw_results": 1,
+      "client_passed": 1,
+      "client_rejected": 0,
+      "client_rejection_reasons": {},
+      "rejected_items": [],
+      "items_seen": 0,
+      "errors": [],
+      "last_error": null,
+      "last_attempt_at": "2026-12-28T21:00:32.613Z"
+    },
+    "EBAY_NL:NL": {
+      "planned_queries": [
+        {
+          "query": "41801290908",
+          "status": "DONE",
+          "attempts": 1,
+          "last_attempt_at": "2026-12-28T21:00:31.806Z",
+          "completed_at": "2026-12-28T21:00:32.612Z"
+        },
+        {
+          "query": "4180-129-0908",
+          "status": "DONE",
+          "attempts": 1,
+          "last_attempt_at": "2026-12-28T21:00:33.800Z",
+          "completed_at": "2026-12-28T21:00:34.643Z"
+        }
+      ],
+      "answered_queries": [
+        "41801290908",
+        "4180-129-0908"
+      ],
+      "open_queries": 0,
+      "api_calls": 2,
+      "raw_results": 0,
+      "client_passed": 0,
+      "client_rejected": 0,
+      "client_rejection_reasons": {},
+      "rejected_items": [],
+      "items_seen": 0,
+      "errors": [],
+      "last_error": null,
+      "last_attempt_at": "2026-12-28T21:00:33.800Z"
+    }
+  },
+  "candidates": {
+    "active": [],
+    "review": [],
+    "rejected": [
+      {
+        "part_number": "41801290908",
+        "marketplace": "EBAY_DE",
+        "vendor": "ALL",
+        "item_id": "v1|282576554039|0",
+        "title": "4180 Stihl Vergaser Dichtung BT FC FR FS HT KM 89 91 96 102 103 111 131 311",
+        "mpn": "",
+        "reason": "validation_failed",
+        "primary_reason": "PART_NUMBER_MISMATCH",
+        "reason_codes": [
+          "PART_NUMBER_MISMATCH"
+        ],
+        "match_type": "CONTRADICTORY_MATCH",
+        "status": "REJECTED"
+      }
+    ]
+  },
+  "complete": true,
+  "decision": "REJECT",
+  "mode": "alternatives",
+  "updated_at": "2026-12-28T21:00:34.643Z",
+  "source": "WAVE10X_FRESH_WAVE10V-NO-LISTING",
+  "priority_rank": 107,
+  "catalog_name": "Stihl Gasket",
+  "models": [
+    "BR 500",
+    "BR 600",
+    "BR 700",
+    "BR 800",
+    "BT 131",
+    "FR 131",
+    "FS 111",
+    "FS 131",
+    "FS 91",
+    "HT 103",
+    "HT 105",
+    "HT 131",
+    "HT 132",
+    "HT 133",
+    "HT 134",
+    "HT 135",
+    "KM 111 R",
+    "KM 111",
+    "KM 131 R",
+    "KM 131"
+  ],
+  "status": "COMPLETED_LIVE",
+  "wave10x_stage": "wave10v-no-listing",
+  "wave10x_live_updated_at": "2026-12-28T21:00:34.643Z",
+  "wave10x_live": {
+    "timestamp": "2026-12-28T21:00:34.643Z",
+    "stage": "wave10v-no-listing",
+    "query_plan": [
+      "41801290908",
+      "4180-129-0908"
+    ],
+    "targets": [
+      "EBAY_DE:DE",
+      "EBAY_NL:NL"
+    ],
+    "attempts": [
+      {
+        "phase": "initial",
+        "queries": [
+          "41801290908"
+        ],
+        "calls": 2,
+        "decision": "REJECT",
+        "raw_results": 1
+      },
+      {
+        "phase": "alternatives",
+        "queries": [
+          "4180-129-0908"
+        ],
+        "calls": 2,
+        "decision": "REJECT",
+        "raw_results": 1
+      }
+    ],
+    "api_calls_this_attempt": 4,
+    "raw_results": 1,
+    "client_passed": 1,
+    "client_rejected": 0,
+    "evidence_enriched": 0,
+    "evidence_reused": 0,
+    "errors": []
+  }
+}
