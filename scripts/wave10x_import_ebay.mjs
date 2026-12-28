@@ -1,0 +1,211 @@
+#!/usr/bin/env node
+/**
+ * Wave 10X — production-first, add-only import of measured eBay offers from
+ * durable Wave 10X checkpoints (and offline reassessment recovery).
+ *
+ * - No API acquisition call happens here; only the public production snapshot
+ *   and /api/version are read.
+ * - Every offer is validated for documented supersession direction (old part ->
+ *   successor only), deduplicated, then passed to the existing
+ *   MeasuredOfferImporter. No existing ACTIVE offer is changed or removed.
+ */
+
+import fs from 'node:fs';
+import path from 'node:path';
+
+import { projectRoot } from '../src/affiliate/AffiliateStoragePaths.js';
+import {
+  importMeasuredOffers,
+  resolveCommittedArchivePath,
+  loadProductionBuyableParts
+} from '../src/affiliate/MeasuredOfferImporter.js';
+import { loadEbayStoreSummary, saveEbayOfferStoreStreaming } from '../src/affiliate/EbayOfferStore.js';
+import { extractPartNumbers } from '../src/affiliate/OfferEvidenceMatcher.js';
+
+const CAMPAIGN = '5339245312';
+const BASE = 'https://www.stihldecoder.nl';
+const DRY_RUN = process.argv.includes('--dry-run');
+if (!process.env.EBAY_ENABLED) process.env.EBAY_ENABLED = 'true';
+if (process.env.EBAY_EPN_CAMPAIGN_ID !== CAMPAIGN) {
+  console.error('EBAY_EPN_CAMPAIGN_ID must be 5339245312 for publication.');
+  process.exit(2);
+}
+
+const outDir = path.join(projectRoot, 'output/wave10x/ebay');
+const readJson = (filePath, fallback = null) => {
+  try { return fs.existsSync(filePath) ? JSON.parse(fs.readFileSync(filePath, 'utf8')) : fallback; } catch { return fallback; }
+};
+const writeJson = (filePath, value) => {
+  fs.mkdirSync(path.dirname(filePath), { recursive: true });
+  fs.writeFileSync(filePath, JSON.stringify(value, null, 2) + '\n', 'utf8');
+};
+const norm = value => String(value || '').replace(/\D/g, '');
+
+const supersessionsDoc = readJson(path.join(projectRoot, 'data/parts_supersessions.json'), { relations: [] });
+const successorMap = new Map();
+for (const relation of (supersessionsDoc.relations || [])) {
+  if (relation?.provenance_status !== 'PROVENANCE_RECONFIRMED' || relation?.public_active !== true) continue;
+  const from = norm(relation.from_part);
+  const to = norm(relation.to_part);
+  if (from.length !== 11 || to.length !== 11 || from === to) continue;
+  if (!successorMap.has(from)) successorMap.set(from, new Set());
+  successorMap.get(from).add(to);
+}
+
+const state = readJson(path.join(outDir, 'acquisition_state.json'), { processed_parts: {} });
+const armByPart = new Map(Object.entries(state.processed_parts || {}).map(([part, row]) => [part, row.arm || null]));
+const baseline = readJson(path.join(projectRoot, 'output/wave10x/prod/buyable_before.json'), { buyable_part_numbers: [] });
+const baselineBuyable = new Set((baseline.buyable_part_numbers || []).map(norm));
+
+const selected = [];
+const excluded = [];
+const perSource = {};
+const seenKeys = new Set();
+
+function addFromCheckpoint(part, offer, source) {
+  const pn = norm(part);
+  if (!perSource[source]) perSource[source] = { selected: 0, excluded: 0 };
+  if (pn.length !== 11 || !offer?.item_id) {
+    excluded.push({ source, part_number: pn, item_id: offer?.item_id || null, reason: 'INVALID_IDENTITY' });
+    perSource[source].excluded += 1;
+    return;
+  }
+  const marketplace = String(offer.marketplace || offer.marketplaceId || '').toUpperCase();
+  const key = `${pn}|${marketplace}|${offer.item_id}`;
+  if (seenKeys.has(key)) {
+    excluded.push({ source, part_number: pn, marketplace, item_id: offer.item_id, reason: 'DUPLICATE_KEY' });
+    perSource[source].excluded += 1;
+    return;
+  }
+  if (baselineBuyable.has(pn)) {
+    excluded.push({ source, part_number: pn, marketplace, item_id: offer.item_id, reason: 'ALREADY_BUYABLE_BEFORE_WAVE10X' });
+    perSource[source].excluded += 1;
+    return;
+  }
+  if (offer.match_type === 'VERIFIED_REPLACEMENT') {
+    const allowed = successorMap.get(pn) || new Set();
+    const referenced = new Set([...extractPartNumbers(offer.mpn || ''), ...extractPartNumbers(offer.title || '')]);
+    const ok = [...allowed].some(number => referenced.has(number));
+    if (!ok) {
+      excluded.push({ source, part_number: pn, marketplace, item_id: offer.item_id, reason: 'REVERSE_SUPERSESSION_NOT_REPLACEMENT' });
+      perSource[source].excluded += 1;
+      return;
+    }
+  }
+  seenKeys.add(key);
+  selected.push({
+    ...offer,
+    part_number: pn,
+    marketplace,
+    marketplace_id: marketplace,
+    marketplaceId: marketplace,
+    status: 'ACTIVE',
+    decision: 'ACCEPT',
+    source: offer.source || `WAVE10X_LIVE_${String(armByPart.get(pn) || 'unknown').toUpperCase().replace(/-/g, '_')}`,
+    wave10x_import_source: source,
+    wave10x_arm: armByPart.get(pn) || null
+  });
+  perSource[source].selected += 1;
+}
+
+const checkpointDir = path.join(outDir, 'live_checkpoints');
+if (fs.existsSync(checkpointDir)) {
+  for (const name of fs.readdirSync(checkpointDir).filter(file => /^\d{11}\.json$/.test(file)).sort()) {
+    const doc = readJson(path.join(checkpointDir, name));
+    if (!doc) continue;
+    const part = norm(doc.part_number || name.slice(0, 11));
+    const source = `checkpoint:${doc.wave10x_stage || 'unknown'}`;
+    for (const offer of (doc.candidates?.active || [])) addFromCheckpoint(part, offer, source);
+  }
+}
+
+const reassessment = readJson(path.join(outDir, 'reassessment.json'), { recovery: { new_offers: [] } });
+for (const offer of (reassessment.recovery?.new_offers || [])) {
+  addFromCheckpoint(offer.part_number, offer, 'offline_reassessment');
+}
+
+const combinedStorePath = path.join(outDir, 'run_store_import.json');
+fs.rmSync(combinedStorePath, { force: true });
+if (selected.length > 0) {
+  saveEbayOfferStoreStreaming(combinedStorePath, selected, { campaignId: CAMPAIGN });
+}
+const measured = selected.map(offer => ({
+  part_number: offer.part_number,
+  marketplace: offer.marketplace,
+  item_id: offer.item_id
+}));
+const selectionDoc = {
+  schema_version: 'wave10x-ebay-import-selection-v1',
+  generated_at: new Date().toISOString(),
+  sources: perSource,
+  selected_offers: selected.length,
+  selected_parts: [...new Set(selected.map(offer => norm(offer.part_number)))].sort(),
+  excluded,
+  combined_store: path.relative(projectRoot, combinedStorePath)
+};
+writeJson(path.join(outDir, 'import_selection.json'), selectionDoc);
+
+if (measured.length === 0 || DRY_RUN) {
+  console.log(JSON.stringify(selectionDoc, null, 2));
+  process.exit(0);
+}
+
+const snapshotResponse = await fetch(`${BASE}/api/database-monitor/buyable-parts.json`, { signal: AbortSignal.timeout(30000) });
+if (!snapshotResponse.ok) throw new Error(`buyable snapshot HTTP ${snapshotResponse.status}`);
+const snapshot = await snapshotResponse.json();
+writeJson(path.join(outDir, 'buyable_before_import.json'), snapshot);
+
+const archivePath = resolveCommittedArchivePath(projectRoot);
+const summaryBefore = loadEbayStoreSummary(archivePath, { includeRows: false });
+const receipt = importMeasuredOffers({
+  measured,
+  sourceStorePath: combinedStorePath,
+  productionSnapshot: snapshot,
+  archivePath,
+  campaignId: CAMPAIGN,
+  includeRunStoreDeltas: false
+});
+const archiveSummary = loadEbayStoreSummary(archivePath, { includeRows: false });
+const versionDoc = await (await fetch(`${BASE}/api/version`, { signal: AbortSignal.timeout(30000) })).json();
+const finalReceipt = {
+  schema_version: 'wave10x-ebay-import-receipt-v1',
+  wave: '10X',
+  generated_at: new Date().toISOString(),
+  selection: path.relative(projectRoot, path.join(outDir, 'import_selection.json')),
+  ...receipt,
+  archive_before_import: {
+    active: summaryBefore.active,
+    nl: summaryBefore.nl,
+    de: summaryBefore.de,
+    active_parts: summaryBefore.activeParts.size
+  },
+  archive_after: {
+    active: archiveSummary.active,
+    nl: archiveSummary.nl,
+    de: archiveSummary.de,
+    active_parts: archiveSummary.activeParts.size
+  },
+  production_before_import: {
+    production_commit_at_import: versionDoc.commit || null,
+    snapshot_generated_at: snapshot.generatedAt || null,
+    snapshot_directly_buyable_parts: loadProductionBuyableParts(snapshot).size
+  }
+};
+writeJson(path.join(outDir, 'ebay_import_receipt.json'), finalReceipt);
+console.log(JSON.stringify({
+  selection: selectionDoc,
+  out: path.relative(projectRoot, path.join(outDir, 'ebay_import_receipt.json')),
+  counts: finalReceipt.counts,
+  import: finalReceipt.import,
+  archive: finalReceipt.archive,
+  archive_after: finalReceipt.archive_after,
+  production_before_import: finalReceipt.production_before_import,
+  imported: (finalReceipt.imported || []).map(row => ({
+    part_number: row.part_number,
+    marketplace: row.marketplace,
+    item_id: row.item_id,
+    match_type: row.match_type,
+    new_part: row.new_part,
+    wave10x_arm: row.wave10x_arm || null
+  }))
+}, null, 2));

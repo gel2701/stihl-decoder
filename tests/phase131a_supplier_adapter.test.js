@@ -7,6 +7,8 @@ import {
   SupplierFeedAdapter,
   parseCsv,
   parseAdcellCsvFeed,
+  dedupeSupplierFeedRecords,
+  linkSupplierRecordsToCatalog,
   selectPriorityPilotCandidates,
   createSupplierAdapter,
   getSupplierProgram,
@@ -213,4 +215,72 @@ test('Phase 131A supplier adapter only builds a tracking link for an explicitly 
   assert.ok(link.url.startsWith('https://track.example.test/click?url='));
   assert.ok(link.url.includes(encodeURIComponent('https://www.simon-profi-technik.de/stihl-mahkopf-autocut-27-2.html')));
   assert.equal(active.buildTrackedLink('http://insecure.example.test/item').valid, false);
+});
+
+test('Wave 10X: pending STIHL and ManoMano programs expose feed-mapping readiness without activation', () => {
+  for (const id of ['stihl_official_affiliate_pending', 'manomano_de_pending']) {
+    const program = getSupplierProgram(id);
+    assert.ok(program);
+    assert.equal(program.status, SUPPLIER_PROGRAM_STATUS.NEEDS_AUTHORIZATION);
+    assert.equal(program.authorized, false);
+    assert.equal(program.feed_url, null);
+    assert.equal(program.feed_mapping_ready, true);
+    for (const field of ['oem_part_number', 'ean_gtin', 'replacement_part_numbers', 'product_name', 'marketplace', 'delivery_country', 'authorized_affiliate_link', 'dedup']) {
+      assert.ok(program.supported_feed_fields.includes(field));
+    }
+    const adapter = createSupplierAdapter(id, {
+      ownerAuthorizationConfirmed: true,
+      authorizedFeedUrl: 'https://feeds.example.test/not-yet-authorized.csv',
+      deeplinkTemplate: 'https://track.example.test/click?url={url}'
+    });
+    assert.equal(adapter.enabled, false, 'pending programs stay disabled even when the owner supplies a URL');
+    assert.equal(adapter.buildTrackedLink('https://shop.example.test/item').valid, false);
+  }
+});
+
+test('Wave 10X: supplier CSV maps OEM, GTIN, replacements, marketplace, delivery country, affiliate link and dedup', () => {
+  const headers = [
+    'Product deeplink', 'Product name', 'Product description', 'Manufacturer',
+    'Gross price', 'Currency', 'GTIN', 'AAN', 'OEM part number', 'Product image URL',
+    'Product category', 'Availability', 'Delivery time', 'Replacement part numbers',
+    'Marketplace', 'Delivery country', 'Affiliate link'
+  ];
+  const row = [
+    'https://shop.example.test/stihl-part', 'STIHL Kettensäge Schnittschutz', 'Originalteil',
+    'STIHL', '12.50', 'EUR', '4006381333931', '40028202302', '40028202302',
+    'https://shop.example.test/img.jpg', 'Ersatzteile', 'Auf Lager', '2-4 Werktage',
+    '1122 123 4500, 11221234500', 'ManoMano DE', 'DE', 'https://partner.example.test/click?id=123'
+  ];
+  const row2 = [...row];
+  row2[14] = 'ManoMano DE';
+  row2[15] = 'DE';
+  const csv = buildCsv([row, row2], headers);
+  const result = parseAdcellCsvFeed(csv, { programId: 'manomano_de_pending' });
+  assert.equal(result.ok, true);
+  assert.equal(result.records.length, 1, 'identical feed rows are deduplicated');
+  assert.equal(result.duplicate_count, 1);
+  const record = result.records[0];
+  assert.equal(record.oem_part_number, '40028202302');
+  assert.equal(record.ean, '4006381333931');
+  assert.equal(record.gtin, '4006381333931');
+  assert.deepEqual(record.replacement_part_numbers, ['11221234500']);
+  assert.equal(record.replacement_direction_verified, false, 'feed replacements are not treated as proven direction');
+  assert.equal(record.marketplace, 'manomano.de');
+  assert.equal(record.delivery_country, 'DE');
+  assert.equal(record.nl_delivery_proven, false);
+  assert.equal(record.de_delivery_proven, false);
+  assert.equal(record.supplier_affiliate_link, 'https://partner.example.test/click?id=123');
+  assert.equal(record.tracking_url, null);
+  assert.equal(record.activation_allowed, false);
+  assert.ok(record.dedup_key.includes('manomano_de_pending|part:40028202302|manomano.de|de'));
+  assert.equal(dedupeSupplierFeedRecords(result.records).duplicate_count, 0);
+  const linked = linkSupplierRecordsToCatalog(result.records, ['40028202302', '11111111111']);
+  assert.equal(linked.activation_allowed, false);
+  assert.equal(linked.matched_count, 1);
+  assert.equal(linked.matched_records[0].catalog_part_match, true);
+  assert.equal(linked.matched_records[0].compatibility_lookup, 'EXISTING_CATALOG_FITMENT_DATABASE');
+  assert.equal(linked.matched_records[0].activation_allowed, false);
+  const unmatched = linkSupplierRecordsToCatalog(result.records, ['11111111111']);
+  assert.equal(unmatched.matched_count, 0);
+  assert.equal(unmatched.unmatched_records[0].compatibility_lookup, 'EXACT_CATALOG_PART_REQUIRED');
 });

@@ -138,6 +138,8 @@ export const SUPPLIER_PROGRAMS = Object.freeze({
     feed_available: null,
     deeplink_allowed: null,
     missing_authorization: ['APPROVAL_CONFIRMATION', 'AUTHORIZED_TRACKING_TEMPLATE', 'AUTHORIZED_PRODUCT_FEED_URL', 'ALLOWED_MARKETS_AND_MARKETPLACES'],
+    feed_mapping_ready: true,
+    supported_feed_fields: ['oem_part_number', 'ean_gtin', 'replacement_part_numbers', 'product_name', 'marketplace', 'delivery_country', 'authorized_affiliate_link', 'dedup'],
     checked_at: '2026-12-28',
     source_urls: [],
     source_note: 'Eigenaar heeft zich aangemeld voor het officiële STIHL-affiliateprogramma. Goedkeuring, programmatoegang, productfeed en trackinglinks zijn nog niet beschikbaar; daarom geen fictieve links, geen activatie en geen aannames over commissies. Na toegang via bestaande SupplierFeedAdapter/registry/overlay integreren.'
@@ -158,6 +160,8 @@ export const SUPPLIER_PROGRAMS = Object.freeze({
     deeplink_allowed: null,
     market: 'DE',
     missing_authorization: ['APPROVAL_CONFIRMATION', 'AUTHORIZED_TRACKING_TEMPLATE', 'AUTHORIZED_PRODUCT_FEED_URL', 'ALLOWED_PRODUCT_SCOPES'],
+    feed_mapping_ready: true,
+    supported_feed_fields: ['oem_part_number', 'ean_gtin', 'replacement_part_numbers', 'product_name', 'marketplace', 'delivery_country', 'authorized_affiliate_link', 'dedup'],
     checked_at: '2026-12-28',
     source_urls: [],
     source_note: 'Eigenaar heeft zich aangemeld voor ManoMano DE. Goedkeuring, programmatoegang, productfeed en trackinglinks zijn nog niet beschikbaar; geen fictieve links of activatie. Na toegang onderzoeken op onderdelen, onderhoudsproducten, accessoires, gereedschappen en machines via de bestaande centrale architectuur.'
@@ -257,17 +261,21 @@ export const SUPPLIER_ADAPTER_CAPABILITIES = Object.freeze({
 });
 
 const HEADER_ALIASES = Object.freeze({
-  deeplink: ['product deeplink', 'produkt deeplink', 'produkt-deeplink', 'deeplink', 'product_deeplink'],
-  title: ['product title', 'produkt-titel', 'produkttitel', 'title'],
+  deeplink: ['product deeplink', 'produkt deeplink', 'produkt-deeplink', 'deeplink', 'product_deeplink', 'product url', 'produkt url'],
+  title: ['product title', 'produkt-titel', 'produkttitel', 'title', 'product name', 'produktname', 'produkt name', 'bezeichnung'],
   description: ['product description', 'produktbeschreibung', 'description'],
   description_long: ['product description long', 'produktbeschreibung lang', 'description_long'],
   manufacturer: ['manufacturer', 'hersteller'],
   gross_price: ['gross price', 'bruttopreis', 'price'],
   net_price: ['net price', 'nettopreis'],
   currency: ['currency', 'währung', 'waehrung'],
-  ean: ['ean', 'european article number', 'europäische artikelnummer'],
+  ean: ['ean', 'european article number', 'europäische artikelnummer', 'gtin', 'gtin13', 'gtin-13', 'barcode', 'strichcode'],
   aan: ['aan', 'supplier article number', 'anbieter artikelnummer', 'anbieter-artikelnummer'],
-  han: ['han', 'manufacturer article number', 'herstellerartikelnummer', 'hersteller-artikelnummer'],
+  han: ['han', 'manufacturer article number', 'herstellerartikelnummer', 'hersteller-artikelnummer', 'oem part number', 'oem-part-number', 'oem artikelnummer', 'stihl part number', 'stihl artikelnummer', 'manufacturer part number', 'mpn'],
+  replacement_part_numbers: ['replacement part numbers', 'replacement part number', 'replacement numbers', 'ersatzteilnummern', 'ersatzteil nummern', 'ersatz artikelnummern', 'vorgänger artikelnummern', 'vorgaenger artikelnummern'],
+  marketplace: ['marketplace', 'marketplace id', 'marketplace_id', 'marktplatz'],
+  delivery_country: ['delivery country', 'lieferland', 'versandland', 'shipping country', 'shipping_country', 'delivery_country'],
+  affiliate_link: ['affiliate link', 'affiliate deeplink', 'affiliate-link', 'affiliate_link', 'tracking url', 'tracking link', 'provisionslink'],
   image_url: ['product image url', 'produktbild-url', 'image url'],
   thumbnail_url: ['thumbnail url', 'vorschaubild-url'],
   category: ['product category', 'produktkategorie', 'category'],
@@ -386,6 +394,96 @@ function canonicalStihlPart(raw) {
   return normalized;
 }
 
+function normalizeMarketplaceValue(raw) {
+  const cleaned = String(raw || '').trim().toLowerCase();
+  if (!cleaned) return null;
+  return cleaned.replace(/[\s_]+/g, '.').replace(/\.+/g, '.').replace(/^\.|\.$/g, '');
+}
+
+function parseReplacementPartNumbers(raw) {
+  const source = String(raw || '');
+  if (!source.trim()) return [];
+  const tokens = source.match(/\d[\d\s-]{9,}\d/g) || [];
+  return [...new Set(tokens.map(canonicalStihlPart).filter(Boolean))].slice(0, 20);
+}
+
+/**
+ * Stable feed-row dedup key. The same program + exact product reference on the
+ * same marketplace and delivery country is one candidate, not two offers.
+ */
+export function buildSupplierDedupKey(record = {}) {
+  const program = record.supplier_program_id || record.program_id || 'unknown-program';
+  const identity = record.part_number
+    ? `part:${canonicalStihlPart(record.part_number) || record.part_number}`
+    : (record.ean
+      ? `gtin:${String(record.ean).trim()}`
+      : `row:${String(record.supplier_deeplink || record.title || '').trim().toLowerCase()}`);
+  const marketplace = normalizeMarketplaceValue(record.marketplace || record.marketplace_id) || 'unknown-market';
+  const country = String(record.delivery_country || '').trim().toUpperCase() || 'unknown-country';
+  return [program, identity, marketplace, country].map(part => String(part).toLowerCase()).join('|');
+}
+
+/**
+ * De-duplicates supplier feed records without activating anything. The first
+ * row wins; duplicates are returned for audit.
+ */
+export function dedupeSupplierFeedRecords(records) {
+  const seen = new Set();
+  const unique = [];
+  const duplicates = [];
+  for (const record of (Array.isArray(records) ? records : [])) {
+    if (!record || typeof record !== 'object') continue;
+    const key = record.dedup_key || buildSupplierDedupKey(record);
+    if (!key) {
+      unique.push(record);
+      continue;
+    }
+    if (seen.has(key)) {
+      duplicates.push({ dedup_key: key, part_number: record.part_number || null, ean: record.ean || null, title: record.title || null });
+      continue;
+    }
+    seen.add(key);
+    unique.push(record);
+  }
+  return { records: unique, duplicates, duplicate_count: duplicates.length };
+}
+
+/**
+ * Links authorised feed records to the existing catalog by exact canonical
+ * part number only. No compatibility relation is invented: fitment still has
+ * to come from the existing catalog/fitment database and the normal gates.
+ */
+export function linkSupplierRecordsToCatalog(records, catalogPartNumbers) {
+  const known = new Set((Array.isArray(catalogPartNumbers) ? catalogPartNumbers : [])
+    .map(canonicalStihlPart)
+    .filter(Boolean));
+  const matched = [];
+  const unmatched = [];
+  for (const record of (Array.isArray(records) ? records : [])) {
+    if (!record || typeof record !== 'object') continue;
+    const part = canonicalStihlPart(record.part_number);
+    const isMatch = Boolean(part && known.has(part));
+    const linked = {
+      ...record,
+      activation_allowed: false,
+      catalog_part_match: isMatch,
+      catalog_part_number: isMatch ? part : null,
+      compatibility_lookup: isMatch ? 'EXISTING_CATALOG_FITMENT_DATABASE' : 'EXACT_CATALOG_PART_REQUIRED',
+      fitment_requires_existing_database: true
+    };
+    if (isMatch) matched.push(linked);
+    else unmatched.push(linked);
+  }
+  return {
+    activation_allowed: false,
+    catalog_parts_supplied: known.size,
+    matched_count: matched.length,
+    unmatched_count: unmatched.length,
+    matched_records: matched,
+    unmatched_records: unmatched
+  };
+}
+
 /**
  * Maps an ADCELL-format supplier CSV into candidate records. Required columns
  * follow the published ADCELL CSV specification; a product identifier (EAN,
@@ -399,7 +497,7 @@ export function parseAdcellCsvFeed(csvText, options = {}) {
   const { delimiter, rows } = parseCsv(csvText);
   if (rows.length === 0) {
     return {
-      ok: false, delimiter, headers: [], mapped_columns: {}, records: [], rejected_rows: [],
+      ok: false, delimiter, headers: [], mapped_columns: {}, records: [], rejected_rows: [], duplicates: [], duplicate_count: 0,
       errors: ['CSV_EMPTY']
     };
   }
@@ -416,7 +514,7 @@ export function parseAdcellCsvFeed(csvText, options = {}) {
   if (!identifierColumnsPresent) errors.push('MISSING_IDENTIFIER_COLUMNS:EAN,AAN,HAN');
   if (errors.length) {
     return {
-      ok: false, delimiter, headers, mapped_columns: index, records: [], rejected_rows: [],
+      ok: false, delimiter, headers, mapped_columns: index, records: [], rejected_rows: [], duplicates: [], duplicate_count: 0,
       errors
     };
   }
@@ -459,6 +557,15 @@ export function parseAdcellCsvFeed(csvText, options = {}) {
     const aanPart = canonicalStihlPart(aanRaw);
     const partNumber = hanPart || aanPart || null;
     const partNumberSource = hanPart ? 'HAN' : (aanPart ? 'AAN' : null);
+    const replacementPartNumbers = parseReplacementPartNumbers(cell(row, 'replacement_part_numbers'))
+      .filter(number => number !== partNumber);
+    const marketplace = normalizeMarketplaceValue(cell(row, 'marketplace'));
+    const rawDeliveryCountry = cell(row, 'delivery_country').toUpperCase();
+    const deliveryCountry = /^[A-Z]{2}$/.test(rawDeliveryCountry) ? rawDeliveryCountry : null;
+    const affiliateLinkRaw = cell(row, 'affiliate_link');
+    const affiliateLinkValidation = affiliateLinkRaw
+      ? validateSupplierDeeplink(affiliateLinkRaw)
+      : { valid: false, url: null, reason: 'AFFILIATE_LINK_MISSING' };
     if (!eanRaw && !aanRaw && !hanRaw) reasons.push('PRODUCT_IDENTIFIER_MISSING');
 
     if (reasons.length) {
@@ -471,8 +578,10 @@ export function parseAdcellCsvFeed(csvText, options = {}) {
     if (eanRaw && !gtinResult.valid) warnings.push('EAN_INVALID_GTIN');
     if (hanRaw && !hanPart) warnings.push('HAN_NOT_CANONICAL_11_DIGIT');
     if (aanRaw && !aanPart) warnings.push('AAN_NOT_CANONICAL_11_DIGIT');
+    if (rawDeliveryCountry && !deliveryCountry) warnings.push('DELIVERY_COUNTRY_INVALID');
+    if (affiliateLinkRaw && !affiliateLinkValidation.valid) warnings.push('AFFILIATE_LINK_INVALID');
 
-    records.push({
+    const record = {
       supplier_program_id: programId,
       record_type: 'SUPPLIER_FEED_CANDIDATE',
       activation_allowed: false,
@@ -484,33 +593,49 @@ export function parseAdcellCsvFeed(csvText, options = {}) {
       gross_price: grossPrice,
       currency,
       ean: gtinResult.valid ? gtinResult.normalized : null,
+      gtin: gtinResult.valid ? gtinResult.normalized : null,
       ean_valid: Boolean(gtinResult.valid),
       supplier_article_number: aanRaw || null,
       manufacturer_article_number: hanRaw || null,
+      oem_part_number: partNumberSource === 'HAN' ? partNumber : null,
       part_number: partNumber,
       part_number_source: partNumberSource,
+      replacement_part_numbers: replacementPartNumbers,
+      replacement_direction_verified: false,
       part_number_requires_catalog_match: true,
+      marketplace,
+      delivery_country: deliveryCountry,
+      delivery_country_source: deliveryCountry ? 'SUPPLIER_FEED_ASSERTION' : null,
       category,
       availability,
       delivery_time: deliveryTime,
       image_url: imageValidation.valid ? imageValidation.url : null,
       supplier_deeplink: deeplink.url,
+      supplier_affiliate_link: affiliateLinkValidation.valid ? affiliateLinkValidation.url : null,
+      affiliate_link_authorized_for_activation: false,
+      catalog_link_status: 'PENDING_EXACT_CATALOG_MATCH',
+      fitment_from_existing_database_required: true,
       tracking_url: null,
       // Delivery is never inferred from a shipping-cost column or shop domain.
       nl_delivery_proven: false,
       de_delivery_proven: false,
       activation_gate: 'TWO_GATE_AND_SHIPPING_EVIDENCE_REQUIRED',
       warnings
-    });
+    };
+    record.dedup_key = buildSupplierDedupKey(record);
+    records.push(record);
   });
 
+  const deduped = dedupeSupplierFeedRecords(records);
   return {
     ok: true,
     delimiter,
     headers,
     mapped_columns: index,
-    records,
+    records: deduped.records,
     rejected_rows: rejectedRows,
+    duplicates: deduped.duplicates,
+    duplicate_count: deduped.duplicate_count,
     errors: []
   };
 }
