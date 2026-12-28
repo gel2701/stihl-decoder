@@ -4,23 +4,24 @@
   "approval_id": "WAVE10X-OWNER-RELEASE-2026-12-28-R7",
   "release_name": "wave10x7",
   "released_by": "Wave 10X — Intelligent Parts Acquisition",
-  "released_at": "2026-12-28T20:56:10.901Z",
-  "instruction": "Bounded owner release of max 15 candidates from the full Amazon residual queue re-evaluation and the component-vs-complete-machine classification fix. Every candidate is re-evaluated by evaluateAmazonCandidate() and runReleasedActivation() at apply time; no policy relaxation, no existing ACTIVE offer removal.",
+  "released_at": "2026-12-28T21:02:37.190Z",
+  "instruction": "Bounded owner release of max 15 candidates from the full Amazon residual queue re-evaluation, the component-vs-complete-machine classification fix and the existing archive alternative-ASIN scan. Every candidate is re-evaluated by evaluateAmazonCandidate() and runReleasedActivation() at apply time; no policy relaxation, no existing ACTIVE offer removal.",
   "policy": "AMAZON_LOCAL_DELIVERY_FIRST_LOCAL_MARKETPLACE_DEFAULT",
   "delivery_policy_version": "WAVE10T-LOCAL-MARKETPLACE-FIRST-2026-12-27",
   "evidence_rules_version": "PHASE116-2026-12-14",
   "matching_policy_version": "WAVE10R-PRACTICAL-MATCHING-V2",
   "max_candidates": 15,
   "selection_summary": {
-    "candidates": 6,
+    "candidates": 7,
     "new_unique_rows": 0,
     "first_nl_rows": 0,
     "first_de_rows": 0,
     "origins": {
-      "existing_ready": 4,
+      "existing_ready": 5,
       "component_classification_fix": 2
     },
     "part_numbers": [
+      "42821200611",
       "42821900600",
       "95030036676",
       "95129332260",
@@ -30,6 +31,37 @@
     ]
   },
   "candidates": [
+    {
+      "product_title": "BR 600 Carburateur voor Stihl BR500 BR550 BR600 BR700 Rugzak Bladblazer",
+      "brand": "Topkidame",
+      "description": "Onderdeelnummer vervangen: Vervangt voor Zama C1Q-S183 Vervangt voor Stihl 4282 120 0606, 4282 120 0607, 4282 120 0608, 4282 120 0611 Montage: Fit voor Stihl BR500 BR 500 Back Pack Bladblazer Fit voor Stihl BR550 BR 500 Back Pack Bladblazer Fit voor Stihl BR600 BR 600 Back Pack Bladblazer Fit voor Stihl BR700 BR 700 Back Pack Bladblazer",
+      "bullets": [
+        "Vervangt voor Stihl 4282 120 0606, 4282 120 0607, 4282 120 0608, 4282 120 0611 Carb; Vervangt voor Zama C1Q-S183 Carb",
+        "Fit voor Stihl BR500 BR 500 Back Pack Bladblazer",
+        "Fit voor Stihl BR550 BR 500 Back Pack Bladblazer",
+        "Fit voor Stihl BR600 BR 600 Back Pack Bladblazer",
+        "Fit voor Stihl BR700 BR 700 Back Pack Bladblazer"
+      ],
+      "checked_at": "2026-11-17T00:03:54.191Z",
+      "listing_observed_at": "2026-11-17T00:03:54.191Z",
+      "source": "EVIDENCE_ARCHIVE",
+      "archive_path": "output/phase89/product_checks_amazon_nl.json",
+      "delivery_status": "UNKNOWN",
+      "ships_to_nl": null,
+      "ships_to_de": null,
+      "part_number": "42821200611",
+      "asin": "B0DLL2D6HK",
+      "marketplace": "amazon.nl",
+      "brand_source": "CANDIDATE_BRAND_FIELD",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_confidence": null,
+      "evidence_route": "AMAZON_LISTING_COMPATIBLE",
+      "wave10x_origin": "existing_ready",
+      "wave10x_score": 0,
+      "wave10x_is_new_unique": false,
+      "wave10x_covers_missing": false,
+      "release_note": "Wave 10X existing_ready — EXTRA_OFFER"
+    },
     {
       "product_title": "3 stks/partij Terugslag Starter Lente Fit voor Stihl TS410 TS420 TS700 TS800 Afgesneden Zaag 4282 190 0600",
       "brand": "Luxuypon",

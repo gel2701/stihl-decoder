@@ -4,8 +4,8 @@
   "approval_id": "WAVE10X-OWNER-RELEASE-2026-12-28-R4",
   "release_name": "wave10x4",
   "released_by": "Wave 10X — Intelligent Parts Acquisition",
-  "released_at": "2026-12-28T20:56:10.900Z",
-  "instruction": "Bounded owner release of max 15 candidates from the full Amazon residual queue re-evaluation and the component-vs-complete-machine classification fix. Every candidate is re-evaluated by evaluateAmazonCandidate() and runReleasedActivation() at apply time; no policy relaxation, no existing ACTIVE offer removal.",
+  "released_at": "2026-12-28T21:02:37.190Z",
+  "instruction": "Bounded owner release of max 15 candidates from the full Amazon residual queue re-evaluation, the component-vs-complete-machine classification fix and the existing archive alternative-ASIN scan. Every candidate is re-evaluated by evaluateAmazonCandidate() and runReleasedActivation() at apply time; no policy relaxation, no existing ACTIVE offer removal.",
   "policy": "AMAZON_LOCAL_DELIVERY_FIRST_LOCAL_MARKETPLACE_DEFAULT",
   "delivery_policy_version": "WAVE10T-LOCAL-MARKETPLACE-FIRST-2026-12-27",
   "evidence_rules_version": "PHASE116-2026-12-14",
@@ -17,10 +17,11 @@
     "first_nl_rows": 0,
     "first_de_rows": 0,
     "origins": {
-      "component_classification_fix": 7,
-      "existing_ready": 8
+      "component_classification_fix": 8,
+      "existing_ready": 7
     },
     "part_numbers": [
+      "11280201221",
       "11281200629",
       "11286403205",
       "11300343002",
@@ -34,11 +35,41 @@
       "11357913100",
       "11357913100",
       "11357913100",
-      "11357913100",
       "11357913100"
     ]
   },
   "candidates": [
+    {
+      "product_title": "Big Bore 54mm 52mm voor cilinderzuigerveerpenset voor Stihl MS 046 MS460 benzinekettingzaag voor 1128 020 1221 tuinonderdelen Reparatie",
+      "brand": "XJFOZMD",
+      "description": "Big Bore 54mm 52mm voor cilinderzuigerveerpenset voor Stihl MS 046 MS460 benzinekettingzaag voor 1128 020 1221 tuinonderdelen Modelnummer: HUNDURE1425",
+      "bullets": [
+        "100% gloednieuw en van hoge kwaliteit.",
+        "Zeer goed afgestemd op het originele apparaat",
+        "Gemaakt van hoogwaardig materiaal, dus duurzamer.",
+        "Eenvoudige installatie, directe vervanging van de beschadigde en kapotte onderdelen.",
+        "De kwaliteit is gegarandeerd, het product raakt niet snel beschadigd en heeft een lange levensduur."
+      ],
+      "checked_at": "2026-11-16T00:27:53.688Z",
+      "listing_observed_at": "2026-11-16T00:27:53.688Z",
+      "source": "EVIDENCE_ARCHIVE",
+      "archive_path": "output/phase87_1/product_checks_amazon_nl.json",
+      "delivery_status": "UNKNOWN",
+      "ships_to_nl": null,
+      "ships_to_de": null,
+      "part_number": "11280201221",
+      "asin": "B0F6LHKZ4T",
+      "marketplace": "amazon.nl",
+      "brand_source": "CANDIDATE_BRAND_FIELD",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_confidence": null,
+      "evidence_route": "AMAZON_LISTING_COMPATIBLE",
+      "wave10x_origin": "component_classification_fix",
+      "wave10x_score": 0,
+      "wave10x_is_new_unique": false,
+      "wave10x_covers_missing": false,
+      "release_note": "Wave 10X component_classification_fix — EXTRA_OFFER"
+    },
     {
       "product_title": "Carburateur Pakking Compatibel met Stihl MS461 MS 461 WB HD50 Vervangen 1128 120 0629 Benzine Kettingzaag Onderdelen",
       "brand": "Luxuyvarna",
@@ -452,33 +483,6 @@
       "ships_to_de": null,
       "part_number": "11357913100",
       "asin": "B0DM1LC3G8",
-      "marketplace": "amazon.nl",
-      "brand_source": "CANDIDATE_BRAND_FIELD",
-      "brand_evidence_status": "RECORDED",
-      "brand_evidence_confidence": null,
-      "evidence_route": "AMAZON_LISTING_COMPATIBLE",
-      "wave10x_origin": "existing_ready",
-      "wave10x_score": 0,
-      "wave10x_is_new_unique": false,
-      "wave10x_covers_missing": false,
-      "release_note": "Wave 10X existing_ready — EXTRA_OFFER"
-    },
-    {
-      "product_title": "3 stks AV Lente for Stihl MS341 MS361 MS341C MS361C MS 341 361 Kettingzaag 1135 791 3100 Vervanging Deel",
-      "brand": "LATOOR",
-      "description": "3 stks AV Lente Voor Stihl MS341 MS361 MS341C MS361C MS 341 361 Kettingzaag 1135 791 3100 Vervanging Deel",
-      "bullets": [
-        "3 stks AV Lente Voor Stihl MS341 MS361 MS341C MS361C MS 341 361 Kettingzaag 1135 791 3100 Vervanging Deel"
-      ],
-      "checked_at": "2026-11-18T16:09:18.850Z",
-      "listing_observed_at": "2026-11-18T16:09:18.850Z",
-      "source": "EVIDENCE_ARCHIVE",
-      "archive_path": "output/phase92/product_checks_amazon_nl.json",
-      "delivery_status": "UNKNOWN",
-      "ships_to_nl": null,
-      "ships_to_de": null,
-      "part_number": "11357913100",
-      "asin": "B0DNDS28FJ",
       "marketplace": "amazon.nl",
       "brand_source": "CANDIDATE_BRAND_FIELD",
       "brand_evidence_status": "RECORDED",
