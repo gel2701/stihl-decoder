@@ -326,3 +326,48 @@ test('Wave 10C §6: the overlay evidence review flags a gap and suspends only wh
   assert.equal(shouldSuspendOverlayOffer({ marketplace: 'amazon.nl', status: 'ACTIVE' }, {}).suspend, false);
   assert.equal(shouldSuspendOverlayOffer({ marketplace: 'amazon.nl', status: 'ACTIVE' }, { AMAZON_OVERLAY_EVIDENCE_ENFORCEMENT: 'true' }).suspend, true);
 });
+
+test('Wave 10X: a component listing that names its chainsaw is not rejected as a complete machine', () => {
+  const component = evaluateAmazonCandidate({
+    candidate: candidate({
+      part_number: '11210302003',
+      asin: 'B0DPWRV3ST',
+      product_title: '44.7mm Zuiger 10mm Pin Ring Compatibel met Stihl 026 MS260 Benzine Kettingzaag Vervangen 1121 030 2003',
+      brand: 'Luxuyvarna',
+      manufacturer_part_number: '1121 030 2003',
+      independent_evidence_url: 'https://example.test/listing/11210302003',
+      independent_evidence_scope: 'ASIN_PART_RELATION',
+      delivery_status: 'UNKNOWN',
+      ships_to_nl: null
+    }),
+    env: ENV,
+    now: NOW
+  });
+  assert.equal(component.reasons.includes('PRODUCT_TYPE_MISMATCH_COMPLETE_MACHINE'), false, component.reasons.join('; '));
+
+  // Guard stays fail-closed for real complete machines and complete sprayers.
+  const complete = evaluateAmazonCandidate({
+    candidate: candidate({
+      part_number: '11210302003',
+      product_title: 'STIHL MS 261 benzinekettingzaag 45 cm 1121 030 2003',
+      brand: 'STIHL',
+      manufacturer_part_number: '1121 030 2003'
+    }),
+    env: ENV,
+    now: NOW
+  });
+  assert.equal(complete.reasons.includes('PRODUCT_TYPE_MISMATCH_COMPLETE_MACHINE'), true);
+
+  const sprayer = evaluateAmazonCandidate({
+    candidate: candidate({
+      part_number: '42550194930',
+      asin: 'B0TESTG31X',
+      product_title: 'Stihl handsproeier, SG 31, oranje, 20 x 20 x 40 cm, 42550194930',
+      brand: 'STIHL',
+      manufacturer_part_number: '4255 019 4930'
+    }),
+    env: ENV,
+    now: NOW
+  });
+  assert.equal(sprayer.reasons.includes('PRODUCT_TYPE_MISMATCH_COMPLETE_MACHINE'), true);
+});

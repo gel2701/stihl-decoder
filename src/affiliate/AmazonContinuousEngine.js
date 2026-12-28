@@ -80,6 +80,13 @@ const TAG_BY_MARKETPLACE = {
 };
 
 const COMPLETE_MACHINE_RE = /\b(?:accu[- ]?kettingzaag|akku[- ]?kettensäge|accu[- ]?bosmaaier|benzine[- ]?bosmaaier|benzine[- ]?kettingzaag|benzin[- ]?kettensäge|zonder accu en oplader|ohne akku|handsproeier)\b/i;
+// Wave 10X: a component listing often names the machine it fits ("zuiger voor
+// Stihl 026 benzinekettingzaag"). Those are parts, not complete machines; only
+// keep the complete-machine rejection when no component noun is named. The
+// list deliberately excludes generic machine-adjacent words (ketting, zwaard,
+// kettensäge, handsproeier) so a complete machine with bar/chain specs or a
+// complete SG 31 sprayer is still rejected.
+const PART_COMPONENT_RE = /(?:onderde|ersatzteil|zuiger|piston|kolben|pakking|gasket|dichtung|vliegwiel|flywheel|polrad|uitlaat|exhaust|muffler|schalld|cilinder|cylinder|zylinder|carburateur|carburator|vergaser|luftfilter|luchtfilter|filter|bougie|z[uü]ndkerze|z[uü]ndspule|membran|tandwiel|sprocket|kettenrad|ritzel|kupplung|koppeling|clutch|kurbelwelle|kurbelgeh|pleuelstange|schneckengetriebe|[öo]lpumpe|oliepomp|oil\s*pump|r[üu]cklaufstarter|starter|seilzug|trommel|drum|kugellager|lager|bearing|dichtring|oil\s*seal|wellendichtring|abdeckung|haube|cover|deckel|geh[äa]use|housing|behuizing|schraube|bout|screw|mutter|moer|feder|veer|spring|messer|blade|düse|nozzle|ventil|klep|valve|pumpe|pomp|spule|spoel|reparatur|reparatie|handvat|handgreep|stuur|griff)/i;
 const AFTERMARKET_BRAND_RE = /\b(?:stens|sägenspezi|saegenspezi|hipa|adefol|oregon|rotary|gartenwelt|proline|vhbw|mtanlo|haishine|shentian)\b/i;
 // A listing that combines the part with a second component is a set. The part
 // number alone then does not prove that the buyer receives that single part, so
@@ -488,7 +495,7 @@ export function evaluateAmazonCandidate(input) {
       evidence: { part_numbers_in_title: mentioned }
     };
   }
-  if (COMPLETE_MACHINE_RE.test(title)) {
+  if (COMPLETE_MACHINE_RE.test(title) && !PART_COMPONENT_RE.test(title)) {
     return { status: AMAZON_QUEUE_STATUSES.REJECTED, reasons: ['PRODUCT_TYPE_MISMATCH_COMPLETE_MACHINE'], offer: null, evidence: {} };
   }
 
