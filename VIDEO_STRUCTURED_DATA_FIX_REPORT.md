@@ -71,12 +71,20 @@ De video's `cleaning-maintenance-care-clean-kit` (`CO6mNhjLfIM`) en `mowing-line
 - `npm run test:gate`: groen.
 - `node --check` op alle gewijzigde bestanden en `git diff --check`: groen.
 - Lokale gegenereerde JSON-LD-audit via `scripts/video_structured_data_production_verify.mjs`: **20/20 routes groen** (`output/video-structured-data/local_validation.json`). Dit omvat pagina's met 1, 2, 3 en 4 `VideoObject`s, NL/DE-pagina's en negatieve pagina's; elk schema heeft een volledige `uploadDate`, `name`, `thumbnailUrl`, geldige `embedUrl` en geen `duration`.
-- Google Rich Results Test op representatieve NL- en DE-productiepagina's: volgt na de Render-deploy (geen API; UI-controle).
+- Google Rich Results Test op representatieve NL- en DE-productiepagina's: op 2026-12-28 geprobeerd via de browser voor `/kettingzagen/ms-391/` en `/de/kettingzagen/ms-391/`, in zowel URL-modus als code-modus met de live HTML. De tool gaf in deze omgeving in beide modi `Something went wrong — Log in and try again` en leverde dus geen officiële Rich Results-uitslag. Als alternatief zijn de live HTML van vier representatieve pagina's (`/kettingzagen/ms-391/`, `/de/kettingzagen/ms-391/`, `/stihl-paspoort/`, `/de/maschinenpass/`) gevalideerd met de Schema Markup Validator (`validator.schema.org`): 14 `VideoObject`s (3 + 3 + 4 + 4), 0 fouten, volledige geldige `uploadDate`s (`output/video-structured-data/schema_org_validation.json`).
 - Google Search Console: in deze sessie is geen GSC-toegang/token beschikbaar. De GSC-status is daarom niet uitgelezen en er is geen herstelvalidatie bij Google gestart. Na toegang kan de validatie voor de NL- en DE-URL's worden aangevraagd.
 
-## 6. Release
+## 6. Release en live productievalidatie
 
-Branch `freebuff/video-structured-data-fix` vanaf `main` `5f60b6f6`. De release volgt `docs/RELEASE_MERGE_PROTOCOL.md`: squash-merge na 10/10 groene CI, Render-deploy, daarna live productievalidatie met het auditscript en de Rich Results Test.
+Branch `freebuff/video-structured-data-fix` vanaf `main` `5f60b6f6`. Tijdens de CI-run kwam Wave 10W op `main`; `main` is zonder conflicten in de releasebranch gemerged (`7f08711f`, daarna `1a46dc6a`). PR #569 (head `1a46dc6a8547d21711c91163c4f253c6ccf4b0ba`, CI-run `52376774738`) was **10/10 groen** en is squash-gemerged als `325c02f7fdb402fcc79128f028683ecabd5e2f9a`.
+
+- Render-productie: `/api/version` meldt commit `325c02f7fdb402fcc79128f028683ecabd5e2f9a`, environment `production`, database connected/persistent, schema 4; `deployed_at` `2026-12-28T20:24:49.673Z` (eerste waarneming 20:24:32Z).
+- Live JSON-LD-audit `node scripts/video_structured_data_production_verify.mjs --base=https://www.stihldecoder.nl`: **20/20 routes groen** (`output/video-structured-data/production_validation.json`).
+- Live productiecontrole startdiagnose `node scripts/start_diagnosis_production_verify.mjs`: **75/75 groen**.
+- Beveiligd dashboard `/api/admin/video-commerce/data`: alle zes video's hebben status `VALID` en `video_object_valid: true` met de geverifieerde tijden uit paragraaf 2.
+- Schema Markup Validator op vier live pagina's: 14 `VideoObject`s, 0 fouten (`output/video-structured-data/schema_org_validation.json`).
+- Commerciële baseline na deploy ongewijzigd: 24.083 ACTIVE-aanbiedingen (Amazon 8.286, eBay 15.797), 8.513 unieke koopbare onderdelen (NL 7.753, DE 5.256). Deze release raakt geen affiliate-aanbiedingen, analytics of consent.
+- Google Rich Results Test: geblokkeerd door `Log in and try again` (zie paragraaf 5); geen officiële uitslag. GSC: geen toegang, geen herstelvalidatie gestart.
 
 ## 7. Bestanden
 
@@ -92,4 +100,6 @@ Branch `freebuff/video-structured-data-fix` vanaf `main` `5f60b6f6`. De release 
 - `scripts/start_diagnosis_production_verify.mjs`
 - `scripts/video_structured_data_production_verify.mjs` (nieuw)
 - `output/video-structured-data/local_validation.json`
+- `output/video-structured-data/production_validation.json`
+- `output/video-structured-data/schema_org_validation.json`
 - `docs/AGENT_COORDINATION.md`
