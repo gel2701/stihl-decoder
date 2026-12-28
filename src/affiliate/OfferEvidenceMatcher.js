@@ -59,10 +59,11 @@ const BUNDLE_TITLE_PATTERN = /\bkit\b|\bset\b|\bbundle\b|\bpack\b|\bcombi\b|\btu
 const OFFICIAL_PACK_PATTERN = /\(\s*1\s*=\s*set\s+(?:of|van)\s+(\d{1,2})\s*\)|\b(?:set\s+(?:of|van)|pack\s+of)\s+(\d{1,2})\b|\b(\d{1,2})\s*stuks\b/i;
 const LISTING_PACK_PATTERNS = [
   /\b(?:set\s+(?:of|van)|pack\s+(?:of|van)|box\s+of|doos\s+van)\s+(\d{1,2})\b/gi,
-  /\b(\d{1,2})\s*[- ]?(?:er[- ]?pack|er[- ]?set|pack|st[uü]ck|stueck|stuks|pieces|pcs|stk)\b/gi,
+  /\b(\d{1,2})\s*[- ]?(?:er[- ]?pack|er[- ]?set|pack|st[uü]cke?|stueck|stuks|pieces?|pi[eè]ces?|piezas|pezzi|sztuk|szt|pcs|stk)\b/gi,
   /\b(\d{1,2})\s*er\b/gi
 ];
 const MULTI_COMPONENT_BUNDLE_PATTERN = /\b(?:kit|bundle|combi|tune[- ]?up|mit|met|with|inkl|incl|plus)\b|[+&]/i;
+const EXTRA_COMPONENT_BUNDLE_PATTERN = /\b(?:bundle|combi|tune[- ]?up|mit|met|with|inkl|incl|plus)\b|[+&]/i;
 const PACK_PRODUCT_TYPES = [
   { name: 'spark_plug', pattern: /\b(?:spark\s*plug|bougie|z(?:ü|ue|u)ndkerze|gl(?:ü|ue|u)hkerze|zk\s*[ch]\s*\d{1,2})\b/i },
   { name: 'blade', pattern: /\b(?:cutting\s*blade|blade|messer|messenset|schneidmesser|snijmes|snijmessen)\b/i },
@@ -86,6 +87,10 @@ const GTIN_PLACEHOLDER_PATTERN = /^(?:n\/?a|n\.a\.?|none|null|unknown|not\s*appl
 // STIHL model families. The numeric core identifies the family even when the
 // listing writes a variant suffix ("MS 150 TC") that the catalog stores apart.
 const MODEL_FAMILY_PATTERN = /\b(MS|FS|BR|BG|SH|TS|HT|BT|HL|KM|FC|HS|RE|RM|RMA|MB|SP|SE|SR|IMOW|RMI|FSA|BGA|HLA|KMA|MM|FSE|HSA|MSA)\s*-?\s*(\d{2,4})(?!\d)/gi;
+// Non-numeric STIHL model families (chain sharpener ranges).
+const ALPHA_MODEL_FAMILY_PATTERN = /\b(USG|HOS)\b/gi;
+// Catalog names that are themselves an official kit or tool set.
+const CATALOG_OFFICIAL_KIT_PATTERN = /\b(?:kit|set\s+of\s+tools|tool\s+set)\b/i;
 
 /**
  * True when an aspect value is a marketplace placeholder, not an identifier.
@@ -151,6 +156,8 @@ export function modelFamilyKeys(text) {
     const family = [...families][0];
     for (const bare of (text.match(/(?<![A-Za-z\d])\d{3,4}(?![\d])/g) || [])) keys.add(`${family}${bare}`);
   }
+  const alpha = new RegExp(ALPHA_MODEL_FAMILY_PATTERN.source, 'gi');
+  while ((m = alpha.exec(text))) keys.add(m[1].toUpperCase());
   return [...keys];
 }
 
@@ -242,13 +249,23 @@ export function listingPackSizes(title) {
  */
 export function isOfficialPackListing(title, catalogPartName) {
   const officialSize = officialPackSize(catalogPartName);
-  if (!officialSize) return false;
+  const catalogName = String(catalogPartName || '');
   const text = String(title || '');
   if (!isBundleTitle(text)) return false;
-  if (MULTI_COMPONENT_BUNDLE_PATTERN.test(text)) return false;
   const listingSizes = listingPackSizes(text);
+  // Some official catalog products are themselves a kit or tool set
+  // ("Stihl Pump Piston Kit", "Stihl Set Of Tools"). A listing of that exact
+  // product is not a loose multi-component bundle when it names no extra part
+  // and no conflicting pack size.
+  if (CATALOG_OFFICIAL_KIT_PATTERN.test(catalogName)) {
+    if (EXTRA_COMPONENT_BUNDLE_PATTERN.test(text)) return false;
+    if (officialSize && (listingSizes.length === 0 || listingSizes.some(size => size !== officialSize))) return false;
+    return true;
+  }
+  if (MULTI_COMPONENT_BUNDLE_PATTERN.test(text)) return false;
+  if (!officialSize) return false;
   if (listingSizes.length === 0 || listingSizes.some(size => size !== officialSize)) return false;
-  const catalogType = PACK_PRODUCT_TYPES.find(type => type.pattern.test(String(catalogPartName || '')));
+  const catalogType = PACK_PRODUCT_TYPES.find(type => type.pattern.test(catalogName));
   if (!catalogType || !catalogType.pattern.test(text)) return false;
   return true;
 }
@@ -300,6 +317,7 @@ export function extractModelTokens(text) {
   let m;
   while ((m = pattern.exec(text))) tokens.add(normalizeModelToken(m[0]));
   for (const bare of (text.match(/\b\d{3}\b/g) || [])) tokens.add(normalizeModelToken(bare));
+  for (const m of (text.match(/\b(?:USG|HOS)\b/gi) || [])) tokens.add(normalizeModelToken(m));
   return [...tokens];
 }
 
@@ -340,12 +358,30 @@ export function corroborateProductIdentity(params = {}) {
 
   if (catalogModels.size > 0) {
     const catalogFamilies = new Set();
+    const catalogFamilyNumbers = new Map();
     for (const model of catalogModels) {
       for (const key of modelFamilyKeys(model)) catalogFamilies.add(key);
       // Catalog models arrive normalized ("ms150tc"); parse the family from the
-      // token itself so the suffix does not hide the family.
-      const token = String(model || '').match(/^(imow|rma|fsa|bga|hla|kma|fse|hsa|msa|ms|fs|br|bg|sh|ts|ht|bt|hl|km|fc|hs|re|rm|mb|sp|se|sr|mm)(\d{2,4})/i);
-      if (token) catalogFamilies.add(`${token[1].toUpperCase()}${token[2]}`);
+      // token itself so the suffix does not hide the family. USG/HOS have no
+      // numeric model number, so their family token is the whole key.
+      const token = String(model || '').match(/^(imow|rma|fsa|bga|hla|kma|fse|hsa|msa|ms|fs|br|bg|sh|ts|ht|bt|hl|km|fc|hs|re|rm|mb|sp|se|sr|mm|usg|hos)(\d{2,4})?/i);
+      if (token) {
+        const family = token[1].toUpperCase();
+        catalogFamilies.add(`${family}${token[2] || ''}`);
+        if (token[2]) {
+          const digits = token[2];
+          if (digits.length >= 6) {
+            for (let i = 0; i + 3 <= digits.length; i += 3) {
+              const number = digits.slice(i, i + 3);
+              if (!catalogFamilyNumbers.has(number)) catalogFamilyNumbers.set(number, new Set());
+              catalogFamilyNumbers.get(number).add(`${family}${number}`);
+            }
+          } else {
+            if (!catalogFamilyNumbers.has(digits)) catalogFamilyNumbers.set(digits, new Set());
+            catalogFamilyNumbers.get(digits).add(`${family}${digits}`);
+          }
+        }
+      }
     }
     for (const aspect of aspects) {
       if (!MODEL_ASPECT_PATTERN.test(aspect.name)) continue;
@@ -367,6 +403,27 @@ export function corroborateProductIdentity(params = {}) {
             source: 'EBAY_ITEM_ASPECT_MODEL_FAMILY',
             detail: `${aspect.name}=${aspect.value}`,
             matched: familyMatched.slice(0, 10)
+          });
+        }
+      }
+      // Sellers often list bare model numbers in the model aspect
+      // ("Model=460 441 361 290 270"). Match those numbers only against the
+      // known models of this exact part, and never against a measurement.
+      if (catalogFamilyNumbers.size > 0) {
+        const bare = new Set();
+        const bareRe = /(?<![\dA-Za-z])(\d{2,4})(?![\dA-Za-z])(?!\s*(?:mm|cm|cc|ml|cl|kg|g|l|v|ah|w|kw|bar|psi|rpm|m)\b)/gi;
+        let bm;
+        while ((bm = bareRe.exec(aspect.value))) bare.add(bm[1]);
+        const bareMatched = [...bare].filter(number => catalogFamilyNumbers.has(number));
+        if (bareMatched.length > 0) {
+          const labels = new Set();
+          for (const number of bareMatched) {
+            for (const label of catalogFamilyNumbers.get(number)) labels.add(label);
+          }
+          corroboration.push({
+            source: 'EBAY_ITEM_ASPECT_MODEL_FAMILY',
+            detail: `${aspect.name}=${aspect.value}`,
+            matched: [...labels].slice(0, 10)
           });
         }
       }

@@ -172,6 +172,36 @@ test('an unrelated model does not corroborate', () => {
   assert.equal(identity.match_type, MATCH_TYPES.TITLE_ONLY_NEEDS_EVIDENCE);
 });
 
+test('bare model numbers in a model aspect corroborate known catalog models only', () => {
+  const identity = classifyOffer({
+    targetPart: '11281226703',
+    title: 'STIHL Hochgeschwindigkeitsschraube 1128 122 6703',
+    aspects: [{ name: 'Model', value: '460 441 361 290 270' }],
+    catalogModels: ['MS 460', 'MS 441', 'MS 361', 'MS 290', 'MS 270']
+  });
+  assert.equal(identity.status, 'ACTIVE');
+  assert.ok(identity.corroboration.some(c => c.source === 'EBAY_ITEM_ASPECT_MODEL_FAMILY' && c.matched.includes('MS460')));
+  // A measurement that happens to be a model number is not model evidence.
+  const measurement = classifyOffer({
+    targetPart: '11281226703',
+    title: 'STIHL Hochgeschwindigkeitsschraube 1128 122 6703',
+    aspects: [{ name: 'Model', value: '460 mm' }],
+    catalogModels: ['MS 460']
+  });
+  assert.equal(measurement.match_type, MATCH_TYPES.TITLE_ONLY_NEEDS_EVIDENCE);
+});
+
+test('USG and HOS family tokens corroborate the matching catalog family', () => {
+  const identity = classifyOffer({
+    targetPart: '52034350805',
+    title: 'STIHL Ein-Aus-Schalter 5203 435 0805',
+    aspects: [{ name: 'Model', value: 'Stihl USG or HOS' }],
+    catalogModels: ['USG']
+  });
+  assert.equal(identity.status, 'ACTIVE');
+  assert.ok(identity.corroboration.some(c => c.source === 'EBAY_ITEM_ASPECT_MODEL_FAMILY' && c.matched.includes('USG')));
+});
+
 test('the identity index builds GTINs only from independent sources', () => {
   const index = buildProductIdentityIndex({
     catalogParts: [{ part_number: PART, part_name: 'Nozzle', part_name_normalized: 'Sproeier', part_name_de: 'Düsenrohr' }],

@@ -59,6 +59,7 @@ test('HANDLEIDINGEN-5 — official catalog pack sizes are parsed and listing pac
   assert.equal(officialPackSize(catalogName('11421404401')), null);
   assert.deepEqual(listingPackSizes('STIHL ZUENDKERZE ZK C 14, 10ER PACK | 0000 400 7029'), [10]);
   assert.deepEqual(listingPackSizes('Stihl Messenset 2 Stück'), [2]);
+  assert.deepEqual(listingPackSizes('2 pièces dossier noir'), [2]);
 
   const name7029 = catalogName('00004007029');
   assert.equal(isOfficialPackListing('STIHL ZUENDKERZE ZK C 14, 10ER PACK | 0000 400 7029', name7029), true);
@@ -104,6 +105,61 @@ test('HANDLEIDINGEN-5 — exact official multipack is not rejected as a loose bu
   }), '11251201607', filterClassification, { market: 'DE' });
   assert.equal(looseKit.decision, 'REJECT');
   assert.ok(looseKit.reason_codes.includes('BUNDLE_OR_KIT'));
+});
+
+test('HANDLEIDINGEN-5 — official kit and tool set catalog products are not loose bundles', () => {
+  const engine = new EbayHighVolumeEngine({ apiClient: {}, marketplaces: ['EBAY_DE'], vendors: ['ALL'] });
+  for (const [pn, title, name] of [
+    ['11291209701', 'STIHL 1129 120 9701 Pump Piston Kit for Sthl MC200', 'Stihl Pump Piston Kit'],
+    ['11298901400', 'STIHL 1129 890 1400 Set Of Tools for 020 MS200', 'Stihl Set Of Tools']
+  ]) {
+    const classification = engine.classifyPart(pn, [{ part_number: pn, description: name, models: ['MS 200'] }]);
+    assert.equal(isOfficialPackListing(title, name), true, name);
+    const result = engine.evaluateOffer(deOffer({ title, mpn: pn.slice(0, 4) + ' ' + pn.slice(4, 7) + ' ' + pn.slice(7) }), pn, classification, { market: 'DE' });
+    assert.equal(result.decision, 'ACCEPT', `${name}: ${result.reason_codes.join('; ')}`);
+    assert.ok(!result.reason_codes.includes('BUNDLE_OR_KIT'));
+  }
+  // A non-official multipack (explicit pack size in title or aspect) still fails closed.
+  const multipack = engine.evaluateOffer(deOffer({
+    title: '2pcs Black Backrest for BRSR 420 4203 790 8001',
+    mpn: '42037908001',
+    aspects: [{ name: 'Number in Pack', value: '2' }]
+  }), '42037908001', engine.classifyPart('42037908001', [{ part_number: '42037908001', description: 'Stihl Back Rest Pad', models: ['BRSR 420'] }]), { market: 'DE' });
+  assert.equal(multipack.decision, 'REJECT');
+  assert.ok(multipack.reason_codes.includes('BUNDLE_OR_KIT'));
+  const frenchMultipack = engine.evaluateOffer(deOffer({
+    title: '2 pièces dossier noir pour BRSR 420 4203 790 8001',
+    mpn: '42037908001',
+    aspects: [{ name: 'Quantité par paquet', value: '2' }]
+  }), '42037908001', engine.classifyPart('42037908001', [{ part_number: '42037908001', description: 'Stihl Back Rest Pad', models: ['BRSR 420'] }]), { market: 'DE' });
+  assert.equal(frenchMultipack.decision, 'REJECT');
+  assert.ok(frenchMultipack.reason_codes.includes('BUNDLE_OR_KIT'));
+  // A loose bundle with an extra component is still rejected.
+  const extra = engine.evaluateOffer(deOffer({
+    title: 'STIHL 1129 120 9701 Pump Piston Kit mit Dichtung für MC200',
+    mpn: '1129 120 9701'
+  }), '11291209701', engine.classifyPart('11291209701', [{ part_number: '11291209701', description: 'Stihl Pump Piston Kit', models: ['MS 200'] }]), { market: 'DE' });
+  assert.equal(extra.decision, 'REJECT');
+  assert.ok(extra.reason_codes.includes('BUNDLE_OR_KIT'));
+});
+
+test('HANDLEIDINGEN-5 — a verified replacement number is accepted as VERIFIED_REPLACEMENT, not a part-number mismatch', () => {
+  const engine = new EbayHighVolumeEngine({ apiClient: {}, marketplaces: ['EBAY_DE'], vendors: ['ALL'] });
+  const classification = engine.classifyPart('11231602001', [{
+    part_number: '11231602001',
+    description: 'Stihl Zündkerze',
+    models: ['MS 200']
+  }]);
+  const offer = deOffer({
+    title: 'STIHL ZUENDKERZE ZK C 14 | 0000 400 7011',
+    mpn: '0000 400 7011',
+    verified_replacements: [{ part_number: '11231602001', replacement_part_number: '00004007011', verified: true }]
+  });
+  const accepted = engine.evaluateOffer(offer, '11231602001', classification, { market: 'DE' });
+  assert.equal(accepted.decision, 'ACCEPT', accepted.reason_codes.join('; '));
+  assert.equal(accepted.match_type, 'VERIFIED_REPLACEMENT');
+  const unverified = engine.evaluateOffer({ ...offer, verified_replacements: [] }, '11231602001', classification, { market: 'DE' });
+  assert.equal(unverified.decision, 'REJECT');
 });
 
 test('HANDLEIDINGEN-5 — official STIHL manual model evidence corroborates a title-only listing only for the proven model', () => {
