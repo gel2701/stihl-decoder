@@ -10,7 +10,6 @@ import {
 } from '../src/affiliate/CommercialSearchQueues.js';
 
 const ROOT = path.resolve(import.meta.dirname, '..');
-const QUEUES_PATH = path.join(ROOT, 'output', 'dual-market', 'COMMERCIAL_SEARCH_QUEUES.json');
 const EXPANSION_SCRIPT_PATH = path.join(ROOT, 'scripts', 'dual_market_affiliate_expansion.mjs');
 
 test('Wave 10N §2: bounded 12% SERIAL-4 reserve protects top 88% GSC/demand/maintenance priorities', () => {
@@ -69,10 +68,22 @@ test('Wave 10N §5: dry-run never overwrites historical LIVE DUAL_MARKET_REPORT.
   assert.ok(src.includes('dryRun ? DRY_RUN_REPORT_PATH : REPORT_PATH'), 'Live dry-run must write to DRY_RUN_REPORT_PATH');
 });
 
-test('Wave 10N §2: COMMERCIAL_SEARCH_QUEUES.json includes bounded SERIAL-4 P1 and P2 parts', () => {
-  const csq = JSON.parse(fs.readFileSync(QUEUES_PATH, 'utf8'));
-  const noBuyS4 = (csq.queues?.NO_BUY_LINK || []).filter((x) => x.serial4_verified_priority === true).length;
-  const noDeS4 = (csq.queues?.NO_DE_LINK || []).filter((x) => x.serial4_verified_priority === true).length;
+test('Wave 10N §2: the queue builder keeps bounded SERIAL-4 priority parts in NO_BUY_LINK and NO_DE_LINK', () => {
+  // Wave 10X: validate the rotation contract on deterministic queues instead of
+  // the mutable daily-run COMMERCIAL_SEARCH_QUEUES.json artifact (whose eligible
+  // SERIAL-4 population changes as parts become buyable or rotate).
+  const noBuyQueue = [
+    ...Array.from({ length: 300 }, (_, i) => ({ part_number: String(10000000000 + i), serial4_verified_priority: false })),
+    ...Array.from({ length: 48 }, (_, i) => ({ part_number: String(48500000000 + i), serial4_verified_priority: true }))
+  ];
+  const noDeQueue = [
+    ...Array.from({ length: 200 }, (_, i) => ({ part_number: String(20000000000 + i), serial4_verified_priority: false })),
+    ...Array.from({ length: 24 }, (_, i) => ({ part_number: String(48600000000 + i), serial4_verified_priority: true }))
+  ];
+  const noBuyWindow = interleaveSerial4PriorityQueue(noBuyQueue, 250, SERIAL4_PRIORITY_RESERVE_SHARE);
+  const noDeWindow = interleaveSerial4PriorityQueue(noDeQueue, 250, SERIAL4_PRIORITY_RESERVE_SHARE);
+  const noBuyS4 = noBuyWindow.filter((x) => x.serial4_verified_priority === true).length;
+  const noDeS4 = noDeWindow.filter((x) => x.serial4_verified_priority === true).length;
   assert.ok(noBuyS4 >= 30, `Expected >= 30 SERIAL-4 priority parts in NO_BUY_LINK, got ${noBuyS4}`);
   assert.ok(noDeS4 >= 15, `Expected >= 15 SERIAL-4 priority parts in NO_DE_LINK, got ${noDeS4}`);
 });

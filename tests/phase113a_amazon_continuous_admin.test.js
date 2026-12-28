@@ -190,6 +190,36 @@ test('the read-only queue inspection is authenticated and returns stored items o
   assert.equal(withoutFilter.json.queue_items, undefined, 'the overview stays lean without the explicit filter');
 });
 
+test('Wave 10X: queue inspection supports offset and reconcile-queue is status-only', async () => {
+  const first = await request('/intern/amazon-continuous?queue_status=NEEDS_EVIDENCE,DISCOVERED&queue_limit=1&queue_offset=0', {
+    headers: { 'x-admin-key': adminKey }
+  });
+  assert.equal(first.status, 200);
+  assert.equal(first.json.queue_items.read_only, true);
+  assert.equal(first.json.queue_items.offset, 0);
+  assert.ok(first.json.queue_items.items.length <= 1);
+  const second = await request('/intern/amazon-continuous?queue_status=NEEDS_EVIDENCE,DISCOVERED&queue_limit=1&queue_offset=1', {
+    headers: { 'x-admin-key': adminKey }
+  });
+  assert.equal(second.status, 200);
+  assert.equal(second.json.queue_items.offset, 1);
+  if (second.json.queue_items.matched > 1) {
+    assert.notEqual(second.json.queue_items.items[0]?.key, first.json.queue_items.items[0]?.key);
+  }
+
+  const dry = await request('/intern/amazon-continuous?action=reconcile-queue&dry_run=true', {
+    method: 'POST',
+    headers: { 'x-admin-key': adminKey }
+  });
+  assert.equal(dry.status, 200);
+  assert.equal(dry.json.dry_run, true);
+  assert.equal(dry.json.status_only, true);
+  assert.equal(dry.json.activation_allowed, false);
+  assert.ok(dry.json.evaluated >= 1, 'the full stored queue is re-evaluated');
+  assert.ok(Array.isArray(dry.json.changes));
+  assert.equal(dry.json.results, undefined, 'full results stay opt-in');
+});
+
 test('the public coverage endpoints report the runtime ACTIVE set', async () => {
   const coverage = await request('/api/database-monitor/coverage.json');
   assert.equal(coverage.status, 200);
