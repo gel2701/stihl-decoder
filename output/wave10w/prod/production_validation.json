@@ -1,0 +1,59 @@
+{
+  "schema_version": "wave10w-production-validation-v1",
+  "validated_at_utc": "2026-12-28T20:04:01.089Z",
+  "version": {
+    "commit": "9261f2ad5f97c3fff650c9ab45eff803ffe3ddbb",
+    "branch": "main",
+    "environment": "production",
+    "deployed_at": "2026-12-28T20:04:01.051Z",
+    "database_connected": true,
+    "database_persistent": true,
+    "analytics_schema_ready": true,
+    "schema_version": 4
+  },
+  "buyable_snapshot": {
+    "generatedAt": "2026-12-28T20:04:01.115Z",
+    "active_offers_total": 24083,
+    "amazon_active_offers_count": 8286,
+    "ebay_active_offers_count": 15797,
+    "ebay_active_parts_count": 7238,
+    "amazon_active_parts_count": 2310,
+    "amazon_registry_offers_count": 3579,
+    "amazon_overlay_offers_count": 4840,
+    "unique_parts_count": 8513,
+    "nl_unique_parts_count": 7753,
+    "de_unique_parts_count": 5256,
+    "both_markets_parts_count": 4496,
+    "nl_only_parts_count": 3257,
+    "de_only_parts_count": 760,
+    "zero_buy_products_count": 9967,
+    "catalog_total": 18480,
+    "coverage_percent": 46.07,
+    "gap_to_50_percent": 727,
+    "ebay_store_path_type": "PERSISTENT_STORE"
+  },
+  "delta_vs_before": {
+    "active_offers_total": 113,
+    "amazon_active_offers": 0,
+    "ebay_active_offers": 113,
+    "unique_parts": 15,
+    "nl": 7,
+    "de": 163,
+    "both": 155,
+    "archief_rows_added": 116,
+    "archive_active_before": 13230,
+    "archive_active_after": 13346,
+    "visible_active_delta_explained_by_cross_market_duplicate_rows": 3
+  },
+  "new_unique_parts": [
+    "11231903400",
+    "11256643201",
+    "11281226703",
+    "11291201606",
+    "11291209701",
+    "11441214700",
+    "42037006306",
+    "42216644200",
+    "52034350805"
+  ]
+}
