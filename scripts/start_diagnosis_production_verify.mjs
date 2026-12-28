@@ -92,8 +92,8 @@ async function main() {
   check('NL guide has TechArticle + FAQPage JSON-LD', extractJsonLdNodes(nlGuide.text).some((n) => n?.['@type'] === 'TechArticle') && extractJsonLdNodes(nlGuide.text).some((n) => n?.['@type'] === 'FAQPage'));
   const nlVideos = videoObjects(nlGuide.text);
   check('NL guide has 2 VideoObjects with verified IDs/dates/no duration', nlVideos.length === 2
-    && nlVideos.some((v) => v.embedUrl === 'https://www.youtube-nocookie.com/embed/x_5tzX4gI0g' && v.uploadDate === '2026-12-24')
-    && nlVideos.some((v) => v.embedUrl === 'https://www.youtube-nocookie.com/embed/izA9L2ynIGw' && v.uploadDate === '2026-12-23')
+    && nlVideos.some((v) => v.embedUrl === 'https://www.youtube-nocookie.com/embed/x_5tzX4gI0g' && v.uploadDate === '2026-12-24T18:02:30Z')
+    && nlVideos.some((v) => v.embedUrl === 'https://www.youtube-nocookie.com/embed/izA9L2ynIGw' && v.uploadDate === '2026-12-24T00:54:45Z')
     && !JSON.stringify(nlVideos).includes('"duration"'), JSON.stringify(nlVideos.map((v) => [v.name, v.embedUrl, v.uploadDate])));
   check('NL guide shows 2 consent-gated triggers (cold/warm + causes)', countMatches(nlGuide.text, /data-instruction-video-open="true"/g) === 2
     && countMatches(nlGuide.text, /data-video-key="cold-warm-start-stihl"/g) === 1

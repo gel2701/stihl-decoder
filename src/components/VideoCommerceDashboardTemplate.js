@@ -36,7 +36,7 @@ export function buildVideoCommerceCsv(dashboard) {
     'ebay_offers_nl', 'ebay_offers_de', 'missing_offers', 'visits', 'affiliate_clicks',
     'confirmed_sales_video_attributed', 'confirmed_commission_eur_video_attributed',
     'warnings', 'last_checked_at', 'description_status_nl', 'description_status_de',
-    'description_hash', 'description_stale'
+    'description_hash', 'description_stale', 'upload_date', 'upload_date_status', 'video_object_valid'
   ];
   const rows = (dashboard?.videos || []).map((video) => {
     const products = video.products || [];
@@ -67,7 +67,10 @@ export function buildVideoCommerceCsv(dashboard) {
       video.monitor?.description_status?.nl?.status || 'DRAFT',
       video.monitor?.description_status?.de?.status || 'DRAFT',
       video.descriptions?.nl?.description_hash || '',
-      (video.monitor?.description_warnings || []).some((warning) => warning.type === 'DESCRIPTION_STALE') ? 'yes' : 'no'
+      (video.monitor?.description_warnings || []).some((warning) => warning.type === 'DESCRIPTION_STALE') ? 'yes' : 'no',
+      video.video?.upload_date || '',
+      video.video?.upload_date_status || 'MISSING',
+      video.video?.video_object_valid ? 'yes' : 'no'
     ];
   });
   return [header, ...rows].map((row) => row.map(csvCell).join(',')).join('\r\n') + '\r\n';
@@ -157,7 +160,7 @@ function renderDescriptionBlock(video) {
 function renderAdminVideoForm() {
   return `<details class="rounded-2xl border border-gray-800 bg-gray-900/60 p-4" data-video-commerce-admin-form>
     <summary class="cursor-pointer text-base font-bold text-white">Nieuwe video toevoegen (beveiligd beheer)</summary>
-    <p class="mt-2 text-2xs text-gray-400">Voegt alleen toe aan de centrale registry wanneer de YouTube-ID via openbare oEmbed is bevestigd voor het STIHLDecoder-kanaal. Producten verschijnen alleen bij een bestaande ACTIVE-aanbieding; niets wordt geactiveerd.</p>
+    <p class="mt-2 text-2xs text-gray-400">Voegt alleen toe aan de centrale registry wanneer de YouTube-ID via openbare oEmbed is bevestigd voor het STIHLDecoder-kanaal. De publicatiedatum/tijd wordt automatisch opgehaald uit YouTube-metadata (Data API of officiële kanaalfeed) en gevalideerd als volledige ISO 8601-timestamp met tijdzone. Ontbreekt of faalt die metadata, dan wordt geen VideoObject gepubliceerd en verschijnt een waarschuwing; de gewone videoweergave blijft bestaan. Producten verschijnen alleen bij een bestaande ACTIVE-aanbieding; niets wordt geactiveerd.</p>
     <form id="videoCommerceAddForm" class="mt-3 grid grid-cols-1 md:grid-cols-2 gap-3 text-xs" onsubmit="return submitVideoCommerceForm(event)">
       <label class="space-y-1"><span class="text-2xs text-gray-300">Video-sleutel (slug) *</span><input name="video_key" required pattern="[a-z0-9-]+" class="w-full rounded border border-gray-700 bg-gray-950 px-2 py-2" placeholder="bijv. accu-kettingzaag-onderhoud"></label>
       <label class="space-y-1"><span class="text-2xs text-gray-300">Bevestigd YouTube-ID (11 tekens) *</span><input name="youtube_id" required minlength="11" maxlength="11" class="w-full rounded border border-gray-700 bg-gray-950 px-2 py-2" placeholder="bijv. dQw4w9WgXcQ"></label>
@@ -201,6 +204,12 @@ export function renderVideoCommerceDashboardHtml(dashboard, { keyParam = '' } = 
     const topProducts = (analytics.top_products || []).map((item) => `<li>${escapeHtml(item.part_number)} — ${escapeHtml(item.product_name || '')}: <strong>${escapeHtml(item.clicks)}</strong> klik(ken)</li>`).join('') || '<li class="text-gray-500">Geen gemeten klikken.</li>';
     const staleDescriptions = (monitor.description_warnings || []).filter((warning) => warning.type === 'DESCRIPTION_STALE').length;
     const missingLinks = (resolved.missing_offers || []).length + products.filter((product) => product.offer_status !== 'ACTIVE').length;
+    const publicationStatus = video.video?.upload_date_status || (video.video?.upload_date ? 'VALID' : 'MISSING');
+    const publicationLabel = publicationStatus === 'VALID'
+      ? `VideoObject: geldig · uploadDate: ${video.video?.upload_date || ''}`
+      : (publicationStatus === 'MISSING'
+          ? 'VideoObject: niet gepubliceerd (uploadDate ontbreekt)'
+          : 'VideoObject: niet gepubliceerd (uploadDate ongeldig)');
     return `<section class="min-w-0 rounded-2xl border border-gray-800 bg-gray-900/60 p-4 space-y-4" data-video-commerce-card="${escapeHtml(video.video_key)}">
       <header class="flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between">
         <div class="w-full min-w-0 sm:flex-1">
@@ -208,6 +217,7 @@ export function renderVideoCommerceDashboardHtml(dashboard, { keyParam = '' } = 
           <p class="text-2xs text-gray-400 font-mono break-all">${escapeHtml(video.video_key)} · YouTube: ${video.youtube_id ? `<a class="text-orange-300 underline" href="https://www.youtube.com/watch?v=${escapeHtml(video.youtube_id)}" target="_blank" rel="noopener noreferrer">${escapeHtml(video.youtube_id)}</a>` : '<span class="text-amber-300">nog geen geregistreerde video</span>'}</p>
           <p class="text-2xs text-gray-400">Onderwerp: ${escapeHtml(video.video?.topic || '')} · Onderhoudshandeling: ${escapeHtml(video.video?.maintenance_action || '–')} · Laatste commerciële verificatie: ${escapeHtml(formatDate(video.video?.last_commercial_verification_date))}</p>
           <p class="text-2xs ${video.video?.is_short ? 'text-amber-300' : 'text-gray-400'}">${video.video?.is_short ? 'Short: beschrijving/reacties niet klikbaar op YouTube.' : 'Lange video: klikbare beschrijving bij advanced features.'} Talen: ${escapeHtml((video.video?.translations || []).join(', ') || '–')} · Geregistreerd: ${video.video?.registered ? 'ja' : 'nee'}</p>
+          <p class="text-2xs ${publicationStatus === 'VALID' ? 'text-emerald-300' : 'text-amber-300'}" data-video-publication-status="${escapeHtml(publicationStatus)}" data-video-object-valid="${video.video?.video_object_valid ? 'true' : 'false'}">${escapeHtml(publicationLabel)}</p>
         </div>
         <div class="w-full text-left text-2xs sm:w-auto sm:text-right" data-video-analytics>
           <p>Laatste controle: <strong data-video-last-checked>${escapeHtml(monitor.last_checked_at || 'Nog niet uitgevoerd')}</strong></p>
@@ -366,7 +376,10 @@ export function renderVideoCommerceDashboardHtml(dashboard, { keyParam = '' } = 
             result.textContent = (outcome.body && outcome.body.errors && outcome.body.errors.join(' ')) || (outcome.body && outcome.body.error) || 'Registreren mislukt';
             return;
           }
-          result.textContent = 'Video geregistreerd in de centrale registry.';
+          var warningText = outcome.body && Array.isArray(outcome.body.warnings) && outcome.body.warnings.length
+            ? ' Let op: ' + outcome.body.warnings.join(', ') + ' — het VideoObject wordt pas gepubliceerd na geldige publicatiemetadata.'
+            : '';
+          result.textContent = 'Video geregistreerd in de centrale registry.' + warningText;
           setTimeout(function () { window.location.reload(); }, 800);
         })
         .catch(function (error) { result.textContent = error.message || 'Netwerkfout'; });

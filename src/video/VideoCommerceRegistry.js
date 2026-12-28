@@ -13,7 +13,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-import { INSTRUCTION_VIDEOS, getInstructionVideo } from '../components/InstructionVideo.js';
+import { INSTRUCTION_VIDEOS, getInstructionVideo, validateUploadDateTime, validateVideoObjectMetadata } from '../components/InstructionVideo.js';
 import { MAINTENANCE_ACCESSORIES, findMaintenanceAccessory } from '../maintenance/AccessoryCatalog.js';
 import {
   getVideoProfileStorePath,
@@ -306,7 +306,9 @@ function normalizeProfile(profile) {
     customTitle: profile.title || null,
     customDescription: profile.description || null,
     customLanguages: Array.isArray(profile.languages) ? profile.languages : null,
-    customMetadata: profile.verifiedMetadata || null
+    customMetadata: profile.verifiedMetadata || null,
+    publicationMetadata: profile.publicationMetadata || null,
+    uploadDate: profile.uploadDate || profile.publicationMetadata?.published_at || null
   };
 }
 
@@ -331,6 +333,26 @@ export function getVideoCommerceEntry(videoKey) {
   };
   const title = video ? video.title : (customTitle || fallbackTitle);
   const languages = video ? ['nl', 'de'] : (profile.customLanguages || ['nl', 'de']);
+  // One publication timestamp feeds every NL/DE VideoObject. Validation is
+  // reused from InstructionVideo.js so an incomplete schema is never emitted.
+  const uploadDate = video?.uploadDate || profile.publicationMetadata?.published_at || profile.uploadDate || null;
+  const videoObjectCandidate = {
+    youtubeId,
+    youtubeTitle: video?.youtubeTitle || customTitle?.nl || customTitle?.de || (typeof customTitle === 'string' ? customTitle : null),
+    thumbnailUrl: video?.thumbnailUrl || (youtubeId ? `https://i.ytimg.com/vi/${youtubeId}/maxresdefault.jpg` : null),
+    embedUrl: video?.embedUrl || (youtubeId ? `https://www.youtube-nocookie.com/embed/${youtubeId}` : null),
+    uploadDate
+  };
+  const videoObjectValidation = validateVideoObjectMetadata(videoObjectCandidate);
+  const publicationMetadata = profile.publicationMetadata
+    ? { ...profile.publicationMetadata }
+    : (video?.uploadDate ? {
+        status: videoObjectValidation.upload_date_status,
+        published_at: uploadDate,
+        source: video.verifiedMetadataSource || null,
+        verified_at: null,
+        error: null
+      } : null);
   return {
     video_key: videoKey,
     youtube_id: youtubeId,
@@ -360,7 +382,12 @@ export function getVideoCommerceEntry(videoKey) {
     markets: [...profile.markets],
     last_commercial_verification_date: profile.lastCommercialVerificationDate,
     commercial_note: profile.commercialNote || null,
-    verified_metadata: profile.customMetadata || (video?.verifiedMetadataSource ? { source: video.verifiedMetadataSource } : null)
+    verified_metadata: profile.customMetadata || (video?.verifiedMetadataSource ? { source: video.verifiedMetadataSource } : null),
+    upload_date: uploadDate,
+    upload_date_status: videoObjectValidation.upload_date_status,
+    video_object_valid: videoObjectValidation.valid,
+    video_object_errors: videoObjectValidation.errors,
+    publication_metadata: publicationMetadata
   };
 }
 
@@ -515,6 +542,13 @@ export function validateVideoProfileInput(input = {}) {
         nl: String(input.description_nl || input.description || '').trim().slice(0, 4000),
         de: String(input.description_de || input.description || '').trim().slice(0, 4000)
       };
+  const suppliedUploadDate = input.upload_date ?? input.uploadDate ?? input.publication_metadata?.published_at ?? null;
+  const uploadValidation = suppliedUploadDate !== null && suppliedUploadDate !== undefined
+    ? validateUploadDateTime(suppliedUploadDate)
+    : null;
+  if (suppliedUploadDate !== null && suppliedUploadDate !== undefined && !uploadValidation.valid) {
+    errors.push(`upload_date is ongeldig: ${uploadValidation.message}`);
+  }
   if (!SLUG_PATTERN.test(videoKey)) errors.push('video_key moet een geldige slug zijn (a-z, 0-9, koppeltekens).');
   if (!YOUTUBE_ID_PATTERN.test(youtubeId)) errors.push('youtube_id moet een bevestigd 11-tekens YouTube-ID zijn.');
   if (!SLUG_PATTERN.test(topic)) errors.push('topic is verplicht.');
@@ -553,7 +587,15 @@ export function validateVideoProfileInput(input = {}) {
       verifiedMetadata: {
         source: String(input.youtube_verified_source || 'YouTube oEmbed (beheercontrole)'),
         verified_on: VIDEO_COMMERCE_VERIFIED_ON
-      }
+      },
+      uploadDate: uploadValidation?.valid ? uploadValidation.normalized : null,
+      publicationMetadata: uploadValidation?.valid ? {
+        status: 'VALID',
+        published_at: uploadValidation.normalized,
+        source: String(input.publication_source || input.youtube_verified_source || 'YouTube metadata (beheercontrole)'),
+        verified_at: new Date().toISOString(),
+        error: null
+      } : null
     }
   };
 }

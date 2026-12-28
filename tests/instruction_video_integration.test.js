@@ -8,7 +8,9 @@ import { fileURLToPath } from 'node:url';
 import {
   INSTRUCTION_VIDEOS,
   INSTRUCTION_VIDEO_SCRIPT_ATTR,
+  YOUTUBE_CHANNEL_ID,
   appendInstructionVideoJsonLd,
+  buildInstructionVideoJsonLd,
   canLoadEmbed,
   deriveAfterVideoContext,
   findInstructionVideos,
@@ -22,7 +24,9 @@ import {
   normalizeInstructionVideoLocale,
   renderInstructionVideoJsonLd,
   renderInstructionVideoTriggerHtml,
-  sanitizeInstructionVideoAnalyticsParams
+  sanitizeInstructionVideoAnalyticsParams,
+  validateUploadDateTime,
+  validateVideoObjectMetadata
 } from '../src/components/InstructionVideo.js';
 import { EVENT_TYPES, WHITELISTED_METADATA_KEYS } from '../src/components/AnalyticsTracker.js';
 import { CSP_POLICY } from '../src/components/SecurityHeaders.js';
@@ -78,7 +82,7 @@ test('InstructionVideo registry: verified metadata and strict model scope', () =
   assert.equal(video.key, 'serial-location-ms391-ms311');
   assert.equal(video.youtubeId, 'vzwNEZ-K9QE');
   assert.equal(video.youtubeTitle, 'STIHLDecoder Serienummer MS391 MS311');
-  assert.equal(video.uploadDate, '2026-12-21');
+  assert.equal(video.uploadDate, '2026-12-21T23:00:10Z');
   assert.equal(video.embedUrl, 'https://www.youtube-nocookie.com/embed/vzwNEZ-K9QE');
   assert.equal(video.watchUrl, 'https://www.youtube.com/shorts/vzwNEZ-K9QE');
   assert.equal(video.localThumbnailPath, '/src/assets/instruction-video-serial-ms391-ms311.jpg');
@@ -99,7 +103,7 @@ test('InstructionVideo registry: horizontal chain-selection video with verified 
   assert.equal(video.key, 'chain-selection-stihl');
   assert.equal(video.youtubeId, '2sI8UYaj0Bk');
   assert.equal(video.youtubeTitle, 'STIHLDecoder Juiste zaagketting kiezen');
-  assert.equal(video.uploadDate, '2026-12-23');
+  assert.equal(video.uploadDate, '2026-12-24T00:18:02Z');
   assert.equal(video.watchUrl, 'https://www.youtube.com/watch?v=2sI8UYaj0Bk');
   assert.equal(video.canonicalWatchUrl, 'https://www.youtube.com/watch?v=2sI8UYaj0Bk');
   assert.equal(video.embedUrl, 'https://www.youtube-nocookie.com/embed/2sI8UYaj0Bk');
@@ -219,13 +223,70 @@ test('InstructionVideo triggers: NL/DE copy, vertical card, lazy facade and no a
   assert.ok(!rejectedHref.includes('javascript:'), 'Unsafe follow-up href must be rejected');
 });
 
+test('InstructionVideo uploadDate validation: full ISO 8601 timestamp with timezone is required and invalid VideoObjects are blocked', () => {
+  assert.equal(YOUTUBE_CHANNEL_ID, 'UCRpgQkqBA26f1KwNw6IMyog');
+  for (const key of Object.keys(INSTRUCTION_VIDEOS)) {
+    const video = INSTRUCTION_VIDEOS[key];
+    assert.match(video.uploadDate, /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z$/, `${key} must have a full UTC timestamp`);
+    assert.equal(validateUploadDateTime(video.uploadDate).valid, true, `${key} uploadDate must be valid`);
+    const validation = validateVideoObjectMetadata(video);
+    assert.equal(validation.valid, true, `${key} must have complete VideoObject metadata: ${JSON.stringify(validation.errors)}`);
+    assert.equal(validation.upload_date_status, 'VALID');
+    const nl = renderInstructionVideoJsonLd({ video: key, locale: 'nl-NL' });
+    const de = renderInstructionVideoJsonLd({ video: key, locale: 'de-DE' });
+    assert.ok(nl && de, `${key} must render NL and DE VideoObjects`);
+    assert.equal(nl.uploadDate, video.uploadDate, `${key} must reuse the same NL uploadDate`);
+    assert.equal(de.uploadDate, video.uploadDate, `${key} must reuse the same DE uploadDate`);
+    assert.ok(nl.name && nl.thumbnailUrl?.length === 1 && nl.embedUrl);
+    assert.ok(!('duration' in nl) && !('duration' in de), 'No unverified duration may be added');
+  }
+
+  assert.equal(validateUploadDateTime('2026-12-24T20:27:10Z').valid, true);
+  assert.equal(validateUploadDateTime('2026-12-25T01:27:10+01:00').valid, true);
+  assert.equal(validateUploadDateTime('2026-12-24').code, 'UPLOAD_DATE_TIMEZONE_MISSING');
+  assert.equal(validateUploadDateTime('2026-12-24T20:27:10').code, 'UPLOAD_DATE_TIMEZONE_MISSING');
+  assert.equal(validateUploadDateTime('2026-02-30T20:27:10Z').code, 'UPLOAD_DATE_INVALID');
+  assert.equal(validateUploadDateTime('2026-13-01T00:00:00Z').code, 'UPLOAD_DATE_INVALID');
+  assert.equal(validateUploadDateTime('2026-12-24T25:00:00Z').code, 'UPLOAD_DATE_INVALID');
+  assert.equal(validateUploadDateTime('2026-12-24T20:27:10+25:00').code, 'UPLOAD_DATE_INVALID');
+  assert.equal(validateUploadDateTime('').code, 'UPLOAD_DATE_MISSING');
+  assert.equal(validateUploadDateTime(null).code, 'UPLOAD_DATE_MISSING');
+
+  const base = INSTRUCTION_VIDEOS['chain-selection-stihl'];
+  assert.ok(buildInstructionVideoJsonLd(base, 'nl-NL'));
+  assert.equal(buildInstructionVideoJsonLd({ ...base, uploadDate: '2026-12-24' }, 'nl-NL'), null, 'date-only uploadDate must block VideoObject');
+  assert.equal(buildInstructionVideoJsonLd({ ...base, uploadDate: '' }, 'nl-NL'), null, 'missing uploadDate must block VideoObject');
+  assert.equal(buildInstructionVideoJsonLd({ ...base, uploadDate: '2026-02-30T12:00:00Z' }, 'nl-NL'), null, 'invalid date must block VideoObject');
+  assert.equal(buildInstructionVideoJsonLd({ ...base, embedUrl: 'https://www.youtube.com/embed/wrongID1234' }, 'nl-NL'), null, 'wrong embedUrl must block VideoObject');
+  assert.equal(buildInstructionVideoJsonLd({ ...base, youtubeTitle: '' }, 'nl-NL'), null, 'missing name must block VideoObject');
+  assert.equal(buildInstructionVideoJsonLd({ ...base, thumbnailUrl: '' }, 'nl-NL'), null, 'missing thumbnailUrl must block VideoObject');
+  const graph = { '@context': 'https://schema.org', '@graph': [] };
+  appendInstructionVideoJsonLd(graph, { video: 'unknown-video', locale: 'nl-NL' });
+  assert.equal(graph['@graph'].length, 0, 'Unknown or invalid video must not add a VideoObject');
+
+  const missing = validateVideoObjectMetadata({ ...base, uploadDate: undefined });
+  assert.equal(missing.valid, false);
+  assert.ok(missing.errors.some((error) => error.code === 'UPLOAD_DATE_MISSING'));
+  assert.equal(missing.upload_date_status, 'MISSING');
+  const noTimezone = validateVideoObjectMetadata({ ...base, uploadDate: '2026-12-24T00:18:02' });
+  assert.equal(noTimezone.valid, false);
+  assert.ok(noTimezone.errors.some((error) => error.code === 'UPLOAD_DATE_TIMEZONE_MISSING'));
+  assert.equal(noTimezone.upload_date_status, 'INVALID');
+  const badEmbed = validateVideoObjectMetadata({ ...base, embedUrl: 'https://example.com/embed/2sI8UYaj0Bk' });
+  assert.ok(badEmbed.errors.some((error) => error.code === 'EMBED_URL_INVALID'));
+  const missingName = validateVideoObjectMetadata({ ...base, youtubeTitle: ' ' });
+  assert.ok(missingName.errors.some((error) => error.code === 'NAME_MISSING'));
+  const missingThumb = validateVideoObjectMetadata({ ...base, thumbnailUrl: null });
+  assert.ok(missingThumb.errors.some((error) => error.code === 'THUMBNAIL_URL_MISSING'));
+});
+
 test('InstructionVideo structured data: VideoObject with verified metadata only', () => {
   const data = renderInstructionVideoJsonLd({ locale: 'nl-NL' });
   assert.equal(data['@context'], 'https://schema.org');
   assert.equal(data['@type'], 'VideoObject');
   assert.equal(data.name, 'STIHLDecoder Serienummer MS391 MS311');
   assert.deepEqual(data.thumbnailUrl, ['https://i.ytimg.com/vi/vzwNEZ-K9QE/oar2.jpg']);
-  assert.equal(data.uploadDate, '2026-12-21');
+  assert.equal(data.uploadDate, '2026-12-21T23:00:10Z');
   assert.equal(data.embedUrl, 'https://www.youtube-nocookie.com/embed/vzwNEZ-K9QE');
   assert.equal(data.inLanguage, 'nl-NL');
   assert.equal(data.duration, undefined, 'No unverified duration in structured data');
@@ -233,7 +294,7 @@ test('InstructionVideo structured data: VideoObject with verified metadata only'
 
   const deData = renderInstructionVideoJsonLd({ locale: 'de-DE' });
   assert.match(deData.description, /niederländische Bildschirmtexte/);
-  assert.equal(deData.uploadDate, '2026-12-21');
+  assert.equal(deData.uploadDate, '2026-12-21T23:00:10Z');
 
   const graph = { '@context': 'https://schema.org', '@graph': [] };
   appendInstructionVideoJsonLd(graph, { locale: 'nl-NL' });
@@ -246,7 +307,7 @@ test('InstructionVideo chain structured data: verified horizontal VideoObject an
   assert.equal(chain['@type'], 'VideoObject');
   assert.equal(chain.name, 'STIHLDecoder Juiste zaagketting kiezen');
   assert.deepEqual(chain.thumbnailUrl, ['https://i.ytimg.com/vi/2sI8UYaj0Bk/maxresdefault.jpg']);
-  assert.equal(chain.uploadDate, '2026-12-23');
+  assert.equal(chain.uploadDate, '2026-12-24T00:18:02Z');
   assert.equal(chain.embedUrl, 'https://www.youtube-nocookie.com/embed/2sI8UYaj0Bk');
   assert.equal(chain.url, 'https://www.youtube.com/watch?v=2sI8UYaj0Bk');
   assert.equal(chain.inLanguage, 'nl-NL');
@@ -260,7 +321,7 @@ test('InstructionVideo chain structured data: verified horizontal VideoObject an
   const chainDe = renderInstructionVideoJsonLd({ video: 'chain-selection-stihl', locale: 'de-DE' });
   assert.match(chainDe.description, /niederländische Bildschirmtexte/);
   assert.match(chainDe.description, /nicht universell/);
-  assert.equal(chainDe.uploadDate, '2026-12-23');
+  assert.equal(chainDe.uploadDate, '2026-12-24T00:18:02Z');
 
   const graph = { '@context': 'https://schema.org', '@graph': [] };
   appendInstructionVideoJsonLd(graph, { locale: 'de-DE' });
@@ -357,7 +418,7 @@ test('InstructionVideo static injection is idempotent and leaves no iframe in HT
   assert.ok(injected.includes('href="/css/instruction-video.css'));
   assert.ok(injected.includes('data-stihl-instruction-video-css="1"'));
   assert.ok(injected.includes('"VideoObject"'));
-  assert.ok(injected.includes('2026-12-21'));
+  assert.ok(injected.includes('2026-12-21T23:00:10Z'));
   assert.ok(!injected.includes('<!--STIHL_INSTRUCTION_VIDEO_JSONLD-->'));
   assert.ok(!injected.includes('<iframe'));
   assert.ok(!/autoplay\s*=\s*["']?1/i.test(injected));
@@ -430,10 +491,10 @@ test('HTTP pages: every required placement appears once, NL and DE, with working
   assert.equal(nlOtherVideos.length, 2);
   const nlOtherChain = nlOtherVideos.find((video) => video.name === 'STIHLDecoder Juiste zaagketting kiezen');
   assert.ok(nlOtherChain, 'MS 260 must keep the chain VideoObject');
-  assert.equal(nlOtherChain.uploadDate, '2026-12-23');
+  assert.equal(nlOtherChain.uploadDate, '2026-12-24T00:18:02Z');
   const nlOtherCold = nlOtherVideos.find((video) => video.name === 'STIHLDecoder Kettingzaag koud en warm starten instructie');
   assert.ok(nlOtherCold, 'MS 260 must include the cold/warm VideoObject');
-  assert.equal(nlOtherCold.uploadDate, '2026-12-23');
+  assert.equal(nlOtherCold.uploadDate, '2026-12-24T00:54:45Z');
 
   const deOther = renderGermanModelPage(modelFor('ms-260'), database);
   assert.equal(countMatches(deOther, /data-instruction-video-open="true"/g), 2, 'DE MS 260 must show the chain + cold/warm video');
@@ -561,11 +622,17 @@ test('HTTP pages: every required placement appears once, NL and DE, with working
       const videoObjects = extractVideoObjects(html);
       assert.equal(videoObjects.length, expected.videos.length, `${route} VideoObject count mismatch`);
       assert.equal(new Set(videoObjects.map((video) => video['@id'])).size, expected.videos.length, `${route} VideoObject @id must be unique`);
+      for (const videoObject of videoObjects) {
+        assert.equal(validateUploadDateTime(videoObject.uploadDate).valid, true, `${route} uploadDate must be a full timestamp with timezone`);
+        assert.ok(videoObject.name && videoObject.thumbnailUrl?.length > 0, `${route} VideoObject needs name and thumbnailUrl`);
+        assert.match(videoObject.embedUrl, /^https:\/\/www\.youtube-nocookie\.com\/embed\/[A-Za-z0-9_-]{11}$/, `${route} embedUrl must match the nocookie embed`);
+        assert.ok(!('duration' in videoObject), `${route} must not include unverified duration`);
+      }
       const names = videoObjects.map((video) => video.name);
       if (expected.videos.includes('serial')) {
         const serialVideo = videoObjects.find((video) => video.name === serialName);
         assert.ok(serialVideo, `${route} missing serial VideoObject`);
-        assert.equal(serialVideo.uploadDate, '2026-12-21');
+        assert.equal(serialVideo.uploadDate, '2026-12-21T23:00:10Z');
         assert.equal(serialVideo.embedUrl, 'https://www.youtube-nocookie.com/embed/vzwNEZ-K9QE');
         assert.equal(serialVideo.inLanguage, 'nl-NL');
         assert.ok(!JSON.stringify(serialVideo).includes('"duration"'));
@@ -573,7 +640,7 @@ test('HTTP pages: every required placement appears once, NL and DE, with working
       if (expected.videos.includes('chain')) {
         const chainVideo = videoObjects.find((video) => video.name === chainName);
         assert.ok(chainVideo, `${route} missing chain VideoObject`);
-        assert.equal(chainVideo.uploadDate, '2026-12-23');
+        assert.equal(chainVideo.uploadDate, '2026-12-24T00:18:02Z');
         assert.equal(chainVideo.embedUrl, 'https://www.youtube-nocookie.com/embed/2sI8UYaj0Bk');
         assert.deepEqual(chainVideo.thumbnailUrl, ['https://i.ytimg.com/vi/2sI8UYaj0Bk/maxresdefault.jpg']);
         assert.equal(chainVideo.inLanguage, 'nl-NL');
@@ -582,7 +649,7 @@ test('HTTP pages: every required placement appears once, NL and DE, with working
       if (expected.videos.includes('startCauses')) {
         const startVideo = videoObjects.find((video) => video.name === startCausesName);
         assert.ok(startVideo, `${route} missing start causes VideoObject`);
-        assert.equal(startVideo.uploadDate, '2026-12-24');
+        assert.equal(startVideo.uploadDate, '2026-12-24T18:02:30Z');
         assert.equal(startVideo.embedUrl, 'https://www.youtube-nocookie.com/embed/x_5tzX4gI0g');
         assert.deepEqual(startVideo.thumbnailUrl, ['https://i.ytimg.com/vi/x_5tzX4gI0g/maxresdefault.jpg']);
         assert.equal(startVideo.inLanguage, 'nl-NL');
@@ -591,7 +658,7 @@ test('HTTP pages: every required placement appears once, NL and DE, with working
       if (expected.videos.includes('coldWarm')) {
         const coldVideo = videoObjects.find((video) => video.name === coldWarmName);
         assert.ok(coldVideo, `${route} missing cold/warm VideoObject`);
-        assert.equal(coldVideo.uploadDate, '2026-12-23');
+        assert.equal(coldVideo.uploadDate, '2026-12-24T00:54:45Z');
         assert.equal(coldVideo.embedUrl, 'https://www.youtube-nocookie.com/embed/izA9L2ynIGw');
         assert.deepEqual(coldVideo.thumbnailUrl, ['https://i.ytimg.com/vi/izA9L2ynIGw/maxresdefault.jpg']);
         assert.equal(coldVideo.inLanguage, 'nl-NL');
@@ -636,7 +703,7 @@ test('HTTP pages: every required placement appears once, NL and DE, with working
       assert.equal(videos.length, expected.videos, `${route} VideoObject count mismatch`);
       const chainVideoObject = videos.find((video) => video.name === chainName);
       assert.ok(chainVideoObject, `${route} missing chain VideoObject`);
-      assert.equal(chainVideoObject.uploadDate, '2026-12-23');
+      assert.equal(chainVideoObject.uploadDate, '2026-12-24T00:18:02Z');
       assert.equal(chainVideoObject.embedUrl, 'https://www.youtube-nocookie.com/embed/2sI8UYaj0Bk');
     }
 

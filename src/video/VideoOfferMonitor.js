@@ -25,7 +25,10 @@ export const VIDEO_WARNING_TYPES = Object.freeze({
   MISSING_MARKET_COVERAGE: 'MISSING_MARKET_COVERAGE',
   EVIDENCE_STATUS_CHANGED: 'EVIDENCE_STATUS_CHANGED',
   DESCRIPTION_STALE: 'DESCRIPTION_STALE',
-  DESCRIPTION_MISSING_PUBLISHED: 'DESCRIPTION_MISSING_PUBLISHED'
+  DESCRIPTION_MISSING_PUBLISHED: 'DESCRIPTION_MISSING_PUBLISHED',
+  VIDEO_PUBLICATION_DATE_MISSING: 'VIDEO_PUBLICATION_DATE_MISSING',
+  VIDEO_PUBLICATION_DATE_INVALID: 'VIDEO_PUBLICATION_DATE_INVALID',
+  VIDEO_OBJECT_METADATA_INVALID: 'VIDEO_OBJECT_METADATA_INVALID'
 });
 
 function flattenProducts(resolved) {
@@ -106,6 +109,35 @@ export function monitorVideoCommerce({
     const previous = previousByKey.get(resolved.video_key);
     const previousProducts = new Map((previous?.products || []).map((product) => [product.part_number, product]));
     const products = flattenProducts(resolved);
+
+    // Publication metadata guard: missing or invalid uploadDate must be
+    // visible in the dashboard. The VideoObject is already omitted centrally,
+    // while the normal video trigger and modal stay available.
+    const videoEntry = resolved.video || {};
+    const uploadStatus = videoEntry.upload_date_status;
+    const uploadErrors = Array.isArray(videoEntry.video_object_errors) ? videoEntry.video_object_errors : [];
+    if (uploadStatus === 'MISSING') {
+      warnings.push({
+        type: VIDEO_WARNING_TYPES.VIDEO_PUBLICATION_DATE_MISSING,
+        severity: 'warning',
+        field: 'uploadDate',
+        message: 'uploadDate ontbreekt; er wordt geen onvolledig VideoObject gepubliceerd. De gewone videoweergave blijft beschikbaar.'
+      });
+    } else if (uploadStatus === 'INVALID') {
+      warnings.push({
+        type: VIDEO_WARNING_TYPES.VIDEO_PUBLICATION_DATE_INVALID,
+        severity: 'warning',
+        field: 'uploadDate',
+        message: `uploadDate is ongeldig (${uploadErrors.filter((error) => error.field === 'uploadDate').map((error) => error.code).join(', ') || 'UPLOAD_DATE_INVALID'}); er wordt geen VideoObject gepubliceerd. De gewone videoweergave blijft beschikbaar.`
+      });
+    } else if (videoEntry.video_object_valid === false) {
+      warnings.push({
+        type: VIDEO_WARNING_TYPES.VIDEO_OBJECT_METADATA_INVALID,
+        severity: 'warning',
+        field: 'videoObject',
+        message: `VideoObject-metadata is ongeldig (${uploadErrors.map((error) => error.code).join(', ') || 'VIDEO_OBJECT_INVALID'}); er wordt geen VideoObject gepubliceerd. De gewone videoweergave blijft beschikbaar.`
+      });
+    }
 
     for (const product of products) {
       const prior = previousProducts.get(product.part_number);

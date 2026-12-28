@@ -105,7 +105,7 @@ test('start videos: registry, metadata, petrol-only scope and lazy facade', () =
   assert.ok(causes, 'six-causes video must resolve by YouTube ID');
   assert.equal(causes.key, INSTRUCTION_VIDEO_START_CAUSES_KEY);
   assert.equal(causes.youtubeTitle, 'STIHLDecoder Kettingzaag start niet 6 oorzaken');
-  assert.equal(causes.uploadDate, '2026-12-24');
+  assert.equal(causes.uploadDate, '2026-12-24T18:02:30Z');
   assert.equal(causes.duration, null);
   assert.equal(causes.inLanguage, 'nl-NL');
   assert.equal(causes.hasDutchScreenText, true);
@@ -122,7 +122,7 @@ test('start videos: registry, metadata, petrol-only scope and lazy facade', () =
   assert.ok(coldWarm, 'cold/warm start video must resolve by YouTube ID');
   assert.equal(coldWarm.key, INSTRUCTION_VIDEO_COLD_WARM_START_KEY);
   assert.equal(coldWarm.youtubeTitle, 'STIHLDecoder Kettingzaag koud en warm starten instructie');
-  assert.equal(coldWarm.uploadDate, '2026-12-23');
+  assert.equal(coldWarm.uploadDate, '2026-12-24T00:54:45Z');
   assert.equal(coldWarm.duration, null);
   assert.equal(coldWarm.aspectRatio, '16 / 9');
   assert.equal(coldWarm.thumbnailWidth, 1280);
@@ -170,7 +170,7 @@ test('start videos: registry, metadata, petrol-only scope and lazy facade', () =
   const jsonLdDe = renderInstructionVideoJsonLd({ video: INSTRUCTION_VIDEO_COLD_WARM_START_KEY, locale: 'de-DE' });
   assert.equal(jsonLdDe['@type'], 'VideoObject');
   assert.equal(jsonLdDe.name, coldWarm.youtubeTitle);
-  assert.equal(jsonLdDe.uploadDate, '2026-12-23');
+  assert.equal(jsonLdDe.uploadDate, '2026-12-24T00:54:45Z');
   assert.equal(jsonLdDe.embedUrl, coldWarm.embedUrl);
   assert.equal(jsonLdDe.inLanguage, 'nl-NL');
   assert.ok(!('duration' in jsonLdDe), 'unknown duration must not be invented');
@@ -201,8 +201,8 @@ test('NL diagnosis guide: SEO, structured data, six checks and compatible commer
   const startVideo = videos.find((video) => video.name === 'STIHLDecoder Kettingzaag start niet 6 oorzaken');
   const coldVideo = videos.find((video) => video.name === 'STIHLDecoder Kettingzaag koud en warm starten instructie');
   assert.ok(startVideo && coldVideo);
-  assert.equal(startVideo.uploadDate, '2026-12-24');
-  assert.equal(coldVideo.uploadDate, '2026-12-23');
+  assert.equal(startVideo.uploadDate, '2026-12-24T18:02:30Z');
+  assert.equal(coldVideo.uploadDate, '2026-12-24T00:54:45Z');
   assert.equal(startVideo.embedUrl, 'https://www.youtube-nocookie.com/embed/x_5tzX4gI0g');
   assert.equal(coldVideo.embedUrl, 'https://www.youtube-nocookie.com/embed/izA9L2ynIGw');
   assert.equal(startVideo.inLanguage, 'nl-NL');
