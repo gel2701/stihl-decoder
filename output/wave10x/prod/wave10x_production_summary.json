@@ -1,0 +1,81 @@
+{
+  "measured_at": "2026-12-28T21:43:11.900Z",
+  "version": "baab4a8888b2a6ae91306ac4b1bc8c0b70e4549a",
+  "deployed_at": "2026-12-28T21:43:11.941Z",
+  "environment": "production",
+  "database": {
+    "connected": true,
+    "persistent": true,
+    "path_type": "persistent_disk",
+    "analytics_schema_ready": true,
+    "schema_version": 4,
+    "last_error": null
+  },
+  "ebay_imported_unique_parts": 293,
+  "ebay_published_buyable_parts": 293,
+  "ebay_imported_not_in_buyable": [],
+  "amazon_new_unique_parts_published": [
+    "49505100301"
+  ],
+  "before": {
+    "unique": 8513,
+    "nl": 7753,
+    "de": 5256,
+    "both": 4496,
+    "nl_only": 3257,
+    "de_only": 760,
+    "amazon_active_parts": 2310,
+    "amazon_offers": 8286,
+    "ebay_active_parts": 7238,
+    "ebay_offers": 15797,
+    "active_offers": 24083,
+    "amazon_overlay": 4840
+  },
+  "after": {
+    "unique": 8807,
+    "nl": 7776,
+    "de": 5549,
+    "both": 4518,
+    "nl_only": 3258,
+    "de_only": 1031,
+    "amazon_active_parts": 2322,
+    "amazon_offers": 8382,
+    "ebay_active_parts": 7531,
+    "ebay_offers": 16143,
+    "active_offers": 24525,
+    "amazon_overlay": 4936
+  },
+  "delta": {
+    "unique": 294,
+    "nl": 23,
+    "de": 293,
+    "both": 22,
+    "nl_only": 1,
+    "de_only": 271,
+    "active_offers": 442,
+    "amazon_offers": 96,
+    "ebay_offers": 346
+  },
+  "removed_baseline_buyable": [],
+  "added_unique_parts": 294,
+  "added_parts_sample": [
+    "11111851900",
+    "11131620802",
+    "11154048800",
+    "11331226800",
+    "11370211101",
+    "11428903400",
+    "11450071601",
+    "11450071802",
+    "11451411800",
+    "12074322400",
+    "12084301515",
+    "12091605401",
+    "12094350300",
+    "12510211101",
+    "40027133016"
+  ],
+  "zero_after": 9673,
+  "coverage_after": 47.66,
+  "gap_to_50_after": 433
+}
