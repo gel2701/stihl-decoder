@@ -35,6 +35,104 @@ export const INSTRUCTION_VIDEO_STYLESHEET_PATH = '/css/instruction-video.css';
 const SITE_ORIGIN = 'https://www.stihldecoder.nl';
 const DEFAULT_VIDEO_KEY = 'serial-location-ms391-ms311';
 
+// Official YouTube channel that owns every registered instruction video.
+export const YOUTUBE_CHANNEL_ID = 'UCRpgQkqBA26f1KwNw6IMyog';
+export const YOUTUBE_UPLOAD_DATE_PATTERN = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d{1,3})?(?:Z|[+-]\d{2}:\d{2})$/;
+
+/**
+ * Validate a full ISO 8601 upload timestamp. A date without time/timezone or a
+ * datetime without timezone is rejected: Google Search Console needs a full
+ * timestamp with explicit timezone. No value is ever filled in automatically.
+ */
+export function validateUploadDateTime(value) {
+  if (typeof value !== 'string' || !value.trim()) {
+    return { valid: false, code: 'UPLOAD_DATE_MISSING', message: 'uploadDate ontbreekt.' };
+  }
+  const raw = value.trim();
+  if (/^\d{4}-\d{2}-\d{2}$/.test(raw)
+    || /^\d{4}-\d{2}-\d{2}[T ]\d{2}:\d{2}(?::\d{2}(?:\.\d{1,3})?)?$/.test(raw)) {
+    return { valid: false, code: 'UPLOAD_DATE_TIMEZONE_MISSING', message: 'uploadDate mist een volledige tijd en tijdzone (bijvoorbeeld 2026-12-24T20:27:10Z).' };
+  }
+  if (!YOUTUBE_UPLOAD_DATE_PATTERN.test(raw)) {
+    return { valid: false, code: 'UPLOAD_DATE_INVALID', message: 'uploadDate is geen geldige ISO 8601-datum/tijd met tijdzone.' };
+  }
+  const match = raw.match(/^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2}):(\d{2})(?:\.(\d{1,3}))?(Z|([+-])(\d{2}):(\d{2}))$/);
+  if (!match) {
+    return { valid: false, code: 'UPLOAD_DATE_INVALID', message: 'uploadDate is geen geldige ISO 8601-datum/tijd met tijdzone.' };
+  }
+  const [, year, month, day, hour, minute, second, , zone, , offsetHour, offsetMinute] = match;
+  const y = Number(year), mo = Number(month), d = Number(day), h = Number(hour), mi = Number(minute), s = Number(second);
+  const calendar = new Date(Date.UTC(y, mo - 1, d));
+  const calendarOk = calendar.getUTCFullYear() === y && calendar.getUTCMonth() === mo - 1 && calendar.getUTCDate() === d;
+  if (!calendarOk || h > 23 || mi > 59 || s > 59) {
+    return { valid: false, code: 'UPLOAD_DATE_INVALID', message: 'uploadDate bevat een ongeldige kalenderdatum of kloktijd.' };
+  }
+  if (zone !== 'Z') {
+    const oh = Number(offsetHour), om = Number(offsetMinute);
+    if (oh > 14 || om > 59 || (oh === 14 && om !== 0)) {
+      return { valid: false, code: 'UPLOAD_DATE_INVALID', message: 'uploadDate bevat een ongeldige tijdzone-offset.' };
+    }
+  }
+  if (Number.isNaN(Date.parse(raw))) {
+    return { valid: false, code: 'UPLOAD_DATE_INVALID', message: 'uploadDate is niet parseerbaar als datum/tijd.' };
+  }
+  return { valid: true, code: null, message: null, normalized: raw };
+}
+
+/**
+ * Validate the metadata needed for a complete, safe VideoObject. Returns
+ * errors instead of a partial schema; callers must omit the VideoObject when
+ * valid is false while keeping the normal video UI.
+ */
+export function validateVideoObjectMetadata(video) {
+  const errors = [];
+  if (!video || typeof video !== 'object') {
+    return { valid: false, errors: [{ field: 'video', code: 'VIDEO_MISSING', message: 'Videometadata ontbreekt.' }], upload_date_status: 'MISSING', normalized_upload_date: null };
+  }
+  if (!String(video.youtubeTitle || '').trim()) {
+    errors.push({ field: 'name', code: 'NAME_MISSING', message: 'VideoObject name (videotitel) ontbreekt.' });
+  }
+  const thumbnails = Array.isArray(video.thumbnailUrl) ? video.thumbnailUrl : [video.thumbnailUrl];
+  if (thumbnails.length === 0 || thumbnails.some((url) => typeof url !== 'string' || !url.trim())) {
+    errors.push({ field: 'thumbnailUrl', code: 'THUMBNAIL_URL_MISSING', message: 'VideoObject thumbnailUrl ontbreekt.' });
+  } else {
+    for (const url of thumbnails) {
+      try {
+        const parsed = new URL(url);
+        if (parsed.protocol !== 'https:') throw new Error('not https');
+      } catch {
+        errors.push({ field: 'thumbnailUrl', code: 'THUMBNAIL_URL_INVALID', message: 'VideoObject thumbnailUrl is ongeldig: ' + url });
+      }
+    }
+  }
+  const upload = validateUploadDateTime(video.uploadDate);
+  if (!upload.valid) {
+    errors.push({ field: 'uploadDate', code: upload.code, message: upload.message });
+  }
+  let embedOk = false;
+  if (typeof video.embedUrl === 'string' && video.embedUrl.trim()) {
+    try {
+      const parsed = new URL(video.embedUrl);
+      const expectedPath = '/embed/' + video.youtubeId;
+      embedOk = parsed.protocol === 'https:'
+        && ['www.youtube-nocookie.com', 'www.youtube.com'].includes(parsed.hostname)
+        && parsed.pathname === expectedPath
+        && parsed.search === '';
+    } catch {
+      embedOk = false;
+    }
+  }
+  if (!embedOk) {
+    errors.push({ field: 'embedUrl', code: 'EMBED_URL_INVALID', message: 'VideoObject embedUrl is ongeldig of past niet bij de bevestigde YouTube-ID.' });
+  }
+  return {
+    valid: errors.length === 0,
+    errors,
+    upload_date_status: upload.valid ? 'VALID' : (upload.code === 'UPLOAD_DATE_MISSING' ? 'MISSING' : 'INVALID'),
+    normalized_upload_date: upload.valid ? upload.normalized : null
+  };
+}
+
 /**
  * Verified on 2026-12-24 via YouTube oEmbed, the public watch page and a
  * HEAD/GET check of the maxres thumbnail and nocookie embed. Duration was not
@@ -254,7 +352,7 @@ export const INSTRUCTION_VIDEOS = Object.freeze({
     canonicalWatchUrl: 'https://www.youtube.com/watch?v=vzwNEZ-K9QE',
     embedUrl: 'https://www.youtube-nocookie.com/embed/vzwNEZ-K9QE',
     youtubeChannelUrl: 'https://www.youtube.com/@Stihldecoder',
-    uploadDate: '2026-12-21',
+    uploadDate: '2026-12-21T23:00:10Z',
     duration: null,
     inLanguage: 'nl-NL',
     hasDutchScreenText: true,
@@ -278,7 +376,7 @@ export const INSTRUCTION_VIDEOS = Object.freeze({
     parts: Object.freeze([]),
     maintenance: Object.freeze([]),
     topics: Object.freeze(['serial-number', 'machine-identification']),
-    verifiedMetadataSource: 'YouTube oEmbed en openbare watchpagina, gecontroleerd op 2026-12-23'
+    verifiedMetadataSource: 'YouTube kanaal-RSS-feed (Atom, kanaal UCRpgQkqBA26f1KwNw6IMyog), published exact gecontroleerd op 2026-12-28'
   }),
   [INSTRUCTION_VIDEO_CHAIN_KEY]: Object.freeze({
     key: INSTRUCTION_VIDEO_CHAIN_KEY,
@@ -288,7 +386,7 @@ export const INSTRUCTION_VIDEOS = Object.freeze({
     canonicalWatchUrl: 'https://www.youtube.com/watch?v=2sI8UYaj0Bk',
     embedUrl: 'https://www.youtube-nocookie.com/embed/2sI8UYaj0Bk',
     youtubeChannelUrl: 'https://www.youtube.com/@Stihldecoder',
-    uploadDate: '2026-12-23',
+    uploadDate: '2026-12-24T00:18:02Z',
     duration: null,
     inLanguage: 'nl-NL',
     hasDutchScreenText: true,
@@ -313,7 +411,7 @@ export const INSTRUCTION_VIDEOS = Object.freeze({
     maintenance: Object.freeze([]),
     topics: Object.freeze(['saw-chain', 'chain-selection', 'kettingsteek', 'groefbreedte', 'aandrijfschakels', 'zaagblad']),
     copy: CHAIN_VIDEO_COPY,
-    verifiedMetadataSource: 'YouTube oEmbed, openbare watchpagina en thumbnail/embed-controle, gecontroleerd op 2026-12-24'
+    verifiedMetadataSource: 'YouTube kanaal-RSS-feed (Atom, kanaal UCRpgQkqBA26f1KwNw6IMyog), published exact gecontroleerd op 2026-12-28'
   }),
   [INSTRUCTION_VIDEO_START_CAUSES_KEY]: Object.freeze({
     key: INSTRUCTION_VIDEO_START_CAUSES_KEY,
@@ -323,7 +421,7 @@ export const INSTRUCTION_VIDEOS = Object.freeze({
     canonicalWatchUrl: 'https://www.youtube.com/watch?v=x_5tzX4gI0g',
     embedUrl: 'https://www.youtube-nocookie.com/embed/x_5tzX4gI0g',
     youtubeChannelUrl: 'https://www.youtube.com/@Stihldecoder',
-    uploadDate: '2026-12-24',
+    uploadDate: '2026-12-24T18:02:30Z',
     duration: null,
     inLanguage: 'nl-NL',
     hasDutchScreenText: true,
@@ -351,7 +449,7 @@ export const INSTRUCTION_VIDEOS = Object.freeze({
       de: Object.freeze(['STIHL Motorsäge springt nicht an', 'Startprobleme bei Motorsägen', 'Motorsägen-Wartung und -Reparatur'])
     }),
     copy: START_CAUSES_COPY,
-    verifiedMetadataSource: 'YouTube oEmbed, openbare watchpagina, embed en thumbnail-controle, gecontroleerd op 2026-12-24; duur niet publiek beschikbaar'
+    verifiedMetadataSource: 'YouTube kanaal-RSS-feed (Atom, kanaal UCRpgQkqBA26f1KwNw6IMyog), published exact gecontroleerd op 2026-12-28; duur niet publiek beschikbaar'
   }),
   [INSTRUCTION_VIDEO_COLD_WARM_START_KEY]: Object.freeze({
     key: INSTRUCTION_VIDEO_COLD_WARM_START_KEY,
@@ -361,7 +459,7 @@ export const INSTRUCTION_VIDEOS = Object.freeze({
     canonicalWatchUrl: 'https://www.youtube.com/watch?v=izA9L2ynIGw',
     embedUrl: 'https://www.youtube-nocookie.com/embed/izA9L2ynIGw',
     youtubeChannelUrl: 'https://www.youtube.com/@Stihldecoder',
-    uploadDate: '2026-12-23',
+    uploadDate: '2026-12-24T00:54:45Z',
     duration: null,
     inLanguage: 'nl-NL',
     hasDutchScreenText: true,
@@ -389,7 +487,7 @@ export const INSTRUCTION_VIDEOS = Object.freeze({
       de: Object.freeze(['STIHL Motorsäge kalt starten', 'STIHL Motorsäge warm starten', 'Startvorgang Motorsäge'])
     }),
     copy: COLD_WARM_START_COPY,
-    verifiedMetadataSource: 'YouTube oEmbed, openbare watchpagina, embed en thumbnail-controle, gecontroleerd op 2026-12-24; duur niet publiek beschikbaar'
+    verifiedMetadataSource: 'YouTube kanaal-RSS-feed (Atom, kanaal UCRpgQkqBA26f1KwNw6IMyog), published exact gecontroleerd op 2026-12-28; duur niet publiek beschikbaar'
   }),
   'cleaning-maintenance-care-clean-kit': Object.freeze({
     key: 'cleaning-maintenance-care-clean-kit',
@@ -399,6 +497,7 @@ export const INSTRUCTION_VIDEOS = Object.freeze({
     canonicalWatchUrl: 'https://www.youtube.com/watch?v=CO6mNhjLfIM',
     embedUrl: 'https://www.youtube-nocookie.com/embed/CO6mNhjLfIM',
     youtubeChannelUrl: 'https://www.youtube.com/@Stihldecoder',
+    uploadDate: '2026-12-24T20:27:10Z',
     duration: null,
     inLanguage: 'nl-NL',
     hasDutchScreenText: true,
@@ -426,7 +525,7 @@ export const INSTRUCTION_VIDEOS = Object.freeze({
       de: Object.freeze(['STIHL Motorsäge reinigen', 'Care & Clean Kit MS Plus', 'VarioClean'])
     }),
     copy: CLEANING_VIDEO_COPY,
-    verifiedMetadataSource: 'YouTube oEmbed (auteur Stihldecoder) en thumbnail-controle, gecontroleerd op 2026-12-25; publicatiedatum en duur niet publiek bevestigd en daarom weggelaten'
+    verifiedMetadataSource: 'YouTube kanaal-RSS-feed (Atom, kanaal UCRpgQkqBA26f1KwNw6IMyog), published exact gecontroleerd op 2026-12-28'
   }),
   'mowing-line-trimcut-31-2': Object.freeze({
     key: 'mowing-line-trimcut-31-2',
@@ -436,6 +535,7 @@ export const INSTRUCTION_VIDEOS = Object.freeze({
     canonicalWatchUrl: 'https://www.youtube.com/watch?v=pFIZ9W1XIb4',
     embedUrl: 'https://www.youtube-nocookie.com/embed/pFIZ9W1XIb4',
     youtubeChannelUrl: 'https://www.youtube.com/@Stihldecoder',
+    uploadDate: '2026-12-23T23:32:02Z',
     duration: null,
     inLanguage: 'nl-NL',
     hasDutchScreenText: true,
@@ -463,7 +563,7 @@ export const INSTRUCTION_VIDEOS = Object.freeze({
       de: Object.freeze(['TrimCut 31-2', 'Mähfaden wechseln', 'STIHL Freischneider Wartung'])
     }),
     copy: MOWING_LINE_VIDEO_COPY,
-    verifiedMetadataSource: 'YouTube oEmbed (auteur Stihldecoder) en thumbnail-controle, gecontroleerd op 2026-12-25; publicatiedatum en duur niet publiek bevestigd en daarom weggelaten'
+    verifiedMetadataSource: 'YouTube kanaal-RSS-feed (Atom, kanaal UCRpgQkqBA26f1KwNw6IMyog), published exact gecontroleerd op 2026-12-28'
   })
 });
 
@@ -749,7 +849,8 @@ export function renderInstructionVideoTriggerHtml({
     followUpHref: followUpHref || copy.followUpHref,
     followUpLabel: followUpLabel || copy.followUp
   });
-  const isoDate = video.uploadDate ? ` data-video-published="${escapeHtml(video.uploadDate)}"` : '';
+  const uploadValidation = validateUploadDateTime(video.uploadDate);
+  const isoDate = uploadValidation.valid ? ` data-video-published="${escapeHtml(uploadValidation.normalized)}"` : '';
   const landscape = isLandscapeVideo(video);
   const aspectLabel = landscape ? '16:9' : '9:16';
 
@@ -784,9 +885,11 @@ export function renderInstructionVideoTriggerHtml({
  * Schema.org VideoObject with only verified metadata. Duration is omitted
  * because YouTube did not expose a verified value.
  */
-export function renderInstructionVideoJsonLd({ video: videoRef = DEFAULT_VIDEO_KEY, locale = 'nl-NL' } = {}) {
-  const video = getInstructionVideo(videoRef);
-  if (!video) return null;
+export function buildInstructionVideoJsonLd(video, locale = 'nl-NL') {
+  const validation = validateVideoObjectMetadata(video);
+  // Never publish an incomplete or invalid VideoObject; the visible video
+  // trigger and modal stay available independently.
+  if (!validation.valid) return null;
   const normalizedLocale = normalizeInstructionVideoLocale(locale);
   const copy = getInstructionVideoCopy(normalizedLocale, video.key);
   const node = {
@@ -829,6 +932,12 @@ export function renderInstructionVideoJsonLd({ video: videoRef = DEFAULT_VIDEO_K
     '@context': 'https://schema.org',
     ...node
   };
+}
+
+export function renderInstructionVideoJsonLd({ video: videoRef = DEFAULT_VIDEO_KEY, locale = 'nl-NL' } = {}) {
+  const video = getInstructionVideo(videoRef);
+  if (!video) return null;
+  return buildInstructionVideoJsonLd(video, locale);
 }
 
 /**

@@ -25,9 +25,15 @@ import {
   withYoutubeUtm
 } from '../src/video/YouTubeDescriptionGenerator.js';
 import {
+  VIDEO_WARNING_TYPES,
   buildVideoCommerceSnapshot,
   monitorVideoCommerce
 } from '../src/video/VideoOfferMonitor.js';
+import {
+  buildPublicationMetadataRecord,
+  fetchYouTubePublicationMetadata,
+  parseYouTubeFeedPublishedAt
+} from '../src/video/YouTubePublicationMetadata.js';
 import { buildVideoCommerceAnalytics } from '../src/analytics/VideoCommerceAnalytics.js';
 import { buildCommercialSearchQueues } from '../src/affiliate/CommercialSearchQueues.js';
 import {
@@ -369,6 +375,8 @@ test('Dashboard: copy buttons, JSON/CSV data, XSS escaping and new analytics dim
   };
   const html = renderVideoCommerceDashboardHtml(dashboard, { keyParam: 'secret' });
   assert.match(html, /data-video-commerce-card="cleaning-maintenance-care-clean-kit"/);
+  assert.match(html, /data-video-publication-status="VALID"/);
+  assert.match(html, /data-video-object-valid="true"/);
   assert.match(html, /data-copy-description="nl"/);
   assert.match(html, /data-copy-pinned="nl"/);
   assert.match(html, /Export JSON/);
@@ -626,4 +634,123 @@ test('Daily monitor cycle persists snapshot/state/ledger, records exported hash 
   } finally {
     fs.rmSync(tempDir, { recursive: true, force: true });
   }
+});
+
+test('Video registry: all six videos have valid full upload timestamps and reuse them for NL/DE VideoObject validation', () => {
+  const entries = listRegisteredVideoCommerceEntries();
+  assert.equal(entries.length, 6);
+  for (const entry of entries) {
+    assert.match(entry.upload_date, /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z$/, `${entry.video_key} must have a full upload timestamp`);
+    assert.equal(entry.upload_date_status, 'VALID', `${entry.video_key} must be valid`);
+    assert.equal(entry.video_object_valid, true, `${entry.video_key} must be eligible for VideoObject: ${JSON.stringify(entry.video_object_errors)}`);
+    assert.deepEqual(entry.video_object_errors, []);
+    assert.equal(entry.publication_metadata?.status, 'VALID');
+    assert.match(entry.publication_metadata?.source || '', /YouTube/i);
+  }
+  const valid = validateVideoProfileInput({
+    video_key: 'publicatie-test', youtube_id: 'pFIZ9W1XIb4', topic: 'cleaning', title: 'Test', product_refs: ['00008819400'],
+    upload_date: '2026-12-23T23:32:02Z'
+  });
+  assert.equal(valid.valid, true);
+  assert.equal(valid.profile.publicationMetadata.status, 'VALID');
+  assert.equal(valid.profile.publicationMetadata.published_at, '2026-12-23T23:32:02Z');
+  const dateOnly = validateVideoProfileInput({
+    video_key: 'publicatie-test', youtube_id: 'pFIZ9W1XIb4', topic: 'cleaning', title: 'Test', product_refs: ['00008819400'],
+    upload_date: '2026-12-23'
+  });
+  assert.equal(dateOnly.valid, false);
+  assert.ok(dateOnly.errors.some((error) => /upload_date is ongeldig/.test(error)));
+  const invalidDate = validateVideoProfileInput({
+    video_key: 'publicatie-test', youtube_id: 'pFIZ9W1XIb4', topic: 'cleaning', title: 'Test', product_refs: ['00008819400'],
+    upload_date: '2026-02-30T12:00:00Z'
+  });
+  assert.equal(invalidDate.valid, false);
+  assert.ok(invalidDate.errors.some((error) => /upload_date is ongeldig/.test(error)));
+});
+
+test('YouTube publication metadata: official RSS parser and Data API/RSS fetcher normalize to UTC and never invent a timestamp', async () => {
+  const channelId = 'UCRpgQkqBA26f1KwNw6IMyog';
+  const feed = `<?xml version="1.0" encoding="UTF-8"?><feed xmlns:yt="http://www.youtube.com/xml/schemas/2015"><yt:channelId>${channelId}</yt:channelId><entry><yt:videoId>CO6mNhjLfIM</yt:videoId><published>2026-12-24T20:27:10+00:00</published></entry><entry><yt:videoId>pFIZ9W1XIb4</yt:videoId><published>2026-12-23T23:32:02+00:00</published></entry></feed>`;
+  assert.equal(parseYouTubeFeedPublishedAt(feed, 'CO6mNhjLfIM')?.publishedAt, '2026-12-24T20:27:10Z');
+  assert.equal(parseYouTubeFeedPublishedAt(feed, 'pFIZ9W1XIb4')?.publishedAt, '2026-12-23T23:32:02Z');
+  assert.equal(parseYouTubeFeedPublishedAt(feed, 'missingVideo'), null);
+  assert.equal(parseYouTubeFeedPublishedAt(feed.replace(channelId, 'UCwrongchannel0000000000'), 'CO6mNhjLfIM'), null, 'Wrong channel feed must be rejected');
+
+  const apiResult = await fetchYouTubePublicationMetadata('CO6mNhjLfIM', {
+    apiKey: 'test-key',
+    fetchImpl: async () => ({ ok: true, json: async () => ({ items: [{ snippet: { publishedAt: '2026-12-24T20:27:10Z' } }] }) })
+  });
+  assert.equal(apiResult.found, true);
+  assert.equal(apiResult.status, 'valid');
+  assert.equal(apiResult.publishedAt, '2026-12-24T20:27:10Z');
+  assert.match(apiResult.source, /YouTube Data API v3 snippet\.publishedAt/);
+  assert.equal(buildPublicationMetadataRecord(apiResult).status, 'VALID');
+
+  const rssResult = await fetchYouTubePublicationMetadata('pFIZ9W1XIb4', {
+    apiKey: 'test-key',
+    fetchImpl: async (url) => {
+      if (String(url).includes('googleapis.com')) throw new Error('API unavailable');
+      return { ok: true, text: async () => feed };
+    }
+  });
+  assert.equal(rssResult.found, true);
+  assert.equal(rssResult.publishedAt, '2026-12-23T23:32:02Z');
+  assert.match(rssResult.source, /Atom\/RSS/);
+
+  const missingResult = await fetchYouTubePublicationMetadata('CO6mNhjLfIM', {
+    apiKey: '',
+    fetchImpl: async () => ({ ok: true, text: async () => feed.replace('CO6mNhjLfIM', 'otherVideo1') })
+  });
+  assert.equal(missingResult.found, false);
+  assert.equal(missingResult.status, 'missing');
+  assert.equal(missingResult.publishedAt, null);
+  const missingRecord = buildPublicationMetadataRecord(missingResult);
+  assert.equal(missingRecord.status, 'MISSING');
+  assert.equal(missingRecord.published_at, null);
+});
+
+test('Dashboard/monitor signal missing or invalid uploadDate and keep normal video viewing without VideoObject', () => {
+  const resolved = resolveVideoProducts({
+    videoKey: 'cold-warm-start-stihl',
+    resolveOffers: () => ({ direct_offers: [], search_offers: [] })
+  });
+  const baseMonitor = monitorVideoCommerce({ resolvedVideos: [resolved], previousSnapshot: null, descriptionsByVideo: {} });
+  assert.equal(baseMonitor.videos[0].warnings.some((warning) => /VIDEO_PUBLICATION/.test(warning.type)), false, 'Valid built-in video must not get a publication warning');
+
+  const missingResolved = {
+    ...resolved,
+    video: { ...resolved.video, upload_date: null, upload_date_status: 'MISSING', video_object_valid: false, video_object_errors: [{ field: 'uploadDate', code: 'UPLOAD_DATE_MISSING', message: 'uploadDate ontbreekt.' }] }
+  };
+  const missingMonitor = monitorVideoCommerce({ resolvedVideos: [missingResolved], previousSnapshot: null, descriptionsByVideo: {} });
+  const missingWarning = missingMonitor.videos[0].warnings.find((warning) => warning.type === VIDEO_WARNING_TYPES.VIDEO_PUBLICATION_DATE_MISSING);
+  assert.ok(missingWarning, 'Missing uploadDate must be signalled');
+  assert.match(missingWarning.message, /geen onvolledig VideoObject/i);
+  assert.match(missingWarning.message, /gewone videoweergave blijft beschikbaar/i);
+
+  const invalidResolved = {
+    ...resolved,
+    video: { ...resolved.video, upload_date: '2026-12-24', upload_date_status: 'INVALID', video_object_valid: false, video_object_errors: [{ field: 'uploadDate', code: 'UPLOAD_DATE_TIMEZONE_MISSING', message: 'timezone ontbreekt' }] }
+  };
+  const invalidMonitor = monitorVideoCommerce({ resolvedVideos: [invalidResolved], previousSnapshot: null, descriptionsByVideo: {} });
+  const invalidWarning = invalidMonitor.videos[0].warnings.find((warning) => warning.type === VIDEO_WARNING_TYPES.VIDEO_PUBLICATION_DATE_INVALID);
+  assert.ok(invalidWarning, 'Invalid uploadDate must be signalled');
+  assert.match(invalidWarning.message, /UPLOAD_DATE_TIMEZONE_MISSING/);
+
+  const dashboard = {
+    generatedAt: '2026-12-28T12:00:00.000Z',
+    summary: { warnings_total: 1, linked_products: 0 },
+    totals: {},
+    videos: [{
+      video_key: resolved.video_key, youtube_id: resolved.youtube_id, video: missingResolved.video, resolved: missingResolved,
+      products: [], missing_offers: [], descriptions: {},
+      monitor: missingMonitor.videos[0], analytics: { measured_visits: 0, measured_affiliate_clicks: 0, confirmed_sales_attributed: 0, top_products: [] }
+    }]
+  };
+  const html = renderVideoCommerceDashboardHtml(dashboard);
+  assert.match(html, /data-video-publication-status="MISSING"/);
+  assert.match(html, /VideoObject: niet gepubliceerd \(uploadDate ontbreekt\)/);
+  assert.match(html, /data-warning-type="VIDEO_PUBLICATION_DATE_MISSING"/);
+  const csv = buildVideoCommerceCsv(dashboard);
+  assert.match(csv, /upload_date,upload_date_status,video_object_valid/);
+  assert.match(csv, /,MISSING,no\r\n$/);
 });

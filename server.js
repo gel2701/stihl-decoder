@@ -152,6 +152,10 @@ import {
 import { resolveVideoProducts } from './src/video/VideoProductResolver.js';
 import { generateYouTubeDescriptions } from './src/video/YouTubeDescriptionGenerator.js';
 import {
+  fetchYouTubePublicationMetadata,
+  buildPublicationMetadataRecord
+} from './src/video/YouTubePublicationMetadata.js';
+import {
   getVideoDescriptionStatePath,
   recordDescriptionState
 } from './src/video/VideoProfileStore.js';
@@ -2828,10 +2832,31 @@ const server = http.createServer(async (req, res) => {
         if (!validation.profile.customTitle) {
           validation.profile.title = { nl: validation.profile.title.nl || oembed.title, de: validation.profile.title.de || validation.profile.title.nl || oembed.title };
         }
+        // Fetch the real publication timestamp automatically (Data API when a
+        // key is configured, otherwise the official channel Atom/RSS feed).
+        // Missing metadata is stored as MISSING; no timestamp is invented.
+        const publication = await fetchYouTubePublicationMetadata(validation.profile.youtubeId, {
+          fetchImpl: fetch,
+          apiKey: process.env.YOUTUBE_API_KEY || ''
+        });
+        const publicationRecord = buildPublicationMetadataRecord(publication);
+        validation.profile.publicationMetadata = publicationRecord;
+        validation.profile.uploadDate = publicationRecord.published_at;
+        if (publicationRecord.status === 'VALID') {
+          validation.profile.verifiedMetadata = {
+            ...validation.profile.verifiedMetadata,
+            publication_source: publicationRecord.source,
+            publication_verified_at: publicationRecord.verified_at
+          };
+        }
       }
       const registered = registerCustomVideoProfile(validation.profile);
+      const registrationWarnings = [];
+      if (registered?.upload_date_status === 'MISSING') registrationWarnings.push('VIDEO_PUBLICATION_DATE_MISSING');
+      else if (registered?.upload_date_status === 'INVALID') registrationWarnings.push('VIDEO_PUBLICATION_DATE_INVALID');
+      else if (registered?.video_object_valid === false) registrationWarnings.push('VIDEO_OBJECT_METADATA_INVALID');
       res.writeHead(201, { ...noStoreHeaders, 'Content-Type': 'application/json; charset=UTF-8' });
-      res.end(JSON.stringify({ ok: true, video: registered }));
+      res.end(JSON.stringify({ ok: true, video: registered, warnings: registrationWarnings }));
       return;
     }
 
