@@ -1,169 +1,137 @@
 {
   "schema_version": "dual-market-expansion-v1",
-  "generated_at": "2026-12-27T12:01:21.058Z",
+  "generated_at": "2026-12-28T10:16:22.692Z",
   "mode": "LIVE",
   "postcodes": {
     "NL": "1017AB",
     "DE": "10115"
   },
   "ebay_before": {
-    "total": 13125,
+    "total": 13230,
     "NL": {
-      "confirmed": 11365,
+      "confirmed": 11366,
       "needs_evidence": 0,
-      "does_not_ship": 1760
+      "does_not_ship": 1864
     },
     "DE": {
-      "confirmed": 5726,
+      "confirmed": 5861,
       "needs_evidence": 5021,
-      "does_not_ship": 2378
+      "does_not_ship": 2348
     },
-    "both": 3966,
+    "both": 3997,
     "none": 0
   },
   "amazon_audit": {
     "active_offers": 3446,
-    "nl_confirmed_offers": 3430,
-    "de_confirmed_offers": 1674,
-    "nl_unique_parts": 2166,
-    "de_unique_parts": 1668,
-    "both_unique_parts": 1668,
-    "shared_asin_confirmed_both": 1674,
-    "amazon_de_missing_de_delivery_check": 155,
+    "nl_confirmed_offers": 3446,
+    "de_confirmed_offers": 1829,
+    "nl_unique_parts": 2171,
+    "de_unique_parts": 1823,
+    "both_unique_parts": 1823,
+    "shared_asin_confirmed_both": 1829,
+    "amazon_de_missing_de_delivery_check": 0,
     "policy_note": "Amazon ASINs are never auto-copied across marketplaces without independent product identity + 10115/1017AB delivery proof."
   },
   "plan_totals": {
-    "active_offers": 13125,
-    "nl_unique_parts": 4595,
-    "de_unique_parts": 3420,
+    "active_offers": 13230,
+    "nl_unique_parts": 4596,
+    "de_unique_parts": 3549,
     "dual_market_sellers": 154,
-    "direct_ebay_de_missing_de_check": 639,
+    "direct_ebay_de_missing_de_check": 596,
     "ebay_nl_offers_eligible_for_de_check": 6385,
-    "de_gap_parts": 1914,
-    "nl_gap_parts": 888
+    "de_gap_parts": 1856,
+    "nl_gap_parts": 962
   },
   "execution": {
-    "run_id": "52105277413",
-    "api_calls": 1394,
+    "run_id": "52273897638",
+    "api_calls": 1390,
     "seller_sweeps": 28,
-    "part_queries": 885,
-    "nl_part_queries": 250,
+    "part_queries": 878,
+    "nl_part_queries": 298,
     "quota_before": {
       "api": "Browse",
       "resource": "buy.browse",
-      "count": 460,
+      "count": 0,
       "limit": 5000,
-      "remaining": 4540,
-      "reset": "2026-12-28T08:00:00.000Z",
+      "remaining": 5000,
+      "reset": "2026-12-29T08:00:00.000Z",
       "time_window_seconds": 86400
     },
     "quota_after": {
       "api": "Browse",
       "resource": "buy.browse",
-      "count": 1850,
+      "count": 1380,
       "limit": 5000,
-      "remaining": 3150,
-      "reset": "2026-12-28T08:00:00.000Z",
+      "remaining": 3620,
+      "reset": "2026-12-29T08:00:00.000Z",
       "time_window_seconds": 86400
     },
     "requested_budget_cap": 1400,
     "enforced_batch_budget_cap": 1400,
-    "serial4_rotation_step": 1,
+    "serial4_rotation_step": 2,
     "rate_limited": false,
-    "ebay_nl_confirmed_to_de_new": 0,
-    "ebay_de_direct_confirmed_to_de_new": 29,
-    "ebay_de_projected_offers_added": 0,
+    "ebay_nl_confirmed_to_de_new": 2,
+    "ebay_de_direct_confirmed_to_de_new": 71,
+    "ebay_de_projected_offers_added": 1,
     "ebay_de_confirmed_to_nl_new": 0,
-    "shipping_proof_improvements": 29,
+    "shipping_proof_improvements": 73,
     "de_gap_seller_first_links_added": 0,
-    "de_gap_direct_first_links_added": 98,
-    "de_gap_enrichments": 138,
-    "first_de_buyable_parts_added": 127,
-    "first_nl_buyable_parts_added": 1,
-    "first_any_buyable_parts_added": 30,
-    "commercial_queue_phase_calls": 1122,
-    "commercial_queue_activated_offers": 107,
+    "de_gap_direct_first_links_added": 90,
+    "de_gap_enrichments": 137,
+    "first_de_buyable_parts_added": 160,
+    "first_nl_buyable_parts_added": 0,
+    "first_any_buyable_parts_added": 6,
+    "commercial_queue_phase_calls": 1127,
+    "commercial_queue_activated_offers": 98,
     "candidate_evidence_attempts": 28,
     "candidate_evidence_activated": 0,
     "candidate_evidence_enrichments": 0,
     "commercial_query_strategies": {
-      "DE:formatted": 146,
-      "DE:compact": 118,
-      "NL:formatted": 116,
-      "NL:compact": 114,
-      "DE:supersession": 2,
-      "DE:supersession-compact": 1,
-      "NL:supersession": 1,
-      "NL:supersession-compact": 1,
-      "DE:gtin": 1,
-      "NL:gtin": 1
+      "DE:checkpoint-untried": 263,
+      "NL:checkpoint-untried": 260,
+      "DE:formatted": 14,
+      "DE:compact": 9,
+      "NL:formatted": 9,
+      "NL:compact": 9
     },
     "commercial_query_strategy_outcomes": {
-      "DE:formatted": {
-        "calls": 146,
-        "activated_offers": 26,
-        "first_nl_links": 0,
-        "first_de_links": 26,
-        "first_any_links": 26
-      },
-      "DE:compact": {
-        "calls": 118,
-        "activated_offers": 2,
-        "first_nl_links": 0,
-        "first_de_links": 2,
-        "first_any_links": 2
-      },
-      "NL:formatted": {
-        "calls": 116,
-        "activated_offers": 1,
-        "first_nl_links": 1,
-        "first_de_links": 0,
-        "first_any_links": 1
-      },
-      "NL:compact": {
-        "calls": 114,
-        "activated_offers": 0,
-        "first_nl_links": 0,
-        "first_de_links": 0,
-        "first_any_links": 0
-      },
-      "DE:supersession": {
-        "calls": 2,
+      "DE:checkpoint-untried": {
+        "calls": 263,
         "activated_offers": 1,
         "first_nl_links": 0,
         "first_de_links": 1,
         "first_any_links": 1
       },
-      "DE:supersession-compact": {
-        "calls": 1,
+      "NL:checkpoint-untried": {
+        "calls": 260,
         "activated_offers": 0,
         "first_nl_links": 0,
         "first_de_links": 0,
         "first_any_links": 0
       },
-      "NL:supersession": {
-        "calls": 1,
+      "DE:formatted": {
+        "calls": 14,
+        "activated_offers": 5,
+        "first_nl_links": 0,
+        "first_de_links": 5,
+        "first_any_links": 5
+      },
+      "DE:compact": {
+        "calls": 9,
         "activated_offers": 0,
         "first_nl_links": 0,
         "first_de_links": 0,
         "first_any_links": 0
       },
-      "NL:supersession-compact": {
-        "calls": 1,
+      "NL:formatted": {
+        "calls": 9,
         "activated_offers": 0,
         "first_nl_links": 0,
         "first_de_links": 0,
         "first_any_links": 0
       },
-      "DE:gtin": {
-        "calls": 1,
-        "activated_offers": 0,
-        "first_nl_links": 0,
-        "first_de_links": 0,
-        "first_any_links": 0
-      },
-      "NL:gtin": {
-        "calls": 1,
+      "NL:compact": {
+        "calls": 9,
         "activated_offers": 0,
         "first_nl_links": 0,
         "first_de_links": 0,
@@ -176,19 +144,19 @@
       "error": "The operation was aborted due to timeout"
     },
     "trusted_sellers": {
-      "count": 119,
+      "count": 120,
       "top": [
         {
           "seller": "kubtec-performance*",
-          "distinct_parts": 951
-        },
-        {
-          "seller": "newgardenstore",
-          "distinct_parts": 630
+          "distinct_parts": 1003
         },
         {
           "seller": "msg-parts",
-          "distinct_parts": 626
+          "distinct_parts": 641
+        },
+        {
+          "seller": "newgardenstore",
+          "distinct_parts": 633
         },
         {
           "seller": "daltonsatvs",
@@ -200,11 +168,11 @@
         },
         {
           "seller": "die-moped-metzger",
-          "distinct_parts": 405
+          "distinct_parts": 406
         },
         {
           "seller": "hamohg",
-          "distinct_parts": 396
+          "distinct_parts": 406
         },
         {
           "seller": "robzgarage",
@@ -231,27 +199,27 @@
       },
       "direct_de_verification": {
         "total_budget": 1400,
-        "planned_calls": 41,
+        "planned_calls": 103,
         "carry_in": 0,
-        "allowance_calls": 41,
-        "phase_end_call_index": 69,
-        "weight": 0.029883
+        "allowance_calls": 103,
+        "phase_end_call_index": 131,
+        "weight": 0.073946
       },
       "NO_BUY_LINK": {
         "total_budget": 1400,
         "planned_calls": 560,
-        "carry_in": 0,
-        "allowance_calls": 560,
-        "phase_end_call_index": 629,
+        "carry_in": 26,
+        "allowance_calls": 586,
+        "phase_end_call_index": 691,
         "weight": 0.4
       },
       "NO_DE_LINK": {
         "total_budget": 1400,
-        "planned_calls": 686,
+        "planned_calls": 624,
         "carry_in": 0,
-        "allowance_calls": 686,
+        "allowance_calls": 624,
         "phase_end_call_index": 1315,
-        "weight": 0.490117
+        "weight": 0.446054
       },
       "NO_NL_LINK": {
         "total_budget": 1400,
@@ -286,283 +254,283 @@
       }
     },
     "commercial_search_queues": {
-      "generated_at": "2026-12-27T12:01:21.058Z",
+      "generated_at": "2026-12-28T10:16:22.692Z",
       "cooldown_days": 3,
       "queue_totals": {
-        "NO_BUY_LINK": 9612,
-        "NO_NL_LINK": 644,
-        "NO_DE_LINK": 3044,
-        "CANDIDATE_MISSING_EVIDENCE": 661,
-        "EXTRA_OFFER": 4043
+        "NO_BUY_LINK": 9739,
+        "NO_NL_LINK": 719,
+        "NO_DE_LINK": 2511,
+        "CANDIDATE_MISSING_EVIDENCE": 684,
+        "EXTRA_OFFER": 4318
       },
       "skipped_recently_covered": {
-        "NO_BUY_LINK": 405,
-        "NO_NL_LINK": 77,
-        "NO_DE_LINK": 616,
-        "CANDIDATE_MISSING_EVIDENCE": 62,
-        "EXTRA_OFFER": 39
+        "NO_BUY_LINK": 243,
+        "NO_NL_LINK": 33,
+        "NO_DE_LINK": 894,
+        "CANDIDATE_MISSING_EVIDENCE": 39,
+        "EXTRA_OFFER": 23
       },
       "production_coverage": {
         "reliable": true,
-        "nl_parts": 7742,
-        "de_parts": 4803,
-        "unique_parts": 8463,
+        "nl_parts": 7746,
+        "de_parts": 5093,
+        "unique_parts": 8498,
         "market_counts": {
-          "de": 4803,
-          "nl": 7742
+          "de": 5093,
+          "nl": 7746
         }
       },
       "coverage_counts": {
-        "nl_buyable_parts": 7742,
-        "de_buyable_parts": 4803,
-        "repo_offer_nl_parts": 5974,
-        "repo_offer_de_parts": 4801,
+        "nl_buyable_parts": 7746,
+        "de_buyable_parts": 5093,
+        "repo_offer_nl_parts": 5976,
+        "repo_offer_de_parts": 4993,
         "production_coverage_reliable": true,
-        "production_nl_parts": 7742,
-        "production_de_parts": 4803,
-        "no_buy_link_parts": 10017,
+        "production_nl_parts": 7746,
+        "production_de_parts": 5093,
+        "no_buy_link_parts": 9982,
         "amazon_nl_parts": 3446,
         "candidate_parts": 723
       },
       "queues": {
         "NO_BUY_LINK": {
-          "queued": 9612,
+          "queued": 9739,
           "included": 5000,
-          "skipped_recently_covered": 405,
-          "gsc_priority_parts": 192,
-          "maintenance_parts": 135,
-          "repair_parts": 286,
-          "demand_parts": 0,
-          "maintenance_wear_parts": 1313,
-          "parts_with_open_candidates": 247,
-          "parts_with_untried_queries": 0,
+          "skipped_recently_covered": 243,
+          "gsc_priority_parts": 470,
+          "maintenance_parts": 134,
+          "repair_parts": 313,
+          "demand_parts": 246,
+          "maintenance_wear_parts": 1247,
+          "parts_with_open_candidates": 269,
+          "parts_with_untried_queries": 246,
           "top_parts": [
-            "48127106062",
-            "00004007028",
-            "52027507002",
-            "36100020039",
-            "11231200616",
-            "11231200619",
-            "52027507020",
-            "11241214700",
-            "11251620810",
-            "11271200601",
-            "52034043404",
-            "11280201204",
-            "11280300404",
-            "11281200610",
-            "52034351701",
-            "11281200615",
-            "11281200619",
-            "11281200626",
-            "52037504602",
-            "11291200601",
-            "11291200607",
-            "11291200610",
-            "52037506100",
-            "11291200611",
-            "11291200651"
+            "11141227400",
+            "00009890814",
+            "52037504500",
+            "11231229000",
+            "11211625205",
+            "11218901400",
+            "52037507000",
+            "11211227101",
+            "11291226802",
+            "00004007030",
+            "52037507005",
+            "42411226600",
+            "11391227101",
+            "90764780210",
+            "52037508300",
+            "90223410710",
+            "41161215000",
+            "11321212901",
+            "52037517001",
+            "11271223205",
+            "11231226801",
+            "11131210800",
+            "52037522500",
+            "11231215602",
+            "11281223002"
           ]
         },
         "NO_NL_LINK": {
-          "queued": 644,
-          "included": 644,
-          "skipped_recently_covered": 77,
-          "gsc_priority_parts": 116,
-          "maintenance_parts": 5,
-          "repair_parts": 33,
-          "demand_parts": 4,
-          "maintenance_wear_parts": 243,
-          "parts_with_open_candidates": 103,
-          "parts_with_untried_queries": 3,
+          "queued": 719,
+          "included": 719,
+          "skipped_recently_covered": 33,
+          "gsc_priority_parts": 167,
+          "maintenance_parts": 8,
+          "repair_parts": 43,
+          "demand_parts": 6,
+          "maintenance_wear_parts": 269,
+          "parts_with_open_candidates": 110,
+          "parts_with_untried_queries": 6,
           "top_parts": [
-            "41261402800",
-            "41264001001",
-            "52027509001",
-            "41471401004",
-            "00008901701",
-            "00004007027",
-            "52027534001",
-            "42831401003",
-            "42831901723",
-            "11281242802",
-            "11246472400",
-            "11301214700",
-            "11301290900",
-            "43140071053",
-            "11251628002",
-            "11231223001",
-            "41477106900",
-            "11351209700",
-            "11391209700",
-            "11391223202",
-            "41801418600",
-            "41801209704",
-            "92869290030",
-            "41801223002",
-            "11201215405"
+            "11251224200",
+            "00004007029",
+            "52032000008",
+            "42827900301",
+            "41401227100",
+            "11410801640",
+            "52037537405",
+            "11453500812",
+            "11411200644",
+            "11451214700",
+            "48718200800",
+            "11456401701",
+            "11456402050",
+            "11291200654",
+            "52037501400",
+            "11400071802",
+            "11231209701",
+            "42411214800",
+            "52027507002",
+            "11411290900",
+            "41801223001",
+            "42411214702",
+            "52034351701",
+            "93080210180",
+            "00009302281"
           ]
         },
         "NO_DE_LINK": {
-          "queued": 3044,
-          "included": 3044,
-          "skipped_recently_covered": 616,
-          "gsc_priority_parts": 372,
-          "maintenance_parts": 32,
-          "repair_parts": 163,
-          "demand_parts": 0,
-          "maintenance_wear_parts": 601,
-          "parts_with_open_candidates": 60,
-          "parts_with_untried_queries": 0,
+          "queued": 2511,
+          "included": 2511,
+          "skipped_recently_covered": 894,
+          "gsc_priority_parts": 483,
+          "maintenance_parts": 7,
+          "repair_parts": 127,
+          "demand_parts": 3,
+          "maintenance_wear_parts": 89,
+          "parts_with_open_candidates": 44,
+          "parts_with_untried_queries": 3,
           "top_parts": [
-            "30030006817",
-            "11480302015",
-            "41471904003",
-            "41291290900",
-            "41291490600",
-            "41303587600",
-            "41471602000",
-            "41341824500",
-            "41351490600",
-            "41387403201",
-            "52037507010",
-            "41401401001",
-            "41401402801",
-            "41401402803",
-            "52037507013",
-            "41401402850",
-            "41401413701",
-            "41401413802",
-            "52037507017",
-            "41441901100",
-            "41470201205",
-            "41474001314",
-            "52037507018",
-            "41478200400",
-            "41801200617"
+            "42827001200",
+            "11281621000",
+            "42410074100",
+            "11291215406",
+            "11411200612",
+            "11411200640",
+            "11450341501",
+            "11451200617",
+            "11451200621",
+            "11451410903",
+            "11286470605",
+            "96400031972",
+            "11231215401",
+            "11231900700",
+            "11371602001",
+            "11374421600",
+            "11411605502",
+            "11414421600",
+            "42411824204",
+            "42821223000",
+            "42821223002",
+            "42821400603",
+            "42827088701",
+            "11281215405",
+            "11371620800"
           ]
         },
         "CANDIDATE_MISSING_EVIDENCE": {
-          "queued": 661,
-          "included": 661,
-          "skipped_recently_covered": 62,
-          "gsc_priority_parts": 66,
-          "maintenance_parts": 7,
-          "repair_parts": 28,
-          "demand_parts": 2,
-          "maintenance_wear_parts": 208,
-          "parts_with_open_candidates": 661,
-          "parts_with_untried_queries": 2,
+          "queued": 684,
+          "included": 684,
+          "skipped_recently_covered": 39,
+          "gsc_priority_parts": 94,
+          "maintenance_parts": 8,
+          "repair_parts": 32,
+          "demand_parts": 31,
+          "maintenance_wear_parts": 196,
+          "parts_with_open_candidates": 684,
+          "parts_with_untried_queries": 31,
           "top_parts": [
-            "41471202201",
-            "41471216605",
-            "42414051000",
-            "11431209701",
-            "11240302002",
-            "11281410900",
-            "11401400655",
-            "11246645300",
-            "11246472400",
-            "11401209700",
-            "11441214700",
-            "11301214700",
-            "11301215401",
-            "11251628002",
-            "41187134105",
-            "11351209700",
-            "11391209700",
-            "41801215800",
-            "41170071061",
-            "41801223002",
-            "00007504300",
-            "11211200601",
-            "11211200612",
-            "11281200615",
-            "11381200605"
+            "11231223900",
+            "11233537000",
+            "11286642200",
+            "30036559200",
+            "11230847802",
+            "00009970617",
+            "42821226800",
+            "42821412900",
+            "42821827801",
+            "42827900302",
+            "11281621000",
+            "90225001051",
+            "41401210800",
+            "11291209701",
+            "11291820901",
+            "11293513000",
+            "11299671504",
+            "11291237509",
+            "11293500851",
+            "11410802103",
+            "11414001202",
+            "11411959004",
+            "11414403004",
+            "42411202202",
+            "42411400601"
           ]
         },
         "EXTRA_OFFER": {
-          "queued": 4043,
-          "included": 4043,
-          "skipped_recently_covered": 39,
-          "gsc_priority_parts": 1721,
-          "maintenance_parts": 164,
-          "repair_parts": 322,
-          "demand_parts": 0,
-          "maintenance_wear_parts": 1814,
-          "parts_with_open_candidates": 63,
-          "parts_with_untried_queries": 0,
+          "queued": 4318,
+          "included": 4318,
+          "skipped_recently_covered": 23,
+          "gsc_priority_parts": 1773,
+          "maintenance_parts": 180,
+          "repair_parts": 349,
+          "demand_parts": 1,
+          "maintenance_wear_parts": 1966,
+          "parts_with_open_candidates": 71,
+          "parts_with_untried_queries": 1,
           "top_parts": [
-            "00003503504",
-            "11281201602",
-            "00004007011",
-            "11281201603",
-            "11451404401",
-            "11451404403",
-            "41471410300",
-            "11451404404",
-            "11451404406",
-            "11281201604",
-            "41474001310",
+            "41470074102",
             "11291201602",
+            "41474001310",
             "36160000050",
             "42411404404",
-            "41471200624",
             "11291201603",
+            "41471200624",
             "11411201602",
             "42821410300",
-            "52037507015",
             "11231201650",
+            "41471904003",
             "42411404401",
             "11231201612",
-            "48504900500",
             "11411404400",
-            "36360000050"
+            "41471602000",
+            "11411201600",
+            "36360000050",
+            "00003503500",
+            "52037507010",
+            "30050004805",
+            "30050007405",
+            "00004007000",
+            "52037507013",
+            "00003503502",
+            "11104007005"
           ]
         }
       }
     },
-    "calls_per_first_de_link": 10.98,
-    "calls_per_new_buyable_part": 46.47,
-    "saved_offers_total": 260,
+    "calls_per_first_de_link": 8.69,
+    "calls_per_new_buyable_part": 231.67,
+    "saved_offers_total": 293,
     "production_admission": {
       "available": true,
       "reliable": true,
       "source": "PRODUCTION_SNAPSHOT",
-      "generated_at": "2026-12-27T12:01:35.775Z",
+      "generated_at": "2026-12-28T10:16:39.553Z",
       "age_hours": 0,
       "reasons": [],
       "counts": {
-        "parts": 8463,
-        "declared_unique_parts": 8463,
-        "declared_buyable_parts": 8463,
-        "offers": 19380,
-        "ebay_offers": 15592,
-        "amazon_offers": 3788
+        "parts": 8498,
+        "declared_unique_parts": 8498,
+        "declared_buyable_parts": 8498,
+        "offers": 23970,
+        "ebay_offers": 15684,
+        "amazon_offers": 8286
       },
       "error": null,
       "production_coverage": {
-        "unique_parts": 8463,
-        "nl_parts": 7742,
-        "de_parts": 4803,
+        "unique_parts": 8498,
+        "nl_parts": 7746,
+        "de_parts": 5093,
         "by_marketplace": {
-          "ebay.de": 4482,
-          "amazon.de": 1993,
-          "ebay.nl": 4817,
-          "amazon.nl": 1620
+          "ebay.de": 4552,
+          "amazon.de": 2036,
+          "ebay.nl": 4818,
+          "amazon.nl": 1783
         },
         "delivery_market_aware": true,
-        "ebay_parts": 7179,
-        "amazon_parts": 2266
+        "ebay_parts": 7217,
+        "amazon_parts": 2310
       }
     },
     "budget_plan": {
       "status": "ALLOCATED",
-      "remaining_quota": 4540,
+      "remaining_quota": 5000,
       "limit": 5000,
       "safety_reserve": 400,
       "sibling_deduction": 0,
-      "usable_after_reserve": 4140,
+      "usable_after_reserve": 4600,
       "total_budget": 1400,
       "allocations": {
         "proven_seller_sweep": 622,
@@ -599,265 +567,6 @@
         "NO_BUY_LINK": {
           "minimum_share": 0.4,
           "available_candidates": 5000,
-          "required_candidates": 280,
-          "applied": true
-        }
-      },
-      "baseline_weights": {
-        "seller_sweeps": 0.05,
-        "direct_de_verification": 0.05,
-        "NO_BUY_LINK": 0.5,
-        "NO_DE_LINK": 0.25,
-        "NO_NL_LINK": 0.05,
-        "CANDIDATE_MISSING_EVIDENCE": 0.05,
-        "EXTRA_OFFER": 0.05
-      },
-      "weights": {
-        "seller_sweeps": 0.02,
-        "direct_de_verification": 0.029883,
-        "NO_BUY_LINK": 0.4,
-        "NO_DE_LINK": 0.490117,
-        "NO_NL_LINK": 0.02,
-        "CANDIDATE_MISSING_EVIDENCE": 0.02,
-        "EXTRA_OFFER": 0.02
-      },
-      "route_metrics": {
-        "seller_sweeps": {
-          "calls": 98,
-          "first_nl_links": 0,
-          "first_de_links": 0,
-          "new_buy_links": 0,
-          "measured_yield": 0,
-          "smoothed_yield": 0.020134,
-          "relative_yield_vs_prior": 0.6711,
-          "baseline_weight": 0.05
-        },
-        "direct_de_verification": {
-          "calls": 98,
-          "first_nl_links": 0,
-          "first_de_links": 11,
-          "new_buy_links": 11,
-          "measured_yield": 0.1122,
-          "smoothed_yield": 0.057047,
-          "relative_yield_vs_prior": 1.9016,
-          "baseline_weight": 0.05
-        },
-        "NO_BUY_LINK": {
-          "calls": 1099,
-          "first_nl_links": 2,
-          "first_de_links": 20,
-          "new_buy_links": 22,
-          "measured_yield": 0.02,
-          "smoothed_yield": 0.021555,
-          "relative_yield_vs_prior": 0.7185,
-          "baseline_weight": 0.5
-        },
-        "NO_DE_LINK": {
-          "calls": 810,
-          "first_nl_links": 0,
-          "first_de_links": 183,
-          "new_buy_links": 183,
-          "measured_yield": 0.2259,
-          "smoothed_yield": 0.187129,
-          "relative_yield_vs_prior": 6.2376,
-          "baseline_weight": 0.25
-        },
-        "NO_NL_LINK": {
-          "calls": 68,
-          "first_nl_links": 0,
-          "first_de_links": 0,
-          "new_buy_links": 0,
-          "measured_yield": 0,
-          "smoothed_yield": 0.022388,
-          "relative_yield_vs_prior": 0.7463,
-          "baseline_weight": 0.05
-        },
-        "CANDIDATE_MISSING_EVIDENCE": {
-          "calls": 98,
-          "first_nl_links": 0,
-          "first_de_links": 0,
-          "new_buy_links": 0,
-          "measured_yield": 0,
-          "smoothed_yield": 0.020134,
-          "relative_yield_vs_prior": 0.6711,
-          "baseline_weight": 0.05
-        },
-        "EXTRA_OFFER": {
-          "calls": 39,
-          "first_nl_links": 0,
-          "first_de_links": 0,
-          "new_buy_links": 0,
-          "measured_yield": 0,
-          "smoothed_yield": 0.025105,
-          "relative_yield_vs_prior": 0.8368,
-          "baseline_weight": 0.05
-        }
-      }
-    },
-    "first_buy_queue_file": "output/dual-market/COMMERCIAL_SEARCH_QUEUES.json",
-    "first_buy_queue_parts_matched": 769,
-    "first_buy_queue_ranked_parts": 13392,
-    "topup_order": [
-      "NO_BUY_LINK",
-      "NO_DE_LINK",
-      "NO_NL_LINK",
-      "CANDIDATE_MISSING_EVIDENCE",
-      "EXTRA_OFFER"
-    ],
-    "route_performance": {
-      "seller_sweeps": {
-        "runs": 3,
-        "calls": 126,
-        "parts_attempted": 126,
-        "activated_offers": 0,
-        "first_nl_links": 0,
-        "first_de_links": 0,
-        "first_any_links": 0,
-        "measured_yield": 0,
-        "last_run_at": "2026-12-27T12:19:16.477Z",
-        "last_run": {
-          "calls": 28,
-          "parts_attempted": 28,
-          "activated_offers": 0,
-          "first_nl_links": 0,
-          "first_de_links": 0,
-          "first_any_links": 0
-        }
-      },
-      "direct_de_verification": {
-        "runs": 3,
-        "calls": 139,
-        "parts_attempted": 139,
-        "activated_offers": 40,
-        "first_nl_links": 0,
-        "first_de_links": 40,
-        "first_any_links": 0,
-        "measured_yield": 0.2878,
-        "last_run_at": "2026-12-27T12:19:16.477Z",
-        "last_run": {
-          "calls": 41,
-          "parts_attempted": 41,
-          "activated_offers": 29,
-          "first_nl_links": 0,
-          "first_de_links": 29,
-          "first_any_links": 0
-        }
-      },
-      "NO_BUY_LINK": {
-        "runs": 3,
-        "calls": 1600,
-        "parts_attempted": 577,
-        "activated_offers": 52,
-        "first_nl_links": 3,
-        "first_de_links": 49,
-        "first_any_links": 52,
-        "measured_yield": 0.0325,
-        "last_run_at": "2026-12-27T12:19:16.477Z",
-        "last_run": {
-          "calls": 501,
-          "parts_attempted": 148,
-          "activated_offers": 30,
-          "first_nl_links": 1,
-          "first_de_links": 29,
-          "first_any_links": 30
-        }
-      },
-      "NO_NL_LINK": {
-        "runs": 3,
-        "calls": 85,
-        "parts_attempted": 85,
-        "activated_offers": 0,
-        "first_nl_links": 0,
-        "first_de_links": 0,
-        "first_any_links": 0,
-        "measured_yield": 0,
-        "last_run_at": "2026-12-27T12:19:16.477Z",
-        "last_run": {
-          "calls": 17,
-          "parts_attempted": 17,
-          "activated_offers": 0,
-          "first_nl_links": 0,
-          "first_de_links": 0,
-          "first_any_links": 0
-        }
-      },
-      "NO_DE_LINK": {
-        "runs": 3,
-        "calls": 1376,
-        "parts_attempted": 1376,
-        "activated_offers": 252,
-        "first_nl_links": 0,
-        "first_de_links": 252,
-        "first_any_links": 0,
-        "measured_yield": 0.1831,
-        "last_run_at": "2026-12-27T12:19:16.477Z",
-        "last_run": {
-          "calls": 566,
-          "parts_attempted": 566,
-          "activated_offers": 69,
-          "first_nl_links": 0,
-          "first_de_links": 69,
-          "first_any_links": 0
-        }
-      },
-      "CANDIDATE_MISSING_EVIDENCE": {
-        "runs": 3,
-        "calls": 126,
-        "parts_attempted": 122,
-        "activated_offers": 0,
-        "first_nl_links": 0,
-        "first_de_links": 0,
-        "first_any_links": 0,
-        "measured_yield": 0,
-        "last_run_at": "2026-12-27T12:19:16.477Z",
-        "last_run": {
-          "calls": 28,
-          "parts_attempted": 28,
-          "activated_offers": 0,
-          "first_nl_links": 0,
-          "first_de_links": 0,
-          "first_any_links": 0
-        }
-      },
-      "EXTRA_OFFER": {
-        "runs": 3,
-        "calls": 49,
-        "parts_attempted": 49,
-        "activated_offers": 42,
-        "first_nl_links": 0,
-        "first_de_links": 0,
-        "first_any_links": 0,
-        "measured_yield": 0,
-        "last_run_at": "2026-12-27T12:19:16.477Z",
-        "last_run": {
-          "calls": 10,
-          "parts_attempted": 10,
-          "activated_offers": 8,
-          "first_nl_links": 0,
-          "first_de_links": 0,
-          "first_any_links": 0
-        }
-      }
-    },
-    "route_weights_next": {
-      "source": "MEASURED_WITH_PRIOR",
-      "measured_routes": 7,
-      "prior_calls": 200,
-      "prior_yield": 0.03,
-      "floor": 0.02,
-      "minimum_route_shares": {
-        "seller_sweeps": 0.02,
-        "direct_de_verification": 0.02,
-        "NO_BUY_LINK": 0.4,
-        "NO_DE_LINK": 0.02,
-        "NO_NL_LINK": 0.02,
-        "CANDIDATE_MISSING_EVIDENCE": 0.02,
-        "EXTRA_OFFER": 0.02
-      },
-      "candidate_requirements": {
-        "NO_BUY_LINK": {
-          "minimum_share": 0.4,
-          "available_candidates": 4852,
           "required_candidates": 280,
           "applied": true
         }
@@ -953,38 +662,297 @@
         }
       }
     },
-    "search_history": {
-      "queues": 5,
-      "parts": 2172,
-      "failed_attempts_recorded": 10
-    },
-    "commercial_search_queue_metrics": {
+    "first_buy_queue_file": "output/dual-market/COMMERCIAL_SEARCH_QUEUES.json",
+    "first_buy_queue_parts_matched": 709,
+    "first_buy_queue_ranked_parts": 13232,
+    "topup_order": [
+      "NO_BUY_LINK",
+      "NO_DE_LINK",
+      "NO_NL_LINK",
+      "CANDIDATE_MISSING_EVIDENCE",
+      "EXTRA_OFFER"
+    ],
+    "route_performance": {
+      "seller_sweeps": {
+        "runs": 4,
+        "calls": 154,
+        "parts_attempted": 154,
+        "activated_offers": 2,
+        "first_nl_links": 0,
+        "first_de_links": 0,
+        "first_any_links": 0,
+        "measured_yield": 0,
+        "last_run_at": "2026-12-28T10:34:21.975Z",
+        "last_run": {
+          "calls": 28,
+          "parts_attempted": 28,
+          "activated_offers": 2,
+          "first_nl_links": 0,
+          "first_de_links": 0,
+          "first_any_links": 0
+        }
+      },
+      "direct_de_verification": {
+        "runs": 4,
+        "calls": 216,
+        "parts_attempted": 216,
+        "activated_offers": 111,
+        "first_nl_links": 0,
+        "first_de_links": 110,
+        "first_any_links": 0,
+        "measured_yield": 0.5093,
+        "last_run_at": "2026-12-28T10:34:21.975Z",
+        "last_run": {
+          "calls": 77,
+          "parts_attempted": 77,
+          "activated_offers": 71,
+          "first_nl_links": 0,
+          "first_de_links": 70,
+          "first_any_links": 0
+        }
+      },
       "NO_BUY_LINK": {
-        "calls": 501,
-        "parts_attempted": 148,
-        "activated_offers": 30,
-        "first_nl_links": 1,
-        "first_de_links": 29,
-        "first_any_links": 30,
-        "enrichments": 60,
-        "queue_exhausted": false
+        "runs": 4,
+        "calls": 2164,
+        "parts_attempted": 723,
+        "activated_offers": 58,
+        "first_nl_links": 3,
+        "first_de_links": 55,
+        "first_any_links": 58,
+        "measured_yield": 0.0268,
+        "last_run_at": "2026-12-28T10:34:21.975Z",
+        "last_run": {
+          "calls": 564,
+          "parts_attempted": 146,
+          "activated_offers": 6,
+          "first_nl_links": 0,
+          "first_de_links": 6,
+          "first_any_links": 6
+        }
       },
       "NO_NL_LINK": {
-        "calls": 17,
-        "parts_attempted": 17,
+        "runs": 4,
+        "calls": 105,
+        "parts_attempted": 105,
         "activated_offers": 0,
         "first_nl_links": 0,
         "first_de_links": 0,
         "first_any_links": 0,
-        "enrichments": 11,
+        "measured_yield": 0,
+        "last_run_at": "2026-12-28T10:34:21.975Z",
+        "last_run": {
+          "calls": 20,
+          "parts_attempted": 20,
+          "activated_offers": 0,
+          "first_nl_links": 0,
+          "first_de_links": 0,
+          "first_any_links": 0
+        }
+      },
+      "NO_DE_LINK": {
+        "runs": 4,
+        "calls": 1880,
+        "parts_attempted": 1880,
+        "activated_offers": 336,
+        "first_nl_links": 0,
+        "first_de_links": 336,
+        "first_any_links": 0,
+        "measured_yield": 0.1787,
+        "last_run_at": "2026-12-28T10:34:21.975Z",
+        "last_run": {
+          "calls": 504,
+          "parts_attempted": 504,
+          "activated_offers": 84,
+          "first_nl_links": 0,
+          "first_de_links": 84,
+          "first_any_links": 0
+        }
+      },
+      "CANDIDATE_MISSING_EVIDENCE": {
+        "runs": 4,
+        "calls": 154,
+        "parts_attempted": 150,
+        "activated_offers": 0,
+        "first_nl_links": 0,
+        "first_de_links": 0,
+        "first_any_links": 0,
+        "measured_yield": 0,
+        "last_run_at": "2026-12-28T10:34:21.975Z",
+        "last_run": {
+          "calls": 28,
+          "parts_attempted": 28,
+          "activated_offers": 0,
+          "first_nl_links": 0,
+          "first_de_links": 0,
+          "first_any_links": 0
+        }
+      },
+      "EXTRA_OFFER": {
+        "runs": 4,
+        "calls": 60,
+        "parts_attempted": 60,
+        "activated_offers": 50,
+        "first_nl_links": 0,
+        "first_de_links": 0,
+        "first_any_links": 0,
+        "measured_yield": 0,
+        "last_run_at": "2026-12-28T10:34:21.975Z",
+        "last_run": {
+          "calls": 11,
+          "parts_attempted": 11,
+          "activated_offers": 8,
+          "first_nl_links": 0,
+          "first_de_links": 0,
+          "first_any_links": 0
+        }
+      }
+    },
+    "route_weights_next": {
+      "source": "MEASURED_WITH_PRIOR",
+      "measured_routes": 7,
+      "prior_calls": 200,
+      "prior_yield": 0.03,
+      "floor": 0.02,
+      "minimum_route_shares": {
+        "seller_sweeps": 0.02,
+        "direct_de_verification": 0.02,
+        "NO_BUY_LINK": 0.4,
+        "NO_DE_LINK": 0.02,
+        "NO_NL_LINK": 0.02,
+        "CANDIDATE_MISSING_EVIDENCE": 0.02,
+        "EXTRA_OFFER": 0.02
+      },
+      "candidate_requirements": {
+        "NO_BUY_LINK": {
+          "minimum_share": 0.4,
+          "available_candidates": 4854,
+          "required_candidates": 280,
+          "applied": true
+        }
+      },
+      "baseline_weights": {
+        "seller_sweeps": 0.05,
+        "direct_de_verification": 0.05,
+        "NO_BUY_LINK": 0.5,
+        "NO_DE_LINK": 0.25,
+        "NO_NL_LINK": 0.05,
+        "CANDIDATE_MISSING_EVIDENCE": 0.05,
+        "EXTRA_OFFER": 0.05
+      },
+      "weights": {
+        "seller_sweeps": 0.02,
+        "direct_de_verification": 0.131703,
+        "NO_BUY_LINK": 0.4,
+        "NO_DE_LINK": 0.388297,
+        "NO_NL_LINK": 0.02,
+        "CANDIDATE_MISSING_EVIDENCE": 0.02,
+        "EXTRA_OFFER": 0.02
+      },
+      "route_metrics": {
+        "seller_sweeps": {
+          "calls": 154,
+          "first_nl_links": 0,
+          "first_de_links": 0,
+          "new_buy_links": 0,
+          "measured_yield": 0,
+          "smoothed_yield": 0.016949,
+          "relative_yield_vs_prior": 0.565,
+          "baseline_weight": 0.05
+        },
+        "direct_de_verification": {
+          "calls": 216,
+          "first_nl_links": 0,
+          "first_de_links": 110,
+          "new_buy_links": 110,
+          "measured_yield": 0.5093,
+          "smoothed_yield": 0.278846,
+          "relative_yield_vs_prior": 9.2949,
+          "baseline_weight": 0.05
+        },
+        "NO_BUY_LINK": {
+          "calls": 2164,
+          "first_nl_links": 3,
+          "first_de_links": 55,
+          "new_buy_links": 58,
+          "measured_yield": 0.0268,
+          "smoothed_yield": 0.027073,
+          "relative_yield_vs_prior": 0.9024,
+          "baseline_weight": 0.5
+        },
+        "NO_DE_LINK": {
+          "calls": 1880,
+          "first_nl_links": 0,
+          "first_de_links": 336,
+          "new_buy_links": 336,
+          "measured_yield": 0.1787,
+          "smoothed_yield": 0.164423,
+          "relative_yield_vs_prior": 5.4808,
+          "baseline_weight": 0.25
+        },
+        "NO_NL_LINK": {
+          "calls": 105,
+          "first_nl_links": 0,
+          "first_de_links": 0,
+          "new_buy_links": 0,
+          "measured_yield": 0,
+          "smoothed_yield": 0.019672,
+          "relative_yield_vs_prior": 0.6557,
+          "baseline_weight": 0.05
+        },
+        "CANDIDATE_MISSING_EVIDENCE": {
+          "calls": 154,
+          "first_nl_links": 0,
+          "first_de_links": 0,
+          "new_buy_links": 0,
+          "measured_yield": 0,
+          "smoothed_yield": 0.016949,
+          "relative_yield_vs_prior": 0.565,
+          "baseline_weight": 0.05
+        },
+        "EXTRA_OFFER": {
+          "calls": 60,
+          "first_nl_links": 0,
+          "first_de_links": 0,
+          "new_buy_links": 0,
+          "measured_yield": 0,
+          "smoothed_yield": 0.023077,
+          "relative_yield_vs_prior": 0.7692,
+          "baseline_weight": 0.05
+        }
+      }
+    },
+    "search_history": {
+      "queues": 5,
+      "parts": 2589,
+      "failed_attempts_recorded": 10
+    },
+    "commercial_search_queue_metrics": {
+      "NO_BUY_LINK": {
+        "calls": 564,
+        "parts_attempted": 146,
+        "activated_offers": 6,
+        "first_nl_links": 0,
+        "first_de_links": 6,
+        "first_any_links": 6,
+        "enrichments": 23,
+        "queue_exhausted": false
+      },
+      "NO_NL_LINK": {
+        "calls": 20,
+        "parts_attempted": 20,
+        "activated_offers": 0,
+        "first_nl_links": 0,
+        "first_de_links": 0,
+        "first_any_links": 0,
+        "enrichments": 8,
         "queue_exhausted": false
       },
       "NO_DE_LINK": {
-        "calls": 566,
-        "parts_attempted": 566,
-        "activated_offers": 69,
+        "calls": 504,
+        "parts_attempted": 504,
+        "activated_offers": 84,
         "first_nl_links": 0,
-        "first_de_links": 69,
+        "first_de_links": 84,
         "first_any_links": 0,
         "enrichments": 120,
         "queue_exhausted": false
@@ -1000,61 +968,61 @@
         "queue_exhausted": false
       },
       "EXTRA_OFFER": {
-        "calls": 10,
-        "parts_attempted": 10,
+        "calls": 11,
+        "parts_attempted": 11,
         "activated_offers": 8,
         "first_nl_links": 0,
         "first_de_links": 0,
         "first_any_links": 0,
-        "enrichments": 18,
+        "enrichments": 17,
         "queue_exhausted": false
       }
     },
     "allocated_budget_calls": 1400,
     "api_calls_source": "api_telemetry.browse_quota_calls",
-    "unused_budget_calls": 6,
+    "unused_budget_calls": 10,
     "quota_accounting": {
       "daily_limit": 5000,
       "safety_reserve": 400,
       "batch_budget_cap": 1400,
-      "quota_before_remaining": 4540,
-      "quota_after_remaining": 3150,
+      "quota_before_remaining": 5000,
+      "quota_after_remaining": 3620,
       "effective_budget_calls": 1400,
-      "browse_quota_calls_used": 1394,
-      "search_calls_used": 1163,
-      "get_item_calls_used": 231,
+      "browse_quota_calls_used": 1390,
+      "search_calls_used": 1204,
+      "get_item_calls_used": 186,
       "get_items_calls_used": 0,
       "budget_guard_source": "api_telemetry",
       "budget_exceeded": false,
       "budget_blocked_reason": null
     },
     "api_telemetry": {
-      "search_calls": 1163,
-      "get_item_calls": 231,
+      "search_calls": 1204,
+      "get_item_calls": 186,
       "get_items_calls": 0,
       "oauth_calls": 2,
       "rate_limit_calls": 2,
-      "cache_hits": 6,
-      "total_http_requests": 1398,
-      "browse_quota_calls": 1394,
-      "new_buyable_parts_total": 128,
-      "new_unique_buyable_parts": 30,
-      "new_buyable_parts_per_call": 0.0215
+      "cache_hits": 10,
+      "total_http_requests": 1394,
+      "browse_quota_calls": 1390,
+      "new_buyable_parts_total": 160,
+      "new_unique_buyable_parts": 6,
+      "new_buyable_parts_per_call": 0.0043
     }
   },
   "ebay_after": {
-    "total": 13230,
+    "total": 13327,
     "NL": {
-      "confirmed": 11366,
+      "confirmed": 11367,
       "needs_evidence": 0,
-      "does_not_ship": 1864
+      "does_not_ship": 1960
     },
     "DE": {
-      "confirmed": 5861,
-      "needs_evidence": 5021,
-      "does_not_ship": 2348
+      "confirmed": 6033,
+      "needs_evidence": 5019,
+      "does_not_ship": 2275
     },
-    "both": 3997,
+    "both": 4073,
     "none": 0
   }
 }
