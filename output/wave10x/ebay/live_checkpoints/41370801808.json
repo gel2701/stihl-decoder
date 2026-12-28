@@ -1,0 +1,112 @@
+{
+  "part_number": "41370801808",
+  "planned_at": "2026-12-28T21:18:44.066Z",
+  "plan": [
+    "4137 080 1808"
+  ],
+  "marketplaces": {
+    "EBAY_DE:DE": {
+      "planned_queries": [
+        {
+          "query": "4137 080 1808",
+          "status": "DONE",
+          "attempts": 1,
+          "last_attempt_at": "2026-12-28T21:18:44.067Z",
+          "completed_at": "2026-12-28T21:18:44.832Z"
+        }
+      ],
+      "answered_queries": [
+        "4137 080 1808"
+      ],
+      "open_queries": 0,
+      "api_calls": 1,
+      "raw_results": 2,
+      "client_passed": 2,
+      "client_rejected": 0,
+      "client_rejection_reasons": {},
+      "rejected_items": [],
+      "items_seen": 0,
+      "errors": [],
+      "last_error": null,
+      "last_attempt_at": "2026-12-28T21:18:44.067Z"
+    }
+  },
+  "candidates": {
+    "active": [],
+    "review": [],
+    "rejected": [
+      {
+        "part_number": "41370801808",
+        "marketplace": "EBAY_DE",
+        "vendor": "ALL",
+        "item_id": "v1|318430028149|0",
+        "title": "HELLA BREMSENSET 320mm HINTEN passend für JEEP COMMANDER  GRAND CHEROKEE 3",
+        "mpn": "",
+        "reason": "validation_failed",
+        "primary_reason": "PART_NUMBER_MISMATCH",
+        "reason_codes": [
+          "PART_NUMBER_MISMATCH"
+        ],
+        "match_type": "CONTRADICTORY_MATCH",
+        "status": "REJECTED"
+      },
+      {
+        "part_number": "41370801808",
+        "marketplace": "EBAY_DE",
+        "vendor": "ALL",
+        "item_id": "v1|407347711993|0",
+        "title": "HELLA BREMSBELÄGE HINTEN passend für JEEP COMMANDER GRAND | 8DB 355 012-18",
+        "mpn": "",
+        "reason": "validation_failed",
+        "primary_reason": "PART_NUMBER_MISMATCH",
+        "reason_codes": [
+          "PART_NUMBER_MISMATCH"
+        ],
+        "match_type": "CONTRADICTORY_MATCH",
+        "status": "REJECTED"
+      }
+    ]
+  },
+  "complete": true,
+  "decision": "REJECT",
+  "mode": "exact",
+  "updated_at": "2026-12-28T21:18:44.832Z",
+  "source": "WAVE10X_FRESH_DE1",
+  "priority_rank": 2649,
+  "catalog_name": "Stihl Fan Housing",
+  "models": [
+    "FR 85",
+    "KR 85"
+  ],
+  "status": "COMPLETED_LIVE",
+  "wave10x_stage": "de1",
+  "wave10x_live_updated_at": "2026-12-28T21:18:44.832Z",
+  "wave10x_live": {
+    "timestamp": "2026-12-28T21:18:44.832Z",
+    "stage": "de1",
+    "query_plan": [
+      "4137 080 1808"
+    ],
+    "targets": [
+      "EBAY_DE:DE"
+    ],
+    "attempts": [
+      {
+        "phase": "initial",
+        "queries": [
+          "4137 080 1808"
+        ],
+        "calls": 1,
+        "decision": "REJECT",
+        "raw_results": 2
+      }
+    ],
+    "api_calls_this_attempt": 1,
+    "raw_results": 2,
+    "client_passed": 2,
+    "client_rejected": 0,
+    "evidence_enriched": 0,
+    "evidence_reused": 0,
+    "errors": []
+  }
+}

@@ -1,0 +1,144 @@
+{
+  "part_number": "42411210800",
+  "planned_at": "2026-12-28T21:00:38.608Z",
+  "plan": [
+    "42411210800"
+  ],
+  "marketplaces": {
+    "EBAY_DE:DE": {
+      "planned_queries": [
+        {
+          "query": "42411210800",
+          "status": "DONE",
+          "attempts": 1,
+          "last_attempt_at": "2026-12-28T21:00:38.608Z",
+          "completed_at": "2026-12-28T21:00:39.668Z"
+        },
+        {
+          "query": "4241-121-0800",
+          "status": "DONE",
+          "attempts": 1,
+          "last_attempt_at": "2026-12-28T21:00:40.654Z",
+          "completed_at": "2026-12-28T21:00:41.773Z"
+        }
+      ],
+      "answered_queries": [
+        "42411210800",
+        "4241-121-0800"
+      ],
+      "open_queries": 0,
+      "api_calls": 2,
+      "raw_results": 0,
+      "client_passed": 0,
+      "client_rejected": 0,
+      "client_rejection_reasons": {},
+      "rejected_items": [],
+      "items_seen": 0,
+      "errors": [],
+      "last_error": null,
+      "last_attempt_at": "2026-12-28T21:00:40.654Z"
+    },
+    "EBAY_NL:NL": {
+      "planned_queries": [
+        {
+          "query": "42411210800",
+          "status": "DONE",
+          "attempts": 1,
+          "last_attempt_at": "2026-12-28T21:00:39.668Z",
+          "completed_at": "2026-12-28T21:00:40.654Z"
+        },
+        {
+          "query": "4241-121-0800",
+          "status": "DONE",
+          "attempts": 1,
+          "last_attempt_at": "2026-12-28T21:00:41.773Z",
+          "completed_at": "2026-12-28T21:00:42.599Z"
+        }
+      ],
+      "answered_queries": [
+        "42411210800",
+        "4241-121-0800"
+      ],
+      "open_queries": 0,
+      "api_calls": 2,
+      "raw_results": 0,
+      "client_passed": 0,
+      "client_rejected": 0,
+      "client_rejection_reasons": {},
+      "rejected_items": [],
+      "items_seen": 0,
+      "errors": [],
+      "last_error": null,
+      "last_attempt_at": "2026-12-28T21:00:41.773Z"
+    }
+  },
+  "candidates": {
+    "active": [],
+    "review": [],
+    "rejected": []
+  },
+  "complete": true,
+  "decision": "NO_LISTING_FOUND",
+  "mode": "alternatives",
+  "updated_at": "2026-12-28T21:00:42.600Z",
+  "source": "WAVE10X_FRESH_WAVE10V-NO-LISTING",
+  "priority_rank": 111,
+  "catalog_name": "Stihl End Cover",
+  "models": [
+    "BG 56",
+    "BG 66",
+    "BG 86",
+    "BR 200",
+    "FS 50",
+    "FS 56",
+    "FS 70",
+    "KM 56 RC E",
+    "KM 56",
+    "MM 56",
+    "SH 56",
+    "SH 86",
+    "SR 200"
+  ],
+  "status": "COMPLETED_LIVE",
+  "wave10x_stage": "wave10v-no-listing",
+  "wave10x_live_updated_at": "2026-12-28T21:00:42.600Z",
+  "wave10x_live": {
+    "timestamp": "2026-12-28T21:00:42.600Z",
+    "stage": "wave10v-no-listing",
+    "query_plan": [
+      "42411210800",
+      "4241-121-0800"
+    ],
+    "targets": [
+      "EBAY_DE:DE",
+      "EBAY_NL:NL"
+    ],
+    "attempts": [
+      {
+        "phase": "initial",
+        "queries": [
+          "42411210800"
+        ],
+        "calls": 2,
+        "decision": "NO_LISTING_FOUND",
+        "raw_results": 0
+      },
+      {
+        "phase": "alternatives",
+        "queries": [
+          "4241-121-0800"
+        ],
+        "calls": 2,
+        "decision": "NO_LISTING_FOUND",
+        "raw_results": 0
+      }
+    ],
+    "api_calls_this_attempt": 4,
+    "raw_results": 0,
+    "client_passed": 0,
+    "client_rejected": 0,
+    "evidence_enriched": 0,
+    "evidence_reused": 0,
+    "errors": []
+  }
+}

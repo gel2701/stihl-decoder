@@ -1,0 +1,134 @@
+{
+  "part_number": "52037501405",
+  "planned_at": "2026-12-28T21:02:14.689Z",
+  "plan": [
+    "52037501405"
+  ],
+  "marketplaces": {
+    "EBAY_DE:DE": {
+      "planned_queries": [
+        {
+          "query": "52037501405",
+          "status": "DONE",
+          "attempts": 1,
+          "last_attempt_at": "2026-12-28T21:02:14.689Z",
+          "completed_at": "2026-12-28T21:02:15.760Z"
+        },
+        {
+          "query": "5203-750-1405",
+          "status": "DONE",
+          "attempts": 1,
+          "last_attempt_at": "2026-12-28T21:02:16.659Z",
+          "completed_at": "2026-12-28T21:02:17.802Z"
+        }
+      ],
+      "answered_queries": [
+        "52037501405",
+        "5203-750-1405"
+      ],
+      "open_queries": 0,
+      "api_calls": 2,
+      "raw_results": 0,
+      "client_passed": 0,
+      "client_rejected": 0,
+      "client_rejection_reasons": {},
+      "rejected_items": [],
+      "items_seen": 0,
+      "errors": [],
+      "last_error": null,
+      "last_attempt_at": "2026-12-28T21:02:16.659Z"
+    },
+    "EBAY_NL:NL": {
+      "planned_queries": [
+        {
+          "query": "52037501405",
+          "status": "DONE",
+          "attempts": 1,
+          "last_attempt_at": "2026-12-28T21:02:15.760Z",
+          "completed_at": "2026-12-28T21:02:16.659Z"
+        },
+        {
+          "query": "5203-750-1405",
+          "status": "DONE",
+          "attempts": 1,
+          "last_attempt_at": "2026-12-28T21:02:17.802Z",
+          "completed_at": "2026-12-28T21:02:18.645Z"
+        }
+      ],
+      "answered_queries": [
+        "52037501405",
+        "5203-750-1405"
+      ],
+      "open_queries": 0,
+      "api_calls": 2,
+      "raw_results": 0,
+      "client_passed": 0,
+      "client_rejected": 0,
+      "client_rejection_reasons": {},
+      "rejected_items": [],
+      "items_seen": 0,
+      "errors": [],
+      "last_error": null,
+      "last_attempt_at": "2026-12-28T21:02:17.802Z"
+    }
+  },
+  "candidates": {
+    "active": [],
+    "review": [],
+    "rejected": []
+  },
+  "complete": true,
+  "decision": "NO_LISTING_FOUND",
+  "mode": "alternatives",
+  "updated_at": "2026-12-28T21:02:18.645Z",
+  "source": "WAVE10X_FRESH_WAVE10V-NO-LISTING",
+  "priority_rank": null,
+  "catalog_name": "Zwenkkop",
+  "models": [
+    "USG SHARPENERS",
+    "USG",
+    "usg"
+  ],
+  "status": "COMPLETED_LIVE",
+  "wave10x_stage": "wave10v-no-listing",
+  "wave10x_live_updated_at": "2026-12-28T21:02:18.645Z",
+  "wave10x_live": {
+    "timestamp": "2026-12-28T21:02:18.645Z",
+    "stage": "wave10v-no-listing",
+    "query_plan": [
+      "52037501405",
+      "5203-750-1405"
+    ],
+    "targets": [
+      "EBAY_DE:DE",
+      "EBAY_NL:NL"
+    ],
+    "attempts": [
+      {
+        "phase": "initial",
+        "queries": [
+          "52037501405"
+        ],
+        "calls": 2,
+        "decision": "NO_LISTING_FOUND",
+        "raw_results": 0
+      },
+      {
+        "phase": "alternatives",
+        "queries": [
+          "5203-750-1405"
+        ],
+        "calls": 2,
+        "decision": "NO_LISTING_FOUND",
+        "raw_results": 0
+      }
+    ],
+    "api_calls_this_attempt": 4,
+    "raw_results": 0,
+    "client_passed": 0,
+    "client_rejected": 0,
+    "evidence_enriched": 0,
+    "evidence_reused": 0,
+    "errors": []
+  }
+}

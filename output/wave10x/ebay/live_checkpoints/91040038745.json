@@ -1,0 +1,154 @@
+{
+  "part_number": "91040038745",
+  "planned_at": "2026-12-28T20:57:24.472Z",
+  "plan": [
+    "9104 003 8745"
+  ],
+  "marketplaces": {
+    "EBAY_DE:DE": {
+      "planned_queries": [
+        {
+          "query": "9104 003 8745",
+          "status": "DONE",
+          "attempts": 1,
+          "last_attempt_at": "2026-12-28T20:57:24.473Z",
+          "completed_at": "2026-12-28T20:57:25.617Z"
+        },
+        {
+          "query": "91040038745",
+          "status": "DONE",
+          "attempts": 1,
+          "last_attempt_at": "2026-12-28T20:57:26.514Z",
+          "completed_at": "2026-12-28T20:57:27.514Z"
+        }
+      ],
+      "answered_queries": [
+        "9104 003 8745",
+        "91040038745"
+      ],
+      "open_queries": 0,
+      "api_calls": 2,
+      "raw_results": 0,
+      "client_passed": 0,
+      "client_rejected": 0,
+      "client_rejection_reasons": {},
+      "rejected_items": [],
+      "items_seen": 0,
+      "errors": [],
+      "last_error": null,
+      "last_attempt_at": "2026-12-28T20:57:26.514Z"
+    },
+    "EBAY_NL:NL": {
+      "planned_queries": [
+        {
+          "query": "9104 003 8745",
+          "status": "DONE",
+          "attempts": 1,
+          "last_attempt_at": "2026-12-28T20:57:25.617Z",
+          "completed_at": "2026-12-28T20:57:26.514Z"
+        },
+        {
+          "query": "91040038745",
+          "status": "DONE",
+          "attempts": 1,
+          "last_attempt_at": "2026-12-28T20:57:27.514Z",
+          "completed_at": "2026-12-28T20:57:28.442Z"
+        }
+      ],
+      "answered_queries": [
+        "9104 003 8745",
+        "91040038745"
+      ],
+      "open_queries": 0,
+      "api_calls": 2,
+      "raw_results": 0,
+      "client_passed": 0,
+      "client_rejected": 0,
+      "client_rejection_reasons": {},
+      "rejected_items": [],
+      "items_seen": 0,
+      "errors": [],
+      "last_error": null,
+      "last_attempt_at": "2026-12-28T20:57:27.514Z"
+    }
+  },
+  "candidates": {
+    "active": [],
+    "review": [],
+    "rejected": []
+  },
+  "complete": true,
+  "decision": "NO_LISTING_FOUND",
+  "mode": "alternatives",
+  "updated_at": "2026-12-28T20:57:28.442Z",
+  "source": "WAVE10X_FRESH_ADAPTIVE",
+  "priority_rank": 156,
+  "catalog_name": "Stihl Self-Tapping Screw Is-P4X25",
+  "models": [
+    "MA 339 0",
+    "MA 400",
+    "MA 443 1",
+    "MA 450",
+    "ME 339 0",
+    "ME 340",
+    "ME 360",
+    "ME 400",
+    "ME 410",
+    "ME 443 0",
+    "ME 443 1",
+    "ME 450",
+    "RE 108",
+    "RE 118",
+    "RE 128",
+    "RMA 239 1",
+    "RMA 248 0",
+    "RMA 253 0",
+    "RMA 339 0",
+    "RMA 443 0",
+    "RMA 443 1",
+    "RME 339 0",
+    "RME 443 0"
+  ],
+  "status": "COMPLETED_LIVE",
+  "wave10x_stage": "adaptive",
+  "wave10x_live_updated_at": "2026-12-28T20:57:28.442Z",
+  "wave10x_live": {
+    "timestamp": "2026-12-28T20:57:28.442Z",
+    "stage": "adaptive",
+    "query_plan": [
+      "9104 003 8745",
+      "91040038745"
+    ],
+    "targets": [
+      "EBAY_DE:DE",
+      "EBAY_NL:NL"
+    ],
+    "attempts": [
+      {
+        "phase": "initial",
+        "queries": [
+          "9104 003 8745"
+        ],
+        "calls": 2,
+        "decision": "NO_LISTING_FOUND",
+        "raw_results": 0
+      },
+      {
+        "phase": "alternatives",
+        "queries": [
+          "91040038745"
+        ],
+        "calls": 2,
+        "decision": "NO_LISTING_FOUND",
+        "raw_results": 0
+      }
+    ],
+    "api_calls_this_attempt": 4,
+    "raw_results": 0,
+    "client_passed": 0,
+    "client_rejected": 0,
+    "evidence_enriched": 0,
+    "evidence_reused": 0,
+    "errors": []
+  }
+}

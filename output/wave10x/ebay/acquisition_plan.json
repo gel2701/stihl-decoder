@@ -1,0 +1,153 @@
+{
+  "schema_version": "wave10x-ebay-acquisition-plan-v1",
+  "generated_at": "2026-12-28T21:07:30.366Z",
+  "mode": "auto",
+  "production_snapshot": {
+    "generated_at": "2026-12-28T21:07:29.714Z",
+    "buyable_parts": 8513,
+    "zero_buy_parts": 9967
+  },
+  "quota_policy": {
+    "daily_limit": 5000,
+    "safety_reserve": 400,
+    "max_batch_budget": 1400,
+    "reserve_calls": 400,
+    "max_calls": 1140
+  },
+  "fresh_pool": {
+    "eligible": 6618,
+    "with_fitment": 6396,
+    "excluded_checkpointed_zero_buy": 3236,
+    "excluded_recent_search_history": 381,
+    "top_fitment_breadth": [
+      {
+        "part_number": "60057040801",
+        "models": 19
+      },
+      {
+        "part_number": "61657031710",
+        "models": 19
+      },
+      {
+        "part_number": "61657039500",
+        "models": 19
+      },
+      {
+        "part_number": "61657069500",
+        "models": 19
+      },
+      {
+        "part_number": "61657630400",
+        "models": 19
+      }
+    ]
+  },
+  "special_pools": {
+    "wave10v_no_listing_parts": 46,
+    "gsc_alt_parts": [
+      "42411402802",
+      "42411227100",
+      "42411400601",
+      "11297901013",
+      "11298901400",
+      "42411202202",
+      "00007918400",
+      "11291851902",
+      "00001212703",
+      "11451411801",
+      "11459671502",
+      "11450071601",
+      "11450071800",
+      "11450071802",
+      "11450202602",
+      "11451202601",
+      "11451226700",
+      "11451411800",
+      "11451821001",
+      "11451821505"
+    ],
+    "zero_buy_supersession_endpoints": [
+      "42267922700",
+      "42267922701",
+      "42037006310"
+    ],
+    "fresh_unsearched_supersession_endpoints": []
+  },
+  "comparison_arms": {
+    "de1": {
+      "targets": [
+        "EBAY_DE:DE"
+      ],
+      "compare_parts": 80,
+      "strategy": "formatted exact on 1 target(s)"
+    },
+    "local2": {
+      "targets": [
+        "EBAY_DE:DE",
+        "EBAY_NL:NL"
+      ],
+      "compare_parts": 70,
+      "strategy": "formatted exact on 2 target(s)"
+    },
+    "four": {
+      "targets": [
+        "EBAY_NL:NL",
+        "EBAY_NL:DE",
+        "EBAY_DE:DE",
+        "EBAY_DE:NL"
+      ],
+      "compare_parts": 60,
+      "strategy": "formatted exact on 4 target(s)"
+    },
+    "adaptive": {
+      "targets": [
+        "EBAY_DE:DE",
+        "EBAY_NL:NL"
+      ],
+      "compare_parts": 70,
+      "strategy": "formatted exact first; compact fallback only when initial pass is not ACCEPT"
+    }
+  },
+  "histories": {
+    "comparison_complete": true,
+    "processed_parts": 534,
+    "arms": {
+      "de1": {
+        "parts": 268,
+        "calls": 360,
+        "new_unique_parts": 61,
+        "active_offers": 77
+      },
+      "local2": {
+        "parts": 70,
+        "calls": 176,
+        "new_unique_parts": 21,
+        "active_offers": 27
+      },
+      "four": {
+        "parts": 60,
+        "calls": 270,
+        "new_unique_parts": 17,
+        "active_offers": 25
+      },
+      "adaptive": {
+        "parts": 70,
+        "calls": 270,
+        "new_unique_parts": 24,
+        "active_offers": 32
+      },
+      "wave10v-no-listing": {
+        "parts": 46,
+        "calls": 185,
+        "new_unique_parts": 1,
+        "active_offers": 1
+      },
+      "gsc-alt": {
+        "parts": 20,
+        "calls": 81,
+        "new_unique_parts": 3,
+        "active_offers": 3
+      }
+    }
+  }
+}

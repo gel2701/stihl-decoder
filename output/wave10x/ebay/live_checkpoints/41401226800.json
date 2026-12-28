@@ -1,0 +1,140 @@
+{
+  "part_number": "41401226800",
+  "planned_at": "2026-12-28T21:00:58.702Z",
+  "plan": [
+    "41401226800"
+  ],
+  "marketplaces": {
+    "EBAY_DE:DE": {
+      "planned_queries": [
+        {
+          "query": "41401226800",
+          "status": "DONE",
+          "attempts": 1,
+          "last_attempt_at": "2026-12-28T21:00:58.702Z",
+          "completed_at": "2026-12-28T21:00:59.726Z"
+        },
+        {
+          "query": "4140-122-6800",
+          "status": "DONE",
+          "attempts": 1,
+          "last_attempt_at": "2026-12-28T21:01:00.585Z",
+          "completed_at": "2026-12-28T21:01:01.745Z"
+        }
+      ],
+      "answered_queries": [
+        "41401226800",
+        "4140-122-6800"
+      ],
+      "open_queries": 0,
+      "api_calls": 2,
+      "raw_results": 0,
+      "client_passed": 0,
+      "client_rejected": 0,
+      "client_rejection_reasons": {},
+      "rejected_items": [],
+      "items_seen": 0,
+      "errors": [],
+      "last_error": null,
+      "last_attempt_at": "2026-12-28T21:01:00.585Z"
+    },
+    "EBAY_NL:NL": {
+      "planned_queries": [
+        {
+          "query": "41401226800",
+          "status": "DONE",
+          "attempts": 1,
+          "last_attempt_at": "2026-12-28T21:00:59.726Z",
+          "completed_at": "2026-12-28T21:01:00.585Z"
+        },
+        {
+          "query": "4140-122-6800",
+          "status": "DONE",
+          "attempts": 1,
+          "last_attempt_at": "2026-12-28T21:01:01.745Z",
+          "completed_at": "2026-12-28T21:01:02.693Z"
+        }
+      ],
+      "answered_queries": [
+        "41401226800",
+        "4140-122-6800"
+      ],
+      "open_queries": 0,
+      "api_calls": 2,
+      "raw_results": 0,
+      "client_passed": 0,
+      "client_rejected": 0,
+      "client_rejection_reasons": {},
+      "rejected_items": [],
+      "items_seen": 0,
+      "errors": [],
+      "last_error": null,
+      "last_attempt_at": "2026-12-28T21:01:01.745Z"
+    }
+  },
+  "candidates": {
+    "active": [],
+    "review": [],
+    "rejected": []
+  },
+  "complete": true,
+  "decision": "NO_LISTING_FOUND",
+  "mode": "alternatives",
+  "updated_at": "2026-12-28T21:01:02.694Z",
+  "source": "WAVE10X_FRESH_WAVE10V-NO-LISTING",
+  "priority_rank": 148,
+  "catalog_name": "Stihl Low Speed Screw",
+  "models": [
+    "BG 86",
+    "BR 200",
+    "FC 55",
+    "FS 38",
+    "FS 45",
+    "FS 55",
+    "HL 45",
+    "KM 55",
+    "SH 86"
+  ],
+  "status": "COMPLETED_LIVE",
+  "wave10x_stage": "wave10v-no-listing",
+  "wave10x_live_updated_at": "2026-12-28T21:01:02.694Z",
+  "wave10x_live": {
+    "timestamp": "2026-12-28T21:01:02.694Z",
+    "stage": "wave10v-no-listing",
+    "query_plan": [
+      "41401226800",
+      "4140-122-6800"
+    ],
+    "targets": [
+      "EBAY_DE:DE",
+      "EBAY_NL:NL"
+    ],
+    "attempts": [
+      {
+        "phase": "initial",
+        "queries": [
+          "41401226800"
+        ],
+        "calls": 2,
+        "decision": "NO_LISTING_FOUND",
+        "raw_results": 0
+      },
+      {
+        "phase": "alternatives",
+        "queries": [
+          "4140-122-6800"
+        ],
+        "calls": 2,
+        "decision": "NO_LISTING_FOUND",
+        "raw_results": 0
+      }
+    ],
+    "api_calls_this_attempt": 4,
+    "raw_results": 0,
+    "client_passed": 0,
+    "client_rejected": 0,
+    "evidence_enriched": 0,
+    "evidence_reused": 0,
+    "errors": []
+  }
+}

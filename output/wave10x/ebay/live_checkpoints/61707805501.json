@@ -1,0 +1,106 @@
+{
+  "part_number": "61707805501",
+  "planned_at": "2026-12-28T21:08:24.752Z",
+  "plan": [
+    "6170 780 5501"
+  ],
+  "marketplaces": {
+    "EBAY_DE:DE": {
+      "planned_queries": [
+        {
+          "query": "6170 780 5501",
+          "status": "DONE",
+          "attempts": 1,
+          "last_attempt_at": "2026-12-28T21:08:24.752Z",
+          "completed_at": "2026-12-28T21:08:25.875Z"
+        }
+      ],
+      "answered_queries": [
+        "6170 780 5501"
+      ],
+      "open_queries": 0,
+      "api_calls": 1,
+      "raw_results": 1,
+      "client_passed": 1,
+      "client_rejected": 0,
+      "client_rejection_reasons": {},
+      "rejected_items": [],
+      "items_seen": 0,
+      "errors": [],
+      "last_error": null,
+      "last_attempt_at": "2026-12-28T21:08:24.752Z"
+    }
+  },
+  "candidates": {
+    "active": [],
+    "review": [],
+    "rejected": [
+      {
+        "part_number": "61707805501",
+        "marketplace": "EBAY_DE",
+        "vendor": "ALL",
+        "item_id": "v1|801041080683|0",
+        "title": "INSPEKTIONSPAKET Filterset HENGST für Mazda CX-60 3.3 Ölfilter Luftfilter",
+        "mpn": "",
+        "reason": "validation_failed",
+        "primary_reason": "PART_NUMBER_MISMATCH",
+        "reason_codes": [
+          "PART_NUMBER_MISMATCH"
+        ],
+        "match_type": "CONTRADICTORY_MATCH",
+        "status": "REJECTED"
+      }
+    ]
+  },
+  "complete": true,
+  "decision": "REJECT",
+  "mode": "exact",
+  "updated_at": "2026-12-28T21:08:25.875Z",
+  "source": "WAVE10X_FRESH_DE1",
+  "priority_rank": 209,
+  "catalog_name": "Stihl Grille",
+  "models": [
+    "RT 4097 0",
+    "RT 4097 1",
+    "RT 4112 0",
+    "RT 5097 0",
+    "RT 5097 1",
+    "RT 5112 0",
+    "RT 5112 1",
+    "RT 6112 0",
+    "RT 6112 1",
+    "RT 6127 0",
+    "RT 6127 1"
+  ],
+  "status": "COMPLETED_LIVE",
+  "wave10x_stage": "de1",
+  "wave10x_live_updated_at": "2026-12-28T21:08:25.875Z",
+  "wave10x_live": {
+    "timestamp": "2026-12-28T21:08:25.875Z",
+    "stage": "de1",
+    "query_plan": [
+      "6170 780 5501"
+    ],
+    "targets": [
+      "EBAY_DE:DE"
+    ],
+    "attempts": [
+      {
+        "phase": "initial",
+        "queries": [
+          "6170 780 5501"
+        ],
+        "calls": 1,
+        "decision": "REJECT",
+        "raw_results": 1
+      }
+    ],
+    "api_calls_this_attempt": 1,
+    "raw_results": 1,
+    "client_passed": 1,
+    "client_rejected": 0,
+    "evidence_enriched": 0,
+    "evidence_reused": 0,
+    "errors": []
+  }
+}

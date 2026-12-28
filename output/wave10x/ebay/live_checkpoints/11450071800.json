@@ -1,0 +1,133 @@
+{
+  "part_number": "11450071800",
+  "planned_at": "2026-12-28T21:03:08.910Z",
+  "plan": [
+    "11450071800"
+  ],
+  "marketplaces": {
+    "EBAY_DE:DE": {
+      "planned_queries": [
+        {
+          "query": "11450071800",
+          "status": "DONE",
+          "attempts": 1,
+          "last_attempt_at": "2026-12-28T21:03:08.910Z",
+          "completed_at": "2026-12-28T21:03:09.674Z"
+        },
+        {
+          "query": "1145-007-1800",
+          "status": "DONE",
+          "attempts": 1,
+          "last_attempt_at": "2026-12-28T21:03:10.596Z",
+          "completed_at": "2026-12-28T21:03:11.771Z"
+        }
+      ],
+      "answered_queries": [
+        "11450071800",
+        "1145-007-1800"
+      ],
+      "open_queries": 0,
+      "api_calls": 2,
+      "raw_results": 0,
+      "client_passed": 0,
+      "client_rejected": 0,
+      "client_rejection_reasons": {},
+      "rejected_items": [],
+      "items_seen": 0,
+      "errors": [],
+      "last_error": null,
+      "last_attempt_at": "2026-12-28T21:03:10.596Z"
+    },
+    "EBAY_NL:NL": {
+      "planned_queries": [
+        {
+          "query": "11450071800",
+          "status": "DONE",
+          "attempts": 1,
+          "last_attempt_at": "2026-12-28T21:03:09.674Z",
+          "completed_at": "2026-12-28T21:03:10.596Z"
+        },
+        {
+          "query": "1145-007-1800",
+          "status": "DONE",
+          "attempts": 1,
+          "last_attempt_at": "2026-12-28T21:03:11.771Z",
+          "completed_at": "2026-12-28T21:03:12.647Z"
+        }
+      ],
+      "answered_queries": [
+        "11450071800",
+        "1145-007-1800"
+      ],
+      "open_queries": 0,
+      "api_calls": 2,
+      "raw_results": 0,
+      "client_passed": 0,
+      "client_rejected": 0,
+      "client_rejection_reasons": {},
+      "rejected_items": [],
+      "items_seen": 0,
+      "errors": [],
+      "last_error": null,
+      "last_attempt_at": "2026-12-28T21:03:11.771Z"
+    }
+  },
+  "candidates": {
+    "active": [],
+    "review": [],
+    "rejected": []
+  },
+  "complete": true,
+  "decision": "NO_LISTING_FOUND",
+  "mode": "alternatives",
+  "updated_at": "2026-12-28T21:03:12.647Z",
+  "source": "WAVE10X_FRESH_GSC-ALT",
+  "priority_rank": 258,
+  "catalog_name": "Stihl Ignition Service Kit Ms 201",
+  "models": [
+    "MS 201",
+    "MS 201 TC-M"
+  ],
+  "status": "COMPLETED_LIVE",
+  "wave10x_stage": "gsc-alt",
+  "wave10x_live_updated_at": "2026-12-28T21:03:12.647Z",
+  "wave10x_live": {
+    "timestamp": "2026-12-28T21:03:12.647Z",
+    "stage": "gsc-alt",
+    "query_plan": [
+      "11450071800",
+      "1145-007-1800"
+    ],
+    "targets": [
+      "EBAY_DE:DE",
+      "EBAY_NL:NL"
+    ],
+    "attempts": [
+      {
+        "phase": "initial",
+        "queries": [
+          "11450071800"
+        ],
+        "calls": 2,
+        "decision": "NO_LISTING_FOUND",
+        "raw_results": 0
+      },
+      {
+        "phase": "alternatives",
+        "queries": [
+          "1145-007-1800"
+        ],
+        "calls": 2,
+        "decision": "NO_LISTING_FOUND",
+        "raw_results": 0
+      }
+    ],
+    "api_calls_this_attempt": 4,
+    "raw_results": 0,
+    "client_passed": 0,
+    "client_rejected": 0,
+    "evidence_enriched": 0,
+    "evidence_reused": 0,
+    "errors": []
+  }
+}

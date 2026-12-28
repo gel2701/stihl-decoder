@@ -1,0 +1,135 @@
+{
+  "part_number": "30036506502",
+  "planned_at": "2026-12-28T20:59:58.686Z",
+  "plan": [
+    "30036506502"
+  ],
+  "marketplaces": {
+    "EBAY_DE:DE": {
+      "planned_queries": [
+        {
+          "query": "30036506502",
+          "status": "DONE",
+          "attempts": 1,
+          "last_attempt_at": "2026-12-28T20:59:58.686Z",
+          "completed_at": "2026-12-28T20:59:59.700Z"
+        },
+        {
+          "query": "3003-650-6502",
+          "status": "DONE",
+          "attempts": 1,
+          "last_attempt_at": "2026-12-28T21:00:00.618Z",
+          "completed_at": "2026-12-28T21:00:01.760Z"
+        }
+      ],
+      "answered_queries": [
+        "30036506502",
+        "3003-650-6502"
+      ],
+      "open_queries": 0,
+      "api_calls": 2,
+      "raw_results": 0,
+      "client_passed": 0,
+      "client_rejected": 0,
+      "client_rejection_reasons": {},
+      "rejected_items": [],
+      "items_seen": 0,
+      "errors": [],
+      "last_error": null,
+      "last_attempt_at": "2026-12-28T21:00:00.618Z"
+    },
+    "EBAY_NL:NL": {
+      "planned_queries": [
+        {
+          "query": "30036506502",
+          "status": "DONE",
+          "attempts": 1,
+          "last_attempt_at": "2026-12-28T20:59:59.700Z",
+          "completed_at": "2026-12-28T21:00:00.617Z"
+        },
+        {
+          "query": "3003-650-6502",
+          "status": "DONE",
+          "attempts": 1,
+          "last_attempt_at": "2026-12-28T21:00:01.760Z",
+          "completed_at": "2026-12-28T21:00:02.681Z"
+        }
+      ],
+      "answered_queries": [
+        "30036506502",
+        "3003-650-6502"
+      ],
+      "open_queries": 0,
+      "api_calls": 2,
+      "raw_results": 0,
+      "client_passed": 0,
+      "client_rejected": 0,
+      "client_rejection_reasons": {},
+      "rejected_items": [],
+      "items_seen": 0,
+      "errors": [],
+      "last_error": null,
+      "last_attempt_at": "2026-12-28T21:00:01.760Z"
+    }
+  },
+  "candidates": {
+    "active": [],
+    "review": [],
+    "rejected": []
+  },
+  "complete": true,
+  "decision": "NO_LISTING_FOUND",
+  "mode": "alternatives",
+  "updated_at": "2026-12-28T21:00:02.681Z",
+  "source": "WAVE10X_FRESH_WAVE10V-NO-LISTING",
+  "priority_rank": 92,
+  "catalog_name": "Stihl Depth Limiter Kit",
+  "models": [
+    "044",
+    "046",
+    "MS 440",
+    "MS 461"
+  ],
+  "status": "COMPLETED_LIVE",
+  "wave10x_stage": "wave10v-no-listing",
+  "wave10x_live_updated_at": "2026-12-28T21:00:02.681Z",
+  "wave10x_live": {
+    "timestamp": "2026-12-28T21:00:02.681Z",
+    "stage": "wave10v-no-listing",
+    "query_plan": [
+      "30036506502",
+      "3003-650-6502"
+    ],
+    "targets": [
+      "EBAY_DE:DE",
+      "EBAY_NL:NL"
+    ],
+    "attempts": [
+      {
+        "phase": "initial",
+        "queries": [
+          "30036506502"
+        ],
+        "calls": 2,
+        "decision": "NO_LISTING_FOUND",
+        "raw_results": 0
+      },
+      {
+        "phase": "alternatives",
+        "queries": [
+          "3003-650-6502"
+        ],
+        "calls": 2,
+        "decision": "NO_LISTING_FOUND",
+        "raw_results": 0
+      }
+    ],
+    "api_calls_this_attempt": 4,
+    "raw_results": 0,
+    "client_passed": 0,
+    "client_rejected": 0,
+    "evidence_enriched": 0,
+    "evidence_reused": 0,
+    "errors": []
+  }
+}

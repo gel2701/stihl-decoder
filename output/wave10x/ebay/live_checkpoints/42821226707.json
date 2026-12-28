@@ -1,0 +1,136 @@
+{
+  "part_number": "42821226707",
+  "planned_at": "2026-12-28T21:01:46.697Z",
+  "plan": [
+    "42821226707"
+  ],
+  "marketplaces": {
+    "EBAY_DE:DE": {
+      "planned_queries": [
+        {
+          "query": "42821226707",
+          "status": "DONE",
+          "attempts": 1,
+          "last_attempt_at": "2026-12-28T21:01:46.697Z",
+          "completed_at": "2026-12-28T21:01:47.744Z"
+        },
+        {
+          "query": "4282-122-6707",
+          "status": "DONE",
+          "attempts": 1,
+          "last_attempt_at": "2026-12-28T21:01:48.633Z",
+          "completed_at": "2026-12-28T21:01:49.723Z"
+        }
+      ],
+      "answered_queries": [
+        "42821226707",
+        "4282-122-6707"
+      ],
+      "open_queries": 0,
+      "api_calls": 2,
+      "raw_results": 0,
+      "client_passed": 0,
+      "client_rejected": 0,
+      "client_rejection_reasons": {},
+      "rejected_items": [],
+      "items_seen": 0,
+      "errors": [],
+      "last_error": null,
+      "last_attempt_at": "2026-12-28T21:01:48.633Z"
+    },
+    "EBAY_NL:NL": {
+      "planned_queries": [
+        {
+          "query": "42821226707",
+          "status": "DONE",
+          "attempts": 1,
+          "last_attempt_at": "2026-12-28T21:01:47.744Z",
+          "completed_at": "2026-12-28T21:01:48.633Z"
+        },
+        {
+          "query": "4282-122-6707",
+          "status": "DONE",
+          "attempts": 1,
+          "last_attempt_at": "2026-12-28T21:01:49.723Z",
+          "completed_at": "2026-12-28T21:01:50.670Z"
+        }
+      ],
+      "answered_queries": [
+        "42821226707",
+        "4282-122-6707"
+      ],
+      "open_queries": 0,
+      "api_calls": 2,
+      "raw_results": 0,
+      "client_passed": 0,
+      "client_rejected": 0,
+      "client_rejection_reasons": {},
+      "rejected_items": [],
+      "items_seen": 0,
+      "errors": [],
+      "last_error": null,
+      "last_attempt_at": "2026-12-28T21:01:49.723Z"
+    }
+  },
+  "candidates": {
+    "active": [],
+    "review": [],
+    "rejected": []
+  },
+  "complete": true,
+  "decision": "NO_LISTING_FOUND",
+  "mode": "alternatives",
+  "updated_at": "2026-12-28T21:01:50.670Z",
+  "source": "WAVE10X_FRESH_WAVE10V-NO-LISTING",
+  "priority_rank": 176,
+  "catalog_name": "Stihl High Speed Screw",
+  "models": [
+    "BR 500",
+    "BR 550",
+    "BR 600",
+    "BR 700",
+    "BR 800"
+  ],
+  "status": "COMPLETED_LIVE",
+  "wave10x_stage": "wave10v-no-listing",
+  "wave10x_live_updated_at": "2026-12-28T21:01:50.670Z",
+  "wave10x_live": {
+    "timestamp": "2026-12-28T21:01:50.670Z",
+    "stage": "wave10v-no-listing",
+    "query_plan": [
+      "42821226707",
+      "4282-122-6707"
+    ],
+    "targets": [
+      "EBAY_DE:DE",
+      "EBAY_NL:NL"
+    ],
+    "attempts": [
+      {
+        "phase": "initial",
+        "queries": [
+          "42821226707"
+        ],
+        "calls": 2,
+        "decision": "NO_LISTING_FOUND",
+        "raw_results": 0
+      },
+      {
+        "phase": "alternatives",
+        "queries": [
+          "4282-122-6707"
+        ],
+        "calls": 2,
+        "decision": "NO_LISTING_FOUND",
+        "raw_results": 0
+      }
+    ],
+    "api_calls_this_attempt": 4,
+    "raw_results": 0,
+    "client_passed": 0,
+    "client_rejected": 0,
+    "evidence_enriched": 0,
+    "evidence_reused": 0,
+    "errors": []
+  }
+}

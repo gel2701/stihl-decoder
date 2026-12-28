@@ -1,0 +1,168 @@
+{
+  "part_number": "41801218601",
+  "planned_at": "2026-12-28T20:59:42.676Z",
+  "plan": [
+    "41801218601"
+  ],
+  "marketplaces": {
+    "EBAY_DE:DE": {
+      "planned_queries": [
+        {
+          "query": "41801218601",
+          "status": "DONE",
+          "attempts": 1,
+          "last_attempt_at": "2026-12-28T20:59:42.676Z",
+          "completed_at": "2026-12-28T20:59:43.630Z"
+        },
+        {
+          "query": "4180-121-8601",
+          "status": "DONE",
+          "attempts": 1,
+          "last_attempt_at": "2026-12-28T20:59:44.589Z",
+          "completed_at": "2026-12-28T20:59:45.765Z"
+        }
+      ],
+      "answered_queries": [
+        "41801218601",
+        "4180-121-8601"
+      ],
+      "open_queries": 0,
+      "api_calls": 2,
+      "raw_results": 0,
+      "client_passed": 0,
+      "client_rejected": 0,
+      "client_rejection_reasons": {},
+      "rejected_items": [],
+      "items_seen": 0,
+      "errors": [],
+      "last_error": null,
+      "last_attempt_at": "2026-12-28T20:59:44.589Z"
+    },
+    "EBAY_NL:NL": {
+      "planned_queries": [
+        {
+          "query": "41801218601",
+          "status": "DONE",
+          "attempts": 1,
+          "last_attempt_at": "2026-12-28T20:59:43.630Z",
+          "completed_at": "2026-12-28T20:59:44.589Z"
+        },
+        {
+          "query": "4180-121-8601",
+          "status": "DONE",
+          "attempts": 1,
+          "last_attempt_at": "2026-12-28T20:59:45.765Z",
+          "completed_at": "2026-12-28T20:59:46.682Z"
+        }
+      ],
+      "answered_queries": [
+        "41801218601",
+        "4180-121-8601"
+      ],
+      "open_queries": 0,
+      "api_calls": 2,
+      "raw_results": 0,
+      "client_passed": 0,
+      "client_rejected": 0,
+      "client_rejection_reasons": {},
+      "rejected_items": [],
+      "items_seen": 0,
+      "errors": [],
+      "last_error": null,
+      "last_attempt_at": "2026-12-28T20:59:45.765Z"
+    }
+  },
+  "candidates": {
+    "active": [],
+    "review": [],
+    "rejected": []
+  },
+  "complete": true,
+  "decision": "NO_LISTING_FOUND",
+  "mode": "alternatives",
+  "updated_at": "2026-12-28T20:59:46.683Z",
+  "source": "WAVE10X_FRESH_WAVE10V-NO-LISTING",
+  "priority_rank": 71,
+  "catalog_name": "Stihl Washer",
+  "models": [
+    "BR 500",
+    "BR 550",
+    "BR 600",
+    "BR 700",
+    "BT 130",
+    "BT 131",
+    "FC 100",
+    "FC 110",
+    "FR 130",
+    "FR 131",
+    "FS 100",
+    "FS 111",
+    "FS 130",
+    "FS 131",
+    "FS 310",
+    "FS 87",
+    "FS 90",
+    "FS 91",
+    "HL 100",
+    "HL 95",
+    "HT 101",
+    "HT 103",
+    "HT 105",
+    "HT 131",
+    "HT 132",
+    "HT 133",
+    "HT 134",
+    "HT 135",
+    "KM 100",
+    "KM 111 R",
+    "KM 111",
+    "KM 130 R",
+    "KM 130",
+    "KM 131 R",
+    "KM 131",
+    "KM 90 R",
+    "KM 90"
+  ],
+  "status": "COMPLETED_LIVE",
+  "wave10x_stage": "wave10v-no-listing",
+  "wave10x_live_updated_at": "2026-12-28T20:59:46.683Z",
+  "wave10x_live": {
+    "timestamp": "2026-12-28T20:59:46.683Z",
+    "stage": "wave10v-no-listing",
+    "query_plan": [
+      "41801218601",
+      "4180-121-8601"
+    ],
+    "targets": [
+      "EBAY_DE:DE",
+      "EBAY_NL:NL"
+    ],
+    "attempts": [
+      {
+        "phase": "initial",
+        "queries": [
+          "41801218601"
+        ],
+        "calls": 2,
+        "decision": "NO_LISTING_FOUND",
+        "raw_results": 0
+      },
+      {
+        "phase": "alternatives",
+        "queries": [
+          "4180-121-8601"
+        ],
+        "calls": 2,
+        "decision": "NO_LISTING_FOUND",
+        "raw_results": 0
+      }
+    ],
+    "api_calls_this_attempt": 4,
+    "raw_results": 0,
+    "client_passed": 0,
+    "client_rejected": 0,
+    "evidence_enriched": 0,
+    "evidence_reused": 0,
+    "errors": []
+  }
+}

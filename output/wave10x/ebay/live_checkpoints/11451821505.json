@@ -1,0 +1,133 @@
+{
+  "part_number": "11451821505",
+  "planned_at": "2026-12-28T21:03:34.717Z",
+  "plan": [
+    "11451821505"
+  ],
+  "marketplaces": {
+    "EBAY_DE:DE": {
+      "planned_queries": [
+        {
+          "query": "11451821505",
+          "status": "DONE",
+          "attempts": 1,
+          "last_attempt_at": "2026-12-28T21:03:34.717Z",
+          "completed_at": "2026-12-28T21:03:35.660Z"
+        },
+        {
+          "query": "1145-182-1505",
+          "status": "DONE",
+          "attempts": 1,
+          "last_attempt_at": "2026-12-28T21:03:36.628Z",
+          "completed_at": "2026-12-28T21:03:37.853Z"
+        }
+      ],
+      "answered_queries": [
+        "11451821505",
+        "1145-182-1505"
+      ],
+      "open_queries": 0,
+      "api_calls": 2,
+      "raw_results": 0,
+      "client_passed": 0,
+      "client_rejected": 0,
+      "client_rejection_reasons": {},
+      "rejected_items": [],
+      "items_seen": 0,
+      "errors": [],
+      "last_error": null,
+      "last_attempt_at": "2026-12-28T21:03:36.628Z"
+    },
+    "EBAY_NL:NL": {
+      "planned_queries": [
+        {
+          "query": "11451821505",
+          "status": "DONE",
+          "attempts": 1,
+          "last_attempt_at": "2026-12-28T21:03:35.660Z",
+          "completed_at": "2026-12-28T21:03:36.627Z"
+        },
+        {
+          "query": "1145-182-1505",
+          "status": "DONE",
+          "attempts": 1,
+          "last_attempt_at": "2026-12-28T21:03:37.853Z",
+          "completed_at": "2026-12-28T21:03:38.746Z"
+        }
+      ],
+      "answered_queries": [
+        "11451821505",
+        "1145-182-1505"
+      ],
+      "open_queries": 0,
+      "api_calls": 2,
+      "raw_results": 0,
+      "client_passed": 0,
+      "client_rejected": 0,
+      "client_rejection_reasons": {},
+      "rejected_items": [],
+      "items_seen": 0,
+      "errors": [],
+      "last_error": null,
+      "last_attempt_at": "2026-12-28T21:03:37.853Z"
+    }
+  },
+  "candidates": {
+    "active": [],
+    "review": [],
+    "rejected": []
+  },
+  "complete": true,
+  "decision": "NO_LISTING_FOUND",
+  "mode": "alternatives",
+  "updated_at": "2026-12-28T21:03:38.746Z",
+  "source": "WAVE10X_FRESH_GSC-ALT",
+  "priority_rank": 266,
+  "catalog_name": "Stihl Throttle Rod",
+  "models": [
+    "MS 201",
+    "MS 201 TC-M"
+  ],
+  "status": "COMPLETED_LIVE",
+  "wave10x_stage": "gsc-alt",
+  "wave10x_live_updated_at": "2026-12-28T21:03:38.746Z",
+  "wave10x_live": {
+    "timestamp": "2026-12-28T21:03:38.746Z",
+    "stage": "gsc-alt",
+    "query_plan": [
+      "11451821505",
+      "1145-182-1505"
+    ],
+    "targets": [
+      "EBAY_DE:DE",
+      "EBAY_NL:NL"
+    ],
+    "attempts": [
+      {
+        "phase": "initial",
+        "queries": [
+          "11451821505"
+        ],
+        "calls": 2,
+        "decision": "NO_LISTING_FOUND",
+        "raw_results": 0
+      },
+      {
+        "phase": "alternatives",
+        "queries": [
+          "1145-182-1505"
+        ],
+        "calls": 2,
+        "decision": "NO_LISTING_FOUND",
+        "raw_results": 0
+      }
+    ],
+    "api_calls_this_attempt": 4,
+    "raw_results": 0,
+    "client_passed": 0,
+    "client_rejected": 0,
+    "evidence_enriched": 0,
+    "evidence_reused": 0,
+    "errors": []
+  }
+}

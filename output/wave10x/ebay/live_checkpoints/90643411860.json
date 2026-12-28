@@ -1,0 +1,137 @@
+{
+  "part_number": "90643411860",
+  "planned_at": "2026-12-28T21:00:02.784Z",
+  "plan": [
+    "90643411860"
+  ],
+  "marketplaces": {
+    "EBAY_DE:DE": {
+      "planned_queries": [
+        {
+          "query": "90643411860",
+          "status": "DONE",
+          "attempts": 1,
+          "last_attempt_at": "2026-12-28T21:00:02.784Z",
+          "completed_at": "2026-12-28T21:00:03.786Z"
+        },
+        {
+          "query": "9064-341-1860",
+          "status": "DONE",
+          "attempts": 1,
+          "last_attempt_at": "2026-12-28T21:00:04.595Z",
+          "completed_at": "2026-12-28T21:00:05.751Z"
+        }
+      ],
+      "answered_queries": [
+        "90643411860",
+        "9064-341-1860"
+      ],
+      "open_queries": 0,
+      "api_calls": 2,
+      "raw_results": 0,
+      "client_passed": 0,
+      "client_rejected": 0,
+      "client_rejection_reasons": {},
+      "rejected_items": [],
+      "items_seen": 0,
+      "errors": [],
+      "last_error": null,
+      "last_attempt_at": "2026-12-28T21:00:04.595Z"
+    },
+    "EBAY_NL:NL": {
+      "planned_queries": [
+        {
+          "query": "90643411860",
+          "status": "DONE",
+          "attempts": 1,
+          "last_attempt_at": "2026-12-28T21:00:03.786Z",
+          "completed_at": "2026-12-28T21:00:04.595Z"
+        },
+        {
+          "query": "9064-341-1860",
+          "status": "DONE",
+          "attempts": 1,
+          "last_attempt_at": "2026-12-28T21:00:05.751Z",
+          "completed_at": "2026-12-28T21:00:06.664Z"
+        }
+      ],
+      "answered_queries": [
+        "90643411860",
+        "9064-341-1860"
+      ],
+      "open_queries": 0,
+      "api_calls": 2,
+      "raw_results": 0,
+      "client_passed": 0,
+      "client_rejected": 0,
+      "client_rejection_reasons": {},
+      "rejected_items": [],
+      "items_seen": 0,
+      "errors": [],
+      "last_error": null,
+      "last_attempt_at": "2026-12-28T21:00:05.751Z"
+    }
+  },
+  "candidates": {
+    "active": [],
+    "review": [],
+    "rejected": []
+  },
+  "complete": true,
+  "decision": "NO_LISTING_FOUND",
+  "mode": "alternatives",
+  "updated_at": "2026-12-28T21:00:06.664Z",
+  "source": "WAVE10X_FRESH_WAVE10V-NO-LISTING",
+  "priority_rank": 95,
+  "catalog_name": "Stihl Countersunk Screw Din7991-M8X30-10.9",
+  "models": [
+    "044",
+    "046",
+    "MS 440",
+    "MS 461",
+    "MS 462",
+    "MT 640"
+  ],
+  "status": "COMPLETED_LIVE",
+  "wave10x_stage": "wave10v-no-listing",
+  "wave10x_live_updated_at": "2026-12-28T21:00:06.664Z",
+  "wave10x_live": {
+    "timestamp": "2026-12-28T21:00:06.664Z",
+    "stage": "wave10v-no-listing",
+    "query_plan": [
+      "90643411860",
+      "9064-341-1860"
+    ],
+    "targets": [
+      "EBAY_DE:DE",
+      "EBAY_NL:NL"
+    ],
+    "attempts": [
+      {
+        "phase": "initial",
+        "queries": [
+          "90643411860"
+        ],
+        "calls": 2,
+        "decision": "NO_LISTING_FOUND",
+        "raw_results": 0
+      },
+      {
+        "phase": "alternatives",
+        "queries": [
+          "9064-341-1860"
+        ],
+        "calls": 2,
+        "decision": "NO_LISTING_FOUND",
+        "raw_results": 0
+      }
+    ],
+    "api_calls_this_attempt": 4,
+    "raw_results": 0,
+    "client_passed": 0,
+    "client_rejected": 0,
+    "evidence_enriched": 0,
+    "evidence_reused": 0,
+    "errors": []
+  }
+}

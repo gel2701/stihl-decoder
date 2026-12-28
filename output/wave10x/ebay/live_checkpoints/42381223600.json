@@ -1,0 +1,139 @@
+{
+  "part_number": "42381223600",
+  "planned_at": "2026-12-28T21:00:50.686Z",
+  "plan": [
+    "42381223600"
+  ],
+  "marketplaces": {
+    "EBAY_DE:DE": {
+      "planned_queries": [
+        {
+          "query": "42381223600",
+          "status": "DONE",
+          "attempts": 1,
+          "last_attempt_at": "2026-12-28T21:00:50.686Z",
+          "completed_at": "2026-12-28T21:00:51.690Z"
+        },
+        {
+          "query": "4238-122-3600",
+          "status": "DONE",
+          "attempts": 1,
+          "last_attempt_at": "2026-12-28T21:00:52.596Z",
+          "completed_at": "2026-12-28T21:00:53.748Z"
+        }
+      ],
+      "answered_queries": [
+        "42381223600",
+        "4238-122-3600"
+      ],
+      "open_queries": 0,
+      "api_calls": 2,
+      "raw_results": 0,
+      "client_passed": 0,
+      "client_rejected": 0,
+      "client_rejection_reasons": {},
+      "rejected_items": [],
+      "items_seen": 0,
+      "errors": [],
+      "last_error": null,
+      "last_attempt_at": "2026-12-28T21:00:52.596Z"
+    },
+    "EBAY_NL:NL": {
+      "planned_queries": [
+        {
+          "query": "42381223600",
+          "status": "DONE",
+          "attempts": 1,
+          "last_attempt_at": "2026-12-28T21:00:51.690Z",
+          "completed_at": "2026-12-28T21:00:52.596Z"
+        },
+        {
+          "query": "4238-122-3600",
+          "status": "DONE",
+          "attempts": 1,
+          "last_attempt_at": "2026-12-28T21:00:53.748Z",
+          "completed_at": "2026-12-28T21:00:54.757Z"
+        }
+      ],
+      "answered_queries": [
+        "42381223600",
+        "4238-122-3600"
+      ],
+      "open_queries": 0,
+      "api_calls": 2,
+      "raw_results": 0,
+      "client_passed": 0,
+      "client_rejected": 0,
+      "client_rejection_reasons": {},
+      "rejected_items": [],
+      "items_seen": 0,
+      "errors": [],
+      "last_error": null,
+      "last_attempt_at": "2026-12-28T21:00:53.748Z"
+    }
+  },
+  "candidates": {
+    "active": [],
+    "review": [],
+    "rejected": []
+  },
+  "complete": true,
+  "decision": "NO_LISTING_FOUND",
+  "mode": "alternatives",
+  "updated_at": "2026-12-28T21:00:54.757Z",
+  "source": "WAVE10X_FRESH_WAVE10V-NO-LISTING",
+  "priority_rank": 144,
+  "catalog_name": "Stihl Sealing Ring",
+  "models": [
+    "BR 500",
+    "BR 550",
+    "BR 600",
+    "BR 700",
+    "BR 800",
+    "TS 410",
+    "TS 420",
+    "TS 440"
+  ],
+  "status": "COMPLETED_LIVE",
+  "wave10x_stage": "wave10v-no-listing",
+  "wave10x_live_updated_at": "2026-12-28T21:00:54.757Z",
+  "wave10x_live": {
+    "timestamp": "2026-12-28T21:00:54.757Z",
+    "stage": "wave10v-no-listing",
+    "query_plan": [
+      "42381223600",
+      "4238-122-3600"
+    ],
+    "targets": [
+      "EBAY_DE:DE",
+      "EBAY_NL:NL"
+    ],
+    "attempts": [
+      {
+        "phase": "initial",
+        "queries": [
+          "42381223600"
+        ],
+        "calls": 2,
+        "decision": "NO_LISTING_FOUND",
+        "raw_results": 0
+      },
+      {
+        "phase": "alternatives",
+        "queries": [
+          "4238-122-3600"
+        ],
+        "calls": 2,
+        "decision": "NO_LISTING_FOUND",
+        "raw_results": 0
+      }
+    ],
+    "api_calls_this_attempt": 4,
+    "raw_results": 0,
+    "client_passed": 0,
+    "client_rejected": 0,
+    "evidence_enriched": 0,
+    "evidence_reused": 0,
+    "errors": []
+  }
+}
