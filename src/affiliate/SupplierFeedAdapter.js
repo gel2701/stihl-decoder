@@ -123,6 +123,45 @@ export const SUPPLIER_PROGRAMS = Object.freeze({
     ],
     source_note: 'Official STIHL DE partner program on AWIN: active, up to 8% CPO, 30-day cookie, documented full product data feed (CSV/XML) and product/category deep links, keyword buying forbidden. Feed availability is public; publisher authorization and feed URL are absent. The feed primarily covers STIHL machines/accessories; OEM spare-parts and OEM MPN coverage plus NL delivery must be proven before a pilot.'
   }),
+  stihl_official_affiliate_pending: Object.freeze({
+    id: 'stihl_official_affiliate_pending',
+    network: 'UNKNOWN',
+    program_id: null,
+    merchant: 'STIHL (officieel affiliateprogramma)',
+    status: SUPPLIER_PROGRAM_STATUS.NEEDS_AUTHORIZATION,
+    application_status: 'PENDING_OWNER_PROGRAM_DATA',
+    active: false,
+    authorized: false,
+    owner_authorization_required: true,
+    feed_url: null,
+    feed_format: null,
+    feed_available: null,
+    deeplink_allowed: null,
+    missing_authorization: ['APPROVAL_CONFIRMATION', 'AUTHORIZED_TRACKING_TEMPLATE', 'AUTHORIZED_PRODUCT_FEED_URL', 'ALLOWED_MARKETS_AND_MARKETPLACES'],
+    checked_at: '2026-12-28',
+    source_urls: [],
+    source_note: 'Eigenaar heeft zich aangemeld voor het officiële STIHL-affiliateprogramma. Goedkeuring, programmatoegang, productfeed en trackinglinks zijn nog niet beschikbaar; daarom geen fictieve links, geen activatie en geen aannames over commissies. Na toegang via bestaande SupplierFeedAdapter/registry/overlay integreren.'
+  }),
+  manomano_de_pending: Object.freeze({
+    id: 'manomano_de_pending',
+    network: 'UNKNOWN',
+    program_id: null,
+    merchant: 'ManoMano DE',
+    status: SUPPLIER_PROGRAM_STATUS.NEEDS_AUTHORIZATION,
+    application_status: 'PENDING_OWNER_PROGRAM_DATA',
+    active: false,
+    authorized: false,
+    owner_authorization_required: true,
+    feed_url: null,
+    feed_format: null,
+    feed_available: null,
+    deeplink_allowed: null,
+    market: 'DE',
+    missing_authorization: ['APPROVAL_CONFIRMATION', 'AUTHORIZED_TRACKING_TEMPLATE', 'AUTHORIZED_PRODUCT_FEED_URL', 'ALLOWED_PRODUCT_SCOPES'],
+    checked_at: '2026-12-28',
+    source_urls: [],
+    source_note: 'Eigenaar heeft zich aangemeld voor ManoMano DE. Goedkeuring, programmatoegang, productfeed en trackinglinks zijn nog niet beschikbaar; geen fictieve links of activatie. Na toegang onderzoeken op onderdelen, onderhoudsproducten, accessoires, gereedschappen en machines via de bestaande centrale architectuur.'
+  }),
   schweihofer_de_direct: Object.freeze({
     id: 'schweihofer_de_direct',
     network: 'UNKNOWN',
@@ -212,6 +251,8 @@ export const SUPPLIER_ADAPTER_CAPABILITIES = Object.freeze({
   ebay: Object.freeze({ adapter: 'EbayBrowseApiClient + EbayActiveOfferStore', status: 'ACTIVE_FOR_VERIFIED_LISTINGS', feed_required: false, authorized: true, activations_allowed_via: 'EXISTING_TWO_GATE_AND_EVIDENCE_RULES' }),
   bol: Object.freeze({ adapter: 'SupplierFeedAdapter (generic CSV) + future authorized API adapter', status: 'NEEDS_AUTHORIZATION', site_id: 1573864, account_status: 'NIEUW', api_access_confirmed: false, feed_access_confirmed: false, authorized: false, activations_allowed_via: 'EXISTING_TWO_GATE_AND_EVIDENCE_RULES' }),
   simon_profi_technik_awin: Object.freeze({ adapter: 'SupplierFeedAdapter (generic CSV)', status: 'NEEDS_AUTHORIZATION', program_id: 113884, network: 'AWIN', feed_available: null, authorized: false, activations_allowed_via: 'EXISTING_TWO_GATE_AND_EVIDENCE_RULES' }),
+  stihl_official_affiliate: Object.freeze({ adapter: 'SupplierFeedAdapter (generic CSV/XML)', status: 'NEEDS_AUTHORIZATION', network: null, program_id: null, application_status: 'PENDING_OWNER_PROGRAM_DATA', feed_available: null, authorized: false, activations_allowed_via: 'EXISTING_TWO_GATE_AND_EVIDENCE_RULES' }),
+  manomano_de: Object.freeze({ adapter: 'SupplierFeedAdapter (generic CSV/XML)', status: 'NEEDS_AUTHORIZATION', network: null, program_id: null, application_status: 'PENDING_OWNER_PROGRAM_DATA', market: 'DE', feed_available: null, authorized: false, activations_allowed_via: 'EXISTING_TWO_GATE_AND_EVIDENCE_RULES' }),
   future_authorized_supplier: Object.freeze({ adapter: 'SupplierFeedAdapter (generic CSV columns + explicit program entry)', status: 'EXTENSIBLE_BY_DESIGN', authorized: false, requirements: ['ACTIVE_AUTHORIZED_PROGRAM', 'OWNER_CONSENT', 'AUTHORIZED_FEED_URL', 'SHIPPING_EVIDENCE_PER_MARKET', 'EXISTING_TWO_GATE_AND_EVIDENCE_RULES'] })
 });
 

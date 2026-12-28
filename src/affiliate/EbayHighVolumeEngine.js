@@ -27,7 +27,8 @@ import {
   OFFER_STATUSES,
   extractPartNumbers,
   isBundleTitle,
-  isOfficialPackListing
+  isOfficialPackListing,
+  listingPackSizes
 } from './OfferEvidenceMatcher.js';
 import {
   evaluateShippingEvidence,
@@ -452,21 +453,37 @@ export class EbayHighVolumeEngine {
     });
     for (const code of identity.reason_codes) add(code);
 
+    // Rule 1b (computed first): part numbers registered as verified
+    // replacements of the target are not conflicts and count as an explicit
+    // reference when the identity decision returns VERIFIED_REPLACEMENT.
+    const allowedReplacementNumbers = new Set(norm.verifiedReplacements
+      .filter(replacement => replacement?.verified === true
+        && String(replacement.part_number || '').replace(/[\s-]/g, '') === targetCompact)
+      .map(replacement => String(replacement.replacement_part_number || '').replace(/[\s-]/g, ''))
+      .filter(part => /^\d{11}$/.test(part)));
+
     // Rule 1 (diagnostic): target part number must be an explicit reference.
     // Sellers separate the 4-3-4 groups with spaces, hyphens, dots or slashes.
     // The exact 11 digits still have to match; only the separators are widened.
     const separatorRegex = targetFormatted.replace(/\s/g, '[\\s\\-./]*');
     const inMpn = Boolean(norm.mpn) && new RegExp(`(^|\\D)${separatorRegex}(\\D|$)`).test(String(norm.mpn).toLowerCase());
     const inTitle = new RegExp(`(^|\\D)${separatorRegex}(\\D|$)`).test(title);
-    if (!inMpn && !inTitle) add('PART_NUMBER_MISMATCH');
+    let inVerifiedReplacement = false;
+    for (const replacementPart of allowedReplacementNumbers) {
+      const replacementFormatted = `${replacementPart.slice(0, 4)} ${replacementPart.slice(4, 7)} ${replacementPart.slice(7)}`;
+      const replacementRegex = replacementFormatted.replace(/\s/g, '[\\s\\-./]*');
+      if ((Boolean(norm.mpn) && new RegExp(`(^|\\D)${replacementRegex}(\\D|$)`).test(String(norm.mpn).toLowerCase()))
+        || new RegExp(`(^|\\D)${replacementRegex}(\\D|$)`).test(title)) {
+        inVerifiedReplacement = true;
+        break;
+      }
+    }
+    if (!inMpn && !inTitle && !(identity.match_type === 'VERIFIED_REPLACEMENT' && inVerifiedReplacement)) {
+      add('PART_NUMBER_MISMATCH');
+    }
 
     // Rule 1b: conflicting part numbers anywhere in the listing. Part numbers
     // registered as verified replacements of the target are not conflicts.
-    const allowedReplacementNumbers = new Set(norm.verifiedReplacements
-      .filter(replacement => replacement?.verified === true
-        && String(replacement.part_number || '').replace(/[\s-]/g, '') === targetCompact)
-      .map(replacement => String(replacement.replacement_part_number || '').replace(/[\s-]/g, ''))
-      .filter(part => /^\d{11}$/.test(part)));
     const isAllowedReference = number => number === targetCompact || allowedReplacementNumbers.has(number);
     const mpnNumbers = extractPartNumbers(norm.mpn);
     const titleNumbers = extractPartNumbers(title);
@@ -487,10 +504,24 @@ export class EbayHighVolumeEngine {
     };
     if (expectedType && TYPE_CONFLICTS[expectedType] && TYPE_CONFLICTS[expectedType].test(title)) add('PRODUCT_TYPE_CONFLICT');
 
-    // Rule 3: bundle/kit from the title only. Browse `quantity` is the available
-    // stock count, not a multipack: treating stock > 1 as a bundle used to turn
-    // every enriched REVIEW candidate into a REJECT.
-    if (isBundleTitle(title) && !isOfficialPackListing(title, classification?.catalog_name || classification?.catalogName || '')) add('BUNDLE_OR_KIT');
+    // Rule 3: bundle/kit from the title or an explicit pack quantity. Browse
+    // `quantity` is the available stock count, not a multipack: treating stock
+    // > 1 as a bundle used to turn every enriched REVIEW candidate into a
+    // REJECT. Explicit seller declarations ("2pcs", "2 Stück", "Number in
+    // Pack=2") fail closed unless the catalog product is that exact official
+    // pack/kit. Titles without a bundle word are also checked here because
+    // "2pcs" and a pack aspect are still multipack claims.
+    const declaredPackAspect = (Array.isArray(norm.aspects) ? norm.aspects : []).some(aspect => {
+      const name = String(aspect?.name || aspect?.localizedName || '').trim().toLowerCase();
+      if (!/^(?:number\s+in\s+pack|pack\s+quantity|package\s+quantity|package\s+count|verpackungseinheit|st[uü]eckzahl|stueckzahl|inhalt|aantal\s+per\s+verpakking|quantit[eé]\s+par\s+(?:paquet|colis)|nombre\s+par\s+paquet|contenu|unidades\s+por\s+paquete|cantidad\s+por\s+paquete|quantit[aà]\s+per\s+confezione|liczba\s+w\s+opakowaniu|ilo[śs][ćc]\s+w\s+opakowaniu)$/.test(name)) return false;
+      const amount = Number(String(aspect?.value ?? aspect?.values?.[0] ?? '').trim());
+      return Number.isFinite(amount) && amount > 1;
+    });
+    const declaredMultipack = listingPackSizes(title).length > 0 || declaredPackAspect;
+    if ((isBundleTitle(title) || declaredMultipack)
+      && !isOfficialPackListing(title, classification?.catalog_name || classification?.catalogName || '')) {
+      add('BUNDLE_OR_KIT');
+    }
     if (Array.isArray(norm.estimatedAvailabilities)
       && norm.estimatedAvailabilities.some(a => (typeof a === 'string' ? a : a?.estimatedAvailabilityStatus) === 'OUT_OF_STOCK')
       && !Array.isArray(detail?.availability)) add('OUT_OF_STOCK');
