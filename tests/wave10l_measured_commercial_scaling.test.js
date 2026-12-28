@@ -158,13 +158,24 @@ test('Wave 10L: measured route weights keep at least 40% NO_BUY_LINK when enough
   assert.equal(NO_BUY_LINK_MINIMUM_SHARE, 0.40);
   assert.equal(NO_BUY_LINK_ESTIMATED_CALLS_PER_PART, 2);
 
-  const report = JSON.parse(fs.readFileSync(path.join(root, 'output/dual-market/DUAL_MARKET_REPORT.json'), 'utf8'));
-  const routePerformance = report.execution.route_performance;
-  assert.ok(routePerformance?.NO_DE_LINK?.calls > 0, 'actual 25-12 route performance must be present');
-  assert.ok(routePerformance?.NO_BUY_LINK?.calls > 0, 'actual 25-12 NO_BUY_LINK performance must be present');
+  // Wave 10X: the daily run overwrites output/dual-market/DUAL_MARKET_REPORT.json
+  // with new route measurements. This regression test validates the weighting
+  // contract against a frozen three-run measurement (27-12), not the mutable
+  // latest run artifact.
+  const routePerformance = {
+    seller_sweeps: { calls: 126, first_de_links: 0, first_nl_links: 0 },
+    direct_de_verification: { calls: 139, first_de_links: 40, first_nl_links: 0 },
+    NO_BUY_LINK: { calls: 1600, first_de_links: 49, first_nl_links: 3 },
+    NO_NL_LINK: { calls: 85, first_de_links: 0, first_nl_links: 0 },
+    NO_DE_LINK: { calls: 1376, first_de_links: 252, first_nl_links: 0 },
+    CANDIDATE_MISSING_EVIDENCE: { calls: 126, first_de_links: 0, first_nl_links: 0 },
+    EXTRA_OFFER: { calls: 49, first_de_links: 0, first_nl_links: 0 }
+  };
+  assert.ok(routePerformance?.NO_DE_LINK?.calls > 0, 'frozen route performance must be present');
+  assert.ok(routePerformance?.NO_BUY_LINK?.calls > 0, 'frozen NO_BUY_LINK performance must be present');
   const deYield = routePerformance.NO_DE_LINK.first_de_links / routePerformance.NO_DE_LINK.calls;
   const noBuyYield = (routePerformance.NO_BUY_LINK.first_nl_links + routePerformance.NO_BUY_LINK.first_de_links) / routePerformance.NO_BUY_LINK.calls;
-  assert.ok(deYield > noBuyYield, 'the real run shows the DE route outyields NO_BUY_LINK');
+  assert.ok(deYield > noBuyYield, 'the frozen run shows the DE route outyields NO_BUY_LINK');
 
   const required = Math.ceil((budget.total_budget * NO_BUY_LINK_MINIMUM_SHARE) / NO_BUY_LINK_ESTIMATED_CALLS_PER_PART);
   assert.equal(required, 280);
