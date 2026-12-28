@@ -2383,9 +2383,9 @@ const server = http.createServer(async (req, res) => {
     const statusPath = getAmazonContinuousStatusPath();
     if (req.method === 'POST') {
       const action = String(urlObj.searchParams.get('action') || '').toLowerCase();
-      if (!['pause', 'resume', 'kill-on', 'kill-off', 'run-once', 'activate-released', 'import-sitestripe'].includes(action)) {
+      if (!['pause', 'resume', 'kill-on', 'kill-off', 'run-once', 'activate-released', 'import-sitestripe', 'reconcile-queue'].includes(action)) {
         res.writeHead(400, noStore);
-        res.end(JSON.stringify({ error: 'Onbekende actie. Gebruik pause, resume, kill-on, kill-off, run-once, activate-released of import-sitestripe.' }));
+        res.end(JSON.stringify({ error: 'Onbekende actie. Gebruik pause, resume, kill-on, kill-off, run-once, activate-released, import-sitestripe of reconcile-queue.' }));
         return;
       }
       try {
@@ -2397,6 +2397,46 @@ const server = http.createServer(async (req, res) => {
           res.end(JSON.stringify({ action, processed: result.processed, reason: result.reason || null, status: result.status }, null, 2));
           return;
         }
+        // Wave 10X — full-queue reconciliation against the current approved rules and
+        // the live registry/overlay. Status-only: never activates, never removes an
+        // offer and never touches ACTIVE or ALREADY_ACTIVE rows. dry_run=true is the
+        // default; apply requires dry_run=false explicitly.
+        if (action === 'reconcile-queue') {
+          const { loadAmazonQueue, saveAmazonQueue, buildAmazonQueueStatus } = await import('./src/affiliate/AmazonContinuousQueue.js');
+          const { VerifiedOfferRegistry } = await import('./src/affiliate/VerifiedOfferRegistry.js');
+          const { reconcileQueueEvaluations, saveAmazonContinuousStatus } = await import('./src/affiliate/AmazonContinuousEngine.js');
+          const queue = loadAmazonQueue(queuePath);
+          const overlayPath = getAmazonActiveOverlayPath();
+          const registry = new VerifiedOfferRegistry({ productionActivationAllowed: true, registryPath: process.env.AMAZON_VERIFIED_REGISTRY_PATH || undefined, overlayPath });
+          try { registry.loadFromFile(process.env.AMAZON_VERIFIED_REGISTRY_PATH || undefined, { overlayPath }); } catch { /* baseline absent: fail closed */ }
+          const dryRun = urlObj.searchParams.get('dry_run') !== 'false';
+          const result = reconcileQueueEvaluations(queue, {
+            registry,
+            env: process.env,
+            apply: !dryRun
+          });
+          if (!dryRun) {
+            saveAmazonQueue(queuePath, queue);
+            saveAmazonContinuousStatus(statusPath, buildAmazonQueueStatus(queue, { productionActivationAllowed: true }));
+          }
+          const includeResults = urlObj.searchParams.get('include_results') === 'true';
+          const payload = {
+            action,
+            dry_run: dryRun,
+            status_only: true,
+            activation_allowed: false,
+            rules_version: result.rules_version,
+            evaluated: result.evaluated,
+            changed: result.changed,
+            statuses: result.statuses,
+            changes: result.results.filter(row => row.changed)
+          };
+          if (includeResults) payload.results = result.results;
+          res.writeHead(200, noStore);
+          res.end(JSON.stringify(payload, null, 2));
+          return;
+        }
+
         // Phase 114 — SiteStripe batch import. A SiteStripe link proves only the
         // ASIN and the tag, never the part. Rows land in the persistent intake
         // store and in the continuous queue as NEEDS_EVIDENCE.
@@ -2504,10 +2544,12 @@ const server = http.createServer(async (req, res) => {
         const wanted = new Set(queueStatusParam.split(',').map(s => s.trim().toUpperCase()).filter(s => allowed.has(s)));
         const rawLimit = Number(urlObj.searchParams.get('queue_limit') || 50);
         const limit = Number.isFinite(rawLimit) ? Math.max(1, Math.min(200, Math.trunc(rawLimit))) : 50;
+        const rawOffset = Number(urlObj.searchParams.get('queue_offset') || 0);
+        const offset = Number.isFinite(rawOffset) && rawOffset > 0 ? Math.trunc(rawOffset) : 0;
         const queue = loadAmazonQueue(queuePath);
         const all = Object.values(queue.items || {});
         const matched = all.filter(item => wanted.has(String(item?.status || '').toUpperCase()));
-        const items = matched.slice(0, limit).map(item => {
+        const items = matched.slice(offset, offset + limit).map(item => {
           const payload = item.source_payload || {};
           return {
             key: item.key,
@@ -2546,6 +2588,7 @@ const server = http.createServer(async (req, res) => {
           read_only: true,
           filter: [...wanted],
           matched: matched.length,
+          offset,
           returned: items.length,
           limit,
           items

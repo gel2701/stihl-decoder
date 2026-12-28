@@ -881,6 +881,21 @@ export async function runAmazonContinuousCycle(options = {}) {
       try { registry.loadFromFile(options.registryPath, { overlayPath }); } catch { /* baseline absent: fail closed */ }
     }
 
+    // Wave 10X: stale READY_FOR_ACTIVATION rows (already ACTIVE in the registry or
+    // overlay, or no longer matching the current approved rules) must never stay
+    // stuck forever. Reconcile only that status before selecting work; status-only,
+    // never removes an offer and never touches ACTIVE/ALREADY_ACTIVE rows.
+    if (!options.skipReadyReconcile) {
+      const readyReconcile = reconcileQueueEvaluations(queue, {
+        registry,
+        env,
+        now: nowMs,
+        apply: true,
+        statuses: [AMAZON_QUEUE_STATUSES.READY_FOR_ACTIVATION]
+      });
+      if (readyReconcile.changed > 0) queue = saveAmazonQueue(queuePath, queue);
+    }
+
     const batchResults = [];
     let stopReason = null;
     let consecutiveSourceErrors = 0;
@@ -1188,8 +1203,12 @@ export function reconcileQueueEvaluations(queue, options = {}) {
   const results = [];
   const statuses = {};
   const items = queue && typeof queue.items === 'object' ? queue.items : {};
+  const onlyStatuses = Array.isArray(options.statuses)
+    ? new Set(options.statuses.map(value => String(value || '').toUpperCase()).filter(Boolean))
+    : null;
   for (const [key, item] of Object.entries(items)) {
     if (!item || item.status === AMAZON_QUEUE_STATUSES.ACTIVE || item.status === AMAZON_QUEUE_STATUSES.ALREADY_ACTIVE) continue;
+    if (onlyStatuses && !onlyStatuses.has(String(item.status || '').toUpperCase())) continue;
     const evaluation = evaluateAmazonCandidate({ candidate: item.source_payload || {}, registry: options.registry, env, now: nowMs });
     statuses[evaluation.status] = (statuses[evaluation.status] || 0) + 1;
     const changed = evaluation.status !== item.status;
