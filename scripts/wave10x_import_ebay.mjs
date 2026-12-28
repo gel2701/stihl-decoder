@@ -54,8 +54,15 @@ for (const relation of (supersessionsDoc.relations || [])) {
 
 const state = readJson(path.join(outDir, 'acquisition_state.json'), { processed_parts: {} });
 const armByPart = new Map(Object.entries(state.processed_parts || {}).map(([part, row]) => [part, row.arm || null]));
-const baseline = readJson(path.join(projectRoot, 'output/wave10x/prod/buyable_before.json'), { buyable_part_numbers: [] });
+const baseline = readJson(path.join(projectRoot, 'output/wave10x/prod/buyable_before.json'), { buyable_part_numbers: [], delivery_markets_by_part: {} });
 const baselineBuyable = new Set((baseline.buyable_part_numbers || []).map(norm));
+const baselineMarkets = new Map(Object.entries(baseline.delivery_markets_by_part || {}).map(([part, markets]) => [norm(part), new Set((markets || []).map(market => String(market).toLowerCase()))]));
+const offerMarket = offer => {
+  const raw = String(offer.marketplace || offer.marketplaceId || '').toUpperCase();
+  if (raw === 'EBAY_NL' || raw === 'NL') return 'nl';
+  if (raw === 'EBAY_DE' || raw === 'DE') return 'de';
+  return null;
+};
 
 const selected = [];
 const excluded = [];
@@ -77,10 +84,22 @@ function addFromCheckpoint(part, offer, source) {
     perSource[source].excluded += 1;
     return;
   }
+  let coverageExpansion = false;
+  let expansionMarket = null;
   if (baselineBuyable.has(pn)) {
-    excluded.push({ source, part_number: pn, marketplace, item_id: offer.item_id, reason: 'ALREADY_BUYABLE_BEFORE_WAVE10X' });
-    perSource[source].excluded += 1;
-    return;
+    const market = offerMarket(offer);
+    const covered = baselineMarkets.get(pn) || new Set();
+    // A part that was already buyable in one country can still gain its first
+    // NL or DE buy link from a new Wave 10X offer. Extra offers in a market
+    // that was already covered stay out: the primary KPI is unique coverage.
+    if (market && !covered.has(market)) {
+      coverageExpansion = true;
+      expansionMarket = market;
+    } else {
+      excluded.push({ source, part_number: pn, marketplace, item_id: offer.item_id, reason: 'ALREADY_BUYABLE_IN_MARKET_BEFORE_WAVE10X' });
+      perSource[source].excluded += 1;
+      return;
+    }
   }
   if (offer.match_type === 'VERIFIED_REPLACEMENT') {
     const allowed = successorMap.get(pn) || new Set();
@@ -96,6 +115,9 @@ function addFromCheckpoint(part, offer, source) {
   selected.push({
     ...offer,
     part_number: pn,
+    wave10x_new_unique: !baselineBuyable.has(pn),
+    wave10x_coverage_expansion: coverageExpansion,
+    wave10x_expansion_market: expansionMarket,
     marketplace,
     marketplace_id: marketplace,
     marketplaceId: marketplace,
@@ -139,6 +161,11 @@ const selectionDoc = {
   generated_at: new Date().toISOString(),
   sources: perSource,
   selected_offers: selected.length,
+  selected_new_unique_offers: selected.filter(offer => offer.wave10x_new_unique).length,
+  selected_new_unique_parts: [...new Set(selected.filter(offer => offer.wave10x_new_unique).map(offer => norm(offer.part_number)))].sort(),
+  selected_coverage_expansion_offers: selected.filter(offer => offer.wave10x_coverage_expansion).length,
+  selected_first_nl_parts: [...new Set(selected.filter(offer => offer.wave10x_expansion_market === 'nl').map(offer => norm(offer.part_number)))].sort(),
+  selected_first_de_parts: [...new Set(selected.filter(offer => offer.wave10x_expansion_market === 'de').map(offer => norm(offer.part_number)))].sort(),
   selected_parts: [...new Set(selected.map(offer => norm(offer.part_number)))].sort(),
   excluded,
   combined_store: path.relative(projectRoot, combinedStorePath)
