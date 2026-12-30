@@ -1,792 +1,810 @@
 {
   "phase": "DE-4C",
-  "generated_at": "2026-12-07T17:36:12.226Z",
+  "generated_at": "2026-12-30T12:00:06.792Z",
   "mode": "APPLY",
-  "status": "REFRESHED",
+  "status": "NO_BUDGET",
   "store_path": "/home/runner/work/stihl-decoder/stihl-decoder/data/affiliate/ebay_offers.json",
-  "store_written": true,
-  "backup_path": "/home/runner/work/stihl-decoder/stihl-decoder/data/affiliate/ebay_offers.json.bak-2026-12-07T17-36-45-678Z",
-  "window_days": 30,
+  "store_written": false,
+  "backup_path": null,
+  "window_days": 28,
   "credentials": {
     "present": true,
     "missing": []
   },
   "budget": {
-    "requested": 400,
-    "limit": 400,
-    "used": 33,
+    "requested": 1800,
+    "limit": 0,
+    "used": 0,
     "source": "QUOTA_AWARE",
-    "quota_remaining": 4020
+    "quota_remaining": 0
   },
   "capacity": {
-    "parts_total": 908,
-    "parts_due": 908,
-    "offers_due": 2031,
-    "days_left": 28,
-    "horizon_days": 28,
-    "parts_per_day_required": 33,
-    "parts_per_day_sustainable": 31,
-    "parts_planned": 33,
+    "parts_total": 4415,
+    "parts_due": 2780,
+    "offers_due": 4267,
+    "days_left": 5,
+    "horizon_days": 5,
+    "parts_per_day_required": 556,
+    "parts_per_day_sustainable": 148,
+    "parts_planned": 0,
     "calls_per_part": 6,
-    "calls_planned": 198,
-    "quota_remaining": 4020,
+    "calls_planned": 0,
+    "quota_remaining": 0,
     "reserve": 50,
-    "calls_available": 3970,
+    "calls_available": 0,
     "sufficient": true,
     "max_age_days": 30,
     "earliest_expiry": "2027-01-04T22:20:16.220Z",
-    "last_expiry": "2027-01-06T17:27:53.406Z",
+    "last_expiry": "2027-01-27T10:34:13.214Z",
     "daily_runs_required": true
   },
   "evidence_before": {
-    "total": 2031,
-    "usable": 2031,
-    "expiring": 2031,
+    "total": 5994,
+    "usable": 5994,
+    "expiring": 4341,
     "expired": 0,
     "invalid": 0,
-    "due": 2031,
-    "unique_items": 2031,
-    "unique_parts": 908,
-    "window_days": 30,
+    "due": 4341,
+    "unique_items": 5994,
+    "unique_parts": 4415,
+    "window_days": 28,
     "max_age_days": 30,
     "next_expiry": "2027-01-04T22:20:16.220Z",
-    "last_expiry": "2027-01-06T17:27:53.406Z",
-    "runway_days": 28,
+    "last_expiry": "2027-01-29T04:22:48.656Z",
+    "runway_days": 5,
     "refresh_due": true
   },
   "evidence_after": {
-    "total": 2031,
-    "usable": 2031,
-    "expiring": 2031,
+    "total": 5994,
+    "usable": 5994,
+    "expiring": 4341,
     "expired": 0,
     "invalid": 0,
-    "due": 2031,
-    "unique_items": 2031,
-    "unique_parts": 908,
-    "window_days": 30,
+    "due": 4341,
+    "unique_items": 5994,
+    "unique_parts": 4415,
+    "window_days": 28,
     "max_age_days": 30,
     "next_expiry": "2027-01-04T22:20:16.220Z",
-    "last_expiry": "2027-01-06T17:36:12.226Z",
-    "runway_days": 28,
+    "last_expiry": "2027-01-29T04:22:48.656Z",
+    "runway_days": 5,
     "refresh_due": true
   },
   "plan": {
-    "parts_total": 908,
-    "parts_due": 908,
-    "parts_reused": 0,
-    "offers_due": 2031,
-    "parts_planned": 33,
-    "parts_checked": 33,
-    "parts_remaining": 875
+    "parts_total": 4415,
+    "parts_due": 2780,
+    "parts_due_total": 2859,
+    "parts_deferred": 79,
+    "parts_reused": 1556,
+    "offers_due": 4267,
+    "parts_planned": 0,
+    "parts_checked": 0,
+    "parts_remaining": 2780
   },
   "results": {
-    "api_calls": 33,
-    "parts_refreshed": 33,
-    "items_refreshed": 33,
+    "api_calls": 0,
+    "parts_refreshed": 0,
+    "items_refreshed": 0,
     "items_not_returned": 0,
     "api_errors": 0,
     "rate_limited": false
   },
-  "parts": [
-    {
-      "part_number": "11216473100",
-      "reason": "EXPIRING",
-      "single_listing": true,
-      "german_buy_links": 1,
-      "queries": [
-        "1121 647 3100"
-      ],
-      "query_strategies": [
-        "previous",
-        "stihl-part",
-        "dashed",
-        "title",
-        "part-raw"
-      ],
-      "outcome": "REFRESHED",
-      "items_refreshed": 1,
-      "items_not_returned": 0,
-      "http_status": 200,
-      "error": null
+  "retry_state": {
+    "11457908302": {
+      "failures": 1,
+      "defer_until": "2026-12-31T13:23:47.200Z",
+      "last_attempt_at": "2026-12-28T13:23:47.200Z",
+      "last_outcome": "NOT_RETURNED",
+      "queries_tried": 5,
+      "seller_scoped": false,
+      "items_not_returned": 1
     },
-    {
-      "part_number": "11216482200",
-      "reason": "EXPIRING",
-      "single_listing": true,
-      "german_buy_links": 1,
-      "queries": [
-        "1121 648 2200"
-      ],
-      "query_strategies": [
-        "previous",
-        "stihl-part",
-        "dashed",
-        "title",
-        "part-raw"
-      ],
-      "outcome": "REFRESHED",
-      "items_refreshed": 1,
-      "items_not_returned": 0,
-      "http_status": 200,
-      "error": null
+    "42017133401": {
+      "failures": 1,
+      "defer_until": "2026-12-31T13:23:47.200Z",
+      "last_attempt_at": "2026-12-28T13:23:47.200Z",
+      "last_outcome": "NOT_RETURNED",
+      "queries_tried": 5,
+      "seller_scoped": false,
+      "items_not_returned": 1
     },
-    {
-      "part_number": "11219671509",
-      "reason": "EXPIRING",
-      "single_listing": true,
-      "german_buy_links": 1,
-      "queries": [
-        "1121 967 1509"
-      ],
-      "query_strategies": [
-        "previous",
-        "stihl-part",
-        "dashed",
-        "title",
-        "part-raw"
-      ],
-      "outcome": "REFRESHED",
-      "items_refreshed": 1,
-      "items_not_returned": 0,
-      "http_status": 200,
-      "error": null
+    "42037088700": {
+      "failures": 1,
+      "defer_until": "2026-12-31T13:23:47.200Z",
+      "last_attempt_at": "2026-12-28T13:23:47.200Z",
+      "last_outcome": "NOT_RETURNED",
+      "queries_tried": 5,
+      "seller_scoped": false,
+      "items_not_returned": 1
     },
-    {
-      "part_number": "11217917202",
-      "reason": "EXPIRING",
-      "single_listing": true,
-      "german_buy_links": 1,
-      "queries": [
-        "1121 791 7202"
-      ],
-      "query_strategies": [
-        "previous",
-        "stihl-part",
-        "dashed",
-        "title",
-        "part-raw"
-      ],
-      "outcome": "REFRESHED",
-      "items_refreshed": 1,
-      "items_not_returned": 0,
-      "http_status": 200,
-      "error": null
+    "46017441100": {
+      "failures": 1,
+      "defer_until": "2026-12-31T13:23:47.200Z",
+      "last_attempt_at": "2026-12-28T13:23:47.200Z",
+      "last_outcome": "NOT_RETURNED",
+      "queries_tried": 5,
+      "seller_scoped": false,
+      "items_not_returned": 1
     },
-    {
-      "part_number": "11219671507",
-      "reason": "EXPIRING",
-      "single_listing": true,
-      "german_buy_links": 1,
-      "queries": [
-        "1121 967 1507"
-      ],
-      "query_strategies": [
-        "previous",
-        "stihl-part",
-        "dashed",
-        "title",
-        "part-raw"
-      ],
-      "outcome": "REFRESHED",
-      "items_refreshed": 1,
-      "items_not_returned": 0,
-      "http_status": 200,
-      "error": null
+    "00009972100": {
+      "failures": 1,
+      "defer_until": "2026-12-31T13:23:47.200Z",
+      "last_attempt_at": "2026-12-28T13:23:47.200Z",
+      "last_outcome": "NOT_RETURNED",
+      "queries_tried": 5,
+      "seller_scoped": false,
+      "items_not_returned": 1
     },
-    {
-      "part_number": "11220846502",
-      "reason": "EXPIRING",
-      "single_listing": true,
-      "german_buy_links": 1,
-      "queries": [
-        "1122 084 6502"
-      ],
-      "query_strategies": [
-        "previous",
-        "stihl-part",
-        "dashed",
-        "title",
-        "part-raw"
-      ],
-      "outcome": "REFRESHED",
-      "items_refreshed": 1,
-      "items_not_returned": 0,
-      "http_status": 200,
-      "error": null
+    "11297901016": {
+      "failures": 1,
+      "defer_until": "2026-12-31T13:23:47.200Z",
+      "last_attempt_at": "2026-12-28T13:23:47.200Z",
+      "last_outcome": "NOT_RETURNED",
+      "queries_tried": 5,
+      "seller_scoped": false,
+      "items_not_returned": 1
     },
-    {
-      "part_number": "11221621000",
-      "reason": "EXPIRING",
-      "single_listing": true,
-      "german_buy_links": 1,
-      "queries": [
-        "1122 162 1000"
-      ],
-      "query_strategies": [
-        "previous",
-        "stihl-part",
-        "dashed",
-        "title",
-        "part-raw"
-      ],
-      "outcome": "REFRESHED",
-      "items_refreshed": 1,
-      "items_not_returned": 0,
-      "http_status": 200,
-      "error": null
+    "11430801618": {
+      "failures": 1,
+      "defer_until": "2026-12-31T13:23:47.200Z",
+      "last_attempt_at": "2026-12-28T13:23:47.200Z",
+      "last_outcome": "NOT_RETURNED",
+      "queries_tried": 5,
+      "seller_scoped": false,
+      "items_not_returned": 1
     },
-    {
-      "part_number": "11221950400",
-      "reason": "EXPIRING",
-      "single_listing": true,
-      "german_buy_links": 1,
-      "queries": [
-        "1122 195 0400"
-      ],
-      "query_strategies": [
-        "previous",
-        "stihl-part",
-        "dashed",
-        "title",
-        "part-raw"
-      ],
-      "outcome": "REFRESHED",
-      "items_refreshed": 1,
-      "items_not_returned": 0,
-      "http_status": 200,
-      "error": null
+    "41304300200": {
+      "failures": 1,
+      "defer_until": "2026-12-31T13:23:47.200Z",
+      "last_attempt_at": "2026-12-28T13:23:47.200Z",
+      "last_outcome": "NOT_RETURNED",
+      "queries_tried": 5,
+      "seller_scoped": false,
+      "items_not_returned": 1
     },
-    {
-      "part_number": "11223581800",
-      "reason": "EXPIRING",
-      "single_listing": true,
-      "german_buy_links": 1,
-      "queries": [
-        "1122 358 1800"
-      ],
-      "query_strategies": [
-        "previous",
-        "stihl-part",
-        "dashed",
-        "title",
-        "part-raw"
-      ],
-      "outcome": "REFRESHED",
-      "items_refreshed": 1,
-      "items_not_returned": 0,
-      "http_status": 200,
-      "error": null
+    "42011411900": {
+      "failures": 1,
+      "defer_until": "2026-12-31T13:23:47.200Z",
+      "last_attempt_at": "2026-12-28T13:23:47.200Z",
+      "last_outcome": "NOT_RETURNED",
+      "queries_tried": 5,
+      "seller_scoped": false,
+      "items_not_returned": 1
     },
-    {
-      "part_number": "11230846501",
-      "reason": "EXPIRING",
-      "single_listing": true,
-      "german_buy_links": 1,
-      "queries": [
-        "1123 084 6501"
-      ],
-      "query_strategies": [
-        "previous",
-        "stihl-part",
-        "dashed",
-        "title",
-        "part-raw"
-      ],
-      "outcome": "REFRESHED",
-      "items_refreshed": 1,
-      "items_not_returned": 0,
-      "http_status": 200,
-      "error": null
+    "42306413110": {
+      "failures": 1,
+      "defer_until": "2026-12-31T13:23:47.200Z",
+      "last_attempt_at": "2026-12-28T13:23:47.200Z",
+      "last_outcome": "NOT_RETURNED",
+      "queries_tried": 5,
+      "seller_scoped": false,
+      "items_not_returned": 1
     },
-    {
-      "part_number": "11230203033",
-      "reason": "EXPIRING",
-      "single_listing": true,
-      "german_buy_links": 1,
-      "queries": [
-        "1123 020 3033"
-      ],
-      "query_strategies": [
-        "previous",
-        "stihl-part",
-        "dashed",
-        "title",
-        "part-raw"
-      ],
-      "outcome": "REFRESHED",
-      "items_refreshed": 1,
-      "items_not_returned": 0,
-      "http_status": 200,
-      "error": null
+    "42306429010": {
+      "failures": 1,
+      "defer_until": "2026-12-31T13:23:47.200Z",
+      "last_attempt_at": "2026-12-28T13:23:47.200Z",
+      "last_outcome": "NOT_RETURNED",
+      "queries_tried": 5,
+      "seller_scoped": false,
+      "items_not_returned": 1
     },
-    {
-      "part_number": "11230203034",
-      "reason": "EXPIRING",
-      "single_listing": true,
-      "german_buy_links": 1,
-      "queries": [
-        "1123 020 3034"
-      ],
-      "query_strategies": [
-        "previous",
-        "stihl-part",
-        "dashed",
-        "title",
-        "part-raw"
-      ],
-      "outcome": "REFRESHED",
-      "items_refreshed": 1,
-      "items_not_returned": 0,
-      "http_status": 200,
-      "error": null
+    "42376490300": {
+      "failures": 1,
+      "defer_until": "2026-12-31T13:23:47.200Z",
+      "last_attempt_at": "2026-12-28T13:23:47.200Z",
+      "last_outcome": "NOT_RETURNED",
+      "queries_tried": 5,
+      "seller_scoped": false,
+      "items_not_returned": 1
     },
-    {
-      "part_number": "11231290905",
-      "reason": "EXPIRING",
-      "single_listing": true,
-      "german_buy_links": 1,
-      "queries": [
-        "1123 129 0905"
-      ],
-      "query_strategies": [
-        "previous",
-        "stihl-part",
-        "dashed",
-        "title",
-        "part-raw"
-      ],
-      "outcome": "REFRESHED",
-      "items_refreshed": 1,
-      "items_not_returned": 0,
-      "http_status": 200,
-      "error": null
+    "42827003405": {
+      "failures": 1,
+      "defer_until": "2026-12-31T13:23:47.200Z",
+      "last_attempt_at": "2026-12-28T13:23:47.200Z",
+      "last_outcome": "NOT_RETURNED",
+      "queries_tried": 5,
+      "seller_scoped": false,
+      "items_not_returned": 1
     },
-    {
-      "part_number": "11231290901",
-      "reason": "EXPIRING",
-      "single_listing": true,
-      "german_buy_links": 1,
-      "queries": [
-        "1123 129 0901"
-      ],
-      "query_strategies": [
-        "previous",
-        "stihl-part",
-        "dashed",
-        "title",
-        "part-raw"
-      ],
-      "outcome": "REFRESHED",
-      "items_refreshed": 1,
-      "items_not_returned": 0,
-      "http_status": 200,
-      "error": null
+    "44046823105": {
+      "failures": 1,
+      "defer_until": "2026-12-31T13:23:47.200Z",
+      "last_attempt_at": "2026-12-28T13:23:47.200Z",
+      "last_outcome": "NOT_RETURNED",
+      "queries_tried": 5,
+      "seller_scoped": false,
+      "items_not_returned": 1
     },
-    {
-      "part_number": "11231400610",
-      "reason": "EXPIRING",
-      "single_listing": true,
-      "german_buy_links": 1,
-      "queries": [
-        "1123 140 0610"
-      ],
-      "query_strategies": [
-        "previous",
-        "stihl-part",
-        "dashed",
-        "title",
-        "part-raw"
-      ],
-      "outcome": "REFRESHED",
-      "items_refreshed": 1,
-      "items_not_returned": 0,
-      "http_status": 200,
-      "error": null
+    "47657913600": {
+      "failures": 1,
+      "defer_until": "2026-12-31T13:23:47.200Z",
+      "last_attempt_at": "2026-12-28T13:23:47.200Z",
+      "last_outcome": "NOT_RETURNED",
+      "queries_tried": 5,
+      "seller_scoped": false,
+      "items_not_returned": 1
     },
-    {
-      "part_number": "11231400611",
-      "reason": "EXPIRING",
-      "single_listing": true,
-      "german_buy_links": 1,
-      "queries": [
-        "1123 140 0611"
-      ],
-      "query_strategies": [
-        "previous",
-        "stihl-part",
-        "dashed",
-        "title",
-        "part-raw"
-      ],
-      "outcome": "REFRESHED",
-      "items_refreshed": 1,
-      "items_not_returned": 0,
-      "http_status": 200,
-      "error": null
+    "48516408400": {
+      "failures": 1,
+      "defer_until": "2026-12-31T13:23:47.200Z",
+      "last_attempt_at": "2026-12-28T13:23:47.200Z",
+      "last_outcome": "NOT_RETURNED",
+      "queries_tried": 5,
+      "seller_scoped": false,
+      "items_not_returned": 1
     },
-    {
-      "part_number": "11231413200",
-      "reason": "EXPIRING",
-      "single_listing": true,
-      "german_buy_links": 1,
-      "queries": [
-        "1123 141 3200"
-      ],
-      "query_strategies": [
-        "previous",
-        "stihl-part",
-        "dashed",
-        "title",
-        "part-raw"
-      ],
-      "outcome": "REFRESHED",
-      "items_refreshed": 1,
-      "items_not_returned": 0,
-      "http_status": 200,
-      "error": null
+    "62359972200": {
+      "failures": 1,
+      "defer_until": "2026-12-31T13:23:47.200Z",
+      "last_attempt_at": "2026-12-28T13:23:47.200Z",
+      "last_outcome": "NOT_RETURNED",
+      "queries_tried": 5,
+      "seller_scoped": false,
+      "items_not_returned": 1
     },
-    {
-      "part_number": "11231625200",
-      "reason": "EXPIRING",
-      "single_listing": true,
-      "german_buy_links": 1,
-      "queries": [
-        "1123 162 5200"
-      ],
-      "query_strategies": [
-        "previous",
-        "stihl-part",
-        "dashed",
-        "title",
-        "part-raw"
-      ],
-      "outcome": "REFRESHED",
-      "items_refreshed": 1,
-      "items_not_returned": 0,
-      "http_status": 200,
-      "error": null
+    "63507080320": {
+      "failures": 1,
+      "defer_until": "2026-12-31T13:23:47.200Z",
+      "last_attempt_at": "2026-12-28T13:23:47.200Z",
+      "last_outcome": "NOT_RETURNED",
+      "queries_tried": 5,
+      "seller_scoped": false,
+      "items_not_returned": 1
     },
-    {
-      "part_number": "11231625800",
-      "reason": "EXPIRING",
-      "single_listing": true,
-      "german_buy_links": 1,
-      "queries": [
-        "1123 162 5800"
-      ],
-      "query_strategies": [
-        "previous",
-        "stihl-part",
-        "dashed",
-        "title",
-        "part-raw"
-      ],
-      "outcome": "REFRESHED",
-      "items_refreshed": 1,
-      "items_not_returned": 0,
-      "http_status": 200,
-      "error": null
+    "90223411163": {
+      "failures": 1,
+      "defer_until": "2026-12-31T13:23:47.200Z",
+      "last_attempt_at": "2026-12-28T13:23:47.200Z",
+      "last_outcome": "NOT_RETURNED",
+      "queries_tried": 5,
+      "seller_scoped": false,
+      "items_not_returned": 1
     },
-    {
-      "part_number": "11231625205",
-      "reason": "EXPIRING",
-      "single_listing": true,
-      "german_buy_links": 1,
-      "queries": [
-        "1123 162 5205"
-      ],
-      "query_strategies": [
-        "previous",
-        "stihl-part",
-        "dashed",
-        "title",
-        "part-raw"
-      ],
-      "outcome": "REFRESHED",
-      "items_refreshed": 1,
-      "items_not_returned": 0,
-      "http_status": 200,
-      "error": null
+    "40037104310": {
+      "failures": 1,
+      "defer_until": "2026-12-31T13:23:47.200Z",
+      "last_attempt_at": "2026-12-28T13:23:47.200Z",
+      "last_outcome": "NOT_RETURNED",
+      "queries_tried": 6,
+      "seller_scoped": false,
+      "items_not_returned": 1
     },
-    {
-      "part_number": "11231900600",
-      "reason": "EXPIRING",
-      "single_listing": true,
-      "german_buy_links": 1,
-      "queries": [
-        "1123 190 0600"
-      ],
-      "query_strategies": [
-        "previous",
-        "stihl-part",
-        "dashed",
-        "title",
-        "part-raw"
-      ],
-      "outcome": "REFRESHED",
-      "items_refreshed": 1,
-      "items_not_returned": 0,
-      "http_status": 200,
-      "error": null
+    "48694301400": {
+      "failures": 1,
+      "defer_until": "2026-12-31T13:23:47.200Z",
+      "last_attempt_at": "2026-12-28T13:23:47.200Z",
+      "last_outcome": "NOT_RETURNED",
+      "queries_tried": 5,
+      "seller_scoped": false,
+      "items_not_returned": 1
     },
-    {
-      "part_number": "11236401700",
-      "reason": "EXPIRING",
-      "single_listing": true,
-      "german_buy_links": 1,
-      "queries": [
-        "1123 640 1700"
-      ],
-      "query_strategies": [
-        "previous",
-        "stihl-part",
-        "dashed",
-        "title",
-        "part-raw"
-      ],
-      "outcome": "REFRESHED",
-      "items_refreshed": 1,
-      "items_not_returned": 0,
-      "http_status": 200,
-      "error": null
+    "42291226701": {
+      "failures": 1,
+      "defer_until": "2026-12-31T13:23:47.200Z",
+      "last_attempt_at": "2026-12-28T13:23:47.200Z",
+      "last_outcome": "NOT_RETURNED",
+      "queries_tried": 5,
+      "seller_scoped": false,
+      "items_not_returned": 1
     },
-    {
-      "part_number": "11237901017",
-      "reason": "EXPIRING",
-      "single_listing": true,
-      "german_buy_links": 1,
-      "queries": [
-        "1123 790 1017"
-      ],
-      "query_strategies": [
-        "previous",
-        "gtin",
-        "stihl-part",
-        "dashed",
-        "title",
-        "part-raw"
-      ],
-      "outcome": "REFRESHED",
-      "items_refreshed": 1,
-      "items_not_returned": 0,
-      "http_status": 200,
-      "error": null
+    "42380800900": {
+      "failures": 1,
+      "defer_until": "2026-12-31T13:23:47.200Z",
+      "last_attempt_at": "2026-12-28T13:23:47.200Z",
+      "last_outcome": "NOT_RETURNED",
+      "queries_tried": 5,
+      "seller_scoped": false,
+      "items_not_returned": 1
     },
-    {
-      "part_number": "11236402077",
-      "reason": "EXPIRING",
-      "single_listing": true,
-      "german_buy_links": 1,
-      "queries": [
-        "1123 640 2077"
-      ],
-      "query_strategies": [
-        "previous",
-        "stihl-part",
-        "dashed",
-        "title",
-        "part-raw"
-      ],
-      "outcome": "REFRESHED",
-      "items_refreshed": 1,
-      "items_not_returned": 0,
-      "http_status": 200,
-      "error": null
+    "64217104300": {
+      "failures": 1,
+      "defer_until": "2026-12-31T13:23:47.200Z",
+      "last_attempt_at": "2026-12-28T13:23:47.200Z",
+      "last_outcome": "NOT_RETURNED",
+      "queries_tried": 6,
+      "seller_scoped": false,
+      "items_not_returned": 1
     },
-    {
-      "part_number": "11237911702",
-      "reason": "EXPIRING",
-      "single_listing": true,
-      "german_buy_links": 1,
-      "queries": [
-        "1123 791 1702"
-      ],
-      "query_strategies": [
-        "previous",
-        "gtin",
-        "stihl-part",
-        "dashed",
-        "title",
-        "part-raw"
-      ],
-      "outcome": "REFRESHED",
-      "items_refreshed": 1,
-      "items_not_returned": 0,
-      "http_status": 200,
-      "error": null
+    "96459457494": {
+      "failures": 1,
+      "defer_until": "2026-12-31T13:23:47.200Z",
+      "last_attempt_at": "2026-12-28T13:23:47.200Z",
+      "last_outcome": "NOT_RETURNED",
+      "queries_tried": 5,
+      "seller_scoped": false,
+      "items_not_returned": 1
     },
-    {
-      "part_number": "11237917305",
-      "reason": "EXPIRING",
-      "single_listing": true,
-      "german_buy_links": 1,
-      "queries": [
-        "1123 791 7305"
-      ],
-      "query_strategies": [
-        "previous",
-        "gtin",
-        "stihl-part",
-        "dashed",
-        "title",
-        "part-raw"
-      ],
-      "outcome": "REFRESHED",
-      "items_refreshed": 1,
-      "items_not_returned": 0,
-      "http_status": 200,
-      "error": null
+    "11356470600": {
+      "failures": 2,
+      "defer_until": "2027-01-01T12:56:19.109Z",
+      "last_attempt_at": "2026-12-29T12:56:19.109Z",
+      "last_outcome": "NOT_RETURNED",
+      "queries_tried": 5,
+      "seller_scoped": false,
+      "items_not_returned": 1
     },
-    {
-      "part_number": "11237917500",
-      "reason": "EXPIRING",
-      "single_listing": true,
-      "german_buy_links": 1,
-      "queries": [
-        "1123 791 7500"
-      ],
-      "query_strategies": [
-        "previous",
-        "stihl-part",
-        "dashed",
-        "title",
-        "part-raw"
-      ],
-      "outcome": "REFRESHED",
-      "items_refreshed": 1,
-      "items_not_returned": 0,
-      "http_status": 200,
-      "error": null
+    "11356640500": {
+      "failures": 2,
+      "defer_until": "2027-01-01T12:56:19.109Z",
+      "last_attempt_at": "2026-12-29T12:56:19.109Z",
+      "last_outcome": "NOT_RETURNED",
+      "queries_tried": 5,
+      "seller_scoped": false,
+      "items_not_returned": 1
     },
-    {
-      "part_number": "11239671513",
-      "reason": "EXPIRING",
-      "single_listing": true,
-      "german_buy_links": 1,
-      "queries": [
-        "1123 967 1513"
-      ],
-      "query_strategies": [
-        "previous",
-        "stihl-part",
-        "dashed",
-        "title",
-        "part-raw"
-      ],
-      "outcome": "REFRESHED",
-      "items_refreshed": 1,
-      "items_not_returned": 0,
-      "http_status": 200,
-      "error": null
+    "41307910606": {
+      "failures": 2,
+      "defer_until": "2027-01-01T12:56:19.109Z",
+      "last_attempt_at": "2026-12-29T12:56:19.109Z",
+      "last_outcome": "NOT_RETURNED",
+      "queries_tried": 5,
+      "seller_scoped": false,
+      "items_not_returned": 1
     },
-    {
-      "part_number": "11250071002",
-      "reason": "EXPIRING",
-      "single_listing": true,
-      "german_buy_links": 1,
-      "queries": [
-        "1125 007 1002"
-      ],
-      "query_strategies": [
-        "previous",
-        "stihl-part",
-        "dashed",
-        "title",
-        "part-raw"
-      ],
-      "outcome": "REFRESHED",
-      "items_refreshed": 1,
-      "items_not_returned": 0,
-      "http_status": 200,
-      "error": null
+    "41401602909": {
+      "failures": 2,
+      "defer_until": "2027-01-01T12:56:19.109Z",
+      "last_attempt_at": "2026-12-29T12:56:19.109Z",
+      "last_outcome": "NOT_RETURNED",
+      "queries_tried": 5,
+      "seller_scoped": false,
+      "items_not_returned": 1
     },
-    {
-      "part_number": "11250071021",
-      "reason": "EXPIRING",
-      "single_listing": true,
-      "german_buy_links": 1,
-      "queries": [
-        "1125 007 1021"
-      ],
-      "query_strategies": [
-        "previous",
-        "stihl-part",
-        "dashed",
-        "title",
-        "part-raw"
-      ],
-      "outcome": "REFRESHED",
-      "items_refreshed": 1,
-      "items_not_returned": 0,
-      "http_status": 200,
-      "error": null
+    "41800382600": {
+      "failures": 2,
+      "defer_until": "2027-01-01T12:56:19.109Z",
+      "last_attempt_at": "2026-12-29T12:56:19.109Z",
+      "last_outcome": "NOT_RETURNED",
+      "queries_tried": 5,
+      "seller_scoped": false,
+      "items_not_returned": 1
     },
-    {
-      "part_number": "11251801405",
-      "reason": "EXPIRING",
-      "single_listing": true,
-      "german_buy_links": 1,
-      "queries": [
-        "1125 180 1405"
-      ],
-      "query_strategies": [
-        "previous",
-        "stihl-part",
-        "dashed",
-        "title",
-        "part-raw"
-      ],
-      "outcome": "REFRESHED",
-      "items_refreshed": 1,
-      "items_not_returned": 0,
-      "http_status": 200,
-      "error": null
+    "42291226700": {
+      "failures": 2,
+      "defer_until": "2027-01-01T12:56:19.109Z",
+      "last_attempt_at": "2026-12-29T12:56:19.109Z",
+      "last_outcome": "NOT_RETURNED",
+      "queries_tried": 5,
+      "seller_scoped": false,
+      "items_not_returned": 1
     },
-    {
-      "part_number": "11251824502",
-      "reason": "EXPIRING",
-      "single_listing": true,
-      "german_buy_links": 1,
-      "queries": [
-        "1125 182 4502"
-      ],
-      "query_strategies": [
-        "previous",
-        "stihl-part",
-        "dashed",
-        "title",
-        "part-raw"
-      ],
-      "outcome": "REFRESHED",
-      "items_refreshed": 1,
-      "items_not_returned": 0,
-      "http_status": 200,
-      "error": null
+    "94606240400": {
+      "failures": 2,
+      "defer_until": "2027-01-01T12:56:19.109Z",
+      "last_attempt_at": "2026-12-29T12:56:19.109Z",
+      "last_outcome": "NOT_RETURNED",
+      "queries_tried": 6,
+      "seller_scoped": false,
+      "items_not_returned": 1
     },
-    {
-      "part_number": "11254421601",
-      "reason": "EXPIRING",
-      "single_listing": true,
-      "german_buy_links": 1,
-      "queries": [
-        "1125 442 1601"
-      ],
-      "query_strategies": [
-        "previous",
-        "gtin",
-        "stihl-part",
-        "dashed",
-        "title",
-        "part-raw"
-      ],
-      "outcome": "REFRESHED",
-      "items_refreshed": 1,
-      "items_not_returned": 0,
-      "http_status": 200,
-      "error": null
+    "00009885211": {
+      "failures": 2,
+      "defer_until": "2027-01-01T12:56:19.109Z",
+      "last_attempt_at": "2026-12-29T12:56:19.109Z",
+      "last_outcome": "NOT_RETURNED",
+      "queries_tried": 5,
+      "seller_scoped": false,
+      "items_not_returned": 1
+    },
+    "11307914903": {
+      "failures": 2,
+      "defer_until": "2027-01-01T12:56:19.109Z",
+      "last_attempt_at": "2026-12-29T12:56:19.109Z",
+      "last_outcome": "NOT_RETURNED",
+      "queries_tried": 5,
+      "seller_scoped": false,
+      "items_not_returned": 1
+    },
+    "11309671505": {
+      "failures": 2,
+      "defer_until": "2027-01-01T12:56:19.109Z",
+      "last_attempt_at": "2026-12-29T12:56:19.109Z",
+      "last_outcome": "NOT_RETURNED",
+      "queries_tried": 5,
+      "seller_scoped": false,
+      "items_not_returned": 1
+    },
+    "11441290900": {
+      "failures": 2,
+      "defer_until": "2027-01-01T12:56:19.109Z",
+      "last_attempt_at": "2026-12-29T12:56:19.109Z",
+      "last_outcome": "NOT_RETURNED",
+      "queries_tried": 5,
+      "seller_scoped": false,
+      "items_not_returned": 1
+    },
+    "11471620800": {
+      "failures": 2,
+      "defer_until": "2027-01-01T12:56:19.109Z",
+      "last_attempt_at": "2026-12-29T12:56:19.109Z",
+      "last_outcome": "NOT_RETURNED",
+      "queries_tried": 5,
+      "seller_scoped": false,
+      "items_not_returned": 1
+    },
+    "30030009731": {
+      "failures": 2,
+      "defer_until": "2027-01-01T12:56:19.109Z",
+      "last_attempt_at": "2026-12-29T12:56:19.109Z",
+      "last_outcome": "NOT_RETURNED",
+      "queries_tried": 6,
+      "seller_scoped": false,
+      "items_not_returned": 1
+    },
+    "41281621000": {
+      "failures": 2,
+      "defer_until": "2027-01-01T12:56:19.109Z",
+      "last_attempt_at": "2026-12-29T12:56:19.109Z",
+      "last_outcome": "NOT_RETURNED",
+      "queries_tried": 5,
+      "seller_scoped": false,
+      "items_not_returned": 1
+    },
+    "00009302203": {
+      "failures": 2,
+      "defer_until": "2027-01-01T12:56:19.109Z",
+      "last_attempt_at": "2026-12-29T12:56:19.109Z",
+      "last_outcome": "NOT_RETURNED",
+      "queries_tried": 5,
+      "seller_scoped": false,
+      "items_not_returned": 1
+    },
+    "11254421601": {
+      "failures": 2,
+      "defer_until": "2027-01-01T12:56:19.109Z",
+      "last_attempt_at": "2026-12-29T12:56:19.109Z",
+      "last_outcome": "NOT_RETURNED",
+      "queries_tried": 6,
+      "seller_scoped": false,
+      "items_not_returned": 1
+    },
+    "41280071060": {
+      "failures": 2,
+      "defer_until": "2027-01-01T12:56:19.109Z",
+      "last_attempt_at": "2026-12-29T12:56:19.109Z",
+      "last_outcome": "NOT_RETURNED",
+      "queries_tried": 5,
+      "seller_scoped": false,
+      "items_not_returned": 1
+    },
+    "45116407400": {
+      "failures": 2,
+      "defer_until": "2027-01-01T12:56:19.109Z",
+      "last_attempt_at": "2026-12-29T12:56:19.109Z",
+      "last_outcome": "NOT_RETURNED",
+      "queries_tried": 6,
+      "seller_scoped": true,
+      "items_not_returned": 1
+    },
+    "45217105900": {
+      "failures": 2,
+      "defer_until": "2027-01-01T12:56:19.109Z",
+      "last_attempt_at": "2026-12-29T12:56:19.109Z",
+      "last_outcome": "NOT_RETURNED",
+      "queries_tried": 6,
+      "seller_scoped": true,
+      "items_not_returned": 1
+    },
+    "45217106000": {
+      "failures": 2,
+      "defer_until": "2027-01-01T12:56:19.109Z",
+      "last_attempt_at": "2026-12-29T12:56:19.109Z",
+      "last_outcome": "NOT_RETURNED",
+      "queries_tried": 6,
+      "seller_scoped": true,
+      "items_not_returned": 1
+    },
+    "45217106002": {
+      "failures": 2,
+      "defer_until": "2027-01-01T12:56:19.109Z",
+      "last_attempt_at": "2026-12-29T12:56:19.109Z",
+      "last_outcome": "NOT_RETURNED",
+      "queries_tried": 6,
+      "seller_scoped": true,
+      "items_not_returned": 1
+    },
+    "48664003401": {
+      "failures": 2,
+      "defer_until": "2027-01-01T12:56:19.109Z",
+      "last_attempt_at": "2026-12-29T12:56:19.109Z",
+      "last_outcome": "NOT_RETURNED",
+      "queries_tried": 6,
+      "seller_scoped": true,
+      "items_not_returned": 1
+    },
+    "11481400609": {
+      "failures": 2,
+      "defer_until": "2027-01-01T12:56:19.109Z",
+      "last_attempt_at": "2026-12-29T12:56:19.109Z",
+      "last_outcome": "NOT_RETURNED",
+      "queries_tried": 6,
+      "seller_scoped": true,
+      "items_not_returned": 1
+    },
+    "11464001205": {
+      "failures": 2,
+      "defer_until": "2027-01-01T12:56:19.109Z",
+      "last_attempt_at": "2026-12-29T12:56:19.109Z",
+      "last_outcome": "NOT_RETURNED",
+      "queries_tried": 6,
+      "seller_scoped": true,
+      "items_not_returned": 1
+    },
+    "45217105902": {
+      "failures": 2,
+      "defer_until": "2027-01-01T12:56:19.109Z",
+      "last_attempt_at": "2026-12-29T12:56:19.109Z",
+      "last_outcome": "NOT_RETURNED",
+      "queries_tried": 6,
+      "seller_scoped": true,
+      "items_not_returned": 1
+    },
+    "42427106001": {
+      "failures": 2,
+      "defer_until": "2027-01-01T12:56:19.109Z",
+      "last_attempt_at": "2026-12-29T12:56:19.109Z",
+      "last_outcome": "NOT_RETURNED",
+      "queries_tried": 6,
+      "seller_scoped": true,
+      "items_not_returned": 1
+    },
+    "11296402051": {
+      "failures": 2,
+      "defer_until": "2027-01-01T12:56:19.109Z",
+      "last_attempt_at": "2026-12-29T12:56:19.109Z",
+      "last_outcome": "NOT_RETURNED",
+      "queries_tried": 6,
+      "seller_scoped": true,
+      "items_not_returned": 1
+    },
+    "94900057900": {
+      "failures": 2,
+      "defer_until": "2027-01-01T12:56:19.109Z",
+      "last_attempt_at": "2026-12-29T12:56:19.109Z",
+      "last_outcome": "NOT_RETURNED",
+      "queries_tried": 6,
+      "seller_scoped": false,
+      "items_not_returned": 1
+    },
+    "42290801802": {
+      "failures": 2,
+      "defer_until": "2027-01-01T12:56:19.109Z",
+      "last_attempt_at": "2026-12-29T12:56:19.109Z",
+      "last_outcome": "NOT_RETURNED",
+      "queries_tried": 5,
+      "seller_scoped": false,
+      "items_not_returned": 1
+    },
+    "41480801603": {
+      "failures": 2,
+      "defer_until": "2027-01-01T12:56:19.109Z",
+      "last_attempt_at": "2026-12-29T12:56:19.109Z",
+      "last_outcome": "NOT_RETURNED",
+      "queries_tried": 6,
+      "seller_scoped": false,
+      "items_not_returned": 1
+    },
+    "42827904901": {
+      "failures": 2,
+      "defer_until": "2027-01-01T12:56:19.109Z",
+      "last_attempt_at": "2026-12-29T12:56:19.109Z",
+      "last_outcome": "NOT_RETURNED",
+      "queries_tried": 6,
+      "seller_scoped": false,
+      "items_not_returned": 1
+    },
+    "11421820800": {
+      "failures": 2,
+      "defer_until": "2027-01-01T12:56:19.109Z",
+      "last_attempt_at": "2026-12-29T12:56:19.109Z",
+      "last_outcome": "NOT_RETURNED",
+      "queries_tried": 6,
+      "seller_scoped": false,
+      "items_not_returned": 1
+    },
+    "41471600617": {
+      "failures": 2,
+      "defer_until": "2027-01-01T12:56:19.109Z",
+      "last_attempt_at": "2026-12-29T12:56:19.109Z",
+      "last_outcome": "NOT_RETURNED",
+      "queries_tried": 6,
+      "seller_scoped": false,
+      "items_not_returned": 1
+    },
+    "95230034260": {
+      "failures": 2,
+      "defer_until": "2027-01-01T12:56:19.109Z",
+      "last_attempt_at": "2026-12-29T12:56:19.109Z",
+      "last_outcome": "NOT_RETURNED",
+      "queries_tried": 6,
+      "seller_scoped": false,
+      "items_not_returned": 1
+    },
+    "41441822801": {
+      "failures": 2,
+      "defer_until": "2027-01-01T12:56:19.109Z",
+      "last_attempt_at": "2026-12-29T12:56:19.109Z",
+      "last_outcome": "NOT_RETURNED",
+      "queries_tried": 6,
+      "seller_scoped": false,
+      "items_not_returned": 1
+    },
+    "56048905800": {
+      "failures": 2,
+      "defer_until": "2027-01-01T12:56:19.109Z",
+      "last_attempt_at": "2026-12-29T12:56:19.109Z",
+      "last_outcome": "NOT_RETURNED",
+      "queries_tried": 5,
+      "seller_scoped": false,
+      "items_not_returned": 1
+    },
+    "00008814500": {
+      "failures": 2,
+      "defer_until": "2027-01-01T12:56:19.109Z",
+      "last_attempt_at": "2026-12-29T12:56:19.109Z",
+      "last_outcome": "NOT_RETURNED",
+      "queries_tried": 6,
+      "seller_scoped": false,
+      "items_not_returned": 1
+    },
+    "61707020700": {
+      "failures": 2,
+      "defer_until": "2027-01-01T12:56:19.109Z",
+      "last_attempt_at": "2026-12-29T12:56:19.109Z",
+      "last_outcome": "NOT_RETURNED",
+      "queries_tried": 5,
+      "seller_scoped": false,
+      "items_not_returned": 1
+    },
+    "60007063200": {
+      "failures": 2,
+      "defer_until": "2027-01-01T12:56:19.109Z",
+      "last_attempt_at": "2026-12-29T12:56:19.109Z",
+      "last_outcome": "NOT_RETURNED",
+      "queries_tried": 5,
+      "seller_scoped": false,
+      "items_not_returned": 1
+    },
+    "11061215000": {
+      "failures": 2,
+      "defer_until": "2027-01-01T12:56:19.109Z",
+      "last_attempt_at": "2026-12-29T12:56:19.109Z",
+      "last_outcome": "NOT_RETURNED",
+      "queries_tried": 5,
+      "seller_scoped": false,
+      "items_not_returned": 1
+    },
+    "96369651488": {
+      "failures": 2,
+      "defer_until": "2027-01-01T12:56:19.109Z",
+      "last_attempt_at": "2026-12-29T12:56:19.109Z",
+      "last_outcome": "NOT_RETURNED",
+      "queries_tried": 5,
+      "seller_scoped": false,
+      "items_not_returned": 1
+    },
+    "63757066610": {
+      "failures": 2,
+      "defer_until": "2027-01-01T12:56:19.109Z",
+      "last_attempt_at": "2026-12-29T12:56:19.109Z",
+      "last_outcome": "NOT_RETURNED",
+      "queries_tried": 5,
+      "seller_scoped": false,
+      "items_not_returned": 1
+    },
+    "44016821100": {
+      "failures": 2,
+      "defer_until": "2027-01-01T12:56:19.109Z",
+      "last_attempt_at": "2026-12-29T12:56:19.109Z",
+      "last_outcome": "NOT_RETURNED",
+      "queries_tried": 5,
+      "seller_scoped": false,
+      "items_not_returned": 1
+    },
+    "60017068400": {
+      "failures": 2,
+      "defer_until": "2027-01-01T12:56:19.109Z",
+      "last_attempt_at": "2026-12-29T12:56:19.109Z",
+      "last_outcome": "NOT_RETURNED",
+      "queries_tried": 5,
+      "seller_scoped": false,
+      "items_not_returned": 1
+    },
+    "60007020320": {
+      "failures": 2,
+      "defer_until": "2027-01-01T12:56:19.109Z",
+      "last_attempt_at": "2026-12-29T12:56:19.109Z",
+      "last_outcome": "NOT_RETURNED",
+      "queries_tried": 5,
+      "seller_scoped": false,
+      "items_not_returned": 1
+    },
+    "60104350305": {
+      "failures": 2,
+      "defer_until": "2027-01-01T12:56:19.109Z",
+      "last_attempt_at": "2026-12-29T12:56:19.109Z",
+      "last_outcome": "NOT_RETURNED",
+      "queries_tried": 5,
+      "seller_scoped": false,
+      "items_not_returned": 1
+    },
+    "90570681830": {
+      "failures": 2,
+      "defer_until": "2027-01-01T12:56:19.109Z",
+      "last_attempt_at": "2026-12-29T12:56:19.109Z",
+      "last_outcome": "NOT_RETURNED",
+      "queries_tried": 5,
+      "seller_scoped": false,
+      "items_not_returned": 1
+    },
+    "63647002510": {
+      "failures": 2,
+      "defer_until": "2027-01-01T12:56:19.109Z",
+      "last_attempt_at": "2026-12-29T12:56:19.109Z",
+      "last_outcome": "NOT_RETURNED",
+      "queries_tried": 5,
+      "seller_scoped": false,
+      "items_not_returned": 1
+    },
+    "11380071008": {
+      "failures": 1,
+      "defer_until": "2027-01-01T12:56:19.109Z",
+      "last_attempt_at": "2026-12-29T12:56:19.109Z",
+      "last_outcome": "NOT_RETURNED",
+      "queries_tried": 6,
+      "seller_scoped": false,
+      "items_not_returned": 1
+    },
+    "00009580407": {
+      "failures": 1,
+      "defer_until": "2027-01-01T12:56:19.109Z",
+      "last_attempt_at": "2026-12-29T12:56:19.109Z",
+      "last_outcome": "NOT_RETURNED",
+      "queries_tried": 5,
+      "seller_scoped": false,
+      "items_not_returned": 1
+    },
+    "11231900600": {
+      "failures": 1,
+      "defer_until": "2027-01-01T12:56:19.109Z",
+      "last_attempt_at": "2026-12-29T12:56:19.109Z",
+      "last_outcome": "NOT_RETURNED",
+      "queries_tried": 5,
+      "seller_scoped": false,
+      "items_not_returned": 1
+    },
+    "00008934005": {
+      "failures": 1,
+      "defer_until": "2027-01-01T12:56:19.109Z",
+      "last_attempt_at": "2026-12-29T12:56:19.109Z",
+      "last_outcome": "NOT_RETURNED",
+      "queries_tried": 6,
+      "seller_scoped": false,
+      "items_not_returned": 1
+    },
+    "11289671513": {
+      "failures": 1,
+      "defer_until": "2027-01-01T12:56:19.109Z",
+      "last_attempt_at": "2026-12-29T12:56:19.109Z",
+      "last_outcome": "NOT_RETURNED",
+      "queries_tried": 5,
+      "seller_scoped": false,
+      "items_not_returned": 1
+    },
+    "41349671514": {
+      "failures": 1,
+      "defer_until": "2027-01-01T12:56:19.109Z",
+      "last_attempt_at": "2026-12-29T12:56:19.109Z",
+      "last_outcome": "NOT_RETURNED",
+      "queries_tried": 6,
+      "seller_scoped": false,
+      "items_not_returned": 1
     }
-  ],
+  },
+  "parts": [],
   "notes": [
-    "Herstartbaar: nog 875 van 908 onderdelen te verversen; opnieuw bevestigd bewijs wordt bij de volgende run overgeslagen."
+    "Het beschikbare Browse-quotum staat geen verversing toe.",
+    "79 onderdeel(en) zonder teruggeziene aanbieding zijn 3 dagen uitgesteld via retry_state; hun oude bewijs blijft ongewijzigd en verlopen bewijs blijft verlopen."
   ]
 }
