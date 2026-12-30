@@ -1,0 +1,172 @@
+{
+  "part_number": "42444421600",
+  "planned_at": "2026-12-30T04:03:31.144Z",
+  "plan": [
+    "4244 442 1600"
+  ],
+  "marketplaces": {
+    "EBAY_DE:DE": {
+      "planned_queries": [
+        {
+          "query": "4244 442 1600",
+          "status": "DONE",
+          "attempts": 1,
+          "last_attempt_at": "2026-12-30T04:03:31.144Z",
+          "completed_at": "2026-12-30T04:03:32.090Z"
+        },
+        {
+          "query": "STIHL Contact Spring 4244 442 1600",
+          "status": "DONE",
+          "attempts": 1,
+          "last_attempt_at": "2026-12-30T04:03:32.091Z",
+          "completed_at": "2026-12-30T04:03:33.205Z"
+        }
+      ],
+      "answered_queries": [
+        "4244 442 1600",
+        "STIHL Contact Spring 4244 442 1600"
+      ],
+      "open_queries": 0,
+      "api_calls": 2,
+      "raw_results": 4,
+      "client_passed": 4,
+      "client_rejected": 0,
+      "client_rejection_reasons": {},
+      "rejected_items": [],
+      "items_seen": 0,
+      "errors": [],
+      "last_error": null,
+      "last_attempt_at": "2026-12-30T04:03:32.091Z"
+    }
+  },
+  "candidates": {
+    "active": [],
+    "review": [],
+    "rejected": [
+      {
+        "part_number": "42444421600",
+        "marketplace": "EBAY_DE",
+        "vendor": "ALL",
+        "item_id": "v1|237109871183|0",
+        "title": "Denckermann Filter, Innenraumluft M110887K für DACIA LADA  passend für NISSAN",
+        "mpn": "",
+        "reason": "validation_failed",
+        "primary_reason": "PART_NUMBER_MISMATCH",
+        "reason_codes": [
+          "PART_NUMBER_MISMATCH"
+        ],
+        "match_type": "CONTRADICTORY_MATCH",
+        "status": "REJECTED"
+      },
+      {
+        "part_number": "42444421600",
+        "marketplace": "EBAY_DE",
+        "vendor": "ALL",
+        "item_id": "v1|820200836686|0",
+        "title": "Denckermann Filter, Innenraumluft M110887K für ALPINE DACIA LADA MITSUBISHI",
+        "mpn": "",
+        "reason": "validation_failed",
+        "primary_reason": "PART_NUMBER_MISMATCH",
+        "reason_codes": [
+          "PART_NUMBER_MISMATCH"
+        ],
+        "match_type": "CONTRADICTORY_MATCH",
+        "status": "REJECTED"
+      },
+      {
+        "part_number": "42444421600",
+        "marketplace": "EBAY_DE",
+        "vendor": "ALL",
+        "item_id": "v1|198755798200|0",
+        "title": "Stihl Kontaktfeder 1118 442 1600 11184421600",
+        "mpn": "",
+        "reason": "validation_failed",
+        "primary_reason": "CONFLICTING_TITLE_PART_NUMBER",
+        "reason_codes": [
+          "CONFLICTING_TITLE_PART_NUMBER",
+          "CONTRADICTORY_MATCH",
+          "PART_NUMBER_MISMATCH"
+        ],
+        "match_type": "CONTRADICTORY_MATCH",
+        "status": "REJECTED"
+      },
+      {
+        "part_number": "42444421600",
+        "marketplace": "EBAY_DE",
+        "vendor": "ALL",
+        "item_id": "v1|198755891772|0",
+        "title": "Stihl Kontaktfeder 1125 442 1600 11254421600",
+        "mpn": "",
+        "reason": "validation_failed",
+        "primary_reason": "CONFLICTING_TITLE_PART_NUMBER",
+        "reason_codes": [
+          "CONFLICTING_TITLE_PART_NUMBER",
+          "CONTRADICTORY_MATCH",
+          "PART_NUMBER_MISMATCH"
+        ],
+        "match_type": "CONTRADICTORY_MATCH",
+        "status": "REJECTED"
+      }
+    ]
+  },
+  "complete": true,
+  "decision": "REJECT",
+  "mode": "alternatives",
+  "updated_at": "2026-12-30T04:03:33.206Z",
+  "source": "WAVE10Y_FRESH_DE1_DE_NAME",
+  "priority_rank": 172,
+  "catalog_name": "Stihl Contact Spring",
+  "catalog_name_de": "Contact Spring",
+  "models": [
+    "BR 450"
+  ],
+  "status": "COMPLETED_LIVE",
+  "wave10y_stage": "de1-de-name",
+  "wave10y_ranking": {
+    "rank": 172,
+    "gsc_rank": null,
+    "supersession_unlock": false,
+    "maintenance_or_repair": true,
+    "fitment_models": 1,
+    "has_german_name": true
+  },
+  "wave10y_live_updated_at": "2026-12-30T04:03:33.206Z",
+  "wave10y_live": {
+    "timestamp": "2026-12-30T04:03:33.206Z",
+    "stage": "de1-de-name",
+    "query_plan": [
+      "4244 442 1600",
+      "STIHL Contact Spring 4244 442 1600"
+    ],
+    "targets": [
+      "EBAY_DE:DE"
+    ],
+    "attempts": [
+      {
+        "phase": "initial",
+        "queries": [
+          "4244 442 1600"
+        ],
+        "calls": 1,
+        "decision": "REJECT",
+        "raw_results": 2
+      },
+      {
+        "phase": "alternatives",
+        "queries": [
+          "STIHL Contact Spring 4244 442 1600"
+        ],
+        "calls": 1,
+        "decision": "REJECT",
+        "raw_results": 4
+      }
+    ],
+    "api_calls_this_attempt": 2,
+    "raw_results": 4,
+    "client_passed": 4,
+    "client_rejected": 0,
+    "evidence_enriched": 0,
+    "evidence_reused": 0,
+    "errors": []
+  }
+}

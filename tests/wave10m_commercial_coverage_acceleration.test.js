@@ -199,7 +199,8 @@ test('Wave 10M: exhausted NO_BUY_LINK query plans are excluded before the queue 
 test('Wave 10M: NO_BUY_LINK phase is DE-first, skips NL after DE activation and records query history', () => {
   const source = fs.readFileSync(path.join(root, 'scripts/dual_market_affiliate_expansion.mjs'), 'utf8');
   assert.ok(source.includes('const runNoBuyLinkPhase = async'));
-  assert.ok(source.includes('for (const market of NO_BUY_LINK_MARKET_ORDER)'));
+  assert.ok(source.includes("const marketOrder = de1Primary ? ['DE'] : NO_BUY_LINK_MARKET_ORDER"));
+  assert.ok(source.includes('for (const market of marketOrder)'));
   assert.ok(source.includes("if (market === 'NL' && deActivated) break;"));
   assert.ok(source.includes('query: queryPlan.query'));
   assert.ok(source.includes('query_attempts: queryAttempts'));

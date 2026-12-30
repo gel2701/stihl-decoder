@@ -1,0 +1,173 @@
+{
+  "part_number": "42411400615",
+  "planned_at": "2026-12-30T04:03:10.123Z",
+  "plan": [
+    "4241 140 0615"
+  ],
+  "marketplaces": {
+    "EBAY_DE:DE": {
+      "planned_queries": [
+        {
+          "query": "4241 140 0615",
+          "status": "DONE",
+          "attempts": 1,
+          "last_attempt_at": "2026-12-30T04:03:10.123Z",
+          "completed_at": "2026-12-30T04:03:11.109Z"
+        },
+        {
+          "query": "STIHL Auspuff 4241 140 0615",
+          "status": "DONE",
+          "attempts": 1,
+          "last_attempt_at": "2026-12-30T04:03:11.109Z",
+          "completed_at": "2026-12-30T04:03:12.054Z"
+        }
+      ],
+      "answered_queries": [
+        "4241 140 0615",
+        "STIHL Auspuff 4241 140 0615"
+      ],
+      "open_queries": 0,
+      "api_calls": 2,
+      "raw_results": 4,
+      "client_passed": 4,
+      "client_rejected": 0,
+      "client_rejection_reasons": {},
+      "rejected_items": [],
+      "items_seen": 0,
+      "errors": [],
+      "last_error": null,
+      "last_attempt_at": "2026-12-30T04:03:11.109Z"
+    }
+  },
+  "candidates": {
+    "active": [],
+    "review": [],
+    "rejected": [
+      {
+        "part_number": "42411400615",
+        "marketplace": "EBAY_DE",
+        "vendor": "ALL",
+        "item_id": "v1|186743966046|0",
+        "title": "Bremsbackensatz Hinterachse für CITROËN PEUGEOT XSARA Coupe ZX Break 205 I",
+        "mpn": "",
+        "reason": "validation_failed",
+        "primary_reason": "PART_NUMBER_MISMATCH",
+        "reason_codes": [
+          "PART_NUMBER_MISMATCH"
+        ],
+        "match_type": "CONTRADICTORY_MATCH",
+        "status": "REJECTED"
+      },
+      {
+        "part_number": "42411400615",
+        "marketplace": "EBAY_DE",
+        "vendor": "ALL",
+        "item_id": "v1|186647696225|0",
+        "title": "Bremsbackensatz Hinterachse für CITROËN PEUGEOT XSARA Break Coupe ZX",
+        "mpn": "",
+        "reason": "validation_failed",
+        "primary_reason": "PART_NUMBER_MISMATCH",
+        "reason_codes": [
+          "PART_NUMBER_MISMATCH"
+        ],
+        "match_type": "CONTRADICTORY_MATCH",
+        "status": "REJECTED"
+      },
+      {
+        "part_number": "42411400615",
+        "marketplace": "EBAY_DE",
+        "vendor": "ALL",
+        "item_id": "v1|147746687806|0",
+        "title": "Stihl Auspuff für Laubbläser BR 320/340/380/400/420 Art.-Nr. 4203 140 0601",
+        "mpn": "",
+        "reason": "validation_failed",
+        "primary_reason": "CONFLICTING_TITLE_PART_NUMBER",
+        "reason_codes": [
+          "CONFLICTING_TITLE_PART_NUMBER",
+          "CONTRADICTORY_MATCH",
+          "PART_NUMBER_MISMATCH"
+        ],
+        "match_type": "CONTRADICTORY_MATCH",
+        "status": "REJECTED"
+      },
+      {
+        "part_number": "42411400615",
+        "marketplace": "EBAY_DE",
+        "vendor": "ALL",
+        "item_id": "v1|336946031686|0",
+        "title": "Auspuffdämpfer Dichtung Abdeckung Schrauben Kit Passend für Stihl 1127 140 0601",
+        "mpn": "",
+        "reason": "validation_failed",
+        "primary_reason": "CONFLICTING_TITLE_PART_NUMBER",
+        "reason_codes": [
+          "CONFLICTING_TITLE_PART_NUMBER",
+          "CONTRADICTORY_MATCH",
+          "PART_NUMBER_MISMATCH",
+          "BUNDLE_OR_KIT"
+        ],
+        "match_type": "CONTRADICTORY_MATCH",
+        "status": "REJECTED"
+      }
+    ]
+  },
+  "complete": true,
+  "decision": "REJECT",
+  "mode": "alternatives",
+  "updated_at": "2026-12-30T04:03:12.055Z",
+  "source": "WAVE10Y_FRESH_DE1_DE_NAME",
+  "priority_rank": 161,
+  "catalog_name": "Stihl Muffler",
+  "catalog_name_de": "Auspuff",
+  "models": [
+    "BR 200"
+  ],
+  "status": "COMPLETED_LIVE",
+  "wave10y_stage": "de1-de-name",
+  "wave10y_ranking": {
+    "rank": 161,
+    "gsc_rank": null,
+    "supersession_unlock": false,
+    "maintenance_or_repair": true,
+    "fitment_models": 1,
+    "has_german_name": true
+  },
+  "wave10y_live_updated_at": "2026-12-30T04:03:12.055Z",
+  "wave10y_live": {
+    "timestamp": "2026-12-30T04:03:12.055Z",
+    "stage": "de1-de-name",
+    "query_plan": [
+      "4241 140 0615",
+      "STIHL Auspuff 4241 140 0615"
+    ],
+    "targets": [
+      "EBAY_DE:DE"
+    ],
+    "attempts": [
+      {
+        "phase": "initial",
+        "queries": [
+          "4241 140 0615"
+        ],
+        "calls": 1,
+        "decision": "REJECT",
+        "raw_results": 2
+      },
+      {
+        "phase": "alternatives",
+        "queries": [
+          "STIHL Auspuff 4241 140 0615"
+        ],
+        "calls": 1,
+        "decision": "REJECT",
+        "raw_results": 4
+      }
+    ],
+    "api_calls_this_attempt": 2,
+    "raw_results": 4,
+    "client_passed": 4,
+    "client_rejected": 0,
+    "evidence_enriched": 0,
+    "evidence_reused": 0,
+    "errors": []
+  }
+}

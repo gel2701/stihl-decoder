@@ -1,0 +1,123 @@
+{
+  "part_number": "42441950100",
+  "planned_at": "2026-12-30T04:03:27.063Z",
+  "plan": [
+    "4244 195 0100"
+  ],
+  "marketplaces": {
+    "EBAY_DE:DE": {
+      "planned_queries": [
+        {
+          "query": "4244 195 0100",
+          "status": "DONE",
+          "attempts": 1,
+          "last_attempt_at": "2026-12-30T04:03:27.063Z",
+          "completed_at": "2026-12-30T04:03:28.109Z"
+        },
+        {
+          "query": "STIHL Starter Lever 4244 195 0100",
+          "status": "DONE",
+          "attempts": 1,
+          "last_attempt_at": "2026-12-30T04:03:28.109Z",
+          "completed_at": "2026-12-30T04:03:29.052Z"
+        }
+      ],
+      "answered_queries": [
+        "4244 195 0100",
+        "STIHL Starter Lever 4244 195 0100"
+      ],
+      "open_queries": 0,
+      "api_calls": 2,
+      "raw_results": 1,
+      "client_passed": 1,
+      "client_rejected": 0,
+      "client_rejection_reasons": {},
+      "rejected_items": [],
+      "items_seen": 0,
+      "errors": [],
+      "last_error": null,
+      "last_attempt_at": "2026-12-30T04:03:28.109Z"
+    }
+  },
+  "candidates": {
+    "active": [],
+    "review": [],
+    "rejected": [
+      {
+        "part_number": "42441950100",
+        "marketplace": "EBAY_DE",
+        "vendor": "ALL",
+        "item_id": "v1|407295697791|0",
+        "title": "HELLA POLLENFILTER INNENRAUMFILTER passend für TOYOTA COROLLA | 8ZC 366 123-431",
+        "mpn": "",
+        "reason": "validation_failed",
+        "primary_reason": "PART_NUMBER_MISMATCH",
+        "reason_codes": [
+          "PART_NUMBER_MISMATCH"
+        ],
+        "match_type": "CONTRADICTORY_MATCH",
+        "status": "REJECTED"
+      }
+    ]
+  },
+  "complete": true,
+  "decision": "REJECT",
+  "mode": "alternatives",
+  "updated_at": "2026-12-30T04:03:29.053Z",
+  "source": "WAVE10Y_FRESH_DE1_DE_NAME",
+  "priority_rank": 170,
+  "catalog_name": "Stihl Starter Lever",
+  "catalog_name_de": "Starter Lever",
+  "models": [
+    "BR 450"
+  ],
+  "status": "COMPLETED_LIVE",
+  "wave10y_stage": "de1-de-name",
+  "wave10y_ranking": {
+    "rank": 170,
+    "gsc_rank": null,
+    "supersession_unlock": false,
+    "maintenance_or_repair": true,
+    "fitment_models": 1,
+    "has_german_name": true
+  },
+  "wave10y_live_updated_at": "2026-12-30T04:03:29.053Z",
+  "wave10y_live": {
+    "timestamp": "2026-12-30T04:03:29.053Z",
+    "stage": "de1-de-name",
+    "query_plan": [
+      "4244 195 0100",
+      "STIHL Starter Lever 4244 195 0100"
+    ],
+    "targets": [
+      "EBAY_DE:DE"
+    ],
+    "attempts": [
+      {
+        "phase": "initial",
+        "queries": [
+          "4244 195 0100"
+        ],
+        "calls": 1,
+        "decision": "REJECT",
+        "raw_results": 1
+      },
+      {
+        "phase": "alternatives",
+        "queries": [
+          "STIHL Starter Lever 4244 195 0100"
+        ],
+        "calls": 1,
+        "decision": "REJECT",
+        "raw_results": 1
+      }
+    ],
+    "api_calls_this_attempt": 2,
+    "raw_results": 1,
+    "client_passed": 1,
+    "client_rejected": 0,
+    "evidence_enriched": 0,
+    "evidence_reused": 0,
+    "errors": []
+  }
+}

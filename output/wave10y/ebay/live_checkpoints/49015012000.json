@@ -1,0 +1,108 @@
+{
+  "part_number": "49015012000",
+  "planned_at": "2026-12-30T04:02:20.499Z",
+  "plan": [
+    "4901 501 2000"
+  ],
+  "marketplaces": {
+    "EBAY_DE:DE": {
+      "planned_queries": [
+        {
+          "query": "4901 501 2000",
+          "status": "DONE",
+          "attempts": 1,
+          "last_attempt_at": "2026-12-30T04:02:20.499Z",
+          "completed_at": "2026-12-30T04:02:21.640Z"
+        },
+        {
+          "query": "STIHL Hose Holder 4901 501 2000",
+          "status": "DONE",
+          "attempts": 1,
+          "last_attempt_at": "2026-12-30T04:02:21.640Z",
+          "completed_at": "2026-12-30T04:02:22.482Z"
+        }
+      ],
+      "answered_queries": [
+        "4901 501 2000",
+        "STIHL Hose Holder 4901 501 2000"
+      ],
+      "open_queries": 0,
+      "api_calls": 2,
+      "raw_results": 0,
+      "client_passed": 0,
+      "client_rejected": 0,
+      "client_rejection_reasons": {},
+      "rejected_items": [],
+      "items_seen": 0,
+      "errors": [],
+      "last_error": null,
+      "last_attempt_at": "2026-12-30T04:02:21.640Z"
+    }
+  },
+  "candidates": {
+    "active": [],
+    "review": [],
+    "rejected": []
+  },
+  "complete": true,
+  "decision": "NO_LISTING_FOUND",
+  "mode": "alternatives",
+  "updated_at": "2026-12-30T04:02:22.482Z",
+  "source": "WAVE10Y_FRESH_DE1_DE_NAME",
+  "priority_rank": 136,
+  "catalog_name": "Hose Holder",
+  "catalog_name_de": "Hose Holder",
+  "models": [
+    "SE 61 E",
+    "SE 61"
+  ],
+  "status": "COMPLETED_LIVE",
+  "wave10y_stage": "de1-de-name",
+  "wave10y_ranking": {
+    "rank": 136,
+    "gsc_rank": null,
+    "supersession_unlock": false,
+    "maintenance_or_repair": true,
+    "fitment_models": 2,
+    "has_german_name": false
+  },
+  "wave10y_live_updated_at": "2026-12-30T04:02:22.482Z",
+  "wave10y_live": {
+    "timestamp": "2026-12-30T04:02:22.482Z",
+    "stage": "de1-de-name",
+    "query_plan": [
+      "4901 501 2000",
+      "STIHL Hose Holder 4901 501 2000"
+    ],
+    "targets": [
+      "EBAY_DE:DE"
+    ],
+    "attempts": [
+      {
+        "phase": "initial",
+        "queries": [
+          "4901 501 2000"
+        ],
+        "calls": 1,
+        "decision": "NO_LISTING_FOUND",
+        "raw_results": 0
+      },
+      {
+        "phase": "alternatives",
+        "queries": [
+          "STIHL Hose Holder 4901 501 2000"
+        ],
+        "calls": 1,
+        "decision": "NO_LISTING_FOUND",
+        "raw_results": 0
+      }
+    ],
+    "api_calls_this_attempt": 2,
+    "raw_results": 0,
+    "client_passed": 0,
+    "client_rejected": 0,
+    "evidence_enriched": 0,
+    "evidence_reused": 0,
+    "errors": []
+  }
+}

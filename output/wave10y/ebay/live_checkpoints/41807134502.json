@@ -1,0 +1,125 @@
+{
+  "part_number": "41807134502",
+  "planned_at": "2026-12-30T04:15:44.969Z",
+  "plan": [
+    "4180 713 4502"
+  ],
+  "marketplaces": {
+    "EBAY_DE:DE": {
+      "planned_queries": [
+        {
+          "query": "4180 713 4502",
+          "status": "DONE",
+          "attempts": 1,
+          "last_attempt_at": "2026-12-30T04:15:44.975Z",
+          "completed_at": "2026-12-30T04:15:45.926Z"
+        }
+      ],
+      "answered_queries": [
+        "4180 713 4502"
+      ],
+      "open_queries": 0,
+      "api_calls": 1,
+      "raw_results": 2,
+      "client_passed": 2,
+      "client_rejected": 0,
+      "client_rejection_reasons": {},
+      "rejected_items": [],
+      "items_seen": 0,
+      "errors": [],
+      "last_error": null,
+      "last_attempt_at": "2026-12-30T04:15:44.975Z"
+    }
+  },
+  "candidates": {
+    "active": [],
+    "review": [],
+    "rejected": [
+      {
+        "part_number": "41807134502",
+        "marketplace": "EBAY_DE",
+        "vendor": "ALL",
+        "item_id": "v1|820264874313|0",
+        "title": "Purflux Ölfilter LS802 für AUSTIN FSO LAND ROVER LOTUS MG MORGAN MORRIS ROVER",
+        "mpn": "",
+        "reason": "validation_failed",
+        "primary_reason": "PART_NUMBER_MISMATCH",
+        "reason_codes": [
+          "PART_NUMBER_MISMATCH"
+        ],
+        "match_type": "CONTRADICTORY_MATCH",
+        "status": "REJECTED"
+      },
+      {
+        "part_number": "41807134502",
+        "marketplace": "EBAY_DE",
+        "vendor": "ALL",
+        "item_id": "v1|800454539078|0",
+        "title": "Ölfilter Purflux LS802 für Rover",
+        "mpn": "",
+        "reason": "validation_failed",
+        "primary_reason": "PART_NUMBER_MISMATCH",
+        "reason_codes": [
+          "PART_NUMBER_MISMATCH"
+        ],
+        "match_type": "CONTRADICTORY_MATCH",
+        "status": "REJECTED"
+      }
+    ]
+  },
+  "complete": true,
+  "decision": "REJECT",
+  "mode": "exact",
+  "updated_at": "2026-12-30T04:15:45.926Z",
+  "source": "WAVE10Y_FRESH_DE1",
+  "priority_rank": 463,
+  "catalog_name": "Stihl Deflector",
+  "catalog_name_de": "Deflector",
+  "models": [
+    "FBD KM",
+    "FC 110",
+    "FCB KM",
+    "FCS 4180",
+    "FCS KM 4180",
+    "FCS KM"
+  ],
+  "status": "COMPLETED_LIVE",
+  "wave10y_stage": "de1",
+  "wave10y_ranking": {
+    "rank": 463,
+    "gsc_rank": null,
+    "supersession_unlock": false,
+    "maintenance_or_repair": false,
+    "fitment_models": 6,
+    "has_german_name": true
+  },
+  "wave10y_live_updated_at": "2026-12-30T04:15:45.926Z",
+  "wave10y_live": {
+    "timestamp": "2026-12-30T04:15:45.926Z",
+    "stage": "de1",
+    "query_plan": [
+      "4180 713 4502"
+    ],
+    "targets": [
+      "EBAY_DE:DE"
+    ],
+    "attempts": [
+      {
+        "phase": "initial",
+        "queries": [
+          "4180 713 4502"
+        ],
+        "calls": 1,
+        "decision": "REJECT",
+        "raw_results": 2
+      }
+    ],
+    "api_calls_this_attempt": 1,
+    "raw_results": 2,
+    "client_passed": 2,
+    "client_rejected": 0,
+    "evidence_enriched": 0,
+    "evidence_reused": 0,
+    "errors": []
+  }
+}

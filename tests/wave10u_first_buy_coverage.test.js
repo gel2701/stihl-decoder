@@ -137,23 +137,38 @@ test('Wave 10U: Wave 10T FIRST_DE_BUY explanation uses stale vs real pre-apply s
 test('Wave 10U: QA suspensions are individual, valid and actually withheld from overlay reads', () => {
   const doc = readJson('data/affiliate/amazon_qa_suspended_offers.json');
   const rows = doc.suspended_offers;
-  assert.equal(rows.length, 10);
+  assert.equal(rows.length, 12, '10 Wave 10U suspensions + 2 Wave 10Y Nilfisk corrections');
   assert.equal(new Set(rows.map(r => `${r.part_number}|${r.marketplace}|${r.asin}`)).size, rows.length);
-  // Every suspension must point to an offer that exists in the Wave 10T releases.
-  const wave10tKeys = new Set();
+  // Every suspension must point to an offer that exists in a real owner release.
+  const releasedKeys = new Set();
+  const releasedByWave = { '10T': new Set(), '10X': new Set() };
   for (const name of fs.readdirSync(path.join(root, 'data/affiliate'))) {
-    if (!/^amazon_owner_release_wave10t\d+\.json$/.test(name)) continue;
+    const match = name.match(/^amazon_owner_release_wave(10t|10x)\d+\.json$/);
+    if (!match) continue;
+    const wave = match[1].toUpperCase();
     const release = readJson(`data/affiliate/${name}`);
-    for (const c of release.candidates || []) wave10tKeys.add(`${c.part_number}|${c.marketplace}|${c.asin}`);
+    for (const c of release.candidates || []) {
+      const key = `${c.part_number}|${c.marketplace}|${c.asin}`;
+      releasedKeys.add(key);
+      releasedByWave[wave].add(key);
+    }
   }
   for (const row of rows) {
     assert.match(row.part_number, /^\d{11}$/);
     assert.ok(['amazon.nl', 'amazon.de'].includes(row.marketplace));
     assert.match(row.asin, /^[A-Z0-9]{10}$/);
     assert.ok(row.reason && row.proof && row.proof.length > 40);
-    assert.equal(wave10tKeys.has(`${row.part_number}|${row.marketplace}|${row.asin}`), true, `${row.asin} must be a real Wave 10T offer`);
+    const key = `${row.part_number}|${row.marketplace}|${row.asin}`;
+    assert.equal(releasedKeys.has(key), true, `${row.asin} must be a real owner-release offer`);
+    if (row.wave === '10Y') assert.equal(releasedByWave['10X'].has(key), true, 'Wave 10Y correction must point to a Wave 10X offer');
+    else assert.equal(releasedByWave['10T'].has(key), true, 'Wave 10U suspension must point to a Wave 10T offer');
     assert.ok(findQaSuspension({ part_number: row.part_number, marketplace: row.marketplace, asin: row.asin }));
   }
+  const nilfisk = rows.filter(r => r.wave === '10Y');
+  assert.deepEqual(nilfisk.map(r => `${r.part_number}|${r.marketplace}|${r.asin}|${r.reason}`).sort(), [
+    '49505100301|amazon.de|B0HN7SMWL3|NON_STIHL_MANUFACTURER_CONFLICT',
+    '49505100301|amazon.nl|B0HN7SMWL3|NON_STIHL_MANUFACTURER_CONFLICT'
+  ]);
 
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'wave10u-qa-'));
   try {

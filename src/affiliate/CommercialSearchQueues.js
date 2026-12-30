@@ -203,6 +203,29 @@ export function buildNoBuyLinkQueryPlan({
   return available.slice(0, cap);
 }
 
+/**
+ * Wave 10Y — proven Wave 10X `de1` strategy: one exact formatted part-number
+ * query on EBAY_DE with deliveryCountry DE. It is the primary route on the
+ * first visit of a part without any buy link. A part with prior attempts
+ * continues with the remaining planned spelling variants.
+ */
+export function noBuyLinkDe1Query(partNumber) {
+  const pn = String(partNumber || '').replace(/[^0-9]/g, '');
+  if (!/^\d{11}$/.test(pn)) return null;
+  return `${pn.slice(0, 4)} ${pn.slice(4, 7)} ${pn.slice(7)}`;
+}
+
+export function isNoBuyLinkDe1PrimaryVisit(history = null) {
+  const priorQueries = Array.isArray(history?.query_attempts) ? history.query_attempts.length : 0;
+  return priorQueries === 0 && !(Number(history?.attempts) > 0);
+}
+
+export function buildNoBuyLinkDe1Plan({ partNumber, history = null } = {}) {
+  if (!isNoBuyLinkDe1PrimaryVisit(history)) return [];
+  const query = noBuyLinkDe1Query(partNumber);
+  return query ? [{ query, strategy: 'formatted' }] : [];
+}
+
 function normalizeSet(value) {
   if (value instanceof Set) return value;
   if (Array.isArray(value)) return new Set(value);

@@ -1,0 +1,173 @@
+{
+  "part_number": "60123502710",
+  "planned_at": "2026-12-30T04:01:50.049Z",
+  "plan": [
+    "6012 350 2710"
+  ],
+  "marketplaces": {
+    "EBAY_DE:DE": {
+      "planned_queries": [
+        {
+          "query": "6012 350 2710",
+          "status": "DONE",
+          "attempts": 1,
+          "last_attempt_at": "2026-12-30T04:01:50.049Z",
+          "completed_at": "2026-12-30T04:01:51.128Z"
+        },
+        {
+          "query": "STIHL Kraftstoffschlauch 6012 350 2710",
+          "status": "DONE",
+          "attempts": 1,
+          "last_attempt_at": "2026-12-30T04:01:51.128Z",
+          "completed_at": "2026-12-30T04:01:52.112Z"
+        }
+      ],
+      "answered_queries": [
+        "6012 350 2710",
+        "STIHL Kraftstoffschlauch 6012 350 2710"
+      ],
+      "open_queries": 0,
+      "api_calls": 2,
+      "raw_results": 4,
+      "client_passed": 4,
+      "client_rejected": 0,
+      "client_rejection_reasons": {},
+      "rejected_items": [],
+      "items_seen": 0,
+      "errors": [],
+      "last_error": null,
+      "last_attempt_at": "2026-12-30T04:01:51.128Z"
+    }
+  },
+  "candidates": {
+    "active": [],
+    "review": [],
+    "rejected": [
+      {
+        "part_number": "60123502710",
+        "marketplace": "EBAY_DE",
+        "vendor": "ALL",
+        "item_id": "v1|801045958725|0",
+        "title": "FEBI BILSTEIN Spurstangenkopf Gelenkkopf ProKit 02954 für MERCEDES MAN DAF FL 85",
+        "mpn": "",
+        "reason": "validation_failed",
+        "primary_reason": "PART_NUMBER_MISMATCH",
+        "reason_codes": [
+          "PART_NUMBER_MISMATCH"
+        ],
+        "match_type": "CONTRADICTORY_MATCH",
+        "status": "REJECTED"
+      },
+      {
+        "part_number": "60123502710",
+        "marketplace": "EBAY_DE",
+        "vendor": "ALL",
+        "item_id": "v1|287816607463|0",
+        "title": "Spurstangenkopf Gelenkkopf ProKit FEBI BILSTEIN 02954 für MERCEDES DAF MAN TGS 2",
+        "mpn": "",
+        "reason": "validation_failed",
+        "primary_reason": "PART_NUMBER_MISMATCH",
+        "reason_codes": [
+          "PART_NUMBER_MISMATCH"
+        ],
+        "match_type": "CONTRADICTORY_MATCH",
+        "status": "REJECTED"
+      },
+      {
+        "part_number": "60123502710",
+        "marketplace": "EBAY_DE",
+        "vendor": "ALL",
+        "item_id": "v1|316556573567|0",
+        "title": "5 × Gas Kraftstoff Line Schlauch für Stihl MS200T MS200 Kettensäge 1129 350 3600",
+        "mpn": "",
+        "reason": "validation_failed",
+        "primary_reason": "CONFLICTING_TITLE_PART_NUMBER",
+        "reason_codes": [
+          "CONFLICTING_TITLE_PART_NUMBER",
+          "CONTRADICTORY_MATCH",
+          "PART_NUMBER_MISMATCH"
+        ],
+        "match_type": "CONTRADICTORY_MATCH",
+        "status": "REJECTED"
+      },
+      {
+        "part_number": "60123502710",
+        "marketplace": "EBAY_DE",
+        "vendor": "ALL",
+        "item_id": "v1|407427937438|0",
+        "title": "Kraftstoffschlauch STIHL 00009374049 Schlauch Getriebeöl",
+        "mpn": "",
+        "reason": "validation_failed",
+        "primary_reason": "CONFLICTING_TITLE_PART_NUMBER",
+        "reason_codes": [
+          "CONFLICTING_TITLE_PART_NUMBER",
+          "CONTRADICTORY_MATCH",
+          "PART_NUMBER_MISMATCH"
+        ],
+        "match_type": "CONTRADICTORY_MATCH",
+        "status": "REJECTED"
+      }
+    ]
+  },
+  "complete": true,
+  "decision": "REJECT",
+  "mode": "alternatives",
+  "updated_at": "2026-12-30T04:01:52.113Z",
+  "source": "WAVE10Y_FRESH_DE1_DE_NAME",
+  "priority_rank": 120,
+  "catalog_name": "Stihl Fuel Hose",
+  "catalog_name_de": "Kraftstoffschlauch",
+  "models": [
+    "GB 460 1",
+    "GH 460 0"
+  ],
+  "status": "COMPLETED_LIVE",
+  "wave10y_stage": "de1-de-name",
+  "wave10y_ranking": {
+    "rank": 120,
+    "gsc_rank": null,
+    "supersession_unlock": false,
+    "maintenance_or_repair": true,
+    "fitment_models": 2,
+    "has_german_name": true
+  },
+  "wave10y_live_updated_at": "2026-12-30T04:01:52.113Z",
+  "wave10y_live": {
+    "timestamp": "2026-12-30T04:01:52.113Z",
+    "stage": "de1-de-name",
+    "query_plan": [
+      "6012 350 2710",
+      "STIHL Kraftstoffschlauch 6012 350 2710"
+    ],
+    "targets": [
+      "EBAY_DE:DE"
+    ],
+    "attempts": [
+      {
+        "phase": "initial",
+        "queries": [
+          "6012 350 2710"
+        ],
+        "calls": 1,
+        "decision": "REJECT",
+        "raw_results": 2
+      },
+      {
+        "phase": "alternatives",
+        "queries": [
+          "STIHL Kraftstoffschlauch 6012 350 2710"
+        ],
+        "calls": 1,
+        "decision": "REJECT",
+        "raw_results": 4
+      }
+    ],
+    "api_calls_this_attempt": 2,
+    "raw_results": 4,
+    "client_passed": 4,
+    "client_rejected": 0,
+    "evidence_enriched": 0,
+    "evidence_reused": 0,
+    "errors": []
+  }
+}

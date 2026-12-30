@@ -1,0 +1,142 @@
+{
+  "part_number": "41471600616",
+  "planned_at": "2026-12-30T04:02:31.812Z",
+  "plan": [
+    "4147 160 0616"
+  ],
+  "marketplaces": {
+    "EBAY_DE:DE": {
+      "planned_queries": [
+        {
+          "query": "4147 160 0616",
+          "status": "DONE",
+          "attempts": 1,
+          "last_attempt_at": "2026-12-30T04:02:31.812Z",
+          "completed_at": "2026-12-30T04:02:32.701Z"
+        },
+        {
+          "query": "STIHL Clutch Housing 4147 160 0616",
+          "status": "DONE",
+          "attempts": 1,
+          "last_attempt_at": "2026-12-30T04:02:32.701Z",
+          "completed_at": "2026-12-30T04:02:33.825Z"
+        }
+      ],
+      "answered_queries": [
+        "4147 160 0616",
+        "STIHL Clutch Housing 4147 160 0616"
+      ],
+      "open_queries": 0,
+      "api_calls": 2,
+      "raw_results": 2,
+      "client_passed": 2,
+      "client_rejected": 0,
+      "client_rejection_reasons": {},
+      "rejected_items": [],
+      "items_seen": 0,
+      "errors": [],
+      "last_error": null,
+      "last_attempt_at": "2026-12-30T04:02:32.701Z"
+    }
+  },
+  "candidates": {
+    "active": [],
+    "review": [],
+    "rejected": [
+      {
+        "part_number": "41471600616",
+        "marketplace": "EBAY_DE",
+        "vendor": "ALL",
+        "item_id": "v1|117493455670|0",
+        "title": "Stihl Kupplungsgehäuse 4128 160 0608 41281600608",
+        "mpn": "",
+        "reason": "validation_failed",
+        "primary_reason": "CONFLICTING_TITLE_PART_NUMBER",
+        "reason_codes": [
+          "CONFLICTING_TITLE_PART_NUMBER",
+          "CONTRADICTORY_MATCH",
+          "PART_NUMBER_MISMATCH"
+        ],
+        "match_type": "CONTRADICTORY_MATCH",
+        "status": "REJECTED"
+      },
+      {
+        "part_number": "41471600616",
+        "marketplace": "EBAY_DE",
+        "vendor": "ALL",
+        "item_id": "v1|117493455613|0",
+        "title": "Stihl Kupplungsgehäuse 4148 160 0609 41481600609",
+        "mpn": "",
+        "reason": "validation_failed",
+        "primary_reason": "CONFLICTING_TITLE_PART_NUMBER",
+        "reason_codes": [
+          "CONFLICTING_TITLE_PART_NUMBER",
+          "CONTRADICTORY_MATCH",
+          "PART_NUMBER_MISMATCH"
+        ],
+        "match_type": "CONTRADICTORY_MATCH",
+        "status": "REJECTED"
+      }
+    ]
+  },
+  "complete": true,
+  "decision": "REJECT",
+  "mode": "alternatives",
+  "updated_at": "2026-12-30T04:02:33.826Z",
+  "source": "WAVE10Y_FRESH_DE1_DE_NAME",
+  "priority_rank": 142,
+  "catalog_name": "Stihl Clutch Housing",
+  "catalog_name_de": "Clutch Housing",
+  "models": [
+    "FR 460"
+  ],
+  "status": "COMPLETED_LIVE",
+  "wave10y_stage": "de1-de-name",
+  "wave10y_ranking": {
+    "rank": 142,
+    "gsc_rank": null,
+    "supersession_unlock": false,
+    "maintenance_or_repair": true,
+    "fitment_models": 1,
+    "has_german_name": true
+  },
+  "wave10y_live_updated_at": "2026-12-30T04:02:33.826Z",
+  "wave10y_live": {
+    "timestamp": "2026-12-30T04:02:33.826Z",
+    "stage": "de1-de-name",
+    "query_plan": [
+      "4147 160 0616",
+      "STIHL Clutch Housing 4147 160 0616"
+    ],
+    "targets": [
+      "EBAY_DE:DE"
+    ],
+    "attempts": [
+      {
+        "phase": "initial",
+        "queries": [
+          "4147 160 0616"
+        ],
+        "calls": 1,
+        "decision": "NO_LISTING_FOUND",
+        "raw_results": 0
+      },
+      {
+        "phase": "alternatives",
+        "queries": [
+          "STIHL Clutch Housing 4147 160 0616"
+        ],
+        "calls": 1,
+        "decision": "REJECT",
+        "raw_results": 2
+      }
+    ],
+    "api_calls_this_attempt": 2,
+    "raw_results": 2,
+    "client_passed": 2,
+    "client_rejected": 0,
+    "evidence_enriched": 0,
+    "evidence_reused": 0,
+    "errors": []
+  }
+}

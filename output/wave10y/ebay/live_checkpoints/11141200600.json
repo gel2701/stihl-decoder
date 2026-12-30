@@ -1,0 +1,135 @@
+{
+  "part_number": "11141200600",
+  "planned_at": "2026-12-30T04:07:19.559Z",
+  "plan": [
+    "1114 120 0600"
+  ],
+  "marketplaces": {
+    "EBAY_DE:DE": {
+      "planned_queries": [
+        {
+          "query": "1114 120 0600",
+          "status": "DONE",
+          "attempts": 1,
+          "last_attempt_at": "2026-12-30T04:07:19.560Z",
+          "completed_at": "2026-12-30T04:07:20.515Z"
+        }
+      ],
+      "answered_queries": [
+        "1114 120 0600"
+      ],
+      "open_queries": 0,
+      "api_calls": 1,
+      "raw_results": 3,
+      "client_passed": 3,
+      "client_rejected": 0,
+      "client_rejection_reasons": {},
+      "rejected_items": [],
+      "items_seen": 0,
+      "errors": [],
+      "last_error": null,
+      "last_attempt_at": "2026-12-30T04:07:19.560Z"
+    }
+  },
+  "candidates": {
+    "active": [],
+    "review": [],
+    "rejected": [
+      {
+        "part_number": "11141200600",
+        "marketplace": "EBAY_DE",
+        "vendor": "ALL",
+        "item_id": "v1|178496075531|0",
+        "title": "Rueckholfeder Original Stihl 015, 020, MS200, FS120, FS150 1114-190-0600 NEU OVP",
+        "mpn": "",
+        "reason": "validation_failed",
+        "primary_reason": "CONFLICTING_TITLE_PART_NUMBER",
+        "reason_codes": [
+          "CONFLICTING_TITLE_PART_NUMBER",
+          "CONTRADICTORY_MATCH",
+          "PART_NUMBER_MISMATCH"
+        ],
+        "match_type": "CONTRADICTORY_MATCH",
+        "status": "REJECTED"
+      },
+      {
+        "part_number": "11141200600",
+        "marketplace": "EBAY_DE",
+        "vendor": "ALL",
+        "item_id": "v1|366298357308|0",
+        "title": "Fai Autoparts TCK194LC Steuerkettensatz passend für Fiat DUCATO Kasten DUCATO",
+        "mpn": "",
+        "reason": "validation_failed",
+        "primary_reason": "PART_NUMBER_MISMATCH",
+        "reason_codes": [
+          "PART_NUMBER_MISMATCH"
+        ],
+        "match_type": "CONTRADICTORY_MATCH",
+        "status": "REJECTED"
+      },
+      {
+        "part_number": "11141200600",
+        "marketplace": "EBAY_DE",
+        "vendor": "ALL",
+        "item_id": "v1|800744398401|0",
+        "title": "FEBI BILSTEIN 176898 Steuerkettensatz",
+        "mpn": "",
+        "reason": "validation_failed",
+        "primary_reason": "PART_NUMBER_MISMATCH",
+        "reason_codes": [
+          "PART_NUMBER_MISMATCH"
+        ],
+        "match_type": "CONTRADICTORY_MATCH",
+        "status": "REJECTED"
+      }
+    ]
+  },
+  "complete": true,
+  "decision": "REJECT",
+  "mode": "exact",
+  "updated_at": "2026-12-30T04:07:20.516Z",
+  "source": "WAVE10Y_FRESH_DE1",
+  "priority_rank": 186,
+  "catalog_name": "Stihl Carburettor HU 7A",
+  "catalog_name_de": "Carburettor HU 7A",
+  "models": [],
+  "status": "COMPLETED_LIVE",
+  "wave10y_stage": "de1",
+  "wave10y_ranking": {
+    "rank": 186,
+    "gsc_rank": null,
+    "supersession_unlock": false,
+    "maintenance_or_repair": true,
+    "fitment_models": 0,
+    "has_german_name": true
+  },
+  "wave10y_live_updated_at": "2026-12-30T04:07:20.516Z",
+  "wave10y_live": {
+    "timestamp": "2026-12-30T04:07:20.516Z",
+    "stage": "de1",
+    "query_plan": [
+      "1114 120 0600"
+    ],
+    "targets": [
+      "EBAY_DE:DE"
+    ],
+    "attempts": [
+      {
+        "phase": "initial",
+        "queries": [
+          "1114 120 0600"
+        ],
+        "calls": 1,
+        "decision": "REJECT",
+        "raw_results": 3
+      }
+    ],
+    "api_calls_this_attempt": 1,
+    "raw_results": 3,
+    "client_passed": 3,
+    "client_rejected": 0,
+    "evidence_enriched": 0,
+    "evidence_reused": 0,
+    "errors": []
+  }
+}

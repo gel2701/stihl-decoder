@@ -1,0 +1,108 @@
+{
+  "part_number": "47575123400",
+  "planned_at": "2026-12-30T04:01:29.093Z",
+  "plan": [
+    "4757 512 3400"
+  ],
+  "marketplaces": {
+    "EBAY_DE:DE": {
+      "planned_queries": [
+        {
+          "query": "4757 512 3400",
+          "status": "DONE",
+          "attempts": 1,
+          "last_attempt_at": "2026-12-30T04:01:29.093Z",
+          "completed_at": "2026-12-30T04:01:29.654Z"
+        },
+        {
+          "query": "STIHL Kupplung 4757 512 3400",
+          "status": "DONE",
+          "attempts": 1,
+          "last_attempt_at": "2026-12-30T04:01:29.654Z",
+          "completed_at": "2026-12-30T04:01:30.696Z"
+        }
+      ],
+      "answered_queries": [
+        "4757 512 3400",
+        "STIHL Kupplung 4757 512 3400"
+      ],
+      "open_queries": 0,
+      "api_calls": 2,
+      "raw_results": 0,
+      "client_passed": 0,
+      "client_rejected": 0,
+      "client_rejection_reasons": {},
+      "rejected_items": [],
+      "items_seen": 0,
+      "errors": [],
+      "last_error": null,
+      "last_attempt_at": "2026-12-30T04:01:29.654Z"
+    }
+  },
+  "candidates": {
+    "active": [],
+    "review": [],
+    "rejected": []
+  },
+  "complete": true,
+  "decision": "NO_LISTING_FOUND",
+  "mode": "alternatives",
+  "updated_at": "2026-12-30T04:01:30.696Z",
+  "source": "WAVE10Y_FRESH_DE1_DE_NAME",
+  "priority_rank": 107,
+  "catalog_name": "Stihl Clutch",
+  "catalog_name_de": "Kupplung",
+  "models": [
+    "RE 271",
+    "RE 281"
+  ],
+  "status": "COMPLETED_LIVE",
+  "wave10y_stage": "de1-de-name",
+  "wave10y_ranking": {
+    "rank": 107,
+    "gsc_rank": null,
+    "supersession_unlock": false,
+    "maintenance_or_repair": true,
+    "fitment_models": 2,
+    "has_german_name": true
+  },
+  "wave10y_live_updated_at": "2026-12-30T04:01:30.696Z",
+  "wave10y_live": {
+    "timestamp": "2026-12-30T04:01:30.696Z",
+    "stage": "de1-de-name",
+    "query_plan": [
+      "4757 512 3400",
+      "STIHL Kupplung 4757 512 3400"
+    ],
+    "targets": [
+      "EBAY_DE:DE"
+    ],
+    "attempts": [
+      {
+        "phase": "initial",
+        "queries": [
+          "4757 512 3400"
+        ],
+        "calls": 1,
+        "decision": "NO_LISTING_FOUND",
+        "raw_results": 0
+      },
+      {
+        "phase": "alternatives",
+        "queries": [
+          "STIHL Kupplung 4757 512 3400"
+        ],
+        "calls": 1,
+        "decision": "NO_LISTING_FOUND",
+        "raw_results": 0
+      }
+    ],
+    "api_calls_this_attempt": 2,
+    "raw_results": 0,
+    "client_passed": 0,
+    "client_rejected": 0,
+    "evidence_enriched": 0,
+    "evidence_reused": 0,
+    "errors": []
+  }
+}

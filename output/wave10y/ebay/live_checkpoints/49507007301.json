@@ -1,0 +1,126 @@
+{
+  "part_number": "49507007301",
+  "planned_at": "2026-12-30T04:01:44.602Z",
+  "plan": [
+    "4950 700 7301"
+  ],
+  "marketplaces": {
+    "EBAY_DE:DE": {
+      "planned_queries": [
+        {
+          "query": "4950 700 7301",
+          "status": "DONE",
+          "attempts": 1,
+          "last_attempt_at": "2026-12-30T04:01:44.602Z",
+          "completed_at": "2026-12-30T04:01:45.260Z"
+        },
+        {
+          "query": "STIHL Hose Connector 4950 700 7301",
+          "status": "DONE",
+          "attempts": 1,
+          "last_attempt_at": "2026-12-30T04:01:45.260Z",
+          "completed_at": "2026-12-30T04:01:46.195Z"
+        }
+      ],
+      "answered_queries": [
+        "4950 700 7301",
+        "STIHL Hose Connector 4950 700 7301"
+      ],
+      "open_queries": 0,
+      "api_calls": 2,
+      "raw_results": 1,
+      "client_passed": 1,
+      "client_rejected": 0,
+      "client_rejection_reasons": {},
+      "rejected_items": [],
+      "items_seen": 0,
+      "errors": [],
+      "last_error": null,
+      "last_attempt_at": "2026-12-30T04:01:45.260Z"
+    }
+  },
+  "candidates": {
+    "active": [],
+    "review": [],
+    "rejected": [
+      {
+        "part_number": "49507007301",
+        "marketplace": "EBAY_DE",
+        "vendor": "ALL",
+        "item_id": "v1|117493541014|0",
+        "title": "Stihl Schlauchverbinder 4201 700 7300 42017007300",
+        "mpn": "",
+        "reason": "validation_failed",
+        "primary_reason": "CONFLICTING_TITLE_PART_NUMBER",
+        "reason_codes": [
+          "CONFLICTING_TITLE_PART_NUMBER",
+          "CONTRADICTORY_MATCH",
+          "PART_NUMBER_MISMATCH"
+        ],
+        "match_type": "CONTRADICTORY_MATCH",
+        "status": "REJECTED"
+      }
+    ]
+  },
+  "complete": true,
+  "decision": "REJECT",
+  "mode": "alternatives",
+  "updated_at": "2026-12-30T04:01:46.195Z",
+  "source": "WAVE10Y_FRESH_DE1_DE_NAME",
+  "priority_rank": 117,
+  "catalog_name": "Stihl Hose Connector",
+  "catalog_name_de": "Hose Connector",
+  "models": [
+    "RE 110",
+    "RE 120"
+  ],
+  "status": "COMPLETED_LIVE",
+  "wave10y_stage": "de1-de-name",
+  "wave10y_ranking": {
+    "rank": 117,
+    "gsc_rank": null,
+    "supersession_unlock": false,
+    "maintenance_or_repair": true,
+    "fitment_models": 2,
+    "has_german_name": true
+  },
+  "wave10y_live_updated_at": "2026-12-30T04:01:46.195Z",
+  "wave10y_live": {
+    "timestamp": "2026-12-30T04:01:46.195Z",
+    "stage": "de1-de-name",
+    "query_plan": [
+      "4950 700 7301",
+      "STIHL Hose Connector 4950 700 7301"
+    ],
+    "targets": [
+      "EBAY_DE:DE"
+    ],
+    "attempts": [
+      {
+        "phase": "initial",
+        "queries": [
+          "4950 700 7301"
+        ],
+        "calls": 1,
+        "decision": "NO_LISTING_FOUND",
+        "raw_results": 0
+      },
+      {
+        "phase": "alternatives",
+        "queries": [
+          "STIHL Hose Connector 4950 700 7301"
+        ],
+        "calls": 1,
+        "decision": "REJECT",
+        "raw_results": 1
+      }
+    ],
+    "api_calls_this_attempt": 2,
+    "raw_results": 1,
+    "client_passed": 1,
+    "client_rejected": 0,
+    "evidence_enriched": 0,
+    "evidence_reused": 0,
+    "errors": []
+  }
+}

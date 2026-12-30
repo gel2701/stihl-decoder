@@ -1,0 +1,130 @@
+{
+  "part_number": "61701400600",
+  "planned_at": "2026-12-30T03:59:32.356Z",
+  "plan": [
+    "6170 140 0600"
+  ],
+  "marketplaces": {
+    "EBAY_DE:DE": {
+      "planned_queries": [
+        {
+          "query": "6170 140 0600",
+          "status": "DONE",
+          "attempts": 1,
+          "last_attempt_at": "2026-12-30T03:59:32.356Z",
+          "completed_at": "2026-12-30T03:59:33.346Z"
+        }
+      ],
+      "answered_queries": [
+        "6170 140 0600"
+      ],
+      "open_queries": 0,
+      "api_calls": 1,
+      "raw_results": 2,
+      "client_passed": 2,
+      "client_rejected": 0,
+      "client_rejection_reasons": {},
+      "rejected_items": [],
+      "items_seen": 0,
+      "errors": [],
+      "last_error": null,
+      "last_attempt_at": "2026-12-30T03:59:32.356Z"
+    }
+  },
+  "candidates": {
+    "active": [],
+    "review": [],
+    "rejected": [
+      {
+        "part_number": "61701400600",
+        "marketplace": "EBAY_DE",
+        "vendor": "ALL",
+        "item_id": "v1|318144701542|0",
+        "title": "Anlasser Lucas Neu Original LRS195 für *** Massey Ferguson Perkins Claas Linde",
+        "mpn": "",
+        "reason": "validation_failed",
+        "primary_reason": "PART_NUMBER_MISMATCH",
+        "reason_codes": [
+          "PART_NUMBER_MISMATCH"
+        ],
+        "match_type": "CONTRADICTORY_MATCH",
+        "status": "REJECTED"
+      },
+      {
+        "part_number": "61701400600",
+        "marketplace": "EBAY_DE",
+        "vendor": "ALL",
+        "item_id": "v1|188933499200|0",
+        "title": "Anlasser Neu OE Lucas Tvs Lucas OE # LRS195 für Massey Ferguson Perkins",
+        "mpn": "",
+        "reason": "validation_failed",
+        "primary_reason": "PART_NUMBER_MISMATCH",
+        "reason_codes": [
+          "PART_NUMBER_MISMATCH"
+        ],
+        "match_type": "CONTRADICTORY_MATCH",
+        "status": "REJECTED"
+      }
+    ]
+  },
+  "complete": true,
+  "decision": "REJECT",
+  "mode": "exact",
+  "updated_at": "2026-12-30T03:59:33.354Z",
+  "source": "WAVE10Y_FRESH_DE1",
+  "priority_rank": 5,
+  "catalog_name": "Stihl Muffler",
+  "catalog_name_de": "Auspuff",
+  "models": [
+    "MT 4097 0",
+    "MT 4097 1",
+    "MT 4112 0",
+    "MT 4112 1",
+    "MT 5097 0",
+    "MT 5097 1",
+    "MT 6112 0",
+    "MT 6112 1",
+    "RT 4097 0",
+    "RT 4112 0",
+    "RT 5097 0"
+  ],
+  "status": "COMPLETED_LIVE",
+  "wave10y_stage": "de1",
+  "wave10y_ranking": {
+    "rank": 5,
+    "gsc_rank": null,
+    "supersession_unlock": false,
+    "maintenance_or_repair": true,
+    "fitment_models": 11,
+    "has_german_name": true
+  },
+  "wave10y_live_updated_at": "2026-12-30T03:59:33.355Z",
+  "wave10y_live": {
+    "timestamp": "2026-12-30T03:59:33.355Z",
+    "stage": "de1",
+    "query_plan": [
+      "6170 140 0600"
+    ],
+    "targets": [
+      "EBAY_DE:DE"
+    ],
+    "attempts": [
+      {
+        "phase": "initial",
+        "queries": [
+          "6170 140 0600"
+        ],
+        "calls": 1,
+        "decision": "REJECT",
+        "raw_results": 2
+      }
+    ],
+    "api_calls_this_attempt": 1,
+    "raw_results": 2,
+    "client_passed": 2,
+    "client_rejected": 0,
+    "evidence_enriched": 0,
+    "evidence_reused": 0,
+    "errors": []
+  }
+}

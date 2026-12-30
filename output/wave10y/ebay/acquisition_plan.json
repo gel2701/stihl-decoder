@@ -1,0 +1,155 @@
+{
+  "schema_version": "wave10y-ebay-acquisition-plan-v1",
+  "generated_at": "2026-12-30T04:07:51.143Z",
+  "mode": "scale",
+  "ranking_mode": "fitment",
+  "production_snapshot": {
+    "generated_at": "2026-12-30T04:07:49.508Z",
+    "buyable_parts": 8812,
+    "zero_buy_parts": 9668
+  },
+  "quota_policy": {
+    "daily_limit": 5000,
+    "safety_reserve": 400,
+    "max_batch_budget": 1400,
+    "reserve_calls": 400,
+    "max_calls": 1400
+  },
+  "fresh_pool": {
+    "eligible": 5388,
+    "with_fitment": 5166,
+    "gsc_zero_buy": 296,
+    "gsc_fresh_zero_buy": 0,
+    "zero_buy_supersession_endpoints": 3,
+    "fresh_supersession_endpoints": 0,
+    "zero_buy_maintenance_or_repair": 1392,
+    "excluded_checkpointed_zero_buy": 4182,
+    "excluded_recent_search_history": 414,
+    "top_ranked": [
+      {
+        "part_number": "61704053210",
+        "rank": 1,
+        "gsc_rank": null,
+        "supersession_unlock": false,
+        "maintenance_or_repair": false,
+        "fitment_models": 17,
+        "has_german_name": true
+      },
+      {
+        "part_number": "61704400500",
+        "rank": 2,
+        "gsc_rank": null,
+        "supersession_unlock": false,
+        "maintenance_or_repair": false,
+        "fitment_models": 17,
+        "has_german_name": true
+      },
+      {
+        "part_number": "61707034101",
+        "rank": 3,
+        "gsc_rank": null,
+        "supersession_unlock": false,
+        "maintenance_or_repair": false,
+        "fitment_models": 17,
+        "has_german_name": true
+      },
+      {
+        "part_number": "61707065402",
+        "rank": 4,
+        "gsc_rank": null,
+        "supersession_unlock": false,
+        "maintenance_or_repair": false,
+        "fitment_models": 17,
+        "has_german_name": true
+      },
+      {
+        "part_number": "61707660800",
+        "rank": 5,
+        "gsc_rank": null,
+        "supersession_unlock": false,
+        "maintenance_or_repair": false,
+        "fitment_models": 17,
+        "has_german_name": true
+      },
+      {
+        "part_number": "61707660805",
+        "rank": 6,
+        "gsc_rank": null,
+        "supersession_unlock": false,
+        "maintenance_or_repair": false,
+        "fitment_models": 17,
+        "has_german_name": true
+      },
+      {
+        "part_number": "63757013500",
+        "rank": 7,
+        "gsc_rank": null,
+        "supersession_unlock": false,
+        "maintenance_or_repair": false,
+        "fitment_models": 17,
+        "has_german_name": true
+      },
+      {
+        "part_number": "63837900500",
+        "rank": 8,
+        "gsc_rank": null,
+        "supersession_unlock": false,
+        "maintenance_or_repair": false,
+        "fitment_models": 17,
+        "has_german_name": true
+      },
+      {
+        "part_number": "90083182360",
+        "rank": 9,
+        "gsc_rank": null,
+        "supersession_unlock": false,
+        "maintenance_or_repair": false,
+        "fitment_models": 17,
+        "has_german_name": true
+      },
+      {
+        "part_number": "90183181951",
+        "rank": 10,
+        "gsc_rank": null,
+        "supersession_unlock": false,
+        "maintenance_or_repair": false,
+        "fitment_models": 17,
+        "has_german_name": true
+      }
+    ]
+  },
+  "strategies": {
+    "de1": {
+      "targets": [
+        "EBAY_DE:DE"
+      ],
+      "compare_parts": 80,
+      "strategy": "formatted exact on EBAY_DE:DE (proven Wave 10X winner)"
+    },
+    "de1-de-name": {
+      "targets": [
+        "EBAY_DE:DE"
+      ],
+      "compare_parts": 60,
+      "strategy": "formatted exact on EBAY_DE:DE; German part-name fallback query only when initial pass is not ACCEPT"
+    }
+  },
+  "histories": {
+    "comparison_complete": true,
+    "processed_parts": 398,
+    "arms": {
+      "de1": {
+        "parts": 295,
+        "calls": 355,
+        "new_unique_parts": 40,
+        "active_offers": 44
+      },
+      "de1-de-name": {
+        "parts": 103,
+        "calls": 215,
+        "new_unique_parts": 23,
+        "active_offers": 28
+      }
+    }
+  }
+}

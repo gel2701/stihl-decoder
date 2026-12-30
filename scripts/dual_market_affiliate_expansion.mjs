@@ -49,6 +49,7 @@ import {
   NO_BUY_LINK_MARKET_ORDER,
   DEFAULT_COVERAGE_COOLDOWN_DAYS,
   buildNoBuyLinkQueryPlan,
+  buildNoBuyLinkDe1Plan,
   isCoverageFresh,
   isMaintenanceOrWearName,
   accumulateRoutePerformance,
@@ -1790,7 +1791,18 @@ async function main() {
       queueCursors[queueName] = cursor;
       let attemptedPart = false;
       let deActivated = false;
-      for (const market of NO_BUY_LINK_MARKET_ORDER) {
+      // Wave 10Y: the proven Wave 10X `de1` strategy is the primary route for a
+      // zero-buy part on its first visit: one exact formatted query on EBAY_DE
+      // (deliveryCountry DE). Later visits continue with the remaining planned
+      // spelling variants (DE first, then NL).
+      const firstVisitHistory = coverage.search_history?.[queueName]?.[pn] || null;
+      const de1Plan = buildNoBuyLinkDe1Plan({ partNumber: pn, history: firstVisitHistory });
+      const de1Primary = de1Plan.length > 0;
+      if (de1Primary) {
+        report.execution.no_buy_link_de1_primary_parts = (Number(report.execution.no_buy_link_de1_primary_parts) || 0) + 1;
+      }
+      const marketOrder = de1Primary ? ['DE'] : NO_BUY_LINK_MARKET_ORDER;
+      for (const market of marketOrder) {
         if (!canSpend(phaseEnd) || rateLimited) break;
         if (market === 'NL' && deActivated) break;
         const alreadyLinked = market === 'DE'
@@ -1798,7 +1810,9 @@ async function main() {
           : (nlPartsBefore.has(pn) || amazonNlConfirmedParts.has(pn) || productionNlParts.has(pn));
         if (alreadyLinked) continue;
         const history = coverage.search_history?.[queueName]?.[pn] || null;
-        const plan = buildNoBuyLinkQueryPlan({ partNumber: pn, meta: entry, market, history });
+        const plan = de1Primary && market === 'DE'
+          ? de1Plan
+          : buildNoBuyLinkQueryPlan({ partNumber: pn, meta: entry, market, history });
         if (!plan.length) continue;
         const client = market === 'DE' ? clientDe : clientNl;
         const marketplace = market === 'DE' ? 'EBAY_DE' : 'EBAY_NL';
