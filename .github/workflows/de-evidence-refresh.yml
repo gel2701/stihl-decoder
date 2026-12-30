@@ -73,6 +73,9 @@ jobs:
       EBAY_ENABLED: 'true'
       EBAY_CLIENT_ID: ${{ secrets.EBAY_CLIENT_ID }}
       EBAY_CLIENT_SECRET: ${{ secrets.EBAY_CLIENT_SECRET }}
+      EBAY_CALL_BUDGET_GUARD: 'on'
+      EBAY_CALL_BATCH_ID: de-evidence-refresh-${{ github.run_id }}
+      EBAY_CALL_AGENT: 'de-evidence-refresh'
       EBAY_EPN_CAMPAIGN_ID: ${{ secrets.EBAY_EPN_CAMPAIGN_ID }}
       DE_REFRESH_WINDOW_DAYS: ${{ github.event.inputs.window_days || '28' }}
       DE_REFRESH_MAX_API_CALLS: ${{ github.event.inputs.budget || '1800' }}
@@ -190,7 +193,7 @@ jobs:
           git config user.name 'STIHLDecoder evidence bot'
           git config user.email 'actions@users.noreply.github.com'
           git checkout -B "$branch"
-          git add data/affiliate/ebay_offers.json data/affiliate/de4c_refresh_report.json
+          git add data/affiliate/ebay_offers.json data/affiliate/ebay_call_budget_ledger.json data/affiliate/de4c_refresh_report.json
 
           # De run mag niets anders aanraken dan het Duitse bewijs en het rapport.
           staged=$(git diff --cached --name-only)

@@ -1,0 +1,384 @@
+{
+  "schema_version": "wave10z-amazon-four-parts-v1",
+  "generated_at": "2026-12-30T23:18:46.967Z",
+  "production_snapshot": {
+    "generated_at": "2026-12-30T22:46:39.794Z",
+    "buyable_parts": 9068
+  },
+  "targets": [
+    "41281400601",
+    "11480201205",
+    "11330201200",
+    "00883421006"
+  ],
+  "policy": {
+    "matching_policy_changed": false,
+    "local_delivery_rules_unchanged": true,
+    "creators_api_used": false,
+    "live_amazon_calls": 0,
+    "activation_performed": false,
+    "activation_owner": "Agent 1",
+    "existing_qa_correction_49505100301_preserved": true,
+    "qa_suspended_offers_total": 12,
+    "qa_suspended_49505100301_rows": 2
+  },
+  "sources_scanned": [
+    "output/wave10x/amazon/needs_evidence_items.json",
+    "data/affiliate/verified_amazon_registry.json",
+    "product-check evidence archive",
+    "search-hit capture archive",
+    "data/affiliate/amazon_qa_suspended_offers.json"
+  ],
+  "summary": {
+    "target_parts": 4,
+    "zero_buy_targets": 4,
+    "total_candidates_evaluated": 17,
+    "ready_candidates": 0,
+    "parts_with_new_ready_offer": 0,
+    "conclusion": "NO_NEW_READY_OFFER_FROM_EXISTING_SOURCES"
+  },
+  "parts": [
+    {
+      "part_number": "41281400601",
+      "catalog_part_name": "Stihl Muffler",
+      "catalog_part_name_de": "Auspuff",
+      "production_buyable": false,
+      "delivery_markets": [],
+      "marketplaces_in_production": [],
+      "candidate_count": 1,
+      "status_counts": {
+        "NEEDS_EVIDENCE": 1
+      },
+      "ready_candidates": 0,
+      "rows": [
+        {
+          "key": "41281400601|amazon.nl|B0H19FV4GJ",
+          "marketplace": "amazon.nl",
+          "asin": "B0H19FV4GJ",
+          "sources": [
+            "needs_evidence_queue",
+            "product_check_archive",
+            "search_hit_archive"
+          ],
+          "title": "4 STUKS Fit for FS400 450 480 Grasmaaier 4128-140-0601 Accessoires",
+          "brand": "LtRbMZ",
+          "package_quantity": null,
+          "status": "NEEDS_EVIDENCE",
+          "reasons": [
+            "PACKAGE_QUANTITY_MISMATCH: Product description indicates a multi-pack, but candidate package_quantity is 1."
+          ],
+          "offer_ready": false
+        }
+      ],
+      "conclusion": "NO_NEW_READY_OFFER"
+    },
+    {
+      "part_number": "11480201205",
+      "catalog_part_name": "Stihl 11480201205 Cylinder with piston � 39 mm",
+      "catalog_part_name_de": "Ersatzteil 1148 020 1205",
+      "production_buyable": false,
+      "delivery_markets": [],
+      "marketplaces_in_production": [],
+      "candidate_count": 1,
+      "status_counts": {
+        "NEEDS_EVIDENCE": 1
+      },
+      "ready_candidates": 0,
+      "rows": [
+        {
+          "key": "11480201205|amazon.de|B0HQ2RNC7S",
+          "marketplace": "amazon.de",
+          "asin": "B0HQ2RNC7S",
+          "sources": [
+            "needs_evidence_queue",
+            "product_check_archive"
+          ],
+          "title": "Passend for STIHL MS182 MS182C Zylinderkolbenringstift-Kit 39 mm",
+          "brand": "DHSCNOZ",
+          "package_quantity": null,
+          "status": "NEEDS_EVIDENCE",
+          "reasons": [
+            "TITLE_MISSING_PART_NUMBER"
+          ],
+          "offer_ready": false
+        }
+      ],
+      "conclusion": "NO_NEW_READY_OFFER"
+    },
+    {
+      "part_number": "11330201200",
+      "catalog_part_name": "Stihl Cylinder And Piston 44Mm",
+      "catalog_part_name_de": "Cylinder And Piston 44Mm",
+      "production_buyable": false,
+      "delivery_markets": [],
+      "marketplaces_in_production": [],
+      "candidate_count": 14,
+      "status_counts": {
+        "NEEDS_EVIDENCE": 14
+      },
+      "ready_candidates": 0,
+      "rows": [
+        {
+          "key": "11330201200|amazon.de|B0GG9Z6CBJ",
+          "marketplace": "amazon.de",
+          "asin": "B0GG9Z6CBJ",
+          "sources": [
+            "needs_evidence_queue",
+            "product_check_archive",
+            "search_hit_archive"
+          ],
+          "title": "Zylinderkolben-Kit für Stihl MS270 MS270C MS280 MS280C 1133 020 1200,1133 020 1201 : Amazon.de: Auto & motor",
+          "brand": null,
+          "package_quantity": null,
+          "status": "NEEDS_EVIDENCE",
+          "reasons": [
+            "AMBIGUOUS_MULTIPLE_PART_NUMBERS"
+          ],
+          "offer_ready": false
+        },
+        {
+          "key": "11330201200|amazon.nl|B0FHH2DQKB",
+          "marketplace": "amazon.nl",
+          "asin": "B0FHH2DQKB",
+          "sources": [
+            "search_hit_archive"
+          ],
+          "title": "Big Bore NiKasil Cilinder Zuiger Kit 46mm for Stihl MS270 MS270C Kettingzaag PN 1133 020 1203 1133 020 1200",
+          "brand": null,
+          "package_quantity": null,
+          "status": "NEEDS_EVIDENCE",
+          "reasons": [
+            "AMBIGUOUS_MULTIPLE_PART_NUMBERS"
+          ],
+          "offer_ready": false
+        },
+        {
+          "key": "11330201200|amazon.nl|B0CLLT1FGD",
+          "marketplace": "amazon.nl",
+          "asin": "B0CLLT1FGD",
+          "sources": [
+            "search_hit_archive"
+          ],
+          "title": "UNARAY Big Bore NiKasil Cilinder Zuiger Kit 46mm Fit for Stihl MS270 MS270C Kettingzaag PN 1133 020 1203 1133 020 1200",
+          "brand": null,
+          "package_quantity": null,
+          "status": "NEEDS_EVIDENCE",
+          "reasons": [
+            "AMBIGUOUS_MULTIPLE_PART_NUMBERS"
+          ],
+          "offer_ready": false
+        },
+        {
+          "key": "11330201200|amazon.nl|B0FG7Y1RYF",
+          "marketplace": "amazon.nl",
+          "asin": "B0FG7Y1RYF",
+          "sources": [
+            "search_hit_archive"
+          ],
+          "title": "Tuingereedschap Onderdelen Big Bore NiKasil Cilinder Zuiger Kit 46mm for Stihl MS270 MS270C Kettingzaag PN 1133 020 1203 1133 020 1200",
+          "brand": null,
+          "package_quantity": null,
+          "status": "NEEDS_EVIDENCE",
+          "reasons": [
+            "AMBIGUOUS_MULTIPLE_PART_NUMBERS"
+          ],
+          "offer_ready": false
+        },
+        {
+          "key": "11330201200|amazon.nl|B0F6L6XRH7",
+          "marketplace": "amazon.nl",
+          "asin": "B0F6L6XRH7",
+          "sources": [
+            "search_hit_archive"
+          ],
+          "title": "Reparatieonderdelen Big Bore NiKasil Cilinder Zuiger Kit 46mm for Stihl MS270 MS270C Kettingzaag PN 1133 020 1203 1133 020 1200",
+          "brand": null,
+          "package_quantity": null,
+          "status": "NEEDS_EVIDENCE",
+          "reasons": [
+            "AMBIGUOUS_MULTIPLE_PART_NUMBERS"
+          ],
+          "offer_ready": false
+        },
+        {
+          "key": "11330201200|amazon.nl|B0FG7K8LZ3",
+          "marketplace": "amazon.nl",
+          "asin": "B0FG7K8LZ3",
+          "sources": [
+            "search_hit_archive"
+          ],
+          "title": "Gereedschapsonderdelen Big Bore NiKasil Cilinder Zuiger Kit 46mm voor Stihl MS270 MS270C Kettingzaag PN 1133 020 1203 1133 020 1200",
+          "brand": null,
+          "package_quantity": null,
+          "status": "NEEDS_EVIDENCE",
+          "reasons": [
+            "AMBIGUOUS_MULTIPLE_PART_NUMBERS"
+          ],
+          "offer_ready": false
+        },
+        {
+          "key": "11330201200|amazon.nl|B0F5PJ71FY",
+          "marketplace": "amazon.nl",
+          "asin": "B0F5PJ71FY",
+          "sources": [
+            "search_hit_archive"
+          ],
+          "title": "Tuinonderdelen Big Bore NiKasil Cilinder Zuiger Kit 46mm voor Stihl MS270 MS270C Kettingzaag PN 1133 020 1203 1133 020 1200",
+          "brand": null,
+          "package_quantity": null,
+          "status": "NEEDS_EVIDENCE",
+          "reasons": [
+            "AMBIGUOUS_MULTIPLE_PART_NUMBERS"
+          ],
+          "offer_ready": false
+        },
+        {
+          "key": "11330201200|amazon.nl|B0BTVZK5WK",
+          "marketplace": "amazon.nl",
+          "asin": "B0BTVZK5WK",
+          "sources": [
+            "search_hit_archive"
+          ],
+          "title": "Grote Boring NiKasil Cilinder Zuiger Kit 46mm Compatibel Met Stihl MS270 MS270C Kettingzaag PN 1133 020 1203 1133 020 1200",
+          "brand": null,
+          "package_quantity": null,
+          "status": "NEEDS_EVIDENCE",
+          "reasons": [
+            "AMBIGUOUS_MULTIPLE_PART_NUMBERS"
+          ],
+          "offer_ready": false
+        },
+        {
+          "key": "11330201200|amazon.nl|B0C1H6MR72",
+          "marketplace": "amazon.nl",
+          "asin": "B0C1H6MR72",
+          "sources": [
+            "search_hit_archive"
+          ],
+          "title": "Cilinder Zuiger Kit 46mm for Stihl MS270 MS270C Kettingzaag PN 1133 020 1203 1133 020 1200",
+          "brand": null,
+          "package_quantity": null,
+          "status": "NEEDS_EVIDENCE",
+          "reasons": [
+            "AMBIGUOUS_MULTIPLE_PART_NUMBERS"
+          ],
+          "offer_ready": false
+        },
+        {
+          "key": "11330201200|amazon.de|B0BL2N6L3G",
+          "marketplace": "amazon.de",
+          "asin": "B0BL2N6L3G",
+          "sources": [
+            "search_hit_archive"
+          ],
+          "title": "Realman 1133-020-1200 1133-020-1203 46 mm große Bohrung Nikasil Zylinderkolbenring Montage Umbausatz für Stihl Kettensäge MS270 MS270 C",
+          "brand": null,
+          "package_quantity": null,
+          "status": "NEEDS_EVIDENCE",
+          "reasons": [
+            "AMBIGUOUS_MULTIPLE_PART_NUMBERS"
+          ],
+          "offer_ready": false
+        },
+        {
+          "key": "11330201200|amazon.de|B0FHH2DQKB",
+          "marketplace": "amazon.de",
+          "asin": "B0FHH2DQKB",
+          "sources": [
+            "search_hit_archive"
+          ],
+          "title": "Big Bore NiKasil Zylinderkolbensatz 46 mm for Stihl MS270 MS270C Kettensäge PN 1133 020 1203 1133 020 1200",
+          "brand": null,
+          "package_quantity": null,
+          "status": "NEEDS_EVIDENCE",
+          "reasons": [
+            "AMBIGUOUS_MULTIPLE_PART_NUMBERS"
+          ],
+          "offer_ready": false
+        },
+        {
+          "key": "11330201200|amazon.de|B0FG7Y1RYF",
+          "marketplace": "amazon.de",
+          "asin": "B0FG7Y1RYF",
+          "sources": [
+            "search_hit_archive"
+          ],
+          "title": "Gartengeräte Ersatzteile Big Bore NiKasil Zylinderkolbensatz 46 mm for Stihl MS270 MS270C Kettensäge PN 1133 020 1203 1133 020 1200",
+          "brand": null,
+          "package_quantity": null,
+          "status": "NEEDS_EVIDENCE",
+          "reasons": [
+            "AMBIGUOUS_MULTIPLE_PART_NUMBERS"
+          ],
+          "offer_ready": false
+        },
+        {
+          "key": "11330201200|amazon.de|B0C1H6MR72",
+          "marketplace": "amazon.de",
+          "asin": "B0C1H6MR72",
+          "sources": [
+            "search_hit_archive"
+          ],
+          "title": "Zylinderkolbensatz 46 mm for Stihl MS270 MS270C Kettensäge PN 1133 020 1203 1133 020 1200",
+          "brand": null,
+          "package_quantity": null,
+          "status": "NEEDS_EVIDENCE",
+          "reasons": [
+            "AMBIGUOUS_MULTIPLE_PART_NUMBERS"
+          ],
+          "offer_ready": false
+        },
+        {
+          "key": "11330201200|amazon.de|B0FG7K8LZ3",
+          "marketplace": "amazon.de",
+          "asin": "B0FG7K8LZ3",
+          "sources": [
+            "search_hit_archive"
+          ],
+          "title": "Werkzeugteile Big Bore NiKasil Zylinderkolbensatz 46mm für Stihl MS270 MS270C Kettensäge PN 1133 020 1203 1133 020 1200",
+          "brand": null,
+          "package_quantity": null,
+          "status": "NEEDS_EVIDENCE",
+          "reasons": [
+            "AMBIGUOUS_MULTIPLE_PART_NUMBERS"
+          ],
+          "offer_ready": false
+        }
+      ],
+      "conclusion": "NO_NEW_READY_OFFER"
+    },
+    {
+      "part_number": "00883421006",
+      "catalog_part_name": "Stihl Function Ergo Trousers (Waist 38\"- 42\") - Design A",
+      "catalog_part_name_de": "Function Ergo Trousers (Waist 38\"- 42\") - Design A",
+      "production_buyable": false,
+      "delivery_markets": [],
+      "marketplaces_in_production": [],
+      "candidate_count": 1,
+      "status_counts": {
+        "NEEDS_EVIDENCE": 1
+      },
+      "ready_candidates": 0,
+      "rows": [
+        {
+          "key": "00883421006|amazon.nl|B07VXGL2GJ",
+          "marketplace": "amazon.nl",
+          "asin": "B07VXGL2GJ",
+          "sources": [
+            "needs_evidence_queue",
+            "product_check_archive"
+          ],
+          "title": "Stihl Werkbroek Function Ergo (nieuw model 2019)",
+          "brand": "Stihl",
+          "package_quantity": null,
+          "status": "NEEDS_EVIDENCE",
+          "reasons": [
+            "TITLE_MISSING_PART_NUMBER"
+          ],
+          "offer_ready": false
+        }
+      ],
+      "conclusion": "NO_NEW_READY_OFFER"
+    }
+  ]
+}

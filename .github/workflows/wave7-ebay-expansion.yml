@@ -55,6 +55,9 @@ jobs:
       EBAY_ENABLED: 'true'
       EBAY_CLIENT_ID: ${{ secrets.EBAY_CLIENT_ID }}
       EBAY_CLIENT_SECRET: ${{ secrets.EBAY_CLIENT_SECRET }}
+      EBAY_CALL_BUDGET_GUARD: 'on'
+      EBAY_CALL_BATCH_ID: wave7-${{ github.run_id }}
+      EBAY_CALL_AGENT: 'wave7-ebay-expansion'
       EBAY_EPN_CAMPAIGN_ID: ${{ secrets.EBAY_EPN_CAMPAIGN_ID }}
       NODE_OPTIONS: '--max-old-space-size=3072'
 
@@ -140,7 +143,7 @@ jobs:
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
             git checkout -b "$BRANCH"
-            git add data/affiliate/ebay_offers.json data/affiliate/ebay_shipping_evidence.json output/phase109f/ output/wave7/
+            git add data/affiliate/ebay_offers.json data/affiliate/ebay_shipping_evidence.json data/affiliate/ebay_call_budget_ledger.json output/phase109f/ output/wave7/
             git commit -m "feat(wave7): geautoriseerde live eBay-uitbreiding & verzendbewijs (run #${GITHUB_RUN_NUMBER})"
             git push -u origin "$BRANCH"
             gh pr create \

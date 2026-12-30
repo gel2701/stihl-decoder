@@ -83,6 +83,9 @@ jobs:
       EBAY_ENABLED: 'true'
       EBAY_CLIENT_ID: ${{ secrets.EBAY_CLIENT_ID }}
       EBAY_CLIENT_SECRET: ${{ secrets.EBAY_CLIENT_SECRET }}
+      EBAY_CALL_BUDGET_GUARD: 'on'
+      EBAY_CALL_BATCH_ID: daily-${{ github.run_id }}
+      EBAY_CALL_AGENT: 'Agent-1-daily-run'
       EBAY_EPN_CAMPAIGN_ID: ${{ secrets.EBAY_EPN_CAMPAIGN_ID }}
       NODE_OPTIONS: '--max-old-space-size=3072'
 

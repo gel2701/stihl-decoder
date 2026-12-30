@@ -55,6 +55,9 @@ jobs:
       EBAY_ENABLED: 'true'
       EBAY_CLIENT_ID: ${{ secrets.EBAY_CLIENT_ID }}
       EBAY_CLIENT_SECRET: ${{ secrets.EBAY_CLIENT_SECRET }}
+      EBAY_CALL_BUDGET_GUARD: 'on'
+      EBAY_CALL_BATCH_ID: growth109g-${{ github.run_id }}
+      EBAY_CALL_AGENT: 'affiliate-growth-109g'
       EBAY_EPN_CAMPAIGN_ID: ${{ secrets.EBAY_EPN_CAMPAIGN_ID }}
       GROWTH_MAX_BATCHES: ${{ github.event.inputs.max_batches || '2' }}
       GROWTH_MAX_CALLS: ${{ github.event.inputs.max_calls || '500' }}
@@ -140,7 +143,7 @@ jobs:
           git config user.name 'STIHLDecoder growth bot'
           git config user.email 'actions@users.noreply.github.com'
           git checkout -B "$branch"
-          git add data/affiliate/ebay_offers.json data/affiliate/ebay_evidence_registry.json data/affiliate/ebay_shipping_evidence.json output/phase109g
+          git add data/affiliate/ebay_offers.json data/affiliate/ebay_evidence_registry.json data/affiliate/ebay_shipping_evidence.json data/affiliate/ebay_call_budget_ledger.json output/phase109g
 
           staged=$(git diff --cached --name-only)
           unexpected=$(printf '%s\n' "$staged" | grep -vE '^(data/affiliate/(ebay_offers|ebay_evidence_registry|ebay_shipping_evidence)\.json|output/phase109g/)' || true)

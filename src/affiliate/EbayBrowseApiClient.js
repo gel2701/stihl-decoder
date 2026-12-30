@@ -210,6 +210,11 @@ export class EbayBrowseApiClient {
     // a locally rejected request; only these counters match eBay's quota.
     this.httpRequests = { total: 0, search: 0, get_item: 0, get_items: 0, oauth: 0, rate_limit: 0 };
     this.cacheHits = { search: 0, get_item: 0 };
+    // Wave 10Z: opt-in central quota guard. Existing callers stay unchanged
+    // unless they pass a guard instance or enable EBAY_CALL_BUDGET_GUARD=on.
+    this.budgetGuard = options.budgetGuard && typeof options.budgetGuard === 'object' ? options.budgetGuard : null;
+    this.budgetGuardDisabled = options.budgetGuard === false;
+    this._lazyBudgetGuard = undefined;
   }
 
   isConfigured() {
@@ -227,6 +232,61 @@ export class EbayBrowseApiClient {
     if (!this.hasAffiliateConfig()) missing.push('EBAY_EPN_CAMPAIGN_ID');
     if (!this.fetchFn) missing.push('fetch');
     return { enabled: process.env.EBAY_ENABLED === 'true', ready: this.isConfigured() && this.hasAffiliateConfig(), missing };
+  }
+
+  async resolveBudgetGuard() {
+    if (this.budgetGuard) return this.budgetGuard;
+    if (this.budgetGuardDisabled) return null;
+    if (this._lazyBudgetGuard !== undefined) return this._lazyBudgetGuard;
+    if (process.env.EBAY_CALL_BUDGET_GUARD !== 'on') {
+      this.budgetGuardDisabled = true;
+      this._lazyBudgetGuard = null;
+      return null;
+    }
+    const { EbayCallBudgetGuard } = await import('./EbayCallBudgetGuard.js');
+    const batchId = process.env.EBAY_CALL_BATCH_ID || (process.env.GITHUB_RUN_ID ? `gh-run-${process.env.GITHUB_RUN_ID}` : null);
+    this._lazyBudgetGuard = new EbayCallBudgetGuard({
+      batchId,
+      clientId: this.clientId,
+      workflow: process.env.GITHUB_WORKFLOW || null,
+      agent: process.env.EBAY_CALL_AGENT || null,
+      quotaProvider: async () => this.getRateLimitQuota()
+    });
+    return this._lazyBudgetGuard;
+  }
+
+  /**
+   * Wave 10Z: called immediately before every Browse HTTP request, including
+   * retries. Returns null when allowed, or a failure descriptor when blocked.
+   */
+  async beforeGuardedBrowseCall(kind, meta = {}) {
+    const guard = await this.resolveBudgetGuard();
+    if (!guard) return null;
+    const decision = await guard.beforeBrowseCall({ kind, ...meta });
+    if (decision.allowed) return null;
+    return {
+      error: `eBay quota guard blocked ${kind}: ${decision.reason}`,
+      extra: {
+        quota_guard_blocked: true,
+        quota_guard_reason: decision.reason,
+        quota_guard: decision
+      }
+    };
+  }
+
+  async afterGuardedBrowseCall(kind, response, error = null) {
+    const guard = await this.resolveBudgetGuard();
+    if (!guard) return;
+    try {
+      await guard.afterBrowseCall({
+        kind,
+        http_status: Number(response?.status) || null,
+        rate_limit: response ? readRateLimitHeaders(response) : null,
+        error: error ? String(error.message || error) : null
+      });
+    } catch {
+      // Guard telemetry must never crash the transport.
+    }
   }
 
   buildAffiliateUrl(itemAffiliateWebUrl) {
@@ -394,6 +454,8 @@ export class EbayBrowseApiClient {
         url.searchParams.set('filter', filter);
         url.searchParams.set('limit', String(Math.max(1, Math.min(200, Number(searchParams.limit) || 10))));
         this.lastQueryAt = Date.now();
+        const guardBlock = await this.beforeGuardedBrowseCall('search', { query, marketplace: marketplaceId });
+        if (guardBlock) return fail(guardBlock.error, guardBlock.extra);
         this.countHttp('search');
         const response = await this.fetchFn(url.toString(), {
           headers: {
@@ -402,6 +464,7 @@ export class EbayBrowseApiClient {
             'X-EBAY-C-ENDUSERCTX': endUserContext
           }
         });
+        await this.afterGuardedBrowseCall('search', response);
         if (!response.ok) return fail(`eBay Browse API returned HTTP ${response.status}`, { rate_limit: readRateLimitHeaders(response) });
         const body = await response.json();
         answeredQueries.push(query);
@@ -537,6 +600,19 @@ export class EbayBrowseApiClient {
         url.searchParams.set('sort', String(params.sort));
       }
       this.lastQueryAt = Date.now();
+      const guardBlock = await this.beforeGuardedBrowseCall('search', { query, marketplace: marketplaceId, part_number: params.partNumber ?? null });
+      if (guardBlock) {
+        return fail(guardBlock.error, {
+          filter,
+          query,
+          marketplace: marketplaceId,
+          http_status: null,
+          end_user_context: endUserContext,
+          rate_limit: null,
+          rate_limited: false,
+          ...guardBlock.extra
+        });
+      }
       this.countHttp('search');
       const response = await this.fetchFn(url.toString(), {
         headers: {
@@ -545,6 +621,7 @@ export class EbayBrowseApiClient {
           'X-EBAY-C-ENDUSERCTX': endUserContext
         }
       });
+      await this.afterGuardedBrowseCall('search', response);
       const rateLimit = response.ok ? null : readRateLimitHeaders(response);
       if (!response.ok) {
         return fail(`eBay Browse API returned HTTP ${response.status}`, {
@@ -692,6 +769,8 @@ export class EbayBrowseApiClient {
         url.searchParams.set('sort', String(params.sort));
       }
       this.lastQueryAt = Date.now();
+      const guardBlock = await this.beforeGuardedBrowseCall('search', { query, marketplace: marketplaceId });
+      if (guardBlock) return fail(guardBlock.error, { ...guardBlock.extra, http_status: null, rate_limited: false });
       this.countHttp('search');
       const response = await this.fetchFn(url.toString(), {
         headers: {
@@ -700,6 +779,7 @@ export class EbayBrowseApiClient {
           'X-EBAY-C-ENDUSERCTX': endUserContext
         }
       });
+      await this.afterGuardedBrowseCall('search', response);
       if (!response.ok) {
         const ebayError = await readEbayErrorPayload(response);
         return fail(`eBay Browse API returned HTTP ${response.status}`, {
@@ -806,6 +886,8 @@ export class EbayBrowseApiClient {
     try {
       const url = new URL(`${this.itemDetailEndpoint}/${encodeURIComponent(itemId)}`);
       if (options.fieldgroupsProduct !== false) url.searchParams.set('fieldgroups', 'PRODUCT');
+      const guardBlock = await this.beforeGuardedBrowseCall('get_item', { item_id: itemId, marketplace: marketplaceId });
+      if (guardBlock) return fail(guardBlock.error, { http_status: null, ...guardBlock.extra });
       this.countHttp('get_item');
       const response = await this.fetchFn(url.toString(), {
         headers: {
@@ -814,6 +896,7 @@ export class EbayBrowseApiClient {
           'X-EBAY-C-ENDUSERCTX': this.buildEndUserContext(deliveryCountry)
         }
       });
+      await this.afterGuardedBrowseCall('get_item', response);
       if (!response.ok) return fail(`eBay getItem returned HTTP ${response.status}`, { http_status: response.status, rate_limit: readRateLimitHeaders(response) });
       const body = await response.json();
       if (!body || body.errors || !body.itemId) return fail('eBay getItem returned no item.');
@@ -904,6 +987,8 @@ export class EbayBrowseApiClient {
       if (Number(options.quantityForShippingEstimate) > 0) {
         url.searchParams.set('quantity_for_shipping_estimate', String(Math.floor(Number(options.quantityForShippingEstimate))));
       }
+      const guardBlock = await this.beforeGuardedBrowseCall('get_items', { item_count: ids.length, marketplace: marketplaceId });
+      if (guardBlock) return fail(guardBlock.error, { http_status: null, ...guardBlock.extra });
       this.countHttp('get_items');
       const response = await this.fetchFn(url.toString(), {
         headers: {
@@ -914,6 +999,7 @@ export class EbayBrowseApiClient {
           'X-EBAY-C-ENDUSERCTX': this.buildEndUserContext('NL')
         }
       });
+      await this.afterGuardedBrowseCall('get_items', response);
       const httpStatus = Number(response.status) || null;
       if (!response.ok) {
         const ebayError = await readEbayErrorPayload(response);
