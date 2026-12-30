@@ -1,6 +1,6 @@
 # Wave 10Z — 50% Milestone & Commercial Priority
 
-**Stand:** 2026-12-30 23:20Z · **Productie (nul- en eindmeting):** `9.068` uniek koopbaar (49,07%), commit `7c974b40` · **Status:** quotumbeveiliging hersteld en getest; 50%-mijlpaal **niet bereikt in dit venster** doordat het gedeelde eBay `buy.browse`-quotum bij aanvang al 5.000/5.000 verbruikt was (reset `2026-12-31T08:00:00Z`) · **Geen Codex Review.**
+**Stand:** 2026-12-30 23:35Z · **Productie:** `865d064b5b847ad6ff44b94c1d07035ba9c8c2f9` (PR #582, squash, live 23:34:04Z; CI 10/10 groen) · **Productie (nul- en eindmeting):** `9.068` uniek koopbaar (49,07%), ongewijzigd · **Status:** quotumbeveiliging hersteld en getest; 50%-mijlpaal **niet bereikt in dit venster** doordat het gedeelde eBay `buy.browse`-quotum bij aanvang al 5.000/5.000 verbruikt was (reset `2026-12-31T08:00:00Z`) · **Docs/report-PR:** op branch `wave10z-report` · **Geen Codex Review.**
 
 ## 1. Samenvatting
 
@@ -120,9 +120,9 @@ Bron: `output/wave10x/amazon/needs_evidence_items.json`, `data/affiliate/verifie
 | Offline herstel | **0** nieuwe aanbiedingen (4.807 checkpoints + registry/offerstore) |
 | Nieuwe actieve batch / dagrun-omzeiling | **geen**: 0 Browse-calls; preflight geblokkeerd door guard; dagrun 30-12 ongewijzigd (0 calls, run `52718823431`) |
 
-**Productievalidatie (23:19:53Z, vóór deploy):** `/api/version` commit `7c974b409ce5905d5dcfca4639787a8f7274a926`, environment `production`, database connected/persistent, schema 4; `buyable-parts.json` 9.068 uniek / 24.903 ACTIVE; `baseline_lost: []`; GSC-top-500 zonder kooplink 296.
+**Productievalidatie na deploy (23:34:08Z):** `/api/version` commit `865d064b5b847ad6ff44b94c1d07035ba9c8c2f9`, environment `production`, database connected/persistent, `analytics_schema_ready: true`, schema 4, `deployed_at: 2026-12-30T23:34:04.097Z`; homepage HTTP 200; `buyable-parts.json` 9.068 uniek / 24.903 ACTIVE (eBay 16.523, Amazon 8.380, overlay 4.934, registry 3.579), NL 7.796, DE 5.956, beide 4.684; `baseline_lost: []`; `49505100301` en `11484007100` niet koopbaar; GSC-top-500 zonder kooplink 296 (204 met kooplink). Vóór deploy (23:19:53Z) was dezelfde stand gemeten op commit `7c974b40`.
 
-**Checks en release:** `tests/wave10z_quota_security.test.js` 11/11, `tests/wave10k_quota_guard.test.js` groen, `tests/wave10y_road_to_50.test.js` groen, `npm run test:gate` 7/7 groen, `node --check` en `git diff --check` schoon. PR, CI 10/10, squash-merge, Render-deploy en productievalidatie worden na afronding in de coördinatie-update vastgelegd (geen Codex Review aangevraagd).
+**Checks en release:** `tests/wave10z_quota_security.test.js` 11/11, `tests/wave10k_quota_guard.test.js` groen, `tests/wave10y_road_to_50.test.js` groen, `npm run test:gate` 7/7 groen, `node --check` en `git diff --check` schoon. PR #582: head `91656a2d59f4ddeb5c571c6570c58ee1e2066741`, CI run `52861523236` **10/10 groen** (`quality-gate`, 6× `node-contract-shard`, `node-contract-tests`, `trust-audit`, `browser-e2e`), squash-merge `865d064b5b847ad6ff44b94c1d07035ba9c8c2f9`, Render-deploy live `2026-12-30T23:34:04.097Z`, productiegegevens opgehaald 23:34:08Z. Geen Codex Review aangevraagd.
 
 ## 8. Volgende stappen en mijlpaal 10.000
 
@@ -134,10 +134,10 @@ Bron: `output/wave10x/amazon/needs_evidence_items.json`, `data/affiliate/verifie
 ## 9. Bewijsbestanden
 
 - `output/wave10z/prod/buyable_before.json`, `version_before.json`, `buyable_after.json`, `version_after.json`, `wave10z_production_summary.json`
-- `output/wave10z/ebay/offline_reassessment.json`, `offline_reassess.log`, `checkpoint_inventory.json`, `offline_registry_overlap.json`, `registry_cross_eval.json`
-- `output/wave10z/ebay/acquisition_plan.json`, `plan_only.log`, `preflight.json`, `preflight_only.log`, `quota_before_live.json`
+- `output/wave10z/ebay/offline_reassessment.json`, `checkpoint_inventory.json`, `offline_registry_overlap.json`, `registry_cross_eval.json`
+- `output/wave10z/ebay/acquisition_plan.json`, `preflight.json`, `quota_before_live.json` (lokale logbestanden `plan_only.log`/`preflight_only.log` zijn niet gecommit)
 - `data/affiliate/ebay_call_budget_ledger.json`
-- `output/wave10z/amazon/four_parts.json`, `four_parts.log`
+- `output/wave10z/amazon/four_parts.json`
 - `src/affiliate/EbayCallBudgetGuard.js`, `src/affiliate/EbayBrowseApiClient.js`, `scripts/dual_market_affiliate_expansion.mjs`, `scripts/wave10z_ebay_acquisition.mjs`, `scripts/wave10z_offline_reassess.mjs`, `scripts/wave10z_amazon_four_parts.mjs`
 - `tests/wave10z_quota_security.test.js`, `tests/run_current_production_tests.js`
 - `.github/workflows/{dual-market-expansion,affiliate-growth-109g,de-evidence-refresh,wave7-ebay-expansion,wave8j-cloud-knowledge-activation}.yml`
