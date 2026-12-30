@@ -1,0 +1,70 @@
+{
+  "schema_version": "wave10y-production-summary-v1",
+  "measured_at": "2026-12-30T04:38:52.984Z",
+  "version": {
+    "commit": "fc3919f20e59dc2d7fe08ee336f6687ec769173b",
+    "deployed_at": "2026-12-30T04:38:52.947Z",
+    "environment": "production",
+    "database": {
+      "connected": true,
+      "persistent": true,
+      "path_type": "persistent_disk",
+      "analytics_schema_ready": true,
+      "schema_version": 4,
+      "last_error": null
+    }
+  },
+  "before": {
+    "generatedAt": "2026-12-30T03:59:06.847Z",
+    "unique": 8812,
+    "nl": 7777,
+    "de": 5700,
+    "both": 4665,
+    "nl_only": 3112,
+    "de_only": 1035,
+    "active_total": 24613,
+    "amazon": 8382,
+    "ebay": 16231,
+    "overlay": 4936,
+    "registry": 3579,
+    "zero_buy": 9668,
+    "coverage_pct": 47.68,
+    "gap_to_50": 428
+  },
+  "after": {
+    "generatedAt": "2026-12-30T04:38:52.819Z",
+    "unique": 9068,
+    "nl": 7796,
+    "de": 5956,
+    "both": 4684,
+    "nl_only": 3112,
+    "de_only": 1272,
+    "active_total": 24903,
+    "amazon": 8380,
+    "ebay": 16523,
+    "overlay": 4934,
+    "registry": 3579,
+    "zero_buy": 9412,
+    "coverage_pct": 49.07,
+    "gap_to_50": 172
+  },
+  "delta": {
+    "unique": 256,
+    "nl": 19,
+    "de": 256,
+    "both": 19,
+    "active_total": 290,
+    "amazon": -2,
+    "ebay": 292,
+    "overlay": -2
+  },
+  "baseline_parts_lost": [
+    "49505100301"
+  ],
+  "nilfisk_49505100301_removed": true,
+  "new_parts_from_ebay_import": 257,
+  "imported_parts_present_in_production": 257,
+  "imported_parts_missing_in_production": [],
+  "gained_parts_count": 257,
+  "gsc_priority_top500_without_buy_link": 296
+}
