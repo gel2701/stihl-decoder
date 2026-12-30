@@ -1,0 +1,74 @@
+{
+  "schema_version": "wave10z-ebay-preflight-v1",
+  "generated_at": "2026-12-30T23:17:13.393Z",
+  "out_dir": "output/wave10z/ebay",
+  "quota_before": {
+    "measured_at": "2026-12-30T23:17:12.705Z",
+    "remaining": 0,
+    "limit": 5000,
+    "count": 5000,
+    "reset": "2026-12-31T08:00:00.000Z",
+    "blocked": true
+  },
+  "window_start_utc": "2026-12-30T08:00:00.000Z",
+  "batch_id": "wave10z-2026-12-31T08:00:00.000Z",
+  "coordination": {
+    "allowed": true,
+    "reason": "DAILY_RUN_COMPLETED_IN_WINDOW",
+    "daily_run": {
+      "run_id": "52718823431",
+      "outcome": "COMMERCIAL_RUN_COMPLETED_NO_NEW_OFFERS",
+      "recorded_at": "2026-12-30T09:13:56.104Z",
+      "live_api_calls": 0
+    },
+    "failures": {
+      "classification": "NONE",
+      "record": null,
+      "records": [],
+      "counts": {
+        "before_api": 0,
+        "unknown_api": 0,
+        "after_api": 0
+      }
+    }
+  },
+  "guard_start": {
+    "allowed": false,
+    "reason": "QUOTA_RECONCILIATION_MISMATCH_UNACCOUNTED_USAGE",
+    "batch_id": "wave10z-2026-12-31T08:00:00.000Z",
+    "resource": "buy.browse",
+    "kind": null,
+    "window_reset_utc": "2026-12-31T08:00:00.000Z",
+    "window_start_utc": "2026-12-30T08:00:00.000Z",
+    "batch_calls": 0,
+    "batch_limit": 1400,
+    "batch_remaining": 1400,
+    "window_calls_for_resource": 0,
+    "window_usable_for_resource": 4600,
+    "official_remaining": 0,
+    "official_limit": 5000,
+    "official_count": 5000,
+    "official_reset": "2026-12-31T08:00:00.000Z",
+    "safety_reserve": 400,
+    "details": {
+      "resource": "buy.browse",
+      "trigger": "wave10z_preflight",
+      "measured_at": "2026-12-30T23:17:13.392Z",
+      "official_used": 5000,
+      "official_remaining": 0,
+      "official_limit": 5000,
+      "local_ledger_used": 0,
+      "difference": 5000,
+      "tolerance": 3,
+      "ok": false
+    }
+  },
+  "call_budget": 0,
+  "blocked": true,
+  "blocked_reason": "QUOTA_GUARD_BLOCKED:QUOTA_RECONCILIATION_MISMATCH_UNACCOUNTED_USAGE",
+  "ranking_tiers": {
+    "gsc_zero_buy": 296,
+    "fresh_fitment": 4598,
+    "unproven_de1_fitment": 2614
+  }
+}

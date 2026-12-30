@@ -34,6 +34,10 @@ import {
   DE_REFERENCE_ZIP
 } from '../src/affiliate/EbayBrowseApiClient.js';
 import {
+  EbayCallBudgetGuard,
+  getCallBudgetLedgerPath
+} from '../src/affiliate/EbayCallBudgetGuard.js';
+import {
   ebayOfferKey,
   loadEbayOfferStore,
   saveEbayOfferStore
@@ -857,11 +861,47 @@ async function main() {
     max_batch_cap: MAX_BATCH_BUDGET_CALLS,
     quota_unknown_fallback_used: false
   };
-  const effectiveBudget = remainingKnown ? budgetPlan.total_budget : 0;
+  // Wave 10Z: the central durable call guard is the final authority before
+  // every Browse call (including retries). A restart or a second workflow
+  // cannot reset the batch budget or spend into the 400-call reserve.
+  const budgetGuard = new EbayCallBudgetGuard({
+    ledgerPath: getCallBudgetLedgerPath(),
+    batchId: process.env.EBAY_CALL_BATCH_ID || (report.execution.run_id ? `daily-${report.execution.run_id}` : null),
+    clientId: clientDe.clientId,
+    workflow: process.env.GITHUB_WORKFLOW || 'dual-market-expansion',
+    agent: process.env.EBAY_CALL_AGENT || 'Agent-1-daily-run',
+    isDailyRun: true,
+    safetyReserve: quotaReserve,
+    maxBatchBudget: MAX_BATCH_BUDGET_CALLS,
+    batchMetadata: { window_start_utc: quotaBefore?.search_quota?.reset ? new Date(Date.parse(quotaBefore.search_quota.reset) - 24 * 3600 * 1000).toISOString() : null }
+  });
+  const guardStart = await budgetGuard.reconcileQuota(quotaBefore, { trigger: 'daily_preflight' });
+  clientDe.budgetGuard = budgetGuard;
+  clientNl.budgetGuard = budgetGuard;
+  let effectiveBudget = remainingKnown ? budgetPlan.total_budget : 0;
+  if (guardStart.allowed !== true) {
+    report.execution.budget_blocked_reason = guardStart.reason || 'QUOTA_GUARD_BLOCKED';
+    if (/RECONCILIATION|QUOTA_UNKNOWN|WINDOW_RESET/.test(guardStart.reason || '')) {
+      report.execution.quota_reconciliation_mismatch = true;
+    }
+    effectiveBudget = 0;
+  } else {
+    const guardBatchRemaining = Number.isFinite(Number(guardStart.batch_remaining)) ? Number(guardStart.batch_remaining) : effectiveBudget;
+    const guardWindowRemaining = Number.isFinite(Number(guardStart.window_usable_for_resource)) ? Number(guardStart.window_usable_for_resource) : effectiveBudget;
+    effectiveBudget = Math.min(effectiveBudget, guardBatchRemaining, guardWindowRemaining);
+    if (effectiveBudget <= 0 && !report.execution.budget_blocked_reason) {
+      report.execution.budget_blocked_reason = guardStart.reason || budgetPlan.status;
+    }
+  }
   report.execution.effective_budget_calls = effectiveBudget;
-  if (!remainingKnown) {
+  report.execution.budget_guard = {
+    ledger_path: getCallBudgetLedgerPath(),
+    batch_id: budgetGuard.batchId,
+    start: guardStart
+  };
+  if (!remainingKnown && !report.execution.budget_blocked_reason) {
     report.execution.budget_blocked_reason = 'QUOTA_UNKNOWN';
-  } else if (effectiveBudget <= 0) {
+  } else if (effectiveBudget <= 0 && !report.execution.budget_blocked_reason) {
     report.execution.budget_blocked_reason = budgetPlan.status;
   }
 
@@ -880,6 +920,45 @@ async function main() {
 
   const amazonAnyParts = new Set([...amazonNlConfirmedParts, ...amazonDeConfirmedParts]);
   const anyPartsBefore = new Set([...nlPartsBefore, ...dePartsBefore, ...amazonAnyParts]);
+  // Wave 10Z: a separate measured yield for GSC top-500 priority parts. This
+  // never changes queue order or gating; it attributes live calls and new buy
+  // links to the GSC priority cohort for the daily report.
+  const gscPriorityDoc = readJsonSafe(path.join(ROOT_DIR, 'output/phase119/gsc_priority.json'), {});
+  const gscTop500Set = new Set(
+    (Array.isArray(gscPriorityDoc?.candidates) ? gscPriorityDoc.candidates : [])
+      .map(entry => PartNormalizer.normalizePartNumber(entry?.part_number) || String(entry?.part_number || '').trim())
+      .filter(Boolean)
+  );
+  const gscPartBuyable = pn => (
+    nlPartsBefore.has(pn) || dePartsBefore.has(pn)
+    || amazonNlConfirmedParts.has(pn) || amazonDeConfirmedParts.has(pn)
+    || productionNlParts.has(pn) || productionDeParts.has(pn)
+  );
+  const gscWithoutBuyLinkBefore = new Set([...gscTop500Set].filter(pn => !gscPartBuyable(pn)));
+  const gscTrackedParts = new Set();
+  const gscYield = {
+    ranking_source: 'output/phase119/gsc_priority.json',
+    top500_parts: gscTop500Set.size,
+    without_buy_link_before: gscWithoutBuyLinkBefore.size,
+    without_buy_link_after: null,
+    attempted_parts: 0,
+    calls_attributed: 0,
+    new_buyable_parts: [],
+    new_buyable_parts_count: 0,
+    calls_per_new_buyable_part: null,
+    new_buyable_parts_per_call: null,
+    attribution_note: 'Calls are attributed to GSC top-500 parts by queue-phase spend delta; seller sweeps are not part-attributed.'
+  };
+  const gscTrackPart = (pn, spendBefore) => {
+    if (!gscTop500Set.has(pn)) return;
+    const delta = Math.max(0, currentSpend() - spendBefore);
+    if (delta <= 0) return;
+    gscYield.calls_attributed += delta;
+    if (!gscTrackedParts.has(pn)) {
+      gscTrackedParts.add(pn);
+      gscYield.attempted_parts += 1;
+    }
+  };
   // Wave 10H: baseline weights are only the prior. Measured route performance
   // from earlier runs shifts the budget toward routes that actually create new
   // NL/DE buy links, with a floor so every route stays explorable.
@@ -1161,7 +1240,7 @@ async function main() {
       report.execution.api_calls += 1;
       report.execution.seller_sweeps += 1;
       if (!res.success) {
-        if (res.rate_limited) rateLimited = true;
+        if (res.rate_limited) rateLimited = true; if (res.quota_guard_blocked) { rateLimited = true; report.execution.budget_blocked_reason = report.execution.budget_blocked_reason || res.quota_guard_reason || 'QUOTA_GUARD_BLOCKED'; }
         break;
       }
 
@@ -1293,7 +1372,7 @@ async function main() {
     report.execution.api_calls += 1;
     report.execution.part_queries += 1;
     if (!res.success) {
-      if (res.rate_limited) rateLimited = true;
+      if (res.rate_limited) rateLimited = true; if (res.quota_guard_blocked) { rateLimited = true; report.execution.budget_blocked_reason = report.execution.budget_blocked_reason || res.quota_guard_reason || 'QUOTA_GUARD_BLOCKED'; }
       continue;
     }
     const itemsById = new Map(res.items.map(i => [i.item_id, i]));
@@ -1381,6 +1460,7 @@ async function main() {
       const pn = entry.part_number;
       cursor += 1;
       queueCursors[queueName] = cursor;
+      const gscSpendStart = currentSpend();
       if (skipIfDeConfirmed && (dePartsBefore.has(pn) || amazonDeConfirmedParts.has(pn) || productionDeParts.has(pn))) continue;
       if (isCoverageFresh(coverage[cooldownKey]?.[pn], { now }) || searchHistoryFresh(queueName, pn)) continue;
       const res = await clientDe.searchPartSummariesForDelivery({
@@ -1398,7 +1478,9 @@ async function main() {
       metrics.parts_attempted += 1;
       if (!res.success) {
         recordSearchHistory(queueName, pn, { market: 'DE', success: false });
-        if (res.rate_limited) rateLimited = true;
+        if (res.rate_limited || res.quota_guard_blocked) rateLimited = true;
+        if (res.quota_guard_blocked) report.execution.budget_blocked_reason = report.execution.budget_blocked_reason || res.quota_guard_reason || 'QUOTA_GUARD_BLOCKED';
+        gscTrackPart(pn, gscSpendStart);
         continue;
       }
       const verifiedAt = new Date().toISOString();
@@ -1465,6 +1547,7 @@ async function main() {
         }
       }
       recordSearchHistory(queueName, pn, { market: 'DE', success: true, activated: activatedForPart });
+      gscTrackPart(pn, gscSpendStart);
       maybeCheckpoint();
     }
     queueCursors[queueName] = cursor;
@@ -1490,6 +1573,7 @@ async function main() {
       const pn = entry.part_number;
       cursor += 1;
       queueCursors[queueName] = cursor;
+      const gscSpendStart = currentSpend();
       let needNl = !(nlPartsBefore.has(pn) || amazonNlConfirmedParts.has(pn) || productionNlParts.has(pn));
       let needDe = searchBothMarkets && !(dePartsBefore.has(pn) || amazonDeConfirmedParts.has(pn) || productionDeParts.has(pn));
       if (needNl && (isCoverageFresh(coverage[cooldownKey]?.[pn], { now }) || searchHistoryFresh(queueName, pn))) needNl = false;
@@ -1522,7 +1606,7 @@ async function main() {
         attemptedPart = true;
       }
       if (!res.success) {
-        if (res.rate_limited) rateLimited = true;
+        if (res.rate_limited) rateLimited = true; if (res.quota_guard_blocked) { rateLimited = true; report.execution.budget_blocked_reason = report.execution.budget_blocked_reason || res.quota_guard_reason || 'QUOTA_GUARD_BLOCKED'; }
       } else {
       nlSuccess = true;
       const verifiedAt = new Date().toISOString();
@@ -1639,7 +1723,7 @@ async function main() {
           attemptedPart = true;
         }
         if (!resDe.success) {
-          if (resDe.rate_limited) rateLimited = true;
+          if (resDe.rate_limited) rateLimited = true; if (resDe.quota_guard_blocked) { rateLimited = true; report.execution.budget_blocked_reason = report.execution.budget_blocked_reason || resDe.quota_guard_reason || 'QUOTA_GUARD_BLOCKED'; }
         } else {
           deSuccess = true;
           const verifiedAtDe = new Date().toISOString();
@@ -1710,6 +1794,7 @@ async function main() {
         coverage[cooldownKey] = coverage[cooldownKey] || {};
         coverage[cooldownKey][pn] = nlVerifiedAt || new Date().toISOString();
       }
+      gscTrackPart(pn, gscSpendStart);
       maybeCheckpoint();
     }
     queueCursors[queueName] = cursor;
@@ -1789,6 +1874,7 @@ async function main() {
       const pn = entry.part_number;
       cursor += 1;
       queueCursors[queueName] = cursor;
+      const gscSpendStart = currentSpend();
       let attemptedPart = false;
       let deActivated = false;
       // Wave 10Y: the proven Wave 10X `de1` strategy is the primary route for a
@@ -1842,7 +1928,7 @@ async function main() {
             recordSearchHistory(queueName, pn, {
               market, success: false, query: queryPlan.query, strategy: queryPlan.strategy
             });
-            if (res.rate_limited) rateLimited = true;
+            if (res.rate_limited) rateLimited = true; if (res.quota_guard_blocked) { rateLimited = true; report.execution.budget_blocked_reason = report.execution.budget_blocked_reason || res.quota_guard_reason || 'QUOTA_GUARD_BLOCKED'; }
             continue;
           }
           const verifiedAt = new Date().toISOString();
@@ -1919,6 +2005,7 @@ async function main() {
           maybeCheckpoint();
         }
       }
+      gscTrackPart(pn, gscSpendStart);
       maybeCheckpoint();
     }
     queueCursors[queueName] = cursor;
@@ -1937,6 +2024,7 @@ async function main() {
       const pn = entry.part_number;
       cursor += 1;
       queueCursors[queueName] = cursor;
+      const gscSpendStart = currentSpend();
       if (isCoverageFresh(coverage.covered_candidate_parts?.[pn], { now }) || searchHistoryFresh(queueName, pn)) continue;
       const candidates = openCandidatesByPart.get(pn) || [];
       let attemptedForPart = false;
@@ -2021,6 +2109,7 @@ async function main() {
         coverage.covered_candidate_parts[pn] = lastVerifiedAt;
       }
       recordSearchHistory(queueName, pn, { market: 'ANY', success: attemptedForPart, activated: candidateActivated });
+      gscTrackPart(pn, gscSpendStart);
       maybeCheckpoint();
     }
     queueCursors[queueName] = cursor;
@@ -2043,7 +2132,7 @@ async function main() {
     report.execution.api_calls += 1;
     report.execution.nl_part_queries += 1;
     if (!res.success) {
-      if (res.rate_limited) rateLimited = true;
+      if (res.rate_limited) rateLimited = true; if (res.quota_guard_blocked) { rateLimited = true; report.execution.budget_blocked_reason = report.execution.budget_blocked_reason || res.quota_guard_reason || 'QUOTA_GUARD_BLOCKED'; }
       continue;
     }
     const itemsById = new Map(res.items.map(i => [i.item_id, i]));
@@ -2139,7 +2228,7 @@ async function main() {
     report.execution.api_calls += 1;
     report.execution.part_queries += 1;
     if (!res.success) {
-      if (res.rate_limited) rateLimited = true;
+      if (res.rate_limited) rateLimited = true; if (res.quota_guard_blocked) { rateLimited = true; report.execution.budget_blocked_reason = report.execution.budget_blocked_reason || res.quota_guard_reason || 'QUOTA_GUARD_BLOCKED'; }
       continue;
     }
     const verifiedAt = new Date().toISOString();
@@ -2280,6 +2369,17 @@ async function main() {
       0
     )
   };
+  const gscNewBuyableParts = [...gscWithoutBuyLinkBefore].filter(pn => gscPartBuyable(pn));
+  gscYield.new_buyable_parts = gscNewBuyableParts;
+  gscYield.new_buyable_parts_count = gscNewBuyableParts.length;
+  gscYield.without_buy_link_after = [...gscTop500Set].filter(pn => !gscPartBuyable(pn)).length;
+  gscYield.calls_per_new_buyable_part = gscNewBuyableParts.length > 0
+    ? Number((gscYield.calls_attributed / gscNewBuyableParts.length).toFixed(2))
+    : null;
+  gscYield.new_buyable_parts_per_call = gscYield.calls_attributed > 0
+    ? Number((gscNewBuyableParts.length / gscYield.calls_attributed).toFixed(4))
+    : null;
+  report.execution.gsc_priority_yield = gscYield;
   report.execution.rate_limited = rateLimited;
   report.execution.commercial_search_queue_metrics = queueMetrics;
   report.execution.first_buy_queue_file = 'output/dual-market/COMMERCIAL_SEARCH_QUEUES.json';
@@ -2297,6 +2397,19 @@ async function main() {
     + (report.execution.ebay_de_confirmed_to_nl_new || 0);
   const quotaAfter = await clientDe.getRateLimitQuota();
   report.execution.quota_after = quotaAfter.search_quota || null;
+  const guardEnd = await budgetGuard.reconcileQuota(quotaAfter, { trigger: 'daily_postflight' });
+  const guardSnapshot = await budgetGuard.getSnapshot();
+  report.execution.budget_guard = {
+    ...(report.execution.budget_guard || {}),
+    ledger_path: getCallBudgetLedgerPath(),
+    batch_id: budgetGuard.batchId,
+    end: guardEnd,
+    snapshot: guardSnapshot
+  };
+  if (guardEnd.allowed === false && /RECONCILIATION|QUOTA_UNKNOWN|WINDOW_RESET/.test(guardEnd.reason || '')) {
+    report.execution.quota_reconciliation_mismatch = true;
+    report.execution.budget_blocked_reason = report.execution.budget_blocked_reason || guardEnd.reason;
+  }
 
   const afterStore = loadEbayOfferStore(STORE_PATH);
   report.ebay_after = auditOffersByMarket(afterStore.offers.filter(o => o.status === 'ACTIVE'));
@@ -2333,6 +2446,9 @@ async function main() {
     budget_exceeded: effectiveBudget > 0 ? browseQuotaCalls > effectiveBudget : false,
     budget_blocked_reason: report.execution.budget_blocked_reason || null
   };
+  report.execution.quota_accounting.budget_guard_batch_calls = guardSnapshot?.batch?.calls_total ?? null;
+  report.execution.quota_accounting.budget_guard_blocked = guardSnapshot?.blocked ?? null;
+  report.execution.quota_accounting.budget_guard_block_reason = guardSnapshot?.block_reason ?? null;
   report.execution.calls_per_first_de_link = Number.isFinite(firstDeCalls) && firstDeCalls > 0
     ? Number((browseQuotaCalls / firstDeCalls).toFixed(2))
     : null;
