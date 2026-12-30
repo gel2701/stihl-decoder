@@ -1,9 +1,9 @@
 {
   "schema_version": "wave10z-production-summary-v1",
-  "measured_at": "2026-12-30T23:19:53.947Z",
+  "measured_at": "2026-12-30T23:34:08.697Z",
   "version": {
-    "commit": "7c974b409ce5905d5dcfca4639787a8f7274a926",
-    "deployed_at": "2026-12-30T23:19:53.731Z",
+    "commit": "865d064b5b847ad6ff44b94c1d07035ba9c8c2f9",
+    "deployed_at": "2026-12-30T23:34:04.097Z",
     "environment": "production",
     "database": {
       "connected": true,
@@ -14,6 +14,7 @@
       "last_error": null
     }
   },
+  "homepage_http_status": 200,
   "before": {
     "generatedAt": "2026-12-30T22:46:39.794Z",
     "unique": 9068,
@@ -29,7 +30,7 @@
     "registry": 3579
   },
   "after": {
-    "generatedAt": "2026-12-30T23:19:53.674Z",
+    "generatedAt": "2026-12-30T23:34:08.576Z",
     "unique": 9068,
     "nl": 7796,
     "de": 5956,
@@ -50,6 +51,13 @@
   "gsc_top500_without_buy_link": 296,
   "gsc_top500_with_buy_link": 204,
   "baseline_lost": [],
+  "baseline_preserved": true,
   "qa_49505100301_buyable": false,
-  "qa_11484007100_buyable": false
+  "qa_11484007100_buyable": false,
+  "production_validation": {
+    "version_commit_matches": true,
+    "environment": "production",
+    "database_connected": true,
+    "database_persistent": true
+  }
 }
