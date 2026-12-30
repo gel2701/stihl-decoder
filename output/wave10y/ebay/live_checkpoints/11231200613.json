@@ -1,0 +1,118 @@
+{
+  "part_number": "11231200613",
+  "planned_at": "2026-12-30T04:07:31.543Z",
+  "plan": [
+    "1123 120 0613"
+  ],
+  "marketplaces": {
+    "EBAY_DE:DE": {
+      "planned_queries": [
+        {
+          "query": "1123 120 0613",
+          "status": "DONE",
+          "attempts": 1,
+          "last_attempt_at": "2026-12-30T04:07:31.543Z",
+          "completed_at": "2026-12-30T04:07:32.528Z"
+        }
+      ],
+      "answered_queries": [
+        "1123 120 0613"
+      ],
+      "open_queries": 0,
+      "api_calls": 1,
+      "raw_results": 2,
+      "client_passed": 2,
+      "client_rejected": 0,
+      "client_rejection_reasons": {},
+      "rejected_items": [],
+      "items_seen": 0,
+      "errors": [],
+      "last_error": null,
+      "last_attempt_at": "2026-12-30T04:07:31.543Z"
+    }
+  },
+  "candidates": {
+    "active": [],
+    "review": [],
+    "rejected": [
+      {
+        "part_number": "11231200613",
+        "marketplace": "EBAY_DE",
+        "vendor": "ALL",
+        "item_id": "v1|267754661760|0",
+        "title": "VALEO Klimakompressor + CONTI 6PK1822 für RENAULT THALIA II LU",
+        "mpn": "",
+        "reason": "validation_failed",
+        "primary_reason": "PART_NUMBER_MISMATCH",
+        "reason_codes": [
+          "PART_NUMBER_MISMATCH"
+        ],
+        "match_type": "CONTRADICTORY_MATCH",
+        "status": "REJECTED"
+      },
+      {
+        "part_number": "11231200613",
+        "marketplace": "EBAY_DE",
+        "vendor": "ALL",
+        "item_id": "v1|800809826594|0",
+        "title": "Maxgear Filterset, Inspektionspaket für Subaru FORESTER IMPREZA Station Wagon",
+        "mpn": "",
+        "reason": "validation_failed",
+        "primary_reason": "PART_NUMBER_MISMATCH",
+        "reason_codes": [
+          "PART_NUMBER_MISMATCH"
+        ],
+        "match_type": "CONTRADICTORY_MATCH",
+        "status": "REJECTED"
+      }
+    ]
+  },
+  "complete": true,
+  "decision": "REJECT",
+  "mode": "exact",
+  "updated_at": "2026-12-30T04:07:32.528Z",
+  "source": "WAVE10Y_FRESH_DE1",
+  "priority_rank": 198,
+  "catalog_name": "Stihl Carburettor WT 396",
+  "catalog_name_de": "Carburettor WT 396",
+  "models": [],
+  "status": "COMPLETED_LIVE",
+  "wave10y_stage": "de1",
+  "wave10y_ranking": {
+    "rank": 198,
+    "gsc_rank": null,
+    "supersession_unlock": false,
+    "maintenance_or_repair": true,
+    "fitment_models": 0,
+    "has_german_name": true
+  },
+  "wave10y_live_updated_at": "2026-12-30T04:07:32.528Z",
+  "wave10y_live": {
+    "timestamp": "2026-12-30T04:07:32.528Z",
+    "stage": "de1",
+    "query_plan": [
+      "1123 120 0613"
+    ],
+    "targets": [
+      "EBAY_DE:DE"
+    ],
+    "attempts": [
+      {
+        "phase": "initial",
+        "queries": [
+          "1123 120 0613"
+        ],
+        "calls": 1,
+        "decision": "REJECT",
+        "raw_results": 2
+      }
+    ],
+    "api_calls_this_attempt": 1,
+    "raw_results": 2,
+    "client_passed": 2,
+    "client_rejected": 0,
+    "evidence_enriched": 0,
+    "evidence_reused": 0,
+    "errors": []
+  }
+}

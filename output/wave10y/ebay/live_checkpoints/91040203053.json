@@ -1,0 +1,129 @@
+{
+  "part_number": "91040203053",
+  "planned_at": "2026-12-30T04:11:19.535Z",
+  "plan": [
+    "9104 020 3053"
+  ],
+  "marketplaces": {
+    "EBAY_DE:DE": {
+      "planned_queries": [
+        {
+          "query": "9104 020 3053",
+          "status": "DONE",
+          "attempts": 1,
+          "last_attempt_at": "2026-12-30T04:11:19.535Z",
+          "completed_at": "2026-12-30T04:11:20.543Z"
+        }
+      ],
+      "answered_queries": [
+        "9104 020 3053"
+      ],
+      "open_queries": 0,
+      "api_calls": 1,
+      "raw_results": 2,
+      "client_passed": 2,
+      "client_rejected": 0,
+      "client_rejection_reasons": {},
+      "rejected_items": [],
+      "items_seen": 0,
+      "errors": [],
+      "last_error": null,
+      "last_attempt_at": "2026-12-30T04:11:19.535Z"
+    }
+  },
+  "candidates": {
+    "active": [],
+    "review": [],
+    "rejected": [
+      {
+        "part_number": "91040203053",
+        "marketplace": "EBAY_DE",
+        "vendor": "ALL",
+        "item_id": "v1|257819356926|0",
+        "title": "Lichtmaschinenregler Valeo AS-PL ARE3027(VALEO) 12V PREMIUM LINE",
+        "mpn": "",
+        "reason": "validation_failed",
+        "primary_reason": "PART_NUMBER_MISMATCH",
+        "reason_codes": [
+          "PART_NUMBER_MISMATCH"
+        ],
+        "match_type": "CONTRADICTORY_MATCH",
+        "status": "REJECTED"
+      },
+      {
+        "part_number": "91040203053",
+        "marketplace": "EBAY_DE",
+        "vendor": "ALL",
+        "item_id": "v1|820494657382|0",
+        "title": "AS-PL Lichtmaschinenregler Valeo ARE3027(VALEO) 12V PREMIUM LINE",
+        "mpn": "",
+        "reason": "validation_failed",
+        "primary_reason": "PART_NUMBER_MISMATCH",
+        "reason_codes": [
+          "PART_NUMBER_MISMATCH"
+        ],
+        "match_type": "CONTRADICTORY_MATCH",
+        "status": "REJECTED"
+      }
+    ]
+  },
+  "complete": true,
+  "decision": "REJECT",
+  "mode": "exact",
+  "updated_at": "2026-12-30T04:11:20.544Z",
+  "source": "WAVE10Y_FRESH_DE1",
+  "priority_rank": 202,
+  "catalog_name": "Stihl 91040203053 Self-tapping screw P5x22",
+  "catalog_name_de": "Self-tapping screw P5x22",
+  "models": [
+    "RM 248 3",
+    "RM 253 3",
+    "RM 443 3",
+    "RMA 243 3",
+    "RMA 248 3",
+    "RMA 253 3",
+    "RMA 443 3",
+    "RMA 448 3",
+    "RMA 453 3",
+    "RMA 750"
+  ],
+  "status": "COMPLETED_LIVE",
+  "wave10y_stage": "de1",
+  "wave10y_ranking": {
+    "rank": 202,
+    "gsc_rank": null,
+    "supersession_unlock": false,
+    "maintenance_or_repair": false,
+    "fitment_models": 10,
+    "has_german_name": true
+  },
+  "wave10y_live_updated_at": "2026-12-30T04:11:20.544Z",
+  "wave10y_live": {
+    "timestamp": "2026-12-30T04:11:20.544Z",
+    "stage": "de1",
+    "query_plan": [
+      "9104 020 3053"
+    ],
+    "targets": [
+      "EBAY_DE:DE"
+    ],
+    "attempts": [
+      {
+        "phase": "initial",
+        "queries": [
+          "9104 020 3053"
+        ],
+        "calls": 1,
+        "decision": "REJECT",
+        "raw_results": 2
+      }
+    ],
+    "api_calls_this_attempt": 1,
+    "raw_results": 2,
+    "client_passed": 2,
+    "client_rejected": 0,
+    "evidence_enriched": 0,
+    "evidence_reused": 0,
+    "errors": []
+  }
+}

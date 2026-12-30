@@ -1,0 +1,115 @@
+{
+  "part_number": "11101227801",
+  "planned_at": "2026-12-30T04:10:33.381Z",
+  "plan": [
+    "1110 122 7801"
+  ],
+  "marketplaces": {
+    "EBAY_DE:DE": {
+      "planned_queries": [
+        {
+          "query": "1110 122 7801",
+          "status": "DONE",
+          "attempts": 1,
+          "last_attempt_at": "2026-12-30T04:10:33.381Z",
+          "completed_at": "2026-12-30T04:10:34.322Z"
+        }
+      ],
+      "answered_queries": [
+        "1110 122 7801"
+      ],
+      "open_queries": 0,
+      "api_calls": 1,
+      "raw_results": 1,
+      "client_passed": 1,
+      "client_rejected": 0,
+      "client_rejection_reasons": {},
+      "rejected_items": [],
+      "items_seen": 0,
+      "errors": [],
+      "last_error": null,
+      "last_attempt_at": "2026-12-30T04:10:33.381Z"
+    }
+  },
+  "candidates": {
+    "active": [],
+    "review": [],
+    "rejected": [
+      {
+        "part_number": "11101227801",
+        "marketplace": "EBAY_DE",
+        "vendor": "ALL",
+        "item_id": "v1|387129928912|0",
+        "title": "MEYLE 3160503901 Querlenker Lenker für BMW 5er E39 Vorderachse links hinten",
+        "mpn": "",
+        "reason": "validation_failed",
+        "primary_reason": "PART_NUMBER_MISMATCH",
+        "reason_codes": [
+          "PART_NUMBER_MISMATCH",
+          "BUNDLE_OR_KIT"
+        ],
+        "match_type": "CONTRADICTORY_MATCH",
+        "status": "REJECTED"
+      }
+    ]
+  },
+  "complete": true,
+  "decision": "REJECT",
+  "mode": "exact",
+  "updated_at": "2026-12-30T04:10:34.322Z",
+  "source": "WAVE10Y_FRESH_DE1",
+  "priority_rank": 159,
+  "catalog_name": "Stihl Lens Head Screw",
+  "catalog_name_de": "Lens Head Screw",
+  "models": [
+    "051",
+    "075",
+    "P 835",
+    "P 840",
+    "TS 400",
+    "TS 460",
+    "TS 510",
+    "TS 700",
+    "TS 760",
+    "TS 800"
+  ],
+  "status": "COMPLETED_LIVE",
+  "wave10y_stage": "de1",
+  "wave10y_ranking": {
+    "rank": 159,
+    "gsc_rank": null,
+    "supersession_unlock": false,
+    "maintenance_or_repair": false,
+    "fitment_models": 10,
+    "has_german_name": true
+  },
+  "wave10y_live_updated_at": "2026-12-30T04:10:34.322Z",
+  "wave10y_live": {
+    "timestamp": "2026-12-30T04:10:34.322Z",
+    "stage": "de1",
+    "query_plan": [
+      "1110 122 7801"
+    ],
+    "targets": [
+      "EBAY_DE:DE"
+    ],
+    "attempts": [
+      {
+        "phase": "initial",
+        "queries": [
+          "1110 122 7801"
+        ],
+        "calls": 1,
+        "decision": "REJECT",
+        "raw_results": 1
+      }
+    ],
+    "api_calls_this_attempt": 1,
+    "raw_results": 1,
+    "client_passed": 1,
+    "client_rejected": 0,
+    "evidence_enriched": 0,
+    "evidence_reused": 0,
+    "errors": []
+  }
+}

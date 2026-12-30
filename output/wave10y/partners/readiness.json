@@ -1,0 +1,61 @@
+{
+  "schema_version": "wave10y-partner-creators-readiness-v1",
+  "generated_at": "2026-12-30T04:04:19.262Z",
+  "creators_api": {
+    "readiness": "ADAPTER_READY_AWAITING_CREDENTIALS_AND_ELIGIBILITY",
+    "existing_adapter": "AmazonCreatorsAdapter + AmazonCreatorsTransport + AmazonCreatorsClient + AmazonContinuousSources.readCreatorsApiSource",
+    "source_status": "SOURCE_UNAVAILABLE",
+    "source_reason": "MISSING_ENV",
+    "adapter_mode": "DISABLED",
+    "credential_status": "MISSING",
+    "missing_env": [
+      "AMAZON_CREATORS_CLIENT_ID",
+      "AMAZON_CREATORS_CLIENT_SECRET",
+      "AMAZON_CREATORS_CREDENTIAL_VERSION",
+      "AMAZON_CREATORS_PARTNER_TAG_DE"
+    ],
+    "qualifying_sales_requirement": {
+      "minimum": 10,
+      "window_days": 30
+    },
+    "owner_account_facts": {
+      "ordered_items": 4,
+      "shipped_items": 3,
+      "final_approval": "REQUESTED_OR_PREPARED",
+      "api_credentials_available": false
+    },
+    "no_credentials_invented": true,
+    "no_unauthorized_api_call": true,
+    "no_parallel_amazon_engine": true,
+    "ready_after_approval": true
+  },
+  "affiliate_partners": {
+    "stihl_official_affiliate": {
+      "id": "stihl_official_affiliate_pending",
+      "status": "NEEDS_AUTHORIZATION",
+      "application_status": "PENDING_OWNER_PROGRAM_DATA",
+      "feed_mapping_ready": true,
+      "authorized": false,
+      "has_feed_url": false,
+      "has_affiliate_tracking": false
+    },
+    "manomano_de": {
+      "id": "manomano_de_pending",
+      "status": "NEEDS_AUTHORIZATION",
+      "application_status": "PENDING_OWNER_PROGRAM_DATA",
+      "feed_mapping_ready": true,
+      "authorized": false,
+      "has_feed_url": false,
+      "has_affiliate_tracking": false
+    },
+    "activation_allowed": false,
+    "fictional_links_published": 0,
+    "existing_adapter": "SupplierFeedAdapter (OEM, EAN/GTIN, replacements, names, marketplace/delivery country, affiliate link, dedup, catalog link)",
+    "connection_plan_ready": true
+  },
+  "gsc_priority_coverage_before": {
+    "top_500_parts": 500,
+    "without_any_buy_link": 296,
+    "with_any_buy_link": 204
+  }
+}

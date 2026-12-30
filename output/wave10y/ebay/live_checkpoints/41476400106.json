@@ -1,0 +1,112 @@
+{
+  "part_number": "41476400106",
+  "planned_at": "2026-12-30T03:59:42.749Z",
+  "plan": [
+    "4147 640 0106"
+  ],
+  "marketplaces": {
+    "EBAY_DE:DE": {
+      "planned_queries": [
+        {
+          "query": "4147 640 0106",
+          "status": "DONE",
+          "attempts": 1,
+          "last_attempt_at": "2026-12-30T03:59:42.749Z",
+          "completed_at": "2026-12-30T03:59:43.283Z"
+        }
+      ],
+      "answered_queries": [
+        "4147 640 0106"
+      ],
+      "open_queries": 0,
+      "api_calls": 1,
+      "raw_results": 1,
+      "client_passed": 1,
+      "client_rejected": 0,
+      "client_rejection_reasons": {},
+      "rejected_items": [],
+      "items_seen": 0,
+      "errors": [],
+      "last_error": null,
+      "last_attempt_at": "2026-12-30T03:59:42.749Z"
+    }
+  },
+  "candidates": {
+    "active": [],
+    "review": [],
+    "rejected": [
+      {
+        "part_number": "41476400106",
+        "marketplace": "EBAY_DE",
+        "vendor": "ALL",
+        "item_id": "v1|406671102072|0",
+        "title": "original Getriebe Stihl FS 261 361 411 491 FSA400 Winkelgetriebe NICHT K Modelle",
+        "mpn": "",
+        "reason": "validation_failed",
+        "primary_reason": "PART_NUMBER_MISMATCH",
+        "reason_codes": [
+          "PART_NUMBER_MISMATCH"
+        ],
+        "match_type": "CONTRADICTORY_MATCH",
+        "status": "REJECTED"
+      }
+    ]
+  },
+  "complete": true,
+  "decision": "REJECT",
+  "mode": "exact",
+  "updated_at": "2026-12-30T03:59:43.284Z",
+  "source": "WAVE10Y_FRESH_DE1",
+  "priority_rank": 15,
+  "catalog_name": "Stihl 41476400106 Clutch For FS261 FS361 FS411 FS461 FS491 FSA400",
+  "catalog_name_de": "Clutch For FS261 FS361 FS411 FS461 FS491 FSA400",
+  "models": [
+    "FS 261",
+    "FS 361",
+    "FS 411 0",
+    "FS 411",
+    "FS 461",
+    "FS 491 0",
+    "FS 491",
+    "FSA 400 0"
+  ],
+  "status": "COMPLETED_LIVE",
+  "wave10y_stage": "de1",
+  "wave10y_ranking": {
+    "rank": 15,
+    "gsc_rank": null,
+    "supersession_unlock": false,
+    "maintenance_or_repair": true,
+    "fitment_models": 8,
+    "has_german_name": true
+  },
+  "wave10y_live_updated_at": "2026-12-30T03:59:43.284Z",
+  "wave10y_live": {
+    "timestamp": "2026-12-30T03:59:43.284Z",
+    "stage": "de1",
+    "query_plan": [
+      "4147 640 0106"
+    ],
+    "targets": [
+      "EBAY_DE:DE"
+    ],
+    "attempts": [
+      {
+        "phase": "initial",
+        "queries": [
+          "4147 640 0106"
+        ],
+        "calls": 1,
+        "decision": "REJECT",
+        "raw_results": 1
+      }
+    ],
+    "api_calls_this_attempt": 1,
+    "raw_results": 1,
+    "client_passed": 1,
+    "client_rejected": 0,
+    "evidence_enriched": 0,
+    "evidence_reused": 0,
+    "errors": []
+  }
+}

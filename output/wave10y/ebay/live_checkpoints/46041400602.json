@@ -1,0 +1,105 @@
+{
+  "part_number": "46041400602",
+  "planned_at": "2026-12-30T04:04:34.247Z",
+  "plan": [
+    "4604 140 0602"
+  ],
+  "marketplaces": {
+    "EBAY_DE:DE": {
+      "planned_queries": [
+        {
+          "query": "4604 140 0602",
+          "status": "DONE",
+          "attempts": 1,
+          "last_attempt_at": "2026-12-30T04:04:34.247Z",
+          "completed_at": "2026-12-30T04:04:34.992Z"
+        }
+      ],
+      "answered_queries": [
+        "4604 140 0602"
+      ],
+      "open_queries": 0,
+      "api_calls": 1,
+      "raw_results": 1,
+      "client_passed": 1,
+      "client_rejected": 0,
+      "client_rejection_reasons": {},
+      "rejected_items": [],
+      "items_seen": 0,
+      "errors": [],
+      "last_error": null,
+      "last_attempt_at": "2026-12-30T04:04:34.247Z"
+    }
+  },
+  "candidates": {
+    "active": [],
+    "review": [],
+    "rejected": [
+      {
+        "part_number": "46041400602",
+        "marketplace": "EBAY_DE",
+        "vendor": "ALL",
+        "item_id": "v1|800857651908|0",
+        "title": "FEBI PROKIT 1 SPURSTANGE LINKS passend für Renault Clio 1 S57x",
+        "mpn": "",
+        "reason": "validation_failed",
+        "primary_reason": "PART_NUMBER_MISMATCH",
+        "reason_codes": [
+          "PART_NUMBER_MISMATCH"
+        ],
+        "match_type": "CONTRADICTORY_MATCH",
+        "status": "REJECTED"
+      }
+    ]
+  },
+  "complete": true,
+  "decision": "REJECT",
+  "mode": "exact",
+  "updated_at": "2026-12-30T04:04:34.992Z",
+  "source": "WAVE10Y_FRESH_DE1",
+  "priority_rank": 22,
+  "catalog_name": "Stihl Muffler Z",
+  "catalog_name_de": "Muffler Z",
+  "models": [
+    "MM 56"
+  ],
+  "status": "COMPLETED_LIVE",
+  "wave10y_stage": "de1",
+  "wave10y_ranking": {
+    "rank": 22,
+    "gsc_rank": null,
+    "supersession_unlock": false,
+    "maintenance_or_repair": true,
+    "fitment_models": 1,
+    "has_german_name": true
+  },
+  "wave10y_live_updated_at": "2026-12-30T04:04:34.992Z",
+  "wave10y_live": {
+    "timestamp": "2026-12-30T04:04:34.992Z",
+    "stage": "de1",
+    "query_plan": [
+      "4604 140 0602"
+    ],
+    "targets": [
+      "EBAY_DE:DE"
+    ],
+    "attempts": [
+      {
+        "phase": "initial",
+        "queries": [
+          "4604 140 0602"
+        ],
+        "calls": 1,
+        "decision": "REJECT",
+        "raw_results": 1
+      }
+    ],
+    "api_calls_this_attempt": 1,
+    "raw_results": 1,
+    "client_passed": 1,
+    "client_rejected": 0,
+    "evidence_enriched": 0,
+    "evidence_reused": 0,
+    "errors": []
+  }
+}

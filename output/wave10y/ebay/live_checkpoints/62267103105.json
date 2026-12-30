@@ -1,0 +1,139 @@
+{
+  "part_number": "62267103105",
+  "planned_at": "2026-12-30T04:02:00.060Z",
+  "plan": [
+    "6226 710 3105"
+  ],
+  "marketplaces": {
+    "EBAY_DE:DE": {
+      "planned_queries": [
+        {
+          "query": "6226 710 3105",
+          "status": "DONE",
+          "attempts": 1,
+          "last_attempt_at": "2026-12-30T04:02:00.060Z",
+          "completed_at": "2026-12-30T04:02:01.062Z"
+        },
+        {
+          "query": "STIHL Blade Assembly Right 6226 710 3105",
+          "status": "DONE",
+          "attempts": 1,
+          "last_attempt_at": "2026-12-30T04:02:01.062Z",
+          "completed_at": "2026-12-30T04:02:02.173Z"
+        }
+      ],
+      "answered_queries": [
+        "6226 710 3105",
+        "STIHL Blade Assembly Right 6226 710 3105"
+      ],
+      "open_queries": 0,
+      "api_calls": 2,
+      "raw_results": 2,
+      "client_passed": 2,
+      "client_rejected": 0,
+      "client_rejection_reasons": {},
+      "rejected_items": [],
+      "items_seen": 0,
+      "errors": [],
+      "last_error": null,
+      "last_attempt_at": "2026-12-30T04:02:01.062Z"
+    }
+  },
+  "candidates": {
+    "active": [],
+    "review": [],
+    "rejected": [
+      {
+        "part_number": "62267103105",
+        "marketplace": "EBAY_DE",
+        "vendor": "ALL",
+        "item_id": "v1|146281922626|0",
+        "title": "FEBI BILSTEIN Inspektionspaket 5L MANNOL Diesel TDI 5W-30 für VW Polo 6R_ 1.4",
+        "mpn": "",
+        "reason": "validation_failed",
+        "primary_reason": "PART_NUMBER_MISMATCH",
+        "reason_codes": [
+          "PART_NUMBER_MISMATCH"
+        ],
+        "match_type": "CONTRADICTORY_MATCH",
+        "status": "REJECTED"
+      },
+      {
+        "part_number": "62267103105",
+        "marketplace": "EBAY_DE",
+        "vendor": "ALL",
+        "item_id": "v1|405562910448|0",
+        "title": "FEBI BILSTEIN Inspektionspaket 5L ADDINOL SUPER LIGHT 0540 für VW Polo",
+        "mpn": "",
+        "reason": "validation_failed",
+        "primary_reason": "PART_NUMBER_MISMATCH",
+        "reason_codes": [
+          "PART_NUMBER_MISMATCH"
+        ],
+        "match_type": "CONTRADICTORY_MATCH",
+        "status": "REJECTED"
+      }
+    ]
+  },
+  "complete": true,
+  "decision": "REJECT",
+  "mode": "alternatives",
+  "updated_at": "2026-12-30T04:02:02.173Z",
+  "source": "WAVE10Y_FRESH_DE1_DE_NAME",
+  "priority_rank": 125,
+  "catalog_name": "Stihl Blade Assembly Right",
+  "catalog_name_de": "Blade Assembly Right",
+  "models": [
+    "VH 400",
+    "VH 440"
+  ],
+  "status": "COMPLETED_LIVE",
+  "wave10y_stage": "de1-de-name",
+  "wave10y_ranking": {
+    "rank": 125,
+    "gsc_rank": null,
+    "supersession_unlock": false,
+    "maintenance_or_repair": true,
+    "fitment_models": 2,
+    "has_german_name": true
+  },
+  "wave10y_live_updated_at": "2026-12-30T04:02:02.173Z",
+  "wave10y_live": {
+    "timestamp": "2026-12-30T04:02:02.173Z",
+    "stage": "de1-de-name",
+    "query_plan": [
+      "6226 710 3105",
+      "STIHL Blade Assembly Right 6226 710 3105"
+    ],
+    "targets": [
+      "EBAY_DE:DE"
+    ],
+    "attempts": [
+      {
+        "phase": "initial",
+        "queries": [
+          "6226 710 3105"
+        ],
+        "calls": 1,
+        "decision": "REJECT",
+        "raw_results": 2
+      },
+      {
+        "phase": "alternatives",
+        "queries": [
+          "STIHL Blade Assembly Right 6226 710 3105"
+        ],
+        "calls": 1,
+        "decision": "REJECT",
+        "raw_results": 2
+      }
+    ],
+    "api_calls_this_attempt": 2,
+    "raw_results": 2,
+    "client_passed": 2,
+    "client_rejected": 0,
+    "evidence_enriched": 0,
+    "evidence_reused": 0,
+    "errors": []
+  }
+}

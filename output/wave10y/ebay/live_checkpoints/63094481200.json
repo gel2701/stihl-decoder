@@ -1,0 +1,130 @@
+{
+  "part_number": "63094481200",
+  "planned_at": "2026-12-30T04:10:16.938Z",
+  "plan": [
+    "6309 448 1200"
+  ],
+  "marketplaces": {
+    "EBAY_DE:DE": {
+      "planned_queries": [
+        {
+          "query": "6309 448 1200",
+          "status": "DONE",
+          "attempts": 1,
+          "last_attempt_at": "2026-12-30T04:10:16.938Z",
+          "completed_at": "2026-12-30T04:10:18.025Z"
+        }
+      ],
+      "answered_queries": [
+        "6309 448 1200"
+      ],
+      "open_queries": 0,
+      "api_calls": 1,
+      "raw_results": 2,
+      "client_passed": 2,
+      "client_rejected": 0,
+      "client_rejection_reasons": {},
+      "rejected_items": [],
+      "items_seen": 0,
+      "errors": [],
+      "last_error": null,
+      "last_attempt_at": "2026-12-30T04:10:16.938Z"
+    }
+  },
+  "candidates": {
+    "active": [],
+    "review": [],
+    "rejected": [
+      {
+        "part_number": "63094481200",
+        "marketplace": "EBAY_DE",
+        "vendor": "ALL",
+        "item_id": "v1|820283890778|0",
+        "title": "TRW Trag-/Führungsgelenk JBJ778 passend für NISSAN OPEL RENAULT",
+        "mpn": "",
+        "reason": "validation_failed",
+        "primary_reason": "PART_NUMBER_MISMATCH",
+        "reason_codes": [
+          "PART_NUMBER_MISMATCH"
+        ],
+        "match_type": "CONTRADICTORY_MATCH",
+        "status": "REJECTED"
+      },
+      {
+        "part_number": "63094481200",
+        "marketplace": "EBAY_DE",
+        "vendor": "ALL",
+        "item_id": "v1|800641007333|0",
+        "title": "TRW JBJ778 Trag-/Führungsgelenk",
+        "mpn": "",
+        "reason": "validation_failed",
+        "primary_reason": "PART_NUMBER_MISMATCH",
+        "reason_codes": [
+          "PART_NUMBER_MISMATCH"
+        ],
+        "match_type": "CONTRADICTORY_MATCH",
+        "status": "REJECTED"
+      }
+    ]
+  },
+  "complete": true,
+  "decision": "REJECT",
+  "mode": "exact",
+  "updated_at": "2026-12-30T04:10:18.027Z",
+  "source": "WAVE10Y_FRESH_DE1",
+  "priority_rank": 143,
+  "catalog_name": "Stihl Lead Retainer",
+  "catalog_name_de": "Lead Retainer",
+  "models": [
+    "IMOW 3 0 EVO",
+    "IMOW 3 0",
+    "IMOW 4 EVO",
+    "IMOW 4",
+    "IMOW 5 0",
+    "IMOW 6 0",
+    "IMOW 7 0",
+    "MI 632 0",
+    "MI 632 1",
+    "RMI 632 0",
+    "RMI 632 1"
+  ],
+  "status": "COMPLETED_LIVE",
+  "wave10y_stage": "de1",
+  "wave10y_ranking": {
+    "rank": 143,
+    "gsc_rank": null,
+    "supersession_unlock": false,
+    "maintenance_or_repair": false,
+    "fitment_models": 11,
+    "has_german_name": true
+  },
+  "wave10y_live_updated_at": "2026-12-30T04:10:18.027Z",
+  "wave10y_live": {
+    "timestamp": "2026-12-30T04:10:18.027Z",
+    "stage": "de1",
+    "query_plan": [
+      "6309 448 1200"
+    ],
+    "targets": [
+      "EBAY_DE:DE"
+    ],
+    "attempts": [
+      {
+        "phase": "initial",
+        "queries": [
+          "6309 448 1200"
+        ],
+        "calls": 1,
+        "decision": "REJECT",
+        "raw_results": 2
+      }
+    ],
+    "api_calls_this_attempt": 1,
+    "raw_results": 2,
+    "client_passed": 2,
+    "client_rejected": 0,
+    "evidence_enriched": 0,
+    "evidence_reused": 0,
+    "errors": []
+  }
+}

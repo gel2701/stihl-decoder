@@ -1,0 +1,105 @@
+{
+  "part_number": "43144001300",
+  "planned_at": "2026-12-30T04:04:26.305Z",
+  "plan": [
+    "4314 400 1300"
+  ],
+  "marketplaces": {
+    "EBAY_DE:DE": {
+      "planned_queries": [
+        {
+          "query": "4314 400 1300",
+          "status": "DONE",
+          "attempts": 1,
+          "last_attempt_at": "2026-12-30T04:04:26.305Z",
+          "completed_at": "2026-12-30T04:04:26.954Z"
+        }
+      ],
+      "answered_queries": [
+        "4314 400 1300"
+      ],
+      "open_queries": 0,
+      "api_calls": 1,
+      "raw_results": 1,
+      "client_passed": 1,
+      "client_rejected": 0,
+      "client_rejection_reasons": {},
+      "rejected_items": [],
+      "items_seen": 0,
+      "errors": [],
+      "last_error": null,
+      "last_attempt_at": "2026-12-30T04:04:26.305Z"
+    }
+  },
+  "candidates": {
+    "active": [],
+    "review": [],
+    "rejected": [
+      {
+        "part_number": "43144001300",
+        "marketplace": "EBAY_DE",
+        "vendor": "ALL",
+        "item_id": "v1|187979545121|0",
+        "title": "DELPHI LW15312 Wheel Brake Cylinder for ,ALFA ROMEO,DAF,FORD,IVECO,LDV",
+        "mpn": "",
+        "reason": "validation_failed",
+        "primary_reason": "PART_NUMBER_MISMATCH",
+        "reason_codes": [
+          "PART_NUMBER_MISMATCH"
+        ],
+        "match_type": "CONTRADICTORY_MATCH",
+        "status": "REJECTED"
+      }
+    ]
+  },
+  "complete": true,
+  "decision": "REJECT",
+  "mode": "exact",
+  "updated_at": "2026-12-30T04:04:26.954Z",
+  "source": "WAVE10Y_FRESH_DE1",
+  "priority_rank": 14,
+  "catalog_name": "Stihl Ignition Module",
+  "catalog_name_de": "Zündmodul",
+  "models": [
+    "BT 45"
+  ],
+  "status": "COMPLETED_LIVE",
+  "wave10y_stage": "de1",
+  "wave10y_ranking": {
+    "rank": 14,
+    "gsc_rank": null,
+    "supersession_unlock": false,
+    "maintenance_or_repair": true,
+    "fitment_models": 1,
+    "has_german_name": true
+  },
+  "wave10y_live_updated_at": "2026-12-30T04:04:26.954Z",
+  "wave10y_live": {
+    "timestamp": "2026-12-30T04:04:26.954Z",
+    "stage": "de1",
+    "query_plan": [
+      "4314 400 1300"
+    ],
+    "targets": [
+      "EBAY_DE:DE"
+    ],
+    "attempts": [
+      {
+        "phase": "initial",
+        "queries": [
+          "4314 400 1300"
+        ],
+        "calls": 1,
+        "decision": "REJECT",
+        "raw_results": 1
+      }
+    ],
+    "api_calls_this_attempt": 1,
+    "raw_results": 1,
+    "client_passed": 1,
+    "client_rejected": 0,
+    "evidence_enriched": 0,
+    "evidence_reused": 0,
+    "errors": []
+  }
+}

@@ -1,0 +1,132 @@
+{
+  "part_number": "90083199066",
+  "planned_at": "2026-12-30T04:09:14.677Z",
+  "plan": [
+    "9008 319 9066"
+  ],
+  "marketplaces": {
+    "EBAY_DE:DE": {
+      "planned_queries": [
+        {
+          "query": "9008 319 9066",
+          "status": "DONE",
+          "attempts": 1,
+          "last_attempt_at": "2026-12-30T04:09:14.677Z",
+          "completed_at": "2026-12-30T04:09:15.347Z"
+        }
+      ],
+      "answered_queries": [
+        "9008 319 9066"
+      ],
+      "open_queries": 0,
+      "api_calls": 1,
+      "raw_results": 2,
+      "client_passed": 2,
+      "client_rejected": 0,
+      "client_rejection_reasons": {},
+      "rejected_items": [],
+      "items_seen": 0,
+      "errors": [],
+      "last_error": null,
+      "last_attempt_at": "2026-12-30T04:09:14.677Z"
+    }
+  },
+  "candidates": {
+    "active": [],
+    "review": [],
+    "rejected": [
+      {
+        "part_number": "90083199066",
+        "marketplace": "EBAY_DE",
+        "vendor": "ALL",
+        "item_id": "v1|820194568244|0",
+        "title": "DAVID VASCO Luftfilter A639 passend für NISSAN OPEL RENAULT",
+        "mpn": "",
+        "reason": "validation_failed",
+        "primary_reason": "PART_NUMBER_MISMATCH",
+        "reason_codes": [
+          "PART_NUMBER_MISMATCH"
+        ],
+        "match_type": "CONTRADICTORY_MATCH",
+        "status": "REJECTED"
+      },
+      {
+        "part_number": "90083199066",
+        "marketplace": "EBAY_DE",
+        "vendor": "ALL",
+        "item_id": "v1|820216201233|0",
+        "title": "david vasco Luftfilter A639 passend für NISSAN OPEL RENAULT",
+        "mpn": "",
+        "reason": "validation_failed",
+        "primary_reason": "PART_NUMBER_MISMATCH",
+        "reason_codes": [
+          "PART_NUMBER_MISMATCH"
+        ],
+        "match_type": "CONTRADICTORY_MATCH",
+        "status": "REJECTED"
+      }
+    ]
+  },
+  "complete": true,
+  "decision": "REJECT",
+  "mode": "exact",
+  "updated_at": "2026-12-30T04:09:15.347Z",
+  "source": "WAVE10Y_FRESH_DE1",
+  "priority_rank": 82,
+  "catalog_name": "Stihl Hexagon Head Screw Din933-3/8\"X1\"",
+  "catalog_name_de": "Hexagon Head Screw Din933-3/8\"X1\"",
+  "models": [
+    "GB 350",
+    "GB 370 1",
+    "GB 370 2",
+    "GB 370",
+    "GH 370 0",
+    "GH 370 1",
+    "LB 540 1",
+    "LB 540",
+    "MB 655 3",
+    "MB 756 0",
+    "RM 655 0",
+    "RM 655 1",
+    "RM 756 0"
+  ],
+  "status": "COMPLETED_LIVE",
+  "wave10y_stage": "de1",
+  "wave10y_ranking": {
+    "rank": 82,
+    "gsc_rank": null,
+    "supersession_unlock": false,
+    "maintenance_or_repair": false,
+    "fitment_models": 13,
+    "has_german_name": true
+  },
+  "wave10y_live_updated_at": "2026-12-30T04:09:15.347Z",
+  "wave10y_live": {
+    "timestamp": "2026-12-30T04:09:15.347Z",
+    "stage": "de1",
+    "query_plan": [
+      "9008 319 9066"
+    ],
+    "targets": [
+      "EBAY_DE:DE"
+    ],
+    "attempts": [
+      {
+        "phase": "initial",
+        "queries": [
+          "9008 319 9066"
+        ],
+        "calls": 1,
+        "decision": "REJECT",
+        "raw_results": 2
+      }
+    ],
+    "api_calls_this_attempt": 1,
+    "raw_results": 2,
+    "client_passed": 2,
+    "client_rejected": 0,
+    "evidence_enriched": 0,
+    "evidence_reused": 0,
+    "errors": []
+  }
+}

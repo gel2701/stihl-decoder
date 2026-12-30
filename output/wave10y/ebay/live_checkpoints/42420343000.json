@@ -1,0 +1,138 @@
+{
+  "part_number": "42420343000",
+  "planned_at": "2026-12-30T04:03:14.064Z",
+  "plan": [
+    "4242 034 3000"
+  ],
+  "marketplaces": {
+    "EBAY_DE:DE": {
+      "planned_queries": [
+        {
+          "query": "4242 034 3000",
+          "status": "DONE",
+          "attempts": 1,
+          "last_attempt_at": "2026-12-30T04:03:14.064Z",
+          "completed_at": "2026-12-30T04:03:14.994Z"
+        },
+        {
+          "query": "STIHL Kolbenring 4242 034 3000",
+          "status": "DONE",
+          "attempts": 1,
+          "last_attempt_at": "2026-12-30T04:03:14.995Z",
+          "completed_at": "2026-12-30T04:03:16.051Z"
+        }
+      ],
+      "answered_queries": [
+        "4242 034 3000",
+        "STIHL Kolbenring 4242 034 3000"
+      ],
+      "open_queries": 0,
+      "api_calls": 2,
+      "raw_results": 2,
+      "client_passed": 2,
+      "client_rejected": 0,
+      "client_rejection_reasons": {},
+      "rejected_items": [],
+      "items_seen": 0,
+      "errors": [],
+      "last_error": null,
+      "last_attempt_at": "2026-12-30T04:03:14.995Z"
+    }
+  },
+  "candidates": {
+    "active": [],
+    "review": [],
+    "rejected": [
+      {
+        "part_number": "42420343000",
+        "marketplace": "EBAY_DE",
+        "vendor": "ALL",
+        "item_id": "v1|157821949115|0",
+        "title": "Stihl Kolbenring Satz 52mm 1,2mm Für MS460 MS461 046 064 TS500i Motorsäge",
+        "mpn": "",
+        "reason": "validation_failed",
+        "primary_reason": "PART_NUMBER_MISMATCH",
+        "reason_codes": [
+          "PART_NUMBER_MISMATCH"
+        ],
+        "match_type": "CONTRADICTORY_MATCH",
+        "status": "REJECTED"
+      },
+      {
+        "part_number": "42420343000",
+        "marketplace": "EBAY_DE",
+        "vendor": "ALL",
+        "item_id": "v1|406201438301|0",
+        "title": "Kolbenringsatz für STIHL 034 S, 036, BR350, BR430, MS360, SR430, SR450",
+        "mpn": "",
+        "reason": "validation_failed",
+        "primary_reason": "PART_NUMBER_MISMATCH",
+        "reason_codes": [
+          "PART_NUMBER_MISMATCH"
+        ],
+        "match_type": "CONTRADICTORY_MATCH",
+        "status": "REJECTED"
+      }
+    ]
+  },
+  "complete": true,
+  "decision": "REJECT",
+  "mode": "alternatives",
+  "updated_at": "2026-12-30T04:03:16.051Z",
+  "source": "WAVE10Y_FRESH_DE1_DE_NAME",
+  "priority_rank": 163,
+  "catalog_name": "Stihl Piston Ring",
+  "catalog_name_de": "Kolbenring",
+  "models": [
+    "HL 92"
+  ],
+  "status": "COMPLETED_LIVE",
+  "wave10y_stage": "de1-de-name",
+  "wave10y_ranking": {
+    "rank": 163,
+    "gsc_rank": null,
+    "supersession_unlock": false,
+    "maintenance_or_repair": true,
+    "fitment_models": 1,
+    "has_german_name": true
+  },
+  "wave10y_live_updated_at": "2026-12-30T04:03:16.051Z",
+  "wave10y_live": {
+    "timestamp": "2026-12-30T04:03:16.051Z",
+    "stage": "de1-de-name",
+    "query_plan": [
+      "4242 034 3000",
+      "STIHL Kolbenring 4242 034 3000"
+    ],
+    "targets": [
+      "EBAY_DE:DE"
+    ],
+    "attempts": [
+      {
+        "phase": "initial",
+        "queries": [
+          "4242 034 3000"
+        ],
+        "calls": 1,
+        "decision": "NO_LISTING_FOUND",
+        "raw_results": 0
+      },
+      {
+        "phase": "alternatives",
+        "queries": [
+          "STIHL Kolbenring 4242 034 3000"
+        ],
+        "calls": 1,
+        "decision": "REJECT",
+        "raw_results": 2
+      }
+    ],
+    "api_calls_this_attempt": 2,
+    "raw_results": 2,
+    "client_passed": 2,
+    "client_rejected": 0,
+    "evidence_enriched": 0,
+    "evidence_reused": 0,
+    "errors": []
+  }
+}

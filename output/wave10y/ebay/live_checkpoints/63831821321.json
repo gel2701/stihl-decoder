@@ -1,0 +1,125 @@
+{
+  "part_number": "63831821321",
+  "planned_at": "2026-12-30T04:18:19.020Z",
+  "plan": [
+    "6383 182 1321"
+  ],
+  "marketplaces": {
+    "EBAY_DE:DE": {
+      "planned_queries": [
+        {
+          "query": "6383 182 1321",
+          "status": "DONE",
+          "attempts": 1,
+          "last_attempt_at": "2026-12-30T04:18:19.020Z",
+          "completed_at": "2026-12-30T04:18:19.748Z"
+        }
+      ],
+      "answered_queries": [
+        "6383 182 1321"
+      ],
+      "open_queries": 0,
+      "api_calls": 1,
+      "raw_results": 2,
+      "client_passed": 2,
+      "client_rejected": 0,
+      "client_rejection_reasons": {},
+      "rejected_items": [],
+      "items_seen": 0,
+      "errors": [],
+      "last_error": null,
+      "last_attempt_at": "2026-12-30T04:18:19.020Z"
+    }
+  },
+  "candidates": {
+    "active": [],
+    "review": [],
+    "rejected": [
+      {
+        "part_number": "63831821321",
+        "marketplace": "EBAY_DE",
+        "vendor": "ALL",
+        "item_id": "v1|267873572981|0",
+        "title": "Bremsbelagsatz Scheibenbremse NK 224748 für 70A 7DA TRANSPORTER 70H T4 VW 7DH T3",
+        "mpn": "",
+        "reason": "validation_failed",
+        "primary_reason": "PART_NUMBER_MISMATCH",
+        "reason_codes": [
+          "PART_NUMBER_MISMATCH"
+        ],
+        "match_type": "CONTRADICTORY_MATCH",
+        "status": "REJECTED"
+      },
+      {
+        "part_number": "63831821321",
+        "marketplace": "EBAY_DE",
+        "vendor": "ALL",
+        "item_id": "v1|801032131602|0",
+        "title": "NK Bremsbelagsatz Scheibenbremse 224748 für VW 7DA 70A TRANSPORTER T4 70H Bus T3",
+        "mpn": "",
+        "reason": "validation_failed",
+        "primary_reason": "PART_NUMBER_MISMATCH",
+        "reason_codes": [
+          "PART_NUMBER_MISMATCH"
+        ],
+        "match_type": "CONTRADICTORY_MATCH",
+        "status": "REJECTED"
+      }
+    ]
+  },
+  "complete": true,
+  "decision": "REJECT",
+  "mode": "exact",
+  "updated_at": "2026-12-30T04:18:19.748Z",
+  "source": "WAVE10Y_FRESH_DE1",
+  "priority_rank": 616,
+  "catalog_name": "Stihl Handle Moulding",
+  "catalog_name_de": "Handle Moulding",
+  "models": [
+    "MB 2 2",
+    "MB 3 1",
+    "MB 3 2",
+    "MB 4 0",
+    "MB 443 1",
+    "MB 448 1"
+  ],
+  "status": "COMPLETED_LIVE",
+  "wave10y_stage": "de1",
+  "wave10y_ranking": {
+    "rank": 616,
+    "gsc_rank": null,
+    "supersession_unlock": false,
+    "maintenance_or_repair": false,
+    "fitment_models": 6,
+    "has_german_name": true
+  },
+  "wave10y_live_updated_at": "2026-12-30T04:18:19.748Z",
+  "wave10y_live": {
+    "timestamp": "2026-12-30T04:18:19.748Z",
+    "stage": "de1",
+    "query_plan": [
+      "6383 182 1321"
+    ],
+    "targets": [
+      "EBAY_DE:DE"
+    ],
+    "attempts": [
+      {
+        "phase": "initial",
+        "queries": [
+          "6383 182 1321"
+        ],
+        "calls": 1,
+        "decision": "REJECT",
+        "raw_results": 2
+      }
+    ],
+    "api_calls_this_attempt": 1,
+    "raw_results": 2,
+    "client_passed": 2,
+    "client_rejected": 0,
+    "evidence_enriched": 0,
+    "evidence_reused": 0,
+    "errors": []
+  }
+}

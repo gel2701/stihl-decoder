@@ -1,0 +1,156 @@
+{
+  "part_number": "99910031125",
+  "planned_at": "2026-12-30T04:15:21.102Z",
+  "plan": [
+    "9991 003 1125"
+  ],
+  "marketplaces": {
+    "EBAY_DE:DE": {
+      "planned_queries": [
+        {
+          "query": "9991 003 1125",
+          "status": "DONE",
+          "attempts": 1,
+          "last_attempt_at": "2026-12-30T04:15:21.102Z",
+          "completed_at": "2026-12-30T04:15:22.162Z"
+        }
+      ],
+      "answered_queries": [
+        "9991 003 1125"
+      ],
+      "open_queries": 0,
+      "api_calls": 1,
+      "raw_results": 4,
+      "client_passed": 4,
+      "client_rejected": 0,
+      "client_rejection_reasons": {},
+      "rejected_items": [],
+      "items_seen": 0,
+      "errors": [],
+      "last_error": null,
+      "last_attempt_at": "2026-12-30T04:15:21.102Z"
+    }
+  },
+  "candidates": {
+    "active": [],
+    "review": [],
+    "rejected": [
+      {
+        "part_number": "99910031125",
+        "marketplace": "EBAY_DE",
+        "vendor": "ALL",
+        "item_id": "v1|820288491388|0",
+        "title": "OPTIMAL Radlagersatz 502599 für MINI",
+        "mpn": "",
+        "reason": "validation_failed",
+        "primary_reason": "PART_NUMBER_MISMATCH",
+        "reason_codes": [
+          "PART_NUMBER_MISMATCH"
+        ],
+        "match_type": "CONTRADICTORY_MATCH",
+        "status": "REJECTED"
+      },
+      {
+        "part_number": "99910031125",
+        "marketplace": "EBAY_DE",
+        "vendor": "ALL",
+        "item_id": "v1|820220099490|0",
+        "title": "Optimal Radlagersatz 502599 für MINI",
+        "mpn": "",
+        "reason": "validation_failed",
+        "primary_reason": "PART_NUMBER_MISMATCH",
+        "reason_codes": [
+          "PART_NUMBER_MISMATCH"
+        ],
+        "match_type": "CONTRADICTORY_MATCH",
+        "status": "REJECTED"
+      },
+      {
+        "part_number": "99910031125",
+        "marketplace": "EBAY_DE",
+        "vendor": "ALL",
+        "item_id": "v1|126145093150|0",
+        "title": "OPTIMAL 502599 Radlagersatz hinten beidseitig für MINI MINI (R56)",
+        "mpn": "",
+        "reason": "validation_failed",
+        "primary_reason": "PART_NUMBER_MISMATCH",
+        "reason_codes": [
+          "PART_NUMBER_MISMATCH"
+        ],
+        "match_type": "CONTRADICTORY_MATCH",
+        "status": "REJECTED"
+      },
+      {
+        "part_number": "99910031125",
+        "marketplace": "EBAY_DE",
+        "vendor": "ALL",
+        "item_id": "v1|262584035150|0",
+        "title": "RADNABE RADLAGER HINTEN MINI ONE/MINI COOPER 2006- / NEU",
+        "mpn": "",
+        "reason": "validation_failed",
+        "primary_reason": "PART_NUMBER_MISMATCH",
+        "reason_codes": [
+          "PART_NUMBER_MISMATCH"
+        ],
+        "match_type": "CONTRADICTORY_MATCH",
+        "status": "REJECTED"
+      }
+    ]
+  },
+  "complete": true,
+  "decision": "REJECT",
+  "mode": "exact",
+  "updated_at": "2026-12-30T04:15:22.162Z",
+  "source": "WAVE10Y_FRESH_DE1",
+  "priority_rank": 440,
+  "catalog_name": "Stihl Quick-Action Fastener � 12X25X2.4",
+  "catalog_name_de": "Ersatzteil 9991 003 1125",
+  "models": [
+    "MT 4097 0",
+    "MT 4097 1",
+    "MT 4112 0",
+    "MT 4112 1",
+    "RT 4097 0",
+    "RT 4097 1",
+    "RT 4112 0"
+  ],
+  "status": "COMPLETED_LIVE",
+  "wave10y_stage": "de1",
+  "wave10y_ranking": {
+    "rank": 440,
+    "gsc_rank": null,
+    "supersession_unlock": false,
+    "maintenance_or_repair": false,
+    "fitment_models": 7,
+    "has_german_name": true
+  },
+  "wave10y_live_updated_at": "2026-12-30T04:15:22.162Z",
+  "wave10y_live": {
+    "timestamp": "2026-12-30T04:15:22.162Z",
+    "stage": "de1",
+    "query_plan": [
+      "9991 003 1125"
+    ],
+    "targets": [
+      "EBAY_DE:DE"
+    ],
+    "attempts": [
+      {
+        "phase": "initial",
+        "queries": [
+          "9991 003 1125"
+        ],
+        "calls": 1,
+        "decision": "REJECT",
+        "raw_results": 4
+      }
+    ],
+    "api_calls_this_attempt": 1,
+    "raw_results": 4,
+    "client_passed": 4,
+    "client_rejected": 0,
+    "evidence_enriched": 0,
+    "evidence_reused": 0,
+    "errors": []
+  }
+}

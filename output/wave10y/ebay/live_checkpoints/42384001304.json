@@ -1,0 +1,158 @@
+{
+  "part_number": "42384001304",
+  "planned_at": "2026-12-30T04:03:04.119Z",
+  "plan": [
+    "4238 400 1304"
+  ],
+  "marketplaces": {
+    "EBAY_DE:DE": {
+      "planned_queries": [
+        {
+          "query": "4238 400 1304",
+          "status": "DONE",
+          "attempts": 1,
+          "last_attempt_at": "2026-12-30T04:03:04.119Z",
+          "completed_at": "2026-12-30T04:03:05.160Z"
+        },
+        {
+          "query": "STIHL Zündmodul 4238 400 1304",
+          "status": "DONE",
+          "attempts": 1,
+          "last_attempt_at": "2026-12-30T04:03:05.161Z",
+          "completed_at": "2026-12-30T04:03:06.049Z"
+        }
+      ],
+      "answered_queries": [
+        "4238 400 1304",
+        "STIHL Zündmodul 4238 400 1304"
+      ],
+      "open_queries": 0,
+      "api_calls": 2,
+      "raw_results": 3,
+      "client_passed": 3,
+      "client_rejected": 0,
+      "client_rejection_reasons": {},
+      "rejected_items": [],
+      "items_seen": 0,
+      "errors": [],
+      "last_error": null,
+      "last_attempt_at": "2026-12-30T04:03:05.161Z"
+    }
+  },
+  "candidates": {
+    "active": [],
+    "review": [],
+    "rejected": [
+      {
+        "part_number": "42384001304",
+        "marketplace": "EBAY_DE",
+        "vendor": "ALL",
+        "item_id": "v1|146354725088|0",
+        "title": "BLUE PRINT Ölfilter für BMW 3er Touring F31 320i 328i X1 E84 sDrive20i E89",
+        "mpn": "",
+        "reason": "validation_failed",
+        "primary_reason": "PART_NUMBER_MISMATCH",
+        "reason_codes": [
+          "PART_NUMBER_MISMATCH",
+          "BUNDLE_OR_KIT"
+        ],
+        "match_type": "CONTRADICTORY_MATCH",
+        "status": "REJECTED"
+      },
+      {
+        "part_number": "42384001304",
+        "marketplace": "EBAY_DE",
+        "vendor": "ALL",
+        "item_id": "v1|960232476883|0",
+        "title": "Zündspule für Stihl TS410 TS420 Trennsäge 4238 400 1301 4238 400 1307 Zündmodul",
+        "mpn": "",
+        "reason": "validation_failed",
+        "primary_reason": "CONFLICTING_TITLE_PART_NUMBER",
+        "reason_codes": [
+          "CONFLICTING_TITLE_PART_NUMBER",
+          "CONTRADICTORY_MATCH",
+          "PART_NUMBER_MISMATCH"
+        ],
+        "match_type": "CONTRADICTORY_MATCH",
+        "status": "REJECTED"
+      },
+      {
+        "part_number": "42384001304",
+        "marketplace": "EBAY_DE",
+        "vendor": "ALL",
+        "item_id": "v1|960301593564|0",
+        "title": "Zündspule Zündmodul 4282 400 1308 für Stihl BR500 BR550 BR600 Ersatzteil Zündung",
+        "mpn": "",
+        "reason": "validation_failed",
+        "primary_reason": "CONFLICTING_TITLE_PART_NUMBER",
+        "reason_codes": [
+          "CONFLICTING_TITLE_PART_NUMBER",
+          "CONTRADICTORY_MATCH",
+          "PART_NUMBER_MISMATCH"
+        ],
+        "match_type": "CONTRADICTORY_MATCH",
+        "status": "REJECTED"
+      }
+    ]
+  },
+  "complete": true,
+  "decision": "REJECT",
+  "mode": "alternatives",
+  "updated_at": "2026-12-30T04:03:06.050Z",
+  "source": "WAVE10Y_FRESH_DE1_DE_NAME",
+  "priority_rank": 158,
+  "catalog_name": "Stihl Ignition Module",
+  "catalog_name_de": "Zündmodul",
+  "models": [
+    "TS 440"
+  ],
+  "status": "COMPLETED_LIVE",
+  "wave10y_stage": "de1-de-name",
+  "wave10y_ranking": {
+    "rank": 158,
+    "gsc_rank": null,
+    "supersession_unlock": false,
+    "maintenance_or_repair": true,
+    "fitment_models": 1,
+    "has_german_name": true
+  },
+  "wave10y_live_updated_at": "2026-12-30T04:03:06.050Z",
+  "wave10y_live": {
+    "timestamp": "2026-12-30T04:03:06.050Z",
+    "stage": "de1-de-name",
+    "query_plan": [
+      "4238 400 1304",
+      "STIHL Zündmodul 4238 400 1304"
+    ],
+    "targets": [
+      "EBAY_DE:DE"
+    ],
+    "attempts": [
+      {
+        "phase": "initial",
+        "queries": [
+          "4238 400 1304"
+        ],
+        "calls": 1,
+        "decision": "REJECT",
+        "raw_results": 1
+      },
+      {
+        "phase": "alternatives",
+        "queries": [
+          "STIHL Zündmodul 4238 400 1304"
+        ],
+        "calls": 1,
+        "decision": "REJECT",
+        "raw_results": 3
+      }
+    ],
+    "api_calls_this_attempt": 2,
+    "raw_results": 3,
+    "client_passed": 3,
+    "client_rejected": 0,
+    "evidence_enriched": 0,
+    "evidence_reused": 0,
+    "errors": []
+  }
+}

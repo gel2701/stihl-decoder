@@ -1,0 +1,123 @@
+{
+  "part_number": "11481820900",
+  "planned_at": "2026-12-30T04:22:29.182Z",
+  "plan": [
+    "1148 182 0900"
+  ],
+  "marketplaces": {
+    "EBAY_DE:DE": {
+      "planned_queries": [
+        {
+          "query": "1148 182 0900",
+          "status": "DONE",
+          "attempts": 1,
+          "last_attempt_at": "2026-12-30T04:22:29.182Z",
+          "completed_at": "2026-12-30T04:22:30.334Z"
+        }
+      ],
+      "answered_queries": [
+        "1148 182 0900"
+      ],
+      "open_queries": 0,
+      "api_calls": 1,
+      "raw_results": 2,
+      "client_passed": 2,
+      "client_rejected": 0,
+      "client_rejection_reasons": {},
+      "rejected_items": [],
+      "items_seen": 0,
+      "errors": [],
+      "last_error": null,
+      "last_attempt_at": "2026-12-30T04:22:29.182Z"
+    }
+  },
+  "candidates": {
+    "active": [],
+    "review": [],
+    "rejected": [
+      {
+        "part_number": "11481820900",
+        "marketplace": "EBAY_DE",
+        "vendor": "ALL",
+        "item_id": "v1|285921787435|0",
+        "title": "Neu  Anlasser passend für Citroën 1.7 kw 12  Volt 0001174600+",
+        "mpn": "",
+        "reason": "validation_failed",
+        "primary_reason": "PART_NUMBER_MISMATCH",
+        "reason_codes": [
+          "PART_NUMBER_MISMATCH"
+        ],
+        "match_type": "CONTRADICTORY_MATCH",
+        "status": "REJECTED"
+      },
+      {
+        "part_number": "11481820900",
+        "marketplace": "EBAY_DE",
+        "vendor": "ALL",
+        "item_id": "v1|354237614455|0",
+        "title": "Anlasser passt für CitroГ«n 1.7 kw ersetzt 0001174600 0001174601 0001A01305 2205",
+        "mpn": "",
+        "reason": "validation_failed",
+        "primary_reason": "PART_NUMBER_MISMATCH",
+        "reason_codes": [
+          "PART_NUMBER_MISMATCH"
+        ],
+        "match_type": "CONTRADICTORY_MATCH",
+        "status": "REJECTED"
+      }
+    ]
+  },
+  "complete": true,
+  "decision": "REJECT",
+  "mode": "exact",
+  "updated_at": "2026-12-30T04:22:30.334Z",
+  "source": "WAVE10Y_FRESH_DE1",
+  "priority_rank": 1075,
+  "catalog_name": "Stihl 11481820900 Switch shaft",
+  "catalog_name_de": "Switch shaft",
+  "models": [
+    "MS 162",
+    "MS 172",
+    "MS 182",
+    "MS 212"
+  ],
+  "status": "COMPLETED_LIVE",
+  "wave10y_stage": "de1",
+  "wave10y_ranking": {
+    "rank": 1075,
+    "gsc_rank": null,
+    "supersession_unlock": false,
+    "maintenance_or_repair": false,
+    "fitment_models": 4,
+    "has_german_name": true
+  },
+  "wave10y_live_updated_at": "2026-12-30T04:22:30.334Z",
+  "wave10y_live": {
+    "timestamp": "2026-12-30T04:22:30.334Z",
+    "stage": "de1",
+    "query_plan": [
+      "1148 182 0900"
+    ],
+    "targets": [
+      "EBAY_DE:DE"
+    ],
+    "attempts": [
+      {
+        "phase": "initial",
+        "queries": [
+          "1148 182 0900"
+        ],
+        "calls": 1,
+        "decision": "REJECT",
+        "raw_results": 2
+      }
+    ],
+    "api_calls_this_attempt": 1,
+    "raw_results": 2,
+    "client_passed": 2,
+    "client_rejected": 0,
+    "evidence_enriched": 0,
+    "evidence_reused": 0,
+    "errors": []
+  }
+}

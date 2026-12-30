@@ -1,0 +1,142 @@
+{
+  "part_number": "41394001302",
+  "planned_at": "2026-12-30T04:02:28.330Z",
+  "plan": [
+    "4139 400 1302"
+  ],
+  "marketplaces": {
+    "EBAY_DE:DE": {
+      "planned_queries": [
+        {
+          "query": "4139 400 1302",
+          "status": "DONE",
+          "attempts": 1,
+          "last_attempt_at": "2026-12-30T04:02:28.330Z",
+          "completed_at": "2026-12-30T04:02:28.746Z"
+        },
+        {
+          "query": "STIHL Zündmodul 4139 400 1302",
+          "status": "DONE",
+          "attempts": 1,
+          "last_attempt_at": "2026-12-30T04:02:28.746Z",
+          "completed_at": "2026-12-30T04:02:30.060Z"
+        }
+      ],
+      "answered_queries": [
+        "4139 400 1302",
+        "STIHL Zündmodul 4139 400 1302"
+      ],
+      "open_queries": 0,
+      "api_calls": 2,
+      "raw_results": 2,
+      "client_passed": 2,
+      "client_rejected": 0,
+      "client_rejection_reasons": {},
+      "rejected_items": [],
+      "items_seen": 0,
+      "errors": [],
+      "last_error": null,
+      "last_attempt_at": "2026-12-30T04:02:28.746Z"
+    }
+  },
+  "candidates": {
+    "active": [],
+    "review": [],
+    "rejected": [
+      {
+        "part_number": "41394001302",
+        "marketplace": "EBAY_DE",
+        "vendor": "ALL",
+        "item_id": "v1|960232476883|0",
+        "title": "Zündspule für Stihl TS410 TS420 Trennsäge 4238 400 1301 4238 400 1307 Zündmodul",
+        "mpn": "",
+        "reason": "validation_failed",
+        "primary_reason": "CONFLICTING_TITLE_PART_NUMBER",
+        "reason_codes": [
+          "CONFLICTING_TITLE_PART_NUMBER",
+          "CONTRADICTORY_MATCH",
+          "PART_NUMBER_MISMATCH"
+        ],
+        "match_type": "CONTRADICTORY_MATCH",
+        "status": "REJECTED"
+      },
+      {
+        "part_number": "41394001302",
+        "marketplace": "EBAY_DE",
+        "vendor": "ALL",
+        "item_id": "v1|178568402218|0",
+        "title": "STIHL Zündspule, Zündmodul für BG 55 85 SH 55 85 - 4229 400 1300 (deutsche Ausfü",
+        "mpn": "",
+        "reason": "validation_failed",
+        "primary_reason": "CONFLICTING_TITLE_PART_NUMBER",
+        "reason_codes": [
+          "CONFLICTING_TITLE_PART_NUMBER",
+          "CONTRADICTORY_MATCH",
+          "PART_NUMBER_MISMATCH"
+        ],
+        "match_type": "CONTRADICTORY_MATCH",
+        "status": "REJECTED"
+      }
+    ]
+  },
+  "complete": true,
+  "decision": "REJECT",
+  "mode": "alternatives",
+  "updated_at": "2026-12-30T04:02:30.061Z",
+  "source": "WAVE10Y_FRESH_DE1_DE_NAME",
+  "priority_rank": 140,
+  "catalog_name": "Stihl Ignition Module",
+  "catalog_name_de": "Zündmodul",
+  "models": [
+    "KM 56"
+  ],
+  "status": "COMPLETED_LIVE",
+  "wave10y_stage": "de1-de-name",
+  "wave10y_ranking": {
+    "rank": 140,
+    "gsc_rank": null,
+    "supersession_unlock": false,
+    "maintenance_or_repair": true,
+    "fitment_models": 1,
+    "has_german_name": true
+  },
+  "wave10y_live_updated_at": "2026-12-30T04:02:30.061Z",
+  "wave10y_live": {
+    "timestamp": "2026-12-30T04:02:30.061Z",
+    "stage": "de1-de-name",
+    "query_plan": [
+      "4139 400 1302",
+      "STIHL Zündmodul 4139 400 1302"
+    ],
+    "targets": [
+      "EBAY_DE:DE"
+    ],
+    "attempts": [
+      {
+        "phase": "initial",
+        "queries": [
+          "4139 400 1302"
+        ],
+        "calls": 1,
+        "decision": "NO_LISTING_FOUND",
+        "raw_results": 0
+      },
+      {
+        "phase": "alternatives",
+        "queries": [
+          "STIHL Zündmodul 4139 400 1302"
+        ],
+        "calls": 1,
+        "decision": "REJECT",
+        "raw_results": 2
+      }
+    ],
+    "api_calls_this_attempt": 2,
+    "raw_results": 2,
+    "client_passed": 2,
+    "client_rejected": 0,
+    "evidence_enriched": 0,
+    "evidence_reused": 0,
+    "errors": []
+  }
+}

@@ -1,0 +1,135 @@
+{
+  "part_number": "11221200606",
+  "planned_at": "2026-12-30T04:07:25.958Z",
+  "plan": [
+    "1122 120 0606"
+  ],
+  "marketplaces": {
+    "EBAY_DE:DE": {
+      "planned_queries": [
+        {
+          "query": "1122 120 0606",
+          "status": "DONE",
+          "attempts": 1,
+          "last_attempt_at": "2026-12-30T04:07:25.958Z",
+          "completed_at": "2026-12-30T04:07:26.556Z"
+        }
+      ],
+      "answered_queries": [
+        "1122 120 0606"
+      ],
+      "open_queries": 0,
+      "api_calls": 1,
+      "raw_results": 3,
+      "client_passed": 3,
+      "client_rejected": 0,
+      "client_rejection_reasons": {},
+      "rejected_items": [],
+      "items_seen": 0,
+      "errors": [],
+      "last_error": null,
+      "last_attempt_at": "2026-12-30T04:07:25.958Z"
+    }
+  },
+  "candidates": {
+    "active": [],
+    "review": [],
+    "rejected": [
+      {
+        "part_number": "11221200606",
+        "marketplace": "EBAY_DE",
+        "vendor": "ALL",
+        "item_id": "v1|116457952611|0",
+        "title": "BOSCH 2x Bremsscheibe vorne 280 belüftet Innenbelüftet für BMW 6er E24",
+        "mpn": "",
+        "reason": "validation_failed",
+        "primary_reason": "PART_NUMBER_MISMATCH",
+        "reason_codes": [
+          "PART_NUMBER_MISMATCH",
+          "BUNDLE_OR_KIT"
+        ],
+        "match_type": "CONTRADICTORY_MATCH",
+        "status": "REJECTED"
+      },
+      {
+        "part_number": "11221200606",
+        "marketplace": "EBAY_DE",
+        "vendor": "ALL",
+        "item_id": "v1|206538218428|0",
+        "title": "2 Bremsscheiben Ø 280 mm belüftet BOSCH IAM-Expertise passend für u.a. BMW 6er",
+        "mpn": "",
+        "reason": "validation_failed",
+        "primary_reason": "PART_NUMBER_MISMATCH",
+        "reason_codes": [
+          "PART_NUMBER_MISMATCH",
+          "BUNDLE_OR_KIT"
+        ],
+        "match_type": "CONTRADICTORY_MATCH",
+        "status": "REJECTED"
+      },
+      {
+        "part_number": "11221200606",
+        "marketplace": "EBAY_DE",
+        "vendor": "ALL",
+        "item_id": "v1|389679794754|0",
+        "title": "2x FEBI QUERLENKER + KOPPELSTANGE VORNE passend für CITROEN C3 PEUGEOT 208 2008",
+        "mpn": "",
+        "reason": "validation_failed",
+        "primary_reason": "PART_NUMBER_MISMATCH",
+        "reason_codes": [
+          "PART_NUMBER_MISMATCH"
+        ],
+        "match_type": "CONTRADICTORY_MATCH",
+        "status": "REJECTED"
+      }
+    ]
+  },
+  "complete": true,
+  "decision": "REJECT",
+  "mode": "exact",
+  "updated_at": "2026-12-30T04:07:26.557Z",
+  "source": "WAVE10Y_FRESH_DE1",
+  "priority_rank": 192,
+  "catalog_name": "Stihl Carburettor WJ 8",
+  "catalog_name_de": "Carburettor WJ 8",
+  "models": [],
+  "status": "COMPLETED_LIVE",
+  "wave10y_stage": "de1",
+  "wave10y_ranking": {
+    "rank": 192,
+    "gsc_rank": null,
+    "supersession_unlock": false,
+    "maintenance_or_repair": true,
+    "fitment_models": 0,
+    "has_german_name": true
+  },
+  "wave10y_live_updated_at": "2026-12-30T04:07:26.557Z",
+  "wave10y_live": {
+    "timestamp": "2026-12-30T04:07:26.557Z",
+    "stage": "de1",
+    "query_plan": [
+      "1122 120 0606"
+    ],
+    "targets": [
+      "EBAY_DE:DE"
+    ],
+    "attempts": [
+      {
+        "phase": "initial",
+        "queries": [
+          "1122 120 0606"
+        ],
+        "calls": 1,
+        "decision": "REJECT",
+        "raw_results": 3
+      }
+    ],
+    "api_calls_this_attempt": 1,
+    "raw_results": 3,
+    "client_passed": 3,
+    "client_rejected": 0,
+    "evidence_enriched": 0,
+    "evidence_reused": 0,
+    "errors": []
+  }
+}

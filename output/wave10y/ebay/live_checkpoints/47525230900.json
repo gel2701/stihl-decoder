@@ -1,0 +1,122 @@
+{
+  "part_number": "47525230900",
+  "planned_at": "2026-12-30T04:00:39.394Z",
+  "plan": [
+    "4752 523 0900"
+  ],
+  "marketplaces": {
+    "EBAY_DE:DE": {
+      "planned_queries": [
+        {
+          "query": "4752 523 0900",
+          "status": "DONE",
+          "attempts": 1,
+          "last_attempt_at": "2026-12-30T04:00:39.394Z",
+          "completed_at": "2026-12-30T04:00:40.393Z"
+        }
+      ],
+      "answered_queries": [
+        "4752 523 0900"
+      ],
+      "open_queries": 0,
+      "api_calls": 1,
+      "raw_results": 2,
+      "client_passed": 2,
+      "client_rejected": 0,
+      "client_rejection_reasons": {},
+      "rejected_items": [],
+      "items_seen": 0,
+      "errors": [],
+      "last_error": null,
+      "last_attempt_at": "2026-12-30T04:00:39.394Z"
+    }
+  },
+  "candidates": {
+    "active": [],
+    "review": [],
+    "rejected": [
+      {
+        "part_number": "47525230900",
+        "marketplace": "EBAY_DE",
+        "vendor": "ALL",
+        "item_id": "v1|860263315570|0",
+        "title": "MANN INSPEKTIONSPAKET+5L FUCHS 5W-30 MOTORÖL passend für VW CADDY 4 GOLF 6 TSI",
+        "mpn": "",
+        "reason": "validation_failed",
+        "primary_reason": "PART_NUMBER_MISMATCH",
+        "reason_codes": [
+          "PART_NUMBER_MISMATCH"
+        ],
+        "match_type": "CONTRADICTORY_MATCH",
+        "status": "REJECTED"
+      },
+      {
+        "part_number": "47525230900",
+        "marketplace": "EBAY_DE",
+        "vendor": "ALL",
+        "item_id": "v1|800037998742|0",
+        "title": "MANN INSPEKTIONSPAKET+5L MOTUL 5W-30 MOTORÖL passend für VW CADDY 4 GOLF 6 TSI",
+        "mpn": "",
+        "reason": "validation_failed",
+        "primary_reason": "PART_NUMBER_MISMATCH",
+        "reason_codes": [
+          "PART_NUMBER_MISMATCH"
+        ],
+        "match_type": "CONTRADICTORY_MATCH",
+        "status": "REJECTED"
+      }
+    ]
+  },
+  "complete": true,
+  "decision": "REJECT",
+  "mode": "exact",
+  "updated_at": "2026-12-30T04:00:40.394Z",
+  "source": "WAVE10Y_FRESH_DE1",
+  "priority_rank": 71,
+  "catalog_name": "Stihl Ignition Transformer",
+  "catalog_name_de": "Ignition Transformer",
+  "models": [
+    "RE 551",
+    "RE 581",
+    "RE 661"
+  ],
+  "status": "COMPLETED_LIVE",
+  "wave10y_stage": "de1",
+  "wave10y_ranking": {
+    "rank": 71,
+    "gsc_rank": null,
+    "supersession_unlock": false,
+    "maintenance_or_repair": true,
+    "fitment_models": 3,
+    "has_german_name": true
+  },
+  "wave10y_live_updated_at": "2026-12-30T04:00:40.394Z",
+  "wave10y_live": {
+    "timestamp": "2026-12-30T04:00:40.394Z",
+    "stage": "de1",
+    "query_plan": [
+      "4752 523 0900"
+    ],
+    "targets": [
+      "EBAY_DE:DE"
+    ],
+    "attempts": [
+      {
+        "phase": "initial",
+        "queries": [
+          "4752 523 0900"
+        ],
+        "calls": 1,
+        "decision": "REJECT",
+        "raw_results": 2
+      }
+    ],
+    "api_calls_this_attempt": 1,
+    "raw_results": 2,
+    "client_passed": 2,
+    "client_rejected": 0,
+    "evidence_enriched": 0,
+    "evidence_reused": 0,
+    "errors": []
+  }
+}

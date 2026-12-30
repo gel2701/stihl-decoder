@@ -1,0 +1,112 @@
+{
+  "part_number": "49255001325",
+  "planned_at": "2026-12-30T04:12:50.804Z",
+  "plan": [
+    "4925 500 1325"
+  ],
+  "marketplaces": {
+    "EBAY_DE:DE": {
+      "planned_queries": [
+        {
+          "query": "4925 500 1325",
+          "status": "DONE",
+          "attempts": 1,
+          "last_attempt_at": "2026-12-30T04:12:50.804Z",
+          "completed_at": "2026-12-30T04:12:51.529Z"
+        }
+      ],
+      "answered_queries": [
+        "4925 500 1325"
+      ],
+      "open_queries": 0,
+      "api_calls": 1,
+      "raw_results": 1,
+      "client_passed": 1,
+      "client_rejected": 0,
+      "client_rejection_reasons": {},
+      "rejected_items": [],
+      "items_seen": 0,
+      "errors": [],
+      "last_error": null,
+      "last_attempt_at": "2026-12-30T04:12:50.804Z"
+    }
+  },
+  "candidates": {
+    "active": [],
+    "review": [],
+    "rejected": [
+      {
+        "part_number": "49255001325",
+        "marketplace": "EBAY_DE",
+        "vendor": "ALL",
+        "item_id": "v1|157874128682|0",
+        "title": "BREMSBACKENSATZ 04920 FÜR RENAULT EXTRA/Van/Box/Body/MPV EXPRESS 19/Mk/II/� 1.8L",
+        "mpn": "",
+        "reason": "validation_failed",
+        "primary_reason": "PART_NUMBER_MISMATCH",
+        "reason_codes": [
+          "PART_NUMBER_MISMATCH"
+        ],
+        "match_type": "CONTRADICTORY_MATCH",
+        "status": "REJECTED"
+      }
+    ]
+  },
+  "complete": true,
+  "decision": "REJECT",
+  "mode": "exact",
+  "updated_at": "2026-12-30T04:12:51.529Z",
+  "source": "WAVE10Y_FRESH_DE1",
+  "priority_rank": 292,
+  "catalog_name": "Stihl 49255001325 Spray gun",
+  "catalog_name_de": "Spray gun",
+  "models": [
+    "RE 360",
+    "RE 361",
+    "RE 460",
+    "RE 461",
+    "RE 560",
+    "RE 580",
+    "RE 581",
+    "RE 661"
+  ],
+  "status": "COMPLETED_LIVE",
+  "wave10y_stage": "de1",
+  "wave10y_ranking": {
+    "rank": 292,
+    "gsc_rank": null,
+    "supersession_unlock": false,
+    "maintenance_or_repair": false,
+    "fitment_models": 8,
+    "has_german_name": true
+  },
+  "wave10y_live_updated_at": "2026-12-30T04:12:51.529Z",
+  "wave10y_live": {
+    "timestamp": "2026-12-30T04:12:51.529Z",
+    "stage": "de1",
+    "query_plan": [
+      "4925 500 1325"
+    ],
+    "targets": [
+      "EBAY_DE:DE"
+    ],
+    "attempts": [
+      {
+        "phase": "initial",
+        "queries": [
+          "4925 500 1325"
+        ],
+        "calls": 1,
+        "decision": "REJECT",
+        "raw_results": 1
+      }
+    ],
+    "api_calls_this_attempt": 1,
+    "raw_results": 1,
+    "client_passed": 1,
+    "client_rejected": 0,
+    "evidence_enriched": 0,
+    "evidence_reused": 0,
+    "errors": []
+  }
+}

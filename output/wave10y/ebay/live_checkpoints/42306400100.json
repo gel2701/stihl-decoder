@@ -1,0 +1,110 @@
+{
+  "part_number": "42306400100",
+  "planned_at": "2026-12-30T04:19:16.513Z",
+  "plan": [
+    "4230 640 0100"
+  ],
+  "marketplaces": {
+    "EBAY_DE:DE": {
+      "planned_queries": [
+        {
+          "query": "4230 640 0100",
+          "status": "DONE",
+          "attempts": 1,
+          "last_attempt_at": "2026-12-30T04:19:16.513Z",
+          "completed_at": "2026-12-30T04:19:17.268Z"
+        }
+      ],
+      "answered_queries": [
+        "4230 640 0100"
+      ],
+      "open_queries": 0,
+      "api_calls": 1,
+      "raw_results": 1,
+      "client_passed": 1,
+      "client_rejected": 0,
+      "client_rejection_reasons": {},
+      "rejected_items": [],
+      "items_seen": 0,
+      "errors": [],
+      "last_error": null,
+      "last_attempt_at": "2026-12-30T04:19:16.513Z"
+    }
+  },
+  "candidates": {
+    "active": [],
+    "review": [],
+    "rejected": [
+      {
+        "part_number": "42306400100",
+        "marketplace": "EBAY_DE",
+        "vendor": "ALL",
+        "item_id": "v1|266970705418|0",
+        "title": "Bremsscheibe SKF VKBD (2 Stk.) 80574 V2",
+        "mpn": "",
+        "reason": "validation_failed",
+        "primary_reason": "PART_NUMBER_MISMATCH",
+        "reason_codes": [
+          "PART_NUMBER_MISMATCH",
+          "BUNDLE_OR_KIT"
+        ],
+        "match_type": "CONTRADICTORY_MATCH",
+        "status": "REJECTED"
+      }
+    ]
+  },
+  "complete": true,
+  "decision": "REJECT",
+  "mode": "exact",
+  "updated_at": "2026-12-30T04:19:17.268Z",
+  "source": "WAVE10Y_FRESH_DE1",
+  "priority_rank": 886,
+  "catalog_name": "Stihl Gear Head 0�",
+  "catalog_name_de": "Ersatzteil 4230 640 0100",
+  "models": [
+    "HEL 600",
+    "HL 100",
+    "HL 45",
+    "HL 75",
+    "HL KM 0"
+  ],
+  "status": "COMPLETED_LIVE",
+  "wave10y_stage": "de1",
+  "wave10y_ranking": {
+    "rank": 886,
+    "gsc_rank": null,
+    "supersession_unlock": false,
+    "maintenance_or_repair": false,
+    "fitment_models": 5,
+    "has_german_name": true
+  },
+  "wave10y_live_updated_at": "2026-12-30T04:19:17.268Z",
+  "wave10y_live": {
+    "timestamp": "2026-12-30T04:19:17.268Z",
+    "stage": "de1",
+    "query_plan": [
+      "4230 640 0100"
+    ],
+    "targets": [
+      "EBAY_DE:DE"
+    ],
+    "attempts": [
+      {
+        "phase": "initial",
+        "queries": [
+          "4230 640 0100"
+        ],
+        "calls": 1,
+        "decision": "REJECT",
+        "raw_results": 1
+      }
+    ],
+    "api_calls_this_attempt": 1,
+    "raw_results": 1,
+    "client_passed": 1,
+    "client_rejected": 0,
+    "evidence_enriched": 0,
+    "evidence_reused": 0,
+    "errors": []
+  }
+}

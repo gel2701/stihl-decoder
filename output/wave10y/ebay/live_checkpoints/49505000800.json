@@ -1,0 +1,134 @@
+{
+  "part_number": "49505000800",
+  "planned_at": "2026-12-30T03:59:30.248Z",
+  "plan": [
+    "4950 500 0800"
+  ],
+  "marketplaces": {
+    "EBAY_DE:DE": {
+      "planned_queries": [
+        {
+          "query": "4950 500 0800",
+          "status": "DONE",
+          "attempts": 1,
+          "last_attempt_at": "2026-12-30T03:59:30.248Z",
+          "completed_at": "2026-12-30T03:59:31.409Z"
+        }
+      ],
+      "answered_queries": [
+        "4950 500 0800"
+      ],
+      "open_queries": 0,
+      "api_calls": 1,
+      "raw_results": 2,
+      "client_passed": 2,
+      "client_rejected": 0,
+      "client_rejection_reasons": {},
+      "rejected_items": [],
+      "items_seen": 0,
+      "errors": [],
+      "last_error": null,
+      "last_attempt_at": "2026-12-30T03:59:30.248Z"
+    }
+  },
+  "candidates": {
+    "active": [],
+    "review": [],
+    "rejected": [
+      {
+        "part_number": "49505000800",
+        "marketplace": "EBAY_DE",
+        "vendor": "ALL",
+        "item_id": "v1|366593588212|0",
+        "title": "PURRO PUR-HA0200 Luftfilter, Air Intake Filter passend für Mercedes-Benz UNIMOG",
+        "mpn": "",
+        "reason": "validation_failed",
+        "primary_reason": "PART_NUMBER_MISMATCH",
+        "reason_codes": [
+          "PART_NUMBER_MISMATCH"
+        ],
+        "match_type": "CONTRADICTORY_MATCH",
+        "status": "REJECTED"
+      },
+      {
+        "part_number": "49505000800",
+        "marketplace": "EBAY_DE",
+        "vendor": "ALL",
+        "item_id": "v1|178373962011|0",
+        "title": "PURRO PUR-HA0200 Luftfilter, Air Intake Filter passend für Mercedes-Benz UNIMOG",
+        "mpn": "",
+        "reason": "validation_failed",
+        "primary_reason": "PART_NUMBER_MISMATCH",
+        "reason_codes": [
+          "PART_NUMBER_MISMATCH"
+        ],
+        "match_type": "CONTRADICTORY_MATCH",
+        "status": "REJECTED"
+      }
+    ]
+  },
+  "complete": true,
+  "decision": "REJECT",
+  "mode": "exact",
+  "updated_at": "2026-12-30T03:59:31.418Z",
+  "source": "WAVE10Y_FRESH_DE1",
+  "priority_rank": 3,
+  "catalog_name": "Stihl High-Pressure Hose Dn 6, 7 M, Textile Braided",
+  "catalog_name_de": "High-Pressure Hose Dn 6, 7 M, Textile Braided",
+  "models": [
+    "RE 100 0",
+    "RE 100",
+    "RE 109",
+    "RE 110",
+    "RE 119",
+    "RE 120",
+    "RE 129",
+    "RE 130",
+    "RE 140",
+    "RE 150",
+    "RE 80 0",
+    "RE 88",
+    "RE 90 0",
+    "RE 90",
+    "RE 98"
+  ],
+  "status": "COMPLETED_LIVE",
+  "wave10y_stage": "de1",
+  "wave10y_ranking": {
+    "rank": 3,
+    "gsc_rank": null,
+    "supersession_unlock": false,
+    "maintenance_or_repair": true,
+    "fitment_models": 15,
+    "has_german_name": true
+  },
+  "wave10y_live_updated_at": "2026-12-30T03:59:31.418Z",
+  "wave10y_live": {
+    "timestamp": "2026-12-30T03:59:31.418Z",
+    "stage": "de1",
+    "query_plan": [
+      "4950 500 0800"
+    ],
+    "targets": [
+      "EBAY_DE:DE"
+    ],
+    "attempts": [
+      {
+        "phase": "initial",
+        "queries": [
+          "4950 500 0800"
+        ],
+        "calls": 1,
+        "decision": "REJECT",
+        "raw_results": 2
+      }
+    ],
+    "api_calls_this_attempt": 1,
+    "raw_results": 2,
+    "client_passed": 2,
+    "client_rejected": 0,
+    "evidence_enriched": 0,
+    "evidence_reused": 0,
+    "errors": []
+  }
+}

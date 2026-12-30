@@ -1,0 +1,108 @@
+{
+  "part_number": "12096471800",
+  "planned_at": "2026-12-30T04:01:01.489Z",
+  "plan": [
+    "1209 647 1800"
+  ],
+  "marketplaces": {
+    "EBAY_DE:DE": {
+      "planned_queries": [
+        {
+          "query": "1209 647 1800",
+          "status": "DONE",
+          "attempts": 1,
+          "last_attempt_at": "2026-12-30T04:01:01.489Z",
+          "completed_at": "2026-12-30T04:01:02.496Z"
+        },
+        {
+          "query": "STIHL Spur Gear 1209 647 1800",
+          "status": "DONE",
+          "attempts": 1,
+          "last_attempt_at": "2026-12-30T04:01:02.496Z",
+          "completed_at": "2026-12-30T04:01:03.520Z"
+        }
+      ],
+      "answered_queries": [
+        "1209 647 1800",
+        "STIHL Spur Gear 1209 647 1800"
+      ],
+      "open_queries": 0,
+      "api_calls": 2,
+      "raw_results": 0,
+      "client_passed": 0,
+      "client_rejected": 0,
+      "client_rejection_reasons": {},
+      "rejected_items": [],
+      "items_seen": 0,
+      "errors": [],
+      "last_error": null,
+      "last_attempt_at": "2026-12-30T04:01:02.496Z"
+    }
+  },
+  "candidates": {
+    "active": [],
+    "review": [],
+    "rejected": []
+  },
+  "complete": true,
+  "decision": "NO_LISTING_FOUND",
+  "mode": "alternatives",
+  "updated_at": "2026-12-30T04:01:03.520Z",
+  "source": "WAVE10Y_FRESH_DE1_DE_NAME",
+  "priority_rank": 88,
+  "catalog_name": "Stihl Spur Gear",
+  "catalog_name_de": "Spur Gear",
+  "models": [
+    "MSE 170",
+    "MSE 210"
+  ],
+  "status": "COMPLETED_LIVE",
+  "wave10y_stage": "de1-de-name",
+  "wave10y_ranking": {
+    "rank": 88,
+    "gsc_rank": null,
+    "supersession_unlock": false,
+    "maintenance_or_repair": true,
+    "fitment_models": 2,
+    "has_german_name": true
+  },
+  "wave10y_live_updated_at": "2026-12-30T04:01:03.520Z",
+  "wave10y_live": {
+    "timestamp": "2026-12-30T04:01:03.520Z",
+    "stage": "de1-de-name",
+    "query_plan": [
+      "1209 647 1800",
+      "STIHL Spur Gear 1209 647 1800"
+    ],
+    "targets": [
+      "EBAY_DE:DE"
+    ],
+    "attempts": [
+      {
+        "phase": "initial",
+        "queries": [
+          "1209 647 1800"
+        ],
+        "calls": 1,
+        "decision": "NO_LISTING_FOUND",
+        "raw_results": 0
+      },
+      {
+        "phase": "alternatives",
+        "queries": [
+          "STIHL Spur Gear 1209 647 1800"
+        ],
+        "calls": 1,
+        "decision": "NO_LISTING_FOUND",
+        "raw_results": 0
+      }
+    ],
+    "api_calls_this_attempt": 2,
+    "raw_results": 0,
+    "client_passed": 0,
+    "client_rejected": 0,
+    "evidence_enriched": 0,
+    "evidence_reused": 0,
+    "errors": []
+  }
+}

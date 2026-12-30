@@ -1,0 +1,141 @@
+{
+  "part_number": "12081605000",
+  "planned_at": "2026-12-30T04:13:42.622Z",
+  "plan": [
+    "1208 160 5000"
+  ],
+  "marketplaces": {
+    "EBAY_DE:DE": {
+      "planned_queries": [
+        {
+          "query": "1208 160 5000",
+          "status": "DONE",
+          "attempts": 1,
+          "last_attempt_at": "2026-12-30T04:13:42.622Z",
+          "completed_at": "2026-12-30T04:13:43.635Z"
+        }
+      ],
+      "answered_queries": [
+        "1208 160 5000"
+      ],
+      "open_queries": 0,
+      "api_calls": 1,
+      "raw_results": 3,
+      "client_passed": 3,
+      "client_rejected": 0,
+      "client_rejection_reasons": {},
+      "rejected_items": [],
+      "items_seen": 0,
+      "errors": [],
+      "last_error": null,
+      "last_attempt_at": "2026-12-30T04:13:42.622Z"
+    }
+  },
+  "candidates": {
+    "active": [],
+    "review": [],
+    "rejected": [
+      {
+        "part_number": "12081605000",
+        "marketplace": "EBAY_DE",
+        "vendor": "ALL",
+        "item_id": "v1|307180259761|0",
+        "title": "PSH 160.001.092.130",
+        "mpn": "",
+        "reason": "validation_failed",
+        "primary_reason": "PART_NUMBER_MISMATCH",
+        "reason_codes": [
+          "PART_NUMBER_MISMATCH"
+        ],
+        "match_type": "CONTRADICTORY_MATCH",
+        "status": "REJECTED"
+      },
+      {
+        "part_number": "12081605000",
+        "marketplace": "EBAY_DE",
+        "vendor": "ALL",
+        "item_id": "v1|287152166092|0",
+        "title": "Neu  Anlasser passend für Nissan 0.8 kw 12  Volt M2T42981+",
+        "mpn": "",
+        "reason": "validation_failed",
+        "primary_reason": "PART_NUMBER_MISMATCH",
+        "reason_codes": [
+          "PART_NUMBER_MISMATCH"
+        ],
+        "match_type": "CONTRADICTORY_MATCH",
+        "status": "REJECTED"
+      },
+      {
+        "part_number": "12081605000",
+        "marketplace": "EBAY_DE",
+        "vendor": "ALL",
+        "item_id": "v1|287784333293|0",
+        "title": "BLUE PRINT Lenkstockhebel ADC48731 für MITSUBISHI",
+        "mpn": "",
+        "reason": "validation_failed",
+        "primary_reason": "PART_NUMBER_MISMATCH",
+        "reason_codes": [
+          "PART_NUMBER_MISMATCH"
+        ],
+        "match_type": "CONTRADICTORY_MATCH",
+        "status": "REJECTED"
+      }
+    ]
+  },
+  "complete": true,
+  "decision": "REJECT",
+  "mode": "exact",
+  "updated_at": "2026-12-30T04:13:43.635Z",
+  "source": "WAVE10Y_FRESH_DE1",
+  "priority_rank": 342,
+  "catalog_name": "Stihl Lever",
+  "catalog_name_de": "Lever",
+  "models": [
+    "E 140",
+    "E 160",
+    "E 180",
+    "MSE 140",
+    "MSE 141",
+    "MSE 160",
+    "MSE 180"
+  ],
+  "status": "COMPLETED_LIVE",
+  "wave10y_stage": "de1",
+  "wave10y_ranking": {
+    "rank": 342,
+    "gsc_rank": null,
+    "supersession_unlock": false,
+    "maintenance_or_repair": false,
+    "fitment_models": 7,
+    "has_german_name": true
+  },
+  "wave10y_live_updated_at": "2026-12-30T04:13:43.635Z",
+  "wave10y_live": {
+    "timestamp": "2026-12-30T04:13:43.635Z",
+    "stage": "de1",
+    "query_plan": [
+      "1208 160 5000"
+    ],
+    "targets": [
+      "EBAY_DE:DE"
+    ],
+    "attempts": [
+      {
+        "phase": "initial",
+        "queries": [
+          "1208 160 5000"
+        ],
+        "calls": 1,
+        "decision": "REJECT",
+        "raw_results": 3
+      }
+    ],
+    "api_calls_this_attempt": 1,
+    "raw_results": 3,
+    "client_passed": 3,
+    "client_rejected": 0,
+    "evidence_enriched": 0,
+    "evidence_reused": 0,
+    "errors": []
+  }
+}

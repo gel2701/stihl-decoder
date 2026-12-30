@@ -1,0 +1,124 @@
+{
+  "part_number": "91103180630",
+  "planned_at": "2026-12-30T04:22:04.952Z",
+  "plan": [
+    "9110 318 0630"
+  ],
+  "marketplaces": {
+    "EBAY_DE:DE": {
+      "planned_queries": [
+        {
+          "query": "9110 318 0630",
+          "status": "DONE",
+          "attempts": 1,
+          "last_attempt_at": "2026-12-30T04:22:04.952Z",
+          "completed_at": "2026-12-30T04:22:06.312Z"
+        }
+      ],
+      "answered_queries": [
+        "9110 318 0630"
+      ],
+      "open_queries": 0,
+      "api_calls": 1,
+      "raw_results": 2,
+      "client_passed": 2,
+      "client_rejected": 0,
+      "client_rejection_reasons": {},
+      "rejected_items": [],
+      "items_seen": 0,
+      "errors": [],
+      "last_error": null,
+      "last_attempt_at": "2026-12-30T04:22:04.952Z"
+    }
+  },
+  "candidates": {
+    "active": [],
+    "review": [],
+    "rejected": [
+      {
+        "part_number": "91103180630",
+        "marketplace": "EBAY_DE",
+        "vendor": "ALL",
+        "item_id": "v1|800044260237|0",
+        "title": "Knecht Kraftstofffilter für Ford TRANSIT Kasten TRANSIT Bus SIERRA II ESCORT I",
+        "mpn": "",
+        "reason": "validation_failed",
+        "primary_reason": "PART_NUMBER_MISMATCH",
+        "reason_codes": [
+          "PART_NUMBER_MISMATCH"
+        ],
+        "match_type": "CONTRADICTORY_MATCH",
+        "status": "REJECTED"
+      },
+      {
+        "part_number": "91103180630",
+        "marketplace": "EBAY_DE",
+        "vendor": "ALL",
+        "item_id": "v1|287803567896|0",
+        "title": "KNECHT Kraftstofffilter KL 13 OF Leitungsfilter für BMW FORD FIAT OPEL E28 E30 2",
+        "mpn": "",
+        "reason": "validation_failed",
+        "primary_reason": "PART_NUMBER_MISMATCH",
+        "reason_codes": [
+          "PART_NUMBER_MISMATCH"
+        ],
+        "match_type": "CONTRADICTORY_MATCH",
+        "status": "REJECTED"
+      }
+    ]
+  },
+  "complete": true,
+  "decision": "REJECT",
+  "mode": "exact",
+  "updated_at": "2026-12-30T04:22:06.312Z",
+  "source": "WAVE10Y_FRESH_DE1",
+  "priority_rank": 1051,
+  "catalog_name": "Stihl Flat Head Screw Iso7045-M4-10-8-H",
+  "catalog_name_de": "Flat Head Screw Iso7045-M4-10-8-H",
+  "models": [
+    "RE 110",
+    "RE 120",
+    "RE 130",
+    "RE 140",
+    "RE 150"
+  ],
+  "status": "COMPLETED_LIVE",
+  "wave10y_stage": "de1",
+  "wave10y_ranking": {
+    "rank": 1051,
+    "gsc_rank": null,
+    "supersession_unlock": false,
+    "maintenance_or_repair": false,
+    "fitment_models": 5,
+    "has_german_name": true
+  },
+  "wave10y_live_updated_at": "2026-12-30T04:22:06.312Z",
+  "wave10y_live": {
+    "timestamp": "2026-12-30T04:22:06.312Z",
+    "stage": "de1",
+    "query_plan": [
+      "9110 318 0630"
+    ],
+    "targets": [
+      "EBAY_DE:DE"
+    ],
+    "attempts": [
+      {
+        "phase": "initial",
+        "queries": [
+          "9110 318 0630"
+        ],
+        "calls": 1,
+        "decision": "REJECT",
+        "raw_results": 2
+      }
+    ],
+    "api_calls_this_attempt": 1,
+    "raw_results": 2,
+    "client_passed": 2,
+    "client_rejected": 0,
+    "evidence_enriched": 0,
+    "evidence_reused": 0,
+    "errors": []
+  }
+}
