@@ -103,7 +103,7 @@ test('Wave 11A: GSC priority parts are forced to the head of NO_BUY_LINK with de
 });
 
 test('Wave 11A: real production credentials use the durable guard by default without opt-in env', async () => {
-  const keys = ['NODE_ENV', 'EBAY_CALL_BUDGET_GUARD', 'EBAY_CALL_BATCH_ID', 'EBAY_CALL_AGENT',
+  const keys = ['NODE_ENV', 'EBAY_CALL_BUDGET_GUARD', 'EBAY_CALL_BATCH_ID', 'EBAY_CALL_AGENT', 'GITHUB_RUN_ID', 'EBAY_ENABLED',
     'EBAY_BROWSE_API_ENDPOINT', 'EBAY_ITEM_ENDPOINT', 'EBAY_OAUTH_TOKEN_ENDPOINT', 'EBAY_RATE_LIMIT_ENDPOINT'];
   const previous = Object.fromEntries(keys.map(key => [key, process.env[key]]));
   try {
