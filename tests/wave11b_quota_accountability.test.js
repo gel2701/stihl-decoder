@@ -57,11 +57,13 @@ async function startMockGitHub() {
   const files = new Map();
   let shaCounter = 0;
   let casConflicts = 0;
+  const state = { failAll: false };
   const server = http.createServer((req, res) => {
     const send = (status, body) => {
       res.writeHead(status, { 'Content-Type': 'application/json' });
       res.end(JSON.stringify(body));
     };
+    if (state.failAll) return send(503, { message: 'Service Unavailable' });
     const chunks = [];
     req.on('data', chunk => chunks.push(chunk));
     req.on('end', () => {
@@ -125,6 +127,7 @@ async function startMockGitHub() {
     baseUrl: `http://127.0.0.1:${port}`,
     files,
     branches,
+    state,
     get casConflicts() { return casConflicts; },
     close: () => new Promise(resolve => server.close(resolve)),
     readState: () => {
@@ -250,7 +253,17 @@ test('Wave 11B: cumulative batch ceiling survives a restart in a fresh checkout 
     const third = await restarted.guard.beforeBrowseCall({ kind: 'search' });
     assert.equal(third.allowed, false);
     assert.equal(third.reason, GUARD_REASONS.CALL_CAP_REACHED);
-    await restarted.guard.finishCentralLease();
+    // A postflight reconciliation at the cap must not drop the owned lease
+    // handle; finishCentralLease still releases the batch cleanly.
+    const exhausted = await restarted.guard.reconcileQuota(quotaDoc({ used: 3 }), { trigger: 'postflight' });
+    assert.equal(exhausted.allowed, false);
+    assert.equal(exhausted.reason, GUARD_REASONS.CALL_CAP_REACHED);
+    const releasedAtCap = await restarted.guard.finishCentralLease();
+    assert.equal(releasedAtCap.allowed, true, JSON.stringify(releasedAtCap));
+    const afterCapState = server.readState();
+    assert.equal(afterCapState.windows[RESET].lease, null);
+    assert.equal(afterCapState.windows[RESET].batches.daily.released, true);
+    assert.equal(afterCapState.windows[RESET].batches.daily.calls_reported, 3);
 
     // A crashed batch (lease expired, never released) can never resume.
     const crashed = makeCentralGuard(server, {
@@ -360,6 +373,30 @@ test('Wave 11B: live credentials fail closed when the central quota store is not
       if (previous[key] === undefined) delete process.env[key];
       else process.env[key] = previous[key];
     }
+  }
+});
+
+test('Wave 11B: a central store outage during a pre-call probe blocks the call instead of using stale local state', async () => {
+  const server = await startMockGitHub();
+  try {
+    const runtime = makeCentralGuard(server, {
+      batchId: 'daily',
+      ownerId: 'runtime-a',
+      guardOptions: { quotaProvider: async () => quotaDoc({ used: 10 }) }
+    });
+    assert.equal((await runtime.guard.reconcileQuota(quotaDoc({ used: 0 }))).allowed, true);
+    for (let i = 0; i < 10; i += 1) {
+      assert.equal((await runtime.guard.beforeBrowseCall({ kind: 'search' })).allowed, true);
+      await runtime.guard.afterBrowseCall({ kind: 'search', http_status: 200 });
+    }
+    // Call 11 triggers an official quota probe (10-call interval) while GitHub
+    // is unavailable. Local state is stale; the call must be denied.
+    server.state.failAll = true;
+    const blocked = await runtime.guard.beforeBrowseCall({ kind: 'search' });
+    assert.equal(blocked.allowed, false, JSON.stringify(blocked));
+    assert.equal(blocked.reason, GUARD_REASONS.CENTRAL_QUOTA_UNAVAILABLE);
+  } finally {
+    await server.close();
   }
 });
 

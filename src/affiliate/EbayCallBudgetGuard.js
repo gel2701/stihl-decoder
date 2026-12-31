@@ -697,6 +697,11 @@ export class EbayCallBudgetGuard {
         batchId: this.batchId,
         expiresAt: central.lease.expires_at
       };
+    } else if (central && central.allowed === false
+      && [CENTRAL_QUOTA_REASONS.CALL_CAP_REACHED, CENTRAL_QUOTA_REASONS.RESERVE_PROTECTED, CENTRAL_QUOTA_REASONS.WINDOW_RESERVE_PROTECTED].includes(central.reason)
+      && this._centralLease && this._centralLease.reset === reset && this._centralLease.batchId === this.batchId) {
+      // Spending is denied but this process still owns the lease. Keep the
+      // handle so finishCentralLease() can release the batch cleanly.
     } else {
       this._centralLease = null;
     }
@@ -908,9 +913,10 @@ export class EbayCallBudgetGuard {
     if (this.quotaProvider && await this._needsQuotaProbe()) {
       const probe = await this._probeOfficialQuota('pre_call');
       if (probe && probe.allowed === false && probe.details) {
-        // Reconciliation failures block immediately; reserve/blocked windows
-        // are handled by the reservation below with full context.
-        if (/RECONCILIATION|QUOTA_UNKNOWN|WINDOW_RESET|LEDGER|QUOTA_PROBE/.test(probe.reason || '')) {
+        // Reconciliation and central-store failures block immediately. Every
+        // CENTRAL_* denial must propagate before a local reservation is made,
+        // so a GitHub outage can never fall back to stale local state.
+        if (/RECONCILIATION|QUOTA_UNKNOWN|WINDOW_RESET|LEDGER|QUOTA_PROBE|CENTRAL_/.test(probe.reason || '')) {
           return { ...probe, kind, resource: spec.resource };
         }
       }
