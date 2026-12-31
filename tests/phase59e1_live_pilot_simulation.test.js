@@ -204,7 +204,7 @@ test('Phase 59E.1 — 5. Universal Search Fallback Preserved for Non-Pilot Parts
     defaultAssociateTag: 'srihldecoder2-21',
     verifiedRegistry: registry
   });
-  const resolver = new AffiliateOfferResolver({ verifiedRegistry: registry });
+  const resolver = new AffiliateOfferResolver({ verifiedRegistry: registry, bolProvider: null });
   resolver.registerProvider('amazon', amazonProvider);
   resolver.ensureLoaded();
 

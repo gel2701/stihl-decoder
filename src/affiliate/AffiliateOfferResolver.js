@@ -55,9 +55,11 @@ export class AffiliateOfferResolver {
         this.registerProvider(ebayProvider);
       }
     }
-    this.bolProvider = new BolAffiliateProvider({ storePath: options.bolStorePath });
-    if (this.bolProvider.isEnabled()) {
-      this.registerProvider(this.bolProvider);
+    if (options.bolProvider !== null) {
+      this.bolProvider = options.bolProvider || new BolAffiliateProvider({ storePath: options.bolStorePath });
+      if (this.bolProvider && this.bolProvider.isEnabled()) {
+        this.registerProvider(this.bolProvider);
+      }
     }
   }
 
