@@ -1,0 +1,56 @@
+{
+  "schema_version": "ux1b-production-verification-v1",
+  "release": "UX-1B (PR #599)",
+  "production_commit": "366bb3f4a353fe026767a6dfad7eae362d328aa6",
+  "ci": "10/10 groen op head 31c3abe90fc79ed5f0047630b3cc6282e3ea81ef",
+  "verified_at": "2026-12-31T22:33:00Z",
+  "method": "Cloud Chromium (Playwright) tegen https://www.stihldecoder.nl; telemetrie-requests afgevangen en 204 beantwoord om productieanalyse niet te vervuilen; affiliate-bestemmingen alleen uit hrefs geinspecteerd, nooit geopend.",
+  "version": {
+    "commit": "366bb3f4a353fe026767a6dfad7eae362d328aa6",
+    "environment": "production",
+    "database_connected": true,
+    "database_persistent": true,
+    "schema_version": 4,
+    "first_observed_live_at": "2026-12-31T22:26:27.107Z",
+    "deployed_at_reported_at_verification": "2026-12-31T22:32:46.732Z"
+  },
+  "checks": [
+    {"name": "NL MS 192 basis: variantprompt + onderdeelvinder, geen viewer", "ok": true, "detail": {"prompt": 1, "finder": 1, "viewer": 0, "types": 2, "links": ["?variant=c_e#diagram-viewer", "?variant=t#diagram-viewer"]}},
+    {"name": "NL MS 192 C-E: onderdeelvinder hotspot -> naam/OEM/compatibiliteit/koop", "ok": true, "detail": {"viewer": 1, "types": 7, "sample": "0000 400 7011 Bougie Ngk Cmr6H | Compatibiliteit: STIHL MS 192 — MS 192 C-E | getrackte Amazon.nl/eBay.nl kooplinks + detailroute"}},
+    {"name": "NL MS 192 C-E: viewerpaneel compatibiliteit", "ok": true, "detail": {"compat": "STIHL MS 192 — MS 192 C-E"}},
+    {"name": "NL MS 260: onderdeelvinder carburateur -> gekloonde getrackte koopknoppen", "ok": true, "detail": {"types": 8, "cards": 12, "trackedBuyLinks": 49, "sample": "5910 893 6600 Afstelkaliber carburateur (speciaal gereedschap) | Compatibiliteit: STIHL MS 260 (basisuitvoering)"}},
+    {"name": "NL MS 440 viewer: compatibiliteit + publiek vervangingsnummer", "ok": true, "detail": {"compat": "STIHL MS 440 (basisuitvoering)", "number": "1128 162 1000", "replacementRowVisible": true, "replacement": "1128 162 1001", "replacementHref": "/onderdeelnummer/11281621001/"}},
+    {"name": "DE MS 192 C-E: onderdeelvinder Duitse labels + viewercompatibiliteit", "ok": true, "detail": {"typeLabel": "Zündkerze", "panelTitle": "Zündkerze", "count": "1 Teile", "compat": "STIHL MS 192 — MS 192 C-E", "detailLink": "/de/ersatzteil/00004007011/"}},
+    {"name": "DE FS 65: onderdeelvinder met disclaimer geen officiële STIHL-tekening", "ok": true, "detail": {"types": 1, "disclaimer": "keine offizielle STIHL-Zeichnung"}},
+    {"name": "NL mobiel 390px MS 192 C-E: 44px+ typeknoppen, paneel, geen overflow", "ok": true, "detail": {"buttonHeight": 116, "overflow": -8, "sample": "1129 007 1062 Carburateur-revisieset | Compatibiliteit: STIHL MS 192 — MS 192 C-E"}},
+    {"name": "DE mobiel 390px MS 192 C-E: onderdeelvinder interactie, geen overflow", "ok": true, "detail": {"overflow": -8}},
+    {"name": "NL mobiel MS 192 modelpagina: sticky CTA + navigatie intact", "ok": true, "detail": {"stickyY": 783, "overflow": -8}},
+    {"name": "Consent-gated telemetrie: parts_visual_type_click met alleen grove velden", "ok": true, "detail": {"captured": 3, "visualEvents": 1, "sampleEvent": {"event_type": "parts_visual_type_click", "model_slug": "ms-260", "page_type": "model_parts", "placement": "parts_visual_finder", "action_context": "carburetor", "part_number": null, "provider": null, "marketplace": null}}}
+  ],
+  "page_errors": 0,
+  "affiliate_links_opened": 0,
+  "buyable_before_ux1b": {
+    "commit": "fce9b741fbca6dd064879c850c87d09c2fe07e1f",
+    "unique_parts_count": 9135,
+    "active_offers_total": 25062,
+    "amazon_active_offers_count": 8380,
+    "ebay_active_offers_count": 16657,
+    "bol_active_offers_count": 25
+  },
+  "buyable_after_ux1b": {
+    "unique_parts_count": 9135,
+    "active_offers_total": 25062,
+    "amazon_active_offers_count": 8380,
+    "ebay_active_offers_count": 16657,
+    "bol_active_offers_count": 25
+  },
+  "screenshots": [
+    "output/ux1b/screenshots/ux1b-nl-desktop-ms192-visual-finder.png",
+    "output/ux1b/screenshots/ux1b-nl-desktop-ms192-viewer.png",
+    "output/ux1b/screenshots/ux1b-nl-desktop-ms260-visual-finder.png",
+    "output/ux1b/screenshots/ux1b-nl-desktop-ms440-replacement.png",
+    "output/ux1b/screenshots/ux1b-de-desktop-ms192-visual-finder.png",
+    "output/ux1b/screenshots/ux1b-nl-mobile-ms192-visual-finder.png",
+    "output/ux1b/screenshots/ux1b-de-mobile-ms192-visual-finder.png"
+  ]
+}

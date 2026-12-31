@@ -25,6 +25,7 @@ import { renderMultiMarketplaceButtonsHtml } from './MarketplaceButtons.js';
 import { getDeModelPartsPath, isDeIndexApproved, isDeIndexableModel } from '../i18n/dePublication.js';
 import { renderDiagramAvailabilityNoticeHtml } from './DiagramAvailabilityNotice.js';
 import { renderPartsDiagramViewerHtml, resolveDiagramSectionIndex } from './PartsDiagramViewer.js';
+import { renderPartsVisualFinderHtml, visualExcludeTypesForContext } from './PartsVisualFinder.js';
 import { renderPartsListButtonsHtml, PARTS_CONTROLS_SCRIPT_HTML } from '../parts/PartsListButtons.js';
 import { appendInstructionVideoJsonLd, getInstructionVideo, isChainsawVideoModel, isPetrolChainsawForStartVideo, INSTRUCTION_VIDEO_START_CAUSES_KEY, renderInstructionVideoTriggerHtml } from './InstructionVideo.js';
 
@@ -97,6 +98,10 @@ export function renderModelPartsPageHtml(model, database, baseUrl = PRIMARY_ORIG
     selectedConfig ? `config=${encodeURIComponent(selectedConfig)}` : '',
     selectedVariant ? `variant=${encodeURIComponent(selectedVariant.variant_key)}` : ''
   ].filter(Boolean).join('&');
+  const selectedConfigLabel = selectedConfig
+    ? (configurations.find((c) => c.configuration_key === selectedConfig)?.display_label || selectedConfig)
+    : '';
+  const compatibilityLabel = selectedVariant?.variant_name || selectedConfigLabel || '';
   const diagramViewerHtml = diagramSectionIndex >= 0
     ? renderPartsDiagramViewerHtml({
         modelName: model.model_name,
@@ -104,8 +109,29 @@ export function renderModelPartsPageHtml(model, database, baseUrl = PRIMARY_ORIG
         sections,
         selectedSectionIndex: diagramSectionIndex,
         locale: 'nl-NL',
-        extraQuery: diagramExtraQuery
+        extraQuery: diagramExtraQuery,
+        variantLabel: compatibilityLabel
       })
+    : '';
+  // UX-1B: own generic part-type pictograms linked only to verified fitments
+  // of this view; no official STIHL drawing, no invented position.
+  const visualFinderParts = sections.flatMap((sec) => (sec.parts || []).map((part) => ({ ...part, section_name: sec.section_name })));
+  const visualFinderHtml = renderPartsVisualFinderHtml({
+    modelName: model.model_name,
+    modelSlug: slug,
+    variantLabel: compatibilityLabel,
+    parts: visualFinderParts,
+    locale: 'nl-NL',
+    excludeTypes: visualExcludeTypesForContext({ isBattery: isBatteryModel(model), categorySlug })
+  });
+  const variantPromptHtml = variantViews.length > 0 && !selectedVariant
+    ? `<section id="variant-keuze" data-variant-prompt="true" class="bg-amber-950/20 border border-amber-500/40 rounded-2xl p-4 space-y-2">
+        <h2 class="text-sm font-bold text-amber-100">Kies de uitvoering van je STIHL ${model.model_name}</h2>
+        <p class="text-2xs text-amber-100/90 leading-relaxed">Deze machine heeft ${variantViews.length} gedocumenteerde uitvoeringen met elk hun eigen onderdelen en positiediagram. Kies je uitvoering voor de juiste onderdeelnummers en posities.</p>
+        <div class="flex flex-wrap gap-2">
+          ${variantViews.map((variant) => `<a href="?variant=${encodeURIComponent(variant.variant_key)}#diagram-viewer" data-variant-prompt-link="${variant.variant_key}" class="inline-flex min-h-[44px] items-center gap-1.5 px-3 py-1.5 rounded-xl bg-gray-950 border border-amber-500/40 text-amber-100 text-xs font-semibold hover:border-orange-400">${variant.display_label} <span class="font-mono text-2xs text-amber-300/80">${variant.part_count}</span></a>`).join('')}
+        </div>
+      </section>`
     : '';
 
   const breadcrumbs = [
@@ -545,6 +571,10 @@ export function renderModelPartsPageHtml(model, database, baseUrl = PRIMARY_ORIG
         <button type="submit" class="min-h-[44px] px-4 py-2 rounded-xl bg-orange-600 hover:bg-orange-500 text-white text-xs font-bold">Onderdeel zoeken</button>
       </form>
     </section>
+
+    ${variantPromptHtml}
+
+    ${visualFinderHtml}
 
     ${diagramViewerHtml}
 

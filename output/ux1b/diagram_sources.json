@@ -1,0 +1,708 @@
+{
+  "schema_version": "ux1b-diagram-sources-v1",
+  "generated_at": "2026-12-31T22:33:30.588Z",
+  "read_only": true,
+  "external_artwork": {
+    "ghS_configuration_rows": 3143,
+    "ghS_rows_with_diagram_image_url": 2377,
+    "unique_diagram_image_urls": 2376,
+    "hosts": {
+      "www.gardenhirespares.co.uk": 2376
+    },
+    "rights_status": "RIGHTS_UNKNOWN",
+    "publishable_images": 0,
+    "downloaded_into_repository": 0,
+    "hotlinked": false,
+    "note": "GHS-afbeeldingen blijven metadata-only: geen publicatierecht vastgesteld en een deel van de eerdere steekproef bleek een placeholder (\"image coming soon\")."
+  },
+  "local_archives": [
+    {
+      "configured_path": "C:\\Users\\GelliusSnippe\\.agents\\stihl_scribd_documents_output",
+      "exists_in_this_checkout": false,
+      "status": "WORKSTATION_ONLY_NOT_MOUNTED_HERE"
+    },
+    {
+      "configured_path": "stihl_archive_downloads",
+      "exists_in_this_checkout": false,
+      "status": "NOT_PRESENT"
+    },
+    {
+      "configured_path": "stihl_gardenhirespares_output",
+      "exists_in_this_checkout": false,
+      "status": "NOT_PRESENT"
+    },
+    {
+      "configured_path": "stihl_models_full_documentation_archive",
+      "exists_in_this_checkout": false,
+      "status": "NOT_PRESENT"
+    },
+    {
+      "configured_path": "data",
+      "exists_in_this_checkout": true,
+      "status": "PRESENT"
+    },
+    {
+      "configured_path": "output",
+      "exists_in_this_checkout": true,
+      "status": "PRESENT"
+    },
+    {
+      "configured_path": "docs",
+      "exists_in_this_checkout": true,
+      "status": "PRESENT"
+    }
+  ],
+  "knowledge_bank": {
+    "status": "ACCESS_UNAVAILABLE",
+    "reason": "WINDOWS_PATH_NOT_MOUNTED",
+    "configured_path": "C:\\Users\\GelliusSnippe\\.agents\\stihl-knowledge-bank",
+    "required_location": "C:\\Users\\GelliusSnippe\\.agents\\stihl-knowledge-bank",
+    "cloud_repository": "gel2701/stihl-knowledge-bank-derived",
+    "note": "De archieven zijn niet afwezig; deze cloudomgeving kan de werkstationlocatie of de private cloud-bank niet lezen."
+  },
+  "prior_audits": {
+    "phase77a_summary": null,
+    "phase77a_rights": {
+      "PUBLICATION_ALLOWED": 0,
+      "RIGHTS_UNKNOWN": 2376,
+      "PUBLICATION_RESTRICTED": 3
+    },
+    "phase77b_readiness": {
+      "schema_version": "1.0.0",
+      "phase": "77B",
+      "generated_at_utc": "2026-11-12T21:22:38.706Z",
+      "read_only": true,
+      "images_published": 0,
+      "images_downloaded_into_repository": 0,
+      "temporary_research_copies": "deleted after hashing/inspection",
+      "sources": [
+        {
+          "source_id": "ghs",
+          "display_name": "Garden Hire Spares (GHS) — STIHL IPL section pages",
+          "host": "www.gardenhirespares.co.uk",
+          "asset_count": 2376,
+          "rights_holder": "ANDREAS STIHL AG & Co. KG (artwork); GHS (page/photography layer)",
+          "licence_info": "No reuse, sublicence or publication grant found in the harvested rows or on the merchant pages. Reseller terms do not transfer IPL artwork rights.",
+          "publication_status": "RIGHTS_UNKNOWN",
+          "publication_rationale": "Publicly reachable pixels are not a publication licence. A paid Scribd subscription or open web access does not grant republication rights either.",
+          "allowed_on_public_site": false,
+          "storage": "REFERENCE_ONLY (URL + hash stored, image never downloaded into the repo)"
+        },
+        {
+          "source_id": "stihl_ipl",
+          "display_name": "STIHL official Illustrated Parts Lists",
+          "host": "stihl.com",
+          "asset_count": 0,
+          "rights_holder": "ANDREAS STIHL AG & Co. KG",
+          "licence_info": "Copyrighted dealer documentation; no licensed feed or written permission on file.",
+          "publication_status": "PUBLICATION_RESTRICTED",
+          "publication_rationale": "Explicitly proprietary; publishing requires a licence agreement with STIHL.",
+          "allowed_on_public_site": false,
+          "storage": "NOT_PRESENT_IN_REPOSITORY"
+        },
+        {
+          "source_id": "archive_org_local_library",
+          "display_name": "Local STIHL archive (batch2 local library + archive.org copies)",
+          "host": "local-archive",
+          "asset_count": 0,
+          "document_count": 2582,
+          "rights_holder": "Various (STIHL, dealers, forum uploaders, archive.org uploaders)",
+          "licence_info": "No per-file licence recorded; archive.org items differ per item and forum attachments carry uploader terms only.",
+          "publication_status": "RIGHTS_UNKNOWN",
+          "publication_rationale": "Document metadata exists, but the PDFs themselves are not in this checkout and carry no licence metadata.",
+          "allowed_on_public_site": false,
+          "storage": "METADATA_ONLY_IN_THIS_CHECKOUT"
+        },
+        {
+          "source_id": "local_pdf_documents",
+          "display_name": "PDF documents present in the repository (data/)",
+          "host": "local-file",
+          "asset_count": 3,
+          "document_count": 3,
+          "rights_holder": "ANDREAS STIHL AG & Co. KG",
+          "licence_info": "Manuals/instruction documents; no publication licence recorded.",
+          "publication_status": "PUBLICATION_RESTRICTED",
+          "publication_rationale": "Instruction manuals are not IPLs and remain STIHL copyright.",
+          "allowed_on_public_site": false,
+          "storage": "LOCAL_RESEARCH_ONLY"
+        },
+        {
+          "source_id": "repo_site_assets",
+          "display_name": "Own site icons (favicons/PWA)",
+          "host": "first-party",
+          "asset_count": 0,
+          "rights_holder": "StihlDecoder (own work)",
+          "licence_info": "Own assets, publication allowed.",
+          "publication_status": "PUBLICATION_ALLOWED",
+          "publication_rationale": "First-party icons, not diagrams.",
+          "allowed_on_public_site": true,
+          "storage": "REPOSITORY"
+        }
+      ],
+      "required_before_publication": [
+        "Written licence or explicit permission from ANDREAS STIHL AG & Co. KG for the IPL artwork",
+        "A reseller/vendor agreement that permits sublicensing of diagram images (GHS terms currently contain no such grant)",
+        "Resolution of the watermark/branding layer if third-party page artwork is reused",
+        "A documented provenance record per drawing (model, variant, revision, source page)",
+        "First-party hosting with a takedown/attribution policy — no hotlinking",
+        "Legal review of the interactive-viewer interaction (positions over third-party artwork)"
+      ],
+      "verdict": {
+        "publishable_diagrams_now": 0,
+        "publishable_after_licence": "all verified-real sheets, per-model",
+        "public_viewer_enabled": false
+      }
+    },
+    "phase77b_visual_sample": {
+      "totals": {
+        "sampled": 61,
+        "fetched_and_hashed": 61,
+        "fetch_failed": 0,
+        "unique_hashes": 20,
+        "repeated_hashes": 1,
+        "placeholder_candidates": 42,
+        "total_bytes_hashed": 45499082
+      },
+      "policy": {
+        "images_written_to_repository": 0,
+        "storage": "OS temp directory only; every file deleted immediately after hashing",
+        "published_or_hotlinked": false,
+        "sample_size": 61,
+        "sampling": "deterministic every 1th asset of 61 exploded-view assets"
+      }
+    }
+  },
+  "official_and_authorized_routes": [
+    {
+      "source": "STIHL Dealer Portal / officiële IPL-toegang",
+      "url": "https://portal2.apps.stihlusa.com/terms-and-conditions",
+      "conclusion": "Portalgebruik is beperkt tot interne dealerdoeleinden; openbare publicatie van tekeningen vereist voorafgaande schriftelijke toestemming van STIHL. Geen toestemming aanwezig."
+    },
+    {
+      "source": "STIHL 2026 Internet Policy (dealerwebsites)",
+      "url": "https://www.stihlsw.com/portals/0/Files/Marketing/2026/2026_Internet_Policy.pdf",
+      "conclusion": "Licentie voor dealerkanalen dekt productfoto's/teksten en specifieke materialen; geen licentie voor IPL-tekeningen op een onafhankelijke site gevonden."
+    },
+    {
+      "source": "STIHL API-portaal / API-voorwaarden",
+      "url": "https://portal.apim.stihl.cloud/",
+      "conclusion": "Algemene voorwaarden geven geen openbaar publicatierecht op IPL-artwork; een aparte schriftelijke feedovereenkomst zou nodig zijn."
+    },
+    {
+      "source": "ARI PartSmart / LeadVenture DataSmart (OEM-catalogusfeeds)",
+      "url": "https://www.leadventure.com/dealer-solutions/ecatalog-solutions",
+      "conclusion": "Mogelijke commerciële feedroute voor dealers, maar publiek niet bevestigd dat STIHL IPL-tekeningen met sublicentie voor openbare weergave zijn inbegrepen. Schriftelijke bevestiging nodig vóór gebruik."
+    }
+  ],
+  "own_illustration_pilot": {
+    "component": "src/components/PartsVisualFinder.js",
+    "rights_status": "PUBLICATION_ALLOWED (eigen werk)",
+    "official_stihl_drawing": false,
+    "uses_invented_geometry_or_positions": false,
+    "geometry_note": "Algemene, eigen pictogrammen per onderdeeltype; geen STIHL-machinegeometrie en geen catalogusposities. Koppeling uitsluitend via bestaande bewezen fitments.",
+    "part_type_icons": [
+      {
+        "id": "sparkplug",
+        "nl": "Bougie",
+        "de": "Zündkerze"
+      },
+      {
+        "id": "airfilter",
+        "nl": "Luchtfilter",
+        "de": "Luftfilter"
+      },
+      {
+        "id": "fuelfilter",
+        "nl": "Brandstoffilter",
+        "de": "Kraftstofffilter"
+      },
+      {
+        "id": "carburetor",
+        "nl": "Carburateur",
+        "de": "Vergaser"
+      },
+      {
+        "id": "sawchain",
+        "nl": "Zaagketting",
+        "de": "Sägekette"
+      },
+      {
+        "id": "guidebar",
+        "nl": "Zaagblad",
+        "de": "Führungsschiene"
+      },
+      {
+        "id": "starter",
+        "nl": "Starter",
+        "de": "Starter"
+      },
+      {
+        "id": "sprocket",
+        "nl": "Kettingwiel",
+        "de": "Kettenrad"
+      },
+      {
+        "id": "blade",
+        "nl": "Maaiblad",
+        "de": "Mähblatt"
+      }
+    ],
+    "priority_models": {
+      "ms-170": {
+        "model": "MS 170",
+        "unique_verified_parts_considered": 245,
+        "recognized_part_types": [
+          {
+            "id": "sparkplug",
+            "label": "Bougie",
+            "parts": 9
+          },
+          {
+            "id": "airfilter",
+            "label": "Luchtfilter",
+            "parts": 1
+          },
+          {
+            "id": "fuelfilter",
+            "label": "Brandstoffilter",
+            "parts": 2
+          },
+          {
+            "id": "carburetor",
+            "label": "Carburateur",
+            "parts": 4
+          },
+          {
+            "id": "sawchain",
+            "label": "Zaagketting",
+            "parts": 2
+          },
+          {
+            "id": "guidebar",
+            "label": "Zaagblad",
+            "parts": 3
+          },
+          {
+            "id": "starter",
+            "label": "Starter",
+            "parts": 3
+          },
+          {
+            "id": "sprocket",
+            "label": "Kettingwiel",
+            "parts": 2
+          }
+        ],
+        "recognized_parts": 25,
+        "recognized_parts_with_active_offer": 22,
+        "variants": [
+          "MS 170 2-MIX",
+          "MS 170 C-E"
+        ]
+      },
+      "ms-180": {
+        "model": "MS 180",
+        "unique_verified_parts_considered": 253,
+        "recognized_part_types": [
+          {
+            "id": "sparkplug",
+            "label": "Bougie",
+            "parts": 9
+          },
+          {
+            "id": "airfilter",
+            "label": "Luchtfilter",
+            "parts": 1
+          },
+          {
+            "id": "fuelfilter",
+            "label": "Brandstoffilter",
+            "parts": 2
+          },
+          {
+            "id": "carburetor",
+            "label": "Carburateur",
+            "parts": 5
+          },
+          {
+            "id": "sawchain",
+            "label": "Zaagketting",
+            "parts": 2
+          },
+          {
+            "id": "guidebar",
+            "label": "Zaagblad",
+            "parts": 3
+          },
+          {
+            "id": "starter",
+            "label": "Starter",
+            "parts": 3
+          },
+          {
+            "id": "sprocket",
+            "label": "Kettingwiel",
+            "parts": 2
+          }
+        ],
+        "recognized_parts": 26,
+        "recognized_parts_with_active_offer": 23,
+        "variants": [
+          "MS 180 2-MIX",
+          "MS 180 C-B",
+          "MS 180 C-BE"
+        ]
+      },
+      "ms-192": {
+        "model": "MS 192",
+        "unique_verified_parts_considered": 215,
+        "recognized_part_types": [
+          {
+            "id": "sparkplug",
+            "label": "Bougie",
+            "parts": 3
+          },
+          {
+            "id": "airfilter",
+            "label": "Luchtfilter",
+            "parts": 2
+          },
+          {
+            "id": "fuelfilter",
+            "label": "Brandstoffilter",
+            "parts": 2
+          },
+          {
+            "id": "carburetor",
+            "label": "Carburateur",
+            "parts": 4
+          },
+          {
+            "id": "sawchain",
+            "label": "Zaagketting",
+            "parts": 4
+          },
+          {
+            "id": "guidebar",
+            "label": "Zaagblad",
+            "parts": 3
+          },
+          {
+            "id": "starter",
+            "label": "Starter",
+            "parts": 2
+          },
+          {
+            "id": "sprocket",
+            "label": "Kettingwiel",
+            "parts": 4
+          }
+        ],
+        "recognized_parts": 23,
+        "recognized_parts_with_active_offer": 22,
+        "variants": [
+          "MS 192 C-E",
+          "MS 192 T"
+        ]
+      },
+      "ms-211": {
+        "model": "MS 211",
+        "unique_verified_parts_considered": 245,
+        "recognized_part_types": [
+          {
+            "id": "sparkplug",
+            "label": "Bougie",
+            "parts": 3
+          },
+          {
+            "id": "airfilter",
+            "label": "Luchtfilter",
+            "parts": 2
+          },
+          {
+            "id": "fuelfilter",
+            "label": "Brandstoffilter",
+            "parts": 2
+          },
+          {
+            "id": "carburetor",
+            "label": "Carburateur",
+            "parts": 6
+          },
+          {
+            "id": "sawchain",
+            "label": "Zaagketting",
+            "parts": 3
+          },
+          {
+            "id": "guidebar",
+            "label": "Zaagblad",
+            "parts": 3
+          },
+          {
+            "id": "starter",
+            "label": "Starter",
+            "parts": 3
+          },
+          {
+            "id": "sprocket",
+            "label": "Kettingwiel",
+            "parts": 2
+          }
+        ],
+        "recognized_parts": 23,
+        "recognized_parts_with_active_offer": 21,
+        "variants": [
+          "MS 211 C-BE"
+        ]
+      },
+      "ms-260": {
+        "model": "MS 260",
+        "unique_verified_parts_considered": 271,
+        "recognized_part_types": [
+          {
+            "id": "sparkplug",
+            "label": "Bougie",
+            "parts": 2
+          },
+          {
+            "id": "airfilter",
+            "label": "Luchtfilter",
+            "parts": 3
+          },
+          {
+            "id": "fuelfilter",
+            "label": "Brandstoffilter",
+            "parts": 2
+          },
+          {
+            "id": "carburetor",
+            "label": "Carburateur",
+            "parts": 27
+          },
+          {
+            "id": "sawchain",
+            "label": "Zaagketting",
+            "parts": 1
+          },
+          {
+            "id": "guidebar",
+            "label": "Zaagblad",
+            "parts": 1
+          },
+          {
+            "id": "starter",
+            "label": "Starter",
+            "parts": 1
+          },
+          {
+            "id": "sprocket",
+            "label": "Kettingwiel",
+            "parts": 4
+          }
+        ],
+        "recognized_parts": 41,
+        "recognized_parts_with_active_offer": 34,
+        "variants": [
+          "MS 260 C-B"
+        ]
+      },
+      "ms-261": {
+        "model": "MS 261",
+        "unique_verified_parts_considered": 349,
+        "recognized_part_types": [
+          {
+            "id": "sparkplug",
+            "label": "Bougie",
+            "parts": 5
+          },
+          {
+            "id": "airfilter",
+            "label": "Luchtfilter",
+            "parts": 4
+          },
+          {
+            "id": "fuelfilter",
+            "label": "Brandstoffilter",
+            "parts": 3
+          },
+          {
+            "id": "carburetor",
+            "label": "Carburateur",
+            "parts": 8
+          },
+          {
+            "id": "sawchain",
+            "label": "Zaagketting",
+            "parts": 1
+          },
+          {
+            "id": "starter",
+            "label": "Starter",
+            "parts": 2
+          },
+          {
+            "id": "sprocket",
+            "label": "Kettingwiel",
+            "parts": 2
+          }
+        ],
+        "recognized_parts": 23,
+        "recognized_parts_with_active_offer": 21,
+        "variants": [
+          "MS 261 C-BM",
+          "MS 261 C-M VW",
+          "MS 261 C-M",
+          "MS 261 C",
+          "MS 261 C-BE"
+        ]
+      },
+      "fs-65": {
+        "model": "FS 65",
+        "unique_verified_parts_considered": 93,
+        "recognized_part_types": [
+          {
+            "id": "sparkplug",
+            "label": "Bougie",
+            "parts": 1
+          },
+          {
+            "id": "carburetor",
+            "label": "Carburateur",
+            "parts": 1
+          }
+        ],
+        "recognized_parts": 2,
+        "recognized_parts_with_active_offer": 2,
+        "variants": []
+      },
+      "fs-55": {
+        "model": "FS 55",
+        "unique_verified_parts_considered": 354,
+        "recognized_part_types": [
+          {
+            "id": "sparkplug",
+            "label": "Bougie",
+            "parts": 8
+          },
+          {
+            "id": "airfilter",
+            "label": "Luchtfilter",
+            "parts": 4
+          },
+          {
+            "id": "fuelfilter",
+            "label": "Brandstoffilter",
+            "parts": 3
+          },
+          {
+            "id": "carburetor",
+            "label": "Carburateur",
+            "parts": 50
+          },
+          {
+            "id": "starter",
+            "label": "Starter",
+            "parts": 9
+          },
+          {
+            "id": "sprocket",
+            "label": "Kettingwiel",
+            "parts": 2
+          },
+          {
+            "id": "blade",
+            "label": "Maaiblad",
+            "parts": 2
+          }
+        ],
+        "recognized_parts": 74,
+        "recognized_parts_with_active_offer": 58,
+        "variants": [
+          "FS 55 2-MIX",
+          "FS 55 C-E",
+          "FS 55 R",
+          "FS 55 RC-E",
+          "FS 55 T"
+        ]
+      },
+      "fs-85": {
+        "model": "FS 85",
+        "unique_verified_parts_considered": 389,
+        "recognized_part_types": [
+          {
+            "id": "sparkplug",
+            "label": "Bougie",
+            "parts": 2
+          },
+          {
+            "id": "airfilter",
+            "label": "Luchtfilter",
+            "parts": 2
+          },
+          {
+            "id": "fuelfilter",
+            "label": "Brandstoffilter",
+            "parts": 1
+          },
+          {
+            "id": "carburetor",
+            "label": "Carburateur",
+            "parts": 10
+          },
+          {
+            "id": "starter",
+            "label": "Starter",
+            "parts": 1
+          },
+          {
+            "id": "sprocket",
+            "label": "Kettingwiel",
+            "parts": 1
+          },
+          {
+            "id": "blade",
+            "label": "Maaiblad",
+            "parts": 1
+          }
+        ],
+        "recognized_parts": 17,
+        "recognized_parts_with_active_offer": 17,
+        "variants": [
+          "FS 85 R",
+          "FS 85 T"
+        ]
+      },
+      "ts-360": {
+        "model": "TS 360",
+        "unique_verified_parts_considered": 308,
+        "recognized_part_types": [
+          {
+            "id": "sparkplug",
+            "label": "Bougie",
+            "parts": 1
+          },
+          {
+            "id": "carburetor",
+            "label": "Carburateur",
+            "parts": 2
+          },
+          {
+            "id": "starter",
+            "label": "Starter",
+            "parts": 1
+          }
+        ],
+        "recognized_parts": 4,
+        "recognized_parts_with_active_offer": 4,
+        "variants": []
+      }
+    }
+  },
+  "conclusion": {
+    "fresh_inventory_date": "2026-12-31",
+    "official_or_third_party_drawings_publishable": 0,
+    "reason": "Geen schriftelijke publicatietoestemming of gelicenseerde feed voor STIHL/GHS IPL-artwork; lokale archieven niet bereikbaar in deze omgeving.",
+    "working_pilot_delivered": "Eigen onderdeeltype-illustraties met hotspots voor alle 10 prioriteitsmodellen (inclusief MS 192), uitsluitend gekoppeld aan bewezen fitments en bestaande koopknoppen."
+  }
+}

@@ -42,6 +42,10 @@ const COPY = {
     scrollTable: 'Bekijk in onderdelentabel ↓',
     noscript: 'JavaScript is uitgeschakeld. Gebruik de onderdelentabel met positienummers hieronder; elk onderdeelnummer is direct aanklikbaar.',
     variantNote: 'Compatibiliteit geldt voor de geselecteerde machine en uitvoering.',
+    compatLabel: 'Compatibiliteit',
+    replacementLabel: 'Vervangingsnummer',
+    variantBase: 'basisuitvoering',
+    sourceLabel: 'Bron',
     langOther: 'Duitse benaming',
     langOtherEn: 'Duitse benaming'
   },
@@ -67,6 +71,10 @@ const COPY = {
     scrollTable: 'In der Teileliste ansehen ↓',
     noscript: 'JavaScript ist deaktiviert. Nutze die Teileliste mit Positionsnummern unten; jede Teilenummer ist direkt anklickbar.',
     variantNote: 'Die Kompatibilität gilt für die gewählte Maschine und Ausführung.',
+    compatLabel: 'Kompatibilität',
+    replacementLabel: 'Ersatznummer',
+    variantBase: 'Basisausführung',
+    sourceLabel: 'Quelle',
     langOther: 'Niederländische Benennung',
     langOtherEn: 'Niederländische Benennung'
   }
@@ -187,7 +195,8 @@ export function renderPartsDiagramViewerHtml({
   sections = [],
   selectedSectionIndex = null,
   locale = 'nl-NL',
-  extraQuery = ''
+  extraQuery = '',
+  variantLabel = ''
 } = {}) {
   const isDe = locale === 'de-DE';
   const copy = isDe ? COPY['de-DE'] : COPY['nl-NL'];
@@ -214,16 +223,24 @@ export function renderPartsDiagramViewerHtml({
     return `?${params.toString()}#diagram-viewer`;
   };
 
+  const compatibilityLabel = variantLabel
+    ? `STIHL ${modelName} — ${variantLabel}`
+    : `STIHL ${modelName} (${copy.variantBase})`;
   const partsJson = {};
   for (const hotspot of hotspots) {
     const primaryName = displayNameFor(hotspot, locale);
     const alternateName = alternateNameFor(hotspot, locale);
+    const replacementNumber = hotspot.superseded_by ? PartNormalizer.normalizePartNumber(hotspot.superseded_by) : null;
     partsJson[hotspot.part_number] = {
       part_number: hotspot.part_number,
       part_number_display: hotspot.part_number_display || PartNormalizer.formatPartNumber(hotspot.part_number) || hotspot.part_number,
       position: hotspot.diagram_position,
       name: primaryName,
       name_alt: alternateName && alternateName !== primaryName ? alternateName : null,
+      compat: compatibilityLabel,
+      replacement: replacementNumber ? (PartNormalizer.formatPartNumber(replacementNumber) || replacementNumber) : null,
+      replacement_url: replacementNumber ? `${isDe ? '/de/ersatzteil/' : '/onderdeelnummer/'}${replacementNumber}/` : null,
+      supersession_source: hotspot.supersession_source_document || null,
       url: `${isDe ? '/de/ersatzteil/' : '/onderdeelnummer/'}${hotspot.part_number}/`
     };
   }
@@ -311,6 +328,16 @@ export function renderPartsDiagramViewerHtml({
           <p class="text-sm font-semibold text-white" data-diagram-panel-name="true"></p>
           <p class="text-2xs text-gray-400 hidden" data-diagram-panel-name-alt="true"></p>
         </div>
+        <dl class="text-2xs text-gray-300 space-y-1 border-t border-gray-800 pt-2">
+          <div class="flex flex-wrap gap-x-2">
+            <dt class="text-gray-400">${escapeHtml(copy.compatLabel)}:</dt>
+            <dd data-diagram-panel-compat="true" class="font-semibold text-gray-200"></dd>
+          </div>
+          <div class="hidden flex-wrap gap-x-2" data-diagram-panel-replacement-row="true">
+            <dt class="text-gray-400">${escapeHtml(copy.replacementLabel)}:</dt>
+            <dd><a href="#" data-diagram-panel-replacement="true" class="font-mono font-bold text-amber-300 hover:underline"></a></dd>
+          </div>
+        </dl>
         <div class="space-y-1.5">
           <span class="text-2xs font-mono uppercase tracking-wider text-gray-400 block">${escapeHtml(copy.buyTitle)}</span>
           <div data-diagram-panel-buy="true" class="space-y-1.5"></div>
@@ -461,6 +488,9 @@ export function renderPartsDiagramViewerHtml({
       var panelNumber = root.querySelector('[data-diagram-panel-number]');
       var panelName = root.querySelector('[data-diagram-panel-name]');
       var panelNameAlt = root.querySelector('[data-diagram-panel-name-alt]');
+      var panelCompat = root.querySelector('[data-diagram-panel-compat]');
+      var panelReplacementRow = root.querySelector('[data-diagram-panel-replacement-row]');
+      var panelReplacement = root.querySelector('[data-diagram-panel-replacement]');
       var panelBuy = root.querySelector('[data-diagram-panel-buy]');
       var panelNoBuy = root.querySelector('[data-diagram-panel-nobuy]');
       var panelDetail = root.querySelector('[data-diagram-panel-detail]');
@@ -500,6 +530,19 @@ export function renderPartsDiagramViewerHtml({
         if (panelNameAlt) {
           if (info.name_alt) { panelNameAlt.textContent = info.name_alt; panelNameAlt.classList.remove('hidden'); }
           else { panelNameAlt.textContent = ''; panelNameAlt.classList.add('hidden'); }
+        }
+        if (panelCompat) panelCompat.textContent = info.compat || '';
+        if (panelReplacementRow && panelReplacement) {
+          if (info.replacement && info.replacement_url) {
+            panelReplacement.href = info.replacement_url;
+            panelReplacement.textContent = info.replacement;
+            panelReplacementRow.classList.remove('hidden');
+            panelReplacementRow.classList.add('flex');
+          } else {
+            panelReplacementRow.classList.add('hidden');
+            panelReplacementRow.classList.remove('flex');
+            panelReplacement.textContent = '';
+          }
         }
         if (panelDetail) { panelDetail.href = info.url; panelDetail.textContent = info.part_number_display || info.part_number; }
         if (panelDetailLink) panelDetailLink.href = info.url;
