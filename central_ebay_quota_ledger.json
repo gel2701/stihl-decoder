@@ -1,6 +1,86 @@
 {
   "schema_version": "wave11b-central-quota-ledger-v1",
   "created_at": "2026-12-31T12:08:30.468Z",
-  "updated_at": "2026-12-31T12:08:30.468Z",
-  "windows": {}
+  "updated_at": "2026-12-31T12:08:32.241Z",
+  "windows": {
+    "2027-01-01T08:00:00.000Z": {
+      "window_reset_utc": "2027-01-01T08:00:00.000Z",
+      "window_start_utc": "2026-12-31T08:00:00.000Z",
+      "created_at": "2026-12-31T12:08:32.240Z",
+      "updated_at": "2026-12-31T12:08:32.240Z",
+      "blocked": false,
+      "blocked_reason": null,
+      "blocked_at": null,
+      "blocked_details": null,
+      "official_quota": {
+        "measured_at": "2026-12-31T12:08:32.240Z",
+        "resources": {
+          "buy.browse": {
+            "resource": "buy.browse",
+            "limit": 5000,
+            "remaining": 5000,
+            "count": 0,
+            "reset": "2027-01-01T08:00:00.000Z",
+            "window_start_utc": "2026-12-31T08:00:00.000Z",
+            "time_window_seconds": 86400
+          },
+          "buy.browse.item.bulk": {
+            "resource": "buy.browse.item.bulk",
+            "limit": 5000,
+            "remaining": 5000,
+            "count": 0,
+            "reset": "2027-01-01T08:00:00.000Z",
+            "window_start_utc": "2026-12-31T08:00:00.000Z",
+            "time_window_seconds": 86400
+          }
+        }
+      },
+      "last_reconciliation": {
+        "resource": "buy.browse",
+        "trigger": "daily_preflight",
+        "measured_at": "2026-12-31T12:08:32.240Z",
+        "official_used": 0,
+        "official_remaining": 5000,
+        "official_limit": 5000,
+        "central_reported": 0,
+        "central_expected_upper": 0,
+        "unaccounted": 0,
+        "over_reported": 0,
+        "tolerance": 3,
+        "ok": true
+      },
+      "lease": {
+        "lease_id": "2ff2d2f3-e13e-4163-907a-7037afd7c430",
+        "owner_id": "runnervmee2he:2413:daily",
+        "batch_id": "daily",
+        "acquired_at": "2026-12-31T12:08:32.240Z",
+        "renewed_at": "2026-12-31T12:08:32.240Z",
+        "expires_at": "2026-12-31T12:18:32.240Z"
+      },
+      "batches": {
+        "daily": {
+          "batch_id": "daily",
+          "first_seen_at": "2026-12-31T12:08:32.240Z",
+          "calls_reported": 0,
+          "search_calls": 0,
+          "get_item_calls": 0,
+          "get_items_calls": 0,
+          "granted_calls": 1400,
+          "max_batch_budget": 1400,
+          "released": false,
+          "released_at": null,
+          "interrupted": false,
+          "blocked": false,
+          "block_reason": null,
+          "workflow": "Dual Market Affiliate Expansion (NL + DE)",
+          "agent": "Agent-1-daily-run",
+          "client_id_fingerprint": "9f65dbd7631eaeab",
+          "metadata": {
+            "window_start_utc": "2026-12-31T08:00:00.000Z"
+          },
+          "updated_at": "2026-12-31T12:08:32.240Z"
+        }
+      }
+    }
+  }
 }
