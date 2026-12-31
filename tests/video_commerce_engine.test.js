@@ -373,7 +373,12 @@ test('Dashboard: copy buttons, JSON/CSV data, XSS escaping and new analytics dim
       analytics: { measured_visits: 3, measured_affiliate_clicks: 2, confirmed_sales_attributed: 1, conversion_attribution: 'VIDEO_SUBID_ATTRIBUTED', top_products: [] }
     }]
   };
-  const html = renderVideoCommerceDashboardHtml(dashboard, { keyParam: 'secret' });
+  const html = renderVideoCommerceDashboardHtml(dashboard, { keyParam: 'secret-admin-key', csrfToken: 'test-csrf-token' });
+  assert.doesNotMatch(html, /secret-admin-key/);
+  assert.doesNotMatch(html, /x-admin-key/);
+  assert.doesNotMatch(html, /\?key=/);
+  assert.match(html, /<meta name="csrf-token" content="test-csrf-token">/);
+  assert.match(html, /action="\/admin\/logout"/);
   assert.match(html, /data-video-commerce-card="cleaning-maintenance-care-clean-kit"/);
   assert.match(html, /data-video-publication-status="VALID"/);
   assert.match(html, /data-video-object-valid="true"/);
@@ -414,8 +419,13 @@ test('Protected dashboard route fails closed and exports JSON and CSV with the a
   });
   try {
     const unauth = await request('/admin/video-commerce');
-    assert.equal(unauth.status, 401);
+    assert.equal(unauth.status, 200);
     assert.equal(unauth.headers['x-robots-tag'], 'noindex, nofollow');
+    assert.match(unauth.headers['cache-control'], /no-store/);
+    assert.match(unauth.text, /data-admin-login-form/);
+    assert.match(unauth.text, /data-admin-login-submit/);
+    assert.doesNotMatch(unauth.text, /data-video-commerce-card/);
+    assert.doesNotMatch(unauth.text, /test-video-commerce-admin-key/);
     const unauthApi = await request('/api/admin/video-commerce/export.json?format=csv');
     assert.equal(unauthApi.status, 401);
     const auth = await request('/admin/video-commerce', { 'x-admin-key': 'test-video-commerce-admin-key' });
@@ -434,7 +444,7 @@ test('Protected dashboard route fails closed and exports JSON and CSV with the a
     assert.match(csv.headers['content-type'], /text\/csv/);
     assert.match(csv.text, /video_key,youtube_id,is_short/);
     const keyQuery = await request('/api/admin/video-commerce/data?key=test-video-commerce-admin-key');
-    assert.equal(keyQuery.status, 200);
+    assert.equal(keyQuery.status, 401, 'admin keys must no longer be accepted in the URL');
 
     const tempDir = fs.mkdtempSync(path.join(os.tmpdir(), 'video-commerce-admin-'));
     const profileStorePath = path.join(tempDir, 'profiles.json');
