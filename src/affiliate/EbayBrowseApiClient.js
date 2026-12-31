@@ -200,6 +200,13 @@ export class EbayBrowseApiClient {
     this.browseApiEndpoint = options.browseApiEndpoint ?? process.env.EBAY_BROWSE_API_ENDPOINT ?? 'https://api.ebay.com/buy/browse/v1/item_summary/search';
     this.itemDetailEndpoint = options.itemDetailEndpoint ?? process.env.EBAY_ITEM_ENDPOINT ?? 'https://api.ebay.com/buy/browse/v1/item';
     this.rateLimitEndpoint = options.rateLimitEndpoint ?? process.env.EBAY_RATE_LIMIT_ENDPOINT ?? 'https://api.ebay.com/developer/analytics/v1_beta/rate_limit/';
+    // Wave 11A: only real official endpoints are production-live. Test doubles
+    // with a mock token or an overridden endpoint never activate the lazy guard.
+    this.endpointOverridden = Boolean(
+      options.tokenEndpoint || options.browseApiEndpoint || options.itemDetailEndpoint || options.rateLimitEndpoint
+      || process.env.EBAY_OAUTH_TOKEN_ENDPOINT || process.env.EBAY_BROWSE_API_ENDPOINT
+      || process.env.EBAY_ITEM_ENDPOINT || process.env.EBAY_RATE_LIMIT_ENDPOINT
+    );
     this.cachedAccessToken = this.mockToken;
     this.tokenExpiry = this.mockToken ? Infinity : 0;
     this.lastQueryAt = 0;
@@ -210,8 +217,10 @@ export class EbayBrowseApiClient {
     // a locally rejected request; only these counters match eBay's quota.
     this.httpRequests = { total: 0, search: 0, get_item: 0, get_items: 0, oauth: 0, rate_limit: 0 };
     this.cacheHits = { search: 0, get_item: 0 };
-    // Wave 10Z: opt-in central quota guard. Existing callers stay unchanged
-    // unless they pass a guard instance or enable EBAY_CALL_BUDGET_GUARD=on.
+    // Wave 10Z/11A: central quota guard. An explicit guard instance always wins;
+    // Wave 11A makes the guard fail-closed by default for real production
+    // credentials on the official endpoints, so manual scripts and processes
+    // outside GitHub can no longer bypass the shared ledger and reconciliation.
     this.budgetGuard = options.budgetGuard && typeof options.budgetGuard === 'object' ? options.budgetGuard : null;
     this.budgetGuardDisabled = options.budgetGuard === false;
     this._lazyBudgetGuard = undefined;
@@ -238,13 +247,25 @@ export class EbayBrowseApiClient {
     if (this.budgetGuard) return this.budgetGuard;
     if (this.budgetGuardDisabled) return null;
     if (this._lazyBudgetGuard !== undefined) return this._lazyBudgetGuard;
-    if (process.env.EBAY_CALL_BUDGET_GUARD !== 'on') {
+    const mode = String(process.env.EBAY_CALL_BUDGET_GUARD || '').toLowerCase();
+    const realLiveConfiguration = !this.mockToken
+      && Boolean(this.clientId && this.clientSecret)
+      && !this.endpointOverridden;
+    const testEnvironment = String(process.env.NODE_ENV || '').toLowerCase() === 'test';
+    // Default-on for real live traffic; `on` also forces guard use in tests.
+    // Explicit `off` remains available only for local test/diagnostic setups.
+    const guardRequired = mode === 'on'
+      || (mode !== 'off' && !testEnvironment && realLiveConfiguration);
+    if (!guardRequired) {
       this.budgetGuardDisabled = true;
       this._lazyBudgetGuard = null;
       return null;
     }
     const { EbayCallBudgetGuard } = await import('./EbayCallBudgetGuard.js');
-    const batchId = process.env.EBAY_CALL_BATCH_ID || (process.env.GITHUB_RUN_ID ? `gh-run-${process.env.GITHUB_RUN_ID}` : null);
+    // A manual or external process without a workflow batch id still gets a
+    // stable batch id per agent, so restarts in one window cannot reset 1,400.
+    const batchId = process.env.EBAY_CALL_BATCH_ID
+      || (process.env.GITHUB_RUN_ID ? `gh-run-${process.env.GITHUB_RUN_ID}` : `manual-${process.env.EBAY_CALL_AGENT || 'shared'}`);
     this._lazyBudgetGuard = new EbayCallBudgetGuard({
       batchId,
       clientId: this.clientId,

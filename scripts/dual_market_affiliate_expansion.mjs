@@ -54,6 +54,7 @@ import {
   DEFAULT_COVERAGE_COOLDOWN_DAYS,
   buildNoBuyLinkQueryPlan,
   buildNoBuyLinkDe1Plan,
+  historyHasDe1Attempt,
   isCoverageFresh,
   isMaintenanceOrWearName,
   accumulateRoutePerformance,
@@ -698,6 +699,18 @@ async function main() {
     error: productionSnapshot.error || null,
     production_coverage: productionSummary
   };
+  // Wave 11A: use the committed fitment-first priority plan (296 GSC zero-buy
+  // first, then 4,598 fresh fitment-first, then older non-de1 candidates).
+  // Test simulations keep their isolated fixtures.
+  const wave11aPriorityPlan = process.env.NODE_ENV === 'test'
+    ? null
+    : readJsonSafe(path.join(ROOT_DIR, 'output/wave11a/ebay/acquisition_plan.json'), null);
+  const wave11aPriorityOrder = Array.isArray(wave11aPriorityPlan?.ranked_pool?.ordered_parts)
+    ? wave11aPriorityPlan.ranked_pool.ordered_parts
+    : [];
+  const wave11aGscZeroBuy = Array.isArray(wave11aPriorityPlan?.ranked_pool?.gsc_zero_buy_parts)
+    ? wave11aPriorityPlan.ranked_pool.gsc_zero_buy_parts
+    : [];
   const commercialQueues = buildCommercialSearchQueues({
     catalogPartNumbers: catalogParts.keys(),
     ebayOffers: offers
@@ -724,7 +737,10 @@ async function main() {
     productionMarketsByPart: queueProductionMarkets,
     productionCoverageReliable: productionAvailable,
     serial4RotationStep,
-    now
+    now,
+    priorityOrder: wave11aPriorityOrder,
+    forceIncludeParts: wave11aGscZeroBuy,
+    forceDe1Parts: wave11aGscZeroBuy
   });
   report.execution.commercial_search_queues = normalizeQueueSummaryForReport(commercialQueues);
   const queueCursors = Object.fromEntries(COMMERCIAL_QUEUE_NAMES.map(name => [name, 0]));
@@ -864,9 +880,16 @@ async function main() {
   // Wave 10Z: the central durable call guard is the final authority before
   // every Browse call (including retries). A restart or a second workflow
   // cannot reset the batch budget or spend into the 400-call reserve.
+  // Wave 11A: simulated regression runs use their isolated output directory
+  // as ledger location and can never pollute the real quota ledger.
+  const budgetLedgerPath = process.env.NODE_ENV === 'test' && !process.env.EBAY_CALL_BUDGET_LEDGER_PATH
+    ? path.join(REPORT_DIR, 'ebay_call_budget_ledger.json')
+    : getCallBudgetLedgerPath();
   const budgetGuard = new EbayCallBudgetGuard({
-    ledgerPath: getCallBudgetLedgerPath(),
-    batchId: process.env.EBAY_CALL_BATCH_ID || (report.execution.run_id ? `daily-${report.execution.run_id}` : null),
+    ledgerPath: budgetLedgerPath,
+    // Wave 11A: manual/local daily runs without a GitHub run id still get a
+    // stable batch id, so a restart cannot reset the cumulative 1,400 cap.
+    batchId: process.env.EBAY_CALL_BATCH_ID || (report.execution.run_id ? `daily-${report.execution.run_id}` : 'daily-local-shared'),
     clientId: clientDe.clientId,
     workflow: process.env.GITHUB_WORKFLOW || 'dual-market-expansion',
     agent: process.env.EBAY_CALL_AGENT || 'Agent-1-daily-run',
@@ -895,7 +918,7 @@ async function main() {
   }
   report.execution.effective_budget_calls = effectiveBudget;
   report.execution.budget_guard = {
-    ledger_path: getCallBudgetLedgerPath(),
+    ledger_path: budgetLedgerPath,
     batch_id: budgetGuard.batchId,
     start: guardStart
   };
@@ -1882,7 +1905,13 @@ async function main() {
       // (deliveryCountry DE). Later visits continue with the remaining planned
       // spelling variants (DE first, then NL).
       const firstVisitHistory = coverage.search_history?.[queueName]?.[pn] || null;
-      const de1Plan = buildNoBuyLinkDe1Plan({ partNumber: pn, history: firstVisitHistory });
+      // Wave 11A: the 296 GSC priority parts always get the proven DE reformatted
+      // `de1` query first, even when older non-DE query history or cooldown
+      // exists. A part that already had exact DE de1 is never queried again
+      // with the same paid query.
+      const de1AlreadyAttempted = historyHasDe1Attempt(firstVisitHistory, pn);
+      const forceDe1Primary = entry.force_de1_primary === true && !de1AlreadyAttempted;
+      const de1Plan = buildNoBuyLinkDe1Plan({ partNumber: pn, history: forceDe1Primary ? null : firstVisitHistory });
       const de1Primary = de1Plan.length > 0;
       if (de1Primary) {
         report.execution.no_buy_link_de1_primary_parts = (Number(report.execution.no_buy_link_de1_primary_parts) || 0) + 1;
