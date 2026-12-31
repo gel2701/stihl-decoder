@@ -10,6 +10,7 @@ import { fileURLToPath } from 'url';
 import { PartNormalizer } from '../parts/PartNormalizer.js';
 import { AmazonAffiliateProvider, AMAZON_MATCH_TYPES } from './AmazonAffiliateProvider.js';
 import { EbayAffiliateProvider } from './EbayAffiliateProvider.js';
+import { BolAffiliateProvider } from './BolAffiliateProvider.js';
 import { loadEbayCachedOffers } from './EbayOfferStore.js';
 import { getEbayOfferStorePath } from './AffiliateStoragePaths.js';
 import { VerifiedOfferRegistry, defaultVerifiedOfferRegistry } from './VerifiedOfferRegistry.js';
@@ -53,6 +54,10 @@ export class AffiliateOfferResolver {
         this.ebayProvider = ebayProvider;
         this.registerProvider(ebayProvider);
       }
+    }
+    this.bolProvider = new BolAffiliateProvider({ storePath: options.bolStorePath });
+    if (this.bolProvider.isEnabled()) {
+      this.registerProvider(this.bolProvider);
     }
   }
 

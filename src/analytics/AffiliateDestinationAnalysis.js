@@ -21,6 +21,7 @@ export const DESTINATION_CLASSES = Object.freeze([
   'amazon_search_link',
   'ebay_direct_product',
   'ebay_search_link',
+  'bol_direct_product',
   'other_affiliate',
   'not_classifiable'
 ]);
@@ -30,6 +31,7 @@ export const DESTINATION_LABELS = Object.freeze({
   amazon_search_link: 'Dynamische Amazon-zoeklink',
   ebay_direct_product: 'Directe eBay-productlink',
   ebay_search_link: 'Dynamische eBay-zoeklink',
+  bol_direct_product: 'Directe Bol-productlink',
   other_affiliate: 'Andere bestaande affiliatebestemming',
   not_classifiable: 'Niet betrouwbaar classificeerbaar'
 });
@@ -45,6 +47,7 @@ function hostKind(hostname) {
   const host = hostname.toLowerCase().replace(/^www\./, '');
   if (/^amazon\.(nl|de|com)$/.test(host)) return { provider: 'amazon', marketplace: host };
   if (/^ebay\.(nl|de|com)$/.test(host)) return { provider: 'ebay', marketplace: host };
+  if (host === 'bol.com' || host === 'partner.bol.com') return { provider: 'bol', marketplace: 'bol.com' };
   return null;
 }
 
@@ -197,16 +200,16 @@ export function parseAffiliateDestination(destinationUrl) {
 function fallbackDestinationFromRecordedFields(meta, fields) {
   const linkType = clean(meta?.link_type).toUpperCase();
   const offerType = clean(meta?.offer_type).toUpperCase();
-  const direct = ['DIRECT_OFFER', 'DIRECT_ASIN', 'DIRECT_EBAY_ITEM', 'MANUAL_ASIN', 'ALTERNATIVE_DIRECT'].includes(linkType)
-    || ['MANUAL_ASIN', 'ALTERNATIVE_DIRECT', 'DIRECT_OFFER', 'DIRECT_ASIN', 'DIRECT_EBAY_ITEM'].includes(offerType)
+  const direct = ['DIRECT_OFFER', 'DIRECT_ASIN', 'DIRECT_EBAY_ITEM', 'DIRECT_BOL_ITEM', 'MANUAL_ASIN', 'ALTERNATIVE_DIRECT'].includes(linkType)
+    || ['MANUAL_ASIN', 'ALTERNATIVE_DIRECT', 'DIRECT_OFFER', 'DIRECT_ASIN', 'DIRECT_EBAY_ITEM', 'DIRECT_BOL_ITEM'].includes(offerType)
     || meta?.product_verified === true;
   const search = linkType === 'SEARCH_FALLBACK' || offerType === 'SEARCH_LINK';
   if (!direct && !search) {
     return { destination_class: 'not_classifiable', reliability: 'UNCLASSIFIABLE', offer_id: null, search_term: null };
   }
-  const provider = fields.provider === 'ebay' ? 'ebay' : 'amazon';
+  const provider = fields.provider === 'ebay' ? 'ebay' : (fields.provider === 'bol' ? 'bol' : 'amazon');
   return {
-    destination_class: `${provider}_${direct ? 'direct_product' : 'search_link'}`,
+    destination_class: provider === 'bol' ? 'bol_direct_product' : `${provider}_${direct ? 'direct_product' : 'search_link'}`,
     reliability: 'RECORDED_LINK_TYPE',
     offer_id: direct ? (fields.offer_id || null) : null,
     search_term: null

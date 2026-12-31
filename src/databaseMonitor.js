@@ -33,6 +33,7 @@ import {
 import {
   getAmazonActiveOverlayPath,
   getAmazonContinuousStatusPath,
+  getBolOfferStorePath,
   getEbayDailyDispatcherStatePath,
   getEbayOfferStorePath
 } from './affiliate/AffiliateStoragePaths.js';
@@ -41,6 +42,7 @@ import {
   readPublicDispatcherStatus
 } from './affiliate/EbayDailyDispatcher.js';
 import { loadEbayRuntimeRows } from './affiliate/EbayOfferStore.js';
+import { loadBolOfferStore } from './affiliate/BolOfferStore.js';
 import { selectPublishableEbayOffer } from './affiliate/EbayAffiliateProvider.js';
 import { EbayBrowseApiClient } from './affiliate/EbayBrowseApiClient.js';
 import { COMMITTED_EBAY_CAMPAIGN_ID, evaluateMarketShipping, validateMarketAffiliateUrl } from './affiliate/MarketContext.js';
@@ -283,10 +285,12 @@ export function selectPublishableMarketEbayRows(ebayActiveRows, marketCode, opti
 function buildDualMarketMetrics({
   nlAmazonOffers = null,
   deAmazonOffers = null,
-  ebayActiveRows = null
+  ebayActiveRows = null,
+  nlBolOffers = null
 } = {}) {
   const nlAmzParts = nlAmazonOffers ? new Set(nlAmazonOffers.map(o => normalizePartKey(o.part_number)).filter(Boolean)) : null;
   const deAmzParts = deAmazonOffers ? new Set(deAmazonOffers.map(o => normalizePartKey(o.part_number)).filter(Boolean)) : null;
+  const nlBolParts = nlBolOffers ? new Set(nlBolOffers.map(o => normalizePartKey(o.part_number)).filter(Boolean)) : null;
 
   // Uses the exact same publication gate as IntelligentPartsSearchEngine / GermanLayout / NL pages
   const nlEbayRows = selectPublishableMarketEbayRows(ebayActiveRows, 'NL');
@@ -295,8 +299,8 @@ function buildDualMarketMetrics({
   const nlEbayParts = nlEbayRows ? new Set(nlEbayRows.map(o => normalizePartKey(o.part_number)).filter(Boolean)) : null;
   const deEbayParts = deEbayRows ? new Set(deEbayRows.map(o => normalizePartKey(o.part_number)).filter(Boolean)) : null;
 
-  const nlBuyable = (nlAmzParts || nlEbayParts)
-    ? new Set([...(nlAmzParts || []), ...(nlEbayParts || [])])
+  const nlBuyable = (nlAmzParts || nlEbayParts || nlBolParts)
+    ? new Set([...(nlAmzParts || []), ...(nlEbayParts || []), ...(nlBolParts || [])])
     : null;
   const deBuyable = (deAmzParts || deEbayParts)
     ? new Set([...(deAmzParts || []), ...(deEbayParts || [])])
@@ -867,10 +871,15 @@ export function collectDatabaseMonitorStats(database = {}, options = {}) {
   const lastUpdateMs = updateTimestamps.length > 0 ? Math.max(...updateTimestamps) : null;
   const lastDataUpdate = lastUpdateMs ? new Date(lastUpdateMs).toISOString().slice(0, 10) : null;
 
+  const bolStore = loadBolOfferStore(getBolOfferStorePath());
+  const bolActiveRows = (bolStore.offers || []).filter(
+    o => o && o.status === 'ACTIVE' && o.ships_to_nl === true && String(o.market || 'NL').toUpperCase() === 'NL'
+  );
   const dualMarket = buildDualMarketMetrics({
     nlAmazonOffers: activeAmazonOffers,
     deAmazonOffers: activeAmazonOffersDe,
-    ebayActiveRows
+    ebayActiveRows,
+    nlBolOffers: bolActiveRows
   });
 
   const commercialEngines = collectCommercialHealthSnapshot({
@@ -1309,6 +1318,19 @@ export function collectBuyablePartsSnapshot(options = {}) {
     addPartMarket(pn, o.marketplace === 'EBAY_DE' ? 'ebay.de' : 'ebay.nl');
   }
 
+  const bolStorePath = getBolOfferStorePath();
+  const bolStore = loadBolOfferStore(bolStorePath);
+  const bolActiveRows = (bolStore.offers || []).filter(
+    o => o && o.status === 'ACTIVE' && o.ships_to_nl === true && String(o.market || 'NL').toUpperCase() === 'NL'
+  );
+  const bolParts = new Set();
+  for (const o of bolActiveRows) {
+    const pn = normalizePartKey(o.part_number);
+    if (!pn) continue;
+    bolParts.add(pn);
+    addPartMarket(pn, 'bol.com');
+  }
+
   const buyableParts = [...marketplaceByPart.keys()].sort();
   const serializedMarketplaces = {};
   for (const pn of buyableParts) {
@@ -1322,7 +1344,8 @@ export function collectBuyablePartsSnapshot(options = {}) {
   const deEbayRows = selectPublishableMarketEbayRows(ebayActiveRows, 'DE');
   const deliveryNlParts = new Set([
     ...activeAmazonOffers.map(o => normalizePartKey(o.part_number)).filter(Boolean),
-    ...((nlEbayRows || []).map(o => normalizePartKey(o.part_number)).filter(Boolean))
+    ...((nlEbayRows || []).map(o => normalizePartKey(o.part_number)).filter(Boolean)),
+    ...bolActiveRows.map(o => normalizePartKey(o.part_number)).filter(Boolean)
   ]);
   const deliveryDeParts = new Set([
     ...activeAmazonOffersDe.map(o => normalizePartKey(o.part_number)).filter(Boolean),
@@ -1339,7 +1362,8 @@ export function collectBuyablePartsSnapshot(options = {}) {
   const dualMarket = buildDualMarketMetrics({
     nlAmazonOffers: activeAmazonOffers,
     deAmazonOffers: activeAmazonOffersDe,
-    ebayActiveRows
+    ebayActiveRows,
+    nlBolOffers: bolActiveRows
   });
 
   const snapshot = {
@@ -1357,7 +1381,9 @@ export function collectBuyablePartsSnapshot(options = {}) {
     amazon_overlay_offers_count: amazonActiveSet.available ? amazonActiveSet.overlay_accepted : null,
     amazon_overlay_rejected_count: amazonActiveSet.available ? amazonActiveSet.overlay_rejected : null,
     ebay_active_parts_count: ebayParts.size,
-    active_offers_total: allActiveAmazonOffers.length + ebayActiveRows.length,
+    bol_active_parts_count: bolParts.size,
+    bol_active_offers_count: bolActiveRows.length,
+    active_offers_total: allActiveAmazonOffers.length + ebayActiveRows.length + bolActiveRows.length,
     amazon_active_offers_count: allActiveAmazonOffers.length,
     amazon_delivery_policy: 'LOCAL_MARKETPLACE_DEFAULT',
     amazon_delivery_basis_counts: {

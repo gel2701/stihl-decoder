@@ -88,6 +88,19 @@ export function getEbayShippingEvidencePath(env = process.env, exists = fs.exist
 }
 
 /**
+ * Persistent Bol.com affiliate offer store.
+ *
+ * @param {Object} [env]
+ * @param {(p: string) => boolean} [exists]
+ * @returns {string}
+ */
+export function getBolOfferStorePath(env = process.env, exists = fs.existsSync) {
+  const override = typeof env.BOL_OFFER_STORE_PATH === 'string' ? env.BOL_OFFER_STORE_PATH.trim() : '';
+  if (override) return path.resolve(override);
+  return path.join(getAffiliateDataDir(env, exists), 'bol_offers.json');
+}
+
+/**
  * Persistent NEEDS_EVIDENCE candidate ledger.
  *
  * Wave 8E: candidates that only lack evidence must survive a deploy, so the

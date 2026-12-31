@@ -1,0 +1,131 @@
+/**
+ * src/affiliate/BolOfferStore.js
+ *
+ * Persistent store for Bol.com affiliate offers (ACTIVE, NEEDS_EVIDENCE, REJECTED).
+ * Deduplicates by (part_number, bol_product_id) and tracks EAN/GTIN deduplication.
+ * Preserves existing ACTIVE offers during add-only/update merges.
+ */
+
+import fs from 'node:fs';
+import path from 'node:path';
+import { PartNormalizer } from '../parts/PartNormalizer.js';
+import { getBolOfferStorePath } from './AffiliateStoragePaths.js';
+
+export function createEmptyBolOfferStore() {
+  return {
+    schema_version: 'bol-offers-v1',
+    site_id: '1573864',
+    tracking_format: 'TXL',
+    updated_at: null,
+    offers: []
+  };
+}
+
+export function loadBolOfferStore(storePath = getBolOfferStorePath()) {
+  if (!storePath || !fs.existsSync(storePath)) {
+    return createEmptyBolOfferStore();
+  }
+  try {
+    const parsed = JSON.parse(fs.readFileSync(storePath, 'utf8'));
+    if (!parsed || typeof parsed !== 'object' || !Array.isArray(parsed.offers)) {
+      return createEmptyBolOfferStore();
+    }
+    return {
+      ...createEmptyBolOfferStore(),
+      ...parsed,
+      offers: parsed.offers.filter(Boolean)
+    };
+  } catch {
+    return createEmptyBolOfferStore();
+  }
+}
+
+export function bolOfferKey(offer = {}) {
+  const part = PartNormalizer.normalizePartNumber(offer.part_number) || String(offer.part_number || '').trim();
+  const bolId = String(offer.bol_product_id || '').trim();
+  return `${part}::${bolId}`;
+}
+
+/**
+ * Merges incoming verified/evaluated Bol candidates into the store with
+ * deduplication on (part_number, bol_product_id) and EAN/GTIN per part.
+ * Existing ACTIVE offers are preserved unless explicitly superseded by a newer
+ * verified record for the exact same key.
+ */
+export function mergeBolOffersIntoStore(baseStore, incomingOffers = [], nowIso = new Date().toISOString()) {
+  const store = baseStore && typeof baseStore === 'object'
+    ? { ...createEmptyBolOfferStore(), ...baseStore, offers: [...(baseStore.offers || [])] }
+    : createEmptyBolOfferStore();
+
+  const indexByKey = new Map();
+  const eanByPart = new Map();
+
+  for (let i = 0; i < store.offers.length; i += 1) {
+    const row = store.offers[i];
+    if (!row) continue;
+    const key = bolOfferKey(row);
+    indexByKey.set(key, i);
+    if (row.gtin && row.part_number) {
+      const part = PartNormalizer.normalizePartNumber(row.part_number) || row.part_number;
+      if (!eanByPart.has(part)) eanByPart.set(part, new Set());
+      eanByPart.get(part).add(String(row.gtin));
+    }
+  }
+
+  let added = 0;
+  let updated = 0;
+  let deduplicated = 0;
+
+  for (const incoming of (Array.isArray(incomingOffers) ? incomingOffers : [])) {
+    if (!incoming || typeof incoming !== 'object') continue;
+    const part = PartNormalizer.normalizePartNumber(incoming.part_number) || incoming.part_number;
+    const bolId = String(incoming.bol_product_id || '').trim();
+    if (!part || !bolId) continue;
+
+    const key = `${part}::${bolId}`;
+    if (indexByKey.has(key)) {
+      const idx = indexByKey.get(key);
+      const existing = store.offers[idx];
+      // Never downgrade an existing valid ACTIVE offer to NEEDS_EVIDENCE
+      if (existing.status === 'ACTIVE' && incoming.status === 'NEEDS_EVIDENCE') {
+        deduplicated += 1;
+        continue;
+      }
+      store.offers[idx] = { ...existing, ...incoming };
+      updated += 1;
+      continue;
+    }
+
+    if (incoming.gtin) {
+      const gtinSet = eanByPart.get(part) || new Set();
+      if (gtinSet.has(String(incoming.gtin))) {
+        // Same part + same EAN already represented by another Bol product ID:
+        // keep existing ACTIVE if present, otherwise skip duplicate EAN.
+        const hasActiveSameEan = store.offers.some(
+          o => (PartNormalizer.normalizePartNumber(o.part_number) || o.part_number) === part
+            && String(o.gtin || '') === String(incoming.gtin)
+            && o.status === 'ACTIVE'
+        );
+        if (hasActiveSameEan) {
+          deduplicated += 1;
+          continue;
+        }
+      }
+      gtinSet.add(String(incoming.gtin));
+      eanByPart.set(part, gtinSet);
+    }
+
+    indexByKey.set(key, store.offers.length);
+    store.offers.push(incoming);
+    added += 1;
+  }
+
+  store.updated_at = nowIso;
+  return { store, added, updated, deduplicated };
+}
+
+export function saveBolOfferStore(store, storePath = getBolOfferStorePath()) {
+  fs.mkdirSync(path.dirname(storePath), { recursive: true });
+  fs.writeFileSync(storePath, `${JSON.stringify(store, null, 2)}\n`, 'utf8');
+  return storePath;
+}
