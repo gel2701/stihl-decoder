@@ -148,6 +148,24 @@ function escapeHtml(value) {
     .replace(/'/g, '&#39;');
 }
 
+/**
+ * Keeps pictogram labels within the machine's drive/category context so a
+ * battery tool never shows fuel/ignition part types and a trimmer never shows
+ * chainsaw chain/bar types (existing public trust audit rule).
+ */
+export function visualExcludeTypesForContext({ isBattery = false, categorySlug = '' } = {}) {
+  const exclude = new Set();
+  if (isBattery) {
+    for (const type of ['sparkplug', 'carburetor', 'fuelfilter', 'starter']) exclude.add(type);
+  }
+  const category = String(categorySlug || '').toLowerCase();
+  if (category.includes('bosmaaiers')) {
+    for (const type of ['sawchain', 'guidebar', 'sprocket']) exclude.add(type);
+  }
+  if (category.includes('kettingzagen')) exclude.add('blade');
+  return [...exclude];
+}
+
 function partDisplayName(part, locale) {
   if (locale === 'de-DE') {
     return part.part_name_de || part.part_name || part.part_name_raw || part.part_name_normalized || `STIHL ${part.part_number}`;
@@ -159,7 +177,8 @@ function partDisplayName(part, locale) {
  * Groups verified parts of the current model/variant view by recognizable
  * part type. Only parts passed in are considered; no part is added.
  */
-export function buildVisualPartGroups(parts = [], locale = 'nl-NL') {
+export function buildVisualPartGroups(parts = [], locale = 'nl-NL', options = {}) {
+  const excludeTypes = new Set(Array.isArray(options.excludeTypes) ? options.excludeTypes : []);
   const uniqueParts = new Map();
   for (const raw of Array.isArray(parts) ? parts : []) {
     if (!raw || !raw.part_number) continue;
@@ -179,6 +198,7 @@ export function buildVisualPartGroups(parts = [], locale = 'nl-NL') {
   const allParts = Array.from(uniqueParts.values());
   const groups = [];
   for (const type of VISUAL_PART_TYPES) {
+    if (excludeTypes.has(type.id)) continue;
     const matched = allParts.filter((part) => {
       const haystack = `${part.name} ${part.section_name}`;
       if (!type.regex.test(haystack)) return false;
@@ -201,10 +221,11 @@ export function renderPartsVisualFinderHtml({
   modelSlug = '',
   variantLabel = '',
   parts = [],
-  locale = 'nl-NL'
+  locale = 'nl-NL',
+  excludeTypes = []
 } = {}) {
   const isDe = locale === 'de-DE';
-  const groups = buildVisualPartGroups(parts, locale);
+  const groups = buildVisualPartGroups(parts, locale, { excludeTypes });
   if (groups.length === 0) return '';
   const copy = isDe ? {
     badge: 'Teil erkennen',

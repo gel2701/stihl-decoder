@@ -26,7 +26,9 @@ process.env.AMAZON_ASSOCIATE_TAG_DE = process.env.AMAZON_ASSOCIATE_TAG_DE || 'sr
 
 const { PartCatalogResolver } = await import('../src/parts/PartCatalogResolver.js');
 const { PartNormalizer } = await import('../src/parts/PartNormalizer.js');
-const { buildVisualPartGroups, renderPartsVisualFinderHtml, VISUAL_PART_TYPES } = await import('../src/components/PartsVisualFinder.js');
+const { buildVisualPartGroups, renderPartsVisualFinderHtml, visualExcludeTypesForContext, VISUAL_PART_TYPES } = await import('../src/components/PartsVisualFinder.js');
+const { renderGermanModelPage } = await import('../src/components/de/GermanPages.js');
+const { isBatteryModel, getSafeCategorySlug } = await import('../src/publicationRules.js');
 const { renderModelPageHtml } = await import('../src/components/ModelPageTemplate.js');
 const { renderModelPartsPageHtml } = await import('../src/components/ModelPartsPageTemplate.js');
 const { renderGermanModelPartsPage } = await import('../src/components/de/GermanPages.js');
@@ -198,6 +200,35 @@ test('part-type finder covers recognizable types on every priority model, includ
     assert.ok(groups.length > 0, `no recognizable part types for ${slug}`);
     assert.ok(groups.reduce((n, g) => n + g.parts.length, 0) >= 2, `too few recognizable parts for ${slug}`);
   }
+});
+
+test('visual finder labels stay within drive and category context (battery tools, trimmers, chainsaws)', () => {
+  const batteryModels = ['MSA 160 C-B', 'MSA 220 C-B', 'MSA 200 C-B', 'HTA 66', 'HTA 86', 'MSA 161'];
+  for (const name of batteryModels) {
+    const model = database.models.find((m) => m.model_name === name);
+    assert.ok(model, `battery model missing: ${name}`);
+    assert.equal(isBatteryModel(model), true, `${name} expected battery model`);
+    const exclude = visualExcludeTypesForContext({ isBattery: true, categorySlug: getSafeCategorySlug(model) });
+    for (const type of ['sparkplug', 'carburetor', 'fuelfilter']) assert.ok(exclude.includes(type), `${name} exclude missing ${type}`);
+    const nl = renderModelPartsPageHtml(model, database, BASE, {});
+    const de = renderGermanModelPartsPage(model, database, {});
+    for (const html of [nl, de]) {
+      for (const term of ['Brandstoffilter', 'Bougie', 'Carburateur', 'Kraftstofffilter', 'Zündkerze', 'Vergaser']) {
+        assert.ok(!html.includes(`>${term}<`), `${name} still renders petrol type label ${term}`);
+      }
+      assert.ok(!html.includes('>Brandstoffilter<') && !html.includes('>Bougie<') && !html.includes('>Carburateur<'));
+    }
+  }
+  // Trimmers never get chainsaw chain/bar pictogram labels; chainsaws never get mowing-blade labels.
+  const fs65 = getModel('fs-65', 'FS 65');
+  const trimmerExclude = visualExcludeTypesForContext({ isBattery: false, categorySlug: getSafeCategorySlug(fs65) });
+  assert.ok(trimmerExclude.includes('sawchain') && trimmerExclude.includes('guidebar'));
+  const fsHtml = renderModelPartsPageHtml(fs65, database, BASE, {});
+  assert.ok(!fsHtml.includes('>Zaagketting<') && !fsHtml.includes('>Zaagblad<'));
+  const ms260 = getModel('ms-260', 'MS 260');
+  const sawExclude = visualExcludeTypesForContext({ isBattery: false, categorySlug: getSafeCategorySlug(ms260) });
+  assert.ok(sawExclude.includes('blade'));
+  assert.ok(!renderModelPartsPageHtml(ms260, database, BASE, {}).includes('>Maaiblad<'));
 });
 
 test('viewer panel carries compatibility and public supersession replacement data (MS 440)', () => {

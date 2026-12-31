@@ -16,7 +16,7 @@ import { renderCleaningMaintenanceProductsHtml } from '../CleaningMaintenancePro
 import { appendInstructionVideoJsonLd, getInstructionVideo, getInstructionVideoForModel, isChainsawVideoModel, isPetrolChainsawForStartVideo, INSTRUCTION_VIDEO_COLD_WARM_START_KEY, INSTRUCTION_VIDEO_START_CAUSES_KEY, renderInstructionVideoTriggerHtml } from '../InstructionVideo.js';
 import { renderPartsListButtonsHtml, PARTS_CONTROLS_SCRIPT_HTML } from '../../parts/PartsListButtons.js';
 import { renderPartsDiagramViewerHtml, resolveDiagramSectionIndex } from '../PartsDiagramViewer.js';
-import { renderPartsVisualFinderHtml } from '../PartsVisualFinder.js';
+import { renderPartsVisualFinderHtml, visualExcludeTypesForContext } from '../PartsVisualFinder.js';
 import { renderSeoMeta } from '../SeoMeta.js';
 import { renderOfficialManualsSection, getOfficialManualLinksForModel } from '../OfficialManuals.js';
 import { renderMaintenancePartsSection } from '../MaintenanceParts.js';
@@ -1666,7 +1666,8 @@ export function renderGermanModelPartsPage(model, database = {}, options = {}) {
     modelSlug: getSafeModelSlug(model),
     variantLabel: deCompatibilityLabel,
     parts: visualFinderParts,
-    locale: 'de-DE'
+    locale: 'de-DE',
+    excludeTypes: visualExcludeTypesForContext({ isBattery: isBatteryModel(model), categorySlug })
   });
   const selectedVariantLabel = selectedVariant?.variant_name || selectedVariant?.variant_key || requestedVariant;
   const variantNoticeHtml = requestedVariant

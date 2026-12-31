@@ -157,17 +157,17 @@ Bron: `scripts/ux1b_clarity_measure.mjs` → `output/ux1b/clarity_measure.json`;
 
 ## 7. Technische wijzigingen UX-1B
 
-- `src/components/PartsVisualFinder.js` (nieuw): 9 eigen SVG-pictogrammen, NL/DE classificatie, server-side groepering uit alleen bewezen fitments, paneel met naam/OEM/compatibiliteit/vervanging/gekloonde koopknoppen, no-JS fallback, consent-gated `parts_visual_type_click`.
+- `src/components/PartsVisualFinder.js` (nieuw): 9 eigen SVG-pictogrammen, NL/DE classificatie, server-side groepering uit alleen bewezen fitments, paneel met naam/OEM/compatibiliteit/vervanging/gekloonde koopknoppen, no-JS fallback, consent-gated `parts_visual_type_click`. Drive-contextfilter (`visualExcludeTypesForContext`): batterijmodellen tonen geen benzine-onderdelen (bougie/carburateur/brandstoffilter/starter), trimmers geen zaagketting/zaagblad/kettingwiel, kettingzagen geen maaiblad; dit voorkomt contextfouten zoals de trust-audit `DRIVE_CONTEXT_ERROR` op MSA/HTA-modellen.
 - `src/components/PartsDiagramViewer.js`: optie `variantLabel`; paneel toont compatibiliteit en verborgen vervangingsnummer-rij; `compat`/`replacement`/`replacement_url`/`supersession_source` in viewer-JSON.
 - `src/parts/PartCatalogResolver.js`: `resolvePublicSupersession()` + `superseded_by`/`supersession_source_document` in beide publieke mappings; alleen publiek actieve supersessies.
 - `src/components/ModelPartsPageTemplate.js` en `src/components/de/GermanPages.js`: viewer-compatibiliteit, onderdeelvinder (NL/DE), variantprompt voor modellen met varianten zonder gekozen variant (MS 192).
 - `src/components/AnalyticsTracker.js`, `src/components/SiteAnalytics.js`, `server.js`: `parts_visual_type_click` toegevoegd aan allowlists, zonder PII/serienummers.
-- Tests: `tests/ux1b_visual_parts.test.js` (8/8 groen), geregistreerd in `tests/run_current_production_tests.js`.
+- Tests: `tests/ux1b_visual_parts.test.js` (9/9 groen), geregistreerd in `tests/run_current_production_tests.js`.
 - Scripts: `scripts/ux1b_diagram_data_audit.mjs`, `scripts/ux1b_diagram_sources.mjs`, `scripts/ux1b_clarity_measure.mjs`, `scripts/ux1b_production_verify.mjs` (cloudbrowser-validator; lokaal geblokkeerd door ontbrekende systeembibliotheek `libglib-2.0.so.0`).
 
 ### Checks
 - `node --check` op alle gewijzigde bestanden: groen.
-- `tests/ux1b_visual_parts.test.js`: 8/8; `tests/ux1_commercial_conversion.test.js`: 12/12; `tests/phase61d_diagram_honesty.test.js`: groen; `tests/de_international_parity.test.js`: 8/8; `tests/bol_affiliate_integration.test.js`: 4/4; `npm run test:gate`: 7/7.
+- `tests/ux1b_visual_parts.test.js`: 9/9; `tests/ux1_commercial_conversion.test.js`: 12/12; `tests/phase61d_diagram_honesty.test.js`: groen; `tests/de_international_parity.test.js`: 8/8; `tests/bol_affiliate_integration.test.js`: 4/4; `npm run test:gate`: 7/7.
 - Lokale Playwright kon niet starten (geen `libglib-2.0.so.0`); productievalidatie is daarom met de cloudbrowser uitgevoerd.
 - Geen eBay API-calls uitgevoerd; geen affiliate-klikken of testaankopen.
 

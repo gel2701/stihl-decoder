@@ -25,7 +25,7 @@ import { renderMultiMarketplaceButtonsHtml } from './MarketplaceButtons.js';
 import { getDeModelPartsPath, isDeIndexApproved, isDeIndexableModel } from '../i18n/dePublication.js';
 import { renderDiagramAvailabilityNoticeHtml } from './DiagramAvailabilityNotice.js';
 import { renderPartsDiagramViewerHtml, resolveDiagramSectionIndex } from './PartsDiagramViewer.js';
-import { renderPartsVisualFinderHtml } from './PartsVisualFinder.js';
+import { renderPartsVisualFinderHtml, visualExcludeTypesForContext } from './PartsVisualFinder.js';
 import { renderPartsListButtonsHtml, PARTS_CONTROLS_SCRIPT_HTML } from '../parts/PartsListButtons.js';
 import { appendInstructionVideoJsonLd, getInstructionVideo, isChainsawVideoModel, isPetrolChainsawForStartVideo, INSTRUCTION_VIDEO_START_CAUSES_KEY, renderInstructionVideoTriggerHtml } from './InstructionVideo.js';
 
@@ -121,7 +121,8 @@ export function renderModelPartsPageHtml(model, database, baseUrl = PRIMARY_ORIG
     modelSlug: slug,
     variantLabel: compatibilityLabel,
     parts: visualFinderParts,
-    locale: 'nl-NL'
+    locale: 'nl-NL',
+    excludeTypes: visualExcludeTypesForContext({ isBattery: isBatteryModel(model), categorySlug })
   });
   const variantPromptHtml = variantViews.length > 0 && !selectedVariant
     ? `<section id="variant-keuze" data-variant-prompt="true" class="bg-amber-950/20 border border-amber-500/40 rounded-2xl p-4 space-y-2">
