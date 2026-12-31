@@ -1,6 +1,6 @@
 {
   "schema_version": "wave10z-ebay-call-budget-ledger-v1",
-  "updated_at": "2026-12-30T23:17:13.392Z",
+  "updated_at": "2026-12-31T00:28:15.223Z",
   "note": "Durable cumulative eBay Browse API budget per quota window and batch. A restart with the same batch id cannot reset this counter. Calls are reserved before the HTTP request is made.",
   "windows": {
     "2026-12-31T08:00:00.000Z": {
@@ -12,7 +12,7 @@
       "blocked_reason": "QUOTA_RECONCILIATION_MISMATCH_UNACCOUNTED_USAGE",
       "blocked_at": "2026-12-30T23:17:13.392Z",
       "official_quota": {
-        "measured_at": "2026-12-30T23:17:13.392Z",
+        "measured_at": "2026-12-31T00:28:15.223Z",
         "resources": {
           "buy.browse": {
             "resource": "buy.browse",
@@ -37,7 +37,7 @@
       "last_reconciliation": {
         "resource": "buy.browse",
         "trigger": "wave10z_preflight",
-        "measured_at": "2026-12-30T23:17:13.392Z",
+        "measured_at": "2026-12-31T00:28:15.223Z",
         "official_used": 5000,
         "official_remaining": 0,
         "official_limit": 5000,
@@ -87,6 +87,43 @@
           "blocked": true,
           "block_reason": "QUOTA_RECONCILIATION_MISMATCH_UNACCOUNTED_USAGE",
           "blocked_at": "2026-12-30T23:17:13.392Z",
+          "outcomes": {
+            "reserved": 0,
+            "http_2xx": 0,
+            "http_429": 0,
+            "http_4xx": 0,
+            "http_5xx": 0,
+            "errors": 0
+          }
+        },
+        "wave11a-2026-12-31T08:00:00.000Z": {
+          "batch_id": "wave11a-2026-12-31T08:00:00.000Z",
+          "workflow": "wave10z-ebay-acquisition",
+          "agent": "wave10z-runner",
+          "client_id_fingerprint": "9f65dbd7631eaeab",
+          "metadata": {
+            "window_start_utc": "2026-12-30T08:00:00.000Z",
+            "out_dir": "output/wave11a/ebay",
+            "tier_priorities": [
+              "gsc_zero_buy",
+              "fresh_fitment",
+              "unproven_de1_fitment"
+            ]
+          },
+          "started_at": "2026-12-31T00:28:15.223Z",
+          "updated_at": "2026-12-31T00:28:15.223Z",
+          "max_batch_budget": 1400,
+          "calls_total": 0,
+          "search_calls": 0,
+          "get_item_calls": 0,
+          "get_items_calls": 0,
+          "resources": {
+            "buy.browse": 0,
+            "buy.browse.item.bulk": 0
+          },
+          "blocked": true,
+          "block_reason": "QUOTA_RECONCILIATION_MISMATCH_UNACCOUNTED_USAGE",
+          "blocked_at": "2026-12-31T00:28:15.223Z",
           "outcomes": {
             "reserved": 0,
             "http_2xx": 0,
