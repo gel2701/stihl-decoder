@@ -1,0 +1,88 @@
+{
+  "schema_version": "ux1b-clarity-measure-v1",
+  "generated_at": "2026-12-31T21:55:36.297Z",
+  "deployment_moment": {
+    "release": "UX-1 (PR #592)",
+    "commit": "d4f36cef9f3612f59ef1b09c7fc5609c8c28b0db",
+    "deployed_at": "2026-12-31T21:37:34.565Z",
+    "verified_at": "2026-12-31T21:40:10Z"
+  },
+  "clarity_pre_deploy": {
+    "captured_at": "2026-12-31T00:16:38.647Z",
+    "window_hours": 72,
+    "sessions": 36,
+    "dead_clicks_pct": 22.22,
+    "quick_backs_pct": 27.78,
+    "script_errors_pct": 0
+  },
+  "clarity_production_snapshot": {
+    "captured_at": "2026-12-31T00:16:38.647Z",
+    "last_success_at": "2026-12-31T00:16:38.647Z",
+    "window_hours": 72,
+    "sessions": 36,
+    "is_after_deploy": false,
+    "sessions_after_deploy": 0,
+    "dead_clicks_pct": 22.22,
+    "quick_backs_pct": 27.78,
+    "note": "Productie-Clarity-sync is nog niet na de deploy uitgevoerd (dagelijkse sync)."
+  },
+  "clarity_connected_app_export": {
+    "captured_at": "2026-12-31T21:53:08.413Z",
+    "numOfDays": 1,
+    "sessions_in_window": 7,
+    "sessions_after_deploy": null,
+    "dead_clicks_pct": 42.86,
+    "quick_backs_pct": 0,
+    "script_errors_pct": 14.29,
+    "note": "Rolling venster over de laatste 24 uur; bevat sessies van vóór de deploy en kan niet op het deploy-tijdstip worden gesplitst."
+  },
+  "first_party_analytics": {
+    "before_generated_at": "2026-12-31T21:31:18.298Z",
+    "after_generated_at": "2026-12-31T21:54:05.082Z",
+    "before_totals": {
+      "total_events": 796679,
+      "real_affiliate_clicks": 2904,
+      "real_model_page_views": 38338,
+      "real_model_parts_page_views": 22583,
+      "real_part_page_views": 273587,
+      "real_decoder_uses": 1483
+    },
+    "after_totals": {
+      "total_events": 796888,
+      "real_affiliate_clicks": 2904,
+      "real_model_page_views": 38355,
+      "real_model_parts_page_views": 22599,
+      "real_part_page_views": 273618,
+      "real_decoder_uses": 1484
+    },
+    "delta_since_baseline_capture": {
+      "total_events": 209,
+      "real_affiliate_clicks": 0,
+      "real_model_parts_page_views": 16,
+      "real_decoder_uses": 1
+    },
+    "caveat": "Delta sinds de baseline-opname (21:31Z) loopt deels vóór de deploy (21:37Z) en is geen zuivere post-deploy conversiemeting."
+  },
+  "broad_comparison": {
+    "required_new_sessions": 100,
+    "new_sessions_after_deploy": 0,
+    "remaining_sessions_needed": 100,
+    "status": "INSUFFICIENT_POST_DEPLOY_SESSIONS",
+    "targets": {
+      "dead_clicks_below_pct": 10,
+      "quick_backs_below_pct": 15,
+      "affiliate_clicks": "MEASURABLE_INCREASE"
+    },
+    "metrics_to_report_once_ready": [
+      "parts_diagram_open (viewergebruik)",
+      "parts_diagram_position_click (positieklikken)",
+      "parts_visual_type_click (onderdeeltype-pilot)",
+      "parts_search / parts_search_success (geslaagde zoekopdrachten)",
+      "buy_options_view (bezoeken koopopties)",
+      "affiliate_click (werkelijke affiliateklikken; gescheiden van externe links)",
+      "by_model_ctr en by_page_type (conversie per model en paginatype)",
+      "Clarity DeadClickCount en QuickbackClick per 72-uursvenster"
+    ],
+    "next_action": "Wacht op de volgende Clarity-dagelijkse sync en/of minimaal 100 nieuwe sessies na het deployment_moment; voer dit script opnieuw uit. Rapporteer tot die tijd geen post-deploy Clarity-conclusies."
+  }
+}

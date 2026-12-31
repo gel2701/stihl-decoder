@@ -16,6 +16,7 @@ import { renderCleaningMaintenanceProductsHtml } from '../CleaningMaintenancePro
 import { appendInstructionVideoJsonLd, getInstructionVideo, getInstructionVideoForModel, isChainsawVideoModel, isPetrolChainsawForStartVideo, INSTRUCTION_VIDEO_COLD_WARM_START_KEY, INSTRUCTION_VIDEO_START_CAUSES_KEY, renderInstructionVideoTriggerHtml } from '../InstructionVideo.js';
 import { renderPartsListButtonsHtml, PARTS_CONTROLS_SCRIPT_HTML } from '../../parts/PartsListButtons.js';
 import { renderPartsDiagramViewerHtml, resolveDiagramSectionIndex } from '../PartsDiagramViewer.js';
+import { renderPartsVisualFinderHtml } from '../PartsVisualFinder.js';
 import { renderSeoMeta } from '../SeoMeta.js';
 import { renderOfficialManualsSection, getOfficialManualLinksForModel } from '../OfficialManuals.js';
 import { renderMaintenancePartsSection } from '../MaintenanceParts.js';
@@ -1642,6 +1643,9 @@ export function renderGermanModelPartsPage(model, database = {}, options = {}) {
     selectedConfig ? `config=${encodeURIComponent(selectedConfig)}` : '',
     selectedVariant ? `variant=${encodeURIComponent(selectedVariant.variant_key)}` : ''
   ].filter(Boolean).join('&');
+  const deCompatibilityLabel = selectedVariant
+    ? (selectedVariant.variant_name || selectedVariant.variant_key)
+    : (selectedConfigLabel || '');
   const diagramViewerHtml = diagramSectionIndex >= 0
     ? renderPartsDiagramViewerHtml({
         modelName: model.model_name,
@@ -1649,9 +1653,21 @@ export function renderGermanModelPartsPage(model, database = {}, options = {}) {
         sections,
         selectedSectionIndex: diagramSectionIndex,
         locale: 'de-DE',
-        extraQuery: diagramExtraQuery
+        extraQuery: diagramExtraQuery,
+        variantLabel: deCompatibilityLabel
       })
     : '';
+  const visualFinderParts = sections.flatMap((sec) => (sec.parts || []).map((part) => {
+    const deName = part.part_name_de || PartNameNormalizer.normalizeGermanDisplayName(part.part_name_raw || part.part_name, part.part_number);
+    return { ...part, part_name_de: deName, part_name: deName, section_name: sec.section_name };
+  }));
+  const visualFinderHtml = renderPartsVisualFinderHtml({
+    modelName: model.model_name,
+    modelSlug: getSafeModelSlug(model),
+    variantLabel: deCompatibilityLabel,
+    parts: visualFinderParts,
+    locale: 'de-DE'
+  });
   const selectedVariantLabel = selectedVariant?.variant_name || selectedVariant?.variant_key || requestedVariant;
   const variantNoticeHtml = requestedVariant
     ? `<div class="rounded-2xl border ${selectedVariant ? 'border-orange-500/40 bg-orange-950/20 text-orange-100' : 'border-amber-500/40 bg-amber-950/20 text-amber-100'} p-4 text-xs space-y-2" data-de-variant-selected="${escapeHtml(selectedVariant?.variant_key || requestedVariant)}"${selectedVariant ? '' : ' data-de-variant-unmatched="true"'}>
@@ -2001,6 +2017,7 @@ export function renderGermanModelPartsPage(model, database = {}, options = {}) {
     </section>
 
     ${startInstructionVideoHtml}
+    ${visualFinderHtml}
     ${diagramViewerHtml}
     ${filterBarHtml}
 

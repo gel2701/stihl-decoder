@@ -45,8 +45,10 @@
 | Modellen met onderdelen | 467 |
 | Modellen met bewezen posities en viewer | 253 |
 | Interactieve sectie-diagrammen (viewer per machinegroep) | 845 |
-| Bewezen positiekoppelingen (uniek onderdeel + positie per sectie) | 43.431 |
-| Unieke onderdelen met bewezen positie | 42.569 |
+| Bewezen positiekoppelingen (uniek onderdeel + positie per sectie, basisweergave) | 43.431 |
+| Som van unieke onderdelen per model (model-onderdeelcombinaties, basisweergave; geen wereldwijd uniek aantal) | 42.569 |
+
+> **Correctie UX-1B:** 42.569 is de som over modellen en telt hetzelfde OEM-nummer per model opnieuw. Wereldwijd uniek met een betekenisvolle positie zijn 16.934 van de 18.480 catalogusonderdelen; zie `UX1B_RELEASE_VISUAL_PARTS_REPORT.md` en `output/ux1b/diagram_data_audit.json`.
 
 | GSC-model | Secties | Onderdelen | Diagrammen | Positiekoppelingen |
 |---|---:|---:|---:|---:|
