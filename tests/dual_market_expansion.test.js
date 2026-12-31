@@ -360,9 +360,10 @@ test('Wave 8K §2: NL/DE eBay parity, same item_id non-shadowing, NL-only, DE-on
     emptyReg.offers.clear();
     emptyReg.partIndex.clear();
 
+    const disabledBol = { isEnabled: () => false };
     // Twin: NL returns ebay.nl, DE returns ebay.de (never shadowed by NL)
-    const twinNl = getPartAffiliateOffers(twinPart, 'Luchtfilter', { verifiedRegistry: emptyReg, ebayProvider: provider, market: 'NL' });
-    const twinDe = getPartAffiliateOffers(twinPart, 'Luftfilter', { verifiedRegistry: emptyReg, ebayProvider: provider, market: 'DE' });
+    const twinNl = getPartAffiliateOffers(twinPart, 'Luchtfilter', { verifiedRegistry: emptyReg, ebayProvider: provider, bolProvider: disabledBol, market: 'NL' });
+    const twinDe = getPartAffiliateOffers(twinPart, 'Luftfilter', { verifiedRegistry: emptyReg, ebayProvider: provider, bolProvider: disabledBol, market: 'DE' });
     assert.equal(twinNl.direct_offers.length, 1);
     assert.equal(twinNl.direct_offers[0].marketplace, 'ebay.nl');
     assert.equal(twinNl.direct_offers[0].url, NL_URL);

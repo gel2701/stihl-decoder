@@ -499,10 +499,12 @@ export function getMarketOfferRank(offer, marketCode) {
   const market = getMarket(marketCode);
   const provider = String(offer?.provider || 'amazon').toLowerCase();
   const marketplace = String(offer?.marketplace || '').toLowerCase();
-  const isLocalMarketplace = marketplace === market.amazon.marketplace || marketplace === market.ebay.site;
-  const localProviderRank = provider === 'amazon' && marketplace === market.amazon.marketplace ? 0 : 1;
+  const isLocalMarketplace = marketplace === market.amazon.marketplace
+    || marketplace === market.ebay.site
+    || (market.code === 'NL' && marketplace === 'bol.com');
+  const localProviderRank = provider === 'amazon' && marketplace === market.amazon.marketplace ? 0 : (provider === 'bol' ? 1 : 2);
   if (isLocalMarketplace) return localProviderRank;
-  return 2 + localProviderRank;
+  return 3 + localProviderRank;
 }
 
 /**
@@ -532,6 +534,15 @@ export function validateMarketAffiliateUrl(rawUrl, marketCode) {
     return { valid: false, reason: 'INVALID_URL' };
   }
   const host = parsed.hostname.toLowerCase();
+  if (market.code === 'NL' && host === 'partner.bol.com' && parsed.pathname === '/click/click') {
+    const s = parsed.searchParams.get('s');
+    const f = parsed.searchParams.get('f');
+    const dest = parsed.searchParams.get('url') || '';
+    if (s !== '1573864' || f !== 'TXL' || !/^https:\/\/(?:www\.)?bol\.com\/nl\//i.test(dest)) {
+      return { valid: false, reason: 'BOL_TRACKING_MISMATCH' };
+    }
+    return { valid: true, reason: null };
+  }
   const allowedHosts = [market.amazon.marketplace, market.ebay.site, `www.${market.ebay.site}`, `www.${market.amazon.marketplace}`];
   if (!allowedHosts.includes(host)) {
     return { valid: false, reason: 'MARKETPLACE_DOMAIN_MISMATCH' };

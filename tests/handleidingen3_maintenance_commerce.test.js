@@ -156,7 +156,7 @@ test('Dutch model pages show the compact maintenance section with proven parts, 
       const nlMarketValid = validateMarketAffiliateUrl(href, 'NL').valid;
       const crossBorderDeValid = validateMarketAffiliateUrl(href, 'DE').valid;
       assert.ok(nlMarketValid || crossBorderDeValid, `${slug} NL button stays on an authorized NL or cross-border DE marketplace: ${href}`);
-      assert.match(href, /(?:[?&]tag=|campid=)/, `${slug} NL button keeps affiliate tag: ${href}`);
+      assert.match(href, /(?:[?&]tag=|campid=|partner\.bol\.com\/click\/click\?.*s=1573864)/, `${slug} NL button keeps affiliate tag: ${href}`);
       assert.match(match[0], /min-h-\[44px\]/, `${slug} button is at least 44px`);
     }
     // Manual links point to official STIHL PDFs with page anchors.

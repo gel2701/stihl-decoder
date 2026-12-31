@@ -14,11 +14,13 @@ const MARKETPLACE_DISPLAY = Object.freeze({
   'amazon.com': 'Amazon.com',
   'ebay.nl': 'eBay.nl',
   'ebay.de': 'eBay.de',
-  'ebay.com': 'eBay.com'
+  'ebay.com': 'eBay.com',
+  'bol.com': 'Bol'
 });
 
 const AMAZON_HOST_PATTERN = /^(?:www\.)?amazon\.(?:nl|de|com)$/i;
 const EBAY_HOST_PATTERN = /^(?:www\.)?ebay\.(?:nl|de|com)$/i;
+const BOL_PARTNER_HOST_PATTERN = /^partner\.bol\.com$/i;
 
 function cleanSegment(value, maxLength = 24) {
   return String(value || '')
@@ -44,6 +46,7 @@ export function localizeMarketplaceLabel(label, marketplace) {
   if (!text) return text;
   const display = getMarketplaceDisplayName(marketplace);
   if (!display) return text;
+  if (display === 'Bol') return text;
   const provider = display.startsWith('Amazon') ? 'Amazon' : 'eBay';
   if (new RegExp(`${provider}\\.(?:nl|de|com)`, 'i').test(text)) return text;
   return text.replace(new RegExp(`\\b${provider}\\b`, 'g'), display);
@@ -56,11 +59,11 @@ export function localizeMarketplaceLabel(label, marketplace) {
  */
 export function buildAffiliateSubId(ctx = {}) {
   const marketplace = String(ctx.marketplace || '').toLowerCase();
-  const provider = String(ctx.provider || (marketplace.startsWith('ebay') ? 'ebay' : 'amazon')).toLowerCase();
+  const provider = String(ctx.provider || (marketplace.startsWith('ebay') ? 'ebay' : (marketplace.startsWith('bol') ? 'bol' : 'amazon'))).toLowerCase();
   const marketCode = String(ctx.market || '').toLowerCase();
   const locale = String(ctx.locale || '').toLowerCase();
   const market = marketCode === 'de' || /\.de$/.test(marketplace) || locale.startsWith('de') ? 'de' : 'nl';
-  const providerSegment = provider === 'ebay' ? 'eb' : 'az';
+  const providerSegment = provider === 'ebay' ? 'eb' : (provider === 'bol' ? 'bl' : 'az');
 
   const segments = ['sd', providerSegment, market];
   const pageType = cleanSegment(ctx.pageType || ctx.page_type || 'page', 16);
@@ -100,9 +103,10 @@ export function withAffiliateAttribution(rawUrl, ctx = {}) {
   let provider = null;
   if (AMAZON_HOST_PATTERN.test(parsed.hostname)) provider = 'amazon';
   else if (EBAY_HOST_PATTERN.test(parsed.hostname)) provider = 'ebay';
+  else if (BOL_PARTNER_HOST_PATTERN.test(parsed.hostname) && parsed.pathname === '/click/click') provider = 'bol';
   if (!provider) return rawUrl;
 
-  const paramName = provider === 'amazon' ? 'ascsubtag' : 'customid';
+  const paramName = provider === 'amazon' ? 'ascsubtag' : (provider === 'bol' ? 'subid' : 'customid');
   const existing = parsed.searchParams.get(paramName);
   if (existing && existing.trim()) return rawUrl;
 
@@ -110,7 +114,7 @@ export function withAffiliateAttribution(rawUrl, ctx = {}) {
   const subId = buildAffiliateSubId({
     ...ctx,
     provider,
-    marketplace: ctx.marketplace || `${provider}.${tld}`
+    marketplace: ctx.marketplace || (provider === 'bol' ? 'bol.com' : `${provider}.${tld}`)
   });
   if (!subId) return rawUrl;
 
