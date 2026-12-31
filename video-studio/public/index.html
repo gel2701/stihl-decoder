@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>STIHLDecoder Video Studio</title>
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <img src="/api/logo" alt="STIHLDecoder" class="logo" onerror="this.style.display='none'">
+    <div>
+      <h1>STIHLDecoder <span>Video Studio</span></h1>
+      <p class="sub">Lokale instructie-videoproductie · NL · DE · EN</p>
+    </div>
+  </div>
+  <div id="status-pills" class="pills"></div>
+  <button id="btn-auto" class="btn btn-primary" title="Volledige workflow met vooraf ingestelde voorkeuren">⚡ Automatisch omzetten</button>
+</header>
+
+<div id="banner" class="banner hidden"></div>
+
+<div class="layout">
+  <aside class="sidebar">
+    <section class="card">
+      <h2>Projecten</h2>
+      <div id="project-list" class="project-list"></div>
+      <button id="btn-new-project" class="btn btn-secondary btn-sm">+ Nieuw project</button>
+    </section>
+    <section class="card">
+      <h2>Wachtrij</h2>
+      <div id="queue-list" class="queue-list"></div>
+    </section>
+  </aside>
+
+  <main class="content">
+    <nav id="stepper" class="stepper"></nav>
+    <div id="project-head" class="project-head"></div>
+    <section id="step-panel" class="card step-panel"></section>
+  </main>
+</div>
+
+<dialog id="settings-dialog" class="dialog">
+  <form method="dialog" class="dialog-body" id="settings-form">
+    <h2>Instellingen</h2>
+    <div id="settings-fields"></div>
+    <div class="dialog-actions">
+      <button type="button" id="btn-save-settings" class="btn btn-primary">Opslaan</button>
+      <button type="button" id="btn-refresh-tools" class="btn btn-secondary">Hulpmiddelen opnieuw controleren</button>
+      <button type="submit" class="btn btn-ghost">Sluiten</button>
+    </div>
+  </form>
+</dialog>
+
+<div id="toast" class="toast hidden"></div>
+<script src="/app.js"></script>
+</body>
+</html>
