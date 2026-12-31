@@ -56,9 +56,12 @@ jobs:
       EBAY_CLIENT_ID: ${{ secrets.EBAY_CLIENT_ID }}
       EBAY_CLIENT_SECRET: ${{ secrets.EBAY_CLIENT_SECRET }}
       EBAY_CALL_BUDGET_GUARD: 'on'
-      EBAY_CALL_BATCH_ID: growth109g-${{ github.run_id }}
+      EBAY_CALL_BATCH_ID: growth109g
       EBAY_CALL_AGENT: 'affiliate-growth-109g'
       EBAY_EPN_CAMPAIGN_ID: ${{ secrets.EBAY_EPN_CAMPAIGN_ID }}
+      EBAY_QUOTA_CENTRAL_TOKEN: ${{ github.token }}
+      EBAY_QUOTA_CENTRAL_REPO: ${{ github.repository }}
+      EBAY_QUOTA_CENTRAL_BRANCH: quota-state
       GROWTH_MAX_BATCHES: ${{ github.event.inputs.max_batches || '2' }}
       GROWTH_MAX_CALLS: ${{ github.event.inputs.max_calls || '500' }}
       GROWTH_MAX_SWEEPS: ${{ github.event.inputs.max_sweeps || '25' }}

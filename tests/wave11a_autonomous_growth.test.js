@@ -173,7 +173,13 @@ test('Wave 11A: committed priority plan orders 296 GSC zero-buy first, then fres
     'all 296 GSC priority parts must be at the head of the ordered pool'
   );
   assert.equal(plan.ranked_pool.tiers.fresh_fitment, 4598);
-  assert.equal(plan.ranked_pool.tiers.unproven_de1_fitment, 2614);
+  assert.equal(plan.ranked_pool.tiers.unproven_de1_fitment, 2557);
+  assert.equal(plan.ranked_pool.tiers.gsc_zero_buy + plan.ranked_pool.tiers.fresh_fitment + plan.ranked_pool.tiers.unproven_de1_fitment, 7451);
+  assert.equal(plan.ranked_pool.pre_dedup_total, 7508);
+  assert.equal(plan.ranked_pool.duplicate_assignments_removed, 57);
+  assert.equal(plan.ranked_pool.tier_overlaps.gsc_zero_buy_in_unproven_pool, 57);
+  assert.equal(plan.ranked_pool.tier_overlaps.gsc_zero_buy_in_fresh_pool, 0);
+  assert.equal(plan.ranked_pool.tier_pool_sizes.unproven_de1_fitment, 2614);
 });
 
 test('Wave 11A: supplementary workflow shares quota lock, guard on, stable batch, add-only publication and CI merge', () => {

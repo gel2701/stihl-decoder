@@ -34,6 +34,7 @@
 
 import crypto from 'node:crypto';
 import fs from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -42,6 +43,7 @@ import {
   evaluateWindowCommercialFailures,
   findDailyRunOutcome
 } from './DailyRunLedger.js';
+import { CENTRAL_QUOTA_REASONS } from './CentralQuotaLedger.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const REPO_ROOT = path.resolve(path.dirname(__filename), '..', '..');
@@ -76,7 +78,15 @@ export const GUARD_REASONS = Object.freeze({
   RESERVE_PROTECTED: 'RESERVE_PROTECTED',
   RATE_LIMITED_429: 'RATE_LIMITED_429',
   INVALID_CALL_KIND: 'INVALID_CALL_KIND',
-  QUOTA_PROBE_FAILED: 'QUOTA_PROBE_FAILED'
+  QUOTA_PROBE_FAILED: 'QUOTA_PROBE_FAILED',
+  // Wave 11B: cross-runtime central quota administration (fail closed).
+  CENTRAL_QUOTA_UNCONFIGURED: CENTRAL_QUOTA_REASONS.UNCONFIGURED,
+  CENTRAL_QUOTA_UNAVAILABLE: CENTRAL_QUOTA_REASONS.UNAVAILABLE,
+  CENTRAL_QUOTA_LEDGER_INVALID: CENTRAL_QUOTA_REASONS.INVALID,
+  CENTRAL_QUOTA_LEASE_HELD: CENTRAL_QUOTA_REASONS.LEASE_HELD,
+  CENTRAL_QUOTA_LEASE_LOST: CENTRAL_QUOTA_REASONS.LEASE_LOST,
+  CENTRAL_QUOTA_NOT_SYNCHRONIZED: CENTRAL_QUOTA_REASONS.NOT_SYNCHRONIZED,
+  CENTRAL_BATCH_INTERRUPTED_CONSERVATIVE_STOP: CENTRAL_QUOTA_REASONS.INTERRUPTED
 });
 
 const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
@@ -225,7 +235,8 @@ function outcomeShape(result) {
     official_count: result.official_count ?? null,
     official_reset: result.official_reset || null,
     safety_reserve: result.safety_reserve ?? null,
-    details: result.details || null
+    details: result.details || null,
+    central: result.central || null
   };
 }
 
@@ -271,6 +282,14 @@ export class EbayCallBudgetGuard {
     this.quotaProvider = typeof options.quotaProvider === 'function' ? options.quotaProvider : null;
     this.now = typeof options.now === 'function' ? options.now : (() => Date.now());
     this.batchMetadata = options.batchMetadata || null;
+    // Wave 11B: cross-runtime central store (required for real live traffic).
+    this.centralClient = options.centralClient && typeof options.centralClient === 'object' ? options.centralClient : null;
+    this.centralRequired = options.centralRequired === true;
+    this.centralSyncEveryCalls = Math.max(1, Number(options.centralSyncEveryCalls) || 10);
+    this.centralLeaseTtlMs = Math.max(30000, Number(options.centralLeaseTtlMs) || 600000);
+    this.centralOwnerId = String(options.centralOwnerId || '').trim()
+      || `${os.hostname()}:${process.pid}:${this.batchId || 'unknown'}`;
+    this._centralLease = null;
     this.lockPath = `${this.ledgerPath}.lock`;
     this.lockTimeoutMs = Math.max(500, Number(options.lockTimeoutMs) || 8000);
     // A broken ledger is never permission to spend.
@@ -440,7 +459,16 @@ export class EbayCallBudgetGuard {
    * @param {Object} quotaDoc result of getRateLimitQuota() (or phase102 snapshot)
    * @param {Object} [meta]
    */
+  centralActive() {
+    return Boolean(this.centralClient || this.centralRequired);
+  }
+
   async reconcileQuota(quotaDoc, meta = {}) {
+    if (this.centralActive()) return this._reconcileQuotaCentral(quotaDoc, meta);
+    return this._reconcileQuotaLocal(quotaDoc, meta);
+  }
+
+  async _reconcileQuotaLocal(quotaDoc, meta = {}) {
     const official = normalizeOfficialQuota(quotaDoc);
     return this._mutate(async ledger => {
       if (!this.batchId) {
@@ -482,6 +510,329 @@ export class EbayCallBudgetGuard {
         changed: true
       };
     });
+  }
+
+  /**
+   * Wave 11B: central, cross-runtime reconciliation and batch/lease sync. The
+   * central store is authoritative for the window block, lease, allocation and
+   * cumulative batch ceiling; the local ledger mirrors it for per-call checks.
+   */
+  async _reconcileQuotaCentral(quotaDoc, meta = {}) {
+    const official = normalizeOfficialQuota(quotaDoc);
+    const base = {
+      batch_id: this.batchId,
+      window_reset_utc: official.search?.reset || null,
+      window_start_utc: official.search?.window_start_utc || null,
+      safety_reserve: this.safetyReserve
+    };
+    if (!this.batchId) return outcomeShape({ allowed: false, reason: GUARD_REASONS.BATCH_ID_REQUIRED });
+    if (!official.search) return outcomeShape({ ...base, allowed: false, reason: GUARD_REASONS.QUOTA_UNKNOWN });
+    if (official.bulk && official.search.window_start_utc !== official.bulk.window_start_utc) {
+      return outcomeShape({ ...base, allowed: false, reason: GUARD_REASONS.WINDOW_RESET_MISMATCH });
+    }
+    if (!this.centralClient || typeof this.centralClient.sync !== 'function'
+      || (typeof this.centralClient.isConfigured === 'function' && !this.centralClient.isConfigured())) {
+      this._centralLease = null;
+      return outcomeShape({
+        ...base,
+        allowed: false,
+        reason: GUARD_REASONS.CENTRAL_QUOTA_UNCONFIGURED,
+        details: { error: 'Central quota store is required for live eBay Browse calls.' }
+      });
+    }
+    const reset = official.search.reset;
+    const { ledger: currentLedger } = loadCallBudgetLedger(this.ledgerPath);
+    const localBatch = currentLedger?.windows?.[reset]?.batches?.[this.batchId] || null;
+    const localCounts = {
+      calls_total: Number(localBatch?.calls_total || 0),
+      search_calls: Number(localBatch?.search_calls || 0),
+      get_item_calls: Number(localBatch?.get_item_calls || 0),
+      get_items_calls: Number(localBatch?.get_items_calls || 0)
+    };
+    let central;
+    try {
+      central = await this.centralClient.sync({
+        official,
+        batchId: this.batchId,
+        workflow: this.workflow,
+        agent: this.agent,
+        fingerprint: this.fingerprint,
+        metadata: this.batchMetadata,
+        maxBatchBudget: this.maxBatchBudget,
+        dailyLimit: this.dailyLimit,
+        safetyReserve: this.safetyReserve,
+        tolerance: this.reconciliationTolerance,
+        syncInterval: this.centralSyncEveryCalls,
+        leaseTtlMs: this.centralLeaseTtlMs,
+        ownerId: this.centralOwnerId,
+        trigger: meta.trigger || 'reconcile',
+        localBatch: localCounts
+      });
+    } catch (error) {
+      central = { ok: false, allowed: false, reason: GUARD_REASONS.CENTRAL_QUOTA_UNAVAILABLE, error: String(error?.message || error) };
+    }
+    if (!central || central.ok === false) {
+      this._centralLease = null;
+      return outcomeShape({
+        ...base,
+        allowed: false,
+        reason: central?.reason || GUARD_REASONS.CENTRAL_QUOTA_UNAVAILABLE,
+        details: { central_unavailable: true, error: central?.error || null }
+      });
+    }
+    let result = null;
+    await this._mutate(async ledger => {
+      const windowEntry = ledger.windows[reset] || freshWindowEntry(reset, official.search.window_start_utc);
+      ledger.windows[reset] = windowEntry;
+      windowEntry.updated_at = this._isoNow();
+      const batch = this._ensureBatch(windowEntry);
+      batch.updated_at = this._isoNow();
+      this._applyQuotaToWindow(windowEntry, { ...official, measured_at: new Date(this.now()).toISOString() });
+      const cb = central.batch || null;
+      const cw = central.window || {};
+      if (cb) {
+        batch.central_max_batch_budget = Number(cb.max_batch_budget) || batch.central_max_batch_budget || batch.max_batch_budget;
+        batch.central_granted_calls = Number.isFinite(Number(cb.granted_calls)) ? Number(cb.granted_calls) : (batch.central_granted_calls ?? null);
+        batch.search_calls = Math.max(Number(batch.search_calls || 0), Number(cb.search_calls || 0));
+        batch.get_item_calls = Math.max(Number(batch.get_item_calls || 0), Number(cb.get_item_calls || 0));
+        batch.get_items_calls = Math.max(Number(batch.get_items_calls || 0), Number(cb.get_items_calls || 0));
+        batch.calls_total = Math.max(Number(batch.calls_total || 0), Number(cb.calls_reported || 0), batch.search_calls + batch.get_item_calls + batch.get_items_calls);
+        batch.resources = batch.resources || {};
+        batch.resources[BROWSE_RESOURCE] = Number(batch.search_calls || 0) + Number(batch.get_item_calls || 0);
+        batch.resources[BULK_RESOURCE] = Number(batch.get_items_calls || 0);
+      }
+      for (const [resource, info] of Object.entries(cw.resource_counts || {})) {
+        if (!windowEntry.resources[resource]) windowEntry.resources[resource] = { calls: 0, search_calls: 0, get_item_calls: 0, get_items_calls: 0 };
+        const target = windowEntry.resources[resource];
+        target.calls = Math.max(Number(target.calls || 0), Number(info.calls || 0));
+        if (info.search_calls != null) target.search_calls = Math.max(Number(target.search_calls || 0), Number(info.search_calls || 0));
+        if (info.get_item_calls != null) target.get_item_calls = Math.max(Number(target.get_item_calls || 0), Number(info.get_item_calls || 0));
+        if (info.get_items_calls != null) target.get_items_calls = Math.max(Number(target.get_items_calls || 0), Number(info.get_items_calls || 0));
+      }
+      windowEntry.calls_total = Math.max(Number(windowEntry.calls_total || 0), Number(cw.reported_total || 0));
+      batch.central_synced_at = this._isoNow();
+      batch.central_trigger = meta.trigger || null;
+
+      const localPermanentBlock = (windowEntry.blocked && ['RATE_LIMITED_429', 'RESERVE_PROTECTED', 'LEDGER_UNREADABLE'].includes(windowEntry.blocked_reason))
+        || (batch.blocked && ['RATE_LIMITED_429', 'RESERVE_PROTECTED', 'LEDGER_UNREADABLE'].includes(batch.block_reason));
+      if (central.allowed === true) {
+        if (!localPermanentBlock) {
+          windowEntry.blocked = Boolean(cw.blocked);
+          windowEntry.blocked_reason = cw.blocked_reason || null;
+          windowEntry.blocked_at = windowEntry.blocked ? (windowEntry.blocked_at || this._isoNow()) : null;
+          batch.blocked = Boolean(cb?.blocked);
+          batch.block_reason = cb?.block_reason || null;
+          batch.blocked_at = batch.blocked ? (batch.blocked_at || this._isoNow()) : null;
+        }
+        if (central.lease) {
+          batch.central_lease_id = central.lease.lease_id || null;
+          batch.central_owner_id = central.lease.owner_id || null;
+          batch.central_lease_expires_at = central.lease.expires_at || null;
+        }
+      } else if (central.window_blocked === true || /RECONCILIATION/.test(central.reason || '')) {
+        const at = this._isoNow();
+        windowEntry.blocked = true;
+        windowEntry.blocked_reason = central.reason;
+        windowEntry.blocked_at = at;
+        windowEntry.blocked_details = central.details || null;
+        batch.blocked = true;
+        batch.block_reason = central.reason;
+        batch.blocked_at = at;
+      } else if (central.batch_blocked === true) {
+        batch.blocked = true;
+        batch.block_reason = central.reason;
+        batch.blocked_at = this._isoNow();
+      }
+      const grant = central.allowed === true
+        ? (Number.isFinite(Number(batch.central_granted_calls)) ? Number(batch.central_granted_calls) : Number(batch.max_batch_budget || this.maxBatchBudget))
+        : (Number.isFinite(Number(cb?.granted_calls)) ? Number(cb.granted_calls) : 0);
+      const effectiveBatchLimit = Math.max(0, Math.min(Number(batch.max_batch_budget || this.maxBatchBudget), grant));
+      const batchCalls = Number(batch.calls_total || 0);
+      const windowCap = Number.isFinite(Number(cw.window_cap))
+        ? Number(cw.window_cap)
+        : Math.max(0, Math.min(this.dailyLimit, Number(official.search.limit) || this.dailyLimit) - this.safetyReserve);
+      const reportedTotal = Number(cw.reported_total || 0);
+      const blockedNow = central.allowed !== true || localPermanentBlock || Boolean(windowEntry.blocked || batch.blocked);
+      const reason = central.allowed !== true
+        ? central.reason
+        : (blockedNow ? (batch.block_reason || windowEntry.blocked_reason || GUARD_REASONS.BATCH_WINDOW_BLOCKED) : GUARD_REASONS.ALLOWED);
+      result = outcomeShape({
+        ...base,
+        allowed: !blockedNow,
+        reason,
+        resource: BROWSE_RESOURCE,
+        batch_calls: batchCalls,
+        batch_limit: effectiveBatchLimit,
+        batch_remaining: Math.max(0, effectiveBatchLimit - batchCalls),
+        window_calls_for_resource: Number(windowEntry.resources?.[BROWSE_RESOURCE]?.calls || 0),
+        window_usable_for_resource: Math.max(0, windowCap - reportedTotal),
+        official_remaining: official.search.remaining,
+        official_limit: official.search.limit,
+        official_count: official.search.count,
+        official_reset: reset,
+        details: central.details || null,
+        central: {
+          allowed: central.allowed === true,
+          reason: central.reason || null,
+          granted_calls: grant,
+          calls_reported: Number(cb?.calls_reported || 0),
+          window_cap: windowCap,
+          allocated_total: Number(cw.allocated_total || 0),
+          reported_total: reportedTotal,
+          expected_upper_total: Number.isFinite(Number(cw.expected_upper_total)) ? Number(cw.expected_upper_total) : null,
+          window_blocked: central.window_blocked === true || Boolean(windowEntry.blocked),
+          batch_blocked: central.batch_blocked === true || Boolean(batch.blocked),
+          lease_id: central.lease?.lease_id || null,
+          lease_expires_at: central.lease?.expires_at || null,
+          reconciliation: central.reconciliation || null
+        }
+      });
+      return { result, changed: true };
+    });
+    if (result?.allowed === true && central.lease) {
+      this._centralLease = {
+        reset,
+        leaseId: central.lease.lease_id,
+        ownerId: central.lease.owner_id,
+        batchId: this.batchId,
+        expiresAt: central.lease.expires_at
+      };
+    } else if (central && central.allowed === false
+      && [CENTRAL_QUOTA_REASONS.CALL_CAP_REACHED, CENTRAL_QUOTA_REASONS.RESERVE_PROTECTED, CENTRAL_QUOTA_REASONS.WINDOW_RESERVE_PROTECTED].includes(central.reason)
+      && this._centralLease && this._centralLease.reset === reset && this._centralLease.batchId === this.batchId) {
+      // Spending is denied but this process still owns the lease. Keep the
+      // handle so finishCentralLease() can release the batch cleanly.
+    } else {
+      this._centralLease = null;
+    }
+    return result;
+  }
+
+  async _centralRenewProgress() {
+    if (!this.centralClient || !this._centralLease) {
+      return { ok: false, allowed: false, reason: GUARD_REASONS.CENTRAL_QUOTA_NOT_SYNCHRONIZED };
+    }
+    const lease = this._centralLease;
+    const { ledger } = loadCallBudgetLedger(this.ledgerPath);
+    const batch = ledger?.windows?.[lease.reset]?.batches?.[lease.batchId] || null;
+    const localBatch = {
+      calls_total: Number(batch?.calls_total || 0),
+      search_calls: Number(batch?.search_calls || 0),
+      get_item_calls: Number(batch?.get_item_calls || 0),
+      get_items_calls: Number(batch?.get_items_calls || 0)
+    };
+    let res;
+    try {
+      res = await this.centralClient.report({
+        reset: lease.reset,
+        batchId: lease.batchId,
+        ownerId: lease.ownerId,
+        leaseId: lease.leaseId,
+        leaseTtlMs: this.centralLeaseTtlMs,
+        localBatch,
+        dailyLimit: this.dailyLimit,
+        safetyReserve: this.safetyReserve,
+        syncInterval: this.centralSyncEveryCalls
+      });
+    } catch (error) {
+      res = { ok: false, allowed: false, reason: GUARD_REASONS.CENTRAL_QUOTA_UNAVAILABLE, error: String(error?.message || error) };
+    }
+    if (!res?.ok || res.allowed !== true) {
+      const outcome = res || { ok: false, allowed: false, reason: GUARD_REASONS.CENTRAL_QUOTA_UNAVAILABLE };
+      if (outcome.ok === false || outcome.window_blocked === true || outcome.batch_blocked === true || outcome.reason === GUARD_REASONS.CENTRAL_QUOTA_LEASE_LOST) {
+        await this._blockLocalFromCentral(outcome, lease.reset);
+      }
+      this._centralLease = null;
+      return outcome;
+    }
+    if (res.lease?.expires_at) this._centralLease.expiresAt = res.lease.expires_at;
+    await this._mutate(async ledger2 => {
+      const b = ledger2.windows?.[lease.reset]?.batches?.[lease.batchId];
+      if (!b) return { result: null, changed: false };
+      b.central_last_reported_at = this._isoNow();
+      if (Number.isFinite(Number(res.batch?.granted_calls))) b.central_granted_calls = Number(res.batch.granted_calls);
+      b.central_lease_expires_at = res.lease?.expires_at || b.central_lease_expires_at || null;
+      return { result: null, changed: true };
+    });
+    return res;
+  }
+
+  async _blockLocalFromCentral(central, reset = null) {
+    if (!central) return;
+    await this._mutate(async ledger => {
+      const windows = reset && ledger.windows?.[reset] ? [ledger.windows[reset]] : Object.values(ledger.windows || {});
+      const windowEntry = windows.sort((a, b) => Date.parse(b.window_reset_utc || 0) - Date.parse(a.window_reset_utc || 0))[0];
+      if (!windowEntry) return { result: null, changed: false };
+      const batch = this.batchId ? this._ensureBatch(windowEntry) : null;
+      const at = this._isoNow();
+      if (central.window_blocked === true) {
+        if (!windowEntry.blocked) {
+          windowEntry.blocked = true;
+          windowEntry.blocked_reason = central.reason || GUARD_REASONS.BATCH_WINDOW_BLOCKED;
+          windowEntry.blocked_at = at;
+          windowEntry.blocked_details = central.details || null;
+        }
+        if (batch && !batch.blocked) {
+          batch.blocked = true;
+          batch.block_reason = central.reason || GUARD_REASONS.BATCH_WINDOW_BLOCKED;
+          batch.blocked_at = at;
+        }
+      } else if (central.batch_blocked === true || central.reason === GUARD_REASONS.CENTRAL_BATCH_INTERRUPTED_CONSERVATIVE_STOP) {
+        if (batch && !batch.blocked) {
+          batch.blocked = true;
+          batch.block_reason = central.reason || GUARD_REASONS.CENTRAL_BATCH_INTERRUPTED_CONSERVATIVE_STOP;
+          batch.blocked_at = at;
+        }
+      } else if (central.ok === false) {
+        if (batch && !batch.blocked) {
+          batch.blocked = true;
+          batch.block_reason = central.reason || GUARD_REASONS.CENTRAL_QUOTA_UNAVAILABLE;
+          batch.blocked_at = at;
+        }
+      }
+      return { result: null, changed: true };
+    });
+  }
+
+  /** Releases the central lease and frees the unused ceiling after a clean run. */
+  async finishCentralLease() {
+    if (!this.centralClient || !this._centralLease) return null;
+    const lease = this._centralLease;
+    const { ledger } = loadCallBudgetLedger(this.ledgerPath);
+    const batch = ledger?.windows?.[lease.reset]?.batches?.[lease.batchId] || null;
+    const localBatch = {
+      calls_total: Number(batch?.calls_total || 0),
+      search_calls: Number(batch?.search_calls || 0),
+      get_item_calls: Number(batch?.get_item_calls || 0),
+      get_items_calls: Number(batch?.get_items_calls || 0)
+    };
+    let res;
+    try {
+      res = await this.centralClient.finish({
+        reset: lease.reset,
+        batchId: lease.batchId,
+        ownerId: lease.ownerId,
+        leaseId: lease.leaseId,
+        localBatch,
+        dailyLimit: this.dailyLimit,
+        safetyReserve: this.safetyReserve
+      });
+    } catch (error) {
+      res = { ok: false, allowed: false, reason: GUARD_REASONS.CENTRAL_QUOTA_UNAVAILABLE, error: String(error?.message || error) };
+    }
+    this._centralLease = null;
+    if (res?.ok && res.allowed !== false) {
+      await this._mutate(async ledger2 => {
+        const b = ledger2.windows?.[lease.reset]?.batches?.[lease.batchId];
+        if (!b) return { result: null, changed: false };
+        b.central_released_at = this._isoNow();
+        b.central_release_reason = res.reason || GUARD_REASONS.ALLOWED;
+        b.central_lease_id = null;
+        b.central_synced_at = b.central_synced_at || this._isoNow();
+        return { result: null, changed: true };
+      });
+    }
+    return res;
   }
 
   async _needsQuotaProbe() {
@@ -536,12 +887,36 @@ export class EbayCallBudgetGuard {
     if (!this.batchId) {
       return outcomeShape({ allowed: false, reason: GUARD_REASONS.BATCH_ID_REQUIRED, kind, resource: spec.resource });
     }
+    if (this.centralActive()) {
+      if (!this.centralClient || (typeof this.centralClient.isConfigured === 'function' && !this.centralClient.isConfigured())) {
+        return outcomeShape({ allowed: false, reason: GUARD_REASONS.CENTRAL_QUOTA_UNCONFIGURED, kind, resource: spec.resource, batch_id: this.batchId });
+      }
+      const lease = this._centralLease;
+      const needsLease = !lease || lease.batchId !== this.batchId;
+      const leaseNearExpiry = Boolean(lease && Date.parse(lease.expiresAt || 0) - this.now() < 30000);
+      if (needsLease || leaseNearExpiry) {
+        if (this.quotaProvider) {
+          const probe = await this._probeOfficialQuota(needsLease ? 'central_lease_required' : 'central_lease_renew');
+          if (!probe || probe.allowed !== true) {
+            return { ...(probe || outcomeShape({ allowed: false, reason: GUARD_REASONS.CENTRAL_QUOTA_UNAVAILABLE, batch_id: this.batchId })), kind, resource: spec.resource };
+          }
+        } else if (leaseNearExpiry) {
+          const renewed = await this._centralRenewProgress();
+          if (!renewed?.allowed) {
+            return outcomeShape({ allowed: false, reason: renewed?.reason || GUARD_REASONS.CENTRAL_QUOTA_LEASE_LOST, kind, resource: spec.resource, batch_id: this.batchId, details: renewed?.details || null });
+          }
+        } else {
+          return outcomeShape({ allowed: false, reason: GUARD_REASONS.CENTRAL_QUOTA_NOT_SYNCHRONIZED, kind, resource: spec.resource, batch_id: this.batchId });
+        }
+      }
+    }
     if (this.quotaProvider && await this._needsQuotaProbe()) {
       const probe = await this._probeOfficialQuota('pre_call');
       if (probe && probe.allowed === false && probe.details) {
-        // Reconciliation failures block immediately; reserve/blocked windows
-        // are handled by the reservation below with full context.
-        if (/RECONCILIATION|QUOTA_UNKNOWN|WINDOW_RESET|LEDGER|QUOTA_PROBE/.test(probe.reason || '')) {
+        // Reconciliation and central-store failures block immediately. Every
+        // CENTRAL_* denial must propagate before a local reservation is made,
+        // so a GitHub outage can never fall back to stale local state.
+        if (/RECONCILIATION|QUOTA_UNKNOWN|WINDOW_RESET|LEDGER|QUOTA_PROBE|CENTRAL_/.test(probe.reason || '')) {
           return { ...probe, kind, resource: spec.resource };
         }
       }
@@ -610,6 +985,18 @@ export class EbayCallBudgetGuard {
       if (batchCalls + 1 > batch.max_batch_budget) {
         return { result: outcomeShape({ ...common, allowed: false, reason: GUARD_REASONS.CALL_CAP_REACHED }), changed: false };
       }
+      const centralGrant = Number.isFinite(Number(batch.central_granted_calls)) ? Number(batch.central_granted_calls) : null;
+      if (centralGrant !== null && batchCalls + 1 > centralGrant) {
+        return {
+          result: outcomeShape({
+            ...common,
+            allowed: false,
+            reason: GUARD_REASONS.CALL_CAP_REACHED,
+            details: { central_granted_calls: centralGrant, central_lease_required: true }
+          }),
+          changed: false
+        };
+      }
       if (resourceCalls + 1 > windowCap) {
         return { result: outcomeShape({ ...common, allowed: false, reason: GUARD_REASONS.WINDOW_RESERVE_PROTECTED }), changed: false };
       }
@@ -656,7 +1043,7 @@ export class EbayCallBudgetGuard {
     const spec = CALL_KINDS[kind];
     if (!spec || !this.batchId) return null;
     const status = Number(meta.http_status) || null;
-    return this._mutate(async ledger => {
+    const localOutcome = await this._mutate(async ledger => {
       const windows = Object.values(ledger.windows || {});
       if (windows.length === 0) return { result: null, changed: false };
       const windowEntry = windows.sort((a, b) => Date.parse(b.window_reset_utc || 0) - Date.parse(a.window_reset_utc || 0))[0];
@@ -690,6 +1077,15 @@ export class EbayCallBudgetGuard {
       }
       return { result: { blocked: false, batch_id: this.batchId }, changed: true };
     });
+    if (this.centralActive() && this.centralClient && this._centralLease) {
+      const { ledger } = loadCallBudgetLedger(this.ledgerPath);
+      const batch = ledger?.windows?.[this._centralLease.reset]?.batches?.[this._centralLease.batchId];
+      const callsTotal = Number(batch?.calls_total || 0);
+      if (callsTotal > 0 && callsTotal % this.centralSyncEveryCalls === 0) {
+        await this._centralRenewProgress();
+      }
+    }
+    return localOutcome;
   }
 
   /** Marks the current batch (and optionally the window) blocked by an external stop reason. */
@@ -779,7 +1175,20 @@ export class EbayCallBudgetGuard {
       remaining_window_budget: windowUsable,
       usable_calls_now: windowEntry?.blocked || batch?.blocked ? 0 : Math.min(batchRemaining, windowUsable),
       blocked: Boolean(windowEntry?.blocked || batch?.blocked),
-      block_reason: batch?.block_reason || windowEntry?.blocked_reason || null
+      block_reason: batch?.block_reason || windowEntry?.blocked_reason || null,
+      central_required: this.centralRequired,
+      central_configured: Boolean(this.centralClient && (typeof this.centralClient.isConfigured !== 'function' || this.centralClient.isConfigured())),
+      central_lease: this._centralLease ? { ...this._centralLease } : null,
+      central: batch && (batch.central_granted_calls != null || batch.central_synced_at) ? {
+        granted_calls: batch.central_granted_calls ?? null,
+        max_batch_budget: batch.central_max_batch_budget ?? null,
+        sync_trigger: batch.central_trigger ?? null,
+        synced_at: batch.central_synced_at ?? null,
+        lease_id: batch.central_lease_id ?? null,
+        lease_expires_at: batch.central_lease_expires_at ?? null,
+        released_at: batch.central_released_at ?? null,
+        release_reason: batch.central_release_reason ?? null
+      } : null
     };
   }
 }

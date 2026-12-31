@@ -149,6 +149,15 @@ try {
       cards: document.querySelectorAll('[data-video-commerce-card]').length,
       logoutButton: Boolean(document.querySelector('[data-admin-logout]')),
       copyButtons: document.querySelectorAll('[data-copy-description], [data-copy-pinned]').length,
+      titleCopyButtons: document.querySelectorAll('[data-copy-title]').length,
+      titleBlocks: document.querySelectorAll('[data-video-title-block]').length,
+      titlesWithinLimit: [...document.querySelectorAll('[data-video-title]')].every((node) => (node.textContent || '').length > 0 && (node.textContent || '').length <= 100),
+      titleLengthLabelsMatch: [...document.querySelectorAll('[data-video-title-block]')].every((block) => {
+        const locale = block.getAttribute('data-video-title-block');
+        const title = block.querySelector('[data-video-title]')?.textContent || '';
+        const lengthLabel = block.querySelector('[data-title-length]')?.textContent || '';
+        return lengthLabel.startsWith(`${title.length}/100 tekens`);
+      }),
       csrfMeta: Boolean(document.querySelector('meta[name="csrf-token"]')),
       innerWidth: window.innerWidth,
       scrollWidth: document.documentElement.scrollWidth,
@@ -169,6 +178,10 @@ try {
     checks.dashboard_all_registered_videos = dashboardMetrics?.cards === expectedVideos;
     checks.dashboard_logout_button_present = dashboardMetrics?.logoutButton === true;
     checks.dashboard_copy_buttons_present = (dashboardMetrics?.copyButtons || 0) >= expectedVideos * 6;
+    checks.dashboard_title_copy_buttons_present = dashboardMetrics?.titleCopyButtons === expectedVideos * 3
+      && dashboardMetrics?.titleBlocks === expectedVideos * 3;
+    checks.dashboard_titles_within_youtube_limit = dashboardMetrics?.titlesWithinLimit === true
+      && dashboardMetrics?.titleLengthLabelsMatch === true;
     checks.dashboard_csrf_token_present = dashboardMetrics?.csrfMeta === true;
     checks.dashboard_exports_have_no_key_query = (dashboardMetrics?.exportLinks || []).length === 2
       && dashboardMetrics.exportLinks.every((link) => !link.includes('key='));
@@ -201,14 +214,16 @@ try {
         jsonStatus: jsonResponse.status,
         csvStatus: csvResponse.status,
         csvContentType: csvResponse.headers.get('content-type') || '',
-        csvHasHeader: /^video_key,youtube_id,is_short/.test(csvText)
+        csvHasHeader: /^video_key,youtube_id,is_short/.test(csvText),
+        csvHasTitles: /title_nl,title_de,title_combined,title_limit_ok/.test(csvText)
       };
     });
     checks.dashboard_api_accessible_with_session = apiChecks.dataStatus === 200 && apiChecks.dataVideos === expectedVideos;
     checks.dashboard_json_export_accessible = apiChecks.jsonStatus === 200;
     checks.dashboard_csv_export_accessible = apiChecks.csvStatus === 200
       && /text\/csv/.test(apiChecks.csvContentType)
-      && apiChecks.csvHasHeader;
+      && apiChecks.csvHasHeader
+      && apiChecks.csvHasTitles;
 
     const copyResult = await page.evaluate(async () => {
       const button = document.querySelector('[data-copy-description="nl"]');
@@ -224,6 +239,23 @@ try {
     });
     checks.copy_function_works = copyResult.clicked
       && (copyResult.label === 'Gekopieerd' || copyResult.clipboardLength > 0);
+
+    const titleCopyResult = await page.evaluate(async () => {
+      const button = document.querySelector('[data-copy-title="nl"]');
+      if (!button) return { clicked: false, label: '', copiedMatchesTitle: false, copiedLength: 0 };
+      const title = button.closest('[data-video-title-block]')?.querySelector('[data-video-title]')?.textContent || '';
+      button.click();
+      await new Promise((resolve) => setTimeout(resolve, 350));
+      let clipboardText = '';
+      try {
+        clipboardText = await navigator.clipboard.readText();
+      } catch {}
+      return { clicked: true, label: button.textContent || '', copiedMatchesTitle: clipboardText === title, copiedLength: clipboardText.length };
+    });
+    checks.title_copy_button_works = titleCopyResult.clicked
+      && titleCopyResult.label === 'Titel gekopieerd'
+      && titleCopyResult.copiedMatchesTitle
+      && titleCopyResult.copiedLength > 0;
 
     if (viewport.screenshot) {
       await page.screenshot({ path: path.join(screenshotsDir, `${viewport.name}-dashboard.png`), fullPage: false });

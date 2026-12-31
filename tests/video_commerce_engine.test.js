@@ -225,11 +225,31 @@ test('YouTube descriptions: NL, DE and combined; verified links only; UTM, durab
   assert.match(combined.description, /DEUTSCH \(DE\)/);
   assert.ok(nl.pinned_comment.includes('STIHLDecoder.nl'));
   assert.equal(nl.description_hash, hashDescription(`${nl.title}\n${nl.description}`));
+  for (const variant of [nl, de, combined]) {
+    assert.ok(variant.title.length > 0 && variant.title.length <= 100, `title must fit YouTube: ${variant.title}`);
+    assert.equal(variant.title_length, variant.title.length);
+    assert.equal(variant.title_max_length, 100);
+    assert.equal(variant.title_within_limit, true);
+  }
+  assert.match(combined.title, /Kettingzaag schoonmaken|Motorsäge in 7 Schritten/);
   assert.equal(withYoutubeUtm('https://www.stihldecoder.nl/x/', 'chain-selection-stihl', { market: 'DE', locale: 'de' }).includes('utm_term=de-de-description'), true);
   const noProducts = resolveVideoProducts({ videoKey: 'serial-location-ms391-ms311', resolveOffers: () => ({ direct_offers: [], search_offers: [] }) });
   const serial = generateYouTubeDescriptions(noProducts, { locale: 'nl' });
   assert.doesNotMatch(serial.description, /affiliatelink/);
   assert.doesNotMatch(serial.description, /Transparantie:/);
+});
+
+test('Every generated YouTube title honours the 100-character limit for NL, DE and combined', () => {
+  const resolvedVideos = resolveAllVideoProducts({ resolveOffers: () => ({ direct_offers: [], search_offers: [] }) });
+  assert.ok(resolvedVideos.length >= 6);
+  for (const resolved of resolvedVideos) {
+    for (const locale of ['nl', 'de', 'combined']) {
+      const result = generateYouTubeDescriptions(resolved, { locale });
+      assert.ok(result.title.length <= 100, `${resolved.video_key} ${locale} title is ${result.title.length} characters`);
+      assert.equal(result.title_within_limit, true);
+      assert.equal(result.title_length, result.title.length);
+    }
+  }
 });
 
 test('Monitor signals removed offers, found replacement and stale description without touching ACTIVE registers', () => {
@@ -384,6 +404,15 @@ test('Dashboard: copy buttons, JSON/CSV data, XSS escaping and new analytics dim
   assert.match(html, /data-video-object-valid="true"/);
   assert.match(html, /data-copy-description="nl"/);
   assert.match(html, /data-copy-pinned="nl"/);
+  for (const locale of ['nl', 'de', 'combined']) {
+    assert.match(html, new RegExp(`data-copy-title="${locale}"`));
+    assert.match(html, new RegExp(`data-video-title="${locale}"`));
+    assert.match(html, new RegExp(`data-title-length="${locale}"`));
+  }
+  assert.match(html, />Kopieer titel</);
+  assert.match(html, /'Titel gekopieerd'/);
+  assert.ok(html.indexOf('data-video-title="nl"') < html.indexOf('data-description-text="nl"'), 'title must appear above the generated description');
+  assert.doesNotMatch(html, /data-title-within-limit="false"/);
   assert.match(html, /Export JSON/);
   assert.match(html, /Export CSV/);
   assert.doesNotMatch(html, /<script>alert\(1\)<\/script>/);
@@ -392,6 +421,11 @@ test('Dashboard: copy buttons, JSON/CSV data, XSS escaping and new analytics dim
   const csv = buildVideoCommerceCsv(dashboard);
   assert.match(csv, /video_key,youtube_id,is_short,topic/);
   assert.match(csv, /cleaning-maintenance-care-clean-kit,,no,cleaning-maintenance,cleaning,yes,3,1,1,0,0,1,1,2,3,2,1,0,1/);
+  assert.match(csv, /title_nl,title_de,title_combined,title_limit_ok/);
+  assert.ok(csv.includes(descriptions.nl.title), 'CSV must export the NL title');
+  assert.ok(csv.includes(descriptions.de.title), 'CSV must export the DE title');
+  assert.ok(csv.includes(descriptions.combined.title), 'CSV must export the combined title');
+  assert.match(csv, /,yes,2026-12-24T20:27:10Z,VALID,yes\r\n$/);
   assert.match(csv, /\r\n$/);
 });
 
@@ -439,10 +473,18 @@ test('Protected dashboard route fails closed and exports JSON and CSV with the a
     assert.equal(payload.videos.length, 6);
     assert.ok(payload.videos.some((video) => video.video_key === 'cleaning-maintenance-care-clean-kit' && video.registered === true));
     assert.ok(payload.videos.some((video) => video.video_key === 'mowing-line-trimcut-31-2' && video.registered === true));
+    for (const video of payload.videos) {
+      for (const locale of ['nl', 'de', 'combined']) {
+        const title = video.descriptions?.[locale]?.title;
+        assert.ok(title && title.length <= 100, `JSON export must include a valid ${locale} title for ${video.video_key}`);
+        assert.equal(video.descriptions[locale].title_within_limit, true);
+      }
+    }
     const csv = await request('/api/admin/video-commerce/export.json?format=csv', { 'x-admin-key': 'test-video-commerce-admin-key' });
     assert.equal(csv.status, 200);
     assert.match(csv.headers['content-type'], /text\/csv/);
     assert.match(csv.text, /video_key,youtube_id,is_short/);
+    assert.match(csv.text, /title_nl,title_de,title_combined,title_limit_ok/);
     const keyQuery = await request('/api/admin/video-commerce/data?key=test-video-commerce-admin-key');
     assert.equal(keyQuery.status, 401, 'admin keys must no longer be accepted in the URL');
 

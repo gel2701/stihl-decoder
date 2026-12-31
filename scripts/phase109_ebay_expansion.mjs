@@ -1736,6 +1736,9 @@ async function runLive(outDir, overrides = {}) {
     seedNeedsEvidence,
     maxShippingRecoveries
   });
+  // Wave 11B: release the central batch lease on clean completion so unused
+  // ceiling returns to the shared window; a crash stays allocated.
+  const centralRelease = await apiClient.finishBudgetLease();
 
   console.log(JSON.stringify({
     batch_id: result.batch_id,
@@ -1766,7 +1769,8 @@ async function runLive(outDir, overrides = {}) {
     get_item_diagnosis: result.get_item_diagnosis || null,
     pending_recovery_offers: result.pending_recovery_offers ?? 0,
     store_durability: result.store_durability || null,
-    memory_guard: result.memory_guard || null
+    memory_guard: result.memory_guard || null,
+    central_quota_release: centralRelease || null
   }, null, 2));
 
   if (result.exit_code && result.exit_code !== 0) {

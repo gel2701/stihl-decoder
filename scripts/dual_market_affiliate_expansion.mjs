@@ -37,6 +37,7 @@ import {
   EbayCallBudgetGuard,
   getCallBudgetLedgerPath
 } from '../src/affiliate/EbayCallBudgetGuard.js';
+import { createGitHubCentralQuotaClient, isCentralQuotaTestIsolation } from '../src/affiliate/CentralQuotaLedger.js';
 import {
   ebayOfferKey,
   loadEbayOfferStore,
@@ -885,17 +886,25 @@ async function main() {
   const budgetLedgerPath = process.env.NODE_ENV === 'test' && !process.env.EBAY_CALL_BUDGET_LEDGER_PATH
     ? path.join(REPORT_DIR, 'ebay_call_budget_ledger.json')
     : getCallBudgetLedgerPath();
+  const dailyWindowReset = quotaBefore?.search_quota?.reset || null;
+  // Wave 11B: every live runtime must use the same central quota store and
+  // exclusive lease. Test runs with local mock endpoints stay isolated.
+  const centralTestIsolation = isCentralQuotaTestIsolation(process.env);
+  const centralRequired = !centralTestIsolation;
+  const centralClient = centralRequired ? createGitHubCentralQuotaClient({ env: process.env }) : null;
   const budgetGuard = new EbayCallBudgetGuard({
     ledgerPath: budgetLedgerPath,
-    // Wave 11A: manual/local daily runs without a GitHub run id still get a
-    // stable batch id, so a restart cannot reset the cumulative 1,400 cap.
-    batchId: process.env.EBAY_CALL_BATCH_ID || (report.execution.run_id ? `daily-${report.execution.run_id}` : 'daily-local-shared'),
+    // Wave 11A/11B: a manual/local daily run uses a stable per-window batch id;
+    // restarts in the same window cannot reset the cumulative 1,400 cap.
+    batchId: process.env.EBAY_CALL_BATCH_ID || (dailyWindowReset ? `daily-${dailyWindowReset}` : 'daily-local-shared'),
     clientId: clientDe.clientId,
     workflow: process.env.GITHUB_WORKFLOW || 'dual-market-expansion',
     agent: process.env.EBAY_CALL_AGENT || 'Agent-1-daily-run',
     isDailyRun: true,
     safetyReserve: quotaReserve,
     maxBatchBudget: MAX_BATCH_BUDGET_CALLS,
+    centralClient,
+    centralRequired,
     batchMetadata: { window_start_utc: quotaBefore?.search_quota?.reset ? new Date(Date.parse(quotaBefore.search_quota.reset) - 24 * 3600 * 1000).toISOString() : null }
   });
   const guardStart = await budgetGuard.reconcileQuota(quotaBefore, { trigger: 'daily_preflight' });
@@ -920,7 +929,12 @@ async function main() {
   report.execution.budget_guard = {
     ledger_path: budgetLedgerPath,
     batch_id: budgetGuard.batchId,
-    start: guardStart
+    start: guardStart,
+    central: {
+      required: centralRequired,
+      configured: Boolean(centralClient && centralClient.isConfigured()),
+      start: guardStart.central || null
+    }
   };
   if (!remainingKnown && !report.execution.budget_blocked_reason) {
     report.execution.budget_blocked_reason = 'QUOTA_UNKNOWN';
@@ -2427,13 +2441,21 @@ async function main() {
   const quotaAfter = await clientDe.getRateLimitQuota();
   report.execution.quota_after = quotaAfter.search_quota || null;
   const guardEnd = await budgetGuard.reconcileQuota(quotaAfter, { trigger: 'daily_postflight' });
+  const centralRelease = await budgetGuard.finishCentralLease();
   const guardSnapshot = await budgetGuard.getSnapshot();
   report.execution.budget_guard = {
     ...(report.execution.budget_guard || {}),
     ledger_path: getCallBudgetLedgerPath(),
     batch_id: budgetGuard.batchId,
     end: guardEnd,
-    snapshot: guardSnapshot
+    snapshot: guardSnapshot,
+    central: {
+      ...(report.execution.budget_guard?.central || {}),
+      required: centralRequired,
+      configured: Boolean(centralClient && centralClient.isConfigured()),
+      end: guardEnd.central || null,
+      release: centralRelease
+    }
   };
   if (guardEnd.allowed === false && /RECONCILIATION|QUOTA_UNKNOWN|WINDOW_RESET/.test(guardEnd.reason || '')) {
     report.execution.quota_reconciliation_mismatch = true;
