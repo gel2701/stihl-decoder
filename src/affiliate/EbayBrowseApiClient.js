@@ -262,18 +262,44 @@ export class EbayBrowseApiClient {
       return null;
     }
     const { EbayCallBudgetGuard } = await import('./EbayCallBudgetGuard.js');
+    const { createGitHubCentralQuotaClient } = await import('./CentralQuotaLedger.js');
     // A manual or external process without a workflow batch id still gets a
     // stable batch id per agent, so restarts in one window cannot reset 1,400.
     const batchId = process.env.EBAY_CALL_BATCH_ID
       || (process.env.GITHUB_RUN_ID ? `gh-run-${process.env.GITHUB_RUN_ID}` : `manual-${process.env.EBAY_CALL_AGENT || 'shared'}`);
+    // Wave 11B: real live traffic must use the cross-runtime central store.
+    const centralRequired = guardRequired && realLiveConfiguration && !testEnvironment;
+    const centralClient = centralRequired ? createGitHubCentralQuotaClient({ env: process.env }) : null;
     this._lazyBudgetGuard = new EbayCallBudgetGuard({
       batchId,
       clientId: this.clientId,
       workflow: process.env.GITHUB_WORKFLOW || null,
       agent: process.env.EBAY_CALL_AGENT || null,
-      quotaProvider: async () => this.getRateLimitQuota()
+      quotaProvider: async () => this.getRateLimitQuota(),
+      centralClient,
+      centralRequired
     });
     return this._lazyBudgetGuard;
+  }
+
+  /**
+   * Wave 11B: cleanly release the central quota batch lease at the end of a
+   * run so its unused ceiling returns to the shared window. Crashes never call
+   * this; their batch stays allocated and is stopped conservatively.
+   */
+  async finishBudgetLease() {
+    const guard = this.budgetGuard || this._lazyBudgetGuard;
+    if (!guard || typeof guard.finishCentralLease !== 'function') {
+      return { ok: true, released: false, reason: 'NO_ACTIVE_GUARD' };
+    }
+    if (typeof guard.centralActive === 'function' && !guard.centralActive()) {
+      return { ok: true, released: false, reason: 'CENTRAL_NOT_ACTIVE' };
+    }
+    try {
+      return await guard.finishCentralLease();
+    } catch (error) {
+      return { ok: false, released: false, reason: 'CENTRAL_RELEASE_FAILED', error: String(error?.message || error) };
+    }
   }
 
   /**

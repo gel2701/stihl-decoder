@@ -32,6 +32,7 @@ import {
   evaluateSupplementaryBatchCoordination,
   getCallBudgetLedgerPath
 } from '../src/affiliate/EbayCallBudgetGuard.js';
+import { createGitHubCentralQuotaClient, isCentralQuotaTestIsolation } from '../src/affiliate/CentralQuotaLedger.js';
 import { loadDailyRunLedger } from '../src/affiliate/DailyRunLedger.js';
 import { PartCatalogResolver } from '../src/parts/PartCatalogResolver.js';
 import { historyHasDe1Attempt, isMaintenanceOrWearName } from '../src/affiliate/CommercialSearchQueues.js';
@@ -335,6 +336,24 @@ for (const row of gscZeroBuyWithoutDe1) addRankedPart(row.part_number, 'gsc_zero
 for (const pn of freshFitmentPool) addRankedPart(pn, 'fresh_fitment');
 for (const pn of oldCheckpointUnprovenPool) addRankedPart(pn, 'unproven_de1_fitment');
 const freshPool = rankedPool;
+// Wave 11B: report the deduplicated tier counts (first tier wins) and keep the
+// pre-dedup pool sizes plus overlap separately so 296 + 4,598 + 2,614 is never
+// mistaken for the unique eligible total. 57 GSC parts also sit in the older
+// non-de1 checkpoint pool and are assigned to the GSC tier only.
+const dedupTierCounts = { gsc_zero_buy: 0, fresh_fitment: 0, unproven_de1_fitment: 0 };
+for (const pn of rankedPool) {
+  const tier = tierByPart.get(pn);
+  if (tier && Object.prototype.hasOwnProperty.call(dedupTierCounts, tier)) dedupTierCounts[tier] += 1;
+}
+const gscOverlapSet = new Set(gscZeroBuyWithoutDe1.map(row => row.part_number));
+const freshOverlapSet = new Set(freshFitmentPool);
+const tierOverlaps = {
+  gsc_zero_buy_in_fresh_pool: freshFitmentPool.filter(pn => gscOverlapSet.has(pn)).length,
+  gsc_zero_buy_in_unproven_pool: oldCheckpointUnprovenPool.filter(pn => gscOverlapSet.has(pn)).length,
+  fresh_fitment_in_unproven_pool: oldCheckpointUnprovenPool.filter(pn => freshOverlapSet.has(pn)).length,
+  policy: 'first tier wins in order gsc_zero_buy > fresh_fitment > unproven_de1_fitment'
+};
+const preDedupTierTotal = gscZeroBuyWithoutDe1.length + freshFitmentPool.length + oldCheckpointUnprovenPool.length;
 const freshPoolRanking = new Map();
 for (let i = 0; i < rankedPool.length; i += 1) {
   const pn = rankedPool[i];
@@ -472,11 +491,15 @@ const planDoc = {
     zero_buy_maintenance_or_repair: zeroBuy.filter(pn => fitmentRow(pn).maintenance_or_repair).length,
     excluded_recent_search_history: zeroBuy.filter(pn => recentSearchParts.has(pn)).length,
     excluded_de1_current_window_history: zeroBuy.filter(pn => windowDe1HistoryParts.has(pn)).length,
-    tiers: {
+    pre_dedup_total: preDedupTierTotal,
+    duplicate_assignments_removed: preDedupTierTotal - rankedPool.length,
+    tiers: dedupTierCounts,
+    tier_pool_sizes: {
       gsc_zero_buy: gscZeroBuyWithoutDe1.length,
       fresh_fitment: freshFitmentPool.length,
       unproven_de1_fitment: oldCheckpointUnprovenPool.length
     },
+    tier_overlaps: tierOverlaps,
     // Wave 11A: full ordered list consumed by the daily run and the
     // supplementary runner. GSC zero-buy first, then fresh fitment-first.
     ordered_parts: rankedPool,
@@ -525,6 +548,9 @@ const windowKey = Number.isFinite(quotaResetMs) ? new Date(quotaResetMs).toISOSt
 const batchId = batchIdArg || process.env.EBAY_CALL_BATCH_ID || `${batchPrefix}-${windowKey}`;
 const dailyLedger = loadDailyRunLedger();
 const coordination = evaluateSupplementaryBatchCoordination({ dailyLedger, windowStartUtc });
+const centralTestIsolation = isCentralQuotaTestIsolation(process.env);
+const centralRequired = !centralTestIsolation;
+const centralClient = centralRequired ? createGitHubCentralQuotaClient({ env: process.env }) : null;
 const budgetGuard = new EbayCallBudgetGuard({
   ledgerPath: getCallBudgetLedgerPath(),
   batchId,
@@ -533,6 +559,8 @@ const budgetGuard = new EbayCallBudgetGuard({
   agent: process.env.EBAY_CALL_AGENT || 'wave10z-runner',
   safetyReserve: reserveCalls,
   maxBatchBudget: maxCalls,
+  centralClient,
+  centralRequired,
   quotaProvider: async () => apiClient.getRateLimitQuota(),
   batchMetadata: {
     window_start_utc: windowStartUtc,
@@ -897,6 +925,7 @@ evidenceRegistry.save();
 const quotaAfter = await apiClient.getRateLimitQuota();
 writeJson(path.join(outDir, 'quota_after_live.json'), quotaAfter);
 const guardEnd = await budgetGuard.reconcileQuota(quotaAfter, { trigger: 'wave10z_postflight' });
+const centralRelease = await budgetGuard.finishCentralLease();
 const guardSnapshot = await budgetGuard.getSnapshot();
 writeJson(path.join(outDir, 'budget_guard_snapshot.json'), guardSnapshot);
 if (guardEnd.allowed === false && /RECONCILIATION|QUOTA_UNKNOWN|WINDOW_RESET/.test(guardEnd.reason || '') && !stopReason) {
@@ -1002,7 +1031,14 @@ const summary = {
     batch_id: budgetGuard.batchId,
     start: guardStart,
     end: guardEnd,
-    snapshot: guardSnapshot
+    snapshot: guardSnapshot,
+    central: {
+      required: centralRequired,
+      configured: Boolean(centralClient && centralClient.isConfigured()),
+      start: guardStart.central || null,
+      end: guardEnd.central || null,
+      release: centralRelease
+    }
   },
   coordination,
   scale_winner_selection: bestScaleArms(),

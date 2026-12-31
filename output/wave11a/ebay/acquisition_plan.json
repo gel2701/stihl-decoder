@@ -1,10 +1,10 @@
 {
   "schema_version": "wave10z-ebay-acquisition-plan-v1",
-  "generated_at": "2026-12-31T00:28:14.658Z",
+  "generated_at": "2026-12-31T01:47:25.395Z",
   "mode": "auto",
   "ranking_mode": "gsc_fitment",
   "production_snapshot": {
-    "generated_at": "2026-12-31T00:28:12.923Z",
+    "generated_at": "2026-12-31T01:47:22.517Z",
     "buyable_parts": 9068,
     "zero_buy_parts": 9412
   },
@@ -30,10 +30,23 @@
     "zero_buy_maintenance_or_repair": 1330,
     "excluded_recent_search_history": 290,
     "excluded_de1_current_window_history": 0,
+    "pre_dedup_total": 7508,
+    "duplicate_assignments_removed": 57,
     "tiers": {
       "gsc_zero_buy": 296,
       "fresh_fitment": 4598,
+      "unproven_de1_fitment": 2557
+    },
+    "tier_pool_sizes": {
+      "gsc_zero_buy": 296,
+      "fresh_fitment": 4598,
       "unproven_de1_fitment": 2614
+    },
+    "tier_overlaps": {
+      "gsc_zero_buy_in_fresh_pool": 0,
+      "gsc_zero_buy_in_unproven_pool": 57,
+      "fresh_fitment_in_unproven_pool": 0,
+      "policy": "first tier wins in order gsc_zero_buy > fresh_fitment > unproven_de1_fitment"
     },
     "ordered_parts": [
       "11141227400",

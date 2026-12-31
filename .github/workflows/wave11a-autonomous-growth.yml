@@ -51,6 +51,10 @@ jobs:
       EBAY_CALL_BUDGET_GUARD: 'on'
       EBAY_CALL_AGENT: 'Agent-Wave11A-growth'
       EBAY_EPN_CAMPAIGN_ID: ${{ secrets.EBAY_EPN_CAMPAIGN_ID }}
+      # Wave 11B: cross-runtime central quota administration + exclusive lease.
+      EBAY_QUOTA_CENTRAL_TOKEN: ${{ github.token }}
+      EBAY_QUOTA_CENTRAL_REPO: ${{ github.repository }}
+      EBAY_QUOTA_CENTRAL_BRANCH: quota-state
       NODE_OPTIONS: '--max-old-space-size=3072'
       # No EBAY_CALL_BATCH_ID here: the runner derives a stable batch id
       # `wave11a-<window reset>` so retries/restarts cannot reset the 1,400 cap.

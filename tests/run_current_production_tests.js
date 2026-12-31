@@ -254,7 +254,8 @@ export const currentProductionSuites = [
   'tests/wave10u_first_buy_coverage.test.js',
   'tests/wave10y_road_to_50.test.js',
   'tests/wave10z_quota_security.test.js',
-  'tests/wave11a_autonomous_growth.test.js'
+  'tests/wave11a_autonomous_growth.test.js',
+  'tests/wave11b_quota_accountability.test.js'
 ];
 
 export const SUITE_DURATION_HINTS_MS = {
