@@ -35,22 +35,58 @@ export function loadBolOfferStore(storePath = getBolOfferStorePath()) {
   if (!hasExplicitOverride && (!effectivePath || !fs.existsSync(effectivePath)) && storePath === getBolOfferStorePath() && fs.existsSync(REPO_BOL_OFFER_STORE_PATH)) {
     effectivePath = REPO_BOL_OFFER_STORE_PATH;
   }
-  if (!effectivePath || !fs.existsSync(effectivePath)) {
-    return createEmptyBolOfferStore();
-  }
-  try {
-    const parsed = JSON.parse(fs.readFileSync(effectivePath, 'utf8'));
-    if (!parsed || typeof parsed !== 'object' || !Array.isArray(parsed.offers)) {
-      return createEmptyBolOfferStore();
+  let store = createEmptyBolOfferStore();
+  if (effectivePath && fs.existsSync(effectivePath)) {
+    try {
+      const parsed = JSON.parse(fs.readFileSync(effectivePath, 'utf8'));
+      if (parsed && typeof parsed === 'object' && Array.isArray(parsed.offers)) {
+        store = {
+          ...createEmptyBolOfferStore(),
+          ...parsed,
+          offers: parsed.offers.filter(Boolean)
+        };
+      }
+    } catch {
+      store = createEmptyBolOfferStore();
     }
-    return {
-      ...createEmptyBolOfferStore(),
-      ...parsed,
-      offers: parsed.offers.filter(Boolean)
-    };
-  } catch {
-    return createEmptyBolOfferStore();
   }
+
+  // On Render persistent disk, if bol_offers.json already exists from an earlier
+  // deploy/run, add-only merge any newly deployed repo seed offers without
+  // overwriting existing persistent records (except migrating legacy
+  // BOL_NL_NOT_ORDERABLE REJECTED records to UNAVAILABLE).
+  if (!hasExplicitOverride && storePath === getBolOfferStorePath() && effectivePath !== REPO_BOL_OFFER_STORE_PATH && fs.existsSync(REPO_BOL_OFFER_STORE_PATH)) {
+    try {
+      const repoParsed = JSON.parse(fs.readFileSync(REPO_BOL_OFFER_STORE_PATH, 'utf8'));
+      if (repoParsed && Array.isArray(repoParsed.offers)) {
+        const existingIndexByKey = new Map();
+        for (let i = 0; i < store.offers.length; i += 1) {
+          if (store.offers[i]) existingIndexByKey.set(bolOfferKey(store.offers[i]), i);
+        }
+        for (const seedOffer of repoParsed.offers) {
+          if (!seedOffer) continue;
+          const key = bolOfferKey(seedOffer);
+          if (!existingIndexByKey.has(key)) {
+            existingIndexByKey.set(key, store.offers.length);
+            store.offers.push(seedOffer);
+          } else {
+            const existingIdx = existingIndexByKey.get(key);
+            const existing = store.offers[existingIdx];
+            if (
+              existing?.status === 'REJECTED'
+              && existing?.rejection_reason === 'BOL_NL_NOT_ORDERABLE'
+              && seedOffer.status === 'UNAVAILABLE'
+            ) {
+              store.offers[existingIdx] = seedOffer;
+            }
+          }
+        }
+      }
+    } catch {
+      // Keep existing persistent store untouched if repo seed cannot be read
+    }
+  }
+  return store;
 }
 
 export function bolOfferKey(offer = {}) {
