@@ -28,7 +28,11 @@ export function createEmptyBolOfferStore() {
 
 export function loadBolOfferStore(storePath = getBolOfferStorePath()) {
   let effectivePath = storePath;
-  if ((!effectivePath || !fs.existsSync(effectivePath)) && storePath === getBolOfferStorePath() && fs.existsSync(REPO_BOL_OFFER_STORE_PATH)) {
+  const hasExplicitOverride = Boolean(
+    (typeof process.env.AFFILIATE_DATA_DIR === 'string' && process.env.AFFILIATE_DATA_DIR.trim())
+    || (typeof process.env.BOL_OFFER_STORE_PATH === 'string' && process.env.BOL_OFFER_STORE_PATH.trim())
+  );
+  if (!hasExplicitOverride && (!effectivePath || !fs.existsSync(effectivePath)) && storePath === getBolOfferStorePath() && fs.existsSync(REPO_BOL_OFFER_STORE_PATH)) {
     effectivePath = REPO_BOL_OFFER_STORE_PATH;
   }
   if (!effectivePath || !fs.existsSync(effectivePath)) {
