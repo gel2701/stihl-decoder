@@ -23,6 +23,7 @@ import { defaultVerifiedOfferRegistry } from '../affiliate/VerifiedOfferRegistry
 import { classifyPackagingFromText } from '../affiliate/TwoGateVerifier.js';
 import { AmazonAffiliateProvider, COMMERCIAL_TIERS, extractTargetedSearchKeywords } from '../affiliate/AmazonAffiliateProvider.js';
 import { EbayAffiliateProvider } from '../affiliate/EbayAffiliateProvider.js';
+import { BolAffiliateProvider, defaultBolAffiliateProvider } from '../affiliate/BolAffiliateProvider.js';
 import { sameCommercialEbayOffer } from '../affiliate/EbayOfferStore.js';
 import { defaultResolverInstance } from '../affiliate/AffiliateOfferResolver.js';
 import { evaluateMarketShipping, validateMarketAffiliateUrl } from '../affiliate/MarketContext.js';
@@ -333,16 +334,41 @@ export function resolvePurchaseOffer(partNumber, partName = '', options = {}) {
     };
   });
 
-  const combinedDirectOffers = [...amazonOffers, ...ebayOffers];
+  // 1c. All ACTIVE Bol.com offers for NL (never DE)
+  const resolveMarket = String(options.market || 'NL').toUpperCase() === 'DE' ? 'DE' : 'NL';
+  const bolProvider = options.bolProvider || defaultBolAffiliateProvider;
+  const rawBolOffers = (resolveMarket === 'NL' && bolProvider && typeof bolProvider.isEnabled === 'function' && bolProvider.isEnabled())
+    ? bolProvider.getActiveOffersForPart(norm, { market: resolveMarket })
+    : [];
+  const bolOffers = rawBolOffers.map((offer) => ({
+    provider: 'bol',
+    marketplace: 'bol.com',
+    bol_product_id: offer.bol_product_id || null,
+    asin: null,
+    item_id: null,
+    tag: null,
+    product_url: offer.product_url || null,
+    url: offer.affiliate_url || offer.url,
+    affiliate_url: offer.affiliate_url || offer.url,
+    brand: offer.brand || null,
+    oem_brand_classification: offer.oem_brand_classification || null,
+    is_genuine_oem: offer.is_genuine_oem === true,
+    package_class: offer.package_class || 'SINGLE_UNIT',
+    label: directOfferCtaLabel({ provider: 'bol', ...offer }, 'nl-NL'),
+    is_direct: true
+  }));
+
+  const combinedDirectOffers = [...amazonOffers, ...bolOffers, ...ebayOffers];
   if (combinedDirectOffers.length > 0) {
     const primary = combinedDirectOffers[0];
     return {
-      type: primary.provider === 'ebay' ? 'DIRECT_EBAY_ITEM' : 'DIRECT_ASIN',
+      type: primary.provider === 'ebay' ? 'DIRECT_EBAY_ITEM' : (primary.provider === 'bol' ? 'DIRECT_BOL_ITEM' : 'DIRECT_ASIN'),
       provider: primary.provider,
       tier: COMMERCIAL_TIERS.DIRECT_VERIFIED,
       url: primary.url,
       asin: primary.asin || null,
       item_id: primary.item_id || null,
+      bol_product_id: primary.bol_product_id || null,
       marketplace: primary.marketplace,
       label: primary.label,
       brand: primary.brand,
@@ -647,9 +673,72 @@ export function getPartAffiliateOffers(partNumber, partName = '', options = {}) 
     }
   }
 
+  // 1c. Bol.com ACTIVE offers (strictly NL market only in this phase)
+  const bolProvider = options.bolProvider || defaultBolAffiliateProvider;
+  if (offerMarket === 'NL' && bolProvider && typeof bolProvider.isEnabled === 'function' && bolProvider.isEnabled()) {
+    const rawBolOffers = bolProvider.getActiveOffersForPart(norm, { market: 'NL' });
+    const seenBolIds = new Set();
+    for (const offer of rawBolOffers) {
+      const bolId = String(offer.bol_product_id || '').trim();
+      if (!bolId || seenBolIds.has(bolId)) continue;
+      seenBolIds.add(bolId);
+      const marketplaceOffers = directByMarketplace.get('bol.com') || [];
+      const isBolOem = offer.is_genuine_oem === true || offer.oem_brand_classification === 'GENUINE_STIHL' || /^stihl$/i.test(String(offer.brand || '').trim());
+      const bolPkg = classifyPackagingFromText(offer.title || '', offer);
+      const bolPkgClass = offer.package_class || bolPkg.package_class || 'SINGLE_UNIT';
+      const formattedNo = PartNormalizer.formatPartNumber(norm) || norm;
+      const cleanNlBase = PartNameNormalizer.normalizeDisplayName(partName || '', norm).replace(/^stihl\s+/i, '').trim() || 'onderdeel';
+      const nlLower = cleanNlBase.charAt(0).toLowerCase() + cleanNlBase.slice(1);
+      const displayTitleNl = isBolOem
+        ? `Origineel STIHL ${nlLower} – ${formattedNo}`
+        : `Passend ${nlLower} (${offer.brand || 'Bol'}) – ${formattedNo}`;
+      const consolidatedLabel = directOfferCtaLabel({
+        provider: 'bol',
+        marketplace: 'bol.com',
+        brand: offer.brand || null,
+        oem_brand_classification: offer.oem_brand_classification || (isBolOem ? 'GENUINE_STIHL' : 'MANUFACTURER_AFTERMARKET'),
+        is_genuine_oem: isBolOem,
+        package_class: bolPkgClass
+      }, 'nl-NL');
+      marketplaceOffers.push({
+        type: 'DIRECT_BOL_ITEM',
+        provider: 'bol',
+        marketplace: 'bol.com',
+        display_marketplace: 'Bol',
+        asin: null,
+        item_id: null,
+        bol_product_id: bolId,
+        tag: null,
+        product_url: offer.product_url || null,
+        url: offer.affiliate_url || offer.url,
+        affiliate_url: offer.affiliate_url || offer.url,
+        brand: offer.brand || null,
+        oem_brand_classification: offer.oem_brand_classification || (isBolOem ? 'GENUINE_STIHL' : 'MANUFACTURER_AFTERMARKET'),
+        is_genuine_oem: isBolOem,
+        package_class: bolPkgClass,
+        package_quantity: offer.package_quantity || bolPkg.detected_quantity || 1,
+        is_multipack: Boolean(offer.is_multipack || bolPkg.is_multipack),
+        title: displayTitleNl,
+        display_title_nl: displayTitleNl,
+        raw_product_title: offer.title || null,
+        ships_to_nl: true,
+        ships_to_de: null,
+        shipping_status: 'SHIPS_TO_NL_CONFIRMED',
+        shipping_evidence_nl: offer.shipping_evidence_nl || null,
+        last_shipping_verified_nl: offer.last_shipping_verified_nl || null,
+        label: 'Koop bij Bol',
+        consolidated_label: consolidatedLabel,
+        is_direct: true,
+        is_verified: true,
+        offer_type: 'DIRECT_BOL_ITEM'
+      });
+      directByMarketplace.set('bol.com', marketplaceOffers);
+    }
+  }
+
   const orderedMkts = offerMarket === 'DE'
     ? ['amazon.de', 'ebay.de', 'amazon.nl', 'ebay.nl']
-    : ['amazon.nl', 'amazon.de', 'ebay.nl', 'ebay.de'];
+    : ['amazon.nl', 'bol.com', 'amazon.de', 'ebay.nl', 'ebay.de'];
   const direct_offers = orderOffersByMarketplace(
     orderedMkts
       .filter(mkt => directByMarketplace.has(mkt))
@@ -741,7 +830,7 @@ export function consolidateOffersForDisplay(multiOfferOrArray, options = {}) {
   if (Array.isArray(multiOfferOrArray)) {
     for (const o of multiOfferOrArray) {
       if (!o) continue;
-      if (o.is_direct === true || o.is_verified === true || o.match_type === 'MANUAL_ASIN' || o.match_type === 'EBAY_ACTIVE' || o.offer_type === 'DIRECT_EBAY_ITEM' || o.offer_type === 'DIRECT_ASIN') {
+      if (o.is_direct === true || o.is_verified === true || o.match_type === 'MANUAL_ASIN' || o.match_type === 'EBAY_ACTIVE' || o.offer_type === 'DIRECT_EBAY_ITEM' || o.offer_type === 'DIRECT_ASIN' || o.offer_type === 'DIRECT_BOL_ITEM') {
         rawDirect.push(o);
       } else {
         rawSearch.push(o);
@@ -759,10 +848,11 @@ export function consolidateOffersForDisplay(multiOfferOrArray, options = {}) {
     return directOfferCtaLabel({ ...offer, package_class: pkg }, locale);
   };
 
+  const providerRank = (p) => (p === 'amazon' ? 0 : (p === 'bol' ? 1 : 2));
   const sortedDirect = [...rawDirect].sort((a, b) => {
     const provA = String(a.provider || 'amazon').toLowerCase();
     const provB = String(b.provider || 'amazon').toLowerCase();
-    if (provA !== provB) return provA === 'amazon' ? -1 : 1;
+    if (provA !== provB) return providerRank(provA) - providerRank(provB);
     const oemA = (a.is_genuine_oem || a.oem_brand_classification === 'GENUINE_STIHL') ? 0 : 1;
     const oemB = (b.is_genuine_oem || b.oem_brand_classification === 'GENUINE_STIHL') ? 0 : 1;
     if (oemA !== oemB) return oemA - oemB;
@@ -815,7 +905,7 @@ export function consolidateOffersForDisplay(multiOfferOrArray, options = {}) {
   const shownSlotTitles = new Map();
   const identityOf = (o) => {
     const { prov, mkt, asin } = slotParts(o);
-    return `${prov}|${mkt}|${asin || o.item_id || o.url || ''}`;
+    return `${prov}|${mkt}|${asin || o.item_id || o.bol_product_id || o.url || ''}`;
   };
   const registerShown = (o) => {
     const { prov, mkt, asin, oemTier, pkgKey } = slotParts(o);

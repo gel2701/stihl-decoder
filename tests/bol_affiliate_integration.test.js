@@ -1,0 +1,201 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { test } from 'node:test';
+
+import {
+  DEFAULT_BOL_SITE_ID,
+  BOL_TRACKING_FORMAT,
+  validateBolProductUrl,
+  extractBolProductId,
+  buildBolAffiliateUrl,
+  validateBolAffiliateUrl,
+  BolAffiliateProvider
+} from '../src/affiliate/BolAffiliateProvider.js';
+import { evaluateBolCandidate, BOL_STATUSES } from '../src/affiliate/BolOfferVerifier.js';
+import {
+  createEmptyBolOfferStore,
+  mergeBolOffersIntoStore,
+  loadBolOfferStore,
+  saveBolOfferStore
+} from '../src/affiliate/BolOfferStore.js';
+import { directOfferCtaLabel, offerProviderCopyName } from '../src/affiliate/OfferCtaCopy.js';
+import { validateMarketAffiliateUrl, getMarketOfferRank } from '../src/affiliate/MarketContext.js';
+import { withAffiliateAttribution } from '../src/affiliate/Attribution.js';
+import { getPartAffiliateOffers } from '../src/search/IntelligentPartsSearchEngine.js';
+import { renderPartDetailPageHtml } from '../src/components/PartDetailPageTemplate.js';
+import { collectBuyablePartsSnapshot } from '../src/databaseMonitor.js';
+
+test('BolAffiliateProvider builds and validates official TXL tracking URLs with site ID 1573864', () => {
+  const productUrl = 'https://www.bol.com/nl/nl/p/stihl-multilub-smeervet-80-g-07811201109/9300000172424720/';
+  const vProd = validateBolProductUrl(productUrl);
+  assert.equal(vProd.valid, true);
+  assert.equal(vProd.bolProductId, '9300000172424720');
+  assert.equal(extractBolProductId(productUrl), '9300000172424720');
+
+  const affUrl = buildBolAffiliateUrl({
+    productUrl,
+    siteId: DEFAULT_BOL_SITE_ID,
+    name: 'Stihl Multilub Smeervet 80 g - 07811201109',
+    subid: 'p_07811201109'
+  });
+
+  const parsed = new URL(affUrl);
+  assert.equal(parsed.origin, 'https://partner.bol.com');
+  assert.equal(parsed.pathname, '/click/click');
+  assert.equal(parsed.searchParams.get('p'), '2');
+  assert.equal(parsed.searchParams.get('t'), 'url');
+  assert.equal(parsed.searchParams.get('s'), '1573864');
+  assert.equal(parsed.searchParams.get('f'), BOL_TRACKING_FORMAT);
+  assert.equal(parsed.searchParams.get('url'), productUrl);
+  assert.equal(parsed.searchParams.get('subid'), 'p_07811201109');
+
+  const vAff = validateBolAffiliateUrl(affUrl, '1573864');
+  assert.equal(vAff.valid, true);
+
+  // Rejects non-https, non-bol host, wrong site ID, and missing product ID
+  assert.equal(validateBolProductUrl('http://www.bol.com/nl/nl/p/x/9300000172424720/').valid, false);
+  assert.equal(validateBolProductUrl('https://evil.example/nl/nl/p/x/9300000172424720/').valid, false);
+  assert.equal(validateBolProductUrl('https://www.bol.com/nl/nl/s/?searchtext=stihl').valid, false);
+  assert.equal(validateBolAffiliateUrl(affUrl.replace('1573864', '9999999'), '1573864').valid, false);
+
+  // MarketContext validates NL Bol affiliate URLs and rejects DE Bol affiliate URLs
+  assert.equal(validateMarketAffiliateUrl(affUrl, 'NL', 'bol.com').valid, true);
+  assert.equal(validateMarketAffiliateUrl(affUrl, 'DE', 'bol.com').valid, false);
+  assert.ok(getMarketOfferRank({ provider: 'bol', marketplace: 'bol.com' }, 'NL') < getMarketOfferRank({ provider: 'ebay', marketplace: 'ebay.nl' }, 'NL'));
+
+  // Attribution appends subid cleanly without PII
+  const attributed = withAffiliateAttribution(affUrl, { partNumber: '07811201109', marketplace: 'bol.com', placement: 'part_detail_primary' });
+  const subidVal = new URL(attributed).searchParams.get('subid');
+  assert.ok(subidVal && subidVal.length > 0);
+});
+
+test('evaluateBolCandidate enforces Two-Gate verification, chain specs, and NL orderability', () => {
+  const catalogPartSet = new Set(['07811201109', '36100000055', '07815161331', '36100000050']);
+  const catalogByPart = new Map([
+    ['36100000055', { part_number: '36100000055', part_name: 'Saw chain PMMC3 3/8" P 1.1 mm 55 TG' }]
+  ]);
+
+  // Valid ACTIVE candidate
+  const activeRes = evaluateBolCandidate({
+    part_number: '07811201109',
+    product_url: 'https://www.bol.com/nl/nl/p/stihl-multilub-smeervet-80-g-07811201109/9300000172424720/',
+    title: 'Stihl Multilub Smeervet 80 g - 07811201109',
+    brand: 'Stihl',
+    ships_to_nl: true,
+    shipping_evidence_nl: 'Bol.com NL page shows Op voorraad / In winkelwagen',
+    last_shipping_verified_nl: '2026-12-31T21:15:00.000Z',
+    observed_at: '2026-12-31T21:15:00.000Z'
+  }, { catalogPartSet, catalogByPart });
+  assert.equal(activeRes.status, BOL_STATUSES.ACTIVE);
+  assert.equal(activeRes.oem_brand_classification, 'GENUINE_STIHL');
+
+  // Missing exact part number / GTIN -> NEEDS_EVIDENCE
+  const needsRes = evaluateBolCandidate({
+    part_number: '07815161331',
+    product_url: 'https://www.bol.com/nl/nl/p/stihl-kettingzaagolie-synthplus-1-liter/9300000006528326/',
+    title: 'Stihl Kettingzaagolie Synthplus 1 Liter',
+    brand: 'Stihl',
+    ships_to_nl: true,
+    shipping_evidence_nl: 'Bol.com NL page shows Op voorraad / In winkelwagen',
+    last_shipping_verified_nl: '2026-12-31T21:15:00.000Z',
+    observed_at: '2026-12-31T21:15:00.000Z'
+  }, { catalogPartSet, catalogByPart });
+  assert.equal(needsRes.status, BOL_STATUSES.NEEDS_EVIDENCE);
+  assert.ok(needsRes.missing_evidence.includes('MISSING_EXACT_PART_NUMBER_OR_GTIN_MATCH'));
+
+  // Not orderable on Bol -> REJECTED
+  const notOrderableRes = evaluateBolCandidate({
+    part_number: '36100000050',
+    product_url: 'https://www.bol.com/nl/nl/p/stihl-36100000050-s-gekette-3-8-1-1-50-gl-35-cm-pmmc3/9200000065788388/',
+    title: 'Stihl 36100000050 Sägekette 3/8" 1,1 50 GL 35 cm PMMC3',
+    brand: 'Stihl',
+    ships_to_nl: false,
+    shipping_evidence_nl: 'Niet leverbaar',
+    last_shipping_verified_nl: '2026-12-31T21:15:00.000Z',
+    observed_at: '2026-12-31T21:15:00.000Z'
+  }, { catalogPartSet, catalogByPart });
+  assert.equal(notOrderableRes.status, BOL_STATUSES.REJECTED);
+  assert.ok(notOrderableRes.rejection_reasons.includes('BOL_NL_NOT_ORDERABLE'));
+
+  // Chain spec mismatch -> REJECTED
+  const chainMismatchRes = evaluateBolCandidate({
+    part_number: '36100000055',
+    product_url: 'https://www.bol.com/nl/nl/p/stihl-36100000055-wrong/9300000020992229/',
+    title: 'Stihl zaagketting 3610 000 0055 1,3 mm 50 TG',
+    brand: 'Stihl',
+    ships_to_nl: true,
+    shipping_evidence_nl: 'In winkelwagen',
+    last_shipping_verified_nl: '2026-12-31T21:15:00.000Z',
+    observed_at: '2026-12-31T21:15:00.000Z'
+  }, { catalogPartSet, catalogByPart });
+  assert.equal(chainMismatchRes.status, BOL_STATUSES.REJECTED);
+  assert.ok(chainMismatchRes.rejection_reasons.some(r => r.startsWith('CHAIN_')));
+});
+
+test('BolOfferStore deduplicates by bol_product_id and EAN while preserving ACTIVE offers', () => {
+  const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'bol-store-test-'));
+  const storePath = path.join(tmpDir, 'bol_offers.json');
+
+  const offer1 = {
+    part_number: '41401290900',
+    bol_product_id: '9300000245546841',
+    gtin: '5903299825413',
+    status: 'ACTIVE',
+    ships_to_nl: true,
+    product_url: 'https://www.bol.com/nl/nl/p/carburateur-pakking-passend-op-stihl-fs-38-fs-45-fs-55/9300000245546841/',
+    affiliate_url: 'https://partner.bol.com/click/click?p=2&t=url&s=1573864&f=TXL&url=https%3A%2F%2Fwww.bol.com%2Fnl%2Fnl%2Fp%2Fcarburateur-pakking-passend-op-stihl-fs-38-fs-45-fs-55%2F9300000245546841%2F',
+    observed_at: '2026-12-31T21:15:00.000Z'
+  };
+  const duplicateEanOffer = {
+    ...offer1,
+    bol_product_id: '9300000999999999'
+  };
+
+  const base = createEmptyBolOfferStore();
+  const merged = mergeBolOffersIntoStore(base, [offer1, duplicateEanOffer], '2026-12-31T21:15:00.000Z');
+  assert.equal(merged.added, 1);
+  assert.equal(merged.deduplicated, 1);
+
+  saveBolOfferStore(merged.store, storePath);
+  const reloaded = loadBolOfferStore(storePath);
+  assert.equal(reloaded.offers.length, 1);
+
+  // Provider strictly isolates NL from DE
+  const provider = new BolAffiliateProvider({ storePath });
+  assert.equal(provider.getOffers({ partNumber: '41401290900', market: 'NL' }).length, 1);
+  assert.equal(provider.getOffers({ partNumber: '41401290900', market: 'DE' }).length, 0);
+
+  fs.rmSync(tmpDir, { recursive: true, force: true });
+});
+
+test('NL-only Bol offers render with "Koop bij Bol" and tracking attributes without DE leakage', () => {
+  assert.equal(offerProviderCopyName({ provider: 'bol' }), 'Bol');
+  assert.equal(directOfferCtaLabel({ provider: 'bol' }, 'nl'), 'Koop bij Bol');
+
+  const nlResult = getPartAffiliateOffers('07811201109', '', { market: 'NL' });
+  const deResult = getPartAffiliateOffers('07811201109', '', { market: 'DE' });
+  const nlOffers = Array.isArray(nlResult) ? nlResult : (nlResult?.direct_offers || nlResult?.offers || []);
+  const deOffers = Array.isArray(deResult) ? deResult : (deResult?.direct_offers || deResult?.offers || []);
+
+  const bolNl = nlOffers.find(o => o.provider === 'bol');
+  assert.ok(bolNl, 'Expected ACTIVE Bol offer for 07811201109 on NL');
+  assert.equal(directOfferCtaLabel(bolNl, 'nl'), 'Koop bij Bol');
+  assert.ok(bolNl.affiliate_url.includes('partner.bol.com/click/click'));
+  assert.ok(bolNl.affiliate_url.includes('s=1573864'));
+  assert.ok(bolNl.affiliate_url.includes('f=TXL'));
+
+  assert.equal(deOffers.some(o => o.provider === 'bol'), false, 'Bol NL offer must never appear on DE market');
+
+  // Verify PartDetailPageTemplate renders "Koop bij Bol" with rel="sponsored nofollow noopener"
+  const html = renderPartDetailPageHtml('07811201109');
+  assert.ok(html.includes('Koop bij Bol'));
+  assert.ok(html.includes('rel="sponsored nofollow noopener"'));
+  assert.ok(html.includes('handleAffiliateClick'));
+
+  // Verify databaseMonitor snapshot tracks Bol active counts
+  const snapshot = collectBuyablePartsSnapshot();
+  assert.ok(snapshot.bol_active_parts_count >= 20);
+  assert.ok(snapshot.bol_active_offers_count >= 20);
+});
