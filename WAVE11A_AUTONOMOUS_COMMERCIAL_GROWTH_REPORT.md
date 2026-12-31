@@ -1,6 +1,6 @@
 # Wave 11A — Autonomous Commercial Growth & Quota Integrity
 
-**Stand:** 2026-12-31 00:30Z · **Productiebasis:** `b4178911` (Wave 10Z docs-PR; productie `9.068` uniek, `24.903` ACTIVE, `49,07%`) · **Status:** quotumintegriteit structureel aangescherpt, autonome groei ingericht voor het eerstvolgende venster (`2026-12-31T08:00:00Z`); **50%-mijlpaal niet bereikt in dit venster** omdat het gedeelde eBay `buy.browse`-quotum bij aanvang al `5.000/5.000` verbruikt was; **0 live calls** uitgevoerd · **Geen Codex Review.**
+**Stand:** 2026-12-31 00:50Z · **Productie:** `338da2b1e896542b135966a40512c36a182072e9` (PR #584 squash, live `2026-12-31T00:49:44.487Z`; CI run `52872259424` 10/10 groen) · **Productie (nul- en eindmeting):** `9.068` uniek koopbaar (49,07%), NL 7.796, DE 5.956, beide 4.684, 24.903 ACTIVE; 0 verlies · **Status:** quotumintegriteit structureel aangescherpt, autonome groei ingericht voor het eerstvolgende venster (`2026-12-31T08:00:00Z`); **50%-mijlpaal niet bereikt in dit venster** omdat het gedeelde eBay `buy.browse`-quotum bij aanvang al `5.000/5.000` verbruikt was; **0 live calls** uitgevoerd · **Docs-PR:** op branch `wave11a-report` · **Geen Codex Review.**
 
 ## 1. Samenvatting
 
@@ -11,6 +11,7 @@
 - **Autonome acquisitie ingericht:** priorityplan `output/wave11a/ebay/acquisition_plan.json` met 7.451 eligible onderdelen: **296 GSC-top-500 zero-buy eerst** (0 had ooit de bewezen DE `de1`-query), daarna **4.598 verse fitment-first** en **2.614 oudere non-de1 checkpoints**. De dagrun laadt dit plan en forceert de 296 GSC-onderdelen naar de kop van `NO_BUY_LINK` met `de1` als eerste query (cooldown/oude historie overschreven); daarna de fitment-first-volgorde. De nieuwe gescheduleerde workflow `wave11a-autonomous-growth.yml` draait na de dagrun in hetzelfde venster (max 1.400 calls, cumulatief over herstarts), publiceert add-only via de bestaande releaseketen en voorkomt dubbele `de1`-queries via de huidige-vensterhistorie.
 - **Rendementsmeting:** aparte velden voor nieuwe unieke koopbare onderdelen, GSC-prioriteitseerste kooplinks, eerste NL/DE-koopmogelijkheden, calls per nieuw uniek, resultaat per strategie en werkelijk resterend quotum zijn aanwezig in dagrun en runner. In dit venster: **0 calls, 0 nieuwe unieke, 0 eerste GSC/NL/DE-links; calls per nieuw uniek n.v.t.**; bewezen benchmark `de1` = 5,99 calls per nieuw uniek.
 - **50%-mijlpaal:** niet bereikt in dit venster (geen nepregistratie). Zodra productie ≥ 9.240 uniek bereikt, wordt de mijlpaal geregistreerd en loopt de bestaande autonome groei door richting **10.000 uniek (54,11%; vanaf 9.068 nog 932)**.
+- **Release:** PR #584 (head `902dec23671b18391c29838012b8988fd717d788`, CI run `52872259424` **10/10 groen**, squash `338da2b1e896542b135966a40512c36a182072e9`, productie live `2026-12-31T00:49:44.487Z`; `/api/version` commit `338da2b1`, production, database connected/persistent schema 4). Productievalidatie: 9.068 uniek, NL 7.796, DE 5.956, beide 4.684, alleen-NL 3.112, alleen-DE 1.272, zero-buy 9.412, 24.903 ACTIVE (eBay 16.523, Amazon 8.380 = overlay 4.934 + registry 3.579), coverage 49,07%, gat 50% 172, baseline-verlies 0, QA `49505100301`/`11484007100` niet koopbaar, dispatcher disabled (0 dispatches). Workflow `wave11a-autonomous-growth.yml` staat actief geregistreerd (id `475066588`) met crons 09:20/11:20/13:20/15:20Z.
 
 ## 2. Onverklaard eBay-quotumverbruik — bewijs vs vermoeden
 
@@ -94,11 +95,12 @@ Ongewijzigd gelaten: bestaande Amazon-matchingregels en lokale leveringsregels b
 
 - Gerichte tests: `tests/wave11a_autonomous_growth.test.js` **7/7**, `tests/wave10z_quota_security.test.js` **11/11**, `tests/wave10y_road_to_50.test.js` **4/4**, `tests/wave10j_queues_simulated.test.js` **2/2** (volledige gesimuleerde dagrun met alle vijf queues), `npm run test:gate` **7/7**.
 - Offline checks: `node --check` op alle gewijzigde scripts, `git diff --check`; importer `--dry-run` → 0 offers geselecteerd (geen writes); dagrun dry-run met priorityplan → `NO_BUY_LINK` 9.412, eerste prioriteitsonderdelen gemarkeerd met `force_de1_primary` en planvolgorde.
-- Release: PR/CI/merge/deploy/productievalidatie worden na afronding in het coördinatiebestand en de release-log vastgelegd (docs-PR volgt). Geen Codex Review.
+- Release: PR #584, head `902dec23671b18391c29838012b8988fd717d788`, CI run `52872259424` **10/10 groen** (`quality-gate`, 6× `node-contract-shard`, `node-contract-tests`, `browser-e2e`, `trust-audit`), squash `338da2b1e896542b135966a40512c36a182072e9`, Render-deploy live `2026-12-31T00:49:44.487Z`; productievalidatie 00:49–00:50Z: 9.068 uniek / 24.903 ACTIVE / NL 7.796 / DE 5.956 / beide 4.684 / 0 verlies / QA niet koopbaar / dispatcher disabled. Workflow actief (id `475066588`). Geen Codex Review.
 
 ## 7. Bewijsbestanden
 
 - `output/wave11a/ebay/acquisition_plan.json`, `preflight.json`, `quota_before_live.json`, `import_selection.json`
+- `output/wave11a/prod/production_summary.json`, `version_after.json`, `buyable_after.json`, `coverage_after.json`
 - `data/affiliate/ebay_call_budget_ledger.json` (venster `2026-12-31T08:00Z`, geblokkeerd wegens mismatch; 0 calls)
 - `src/affiliate/EbayBrowseApiClient.js`, `src/affiliate/CommercialSearchQueues.js`
 - `scripts/dual_market_affiliate_expansion.mjs`, `scripts/wave10z_ebay_acquisition.mjs`, `scripts/wave11a_import_ebay.mjs`
