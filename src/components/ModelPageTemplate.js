@@ -14,6 +14,7 @@ import { getModelVerificationSummary } from '../canonicalData.js';
 import { ModelFamilyDriveRegistry } from '../ModelFamilyDriveRegistry.js';
 import { PRIMARY_ORIGIN } from '../config.js';
 import { PartCatalogResolver } from '../parts/PartCatalogResolver.js';
+import { PartNormalizer } from '../parts/PartNormalizer.js';
 import { AffiliateOfferResolver } from '../affiliate/AffiliateOfferResolver.js';
 import { withAffiliateAttribution } from '../affiliate/Attribution.js';
 import { buildModelVariantIntelligence } from '../VariantIntelligence.js';
@@ -63,6 +64,19 @@ import {
   isBatteryModel,
   getRelevantPublicLinks
 } from '../publicationRules.js';
+
+function escapeAttr(value) {
+  return String(value ?? '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
+function escapeJs(value) {
+  return String(value ?? '').replace(/\\/g, '\\\\').replace(/'/g, "\\'").replace(/\r?\n/g, ' ');
+}
 
 let sharedAffiliateResolver = null;
 function getSharedAffiliateResolver() {
@@ -163,7 +177,7 @@ function renderConflictBlock(label, publicField) {
   `;
 }
 
-function renderSingleValueField(label, publicField, fallbackMarkup = '') {
+function renderSingleValueField(label, publicField, fallbackMarkup = '', actionHtml = '') {
   if (publicField?.single_value_eligible) {
     const statusLabel = publicField.evidence_status ? getPublicStatusLabel(publicField.evidence_status) : null;
     const isSecondary = publicField.evidence_status === 'INDEPENDENT_HISTORICAL_ARCHIVE' ||
@@ -186,6 +200,7 @@ function renderSingleValueField(label, publicField, fallbackMarkup = '') {
       <div class="bg-gray-900/60 p-4 rounded-xl border border-gray-800 space-y-1">
         <span class="text-gray-400 block">${label}:</span>
         <span class="text-base font-bold text-white">${publicField.value}${publicField.unit ? ` ${publicField.unit}` : ''}</span>
+        ${actionHtml || ''}
         ${provenanceHtml}
       </div>
     `;
@@ -332,6 +347,7 @@ export function renderModelPageHtml(model, database, baseUrl = PRIMARY_ORIGIN) {
   const safePartsPath = getSafeModelPartsPath(model);
   const hasParts = Boolean(safePartsPath && PartCatalogResolver.hasPartsForModel(model, database));
   const modelSections = hasParts ? PartCatalogResolver.getSectionsForModel(model, null, null, database) : [];
+  const hasVerifiedDiagramPositions = modelSections.some((sec) => (sec.parts || []).some((part) => PartNormalizer.isMeaningfulDiagramPosition(part.diagram_position)));
 
   const modelPartCount = modelSections.reduce((acc, section) => acc + section.parts.length, 0);
   const intentSignals = getSearchIntentSignalsForModel(model.model_name);
@@ -343,6 +359,49 @@ export function renderModelPageHtml(model, database, baseUrl = PRIMARY_ORIGIN) {
     primaryIntent: intentSignals.primaryIntent
   });
   const nlBuyableParts = hasParts ? collectNlBuyableParts(modelSections, model.model_name) : [];
+
+  // UX-1: visible commercial action bar and mobile sticky action.
+  const modelPartsSearchPath = safePartsPath || `/onderdelen/?q=${encodeURIComponent(model.model_name)}`;
+  const modelSearchQuery = encodeURIComponent(`${model.model_name} `);
+  const diagramEntryHref = hasVerifiedDiagramPositions && hasParts ? `${safePartsPath}?diagram=0#diagram-viewer` : `/onderdelen/?q=${encodeURIComponent(`${model.model_name} onderdelen`)}`;
+  const hasServiceKitsBlock = Array.isArray(resolvedFields?.repairIntelligence?.service_kits) && resolvedFields.repairIntelligence.service_kits.length > 0;
+  const modelCommercialActionsHtml = `
+    <section class="bg-gray-900/80 border border-orange-500/30 rounded-2xl p-4 sm:p-5 space-y-3" data-model-commercial-actions="true">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <h2 class="text-base sm:text-lg font-bold text-white">🔧 Onderdelen zoeken voor STIHL ${escapeAttr(model.model_name)}</h2>
+        ${hasParts ? `<span class="text-2xs font-mono text-orange-400 bg-orange-500/10 border border-orange-500/30 rounded px-2 py-0.5">${modelPartCount} onderdelen</span>` : ''}
+      </div>
+      <form action="/onderdelen/" method="GET" role="search" class="flex flex-col sm:flex-row gap-2" data-model-parts-search-form="true" onsubmit="window.trackStihlEvent?.('parts_search', {model_slug: '${escapeJs(slug)}', placement: 'model_page_search', page_type: 'model'});">
+        <label for="model-page-parts-q" class="sr-only">Onderdeel zoeken voor STIHL ${escapeAttr(model.model_name)}</label>
+        <input id="model-page-parts-q" name="q" type="search" value="${escapeAttr(model.model_name)} " placeholder="Bijv. ${escapeAttr(model.model_name)} carburateur of 1123 160 2050" class="flex-1 min-h-[44px] px-3 py-2 rounded-xl bg-gray-950 border border-gray-700 text-white text-sm focus:outline-none focus:ring-2 focus:ring-orange-500/70" autocomplete="off" enterkeyhint="search">
+        <button type="submit" class="min-h-[44px] px-4 py-2 rounded-xl bg-orange-600 hover:bg-orange-500 text-white text-xs font-bold">Onderdeel zoeken</button>
+      </form>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2 text-xs">
+        <a href="${modelPartsSearchPath}" class="inline-flex min-h-[44px] items-center justify-between gap-2 px-3 py-2 rounded-xl bg-gray-950 border border-gray-800 hover:border-orange-500/60 text-gray-100 font-semibold" data-model-action="parts-groups">
+          <span>📦 Onderdeelgroepen bekijken</span><span aria-hidden="true">→</span>
+        </a>
+        <a href="${diagramEntryHref}" class="inline-flex min-h-[44px] items-center justify-between gap-2 px-3 py-2 rounded-xl bg-gray-950 border border-gray-800 hover:border-orange-500/60 text-gray-100 font-semibold" data-model-action="parts-diagram">
+          <span>🧭 Positiediagram bekijken</span><span aria-hidden="true">→</span>
+        </a>
+        <a href="/onderdelen/?q=${encodeURIComponent(`${model.model_name} onderhoud`)}" class="inline-flex min-h-[44px] items-center justify-between gap-2 px-3 py-2 rounded-xl bg-gray-950 border border-gray-800 hover:border-orange-500/60 text-gray-100 font-semibold" data-model-action="maintenance-parts">
+          <span>🛠️ Onderhoudsonderdelen</span><span aria-hidden="true">→</span>
+        </a>
+        <a href="${hasServiceKitsBlock ? '#service-kit-intelligence' : `/onderdelen/?q=${encodeURIComponent(`${model.model_name} service kit`)}`}" class="inline-flex min-h-[44px] items-center justify-between gap-2 px-3 py-2 rounded-xl bg-gray-950 border border-gray-800 hover:border-orange-500/60 text-gray-100 font-semibold" data-model-action="service-kits">
+          <span>🧰 Servicekits bekijken</span><span aria-hidden="true">→</span>
+        </a>
+      </div>
+      ${nlBuyableParts.length > 0 || modelSections.length > 0 ? `<p class="text-2xs text-gray-400">Direct bestelbare onderdelen en beschikbare koopmogelijkheden staan per onderdeel in de onderdelengids. Controleer altijd uitvoering en serienummer.</p>` : ''}
+    </section>`;
+  const stickyMobileCtaHtml = `
+    <div data-sticky-mobile-cta="true" class="sm:hidden fixed bottom-0 inset-x-0 z-30 bg-gray-950/95 border-t border-orange-500/40 px-3 py-2 flex items-center gap-2 shadow-[0_-8px_24px_rgba(0,0,0,.35)]">
+      <a href="${hasVerifiedDiagramPositions && hasParts ? `${safePartsPath}#diagram-viewer` : `/onderdelen/?q=${encodeURIComponent(`${model.model_name} onderdelen`)}`}" class="flex-1 inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-xl bg-orange-600 hover:bg-orange-500 text-white text-xs font-bold" data-sticky-mobile-cta-link="parts">🔍 Onderdelen zoeken</a>
+      <a href="/stihl-paspoort/#add=${escapeAttr(slug)}" class="inline-flex min-h-[44px] items-center justify-center px-3 rounded-xl border border-gray-700 bg-gray-900 text-gray-200 text-xs font-bold" data-sticky-mobile-cta-link="garage">Mijn machine</a>
+    </div>
+    <style>@media (max-width:639px){ body:has([data-sticky-mobile-cta]) main{padding-bottom:5.5rem} body:has(#cookie-consent-banner) [data-sticky-mobile-cta]{display:none} }</style>`;
+  const carburetorTypeValue = publicFields?.carburetor_type?.single_value_eligible ? publicFields.carburetor_type.value : null;
+  const carburetorPartsActionHtml = carburetorTypeValue
+    ? `<a href="/onderdelen/?q=${encodeURIComponent(`${model.model_name} ${carburetorTypeValue}`)}" class="inline-flex min-h-[36px] items-center text-2xs font-bold text-orange-300 hover:text-orange-200 underline" data-spec-parts-link="carburateur">Bekijk passende carburateuronderdelen →</a>`
+    : '';
 
   const breadcrumbs = [
     { name: 'Home', url: '/' },
@@ -655,6 +714,7 @@ export function renderModelPageHtml(model, database, baseUrl = PRIMARY_ORIGIN) {
       </div>
     </section>
 
+    ${modelCommercialActionsHtml}
     ${instructionVideoSectionHtml}
     ${startInstructionVideoSectionHtml}
     ${!chainVideoInPartsPreview ? chainInstructionVideoSectionHtml : ''}
@@ -786,7 +846,7 @@ export function renderModelPageHtml(model, database, baseUrl = PRIMARY_ORIGIN) {
       ${(() => {
         const repairIntel = resolvedFields?.repairIntelligence || {};
         const repairCards = [
-          renderSingleValueField('Carburateurtype', publicFields.carburetor_type),
+          renderSingleValueField('Carburateurtype', publicFields.carburetor_type, '', carburetorPartsActionHtml),
           renderSingleValueField('Ontsteking luchtspleet', publicFields.ignition_air_gap_mm),
           renderSingleValueField('Startkoord (diameter/lengte)', publicFields.starter_rope_spec),
           renderSingleValueField('Koppeling-aangrijptoerental', publicFields.clutch_speed_rpm ? { ...publicFields.clutch_speed_rpm, unit: publicFields.clutch_speed_rpm.unit || 't/min' } : null),
@@ -1261,7 +1321,7 @@ export function renderModelPageHtml(model, database, baseUrl = PRIMARY_ORIGIN) {
       </div>
       <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3 text-xs">
         ${modelSections.slice(0, 6).map(sec => `
-          <a href="${safePartsPath}" class="bg-gray-950 p-3.5 rounded-xl border border-gray-800/80 hover:border-gray-700 transition space-y-1 block group">
+          <a href="${safePartsPath}?diagram=${modelSections.indexOf(sec)}#section-${modelSections.indexOf(sec)}" class="bg-gray-950 p-3.5 rounded-xl border border-gray-800/80 hover:border-gray-700 transition space-y-1 block group" data-model-section-card="${modelSections.indexOf(sec)}">
             <div class="font-bold text-white text-xs flex items-center justify-between">
               <span class="group-hover:text-orange-400 transition">${sec.section_name}</span>
               <span class="text-3xs font-mono text-gray-500 bg-gray-900 px-1.5 py-0.5 rounded">${sec.parts.length}</span>
@@ -1394,6 +1454,7 @@ export function renderModelPageHtml(model, database, baseUrl = PRIMARY_ORIGIN) {
     </div>
   </footer>
 
+  ${stickyMobileCtaHtml}
   ${PARTS_CONTROLS_SCRIPT_HTML}
 </body>
 </html>`;

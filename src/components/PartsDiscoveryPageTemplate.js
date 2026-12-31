@@ -73,6 +73,7 @@ export function renderPartsDiscoveryPageHtml(query = '', database = {}, baseUrl 
     has_direct_link: Boolean(options.has_direct_link)
   };
   const selectedVariantParam = filterOptions.variant !== 'all' ? filterOptions.variant : '';
+  const modelParam = filterOptions.model !== 'all' ? `&model=${encodeURIComponent(filterOptions.model)}` : '';
 
   const page = Math.max(1, parseInt(options.page || '1', 10) || 1);
 
@@ -273,7 +274,7 @@ export function renderPartsDiscoveryPageHtml(query = '', database = {}, baseUrl 
       ${accessoryMatch && !accessoryMatch.canonicalPart ? `<p class="text-sm text-gray-200 rounded-xl bg-gray-900 border border-gray-700 p-3">Dit artikel staat in de aparte onderhoudscatalogus. <a class="text-orange-300 font-semibold underline" href="${ACCESSORIES_NL_PATH}?q=${accessoryMatch.partNumber}#product-${accessoryMatch.partNumber}">${escapePartsHtml(accessoryMatch.name)} bekijken</a>.</p>` : ''}
 
       <!-- Search Form -->
-      <form action="/onderdelen/" method="GET" class="pt-2" id="parts-search-form">
+      <form action="/onderdelen/" method="GET" class="pt-2" id="parts-search-form" onsubmit="window.trackStihlEvent?.('parts_search', {placement: 'parts_search_form', page_type: 'search'});">
         <div class="flex flex-col sm:flex-row gap-2 bg-gray-900 p-2 rounded-2xl border border-gray-800 shadow-xl focus-within:border-orange-500 transition">
           <div class="flex-1 flex items-center px-3 gap-2">
             <span class="text-gray-400">🔍</span>
@@ -301,6 +302,8 @@ export function renderPartsDiscoveryPageHtml(query = '', database = {}, baseUrl 
         <input type="hidden" name="machine_type" id="filter-machine-type" value="${filterOptions.machine_type}">
         <input type="hidden" name="category" id="filter-category" value="${filterOptions.category}">
         <input type="hidden" name="compatibility" id="filter-compatibility" value="${filterOptions.compatibility}">
+        ${filterOptions.model !== 'all' ? `<input type="hidden" name="model" value="${escapePartsHtml(filterOptions.model)}">` : ''}
+        ${filterOptions.has_direct_link ? `<input type="hidden" name="has_direct_link" value="true">` : ''}
         ${selectedVariantParam ? `<input type="hidden" name="variant" value="${escapePartsHtml(selectedVariantParam)}">` : ''}
       </form>
 
@@ -525,14 +528,14 @@ export function renderPartsDiscoveryPageHtml(query = '', database = {}, baseUrl 
           <span class="text-2xs font-mono text-gray-400 uppercase tracking-wider block">Machinetype:</span>
           <div class="flex flex-wrap gap-1.5">
             <a
-              href="/onderdelen/?q=${encodeURIComponent(rawQuery)}&category=${filterOptions.category}&compatibility=${filterOptions.compatibility}"
+              href="/onderdelen/?q=${encodeURIComponent(rawQuery)}&category=${filterOptions.category}&compatibility=${filterOptions.compatibility}${modelParam}"
               class="px-2.5 py-1 rounded-lg text-xs font-medium transition ${filterOptions.machine_type === 'all' ? 'bg-orange-600 text-white font-bold' : 'bg-gray-950 text-gray-300 border border-gray-800 hover:border-gray-700'}"
             >
               Alle machines
             </a>
             ${Object.values(MACHINE_TYPES).filter(mt => mt.id !== 'overig').map(mt => `
               <a
-                href="/onderdelen/?q=${encodeURIComponent(rawQuery)}&machine_type=${mt.id}&category=${filterOptions.category}&compatibility=${filterOptions.compatibility}"
+                href="/onderdelen/?q=${encodeURIComponent(rawQuery)}&machine_type=${mt.id}&category=${filterOptions.category}&compatibility=${filterOptions.compatibility}${modelParam}"
                 class="px-2.5 py-1 rounded-lg text-xs font-medium transition ${filterOptions.machine_type === mt.id ? 'bg-orange-600 text-white font-bold' : 'bg-gray-950 text-gray-300 border border-gray-800 hover:border-gray-700'}"
               >
                 ${mt.label}
@@ -546,14 +549,14 @@ export function renderPartsDiscoveryPageHtml(query = '', database = {}, baseUrl 
           <span class="text-2xs font-mono text-gray-400 uppercase tracking-wider block">Onderdeelcategorie:</span>
           <div class="flex flex-wrap gap-1.5">
             <a
-              href="/onderdelen/?q=${encodeURIComponent(rawQuery)}&machine_type=${filterOptions.machine_type}&compatibility=${filterOptions.compatibility}"
+              href="/onderdelen/?q=${encodeURIComponent(rawQuery)}&machine_type=${filterOptions.machine_type}&compatibility=${filterOptions.compatibility}${modelParam}"
               class="px-2.5 py-1 rounded-lg text-xs font-medium transition ${filterOptions.category === 'all' ? 'bg-orange-600 text-white font-bold' : 'bg-gray-950 text-gray-300 border border-gray-800 hover:border-gray-700'}"
             >
               Alle categorieën
             </a>
             ${searchOutput.available_filters?.categories?.slice(0, 6).map(cat => `
               <a
-                href="/onderdelen/?q=${encodeURIComponent(rawQuery)}&machine_type=${filterOptions.machine_type}&category=${cat.id}&compatibility=${filterOptions.compatibility}"
+                href="/onderdelen/?q=${encodeURIComponent(rawQuery)}&machine_type=${filterOptions.machine_type}&category=${cat.id}&compatibility=${filterOptions.compatibility}${modelParam}"
                 class="px-2.5 py-1 rounded-lg text-xs font-medium transition ${filterOptions.category === cat.id ? 'bg-orange-600 text-white font-bold' : 'bg-gray-950 text-gray-300 border border-gray-800 hover:border-gray-700'}"
               >
                 ${cat.icon} ${cat.label} <span class="text-2xs opacity-60 font-mono">(${cat.count})</span>
@@ -703,7 +706,7 @@ export function renderPartsDiscoveryPageHtml(query = '', database = {}, baseUrl 
           <div class="flex gap-2">
             ${searchOutput.page > 1 ? `
               <a
-                href="/onderdelen/?q=${encodeURIComponent(rawQuery)}&machine_type=${filterOptions.machine_type}&category=${filterOptions.category}&compatibility=${filterOptions.compatibility}&page=${searchOutput.page - 1}"
+                href="/onderdelen/?q=${encodeURIComponent(rawQuery)}&machine_type=${filterOptions.machine_type}&category=${filterOptions.category}&compatibility=${filterOptions.compatibility}${modelParam}&page=${searchOutput.page - 1}"
                 class="px-3 py-1.5 bg-gray-850 border border-gray-800 rounded-lg hover:border-gray-700 text-gray-300 hover:text-white transition"
               >
                 ← Vorige
@@ -711,7 +714,7 @@ export function renderPartsDiscoveryPageHtml(query = '', database = {}, baseUrl 
             ` : ''}
             ${searchOutput.page < searchOutput.total_pages ? `
               <a
-                href="/onderdelen/?q=${encodeURIComponent(rawQuery)}&machine_type=${filterOptions.machine_type}&category=${filterOptions.category}&compatibility=${filterOptions.compatibility}&page=${searchOutput.page + 1}"
+                href="/onderdelen/?q=${encodeURIComponent(rawQuery)}&machine_type=${filterOptions.machine_type}&category=${filterOptions.category}&compatibility=${filterOptions.compatibility}${modelParam}&page=${searchOutput.page + 1}"
                 class="px-3 py-1.5 bg-gray-850 border border-gray-800 rounded-lg hover:border-gray-700 text-gray-300 hover:text-white transition"
               >
                 Volgende →
@@ -990,6 +993,25 @@ export function renderPartsDiscoveryPageHtml(query = '', database = {}, baseUrl 
           // Fail-open: tracking failure must never prevent navigation
         }
       };
+    })();
+  </script>
+  <script data-parts-search-telemetry="true">
+    (function() {
+      var query = ${JSON.stringify(rawQuery)};
+      var status = ${JSON.stringify(!searched ? 'EMPTY_QUERY' : ((exactMatchResult || textSearchResults.length > 0 || modelMatches.length > 0) ? 'SUCCESS' : 'NO_RESULTS'))};
+      var matchedModel = ${JSON.stringify(String(modelMatches[0]?.slug || ''))};
+      try { if (query) sessionStorage.setItem('stihl_last_parts_search', window.location.pathname + window.location.search); } catch (e) {}
+      function send() {
+        try {
+          if (query) sessionStorage.setItem('stihl_last_parts_search', window.location.pathname + window.location.search);
+          if (!query || typeof window.trackStihlEvent !== 'function') return;
+          window.trackStihlEvent('parts_search', { placement: 'parts_search_page', page_type: 'search', result_status: status, model_slug: matchedModel });
+          if (status === 'SUCCESS') window.trackStihlEvent('parts_search_success', { placement: 'parts_search_page', page_type: 'search', result_status: status, model_slug: matchedModel });
+          if (status === 'NO_RESULTS') window.trackStihlEvent('parts_search_no_results', { placement: 'parts_search_page', page_type: 'search', result_status: status, model_slug: matchedModel });
+        } catch (e) {}
+      }
+      if (document.readyState === 'complete') setTimeout(send, 150);
+      else window.addEventListener('load', function() { setTimeout(send, 150); }, { once: true });
     })();
   </script>
 </body>

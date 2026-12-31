@@ -660,7 +660,18 @@ export const MULTILINGUAL_TECHNICAL_SYNONYMS = {
   'uitlaatpakking': 'muffler gasket',
   'drijfstang': 'connecting rod',
   'pleuel': 'connecting rod',
-  'pleuelstange': 'connecting rod'
+  'pleuelstange': 'connecting rod',
+  // UX-1: German/English trade and manufacturer terms used by real visitors.
+  'griffschale': 'handgreep-schaaldeel',
+  'handgreep-schaaldeel': 'griffschale',
+  'handgreepkap': 'handgreep',
+  'griffgehaeuse': 'handgreephuis',
+  // Carburetor manufacturers used in model specifications and visitor queries.
+  'walbro': 'carburateur',
+  'zama': 'carburateur',
+  'tillotson': 'carburateur',
+  'carburettor': 'carburateur',
+  'carburetor': 'carburateur'
 };
 
 const SEARCH_EQUIVALENCE_CLUSTERS = [];
@@ -713,6 +724,12 @@ function resolveEquivalentSearchTerms(componentTerm) {
   if (translated) terms.add(translated.toLowerCase());
   if (directCluster) {
     for (const a of directCluster) terms.add(a);
+  }
+  // UX-1: expand cluster members for every term added above (for example
+  // 'walbro' -> 'carburateur' -> carburetor/carburettor/vergaser).
+  for (const term of Array.from(terms)) {
+    const cluster = TERM_TO_CLUSTER_MAP.get(term);
+    if (cluster) for (const alias of cluster) terms.add(alias);
   }
   return {
     translated,
@@ -1636,13 +1653,20 @@ export class PartCatalogResolver {
   static extractModelAndComponent(query) {
     if (!query || typeof query !== 'string') return null;
     const clean = query.trim();
-    const modelRegex = /\b((?:ms|fs|bg|br|ts|hs|sh|hl|ht|km|mm|bt|fr|re|se|gs|fsa|msa|hsa|bga|hla|tsa|sha|mse|hse|fse)\s*[0-9]{2,3}(?:\s+(?:c-m|c-be|c-b|c|t|tc-m|magnum|pro|r|rx|tx))?|0[0-9]{2})\b/i;
+    // UX-1: recognise both "MS 260" and "MS260", device families such as AP/SP/REA
+    // and the documented suffix variants (C-M, T, S, ...).
+    const modelRegex = /\b((?:ms|fs|bg|br|ts|hs|sh|hl|ht|km|mm|bt|fr|re|se|gs|fsa|msa|hsa|bga|hla|tsa|sha|mse|hse|fse|ap|sp|rea|ar|bge|rma|kma)\s*[0-9]{2,3}(?:\s*(?:c-m|c-be|c-b|tc-m|magnum|pro|tx|rx|t|r|s|c))?|0[0-9]{2})\b/i;
     const match = clean.match(modelRegex);
     if (!match) return null;
 
     const rawModelStr = match[1].trim();
-    const componentStr = clean.replace(match[0], '').replace(/\s{2,}/g, ' ').trim();
+    // UX-1: strip the brand word so "STIHL MS 170 bougie" becomes component "bougie".
+    const componentStr = clean.replace(match[0], '').replace(/^stihl\b/i, '').replace(/\s{2,}/g, ' ').trim();
     let canonicalModelId = rawModelStr.toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_+|_+$/g, '');
+    // UX-1: "ms182"/"ap500s" -> "ms_182"/"ap_500_s" so the model id matches the catalog.
+    if (!canonicalModelId.includes('_')) {
+      canonicalModelId = canonicalModelId.replace(/^([a-z]+)([0-9]+)([a-z0-9]*)$/, (_, prefix, digits, rest) => `${prefix}_${digits}${rest.length ? `_${rest.replace(/([a-z]+)([0-9]+)/g, '$1_$2')}` : ''}`);
+    }
     const legacyAliases = {
       '026': 'ms_260',
       '020': 'ms_200',
