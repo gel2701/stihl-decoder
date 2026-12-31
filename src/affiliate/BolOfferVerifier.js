@@ -35,6 +35,7 @@ import {
 
 export const BOL_STATUSES = Object.freeze({
   ACTIVE: 'ACTIVE',
+  UNAVAILABLE: 'UNAVAILABLE',
   NEEDS_EVIDENCE: 'NEEDS_EVIDENCE',
   REJECTED: 'REJECTED'
 });
@@ -162,12 +163,13 @@ export function evaluateBolCandidate(candidate = {}, options = {}) {
   }
 
   // NL orderability must be observed on Bol itself (never borrowed from Amazon/eBay)
+  // Temporary unavailability ("Niet leverbaar") is separated from product match
+  // and must NOT mark a valid product match as REJECTED.
   const nlOrderable = candidate.ships_to_nl === true
     && Boolean(candidate.shipping_evidence_nl && String(candidate.shipping_evidence_nl).trim())
     && Boolean(candidate.last_shipping_verified_nl && !Number.isNaN(Date.parse(String(candidate.last_shipping_verified_nl))));
-  if (candidate.ships_to_nl === false) {
-    rejectionReasons.push('BOL_NL_NOT_ORDERABLE');
-  } else if (!nlOrderable) {
+  const nlUnavailable = candidate.ships_to_nl === false;
+  if (!nlOrderable && !nlUnavailable) {
     missingEvidence.push('MISSING_BOL_NL_ORDERABILITY_PROOF');
   }
 
@@ -183,10 +185,21 @@ export function evaluateBolCandidate(candidate = {}, options = {}) {
 
   const pkgInfo = classifyPackagingFromText(title, candidate);
 
+  const productMatchStatus = rejectionReasons.length > 0
+    ? 'CONFLICT'
+    : (missingEvidence.length === 0 ? 'VERIFIED' : 'NEEDS_EVIDENCE');
+  const availabilityStatus = nlOrderable
+    ? 'AVAILABLE'
+    : (nlUnavailable ? 'UNAVAILABLE' : 'UNKNOWN');
+
   let status = BOL_STATUSES.NEEDS_EVIDENCE;
   if (rejectionReasons.length > 0) {
     status = BOL_STATUSES.REJECTED;
-  } else if (missingEvidence.length === 0) {
+  } else if (missingEvidence.length > 0) {
+    status = BOL_STATUSES.NEEDS_EVIDENCE;
+  } else if (nlUnavailable) {
+    status = BOL_STATUSES.UNAVAILABLE;
+  } else {
     status = BOL_STATUSES.ACTIVE;
   }
 
@@ -198,6 +211,9 @@ export function evaluateBolCandidate(candidate = {}, options = {}) {
     marketplace: BOL_MARKETPLACE,
     market: 'NL',
     status,
+    product_match_status: productMatchStatus,
+    availability_status: availabilityStatus,
+    unavailability_reason: nlUnavailable ? 'BOL_NL_NOT_ORDERABLE' : null,
     title,
     brand: brandClean || (isGenuineStihl ? 'STIHL' : null),
     oem_brand_classification: oemClassification,
@@ -213,8 +229,8 @@ export function evaluateBolCandidate(candidate = {}, options = {}) {
     source: candidate.source || 'BOL_PUBLIC_PAGE',
     observed_at: observedAt,
     checked_at: observedAt,
-    ships_to_nl: candidate.ships_to_nl === true ? true : (candidate.ships_to_nl === false ? false : null),
-    shipping_status: candidate.ships_to_nl === true ? 'SHIPS_TO_NL_CONFIRMED' : (candidate.ships_to_nl === false ? 'DOES_NOT_SHIP_TO_NL' : 'NEEDS_EVIDENCE'),
+    ships_to_nl: nlOrderable ? true : (nlUnavailable ? false : null),
+    shipping_status: nlOrderable ? 'SHIPS_TO_NL_CONFIRMED' : (nlUnavailable ? 'BOL_NL_UNAVAILABLE' : 'NEEDS_EVIDENCE'),
     shipping_evidence_nl: candidate.shipping_evidence_nl || null,
     last_shipping_verified_nl: candidate.last_shipping_verified_nl || null,
     evidence_reused_from: candidate.evidence_reused_from || null,

@@ -105,7 +105,7 @@ test('evaluateBolCandidate enforces Two-Gate verification, chain specs, and NL o
   assert.equal(needsRes.status, BOL_STATUSES.NEEDS_EVIDENCE);
   assert.ok(needsRes.missing_evidence.includes('MISSING_EXACT_PART_NUMBER_OR_GTIN_MATCH'));
 
-  // Not orderable on Bol -> REJECTED
+  // Not orderable on Bol -> UNAVAILABLE (valid product match preserved, no buy button)
   const notOrderableRes = evaluateBolCandidate({
     part_number: '36100000050',
     product_url: 'https://www.bol.com/nl/nl/p/stihl-36100000050-s-gekette-3-8-1-1-50-gl-35-cm-pmmc3/9200000065788388/',
@@ -116,8 +116,10 @@ test('evaluateBolCandidate enforces Two-Gate verification, chain specs, and NL o
     last_shipping_verified_nl: '2026-12-31T21:15:00.000Z',
     observed_at: '2026-12-31T21:15:00.000Z'
   }, { catalogPartSet, catalogByPart });
-  assert.equal(notOrderableRes.status, BOL_STATUSES.REJECTED);
-  assert.ok(notOrderableRes.rejection_reasons.includes('BOL_NL_NOT_ORDERABLE'));
+  assert.equal(notOrderableRes.status, BOL_STATUSES.UNAVAILABLE);
+  assert.equal(notOrderableRes.product_match_status, 'VERIFIED');
+  assert.equal(notOrderableRes.availability_status, 'UNAVAILABLE');
+  assert.equal(notOrderableRes.unavailability_reason, 'BOL_NL_NOT_ORDERABLE');
 
   // Chain spec mismatch -> REJECTED
   const chainMismatchRes = evaluateBolCandidate({
@@ -198,4 +200,51 @@ test('NL-only Bol offers render with "Koop bij Bol" and tracking attributes with
   const snapshot = collectBuyablePartsSnapshot();
   assert.ok(snapshot.bol_active_parts_count >= 20);
   assert.ok(snapshot.bol_active_offers_count >= 20);
+});
+
+test('BolOfferStore preserves existing ACTIVE offers and supports UNAVAILABLE status migration', () => {
+  const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'bol-persist-test-'));
+  const storePath = path.join(tmpDir, 'bol_offers.json');
+
+  const existingActive = {
+    part_number: '07811201109',
+    bol_product_id: '9300000172424720',
+    status: 'ACTIVE',
+    product_match_status: 'VERIFIED',
+    availability_status: 'AVAILABLE',
+    ships_to_nl: true,
+    title: 'Existing Active Record'
+  };
+  const legacyRejected = {
+    part_number: '36100000050',
+    bol_product_id: '9300000163751799',
+    status: 'REJECTED',
+    rejection_reason: 'BOL_NL_NOT_ORDERABLE',
+    ships_to_nl: false
+  };
+
+  saveBolOfferStore({ ...createEmptyBolOfferStore(), offers: [existingActive, legacyRejected] }, storePath);
+  const loaded = loadBolOfferStore(storePath);
+  assert.equal(loaded.offers.length, 2);
+
+  const migratedUnavailable = evaluateBolCandidate({
+    part_number: '36100000050',
+    bol_product_id: '9300000163751799',
+    product_url: 'https://www.bol.com/nl/nl/p/stihl-ketting-zaagketting-36100000050/9300000163751799/',
+    title: 'Stihl Ketting Zaagketting 36100000050',
+    brand: 'STIHL',
+    ships_to_nl: false,
+    shipping_evidence_nl: 'Bol.com: "Niet leverbaar"',
+    observed_at: '2026-12-31T23:00:00.000Z'
+  });
+
+  const merged = mergeBolOffersIntoStore(loaded, [migratedUnavailable], '2026-12-31T23:00:00.000Z');
+  const afterActive = merged.store.offers.find(o => o.part_number === '07811201109');
+  const afterUnavailable = merged.store.offers.find(o => o.part_number === '36100000050');
+  assert.equal(afterActive.title, 'Existing Active Record');
+  assert.equal(afterActive.status, 'ACTIVE');
+  assert.equal(afterUnavailable.status, 'UNAVAILABLE');
+  assert.equal(afterUnavailable.product_match_status, 'VERIFIED');
+
+  fs.rmSync(tmpDir, { recursive: true, force: true });
 });
