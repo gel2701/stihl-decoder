@@ -8,8 +8,13 @@
 
 import fs from 'node:fs';
 import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { PartNormalizer } from '../parts/PartNormalizer.js';
 import { getBolOfferStorePath } from './AffiliateStoragePaths.js';
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
+const REPO_BOL_OFFER_STORE_PATH = path.resolve(__dirname, '..', '..', 'data', 'affiliate', 'bol_offers.json');
 
 export function createEmptyBolOfferStore() {
   return {
@@ -22,11 +27,19 @@ export function createEmptyBolOfferStore() {
 }
 
 export function loadBolOfferStore(storePath = getBolOfferStorePath()) {
-  if (!storePath || !fs.existsSync(storePath)) {
+  let effectivePath = storePath;
+  const hasExplicitOverride = Boolean(
+    (typeof process.env.AFFILIATE_DATA_DIR === 'string' && process.env.AFFILIATE_DATA_DIR.trim())
+    || (typeof process.env.BOL_OFFER_STORE_PATH === 'string' && process.env.BOL_OFFER_STORE_PATH.trim())
+  );
+  if (!hasExplicitOverride && (!effectivePath || !fs.existsSync(effectivePath)) && storePath === getBolOfferStorePath() && fs.existsSync(REPO_BOL_OFFER_STORE_PATH)) {
+    effectivePath = REPO_BOL_OFFER_STORE_PATH;
+  }
+  if (!effectivePath || !fs.existsSync(effectivePath)) {
     return createEmptyBolOfferStore();
   }
   try {
-    const parsed = JSON.parse(fs.readFileSync(storePath, 'utf8'));
+    const parsed = JSON.parse(fs.readFileSync(effectivePath, 'utf8'));
     if (!parsed || typeof parsed !== 'object' || !Array.isArray(parsed.offers)) {
       return createEmptyBolOfferStore();
     }
