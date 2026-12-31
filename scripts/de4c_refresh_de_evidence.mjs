@@ -625,6 +625,8 @@ export async function runGermanEvidenceRefresh(options = {}) {
     report.notes.push('Dry run: nieuw bewijs is gevonden maar niet weggeschreven. Voeg --apply toe.');
   }
 
+  // Wave 11B: release the central quota lease on clean completion.
+  await client.finishBudgetLease().catch(() => null);
   if (report.results.items_refreshed > 0) {
     return finish(stoppedByRateLimit ? 'PARTIAL_RATE_LIMITED' : 'REFRESHED');
   }

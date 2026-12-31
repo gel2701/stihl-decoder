@@ -904,6 +904,9 @@ async function main() {
   const ledgerAfter = saveNeedsEvidenceLedger(ledger, ledgerPath);
   const storeAfter = loadEbayStoreSummary(storePath);
   const quotaAfter = (live || discover) ? await client.getRateLimitQuota().catch(() => null) : null;
+  // Wave 11B: release the central quota lease on clean completion.
+  const centralRelease = await client.finishBudgetLease().catch(() => null);
+  result.central_quota_release = centralRelease || null;
   result.http = {
     requests: { ...client.httpRequests },
     cache_hits: { ...client.cacheHits }
