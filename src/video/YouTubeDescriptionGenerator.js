@@ -17,6 +17,7 @@ import {
 import { withAffiliateAttribution, getMarketplaceDisplayName } from '../affiliate/Attribution.js';
 
 export const YOUTUBE_SITE_ORIGIN = 'https://www.stihldecoder.nl';
+export const YOUTUBE_TITLE_MAX_LENGTH = 100;
 export const YOUTUBE_UTM_SOURCE = 'youtube';
 export const YOUTUBE_UTM_MEDIUM = 'video_description';
 export const YOUTUBE_UTM_CAMPAIGN = 'video_commerce';
@@ -130,6 +131,28 @@ export function buildVideoAffiliateUrl(offer, { videoKey, market, partNumber, lo
     locale: normalizeLocale(locale) === 'de' ? 'de-DE' : 'nl-NL',
     linkType: 'DIRECT_OFFER'
   });
+}
+
+function truncateTitleAtWord(text, max) {
+  const value = String(text || '').trim();
+  if (value.length <= max) return value;
+  const slice = value.slice(0, Math.max(1, max - 1));
+  const lastSpace = slice.lastIndexOf(' ');
+  const cut = lastSpace > Math.floor(max * 0.6) ? slice.slice(0, lastSpace) : slice;
+  return `${cut.replace(/[\s/|,–-]+$/, '')}…`;
+}
+
+/**
+ * YouTube accepts at most 100 characters per title. Return the first candidate
+ * that fits; otherwise cut the preferred candidate at a word boundary.
+ */
+export function fitYouTubeTitle(candidates, { maxLength = YOUTUBE_TITLE_MAX_LENGTH } = {}) {
+  const list = (Array.isArray(candidates) ? candidates : [candidates])
+    .map((candidate) => String(candidate || '').trim())
+    .filter(Boolean);
+  const fitting = list.find((candidate) => candidate.length <= maxLength);
+  if (fitting) return fitting;
+  return truncateTitleAtWord(list[0] || '', maxLength);
 }
 
 export function hashDescription(text) {
@@ -256,11 +279,14 @@ export function generateYouTubeDescriptions(resolved, { locale = 'nl' } = {}) {
   let description;
   let pinnedComment;
   if (mode === 'de') {
-    title = `${titleBase('de')} | STIHLDecoder`;
+    title = fitYouTubeTitle([`${titleBase('de')} | STIHLDecoder`, titleBase('de')]);
     description = deSection.text;
     pinnedComment = buildPinnedComment(resolved, { market: 'DE', locale: 'de' });
   } else if (mode === 'combined') {
-    title = `${titleBase('nl')} / ${titleBase('de')} | STIHLDecoder`;
+    title = fitYouTubeTitle([
+      `${titleBase('nl')} / ${titleBase('de')} | STIHLDecoder`,
+      `${titleBase('nl')} / ${titleBase('de')}`
+    ]);
     description = [
       '════════════════════════════',
       'NEDERLANDS (NL)',
@@ -280,7 +306,7 @@ export function generateYouTubeDescriptions(resolved, { locale = 'nl' } = {}) {
       buildPinnedComment(resolved, { market: 'DE', locale: 'de' })
     ].join('\n');
   } else {
-    title = `${titleBase('nl')} | STIHLDecoder`;
+    title = fitYouTubeTitle([`${titleBase('nl')} | STIHLDecoder`, titleBase('nl')]);
     description = nlSection.text;
     pinnedComment = buildPinnedComment(resolved, { market: 'NL', locale: 'nl' });
   }
@@ -291,6 +317,9 @@ export function generateYouTubeDescriptions(resolved, { locale = 'nl' } = {}) {
     youtube_id: resolved.youtube_id,
     locale: mode,
     title,
+    title_length: title.length,
+    title_max_length: YOUTUBE_TITLE_MAX_LENGTH,
+    title_within_limit: title.length <= YOUTUBE_TITLE_MAX_LENGTH,
     description,
     pinned_comment: pinnedComment,
     hashtags,
