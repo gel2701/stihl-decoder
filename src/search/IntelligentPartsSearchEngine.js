@@ -976,10 +976,14 @@ export function enrichSearchResultPart(partObj, database = null) {
     }
   }
 
+  // UX-1: keep the verified German catalog name available for DE pages and
+  // for searchers that enter "Griffschale". Never invent a translation.
+  const germanName = partObj.part_name_de ? String(partObj.part_name_de).trim() : null;
   return {
     part_number: partNo,
     part_number_display: formattedNo,
     part_name: cleanName,
+    part_name_de: germanName,
     category_id: category.id,
     category_label: category.label,
     category_icon: category.icon,
@@ -1008,7 +1012,13 @@ export function enrichSearchResultPart(partObj, database = null) {
  * @param {Object} [options={}]
  * @returns {Object}
  */
-export function searchIntelligentParts(query = '', filters = {}, options = {}) {
+export function searchIntelligentParts(query = '', rawFilters = {}, options = {}) {
+  // UX-1: the UI sends "all" for unselected filters; treat it as absent so it
+  // never scopes the track-2 search to a model or category named "all".
+  const filters = { ...(rawFilters || {}) };
+  for (const key of ['machine_type', 'category', 'model', 'compatibility']) {
+    if (typeof filters[key] === 'string' && filters[key].trim().toLowerCase() === 'all') filters[key] = '';
+  }
   const rawQ = (typeof query === 'string' ? query : '').trim();
   const limit = Math.max(1, Math.min(options.limit || 30, 100));
   const page = Math.max(1, options.page || 1);

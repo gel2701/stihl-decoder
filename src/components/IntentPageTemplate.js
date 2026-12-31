@@ -380,6 +380,7 @@ ${topHeaderMarkup}
       <div class="space-y-1">
         <h2 class="text-lg sm:text-xl font-extrabold text-white">${isGermanLocale ? 'Meine Maschinengarage: vom Seriennummern-Check bis zur Wartung' : 'Mijn Machinegarage: van serienummer tot onderhoud'}</h2>
         <p class="text-xs text-neutral-300 leading-relaxed">${isGermanLocale ? 'Ein Ort für alle Ihre STIHL-Maschinen: Pass, Wartung, Erinnerungen, Kosten und passende Teile – lokal auf diesem Gerät, ohne Konto.' : 'Eén plek voor al je STIHL-machines: paspoort, onderhoud, herinneringen, kosten en passende onderdelen. Lokaal op dit apparaat, zonder account.'}</p>
+        <p class="text-2xs text-orange-200/90 bg-orange-500/10 border border-orange-500/25 rounded-lg px-3 py-2 leading-relaxed" data-garage-passport-distinction="true">${isGermanLocale ? '<strong>Maschinengarage</strong> = alle Maschinen auf diesem Gerät. <strong>Maschinenpass</strong> = das Wartungs- und Eigentümerdossier einer einzelnen Maschine. Ein Seriennummer ist nicht Pflicht: Modell genügt für den Start.' : '<strong>Machinegarage</strong> = al je machines op dit apparaat. <strong>Machinepaspoort</strong> = het onderhouds- en eigendomsdossier van één machine. Een serienummer is niet verplicht: alleen het model is genoeg om te starten.'}</p>
       </div>
       <ol class="grid grid-cols-1 sm:grid-cols-5 gap-2 text-xs" aria-label="${isGermanLocale ? 'Ablauf der Maschinengarage' : 'Route in de Machinegarage'}">
         <li><a href="${isGermanLocale ? '/de/seriennummer/' : '/#decoder'}" data-garage-journey-step="serial" class="flex min-h-[44px] items-center gap-2 rounded-xl border border-neutral-800 bg-neutral-950 px-3 py-2 text-neutral-200 hover:border-orange-500/50 hover:text-white transition"><span class="font-mono font-black text-orange-400">1</span><span>${isGermanLocale ? 'Seriennummer prüfen' : 'Serienummer controleren'}</span></a></li>
@@ -737,12 +738,12 @@ ${topHeaderMarkup}
             <div class="flex flex-wrap items-center gap-2 mt-0.5">
               <span id="detail-serial-text" class="font-mono text-white font-bold"></span>
               <button type="button" id="btn-detail-copy-serial" class="hidden text-3xs bg-neutral-800 hover:bg-neutral-700 text-neutral-200 border border-neutral-700 px-2 py-0.5 rounded cursor-pointer">Kopieer SN</button>
-              <button type="button" id="btn-detail-add-serial" class="hidden text-3xs text-orange-400 hover:text-orange-300 underline cursor-pointer">+ Toevoegen</button>
+              <button type="button" id="btn-detail-add-serial" class="hidden min-h-[36px] text-3xs text-orange-400 hover:text-orange-300 underline cursor-pointer">Serienummer toevoegen →</button>
             </div>
             ${isGermanLocale
               ? `<div class="mt-2 pt-2 border-t border-neutral-800/80 text-3xs text-neutral-400">Diebstahlhinweis (DE): Kein öffentliches Online-Register wie in NL vorhanden; im Zweifel Kaufbeleg und Polizei prüfen.</div>`
               : `<div class="mt-2 pt-2 border-t border-neutral-800/80 flex flex-wrap items-center gap-2">
-              <a id="btn-detail-stopheling" href="https://www.stopheling.nl/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-blue-600/20 hover:bg-blue-600/30 text-blue-300 border border-blue-500/40 text-3xs font-bold transition no-underline">Controleer nu via StopHeling ↗</a>
+              <a id="btn-detail-stopheling" href="https://www.stopheling.nl/" target="_blank" rel="noopener noreferrer" data-external-link="stopheling" onclick="window.trackStihlEvent?.('external_link_click', { partner: 'stopheling', external_destination: 'stopheling', placement: 'passport_stopheling', page_type: 'passport' });" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-blue-600/20 hover:bg-blue-600/30 text-blue-300 border border-blue-500/40 text-3xs font-bold transition no-underline">Controleer nu via StopHeling ↗</a>
               <span class="text-3xs text-neutral-500">Geen zoekresultaat ≠ geen diefstal</span>
             </div>`}
           </div>
@@ -3103,6 +3104,7 @@ ${!isGermanLocale ? `    function bindPassportModalStopHeling(container, dossier
         stopLink.onclick = () => {
           stopHelingCheckedInSession.add(dossierId);
           stopLink.textContent = 'Opnieuw controleren ↗';
+          window.trackStihlEvent?.('external_link_click', { partner: 'stopheling', external_destination: 'stopheling', placement: 'passport_stopheling', page_type: 'passport' });
         };
       }
     }` : ''}
@@ -3511,6 +3513,7 @@ ${!isGermanLocale ? `        if (!IS_GERMAN_LOCALE) {
           stopHelingLink.onclick = () => {
             stopHelingCheckedInSession.add(d.dossier_id);
             stopHelingLink.textContent = 'Opnieuw controleren ↗';
+            window.trackStihlEvent?.('external_link_click', { partner: 'stopheling', external_destination: 'stopheling', placement: 'passport_stopheling', page_type: 'passport' });
           };
           actionsDiv.appendChild(stopHelingLink);
         }` : ''}
@@ -4290,13 +4293,14 @@ ${!isGermanLocale ? `        if (!IS_GERMAN_LOCALE) {
       }
 
       setSafeText(document.getElementById('detail-identity-text'), d.identity.model_name + ' (' + d.identity.category + ')');
-      setSafeText(document.getElementById('detail-serial-text'), d.machine.serial_number || 'Nog niet toegevoegd');
+      const detailIsGerman = String(document.documentElement.lang || '').toLowerCase().startsWith('de');
+      setSafeText(document.getElementById('detail-serial-text'), d.machine.serial_number || (detailIsGerman ? 'Nicht eingetragen — jetzt Seriennummer hinzufügen' : 'Niet ingevuld — voeg serienummer toe'));
 
       const detailAddSerialBtn = document.getElementById('btn-detail-add-serial');
       if (detailAddSerialBtn) {
         if (!d.machine.serial_number) {
           detailAddSerialBtn.classList.remove('hidden');
-          detailAddSerialBtn.textContent = '➕ Serienummer toevoegen';
+          detailAddSerialBtn.textContent = detailIsGerman ? 'Seriennummer hinzufügen →' : 'Serienummer toevoegen →';
           detailAddSerialBtn.onclick = () => openEnrichSerialModal(d.dossier_id);
         } else {
           detailAddSerialBtn.classList.add('hidden');
@@ -4331,6 +4335,7 @@ ${!isGermanLocale ? `      const detailStopHelingLink = document.getElementById(
         detailStopHelingLink.onclick = () => {
           stopHelingCheckedInSession.add(d.dossier_id);
           detailStopHelingLink.textContent = 'Opnieuw controleren ↗';
+          window.trackStihlEvent?.('external_link_click', { partner: 'stopheling', external_destination: 'stopheling', placement: 'passport_stopheling', page_type: 'passport' });
         };
       }` : ''}
 
@@ -4583,8 +4588,10 @@ ${!isGermanLocale ? `      const detailStopHelingLink = document.getElementById(
         const [slugPart, queryPart] = rawParam.split('&');
         const slug = decodeURIComponent(slugPart || '').toLowerCase();
         const params = new URLSearchParams(queryPart || '');
+        window.trackStihlEvent?.('passport_start', { placement: 'passport_hub_deeplink', action_context: 'machinegarage' });
         openModelPassportForSlug(slug, params.get('variant') || '', params.get('seriennummer') || params.get('serial') || '');
       } else if (location.hash.startsWith('#add=')) {
+        window.trackStihlEvent?.('passport_start', { placement: 'passport_hub_deeplink', action_context: 'machinegarage' });
         const rawParam = location.hash.substring(5);
         const [slugPart, queryPart] = rawParam.split('&');
         const slug = decodeURIComponent(slugPart || '').toLowerCase();
@@ -4606,6 +4613,7 @@ ${!isGermanLocale ? `      const detailStopHelingLink = document.getElementById(
       } else if (location.hash === '#nieuw') {
         document.getElementById('modal-add')?.classList.remove('hidden');
         window.trackStihlEvent?.('passport_cta_click', { placement: 'passport_hub_deeplink' });
+        window.trackStihlEvent?.('passport_start', { placement: 'passport_hub_deeplink', action_context: 'machinegarage' });
       } else if (location.hash.startsWith('#dossier=')) {
         const targetId = decodeURIComponent(location.hash.substring(9));
         openDossierDetail(targetId);
@@ -4643,6 +4651,7 @@ ${!isGermanLocale ? `      const detailStopHelingLink = document.getElementById(
         document.getElementById('add-error').classList.add('hidden');
         document.getElementById('modal-add').classList.remove('hidden');
         window.trackStihlEvent?.('passport_started', { placement: 'passport_hub' });
+        window.trackStihlEvent?.('passport_start', { placement: 'passport_hub', action_context: 'machinegarage' });
       };
       document.getElementById('btn-open-add')?.addEventListener('click', openAdd);
       document.getElementById('btn-empty-add')?.addEventListener('click', openAdd);
@@ -5038,6 +5047,7 @@ ${!isGermanLocale ? `      const detailStopHelingLink = document.getElementById(
             const videoContext = (typeof window !== 'undefined' && window.stihlInstructionVideo?.getAfterVideoContext?.()) || {};
             window.trackStihlEvent?.('machine_added', { model_slug: modelSlug, action_context: 'passport_hub', section_context: 'machinegarage', ...videoContext });
             window.trackStihlEvent?.('passport_created', { placement: 'passport_hub', serial_present: Boolean(serial), model_slug: modelSlug, action_context: 'passport_hub', section_context: 'machinegarage', ...videoContext });
+            window.trackStihlEvent?.('passport_complete', { placement: 'passport_hub', model_slug: modelSlug, action_context: 'passport_hub', section_context: 'machinegarage', result_status: serial ? 'SUCCESS' : 'EMPTY_QUERY', ...videoContext });
           }
           if (createdDossierId) openPassportModal(createdDossierId);
         } catch (err) {
@@ -5719,6 +5729,7 @@ ${!isGermanLocale ? `      const detailStopHelingLink = document.getElementById(
           const videoContext = (typeof window !== 'undefined' && window.stihlInstructionVideo?.getAfterVideoContext?.()) || {};
           window.trackStihlEvent?.('machine_added', { model_slug: modelSlug, action_context: 'purchase_proof_pilot', ...videoContext });
           window.trackStihlEvent?.('passport_created', { model_slug: modelSlug, action_context: 'purchase_proof_pilot', ...videoContext });
+          window.trackStihlEvent?.('passport_complete', { model_slug: modelSlug, action_context: 'purchase_proof_pilot', ...videoContext });
         }
 
         const effectivePurchaseDate = confirmedDate || parsed.extracted_purchase_date || null;

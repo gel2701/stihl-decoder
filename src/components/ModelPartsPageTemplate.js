@@ -24,6 +24,7 @@ import { getPartAffiliateOffers } from '../search/IntelligentPartsSearchEngine.j
 import { renderMultiMarketplaceButtonsHtml } from './MarketplaceButtons.js';
 import { getDeModelPartsPath, isDeIndexApproved, isDeIndexableModel } from '../i18n/dePublication.js';
 import { renderDiagramAvailabilityNoticeHtml } from './DiagramAvailabilityNotice.js';
+import { renderPartsDiagramViewerHtml, resolveDiagramSectionIndex } from './PartsDiagramViewer.js';
 import { renderPartsListButtonsHtml, PARTS_CONTROLS_SCRIPT_HTML } from '../parts/PartsListButtons.js';
 import { appendInstructionVideoJsonLd, getInstructionVideo, isChainsawVideoModel, isPetrolChainsawForStartVideo, INSTRUCTION_VIDEO_START_CAUSES_KEY, renderInstructionVideoTriggerHtml } from './InstructionVideo.js';
 
@@ -90,6 +91,22 @@ export function renderModelPartsPageHtml(model, database, baseUrl = PRIMARY_ORIG
     ? configurations.reduce((acc, c) => acc + c.part_count, 0)
     : allModelSections.reduce((acc, s) => acc + s.parts.length, 0);
   const hasRenderableParts = PartCatalogResolver.hasPartsForModel(model, database) || Boolean(selectedVariant && sections.length > 0);
+  // UX-1: central interactive position diagram for the selected machine group.
+  const diagramSectionIndex = resolveDiagramSectionIndex(sections, options.diagramSectionIndex);
+  const diagramExtraQuery = [
+    selectedConfig ? `config=${encodeURIComponent(selectedConfig)}` : '',
+    selectedVariant ? `variant=${encodeURIComponent(selectedVariant.variant_key)}` : ''
+  ].filter(Boolean).join('&');
+  const diagramViewerHtml = diagramSectionIndex >= 0
+    ? renderPartsDiagramViewerHtml({
+        modelName: model.model_name,
+        modelSlug: slug,
+        sections,
+        selectedSectionIndex: diagramSectionIndex,
+        locale: 'nl-NL',
+        extraQuery: diagramExtraQuery
+      })
+    : '';
 
   const breadcrumbs = [
     { name: 'Home', url: '/' },
@@ -397,9 +414,10 @@ export function renderModelPartsPageHtml(model, database, baseUrl = PRIMARY_ORIG
                     // dood spoor; de bezoeker gaat naar de onderdeelpagina met de
                     // compatibiliteitscontext. Er wordt geen beschikbaarheid geclaimd.
                     const buyCellHtml = buttonsHtml || `<a href="/onderdeelnummer/${p.part_number}/" class="inline-flex items-center justify-center gap-1 px-2.5 py-1.5 text-2xs min-h-[36px] rounded-lg border border-gray-800 bg-gray-950 text-gray-400 hover:text-gray-200 transition whitespace-nowrap" onclick="${clickHandler}" title="Geen directe aanbieding; bekijk de onderdeelpagina">Bekijk onderdeel ↗</a>`;
+                    const hasMeaningfulPosition = Boolean(p.diagram_position && PartNormalizer.isMeaningfulDiagramPosition(p.diagram_position));
                     return `
-                    <tr class="hover:bg-gray-800/40 transition">
-                      <td class="py-2 pr-3 font-mono text-gray-400">${(p.diagram_position && PartNormalizer.isMeaningfulDiagramPosition(p.diagram_position)) ? p.diagram_position : '—'}</td>
+                    <tr id="diagram-part-${p.part_number}" data-diagram-part-row="true" data-part-number="${p.part_number}"${hasMeaningfulPosition ? ` data-diagram-position="${String(p.diagram_position).replace(/"/g, '&quot;')}"` : ''} class="hover:bg-gray-800/40 transition scroll-mt-24">
+                      <td class="py-2 pr-3 font-mono text-gray-400">${hasMeaningfulPosition ? p.diagram_position : '—'}</td>
                       <td class="py-2 px-3 font-mono font-bold text-orange-400 whitespace-nowrap">
                         <a href="/onderdeelnummer/${p.part_number}/" class="hover:underline" onclick="${clickHandler}">${p.part_number_display || p.part_number}</a>
                       </td>
@@ -410,6 +428,7 @@ export function renderModelPartsPageHtml(model, database, baseUrl = PRIMARY_ORIG
                       </td>
                       <td class="py-2 px-3 text-center font-mono text-gray-400">${p.quantity || 1}</td>
                       <td class="py-2 pl-3 text-right">
+                        <div data-diagram-part-buy="true" class="inline-flex flex-col items-end gap-1.5">
                         ${buyCellHtml}
                         ${renderPartsListButtonsHtml({
                           partNumber: p.part_number,
@@ -421,6 +440,7 @@ export function renderModelPartsPageHtml(model, database, baseUrl = PRIMARY_ORIG
                           hasVerifiedOffer: Boolean(multiOffer && Array.isArray(multiOffer.direct_offers) && multiOffer.direct_offers.length > 0),
                           compact: true
                         })}
+                        </div>
                       </td>
                     </tr>
                   `;}).join('')}
@@ -509,6 +529,24 @@ export function renderModelPartsPageHtml(model, database, baseUrl = PRIMARY_ORIG
         <a href="/stihl-paspoort/#add=${encodeURIComponent(slug)}" class="text-gray-300 hover:text-white hover:underline">➕ Voeg toe aan Mijn Machinegarage →</a>
       </div>
     </header>
+
+    <!-- UX-1: direct parts search and position diagram entry -->
+    <section class="bg-gray-900/80 border border-orange-500/30 rounded-2xl p-4 space-y-3" data-model-parts-quick-search="true">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+        <div>
+          <h2 class="text-sm font-bold text-white">🔍 Onderdelen zoeken voor STIHL ${model.model_name}</h2>
+          <p class="text-2xs text-gray-400">Zoek op onderdeelnummer, benaming of groep. U kunt ook direct een positie in het diagram kiezen.</p>
+        </div>
+        ${diagramViewerHtml ? `<a href="#diagram-viewer" class="inline-flex min-h-[44px] items-center justify-center px-3.5 py-2 rounded-xl bg-orange-600 hover:bg-orange-500 text-white text-xs font-bold">Bekijk positiediagram →</a>` : ''}
+      </div>
+      <form action="/onderdelen/" method="GET" role="search" class="flex flex-col sm:flex-row gap-2" onsubmit="window.trackStihlEvent?.('parts_search', {model_slug: '${(model.slug || model.id || '').replace(/'/g, "\\'")}', placement: 'model_parts_quick_search', page_type: 'model_parts'});">
+        <label for="model-parts-quick-q" class="sr-only">Onderdeel zoeken voor STIHL ${model.model_name}</label>
+        <input id="model-parts-quick-q" name="q" type="search" value="${model.model_name} " placeholder="Bijv. ${model.model_name} carburateur of 1123 160 2050" class="flex-1 min-h-[44px] px-3 py-2 rounded-xl bg-gray-950 border border-gray-700 text-white text-sm focus:outline-none focus:ring-2 focus:ring-orange-500/70" autocomplete="off" enterkeyhint="search">
+        <button type="submit" class="min-h-[44px] px-4 py-2 rounded-xl bg-orange-600 hover:bg-orange-500 text-white text-xs font-bold">Onderdeel zoeken</button>
+      </form>
+    </section>
+
+    ${diagramViewerHtml}
 
     ${chainInstructionVideoSectionHtml}
 

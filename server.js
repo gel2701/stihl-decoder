@@ -187,6 +187,7 @@ import {
   renderGermanLegalPage,
   renderGermanNotFoundPage
 } from './src/components/de/GermanPages.js';
+import { renderGermanPartsSearchPage } from './src/components/de/GermanPartsSearchPage.js';
 import { renderGermanImprintPage, renderGermanPrivacyPage } from './src/components/de/GermanLegalPages.js';
 import { renderGermanStartGuidePageHtml } from './src/components/de/ChainsawStartGuidePage.js';
 import { isDePublishedModel, isDeIndexApproved } from './src/i18n/dePublication.js';
@@ -689,6 +690,25 @@ const server = http.createServer(async (req, res) => {
       return;
     }
 
+    // UX-1: German central parts search (parity with /onderdelen/).
+    if (pathname === '/de/ersatzteile' || pathname === '/de/ersatzteile/') {
+      if (!pathname.endsWith('/')) {
+        res.writeHead(301, { Location: `${PRIMARY_ORIGIN}/de/ersatzteile/${urlObj.search}` });
+        res.end();
+        return;
+      }
+      const deQ = urlObj.searchParams.get('q') || '';
+      logStihlEvent(EVENT_TYPES.PART_SEARCH, { page_path: '/de/ersatzteile/', site_language: 'de-DE', locale: 'de-DE', market: 'DE' }, req.headers['user-agent']);
+      sendGermanHtml(renderGermanPartsSearchPage(database, {
+        query: deQ,
+        category: urlObj.searchParams.get('category') || 'all',
+        machine_type: urlObj.searchParams.get('machine_type') || 'all',
+        model: urlObj.searchParams.get('model') || 'all',
+        page: urlObj.searchParams.get('page') || '1'
+      }));
+      return;
+    }
+
     if (pathname === '/de/stoerungen/') {
       sendGermanHtml(renderRepairFinderHtml(database, {
         locale: 'de-DE',
@@ -844,7 +864,8 @@ const server = http.createServer(async (req, res) => {
           }, req.headers['user-agent']);
           sendGermanHtml(renderGermanModelPartsPage(germanModel, database, {
             variant: urlObj.searchParams.get('variant') || urlObj.searchParams.get('variante') || '',
-            configurationKey: urlObj.searchParams.get('config') || urlObj.searchParams.get('konfiguration') || ''
+            configurationKey: urlObj.searchParams.get('config') || urlObj.searchParams.get('konfiguration') || '',
+            diagram: urlObj.searchParams.get('diagram') !== null ? Number(urlObj.searchParams.get('diagram')) : null
           }));
           return;
         }
@@ -1817,7 +1838,17 @@ const server = http.createServer(async (req, res) => {
         EVENT_TYPES.START_DIAGNOSIS_SYMPTOM_SELECTED,
         EVENT_TYPES.START_DIAGNOSIS_CAUSE_SELECTED,
         EVENT_TYPES.START_DIAGNOSIS_MACHINE_SELECTED,
-        EVENT_TYPES.START_DIAGNOSIS_PART_SEARCH
+        EVENT_TYPES.START_DIAGNOSIS_PART_SEARCH,
+        EVENT_TYPES.PARTS_SEARCH,
+        EVENT_TYPES.PARTS_SEARCH_SUCCESS,
+        EVENT_TYPES.PARTS_SEARCH_NO_RESULTS,
+        EVENT_TYPES.PARTS_DIAGRAM_OPEN,
+        EVENT_TYPES.PARTS_DIAGRAM_POSITION_CLICK,
+        EVENT_TYPES.PART_DETAIL_VIEW,
+        EVENT_TYPES.BUY_OPTIONS_VIEW,
+        EVENT_TYPES.PASSPORT_START,
+        EVENT_TYPES.PASSPORT_COMPLETE,
+        EVENT_TYPES.EXTERNAL_LINK_CLICK
       ]);
 
       const rawType = String(data.event_type || data.eventType || '').trim().toLowerCase();
@@ -1885,6 +1916,24 @@ const server = http.createServer(async (req, res) => {
         ? String(data.engine_technology).toUpperCase()
         : null;
       const afterDiagnosis = data.after_diagnosis === true ? true : undefined;
+      const cleanResultStatus = ['SUCCESS', 'NO_RESULTS', 'EMPTY_QUERY', 'HAS_BUY_OPTIONS', 'NO_BUY_OPTIONS', 'BUY_OPTIONS_VISIBLE', 'HAS_DIRECT_OFFER'].includes(String(data.result_status || '').toUpperCase())
+        ? String(data.result_status).toUpperCase()
+        : null;
+      const cleanPageType = typeof data.page_type === 'string' && /^[a-z0-9_-]{2,32}$/i.test(data.page_type.trim())
+        ? data.page_type.trim().toLowerCase()
+        : null;
+      const cleanDiagramPosition = typeof data.diagram_position === 'string' && /^[A-Za-z0-9._-]{1,8}$/.test(data.diagram_position.trim())
+        ? data.diagram_position.trim()
+        : null;
+      const cleanPlacement = typeof data.placement === 'string' && /^[a-z0-9_-]{2,64}$/i.test(data.placement.trim())
+        ? data.placement.trim().toLowerCase()
+        : null;
+      const cleanPartner = typeof data.partner === 'string' && /^[a-z0-9_-]{2,32}$/i.test(data.partner.trim())
+        ? data.partner.trim().toLowerCase()
+        : null;
+      const cleanExternalDestination = typeof data.external_destination === 'string' && /^[a-z0-9_-]{2,32}$/i.test(data.external_destination.trim())
+        ? data.external_destination.trim().toLowerCase()
+        : null;
 
       // Phase 137: deterministic event_id per day/part/model/market/action makes
       // repeated clicks or double sends collapse in the existing INSERT OR IGNORE.
@@ -1925,6 +1974,12 @@ const server = http.createServer(async (req, res) => {
         diagnosis_part_group: cleanDiagnosisPartGroup,
         variant: cleanDiagnosisVariant,
         engine_technology: cleanDiagnosisEngineTech,
+        result_status: cleanResultStatus,
+        page_type: cleanPageType,
+        diagram_position: cleanDiagramPosition,
+        placement: cleanPlacement,
+        partner: cleanPartner,
+        external_destination: cleanExternalDestination,
         event_id: deterministicEventId || undefined,
         has_official_intervals: typeof data.has_official_intervals === 'boolean' ? data.has_official_intervals : undefined,
         site_language: eventSiteLang,
@@ -2130,7 +2185,7 @@ const server = http.createServer(async (req, res) => {
         res.end();
         return;
       }
-      const q = urlObj.searchParams.get('q') || '';
+      const q = urlObj.searchParams.get('q') || urlObj.searchParams.get('parts_q') || '';
       const partsOptions = {
         category: urlObj.searchParams.get('category') || 'all',
         machine_type: urlObj.searchParams.get('machine_type') || 'all',
@@ -2187,7 +2242,8 @@ const server = http.createServer(async (req, res) => {
         }
         const selectedConfig = urlObj.searchParams.get('config') || null;
         const selectedVariant = urlObj.searchParams.get('variant') || null;
-        const partsHtml = renderModelPartsPageHtml(targetModel, database, PRIMARY_ORIGIN, { configurationKey: selectedConfig, variantKey: selectedVariant });
+        const selectedDiagram = urlObj.searchParams.get('diagram');
+        const partsHtml = renderModelPartsPageHtml(targetModel, database, PRIMARY_ORIGIN, { configurationKey: selectedConfig, variantKey: selectedVariant, diagramSectionIndex: selectedDiagram !== null ? Number(selectedDiagram) : null });
         const nlPartsGeo = extractCoarseVisitorCountry(req);
         logStihlEvent(EVENT_TYPES.PART_SEARCH, { model: targetModel.model_name }, req.headers['user-agent']);
         logStihlEvent(EVENT_TYPES.MODEL_PARTS_PAGE_VIEW, {

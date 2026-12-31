@@ -455,6 +455,7 @@ export function renderPartDetailPageHtml(rawPartNumberOrResolved, database = nul
           ✓ Gedocumenteerd
         </span>
       </div>
+      <button type="button" id="back-to-search-results" data-back-to-search="true" class="hidden min-h-[44px] items-center gap-1.5 px-3 py-2 rounded-lg bg-gray-900 border border-gray-700 text-gray-200 text-xs font-semibold hover:border-orange-500/60">← Terug naar zoekresultaten</button>
       <h1 class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
         STIHL ${formattedPartNo}${isIndexable ? ` — ${displayPartName}` : ''}
       </h1>
@@ -1214,6 +1215,54 @@ ${supersessionHtml}
         }
         return false;
       };
+    })();
+  </script>
+  <script data-part-detail-telemetry="true">
+    (function() {
+      var partNumber = ${JSON.stringify(String(resolved.part_number || ''))};
+      var modelSlug = ${JSON.stringify(String(trackedModelContext || ''))};
+      var hasOffers = ${offers.length > 0 ? 'true' : 'false'};
+      function track(name, extra) {
+        try { window.trackStihlEvent?.(name, Object.assign({ page_type: 'part_detail', part_number: partNumber, model_slug: modelSlug, placement: 'part_detail' }, extra || {})); } catch (e) {}
+      }
+      function onReady(fn) {
+        if (document.readyState === 'complete' || document.readyState === 'interactive') setTimeout(fn, 120);
+        else document.addEventListener('DOMContentLoaded', function() { setTimeout(fn, 120); }, { once: true });
+      }
+      onReady(function() {
+        track('part_detail_view', { result_status: hasOffers ? 'HAS_BUY_OPTIONS' : 'NO_BUY_OPTIONS' });
+        var back = document.getElementById('back-to-search-results');
+        if (back) {
+          var ref = '';
+          try { ref = document.referrer || ''; } catch (e) {}
+          var lastSearch = '';
+          try { lastSearch = sessionStorage.getItem('stihl_last_parts_search') || ''; } catch (e) {}
+          var cameFromSearch = /\\/onderdelen\\/|\\/de\\/ersatzteile\\//.test(ref);
+          var hasStoredSearch = /^\\/(onderdelen|de\\/ersatzteile)\\//.test(lastSearch);
+          if (cameFromSearch || hasStoredSearch) {
+            back.classList.remove('hidden');
+            back.classList.add('inline-flex');
+            back.addEventListener('click', function() {
+              if (cameFromSearch) { try { history.back(); return; } catch (e) {} }
+              window.location.href = hasStoredSearch ? lastSearch : '/onderdelen/';
+            });
+          }
+        }
+        if (!hasOffers) return;
+        var section = document.getElementById('waar-te-koop-heading') || document.getElementById('zoek-online-heading');
+        section = section ? section.closest('section') : null;
+        if (!section) return;
+        var sent = false;
+        function send() { if (sent) return; sent = true; track('buy_options_view', { result_status: 'BUY_OPTIONS_VISIBLE' }); }
+        if (typeof IntersectionObserver === 'function') {
+          var observer = new IntersectionObserver(function(entries) {
+            entries.forEach(function(entry) { if (entry.isIntersecting) { send(); observer.disconnect(); } });
+          }, { threshold: 0.2 });
+          observer.observe(section);
+        } else {
+          send();
+        }
+      });
     })();
   </script>
   ${PARTS_CONTROLS_SCRIPT_HTML}

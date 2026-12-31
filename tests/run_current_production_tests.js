@@ -212,6 +212,7 @@ export const currentProductionSuites = [
   'tests/wave8j_knowledge_bank.test.js',
   'tests/dual_market_expansion.test.js',
   'tests/de_international_parity.test.js',
+  'tests/ux1_commercial_conversion.test.js',
   'tests/wave8m_sitemap_seo_analytics.test.js',
   'tests/wave8n_autonomous_growth.test.js',
   'tests/phase113_amazon_continuous_engine.test.js',
@@ -308,6 +309,7 @@ export const SUITE_DURATION_HINTS_MS = {
   'tests/passport_model_data_integrity.test.js': 5000,
   'tests/ci_sharding_and_seed_cache.test.js': 2500,
   'tests/de_international_parity.test.js': 5000,
+  'tests/ux1_commercial_conversion.test.js': 8000,
   'tests/wave8m_sitemap_seo_analytics.test.js': 5000
 };
 
