@@ -34,7 +34,7 @@ import {
 } from '../src/affiliate/EbayCallBudgetGuard.js';
 import { loadDailyRunLedger } from '../src/affiliate/DailyRunLedger.js';
 import { PartCatalogResolver } from '../src/parts/PartCatalogResolver.js';
-import { isMaintenanceOrWearName } from '../src/affiliate/CommercialSearchQueues.js';
+import { historyHasDe1Attempt, isMaintenanceOrWearName } from '../src/affiliate/CommercialSearchQueues.js';
 import {
   buildProductIdentityIndex,
   lookupIdentity,
@@ -60,7 +60,9 @@ const maxEnrichments = Math.max(0, Math.min(5, Number(argValue('max-enrich', '2'
 const mode = String(argValue('mode', 'auto'));
 const rankingMode = String(argValue('ranking', 'gsc_fitment'));
 const batchIdArg = String(argValue('batch-id', '')).trim();
+const batchPrefix = String(argValue('batch-prefix', 'wave10z')).trim() || 'wave10z';
 const preflightOnly = args.includes('--preflight-only');
+const treatBlockedAsNoop = args.includes('--treat-blocked-as-noop');
 const scaleArmsArg = String(argValue('scale-arms', '')).split(',').map(s => s.trim()).filter(Boolean);
 const resetCompare = args.includes('--reset-compare');
 
@@ -184,6 +186,19 @@ const coverage = readJson(path.join(projectRoot, 'output/dual-market/coverage.js
 const dayStartMs = Date.parse(new Date().toISOString().slice(0, 10) + 'T00:00:00.000Z');
 const nowMs = Date.now();
 const recentSearchParts = new Set();
+const windowDe1HistoryParts = new Set();
+// eBay Browse quota resets daily at 08:00Z. A DE `de1` query recorded in this
+// quota window (for example by the daily run just before this batch) must not
+// be paid for a second time by the supplementary runner.
+const currentDate = new Date(nowMs);
+const currentWindowStartMs = Date.UTC(
+  currentDate.getUTCFullYear(),
+  currentDate.getUTCMonth(),
+  currentDate.getUTCDate(),
+  8, 0, 0, 0
+) > nowMs
+  ? Date.UTC(currentDate.getUTCFullYear(), currentDate.getUTCMonth(), currentDate.getUTCDate() - 1, 8, 0, 0, 0)
+  : Date.UTC(currentDate.getUTCFullYear(), currentDate.getUTCMonth(), currentDate.getUTCDate(), 8, 0, 0, 0);
 for (const queue of Object.values(coverage.search_history || {})) {
   for (const [part, history] of Object.entries(queue || {})) {
     const pn = norm(part);
@@ -191,6 +206,15 @@ for (const queue of Object.values(coverage.search_history || {})) {
     const last = Date.parse(history?.last_attempt_at || 0);
     const next = Date.parse(history?.next_eligible_at || 0);
     if ((Number.isFinite(last) && last >= dayStartMs) || (Number.isFinite(next) && next > nowMs)) recentSearchParts.add(pn);
+    if (historyHasDe1Attempt(history, pn)) {
+      const de1AttemptedThisWindow = (history.query_attempts || []).some(attempt => {
+        const at = Date.parse(attempt?.at || 0);
+        return String(attempt?.market || '').toUpperCase() === 'DE'
+          && String(attempt?.query || '').replace(/\s+/g, ' ').trim() === `${pn.slice(0, 4)} ${pn.slice(4, 7)} ${pn.slice(7)}`
+          && Number.isFinite(at) && at >= currentWindowStartMs;
+      });
+      if (de1AttemptedThisWindow) windowDe1HistoryParts.add(pn);
+    }
   }
 }
 
@@ -258,7 +282,8 @@ for (const row of gscCandidates) {
   if (!gscRankByPart.has(row.part_number)) gscRankByPart.set(row.part_number, row.rank);
 }
 const gscZeroBuy = gscCandidates.filter(row => !buyable.has(row.part_number));
-const gscZeroBuyWithoutDe1 = gscZeroBuy.filter(row => !de1ProcessedParts.has(row.part_number));
+const gscZeroBuyWithoutDe1 = gscZeroBuy.filter(row => !de1ProcessedParts.has(row.part_number)
+  && !windowDe1HistoryParts.has(row.part_number));
 const gscFreshZeroBuy = gscZeroBuyWithoutDe1.filter(row => !recentSearchParts.has(row.part_number));
 
 const supersessionEndpoints = uniq(activeSupersessions.flatMap(rel => [norm(rel.from_part), norm(rel.to_part)]))
@@ -286,12 +311,12 @@ const fitmentFirstSort = (a, b) => (b.fitment_models - a.fitment_models)
   || (b.has_german_name - a.has_german_name)
   || a.part_number.localeCompare(b.part_number);
 const freshFitmentPool = zeroBuy
-  .filter(pn => !checkpointedParts.has(pn) && !recentSearchParts.has(pn))
+  .filter(pn => !checkpointedParts.has(pn) && !recentSearchParts.has(pn) && !windowDe1HistoryParts.has(pn))
   .map(fitmentRow)
   .sort(fitmentFirstSort)
   .map(row => row.part_number);
 const oldCheckpointUnprovenPool = zeroBuy
-  .filter(pn => checkpointedParts.has(pn) && !de1ProcessedParts.has(pn) && !recentSearchParts.has(pn))
+  .filter(pn => checkpointedParts.has(pn) && !de1ProcessedParts.has(pn) && !recentSearchParts.has(pn) && !windowDe1HistoryParts.has(pn))
   .map(fitmentRow)
   .sort(fitmentFirstSort)
   .map(row => row.part_number);
@@ -446,11 +471,17 @@ const planDoc = {
     fresh_supersession_endpoints: freshSupersessionEndpoints.length,
     zero_buy_maintenance_or_repair: zeroBuy.filter(pn => fitmentRow(pn).maintenance_or_repair).length,
     excluded_recent_search_history: zeroBuy.filter(pn => recentSearchParts.has(pn)).length,
+    excluded_de1_current_window_history: zeroBuy.filter(pn => windowDe1HistoryParts.has(pn)).length,
     tiers: {
       gsc_zero_buy: gscZeroBuyWithoutDe1.length,
       fresh_fitment: freshFitmentPool.length,
       unproven_de1_fitment: oldCheckpointUnprovenPool.length
     },
+    // Wave 11A: full ordered list consumed by the daily run and the
+    // supplementary runner. GSC zero-buy first, then fresh fitment-first.
+    ordered_parts: rankedPool,
+    gsc_zero_buy_parts: gscZeroBuyWithoutDe1.map(row => row.part_number),
+    tier_by_part: Object.fromEntries(rankedPool.map(pn => [pn, tierByPart.get(pn)])),
     top_ranked: rankedPool.slice(0, 15).map(pn => ({ part_number: pn, ...freshPoolRanking.get(pn) }))
   },
   strategies: {
@@ -491,7 +522,7 @@ const windowStartUtc = Number.isFinite(quotaResetMs)
 const windowKey = Number.isFinite(quotaResetMs) ? new Date(quotaResetMs).toISOString() : 'unknown-window';
 // Stable per quota window: a restart in the same window reuses the batch id,
 // so the durable guard ledger can never reset the consumed batch budget.
-const batchId = batchIdArg || process.env.EBAY_CALL_BATCH_ID || `wave10z-${windowKey}`;
+const batchId = batchIdArg || process.env.EBAY_CALL_BATCH_ID || `${batchPrefix}-${windowKey}`;
 const dailyLedger = loadDailyRunLedger();
 const coordination = evaluateSupplementaryBatchCoordination({ dailyLedger, windowStartUtc });
 const budgetGuard = new EbayCallBudgetGuard({
@@ -510,7 +541,18 @@ const budgetGuard = new EbayCallBudgetGuard({
   }
 });
 apiClient.budgetGuard = budgetGuard;
-const guardStart = await budgetGuard.reconcileQuota(quotaBefore, { trigger: 'wave10z_preflight' });
+// Wave 11A: do not touch or block the durable ledger when the daily run has
+// not completed in this quota window. The coordination gate fails closed first;
+// reconciliation only runs once a supplementary batch is actually allowed.
+const guardStart = coordination.allowed
+  ? await budgetGuard.reconcileQuota(quotaBefore, { trigger: 'wave10z_preflight' })
+  : {
+      allowed: false,
+      reason: `COORDINATION_PENDING:${coordination.reason}`,
+      reconciliation_skipped: true,
+      batch_remaining: 0,
+      window_usable_for_resource: 0
+    };
 const quotaRemaining = quotaBefore.search_quota?.remaining ?? null;
 const quotaBudget = quotaRemaining == null || quotaBefore.blocked === true ? 0 : Math.max(0, quotaRemaining - reserveCalls);
 const callBudget = Math.min(
@@ -552,7 +594,9 @@ if (preflightOnly) {
 if (blockedReason) {
   writeJson(path.join(outDir, 'acquisition_blocked.json'), { ...preflightDoc, budget_blocked_reason: blockedReason });
   console.error(`Wave 10Z live batch blocked: ${blockedReason}`);
-  process.exit(3);
+  // Scheduled autonomous runs treat a guard/coordination block as a clean
+  // no-op (no calls, no failure noise); local/manual runs keep exit code 3.
+  process.exit(treatBlockedAsNoop ? 0 : 3);
 }
 const evidencePath = path.join(projectRoot, 'data/affiliate/ebay_evidence_registry.json');
 const evidenceRegistry = new EbayEvidenceRegistry({ path: evidencePath });
