@@ -1,6 +1,6 @@
 {
   "schema_version": "wave10z-ebay-call-budget-ledger-v1",
-  "updated_at": "2026-12-31T00:28:15.223Z",
+  "updated_at": "2026-12-31T21:04:04.397Z",
   "note": "Durable cumulative eBay Browse API budget per quota window and batch. A restart with the same batch id cannot reset this counter. Calls are reserved before the HTTP request is made.",
   "windows": {
     "2026-12-31T08:00:00.000Z": {
@@ -145,6 +145,103 @@
         "difference": 5000,
         "tolerance": 3,
         "ok": false
+      }
+    },
+    "2027-01-01T08:00:00.000Z": {
+      "window_reset_utc": "2027-01-01T08:00:00.000Z",
+      "window_start_utc": "2026-12-31T08:00:00.000Z",
+      "created_at": "2026-12-31T21:04:03.576Z",
+      "updated_at": "2026-12-31T21:04:04.397Z",
+      "blocked": true,
+      "blocked_reason": "BATCH_WINDOW_BLOCKED",
+      "blocked_at": "2026-12-31T21:04:04.397Z",
+      "official_quota": {
+        "measured_at": "2026-12-31T21:04:04.397Z",
+        "resources": {
+          "buy.browse": {
+            "resource": "buy.browse",
+            "limit": 5000,
+            "remaining": 3610,
+            "count": 1390,
+            "reset": "2027-01-01T08:00:00.000Z",
+            "window_start_utc": "2026-12-31T08:00:00.000Z",
+            "time_window_seconds": 86400
+          },
+          "buy.browse.item.bulk": {
+            "resource": "buy.browse.item.bulk",
+            "limit": 5000,
+            "remaining": 5000,
+            "count": 0,
+            "reset": "2027-01-01T08:00:00.000Z",
+            "window_start_utc": "2026-12-31T08:00:00.000Z",
+            "time_window_seconds": 86400
+          }
+        }
+      },
+      "last_reconciliation": null,
+      "resources": {
+        "buy.browse": {
+          "calls": 0,
+          "search_calls": 0,
+          "get_item_calls": 0
+        },
+        "buy.browse.item.bulk": {
+          "calls": 0,
+          "get_items_calls": 0
+        }
+      },
+      "calls_total": 0,
+      "batches": {
+        "daily": {
+          "batch_id": "daily",
+          "workflow": "Dual Market Affiliate Expansion (NL + DE)",
+          "agent": "Agent-1-daily-run",
+          "client_id_fingerprint": "9f65dbd7631eaeab",
+          "metadata": {
+            "window_start_utc": "2026-12-31T08:00:00.000Z"
+          },
+          "started_at": "2026-12-31T21:04:03.576Z",
+          "updated_at": "2026-12-31T21:04:04.397Z",
+          "max_batch_budget": 1400,
+          "calls_total": 0,
+          "search_calls": 0,
+          "get_item_calls": 0,
+          "get_items_calls": 0,
+          "resources": {
+            "buy.browse": 0,
+            "buy.browse.item.bulk": 0
+          },
+          "blocked": true,
+          "block_reason": "BATCH_WINDOW_BLOCKED",
+          "blocked_at": "2026-12-31T21:04:04.397Z",
+          "outcomes": {
+            "reserved": 0,
+            "http_2xx": 0,
+            "http_429": 0,
+            "http_4xx": 0,
+            "http_5xx": 0,
+            "errors": 0
+          },
+          "central_synced_at": "2026-12-31T21:04:04.397Z",
+          "central_trigger": "daily_postflight"
+        }
+      },
+      "blocked_details": {
+        "window_block_reason": "QUOTA_RECONCILIATION_MISMATCH_LOCAL_EXCEEDS_OFFICIAL",
+        "window_blocked_details": {
+          "resource": "buy.browse",
+          "trigger": "daily_postflight",
+          "measured_at": "2026-12-31T12:30:34.890Z",
+          "official_used": 1380,
+          "official_remaining": 3620,
+          "official_limit": 5000,
+          "central_reported": 1395,
+          "central_expected_upper": 1400,
+          "unaccounted": -20,
+          "over_reported": 15,
+          "tolerance": 3,
+          "ok": false
+        }
       }
     }
   }
