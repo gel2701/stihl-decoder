@@ -115,6 +115,29 @@ function loadDefaultSupersessionsData() {
   }
 }
 
+/**
+ * Returns the public, scope-compatible verified supersession for a part, so
+ * the position viewer can show a replacement number without widening
+ * compatibility beyond the relation's documented model scope.
+ */
+function resolvePublicSupersession(partNumber, canonicalModelId = null) {
+  loadDefaultSupersessionsData();
+  const rel = cachedSupersessionsMap?.get(partNumber) || null;
+  if (!rel || !rel.public_active || !rel.to_part) return null;
+  const scopeModels = Array.isArray(rel.scope?.model_ids) ? rel.scope.model_ids : [];
+  if (canonicalModelId && scopeModels.length > 0) {
+    const normalizeModel = (value) => String(value || '').toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_+|_+$/g, '');
+    const targetModel = normalizeModel(canonicalModelId);
+    if (!scopeModels.some((id) => normalizeModel(id) === targetModel)) return null;
+  }
+  return {
+    replaced_by: rel.to_part,
+    relation: rel.relation || null,
+    source_document: rel.source_document || null,
+    source_id: rel.source_id || null
+  };
+}
+
 function buildTechnicalProfile(part, fitments, compatibleModels) {
   loadDefaultSupersessionsData();
   const canonicalPartNo = part.part_number;
@@ -1366,6 +1389,7 @@ export class PartCatalogResolver {
         const secState = SectionResolutionRegistry.resolveFitmentSections(f);
         const isRealPos = PartNormalizer.isMeaningfulDiagramPosition(f.diagram_position);
         const indexEntry = getIndexablePartEntry(f.part_number);
+        const supersession = resolvePublicSupersession(f.part_number, normId);
         return {
           fitment_id: secState.fitment_id,
           part_number: f.part_number,
@@ -1387,6 +1411,8 @@ export class PartCatalogResolver {
           configuration_name: f.configuration_name || null,
           fitment_scope: f.fitment_scope,
           source_evidence_status: f.source_evidence_status,
+          superseded_by: f.superseded_by || supersession?.replaced_by || null,
+          supersession_source_document: supersession?.source_document || null,
           is_indexable: Boolean(indexEntry),
           seo_tier: indexEntry?.seo_tier || null,
           commercial_tier: indexEntry?.commercial_tier || null,
@@ -1409,6 +1435,7 @@ export class PartCatalogResolver {
       const secState = SectionResolutionRegistry.resolveFitmentSections(f);
       const isRealPos = PartNormalizer.isMeaningfulDiagramPosition(f.diagram_position);
       const indexEntry = getIndexablePartEntry(f.part_number);
+      const supersession = resolvePublicSupersession(f.part_number, normId);
       return {
         fitment_id: secState.fitment_id,
         part_number: f.part_number,
@@ -1430,6 +1457,8 @@ export class PartCatalogResolver {
         configuration_name: f.configuration_name || null,
         fitment_scope: f.fitment_scope,
         source_evidence_status: f.source_evidence_status,
+        superseded_by: f.superseded_by || supersession?.replaced_by || null,
+        supersession_source_document: supersession?.source_document || null,
         is_indexable: Boolean(indexEntry),
         seo_tier: indexEntry?.seo_tier || null,
         commercial_tier: indexEntry?.commercial_tier || null,

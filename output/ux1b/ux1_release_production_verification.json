@@ -1,0 +1,73 @@
+{
+  "schema_version": "ux1b-release-production-verification-v1",
+  "release": "UX-1 (PR #592)",
+  "production_commit": "d4f36cef9f3612f59ef1b09c7fc5609c8c28b0db",
+  "deployed_at": "2026-12-31T21:37:34.565Z",
+  "verified_at": "2026-12-31T21:43:00Z",
+  "method": "Cloud Chromium (Playwright) against https://www.stihldecoder.nl; telemetry requests aborted; affiliate destinations inspected only, never opened.",
+  "desktop": {
+    "passed": 18,
+    "total": 18,
+    "routes": [
+      "NL model pages: MS 192, MS 211, MS 260, MS 261, FS 65, TS 360, AP 500 S (commercial actions, search input, navigation, no horizontal overflow)",
+      "NL MS 260 parts viewer: position 1 -> 4116 121 5100 -> /onderdeelnummer/41161215100/ with tracked buy link",
+      "NL MS 192 ?variant=c_e viewer: position node -> matching part link 11376401701",
+      "NL search MS 182 Griffschale -> 1148 791 0600; FS 65 Walbro -> 4170 120 0602; MS 260 carburateur -> 44 part links",
+      "NL part detail 11487910600: 4 tracked buy links + back-to-results",
+      "NL AP 500 S passport without serial: add-serial action + garage/passport distinction + missing-serial status",
+      "DE FS 65 model + viewer (82 nodes), DE MS 260 viewer",
+      "DE search MS 182 Griffschale / FS 65 Walbro -> 4170 120 0602 -> DE part detail (2 buy links + back link) / no-results",
+      "DE /de/maschinenpass/: garage/passport distinction"
+    ],
+    "page_errors": 0,
+    "affiliate_requests": 0
+  },
+  "mobile": {
+    "viewport": "390x844",
+    "passed": 6,
+    "total": 6,
+    "checks": [
+      {"name": "NL mobile model MS 192 nav + sticky CTA", "ok": true, "detail": {"stickyY": 783, "stickyH": 61, "overflow": -8, "nav": 3}},
+      {"name": "NL mobile model MS 260 nav + sticky CTA", "ok": true, "detail": {"stickyY": 783, "stickyH": 61, "overflow": -8, "nav": 3}},
+      {"name": "NL mobile MS192 C-E viewer + section + tap panel", "ok": true, "detail": {"sections": 3, "maxNodes": 160, "overflow": -8}},
+      {"name": "NL mobile search MS182 Griffschale", "ok": true, "detail": {"buyLinks": 6, "overflow": -8}},
+      {"name": "DE mobile FS65 model + sticky CTA/overflow", "ok": true, "detail": {"overflow": -8, "nav": 9, "stickyVisible": true}},
+      {"name": "DE mobile search MS182 Griffschale", "ok": true, "detail": {"buyLinks": 2, "overflow": -8}}
+    ],
+    "page_errors": 0,
+    "affiliate_requests": 0
+  },
+  "buyable_before": {
+    "unique_parts_count": 9135,
+    "active_offers_total": 25037,
+    "amazon_active_offers_count": 8380,
+    "ebay_active_offers_count": 16657
+  },
+  "buyable_after": {
+    "unique_parts_count": 9135,
+    "active_offers_total": 25037,
+    "amazon_active_offers_count": 8380,
+    "ebay_active_offers_count": 16657
+  },
+  "screenshots_dir": "output/ux1b/screenshots",
+  "screenshots": [
+    "prod-nl-desktop-ms260-model.png",
+    "prod-nl-desktop-ms260-viewer.png",
+    "prod-nl-desktop-ms192-variant-viewer.png",
+    "prod-nl-desktop-passport-ap500s.png",
+    "prod-nl-desktop-search-ms182.png",
+    "prod-nl-desktop-search-fs65-walbro.png",
+    "prod-nl-desktop-part-11487910600.png",
+    "prod-de-desktop-fs65-model.png",
+    "prod-de-desktop-ms260-viewer.png",
+    "prod-de-desktop-search-ms182.png",
+    "prod-de-desktop-part-41701200602.png",
+    "prod-de-desktop-maschinenpass.png",
+    "prod-nl-mobile-ms192-model.png",
+    "prod-nl-mobile-ms192-viewer.png",
+    "prod-nl-mobile-ms260-model.png",
+    "prod-nl-mobile-search-ms182.png",
+    "prod-de-mobile-fs65-model.png",
+    "prod-de-mobile-search-ms182.png"
+  ]
+}

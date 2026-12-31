@@ -1,0 +1,382 @@
+{
+  "schema_version": "ux1b-diagram-data-audit-v1",
+  "generated_at": "2026-12-31T21:47:33.760Z",
+  "runtime_ms": 3460,
+  "sources": {
+    "catalog": "data/stihl_database.db (canonical parts + model_part_fitments)",
+    "buyable_snapshot": "output/ux1b/production_after_buyable.json (2026-12-31T21:40:10.892Z)",
+    "supersessions": "data/parts_supersessions.json",
+    "position_rule": "PartNormalizer.isMeaningfulDiagramPosition (numeric position only; no placeholder or range text)"
+  },
+  "canonical_counts": {
+    "unique_catalog_part_numbers": 18480,
+    "total_fitment_rows": 181394,
+    "fitment_scope_rows": {
+      "EXACT_CONFIGURATION": 90171,
+      "EXACT_VARIANT": 34971,
+      "BASE_MODEL_CONFIRMED": 56252
+    },
+    "base_variant_fitment_rows": 110514,
+    "non_base_variant_fitment_rows": 70880,
+    "models_with_variant_rows": 372,
+    "model_variant_pairs": 491,
+    "models_with_parts_base_view": 467,
+    "meaningful_position_fitment_rows": 173475,
+    "distinct_position_strings": 130
+  },
+  "diagram_metrics": {
+    "distinct_part_numbers_with_any_meaningful_position": 16934,
+    "distinct_model_part_combinations_with_position": 107898,
+    "distinct_part_number_plus_position_global": 42094,
+    "distinct_model_section_position_part_links_all_fitments": 114573,
+    "legacy_ux1_base_view_only": {
+      "models_with_drawable_positions": 253,
+      "drawable_sections": 845,
+      "position_links": 43431,
+      "sum_of_unique_parts_per_model": 42569
+    },
+    "viewer_exposed_all_views": {
+      "views_with_drawable_positions": 534,
+      "models_with_any_viewer": 342,
+      "drawable_view_sections": 1622,
+      "position_links": 59112,
+      "distinct_part_numbers_exposed": 10071,
+      "distinct_model_part_combinations_exposed": 56540
+    }
+  },
+  "buyable": {
+    "snapshot_generated_at": "2026-12-31T21:40:10.892Z",
+    "unique_buyable_parts": 9135,
+    "active_offers_total": 25037,
+    "buyable_parts_with_meaningful_position": 8509,
+    "buyable_parts_exposed_in_viewer": 7118,
+    "share_of_buyable_parts_with_position_pct": 93.15
+  },
+  "variant_resolution_check": {
+    "models_checked_in_detail": 10,
+    "views_checked": 534,
+    "positioned_nodes_checked": 91959,
+    "mismatches_count": 0,
+    "base_view_own_variant_nodes": 1527,
+    "mismatches_sample": []
+  },
+  "priority_models": {
+    "ms-170": {
+      "model": "MS 170",
+      "canonical_model_id": "ms_170",
+      "base_sections": 5,
+      "base_parts": 200,
+      "base_drawable_sections": 3,
+      "base_position_links": 168,
+      "variants": [
+        {
+          "variant_key": "2_mix",
+          "variant_name": "MS 170 2-MIX",
+          "parts": 157,
+          "drawable_sections": 3,
+          "position_links": 157
+        },
+        {
+          "variant_key": "c_e",
+          "variant_name": "MS 170 C-E",
+          "parts": 176,
+          "drawable_sections": 3,
+          "position_links": 176
+        }
+      ],
+      "views_with_viewer": [
+        "base",
+        "variant:2_mix",
+        "variant:c_e"
+      ],
+      "unique_parts_exposed": 237
+    },
+    "ms-180": {
+      "model": "MS 180",
+      "canonical_model_id": "ms_180",
+      "base_sections": 8,
+      "base_parts": 188,
+      "base_drawable_sections": 6,
+      "base_position_links": 162,
+      "variants": [
+        {
+          "variant_key": "2_mix",
+          "variant_name": "MS 180 2-MIX",
+          "parts": 158,
+          "drawable_sections": 1,
+          "position_links": 158
+        },
+        {
+          "variant_key": "c_b",
+          "variant_name": "MS 180 C-B",
+          "parts": 167,
+          "drawable_sections": 2,
+          "position_links": 167
+        },
+        {
+          "variant_key": "c_be",
+          "variant_name": "MS 180 C-BE",
+          "parts": 173,
+          "drawable_sections": 1,
+          "position_links": 173
+        }
+      ],
+      "views_with_viewer": [
+        "base",
+        "variant:2_mix",
+        "variant:c_b",
+        "variant:c_be"
+      ],
+      "unique_parts_exposed": 245
+    },
+    "ms-260": {
+      "model": "MS 260",
+      "canonical_model_id": "ms_260",
+      "base_sections": 11,
+      "base_parts": 292,
+      "base_drawable_sections": 10,
+      "base_position_links": 265,
+      "variants": [
+        {
+          "variant_key": "c_b",
+          "variant_name": "MS 260 C-B",
+          "parts": 248,
+          "drawable_sections": 3,
+          "position_links": 229
+        }
+      ],
+      "views_with_viewer": [
+        "base",
+        "variant:c_b"
+      ],
+      "unique_parts_exposed": 248
+    },
+    "ms-261": {
+      "model": "MS 261",
+      "canonical_model_id": "ms_261",
+      "base_sections": 13,
+      "base_parts": 247,
+      "base_drawable_sections": 9,
+      "base_position_links": 224,
+      "variants": [
+        {
+          "variant_key": "c_bm",
+          "variant_name": "MS 261 C-BM",
+          "parts": 224,
+          "drawable_sections": 3,
+          "position_links": 223
+        },
+        {
+          "variant_key": "c_m_vw",
+          "variant_name": "MS 261 C-M VW",
+          "parts": 228,
+          "drawable_sections": 4,
+          "position_links": 226
+        },
+        {
+          "variant_key": "c_m",
+          "variant_name": "MS 261 C-M",
+          "parts": 236,
+          "drawable_sections": 4,
+          "position_links": 231
+        },
+        {
+          "variant_key": "c",
+          "variant_name": "MS 261 C",
+          "parts": 209,
+          "drawable_sections": 2,
+          "position_links": 208
+        },
+        {
+          "variant_key": "c_be",
+          "variant_name": "MS 261 C-BE",
+          "parts": 223,
+          "drawable_sections": 2,
+          "position_links": 221
+        }
+      ],
+      "views_with_viewer": [
+        "base",
+        "variant:c_bm",
+        "variant:c_m_vw",
+        "variant:c_m",
+        "variant:c",
+        "variant:c_be"
+      ],
+      "unique_parts_exposed": 336
+    },
+    "fs-55": {
+      "model": "FS 55",
+      "canonical_model_id": "fs_55",
+      "base_sections": 20,
+      "base_parts": 389,
+      "base_drawable_sections": 18,
+      "base_position_links": 373,
+      "variants": [
+        {
+          "variant_key": "2_mix",
+          "variant_name": "FS 55 2-MIX",
+          "parts": 208,
+          "drawable_sections": 1,
+          "position_links": 207
+        },
+        {
+          "variant_key": "c_e",
+          "variant_name": "FS 55 C-E",
+          "parts": 246,
+          "drawable_sections": 1,
+          "position_links": 245
+        },
+        {
+          "variant_key": "r",
+          "variant_name": "FS 55 R",
+          "parts": 230,
+          "drawable_sections": 1,
+          "position_links": 228
+        },
+        {
+          "variant_key": "rc_e",
+          "variant_name": "FS 55 RC-E",
+          "parts": 227,
+          "drawable_sections": 1,
+          "position_links": 226
+        },
+        {
+          "variant_key": "t",
+          "variant_name": "FS 55 T",
+          "parts": 237,
+          "drawable_sections": 1,
+          "position_links": 236
+        }
+      ],
+      "views_with_viewer": [
+        "base",
+        "variant:2_mix",
+        "variant:c_e",
+        "variant:r",
+        "variant:rc_e",
+        "variant:t"
+      ],
+      "unique_parts_exposed": 346
+    },
+    "fs-85": {
+      "model": "FS 85",
+      "canonical_model_id": "fs_85",
+      "base_sections": 17,
+      "base_parts": 367,
+      "base_drawable_sections": 15,
+      "base_position_links": 346,
+      "variants": [
+        {
+          "variant_key": "r",
+          "variant_name": "FS 85 R",
+          "parts": 327,
+          "drawable_sections": 2,
+          "position_links": 313
+        },
+        {
+          "variant_key": "t",
+          "variant_name": "FS 85 T",
+          "parts": 344,
+          "drawable_sections": 2,
+          "position_links": 329
+        }
+      ],
+      "views_with_viewer": [
+        "base",
+        "variant:r",
+        "variant:t"
+      ],
+      "unique_parts_exposed": 370
+    },
+    "fs-65": {
+      "model": "FS 65",
+      "canonical_model_id": "fs_65",
+      "base_sections": 2,
+      "base_parts": 93,
+      "base_drawable_sections": 1,
+      "base_position_links": 82,
+      "variants": [],
+      "views_with_viewer": [
+        "base"
+      ],
+      "unique_parts_exposed": 82
+    },
+    "ms-192": {
+      "model": "MS 192",
+      "canonical_model_id": "ms_192",
+      "base_sections": 1,
+      "base_parts": 19,
+      "base_drawable_sections": 0,
+      "base_position_links": 0,
+      "variants": [
+        {
+          "variant_key": "c_e",
+          "variant_name": "MS 192 C-E",
+          "parts": 169,
+          "drawable_sections": 3,
+          "position_links": 162
+        },
+        {
+          "variant_key": "t",
+          "variant_name": "MS 192 T",
+          "parts": 168,
+          "drawable_sections": 3,
+          "position_links": 161
+        }
+      ],
+      "views_with_viewer": [
+        "variant:c_e",
+        "variant:t"
+      ],
+      "unique_parts_exposed": 197
+    },
+    "ms-211": {
+      "model": "MS 211",
+      "canonical_model_id": "ms_211",
+      "base_sections": 3,
+      "base_parts": 210,
+      "base_drawable_sections": 2,
+      "base_position_links": 196,
+      "variants": [
+        {
+          "variant_key": "c_be",
+          "variant_name": "MS 211 C-BE",
+          "parts": 208,
+          "drawable_sections": 3,
+          "position_links": 208
+        }
+      ],
+      "views_with_viewer": [
+        "base",
+        "variant:c_be"
+      ],
+      "unique_parts_exposed": 238
+    },
+    "ts-360": {
+      "model": "TS 360",
+      "canonical_model_id": "ts_360",
+      "base_sections": 3,
+      "base_parts": 308,
+      "base_drawable_sections": 2,
+      "base_position_links": 297,
+      "variants": [],
+      "views_with_viewer": [
+        "base"
+      ],
+      "unique_parts_exposed": 297
+    }
+  },
+  "supersessions": {
+    "relations_total": 24,
+    "public_active": 11,
+    "active_in_catalog": 11
+  },
+  "explanation": {
+    "why_42569_is_larger_than_18480": "42.569 was de som van unieke onderdeelnummers per model in de basisweergave (model-onderdeelcombinaties). Hetzelfde OEM-nummer dat op meerdere modellen voorkomt, telt daarin meerdere keren. Het aantal wereldwijd unieke OEM-nummers met een betekenisvolle positie is 16934 van de 18480 catalogusnummers.",
+    "why_43431_differs_from_42569": "43.431 is het aantal unieke combinaties van onderdeelnummer + positienummer per drawbare sectie per model (basisweergave). Het verschil van 862 ontstaat doordat een onderdeel binnen hetzelfde model op meer dan één positie kan staan. Ook hier telt dezelfde combinatie per model opnieuw.",
+    "unique_oem_vs_variant_relations": "18480 unieke OEM-nummers staan tegenover 181394 fitmentrelaties (waarvan 110514 basis en 70880 variantgebonden) over 372 modellen met varianten.",
+    "positions_vs_buyable": "Van de 16934 unieke onderdelen met een positie hebben er 8509 een actieve koopmogelijkheid in de productiesnapshot (93.15% van de 9135 koopbare onderdelen). Een cataloguspositie is dus geen garantie voor een kooplink.",
+    "viewer_variant_check": "91959 getekende posities in 534 weergaven zijn gecontroleerd; afwijkingen: 0."
+  }
+}

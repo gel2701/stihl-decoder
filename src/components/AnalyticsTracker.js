@@ -80,6 +80,7 @@ export const EVENT_TYPES = {
   PARTS_SEARCH_SUCCESS: 'parts_search_success',
   PARTS_DIAGRAM_OPEN: 'parts_diagram_open',
   PARTS_DIAGRAM_POSITION_CLICK: 'parts_diagram_position_click',
+  PARTS_VISUAL_TYPE_CLICK: 'parts_visual_type_click',
   PART_DETAIL_VIEW: 'part_detail_view',
   BUY_OPTIONS_VIEW: 'buy_options_view',
   PASSPORT_START: 'passport_start',
