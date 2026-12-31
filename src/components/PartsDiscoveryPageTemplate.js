@@ -997,9 +997,9 @@ export function renderPartsDiscoveryPageHtml(query = '', database = {}, baseUrl 
   </script>
   <script data-parts-search-telemetry="true">
     (function() {
-      var query = ${JSON.stringify(rawQuery)};
+      var query = ${JSON.stringify(rawQuery).replace(/</g, '\\u003c').replace(/>/g, '\\u003e').replace(/&/g, '\\u0026')};
       var status = ${JSON.stringify(!searched ? 'EMPTY_QUERY' : ((exactMatchResult || textSearchResults.length > 0 || modelMatches.length > 0) ? 'SUCCESS' : 'NO_RESULTS'))};
-      var matchedModel = ${JSON.stringify(String(modelMatches[0]?.slug || ''))};
+      var matchedModel = ${JSON.stringify(String(modelMatches[0]?.slug || '')).replace(/</g, '\\u003c').replace(/>/g, '\\u003e')};
       try { if (query) sessionStorage.setItem('stihl_last_parts_search', window.location.pathname + window.location.search); } catch (e) {}
       function send() {
         try {

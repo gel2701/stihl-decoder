@@ -190,7 +190,7 @@ export function renderGermanPartsSearchPage(database = {}, options = {}) {
 
     <script data-de-parts-search-telemetry="true">
       (function() {
-        var query = ${JSON.stringify(rawQuery)};
+        var query = ${JSON.stringify(rawQuery).replace(/</g, '\\u003c').replace(/>/g, '\\u003e').replace(/&/g, '\\u0026')};
         var status = ${JSON.stringify(noResults ? 'NO_RESULTS' : (hasSuccess ? 'SUCCESS' : 'EMPTY_QUERY'))};
         try { if (query) sessionStorage.setItem('stihl_last_parts_search', window.location.pathname + window.location.search); } catch (e) {}
         function send() {

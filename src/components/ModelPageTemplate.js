@@ -373,7 +373,7 @@ export function renderModelPageHtml(model, database, baseUrl = PRIMARY_ORIGIN) {
       </div>
       <form action="/onderdelen/" method="GET" role="search" class="flex flex-col sm:flex-row gap-2" data-model-parts-search-form="true" onsubmit="window.trackStihlEvent?.('parts_search', {model_slug: '${escapeJs(slug)}', placement: 'model_page_search', page_type: 'model'});">
         <label for="model-page-parts-q" class="sr-only">Onderdeel zoeken voor STIHL ${escapeAttr(model.model_name)}</label>
-        <input id="model-page-parts-q" name="q" type="search" value="${escapeAttr(model.model_name)} " placeholder="Bijv. ${escapeAttr(model.model_name)} carburateur of 1123 160 2050" class="flex-1 min-h-[44px] px-3 py-2 rounded-xl bg-gray-950 border border-gray-700 text-white text-sm focus:outline-none focus:ring-2 focus:ring-orange-500/70" autocomplete="off" enterkeyhint="search">
+        <input id="model-page-parts-q" name="parts_q" type="search" value="${escapeAttr(model.model_name)} " placeholder="Bijv. ${escapeAttr(model.model_name)} carburateur of 1123 160 2050" class="flex-1 min-h-[44px] px-3 py-2 rounded-xl bg-gray-950 border border-gray-700 text-white text-sm focus:outline-none focus:ring-2 focus:ring-orange-500/70" autocomplete="off" enterkeyhint="search">
         <button type="submit" class="min-h-[44px] px-4 py-2 rounded-xl bg-orange-600 hover:bg-orange-500 text-white text-xs font-bold">Onderdeel zoeken</button>
       </form>
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2 text-xs">

@@ -2185,7 +2185,7 @@ const server = http.createServer(async (req, res) => {
         res.end();
         return;
       }
-      const q = urlObj.searchParams.get('q') || '';
+      const q = urlObj.searchParams.get('q') || urlObj.searchParams.get('parts_q') || '';
       const partsOptions = {
         category: urlObj.searchParams.get('category') || 'all',
         machine_type: urlObj.searchParams.get('machine_type') || 'all',
