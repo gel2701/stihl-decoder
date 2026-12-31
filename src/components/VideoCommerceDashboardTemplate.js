@@ -11,6 +11,7 @@
  */
 
 import { MAX_PRIMARY_PRODUCTS } from '../video/VideoCommerceRegistry.js';
+import { YOUTUBE_TITLE_MAX_LENGTH } from '../video/YouTubeDescriptionGenerator.js';
 import { renderAdminLoginHtml } from './AdminLoginTemplate.js';
 
 export const VIDEO_COMMERCE_DASHBOARD_PATH = '/admin/video-commerce';
@@ -37,7 +38,8 @@ export function buildVideoCommerceCsv(dashboard) {
     'ebay_offers_nl', 'ebay_offers_de', 'missing_offers', 'visits', 'affiliate_clicks',
     'confirmed_sales_video_attributed', 'confirmed_commission_eur_video_attributed',
     'warnings', 'last_checked_at', 'description_status_nl', 'description_status_de',
-    'description_hash', 'description_stale', 'upload_date', 'upload_date_status', 'video_object_valid'
+    'description_hash', 'description_stale', 'title_nl', 'title_de', 'title_combined', 'title_limit_ok',
+    'upload_date', 'upload_date_status', 'video_object_valid'
   ];
   const rows = (dashboard?.videos || []).map((video) => {
     const products = video.products || [];
@@ -69,6 +71,13 @@ export function buildVideoCommerceCsv(dashboard) {
       video.monitor?.description_status?.de?.status || 'DRAFT',
       video.descriptions?.nl?.description_hash || '',
       (video.monitor?.description_warnings || []).some((warning) => warning.type === 'DESCRIPTION_STALE') ? 'yes' : 'no',
+      video.descriptions?.nl?.title || '',
+      video.descriptions?.de?.title || '',
+      video.descriptions?.combined?.title || '',
+      ['nl', 'de', 'combined'].every((locale) => {
+        const title = video.descriptions?.[locale]?.title;
+        return !title || String(title).length <= YOUTUBE_TITLE_MAX_LENGTH;
+      }) ? 'yes' : 'no',
       video.video?.upload_date || '',
       video.video?.upload_date_status || 'MISSING',
       video.video?.video_object_valid ? 'yes' : 'no'
@@ -129,6 +138,24 @@ function descriptionStatusBadge(video, locale) {
   return `<span class="rounded ${cls} px-2 py-0.5 text-2xs font-bold" data-description-status="${escapeHtml(status.status)}">${escapeHtml(label)}</span>`;
 }
 
+function renderTitleBlock(locale, data) {
+  const title = String(data?.title || '');
+  const length = title.length;
+  const withinLimit = length > 0 && length <= YOUTUBE_TITLE_MAX_LENGTH;
+  const label = { nl: 'Nederlands', de: 'Deutsch', combined: 'NL/DE' }[locale] || String(locale).toUpperCase();
+  return `<div class="mt-2 rounded border border-gray-800 bg-black/30 p-2" data-video-title-block="${locale}">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <span class="text-2xs uppercase text-gray-500">SEO-videotitel (${escapeHtml(label)})</span>
+          <span class="text-2xs ${withinLimit ? 'text-gray-400' : 'text-amber-300'}" data-title-length="${locale}" data-title-within-limit="${withinLimit ? 'true' : 'false'}">${length}/${YOUTUBE_TITLE_MAX_LENGTH} tekens${withinLimit ? '' : ' — boven YouTube-limiet'}</span>
+        </div>
+        <p class="mt-1 text-sm font-semibold text-white break-words" data-video-title="${locale}">${escapeHtml(title)}</p>
+        <div class="mt-2 flex flex-wrap gap-2">
+          <button type="button" onclick="copyVideoCommerceText(this, 'title-${locale}', 'Titel gekopieerd')" class="min-h-[40px] px-3 rounded-lg bg-orange-600 text-white text-xs font-bold" data-copy-title="${locale}">Kopieer titel</button>
+        </div>
+        <textarea class="sr-only" readonly data-copy-source="title-${locale}">${escapeHtml(title)}</textarea>
+      </div>`;
+}
+
 function renderDescriptionBlock(video) {
   const nl = video.descriptions?.nl;
   const de = video.descriptions?.de;
@@ -143,6 +170,7 @@ function renderDescriptionBlock(video) {
         <span class="text-gray-500">Klikbaar op YouTube: <strong class="${data.link_clickable ? 'text-emerald-300' : 'text-amber-300'}">${data.link_clickable ? 'ja (lange video, advanced features)' : 'nee (Short)'}</strong></span>
         <span class="text-gray-500">Affiliatelinks: <strong>${data.has_affiliate_links ? 'ja' : 'nee'}</strong></span>
       </div>
+      ${renderTitleBlock(locale, data)}
       <p class="mt-1 text-2xs text-amber-200/90">${escapeHtml(data.platform_note || '')}</p>
       <p class="mt-2 text-2xs text-gray-500">Hash: <span class="font-mono">${escapeHtml(data.description_hash)}</span></p>
       <pre class="mt-2 max-h-96 overflow-auto whitespace-pre-wrap text-2xs text-gray-200 bg-black/40 rounded p-3" data-description-text="${locale}">${escapeHtml(data.description)}</pre>
@@ -313,14 +341,14 @@ export function renderVideoCommerceDashboardHtml(dashboard, { csrfToken = '' } =
       window.location.href = '/admin/login?next=%2Fadmin%2Fvideo-commerce';
       return true;
     }
-    function copyVideoCommerceText(button, sourceKey) {
+    function copyVideoCommerceText(button, sourceKey, doneLabel) {
       var scope = button.closest('[data-video-commerce-card]') || document;
       var source = scope.querySelector('[data-copy-source="' + sourceKey + '"]');
       if (!source) return;
       var text = source.value;
       var done = function () {
         var old = button.textContent;
-        button.textContent = 'Gekopieerd';
+        button.textContent = doneLabel || 'Gekopieerd';
         setTimeout(function () { button.textContent = old; }, 1600);
       };
       if (navigator.clipboard && navigator.clipboard.writeText) {
