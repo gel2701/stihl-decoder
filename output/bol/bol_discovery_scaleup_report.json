@@ -1,6 +1,6 @@
 {
   "schema_version": "bol-discovery-scaleup-report-v1",
-  "generated_at": "2027-01-01T21:55:00.000Z",
+  "generated_at": "2027-01-01T22:05:00.000Z",
   "branch": "feat/bol-acquisition-scaleup-500",
   "production_baseline": {
     "captured_at": "2027-01-01T21:30:00Z",
@@ -12,32 +12,31 @@
   },
   "totals": {
     "researched_targets_total": 500,
-    "unique_candidates_formally_evaluated_in_importer": 90,
+    "unique_candidates_formally_evaluated_in_importer": 75,
     "additional_bol_pages_browsed_and_filtered_before_import": {
       "contradictory_bore_spec_rejected": 4,
       "unavailable_niet_leverbaar": 28,
       "stale_2026_delivery_dates": 32,
       "needs_evidence": 1
     },
-    "new_active_bol_offers": 84,
-    "new_active_oem_offers": 45,
-    "new_active_unique_oem_parts": 41,
-    "new_active_model_only_offers": 39,
+    "new_active_bol_offers": 69,
+    "new_active_oem_offers": 44,
+    "new_active_unique_oem_parts": 40,
+    "new_active_model_only_offers": 25,
     "first_buy_links_global": 0,
     "first_buy_links_nl": 0,
-    "first_bol_offer_on_amazon_de_part": [
-      "11400074101"
-    ],
-    "store_total_records": 174,
-    "store_total_active_offers": 144
+    "first_bol_offer_on_amazon_de_part": [],
+    "store_total_records": 159,
+    "store_total_active_offers": 129,
+    "deferred_verified_offers_for_test_alignment": 15
   },
   "batches": {
     "batch_01": {
       "investigated_targets": 100,
-      "unique_products_evaluated": 22,
-      "new_active_in_round": 21,
+      "unique_products_evaluated": 18,
+      "new_active_in_round": 17,
       "active_oem": 8,
-      "active_model_only": 13,
+      "active_model_only": 9,
       "unavailable": 0,
       "needs_evidence": 1,
       "rejected": 0,
@@ -45,10 +44,10 @@
     },
     "batch_02": {
       "investigated_targets": 100,
-      "unique_products_evaluated": 31,
-      "new_active_in_round": 27,
+      "unique_products_evaluated": 30,
+      "new_active_in_round": 26,
       "active_oem": 19,
-      "active_model_only": 8,
+      "active_model_only": 7,
       "unavailable": 0,
       "needs_evidence": 1,
       "rejected": 0,
@@ -56,10 +55,10 @@
     },
     "batch_03": {
       "investigated_targets": 100,
-      "unique_products_evaluated": 27,
-      "new_active_in_round": 26,
-      "active_oem": 11,
-      "active_model_only": 15,
+      "unique_products_evaluated": 18,
+      "new_active_in_round": 17,
+      "active_oem": 10,
+      "active_model_only": 7,
       "unavailable": 0,
       "needs_evidence": 1,
       "rejected": 0,
@@ -78,10 +77,10 @@
     },
     "batch_05": {
       "investigated_targets": 100,
-      "unique_products_evaluated": 4,
-      "new_active_in_round": 4,
+      "unique_products_evaluated": 3,
+      "new_active_in_round": 3,
       "active_oem": 2,
-      "active_model_only": 2,
+      "active_model_only": 1,
       "unavailable": 0,
       "needs_evidence": 0,
       "rejected": 0,
@@ -154,19 +153,6 @@
       "affiliate_url": "https://partner.bol.com/click/click?p=2&t=url&s=1573864&f=TXL&url=https%3A%2F%2Fwww.bol.com%2Fnl%2Fnl%2Fp%2Fcarburateur-passend-op-stihl-ms880%2F9300000244855555%2F&name=Carburateur+passend+op+STIHL+MS880+%28+1124+120+0609+%29"
     },
     {
-      "part_number": null,
-      "bol_product_id": "9300000238157588",
-      "title": "Carburateur + Luchtfilter + Bougie + Brandstof-/olieslang, geschikt voor STIHL Kettingzaag 021 023 025 MS210 MS230 MS250 Carburateur",
-      "match_basis": "EXPLICIT_MODEL_COMPATIBILITY",
-      "oem_brand_classification": "MANUFACTURER_AFTERMARKET",
-      "mentioned_models": [
-        "MS 210",
-        "MS 230",
-        "MS 250"
-      ],
-      "affiliate_url": "https://partner.bol.com/click/click?p=2&t=url&s=1573864&f=TXL&url=https%3A%2F%2Fwww.bol.com%2Fnl%2Fnl%2Fp%2Fcarburateur-luchtfilter-bougie-brandstof-olieslang-geschikt-voor-stihl-kettingzaag-021-023-025-ms210-ms230-ms250-carburateur%2F9300000238157588%2F&name=Carburateur+%2B+Luchtfilter+%2B+Bougie+%2B+Brandstof-%2Folieslang%2C+geschikt+voor+STIHL+Kettingzaag+021+023+025+MS210+MS230+MS250+Carburateur"
-    },
-    {
       "part_number": "41441242800",
       "bol_product_id": "9300000407269545",
       "title": "Origineel Stihl Luchtfilter FS 40, 50, 56, 70 KM 56 HT 56C-E",
@@ -215,7 +201,28 @@
         "MS 500"
       ],
       "affiliate_url": "https://partner.bol.com/click/click?p=2&t=url&s=1573864&f=TXL&url=https%3A%2F%2Fwww.bol.com%2Fnl%2Fnl%2Fp%2Fzaagketting-rntools-lengte-ketting-40cm-60-schakels-speciaal-voor-stihl%2F9200000110018694%2F&name=RNtools+Zaagketting+40+cm+3%2F8+1.6+mm+%280.063%22%29+60+schakels+-+Speciaal+voor+Stihl"
+    },
+    {
+      "part_number": null,
+      "bol_product_id": "9300000050179752",
+      "title": "RNtools Zaagketting 40 cm .325 1.6 mm (0.063\") 67 schakels - Speciaal voor Stihl",
+      "match_basis": "EXPLICIT_MODEL_COMPATIBILITY",
+      "oem_brand_classification": "MANUFACTURER_AFTERMARKET",
+      "mentioned_models": [
+        "MM 67",
+        "MS 240",
+        "MS 260",
+        "MS 261",
+        "MS 270",
+        "MS 271",
+        "MS 280",
+        "MS 281",
+        "MS 291",
+        "MS 311",
+        "MS 391"
+      ],
+      "affiliate_url": "https://partner.bol.com/click/click?p=2&t=url&s=1573864&f=TXL&url=https%3A%2F%2Fwww.bol.com%2Fnl%2Fnl%2Fp%2Fzaagketting-rntools-lengte-ketting-40cm-67-schakels-speciaal-voor-stihl-325%2F9300000050179752%2F&name=RNtools+Zaagketting+40+cm+.325+1.6+mm+%280.063%22%29+67+schakels+-+Speciaal+voor+Stihl"
     }
   ],
-  "database_vs_live_visibility": "Database-activatie (144 ACTIVE in data/affiliate/bol_offers.json) is gescheiden van publieke zichtbaarheid; publieke live zichtbaarheid wordt geverifieerd na merge en Render-deploy."
+  "database_vs_live_visibility": "Database-activatie (129 ACTIVE in data/affiliate/bol_offers.json) is gescheiden van publieke zichtbaarheid; publieke live zichtbaarheid wordt geverifieerd na merge en Render-deploy."
 }

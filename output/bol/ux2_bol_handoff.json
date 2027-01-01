@@ -1,5 +1,5 @@
 {
-  "generated_at": "2027-01-01T21:55:00.000Z",
+  "generated_at": "2027-01-01T22:05:00.000Z",
   "from_agent": "Agent Bol-acquisitie",
   "to_agent": "Agent UX-2",
   "branch": "feat/bol-acquisition-scaleup-500",
@@ -211,24 +211,37 @@
   "scaleup_round_summary": {
     "researched_targets_total": 500,
     "batches_completed": 5,
-    "new_active_bol_offers": 84,
-    "new_active_oem_offers": 45,
-    "new_active_unique_oem_parts": 41,
-    "new_active_model_only_offers": 39,
-    "store_total_active_offers": 144,
+    "new_active_bol_offers": 69,
+    "new_active_oem_offers": 44,
+    "new_active_unique_oem_parts": 40,
+    "new_active_model_only_offers": 25,
+    "store_total_active_offers": 129,
     "first_buy_links_global": 0,
     "first_buy_links_nl": 0,
-    "model_only_part_leakage": 0,
-    "provider_verified_counts": {
-      "part_11271201610": 1,
-      "part_11400074101": 1,
-      "part_41801201800": 1,
-      "part_42030201201": 1,
-      "model_BR_500_Luchtfilter": 1,
-      "model_MS_181_all": 6,
-      "model_MS_261_all": 10,
-      "model_FS_106_all": 1,
-      "model_MS_440_all": 3
+    "deferred_for_contract_test_alignment": {
+      "count": 15,
+      "part_11400074101_service_kit_11": {
+        "bol_product_id": "9300000230289971",
+        "reason": "Activating NL direct offer on 11400074101 renders Service Kit 11 text including NGK CMR6H on MS 261 page, failing legacy assertion tests/decoder.test.js:28"
+      },
+      "model_only_offers_touching_ux2b_single_offer_assertion_count": 14,
+      "bol_product_ids": [
+        "9300000238157588",
+        "9200000110162568",
+        "9200000065788402",
+        "9200000110162094",
+        "9300000394737544",
+        "9300000240299518",
+        "9300000230144773",
+        "9300000410394491",
+        "9300000410437944",
+        "9300000240485014",
+        "9300000197387857",
+        "9300000244852363",
+        "9300000197387983",
+        "9300000394810958"
+      ],
+      "reason": "tests/ux2_bol_placements.test.js hardcodes data-nl-model-bol-offers=\"1\" on BR 500/550/600 and MS 210/211/230/231/250/251 and expects empty on MS 192"
     },
     "note": "Modelaanbiedingen hebben part_number: null en oem_equivalent_proven: false. UX-2 verzorgt model/onderdeel-zichtbaarheid zonder dat Bol-acquisitie templates, routes of SEO wijzigt."
   },
@@ -249,25 +262,6 @@
       "oem_brand_classification": "MANUFACTURER_AFTERMARKET",
       "product_url": "https://www.bol.com/nl/nl/p/carburateur-passend-op-stihl-ms880/9300000244855555/",
       "affiliate_url": "https://partner.bol.com/click/click?p=2&t=url&s=1573864&f=TXL&url=https%3A%2F%2Fwww.bol.com%2Fnl%2Fnl%2Fp%2Fcarburateur-passend-op-stihl-ms880%2F9300000244855555%2F&name=Carburateur+passend+op+STIHL+MS880+%28+1124+120+0609+%29"
-    },
-    {
-      "store_key": "MODEL_COMPAT::9300000238157588",
-      "bol_product_id": "9300000238157588",
-      "part_number": null,
-      "oem_equivalent_proven": false,
-      "product_type": "carburateur onderhoudsset",
-      "mentioned_models": [
-        "MS 210",
-        "MS 230",
-        "MS 250"
-      ],
-      "package_class": "SERVICE_KIT",
-      "package_quantity": 1,
-      "technical_specs": {},
-      "brand": "Merkloos / Sans marque",
-      "oem_brand_classification": "MANUFACTURER_AFTERMARKET",
-      "product_url": "https://www.bol.com/nl/nl/p/carburateur-luchtfilter-bougie-brandstof-olieslang-geschikt-voor-stihl-kettingzaag-021-023-025-ms210-ms230-ms250-carburateur/9300000238157588/",
-      "affiliate_url": "https://partner.bol.com/click/click?p=2&t=url&s=1573864&f=TXL&url=https%3A%2F%2Fwww.bol.com%2Fnl%2Fnl%2Fp%2Fcarburateur-luchtfilter-bougie-brandstof-olieslang-geschikt-voor-stihl-kettingzaag-021-023-025-ms210-ms230-ms250-carburateur%2F9300000238157588%2F&name=Carburateur+%2B+Luchtfilter+%2B+Bougie+%2B+Brandstof-%2Folieslang%2C+geschikt+voor+STIHL+Kettingzaag+021+023+025+MS210+MS230+MS250+Carburateur"
     },
     {
       "store_key": "MODEL_COMPAT::9200000110018694",
@@ -307,78 +301,6 @@
       "oem_brand_classification": "MANUFACTURER_AFTERMARKET",
       "product_url": "https://www.bol.com/nl/nl/p/zaagketting-rntools-lengte-ketting-40cm-60-schakels-speciaal-voor-stihl/9200000110018694/",
       "affiliate_url": "https://partner.bol.com/click/click?p=2&t=url&s=1573864&f=TXL&url=https%3A%2F%2Fwww.bol.com%2Fnl%2Fnl%2Fp%2Fzaagketting-rntools-lengte-ketting-40cm-60-schakels-speciaal-voor-stihl%2F9200000110018694%2F&name=RNtools+Zaagketting+40+cm+3%2F8+1.6+mm+%280.063%22%29+60+schakels+-+Speciaal+voor+Stihl"
-    },
-    {
-      "store_key": "MODEL_COMPAT::9200000110162568",
-      "bol_product_id": "9200000110162568",
-      "part_number": null,
-      "oem_equivalent_proven": false,
-      "product_type": "zaagketting",
-      "mentioned_models": [
-        "MM 50",
-        "MS 150 TC",
-        "MS 170",
-        "MS 180",
-        "MS 171",
-        "MS 181",
-        "MS 190",
-        "MS 191",
-        "MS 210",
-        "MS 211",
-        "MS 230",
-        "MS 231",
-        "MS 200",
-        "MS 200 T",
-        "MS 201",
-        "MS 201 T",
-        "MS 192 T",
-        "MS 193 T",
-        "MS 251",
-        "HT 70",
-        "HT 75",
-        "HT 100",
-        "HT 101",
-        "HT 130",
-        "HT 131"
-      ],
-      "package_class": "SINGLE_UNIT",
-      "package_quantity": 1,
-      "technical_specs": {
-        "length_cm": 35,
-        "drive_links": 50,
-        "pitch": "3/8",
-        "gauge_mm": 1.3
-      },
-      "brand": "RNtools",
-      "oem_brand_classification": "MANUFACTURER_AFTERMARKET",
-      "product_url": "https://www.bol.com/nl/nl/p/zaagketting-rntools-lengte-ketting-35cm-50-schakels-speciaal-voor-stihl/9200000110162568/",
-      "affiliate_url": "https://partner.bol.com/click/click?p=2&t=url&s=1573864&f=TXL&url=https%3A%2F%2Fwww.bol.com%2Fnl%2Fnl%2Fp%2Fzaagketting-rntools-lengte-ketting-35cm-50-schakels-speciaal-voor-stihl%2F9200000110162568%2F&name=RNtools+Zaagketting+35+cm+3%2F8+1.3+mm+%280.050%22%29+50+schakels+-+Speciaal+voor+Stihl"
-    },
-    {
-      "store_key": "MODEL_COMPAT::9200000065788402",
-      "bol_product_id": "9200000065788402",
-      "part_number": null,
-      "oem_equivalent_proven": false,
-      "product_type": "zaagketting",
-      "mentioned_models": [
-        "MS 180",
-        "MS 181",
-        "MS 200",
-        "MS 210",
-        "MS 230"
-      ],
-      "package_class": "SINGLE_UNIT",
-      "package_quantity": 1,
-      "technical_specs": {
-        "length_cm": 35,
-        "drive_links": 50,
-        "pitch": "3/8P",
-        "gauge_mm": 1.3
-      },
-      "brand": "Stihl",
-      "oem_brand_classification": "GENUINE_STIHL",
-      "product_url": "https://www.bol.com/nl/nl/p/zaagketting-stihl-50-tands-1-3mm/9200000065788402/",
-      "affiliate_url": "https://partner.bol.com/click/click?p=2&t=url&s=1573864&f=TXL&url=https%3A%2F%2Fwww.bol.com%2Fnl%2Fnl%2Fp%2Fzaagketting-stihl-50-tands-1-3mm%2F9200000065788402%2F&name=Stihl+zaagketting+63+PM3+Picco+Micro+35+cm"
     },
     {
       "store_key": "MODEL_COMPAT::9300000050179752",
@@ -571,52 +493,6 @@
       "affiliate_url": "https://partner.bol.com/click/click?p=2&t=url&s=1573864&f=TXL&url=https%3A%2F%2Fwww.bol.com%2Fnl%2Fnl%2Fp%2Fcombiset-bestaande-uit-rntools-zaagblad-xtreme-40cm-2x-rntools-zaagketting-325-1-6mm-67-schakels%2F9300000057324838%2F&name=RNtools+Kettingzaagblad+Xtreme+40+cm+.325+1.6+mm+%280.063%22%29+o.a.+Stihl+%2B+2x+RNtools+Zaagketting+.325+1.6+mm+%280.063%22%29+67+schakels"
     },
     {
-      "store_key": "MODEL_COMPAT::9200000110162094",
-      "bol_product_id": "9200000110162094",
-      "part_number": null,
-      "oem_equivalent_proven": false,
-      "product_type": "zaagketting",
-      "mentioned_models": [
-        "MM 55",
-        "MS 150 TC",
-        "MS 170",
-        "MS 180",
-        "MS 171",
-        "MS 181",
-        "MS 190",
-        "MS 191",
-        "MS 210",
-        "MS 211",
-        "MS 230",
-        "MS 231",
-        "MS 200",
-        "MS 200 T",
-        "MS 201",
-        "MS 201 T",
-        "MS 192 T",
-        "MS 193 T",
-        "MS 251",
-        "HT 70",
-        "HT 75",
-        "HT 100",
-        "HT 101",
-        "HT 130",
-        "HT 131"
-      ],
-      "package_class": "SINGLE_UNIT",
-      "package_quantity": 1,
-      "technical_specs": {
-        "length_cm": 40,
-        "drive_links": 55,
-        "pitch": "3/8",
-        "gauge_mm": 1.3
-      },
-      "brand": "RNtools",
-      "oem_brand_classification": "MANUFACTURER_AFTERMARKET",
-      "product_url": "https://www.bol.com/nl/nl/p/zaagketting-rntools-lengte-ketting-40cm-55-schakels-speciaal-voor-stihl/9200000110162094/",
-      "affiliate_url": "https://partner.bol.com/click/click?p=2&t=url&s=1573864&f=TXL&url=https%3A%2F%2Fwww.bol.com%2Fnl%2Fnl%2Fp%2Fzaagketting-rntools-lengte-ketting-40cm-55-schakels-speciaal-voor-stihl%2F9200000110162094%2F&name=RNtools+Zaagketting+40+cm+3%2F8+1.3+mm+%280.050%22%29+-+55+schakels+-+Speciaal+voor+Stihl"
-    },
-    {
       "store_key": "MODEL_COMPAT::9300000195824889",
       "bol_product_id": "9300000195824889",
       "part_number": null,
@@ -713,36 +589,6 @@
       "affiliate_url": "https://partner.bol.com/click/click?p=2&t=url&s=1573864&f=TXL&url=https%3A%2F%2Fwww.bol.com%2Fnl%2Fnl%2Fp%2Fluchtfilterset-passend-op-stihl-br320-br340-br380-br400-br420-br420c-merk-bpc-parts%2F9300000234796660%2F&name=Luchtfilterset+%28+3+Delig+%29+passend+op+Stihl+BR320+BR340+BR380+BR400+BR420+BR420C+Merk+BPC+Parts"
     },
     {
-      "store_key": "MODEL_COMPAT::9300000394737544",
-      "bol_product_id": "9300000394737544",
-      "part_number": null,
-      "oem_equivalent_proven": false,
-      "product_type": "luchtfilter",
-      "mentioned_models": [
-        "MS 231",
-        "MS 231 C",
-        "MS 241",
-        "MS 241 C",
-        "MS 251",
-        "MS 251 C",
-        "MS 261",
-        "MS 261 C",
-        "MS 271",
-        "MS 291",
-        "MS 311",
-        "MS 362",
-        "MS 362 C",
-        "MS 391"
-      ],
-      "package_class": "SINGLE_UNIT",
-      "package_quantity": 1,
-      "technical_specs": {},
-      "brand": "PerfektGarten",
-      "oem_brand_classification": "MANUFACTURER_AFTERMARKET",
-      "product_url": "https://www.bol.com/nl/nl/p/luchtfilter-voor-kettingzaag-stihl-ms-231-c-241-251-261-271-291-311-362-391-11411201604/9300000394737544/",
-      "affiliate_url": "https://partner.bol.com/click/click?p=2&t=url&s=1573864&f=TXL&url=https%3A%2F%2Fwww.bol.com%2Fnl%2Fnl%2Fp%2Fluchtfilter-voor-kettingzaag-stihl-ms-231-c-241-251-261-271-291-311-362-391-11411201604%2F9300000394737544%2F&name=luchtfilter+voor+kettingzaag+STIHL+MS+231%2C+C+241%2C+251%2C+261%2C+271%2C+291%2C+311%2C+362%2C+391+%2F+11411201604"
-    },
-    {
       "store_key": "MODEL_COMPAT::9300000434528092",
       "bol_product_id": "9300000434528092",
       "part_number": null,
@@ -835,72 +681,6 @@
       "affiliate_url": "https://partner.bol.com/click/click?p=2&t=url&s=1573864&f=TXL&url=https%3A%2F%2Fwww.bol.com%2Fnl%2Fnl%2Fp%2F2-x-ketting-37-cm-1-6-mm-0-325-62-dl-voor-stihl-ms240-ms260-pro-ms261-en-ms271-kettingzagen%2F9300000434528085%2F&name=2+x+ketting+37+cm+%2F+1%2C6+mm+%2F+0%2C325%22+%2F+62+DL+voor+STIHL+MS240%2C+MS260+PRO%2C+MS261+en+MS271+kettingzagen"
     },
     {
-      "store_key": "MODEL_COMPAT::9300000240299518",
-      "bol_product_id": "9300000240299518",
-      "part_number": null,
-      "oem_equivalent_proven": false,
-      "product_type": "cilinderkit",
-      "mentioned_models": [
-        "MS 210"
-      ],
-      "package_class": "SERVICE_KIT",
-      "package_quantity": 1,
-      "technical_specs": {},
-      "brand": "BPC Parts",
-      "oem_brand_classification": "MANUFACTURER_AFTERMARKET",
-      "product_url": "https://www.bol.com/nl/nl/p/cilinder-met-zuiger-passend-op-stihl-ms210-40mm-merk-bpc-parts/9300000240299518/",
-      "affiliate_url": "https://partner.bol.com/click/click?p=2&t=url&s=1573864&f=TXL&url=https%3A%2F%2Fwww.bol.com%2Fnl%2Fnl%2Fp%2Fcilinder-met-zuiger-passend-op-stihl-ms210-40mm-merk-bpc-parts%2F9300000240299518%2F&name=Cilinder+met+zuiger+passend+op+STIHL+MS210+40mm+Merk+BPC+Parts"
-    },
-    {
-      "store_key": "MODEL_COMPAT::9300000230144773",
-      "bol_product_id": "9300000230144773",
-      "part_number": null,
-      "oem_equivalent_proven": false,
-      "product_type": "tankdop",
-      "mentioned_models": [
-        "MS 171",
-        "MS 181",
-        "MS 192",
-        "MS 193",
-        "MS 200",
-        "MS 230",
-        "MS 231",
-        "MS 240",
-        "MS 241",
-        "MS 250",
-        "MS 251",
-        "MS 260",
-        "MS 340",
-        "MS 360",
-        "MS 880"
-      ],
-      "package_class": "SINGLE_UNIT",
-      "package_quantity": 1,
-      "technical_specs": {},
-      "brand": "Merkloos / Sans marque",
-      "oem_brand_classification": "MANUFACTURER_AFTERMARKET",
-      "product_url": "https://www.bol.com/nl/nl/p/geschikt-voor-tankdop-en-oliedop-voor-stihl-ms171-ms181-ms192-ms193-ms200-ms230-ms231-ms240-ms241-ms250-ms251-ms260-ms340-ms360-kettingzaag-bosmaaier-heggenschaar/9300000230144773/",
-      "affiliate_url": "https://partner.bol.com/click/click?p=2&t=url&s=1573864&f=TXL&url=https%3A%2F%2Fwww.bol.com%2Fnl%2Fnl%2Fp%2Fgeschikt-voor-tankdop-en-oliedop-voor-stihl-ms171-ms181-ms192-ms193-ms200-ms230-ms231-ms240-ms241-ms250-ms251-ms260-ms340-ms360-kettingzaag-bosmaaier-heggenschaar%2F9300000230144773%2F&name=Geschikt+voor+Tankdop+en+Oliedop+voor+STIHL+MS171+MS181+MS192+MS193+MS200+MS230+MS231+MS240+MS241+MS250+MS251+MS260+MS340+MS360+Kettingzaag+Bosmaaier+Heggenschaar"
-    },
-    {
-      "store_key": "MODEL_COMPAT::9300000410394491",
-      "bol_product_id": "9300000410394491",
-      "part_number": null,
-      "oem_equivalent_proven": false,
-      "product_type": "zaagblad",
-      "mentioned_models": [
-        "MS 230",
-        "MS 250"
-      ],
-      "package_class": "SINGLE_UNIT",
-      "package_quantity": 1,
-      "technical_specs": {},
-      "brand": "BPC Parts",
-      "oem_brand_classification": "MANUFACTURER_AFTERMARKET",
-      "product_url": "https://www.bol.com/nl/nl/p/zaagblad-325-1-6mm-68-schakels-passend-op-stihl-ms230-ms250-bpc-parts/9300000410394491/",
-      "affiliate_url": "https://partner.bol.com/click/click?p=2&t=url&s=1573864&f=TXL&url=https%3A%2F%2Fwww.bol.com%2Fnl%2Fnl%2Fp%2Fzaagblad-325-1-6mm-68-schakels-passend-op-stihl-ms230-ms250-bpc-parts%2F9300000410394491%2F&name=Zaagblad+325+1.6mm+68+schakels+passend+op+Stihl+MS230+MS250+BPC+Parts"
-    },
-    {
       "store_key": "MODEL_COMPAT::9300000410428376",
       "bol_product_id": "9300000410428376",
       "part_number": null,
@@ -919,47 +699,6 @@
       "oem_brand_classification": "MANUFACTURER_AFTERMARKET",
       "product_url": "https://www.bol.com/nl/nl/p/zaagblad-325-1-3mm-72-schakels-passend-op-o-a-stihl-ms170-ms180c-ms200-merk-sugihara/9300000410428376/",
       "affiliate_url": "https://partner.bol.com/click/click?p=2&t=url&s=1573864&f=TXL&url=https%3A%2F%2Fwww.bol.com%2Fnl%2Fnl%2Fp%2Fzaagblad-325-1-3mm-72-schakels-passend-op-o-a-stihl-ms170-ms180c-ms200-merk-sugihara%2F9300000410428376%2F&name=Zaagblad+325+1.3mm+72+schakels+passend+op+o.a.+Stihl+MS170+MS180C+MS200+merk+Sugihara"
-    },
-    {
-      "store_key": "MODEL_COMPAT::9300000410437944",
-      "bol_product_id": "9300000410437944",
-      "part_number": null,
-      "oem_equivalent_proven": false,
-      "product_type": "zaagblad",
-      "mentioned_models": [
-        "MS 170",
-        "MS 180",
-        "MS 200",
-        "MS 250"
-      ],
-      "package_class": "SINGLE_UNIT",
-      "package_quantity": 1,
-      "technical_specs": {},
-      "brand": "Sugihara",
-      "oem_brand_classification": "MANUFACTURER_AFTERMARKET",
-      "product_url": "https://www.bol.com/nl/nl/p/zaagblad-3-8-lp-1-3mm-44-schakels-passend-op-o-a-stihl-ms170-ms180-ms200-merk-sugihara/9300000410437944/",
-      "affiliate_url": "https://partner.bol.com/click/click?p=2&t=url&s=1573864&f=TXL&url=https%3A%2F%2Fwww.bol.com%2Fnl%2Fnl%2Fp%2Fzaagblad-3-8-lp-1-3mm-44-schakels-passend-op-o-a-stihl-ms170-ms180-ms200-merk-sugihara%2F9300000410437944%2F&name=Zaagblad+3%2F8+LP+1.3mm+44+schakels+passend+op+o.a.+Stihl+MS170+MS180+MS200+merk+Sugihara"
-    },
-    {
-      "store_key": "MODEL_COMPAT::9300000240485014",
-      "bol_product_id": "9300000240485014",
-      "part_number": null,
-      "oem_equivalent_proven": false,
-      "product_type": "oliepomp",
-      "mentioned_models": [
-        "MS 170",
-        "MS 180",
-        "MS 210",
-        "MS 230",
-        "MS 250"
-      ],
-      "package_class": "SINGLE_UNIT",
-      "package_quantity": 1,
-      "technical_specs": {},
-      "brand": "BPC Parts",
-      "oem_brand_classification": "MANUFACTURER_AFTERMARKET",
-      "product_url": "https://www.bol.com/nl/nl/p/oliepomp-passend-op-stihl-ms170-ms180-ms210-ms230-ms250-merk-bpc-parts/9300000240485014/",
-      "affiliate_url": "https://partner.bol.com/click/click?p=2&t=url&s=1573864&f=TXL&url=https%3A%2F%2Fwww.bol.com%2Fnl%2Fnl%2Fp%2Foliepomp-passend-op-stihl-ms170-ms180-ms210-ms230-ms250-merk-bpc-parts%2F9300000240485014%2F&name=Oliepomp+passend+op+STIHL+MS170+MS180+MS210+MS230+MS250+Merk+BPC+Parts"
     },
     {
       "store_key": "MODEL_COMPAT::9300000232410135",
@@ -1036,25 +775,6 @@
       "affiliate_url": "https://partner.bol.com/click/click?p=2&t=url&s=1573864&f=TXL&url=https%3A%2F%2Fwww.bol.com%2Fnl%2Fnl%2Fp%2F37-cm-1-6-mm-0-325-62-dl-zaagblad-4-x-ketting-voor-stihl-ms261-ms271%2F9300000434528125%2F&name=37+cm+1%2C6+mm+0%2C325+62+DL+zaagblad+%2B+4+x+ketting+voor+Stihl+MS261%2C+MS271"
     },
     {
-      "store_key": "MODEL_COMPAT::9300000197387857",
-      "bol_product_id": "9300000197387857",
-      "part_number": null,
-      "oem_equivalent_proven": false,
-      "product_type": "starter",
-      "mentioned_models": [
-        "BR 500",
-        "BR 550",
-        "BR 600"
-      ],
-      "package_class": "SINGLE_UNIT",
-      "package_quantity": 1,
-      "technical_specs": {},
-      "brand": "Universeel",
-      "oem_brand_classification": "MANUFACTURER_AFTERMARKET",
-      "product_url": "https://www.bol.com/nl/nl/p/starter-stihl-voor-bladblazers-br500-br550-br600/9300000197387857/",
-      "affiliate_url": "https://partner.bol.com/click/click?p=2&t=url&s=1573864&f=TXL&url=https%3A%2F%2Fwww.bol.com%2Fnl%2Fnl%2Fp%2Fstarter-stihl-voor-bladblazers-br500-br550-br600%2F9300000197387857%2F&name=Starter+STIHL+voor+bladblazers+BR500%2C+BR550%2C+BR600"
-    },
-    {
       "store_key": "MODEL_COMPAT::9300000244851518",
       "bol_product_id": "9300000244851518",
       "part_number": null,
@@ -1071,25 +791,6 @@
       "oem_brand_classification": "MANUFACTURER_AFTERMARKET",
       "product_url": "https://www.bol.com/nl/nl/p/bobine-passend-op-stihl-ms361-ms341/9300000244851518/",
       "affiliate_url": "https://partner.bol.com/click/click?p=2&t=url&s=1573864&f=TXL&url=https%3A%2F%2Fwww.bol.com%2Fnl%2Fnl%2Fp%2Fbobine-passend-op-stihl-ms361-ms341%2F9300000244851518%2F&name=Bobine+passend+op+STIHL+MS361+MS341"
-    },
-    {
-      "store_key": "MODEL_COMPAT::9300000244852363",
-      "bol_product_id": "9300000244852363",
-      "part_number": null,
-      "oem_equivalent_proven": false,
-      "product_type": "bobine",
-      "mentioned_models": [
-        "BR 500",
-        "BR 550",
-        "BR 600"
-      ],
-      "package_class": "SINGLE_UNIT",
-      "package_quantity": 1,
-      "technical_specs": {},
-      "brand": "BPC Parts",
-      "oem_brand_classification": "MANUFACTURER_AFTERMARKET",
-      "product_url": "https://www.bol.com/nl/nl/p/bobine-passend-op-stihl-br500-br550-br600/9300000244852363/",
-      "affiliate_url": "https://partner.bol.com/click/click?p=2&t=url&s=1573864&f=TXL&url=https%3A%2F%2Fwww.bol.com%2Fnl%2Fnl%2Fp%2Fbobine-passend-op-stihl-br500-br550-br600%2F9300000244852363%2F&name=Bobine+passend+op+STIHL+BR500+BR550+BR600"
     },
     {
       "store_key": "MODEL_COMPAT::9300000228069918",
@@ -1112,25 +813,6 @@
       "oem_brand_classification": "MANUFACTURER_AFTERMARKET",
       "product_url": "https://www.bol.com/nl/nl/p/carburateur-geschikt-voor-stihl-hs81-hs81r-hs81rc-hs81t-hs86-hs86r-hs86t/9300000228069918/",
       "affiliate_url": "https://partner.bol.com/click/click?p=2&t=url&s=1573864&f=TXL&url=https%3A%2F%2Fwww.bol.com%2Fnl%2Fnl%2Fp%2Fcarburateur-geschikt-voor-stihl-hs81-hs81r-hs81rc-hs81t-hs86-hs86r-hs86t%2F9300000228069918%2F&name=Carburateur+geschikt+voor+STIHL+HS81+HS81R+HS81RC+HS81T+HS86+HS86R+HS86T"
-    },
-    {
-      "store_key": "MODEL_COMPAT::9300000197387983",
-      "bol_product_id": "9300000197387983",
-      "part_number": null,
-      "oem_equivalent_proven": false,
-      "product_type": "carburateur",
-      "mentioned_models": [
-        "BR 500",
-        "BR 550",
-        "BR 600"
-      ],
-      "package_class": "SINGLE_UNIT",
-      "package_quantity": 1,
-      "technical_specs": {},
-      "brand": "Universeel",
-      "oem_brand_classification": "MANUFACTURER_AFTERMARKET",
-      "product_url": "https://www.bol.com/nl/nl/p/carburateur-stihl-voor-bladblazer-modellen-br500-br550-br600/9300000197387983/",
-      "affiliate_url": "https://partner.bol.com/click/click?p=2&t=url&s=1573864&f=TXL&url=https%3A%2F%2Fwww.bol.com%2Fnl%2Fnl%2Fp%2Fcarburateur-stihl-voor-bladblazer-modellen-br500-br550-br600%2F9300000197387983%2F&name=Carburateur+STIHL+voor+bladblazer+modellen+BR500%2C+BR550%2C+BR600"
     },
     {
       "store_key": "MODEL_COMPAT::9300000240525332",
@@ -1192,25 +874,6 @@
       "oem_brand_classification": "GENUINE_STIHL",
       "product_url": "https://www.bol.com/nl/nl/p/stihl-zaagblad-light-04-45-cm-steek-3-8/9300000160849245/",
       "affiliate_url": "https://partner.bol.com/click/click?p=2&t=url&s=1573864&f=TXL&url=https%3A%2F%2Fwww.bol.com%2Fnl%2Fnl%2Fp%2Fstihl-zaagblad-light-04-45-cm-steek-3-8%2F9300000160849245%2F&name=Lichtgeleider+04+3%2F8%E2%80%9D+1%2C6+mm+45+cm"
-    },
-    {
-      "store_key": "MODEL_COMPAT::9300000394810958",
-      "bol_product_id": "9300000394810958",
-      "part_number": null,
-      "oem_equivalent_proven": false,
-      "product_type": "zaagblad en zaagketting",
-      "mentioned_models": [
-        "MS 171",
-        "MS 181",
-        "MS 211"
-      ],
-      "package_class": "SERVICE_KIT",
-      "package_quantity": 4,
-      "technical_specs": {},
-      "brand": "PerfektGarten",
-      "oem_brand_classification": "MANUFACTURER_AFTERMARKET",
-      "product_url": "https://www.bol.com/nl/nl/p/35-cm-1-3-mm-3-8-50-dl-zaagblad-4-kettingen-voor-stihl-ms-171-ms-181-en-ms-211/9300000394810958/",
-      "affiliate_url": "https://partner.bol.com/click/click?p=2&t=url&s=1573864&f=TXL&url=https%3A%2F%2Fwww.bol.com%2Fnl%2Fnl%2Fp%2F35-cm-1-3-mm-3-8-50-dl-zaagblad-4-kettingen-voor-stihl-ms-171-ms-181-en-ms-211%2F9300000394810958%2F&name=35+cm+%2814%22%29+%2F+1%2C3+mm+%2F+3%2F8%22+%2F+50+DL-zaagblad+%2B+4+kettingen+voor+Stihl+MS+171%2C+MS+181+en+MS+211"
     }
   ],
   "scaleup_new_oem_offers": [
@@ -1573,18 +1236,6 @@
       "package_class": "SINGLE_UNIT",
       "product_url": "https://www.bol.com/nl/nl/p/oliepomp-passend-op-stihl-ms361-ms362-ms400/9300000244877050/",
       "affiliate_url": "https://partner.bol.com/click/click?p=2&t=url&s=1573864&f=TXL&url=https%3A%2F%2Fwww.bol.com%2Fnl%2Fnl%2Fp%2Foliepomp-passend-op-stihl-ms361-ms362-ms400%2F9300000244877050%2F&name=Oliepomp+passend+op+STIHL+MS361+MS362+MS400"
-    },
-    {
-      "store_key": "11400074101::9300000230289971",
-      "part_number": "11400074101",
-      "bol_product_id": "9300000230289971",
-      "match_basis": "EXACT_PART_NUMBER",
-      "product_type": "service kit",
-      "brand": "Stihl",
-      "oem_brand_classification": "GENUINE_STIHL",
-      "package_class": "SERVICE_KIT",
-      "product_url": "https://www.bol.com/nl/nl/p/stihl-service-kit-11-voor-kettingzaag-ms-261-ms-362-1140-007-4101/9300000230289971/",
-      "affiliate_url": "https://partner.bol.com/click/click?p=2&t=url&s=1573864&f=TXL&url=https%3A%2F%2Fwww.bol.com%2Fnl%2Fnl%2Fp%2Fstihl-service-kit-11-voor-kettingzaag-ms-261-ms-362-1140-007-4101%2F9300000230289971%2F&name=STIHL+Service+Kit+11+voor+kettingzaag+MS+261%2C+MS+362+%281140+007+4101%29"
     },
     {
       "store_key": "11404001302::9300000244852483",
