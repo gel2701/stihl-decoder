@@ -53,6 +53,84 @@ function extractChainSpecs(text = '') {
   return { driveLinks, pitch, gauge };
 }
 
+const DUTCH_MONTHS = Object.freeze({
+  januari: 0,
+  februari: 1,
+  maart: 2,
+  april: 3,
+  mei: 4,
+  juni: 5,
+  juli: 6,
+  augustus: 7,
+  september: 8,
+  oktober: 9,
+  november: 10,
+  december: 11
+});
+
+/**
+ * Evaluates whether shipping_evidence_nl contains an explicit Dutch delivery
+ * promise date (e.g. "Uiterlijk 10 december in huis") that is already expired
+ * relative to the fetch/observation date.
+ *
+ * Keeps fetch timestamp (observed_at) and source content currency separate:
+ * a recent observed_at or last_shipping_verified_nl never makes an expired
+ * delivery promise count as fresh verification.
+ */
+export function assessShippingEvidenceFreshness(shippingEvidenceText = '', referenceIso = null) {
+  const text = String(shippingEvidenceText || '').trim();
+  const refMs = referenceIso ? Date.parse(String(referenceIso)) : NaN;
+  if (!text || Number.isNaN(refMs)) {
+    return {
+      sourceContentFresh: true,
+      deliveryPromiseDate: null,
+      staleReason: null
+    };
+  }
+
+  const match = text.match(/\b(?:uiterlijk|voor|tot)\s+(\d{1,2})\s+(januari|februari|maart|april|mei|juni|juli|augustus|september|oktober|november|december)\b/i);
+  if (!match) {
+    return {
+      sourceContentFresh: true,
+      deliveryPromiseDate: null,
+      staleReason: null
+    };
+  }
+
+  const day = Number(match[1]);
+  const monthIdx = DUTCH_MONTHS[match[2].toLowerCase()];
+  const refDate = new Date(refMs);
+  const refYear = refDate.getUTCFullYear();
+  const refDayStartMs = Date.UTC(refYear, refDate.getUTCMonth(), refDate.getUTCDate());
+
+  // Resolve the nearest calendar year for the month/day (handles Dec/Jan wraparound)
+  let bestCandidateMs = null;
+  let bestAbsDiff = Infinity;
+  for (const yearOffset of [-1, 0, 1]) {
+    const candidateMs = Date.UTC(refYear + yearOffset, monthIdx, day);
+    const absDiff = Math.abs(candidateMs - refDayStartMs);
+    if (absDiff < bestAbsDiff) {
+      bestAbsDiff = absDiff;
+      bestCandidateMs = candidateMs;
+    }
+  }
+
+  const promiseIsoDate = new Date(bestCandidateMs).toISOString().slice(0, 10);
+  if (bestCandidateMs < refDayStartMs) {
+    return {
+      sourceContentFresh: false,
+      deliveryPromiseDate: promiseIsoDate,
+      staleReason: `STALE_BOL_DELIVERY_PROMISE_DATE:${promiseIsoDate}`
+    };
+  }
+
+  return {
+    sourceContentFresh: true,
+    deliveryPromiseDate: promiseIsoDate,
+    staleReason: null
+  };
+}
+
 /**
  * Evaluates one Bol.com candidate against Gate 1 + Gate 2 + NL orderability.
  * Pure & deterministic: never invents dates or availability.
@@ -165,11 +243,23 @@ export function evaluateBolCandidate(candidate = {}, options = {}) {
   // NL orderability must be observed on Bol itself (never borrowed from Amazon/eBay)
   // Temporary unavailability ("Niet leverbaar") is separated from product match
   // and must NOT mark a valid product match as REJECTED.
+  // An observed_at / last_shipping_verified_nl of today does NOT prove source
+  // content currency when shipping_evidence_nl contains an expired delivery date.
+  const freshness = assessShippingEvidenceFreshness(
+    candidate.shipping_evidence_nl || '',
+    candidate.last_shipping_verified_nl || observedAt
+  );
+  const shippingEvidenceStale = candidate.ships_to_nl === true && !freshness.sourceContentFresh;
+  if (shippingEvidenceStale && freshness.staleReason) {
+    missingEvidence.push(freshness.staleReason);
+  }
+
   const nlOrderable = candidate.ships_to_nl === true
+    && !shippingEvidenceStale
     && Boolean(candidate.shipping_evidence_nl && String(candidate.shipping_evidence_nl).trim())
     && Boolean(candidate.last_shipping_verified_nl && !Number.isNaN(Date.parse(String(candidate.last_shipping_verified_nl))));
   const nlUnavailable = candidate.ships_to_nl === false;
-  if (!nlOrderable && !nlUnavailable) {
+  if (!nlOrderable && !nlUnavailable && !shippingEvidenceStale) {
     missingEvidence.push('MISSING_BOL_NL_ORDERABILITY_PROOF');
   }
 
@@ -185,9 +275,12 @@ export function evaluateBolCandidate(candidate = {}, options = {}) {
 
   const pkgInfo = classifyPackagingFromText(title, candidate);
 
+  const identityMissing = missingEvidence.filter(
+    m => m !== 'MISSING_BOL_NL_ORDERABILITY_PROOF' && !m.startsWith('STALE_BOL_DELIVERY_PROMISE_DATE:')
+  );
   const productMatchStatus = rejectionReasons.length > 0
     ? 'CONFLICT'
-    : (missingEvidence.length === 0 ? 'VERIFIED' : 'NEEDS_EVIDENCE');
+    : (identityMissing.length === 0 ? 'VERIFIED' : 'NEEDS_EVIDENCE');
   const availabilityStatus = nlOrderable
     ? 'AVAILABLE'
     : (nlUnavailable ? 'UNAVAILABLE' : 'UNKNOWN');
@@ -229,10 +322,13 @@ export function evaluateBolCandidate(candidate = {}, options = {}) {
     source: candidate.source || 'BOL_PUBLIC_PAGE',
     observed_at: observedAt,
     checked_at: observedAt,
+    source_content_fresh: freshness.sourceContentFresh,
+    delivery_promise_date: freshness.deliveryPromiseDate,
+    shipping_evidence_stale: shippingEvidenceStale,
     ships_to_nl: nlOrderable ? true : (nlUnavailable ? false : null),
     shipping_status: nlOrderable ? 'SHIPS_TO_NL_CONFIRMED' : (nlUnavailable ? 'BOL_NL_UNAVAILABLE' : 'NEEDS_EVIDENCE'),
     shipping_evidence_nl: candidate.shipping_evidence_nl || null,
-    last_shipping_verified_nl: candidate.last_shipping_verified_nl || null,
+    last_shipping_verified_nl: nlOrderable || nlUnavailable ? (candidate.last_shipping_verified_nl || null) : null,
     evidence_reused_from: candidate.evidence_reused_from || null,
     missing_evidence: missingEvidence,
     rejection_reasons: rejectionReasons

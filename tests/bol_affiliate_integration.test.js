@@ -248,3 +248,56 @@ test('BolOfferStore preserves existing ACTIVE offers and supports UNAVAILABLE st
 
   fs.rmSync(tmpDir, { recursive: true, force: true });
 });
+
+test('Recent observed_at never validates expired delivery promise dates as fresh NL verification', () => {
+  const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'bol-stale-test-'));
+  const storePath = path.join(tmpDir, 'bol_offers.json');
+
+  const staleCandidate = evaluateBolCandidate({
+    part_number: '11131958200',
+    product_url: 'https://www.bol.com/nl/nl/p/trekstarter-handvat-passend-op-stihl-4-2mm-elastostart/9300000245547390/',
+    title: 'Trekstarter handvat passend op STIHL 4,2mm Elastostart ( 1113 195 8200 )',
+    brand: 'BPC Parts',
+    ships_to_nl: true,
+    shipping_evidence_nl: 'Bol.com NL productpagina (google:browse): Uiterlijk 10 december in huis, Verkoop door bpc-autoparts.nl, knop In winkelwagen, EUR 27,50',
+    last_shipping_verified_nl: '2027-01-01T00:25:55.000Z',
+    observed_at: '2027-01-01T00:25:55.000Z'
+  });
+
+  assert.equal(staleCandidate.source_content_fresh, false);
+  assert.equal(staleCandidate.shipping_evidence_stale, true);
+  assert.equal(staleCandidate.delivery_promise_date, '2026-12-10');
+  assert.equal(staleCandidate.availability_status, 'UNKNOWN');
+  assert.equal(staleCandidate.status, BOL_STATUSES.NEEDS_EVIDENCE);
+  assert.equal(staleCandidate.product_match_status, 'VERIFIED');
+  assert.equal(staleCandidate.last_shipping_verified_nl, null);
+  assert.ok(staleCandidate.missing_evidence.includes('STALE_BOL_DELIVERY_PROMISE_DATE:2026-12-10'));
+
+  // Downgrades a previously stored stale ACTIVE offer and hides its buy button
+  const prevActive = { ...staleCandidate, status: 'ACTIVE', availability_status: 'AVAILABLE', ships_to_nl: true };
+  saveBolOfferStore({ ...createEmptyBolOfferStore(), offers: [prevActive] }, storePath);
+  const loaded = loadBolOfferStore(storePath);
+  const repaired = mergeBolOffersIntoStore(loaded, [staleCandidate], '2027-01-01T01:30:00.000Z');
+  saveBolOfferStore(repaired.store, storePath);
+
+  const provider = new BolAffiliateProvider({ storePath });
+  assert.equal(provider.getOffers({ partNumber: '11131958200', market: 'NL' }).length, 0);
+
+  // Future delivery promise on the same observation date remains fresh and ACTIVE
+  const freshCandidate = evaluateBolCandidate({
+    part_number: '41441290900',
+    product_url: 'https://www.bol.com/nl/nl/p/pakking-passend-op-stihl-bg-86/9300000245548051/',
+    title: 'Carburateur pakking passend op STIHL ( 4144 129 0900 )',
+    brand: 'BPC Parts',
+    ships_to_nl: true,
+    shipping_evidence_nl: 'Bol.com NL productpagina (google:browse): Uiterlijk 8 januari in huis, Verkoop door bpc-autoparts.nl, knop In winkelwagen, EUR 9,95',
+    last_shipping_verified_nl: '2027-01-01T00:25:40.000Z',
+    observed_at: '2027-01-01T00:25:40.000Z'
+  });
+  assert.equal(freshCandidate.source_content_fresh, true);
+  assert.equal(freshCandidate.shipping_evidence_stale, false);
+  assert.equal(freshCandidate.delivery_promise_date, '2027-01-08');
+  assert.equal(freshCandidate.status, BOL_STATUSES.ACTIVE);
+
+  fs.rmSync(tmpDir, { recursive: true, force: true });
+});
