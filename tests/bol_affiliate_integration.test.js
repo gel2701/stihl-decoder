@@ -334,3 +334,87 @@ test('mergeBolOffersIntoStore updates NEEDS_EVIDENCE to REJECTED on contradictio
 
   fs.rmSync(tmpDir, { recursive: true, force: true });
 });
+
+test('evaluateBolCandidate activates EXACT_MANUFACTURER_CROSSREF when OEM crossref and manufacturer MPN are verified', () => {
+  const result = evaluateBolCandidate({
+    part_number: '00004007000',
+    bol_product_id: '9300000020234653',
+    product_url: 'https://www.bol.com/nl/nl/p/bougie-ngk-bpmr7a/9300000020234653/',
+    title: 'Bougie NGK BPMR7A',
+    brand: 'NGK',
+    product_type: 'Bougie',
+    manufacturer_mpn: 'BPMR7A',
+    crossref_verified_for_part: true,
+    crossref_evidence_source: 'STIHL 0000 400 7000 -> NGK BPMR7A (parts_catalog.json + detuinmachineshop.nl + keizers.nu)',
+    ships_to_nl: true,
+    shipping_evidence_nl: 'Bol.com NL productpagina: Voor 23:59 uur besteld, donderdag in huis, Verkoop door Vermeulen Tuinmachines, EUR 13,50',
+    last_shipping_verified_nl: '2027-01-01T08:45:00.000Z',
+    observed_at: '2027-01-01T08:45:00.000Z'
+  });
+
+  assert.equal(result.status, BOL_STATUSES.ACTIVE);
+  assert.equal(result.match_basis, 'EXACT_MANUFACTURER_CROSSREF');
+  assert.equal(result.oem_equivalent_proven, true);
+  assert.equal(result.availability_status, 'AVAILABLE');
+});
+
+test('EXPLICIT_MODEL_COMPATIBILITY activates model-only Bol offer without inventing OEM part_number and isolates getActiveOffersForPart vs getActiveOffersForModel', () => {
+  const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'bol-model-compat-'));
+  const diskPath = path.join(tmpDir, 'bol_offers_disk.json');
+
+  const evaluated = evaluateBolCandidate({
+    part_number: null,
+    compatibility_mode: 'EXPLICIT_MODEL_COMPATIBILITY',
+    bol_product_id: '9300000132806446',
+    product_url: 'https://www.bol.com/nl/nl/p/luchtfilter-passend-voor-stihl-br-500-br-550-br-600-bladblazer/9300000132806446/',
+    title: 'Luchtfilter passend voor Stihl BR 500, BR 550, BR 600 bladblazer',
+    description: 'Vervangend luchtfilter geschikt voor Stihl BR 500, BR 550 en BR 600.',
+    brand: 'BoParts',
+    product_type: 'Luchtfilter',
+    ships_to_nl: true,
+    shipping_evidence_nl: 'Bol.com NL productpagina: Binnen 6 dagen in huis, Verkoop door BoParts, EUR 15,50',
+    last_shipping_verified_nl: '2027-01-01T08:50:00.000Z',
+    observed_at: '2027-01-01T08:50:00.000Z'
+  });
+
+  assert.equal(evaluated.status, BOL_STATUSES.ACTIVE);
+  assert.equal(evaluated.match_basis, 'EXPLICIT_MODEL_COMPATIBILITY');
+  assert.equal(evaluated.part_number, null);
+  assert.equal(evaluated.oem_equivalent_proven, false);
+  assert.deepEqual(evaluated.mentioned_models, ['BR 500', 'BR 550', 'BR 600']);
+
+  const merged = mergeBolOffersIntoStore(createEmptyBolOfferStore(), [evaluated], '2027-01-01T08:50:00.000Z');
+  saveBolOfferStore(merged.store, diskPath);
+
+  const provider = new BolAffiliateProvider({ storePath: diskPath });
+  assert.equal(provider.getActiveOffersForPart('42821410300', { market: 'NL' }).length, 0);
+  const modelOffers = provider.getActiveOffersForModel('BR 600', { productType: 'Luchtfilter', market: 'NL' });
+  assert.equal(modelOffers.length, 1);
+  assert.equal(modelOffers[0].bol_product_id, '9300000132806446');
+  assert.equal(modelOffers[0].oem_equivalent_proven, false);
+
+  fs.rmSync(tmpDir, { recursive: true, force: true });
+});
+
+test('evaluateBolCandidate classifies 42821410300 multi-component maintenance kit as SERVICE_KIT and preserves unverified_extra_components', () => {
+  const result = evaluateBolCandidate({
+    part_number: '42821410300',
+    bol_product_id: '9300000228069830',
+    product_url: 'https://www.bol.com/nl/nl/p/luchtfilter-met-bougie-brandstoffilter-passend-voor-stihl-br500-br550-br600-br700-4282-141-0300/9300000228069830/',
+    title: 'Luchtfilter met bougie/brandstoffilter passend voor Stihl BR500 BR550 BR600 BR700 4282-141-0300',
+    brand: 'OEM Aftermarket',
+    product_type: 'Luchtfilter',
+    package_contents: ['1x luchtfilter', '1x bougie', '2x brandstoffilter'],
+    unverified_extra_components: ['bougie', 'brandstoffilter'],
+    ships_to_nl: true,
+    shipping_evidence_nl: 'Bol.com NL productpagina: Binnen 4 dagen in huis, EUR 18,95',
+    last_shipping_verified_nl: '2027-01-01T08:45:00.000Z',
+    observed_at: '2027-01-01T08:45:00.000Z'
+  });
+
+  assert.equal(result.status, BOL_STATUSES.ACTIVE);
+  assert.equal(result.package_class, 'SERVICE_KIT');
+  assert.equal(result.is_kit, true);
+  assert.deepEqual(result.package_contents, ['1x luchtfilter', '1x bougie', '2x brandstoffilter']);
+  assert.deepEqual(result.unverified_extra_components, ['bougie', 'brandstoffilter']);
+});

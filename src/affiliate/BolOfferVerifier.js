@@ -41,6 +41,24 @@ export const BOL_STATUSES = Object.freeze({
 });
 
 const CONFLICTING_MACHINE_BRANDS_RE = /\b(?:nilfisk|karcher|kärcher|bosch|makita|husqvarna|gardena|ryobi|einhell|black\s*&\s*decker|worx)\b/i;
+const MODEL_COMPAT_MODEL_RE = /\b(msa|fsa|fse|hsa|bga|bra|rma|srma|ms|fs|hs|bg|br|ts|km|fc|fr|ht|hl|bt|se|ps|sp|sr|mm|bs|re)\s*-?\s*(\d{2,4})(?:\s*(c-?be|c-?bm|c-?em|c-?m|c-?b|tc|t|c|r|z))?\b/gi;
+const EXPLICIT_COMPAT_PHRASE_RE = /\b(?:geschikt\s+voor|passend\s+(?:op|voor)|compatibel\s+met|suitable\s+for|compatible\s+with|fits|voor\s+stihl)\b/i;
+
+export function extractMentionedStihlModels(text = '') {
+  const s = String(text || '');
+  const found = new Set();
+  for (const m of s.matchAll(MODEL_COMPAT_MODEL_RE)) {
+    const prefix = m[1].toUpperCase();
+    const num = m[2];
+    const suffix = m[3] ? ` ${m[3].toUpperCase().replace(/\s+/g, '')}` : '';
+    found.add(`${prefix} ${num}${suffix}`);
+  }
+  return [...found];
+}
+
+export function hasExplicitModelCompatibilityStatement(text = '') {
+  return EXPLICIT_COMPAT_PHRASE_RE.test(String(text || '')) && /\bstihl\b/i.test(String(text || ''));
+}
 
 function extractChainSpecs(text = '') {
   const s = String(text || '').toLowerCase();
@@ -155,9 +173,17 @@ export function evaluateBolCandidate(candidate = {}, options = {}) {
   const missingEvidence = [];
   const rejectionReasons = [];
 
+  const mentionedParts = extractStihlPartNumbers(combinedText);
+  const mentionedModels = extractMentionedStihlModels(combinedText);
+  const explicitModelCompatStatement = hasExplicitModelCompatibilityStatement(combinedText);
+  const isModelCompatMode = candidate.compatibility_mode === 'EXPLICIT_MODEL_COMPATIBILITY'
+    || (!partNumber && explicitModelCompatStatement && mentionedModels.length > 0);
+
   // --- GATE 1: Technical & Format ---
   if (!partNumber) {
-    rejectionReasons.push('INVALID_STIHL_PART_NUMBER');
+    if (!isModelCompatMode) {
+      rejectionReasons.push('INVALID_STIHL_PART_NUMBER');
+    }
   } else if (catalogPartSet && !catalogPartSet.has(partNumber)) {
     rejectionReasons.push('PART_NUMBER_NOT_IN_CANONICAL_CATALOG');
   }
@@ -210,11 +236,25 @@ export function evaluateBolCandidate(candidate = {}, options = {}) {
     rejectionReasons.push('CONFLICTING_NON_STIHL_BRAND');
   }
 
-  const mentionedParts = extractStihlPartNumbers(combinedText);
   const exactPartMentioned = Boolean(partNumber && mentionedParts.includes(partNumber));
   const provenGtinMatch = Boolean(gtinRaw && candidate.gtin_verified_for_part === true);
+  const mfgMpn = String(candidate.manufacturer_mpn || '').trim();
+  const exactCrossRefMatch = Boolean(
+    partNumber
+    && candidate.crossref_verified_for_part === true
+    && mfgMpn
+    && combinedText.toLowerCase().includes(mfgMpn.toLowerCase())
+    && candidate.crossref_evidence_source
+  );
+  const productType = String(candidate.product_type || '').trim();
+  const explicitModelMatch = Boolean(
+    explicitModelCompatStatement
+    && mentionedModels.length > 0
+    && productType
+    && candidate.product_type_confirmed !== false
+  );
 
-  if (partNumber && mentionedParts.length > 0 && !exactPartMentioned && !provenGtinMatch) {
+  if (partNumber && mentionedParts.length > 0 && !exactPartMentioned && !provenGtinMatch && !exactCrossRefMatch) {
     // Mentions a different 11-digit STIHL part number without our part number
     // (unless explicitly documented as supersession/kit equivalence).
     if (candidate.supersession_verified !== true) {
@@ -222,7 +262,7 @@ export function evaluateBolCandidate(candidate = {}, options = {}) {
     }
   }
 
-  if (!exactPartMentioned && !provenGtinMatch) {
+  if (!exactPartMentioned && !provenGtinMatch && !exactCrossRefMatch && !explicitModelMatch) {
     missingEvidence.push('MISSING_EXACT_PART_NUMBER_OR_GTIN_MATCH');
   }
 
@@ -273,7 +313,11 @@ export function evaluateBolCandidate(candidate = {}, options = {}) {
     ? 'GENUINE_STIHL'
     : (brandClean ? 'MANUFACTURER_AFTERMARKET' : 'UNVERIFIED_AFTERMARKET');
 
-  const pkgInfo = classifyPackagingFromText(title, candidate);
+  const pkgInfo = classifyPackagingFromText(combinedText, candidate);
+  const hasMultiComponentKitPhrasing = /\b(?:met|inclusief|incl\.?)\b[^.]*\b(?:bougie|brandstoffilter|luchtfilter)\b/i.test(combinedText)
+    && ((/\bluchtfilter\b/i.test(combinedText) ? 1 : 0) + (/\bbougie\b/i.test(combinedText) ? 1 : 0) + (/\bbrandstoffilter\b/i.test(combinedText) ? 1 : 0) >= 2);
+  const isKit = Boolean(candidate.is_kit === true || pkgInfo.package_class === 'SERVICE_KIT' || hasMultiComponentKitPhrasing);
+  const resolvedPackageClass = candidate.package_class || (isKit ? 'SERVICE_KIT' : pkgInfo.package_class);
 
   const identityMissing = missingEvidence.filter(
     m => m !== 'MISSING_BOL_NL_ORDERABILITY_PROOF' && !m.startsWith('STALE_BOL_DELIVERY_PROMISE_DATE:')
@@ -296,10 +340,26 @@ export function evaluateBolCandidate(candidate = {}, options = {}) {
     status = BOL_STATUSES.ACTIVE;
   }
 
+  const oemEquivalentProven = Boolean(exactPartMentioned || provenGtinMatch || exactCrossRefMatch);
+  let matchBasis = 'UNRESOLVED';
+  if (exactPartMentioned && provenGtinMatch) {
+    matchBasis = 'EXACT_PART_AND_GTIN';
+  } else if (exactPartMentioned) {
+    matchBasis = 'EXACT_PART_NUMBER';
+  } else if (provenGtinMatch) {
+    matchBasis = 'VERIFIED_GTIN';
+  } else if (exactCrossRefMatch) {
+    matchBasis = 'EXACT_MANUFACTURER_CROSSREF';
+  } else if (explicitModelMatch) {
+    matchBasis = 'EXPLICIT_MODEL_COMPATIBILITY';
+  }
+
   return {
-    part_number: partNumber || candidate.part_number || null,
+    part_number: oemEquivalentProven ? (partNumber || candidate.part_number || null) : null,
+    oem_equivalent_proven: oemEquivalentProven,
     bol_product_id: productCheck.bolProductId || candidate.bol_product_id || null,
     gtin: gtinRaw || null,
+    manufacturer_mpn: mfgMpn || null,
     provider: 'bol',
     marketplace: BOL_MARKETPLACE,
     market: 'NL',
@@ -308,17 +368,25 @@ export function evaluateBolCandidate(candidate = {}, options = {}) {
     availability_status: availabilityStatus,
     unavailability_reason: nlUnavailable ? 'BOL_NL_NOT_ORDERABLE' : null,
     title,
+    product_type: productType || null,
+    mentioned_models: mentionedModels,
+    compatibility_evidence_text: explicitModelMatch ? String(candidate.compatibility_evidence_text || title).trim() : null,
     brand: brandClean || (isGenuineStihl ? 'STIHL' : null),
     oem_brand_classification: oemClassification,
     is_genuine_oem: isGenuineStihl,
-    package_class: pkgInfo.package_class,
+    package_class: resolvedPackageClass,
     package_quantity: pkgInfo.detected_quantity || 1,
     is_multipack: pkgInfo.is_multipack,
+    is_kit: isKit,
+    package_contents: Array.isArray(candidate.package_contents) ? candidate.package_contents : null,
+    unverified_extra_components: Array.isArray(candidate.unverified_extra_components) ? candidate.unverified_extra_components : null,
     product_url: productCheck.productUrl || candidate.product_url || null,
     affiliate_url: affiliateCheck.url || null,
     site_id: siteId,
     tracking_format: 'TXL',
-    match_basis: exactPartMentioned ? (provenGtinMatch ? 'EXACT_PART_AND_GTIN' : 'EXACT_PART_NUMBER') : (provenGtinMatch ? 'VERIFIED_GTIN' : 'UNRESOLVED'),
+    match_basis: matchBasis,
+    crossref_evidence_source: candidate.crossref_evidence_source || null,
+    crossref_evidence_sources: Array.isArray(candidate.crossref_evidence_sources) ? candidate.crossref_evidence_sources : null,
     source: candidate.source || 'BOL_PUBLIC_PAGE',
     observed_at: observedAt,
     checked_at: observedAt,
