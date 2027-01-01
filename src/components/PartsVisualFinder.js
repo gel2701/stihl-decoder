@@ -73,6 +73,54 @@ const ICONS = {
     <circle cx="32" cy="32" r="24" fill="#374151" stroke="#d1d5db" stroke-width="2"/>
     <path d="M32 8l7 13 14 2-10 10 3 14-14-7-14 7 3-14L11 23l14-2z" fill="none" stroke="#f97316" stroke-width="2.5" stroke-linejoin="round"/>
     <circle cx="32" cy="32" r="5" fill="#111827" stroke="#e5e7eb" stroke-width="2"/>
+  </svg>`,
+  piston: `${svgOpen}
+    <rect x="17" y="8" width="30" height="20" rx="3" fill="#9ca3af" stroke="#e5e7eb" stroke-width="2"/>
+    <path d="M17 13h30M17 18h30" stroke="#374151" stroke-width="2"/>
+    <circle cx="32" cy="22" r="3.5" fill="#111827" stroke="#f97316" stroke-width="2"/>
+    <path d="M17 28h30v10l-6 6H23l-6-6z" fill="#4b5563" stroke="#9ca3af" stroke-width="2"/>
+    <path d="M27 39v7M37 39v7" stroke="#9ca3af" stroke-width="3" stroke-linecap="round"/>
+    <path d="M25 58h14" stroke="#f97316" stroke-width="4" stroke-linecap="round"/>
+  </svg>`,
+  cylinder: `${svgOpen}
+    <rect x="18" y="10" width="28" height="44" rx="4" fill="#4b5563" stroke="#d1d5db" stroke-width="2"/>
+    <rect x="25" y="10" width="14" height="9" fill="#111827" stroke="#9ca3af" stroke-width="2"/>
+    <path d="M18 24h28M18 32h28M18 40h28M18 48h28" stroke="#9ca3af" stroke-width="2.5"/>
+    <path d="M46 24h6M46 32h6M46 40h6" stroke="#f97316" stroke-width="3" stroke-linecap="round"/>
+    <circle cx="32" cy="31" r="6" fill="#111827" stroke="#f97316" stroke-width="2"/>
+  </svg>`,
+  clutch: `${svgOpen}
+    <circle cx="30" cy="32" r="20" fill="none" stroke="#9ca3af" stroke-width="3"/>
+    <path d="M30 12a20 20 0 0 1 17 30l-8-2a11 11 0 0 0-9-16z" fill="#f97316" stroke="#fb923c" stroke-width="1.5"/>
+    <path d="M13 32a20 20 0 0 0 31 17l-4-8a11 11 0 0 1-16-9z" fill="#4b5563" stroke="#d1d5db" stroke-width="1.5"/>
+    <circle cx="30" cy="32" r="7" fill="#111827" stroke="#e5e7eb" stroke-width="2"/>
+    <path d="M30 25v-8M38 32h9" stroke="#f97316" stroke-width="3" stroke-linecap="round"/>
+    <path d="M48 26c4 1 7 4 8 8" fill="none" stroke="#9ca3af" stroke-width="2" stroke-linecap="round"/>
+  </svg>`,
+  oilpump: `${svgOpen}
+    <rect x="10" y="20" width="38" height="28" rx="6" fill="#4b5563" stroke="#d1d5db" stroke-width="2"/>
+    <circle cx="22" cy="34" r="7" fill="#111827" stroke="#f97316" stroke-width="2.5"/>
+    <circle cx="37" cy="34" r="5" fill="#111827" stroke="#9ca3af" stroke-width="2"/>
+    <path d="M22 34l12-8" stroke="#f97316" stroke-width="2"/>
+    <path d="M48 24h4v10h-4M10 28H6v10h4" fill="#6b7280" stroke="#d1d5db" stroke-width="2"/>
+    <path d="M20 20V12h8l4 8" fill="none" stroke="#9ca3af" stroke-width="2.5" stroke-linejoin="round"/>
+    <path d="M44 50c0 4-5 4-5 8" fill="none" stroke="#f97316" stroke-width="2.5" stroke-linecap="round"/>
+  </svg>`,
+  ignition: `${svgOpen}
+    <rect x="12" y="18" width="26" height="28" rx="4" fill="#374151" stroke="#d1d5db" stroke-width="2"/>
+    <path d="M17 18v28M22 18v28M27 18v28M32 18v28" stroke="#6b7280" stroke-width="2"/>
+    <rect x="36" y="22" width="10" height="20" rx="3" fill="#f97316" stroke="#fdba74" stroke-width="1.5"/>
+    <path d="M46 30h7l4-6" fill="none" stroke="#9ca3af" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="57" cy="24" r="3" fill="#111827" stroke="#f97316" stroke-width="2"/>
+    <path d="M18 46v8h14v-8" fill="#4b5563" stroke="#9ca3af" stroke-width="2"/>
+  </svg>`,
+  muffler: `${svgOpen}
+    <rect x="7" y="20" width="42" height="25" rx="10" fill="#4b5563" stroke="#d1d5db" stroke-width="2"/>
+    <path d="M14 26h28M14 32h28M14 38h28" stroke="#1f2937" stroke-width="2"/>
+    <circle cx="18" cy="32" r="2" fill="#f97316"/><circle cx="32" cy="32" r="2" fill="#f97316"/>
+    <path d="M7 27H2v11h5" fill="#6b7280" stroke="#d1d5db" stroke-width="2"/>
+    <path d="M49 27h6l6-6" fill="none" stroke="#9ca3af" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M24 20v-7h10" fill="none" stroke="#9ca3af" stroke-width="3" stroke-linecap="round"/>
   </svg>`
 };
 
@@ -103,6 +151,48 @@ export const VISUAL_PART_TYPES = Object.freeze([
     labels: { nl: 'Carburateur', de: 'Vergaser' },
     regex: /\b(carburetor|carburettor|carburateur|vergaser)\b/i,
     icon: ICONS.carburetor
+  },
+  {
+    id: 'piston',
+    labels: { nl: 'Zuiger', de: 'Kolben' },
+    regex: /\b(piston|zuiger|kolben)\b/i,
+    exclude: /\b(ring|veer|pen|pin|cilinder|cylinder|zylinder)\b/i,
+    icon: ICONS.piston
+  },
+  {
+    id: 'cylinder',
+    labels: { nl: 'Cilinder', de: 'Zylinder' },
+    regex: /\b(cylinder|cilinder|zylinder)\b/i,
+    exclude: /\b(head|deksel|deckel|cover|kit|set|pakking|gasket|voet|base|flansch|flange)\b/i,
+    icon: ICONS.cylinder
+  },
+  {
+    id: 'clutch',
+    labels: { nl: 'Koppeling', de: 'Kupplung' },
+    regex: /\b(clutch|koppeling|kupplung)\b/i,
+    exclude: /\b(drum|trommel|spring|veer|feder|shoe|schoen|backen|sprocket|kettingwiel|kettenrad)\b/i,
+    icon: ICONS.clutch
+  },
+  {
+    id: 'oilpump',
+    labels: { nl: 'Oliepomp', de: 'Ölpumpe' },
+    regex: /\b(oil pump|oliepomp|ölpumpe|oelpumpe|schmierölpumpe|oil pump kit)\b/i,
+    exclude: /\b(cover|deksel|deckel|seal|keerring|dichtung|hose|slang)\b/i,
+    icon: ICONS.oilpump
+  },
+  {
+    id: 'ignition',
+    labels: { nl: 'Ontsteking', de: 'Zündung' },
+    regex: /\b(ignition (module|coil|coil pack|unit|system)?|ontstekingsmodule|ontstekingsspoel|ontsteking|zündmodul|zündspule|zündung|zuendmodul|zuendspule)\b/i,
+    exclude: /\b(spark plug|bougie|kerze|switch|schalter|schakelaar|wire|lead|kabel)\b/i,
+    icon: ICONS.ignition
+  },
+  {
+    id: 'muffler',
+    labels: { nl: 'Uitlaatdemper', de: 'Schalldämpfer' },
+    regex: /\b(muffler|exhaust|uitlaat(?:demper|pijp|bocht)?|schalldämpfer|auspuff)\b/i,
+    exclude: /\b(gasket|pakking|dichtung|cover|shield|spark arrestor|funkenfänger)\b/i,
+    icon: ICONS.muffler
   },
   {
     id: 'sawchain',
@@ -156,7 +246,7 @@ function escapeHtml(value) {
 export function visualExcludeTypesForContext({ isBattery = false, categorySlug = '' } = {}) {
   const exclude = new Set();
   if (isBattery) {
-    for (const type of ['sparkplug', 'carburetor', 'fuelfilter', 'starter']) exclude.add(type);
+    for (const type of ['sparkplug', 'carburetor', 'fuelfilter', 'starter', 'ignition', 'muffler', 'piston', 'cylinder', 'clutch']) exclude.add(type);
   }
   const category = String(categorySlug || '').toLowerCase();
   if (category.includes('bosmaaiers')) {
@@ -243,7 +333,7 @@ export function renderPartsVisualFinderHtml({
   } : {
     badge: 'Onderdeel herkennen',
     title: (model) => `STIHL ${model}: onderdeel vinden op onderdeeltype`,
-    note: 'Eigen, algemene pictogrammen van onderdeeltypen — geen officiële STIHL-tekening en geen cataloguspositie. De koppeling komt uitsluitend uit bewezen compatibiliteit.',
+    note: 'Eigen, algemene technische illustraties van onderdeeltypen — geen officiële STIHL-tekening en geen cataloguspositie. De koppeling komt uitsluitend uit bewezen compatibiliteit.',
     compat: 'Compatibiliteit',
     replacement: 'Vervangingsnummer',
     hintTitle: 'Kies een onderdeeltype',
@@ -300,7 +390,7 @@ export function renderPartsVisualFinderHtml({
     <h2 class="text-base sm:text-lg font-bold text-white">${escapeHtml(copy.title(modelName))}</h2>
     <p class="text-2xs text-gray-400 leading-relaxed">${escapeHtml(copy.note)} <span class="text-gray-300 font-semibold">${escapeHtml(compatibilityLabel)}</span></p>
   </header>
-  <div class="grid grid-cols-3 sm:grid-cols-5 lg:grid-cols-9 gap-2" role="group" aria-label="${escapeHtml(copy.hintTitle)}" data-visual-type-grid="true">
+  <div class="grid grid-cols-3 sm:grid-cols-5 lg:grid-cols-5 gap-2" role="group" aria-label="${escapeHtml(copy.hintTitle)}" data-visual-type-grid="true">
     ${buttonsHtml}
   </div>
   <div data-visual-panel="true" aria-live="polite" class="bg-gray-950/80 border border-gray-800 rounded-xl p-4 space-y-3">
@@ -362,7 +452,10 @@ export function renderPartsVisualFinderHtml({
         number.setAttribute('data-visual-panel-part', 'true');
         head.appendChild(number);
         card.appendChild(head);
-        card.appendChild(el('p', 'text-xs font-semibold text-white', info.name || ''));
+        var nameLink = el('a', 'text-xs font-semibold text-white hover:text-orange-300 hover:underline block', info.name || '');
+        nameLink.href = info.url;
+        nameLink.setAttribute('data-visual-panel-name', 'true');
+        card.appendChild(nameLink);
         var meta = el('div', 'text-2xs text-gray-400 space-y-0.5');
         meta.appendChild(el('p', '', '${copy.compat}: ' + (info.compat || '')));
         if (info.replacement && info.replacement_url) {

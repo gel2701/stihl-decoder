@@ -129,7 +129,7 @@ test('Phase 86.1 — 4. Beide geverifieerde marketplaces zijn direct zichtbaar, 
   const visible = html.split('<details')[0];
 
   assert.ok(visible.includes('Bekijk op Amazon'));
-  assert.ok(visible.includes('Bekijk onderdeel op eBay'));
+  assert.ok(visible.includes('Bekijk op eBay'));
   assert.equal((visible.match(/min-h-\[44px\]/g) || []).length, 2, 'both direct buttons keep a 44px mobile tap target');
 
   assert.ok(!html.includes('Zoek onderdeel op Amazon'), 'Amazon search fallback is omitted when Amazon already has a direct offer');

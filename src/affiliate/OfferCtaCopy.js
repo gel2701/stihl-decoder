@@ -18,7 +18,7 @@ function isGermanLocale(locale) {
 export function offerProviderCopyName(offer = {}) {
   const provider = String(offer.provider || 'amazon').toLowerCase();
   if (provider === 'ebay') return 'eBay';
-  if (provider === 'bol') return 'Bol';
+  if (provider === 'bol') return 'Bol.com';
   return 'Amazon';
 }
 
@@ -66,21 +66,19 @@ export function directOfferCtaLabel(offer = {}, locale = 'nl-NL') {
   const isGerman = isGermanLocale(locale);
   const provider = offerProviderCopyName(offer);
   const providerKey = String(offer.provider || 'amazon').toLowerCase();
-  // Amazon Global Earnings can send an international visitor to a local
-  // Amazon store. A direct Amazon button therefore uses one neutral CTA that
-  // does not promise a specific part, marketplace or delivery destination.
-  // The product label (Origineel STIHL / Aftermarket / Onderhoudsset) stays
-  // visible separately.
+  // UX-2: one uniform direct-CTA pattern for every marketplace and every
+  // product class. Amazon Global Earnings may send a visitor to a local shop,
+  // so the CTA names the partner but never promises a specific product,
+  // marketplace domain or delivery destination. The product class
+  // (Origineel STIHL / Aftermarket / Onderhoudsset) stays visible as its own
+  // label, so service kits remain recognisable without a second button text.
   if (providerKey === 'amazon') {
     return isGerman ? 'Bei Amazon ansehen' : 'Bekijk op Amazon';
   }
   if (providerKey === 'bol') {
-    return isGerman ? 'Bei Bol ansehen' : 'Koop bij Bol';
+    return isGerman ? 'Bei Bol.com ansehen' : 'Bekijk op Bol.com';
   }
-  if (isServiceKitOffer(offer)) {
-    return isGerman ? `Wartungsset bei ${provider} ansehen` : `Bekijk onderhoudsset op ${provider}`;
-  }
-  return isGerman ? `Teil bei ${provider} ansehen` : `Bekijk onderdeel op ${provider}`;
+  return isGerman ? `Bei ${provider} ansehen` : `Bekijk op ${provider}`;
 }
 
 export function searchOfferCtaLabel(offer = {}, locale = 'nl-NL') {

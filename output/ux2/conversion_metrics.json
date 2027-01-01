@@ -1,0 +1,1223 @@
+{
+  "schema_version": "ux2-conversion-metrics-v1",
+  "generated_at": "2027-01-01T17:59:21.685Z",
+  "measurement_at": "2027-01-01T17:34:00Z",
+  "timeline": {
+    "ux1_deploy": "2026-12-31T21:37:34Z",
+    "ux1b_deploy": "2026-12-31T22:26:27Z",
+    "production_bol_deploy": "2027-01-01T17:32:25.112Z",
+    "clarity_prod_snapshot": "2027-01-01T00:38:01.315Z",
+    "clarity_connected_capture": "2027-01-01T17:32:00Z",
+    "ga4_capture": "2027-01-01T17:34:00Z",
+    "hours_ux1b_to_measurement": 19.13,
+    "hours_ux1b_to_clarity_prod_snapshot": 2.19,
+    "note": "Clarity rolling 72h-vensters (productie-snapshot 00:38Z en connected export 17:32Z) overlappen de UX-1/UX-1B-deploys; nieuwe post-deploy sessies zijn niet exact te isoleren."
+  },
+  "clarity": {
+    "production_snapshot": {
+      "source": "production /api/database-monitor/clarity-summary.json",
+      "captured_at": "2027-01-01T00:38:01.315Z",
+      "window": "rolling_previous_72_hours_utc",
+      "window_hours": 72,
+      "rolling_window_overlaps_pre_deploy": true,
+      "sessions_in_window": 35,
+      "bot_sessions_in_window": 1,
+      "unique_users_in_window": 30,
+      "dead_click_sessions_pct": 28.57,
+      "dead_click_clicks": 32,
+      "quickback_sessions_pct": 22.86,
+      "script_error_sessions_pct": 2.86,
+      "average_scroll_depth": 34.16,
+      "data_state": "MEASURED",
+      "top_paths": [
+        {
+          "page_path": "/",
+          "sessions": 10,
+          "metrics": {
+            "DeadClickCount": {
+              "sessionsCount": 10,
+              "sessionsWithMetricPercentage": 50,
+              "sessionsWithoutMetricPercentage": 50,
+              "pagesViews": 2,
+              "subTotal": 4
+            },
+            "ExcessiveScroll": {
+              "sessionsCount": 10,
+              "sessionsWithMetricPercentage": 0,
+              "sessionsWithoutMetricPercentage": 100,
+              "pagesViews": 0,
+              "subTotal": 0
+            },
+            "RageClickCount": {
+              "sessionsCount": 10,
+              "sessionsWithMetricPercentage": 0,
+              "sessionsWithoutMetricPercentage": 100,
+              "pagesViews": 0,
+              "subTotal": 0
+            },
+            "QuickbackClick": {
+              "sessionsCount": 10,
+              "sessionsWithMetricPercentage": 0,
+              "sessionsWithoutMetricPercentage": 100,
+              "pagesViews": 1,
+              "subTotal": 1
+            },
+            "ScriptErrorCount": {
+              "sessionsCount": 10,
+              "sessionsWithMetricPercentage": 50,
+              "sessionsWithoutMetricPercentage": 50,
+              "pagesViews": 1,
+              "subTotal": 5
+            },
+            "ErrorClickCount": {
+              "sessionsCount": 10,
+              "sessionsWithMetricPercentage": 0,
+              "sessionsWithoutMetricPercentage": 100,
+              "pagesViews": 0,
+              "subTotal": 0
+            },
+            "ScrollDepth": {
+              "averageScrollDepth": 32.5
+            },
+            "Traffic": {
+              "totalSessionCount": 10,
+              "totalBotSessionCount": 1,
+              "distinctUserCount": 2,
+              "pagesPerSessionPercentage": 2
+            },
+            "EngagementTime": {
+              "totalTime": 222,
+              "activeTime": 126
+            }
+          }
+        },
+        {
+          "page_path": "/kettingzagen/:model/onderdelen/",
+          "sessions": 10,
+          "metrics": {
+            "DeadClickCount": {
+              "sessionsCount": 10,
+              "sessionsWithMetricPercentage": 100,
+              "sessionsWithoutMetricPercentage": 0,
+              "pagesViews": 3,
+              "subTotal": 8
+            },
+            "ExcessiveScroll": {
+              "sessionsCount": 10,
+              "sessionsWithMetricPercentage": 0,
+              "sessionsWithoutMetricPercentage": 100,
+              "pagesViews": 0,
+              "subTotal": 0
+            },
+            "RageClickCount": {
+              "sessionsCount": 10,
+              "sessionsWithMetricPercentage": 0,
+              "sessionsWithoutMetricPercentage": 100,
+              "pagesViews": 0,
+              "subTotal": 0
+            },
+            "QuickbackClick": {
+              "sessionsCount": 10,
+              "sessionsWithMetricPercentage": 100,
+              "sessionsWithoutMetricPercentage": 0,
+              "pagesViews": 4,
+              "subTotal": 4
+            },
+            "ScriptErrorCount": {
+              "sessionsCount": 10,
+              "sessionsWithMetricPercentage": 0,
+              "sessionsWithoutMetricPercentage": 100,
+              "pagesViews": 0,
+              "subTotal": 0
+            },
+            "ErrorClickCount": {
+              "sessionsCount": 10,
+              "sessionsWithMetricPercentage": 0,
+              "sessionsWithoutMetricPercentage": 100,
+              "pagesViews": 0,
+              "subTotal": 0
+            },
+            "ScrollDepth": {
+              "averageScrollDepth": 21.33
+            },
+            "Traffic": {
+              "totalSessionCount": 10,
+              "totalBotSessionCount": 5,
+              "distinctUserCount": 1,
+              "pagesPerSessionPercentage": 13
+            },
+            "EngagementTime": {
+              "totalTime": 226,
+              "activeTime": 226
+            }
+          }
+        },
+        {
+          "page_path": "/gidsen/",
+          "sessions": 6,
+          "metrics": {
+            "DeadClickCount": {
+              "sessionsCount": 6,
+              "sessionsWithMetricPercentage": 0,
+              "sessionsWithoutMetricPercentage": 100,
+              "pagesViews": 2,
+              "subTotal": 2
+            },
+            "ExcessiveScroll": {
+              "sessionsCount": 6,
+              "sessionsWithMetricPercentage": 0,
+              "sessionsWithoutMetricPercentage": 100,
+              "pagesViews": 0,
+              "subTotal": 0
+            },
+            "RageClickCount": {
+              "sessionsCount": 6,
+              "sessionsWithMetricPercentage": 0,
+              "sessionsWithoutMetricPercentage": 100,
+              "pagesViews": 0,
+              "subTotal": 0
+            },
+            "QuickbackClick": {
+              "sessionsCount": 6,
+              "sessionsWithMetricPercentage": 0,
+              "sessionsWithoutMetricPercentage": 100,
+              "pagesViews": 1,
+              "subTotal": 1
+            },
+            "ScriptErrorCount": {
+              "sessionsCount": 6,
+              "sessionsWithMetricPercentage": 0,
+              "sessionsWithoutMetricPercentage": 100,
+              "pagesViews": 0,
+              "subTotal": 0
+            },
+            "ErrorClickCount": {
+              "sessionsCount": 6,
+              "sessionsWithMetricPercentage": 0,
+              "sessionsWithoutMetricPercentage": 100,
+              "pagesViews": 0,
+              "subTotal": 0
+            },
+            "ScrollDepth": {
+              "averageScrollDepth": 21.5
+            },
+            "Traffic": {
+              "totalSessionCount": 6,
+              "totalBotSessionCount": 0,
+              "distinctUserCount": 1,
+              "pagesPerSessionPercentage": 3
+            },
+            "EngagementTime": {
+              "totalTime": 237,
+              "activeTime": 237
+            }
+          }
+        },
+        {
+          "page_path": "/kettingzagen/:model/",
+          "sessions": 5,
+          "metrics": {
+            "DeadClickCount": {
+              "sessionsCount": 5,
+              "sessionsWithMetricPercentage": 0,
+              "sessionsWithoutMetricPercentage": 100,
+              "pagesViews": 0,
+              "subTotal": 0
+            },
+            "ExcessiveScroll": {
+              "sessionsCount": 5,
+              "sessionsWithMetricPercentage": 0,
+              "sessionsWithoutMetricPercentage": 100,
+              "pagesViews": 0,
+              "subTotal": 0
+            },
+            "RageClickCount": {
+              "sessionsCount": 5,
+              "sessionsWithMetricPercentage": 0,
+              "sessionsWithoutMetricPercentage": 100,
+              "pagesViews": 0,
+              "subTotal": 0
+            },
+            "QuickbackClick": {
+              "sessionsCount": 5,
+              "sessionsWithMetricPercentage": 0,
+              "sessionsWithoutMetricPercentage": 100,
+              "pagesViews": 1,
+              "subTotal": 1
+            },
+            "ScriptErrorCount": {
+              "sessionsCount": 5,
+              "sessionsWithMetricPercentage": 0,
+              "sessionsWithoutMetricPercentage": 100,
+              "pagesViews": 0,
+              "subTotal": 0
+            },
+            "ErrorClickCount": {
+              "sessionsCount": 5,
+              "sessionsWithMetricPercentage": 0,
+              "sessionsWithoutMetricPercentage": 100,
+              "pagesViews": 0,
+              "subTotal": 0
+            },
+            "ScrollDepth": {
+              "averageScrollDepth": 4
+            },
+            "Traffic": {
+              "totalSessionCount": 5,
+              "totalBotSessionCount": 4,
+              "distinctUserCount": 0,
+              "pagesPerSessionPercentage": 3
+            },
+            "EngagementTime": {
+              "totalTime": 84,
+              "activeTime": 83
+            }
+          }
+        },
+        {
+          "page_path": "/de/kettingzagen/:model/",
+          "sessions": 4,
+          "metrics": {
+            "DeadClickCount": {
+              "sessionsCount": 4,
+              "sessionsWithMetricPercentage": 0,
+              "sessionsWithoutMetricPercentage": 100,
+              "pagesViews": 1,
+              "subTotal": 1
+            },
+            "ExcessiveScroll": {
+              "sessionsCount": 4,
+              "sessionsWithMetricPercentage": 0,
+              "sessionsWithoutMetricPercentage": 100,
+              "pagesViews": 0,
+              "subTotal": 0
+            },
+            "RageClickCount": {
+              "sessionsCount": 4,
+              "sessionsWithMetricPercentage": 0,
+              "sessionsWithoutMetricPercentage": 100,
+              "pagesViews": 0,
+              "subTotal": 0
+            },
+            "QuickbackClick": {
+              "sessionsCount": 4,
+              "sessionsWithMetricPercentage": 0,
+              "sessionsWithoutMetricPercentage": 100,
+              "pagesViews": 1,
+              "subTotal": 1
+            },
+            "ScriptErrorCount": {
+              "sessionsCount": 4,
+              "sessionsWithMetricPercentage": 0,
+              "sessionsWithoutMetricPercentage": 100,
+              "pagesViews": 0,
+              "subTotal": 0
+            },
+            "ErrorClickCount": {
+              "sessionsCount": 4,
+              "sessionsWithMetricPercentage": 0,
+              "sessionsWithoutMetricPercentage": 100,
+              "pagesViews": 0,
+              "subTotal": 0
+            },
+            "ScrollDepth": {
+              "averageScrollDepth": 2
+            },
+            "Traffic": {
+              "totalSessionCount": 4,
+              "totalBotSessionCount": 1,
+              "distinctUserCount": 1,
+              "pagesPerSessionPercentage": 1
+            },
+            "EngagementTime": {
+              "totalTime": 90,
+              "activeTime": 90
+            }
+          }
+        },
+        {
+          "page_path": "/onderdeelnummer/",
+          "sessions": 4,
+          "metrics": {
+            "DeadClickCount": {
+              "sessionsCount": 4,
+              "sessionsWithMetricPercentage": 0,
+              "sessionsWithoutMetricPercentage": 100,
+              "pagesViews": 0,
+              "subTotal": 0
+            },
+            "ExcessiveScroll": {
+              "sessionsCount": 4,
+              "sessionsWithMetricPercentage": 0,
+              "sessionsWithoutMetricPercentage": 100,
+              "pagesViews": 0,
+              "subTotal": 0
+            },
+            "RageClickCount": {
+              "sessionsCount": 4,
+              "sessionsWithMetricPercentage": 0,
+              "sessionsWithoutMetricPercentage": 100,
+              "pagesViews": 0,
+              "subTotal": 0
+            },
+            "QuickbackClick": {
+              "sessionsCount": 4,
+              "sessionsWithMetricPercentage": 25,
+              "sessionsWithoutMetricPercentage": 75,
+              "pagesViews": 1,
+              "subTotal": 1
+            },
+            "ScriptErrorCount": {
+              "sessionsCount": 4,
+              "sessionsWithMetricPercentage": 0,
+              "sessionsWithoutMetricPercentage": 100,
+              "pagesViews": 0,
+              "subTotal": 0
+            },
+            "ErrorClickCount": {
+              "sessionsCount": 4,
+              "sessionsWithMetricPercentage": 0,
+              "sessionsWithoutMetricPercentage": 100,
+              "pagesViews": 0,
+              "subTotal": 0
+            },
+            "ScrollDepth": {
+              "averageScrollDepth": 37.43
+            },
+            "Traffic": {
+              "totalSessionCount": 4,
+              "totalBotSessionCount": 0,
+              "distinctUserCount": 3,
+              "pagesPerSessionPercentage": 7
+            },
+            "EngagementTime": {
+              "totalTime": 16,
+              "activeTime": 15
+            }
+          }
+        },
+        {
+          "page_path": "/de/bosmaaiers/:model/",
+          "sessions": 3,
+          "metrics": {
+            "DeadClickCount": {
+              "sessionsCount": 3,
+              "sessionsWithMetricPercentage": 0,
+              "sessionsWithoutMetricPercentage": 100,
+              "pagesViews": 1,
+              "subTotal": 1
+            },
+            "ExcessiveScroll": {
+              "sessionsCount": 3,
+              "sessionsWithMetricPercentage": 0,
+              "sessionsWithoutMetricPercentage": 100,
+              "pagesViews": 0,
+              "subTotal": 0
+            },
+            "RageClickCount": {
+              "sessionsCount": 3,
+              "sessionsWithMetricPercentage": 0,
+              "sessionsWithoutMetricPercentage": 100,
+              "pagesViews": 0,
+              "subTotal": 0
+            },
+            "QuickbackClick": {
+              "sessionsCount": 3,
+              "sessionsWithMetricPercentage": 0,
+              "sessionsWithoutMetricPercentage": 100,
+              "pagesViews": 0,
+              "subTotal": 0
+            },
+            "ScriptErrorCount": {
+              "sessionsCount": 3,
+              "sessionsWithMetricPercentage": 0,
+              "sessionsWithoutMetricPercentage": 100,
+              "pagesViews": 0,
+              "subTotal": 0
+            },
+            "ErrorClickCount": {
+              "sessionsCount": 3,
+              "sessionsWithMetricPercentage": 0,
+              "sessionsWithoutMetricPercentage": 100,
+              "pagesViews": 0,
+              "subTotal": 0
+            },
+            "ScrollDepth": {
+              "averageScrollDepth": 9
+            },
+            "Traffic": {
+              "totalSessionCount": 3,
+              "totalBotSessionCount": 1,
+              "distinctUserCount": 1,
+              "pagesPerSessionPercentage": 1
+            },
+            "EngagementTime": {
+              "totalTime": 399,
+              "activeTime": 53
+            }
+          }
+        },
+        {
+          "page_path": "/de/modelle/",
+          "sessions": 3,
+          "metrics": {
+            "DeadClickCount": {
+              "sessionsCount": 3,
+              "sessionsWithMetricPercentage": 0,
+              "sessionsWithoutMetricPercentage": 100,
+              "pagesViews": 0,
+              "subTotal": 0
+            },
+            "ExcessiveScroll": {
+              "sessionsCount": 3,
+              "sessionsWithMetricPercentage": 0,
+              "sessionsWithoutMetricPercentage": 100,
+              "pagesViews": 0,
+              "subTotal": 0
+            },
+            "RageClickCount": {
+              "sessionsCount": 3,
+              "sessionsWithMetricPercentage": 0,
+              "sessionsWithoutMetricPercentage": 100,
+              "pagesViews": 0,
+              "subTotal": 0
+            },
+            "QuickbackClick": {
+              "sessionsCount": 3,
+              "sessionsWithMetricPercentage": 0,
+              "sessionsWithoutMetricPercentage": 100,
+              "pagesViews": 0,
+              "subTotal": 0
+            },
+            "ScriptErrorCount": {
+              "sessionsCount": 3,
+              "sessionsWithMetricPercentage": 0,
+              "sessionsWithoutMetricPercentage": 100,
+              "pagesViews": 0,
+              "subTotal": 0
+            },
+            "ErrorClickCount": {
+              "sessionsCount": 3,
+              "sessionsWithMetricPercentage": 0,
+              "sessionsWithoutMetricPercentage": 100,
+              "pagesViews": 0,
+              "subTotal": 0
+            },
+            "ScrollDepth": {
+              "averageScrollDepth": 81
+            },
+            "Traffic": {
+              "totalSessionCount": 3,
+              "totalBotSessionCount": 0,
+              "distinctUserCount": 1,
+              "pagesPerSessionPercentage": 10
+            },
+            "EngagementTime": {
+              "totalTime": 71,
+              "activeTime": 67
+            }
+          }
+        },
+        {
+          "page_path": "/heggenscharen/:model/onderdelen/",
+          "sessions": 3,
+          "metrics": {
+            "DeadClickCount": {
+              "sessionsCount": 3,
+              "sessionsWithMetricPercentage": 0,
+              "sessionsWithoutMetricPercentage": 100,
+              "pagesViews": 0,
+              "subTotal": 0
+            },
+            "ExcessiveScroll": {
+              "sessionsCount": 3,
+              "sessionsWithMetricPercentage": 0,
+              "sessionsWithoutMetricPercentage": 100,
+              "pagesViews": 0,
+              "subTotal": 0
+            },
+            "RageClickCount": {
+              "sessionsCount": 3,
+              "sessionsWithMetricPercentage": 0,
+              "sessionsWithoutMetricPercentage": 100,
+              "pagesViews": 0,
+              "subTotal": 0
+            },
+            "QuickbackClick": {
+              "sessionsCount": 3,
+              "sessionsWithMetricPercentage": 0,
+              "sessionsWithoutMetricPercentage": 100,
+              "pagesViews": 0,
+              "subTotal": 0
+            },
+            "ScriptErrorCount": {
+              "sessionsCount": 3,
+              "sessionsWithMetricPercentage": 0,
+              "sessionsWithoutMetricPercentage": 100,
+              "pagesViews": 0,
+              "subTotal": 0
+            },
+            "ErrorClickCount": {
+              "sessionsCount": 3,
+              "sessionsWithMetricPercentage": 0,
+              "sessionsWithoutMetricPercentage": 100,
+              "pagesViews": 0,
+              "subTotal": 0
+            },
+            "ScrollDepth": {
+              "averageScrollDepth": 100
+            },
+            "Traffic": {
+              "totalSessionCount": 3,
+              "totalBotSessionCount": 0,
+              "distinctUserCount": 1,
+              "pagesPerSessionPercentage": 2
+            },
+            "EngagementTime": {
+              "totalTime": 327,
+              "activeTime": 87
+            }
+          }
+        }
+      ]
+    },
+    "connected_72h_export": {
+      "schema_version": "ux2-clarity-connected-evidence-v1",
+      "source": "Microsoft Clarity connected app (microsoft_clarity_restep-twant), 3-day data export",
+      "captured_at": "2027-01-01T17:32:00Z",
+      "window": {
+        "start": "2026-12-29T17:32:00Z",
+        "end": "2027-01-01T17:32:00Z",
+        "hours": 72,
+        "overlaps_pre_deploy_sessions": true,
+        "note": "Rolling export overlapt de UX-1-deploy (2026-12-31T21:37:34Z) en UX-1B-deploy (2026-12-31T22:26:27Z); het aantal nieuwe post-deploy sessies is niet exact splitsbaar."
+      },
+      "totals": {
+        "sessions": 30,
+        "unique_users": 25,
+        "mobile_sessions": 24,
+        "pc_sessions": 5,
+        "tablet_sessions": 1,
+        "bot_sessions": 0
+      },
+      "metrics": {
+        "dead_click_sessions_pct": 26.67,
+        "dead_click_sessions": 8,
+        "dead_clicks": 27,
+        "quickback_sessions_pct": 16.67,
+        "script_error_sessions_pct": 3.33,
+        "rage_click_sessions_pct": 0,
+        "excessive_scroll_sessions_pct": 0,
+        "average_scroll_depth": 33.96
+      },
+      "countries": {
+        "NL": 15,
+        "DE": 8,
+        "BE": 5,
+        "AT": 1,
+        "US": 1
+      },
+      "dead_click_pages": [
+        {
+          "path": "/",
+          "sessions": 7,
+          "sessions_pct": 14.29,
+          "clicks": 3
+        },
+        {
+          "path": "/onderdelen/ (NL MS 192)",
+          "sessions": 2,
+          "sessions_pct": 50,
+          "clicks": 3
+        },
+        {
+          "path": "/onderdelen/? (NL MS 192)",
+          "sessions": 1,
+          "sessions_pct": 100,
+          "clicks": 4
+        },
+        {
+          "path": "/ersatzteile/ (DE MS 182)",
+          "sessions": 1,
+          "sessions_pct": 100,
+          "clicks": 3
+        },
+        {
+          "path": "/de/...#officiele-stihl-handleidingen (DE HS 80, tablet)",
+          "sessions": 1,
+          "sessions_pct": 100,
+          "clicks": 5
+        },
+        {
+          "path": "/de/#... (DE FS 65)",
+          "sessions": 1,
+          "sessions_pct": 100,
+          "clicks": 1
+        },
+        {
+          "path": "/onderdelen/ (AP 500 S)",
+          "sessions": 1,
+          "sessions_pct": 100,
+          "clicks": 1
+        },
+        {
+          "path": "/de/ersatzteil/11480074101/",
+          "sessions": 1,
+          "sessions_pct": 100,
+          "clicks": 1
+        },
+        {
+          "path": "/de/ (DE MS 182)",
+          "sessions": 1,
+          "sessions_pct": 100,
+          "clicks": 1
+        },
+        {
+          "path": "/stihl-paspoort/#maak=ap-500-s",
+          "sessions": 1,
+          "sessions_pct": 100,
+          "clicks": 2
+        },
+        {
+          "path": "/gidsen/stihl-kettingzaag-start-niet (startgids)",
+          "sessions": 3,
+          "sessions_pct": 33.33,
+          "clicks": 1
+        },
+        {
+          "path": "/#decoder",
+          "sessions": 1,
+          "sessions_pct": 100,
+          "clicks": 1
+        }
+      ]
+    },
+    "post_deploy_session_count": {
+      "status": "NOT_EXACTLY_SEPARABLE",
+      "evidence": {
+        "ga4_2027_01_01_partial_day_sessions": 9,
+        "ga4_2026_12_31_sessions_including_pre_deploy": 42,
+        "clarity_prod_window_sessions": 35,
+        "clarity_connected_window_sessions": 30
+      },
+      "upper_bound_after_ux1b": 9,
+      "threshold_100_new_sessions_reached": false,
+      "conclusion": "De 100-nieuwe-sessiesdrempel is niet gehaald. GA4 dagcijfers tonen 9 sessies op 1 januari (onvolledige dag tot 17:34Z); de Clarity-vensters bevatten ook pre-deploy sessies. Concrete dead-click-oorzaken zijn daarom direct aangepakt zonder op 100 sessies te wachten."
+    },
+    "concrete_issues_fixed": [
+      "Onderdeelnamen in de visuele onderdelenzoeker zijn nu aanklikbaar naar de onderdeelpagina (voorheen statische tekst in het paneel).",
+      "Uniformes koopknoppen voor Amazon, eBay en Bol.com; Bol.com is overal als Bol.com herkenbaar (inclusief voorraad-ID en kaarttekst).",
+      "Zoek-only onderdeelpagina's gebruiken de kop \"Zoek dit onderdeel online\" in plaats van \"Direct bestellen\" wanneer er geen bevestigd direct aanbod is (geen misleidende affordance).",
+      "Mobiele sticky koop-CTA op NL- en DE-onderdeelpagina's naar de koopopties of geschikte modellen.",
+      "Positiediagram toont nu ook onderdeelnamen onder de genummerde posities en een hover/title-tooltip; geschikte modellen linken direct naar het positiediagram.",
+      "Detailzoekresultaten tonen op desktop en in de exacte-matchbanner concrete modelnamen in plaats van alleen een aantal; enkelvoud/meervoud gecorrigeerd.",
+      "DE-onderdeelpagina heeft een anker #kaufoptionen en mobiele sticky CTA voor NL/DE-pariteit."
+    ]
+  },
+  "kpis": {
+    "affiliate_clicks_per_100_sessions": {
+      "window_28d": {
+        "affiliate_clicks_first_party": 107,
+        "ga4_sessions_28d": 507,
+        "clicks_per_100_sessions": 21.1,
+        "status": "INDICATIVE_SOURCE_MIX",
+        "note": "Eerste-partij affiliateklikken gedeeld door GA4-sessies (4 dec 2026–1 jan 2027). Bronnen verschillen; alleen indicatieve verhouding, geen bevestigde verkopen."
+      },
+      "clicks_since_ux1b_snapshot": 0,
+      "baseline_ux1b_snapshot_clicks": 2904,
+      "current_total_clicks": 2904,
+      "last_24h_clicks": 0,
+      "last_7d_clicks": 2
+    },
+    "buy_options_views_per_100_sessions": {
+      "ga4_buy_options_view_events_30dec_1jan": 0,
+      "ga4_sessions_30dec_1jan": 65,
+      "per_100_sessions": 0,
+      "status": "ZERO_OBSERVED_EVENTS",
+      "note": "buy_options_view staat wel op de eerste-partij allowlist en in de partdetail-tracking, maar verscheen niet in de GA4-eventlijst en wordt niet als aparte teller in analytics-summary blootgesteld. Alleen 2 part_detail_view-events zijn waargenomen; conclusies over koopoptieweergaven zijn daarom beperkt."
+    },
+    "successful_part_searches": {
+      "ga4_window": "2026-12-30..2027-01-01",
+      "parts_search_events": 13,
+      "parts_search_sessions": 4,
+      "parts_search_success_events": 10,
+      "parts_search_success_sessions": null,
+      "parts_search_no_results_events": 2,
+      "success_event_ratio_pct": 76.92,
+      "first_party_real_decoder_uses_all_time": 1492,
+      "first_party_real_decoder_uses_24h": 10,
+      "note": "Eventratio succes/alle parts_search-events in GA4; geen sessie-niveau conversie en kleine aantallen."
+    },
+    "interactive_parts_finder_usage": {
+      "parts_visual_type_click": {
+        "events": 9,
+        "sessions": 1,
+        "device": "desktop"
+      },
+      "parts_diagram_open": {
+        "events": 13,
+        "sessions": 3,
+        "device": "desktop"
+      },
+      "parts_diagram_position_click": {
+        "events": 9,
+        "sessions": 2,
+        "device": "desktop"
+      },
+      "part_detail_view": {
+        "events": 2,
+        "sessions": 1
+      },
+      "window": "2026-12-30..2027-01-01"
+    },
+    "conversion_by_model_market_partner": {
+      "affiliates_are_clicks_only": true,
+      "revenue_status": "OUTBOUND_CLICK_UNCONFIRMED",
+      "confirmed_sales_status": "UNKNOWN_NO_REPORT",
+      "confirmed_sales": null,
+      "confirmed_commission_eur": null,
+      "reports_imported": 0,
+      "by_provider_all_time": {
+        "amazon": 2863,
+        "ebay": 41
+      },
+      "by_marketplace_all_time": {
+        "amazon.nl": 2820,
+        "amazon.de": 37,
+        "ebay.nl": 26,
+        "ebay.de": 15,
+        "www.amazon.nl": 6
+      },
+      "by_provider_28d": {
+        "amazon": 68,
+        "ebay": 39,
+        "other": 0
+      },
+      "by_marketplace_28d": {
+        "amazon.nl": 35,
+        "amazon.de": 33,
+        "ebay.nl": 25,
+        "ebay.de": 14
+      },
+      "by_market_all_time": {
+        "nl": {
+          "model_views": 17701,
+          "model_parts_views": 9254,
+          "part_views": 175351,
+          "affiliate_clicks": 2872,
+          "direct_offer_clicks": 77,
+          "search_fallback_clicks": 2795,
+          "total_content_views": 202306,
+          "ctr_pct": 1.42
+        },
+        "de": {
+          "model_views": 21031,
+          "model_parts_views": 13876,
+          "part_views": 102798,
+          "affiliate_clicks": 32,
+          "direct_offer_clicks": 31,
+          "search_fallback_clicks": 1,
+          "total_content_views": 137705,
+          "ctr_pct": 0.02
+        }
+      },
+      "by_site_language_all_time": {
+        "nl": {
+          "site_language": "nl-NL",
+          "views": 202511,
+          "clicks": 2888
+        },
+        "de": {
+          "site_language": "de-DE",
+          "views": 137825,
+          "clicks": 16
+        }
+      },
+      "by_page_type_all_time": {
+        "model": {
+          "label": "Modelpagina",
+          "views": 38732,
+          "clicks": 15,
+          "ctr_pct": 0.04
+        },
+        "model_parts": {
+          "label": "Model-onderdelenpagina",
+          "views": 23130,
+          "clicks": 60,
+          "ctr_pct": 0.26
+        },
+        "part_detail": {
+          "label": "Onderdeeldetailpagina",
+          "views": 278149,
+          "clicks": 42,
+          "ctr_pct": 0.02
+        },
+        "decoder_passport": {
+          "label": "Decoder & Machinepaspoort",
+          "views": 1817,
+          "clicks": 2787,
+          "ctr_pct": 153.38
+        }
+      },
+      "top_models_by_clicks": [
+        {
+          "model": "br_500",
+          "views": 0,
+          "clicks": 146,
+          "ctr_pct": null
+        },
+        {
+          "model": "044",
+          "views": 456,
+          "clicks": 138,
+          "ctr_pct": 30.26
+        },
+        {
+          "model": "017",
+          "views": 95,
+          "clicks": 138,
+          "ctr_pct": 145.26
+        },
+        {
+          "model": "009",
+          "views": 127,
+          "clicks": 136,
+          "ctr_pct": 107.09
+        },
+        {
+          "model": "024",
+          "views": 335,
+          "clicks": 128,
+          "ctr_pct": 38.21
+        },
+        {
+          "model": "ts_410",
+          "views": 0,
+          "clicks": 119,
+          "ctr_pct": null
+        },
+        {
+          "model": "ms_231",
+          "views": 0,
+          "clicks": 99,
+          "ctr_pct": null
+        },
+        {
+          "model": "034",
+          "views": 226,
+          "clicks": 83,
+          "ctr_pct": 36.73
+        },
+        {
+          "model": "bg_56",
+          "views": 0,
+          "clicks": 75,
+          "ctr_pct": null
+        },
+        {
+          "model": "bt_120",
+          "views": 0,
+          "clicks": 71,
+          "ctr_pct": null
+        }
+      ],
+      "top_models_by_ctr_min_1000_views": [],
+      "top_models_all_time_clicks": [
+        {
+          "key": "br_500",
+          "count": 146
+        },
+        {
+          "key": "044",
+          "count": 138
+        },
+        {
+          "key": "017",
+          "count": 138
+        },
+        {
+          "key": "009",
+          "count": 136
+        },
+        {
+          "key": "024",
+          "count": 128
+        },
+        {
+          "key": "ts_410",
+          "count": 119
+        },
+        {
+          "key": "ms_231",
+          "count": 99
+        },
+        {
+          "key": "034",
+          "count": 83
+        },
+        {
+          "key": "bg_56",
+          "count": 75
+        },
+        {
+          "key": "bt_120",
+          "count": 71
+        },
+        {
+          "key": "084",
+          "count": 70
+        },
+        {
+          "key": "ms_162",
+          "count": 69
+        },
+        {
+          "key": "br_340",
+          "count": 68
+        },
+        {
+          "key": "fc_55",
+          "count": 59
+        },
+        {
+          "key": "br_320",
+          "count": 44
+        }
+      ],
+      "top_pages_all_time_clicks": [
+        {
+          "key": "/",
+          "count": 2787
+        },
+        {
+          "key": "/kettingzagen/ms-250/onderdelen/",
+          "count": 21
+        },
+        {
+          "key": "/bladblazers/br-600/onderdelen/",
+          "count": 7
+        },
+        {
+          "key": "/kettingzagen/ms-261/onderdelen/",
+          "count": 6
+        },
+        {
+          "key": "/onderdeelnummer/11231201612/",
+          "count": 5
+        },
+        {
+          "key": "/onderdelen/",
+          "count": 5
+        },
+        {
+          "key": "/kettingzagen/ms-260/onderdelen/",
+          "count": 5
+        },
+        {
+          "key": "/de/kettingzagen/e-10/",
+          "count": 3
+        },
+        {
+          "key": "/storingen/",
+          "count": 3
+        },
+        {
+          "key": "/de/bladblazers/sha-56/ersatzteile/",
+          "count": 3
+        },
+        {
+          "key": "/de/kettingzagen/044/",
+          "count": 3
+        },
+        {
+          "key": "/kettingzagen/070/onderdelen/",
+          "count": 3
+        },
+        {
+          "key": "/onderdeelnummer/00003503504/",
+          "count": 3
+        },
+        {
+          "key": "/onderdeelnummer/11171824500/",
+          "count": 2
+        },
+        {
+          "key": "/onderdeelnummer/11309671500/",
+          "count": 2
+        }
+      ],
+      "note": "Alleen outbound affiliateklikken; confirmed_commissions.available=false, dus geen bevestigde verkopen of commissies. Modellen met extreem weinig views (zoals 0 views) zijn uit de CTR-top gefilterd; ruwe by_model_ctr staat in output/ux2/analytics_prod_raw.json."
+    }
+  },
+  "current_buyable_inventory": {
+    "generated_at": "2027-01-01T17:33:00.188Z",
+    "unique_parts": 9138,
+    "nl_parts": 7801,
+    "de_parts": 6089,
+    "both_markets_parts": 4752,
+    "nl_only_parts": 3049,
+    "de_only_parts": 1337,
+    "active_offers_total": 25082,
+    "amazon_active_parts": 2321,
+    "ebay_active_parts": 7879,
+    "bol_active_parts": 45,
+    "bol_active_offers": 45,
+    "coverage_generated_at": "2027-01-01T17:32:54.209Z",
+    "gsc_priority_coverage": {
+      "total": 20,
+      "with_page": 20,
+      "with_parts": 20,
+      "with_buy_option": 20,
+      "models": [
+        {
+          "model": "BG 86",
+          "tier": "P1",
+          "page": true,
+          "parts": 169,
+          "buyable_parts": 154
+        },
+        {
+          "model": "MS 201",
+          "tier": "P1",
+          "page": true,
+          "parts": 303,
+          "buyable_parts": 242
+        },
+        {
+          "model": "MS 200",
+          "tier": "P1",
+          "page": true,
+          "parts": 260,
+          "buyable_parts": 240
+        },
+        {
+          "model": "BR 600",
+          "tier": "P1",
+          "page": true,
+          "parts": 239,
+          "buyable_parts": 193
+        },
+        {
+          "model": "MS 210",
+          "tier": "P1",
+          "page": true,
+          "parts": 276,
+          "buyable_parts": 252
+        },
+        {
+          "model": "MS 440",
+          "tier": "P1",
+          "page": true,
+          "parts": 277,
+          "buyable_parts": 251
+        },
+        {
+          "model": "MS 261",
+          "tier": "P1",
+          "page": true,
+          "parts": 358,
+          "buyable_parts": 300
+        },
+        {
+          "model": "BR 500",
+          "tier": "P2",
+          "page": true,
+          "parts": 242,
+          "buyable_parts": 192
+        },
+        {
+          "model": "MS 880",
+          "tier": "P2",
+          "page": true,
+          "parts": 276,
+          "buyable_parts": 221
+        },
+        {
+          "model": "MS 362",
+          "tier": "P2",
+          "page": true,
+          "parts": 389,
+          "buyable_parts": 308
+        },
+        {
+          "model": "MS 170",
+          "tier": "P2",
+          "page": true,
+          "parts": 248,
+          "buyable_parts": 216
+        },
+        {
+          "model": "MS 461",
+          "tier": "P2",
+          "page": true,
+          "parts": 263,
+          "buyable_parts": 235
+        },
+        {
+          "model": "FS 80",
+          "tier": "P2",
+          "page": true,
+          "parts": 424,
+          "buyable_parts": 391
+        },
+        {
+          "model": "BR 800",
+          "tier": "P2",
+          "page": true,
+          "parts": 182,
+          "buyable_parts": 143
+        },
+        {
+          "model": "FS 100",
+          "tier": "P3",
+          "page": true,
+          "parts": 252,
+          "buyable_parts": 235
+        },
+        {
+          "model": "MS 390",
+          "tier": "P3",
+          "page": true,
+          "parts": 213,
+          "buyable_parts": 199
+        },
+        {
+          "model": "MS 250",
+          "tier": "P3",
+          "page": true,
+          "parts": 276,
+          "buyable_parts": 256
+        },
+        {
+          "model": "FS 90",
+          "tier": "P3",
+          "page": true,
+          "parts": 412,
+          "buyable_parts": 361
+        },
+        {
+          "model": "MS 181",
+          "tier": "P3",
+          "page": true,
+          "parts": 242,
+          "buyable_parts": 216
+        },
+        {
+          "model": "MS 361",
+          "tier": "P3",
+          "page": true,
+          "parts": 278,
+          "buyable_parts": 247
+        }
+      ]
+    }
+  },
+  "sources": {
+    "first_party_analytics": "output/ux2/analytics_prod_raw.json",
+    "clarity_production_snapshot": "output/ux2/clarity_prod_raw.json",
+    "clarity_connected_export": "output/ux2/clarity_connected_evidence.json",
+    "ga4": "output/ux2/ga4_evidence.json",
+    "buyable_snapshot": "output/ux2/buyable_prod_raw.json",
+    "coverage": "output/ux2/coverage_prod.json"
+  }
+}

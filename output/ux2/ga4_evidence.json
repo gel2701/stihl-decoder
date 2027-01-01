@@ -1,0 +1,36 @@
+{
+  "schema_version": "ux2-ga4-evidence-v1",
+  "captured_at": "2027-01-01T17:34:00Z",
+  "source": "Google Analytics 4 (connected app google_analytics_appay-grosso), property properties/551280812 (Stihl Decoder)",
+  "note": "Actuele GA4-cijfers als cross-check naast de historische GSC-export. Sessies zijn niet exact te splitsen rond de UX-1B-deploy (2026-12-31T22:26:27Z); 1 januari is een onvolledige dag (meting 17:34Z).",
+  "period": {
+    "recent_28d": { "start": "2026-12-04", "end": "2027-01-01", "sessions": 507, "users": 445, "engaged_sessions": 241, "pageviews": 1058 },
+    "events_window_30d": { "start": "2026-12-30", "end": "2027-01-01", "sessions": 65 },
+    "organic_28d": { "start": "2026-12-04", "end": "2027-01-01", "NL": 111, "BE": 27, "DE": 86, "note": "Sessies per land voor organisch verkeer; NL 80 engaged, DE 58 engaged." }
+  },
+  "sessions_by_day": [
+    { "date": "2026-12-30", "desktop": 4, "mobile": 10, "tablet": 0, "total": 14 },
+    { "date": "2026-12-31", "desktop": 31, "mobile": 10, "tablet": 1, "total": 42 },
+    { "date": "2027-01-01", "desktop": 5, "mobile": 4, "tablet": 0, "total": 9, "partial_day_until": "2027-01-01T17:34:00Z" }
+  ],
+  "top_organic_landing_pages_28d": [
+    { "path": "/", "sessions": 28 },
+    { "path": "/onderdeelnummer", "sessions": 11 },
+    { "path": "/de/serienummer", "sessions": 10 },
+    { "path": "/gidsen/stihl-kettingzaag-start-niet", "sessions": 7 },
+    { "path": "/bladblazers/br-600", "sessions": 5 },
+    { "path": "/de/bladblazers/sh-85", "sessions": 5 }
+  ],
+  "events_30_dec_2027_01_jan": {
+    "parts_search": { "events": 13, "sessions": 4, "desktop_events": 10, "desktop_sessions": 2, "mobile_events": 3, "mobile_sessions": 2 },
+    "parts_search_success": { "events": 10, "desktop_events": 9, "desktop_sessions": 2, "mobile_events": 1, "mobile_sessions": 1 },
+    "parts_search_no_results": { "events": 2, "desktop_events": 1, "desktop_sessions": 1, "mobile_events": 1, "mobile_sessions": 1 },
+    "parts_diagram_open": { "events": 13, "sessions": 3, "device": "desktop" },
+    "parts_diagram_position_click": { "events": 9, "sessions": 2, "device": "desktop" },
+    "parts_visual_type_click": { "events": 9, "sessions": 1, "device": "desktop" },
+    "part_detail_view": { "events": 2, "sessions": 1 },
+    "buy_options_view": { "events": 0, "sessions": 0, "note": "Niet aanwezig in de GA4-eventlijst voor dit venster; de eerste-partij allowlist bevat het event wel." },
+    "affiliate_click": { "events": null, "note": "Niet in de GA4-eventlijst; affiliateklikken worden via eerste-partijtelemetrie gemeten." }
+  },
+  "top_landing_pages_28d_total_rows": 137
+}

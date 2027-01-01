@@ -244,7 +244,7 @@ test('118.3b distinct verified eBay offers stay reachable as alternatives, exact
   assert.ok(!cons.all_offers.some(o => o.item_id === '122'), 'Same seller, same title copy does not create a duplicate button');
   assert.ok(cons.direct_offers.some(o => o.provider === 'ebay'), 'eBay primary stays');
   assert.ok(cons.direct_offers.some(o => o.provider === 'amazon'), 'Amazon primary stays');
-  assert.ok(cons.alternative_offers.some(o => o.alternative_label === 'Bekijk onderdeel op eBay'), 'Alternative eBay CTA is neutral');
+  assert.ok(cons.alternative_offers.some(o => o.alternative_label === 'Bekijk op eBay'), 'Alternative eBay CTA is neutral');
   assert.ok(cons.alternative_offers.some(o => o.seller_name === 'seller_two'), 'Distinct seller stays represented in the offer data');
 });
 
