@@ -18,7 +18,9 @@ export function nowIso() {
 export function readJson(filePath, fallback = null) {
   try {
     if (!filePath || !fs.existsSync(filePath)) return fallback;
-    return JSON.parse(fs.readFileSync(filePath, 'utf8'));
+    // Windows PowerShell 5 writes a UTF-8 BOM with Set-Content -Encoding UTF8;
+    // strip it so settings.json written by the installer always parses.
+    return JSON.parse(fs.readFileSync(filePath, 'utf8').replace(/^\uFEFF/, ''));
   } catch {
     return fallback;
   }

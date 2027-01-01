@@ -79,7 +79,12 @@ function translateWithGlossary(text, sourceLang, targetLang) {
   const normalizedSource = normalizeText(text);
   const direct = phraseMemory.find((p) => normalizeKey(p.nl) === normalizeKey(normalizedSource));
   if (direct && direct[targetLang]) {
-    return { text: direct[targetLang], uncertain: false, method: 'PHRASE_MEMORY' };
+    let text = direct[targetLang];
+    // Phrase memory ignores punctuation when matching; keep the source's
+    // sentence-ending punctuation so a full step is never rendered without it.
+    const ending = normalizedSource.match(/([.!?])$/);
+    if (ending && !/[.!?]$/.test(text)) text += ending[1];
+    return { text, uncertain: false, method: 'PHRASE_MEMORY' };
   }
   let out = normalizedSource;
   const { text: withPlaceholders, phrases } = protectSentencePhrases(out);

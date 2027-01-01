@@ -113,10 +113,19 @@ function buildFilterGraph({
       srcW: sourceSize.width, srcH: sourceSize.height, width, height, orientation, focusX
     });
     if (!mapped) return;
-    const x = Math.round(mapped.x0 * width);
-    const y = Math.round(mapped.y0 * height);
-    const w = Math.max(1, Math.min(width - x, Math.round((mapped.x1 - mapped.x0) * width)));
-    const h = Math.max(1, Math.min(height - y, Math.round((mapped.y1 - mapped.y0) * height)));
+    // OCR bounding boxes sit tight around the glyphs. Pad the cover a little
+    // so ascenders/descenders of the original text never peek out above or
+    // below the cover box (which would show the source text twice).
+    const padX = Math.max(4, Math.round(width * 0.008));
+    const padY = Math.max(4, Math.round(height * 0.012));
+    const x0 = Math.max(0, Math.round(mapped.x0 * width) - padX);
+    const y0 = Math.max(0, Math.round(mapped.y0 * height) - padY);
+    const x1 = Math.min(width, Math.round(mapped.x1 * width) + padX);
+    const y1 = Math.min(height, Math.round(mapped.y1 * height) + padY);
+    const x = x0;
+    const y = y0;
+    const w = Math.max(1, x1 - x0);
+    const h = Math.max(1, y1 - y0);
     const enable = `between(t,${round(cover.start, 2)},${round(cover.end, 2)})`;
     filters.push(`${current}drawbox=x=${x}:y=${y}:w=${w}:h=${h}:color=${ffmpegColor(colors.dark)}@1:t=fill:enable='${enable}'[vcover${coverIndex}]`);
     filters.push(`[vcover${coverIndex}]drawbox=x=${x}:y=${Math.min(height - 4, y + h - 4)}:w=${w}:h=4:color=${ffmpegColor(colors.orange)}@1:t=fill:enable='${enable}'[vcoverline${coverIndex}]`);
@@ -193,6 +202,12 @@ function computeCovers(project, timeline) {
   if (project.rights?.allow_text_replacement === false) return [];
   const covers = [];
   const contentEnd = timeline.introSeconds + timeline.contentDuration;
+  // OCR samples every `sampled_interval` seconds, so an on-screen text change
+  // is detected up to one interval after it happens. Start the cover one
+  // interval earlier so the original text never flashes untranslated under the
+  // new step bar (which would display existing and new instruction text at the
+  // same time).
+  const sampledInterval = Math.max(0, Number(project.analysis?.ocr_sampled_interval) || Number(loadSettings().ocrIntervalSeconds) || 0);
   for (const block of project.analysis?.onscreen || []) {
     if (!block.bbox_norm || block.protected) continue;
     if (!block.replaceable && !block.is_warning) continue;
@@ -201,12 +216,13 @@ function computeCovers(project, timeline) {
     // A source warning is visible from the first frame; start covering it
     // slightly earlier so it never shows in the target-language video.
     if (block.is_warning) {
-      start = Math.max(timeline.introSeconds, start - 0.85);
-      end = Math.min(contentEnd, end + 0.4);
+      start = Math.max(timeline.introSeconds, start - Math.max(0.85, sampledInterval));
     } else if (block.start <= 1.0) {
       // Text visible from the first frame (e.g. a title) is sampled at ~0.6 s;
       // cover it from the start of the content so it never flashes untranslated.
       start = timeline.introSeconds;
+    } else {
+      start = Math.max(timeline.introSeconds, start - sampledInterval);
     }
     covers.push({
       start: round(start), end: round(Math.min(end, contentEnd)), bbox: block.bbox_norm,
@@ -304,6 +320,17 @@ async function renderFinalForLanguage({ project, baseFile, lang, format, formatI
     return { number: step.number, start: round(start), end: round(end), text: step.text || step.title };
   });
 
+  // Expanded warning windows: a source safety warning must never be overdrawn
+  // by replacement text or subtitles. The source warning is covered slightly
+  // earlier and kept a little longer than its OCR sample.
+  const warningWindows = (project.analysis?.warnings || []).map((w) => {
+    const mappedStart = timeline.mapSourceToOutput(w.start ?? 0);
+    const mappedEnd = Math.max(mappedStart + 0.5, timeline.mapSourceToOutput(w.end ?? ((w.start ?? 0) + 2)));
+    return {
+      start: Math.max(timeline.introSeconds, mappedStart - 0.85),
+      end: Math.min(contentEnd, mappedEnd)
+    };
+  });
   const replacements = [];
   const cache = new Map();
   const sourceSize = { width: Number(project.source.probe?.width || 1920), height: Number(project.source.probe?.height || 1080) };
@@ -324,12 +351,24 @@ async function renderFinalForLanguage({ project, baseFile, lang, format, formatI
     const topZone = orientation === 'portrait' ? 0.17 : 0.20;
     const bottomZone = orientation === 'portrait' ? 0.80 : 0.82;
     if (mapped.y0 < topZone || mapped.y1 > bottomZone) continue;
+    let start = cover.start;
+    let end = cover.end;
+    // Never draw replacement text over a safety warning window. Clip the
+    // replacement to the part before the warning; skip it when it falls
+    // completely inside the warning.
+    let skip = false;
+    for (const w of warningWindows) {
+      if (end <= w.start + 0.05 || start >= w.end - 0.05) continue;
+      if (start < w.start) end = w.start;
+      else { skip = true; break; }
+    }
+    if (skip || end - start < 0.15) continue;
     let text = cover.source_text;
     if (targetLang !== sourceLang) {
       const result = await translateUnit(cover.source_text, sourceLang, targetLang, { settings, confirmPaidCalls, fetchImpl, cache });
       text = result.text;
     }
-    replacements.push({ start: cover.start, end: cover.end, bbox: mapped, text, source_text: cover.source_text });
+    replacements.push({ start, end, bbox: mapped, text, source_text: cover.source_text });
   }
 
   // In vertical output the reframing can crop a safety warning in the source
@@ -359,8 +398,10 @@ async function renderFinalForLanguage({ project, baseFile, lang, format, formatI
         const result = await translateUnit(raw, sourceLang, targetLang, { settings, confirmPaidCalls, fetchImpl, cache: warnCache });
         text = result.text || raw;
       }
-      const start = timeline.mapSourceToOutput(warning.start ?? 0);
-      const end = Math.max(start + 1, timeline.mapSourceToOutput(warning.end ?? (warning.start ?? 0) + 2));
+      const mappedStart = timeline.mapSourceToOutput(warning.start ?? 0);
+      const mappedEnd = timeline.mapSourceToOutput(warning.end ?? (warning.start ?? 0) + 2);
+      const start = Math.max(timeline.introSeconds, mappedStart - 0.85);
+      const end = Math.max(start + 1, mappedEnd);
       warningEntries.push({ start: round(Math.min(start, contentEnd - 1)), end: round(Math.min(Math.max(end, start + 1), contentEnd)), text });
     }
   }
@@ -368,10 +409,6 @@ async function renderFinalForLanguage({ project, baseFile, lang, format, formatI
   // Subtitles are not drawn over a visible safety warning (source warning in
   // landscape, branded warning card in portrait): the warning text is already
   // on screen and the subtitle bar would cover it.
-  const warningWindows = (project.analysis?.warnings || []).map((w) => ({
-    start: timeline.mapSourceToOutput(w.start ?? 0),
-    end: Math.max(timeline.mapSourceToOutput(w.start ?? 0) + 0.5, timeline.mapSourceToOutput(w.end ?? ((w.start ?? 0) + 2)))
-  }));
   const subtitleEntries = (translationData?.subtitles || []).map((sub) => ({
     start: timeline.mapSourceToOutput(sub.start),
     end: Math.max(timeline.mapSourceToOutput(sub.start) + 0.4, timeline.mapSourceToOutput(sub.end)),
@@ -449,7 +486,7 @@ async function renderFinalForLanguage({ project, baseFile, lang, format, formatI
 }
 
 // Bump when the visual pipeline (cover boxes, layout) changes so cached bases rebuild.
-const RENDER_PIPELINE_VERSION = '6';
+const RENDER_PIPELINE_VERSION = '8';
 
 async function checkAudioVideoSync(file) {
   try {

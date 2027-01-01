@@ -146,6 +146,7 @@ export async function analyzeProjectMedia(project, { onProgress = () => {}, conf
     source_hash: fileHash,
     ...structured,
     transcript_status: transcriptResult.status,
+    ocr_sampled_interval: ocrResult.sampled_interval || null,
     caches: {
       analysis_hash: sha256(JSON.stringify({ fileHash, settings: pickCacheSettings(settings) })).slice(0, 16),
       transcript: transcriptResult.cache_key || null,

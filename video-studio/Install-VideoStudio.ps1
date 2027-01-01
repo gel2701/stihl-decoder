@@ -95,7 +95,9 @@ if (Test-Path $settingsPath) {
   } catch { Write-Warning "Bestaande settings.json kon niet worden gelezen; er wordt een nieuwe gemaakt." }
 }
 function Save-Settings {
-  $settings | ConvertTo-Json -Depth 10 | Set-Content -Path $settingsPath -Encoding UTF8
+  # Write UTF-8 without BOM (Windows PowerShell 5 Set-Content -Encoding UTF8 adds a BOM).
+  $json = $settings | ConvertTo-Json -Depth 10
+  [System.IO.File]::WriteAllText($settingsPath, $json, (New-Object System.Text.UTF8Encoding($false)))
 }
 
 # ---- 1. Node.js -------------------------------------------------------------

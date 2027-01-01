@@ -91,8 +91,8 @@ Achtergrondmuziek kan alleen met bevestigde rechten worden toegevoegd. Gebruik g
 - Optioneel een korte **trailer**.
 - **Huisstijl**: één centraal profiel (`video-studio/brand/stihldecoder-brand.json`) met kleuren (`#FF6600` oranje, `#121824` donker, `#0B0F17` antraciet, `#F9FAFB` wit), Roboto Condensed, logo (`favicon-512x512.png`), intro (3 s), outro (4 s), infobalk, stapnummering en teksten voor NL/DE/EN. Pas het profiel aan via **Instellingen → Huisstijl** of bewerk het JSON-bestand.
 - **Automatische videobewerking**:
-  - bestaande instructieteksten in beeld worden gedetecteerd (OCR) en afgedekt met een huisstijlvlak; niet-stap-teksten krijgen een vertaalde vervangende tekst;
-  - dubbele stapbeschrijvingen worden voorkomen (de brontekst "Stap N: …" wordt alleen afgedekt, de stap staat eenmaal in de bovenbalk);
+  - bestaande instructieteksten in beeld worden gedetecteerd (OCR) en afgedekt met een huisstijlvlak (met marge en één OCR-interval vroeger); niet-stap-teksten krijgen een vertaalde vervangende tekst;
+  - dubbele stapbeschrijvingen worden voorkomen (de brontekst "Stap N: …" wordt alleen afgedekt; de nieuwe stappentekst staat in de bovenbalk en bij ingebrande ondertitels ook als ondertitel met dezelfde gesproken tekst);
   - onnodige stiltes worden verwijderd, maar nooit meer dan 40% van de video; de technische inhoud blijft intact;
   - verticale uitsnedes volgen het relevante machineonderdeel (`focus_x`), automatisch bepaald of handmatig bij te stellen;
   - veiligheidswaarschuwingen worden nooit verwijderd: de bronwaarschuwing wordt afgedekt en vervangen door een vertaalde oranje waarschuwingskaart in de huisstijl (ook in landscape); attributie en watermerken blijven staan.
@@ -152,7 +152,7 @@ API-sleutels worden alleen lokaal opgeslagen in `<datamap>/secrets.env` (bestand
 Externe diensten zijn optioneel. Zonder sleutels werkt de studio volledig lokaal:
 - vertaling via de technische woordenlijst (NL/DE/EN, 3.570 termen uit de bestaande onderdelen- en accessoirecatalogus plus eigen termen);
 - transcriptie via het lokale Whisper-model dat de installer plaatst (`whisper-cli.exe` + `ggml-small.bin`), of een eigen pad;
-- voice-over via Piper (meegeleverde NL/DE/EN-stemmen), de ingebouwde Windows-stemmen (SAPI) of een handmatig ingesproken bestand;
+- voice-over via Piper (meegeleverde NL/DE/EN-stemmen; de stemmen zijn per taal instelbaar via **Instellingen → TTS** onder `piperVoices`), de ingebouwde Windows-stemmen (SAPI) of een handmatig ingesproken bestand;
 - OCR via tesseract.js.
 
 ---

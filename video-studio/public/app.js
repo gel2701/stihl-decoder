@@ -478,7 +478,7 @@ function renderStep2(root) {
         <label class="field">Stem-ID (externe TTS; lokaal gebruikt de gekozen taalstem)
           <input type="text" id="voice-id" value="${esc(voice.voiceId || '')}" placeholder="Bijv. alloy, nova of eigen providerstem">
         </label>
-        <p class="hint">Actieve TTS-provider: <strong>${esc(state.status?.settings?.ttsProvider || 'none')}</strong> · Piper: ${state.status?.tts?.piper?.available ? `beschikbaar (NL ${state.status?.tts?.piper?.voices?.nl ? '✓' : '—'}, DE ${state.status?.tts?.piper?.voices?.de ? '✓' : '—'}, EN ${state.status?.tts?.piper?.voices?.en ? '✓' : '—'})` : 'niet gevonden'} · Windows-stemmen: ${(state.status?.tts?.windows_sapi?.voices || []).length}. Kies de provider onder Instellingen.</p>
+        <p class="hint">Actieve TTS-provider: <strong>${esc(state.status?.settings?.ttsProvider || 'none')}</strong> · Piper: ${state.status?.tts?.piper?.available ? `beschikbaar (NL ${state.status?.tts?.piper?.voices?.nl ? '✓' : '—'}, DE ${state.status?.tts?.piper?.voices?.de ? '✓' : '—'}, EN ${state.status?.tts?.piper?.voices?.en ? '✓' : '—'})` : 'niet gevonden'} · Windows-stemmen: ${state.status?.tts?.windows_sapi?.available ? `${(state.status?.tts?.windows_sapi?.voices || []).length} gevonden` : 'niet beschikbaar (geen Windows)'}. Kies de provider onder Instellingen.</p>
         <div class="grid-2">
           <label class="field">Snelheid <input type="number" id="voice-rate" min="0.5" max="2" step="0.05" value="${voice.rate || 1}"></label>
           <label class="field">Volume <input type="number" id="voice-vol" min="0" max="3" step="0.1" value="${voice.volume ?? 1}"></label>
@@ -1036,6 +1036,9 @@ function openSettingsDialog() {
       <label class="field">TTS-stem <input type="text" id="set-ttsvoice" value="${esc(s.ttsVoice || '')}"></label>
       <label class="field">TTS-model <input type="text" id="set-ttsmodel" value="${esc(s.ttsModel || '')}"></label>
       <label class="field">Piper-pad (leeg = automatisch) <input type="text" id="set-piper" value="${esc(s.piperBinary || '')}"></label>
+      <label class="field">Piper-stem NL (.onnx, leeg = automatisch) <input type="text" id="set-piper-nl" value="${esc(s.piperVoices?.nl || '')}"></label>
+      <label class="field">Piper-stem DE (.onnx, leeg = automatisch) <input type="text" id="set-piper-de" value="${esc(s.piperVoices?.de || '')}"></label>
+      <label class="field">Piper-stem EN (.onnx, leeg = automatisch) <input type="text" id="set-piper-en" value="${esc(s.piperVoices?.en || '')}"></label>
       <label class="field">Windows-stem NL (SAPI, leeg = automatisch) <input type="text" id="set-sapi-nl" value="${esc(s.sapiVoices?.nl || '')}"></label>
       <label class="field">Windows-stem DE (SAPI) <input type="text" id="set-sapi-de" value="${esc(s.sapiVoices?.de || '')}"></label>
       <label class="field">Windows-stem EN (SAPI) <input type="text" id="set-sapi-en" value="${esc(s.sapiVoices?.en || '')}"></label>
@@ -1066,7 +1069,7 @@ function openSettingsDialog() {
       </label>
     </div>
     <p class="hint">Datamap: <code>${esc(state.status?.data_dir || '')}</code> · FFmpeg: ${esc(state.status?.tools?.ffmpeg_version || 'niet gevonden')} · Encoder: ${esc(state.status?.tools?.selected_encoder || '—')}</p>
-    <p class="hint">Lokale stemmen: Piper ${state.status?.tts?.piper?.available ? 'beschikbaar' : 'niet gevonden'} (NL ${state.status?.tts?.piper?.voices?.nl ? '✓' : '—'}, DE ${state.status?.tts?.piper?.voices?.de ? '✓' : '—'}, EN ${state.status?.tts?.piper?.voices?.en ? '✓' : '—'}) · Windows-stemmen: ${(state.status?.tts?.windows_sapi?.voices || []).length} gevonden. Whisper: ${esc(s.whisperBinary || 'niet ingesteld')} / ${esc(s.whisperModel || 'geen model')}.</p>`;
+    <p class="hint">Lokale stemmen: Piper ${state.status?.tts?.piper?.available ? 'beschikbaar' : 'niet gevonden'} (NL ${state.status?.tts?.piper?.voices?.nl ? '✓' : '—'}, DE ${state.status?.tts?.piper?.voices?.de ? '✓' : '—'}, EN ${state.status?.tts?.piper?.voices?.en ? '✓' : '—'}) · Windows-stemmen: ${state.status?.tts?.windows_sapi?.available ? `${(state.status?.tts?.windows_sapi?.voices || []).length} gevonden` : 'niet beschikbaar (geen Windows)'}. Whisper: ${esc(s.whisperBinary || 'niet ingesteld')} / ${esc(s.whisperModel || 'geen model')}.</p>`;
   dlg.showModal();
   $('#btn-save-settings').onclick = async () => {
     try {
@@ -1089,6 +1092,11 @@ function openSettingsDialog() {
         ttsVoice: $('#set-ttsvoice').value.trim(),
         ttsModel: $('#set-ttsmodel').value.trim(),
         piperBinary: $('#set-piper').value.trim(),
+        piperVoices: {
+          nl: $('#set-piper-nl').value.trim(),
+          de: $('#set-piper-de').value.trim(),
+          en: $('#set-piper-en').value.trim()
+        },
         sapiVoices: {
           nl: $('#set-sapi-nl').value.trim(),
           de: $('#set-sapi-de').value.trim(),

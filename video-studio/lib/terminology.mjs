@@ -54,7 +54,14 @@ export function loadTerminology({ force = false } = {}) {
     if (!key) continue;
     if (!byNl.has(key)) byNl.set(key, term);
   }
-  const glossaryVersion = sha256(JSON.stringify([...byNl.entries()])).slice(0, 12);
+  // Include the phrase memory and the explicit glossary version in the hash:
+  // otherwise cached translations keep stale phrase translations after a
+  // phrase or punctuation fix.
+  const glossaryVersion = sha256(JSON.stringify({
+    terms: [...byNl.entries()],
+    phrases: curated.phrase_memory || [],
+    version: curated.glossary_version || ''
+  })).slice(0, 12);
   cache = {
     terms: [...byNl.values()],
     byNl,

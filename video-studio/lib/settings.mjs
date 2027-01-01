@@ -105,7 +105,7 @@ export function parseEnvFile(filePath) {
   const out = {};
   try {
     if (!fs.existsSync(filePath)) return out;
-    for (const line of fs.readFileSync(filePath, 'utf8').split(/\r?\n/)) {
+    for (const line of fs.readFileSync(filePath, 'utf8').replace(/^\uFEFF/, '').split(/\r?\n/)) {
       const trimmed = line.trim();
       if (!trimmed || trimmed.startsWith('#')) continue;
       const idx = trimmed.indexOf('=');
