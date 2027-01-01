@@ -24,6 +24,7 @@ import { getRepairAuthorityEntriesForModel } from '../repair/RepairAuthorityCata
 import { consolidateOffersForDisplay, getPartAffiliateOffers } from '../search/IntelligentPartsSearchEngine.js';
 import { renderMultiMarketplaceButtonsHtml } from './MarketplaceButtons.js';
 import { directOfferCtaLabel, productLabelMetaForOffer } from '../affiliate/OfferCtaCopy.js';
+import { defaultBolAffiliateProvider } from '../affiliate/BolAffiliateProvider.js';
 import { prioritizeMaintenanceParts } from '../parts/MaintenancePartPriority.js';
 import { partitionOffersForMarket, sortOffersForMarket, validateMarketAffiliateUrl } from '../affiliate/MarketContext.js';
 import { PartNameNormalizer } from '../parts/PartNameNormalizer.js';
@@ -124,6 +125,15 @@ function collectNlBuyableParts(modelSections = [], modelName = '', limit = NL_MO
     });
   }
   return rows;
+}
+
+function collectModelCompatibleBolOffers(modelName) {
+  try {
+    return defaultBolAffiliateProvider.getActiveOffersForModel(modelName, { market: 'NL' })
+      .filter((offer) => offer && offer.affiliate_url && offer.bol_product_id && !offer.part_number && offer.match_basis === 'EXPLICIT_MODEL_COMPATIBILITY');
+  } catch {
+    return [];
+  }
 }
 
 let cachedVariantsCatalog = null;
@@ -359,6 +369,42 @@ export function renderModelPageHtml(model, database, baseUrl = PRIMARY_ORIGIN) {
     primaryIntent: intentSignals.primaryIntent
   });
   const nlBuyableParts = hasParts ? collectNlBuyableParts(modelSections, model.model_name) : [];
+  const modelCompatibleBolOffers = collectModelCompatibleBolOffers(model.model_name);
+  const modelCompatibleBolOffersHtml = modelCompatibleBolOffers.length > 0 ? `
+    <section class="bg-gray-900 border border-orange-500/30 rounded-2xl p-5 space-y-3" data-nl-model-bol-offers="${modelCompatibleBolOffers.length}">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <h2 class="text-lg font-bold text-white">Aanbieding voor STIHL ${escapeAttr(model.model_name)}</h2>
+        <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-sky-500/15 border border-sky-500/35 text-sky-300 text-3xs font-bold">Modelaanbieding</span>
+      </div>
+      <p class="text-xs text-gray-300 leading-relaxed">Deze aanbieding is gekoppeld aan het model en producttype. Er is geen bewezen STIHL-onderdeelnummer aan gekoppeld. Controleer altijd uitvoering, maat en pasvorm op de webwinkelpagina.</p>
+      <ul class="space-y-2">
+        ${modelCompatibleBolOffers.map((offer) => {
+          const badge = productLabelMetaForOffer(offer, 'nl-NL');
+          const displayTitle = offer.title || offer.raw_product_title || offer.compatibility_evidence_text || offer.product_type || 'Onderdeel';
+          const buttonsHtml = renderMultiMarketplaceButtonsHtml(
+            { direct_offers: [offer], search_offers: [] },
+            {
+              locale: 'nl-NL',
+              partNumber: '',
+              modelContext: model.model_name,
+              modelSlug: slug,
+              pageType: 'model',
+              compact: false,
+              align: 'start'
+            }
+          );
+          return `<li class="bg-gray-950/75 border border-gray-800 rounded-xl p-3 space-y-2" data-nl-model-bol-offer="${escapeAttr(offer.bol_product_id)}" data-model-offer-type="${escapeAttr(offer.product_type || '')}" data-model-offer-oem-linked="false">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="text-xs font-bold text-white">${escapeAttr(offer.product_type || 'Onderdeel')}</span>
+              <span class="inline-flex items-center px-1.5 py-0.5 rounded border text-3xs font-bold ${badge.cssClass}" data-product-label="${escapeAttr(badge.label)}" data-product-label-code="${escapeAttr(badge.code)}">${escapeAttr(badge.label)}</span>
+              ${offer.brand ? `<span class="text-2xs text-gray-400">${escapeAttr(offer.brand)}</span>` : ''}
+            </div>
+            <p class="text-xs text-gray-200 font-semibold leading-snug">${escapeAttr(displayTitle)}</p>
+            ${buttonsHtml}
+          </li>`;
+        }).join('')}
+      </ul>
+    </section>` : '';
 
   // UX-1: visible commercial action bar and mobile sticky action.
   const modelPartsSearchPath = safePartsPath || `/onderdelen/?q=${encodeURIComponent(model.model_name)}`;
@@ -673,6 +719,8 @@ export function renderModelPageHtml(model, database, baseUrl = PRIMARY_ORIGIN) {
       ${safePartsPath ? `<a href="${safePartsPath}" class="inline-flex px-4 py-2.5 rounded-xl bg-orange-600 hover:bg-orange-500 text-white text-xs font-bold transition" data-nl-buyable-all="${modelPartCount}">Alle ${modelPartCount} onderdelen voor STIHL ${model.model_name} bekijken →</a>` : ''}
     </section>
     ` : ''}
+
+    ${modelCompatibleBolOffersHtml}
 
     <!-- Prominent Decoder Tool Card -->
     <section class="bg-gray-900 border border-gray-800 p-6 rounded-2xl space-y-4 stihl-orange-glow">
