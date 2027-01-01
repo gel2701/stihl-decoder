@@ -200,6 +200,17 @@ test.describe('Wave 8K §2 — Dual Market (NL + DE) Browser Parity Journeys', (
     fixtureOrigin = `http://127.0.0.1:${addr.port}`;
   });
 
+  async function revealOffer(page, locator) {
+    const target = locator.first();
+    for (let attempt = 0; attempt < 5; attempt += 1) {
+      if (await target.isVisible()) return;
+      const closedDetails = target.locator('xpath=ancestor::details[not(@open)][1]');
+      if ((await closedDetails.count()) === 0) break;
+      await closedDetails.locator('summary').first().click();
+    }
+    await expect(target).toBeVisible();
+  }
+
   test.afterAll(async () => {
     if (server) {
       await new Promise(resolve => server.close(resolve));
@@ -227,7 +238,7 @@ test.describe('Wave 8K §2 — Dual Market (NL + DE) Browser Parity Journeys', (
 
     await page.goto(`${fixtureOrigin}/nl/part/11231201612/`);
     const nlEbayBtn = page.locator('#offer-surface a[data-provider="ebay"][data-marketplace="ebay.nl"]').first();
-    await expect(nlEbayBtn).toBeVisible();
+    await revealOffer(page, nlEbayBtn);
     const nlHref = await nlEbayBtn.getAttribute('href');
     expect(nlHref).toContain('www.ebay.nl/itm/186495796058');
     expect(nlHref).toContain('mkrid=1346-53482-19255-0');

@@ -363,7 +363,7 @@ test.describe('Phase 135 Clarity UX journeys', () => {
     const buyLinks = page.locator('a[data-provider]');
     expect(await buyLinks.count()).toBeGreaterThan(0);
     const firstHref = await buyLinks.first().getAttribute('href');
-    expect(firstHref).toMatch(/^https:\/\/(www\.)?(amazon\.(nl|de)|ebay\.(nl|de))\//);
+    expect(firstHref).toMatch(/^https:\/\/(www\.)?(amazon\.(nl|de)|ebay\.(nl|de)|partner\.bol\.com)\//);
     await expect(buyLinks.first()).toHaveAttribute('rel', /sponsored/);
 
     // Search result pages keep noindex; German model search stays noindex.

@@ -74,7 +74,7 @@ test.describe('Wave 9D/9E Smart Machine Passport & Retention (Desktop + Mobile, 
     // Wait for Maintenance Plan & Service Kit / Part offers hydration
     await expect(page.locator('#detail-maintenance-plan-container')).toContainText('Officiële STIHL-onderhoudsvoorschrift');
     const planText = await page.locator('#detail-maintenance-plan-container').innerText();
-    expect(planText).toMatch(/Officiële STIHL-onderhoudsvoorschrift|OFFICIAL_STIHL_DOCUMENTED/);
+    expect(planText).toMatch(/officiële stihl-onderhoudsvoorschrift|OFFICIAL_STIHL_DOCUMENTED/i);
 
     // Verify NL marketplace buy button is present in maintenance plan or service kits (never DE links on NL)
     const offerLinks = page.locator('#detail-maintenance-plan-container a[rel*="sponsored"], #detail-service-kits a[rel*="sponsored"]');
