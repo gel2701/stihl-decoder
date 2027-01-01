@@ -280,7 +280,7 @@ test('passport API payload respects variant scope and does not add fallback or i
   assert.ok(baseModel.uncertainty.some((u) => /Een modelhandleiding bevestigt geen individueel bouwjaar/.test(u)));
   const baseOffers = baseModel.items.flatMap((i) => i.parts.flatMap((p) => p.offers));
   assert.ok(baseOffers.length > 0);
-  assert.ok(baseOffers.every((o) => o.type === 'DIRECT_ASIN' && (validateMarketAffiliateUrl(o.url, 'NL').valid || validateMarketAffiliateUrl(o.url, 'DE').valid)), 'passport offers are direct and market-authorized, including proven NL cross-border DE offers');
+  assert.ok(baseOffers.every((o) => ['DIRECT_ASIN', 'DIRECT_BOL_ITEM'].includes(o.type) && (validateMarketAffiliateUrl(o.url, 'NL').valid || validateMarketAffiliateUrl(o.url, 'DE').valid)), 'passport offers are direct and market-authorized, including proven NL cross-border DE offers');
   // A model without maintenance data returns an empty, non-error payload.
   const none = buildMaintenancePassportData({ slug: '044', locale: 'nl-NL' });
   assert.equal(none.available, false);
