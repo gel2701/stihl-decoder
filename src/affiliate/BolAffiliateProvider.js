@@ -209,6 +209,7 @@ export class BolAffiliateProvider {
 
     for (const offer of store.offers) {
       if (!offer || offer.status !== 'ACTIVE') continue;
+      if (offer.oem_equivalent_proven === false) continue;
       const offerPart = PartNormalizer.normalizePartNumber(offer.part_number);
       if (offerPart !== norm) continue;
       if (String(offer.market || 'NL').toUpperCase() !== 'NL') continue;
@@ -229,6 +230,50 @@ export class BolAffiliateProvider {
         gtin: offer.gtin || ''
       });
       if (mismatch && mismatch.mismatch) continue;
+
+      seenProductIds.add(prodCheck.bolProductId);
+      out.push({
+        ...offer,
+        provider: 'bol',
+        marketplace: BOL_MARKETPLACE,
+        bol_product_id: prodCheck.bolProductId,
+        product_url: prodCheck.productUrl,
+        affiliate_url: affCheck.url,
+        url: affCheck.url,
+        is_direct: true,
+        is_verified: true,
+        offer_type: 'DIRECT_BOL_ITEM'
+      });
+    }
+    return out;
+  }
+
+  getActiveOffersForModel(modelName, { productType = '', market = 'NL' } = {}) {
+    if (!this.isEnabled()) return [];
+    if (String(market || 'NL').toUpperCase() !== 'NL') return [];
+    const normModel = String(modelName || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
+    if (!normModel) return [];
+    const normType = String(productType || '').trim().toLowerCase();
+
+    const store = this.loadStore();
+    const out = [];
+    const seenProductIds = new Set();
+
+    for (const offer of store.offers) {
+      if (!offer || offer.status !== 'ACTIVE') continue;
+      if (String(offer.market || 'NL').toUpperCase() !== 'NL') continue;
+      if (offer.ships_to_nl !== true) continue;
+      const models = Array.isArray(offer.mentioned_models) ? offer.mentioned_models : [];
+      const matchesModel = models.some(m => String(m || '').toUpperCase().replace(/[^A-Z0-9]/g, '') === normModel);
+      if (!matchesModel) continue;
+      if (normType && String(offer.product_type || '').trim().toLowerCase() !== normType) continue;
+
+      const prodCheck = validateBolProductUrl(offer.product_url);
+      if (!prodCheck.valid) continue;
+      const affCheck = validateBolAffiliateUrl(offer.affiliate_url, this.siteId);
+      if (!affCheck.valid) continue;
+      if (affCheck.bolProductId !== prodCheck.bolProductId) continue;
+      if (seenProductIds.has(prodCheck.bolProductId)) continue;
 
       seenProductIds.add(prodCheck.bolProductId);
       out.push({

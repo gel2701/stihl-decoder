@@ -125,7 +125,8 @@ test('Phase 59E.1 — 3. Simulated Full Production Activation of All 3 Offers', 
   });
 
   const resolver = new AffiliateOfferResolver({
-    verifiedRegistry: registry
+    verifiedRegistry: registry,
+    bolProvider: null
   });
   resolver.registerProvider('amazon', amazonProvider);
   resolver.ensureLoaded();
