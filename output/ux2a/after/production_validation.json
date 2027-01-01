@@ -1,0 +1,297 @@
+{
+  "captured_at": "2027-01-01T23:20Z",
+  "release": {
+    "pr": 614,
+    "branch": "freebuff/ux2a-compact-commerce-cards",
+    "head_sha": "dc5dfef691123c12a58d9df185b6cfebb8119564",
+    "merge_method": "squash",
+    "squash_sha": "fa379f0c656f6620fb8b0fa5200482014b2c5226",
+    "ci": "10/10 groen op dc5dfef6 (quality-gate, 6 contract-shards, node-contract-tests, browser-e2e, trust-audit)",
+    "render": {
+      "commit": "fa379f0c656f6620fb8b0fa5200482014b2c5226",
+      "environment": "production",
+      "database": {
+        "connected": true,
+        "persistent": true,
+        "path_type": "persistent_disk",
+        "analytics_schema_ready": true,
+        "schema_version": 4,
+        "last_error": null
+      },
+      "deployed_at": "2027-01-01T23:22:18.380Z",
+      "first_observed_live_at": "2027-01-01T23:10:49Z"
+    }
+  },
+  "method": "Cloud browser Playwright op productie; analytics/telemetry/affiliate-click routes geblokkeerd met 204; geen affiliatelinks aangeklikt; alleen compacte <summary>/<details>-interactie getest.",
+  "routes": {
+    "nl_ms260_model_desktop_1366x900": {
+      "status": 200,
+      "pageErrors": 0,
+      "overflow": 0,
+      "compactRoots": 30,
+      "compactModes": {
+        "single": 18,
+        "multi": 12
+      },
+      "defaultVisibleBuyControls": 30,
+      "orangeAffiliateVisible": 18,
+      "dedupedVisible": 12,
+      "touchTargetsUnder44": 0
+    },
+    "nl_ms260_model_mobile_390x844": {
+      "status": 200,
+      "pageErrors": 0,
+      "overflow": 0,
+      "compactRoots": 30,
+      "compactModes": {
+        "single": 18,
+        "multi": 12
+      },
+      "defaultVisibleBuyControls": 30,
+      "orangeAffiliateVisible": 18,
+      "dedupedVisible": 12,
+      "touchTargetsUnder44": 0
+    },
+    "nl_ms260_parts_desktop_1366x900": {
+      "status": 200,
+      "pageErrors": 0,
+      "overflow": 0,
+      "compactRoots": 292,
+      "compactModes": {
+        "single": 33,
+        "multi": 218,
+        "search": 41
+      },
+      "defaultVisibleBuyControls": 8,
+      "orangeAffiliateVisible": 3,
+      "touchTargetsUnder44": 0
+    },
+    "de_ms260_model_desktop_1366x900": {
+      "status": 200,
+      "lang": "de",
+      "pageErrors": 0,
+      "overflow": 0,
+      "compactRoots": 24,
+      "compactModes": {
+        "multi": 13,
+        "single": 11
+      },
+      "summariesVisible": 17,
+      "defaultVisibleBuyControls": 28,
+      "orangeAffiliateVisible": 11,
+      "dedupedVisible": 17,
+      "touchTargetsUnder44": 0,
+      "summarySamples": [
+        "Kaufoptionen ansehen (2)",
+        "Kaufoptionen ansehen (3)"
+      ]
+    },
+    "de_ms260_model_mobile_390x844": {
+      "status": 200,
+      "lang": "de",
+      "pageErrors": 0,
+      "overflow": 0,
+      "compactRoots": 24,
+      "compactModes": {
+        "multi": 13,
+        "single": 11
+      },
+      "summariesVisible": 17,
+      "defaultVisibleBuyControls": 28,
+      "orangeAffiliateVisible": 11,
+      "dedupedVisible": 17,
+      "touchTargetsUnder44": 0
+    },
+    "de_ms260_parts_desktop_1366x900": {
+      "status": 200,
+      "lang": "de",
+      "pageErrors": 0,
+      "overflow": 0,
+      "compactRoots": 292,
+      "compactModes": {
+        "single": 97,
+        "multi": 121,
+        "search": 74
+      },
+      "defaultVisibleBuyControls": 9,
+      "orangeAffiliateVisible": 4,
+      "touchTargetsUnder44": 0,
+      "textHasDE": true
+    },
+    "de_ms260_parts_mobile_390x844": {
+      "status": 200,
+      "lang": "de",
+      "pageErrors": 0,
+      "overflow": 0,
+      "compactRoots": 292,
+      "compactModes": {
+        "single": 97,
+        "multi": 121,
+        "search": 74
+      },
+      "defaultVisibleBuyControls": 9,
+      "orangeAffiliateVisible": 4,
+      "touchTargetsUnder44": 0
+    },
+    "nl_part_detail_11231201612_desktop_1366x900": {
+      "status": 200,
+      "pageErrors": 0,
+      "overflow": 0,
+      "compactRoots": 1,
+      "compactModes": {
+        "multi": 1
+      },
+      "summariesVisible": 1,
+      "defaultVisibleBuyControls": 4,
+      "orangeAffiliateVisible": 0,
+      "touchTargetsUnder44": 0
+    },
+    "nl_part_detail_11231201612_mobile_390x844": {
+      "status": 200,
+      "pageErrors": 0,
+      "overflow": 0,
+      "compactRoots": 1,
+      "compactModes": {
+        "multi": 1
+      },
+      "summariesVisible": 1,
+      "defaultVisibleBuyControls": 4,
+      "orangeAffiliateVisible": 0,
+      "touchTargetsUnder44": 0
+    },
+    "nl_home_desktop_1366x900": {
+      "status": 200,
+      "pageErrors": 0,
+      "overflow": 0,
+      "compactRoots": 0
+    },
+    "nl_home_mobile_390x844": {
+      "status": 200,
+      "pageErrors": 0,
+      "overflow": 0,
+      "compactRoots": 0
+    },
+    "nl_parts_search_MS260_desktop_1366x900": {
+      "status": 200,
+      "pageErrors": 0,
+      "overflow": 0,
+      "compactRoots": 60,
+      "compactModes": {
+        "multi": 48,
+        "search": 8,
+        "single": 4
+      },
+      "defaultVisibleBuyControls": 36,
+      "orangeAffiliateVisible": 2,
+      "duplicateIds": [],
+      "touchTargetsUnder44": 0
+    },
+    "nl_parts_search_MS260_mobile_390x844": {
+      "status": 200,
+      "pageErrors": 0,
+      "overflow": 0,
+      "compactRoots": 60,
+      "compactModes": {
+        "multi": 48,
+        "search": 8,
+        "single": 4
+      },
+      "defaultVisibleBuyControls": 36,
+      "orangeAffiliateVisible": 2,
+      "duplicateIds": [],
+      "touchTargetsUnder44": 0
+    },
+    "nl_paspoort_mobile_390x844": {
+      "status": 200,
+      "pageErrors": 0,
+      "overflow": 0
+    },
+    "de_maschinenpass_mobile_390x844": {
+      "status": 200,
+      "pageErrors": 0,
+      "overflow": 0
+    }
+  },
+  "part_detail_interaction_11231201612_mobile": {
+    "quickBuySummary": "Bekijk koopopties (3)",
+    "detailsOpenAfterClick": true,
+    "nestedMoreOffers": {
+      "control": "Meer aanbiedingen (1)",
+      "openedAfterClick": true
+    },
+    "partnerGroups": [
+      "Bol",
+      "Amazon"
+    ],
+    "visibleLinksAfterOpeningMore": [
+      {
+        "provider": "bol",
+        "marketplace": "bol.com",
+        "offer_position": "1",
+        "role": "primary",
+        "tracking": "s=1573864&f=TXL"
+      },
+      {
+        "provider": "bol",
+        "marketplace": "bol.com",
+        "offer_position": "2",
+        "role": "alternative-neutral",
+        "tracking": "s=1573864&f=TXL"
+      },
+      {
+        "provider": "amazon",
+        "marketplace": "amazon.de",
+        "offer_position": "3",
+        "role": "primary",
+        "tracking": "tag=srihldecode00-21"
+      }
+    ],
+    "orangePrimaryPerPartnerOnly": true,
+    "overflow": 0
+  },
+  "preservation": {
+    "canonical_parts": 18480,
+    "canonical_model_part_fitments": 181394,
+    "sitemap_invariant_baseline": "843 indexable parts / 1024 minimal sitemap URLs behouden (tests groen); productie sitemap-nl.xml 4952 locs (3911 partdetail), /de/sitemap.xml 3812 locs (2791 partdetail)",
+    "buyable_after": {
+      "unique_parts": 9177,
+      "nl": 7804,
+      "de": 6176,
+      "both": 4803,
+      "active_offers_total": 25247,
+      "amazon_active_offers": 8380,
+      "ebay_active_offers": 16738,
+      "bol_active_offers": 129
+    },
+    "affiliate_engine_changed": false,
+    "tags_preserved": [
+      "srihldecoder2-21",
+      "srihldecode00-21",
+      "Bol s=1573864&f=TXL"
+    ],
+    "de4_production_verification": {
+      "passed": "62/62",
+      "exit": 0
+    },
+    "de3_launch_readiness": {
+      "exit": 2,
+      "blocker": "evidence.de_refresh_runway — eerste bewijs verloopt 2027-01-04 (bestaande waarschuwing, geen UX-2A-regressie)"
+    },
+    "affiliate_clicks_opened": 0,
+    "codex_review": false
+  },
+  "screenshots": [
+    "output/ux2a/after/ms-260-desktop.png",
+    "output/ux2a/after/ms-260-mobile.png",
+    "output/ux2a/after/ms-260-parts-desktop.png",
+    "output/ux2a/after/ms-260-desktop-buy-section.png",
+    "output/ux2a/after/ms-260-de-desktop-buy-section.png",
+    "output/ux2a/after/ms-260-de-mobile-buy-section.png",
+    "output/ux2a/after/ms-260-parts-cards-desktop.png",
+    "output/ux2a/after/onderdeel-11231201612-desktop.png",
+    "output/ux2a/after/onderdeel-11231201612-mobile.png",
+    "output/ux2a/after/onderdeel-11231201612-mobile-open.png",
+    "output/ux2a/after/onderdeel-11231201612-mobile-open-all.png",
+    "output/ux2a/after/ms-260-mobile-maintenance.png"
+  ]
+}
