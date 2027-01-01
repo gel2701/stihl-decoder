@@ -301,3 +301,36 @@ test('Recent observed_at never validates expired delivery promise dates as fresh
 
   fs.rmSync(tmpDir, { recursive: true, force: true });
 });
+
+test('mergeBolOffersIntoStore updates NEEDS_EVIDENCE to REJECTED on contradiction resolution and hides buy button', () => {
+  const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'bol-reject-sync-'));
+  const diskPath = path.join(tmpDir, 'bol_offers_disk.json');
+
+  const baseOffer = {
+    part_number: '11131958200',
+    bol_product_id: '9300000245547390',
+    product_url: 'https://www.bol.com/nl/nl/p/trekstarter-handvat-passend-op-stihl-4-2mm-elastostart/9300000245547390/',
+    title: 'Trekstarter handvat passend op STIHL 4,2mm Elastostart ( 1113 195 8200 )',
+    status: 'NEEDS_EVIDENCE'
+  };
+  const rejectedUpdate = {
+    ...baseOffer,
+    status: 'REJECTED',
+    rejection_reason: 'PRODUCT_TYPE_AND_SPEC_MISMATCH:CATALOG_STARTER_ROPE_3.5MM_VS_BOL_ELASTOSTART_HANDLE_4.2MM',
+    is_active: false
+  };
+
+  saveBolOfferStore({ ...createEmptyBolOfferStore(), offers: [baseOffer] }, diskPath);
+  const loaded = loadBolOfferStore(diskPath);
+  const merged = mergeBolOffersIntoStore(loaded, [rejectedUpdate], '2027-01-01T01:58:00.000Z');
+  saveBolOfferStore(merged.store, diskPath);
+
+  const synced = merged.store.offers.find(o => o.part_number === '11131958200' && o.bol_product_id === '9300000245547390');
+  assert.equal(synced.status, 'REJECTED');
+  assert.equal(synced.rejection_reason, rejectedUpdate.rejection_reason);
+
+  const provider = new BolAffiliateProvider({ storePath: diskPath });
+  assert.equal(provider.getOffers({ partNumber: '11131958200', market: 'NL' }).length, 0);
+
+  fs.rmSync(tmpDir, { recursive: true, force: true });
+});

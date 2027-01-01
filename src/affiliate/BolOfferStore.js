@@ -79,6 +79,8 @@ export function loadBolOfferStore(storePath = getBolOfferStorePath()) {
               || (existing?.status === 'ACTIVE'
                 && seedOffer.status === 'NEEDS_EVIDENCE'
                 && seedOffer.shipping_evidence_stale === true)
+              || (existing?.status === 'NEEDS_EVIDENCE'
+                && seedOffer.status === 'REJECTED')
             ) {
               store.offers[existingIdx] = seedOffer;
             }
