@@ -212,6 +212,8 @@ export const currentProductionSuites = [
   'tests/wave8j_knowledge_bank.test.js',
   'tests/dual_market_expansion.test.js',
   'tests/de_international_parity.test.js',
+  'tests/ux1_commercial_conversion.test.js',
+  'tests/ux1b_visual_parts.test.js',
   'tests/wave8m_sitemap_seo_analytics.test.js',
   'tests/wave8n_autonomous_growth.test.js',
   'tests/phase113_amazon_continuous_engine.test.js',
@@ -224,6 +226,7 @@ export const currentProductionSuites = [
   'tests/phase136_machinegarage.test.js',
   'tests/phase137_smart_maintenance.test.js',
   'tests/instruction_video_integration.test.js',
+  'tests/admin_auth_login.test.js',
   'tests/video_commerce_engine.test.js',
   'tests/cleaning_maintenance_products.test.js',
   'tests/start_diagnosis_integration.test.js',
@@ -252,7 +255,9 @@ export const currentProductionSuites = [
   'tests/wave10t_amazon_local_delivery.test.js',
   'tests/wave10u_first_buy_coverage.test.js',
   'tests/wave10y_road_to_50.test.js',
-  'tests/wave10z_quota_security.test.js'
+  'tests/wave10z_quota_security.test.js',
+  'tests/wave11a_autonomous_growth.test.js',
+  'tests/wave11b_quota_accountability.test.js'
 ];
 
 export const SUITE_DURATION_HINTS_MS = {
@@ -305,6 +310,8 @@ export const SUITE_DURATION_HINTS_MS = {
   'tests/passport_model_data_integrity.test.js': 5000,
   'tests/ci_sharding_and_seed_cache.test.js': 2500,
   'tests/de_international_parity.test.js': 5000,
+  'tests/ux1_commercial_conversion.test.js': 8000,
+  'tests/ux1b_visual_parts.test.js': 8000,
   'tests/wave8m_sitemap_seo_analytics.test.js': 5000
 };
 

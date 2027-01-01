@@ -75,7 +75,17 @@ export const EVENT_TYPES = {
   START_DIAGNOSIS_SYMPTOM_SELECTED: 'start_diagnosis_symptom_selected',
   START_DIAGNOSIS_CAUSE_SELECTED: 'start_diagnosis_cause_selected',
   START_DIAGNOSIS_MACHINE_SELECTED: 'start_diagnosis_machine_selected',
-  START_DIAGNOSIS_PART_SEARCH: 'start_diagnosis_part_search'
+  START_DIAGNOSIS_PART_SEARCH: 'start_diagnosis_part_search',
+  PARTS_SEARCH: 'parts_search',
+  PARTS_SEARCH_SUCCESS: 'parts_search_success',
+  PARTS_DIAGRAM_OPEN: 'parts_diagram_open',
+  PARTS_DIAGRAM_POSITION_CLICK: 'parts_diagram_position_click',
+  PARTS_VISUAL_TYPE_CLICK: 'parts_visual_type_click',
+  PART_DETAIL_VIEW: 'part_detail_view',
+  BUY_OPTIONS_VIEW: 'buy_options_view',
+  PASSPORT_START: 'passport_start',
+  PASSPORT_COMPLETE: 'passport_complete',
+  EXTERNAL_LINK_CLICK: 'external_link_click'
 };
 
 export const WHITELISTED_METADATA_KEYS = [
@@ -148,7 +158,12 @@ export const WHITELISTED_METADATA_KEYS = [
   'diagnosis_part_group',
   'after_diagnosis',
   'variant',
-  'engine_technology'
+  'engine_technology',
+  'result_status',
+  'diagram_position',
+  'placement',
+  'partner',
+  'external_destination'
 ];
 
 const BOT_USER_AGENTS_REGEX = /googlebot|bingbot|yandexbot|ahrefsbot|semrushbot|baiduspider|playwright|headlesschrome|internal-test|lighthouse/i;

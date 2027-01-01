@@ -15,6 +15,8 @@ import { renderPassportHubHtml } from '../IntentPageTemplate.js';
 import { renderCleaningMaintenanceProductsHtml } from '../CleaningMaintenanceProducts.js';
 import { appendInstructionVideoJsonLd, getInstructionVideo, getInstructionVideoForModel, isChainsawVideoModel, isPetrolChainsawForStartVideo, INSTRUCTION_VIDEO_COLD_WARM_START_KEY, INSTRUCTION_VIDEO_START_CAUSES_KEY, renderInstructionVideoTriggerHtml } from '../InstructionVideo.js';
 import { renderPartsListButtonsHtml, PARTS_CONTROLS_SCRIPT_HTML } from '../../parts/PartsListButtons.js';
+import { renderPartsDiagramViewerHtml, resolveDiagramSectionIndex } from '../PartsDiagramViewer.js';
+import { renderPartsVisualFinderHtml, visualExcludeTypesForContext } from '../PartsVisualFinder.js';
 import { renderSeoMeta } from '../SeoMeta.js';
 import { renderOfficialManualsSection, getOfficialManualLinksForModel } from '../OfficialManuals.js';
 import { renderMaintenancePartsSection } from '../MaintenanceParts.js';
@@ -50,6 +52,7 @@ import { getRepairAuthorityEntriesForModel } from '../../repair/RepairAuthorityC
 import { resolveTechnicalFields } from '../../TechnicalFieldResolver.js';
 import { PartCatalogResolver } from '../../parts/PartCatalogResolver.js';
 import { PartNameNormalizer } from '../../parts/PartNameNormalizer.js';
+import { PartNormalizer } from '../../parts/PartNormalizer.js';
 import { SERVICE_KITS_REGISTRY } from '../../data/serviceKitsRegistry.js';
 import { isDePartQualifiedForIndexation } from './dePartIndexation.js';
 import {
@@ -543,10 +546,11 @@ function buildGermanSpecRows(model, database, precomputedPublicFields = null) {
   return rows;
 }
 
-function renderSpecCards(rows, { manualsHref = '' } = {}) {
+function renderSpecCards(rows, { manualsHref = '', modelName = '' } = {}) {
   if (rows.length === 0) {
     return `<p class="text-xs text-gray-400">${escapeHtml(t('model.noSpecs'))}</p>`;
   }
+  const carburetorLabel = String(t('model.carburetorType') || '').trim().toLowerCase();
   return `<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 text-xs">${rows.map(row => {
     const metaParts = [
       row.state?.sourceDocumentTitle,
@@ -564,10 +568,17 @@ function renderSpecCards(rows, { manualsHref = '' } = {}) {
         ? `<p class="text-3xs text-gray-400 pt-1 border-t border-gray-800/70"><a href="${escapeHtml(manualsHref)}" class="text-orange-300/90 hover:text-orange-200 underline inline-flex items-center gap-1" data-de-spec-source-link="true">${escapeHtml(metaText)} ↓</a></p>`
         : `<p class="text-3xs text-gray-400 pt-1 border-t border-gray-800/70">${escapeHtml(metaText)}</p>`)
       : '';
+    // UX-1: a carburetor manufacturer (for example Walbro) becomes an interactive
+    // route to the matching carburetor parts. No value is invented.
+    const isCarburetorRow = carburetorLabel && String(row.label || '').trim().toLowerCase().includes(carburetorLabel);
+    const partsActionHtml = isCarburetorRow && modelName && row.value
+      ? `<a href="/de/ersatzteile/?q=${encodeURIComponent(`${modelName} ${row.value}`)}" class="inline-flex min-h-[36px] items-center text-2xs font-bold text-orange-300 hover:text-orange-200 underline" data-de-spec-parts-link="vergaser">Passende Vergaserteile ansehen →</a>`
+      : '';
     return `
     <div class="bg-gray-900/60 p-4 rounded-xl border border-gray-800 space-y-1">
       <span class="text-gray-400 block">${escapeHtml(row.label)}:</span>
       <span class="text-sm font-bold text-white">${escapeHtml(row.value)}</span>
+      ${partsActionHtml}
       ${metaHtml}
     </div>`;
   }).join('')}</div>`;
@@ -984,6 +995,7 @@ export function renderGermanModelPage(model, database = {}, options = {}) {
   const specs = buildGermanSpecRows(model, database, publicFields);
   const conflictHtml = renderGermanConflictCards(model, publicFields);
   const modelSections = partsPath ? resolveGermanSectionsForModel(model, database) : [];
+  const hasVerifiedDiagramPositions = modelSections.some((sec) => (sec.parts || []).some((part) => PartNormalizer.isMeaningfulDiagramPosition(part.diagram_position)));
   const counts = modelPartsCount(model, database);
   // DE-18: the landing page of German organic traffic gets its own buy route.
   const buyable = collectGermanBuyableParts(model, database, MODEL_BUY_LIMIT, options.resolveOffers || resolveGermanOffers);
@@ -1105,6 +1117,24 @@ export function renderGermanModelPage(model, database = {}, options = {}) {
       ${slug === 'she-71' ? `<p class="text-xs text-amber-200/90 bg-amber-950/25 border border-amber-500/30 rounded-xl p-3 max-w-3xl" data-de-disambiguation="she-71">Ausführungsunterschied: Der <strong>STIHL SHE 71</strong> ist ein Elektro-Saughäcksler &amp; Laubsauger (1,1 kW · 230 V), separat geführt neben dem reinen Blasgerät <a href="/de/bladblazers/bge-71/" class="text-orange-300 font-bold underline">STIHL BGE 71 →</a></p>` : ''}
     </section>
 
+    <section class="bg-gray-900 border border-orange-500/30 rounded-2xl p-4 sm:p-5 space-y-3" data-de-model-commercial-actions="true">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <h2 class="text-base sm:text-lg font-bold text-white">🔧 Ersatzteile suchen für STIHL ${escapeHtml(model.model_name)}</h2>
+        ${counts.parts > 0 ? `<span class="text-2xs font-mono text-orange-400 bg-orange-500/10 border border-orange-500/30 rounded px-2 py-0.5">${counts.parts} Teile</span>` : ''}
+      </div>
+      <form action="/de/ersatzteile/" method="GET" role="search" class="flex flex-col sm:flex-row gap-2" data-de-model-parts-search-form="true" onsubmit="window.trackStihlEvent?.('parts_search', {model_slug: '${escapeHtml(slug)}', placement: 'model_page_search', page_type: 'model'});">
+        <label for="de-model-page-parts-q" class="sr-only">Ersatzteil suchen für STIHL ${escapeHtml(model.model_name)}</label>
+        <input id="de-model-page-parts-q" name="q" type="search" value="${escapeHtml(model.model_name)} " placeholder="z. B. ${escapeHtml(model.model_name)} Vergaser oder 1123 160 2050" class="flex-1 min-h-[44px] px-3 py-2 rounded-xl bg-gray-950 border border-gray-700 text-white text-sm focus:outline-none focus:ring-2 focus:ring-orange-500/70" autocomplete="off" enterkeyhint="search">
+        <button type="submit" class="min-h-[44px] px-4 py-2 rounded-xl bg-orange-600 hover:bg-orange-500 text-white text-xs font-bold">Ersatzteil suchen</button>
+      </form>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2 text-xs">
+        <a href="${escapeHtml(partsPath || `/de/ersatzteile/?q=${encodeURIComponent(`${model.model_name} Ersatzteile`)}`)}" class="inline-flex min-h-[44px] items-center justify-between gap-2 px-3 py-2 rounded-xl bg-gray-950 border border-gray-800 hover:border-orange-500/60 text-gray-100 font-semibold" data-de-model-action="parts-groups"><span>📦 Baugruppen ansehen</span><span aria-hidden="true">→</span></a>
+        <a href="${escapeHtml(hasVerifiedDiagramPositions && partsPath ? `${partsPath}?diagram=0#diagram-viewer` : `/de/ersatzteile/?q=${encodeURIComponent(`${model.model_name} Ersatzteile`)}`)}" class="inline-flex min-h-[44px] items-center justify-between gap-2 px-3 py-2 rounded-xl bg-gray-950 border border-gray-800 hover:border-orange-500/60 text-gray-100 font-semibold" data-de-model-action="parts-diagram"><span>🧭 Positionendiagramm ansehen</span><span aria-hidden="true">→</span></a>
+        <a href="/de/ersatzteile/?q=${encodeURIComponent(`${model.model_name} Wartung`)}" class="inline-flex min-h-[44px] items-center justify-between gap-2 px-3 py-2 rounded-xl bg-gray-950 border border-gray-800 hover:border-orange-500/60 text-gray-100 font-semibold" data-de-model-action="maintenance-parts"><span>🛠️ Wartungsteile</span><span aria-hidden="true">→</span></a>
+        <a href="${hasAnyServiceKits ? '#service-kit-intelligence' : `/de/ersatzteile/?q=${encodeURIComponent(`${model.model_name} Service Kit`)}`}" class="inline-flex min-h-[44px] items-center justify-between gap-2 px-3 py-2 rounded-xl bg-gray-950 border border-gray-800 hover:border-orange-500/60 text-gray-100 font-semibold" data-de-model-action="service-kits"><span>🧰 Servicekits ansehen</span><span aria-hidden="true">→</span></a>
+      </div>
+    </section>
+
     <section id="technische-daten" class="space-y-3" data-de-model-specs="${specs.length}">
       <div class="flex flex-wrap items-center justify-between gap-2 border-b border-gray-800 pb-2">
         <h2 class="text-xl font-bold text-white">${escapeHtml(t('model.specs'))}</h2>
@@ -1136,7 +1166,7 @@ export function renderGermanModelPage(model, database = {}, options = {}) {
         </div>
       ` : ''}
       ${conflictHtml}
-      ${renderSpecCards(specs, { manualsHref })}
+      ${renderSpecCards(specs, { manualsHref, modelName: model.model_name })}
       <p class="text-2xs text-gray-500 leading-relaxed">${escapeHtml(t('model.specsSourceNote'))}</p>
       ${productionPeriod ? `<p class="text-xs text-gray-400">${escapeHtml(t('model.productionPeriod'))}: <span class="text-gray-200 font-semibold">${escapeHtml(productionPeriod)}</span></p>` : ''}
     </section>
@@ -1497,6 +1527,11 @@ export function renderGermanModelPage(model, database = {}, options = {}) {
     </section>` : ''}
 
     ${renderAffiliateDisclosureHtml({ locale: 'de-DE' })}
+    <div data-sticky-mobile-cta="true" class="sm:hidden fixed bottom-0 inset-x-0 z-30 bg-gray-950/95 border-t border-orange-500/40 px-3 py-2 flex items-center gap-2 shadow-[0_-8px_24px_rgba(0,0,0,.35)]">
+      <a href="${escapeHtml(hasVerifiedDiagramPositions && partsPath ? `${partsPath}#diagram-viewer` : `/de/ersatzteile/?q=${encodeURIComponent(`${model.model_name} Ersatzteile`)}`)}" class="flex-1 inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-xl bg-orange-600 hover:bg-orange-500 text-white text-xs font-bold" data-sticky-mobile-cta-link="parts">🔍 Ersatzteile suchen</a>
+      <a href="/de/maschinenpass/#add=${escapeHtml(slug)}" class="inline-flex min-h-[44px] items-center justify-center px-3 rounded-xl border border-gray-700 bg-gray-900 text-gray-200 text-xs font-bold" data-sticky-mobile-cta-link="garage">Meine Maschine</a>
+    </div>
+    <style>@media (max-width:639px){ body:has([data-sticky-mobile-cta]) main{padding-bottom:5.5rem} body:has(#cookie-consent-banner) [data-sticky-mobile-cta]{display:none} }</style>
   `;
 
     const deMeta = buildGermanModelMeta(model, { parts: counts.parts, sections: counts.sections, resolvedFields });
@@ -1601,6 +1636,39 @@ export function renderGermanModelPartsPage(model, database = {}, options = {}) {
       ? PartCatalogResolver.getSectionsForModel(model, null, autoConfig, database)
       : baseSections);
   const totalParts = sections.reduce((total, section) => total + (section.parts || []).length, 0);
+  // UX-1: central interactive position diagram (German parity).
+  const hasVerifiedDiagramPositions = (sections || []).some((sec) => (sec.parts || []).some((part) => PartNormalizer.isMeaningfulDiagramPosition(part.diagram_position)));
+  const diagramSectionIndex = resolveDiagramSectionIndex(sections, options.diagram ?? null);
+  const diagramExtraQuery = [
+    selectedConfig ? `config=${encodeURIComponent(selectedConfig)}` : '',
+    selectedVariant ? `variant=${encodeURIComponent(selectedVariant.variant_key)}` : ''
+  ].filter(Boolean).join('&');
+  const deCompatibilityLabel = selectedVariant
+    ? (selectedVariant.variant_name || selectedVariant.variant_key)
+    : (selectedConfigLabel || '');
+  const diagramViewerHtml = diagramSectionIndex >= 0
+    ? renderPartsDiagramViewerHtml({
+        modelName: model.model_name,
+        modelSlug: getSafeModelSlug(model),
+        sections,
+        selectedSectionIndex: diagramSectionIndex,
+        locale: 'de-DE',
+        extraQuery: diagramExtraQuery,
+        variantLabel: deCompatibilityLabel
+      })
+    : '';
+  const visualFinderParts = sections.flatMap((sec) => (sec.parts || []).map((part) => {
+    const deName = part.part_name_de || PartNameNormalizer.normalizeGermanDisplayName(part.part_name_raw || part.part_name, part.part_number);
+    return { ...part, part_name_de: deName, part_name: deName, section_name: sec.section_name };
+  }));
+  const visualFinderHtml = renderPartsVisualFinderHtml({
+    modelName: model.model_name,
+    modelSlug: getSafeModelSlug(model),
+    variantLabel: deCompatibilityLabel,
+    parts: visualFinderParts,
+    locale: 'de-DE',
+    excludeTypes: visualExcludeTypesForContext({ isBattery: isBatteryModel(model), categorySlug })
+  });
   const selectedVariantLabel = selectedVariant?.variant_name || selectedVariant?.variant_key || requestedVariant;
   const variantNoticeHtml = requestedVariant
     ? `<div class="rounded-2xl border ${selectedVariant ? 'border-orange-500/40 bg-orange-950/20 text-orange-100' : 'border-amber-500/40 bg-amber-950/20 text-amber-100'} p-4 text-xs space-y-2" data-de-variant-selected="${escapeHtml(selectedVariant?.variant_key || requestedVariant)}"${selectedVariant ? '' : ' data-de-variant-unmatched="true"'}>
@@ -1706,8 +1774,9 @@ export function renderGermanModelPartsPage(model, database = {}, options = {}) {
         const hasDirectOffer = (resolvedOffers.direct_offers || []).length > 0;
         if (hasDirectOffer) directBuyablePartsCount += 1;
         const searchIndex = `${part.part_number || ''} ${part.part_number_display || ''} ${dePartLabel || ''} ${sectionLabel} ${getPartDiagramPosition(part)}`.toLowerCase();
+        const hasMeaningfulPosition = Boolean(part.diagram_position && PartNormalizer.isMeaningfulDiagramPosition(part.diagram_position));
         return `
-            <article class="bg-gray-900 border ${hasDirectOffer ? 'border-emerald-500/30' : 'border-gray-800'} rounded-xl p-3 space-y-2" data-de-part="${escapeHtml(part.part_number || '')}" data-de-has-direct-offer="${hasDirectOffer ? 'true' : 'false'}" data-de-search-text="${escapeHtml(searchIndex)}">
+            <article id="diagram-part-${escapeHtml(part.part_number || '')}" class="bg-gray-900 border ${hasDirectOffer ? 'border-emerald-500/30' : 'border-gray-800'} rounded-xl p-3 space-y-2 scroll-mt-24" data-de-part="${escapeHtml(part.part_number || '')}" data-diagram-part-row="true" data-part-number="${escapeHtml(part.part_number || '')}"${hasMeaningfulPosition ? ` data-diagram-position="${escapeHtml(String(part.diagram_position).trim())}"` : ''} data-de-has-direct-offer="${hasDirectOffer ? 'true' : 'false'}" data-de-search-text="${escapeHtml(searchIndex)}">
               <div class="flex flex-wrap items-baseline justify-between gap-2">
                 <div class="space-y-0.5 min-w-0">
                   <a href="${escapeHtml(getDePartPath(part.part_number))}" class="font-mono text-sm font-bold text-white hover:text-orange-400 hover:underline">${escapeHtml(part.part_number_display || part.part_number)}</a>
@@ -1720,6 +1789,7 @@ export function renderGermanModelPartsPage(model, database = {}, options = {}) {
                   <span>${escapeHtml(t('parts.position'))}: <span class="font-mono text-gray-200">${escapeHtml(getPartDiagramPosition(part))}</span></span>
                 </div>
               </div>
+              <div data-diagram-part-buy="true" class="space-y-2">
               ${renderGermanOfferBlock({
                 partNumber: part.part_number,
                 partName: dePartLabel,
@@ -1741,6 +1811,7 @@ export function renderGermanModelPartsPage(model, database = {}, options = {}) {
                 hasVerifiedOffer: hasDirectOffer,
                 compact: true
               })}
+              </div>
             </article>`;
       }).join('');
       return `
@@ -1947,6 +2018,8 @@ export function renderGermanModelPartsPage(model, database = {}, options = {}) {
     </section>
 
     ${startInstructionVideoHtml}
+    ${visualFinderHtml}
+    ${diagramViewerHtml}
     ${filterBarHtml}
 
     <div id="de-parts-sections" class="space-y-2 scroll-mt-20">
@@ -2069,6 +2142,7 @@ export function renderGermanPartPage(partNumber, database = {}) {
   const body = `
     <section class="space-y-3">
       ${renderGermanBreadcrumbs(breadcrumbItems)}
+      <button type="button" id="de-back-to-search-results" data-de-back-to-search="true" class="hidden min-h-[44px] items-center gap-1.5 px-3 py-2 rounded-lg bg-gray-900 border border-gray-700 text-gray-200 text-xs font-semibold hover:border-orange-500/60">← Zurück zu den Suchergebnissen</button>
       <h1 class="text-3xl font-extrabold text-white tracking-tight">${escapeHtml(t('part.title', { part: displayNumber }))}</h1>
       <p class="text-sm text-gray-300">${escapeHtml(partName)}</p>
       <div class="bg-gray-900/60 border border-gray-800 rounded-xl p-3 space-y-1" data-parts-list-actions="true">
@@ -2085,9 +2159,9 @@ export function renderGermanPartPage(partNumber, database = {}) {
       <a href="/onderdeelnummer/${escapeHtml(normalized)}/" hreflang="nl-NL" lang="nl" class="text-2xs text-gray-400 hover:underline">${escapeHtml(t('model.switchToDutch'))} →</a>
     </section>
 
-    <section class="bg-gray-900 border border-gray-800 rounded-2xl p-5 space-y-3">
+    <section class="bg-gray-900 border border-gray-800 rounded-2xl p-5 space-y-3" data-de-buy-section="true">
       <h2 class="text-lg font-bold text-white">${escapeHtml(t('parts.buyTitle'))}</h2>
-      ${renderGermanOfferBlock({ partNumber: normalized, partName, resolved: resolvedOffers })}
+      ${renderGermanOfferBlock({ partNumber: normalized, partName, resolved: resolvedOffers, pageType: 'part_detail' })}
     </section>
 
     ${serviceKitHtml}
@@ -2110,6 +2184,52 @@ export function renderGermanPartPage(partNumber, database = {}) {
 
     ${PARTS_CONTROLS_SCRIPT_HTML}
     ${renderAffiliateDisclosureHtml({ locale: 'de-DE' })}
+    <script data-de-part-detail-telemetry="true">
+      (function() {
+        var partNumber = ${JSON.stringify(String(normalized || ''))};
+        var hasOffers = ${(resolvedOffers && ((resolvedOffers.direct_offers || []).length > 0 || (resolvedOffers.offers || []).length > 0)) ? 'true' : 'false'};
+        function track(name, extra) {
+          try { window.trackStihlEvent?.(name, Object.assign({ page_type: 'part_detail', part_number: partNumber, placement: 'part_detail', site_language: 'de-DE' }, extra || {})); } catch (e) {}
+        }
+        function onReady(fn) {
+          if (document.readyState === 'complete' || document.readyState === 'interactive') setTimeout(fn, 120);
+          else document.addEventListener('DOMContentLoaded', function() { setTimeout(fn, 120); }, { once: true });
+        }
+        onReady(function() {
+          track('part_detail_view', { result_status: hasOffers ? 'HAS_BUY_OPTIONS' : 'NO_BUY_OPTIONS' });
+          var back = document.getElementById('de-back-to-search-results');
+          if (back) {
+            var ref = '';
+            try { ref = document.referrer || ''; } catch (e) {}
+            var lastSearch = '';
+            try { lastSearch = sessionStorage.getItem('stihl_last_parts_search') || ''; } catch (e) {}
+            var cameFromSearch = /\\/de\\/ersatzteile\\//.test(ref);
+            var hasStoredSearch = /^\\/de\\/ersatzteile\\//.test(lastSearch);
+            if (cameFromSearch || hasStoredSearch) {
+              back.classList.remove('hidden');
+              back.classList.add('inline-flex');
+              back.addEventListener('click', function() {
+                if (cameFromSearch) { try { history.back(); return; } catch (e) {} }
+                window.location.href = hasStoredSearch ? lastSearch : '/de/ersatzteile/';
+              });
+            }
+          }
+          if (!hasOffers) return;
+          var section = document.querySelector('[data-de-buy-section="true"]');
+          if (!section) return;
+          var sent = false;
+          function send() { if (sent) return; sent = true; track('buy_options_view', { result_status: 'BUY_OPTIONS_VISIBLE' }); }
+          if (typeof IntersectionObserver === 'function') {
+            var observer = new IntersectionObserver(function(entries) {
+              entries.forEach(function(entry) { if (entry.isIntersecting) { send(); observer.disconnect(); } });
+            }, { threshold: 0.2 });
+            observer.observe(section);
+          } else {
+            send();
+          }
+        });
+      })();
+    </script>
   `;
 
   const hasCustomPartName = Boolean(partName && partName !== displayNumber && partName !== normalized);

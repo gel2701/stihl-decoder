@@ -84,9 +84,16 @@ jobs:
       EBAY_CLIENT_ID: ${{ secrets.EBAY_CLIENT_ID }}
       EBAY_CLIENT_SECRET: ${{ secrets.EBAY_CLIENT_SECRET }}
       EBAY_CALL_BUDGET_GUARD: 'on'
-      EBAY_CALL_BATCH_ID: daily-${{ github.run_id }}
+      # Wave 11B: stable logical batch id per quota window (nested under the
+      # window in the central ledger), never per run. Restarts cannot reset 1,400.
+      EBAY_CALL_BATCH_ID: daily
       EBAY_CALL_AGENT: 'Agent-1-daily-run'
       EBAY_EPN_CAMPAIGN_ID: ${{ secrets.EBAY_EPN_CAMPAIGN_ID }}
+      # Cross-runtime central quota administration + exclusive lease on the
+      # dedicated quota-state branch (atomic GitHub Contents API CAS).
+      EBAY_QUOTA_CENTRAL_TOKEN: ${{ github.token }}
+      EBAY_QUOTA_CENTRAL_REPO: ${{ github.repository }}
+      EBAY_QUOTA_CENTRAL_BRANCH: quota-state
       NODE_OPTIONS: '--max-old-space-size=3072'
 
     steps:

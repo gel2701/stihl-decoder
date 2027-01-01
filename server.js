@@ -162,9 +162,18 @@ import {
 import {
   VIDEO_COMMERCE_DASHBOARD_PATH,
   buildVideoCommerceCsv,
-  renderVideoCommerceAuthGateHtml,
   renderVideoCommerceDashboardHtml
 } from './src/components/VideoCommerceDashboardTemplate.js';
+import { renderAdminLoginHtml } from './src/components/AdminLoginTemplate.js';
+import {
+  ADMIN_LOGIN_PATH,
+  ADMIN_LOGOUT_PATH,
+  ADMIN_SESSION_COOKIE,
+  ADMIN_LOGIN_CSRF_COOKIE,
+  createAdminAuth,
+  getConfiguredAdminKey,
+  parseCookies
+} from './src/auth/AdminAuth.js';
 import { buildStructuredData } from './src/components/StructuredData.js';
 // Phase DE-1: German preview pages under /de/ (same data layer, German market).
 import {
@@ -178,6 +187,7 @@ import {
   renderGermanLegalPage,
   renderGermanNotFoundPage
 } from './src/components/de/GermanPages.js';
+import { renderGermanPartsSearchPage } from './src/components/de/GermanPartsSearchPage.js';
 import { renderGermanImprintPage, renderGermanPrivacyPage } from './src/components/de/GermanLegalPages.js';
 import { renderGermanStartGuidePageHtml } from './src/components/de/ChainsawStartGuidePage.js';
 import { isDePublishedModel, isDeIndexApproved } from './src/i18n/dePublication.js';
@@ -495,6 +505,11 @@ function siteLanguageForPath(pagePath = '/') {
   return (clean === '/de' || clean.startsWith('/de/')) ? 'de-DE' : 'nl-NL';
 }
 
+// Central server-side administrator sessions for internal dashboards. Future
+// dashboards can reuse this instance and add their path to the allowlist below.
+const adminAuth = createAdminAuth({ getExpectedKey: () => getConfiguredAdminKey(process.env) });
+const ADMIN_ALLOWED_DASHBOARD_PATHS = new Set([VIDEO_COMMERCE_DASHBOARD_PATH]);
+
 const server = http.createServer(async (req, res) => {
   installSiteAnalyticsResponseInjection(res, process.env.NODE_ENV === 'test' && new URL(req.url, 'http://localhost').searchParams.get('test') === '1');
   installSecurityHeaders(res);
@@ -523,7 +538,7 @@ const server = http.createServer(async (req, res) => {
   // Diagnostic Logging for Forensics (NO PII)
   if (process.env.NODE_ENV === 'production' || process.env.DEBUG_REDIRECTS) {
     if (pathname !== '/api/affiliate/track' && pathname !== '/api/affiliate/click') {
-      console.log(`[HTTP-Request] host: "${req.headers.host}", x-forwarded-host: "${req.headers['x-forwarded-host']}", x-forwarded-proto: "${forwardedProto}", url: "${req.url}"`);
+      console.log(`[HTTP-Request] host: "${req.headers.host}", x-forwarded-host: "${req.headers['x-forwarded-host']}", x-forwarded-proto: "${forwardedProto}", path: "${pathname}"`);
     }
   }
 
@@ -671,6 +686,25 @@ const server = http.createServer(async (req, res) => {
       sendGermanHtml(renderGermanModelSearchPage(database, {
         query: urlObj.searchParams.get('q') || '',
         category: urlObj.searchParams.get('kategorie') || ''
+      }));
+      return;
+    }
+
+    // UX-1: German central parts search (parity with /onderdelen/).
+    if (pathname === '/de/ersatzteile' || pathname === '/de/ersatzteile/') {
+      if (!pathname.endsWith('/')) {
+        res.writeHead(301, { Location: `${PRIMARY_ORIGIN}/de/ersatzteile/${urlObj.search}` });
+        res.end();
+        return;
+      }
+      const deQ = urlObj.searchParams.get('q') || '';
+      logStihlEvent(EVENT_TYPES.PART_SEARCH, { page_path: '/de/ersatzteile/', site_language: 'de-DE', locale: 'de-DE', market: 'DE' }, req.headers['user-agent']);
+      sendGermanHtml(renderGermanPartsSearchPage(database, {
+        query: deQ,
+        category: urlObj.searchParams.get('category') || 'all',
+        machine_type: urlObj.searchParams.get('machine_type') || 'all',
+        model: urlObj.searchParams.get('model') || 'all',
+        page: urlObj.searchParams.get('page') || '1'
       }));
       return;
     }
@@ -830,7 +864,8 @@ const server = http.createServer(async (req, res) => {
           }, req.headers['user-agent']);
           sendGermanHtml(renderGermanModelPartsPage(germanModel, database, {
             variant: urlObj.searchParams.get('variant') || urlObj.searchParams.get('variante') || '',
-            configurationKey: urlObj.searchParams.get('config') || urlObj.searchParams.get('konfiguration') || ''
+            configurationKey: urlObj.searchParams.get('config') || urlObj.searchParams.get('konfiguration') || '',
+            diagram: urlObj.searchParams.get('diagram') !== null ? Number(urlObj.searchParams.get('diagram')) : null
           }));
           return;
         }
@@ -1803,7 +1838,18 @@ const server = http.createServer(async (req, res) => {
         EVENT_TYPES.START_DIAGNOSIS_SYMPTOM_SELECTED,
         EVENT_TYPES.START_DIAGNOSIS_CAUSE_SELECTED,
         EVENT_TYPES.START_DIAGNOSIS_MACHINE_SELECTED,
-        EVENT_TYPES.START_DIAGNOSIS_PART_SEARCH
+        EVENT_TYPES.START_DIAGNOSIS_PART_SEARCH,
+        EVENT_TYPES.PARTS_SEARCH,
+        EVENT_TYPES.PARTS_SEARCH_SUCCESS,
+        EVENT_TYPES.PARTS_SEARCH_NO_RESULTS,
+        EVENT_TYPES.PARTS_DIAGRAM_OPEN,
+        EVENT_TYPES.PARTS_DIAGRAM_POSITION_CLICK,
+        EVENT_TYPES.PARTS_VISUAL_TYPE_CLICK,
+        EVENT_TYPES.PART_DETAIL_VIEW,
+        EVENT_TYPES.BUY_OPTIONS_VIEW,
+        EVENT_TYPES.PASSPORT_START,
+        EVENT_TYPES.PASSPORT_COMPLETE,
+        EVENT_TYPES.EXTERNAL_LINK_CLICK
       ]);
 
       const rawType = String(data.event_type || data.eventType || '').trim().toLowerCase();
@@ -1871,6 +1917,24 @@ const server = http.createServer(async (req, res) => {
         ? String(data.engine_technology).toUpperCase()
         : null;
       const afterDiagnosis = data.after_diagnosis === true ? true : undefined;
+      const cleanResultStatus = ['SUCCESS', 'NO_RESULTS', 'EMPTY_QUERY', 'HAS_BUY_OPTIONS', 'NO_BUY_OPTIONS', 'BUY_OPTIONS_VISIBLE', 'HAS_DIRECT_OFFER'].includes(String(data.result_status || '').toUpperCase())
+        ? String(data.result_status).toUpperCase()
+        : null;
+      const cleanPageType = typeof data.page_type === 'string' && /^[a-z0-9_-]{2,32}$/i.test(data.page_type.trim())
+        ? data.page_type.trim().toLowerCase()
+        : null;
+      const cleanDiagramPosition = typeof data.diagram_position === 'string' && /^[A-Za-z0-9._-]{1,8}$/.test(data.diagram_position.trim())
+        ? data.diagram_position.trim()
+        : null;
+      const cleanPlacement = typeof data.placement === 'string' && /^[a-z0-9_-]{2,64}$/i.test(data.placement.trim())
+        ? data.placement.trim().toLowerCase()
+        : null;
+      const cleanPartner = typeof data.partner === 'string' && /^[a-z0-9_-]{2,32}$/i.test(data.partner.trim())
+        ? data.partner.trim().toLowerCase()
+        : null;
+      const cleanExternalDestination = typeof data.external_destination === 'string' && /^[a-z0-9_-]{2,32}$/i.test(data.external_destination.trim())
+        ? data.external_destination.trim().toLowerCase()
+        : null;
 
       // Phase 137: deterministic event_id per day/part/model/market/action makes
       // repeated clicks or double sends collapse in the existing INSERT OR IGNORE.
@@ -1911,6 +1975,12 @@ const server = http.createServer(async (req, res) => {
         diagnosis_part_group: cleanDiagnosisPartGroup,
         variant: cleanDiagnosisVariant,
         engine_technology: cleanDiagnosisEngineTech,
+        result_status: cleanResultStatus,
+        page_type: cleanPageType,
+        diagram_position: cleanDiagramPosition,
+        placement: cleanPlacement,
+        partner: cleanPartner,
+        external_destination: cleanExternalDestination,
         event_id: deterministicEventId || undefined,
         has_official_intervals: typeof data.has_official_intervals === 'boolean' ? data.has_official_intervals : undefined,
         site_language: eventSiteLang,
@@ -2116,7 +2186,7 @@ const server = http.createServer(async (req, res) => {
         res.end();
         return;
       }
-      const q = urlObj.searchParams.get('q') || '';
+      const q = urlObj.searchParams.get('q') || urlObj.searchParams.get('parts_q') || '';
       const partsOptions = {
         category: urlObj.searchParams.get('category') || 'all',
         machine_type: urlObj.searchParams.get('machine_type') || 'all',
@@ -2173,7 +2243,8 @@ const server = http.createServer(async (req, res) => {
         }
         const selectedConfig = urlObj.searchParams.get('config') || null;
         const selectedVariant = urlObj.searchParams.get('variant') || null;
-        const partsHtml = renderModelPartsPageHtml(targetModel, database, PRIMARY_ORIGIN, { configurationKey: selectedConfig, variantKey: selectedVariant });
+        const selectedDiagram = urlObj.searchParams.get('diagram');
+        const partsHtml = renderModelPartsPageHtml(targetModel, database, PRIMARY_ORIGIN, { configurationKey: selectedConfig, variantKey: selectedVariant, diagramSectionIndex: selectedDiagram !== null ? Number(selectedDiagram) : null });
         const nlPartsGeo = extractCoarseVisitorCountry(req);
         logStihlEvent(EVENT_TYPES.PART_SEARCH, { model: targetModel.model_name }, req.headers['user-agent']);
         logStihlEvent(EVENT_TYPES.MODEL_PARTS_PAGE_VIEW, {
@@ -2783,7 +2854,145 @@ const server = http.createServer(async (req, res) => {
     return;
   }
 
-  // 9f. Protected Video Commerce Dashboard (admin key, fail-closed, noindex).
+  // 9e. Central administrator login/logout. Credentials are posted over HTTPS
+  // to this route only; the session cookie is host-only, HttpOnly, Secure and
+  // SameSite=Strict. No administrator key is accepted in the URL.
+  if (normalizedInternalPath === ADMIN_LOGIN_PATH || normalizedInternalPath === ADMIN_LOGOUT_PATH) {
+    res.__stihlDisableAnalyticsInjection = true;
+    const noStoreHeaders = adminNoStoreHeaders('text/html; charset=UTF-8');
+
+    if (!adminAuth.isConfigured()) {
+      renderAdminLoginPageResponse(res, {
+        statusCode: 503,
+        errorMessage: 'Beheerderstoegang is niet geconfigureerd op deze server.',
+        configured: false,
+        nextPath: normalizeAdminNextPath(urlObj.searchParams.get('next'))
+      });
+      return;
+    }
+
+    if (normalizedInternalPath === ADMIN_LOGIN_PATH) {
+      if (req.method === 'GET' || req.method === 'HEAD') {
+        const csrf = getOrCreateAdminLoginCsrf(req);
+        renderAdminLoginPageResponse(res, {
+          statusCode: 200,
+          csrfToken: csrf.token,
+          setCookie: csrf.setCookie,
+          nextPath: normalizeAdminNextPath(urlObj.searchParams.get('next'))
+        });
+        return;
+      }
+      if (req.method !== 'POST') {
+        res.writeHead(405, { ...noStoreHeaders, 'Allow': 'GET, POST' });
+        res.end('Methode niet toegestaan.');
+        return;
+      }
+      if (process.env.NODE_ENV === 'production' && canonicalProto !== 'https') {
+        renderAdminLoginPageResponse(res, {
+          statusCode: 403,
+          errorMessage: 'Inloggen is alleen toegestaan via een beveiligde HTTPS-verbinding.',
+          nextPath: normalizeAdminNextPath(urlObj.searchParams.get('next'))
+        });
+        return;
+      }
+      if (!isSameOriginRequest(req)) {
+        renderAdminLoginPageResponse(res, {
+          statusCode: 403,
+          errorMessage: 'Inloggen vanaf een andere site is niet toegestaan.',
+          nextPath: normalizeAdminNextPath(urlObj.searchParams.get('next'))
+        });
+        return;
+      }
+      const form = await readFormBody(req, res, 8 * 1024);
+      if (form === null) return;
+      const nextPath = normalizeAdminNextPath(form.next);
+      const cookies = parseCookies(req.headers.cookie);
+      const cookieCsrf = cookies[ADMIN_LOGIN_CSRF_COOKIE] || '';
+      if (!adminAuth.isValidLoginCsrf(cookieCsrf, String(form.csrf_token || ''))) {
+        const freshCsrf = adminAuth.createLoginCsrfToken();
+        renderAdminLoginPageResponse(res, {
+          statusCode: 403,
+          errorMessage: 'Beveiligingscontrole mislukt. Herlaad de pagina en probeer het opnieuw.',
+          csrfToken: freshCsrf,
+          setCookie: adminAuth.buildLoginCsrfCookie(freshCsrf),
+          nextPath
+        });
+        return;
+      }
+      const existingSessionToken = cookies[ADMIN_SESSION_COOKIE] || '';
+      const result = adminAuth.login({
+        password: String(form.password || ''),
+        ip: getTrustedClientIp(req),
+        existingSessionToken
+      });
+      if (!result.ok) {
+        const extraHeaders = result.status === 429
+          ? { 'Retry-After': String(result.retryAfterSeconds || 60) }
+          : {};
+        renderAdminLoginPageResponse(res, {
+          statusCode: result.status,
+          errorMessage: result.message,
+          csrfToken: cookieCsrf,
+          nextPath,
+          extraHeaders
+        });
+        return;
+      }
+      res.writeHead(303, {
+        ...adminNoStoreHeaders('text/html; charset=UTF-8'),
+        'Location': nextPath,
+        'Set-Cookie': [
+          adminAuth.buildSessionCookie(result.sessionToken),
+          adminAuth.buildClearLoginCsrfCookie()
+        ]
+      });
+      res.end();
+      return;
+    }
+
+    // Logout is POST-only and requires the session-bound CSRF token.
+    if (req.method !== 'POST') {
+      res.writeHead(405, { ...noStoreHeaders, 'Allow': 'POST' });
+      res.end('Methode niet toegestaan.');
+      return;
+    }
+    if (process.env.NODE_ENV === 'production' && canonicalProto !== 'https') {
+      res.writeHead(403, noStoreHeaders);
+      res.end('Uitloggen is alleen toegestaan via een beveiligde HTTPS-verbinding.');
+      return;
+    }
+    if (!isSameOriginRequest(req)) {
+      res.writeHead(403, noStoreHeaders);
+      res.end('Uitloggen vanaf een andere site is niet toegestaan.');
+      return;
+    }
+    const sessionAuth = adminAuth.authenticateRequest(req);
+    const form = await readFormBody(req, res, 8 * 1024);
+    if (form === null) return;
+    if (sessionAuth) {
+      const providedCsrf = String(req.headers['x-csrf-token'] || form.csrf_token || '');
+      if (!adminAuth.isValidCsrf(sessionAuth.session, providedCsrf)) {
+        res.writeHead(403, noStoreHeaders);
+        res.end(renderAdminLoginHtml({
+          statusCode: 403,
+          errorMessage: 'Uitloggen mislukt door een ongeldige beveiligingscontrole. Herlaad het dashboard en probeer het opnieuw.',
+          csrfToken: sessionAuth.csrfToken,
+          nextPath: normalizeAdminNextPath(form.next)
+        }));
+        return;
+      }
+      adminAuth.logout(req);
+    }
+    res.writeHead(303, {
+      ...adminNoStoreHeaders('text/html; charset=UTF-8'),
+      'Location': `${ADMIN_LOGIN_PATH}?next=${encodeURIComponent(normalizeAdminNextPath(form.next))}`,
+      'Set-Cookie': adminAuth.buildClearSessionCookie()
+    });
+    res.end();
+    return;
+  }
+
+  // 9f. Protected Video Commerce Dashboard (session cookie or existing header/bearer auth; fail-closed, noindex).
   if (
     normalizedInternalPath === VIDEO_COMMERCE_DASHBOARD_PATH ||
     normalizedInternalPath === '/api/admin/video-commerce/data' ||
@@ -2791,37 +3000,62 @@ const server = http.createServer(async (req, res) => {
     normalizedInternalPath === '/api/admin/video-commerce/videos' ||
     normalizedInternalPath === '/api/admin/video-commerce/description-state'
   ) {
-    const expectedKey = process.env.INTERNAL_DASHBOARD_KEY || process.env.ADMIN_AUDIT_KEY || process.env.ADMIN_KEY || '';
+    res.__stihlDisableAnalyticsInjection = true;
+    const expectedKey = getConfiguredAdminKey();
     const authHeader = req.headers['authorization'] || '';
     const bearerKey = authHeader.startsWith('Bearer ') ? authHeader.slice(7).trim() : null;
     const headerKey = req.headers['x-admin-key'] || req.headers['x-dashboard-key'] || null;
-    const queryKey = urlObj.searchParams.get('key');
-    const providedKey = headerKey || bearerKey || queryKey || '';
+    const providedKey = headerKey || bearerKey || '';
     const isApiRoute = normalizedInternalPath.startsWith('/api/');
-    const noStoreHeaders = {
-      'X-Robots-Tag': 'noindex, nofollow',
-      'Cache-Control': 'no-store, no-cache, must-revalidate'
-    };
+    const noStoreHeaders = adminNoStoreHeaders(isApiRoute ? 'application/json; charset=UTF-8' : 'text/html; charset=UTF-8');
+
     if (!expectedKey) {
-      res.writeHead(503, {
-        ...noStoreHeaders,
-        'Content-Type': isApiRoute ? 'application/json; charset=UTF-8' : 'text/html; charset=UTF-8'
-      });
-      res.end(isApiRoute
-        ? JSON.stringify({ error: 'Beheerderstoegang tot video commerce is niet geconfigureerd op deze server.' })
-        : renderVideoCommerceAuthGateHtml({ statusCode: 503, message: 'Beheerderstoegang tot video commerce is niet geconfigureerd op deze server.' }));
+      if (isApiRoute) {
+        res.writeHead(503, noStoreHeaders);
+        res.end(JSON.stringify({ error: 'Beheerderstoegang tot video commerce is niet geconfigureerd op deze server.' }));
+      } else {
+        renderAdminLoginPageResponse(res, {
+          statusCode: 503,
+          errorMessage: 'Beheerderstoegang tot video commerce is niet geconfigureerd op deze server.',
+          configured: false,
+          nextPath: VIDEO_COMMERCE_DASHBOARD_PATH
+        });
+      }
       return;
     }
-    if (!providedKey || !timingSafeEqual(providedKey, expectedKey)) {
-      res.writeHead(401, {
-        ...noStoreHeaders,
-        'Content-Type': isApiRoute ? 'application/json; charset=UTF-8' : 'text/html; charset=UTF-8'
-      });
-      res.end(isApiRoute
-        ? JSON.stringify({ error: 'Geen toegang tot video commerce. Ongeldige of ontbrekende beheerderssleutel.' })
-        : renderVideoCommerceAuthGateHtml({ statusCode: 401, message: 'Beheerdersauthenticatie vereist voor het Video Commerce Dashboard.' }));
+
+    const headerAuthenticated = Boolean(providedKey) && timingSafeEqual(providedKey, expectedKey);
+    const sessionAuth = adminAuth.authenticateRequest(req);
+
+    if (!headerAuthenticated && !sessionAuth) {
+      if (isApiRoute) {
+        res.writeHead(401, noStoreHeaders);
+        res.end(JSON.stringify({ error: 'Geen toegang tot video commerce. Log in of gebruik een geldige beheerdersheader.' }));
+      } else if (req.method === 'GET' || req.method === 'HEAD') {
+        const csrf = getOrCreateAdminLoginCsrf(req);
+        renderAdminLoginPageResponse(res, {
+          statusCode: 200,
+          csrfToken: csrf.token,
+          setCookie: csrf.setCookie,
+          nextPath: VIDEO_COMMERCE_DASHBOARD_PATH
+        });
+      } else {
+        res.writeHead(405, { ...noStoreHeaders, 'Allow': 'GET' });
+        res.end(JSON.stringify({ error: 'Methode niet toegestaan.' }));
+      }
       return;
     }
+
+    if (req.method === 'POST' && !headerAuthenticated) {
+      const providedCsrf = String(req.headers['x-csrf-token'] || '');
+      if (!adminAuth.isValidCsrf(sessionAuth.session, providedCsrf)) {
+        res.writeHead(403, noStoreHeaders);
+        res.end(JSON.stringify({ error: 'Beveiligingscontrole (CSRF) mislukt. Herlaad het dashboard en probeer het opnieuw.' }));
+        return;
+      }
+    }
+
+    const dashboardCsrfToken = sessionAuth ? sessionAuth.csrfToken : '';
     if (normalizedInternalPath === '/api/admin/video-commerce/videos') {
       if (req.method === 'GET') {
         res.writeHead(200, { ...noStoreHeaders, 'Content-Type': 'application/json; charset=UTF-8' });
@@ -2946,7 +3180,7 @@ const server = http.createServer(async (req, res) => {
     const dashboard = await buildVideoCommerceDashboard();
     if (normalizedInternalPath === VIDEO_COMMERCE_DASHBOARD_PATH) {
       res.writeHead(200, { ...noStoreHeaders, 'Content-Type': 'text/html; charset=UTF-8' });
-      res.end(renderVideoCommerceDashboardHtml(dashboard, { keyParam: queryKey || '' }));
+      res.end(renderVideoCommerceDashboardHtml(dashboard, { csrfToken: dashboardCsrfToken }));
       return;
     }
     if (normalizedInternalPath === '/api/admin/video-commerce/export.json' && String(urlObj.searchParams.get('format') || 'json').toLowerCase() === 'csv') {
@@ -3907,6 +4141,90 @@ function renderNotFound(res) {
   </footer>
 </body>
 </html>`);
+}
+
+function adminNoStoreHeaders(contentType = 'text/html; charset=UTF-8') {
+  return {
+    'Content-Type': contentType,
+    'X-Robots-Tag': 'noindex, nofollow',
+    'Cache-Control': 'no-store, no-cache, must-revalidate',
+    'Pragma': 'no-cache'
+  };
+}
+
+function normalizeAdminNextPath(value) {
+  const candidate = String(value || '').trim();
+  return ADMIN_ALLOWED_DASHBOARD_PATHS.has(candidate) ? candidate : VIDEO_COMMERCE_DASHBOARD_PATH;
+}
+
+function getOrCreateAdminLoginCsrf(req) {
+  const cookies = parseCookies(req?.headers?.cookie);
+  const existing = cookies[ADMIN_LOGIN_CSRF_COOKIE] || '';
+  if (existing && adminAuth.isValidLoginCsrf(existing, existing)) {
+    return { token: existing, setCookie: null };
+  }
+  const token = adminAuth.createLoginCsrfToken();
+  return { token, setCookie: adminAuth.buildLoginCsrfCookie(token) };
+}
+
+function renderAdminLoginPageResponse(res, {
+  statusCode = 200,
+  errorMessage = '',
+  csrfToken = '',
+  setCookie = null,
+  nextPath = VIDEO_COMMERCE_DASHBOARD_PATH,
+  configured = true,
+  extraHeaders = {}
+} = {}) {
+  const headers = {
+    ...adminNoStoreHeaders('text/html; charset=UTF-8'),
+    ...extraHeaders
+  };
+  if (setCookie) headers['Set-Cookie'] = setCookie;
+  res.__stihlDisableAnalyticsInjection = true;
+  res.writeHead(statusCode, headers);
+  res.end(renderAdminLoginHtml({ statusCode, errorMessage, csrfToken, nextPath, configured }));
+}
+
+async function readFormBody(req, res, maxBytes = 8 * 1024) {
+  const contentType = String(req.headers['content-type'] || '').split(';')[0].trim().toLowerCase();
+  if (contentType !== 'application/x-www-form-urlencoded') {
+    if (!res.headersSent) {
+      res.writeHead(415, adminNoStoreHeaders('text/plain; charset=UTF-8'));
+      res.end('Verwacht application/x-www-form-urlencoded.');
+    }
+    return null;
+  }
+  return await new Promise((resolve) => {
+    let bodyStr = '';
+    let tooLarge = false;
+    req.on('data', (chunk) => {
+      if (tooLarge) return;
+      bodyStr += chunk;
+      if (Buffer.byteLength(bodyStr, 'utf8') > maxBytes) {
+        tooLarge = true;
+        bodyStr = '';
+      }
+    });
+    req.on('end', () => {
+      if (tooLarge) {
+        if (!res.headersSent) {
+          res.writeHead(413, adminNoStoreHeaders('text/plain; charset=UTF-8'));
+          res.end('Formulier is te groot.');
+        }
+        resolve(null);
+        return;
+      }
+      resolve(Object.fromEntries(new URLSearchParams(bodyStr)));
+    });
+    req.on('error', () => {
+      if (!res.headersSent) {
+        res.writeHead(400, adminNoStoreHeaders('text/plain; charset=UTF-8'));
+        res.end('Kon formulier niet lezen.');
+      }
+      resolve(null);
+    });
+  });
 }
 
 async function readJsonBody(req, res, maxBytes = MAX_JSON_BODY_BYTES) {

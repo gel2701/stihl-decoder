@@ -1,24 +1,24 @@
 {
   "schema_version": "dual-market-expansion-v1",
-  "generated_at": "2026-12-30T09:13:45.775Z",
+  "generated_at": "2026-12-31T21:03:46.254Z",
   "mode": "LIVE",
   "postcodes": {
     "NL": "1017AB",
     "DE": "10115"
   },
   "ebay_before": {
-    "total": 14082,
+    "total": 14222,
     "NL": {
-      "confirmed": 11425,
+      "confirmed": 11427,
       "needs_evidence": 0,
-      "does_not_ship": 2657
+      "does_not_ship": 2795
     },
     "DE": {
-      "confirmed": 6834,
-      "needs_evidence": 5019,
-      "does_not_ship": 2229
+      "confirmed": 6978,
+      "needs_evidence": 5018,
+      "does_not_ship": 2226
     },
-    "both": 4177,
+    "both": 4183,
     "none": 0
   },
   "amazon_audit": {
@@ -33,17 +33,17 @@
     "policy_note": "Amazon ASINs are never auto-copied across marketplaces without independent product identity + 10115/1017AB delivery proof."
   },
   "plan_totals": {
-    "active_offers": 14082,
-    "nl_unique_parts": 4646,
-    "de_unique_parts": 4415,
+    "active_offers": 14222,
+    "nl_unique_parts": 4647,
+    "de_unique_parts": 4548,
     "dual_market_sellers": 159,
-    "direct_ebay_de_missing_de_check": 446,
+    "direct_ebay_de_missing_de_check": 459,
     "ebay_nl_offers_eligible_for_de_check": 6398,
-    "de_gap_parts": 1667,
-    "nl_gap_parts": 1590
+    "de_gap_parts": 1639,
+    "nl_gap_parts": 1687
   },
   "execution": {
-    "run_id": "52718823431",
+    "run_id": "53037897156",
     "api_calls": 0,
     "seller_sweeps": 0,
     "part_queries": 0,
@@ -51,24 +51,24 @@
     "quota_before": {
       "api": "Browse",
       "resource": "buy.browse",
-      "count": 5000,
+      "count": 1390,
       "limit": 5000,
-      "remaining": 0,
-      "reset": "2026-12-31T08:00:00.000Z",
+      "remaining": 3610,
+      "reset": "2027-01-01T08:00:00.000Z",
       "time_window_seconds": 86400
     },
     "quota_after": {
       "api": "Browse",
       "resource": "buy.browse",
-      "count": 5000,
+      "count": 1390,
       "limit": 5000,
-      "remaining": 0,
-      "reset": "2026-12-31T08:00:00.000Z",
+      "remaining": 3610,
+      "reset": "2027-01-01T08:00:00.000Z",
       "time_window_seconds": 86400
     },
     "requested_budget_cap": 1400,
     "enforced_batch_budget_cap": 1400,
-    "serial4_rotation_step": 4,
+    "serial4_rotation_step": 5,
     "rate_limited": false,
     "ebay_nl_confirmed_to_de_new": 0,
     "ebay_de_direct_confirmed_to_de_new": 0,
@@ -94,15 +94,15 @@
       "error": "The operation was aborted due to timeout"
     },
     "trusted_sellers": {
-      "count": 124,
+      "count": 125,
       "top": [
         {
           "seller": "kubtec-performance*",
-          "distinct_parts": 1539
+          "distinct_parts": 1624
         },
         {
           "seller": "msg-parts",
-          "distinct_parts": 660
+          "distinct_parts": 670
         },
         {
           "seller": "newgardenstore",
@@ -114,7 +114,7 @@
         },
         {
           "seller": "hamohg",
-          "distinct_parts": 549
+          "distinct_parts": 568
         },
         {
           "seller": "qualitytools4sale",
@@ -122,7 +122,7 @@
         },
         {
           "seller": "die-moped-metzger",
-          "distinct_parts": 414
+          "distinct_parts": 417
         },
         {
           "seller": "robzgarage",
@@ -197,238 +197,238 @@
       }
     },
     "commercial_search_queues": {
-      "generated_at": "2026-12-30T09:13:45.775Z",
+      "generated_at": "2026-12-31T21:03:46.254Z",
       "cooldown_days": 3,
       "queue_totals": {
-        "NO_BUY_LINK": 9006,
-        "NO_NL_LINK": 1214,
-        "NO_DE_LINK": 1909,
-        "CANDIDATE_MISSING_EVIDENCE": 673,
-        "EXTRA_OFFER": 4654
+        "NO_BUY_LINK": 9303,
+        "NO_NL_LINK": 1318,
+        "NO_DE_LINK": 2709,
+        "CANDIDATE_MISSING_EVIDENCE": 708,
+        "EXTRA_OFFER": 4742
       },
       "skipped_recently_covered": {
-        "NO_BUY_LINK": 406,
-        "NO_NL_LINK": 58,
-        "NO_DE_LINK": 1203,
-        "CANDIDATE_MISSING_EVIDENCE": 50,
-        "EXTRA_OFFER": 30
+        "NO_BUY_LINK": 42,
+        "NO_NL_LINK": 20,
+        "NO_DE_LINK": 337,
+        "CANDIDATE_MISSING_EVIDENCE": 15,
+        "EXTRA_OFFER": 9
       },
       "production_coverage": {
         "reliable": true,
-        "nl_parts": 7796,
-        "de_parts": 5956,
-        "unique_parts": 9068,
+        "nl_parts": 7797,
+        "de_parts": 6089,
+        "unique_parts": 9135,
         "market_counts": {
-          "de": 5956,
-          "nl": 7796
+          "de": 6089,
+          "nl": 7797
         }
       },
       "coverage_counts": {
-        "nl_buyable_parts": 7796,
-        "de_buyable_parts": 5956,
-        "repo_offer_nl_parts": 6026,
-        "repo_offer_de_parts": 5856,
+        "nl_buyable_parts": 7797,
+        "de_buyable_parts": 6089,
+        "repo_offer_nl_parts": 6027,
+        "repo_offer_de_parts": 5989,
         "production_coverage_reliable": true,
-        "production_nl_parts": 7796,
-        "production_de_parts": 5956,
-        "no_buy_link_parts": 9412,
+        "production_nl_parts": 7797,
+        "production_de_parts": 6089,
+        "no_buy_link_parts": 9345,
         "amazon_nl_parts": 3446,
         "candidate_parts": 723
       },
       "queues": {
         "NO_BUY_LINK": {
-          "queued": 9006,
+          "queued": 9303,
           "included": 5000,
-          "skipped_recently_covered": 406,
-          "gsc_priority_parts": 280,
-          "maintenance_parts": 131,
-          "repair_parts": 282,
-          "demand_parts": 57,
-          "maintenance_wear_parts": 1148,
-          "parts_with_open_candidates": 251,
-          "parts_with_untried_queries": 57,
+          "skipped_recently_covered": 42,
+          "gsc_priority_parts": 264,
+          "maintenance_parts": 69,
+          "repair_parts": 142,
+          "demand_parts": 294,
+          "maintenance_wear_parts": 164,
+          "parts_with_open_candidates": 130,
+          "parts_with_untried_queries": 294,
           "top_parts": [
-            "42241227801",
-            "11256419400",
-            "41197186310",
-            "11211215000",
-            "11211227103",
-            "00004304801",
-            "41167924300",
-            "41197106900",
-            "41197924305",
-            "00009302242",
-            "00000071300",
-            "11304051001",
-            "41401202250",
-            "11301210802",
-            "11304402203",
-            "41801223000",
-            "41801223005",
-            "41801226701",
-            "11201226705",
-            "11201212402",
-            "41177113200",
-            "92122600700",
-            "41477402500",
-            "41191212901",
-            "11201213301"
+            "11141227400",
+            "00009890814",
+            "11231229000",
+            "11291226802",
+            "11131210800",
+            "11211625205",
+            "11321212901",
+            "11231226801",
+            "11231223900",
+            "11231210802",
+            "11231212901",
+            "11231223201",
+            "11181226700",
+            "11233537000",
+            "11234420401",
+            "11230801818",
+            "11230847802",
+            "11231223202",
+            "11231237507",
+            "11234403002",
+            "11321215600",
+            "00004007030",
+            "42411226600",
+            "11218901400",
+            "11211227101"
           ]
         },
         "NO_NL_LINK": {
-          "queued": 1214,
-          "included": 1214,
-          "skipped_recently_covered": 58,
-          "gsc_priority_parts": 153,
-          "maintenance_parts": 3,
-          "repair_parts": 47,
-          "demand_parts": 4,
-          "maintenance_wear_parts": 345,
-          "parts_with_open_candidates": 128,
-          "parts_with_untried_queries": 3,
+          "queued": 1318,
+          "included": 1318,
+          "skipped_recently_covered": 20,
+          "gsc_priority_parts": 181,
+          "maintenance_parts": 5,
+          "repair_parts": 56,
+          "demand_parts": 16,
+          "maintenance_wear_parts": 371,
+          "parts_with_open_candidates": 137,
+          "parts_with_untried_queries": 14,
           "top_parts": [
+            "11251224200",
+            "00004007029",
+            "52032000008",
+            "42411824201",
+            "42821213500",
+            "42827900301",
+            "52037537405",
             "11280848301",
+            "41401227100",
+            "11410801640",
+            "48718200800",
             "42277083405",
-            "52034351701",
+            "11453500812",
+            "41264001001",
+            "52037501400",
+            "41471401004",
+            "00009530808",
             "41471202201",
+            "52034351701",
             "42290071700",
-            "42821223005",
+            "00008901701",
+            "00004007027",
             "52037506100",
-            "42410302001",
-            "42414051000",
-            "11431209701",
-            "11451290900",
-            "00001214700",
-            "11411214730",
-            "11291223001",
-            "11214420402",
-            "11301214701",
-            "42831400610",
-            "11400071703",
-            "41801223002",
-            "11201215405",
-            "41191223002",
-            "00007504300",
-            "00021042100",
-            "07815162004",
-            "07815163004"
+            "11411200644",
+            "11451214700"
           ]
         },
         "NO_DE_LINK": {
-          "queued": 1909,
-          "included": 1909,
-          "skipped_recently_covered": 1203,
-          "gsc_priority_parts": 93,
-          "maintenance_parts": 17,
-          "repair_parts": 21,
-          "demand_parts": 0,
-          "maintenance_wear_parts": 424,
-          "parts_with_open_candidates": 35,
-          "parts_with_untried_queries": 0,
+          "queued": 2709,
+          "included": 2709,
+          "skipped_recently_covered": 337,
+          "gsc_priority_parts": 477,
+          "maintenance_parts": 38,
+          "repair_parts": 82,
+          "demand_parts": 5,
+          "maintenance_wear_parts": 815,
+          "parts_with_open_candidates": 56,
+          "parts_with_untried_queries": 5,
           "top_parts": [
+            "42827001200",
+            "11281226703",
+            "52034350805",
+            "11281621000",
+            "11291209701",
+            "42410074100",
+            "48714901200",
+            "11291215406",
+            "11411200612",
+            "11411200640",
+            "48714901300",
+            "11450341501",
+            "11451200621",
+            "11451410903",
+            "52036060100",
+            "11286470605",
+            "11231215401",
+            "11281215405",
+            "52036073000",
+            "11371620800",
+            "42820251101",
             "11411222500",
+            "52038904400",
             "11236402076",
-            "52030071003",
-            "42821824500",
-            "42821824520",
-            "11200341501",
-            "41801214701",
-            "42824421603",
-            "11231223200",
-            "11231223203",
-            "42411824502",
-            "11224420400",
-            "11151215401",
-            "11400290500",
-            "11400302017",
-            "41121214800",
-            "41121290900",
-            "42831402800",
-            "42837908300",
-            "11240071029",
-            "11241243420",
-            "11241410510",
-            "11241900605",
-            "11246403201",
-            "11247901500"
+            "42821824500"
           ]
         },
         "CANDIDATE_MISSING_EVIDENCE": {
-          "queued": 673,
-          "included": 673,
-          "skipped_recently_covered": 50,
-          "gsc_priority_parts": 79,
+          "queued": 708,
+          "included": 708,
+          "skipped_recently_covered": 15,
+          "gsc_priority_parts": 109,
           "maintenance_parts": 8,
-          "repair_parts": 31,
-          "demand_parts": 20,
-          "maintenance_wear_parts": 194,
-          "parts_with_open_candidates": 673,
-          "parts_with_untried_queries": 20,
+          "repair_parts": 33,
+          "demand_parts": 34,
+          "maintenance_wear_parts": 216,
+          "parts_with_open_candidates": 708,
+          "parts_with_untried_queries": 34,
           "top_parts": [
             "11141227400",
             "00009890814",
             "11181226700",
+            "11231223900",
+            "11233537000",
+            "11286642200",
+            "30036559200",
+            "11230847802",
+            "00009970617",
             "42411824201",
             "42827109300",
             "11281226703",
             "11271226701",
+            "42821226800",
+            "42821412900",
+            "42821827801",
+            "42827900302",
+            "11281621000",
+            "90225001051",
             "11256419400",
             "11216419400",
             "11459671502",
             "11450071601",
             "11450202603",
-            "11456474800",
-            "00004304801",
-            "11309671508",
-            "92122600700",
-            "41261402800",
-            "41264001001",
-            "00009530808",
-            "41470071001",
-            "11411201600",
-            "11231209701",
-            "41801223001",
-            "11281200615",
-            "11381200605"
+            "11456474800"
           ]
         },
         "EXTRA_OFFER": {
-          "queued": 4654,
-          "included": 4654,
-          "skipped_recently_covered": 30,
-          "gsc_priority_parts": 1837,
-          "maintenance_parts": 175,
-          "repair_parts": 408,
-          "demand_parts": 12,
-          "maintenance_wear_parts": 2047,
-          "parts_with_open_candidates": 77,
-          "parts_with_untried_queries": 0,
+          "queued": 4742,
+          "included": 4742,
+          "skipped_recently_covered": 9,
+          "gsc_priority_parts": 1876,
+          "maintenance_parts": 194,
+          "repair_parts": 419,
+          "demand_parts": 14,
+          "maintenance_wear_parts": 2130,
+          "parts_with_open_candidates": 78,
+          "parts_with_untried_queries": 2,
           "top_parts": [
+            "41261402800",
+            "41470074102",
+            "00004007011",
             "00003503518",
             "42411201800",
-            "52037507013",
             "00006421223",
+            "41471410300",
             "11250071021",
             "00009980604",
-            "52037507015",
             "11286409100",
+            "52030071003",
             "42371201800",
             "41441200603",
-            "52037507017",
             "00003500532",
+            "41474001310",
             "11216486610",
             "41476400104",
-            "52037507018",
             "41477103800",
-            "30050004805",
-            "30050007405",
-            "52037570906",
-            "00004007000",
-            "00003503502",
-            "11104007005",
-            "48504900400",
-            "11401404401",
-            "11401404402"
+            "41471200624",
+            "00003503504",
+            "11281201602",
+            "11281201603",
+            "41471904003",
+            "11451404401",
+            "11451404403"
           ]
         }
       }
@@ -440,58 +440,304 @@
       "available": true,
       "reliable": true,
       "source": "PRODUCTION_SNAPSHOT",
-      "generated_at": "2026-12-30T09:13:53.268Z",
+      "generated_at": "2026-12-31T21:04:02.063Z",
       "age_hours": 0,
       "reasons": [],
       "counts": {
-        "parts": 9068,
-        "declared_unique_parts": 9068,
-        "declared_buyable_parts": 9068,
-        "offers": 24903,
-        "ebay_offers": 16523,
+        "parts": 9135,
+        "declared_unique_parts": 9135,
+        "declared_buyable_parts": 9135,
+        "offers": 25037,
+        "ebay_offers": 16657,
         "amazon_offers": 8380
       },
       "error": null,
       "production_coverage": {
-        "unique_parts": 9068,
-        "nl_parts": 7796,
-        "de_parts": 5956,
+        "unique_parts": 9135,
+        "nl_parts": 7797,
+        "de_parts": 6089,
         "by_marketplace": {
-          "ebay.de": 5249,
+          "ebay.de": 5364,
           "amazon.de": 2039,
-          "ebay.nl": 4828,
+          "ebay.nl": 4829,
           "amazon.nl": 1795
         },
         "delivery_market_aware": true,
-        "ebay_parts": 7804,
+        "ebay_parts": 7879,
         "amazon_parts": 2321
       }
     },
     "budget_plan": {
-      "status": "RESERVE_PROTECTED",
-      "remaining_quota": 0,
+      "status": "ALLOCATED",
+      "remaining_quota": 3610,
       "limit": 5000,
       "safety_reserve": 400,
       "sibling_deduction": 0,
-      "usable_after_reserve": 0,
-      "total_budget": 0,
+      "usable_after_reserve": 3210,
+      "total_budget": 1400,
       "allocations": {
-        "proven_seller_sweep": 0,
-        "dual_market_shipping_sync": 0,
-        "evidence_recovery": 0
+        "proven_seller_sweep": 622,
+        "dual_market_shipping_sync": 544,
+        "evidence_recovery": 234
       },
       "weights": {
-        "proven_seller_sweep": 0,
-        "dual_market_shipping_sync": 0,
-        "evidence_recovery": 0
+        "proven_seller_sweep": 0.4444,
+        "dual_market_shipping_sync": 0.3889,
+        "evidence_recovery": 0.1667
       },
       "remaining_quota_known": true,
       "requested_cap": 1400,
       "max_batch_cap": 1400,
       "quota_unknown_fallback_used": false
     },
+    "budget_blocked_reason": "BATCH_WINDOW_BLOCKED",
     "effective_budget_calls": 0,
-    "budget_blocked_reason": "RESERVE_PROTECTED",
+    "budget_guard": {
+      "ledger_path": "/home/runner/work/stihl-decoder/stihl-decoder/data/affiliate/ebay_call_budget_ledger.json",
+      "batch_id": "daily",
+      "start": {
+        "allowed": false,
+        "reason": "BATCH_WINDOW_BLOCKED",
+        "batch_id": "daily",
+        "resource": "buy.browse",
+        "kind": null,
+        "window_reset_utc": "2027-01-01T08:00:00.000Z",
+        "window_start_utc": "2026-12-31T08:00:00.000Z",
+        "batch_calls": 0,
+        "batch_limit": 0,
+        "batch_remaining": 0,
+        "window_calls_for_resource": 0,
+        "window_usable_for_resource": 4600,
+        "official_remaining": 3610,
+        "official_limit": 5000,
+        "official_count": 1390,
+        "official_reset": "2027-01-01T08:00:00.000Z",
+        "safety_reserve": 400,
+        "details": {
+          "window_block_reason": "QUOTA_RECONCILIATION_MISMATCH_LOCAL_EXCEEDS_OFFICIAL",
+          "window_blocked_details": {
+            "resource": "buy.browse",
+            "trigger": "daily_postflight",
+            "measured_at": "2026-12-31T12:30:34.890Z",
+            "official_used": 1380,
+            "official_remaining": 3620,
+            "official_limit": 5000,
+            "central_reported": 1395,
+            "central_expected_upper": 1400,
+            "unaccounted": -20,
+            "over_reported": 15,
+            "tolerance": 3,
+            "ok": false
+          }
+        },
+        "central": {
+          "allowed": false,
+          "reason": "BATCH_WINDOW_BLOCKED",
+          "granted_calls": 0,
+          "calls_reported": 0,
+          "window_cap": 4600,
+          "allocated_total": 0,
+          "reported_total": 0,
+          "expected_upper_total": null,
+          "window_blocked": true,
+          "batch_blocked": true,
+          "lease_id": null,
+          "lease_expires_at": null,
+          "reconciliation": null
+        }
+      },
+      "central": {
+        "required": true,
+        "configured": true,
+        "start": {
+          "allowed": false,
+          "reason": "BATCH_WINDOW_BLOCKED",
+          "granted_calls": 0,
+          "calls_reported": 0,
+          "window_cap": 4600,
+          "allocated_total": 0,
+          "reported_total": 0,
+          "expected_upper_total": null,
+          "window_blocked": true,
+          "batch_blocked": true,
+          "lease_id": null,
+          "lease_expires_at": null,
+          "reconciliation": null
+        },
+        "end": {
+          "allowed": false,
+          "reason": "BATCH_WINDOW_BLOCKED",
+          "granted_calls": 0,
+          "calls_reported": 0,
+          "window_cap": 4600,
+          "allocated_total": 0,
+          "reported_total": 0,
+          "expected_upper_total": null,
+          "window_blocked": true,
+          "batch_blocked": true,
+          "lease_id": null,
+          "lease_expires_at": null,
+          "reconciliation": null
+        },
+        "release": null
+      },
+      "end": {
+        "allowed": false,
+        "reason": "BATCH_WINDOW_BLOCKED",
+        "batch_id": "daily",
+        "resource": "buy.browse",
+        "kind": null,
+        "window_reset_utc": "2027-01-01T08:00:00.000Z",
+        "window_start_utc": "2026-12-31T08:00:00.000Z",
+        "batch_calls": 0,
+        "batch_limit": 0,
+        "batch_remaining": 0,
+        "window_calls_for_resource": 0,
+        "window_usable_for_resource": 4600,
+        "official_remaining": 3610,
+        "official_limit": 5000,
+        "official_count": 1390,
+        "official_reset": "2027-01-01T08:00:00.000Z",
+        "safety_reserve": 400,
+        "details": {
+          "window_block_reason": "QUOTA_RECONCILIATION_MISMATCH_LOCAL_EXCEEDS_OFFICIAL",
+          "window_blocked_details": {
+            "resource": "buy.browse",
+            "trigger": "daily_postflight",
+            "measured_at": "2026-12-31T12:30:34.890Z",
+            "official_used": 1380,
+            "official_remaining": 3620,
+            "official_limit": 5000,
+            "central_reported": 1395,
+            "central_expected_upper": 1400,
+            "unaccounted": -20,
+            "over_reported": 15,
+            "tolerance": 3,
+            "ok": false
+          }
+        },
+        "central": {
+          "allowed": false,
+          "reason": "BATCH_WINDOW_BLOCKED",
+          "granted_calls": 0,
+          "calls_reported": 0,
+          "window_cap": 4600,
+          "allocated_total": 0,
+          "reported_total": 0,
+          "expected_upper_total": null,
+          "window_blocked": true,
+          "batch_blocked": true,
+          "lease_id": null,
+          "lease_expires_at": null,
+          "reconciliation": null
+        }
+      },
+      "snapshot": {
+        "schema_version": "wave10z-ebay-call-budget-ledger-v1",
+        "ledger_path": "/home/runner/work/stihl-decoder/stihl-decoder/data/affiliate/ebay_call_budget_ledger.json",
+        "ledger_error": null,
+        "batch_id": "daily",
+        "workflow": "Dual Market Affiliate Expansion (NL + DE)",
+        "agent": "Agent-1-daily-run",
+        "client_id_fingerprint": "9f65dbd7631eaeab",
+        "window_reset_utc": "2027-01-01T08:00:00.000Z",
+        "window_start_utc": "2026-12-31T08:00:00.000Z",
+        "batch": {
+          "calls_total": 0,
+          "search_calls": 0,
+          "get_item_calls": 0,
+          "get_items_calls": 0,
+          "max_batch_budget": 1400,
+          "remaining": 1400,
+          "blocked": true,
+          "block_reason": "BATCH_WINDOW_BLOCKED",
+          "outcomes": {
+            "reserved": 0,
+            "http_2xx": 0,
+            "http_429": 0,
+            "http_4xx": 0,
+            "http_5xx": 0,
+            "errors": 0
+          }
+        },
+        "window": {
+          "calls_total": 0,
+          "blocked": true,
+          "blocked_reason": "BATCH_WINDOW_BLOCKED",
+          "resources": {
+            "buy.browse": {
+              "calls": 0,
+              "local_usable_after_reserve": 4600,
+              "official_limit": 5000,
+              "official_remaining": 3610,
+              "official_count": 1390
+            },
+            "buy.browse.item.bulk": {
+              "calls": 0,
+              "local_usable_after_reserve": 4600,
+              "official_limit": 5000,
+              "official_remaining": 5000,
+              "official_count": 0
+            }
+          },
+          "batches": [
+            {
+              "batch_id": "daily",
+              "workflow": "Dual Market Affiliate Expansion (NL + DE)",
+              "agent": "Agent-1-daily-run",
+              "client_id_fingerprint": "9f65dbd7631eaeab",
+              "calls_total": 0,
+              "max_batch_budget": 1400,
+              "blocked": true,
+              "block_reason": "BATCH_WINDOW_BLOCKED",
+              "updated_at": "2026-12-31T21:04:04.397Z"
+            }
+          ],
+          "last_reconciliation": null
+        },
+        "official_quota": {
+          "measured_at": "2026-12-31T21:04:04.397Z",
+          "resources": {
+            "buy.browse": {
+              "resource": "buy.browse",
+              "limit": 5000,
+              "remaining": 3610,
+              "count": 1390,
+              "reset": "2027-01-01T08:00:00.000Z",
+              "window_start_utc": "2026-12-31T08:00:00.000Z",
+              "time_window_seconds": 86400
+            },
+            "buy.browse.item.bulk": {
+              "resource": "buy.browse.item.bulk",
+              "limit": 5000,
+              "remaining": 5000,
+              "count": 0,
+              "reset": "2027-01-01T08:00:00.000Z",
+              "window_start_utc": "2026-12-31T08:00:00.000Z",
+              "time_window_seconds": 86400
+            }
+          }
+        },
+        "remaining_batch_budget": 1400,
+        "remaining_window_budget": 4600,
+        "usable_calls_now": 0,
+        "blocked": true,
+        "block_reason": "BATCH_WINDOW_BLOCKED",
+        "central_required": true,
+        "central_configured": true,
+        "central_lease": null,
+        "central": {
+          "granted_calls": null,
+          "max_batch_budget": null,
+          "sync_trigger": "daily_postflight",
+          "synced_at": "2026-12-31T21:04:04.397Z",
+          "lease_id": null,
+          "lease_expires_at": null,
+          "released_at": null,
+          "release_reason": null
+        }
+      }
+    },
     "route_weights": {
       "source": "MEASURED_WITH_PRIOR",
       "measured_routes": 7,
@@ -608,7 +854,7 @@
     },
     "first_buy_queue_file": "output/dual-market/COMMERCIAL_SEARCH_QUEUES.json",
     "first_buy_queue_parts_matched": 0,
-    "first_buy_queue_ranked_parts": 13450,
+    "first_buy_queue_ranked_parts": 14477,
     "topup_order": [
       "NO_BUY_LINK",
       "NO_DE_LINK",
@@ -618,7 +864,7 @@
     ],
     "route_performance": {
       "seller_sweeps": {
-        "runs": 6,
+        "runs": 7,
         "calls": 182,
         "parts_attempted": 182,
         "activated_offers": 2,
@@ -626,7 +872,7 @@
         "first_de_links": 0,
         "first_any_links": 0,
         "measured_yield": 0,
-        "last_run_at": "2026-12-30T09:13:54.612Z",
+        "last_run_at": "2026-12-31T21:04:03.782Z",
         "last_run": {
           "calls": 0,
           "parts_attempted": 0,
@@ -637,7 +883,7 @@
         }
       },
       "direct_de_verification": {
-        "runs": 6,
+        "runs": 7,
         "calls": 283,
         "parts_attempted": 283,
         "activated_offers": 174,
@@ -645,7 +891,7 @@
         "first_de_links": 171,
         "first_any_links": 0,
         "measured_yield": 0.6042,
-        "last_run_at": "2026-12-30T09:13:54.612Z",
+        "last_run_at": "2026-12-31T21:04:03.782Z",
         "last_run": {
           "calls": 0,
           "parts_attempted": 0,
@@ -656,7 +902,7 @@
         }
       },
       "NO_BUY_LINK": {
-        "runs": 6,
+        "runs": 7,
         "calls": 2782,
         "parts_attempted": 881,
         "activated_offers": 63,
@@ -664,7 +910,7 @@
         "first_de_links": 59,
         "first_any_links": 63,
         "measured_yield": 0.0226,
-        "last_run_at": "2026-12-30T09:13:54.612Z",
+        "last_run_at": "2026-12-31T21:04:03.782Z",
         "last_run": {
           "calls": 0,
           "parts_attempted": 0,
@@ -675,7 +921,7 @@
         }
       },
       "NO_NL_LINK": {
-        "runs": 6,
+        "runs": 7,
         "calls": 125,
         "parts_attempted": 125,
         "activated_offers": 0,
@@ -683,7 +929,7 @@
         "first_de_links": 0,
         "first_any_links": 0,
         "measured_yield": 0,
-        "last_run_at": "2026-12-30T09:13:54.612Z",
+        "last_run_at": "2026-12-31T21:04:03.782Z",
         "last_run": {
           "calls": 0,
           "parts_attempted": 0,
@@ -694,7 +940,7 @@
         }
       },
       "NO_DE_LINK": {
-        "runs": 6,
+        "runs": 7,
         "calls": 2303,
         "parts_attempted": 2303,
         "activated_offers": 422,
@@ -702,7 +948,7 @@
         "first_de_links": 422,
         "first_any_links": 0,
         "measured_yield": 0.1832,
-        "last_run_at": "2026-12-30T09:13:54.612Z",
+        "last_run_at": "2026-12-31T21:04:03.782Z",
         "last_run": {
           "calls": 0,
           "parts_attempted": 0,
@@ -713,7 +959,7 @@
         }
       },
       "CANDIDATE_MISSING_EVIDENCE": {
-        "runs": 6,
+        "runs": 7,
         "calls": 182,
         "parts_attempted": 176,
         "activated_offers": 0,
@@ -721,7 +967,7 @@
         "first_de_links": 0,
         "first_any_links": 0,
         "measured_yield": 0,
-        "last_run_at": "2026-12-30T09:13:54.612Z",
+        "last_run_at": "2026-12-31T21:04:03.782Z",
         "last_run": {
           "calls": 0,
           "parts_attempted": 0,
@@ -732,7 +978,7 @@
         }
       },
       "EXTRA_OFFER": {
-        "runs": 6,
+        "runs": 7,
         "calls": 69,
         "parts_attempted": 69,
         "activated_offers": 57,
@@ -740,7 +986,7 @@
         "first_de_links": 0,
         "first_any_links": 0,
         "measured_yield": 0,
-        "last_run_at": "2026-12-30T09:13:54.612Z",
+        "last_run_at": "2026-12-31T21:04:03.782Z",
         "last_run": {
           "calls": 0,
           "parts_attempted": 0,
@@ -870,6 +1116,19 @@
       "parts": 3071,
       "failed_attempts_recorded": 10
     },
+    "gsc_priority_yield": {
+      "ranking_source": "output/phase119/gsc_priority.json",
+      "top500_parts": 500,
+      "without_buy_link_before": 294,
+      "without_buy_link_after": 294,
+      "attempted_parts": 0,
+      "calls_attributed": 0,
+      "new_buyable_parts": [],
+      "new_buyable_parts_count": 0,
+      "calls_per_new_buyable_part": null,
+      "new_buyable_parts_per_call": null,
+      "attribution_note": "Calls are attributed to GSC top-500 parts by queue-phase spend delta; seller sweeps are not part-attributed."
+    },
     "commercial_search_queue_metrics": {
       "NO_BUY_LINK": {
         "calls": 0,
@@ -929,8 +1188,8 @@
       "daily_limit": 5000,
       "safety_reserve": 400,
       "batch_budget_cap": 1400,
-      "quota_before_remaining": 0,
-      "quota_after_remaining": 0,
+      "quota_before_remaining": 3610,
+      "quota_after_remaining": 3610,
       "effective_budget_calls": 0,
       "browse_quota_calls_used": 0,
       "search_calls_used": 0,
@@ -938,7 +1197,10 @@
       "get_items_calls_used": 0,
       "budget_guard_source": "api_telemetry",
       "budget_exceeded": false,
-      "budget_blocked_reason": "RESERVE_PROTECTED"
+      "budget_blocked_reason": "BATCH_WINDOW_BLOCKED",
+      "budget_guard_batch_calls": 0,
+      "budget_guard_blocked": true,
+      "budget_guard_block_reason": "BATCH_WINDOW_BLOCKED"
     },
     "api_telemetry": {
       "search_calls": 0,
@@ -955,18 +1217,18 @@
     }
   },
   "ebay_after": {
-    "total": 14082,
+    "total": 14222,
     "NL": {
-      "confirmed": 11425,
+      "confirmed": 11427,
       "needs_evidence": 0,
-      "does_not_ship": 2657
+      "does_not_ship": 2795
     },
     "DE": {
-      "confirmed": 6834,
-      "needs_evidence": 5019,
-      "does_not_ship": 2229
+      "confirmed": 6978,
+      "needs_evidence": 5018,
+      "does_not_ship": 2226
     },
-    "both": 4177,
+    "both": 4183,
     "none": 0
   }
 }

@@ -277,7 +277,7 @@ test('NL diagnosis guide: SEO, structured data, six checks and compatible commer
   const offerHrefs = [...selected.matchAll(/<a href="([^"]+)"[^>]*data-marketplace="([^"]+)"/g)];
   assert.ok(offerHrefs.length > 0);
   for (const [, href, marketplace] of offerHrefs) {
-    assert.ok(['amazon.nl', 'ebay.nl'].includes(marketplace), `NL guide offer marketplace must be NL: ${marketplace}`);
+    assert.ok(['amazon.nl', 'ebay.nl', 'bol.com'].includes(marketplace), `NL guide offer marketplace must be NL: ${marketplace}`);
     assert.equal(validateMarketAffiliateUrl(href.replace(/&amp;/g, '&'), 'NL').valid, true, `offer URL must pass NL market gate: ${href}`);
   }
   assert.ok(selected.includes("rel=\"sponsored nofollow noopener\""));

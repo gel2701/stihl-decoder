@@ -128,6 +128,9 @@ export function installSiteAnalyticsResponseInjection(res, testMode = false) {
   }
 
   res.end = function endWithSiteAnalytics(chunk, encoding, callback) {
+    if (res.__stihlDisableAnalyticsInjection) {
+      return originalEnd(chunk, encoding, callback);
+    }
     const storedContentType = String(res.getHeader?.('Content-Type') || '').toLowerCase();
     const contentType = writeHeadContentType || storedContentType;
 

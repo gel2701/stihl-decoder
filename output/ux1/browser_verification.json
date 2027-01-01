@@ -1,0 +1,187 @@
+{
+  "base": "http://127.0.0.1:3003",
+  "generatedAt": "2026-12-31T02:09:13.294Z",
+  "passed": 35,
+  "failed": 0,
+  "results": [
+    {
+      "name": "NL model page commercial actions (MS 192)",
+      "ok": true,
+      "detail": "/kettingzagen/ms-192/"
+    },
+    {
+      "name": "NL model page commercial actions (MS 182)",
+      "ok": true,
+      "detail": "/kettingzagen/ms-182/"
+    },
+    {
+      "name": "NL model page commercial actions (MS 211)",
+      "ok": true,
+      "detail": "/kettingzagen/ms-211/"
+    },
+    {
+      "name": "NL model page commercial actions (MS 260)",
+      "ok": true,
+      "detail": "/kettingzagen/ms-260/"
+    },
+    {
+      "name": "NL model page commercial actions (MS 261)",
+      "ok": true,
+      "detail": "/kettingzagen/ms-261/"
+    },
+    {
+      "name": "NL model page commercial actions (FS 65)",
+      "ok": true,
+      "detail": "/bosmaaiers/fs-65/"
+    },
+    {
+      "name": "NL model page commercial actions (TS 360)",
+      "ok": true,
+      "detail": "/doorslijpers/ts-360/"
+    },
+    {
+      "name": "NL model page commercial actions (AP 500 S)",
+      "ok": true,
+      "detail": "/accus/ap-500-s/"
+    },
+    {
+      "name": "NL mobile sticky CTA visible without overflow (MS 192)",
+      "ok": true,
+      "detail": "sticky y=783 h=61 overflow=0"
+    },
+    {
+      "name": "NL mobile sticky CTA visible without overflow (FS 65)",
+      "ok": true,
+      "detail": "sticky y=783 h=61 overflow=0"
+    },
+    {
+      "name": "NL mobile sticky CTA visible without overflow (MS 260)",
+      "ok": true,
+      "detail": "sticky y=783 h=61 overflow=0"
+    },
+    {
+      "name": "NL mobile sticky CTA visible without overflow (AP 500 S)",
+      "ok": true,
+      "detail": "sticky y=783 h=61 overflow=0"
+    },
+    {
+      "name": "NL parts page viewer contract (MS 192)",
+      "ok": true,
+      "detail": "no viewer (0 verified positions), no fabricated nodes"
+    },
+    {
+      "name": "NL parts page viewer contract (MS 182)",
+      "ok": true,
+      "detail": "nodes=1 pos=60 rows=1"
+    },
+    {
+      "name": "NL parts page viewer contract (MS 211)",
+      "ok": true,
+      "detail": "nodes=1 pos=1 rows=1"
+    },
+    {
+      "name": "NL parts page viewer contract (MS 260)",
+      "ok": true,
+      "detail": "nodes=22 pos=1 rows=1"
+    },
+    {
+      "name": "NL parts page viewer contract (MS 261)",
+      "ok": true,
+      "detail": "nodes=5 pos=1 rows=1"
+    },
+    {
+      "name": "NL parts page viewer contract (FS 65)",
+      "ok": true,
+      "detail": "nodes=82 pos=1 rows=1"
+    },
+    {
+      "name": "NL parts page viewer contract (TS 360)",
+      "ok": true,
+      "detail": "nodes=1 pos=1 rows=1"
+    },
+    {
+      "name": "NL parts page viewer contract (AP 500 S)",
+      "ok": true,
+      "detail": "nodes=1 pos=7 rows=1"
+    },
+    {
+      "name": "NL FS 65 carburetor spec link routes to Walbro parts search",
+      "ok": true,
+      "detail": "/onderdelen/?q=FS 65 Walbro WYL-63"
+    },
+    {
+      "name": "chainsaw diagnosis page puts parts before technical checklist (NL + DE)",
+      "ok": true,
+      "detail": "NL /kettingzagen/ms-261/onderdelen/#diagram-viewer | DE /de/kettingzagen/ms-261/ersatzteile/#diagram-viewer"
+    },
+    {
+      "name": "NL search MS 182 Griffschale -> part detail -> back preserves results",
+      "ok": true,
+      "detail": "query preserved: MS 182 Griffschale"
+    },
+    {
+      "name": "NL search preserves model filter and no-results state keeps query",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "DE model + parts parity (MS 182)",
+      "ok": true,
+      "detail": "nodes=1"
+    },
+    {
+      "name": "DE model + parts parity (FS 65)",
+      "ok": true,
+      "detail": "nodes=82"
+    },
+    {
+      "name": "DE model + parts parity (MS 260)",
+      "ok": true,
+      "detail": "nodes=22"
+    },
+    {
+      "name": "DE model + parts parity (TS 360)",
+      "ok": true,
+      "detail": "nodes=1"
+    },
+    {
+      "name": "DE model + parts parity (AP 500 S)",
+      "ok": true,
+      "detail": "nodes=1"
+    },
+    {
+      "name": "DE search MS 182 Griffschale and FS 65 Walbro",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "telemetry funnel events fire on search, diagram, and part detail",
+      "ok": true,
+      "detail": "events=parts_search,parts_search_success,parts_diagram_open,parts_diagram_position_click,part_detail_view requests=5"
+    },
+    {
+      "name": "AP 500 S passport: start/complete events and follow-up action for missing serial",
+      "ok": true,
+      "detail": {
+        "hasModel": true,
+        "hasAddAction": true,
+        "events": "machinegarage_opened,passport_start,machine_added,passport_created,passport_complete"
+      }
+    },
+    {
+      "name": "DE passport page shows garage/passport distinction without serial",
+      "ok": true,
+      "detail": "Maschinengarage = alle Maschinen auf diesem Gerät. Maschinenpass = das Wartungs- und Eigen"
+    },
+    {
+      "name": "no telemetry requests without consent",
+      "ok": true,
+      "detail": "0 requests without consent"
+    },
+    {
+      "name": "no uncaught JavaScript errors on tested pages",
+      "ok": true,
+      "detail": "0 page errors"
+    }
+  ]
+}

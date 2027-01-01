@@ -226,6 +226,19 @@ export function buildNoBuyLinkDe1Plan({ partNumber, history = null } = {}) {
   return query ? [{ query, strategy: 'formatted' }] : [];
 }
 
+/**
+ * Wave 11A: detects whether the exact DE formatted `de1` query was already
+ * attempted for a part. Used to avoid repeating the same paid query across
+ * the daily run and the supplementary autonomous batch in one quota window.
+ */
+export function historyHasDe1Attempt(history = null, partNumber) {
+  const expected = noBuyLinkDe1Query(partNumber);
+  if (!expected) return false;
+  const attempts = Array.isArray(history?.query_attempts) ? history.query_attempts : [];
+  return attempts.some(attempt => String(attempt?.market || '').toUpperCase() === 'DE'
+    && String(attempt?.query || '').replace(/\s+/g, ' ').trim() === expected);
+}
+
 function normalizeSet(value) {
   if (value instanceof Set) return value;
   if (Array.isArray(value)) return new Set(value);
@@ -481,7 +494,10 @@ export function buildCommercialSearchQueues({
   serial4RotationStep = 0,
   now = Date.now(),
   cooldownDays = DEFAULT_COVERAGE_COOLDOWN_DAYS,
-  limitPerQueue = 5000
+  limitPerQueue = 5000,
+  priorityOrder = [],
+  forceIncludeParts = [],
+  forceDe1Parts = []
 } = {}) {
   const cooldown = {
     NO_DE_LINK: coverage?.covered_de_parts || {},
@@ -493,6 +509,10 @@ export function buildCommercialSearchQueues({
   const searchHistory = coverage?.search_history || {};
 
   const normalizePart = (value) => String(value || '').replace(/[^0-9A-Za-z]/g, '');
+  const priorityList = [...new Set((Array.isArray(priorityOrder) ? priorityOrder : []).map(normalizePart).filter(pn => pn.length === 11))];
+  const priorityRank = new Map(priorityList.map((pn, index) => [pn, index]));
+  const forceIncludeSet = new Set((Array.isArray(forceIncludeParts) ? forceIncludeParts : []).map(normalizePart).filter(pn => pn.length === 11));
+  const forceDe1Set = new Set((Array.isArray(forceDe1Parts) ? forceDe1Parts : []).map(normalizePart).filter(pn => pn.length === 11));
 
   const offerNlParts = new Set();
   const offerDeParts = new Set();
@@ -570,6 +590,9 @@ export function buildCommercialSearchQueues({
   for (const pn of productionNlParts) catalog.add(pn);
   for (const pn of productionDeParts) catalog.add(pn);
   for (const pn of candidateByPart.keys()) catalog.add(pn);
+  for (const pn of priorityList) catalog.add(pn);
+  for (const pn of forceIncludeSet) catalog.add(pn);
+  for (const pn of forceDe1Set) catalog.add(pn);
 
   const queues = Object.fromEntries(COMMERCIAL_QUEUE_NAMES.map(name => [name, []]));
   const skippedByCooldown = Object.fromEntries(COMMERCIAL_QUEUE_NAMES.map(name => [name, 0]));
@@ -582,6 +605,7 @@ export function buildCommercialSearchQueues({
     // Wave 10M: a NO_BUY_LINK part whose query variants are exhausted for both
     // markets must not permanently occupy a queue slot before truncation.
     if (queueName === 'NO_BUY_LINK'
+      && !forceIncludeSet.has(pn)
       && Array.isArray(history?.query_attempts)
       && history.query_attempts.length > 0) {
       const hasUnusedPlan = NO_BUY_LINK_MARKET_ORDER.some(market =>
@@ -604,7 +628,9 @@ export function buildCommercialSearchQueues({
       active_offers: activeOfferCountByPart.get(pn) || 0,
       search_attempts: Number(history?.attempts) || 0,
       last_attempt_at: history?.last_attempt_at || null,
-      last_success_at: history?.last_success_at || null
+      last_success_at: history?.last_success_at || null,
+      force_de1_primary: queueName === 'NO_BUY_LINK' && forceDe1Set.has(pn),
+      ...(priorityRank.has(pn) ? { priority_order: priorityRank.get(pn) } : {})
     };
     totals[queueName] += 1;
     queues[queueName].push(entry);
@@ -625,7 +651,7 @@ export function buildCommercialSearchQueues({
     const hasNl = nlParts.has(pn);
     const hasDe = deParts.has(pn);
     if (!hasNl && !hasDe) {
-      if (recentlyCovered('NO_BUY_LINK', pn)) skippedByCooldown.NO_BUY_LINK += 1;
+      if (!forceIncludeSet.has(pn) && recentlyCovered('NO_BUY_LINK', pn)) skippedByCooldown.NO_BUY_LINK += 1;
       else push('NO_BUY_LINK', pn);
       continue;
     }
@@ -680,13 +706,24 @@ export function buildCommercialSearchQueues({
     queues.CANDIDATE_MISSING_EVIDENCE.push(entry);
   }
 
+  const promotePriority = (queueName, list) => {
+    if (queueName !== 'NO_BUY_LINK' || priorityList.length === 0 || !Array.isArray(list) || list.length === 0) return list;
+    const byPart = new Map(list.map(entry => [entry.part_number, entry]));
+    const head = priorityList.map(pn => byPart.get(pn)).filter(Boolean);
+    if (head.length === 0) return list;
+    const headSet = new Set(head.map(entry => entry.part_number));
+    return [...head, ...list.filter(entry => !headSet.has(entry.part_number))];
+  };
+
   const queueLimit = Number.isFinite(Number(limitPerQueue)) ? Math.max(0, Math.floor(Number(limitPerQueue))) : null;
   for (const name of COMMERCIAL_QUEUE_NAMES) {
     queues[name].sort(compareRank);
+    queues[name] = promotePriority(name, queues[name]);
     if (queueLimit !== null) {
       queues[name] = interleaveSerial4PriorityQueue(queues[name], queueLimit, SERIAL4_PRIORITY_RESERVE_SHARE, {
         rotationStep: serial4RotationStep
       });
+      queues[name] = promotePriority(name, queues[name]);
     }
   }
 

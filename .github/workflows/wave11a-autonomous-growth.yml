@@ -1,0 +1,228 @@
+name: Wave 11A Autonomous Commercial Growth (supplementary batch)
+
+# Wave 11A — autonomous, guarded supplementary acquisition after the daily run
+# has completed in the same eBay Browse quota window.
+#
+# Safety rules (all enforced by code, not by this YAML):
+#  - Shared concurrency group with the daily run and all other eBay workflows.
+#  - 5,000 calls per quota window, 400 reserve, 1,400 per autonomous batch
+#    (stable batch id `wave11a-<window reset>`, cumulative across restarts).
+#  - No second commercial batch when the daily run did not finish in the window.
+#  - No calls when official remaining quota is unknown/insufficient or differs
+#    from the durable local ledger.
+#  - Results are imported add-only through MeasuredOfferImporter, committed via
+#    a PR, validated by CI and squash-merged through the autonomous release chain.
+
+on:
+  schedule:
+    # After the daily run cron 08:30Z; GitHub scheduled jobs can be delayed by
+    # hours, so catch-up slots retry in the same window. Concurrency + guard
+    # make repeat slots safe no-ops when the batch cap is reached.
+    - cron: '20 9 * * *'
+    - cron: '20 11 * * *'
+    - cron: '20 13 * * *'
+    - cron: '20 15 * * *'
+  workflow_dispatch:
+    inputs:
+      max_calls:
+        description: 'Max calls for this autonomous batch (hard cap 1400)'
+        required: true
+        default: '1400'
+        type: string
+
+permissions:
+  contents: write
+  pull-requests: write
+  actions: write
+
+concurrency:
+  group: affiliate-ebay-quota-shared
+  cancel-in-progress: false
+
+jobs:
+  wave11a-growth:
+    name: wave11a-growth
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      EBAY_ENABLED: 'true'
+      EBAY_CLIENT_ID: ${{ secrets.EBAY_CLIENT_ID }}
+      EBAY_CLIENT_SECRET: ${{ secrets.EBAY_CLIENT_SECRET }}
+      EBAY_CALL_BUDGET_GUARD: 'on'
+      EBAY_CALL_AGENT: 'Agent-Wave11A-growth'
+      EBAY_EPN_CAMPAIGN_ID: ${{ secrets.EBAY_EPN_CAMPAIGN_ID }}
+      # Wave 11B: cross-runtime central quota administration + exclusive lease.
+      EBAY_QUOTA_CENTRAL_TOKEN: ${{ github.token }}
+      EBAY_QUOTA_CENTRAL_REPO: ${{ github.repository }}
+      EBAY_QUOTA_CENTRAL_BRANCH: quota-state
+      NODE_OPTIONS: '--max-old-space-size=3072'
+      # No EBAY_CALL_BATCH_ID here: the runner derives a stable batch id
+      # `wave11a-<window reset>` so retries/restarts cannot reset the 1,400 cap.
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+          persist-credentials: false
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Mandatory GitHub App authentication preflight (before any eBay API calls)
+        id: app_token
+        env:
+          AUTONOMOUS_APP_ID: ${{ vars.AUTONOMOUS_APP_ID }}
+          AUTONOMOUS_APP_PRIVATE_KEY: ${{ secrets.AUTONOMOUS_APP_PRIVATE_KEY }}
+        run: |
+          if [ -z "${AUTONOMOUS_APP_ID:-}" ] || [ -z "${AUTONOMOUS_APP_PRIVATE_KEY:-}" ]; then
+            echo "::error::Missing AUTONOMOUS_APP_ID or AUTONOMOUS_APP_PRIVATE_KEY — aborting BEFORE spending eBay API quota."
+            exit 1
+          fi
+          node scripts/github_app_token.mjs
+
+      - name: Guarded acquisition (GSC 296 first, then fitment-first; max 1,400 calls)
+        id: acquisition
+        env:
+          MAX_CALLS: ${{ inputs.max_calls || '1400' }}
+        run: |
+          set -Eeuo pipefail
+          mkdir -p output/wave11a/ebay
+          rm -f output/wave11a/ebay/acquisition_blocked.json
+          node scripts/wave10z_ebay_acquisition.mjs \
+            --out-dir=output/wave11a/ebay \
+            --batch-prefix=wave11a \
+            --max-calls="${MAX_CALLS:-1400}" \
+            --reserve=400 \
+            --treat-blocked-as-noop
+
+      - name: Publish measured results add-only via existing release chain
+        id: publish
+        env:
+          EBAY_ENABLED: 'true'
+          EBAY_EPN_CAMPAIGN_ID: ${{ secrets.EBAY_EPN_CAMPAIGN_ID }}
+        run: |
+          set -Eeuo pipefail
+          if [ ! -f output/wave11a/ebay/acquisition_blocked.json ] && [ -f output/wave11a/ebay/acquisition_state.json ]; then
+            node scripts/wave11a_import_ebay.mjs --out-dir=output/wave11a/ebay
+          else
+            echo "Blocked or no acquisition state; import skipped (0 paid results)."
+          fi
+
+      - name: Validate affiliate consistency & quality gate
+        run: |
+          npm run test:gate
+          node tests/wave11a_autonomous_growth.test.js
+
+      - name: Refresh GitHub App token before release push/merge
+        id: app_token_release
+        env:
+          AUTONOMOUS_APP_ID: ${{ vars.AUTONOMOUS_APP_ID }}
+          AUTONOMOUS_APP_PRIVATE_KEY: ${{ secrets.AUTONOMOUS_APP_PRIVATE_KEY }}
+        run: node scripts/github_app_token.mjs
+
+      - name: Open PR and run post-CI autonomous squash release (No Codex Review)
+        env:
+          APP_TOKEN: ${{ steps.app_token_release.outputs.token || steps.app_token.outputs.token }}
+          PAT_TOKEN: ${{ secrets.AUTONOMOUS_PR_TOKEN }}
+          GH_TOKEN: ${{ steps.app_token_release.outputs.token || steps.app_token.outputs.token || secrets.AUTONOMOUS_PR_TOKEN || github.token }}
+        run: |
+          set -Eeuo pipefail
+          if ! git status --porcelain -- data/affiliate/ output/wave11a/ | grep -q .; then
+            echo "No new affiliate/checkpoint changes; nothing to release."
+            exit 0
+          fi
+          BRANCH="automation/wave11a-growth-${GITHUB_RUN_ID}"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -b "$BRANCH"
+          git add data/affiliate/ output/wave11a/
+          if git diff --cached --quiet; then
+            echo "No staged changes after add; nothing to release."
+            exit 0
+          fi
+          git commit -m "feat(wave11a): autonome eBay-groei batch ${GITHUB_RUN_ID} (GSC-prioriteit + fitment-first; add-only)"
+
+          git fetch origin main
+          if ! git rebase origin/main; then
+            if git status --porcelain | grep -q 'data/affiliate/ebay_offers.json'; then
+              git show HEAD:data/affiliate/ebay_offers.json > /tmp/base_offers.json
+              git show REBASE_HEAD:data/affiliate/ebay_offers.json > /tmp/incoming_offers.json
+              node scripts/merge_ebay_offers_lossless.mjs \
+                --base=/tmp/base_offers.json \
+                --incoming=/tmp/incoming_offers.json \
+                --out=data/affiliate/ebay_offers.json
+              git add data/affiliate/ebay_offers.json
+            fi
+            if git status --porcelain | grep -q 'output/wave11a/'; then
+              git checkout --theirs output/wave11a/ || true
+              git add output/wave11a/ || true
+            fi
+            GIT_EDITOR=true git rebase --continue || { git rebase --abort; exit 1; }
+          fi
+
+          HAS_CUSTOM_TOKEN="false"
+          if [ -n "${APP_TOKEN:-}" ] || [ -n "${PAT_TOKEN:-}" ]; then
+            HAS_CUSTOM_TOKEN="true"
+            git config --unset-all http.https://github.com/.extraheader || true
+            git remote set-url origin "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          fi
+          git push -u origin "$BRANCH" --force-with-lease
+          PR_BODY=$(printf '%s\n' \
+            'Autonome Wave 11A commerciële groei-batch na afgeronde dagrun in hetzelfde eBay-quotumvenster.' \
+            '' \
+            '- Bewaakte runner: 1.400 calls/batch (cumulatief over herstarts), 5.000/venster met 400 reserve, officiële quotumreconciliatie en fail-closed bij afwijking.' \
+            '- Prioriteit: 296 GSC-top-500 zero-buy met de bewezen `de1`-strategie voorop, daarna 4.598 verse fitment-first en overige zero-buy.' \
+            '- Add-only import via MeasuredOfferImporter; geen bestaande ACTIVE-aanbiedingen verwijderd.' \
+            '- Checkpoints, ledger en state duurzaam in de PR zodat een volgend venster of herstart niet opnieuw betaalt.' \
+            '- Geen Codex Review.')
+          PR_NUMBER=$(gh pr list --repo "$GITHUB_REPOSITORY" --head "$BRANCH" --state open --json number --jq '.[0].number // empty' || true)
+          if [ -z "$PR_NUMBER" ]; then
+            for attempt in 1 2 3; do
+              if PR_URL=$(gh pr create \
+                --base main \
+                --head "$BRANCH" \
+                --title "feat(wave11a): autonome eBay-groei batch (${GITHUB_RUN_ID})" \
+                --body "$PR_BODY"); then
+                PR_NUMBER=$(echo "$PR_URL" | grep -oE '[0-9]+$' || true)
+                break
+              fi
+              sleep 5
+              PR_NUMBER=$(gh pr list --repo "$GITHUB_REPOSITORY" --head "$BRANCH" --state open --json number --jq '.[0].number // empty' || true)
+              [ -n "$PR_NUMBER" ] && break
+            done
+          fi
+          [ -n "$PR_NUMBER" ] || { echo "::error::Failed to create or resolve open PR for $BRANCH"; exit 1; }
+          HEAD_SHA=$(git rev-parse HEAD)
+          if [ "$HAS_CUSTOM_TOKEN" != "true" ]; then
+            gh workflow run ci.yml --repo "$GITHUB_REPOSITORY" --ref "$BRANCH" || true
+          fi
+          node scripts/wave8n_automerge_helper.mjs \
+            --repo="$GITHUB_REPOSITORY" \
+            --pr="$PR_NUMBER" \
+            --sha="$HEAD_SHA" \
+            --auto-merge="true" \
+            --out="output/wave11a/ebay/AUTONOMOUS_RELEASE_REPORT.json"
+
+      - name: Upload Wave 11A evidence artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: wave11a-growth-${{ github.run_id }}
+          path: |
+            output/wave11a/ebay/acquisition_plan.json
+            output/wave11a/ebay/preflight.json
+            output/wave11a/ebay/quota_before_live.json
+            output/wave11a/ebay/quota_after_live.json
+            output/wave11a/ebay/acquisition_state.json
+            output/wave11a/ebay/import_selection.json
+            output/wave11a/ebay/ebay_import_receipt.json
+            output/wave11a/ebay/AUTONOMOUS_RELEASE_REPORT.json
+            data/affiliate/ebay_call_budget_ledger.json
+          retention-days: 30

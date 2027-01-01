@@ -36,7 +36,7 @@ function productClassForOffer(offer = {}) {
 }
 
 function offerIdForOffer(offer = {}) {
-  return String(offer.asin || offer.item_id || offer.listing_id || offer.offer_id || '').trim();
+  return String(offer.asin || offer.item_id || offer.bol_product_id || offer.listing_id || offer.offer_id || '').trim();
 }
 
 /**

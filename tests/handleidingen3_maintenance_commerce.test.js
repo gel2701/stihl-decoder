@@ -156,7 +156,7 @@ test('Dutch model pages show the compact maintenance section with proven parts, 
       const nlMarketValid = validateMarketAffiliateUrl(href, 'NL').valid;
       const crossBorderDeValid = validateMarketAffiliateUrl(href, 'DE').valid;
       assert.ok(nlMarketValid || crossBorderDeValid, `${slug} NL button stays on an authorized NL or cross-border DE marketplace: ${href}`);
-      assert.match(href, /(?:[?&]tag=|campid=)/, `${slug} NL button keeps affiliate tag: ${href}`);
+      assert.match(href, /(?:[?&]tag=|campid=|partner\.bol\.com\/click\/click\?.*s=1573864)/, `${slug} NL button keeps affiliate tag: ${href}`);
       assert.match(match[0], /min-h-\[44px\]/, `${slug} button is at least 44px`);
     }
     // Manual links point to official STIHL PDFs with page anchors.
@@ -280,7 +280,7 @@ test('passport API payload respects variant scope and does not add fallback or i
   assert.ok(baseModel.uncertainty.some((u) => /Een modelhandleiding bevestigt geen individueel bouwjaar/.test(u)));
   const baseOffers = baseModel.items.flatMap((i) => i.parts.flatMap((p) => p.offers));
   assert.ok(baseOffers.length > 0);
-  assert.ok(baseOffers.every((o) => o.type === 'DIRECT_ASIN' && (validateMarketAffiliateUrl(o.url, 'NL').valid || validateMarketAffiliateUrl(o.url, 'DE').valid)), 'passport offers are direct and market-authorized, including proven NL cross-border DE offers');
+  assert.ok(baseOffers.every((o) => ['DIRECT_ASIN', 'DIRECT_BOL_ITEM'].includes(o.type) && (validateMarketAffiliateUrl(o.url, 'NL').valid || validateMarketAffiliateUrl(o.url, 'DE').valid)), 'passport offers are direct and market-authorized, including proven NL cross-border DE offers');
   // A model without maintenance data returns an empty, non-error payload.
   const none = buildMaintenancePassportData({ slug: '044', locale: 'nl-NL' });
   assert.equal(none.available, false);

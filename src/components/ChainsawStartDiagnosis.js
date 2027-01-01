@@ -737,6 +737,17 @@ export function renderChainsawStartDiagnosisHtml({
     const copy = check[lang];
     const rowsHtml = partRowsForCheck(check);
     const searchLinks = partSearchLinksHtml(check);
+    // UX-1: show verified compatible parts and search routes BEFORE the technical
+    // checklist, so parts are found without clicking through technical info first.
+    const partsBlockHtml = `<div class="rounded-lg border border-orange-500/25 bg-gray-900/70 p-3 space-y-2" data-diagnosis-parts="true">
+          <p class="text-2xs font-mono uppercase tracking-widest text-orange-300">${isDe ? 'Passende Teile für dein Modell' : 'Compatibele onderdelen voor jouw machine'}</p>
+          ${selectedModel
+            ? rowsHtml
+            : `<p class="text-xs text-gray-400">${isDe
+              ? 'Wähle oben dein Modell, um nachweislich passende Teile für dieses Modell zu sehen.'
+              : 'Kies hierboven je model om aantoonbaar compatibele onderdelen voor jouw machine te zien.'}</p>`}
+          <div class="flex flex-wrap gap-x-4 gap-y-2 pt-1">${searchLinks}</div>
+        </div>`;
     return `<details id="controle-${escapeHtml(check.id)}" data-diagnosis-check="${escapeHtml(check.id)}" class="start-diagnosis-check bg-gray-950/70 border border-gray-800 rounded-xl p-4 sm:p-5 open:border-orange-500/50">
       <summary class="cursor-pointer list-none flex items-start justify-between gap-3">
         <span class="flex items-start gap-3">
@@ -749,6 +760,8 @@ export function renderChainsawStartDiagnosisHtml({
         <span class="shrink-0 text-2xs font-mono uppercase tracking-wide text-gray-400 pt-1">${isDe ? 'Öffnen' : 'Openen'} +</span>
       </summary>
       <div class="mt-4 space-y-3 text-xs text-gray-300">
+        ${partsBlockHtml}
+        <p class="text-2xs font-mono uppercase tracking-widest text-gray-400">${isDe ? 'Technische Prüfung' : 'Technische controle'}</p>
         <ul class="space-y-1.5 list-disc list-inside">
           ${copy.steps.map((step) => `<li>${escapeHtml(step)}</li>`).join('')}
         </ul>
@@ -763,15 +776,6 @@ export function renderChainsawStartDiagnosisHtml({
         <div class="rounded-lg border border-gray-800 bg-gray-900/60 p-3 text-gray-300">
           <strong class="block text-gray-100 mb-0.5">${isDe ? 'Grenze der Selbsthilfe' : 'Wanneer dealer'}</strong>
           <p>${escapeHtml(copy.dealer)}</p>
-        </div>
-        <div class="border-t border-gray-800 pt-3 space-y-2" data-diagnosis-parts="true">
-          <p class="text-2xs font-mono uppercase tracking-widest text-gray-400">${isDe ? 'Passende Teile für dein Modell' : 'Compatibele onderdelen voor jouw machine'}</p>
-          ${selectedModel
-            ? rowsHtml
-            : `<p class="text-xs text-gray-400">${isDe
-              ? 'Wähle oben dein Modell, um nachweislich passende Teile für dieses Modell zu sehen.'
-              : 'Kies hierboven je model om aantoonbaar compatibele onderdelen voor jouw machine te zien.'}</p>`}
-          <div class="flex flex-wrap gap-x-4 gap-y-2 pt-1">${searchLinks}</div>
         </div>
       </div>
     </details>`;
@@ -799,6 +803,9 @@ export function renderChainsawStartDiagnosisHtml({
       : 'Dit model is niet gevonden of gebruikt geen benzine. Deze diagnose geldt alleen voor benzinekettingzagen. Kies hieronder een benzinekettingzaag.'}</div>`
     : '';
 
+  const quickPartsHref = selectedModel
+    ? `${isDe ? getDeModelPartsPath(selectedModel) : getSafeModelPartsPath(selectedModel)}${(matchedVariant?.variant_key || selectedVariant) ? `?variant=${encodeURIComponent(matchedVariant?.variant_key || selectedVariant)}` : ''}#diagram-viewer`
+    : (isDe ? '/de/ersatzteile/?q=Z%C3%BCndkerze&machine_type=kettingzagen' : '/onderdelen/?q=bougie&category=ontsteking&machine_type=kettingzagen');
   const clientDataJson = JSON.stringify(renderClientData(normalizedLocale)).replace(/</g, '\\u003c');
   const variantsMapJson = JSON.stringify(variantsMap).replace(/</g, '\\u003c');
   const initialSymptomAttr = escapeHtml(selectedSymptomId);
@@ -812,6 +819,7 @@ export function renderChainsawStartDiagnosisHtml({
         : 'Kies je symptoom en open de zes veilige controles. Alleen als je je model selecteert, tonen we aantoonbaar compatibele onderdelen en directe aanbiedingen uit de bestaande catalogus.'}</p>
       <div class="flex flex-wrap gap-2 pt-1">
         <a href="#diagnose-symptomen" data-diagnosis-start="true" class="inline-flex items-center gap-2 bg-orange-600 hover:bg-orange-500 text-white font-bold px-4 py-2.5 rounded-xl text-xs min-h-[44px]">${isDe ? 'Diagnosehilfe starten' : 'Start de diagnosehulp'} →</a>
+        <a href="${escapeHtml(quickPartsHref)}" data-diagnosis-quick-parts="true" class="inline-flex items-center gap-2 bg-gray-950 hover:border-orange-500/60 border border-gray-700 text-gray-100 font-bold px-4 py-2.5 rounded-xl text-xs min-h-[44px]">${isDe ? 'Ersatzteile & Positionendiagramm ansehen' : 'Bekijk onderdelen & positiediagram'} →</a>
       </div>
     </div>
 

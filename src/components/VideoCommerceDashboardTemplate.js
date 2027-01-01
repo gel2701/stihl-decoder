@@ -11,6 +11,8 @@
  */
 
 import { MAX_PRIMARY_PRODUCTS } from '../video/VideoCommerceRegistry.js';
+import { YOUTUBE_TITLE_MAX_LENGTH } from '../video/YouTubeDescriptionGenerator.js';
+import { renderAdminLoginHtml } from './AdminLoginTemplate.js';
 
 export const VIDEO_COMMERCE_DASHBOARD_PATH = '/admin/video-commerce';
 
@@ -36,7 +38,8 @@ export function buildVideoCommerceCsv(dashboard) {
     'ebay_offers_nl', 'ebay_offers_de', 'missing_offers', 'visits', 'affiliate_clicks',
     'confirmed_sales_video_attributed', 'confirmed_commission_eur_video_attributed',
     'warnings', 'last_checked_at', 'description_status_nl', 'description_status_de',
-    'description_hash', 'description_stale', 'upload_date', 'upload_date_status', 'video_object_valid'
+    'description_hash', 'description_stale', 'title_nl', 'title_de', 'title_combined', 'title_limit_ok',
+    'upload_date', 'upload_date_status', 'video_object_valid'
   ];
   const rows = (dashboard?.videos || []).map((video) => {
     const products = video.products || [];
@@ -68,6 +71,13 @@ export function buildVideoCommerceCsv(dashboard) {
       video.monitor?.description_status?.de?.status || 'DRAFT',
       video.descriptions?.nl?.description_hash || '',
       (video.monitor?.description_warnings || []).some((warning) => warning.type === 'DESCRIPTION_STALE') ? 'yes' : 'no',
+      video.descriptions?.nl?.title || '',
+      video.descriptions?.de?.title || '',
+      video.descriptions?.combined?.title || '',
+      ['nl', 'de', 'combined'].every((locale) => {
+        const title = video.descriptions?.[locale]?.title;
+        return !title || String(title).length <= YOUTUBE_TITLE_MAX_LENGTH;
+      }) ? 'yes' : 'no',
       video.video?.upload_date || '',
       video.video?.upload_date_status || 'MISSING',
       video.video?.video_object_valid ? 'yes' : 'no'
@@ -128,6 +138,24 @@ function descriptionStatusBadge(video, locale) {
   return `<span class="rounded ${cls} px-2 py-0.5 text-2xs font-bold" data-description-status="${escapeHtml(status.status)}">${escapeHtml(label)}</span>`;
 }
 
+function renderTitleBlock(locale, data) {
+  const title = String(data?.title || '');
+  const length = title.length;
+  const withinLimit = length > 0 && length <= YOUTUBE_TITLE_MAX_LENGTH;
+  const label = { nl: 'Nederlands', de: 'Deutsch', combined: 'NL/DE' }[locale] || String(locale).toUpperCase();
+  return `<div class="mt-2 rounded border border-gray-800 bg-black/30 p-2" data-video-title-block="${locale}">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <span class="text-2xs uppercase text-gray-500">SEO-videotitel (${escapeHtml(label)})</span>
+          <span class="text-2xs ${withinLimit ? 'text-gray-400' : 'text-amber-300'}" data-title-length="${locale}" data-title-within-limit="${withinLimit ? 'true' : 'false'}">${length}/${YOUTUBE_TITLE_MAX_LENGTH} tekens${withinLimit ? '' : ' — boven YouTube-limiet'}</span>
+        </div>
+        <p class="mt-1 text-sm font-semibold text-white break-words" data-video-title="${locale}">${escapeHtml(title)}</p>
+        <div class="mt-2 flex flex-wrap gap-2">
+          <button type="button" onclick="copyVideoCommerceText(this, 'title-${locale}', 'Titel gekopieerd')" class="min-h-[40px] px-3 rounded-lg bg-orange-600 text-white text-xs font-bold" data-copy-title="${locale}">Kopieer titel</button>
+        </div>
+        <textarea class="sr-only" readonly data-copy-source="title-${locale}">${escapeHtml(title)}</textarea>
+      </div>`;
+}
+
 function renderDescriptionBlock(video) {
   const nl = video.descriptions?.nl;
   const de = video.descriptions?.de;
@@ -142,6 +170,7 @@ function renderDescriptionBlock(video) {
         <span class="text-gray-500">Klikbaar op YouTube: <strong class="${data.link_clickable ? 'text-emerald-300' : 'text-amber-300'}">${data.link_clickable ? 'ja (lange video, advanced features)' : 'nee (Short)'}</strong></span>
         <span class="text-gray-500">Affiliatelinks: <strong>${data.has_affiliate_links ? 'ja' : 'nee'}</strong></span>
       </div>
+      ${renderTitleBlock(locale, data)}
       <p class="mt-1 text-2xs text-amber-200/90">${escapeHtml(data.platform_note || '')}</p>
       <p class="mt-2 text-2xs text-gray-500">Hash: <span class="font-mono">${escapeHtml(data.description_hash)}</span></p>
       <pre class="mt-2 max-h-96 overflow-auto whitespace-pre-wrap text-2xs text-gray-200 bg-black/40 rounded p-3" data-description-text="${locale}">${escapeHtml(data.description)}</pre>
@@ -192,10 +221,10 @@ function renderAdminVideoForm() {
 /**
  * Render the dashboard HTML.
  * `dashboard`: { generatedAt, videos: [...], totals, analytics }
- * `keyParam`: optional admin key query string (never rendered by default).
+ * `csrfToken`: session-bound CSRF token for the browser session. No admin key
+ * is ever accepted, rendered or stored by this template.
  */
-export function renderVideoCommerceDashboardHtml(dashboard, { keyParam = '' } = {}) {
-  const exportSuffix = keyParam ? `&key=${encodeURIComponent(keyParam)}` : '';
+export function renderVideoCommerceDashboardHtml(dashboard, { csrfToken = '' } = {}) {
   const videoCards = (dashboard?.videos || []).map((video) => {
     const resolved = video.resolved || {};
     const products = video.products || [];
@@ -263,20 +292,31 @@ export function renderVideoCommerceDashboardHtml(dashboard, { keyParam = '' } = 
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="robots" content="noindex, nofollow">
+  <meta name="referrer" content="same-origin">
+  ${csrfToken ? `<meta name="csrf-token" content="${escapeHtml(csrfToken)}">` : ''}
   <title>Video Commerce Dashboard | STIHLDecoder beheer</title>
+  <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png">
   <link rel="stylesheet" href="/css/tailwind.css">
   <link rel="stylesheet" href="/css/styles.css">
 </head>
 <body class="bg-gray-950 text-gray-100 min-h-screen font-sans overflow-x-hidden">
   <header class="border-b border-gray-800 bg-gray-900/80 p-4">
-    <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-2">
-      <div class="min-w-0 flex-1">
-        <h1 class="text-xl font-black text-white">Video Commerce Dashboard</h1>
-        <p class="text-2xs text-gray-400">Beveiligd beheeroverzicht · gegenereerd ${escapeHtml(dashboard?.generatedAt || '')}</p>
+    <div class="max-w-6xl mx-auto flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+      <div class="w-full min-w-0 flex items-start gap-3 sm:flex-1">
+        <img src="/favicon-192x192.png" alt="STIHLDecoder.nl logo" width="40" height="40" class="w-10 h-10 shrink-0 rounded-lg border border-orange-500/30 bg-gray-950">
+        <div class="min-w-0">
+          <h1 class="text-xl font-black text-white">Video Commerce Dashboard</h1>
+          <p class="text-2xs text-gray-400">Beveiligd beheeroverzicht · gegenereerd ${escapeHtml(dashboard?.generatedAt || '')}</p>
+        </div>
       </div>
-      <nav class="flex gap-2 text-xs font-bold">
-        <a class="min-h-[40px] inline-flex items-center px-3 rounded-lg border border-gray-700 text-gray-200" href="/api/admin/video-commerce/export.json?format=json${exportSuffix}">Export JSON</a>
-        <a class="min-h-[40px] inline-flex items-center px-3 rounded-lg border border-gray-700 text-gray-200" href="/api/admin/video-commerce/export.json?format=csv${exportSuffix}">Export CSV</a>
+      <nav class="flex flex-wrap items-center gap-2 text-xs font-bold">
+        <a class="min-h-[40px] inline-flex items-center px-3 rounded-lg border border-gray-700 text-gray-200" href="/api/admin/video-commerce/export.json?format=json">Export JSON</a>
+        <a class="min-h-[40px] inline-flex items-center px-3 rounded-lg border border-gray-700 text-gray-200" href="/api/admin/video-commerce/export.json?format=csv">Export CSV</a>
+        ${csrfToken ? `<form method="POST" action="/admin/logout" class="inline-flex">
+          <input type="hidden" name="csrf_token" value="${escapeHtml(csrfToken)}">
+          <input type="hidden" name="next" value="${VIDEO_COMMERCE_DASHBOARD_PATH}">
+          <button type="submit" class="min-h-[40px] inline-flex items-center px-3 rounded-lg border border-orange-500/40 bg-orange-600/20 text-orange-200" data-admin-logout>Uitloggen</button>
+        </form>` : ''}
       </nav>
     </div>
   </header>
@@ -292,17 +332,23 @@ export function renderVideoCommerceDashboardHtml(dashboard, { keyParam = '' } = 
     ${videoCards}
   </main>
   <script>
-    function adminKeyFromLocation() {
-      try { return new URLSearchParams(window.location.search).get('key') || ''; } catch (e) { return ''; }
+    function adminCsrfToken() {
+      var meta = document.querySelector('meta[name="csrf-token"]');
+      return meta ? meta.getAttribute('content') || '' : '';
     }
-    function copyVideoCommerceText(button, sourceKey) {
+    function handleAdminSessionExpired(response) {
+      if (response.status !== 401) return false;
+      window.location.href = '/admin/login?next=%2Fadmin%2Fvideo-commerce';
+      return true;
+    }
+    function copyVideoCommerceText(button, sourceKey, doneLabel) {
       var scope = button.closest('[data-video-commerce-card]') || document;
       var source = scope.querySelector('[data-copy-source="' + sourceKey + '"]');
       if (!source) return;
       var text = source.value;
       var done = function () {
         var old = button.textContent;
-        button.textContent = 'Gekopieerd';
+        button.textContent = doneLabel || 'Gekopieerd';
         setTimeout(function () { button.textContent = old; }, 1600);
       };
       if (navigator.clipboard && navigator.clipboard.writeText) {
@@ -316,15 +362,17 @@ export function renderVideoCommerceDashboardHtml(dashboard, { keyParam = '' } = 
       }
     }
     function markVideoDescription(button, videoKey, locale) {
-      var key = adminKeyFromLocation();
-      if (!key) { alert('Open het dashboard met ?key=... om de publicatiestatus te kunnen vastleggen.'); return; }
+      var csrf = adminCsrfToken();
+      if (!csrf) { alert('Sessie niet gevonden. Log opnieuw in om de publicatiestatus vast te leggen.'); return; }
       button.disabled = true;
       fetch('/api/admin/video-commerce/description-state', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json', 'x-admin-key': key },
+        credentials: 'same-origin',
+        headers: { 'Content-Type': 'application/json', 'X-CSRF-Token': csrf },
         body: JSON.stringify({ video_key: videoKey, locale: locale, kind: 'published' })
-      }).then(function (response) { return response.json().then(function (data) { return { ok: response.ok, data: data }; }); })
+      }).then(function (response) { if (handleAdminSessionExpired(response)) return { ok: false, expired: true, data: {} }; return response.json().then(function (data) { return { ok: response.ok, data: data }; }); })
         .then(function (result) {
+          if (result.expired) return;
           if (!result.ok) throw new Error((result.data && result.data.error) || 'Opslaan mislukt');
           button.textContent = 'Gemarkeerd als gepubliceerd';
           button.classList.add('border-emerald-500');
@@ -346,8 +394,8 @@ export function renderVideoCommerceDashboardHtml(dashboard, { keyParam = '' } = 
       event.preventDefault();
       var form = event.target;
       var result = document.getElementById('videoCommerceFormResult');
-      var key = adminKeyFromLocation();
-      if (!key) { result.textContent = 'Open het dashboard met ?key=... om video\\'s te registreren.'; return false; }
+      var csrf = adminCsrfToken();
+      if (!csrf) { result.textContent = 'Sessie niet gevonden. Log opnieuw in om video\\'s te registreren.'; return false; }
       var data = new FormData(form);
       var languages = Array.prototype.slice.call(form.querySelectorAll('input[name="languages"]:checked')).map(function (input) { return input.value; });
       var payload = {
@@ -368,10 +416,12 @@ export function renderVideoCommerceDashboardHtml(dashboard, { keyParam = '' } = 
       result.textContent = 'Bezig met registreren...';
       fetch('/api/admin/video-commerce/videos', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json', 'x-admin-key': key },
+        credentials: 'same-origin',
+        headers: { 'Content-Type': 'application/json', 'X-CSRF-Token': csrf },
         body: JSON.stringify(payload)
-      }).then(function (response) { return response.json().then(function (body) { return { ok: response.ok, body: body }; }); })
+      }).then(function (response) { if (handleAdminSessionExpired(response)) return { ok: false, expired: true, body: {} }; return response.json().then(function (body) { return { ok: response.ok, body: body }; }); })
         .then(function (outcome) {
+          if (outcome.expired) return;
           if (!outcome.ok) {
             result.textContent = (outcome.body && outcome.body.errors && outcome.body.errors.join(' ')) || (outcome.body && outcome.body.error) || 'Registreren mislukt';
             return;
@@ -390,10 +440,12 @@ export function renderVideoCommerceDashboardHtml(dashboard, { keyParam = '' } = 
 </html>`;
 }
 
-export function renderVideoCommerceAuthGateHtml({ statusCode = 401, message = '' } = {}) {
-  return `<!DOCTYPE html>
-<html lang="nl"><head><meta charset="utf-8"><meta name="robots" content="noindex, nofollow"><title>${statusCode} Video Commerce Dashboard</title></head>
-<body style="font-family:sans-serif;background:#030712;color:#f9fafb;padding:2rem;text-align:center;">
-<h1>${statusCode} Beveiligd beheer</h1><p>${escapeHtml(message)}</p>
-</body></html>`;
+export function renderVideoCommerceAuthGateHtml({ statusCode = 401, message = '', csrfToken = '', nextPath = VIDEO_COMMERCE_DASHBOARD_PATH, configured = true } = {}) {
+  return renderAdminLoginHtml({
+    statusCode,
+    errorMessage: message,
+    csrfToken,
+    nextPath,
+    configured
+  });
 }

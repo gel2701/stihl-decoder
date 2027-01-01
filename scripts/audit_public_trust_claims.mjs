@@ -98,14 +98,28 @@ let driveContextErrorsCount = 0;
 let holdLinkLeaksCount = 0;
 
 const violations = [];
-const renderedPagesHtml = new Map();
+// Retain only compact fragment markers and decoder presence instead of every full HTML page.
+const renderedPagesMeta = new Map();
 const internalDestinationsSet = new Set();
 const fragmentLinksToCheck = [];
 const ctasToCheck = [];
 
+function extractPageMeta(html) {
+  const fragmentMarkers = new Set();
+  const fragmentMarkerRegex = /\b(?:id|name)=["']([^"']+)["']/gi;
+  let fragmentMarkerMatch;
+  while ((fragmentMarkerMatch = fragmentMarkerRegex.exec(html)) !== null) {
+    fragmentMarkers.add(fragmentMarkerMatch[1].toLowerCase());
+  }
+  return {
+    markers: fragmentMarkers,
+    hasDecoder: html.includes('id="decoder"') || html.includes('decode') || html.includes('Decoder')
+  };
+}
+
 function auditPageContent(pageName, pagePath, html, context = {}) {
   totalPublicPagesRendered++;
-  renderedPagesHtml.set(pagePath, html);
+  renderedPagesMeta.set(pagePath, extractPageMeta(html));
 
   // 1. Unsupported / Forbidden claims (pre-compiled regexes)
   for (const { claim, regex } of FORBIDDEN_CLAIM_REGEXES) {
@@ -371,22 +385,27 @@ function fetchHttp(urlPath, retainBody = false) {
       } else {
         res.resume();
       }
-      res.on('end', () => resolve({ statusCode: res.statusCode, headers: res.headers, body }));
+      res.on('end', () => resolve({
+        statusCode: res.statusCode,
+        headers: res.headers,
+        // Parse marker metadata immediately and drop the HTML body to keep audit memory bounded.
+        meta: retainBody ? extractPageMeta(body) : null
+      }));
     });
-    req.on('error', (err) => resolve({ statusCode: 500, error: err.message, headers: {}, body: '' }));
+    req.on('error', (err) => resolve({ statusCode: 500, error: err.message, headers: {}, meta: null }));
   });
 }
 
 // Retain HTML bodies only for unrendered destinations referenced by fragment or decoder CTA checks
 const neededHttpBodyPaths = new Set();
 for (const fragCheck of fragmentLinksToCheck) {
-  if (!renderedPagesHtml.has(fragCheck.targetPath)) {
+  if (!renderedPagesMeta.has(fragCheck.targetPath)) {
     neededHttpBodyPaths.add(fragCheck.targetPath);
   }
 }
 for (const cta of ctasToCheck) {
   const textLower = cta.anchorText.toLowerCase();
-  if ((textLower.includes('serienummer controleren') || (textLower.includes('decoder') && !textLower.includes('alle') && !textLower.includes('gids') && !textLower.includes('kennisbank'))) && !renderedPagesHtml.has(cta.targetPath)) {
+  if ((textLower.includes('serienummer controleren') || (textLower.includes('decoder') && !textLower.includes('alle') && !textLower.includes('gids') && !textLower.includes('kennisbank'))) && !renderedPagesMeta.has(cta.targetPath)) {
     neededHttpBodyPaths.add(cta.targetPath);
   }
 }
@@ -444,12 +463,10 @@ for (const fragCheck of fragmentLinksToCheck) {
     }
   }
 
-  let targetHtml = renderedPagesHtml.get(fragCheck.targetPath);
-  if (!targetHtml && httpCache.has(fragCheck.targetPath)) {
-    targetHtml = httpCache.get(fragCheck.targetPath).body;
-  }
+  const targetMeta = renderedPagesMeta.get(fragCheck.targetPath)
+    || (httpCache.has(fragCheck.targetPath) ? httpCache.get(fragCheck.targetPath).meta : null);
 
-  if (!targetHtml) {
+  if (!targetMeta) {
     brokenFragmentTargetsCount++;
     violations.push({
       page: fragCheck.sourcePage,
@@ -459,10 +476,7 @@ for (const fragCheck of fragmentLinksToCheck) {
     continue;
   }
 
-  const idRegex = new RegExp(`id=["']${fragCheck.targetFrag}["']`, 'i');
-  const nameRegex = new RegExp(`name=["']${fragCheck.targetFrag}["']`, 'i');
-
-  if (!idRegex.test(targetHtml) && !nameRegex.test(targetHtml)) {
+  if (!targetMeta.markers.has(String(fragCheck.targetFrag).toLowerCase())) {
     brokenFragmentTargetsCount++;
     violations.push({
       page: fragCheck.sourcePage,
@@ -486,14 +500,9 @@ for (const cta of ctasToCheck) {
 
   // 1. "Serienummer controleren" / "Decoder" -> destination must have decoder
   if (textLower.includes('serienummer controleren') || (textLower.includes('decoder') && !textLower.includes('alle') && !textLower.includes('gids') && !textLower.includes('kennisbank'))) {
-    let destHtml = renderedPagesHtml.get(cta.targetPath);
-    if (!destHtml && httpCache.has(cta.targetPath)) {
-      destHtml = httpCache.get(cta.targetPath).body;
-    }
-    const hasDecoder = Boolean(
-      (destHtml && (destHtml.includes('id="decoder"') || destHtml.includes('decode') || destHtml.includes('Decoder'))) ||
-      cta.rawHref.includes('#decoder')
-    );
+    const destMeta = renderedPagesMeta.get(cta.targetPath)
+      || (httpCache.has(cta.targetPath) ? httpCache.get(cta.targetPath).meta : null);
+    const hasDecoder = Boolean(destMeta?.hasDecoder || cta.rawHref.includes('#decoder'));
     if (!hasDecoder) {
       semanticCtaMismatchesCount++;
       violations.push({

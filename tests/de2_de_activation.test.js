@@ -219,7 +219,7 @@ test('the Browse delivery query sends the DE filter and the German marketplace h
       })
     };
   };
-  const client = new EbayBrowseApiClient({ mockToken: 'test-token', fetchFn, deliveryCountry: 'DE', marketplaceId: 'EBAY_DE' });
+  const client = new EbayBrowseApiClient({ mockToken: 'test-token', fetchFn, deliveryCountry: 'DE', marketplaceId: 'EBAY_DE', budgetGuard: false });
   const result = await client.searchPartSummariesForDelivery({ partNumber: '00006421239', country: 'DE', marketplace: 'EBAY_DE' });
   assert.strictEqual(result.success, true);
   assert.strictEqual(result.total, 1);
@@ -237,7 +237,7 @@ test('a rate-limited Browse response reports the 429 and its headers instead of 
     headers: { get: name => (name.toLowerCase() === 'x-ratelimit-remaining' ? '0' : null) },
     json: async () => ({})
   });
-  const client = new EbayBrowseApiClient({ mockToken: 'test-token', fetchFn, deliveryCountry: 'DE', marketplaceId: 'EBAY_DE' });
+  const client = new EbayBrowseApiClient({ mockToken: 'test-token', fetchFn, deliveryCountry: 'DE', marketplaceId: 'EBAY_DE', budgetGuard: false });
   const result = await client.searchPartSummariesForDelivery({ partNumber: '00006421239', country: 'DE' });
   assert.strictEqual(result.success, false);
   assert.strictEqual(result.rate_limited, true);
