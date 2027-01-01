@@ -13,7 +13,7 @@ import { MAINTENANCE_ACCESSORIES, ACCESSORIES_NL_PATH, ACCESSORIES_DE_PATH } fro
 
 export const CLEANING_MAINTENANCE_PRODUCTS = Object.freeze(MAINTENANCE_ACCESSORIES.filter(product => product.category === 'cleaning'));
 
-export function renderMaintenanceAccessoryCards(products, { locale = 'nl-NL', modelSlug = '', modelName = '', pageType = 'model', resolveOffers = getPartAffiliateOffers } = {}) {
+export function renderMaintenanceAccessoryCards(products, { locale = 'nl-NL', modelSlug = '', modelName = '', pageType = 'model', resolveOffers = getPartAffiliateOffers, buyDedupeRegistry = null } = {}) {
   const de = locale === 'de-DE';
   const market = de ? 'DE' : 'NL';
   let hasDirect = false;
@@ -30,7 +30,8 @@ export function renderMaintenanceAccessoryCards(products, { locale = 'nl-NL', mo
       hasDirect = true;
       links = renderMultiMarketplaceButtonsHtml({ direct_offers: direct, search_offers: [] }, {
         locale, partNumber: product.partNumber, compact: true, modelSlug,
-        modelContext: modelName || modelSlug, pageType, sectionContext: 'cleaning_maintenance'
+        modelContext: modelName || modelSlug, pageType, sectionContext: 'cleaning_maintenance',
+        dedupeRegistry: buyDedupeRegistry, dedupeKey: product.partNumber
       });
     }
     const href = product.canonicalPart
@@ -52,10 +53,10 @@ export function renderMaintenanceAccessoryCards(products, { locale = 'nl-NL', mo
   return { cards, hasDirect };
 }
 
-export function renderCleaningMaintenanceProductsHtml(model, { locale = 'nl-NL', modelSlug = '', resolveOffers = getPartAffiliateOffers } = {}) {
+export function renderCleaningMaintenanceProductsHtml(model, { locale = 'nl-NL', modelSlug = '', resolveOffers = getPartAffiliateOffers, buyDedupeRegistry = null } = {}) {
   if (!isChainsawVideoModel(model)) return '';
   const de = locale === 'de-DE';
-  const { cards, hasDirect } = renderMaintenanceAccessoryCards(CLEANING_MAINTENANCE_PRODUCTS, { locale, modelSlug, modelName: model.model_name, resolveOffers });
+  const { cards, hasDirect } = renderMaintenanceAccessoryCards(CLEANING_MAINTENANCE_PRODUCTS, { locale, modelSlug, modelName: model.model_name, resolveOffers, buyDedupeRegistry });
   return `<section id="cleaning-maintenance-products" aria-labelledby="cleaning-maintenance-heading" class="rounded-2xl border border-gray-800 bg-gray-900/60 p-4 sm:p-5 space-y-3">
     <h2 id="cleaning-maintenance-heading" class="text-lg font-bold text-white">${de ? 'Reinigung & Pflege der Motorsäge' : 'Kettingzaag reinigen & onderhouden'}</h2>
     <p class="text-xs text-gray-300">${de ? 'Allgemeine Pflegeprodukte, keine modellbezogenen Ersatzteile. Den Reiniger nur entsprechend der Anleitung verwenden; HD2-Filter nur bei Geräten mit diesem Filter.' : 'Algemene onderhoudsproducten, geen modelspecifieke vervangingsonderdelen. Volg de gebruiksinstructies; reiniging van een HD2-filter is alleen relevant als de machine zo’n filter heeft.'}</p>

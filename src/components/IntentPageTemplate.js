@@ -220,7 +220,6 @@ function pickServiceKitOffers(partNumber, partName, market = 'NL') {
     compact.label = directOfferCtaLabel({ ...offer, package_class: offer.package_class || 'SERVICE_KIT' }, marketLocale);
     const marketplace = offer.marketplace || (String(offer.provider || '').toLowerCase() === 'ebay' ? (normalizedMarket === 'DE' ? 'ebay.de' : 'ebay.nl') : (normalizedMarket === 'DE' ? 'amazon.de' : 'amazon.nl'));
     compact.url = withAffiliateAttribution(url, { provider: offer.provider, marketplace, pageType: 'passport', partNumber, placement: 'service_kit', linkType: 'DIRECT_OFFER' });
-    if (compact.label) compact.label = localizeMarketplaceLabel(compact.label, marketplace);
     direct.push(compact);
     if (direct.length >= 3) break;
   }
@@ -1603,7 +1602,7 @@ ${topHeaderMarkup}
       partsNone: 'Für dieses Modell ist derzeit kein geprüfter Kauflink hinterlegt.',
       serviceKit: 'Wartungsset',
       part: 'Teil',
-      buyOn: 'Ansehen bei',
+      buyOn: 'Kaufen bei',
       scheduleReminder: '⏰ Erinnerung planen',
       calendar: '📅 Kalender (.ics)',
       evidenceLabel: 'Nachweisstatus',
@@ -1649,7 +1648,7 @@ ${topHeaderMarkup}
       partsNone: 'Voor dit model is momenteel geen geverifieerde kooplink beschikbaar.',
       serviceKit: 'Onderhoudsset',
       part: 'Onderdeel',
-      buyOn: 'Bekijk op',
+      buyOn: 'Koop bij',
       scheduleReminder: '⏰ Herinnering plannen',
       calendar: '📅 Agenda (.ics)',
       evidenceLabel: 'Bewijsstatus',
@@ -1842,10 +1841,11 @@ ${topHeaderMarkup}
       if (!offer || !offer.url || !isGarageOfferForActiveMarket(offer)) return;
       const providerRaw = String(offer.provider || '').toLowerCase();
       const isAmz = providerRaw.includes('amazon') || String(offer.marketplace || '').toLowerCase().includes('amazon');
-      const provider = isAmz ? 'amazon' : 'ebay';
-      const fallbackMarketplace = IS_GERMAN_LOCALE ? (isAmz ? 'amazon.de' : 'ebay.de') : (isAmz ? 'amazon.nl' : 'ebay.nl');
+      const isBol = !isAmz && (providerRaw.includes('bol') || String(offer.marketplace || '').toLowerCase().includes('bol'));
+      const provider = isAmz ? 'amazon' : (isBol ? 'bol' : 'ebay');
+      const fallbackMarketplace = isBol ? 'bol.com' : (IS_GERMAN_LOCALE ? (isAmz ? 'amazon.de' : 'ebay.de') : (isAmz ? 'amazon.nl' : 'ebay.nl'));
       const marketplace = offer.marketplace || fallbackMarketplace;
-      const providerLabel = isAmz ? 'Amazon' : 'eBay';
+      const providerLabel = isAmz ? 'Amazon' : (isBol ? 'Bol' : 'eBay');
       const slug = dossier?.identity?.model_slug || null;
       const partNumber = part.part_number || '';
       const offerId = offer.asin || offer.item_id || offer.listing_id || offer.offer_id || '';
@@ -1855,10 +1855,11 @@ ${topHeaderMarkup}
       link.href = offer.url;
       link.target = '_blank';
       link.rel = 'sponsored nofollow noopener';
-      link.className = isAmz
-        ? 'inline-flex min-h-[36px] items-center gap-1 px-2.5 py-1.5 rounded-lg bg-orange-600/20 hover:bg-orange-600 text-orange-300 hover:text-white border border-orange-500/40 text-3xs font-bold transition no-underline'
-        : 'inline-flex min-h-[36px] items-center gap-1 px-2.5 py-1.5 rounded-lg bg-blue-600/20 hover:bg-blue-600 text-blue-300 hover:text-white border border-blue-500/40 text-3xs font-bold transition no-underline';
-      const cta = offer.label || (GARAGE_TXT.buyOn + ' ' + providerLabel);
+      link.className = idx === 0
+        ? 'inline-flex min-h-[44px] items-center gap-1 px-3 py-2 rounded-lg bg-orange-600 hover:bg-orange-500 text-white border border-orange-500/80 text-2xs font-semibold transition no-underline'
+        : 'inline-flex min-h-[44px] items-center gap-1 px-2.5 py-1.5 rounded-lg bg-gray-900 hover:bg-gray-800 text-gray-100 border border-gray-700 text-2xs font-semibold transition no-underline';
+      const partnerName = provider === 'bol' ? 'Bol' : providerLabel;
+      const cta = GARAGE_TXT.buyOn + ' ' + partnerName;
       link.textContent = cta + ' ↗';
       link.dataset.garageOffer = 'true';
       link.dataset.partNumber = partNumber;
@@ -3755,18 +3756,15 @@ ${!isGermanLocale ? `        if (!IS_GERMAN_LOCALE) {
         const provider = String(offer.provider || 'amazon').toLowerCase();
         const providerLabel = provider === 'ebay' ? 'eBay' : (provider === 'bol' ? 'Bol.com' : 'Amazon');
         const marketplace = offer.marketplace || (provider === 'ebay' ? 'ebay.nl' : (provider === 'bol' ? 'bol.com' : 'amazon.nl'));
-        const ctaText = offer.label || (provider === 'amazon'
-          ? 'Bekijk op Amazon'
-          : (provider === 'bol'
-            ? 'Bekijk op Bol.com'
-            : (sectionContext === 'service_kit_intelligence'
-              ? 'Bekijk onderhoudsset op ' + providerLabel
-              : 'Bekijk op ' + providerLabel)));
+        const partnerName = provider === 'bol' ? 'Bol' : providerLabel;
+        const ctaText = offer.label || (GARAGE_TXT.buyOn + ' ' + partnerName);
         const link = document.createElement('a');
         link.href = offer.url;
         link.target = '_blank';
         link.rel = 'sponsored nofollow noopener';
-        link.className = 'px-2.5 py-1 rounded-lg bg-emerald-600/20 border border-emerald-500/40 text-emerald-300 hover:bg-emerald-600/30 text-3xs font-bold inline-flex items-center gap-1 transition';
+        link.className = idx === 0
+          ? 'px-2.5 py-1.5 rounded-lg bg-orange-600 hover:bg-orange-500 border border-orange-500/80 text-white text-2xs font-semibold min-h-[44px] inline-flex items-center gap-1 transition'
+          : 'px-2.5 py-1.5 rounded-lg bg-gray-900 hover:bg-gray-800 border border-gray-700 text-gray-100 text-2xs font-semibold min-h-[44px] inline-flex items-center gap-1 transition';
         link.textContent = ctaText + ' ↗';
         link.dataset.partNumber = kit.part_number || kit.part_number_display || '';
         link.dataset.provider = provider;

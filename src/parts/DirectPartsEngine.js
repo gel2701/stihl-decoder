@@ -11,6 +11,7 @@ import { PartNormalizer } from './PartNormalizer.js';
 import { AffiliateOfferResolver } from '../affiliate/AffiliateOfferResolver.js';
 import { getPartAffiliateOffers, consolidateOffersForDisplay } from '../search/IntelligentPartsSearchEngine.js';
 import { directOfferCtaLabel, searchOfferCtaLabel } from '../affiliate/OfferCtaCopy.js';
+import { renderCompactBuyOptionsHtml } from '../components/MarketplaceButtons.js';
 import {
   getSafeModelPartsPath,
   getSafeCategorySlug,
@@ -401,6 +402,16 @@ export function getDirectPartsForModel(modelInput, options = {}, database = null
             ? directOfferCtaLabel(purchaseOfferForLabel, 'nl-NL')
             : searchOfferCtaLabel(primaryOffer, 'nl-NL'))
         : null;
+      const purchaseOffersHtml = renderCompactBuyOptionsHtml(purchaseOffers, {
+        locale: 'nl-NL',
+        partNumber: candidate.part_number,
+        sectionContext: isMeaningfulSection ? candidate.section_name : 'direct_parts',
+        modelContext: canonicalModelId,
+        pageType: 'search',
+        placementMode: 'listing',
+        compact: true,
+        align: 'start'
+      });
 
       selectedParts.push({
         slot: rule.slot,
@@ -424,6 +435,7 @@ export function getDirectPartsForModel(modelInput, options = {}, database = null
         purchase_marketplace: primaryOffer ? (primaryOffer.marketplace || null) : null,
         purchase_label: purchaseLabel,
         purchase_offers: purchaseOffers,
+        purchase_offers_html: purchaseOffersHtml,
         is_direct_offer: isDirectOffer,
         is_direct_asin: primaryOffer ? primaryOffer.link_type === 'DIRECT_ASIN' : false
       });

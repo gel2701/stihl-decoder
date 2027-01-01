@@ -75,16 +75,16 @@ function amazonDirect(asin, overrides = {}) {
 }
 
 test('UX-2.1 uniform direct CTA copy for Amazon, eBay and Bol.com in NL and DE', () => {
-  assert.equal(directOfferCtaLabel({ provider: 'amazon' }, 'nl-NL'), 'Bekijk op Amazon');
-  assert.equal(directOfferCtaLabel({ provider: 'ebay' }, 'nl-NL'), 'Bekijk op eBay');
-  assert.equal(directOfferCtaLabel({ provider: 'bol' }, 'nl-NL'), 'Bekijk op Bol.com');
-  assert.equal(directOfferCtaLabel({ provider: 'amazon' }, 'de-DE'), 'Bei Amazon ansehen');
-  assert.equal(directOfferCtaLabel({ provider: 'ebay' }, 'de-DE'), 'Bei eBay ansehen');
-  assert.equal(directOfferCtaLabel({ provider: 'bol' }, 'de-DE'), 'Bei Bol.com ansehen');
+  assert.equal(directOfferCtaLabel({ provider: 'amazon' }, 'nl-NL'), 'Koop bij Amazon');
+  assert.equal(directOfferCtaLabel({ provider: 'ebay' }, 'nl-NL'), 'Koop bij eBay');
+  assert.equal(directOfferCtaLabel({ provider: 'bol' }, 'nl-NL'), 'Koop bij Bol');
+  assert.equal(directOfferCtaLabel({ provider: 'amazon' }, 'de-DE'), 'Kaufen bei Amazon');
+  assert.equal(directOfferCtaLabel({ provider: 'ebay' }, 'de-DE'), 'Kaufen bei eBay');
+  assert.equal(directOfferCtaLabel({ provider: 'bol' }, 'de-DE'), 'Kaufen bei Bol');
   // Service kits keep their product label separate, with the same uniform CTA.
-  assert.equal(directOfferCtaLabel({ provider: 'ebay', package_class: 'SERVICE_KIT' }, 'nl-NL'), 'Bekijk op eBay');
+  assert.equal(directOfferCtaLabel({ provider: 'ebay', package_class: 'SERVICE_KIT' }, 'nl-NL'), 'Koop bij eBay');
   assert.equal(productLabelForOffer({ provider: 'ebay', package_class: 'SERVICE_KIT' }, 'nl-NL'), 'Onderhoudsset');
-  assert.equal(directOfferCtaLabel({ provider: 'bol', package_class: 'SERVICE_KIT' }, 'nl-NL'), 'Bekijk op Bol.com');
+  assert.equal(directOfferCtaLabel({ provider: 'bol', package_class: 'SERVICE_KIT' }, 'nl-NL'), 'Koop bij Bol');
   assert.equal(productLabelForOffer({ provider: 'bol', package_class: 'SERVICE_KIT' }, 'de-DE'), 'Wartungsset');
 });
 
@@ -106,18 +106,24 @@ test('UX-2.2 marketplace buttons keep all three partners recognisable and unifor
     search_offers: []
   }, { partNumber: part });
 
-  for (const label of ['Bekijk op Amazon', 'Bekijk op eBay', 'Bekijk op Bol.com']) {
+  assert.ok(html.includes('Bekijk koopopties (3)'), 'Multiple direct offers collapse into one default summary');
+  for (const label of ['Koop bij Amazon', 'Koop bij eBay', 'Koop bij Bol']) {
     assert.ok(html.includes(label), `missing uniform CTA: ${label}`);
   }
   for (const provider of ['amazon', 'ebay', 'bol']) {
     assert.ok(html.includes(`data-provider="${provider}"`), `missing provider marker: ${provider}`);
+    assert.ok(html.includes(`data-provider-chip="${provider}"`), `missing compact provider chip: ${provider}`);
+    assert.ok(html.includes(`data-compact-partner-group="${provider}"`), `missing partner group: ${provider}`);
   }
   assert.ok(html.includes('Amazon.nl') && html.includes('eBay.nl'));
-  assert.ok(!html.includes('Koop bij Bol'));
+  assert.ok(html.includes('Koop bij Bol'));
   assert.ok(!html.includes('Bekijk onderdeel op eBay'));
-  // Every direct primary button uses the same orange primary style and 44px target.
-  assert.equal((html.match(/bg-orange-600/g) || []).length, 3);
-  assert.ok((html.match(/min-h-\[44px\]/g) || []).length >= 3);
+  // One default orange summary; inside the opened panel each partner has one orange primary.
+  const visible = html.split('data-compact-buy-panel="true"')[0];
+  assert.equal((visible.match(/bg-orange-600/g) || []).length, 1, 'Only the compact summary is orange by default');
+  assert.equal((html.match(/bg-orange-600/g) || []).length, 4, 'Summary plus one primary per partner');
+  assert.ok((html.match(/min-h-\[44px\]/g) || []).length >= 4);
+  assert.ok(!/<details[^>]*\bopen\b/i.test(html), 'Offer panel starts collapsed');
 });
 
 test('UX-2.3 part page without verified direct offer uses search heading and honest sticky CTA', () => {
@@ -194,11 +200,11 @@ test('UX-2.6 part page renders Bol.com branding, CTA and ID', () => {
       brand: 'Bosch', package_class: 'SINGLE_UNIT', title: 'Passend zuigkop', ships_to_nl: true
     }]
   }, database, BASE);
-  assert.ok(html.includes('Bekijk op Bol.com'));
+  assert.ok(html.includes('Koop bij Bol'));
   assert.ok(html.includes('Bol.com-ID: 9300000172424720 · Bol.com'));
   assert.ok(html.includes('Directe Link (Bol.com)'));
   assert.ok(html.includes('via Bol.com'));
-  assert.ok(!html.includes('Koop bij Bol'));
+  assert.ok(html.includes('partner.bol.com/click/click'));
   assert.ok(!html.includes('Bol-ID:'));
 });
 

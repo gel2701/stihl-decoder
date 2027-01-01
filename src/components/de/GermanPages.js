@@ -185,7 +185,7 @@ export function buildGermanModelMeta(model, { parts = 0, sections = 0, resolvedF
  * @param {number} [limit]
  * @returns {Array<{partNumber: string, partLabel: string, html: string, originBadge: Object}>}
  */
-export function collectGermanBuyableParts(model, database = {}, limit = MODEL_BUY_LIMIT, resolveOffers = resolveGermanOffers) {
+export function collectGermanBuyableParts(model, database = {}, limit = MODEL_BUY_LIMIT, resolveOffers = resolveGermanOffers, buyDedupeRegistry = null) {
   const sections = PartCatalogResolver.getSectionsForModel(model, null, null, database);
   const rows = [];
   let scanned = 0;
@@ -207,7 +207,8 @@ export function collectGermanBuyableParts(model, database = {}, limit = MODEL_BU
       partName: partLabel,
       compact: true,
       withDisclosure: false,
-      resolved
+      resolved,
+      buyDedupeRegistry
     });
     if (!html) continue;
     const originBadge = getPartOriginBadge({ part_name: partLabel, available_offers: resolved.direct_offers }, 'de-DE');
@@ -998,7 +999,8 @@ export function renderGermanModelPage(model, database = {}, options = {}) {
   const hasVerifiedDiagramPositions = modelSections.some((sec) => (sec.parts || []).some((part) => PartNormalizer.isMeaningfulDiagramPosition(part.diagram_position)));
   const counts = modelPartsCount(model, database);
   // DE-18: the landing page of German organic traffic gets its own buy route.
-  const buyable = collectGermanBuyableParts(model, database, MODEL_BUY_LIMIT, options.resolveOffers || resolveGermanOffers);
+  const buyDedupeRegistry = new Set();
+  const buyable = collectGermanBuyableParts(model, database, MODEL_BUY_LIMIT, options.resolveOffers || resolveGermanOffers, buyDedupeRegistry);
   const related = getGermanRelatedModels(model, database);
   const productionPeriod = model.production_years
     || (model.production_start_year ? `${model.production_start_year} – ${model.production_end_year || 'heute'}` : null)
@@ -1050,7 +1052,7 @@ export function renderGermanModelPage(model, database = {}, options = {}) {
     // the extra verified offers as compact alternatives (Phase 118).
     return renderMultiMarketplaceButtonsHtml(
       { direct_offers: offers, search_offers: [] },
-      { locale: 'de-DE', partNumber, compact: true, sectionContext, modelContext: model.model_name }
+      { locale: 'de-DE', partNumber, compact: true, sectionContext, modelContext: model.model_name, dedupeRegistry: buyDedupeRegistry, dedupeKey: partNumber }
     );
   };
 
@@ -1173,7 +1175,7 @@ export function renderGermanModelPage(model, database = {}, options = {}) {
 
     ${renderOfficialManualsSection({ model, database, locale: 'de' })}
 
-    ${renderMaintenancePartsSection({ model, database, locale: 'de-DE', mode: 'model_page' })}
+    ${renderMaintenancePartsSection({ model, database, locale: 'de-DE', mode: 'model_page', buyDedupeRegistry })}
 
     ${buyable.length > 0 ? `
     <section class="bg-gray-900 border border-orange-500/30 rounded-2xl p-5 space-y-3" data-de-model-buyable="${buyable.length}">
@@ -1219,7 +1221,11 @@ export function renderGermanModelPage(model, database = {}, options = {}) {
           const valid = (offers || []).filter(o => o && o.url && validateMarketAffiliateUrl(o.url, 'DE').valid);
           const direct = sortOffersForMarket(partitionOffersForMarket(valid, 'DE').direct_offers, 'DE');
           if (!direct.length) return '';
-          return renderMultiMarketplaceButtonsHtml({ direct_offers: direct, search_offers: [] }, ctx);
+          return renderMultiMarketplaceButtonsHtml({ direct_offers: direct, search_offers: [] }, {
+            ...ctx,
+            dedupeRegistry: buyDedupeRegistry,
+            dedupeKey: ctx.partNumber || ''
+          });
         }
       }) : ''}
 

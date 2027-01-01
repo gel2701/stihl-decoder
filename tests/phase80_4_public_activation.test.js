@@ -34,8 +34,8 @@ const ebayOffer = {
   decision: 'ACCEPT',
   offer_status: 'ACTIVE',
   is_verified: true,
-  label: 'Bekijk op eBay',
-  cta_aria_label: `Bekijk op eBay – STIHL onderdeel ${PART}`,
+  label: 'Koop bij eBay',
+  cta_aria_label: `Koop bij eBay – STIHL onderdeel ${PART}`,
   placement: 'verified_product_card_ebay'
 };
 
@@ -72,7 +72,7 @@ test('84.1 an eBay buy button is labelled and tracked as eBay, not Amazon', () =
 
   for (const anchor of anchors) {
     assert.ok(!anchor.includes('Amazon'), 'eBay button must not be labelled Amazon');
-    assert.ok(/op eBay|ebay\.nl/i.test(anchor), `label must name eBay: ${anchor.slice(0, 200)}`);
+    assert.ok(/Koop bij eBay|ebay\.nl/i.test(anchor), `label must name eBay: ${anchor.slice(0, 200)}`);
     assert.ok(anchor.includes('data-provider="ebay"'));
     assert.ok(anchor.includes('data-marketplace="ebay.nl"'));
     assert.ok(anchor.includes(`campid=${CAMPAIGN}`));
@@ -101,7 +101,7 @@ test('84.3 a mixed card shows both providers with their own labels', () => {
   const ebayAnchors = anchorFor(html, 'ebay.nl/itm/400708060362');
   const amazonAnchors = anchorFor(html, 'tag=srihldecoder2-21');
   assert.ok(!ebayAnchors.some(anchor => anchor.includes('Amazon')));
-  assert.ok(ebayAnchors.some(anchor => /op eBay|ebay\.nl/i.test(anchor)));
+  assert.ok(ebayAnchors.some(anchor => /Koop bij eBay|ebay\.nl/i.test(anchor)));
   assert.ok(amazonAnchors.every(anchor => !anchor.includes('ebay.nl')));
   assert.ok(html.includes('data-provider="ebay"'));
   assert.ok(html.includes('data-provider="amazon"'));

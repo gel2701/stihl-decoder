@@ -73,6 +73,10 @@ function makeRecord(partNumber, asin, marketplace, extra = {}) {
     oem_brand_classification: 'MANUFACTURER_AFTERMARKET',
     status: 'ACTIVE',
     shipping_to_nl_status: 'SHIPS_TO_NL_CONFIRMED',
+    ships_to_nl: true,
+    shipping_evidence_url: `https://${marketplace}/help/shipping`,
+    shipping_evidence_description: 'Lieferung in die Niederlande bestätigt.',
+    shipping_checked_at: '2026-12-15',
     kill_switch_id: `KILL_PHASE118_${partNumber}_${asin}`,
     kill_switch_active: false,
     verifiable_evidence_sources: [
@@ -192,7 +196,7 @@ test('118.2 consolidation keeps one primary per slot and exposes the extra verif
     const alt = cons.alternative_offers[0];
     assert.equal(alt.asin, 'B0DEAFT001');
     assert.equal(alt.marketplace, 'amazon.de');
-    assert.equal(alt.alternative_label, 'Bekijk op Amazon');
+    assert.equal(alt.alternative_label, 'Koop bij Amazon');
     assert.ok(alt.url.includes('tag=srihldecode00-21'), 'Alternative keeps the Amazon.de affiliate tag');
     assert.ok(cons.direct_offers.find(o => o.asin === 'B0NLAFT001').url.includes('tag=srihldecoder2-21'));
     assert.equal(cons.suppressed_duplicate_offers, 0);
@@ -244,7 +248,7 @@ test('118.3b distinct verified eBay offers stay reachable as alternatives, exact
   assert.ok(!cons.all_offers.some(o => o.item_id === '122'), 'Same seller, same title copy does not create a duplicate button');
   assert.ok(cons.direct_offers.some(o => o.provider === 'ebay'), 'eBay primary stays');
   assert.ok(cons.direct_offers.some(o => o.provider === 'amazon'), 'Amazon primary stays');
-  assert.ok(cons.alternative_offers.some(o => o.alternative_label === 'Bekijk op eBay'), 'Alternative eBay CTA is neutral');
+  assert.ok(cons.alternative_offers.some(o => o.alternative_label === 'Koop bij eBay'), 'Alternative eBay CTA uses the uniform partner label');
   assert.ok(cons.alternative_offers.some(o => o.seller_name === 'seller_two'), 'Distinct seller stays represented in the offer data');
 });
 
@@ -257,8 +261,8 @@ test('118.4 direct and alternative buttons use neutral NL/DE copy; packaging sta
     makeOffer({ marketplace: 'amazon.de', asin: 'B0DEORIG02', classification: 'GENUINE_STIHL', brand: 'STIHL', rawTitle: 'STIHL Original Kette' })
   ], 'nl-NL');
   assert.equal(cons.direct_offers[0].asin, 'B0NLORIG01');
-  assert.equal(cons.alternative_offers[0].alternative_label, 'Bekijk op Amazon');
-  assert.equal(cons.alternative_offers[0].cta_label, 'Bekijk op Amazon');
+  assert.equal(cons.alternative_offers[0].alternative_label, 'Koop bij Amazon');
+  assert.equal(cons.alternative_offers[0].cta_label, 'Koop bij Amazon');
 
   // NL: multipack on Amazon.de next to the same package form on Amazon.nl.
   cons = mk([
@@ -266,14 +270,14 @@ test('118.4 direct and alternative buttons use neutral NL/DE copy; packaging sta
     makeOffer({ marketplace: 'amazon.de', asin: 'B0DEMULTI2', rawTitle: 'Sägeblatt 40 cm 5er-Pack', qty: 5, packageClass: 'MULTIPACK' })
   ], 'nl-NL');
   assert.equal(cons.alternative_offers[0].package_class, 'MULTIPACK');
-  assert.equal(cons.alternative_offers[0].alternative_label, 'Bekijk op Amazon');
+  assert.equal(cons.alternative_offers[0].alternative_label, 'Koop bij Amazon');
 
   // NL: maintenance/service kit on Amazon.de next to the same kit on Amazon.nl.
   cons = mk([
     makeOffer({ marketplace: 'amazon.nl', asin: 'B0NLKIT0001', rawTitle: 'STIHL Service Kit 11', classification: 'GENUINE_STIHL', brand: 'STIHL', packageClass: 'SERVICE_KIT' }),
     makeOffer({ marketplace: 'amazon.de', asin: 'B0DEKIT003', rawTitle: 'STIHL Service Kit 11 DE', classification: 'GENUINE_STIHL', brand: 'STIHL', packageClass: 'SERVICE_KIT' })
   ], 'nl-NL');
-  assert.equal(cons.alternative_offers[0].alternative_label, 'Bekijk op Amazon');
+  assert.equal(cons.alternative_offers[0].alternative_label, 'Koop bij Amazon');
 
   // DE: Amazon.de primary, Amazon.nl alternative in German.
   cons = mk([
@@ -281,13 +285,13 @@ test('118.4 direct and alternative buttons use neutral NL/DE copy; packaging sta
     makeOffer({ marketplace: 'amazon.nl', asin: 'B0NLAFTNL1', rawTitle: 'Zaagblad 40 cm' })
   ], 'de-DE');
   assert.equal(cons.direct_offers[0].marketplace, 'amazon.de');
-  assert.equal(cons.alternative_offers[0].alternative_label, 'Bei Amazon ansehen');
+  assert.equal(cons.alternative_offers[0].alternative_label, 'Kaufen bei Amazon');
 
   const deOem = mk([
     makeOffer({ marketplace: 'amazon.de', asin: 'B0DEORIG01', classification: 'GENUINE_STIHL', brand: 'STIHL', rawTitle: 'STIHL Original' }),
     makeOffer({ marketplace: 'amazon.nl', asin: 'B0NLORIG02', classification: 'GENUINE_STIHL', brand: 'STIHL', rawTitle: 'STIHL origineel' })
   ], 'de-DE');
-  assert.equal(deOem.alternative_offers[0].alternative_label, 'Bei Amazon ansehen');
+  assert.equal(deOem.alternative_offers[0].alternative_label, 'Kaufen bei Amazon');
 
   for (const c of [cons, deOem]) {
     for (const o of c.alternative_offers) {
@@ -296,7 +300,7 @@ test('118.4 direct and alternative buttons use neutral NL/DE copy; packaging sta
   }
 });
 
-test('118.5 PartDetailPageTemplate shows the primary button, compact alternatives and suppresses same-market search fallbacks', () => {
+test('118.5 PartDetailPageTemplate shows one compact buy-options control, grouped alternatives and suppresses same-market search fallbacks', () => {
   const part = '00006421223';
   const resolvedPart = PartCatalogResolver.resolvePartNumber(part, database);
   assert.ok(resolvedPart, 'Part must resolve in the catalog');
@@ -319,22 +323,29 @@ test('118.5 PartDetailPageTemplate shows the primary button, compact alternative
     const html = renderPartDetailPageHtml({ ...resolvedPart, offers: flatOffers }, database, PRIMARY_ORIGIN);
 
     assert.ok(html.includes('Direct bestellen'), 'Primary quick-buy block stays');
-    assert.ok(html.includes('Bekijk op Amazon'), 'Primary genuine button uses the neutral CTA');
+    assert.ok(html.includes('Bekijk koopopties (3)'), 'Three suitable offers collapse into one default summary');
+    assert.ok(!/<details[^>]*\bopen\b/i.test(html), 'The buy-options panel starts collapsed');
+    assert.ok(html.includes('data-provider-chip="amazon"'), 'The available partner is shown compactly next to the summary');
+    assert.ok(html.includes('Koop bij Amazon'), 'Offer buttons use the uniform partner CTA');
     assert.ok(html.includes('data-product-label="Origineel STIHL"'), 'Genuine OEM classification stays visible as a product label');
     assert.ok(html.includes('data-product-label="Aftermarket"'), 'Aftermarket classification stays visible as a product label');
     assert.ok(html.includes('tag=srihldecoder2-21') && html.includes('tag=srihldecode00-21'), 'Both marketplace affiliate tags render');
 
-    assert.ok(html.includes('data-offer-group="alternatives"'), 'Compact alternatives row renders in quick-buy');
-    assert.ok(html.includes('Bekijk op Amazon'), 'Alternative direct button uses the neutral CTA');
+    assert.ok(html.includes('data-compact-partner-group="amazon"'), 'Offers are grouped per affiliate partner');
+    assert.equal((html.match(/data-compact-partner-group=/g) || []).length, 1, 'One partner has at most one primary group');
+    assert.equal((html.match(/data-partner-group-label="amazon"/g) || []).length, 1, 'Amazon is the only partner group');
+    assert.ok(html.includes('data-offer-group="alternatives"'), 'Compact alternatives render inside the partner group');
+    assert.ok(html.includes('data-partner-more-offers="amazon"'), 'Extra Amazon offers sit behind a more-offers control');
+    assert.ok(html.includes('Meer aanbiedingen (2)'), 'Two extra Amazon offers stay reachable on request');
     assert.ok(html.includes('data-product-label="Aftermarket"'), 'Alternative direct button keeps a separate product label');
-    assert.ok(html.includes('data-offer-type="ALTERNATIVE_DIRECT"'), 'Alternative link is marked for tracking');
 
     const altStart = html.indexOf('data-offer-group="alternatives"');
     const altDivStart = html.lastIndexOf('<div', altStart);
-    const altSlice = html.slice(altDivStart, altDivStart + 2000);
-    assert.ok(altSlice.includes('min-h-[44px]'), 'Alternative link keeps a 44px touch target');
-    assert.ok(altSlice.includes('flex-wrap'), 'Alternatives wrap on small screens');
-    assert.ok(altSlice.includes('rel="sponsored nofollow noopener"'), 'Alternative carries the affiliate disclosure rel');
+    const altEnd = html.indexOf('</details>', altStart);
+    const altSlice = html.slice(altDivStart, altEnd > altDivStart ? altEnd : altDivStart + 6000);
+    assert.ok((altSlice.match(/rel="sponsored nofollow noopener"/g) || []).length >= 2, 'Alternatives carry the affiliate disclosure rel');
+    assert.ok(altSlice.includes('min-h-[44px]'), 'Alternative links keep a 44px touch target');
+    assert.ok(altSlice.includes('data-offer-position="2"'), 'Alternative link keeps its tracking position');
     assert.ok(!altSlice.includes('€'), 'Alternative row must not claim a price');
 
     assert.ok(!html.includes('Zoek dit onderdeel op Amazon.nl'), 'Amazon.nl search fallback is hidden when Amazon.nl already has a direct offer');
@@ -377,7 +388,7 @@ test('118.6 suspended and kill-switched offers stay hidden from primaries and al
   });
 });
 
-test('118.7 compact renderer caps alternatives at three and links to the offers section', () => {
+test('118.7 compact renderer keeps all six direct offers reachable behind one summary and groups them per partner', () => {
   const offers = {
     direct_offers: [
       makeOffer({ marketplace: 'amazon.nl', asin: 'B0P0000001', rawTitle: 'Primair onderdeel' }),
@@ -397,15 +408,21 @@ test('118.7 compact renderer caps alternatives at three and links to the offers 
   offers.search_offers[0].type = 'SEARCH_FALLBACK';
 
   const html = renderMultiMarketplaceButtonsHtml(offers, { partNumber: '00006421223', locale: 'nl-NL' });
+  assert.ok(html.includes('Bekijk koopopties (6)'), 'All six direct offers are counted in the compact summary');
+  assert.ok(html.includes('data-compact-partner-group="amazon"'), 'All Amazon offers are grouped under one partner');
+  assert.equal((html.match(/data-compact-partner-group=/g) || []).length, 1, 'No duplicate partner group');
+  assert.ok(html.includes('data-partner-more-offers="amazon"'), 'Extra offers are available through the more-offers control');
+  assert.ok(html.includes('Meer aanbiedingen (5)'), 'Five extra offers stay behind the partner control');
   const altStart = html.indexOf('data-offer-group="alternatives"');
   assert.ok(altStart > -1, 'Alternatives group renders');
   const altStartDiv = html.lastIndexOf('<div', altStart);
   const searchStart = html.indexOf('data-offer-group="search"');
   const altBlock = html.slice(altStartDiv, searchStart > altStart ? searchStart : html.length);
-  assert.equal((altBlock.match(/rel="sponsored nofollow noopener"/g) || []).length, 3, 'At most three alternatives are shown');
-  assert.ok(altBlock.includes('+1 meer koopoptie'), 'Overflow links to the full offers section');
-  assert.ok(altBlock.includes('href="#waar-te-koop-heading"'), 'Overflow anchor points at the offers section');
-  assert.ok(html.includes('B0P0000001'), 'Primary stays present');
+  assert.equal((altBlock.match(/rel="sponsored nofollow noopener"/g) || []).length, 5, 'Five extra offers render inside the partner group');
+  assert.ok(!html.includes('+1 meer koopoptie'), 'Legacy overflow cap is gone');
+  for (const asin of ['B0P0000001', 'B0A1000001', 'B0A2000001', 'B0O1000001', 'B0O2000001', 'B0O3000001']) {
+    assert.ok(html.includes(asin), `Every distinct direct offer stays reachable: ${asin}`);
+  }
 
   const cons = consolidateOffersForDisplay(offers, { locale: 'nl-NL' });
   assert.equal(cons.direct_offers.length, 2, 'One OEM primary and one aftermarket primary');

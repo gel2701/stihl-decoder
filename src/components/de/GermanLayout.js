@@ -407,7 +407,9 @@ export function renderGermanOfferBlock({
   model = '',
   sectionContext = '',
   trackingMode = '',
-  pageType = ''
+  pageType = '',
+  buyDedupeRegistry = null,
+  dedupeKey = null
 } = {}) {
   if (!isAffiliateOutputEnabled()) return '';
   const offerSet = resolved || resolveGermanOffers({ partNumber, partName, ebayProvider, verifiedRegistry });
@@ -415,12 +417,21 @@ export function renderGermanOfferBlock({
   const searchOffers = offerSet.search_offers;
   const needsEvidence = offerSet.needs_evidence;
 
+  const resolvedDedupeKey = dedupeKey || partNumber;
+  const isDeduped = Boolean(buyDedupeRegistry && resolvedDedupeKey && buyDedupeRegistry.has(resolvedDedupeKey));
   const buttonsHtml = (directOffers.length > 0 || searchOffers.length > 0)
     ? renderMultiMarketplaceButtonsHtml(
       { direct_offers: directOffers, search_offers: searchOffers },
-      { locale: 'de-DE', partNumber, compact, modelContext: model, sectionContext, trackingMode, pageType }
+      {
+        locale: 'de-DE', partNumber, compact, modelContext: model, sectionContext, trackingMode, pageType,
+        dedupeRegistry: buyDedupeRegistry,
+        dedupeKey: resolvedDedupeKey
+      }
     )
     : '';
+  if (isDeduped && buttonsHtml) {
+    return `<div class="space-y-2" data-de-offer-block="${escapeHtml(partNumber)}" data-de-offer-deduped="true">${buttonsHtml}</div>`;
+  }
 
   const needsEvidenceCount = needsEvidence.length;
   const evidenceNote = needsEvidenceCount > 0

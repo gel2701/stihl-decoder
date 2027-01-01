@@ -539,50 +539,19 @@ export function renderPartDetailPageHtml(rawPartNumberOrResolved, database = nul
           ${hasNlShippingQuick ? '<span class="inline-flex items-center px-2 py-0.5 rounded bg-emerald-500/15 border border-emerald-500/35 text-emerald-300 text-3xs font-bold">Verzending NL bevestigd</span>' : ''}
         </div>
       </div>
-      <div class="flex flex-col sm:flex-row flex-wrap gap-2">
-        ${primaryOffers.map((offer, offerIdx) => {
-          // The quick-buy nav renders every provider, so label, marketplace and
-          // click tracking must come from the offer itself. Using Amazon defaults
-          // here labelled eBay links as "Bekijk op Amazon.nl" and attributed the
-          // click to Amazon.
-          const offerPosition = offerIdx + 1;
-          const providerId = String(offer.provider || 'amazon').toLowerCase();
-          const isEbay = providerId === 'ebay';
-          const isBol = providerId === 'bol';
-          const market = offer.marketplace || (isEbay ? 'ebay.nl' : (isBol ? 'bol.com' : 'amazon.nl'));
-          const isDirect = isEbay ? (offer.is_direct !== false && offer.offer_type !== 'SEARCH_LINK') : (isBol ? (offer.is_direct !== false && offer.offer_type !== 'SEARCH_LINK') : Boolean(offer.is_verified || offer.match_type === 'MANUAL_ASIN'));
-          const kind = isEbay ? (offer.match_type || 'DIRECT_EBAY_ITEM') : (isBol ? (offer.offer_type || 'DIRECT_BOL_ITEM') : (isDirect ? 'MANUAL_ASIN' : 'SEARCH_LINK'));
-          const label = isDirect
-            ? directOfferCtaLabel(offer, 'nl-NL')
-            : searchOfferCtaLabel(offer, 'nl-NL');
-          const quickProductLabel = isDirect
-            ? productLabelMetaForOffer({
-                ...offer,
-                package_class: offer.package_class || (/onderhoudsset|wartungsset/i.test(String(label)) ? 'SERVICE_KIT' : undefined)
-              }, 'nl-NL')
-            : null;
-          const directPeerCount = isDirect ? primaryOffers.filter((other) => {
-            if (!other || other === offer) return false;
-            const otherProv = String(other.provider || 'amazon').toLowerCase();
-            const otherMkt = other.marketplace || (otherProv === 'ebay' ? 'ebay.nl' : (otherProv === 'bol' ? 'bol.com' : 'amazon.nl'));
-            const otherDirect = otherProv === 'ebay' ? (other.is_direct !== false && other.offer_type !== 'SEARCH_LINK') : (otherProv === 'bol' ? (other.is_direct !== false && other.offer_type !== 'SEARCH_LINK') : Boolean(other.is_verified || other.match_type === 'MANUAL_ASIN'));
-            return otherDirect && otherProv === providerId && otherMkt === market;
-          }).length : 0;
-          const quickVariant = isDirect && directPeerCount > 0
-            ? (offer.brand || offer.seller_name || offer.manufacturer || `Aanbieding ${offerPosition}`)
-            : '';
-          const attributedUrl = withAffiliateAttribution(offer.url, { provider: providerId, marketplace: market, pageType: 'part_detail', partNumber: resolved.part_number, model: trackedModelContext || undefined, placement: 'quick_buy', linkType: isDirect ? 'DIRECT_OFFER' : 'SEARCH_FALLBACK' });
-          const quickAnchor = `<a href="${attributedUrl}" target="_blank" rel="sponsored nofollow noopener"
-            data-part-number="${resolved.part_number}" data-provider="${providerId}" data-marketplace="${market}" data-offer-type="${kind}" data-offer-position="${offerPosition}" data-offer-id="${trackedOfferId(offer)}" data-placement="primary" data-product-class="${trackedProductClass(offer) || ''}" data-page-type="part_detail"
-            class="flex items-center justify-center gap-1.5 min-h-[44px] w-full sm:w-auto px-4 py-2.5 rounded-lg text-sm font-bold ${isDirect ? 'bg-orange-600 hover:bg-orange-500 text-white' : 'bg-gray-800 hover:bg-gray-700 text-white'}"
-            onclick="window.handleAffiliateClick?.(this,event,{provider:'${providerId}',marketplace:'${market}',part_number:'${resolved.part_number}',offer_type:'${kind}',link_type:'${isDirect ? 'DIRECT_OFFER' : 'SEARCH_FALLBACK'}',offer_position:${offerPosition},is_genuine_oem:${Boolean(offer.is_genuine_oem)},package_class:'${offer.package_class || 'SINGLE_UNIT'}',asin_if_known:'${offer.asin || ''}',offer_id:${quoteJsValue(trackedOfferId(offer))},product_class:${quoteJsValue(trackedProductClass(offer))},page_type:'part_detail',model:${trackedModelJs},product_verified:${isDirect},placement:'part_detail_quick_buy',section_context:'quick_buy',page_path:window.location.pathname});">
-            ${marketplaceCtaBadge(label, market)}${label}${quickVariant ? ` <span class="text-3xs font-normal opacity-80" data-offer-variant="true">· ${escapeHtml(quickVariant)}</span>` : ''} ↗</a>`;
-          return quickProductLabel
-            ? `<span class="inline-flex flex-col items-stretch sm:items-start gap-0.5 w-full sm:w-auto" data-offer-wrap="true"><span class="inline-flex items-center px-1.5 py-0.5 rounded border text-3xs font-bold whitespace-nowrap ${quickProductLabel.cssClass}" data-product-label="${quickProductLabel.label}" data-product-label-code="${quickProductLabel.code}">${quickProductLabel.label}</span>${quickAnchor}</span>`
-            : quickAnchor;
-        }).join('')}
+      <div class="flex flex-col gap-2" data-part-detail-compact-buy="true">
+        ${renderMultiMarketplaceButtonsHtml(rawOffers, {
+          locale: 'nl-NL',
+          partNumber: resolved.part_number,
+          sectionContext: 'quick_buy',
+          modelContext: trackedModelContext || undefined,
+          modelSlug: trackedModelContext ? undefined : undefined,
+          pageType: 'part_detail',
+          trackingMode: 'handleAffiliateClick',
+          compact: true,
+          align: 'start'
+        })}
       </div>
-      ${alternativeBuyOptionsHtml}
       <p class="text-2xs text-gray-400 mt-2">Affiliatelinks. Controleer de uitvoering en compatibiliteit vóór bestellen.</p>
     </nav>` : ''}
     <section class="rounded-xl border border-gray-800 bg-gray-900/60 p-3 space-y-1" data-parts-list-actions="true">
@@ -755,7 +724,7 @@ ${supersessionHtml}
                   href="${withAffiliateAttribution(offer.url, { provider: providerId, marketplace, pageType: 'part_detail', partNumber: resolved.part_number, model: trackedModelContext || undefined, placement, linkType: 'DIRECT_OFFER' })}"
                   target="_blank"
                   rel="sponsored nofollow noopener"
-                  class="w-full sm:w-auto min-h-[44px] inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-orange-600 hover:bg-orange-500 text-white font-bold text-xs shadow-sm hover:shadow transition flex-shrink-0 focus:outline-none focus:ring-2 focus:ring-orange-500 focus:ring-offset-2 focus:ring-offset-gray-950"
+                  class="w-full sm:w-auto min-h-[44px] inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-gray-800 hover:bg-gray-700 text-gray-100 border border-gray-700 font-bold text-xs shadow-sm hover:shadow transition flex-shrink-0 focus:outline-none focus:ring-2 focus:ring-orange-500 focus:ring-offset-2 focus:ring-offset-gray-950"
                   aria-label="${ariaLabel}"
                   data-affiliate-endpoint="/api/affiliate/out?${redirectParams.toString()}"
                   data-tracking-url="/api/affiliate/track"

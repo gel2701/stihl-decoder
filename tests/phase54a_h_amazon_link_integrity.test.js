@@ -122,11 +122,11 @@ assert.strictEqual(verifiedOffer.asin, 'B07TEST123');
 assert.strictEqual(verifiedOffer.is_verified, true);
 assert.strictEqual(verifiedOffer.verification_status, VERIFICATION_STATUSES.VERIFIED_EXACT_MATCH);
 assert.strictEqual(verifiedOffer.verified_at, '2026-10-15T12:00:00Z');
-assert.strictEqual(verifiedOffer.label, 'Bekijk op Amazon');
+assert.strictEqual(verifiedOffer.label, 'Koop bij Amazon');
 assert.strictEqual(verifiedOffer.badge_label, 'Geverifieerd product');
 assert(verifiedOffer.url.includes('/dp/B07TEST123'));
 assert(verifiedOffer.description.includes('specifieke Amazon-productpagina gecontroleerd'));
-assert(verifiedOffer.cta_aria_label.includes('Bekijk op Amazon'));
+assert(verifiedOffer.cta_aria_label.includes('Koop bij Amazon'));
 assert(!verifiedOffer.cta_aria_label.includes('geverifieerd'));
 
 console.log('  ✅ Test 3 Passed: Verified override produces authentic product link and honest claims.\n');

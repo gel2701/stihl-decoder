@@ -444,7 +444,8 @@ export function renderMaintenancePartsSection({
   variantUnconfirmed = false,
   headingLevel = 'h3',
   mode = 'model_page',
-  maxItems = MAX_ITEMS
+  maxItems = MAX_ITEMS,
+  buyDedupeRegistry = null
 } = {}) {
   const modelSlug = String(slug || model?.slug || '').toLowerCase();
   const modelData = getMaintenanceCommerceModel(modelSlug);
@@ -491,7 +492,9 @@ export function renderMaintenancePartsSection({
                   modelContext: modelName,
                   modelSlug,
                   compact: true,
-                  placement: isPassport ? 'passport_maintenance' : 'maintenance_parts'
+                  placement: isPassport ? 'passport_maintenance' : 'maintenance_parts',
+                  dedupeRegistry: buyDedupeRegistry,
+                  dedupeKey: pn
                 }
               )
             : '';

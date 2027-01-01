@@ -93,7 +93,7 @@ test('Phase 128 — 4. Marketplace labels can name the domain and marketplace bu
     search_offers: []
   }, { partNumber: '11231200605', pageType: 'part_detail', locale: 'nl-NL' });
 
-  assert.ok(html.includes('Bekijk op Amazon'), 'Neutral direct CTA is rendered');
+  assert.ok(html.includes('Koop bij Amazon') || html.includes('Bekijk koopopties'), 'Uniform direct CTA is rendered');
   assert.ok(html.includes('data-product-label="Origineel STIHL"'), 'OEM classification stays visible as a separate product label');
   assert.ok(html.includes('data-cta-marketplace="amazon.nl"'), 'Marketplace domain is visible in the button');
   const href = html.match(/href="([^"]+)"/)?.[1]?.replace(/&amp;/g, '&');

@@ -74,7 +74,7 @@ test('UX-2B.1 three non-canonical part pages expose the ACTIVE Bol offer with un
 
     const html = renderPartDetailPageHtml(partNumber, database, BASE);
     assert.ok(html.includes('data-noncanonical-active-offers="true"'), `${partNumber} needs the active offer section`);
-    assert.ok(html.includes('Bekijk op Bol.com'), `${partNumber} needs the uniform Bol CTA`);
+    assert.ok(html.includes('Koop bij Bol'), `${partNumber} needs the uniform Bol CTA`);
     assert.ok(html.includes('data-provider="bol"'));
     assert.ok(html.includes(`data-noncanonical-offer="${bolProductId}"`));
     assert.ok(html.includes('partner.bol.com/click/click'));
@@ -84,7 +84,7 @@ test('UX-2B.1 three non-canonical part pages expose the ACTIVE Bol offer with un
     assert.ok(html.includes('rel="sponsored nofollow noopener"'));
     assert.ok(html.includes('handleAffiliateClick'));
     assert.ok(html.includes('noindex, follow'), 'non-canonical route must remain noindex, follow');
-    assert.ok(!html.includes('Koop bij Bol'), 'legacy Bol label must not return');
+    assert.ok(html.includes('Koop bij Bol'), 'uniform compact Bol CTA must be present');
     assert.ok(!html.includes('Op voorraad'), 'must not claim stock');
     assert.ok(!html.includes('€'), 'must not fabricate a price');
   }
@@ -95,11 +95,10 @@ test('UX-2B.2 searching a non-canonical part number shows the active offer route
     const html = renderPartsDiscoveryPageHtml(partNumber, database, BASE);
     assert.ok(html.includes('data-search-noncanonical-offers="1"'), `${partNumber} search result needs the offer card`);
     assert.ok(html.includes(`data-search-noncanonical-offer="${bolProductId}"`));
-    assert.ok(html.includes('Bekijk op Bol.com'));
+    assert.ok(html.includes('Koop bij Bol'));
     assert.ok(html.includes(`href="/onderdeelnummer/${partNumber}/"`));
     assert.ok(html.includes('partner.bol.com/click/click'));
     assert.ok(html.includes('s=1573864'));
-    assert.ok(!html.includes('Koop bij Bol'));
   }
   const formatted = renderPartsDiscoveryPageHtml('1127 120 1610', database, BASE);
   assert.ok(formatted.includes('data-search-noncanonical-offers="1"'));
@@ -117,12 +116,11 @@ test('UX-2B.3 model pages place only the part-numberless model offer for the lis
       assert.ok(section.includes(`data-nl-model-bol-offer="${bolProductId}"`));
       assert.ok(section.includes(`data-model-offer-type="${productType}"`));
       assert.ok(section.includes('data-model-offer-oem-linked="false"'));
-      assert.ok(section.includes('Bekijk op Bol.com'));
+      assert.ok(section.includes('Koop bij Bol'));
       assert.ok(section.includes('partner.bol.com/click/click'));
       assert.ok(section.includes('s=1573864'));
       assert.ok(section.includes('data-product-label="Aftermarket"'));
       assert.ok(section.includes('Modelaanbieding'));
-      assert.ok(!section.includes('Koop bij Bol'));
       assert.ok(!/Gegarandeerd passend/i.test(html), 'must not make a guaranteed-fit claim');
       const otherId = modelPlacements.find((p) => p.bolProductId !== bolProductId).bolProductId;
       assert.ok(!section.includes(otherId), `${modelName} must not show the other model offer`);
