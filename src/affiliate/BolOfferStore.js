@@ -73,9 +73,12 @@ export function loadBolOfferStore(storePath = getBolOfferStorePath()) {
             const existingIdx = existingIndexByKey.get(key);
             const existing = store.offers[existingIdx];
             if (
-              existing?.status === 'REJECTED'
-              && existing?.rejection_reason === 'BOL_NL_NOT_ORDERABLE'
-              && seedOffer.status === 'UNAVAILABLE'
+              (existing?.status === 'REJECTED'
+                && existing?.rejection_reason === 'BOL_NL_NOT_ORDERABLE'
+                && seedOffer.status === 'UNAVAILABLE')
+              || (existing?.status === 'ACTIVE'
+                && seedOffer.status === 'NEEDS_EVIDENCE'
+                && seedOffer.shipping_evidence_stale === true)
             ) {
               store.offers[existingIdx] = seedOffer;
             }
@@ -135,8 +138,9 @@ export function mergeBolOffersIntoStore(baseStore, incomingOffers = [], nowIso =
     if (indexByKey.has(key)) {
       const idx = indexByKey.get(key);
       const existing = store.offers[idx];
-      // Never downgrade an existing valid ACTIVE offer to NEEDS_EVIDENCE
-      if (existing.status === 'ACTIVE' && incoming.status === 'NEEDS_EVIDENCE') {
+      // Never downgrade an existing valid ACTIVE offer to NEEDS_EVIDENCE,
+      // unless its shipping evidence was explicitly flagged as stale/expired.
+      if (existing.status === 'ACTIVE' && incoming.status === 'NEEDS_EVIDENCE' && incoming.shipping_evidence_stale !== true) {
         deduplicated += 1;
         continue;
       }
