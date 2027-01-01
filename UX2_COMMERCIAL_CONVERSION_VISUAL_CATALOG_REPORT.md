@@ -156,6 +156,7 @@ Bewijs: `output/ux2/conversion_metrics.json` (script `scripts/ux2_conversion_met
 
 ### Koopbare inventaris (productie 17:33Z)
 
+- Let op: snapshot van 17:33Z, vóór de latere Bol-merges #606/#607 (Bol.com ACTIVE liep daarna op van 45 naar 51 en 57).
 - 9.138 unieke onderdelen / 25.082 ACTIVE aanbiedingen.
 - NL 7.801 / DE 6.089 / beide 4.752 / NL-only 3.049 / DE-only 1.337.
 - Amazon 8.380 ACTIVE aanbiedingen (NL 8.039, DE 4.498; deels overlappend), eBay 16.657 (NL 13.755, DE 6.137), Bol.com 45 (NL-only).
@@ -163,10 +164,18 @@ Bewijs: `output/ux2/conversion_metrics.json` (script `scripts/ux2_conversion_met
 
 ## 6. Release en productievalidatie
 
-- **PR:** nog te vullen na openen (branch `freebuff/ux2-conversion-catalog`).
-- **CI:** nog te vullen (verwacht 10/10: quality-gate, 6× node-contract-shard, node-contract-tests, trust-audit, browser-e2e).
-- **Productievalidatie:** nog te vullen na merge/Render-deploy (cloudbrowser NL/DE desktop + mobiel, screenshots `output/ux2/screenshots/`, 0 page errors, 0 affiliate-links geopend).
-- **Afstemming:** `docs/AGENT_COORDINATION.md` UX-2-rij bijgewerkt; geen Codex Review; geen wijzigingen aan bestaande registers/queues. Open PR's van andere agents worden vóór merge gecontroleerd; bij nieuwe `main`-commits wordt eerst schoon gemerged.
+- **Branch en PR:** `freebuff/ux2-conversion-catalog`, PR **#608** (squash-merge `dbbeb96f653227f8d3b6f540d31315cf60d4faf5`). Tussentijds schoon gemerged met `main` (`211e7838` Bol Phase 5 en `35fa42ed` Bol parallelle acquisitie #607); geen conflicten, geen Codex Review, geen wijzigingen aan bestaande registers/queues. eBays API is niet gebruikt.
+- **CI:** eerste run faalde op `node-contract-shard (6/6)` in `tests/phase54a_h_amazon_link_integrity.test.js` (disclaimer-zin begon met kleine letter door nieuwe zoek-only intro). Fix `e70b0ef1` behield de bestaande zin `Beschikbaarheid en exacte productmatch zijn niet vooraf bevestigd`; daarna finale run `53179686803` **10/10 groen** (`quality-gate`, 6× `node-contract-shard`, `node-contract-tests`, `trust-audit`, `browser-e2e`). Lokaal na fix: `phase54a`, `phase56b` (Test 8–10), `bol_affiliate_integration` en `ux2_conversion_catalog` (9/9) groen; `npm run test:gate` groen.
+- **Productie:** `/api/version` commit `dbbeb96f`, branch `main`, environment `production`, database connected/persistent, schema 4; eerste live waarneming `2027-01-01T18:38:49.763Z`, hercontrole `2027-01-01T18:43:30.267Z` (zelfde commit).
+- **Visuele productievalidatie (cloudbrowser Playwright, desktop 1366 + mobiel 390):** 16 paginabezoeken, **0 page errors**, **0 horizontale overflow**, **0 affiliate-links geopend**, telemetrie/analytics geblokkeerd met 204. Bewijs: `output/ux2/production_validation.json` en screenshots `output/ux2/screenshots/post-ux2-*.png` (plus `pre-ux2-*.png` als voor-opname).
+  - NL `/onderdeelnummer/00003503502/`: uniforme labels `Bekijk op Amazon` / `Bekijk op eBay` / `Bekijk op Bol.com`, `Bol.com-ID` en `Directe Link (Bol.com)` zichtbaar, geen legacy `Koop bij Bol`/`Bol-ID`; mobiel sticky `Bekijk koopopties (17)` + `Modellen`; 64 model→diagramlinks; desktop 1366 en mobiel 390 zonder overflow.
+  - NL `/kettingzagen/ms-192/onderdelen/?variant=c_e`: vinder toont 13 relevante typen voor deze benzine-uitvoering (15 gedefinieerd in code; batterij/oplader verborgen), na klik paneel `Bougie` met 1 onderdeel, klikbare onderdeelnaam `/onderdeelnummer/00004007011/` en 5 gekloonde kooplinks met uniforme labels; diagramviewer toont node-label `Kettingwieldeksel` en 169 gekloonde kooplinks.
+  - NL `/onderdelen/?q=MS%20192%20luchtfilter`: 2 resultaten; zichtbaar `1 model: MS 192` en `Geschikt voor: MS 192`; uniforme koopknoppen.
+  - DE `/de/ersatzteil/11480074101/` (zoek-only): `#kaufoptionen`, `#kompatible-modelle`, mobiel sticky `Kaufoptionen ansehen (2)`, eerlijke zoekknoppen `Teil bei Amazon suchen`/`Teil bei eBay suchen`.
+  - DE `/de/ersatzteil/00003503502/` (directe aanbiedingen): `Bei Amazon ansehen` / `Bei eBay ansehen`, `#kaufoptionen`, mobiel sticky `Kaufoptionen ansehen (13)`, geen legacy Bol-labels.
+  - DE `/de/kettingzagen/ms-192/ersatzteile/`: 52 kooplinks, uniforme DE-labels `Bei Amazon ansehen`/`Bei eBay ansehen` naast zoekknoppen; 5 vindertypen; geen overflow.
+- **Koopbare inventaris:** de KPI-snapshot in §5 is gemeten om 17:33Z (9.138 uniek / 25.082 ACTIVE; Bol.com 45). Na die snapshot verhoogden de parallelle Bol-PR's #606 en #607 Bol.com ACTIVE naar 51 en daarna 57; de UX-2-metingen zijn daarom expliciet op de 17:33Z-snapshot gebaseerd en niet opnieuw geclaimd.
+- **Afstemming:** `docs/AGENT_COORDINATION.md` UX-2-rij bijgewerkt naar MERGED & DEPLOYED; releaselog `docs/RELEASE_MERGE_PROTOCOL.md` bijgewerkt. Parallelle Bol-acquisitie #607 leverde via `output/bol/ux2_bol_handoff.json` drie UX-2-handoffpunten op (o.a. onderdeel `11271201610` met Bol-offer maar nog `noindex`-fallback zonder koopknop, en modelaanbiedingen zonder bewezen OEM-identiteit voor BR 500/550/600); deze zijn niet meer in deze release meegenomen en staan als volgende actie hieronder.
 
 ### Resterende knelpunten en volgende acties
 
@@ -175,3 +184,5 @@ Bewijs: `output/ux2/conversion_metrics.json` (script `scripts/ux2_conversion_met
 3. **100 nieuwe Clarity-sessies:** nog niet gehaald (maximaal 9 GA4-sessies op 1 januari); blijf concrete dead clicks/quickbacks monitoren en vraag bij volgende analyse een element-heatmap/selector-export voor homepage, startgids en paspoort.
 4. **Koopoptie- en affiliate-instrumentatie:** `buy_options_view` is in GA4 niet waargenomen en niet als teller in de monitoraggregatie opgenomen; voeg een geaggregeerde teller toe en blijf first-party klikken scheiden van bevestigde verkopen (`confirmed_commissions` blijft `UNKNOWN_NO_REPORT`).
 5. **Acquisitie:** werk de 15 onderdeel-, 11 model- en 3 zoektargets uit `output/ux2/gsc_acquisition_handoff.json` af via bestaande Two-Gate/ACTIVE-flow; geen eBay API-quotum verbruikt in UX-2.
+6. **Parallelle Bol-handoff (#607):** behandel de 3 punten uit `output/bol/ux2_bol_handoff.json` in een follow-up: (A) geef `11271201610` met actieve Bol-offer een zichtbare kooproute zonder de indexatieregels te doorbreken; (B) plaats modelaanbiedingen zonder bewezen OEM-identiteit (`BR 500/550/600` en punt C) op de betreffende NL-modelpagina's zonder verzonnen OEM-koppeling.
+7. **Klein UI-detail:** vinderpaneel toont bij één treffer `1 onderdelen` in plaats van `1 onderdeel`; meenemen in een volgende UI-pass.
