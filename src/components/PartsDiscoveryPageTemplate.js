@@ -167,6 +167,48 @@ export function renderPartsDiscoveryPageHtml(query = '', database = {}, baseUrl 
     }
   }
 
+  let nonCanonicalActiveOffers = [];
+  if (isPartNumberQuery && !exactMatchResult && normPartNo) {
+    try {
+      const fallbackMulti = getPartAffiliateOffers(normPartNo, '', { market: 'NL' });
+      nonCanonicalActiveOffers = (fallbackMulti?.direct_offers || []).filter((offer) => offer && offer.url);
+    } catch {
+      nonCanonicalActiveOffers = [];
+    }
+  }
+  const nonCanonicalOfferSectionHtml = nonCanonicalActiveOffers.length > 0 ? `
+      <div class="bg-gray-900/80 border border-orange-500/30 rounded-2xl p-5 space-y-3" data-search-noncanonical-offers="${nonCanonicalActiveOffers.length}">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h2 class="text-base font-bold text-white">Actieve aanbieding voor ${escapePartsHtml(PartNormalizer.formatPartNumber(normPartNo))}</h2>
+          <span class="text-2xs font-mono text-orange-300 bg-orange-500/10 border border-orange-500/30 rounded px-2 py-0.5">Niet in canonieke catalogus</span>
+        </div>
+        <p class="text-xs text-gray-300 leading-relaxed">Dit nummer staat niet in de canonieke STIHL-catalogus, maar er is een gecontroleerde aanbieding voor dit exacte onderdeelnummer. Controleer verpakking en onderdeelnummer vóór aankoop.</p>
+        ${nonCanonicalActiveOffers.map((offer) => {
+          const offerTitle = offer.raw_product_title || offer.title || offer.display_title_nl || '';
+          const providerName = offer.provider === 'bol' ? 'Bol.com' : (offer.provider === 'ebay' ? 'eBay' : 'Amazon');
+          const buttonsHtml = renderMultiMarketplaceButtonsHtml(
+            { direct_offers: [offer], search_offers: [] },
+            {
+              locale: 'nl-NL',
+              partNumber: normPartNo,
+              pageType: 'search',
+              trackingMode: 'handleAffiliateClick',
+              placementMode: 'listing',
+              compact: false,
+              align: 'start'
+            }
+          );
+          return `<div class="bg-gray-950/75 border border-gray-800 rounded-xl p-3 space-y-2 text-left" data-search-noncanonical-offer="${escapePartsHtml(offer.bol_product_id || offer.asin || offer.item_id || providerName)}">
+            <div class="flex flex-wrap items-center gap-1.5 text-2xs text-gray-400 font-mono">
+              <span>${escapePartsHtml(providerName)}</span>${offer.brand ? `<span>• ${escapePartsHtml(offer.brand)}</span>` : ''}
+            </div>
+            ${offerTitle ? `<p class="text-xs font-semibold text-gray-100 leading-snug">${escapePartsHtml(offerTitle)}</p>` : ''}
+            ${buttonsHtml}
+            <a href="/onderdeelnummer/${escapePartsHtml(normPartNo)}/" class="inline-flex items-center text-2xs font-bold text-orange-300 hover:text-orange-200 underline min-h-[36px]" data-search-noncanonical-detail="true">Bekijk onderdeelpagina →</a>
+          </div>`;
+        }).join('')}
+      </div>` : '';
+
   const pageTitle = searched
     ? `STIHL Onderdelen Zoeken: "${escapePartsHtml(rawQuery)}" | STIHLDecoder`
     : `STIHL Onderdelen Zoeken & Tekeningposities Catalogus | STIHLDecoder`;
@@ -485,6 +527,8 @@ export function renderPartsDiscoveryPageHtml(query = '', database = {}, baseUrl 
         </div>
       </div>
       ` : '')}
+
+      ${nonCanonicalOfferSectionHtml}
 
       ${modelMatches.length > 0 ? `
       <!-- Model Matches Section -->

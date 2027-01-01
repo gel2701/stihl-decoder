@@ -27,7 +27,8 @@ import { isPartIndexable, getIndexablePartEntry } from '../seo/PartIndexationReg
 import { isPartIndexationPilotEnabled, getPartIndexationPilotEntry } from '../seo/PartIndexationPilot.js';
 import { renderDiagramAvailabilityNoticeHtml } from './DiagramAvailabilityNotice.js';
 import { getVerifiedIndexedPart } from '../parts/VerifiedPartNumberIndex.js';
-import { consolidateOffersForDisplay } from '../search/IntelligentPartsSearchEngine.js';
+import { consolidateOffersForDisplay, getPartAffiliateOffers } from '../search/IntelligentPartsSearchEngine.js';
+import { renderMultiMarketplaceButtonsHtml } from './MarketplaceButtons.js';
 import { getPartOriginBadge } from '../RepairSymptomIntelligence.js';
 import { directOfferCtaLabel, productLabelForOffer, productLabelMetaForOffer, searchOfferCtaLabel } from '../affiliate/OfferCtaCopy.js';
 import { renderPartsListButtonsHtml, PARTS_CONTROLS_SCRIPT_HTML } from '../parts/PartsListButtons.js';
@@ -117,6 +118,49 @@ export function renderPartDetailPageHtml(rawPartNumberOrResolved, database = nul
   const breadcrumbsHtml = renderBreadcrumbsHtml(breadcrumbs);
 
   if (!resolved || (!resolved.part_name && resolved.fitment_count === 0)) {
+    const fallbackPartNumber = PartNormalizer.normalizePartNumber(rawPartNumber) || String(rawPartNumber || '').replace(/[^0-9]/g, '');
+    let activeFallbackOffers = [];
+    if (fallbackPartNumber.length === 11) {
+      try {
+        const fallbackMulti = getPartAffiliateOffers(fallbackPartNumber, '', { market: 'NL' });
+        activeFallbackOffers = (fallbackMulti?.direct_offers || []).filter((offer) => offer && offer.url);
+      } catch {
+        activeFallbackOffers = [];
+      }
+    }
+    const activeFallbackOffersHtml = activeFallbackOffers.length > 0 ? `
+    <section class="bg-gray-900 border border-orange-500/30 rounded-2xl p-5 space-y-4 text-left max-w-xl mx-auto" data-noncanonical-active-offers="true" data-offer-count="${activeFallbackOffers.length}">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <h2 class="text-base font-bold text-white">Beschikbare aanbieding voor dit onderdeelnummer</h2>
+        <span class="inline-flex items-center px-2 py-0.5 rounded border text-3xs font-bold bg-sky-500/15 text-sky-300 border-sky-500/35">Actieve aanbieding</span>
+      </div>
+      <p class="text-2xs text-gray-400 leading-relaxed">
+        Dit nummer staat niet in de canonieke catalogus, maar er is een gecontroleerde aanbieding die aan het exacte onderdeelnummer is gekoppeld. Controleer het onderdeelnummer op de verpakking en het typeplaatje van uw machine.
+      </p>
+      ${activeFallbackOffers.map((offer) => {
+        const offerTitle = offer.raw_product_title || offer.title || offer.display_title_nl || '';
+        const providerName = offer.provider === 'bol' ? 'Bol.com' : (offer.provider === 'ebay' ? 'eBay' : 'Amazon');
+        const buttonsHtml = renderMultiMarketplaceButtonsHtml(
+          { direct_offers: [offer], search_offers: [] },
+          {
+            locale: 'nl-NL',
+            partNumber: fallbackPartNumber,
+            pageType: 'part_detail',
+            trackingMode: 'handleAffiliateClick',
+            compact: false,
+            align: 'start'
+          }
+        );
+        return `<div class="bg-gray-950/75 border border-gray-800 rounded-xl p-3 space-y-2" data-noncanonical-offer="${escapeHtml(offer.bol_product_id || offer.asin || offer.item_id || providerName)}">
+          <div class="flex flex-wrap items-center gap-1.5 text-2xs text-gray-400 font-mono">
+            <span>${escapeHtml(providerName)}</span>${offer.brand ? `<span>• ${escapeHtml(offer.brand)}</span>` : ''}
+          </div>
+          ${offerTitle ? `<p class="text-xs text-gray-200 font-semibold leading-snug">${escapeHtml(offerTitle)}</p>` : ''}
+          ${buttonsHtml}
+        </div>`;
+      }).join('')}
+      <p class="text-2xs text-gray-500">Actieve aanbieding uit de bestaande affiliate-registers; prijs, voorraad en levering staan op de webwinkelpagina.</p>
+    </section>` : '';
     const missingPartJsonLd = {
       '@context': 'https://schema.org',
       '@type': 'BreadcrumbList',
@@ -159,12 +203,16 @@ export function renderPartDetailPageHtml(rawPartNumberOrResolved, database = nul
       <p class="text-xs text-gray-400 leading-relaxed">
         Dit specifieke onderdeelnummer is momenteel niet opgenomen in de canonieke onderdelendatabase of vereist controle van de serieprefix.
       </p>
-      <div class="pt-4">
+      <div class="pt-4 flex flex-wrap justify-center gap-2">
         <a href="/#decoder" class="px-5 py-2.5 bg-orange-600 hover:bg-orange-500 text-white font-bold text-xs rounded-xl transition inline-block">
           Zoek via Decoder →
         </a>
+        ${fallbackPartNumber.length === 11 ? `<a href="/onderdelen/?q=${encodeURIComponent(fallbackPartNumber)}" data-noncanonical-search-link="true" class="px-5 py-2.5 bg-gray-950 border border-gray-800 hover:border-orange-500/50 text-gray-200 font-bold text-xs rounded-xl transition inline-block">
+          Zoek in onderdelenzoeker →
+        </a>` : ''}
       </div>
     </div>
+    ${activeFallbackOffersHtml}
     </main>
   ${PARTS_CONTROLS_SCRIPT_HTML}
 </body>
