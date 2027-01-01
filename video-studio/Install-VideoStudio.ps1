@@ -218,7 +218,29 @@ Write-Step '5/8 Piper met Nederlandse, Duitse en Engelse stemmen installeren'
 if (-not $SkipPiper) {
   try {
     $piperRoot = Join-Path $toolsDir 'piper'
-    $piperExe = Find-FirstFile $piperRoot @('piper.exe')
+    $piperExe = Find-FirstFile (Join-Path $toolsDir 'piper-venv') @('piper.exe')
+    if (-not $piperExe) {
+      # De C++-build 1.2.0 faalt op stemmen met diftong-fonemen (NL/DE).
+      # Gebruik daarom piper-tts 1.9.3 via een lokale Python-venv als Python beschikbaar is.
+      $python = Get-Command python -ErrorAction SilentlyContinue
+      if ($python) {
+        $venvDir = Join-Path $toolsDir 'piper-venv'
+        Write-Host 'Piper (piper-tts) installeren in een lokale venv...'
+        try {
+          Ensure-Dir $venvDir
+          & python -m venv $venvDir
+          $venvPython = Join-Path $venvDir 'Scripts\python.exe'
+          if (Test-Path $venvPython) {
+            & $venvPython -m pip install --quiet --disable-pip-version-check 'piper-tts==1.9.3'
+            if ($LASTEXITCODE -eq 0) {
+              $candidate = Join-Path $venvDir 'Scripts\piper.exe'
+              if (Test-Path $candidate) { $piperExe = $candidate }
+            }
+          }
+        } catch { Write-Warning "Piper via Python installeren mislukt: $($_.Exception.Message)" }
+      }
+    }
+    if (-not $piperExe) { $piperExe = Find-FirstFile $piperRoot @('piper.exe') }
     if (-not $piperExe) {
       $zip = Join-Path $toolsDir 'piper_windows_amd64.zip'
       Download-File 'https://github.com/rhasspy/piper/releases/download/2023.11.14-2/piper_windows_amd64.zip' $zip

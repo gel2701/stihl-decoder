@@ -14,11 +14,11 @@ Zware videobewerking gebeurt lokaal met FFmpeg. De productiewebserver van STIHLD
    powershell -ExecutionPolicy Bypass -File video-studio\Install-VideoStudio.ps1
    ```
    Het script doet het volgende:
-   - controleert Node.js en draait `npm ci`;
+   - controleert Node.js en draait `npm ci` (valt terug op `npm ci --ignore-scripts` als native modules zoals `better-sqlite3` niet kunnen bouwen; Video Studio gebruikt die niet);
    - installeert **FFmpeg/FFprobe** (via `winget install Gyan.FFmpeg`, of anders via de officiële gyan.dev-zip) en controleert welke hardware-encoders (NVENC/QSV/AMF) beschikbaar zijn;
    - warmt de **OCR-taalbestanden** (`eng`, `nld`, `deu`) op;
    - downloadt **Whisper** b5907 voor Windows (`whisper-cli.exe`) en het model `ggml-small.bin`;
-   - downloadt **Piper** voor Windows en drie lokale stemmen: Nederlands (`nl_NL-pim-medium`), Duits (`de_DE-thorsten-medium`) en Engels (`en_US-lessac-medium`);
+   - installeert **Piper** (`piper-tts 1.9.3` in een lokale Python-venv als Python beschikbaar is, anders de losse Windows-build) en drie lokale stemmen: Nederlands (`nl_NL-pim-medium`), Duits (`de_DE-thorsten-medium`) en Engels (`en_US-lessac-medium`); de losse C++-build 1.2.0 faalt op de NL/DE-stemmen;
    - detecteert de ingebouwde **Windows-stemmen (SAPI)** als extra lokale TTS-optie;
    - schrijft de gevonden paden naar `settings.json`;
    - maakt een snelkoppeling op het **bureaublad** en in het **startmenu** met het STIHLDecoder-logo (`favicon.ico`).
@@ -174,7 +174,7 @@ Externe diensten zijn optioneel. Zonder sleutels werkt de studio volledig lokaal
 | --- | --- |
 | "FFmpeg niet gevonden" | Installeer FFmpeg/FFprobe en zet ze in `PATH`, of stel het pad in via Instellingen of `FFMPEG_PATH` / `FFPROBE_PATH`. |
 | "Transcriptie: LOCAL_MODEL_UNAVAILABLE" | Stel `whisperBinary` en `whisperModel` in (of laat `Install-VideoStudio.ps1` opnieuw draaien) of kies een externe transcriptieprovider. De rest van de workflow werkt zonder transcriptie. |
-| Voice-over (Piper) werkt niet | Controleer onder **Instellingen** het pad naar `piper` en de stemmen (`piperBinary`, `piperVoices`) of kies `windows-sapi` als de Windows-stemmen beschikbaar zijn. |
+| Voice-over (Piper) werkt niet | Controleer onder **Instellingen** het pad naar `piper` en de stemmen (`piperBinary`, `piperVoices`) of kies `windows-sapi` als de Windows-stemmen beschikbaar zijn. Bij NL/DE-fouten als `"aɪ" is not a single codepoint` is de oude C++-build actief; laat `Install-VideoStudio.ps1` opnieuw draaien zodat `piper-tts` in `tools/piper-venv` wordt gebruikt. |
 | Geen geschikte Windows-stem gevonden | Stel bij Windows **Instellingen → Tijd en taal → Spraak** een NL/DE/EN-stem in, of gebruik Piper. |
 | "Bronbestand vereist" bij een YouTube-link | Lever het videobestand aan (upload of lokaal pad). De opgehaalde metadata blijft behouden. |
 | "Kostenbevestiging vereist" | Vink in de taak of instellingen kostenbevestiging aan, of gebruik de lokale provider (glossary/lokale Whisper). |

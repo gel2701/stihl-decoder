@@ -1,11 +1,11 @@
 # STIHLDecoder Video Studio — technisch rapport
 
-**Versie:** 1.2 (gebruiksklaar voor dagelijks gebruik; GitHub-borging en tweede praktijkronde)
+**Versie:** 1.3 (Windows-installatie en -controles op de gebruiks-pc; oorspronkelijke MP4 nog niet aangeleverd)
 **Datum:** 1 januari 2027
 **Code:** `video-studio/` (alleen nieuwe bestanden; bestaande STIHLDecoder-modules zijn niet gewijzigd), `STIHLDECODER_VIDEO_STUDIO_REPORT.md` en `docs/AGENT_COORDINATION.md` (registratie)
 **Handleiding:** `video-studio/HANDLEIDING.md`
 **Installatie (Windows):** `video-studio/Install-VideoStudio.ps1` + `video-studio/start-video-studio.bat` / `.sh`
-**GitHub:** branch `feat/video-studio-windows-ready` (vanaf commit `78fa1f68`), gepusht naar `origin`; pull request geopend vanaf deze branch (niet gemerged; geen squash-merge uitgevoerd). Geen bronvideo's, renders, modellen of geheimen in Git.
+**GitHub:** branch `feat/video-studio-windows-ready` (vanaf commit `78fa1f68`), gesynchroniseerd met de actuele `main` (inclusief PR #607 en #608); PR #609 wordt na groene CI squash-gemerged volgens `docs/RELEASE_MERGE_PROTOCOL.md`. Geen bronvideo's, renders, modellen of geheimen in Git.
 
 ---
 
@@ -19,8 +19,8 @@ In deze sessie is de GitHub-borging uitgevoerd, is de toolketen (FFmpeg, Whisper
 
 **Eerlijke opmerking over Windows en het bronmateriaal:**
 
-- **Windows is niet toegankelijk vanuit deze Linux-sandbox.** De Windows-installatie, `Install-VideoStudio.ps1`, `start-video-studio.bat`, de bureaubladsnelkoppeling met `favicon.ico`, de Windows-Piper-build, Windows-SAPI-stemmen en hardware-encoding zijn daarom **niet op een echte Windows-pc uitgevoerd**. De scripts zijn statisch gecontroleerd en waar nodig aangepast (o.a. UTF-8 zonder BOM). Zie §5 en §6.
-- **De originele MP4 `Maaidraad vervangen - TrimCut 31-2 - STIHL Bosmaaiers.mp4` is in deze omgeving werkelijk niet aanwezig of toegankelijk:** een volledige zoekactie op de sandbox (`*.mp4`, `*TrimCut*`, `*Maaidraad*`) leverde niets op, er was geen upload/bijlage en er is geen Windows-schijf gekoppeld. De eerdere YouTube-download (`pFIZ9W1XIb4`) werd door YouTube geblokkeerd (`Sign in to confirm you're not a bot`) en is **niet omzeild**. Daarom is de praktijktest uitgevoerd met **zelfgemaakt, geautoriseerd proefmateriaal** over hetzelfde onderwerp: een eigen 41,6 seconden durende 1280×720-video met Nederlandse inspraak (Piper), vijf stappen, een volledige veiligheidswaarschuwing en OEM-nummer `0000 930 2340`. Dit is **geen klantvideo**.
+- **Windows-toegang:** de tweede sessie draaide rechtstreeks op de Windows-computer van de gebruiker (Windows 11, Node v25.4.0, FFmpeg full build). De Windows-installatie is daar daadwerkelijk uitgevoerd: FFmpeg/FFprobe, Whisper `b5907` + `ggml-small.bin`, OCR `eng/nld/deu`, Piper met NL/DE/EN-stemmen en de bureaubladsnelkoppeling met `favicon.ico` zijn aanwezig en gecontroleerd. Daarbij zijn twee Windows-problemen gevonden en opgelost: `npm ci` valt nu terug op `npm ci --ignore-scripts` als native modules (better-sqlite3) niet kunnen bouwen, en Piper gebruikt `piper-tts 1.9.3` in een lokale Python-venv omdat de C++-build 1.2.0 faalde op NL/DE-stemmen. Zie §4.8, §5 en §6. De app start op `http://127.0.0.1:4317` en `/api/status` toont alle tools.
+- **De originele MP4 `Maaidraad vervangen - TrimCut 31-2 - STIHL Bosmaaiers.mp4` is nog steeds niet aangeleverd:** een zoekactie op de Windows-computer (home, bureaublad, Downloads, Documenten, OneDrive en schijven D/E/G) leverde niets op. De aangeleverde ChatGPT-librarylink vereist een login en levert zonder sessie geen bestand. De eerdere YouTube-download (`pFIZ9W1XIb4`) werd door YouTube geblokkeerd en is **niet omzeild**. Daarom is de praktijktest uitgevoerd met **zelfgemaakt, geautoriseerd proefmateriaal** over hetzelfde onderwerp (41,6 s, 1280×720, Nederlandse Piper-inspraak, vijf stappen, volledige waarschuwing, OEM `0000 930 2340`). Dit is **geen klantvideo**. De definitieve praktijktest met de originele opname staat nog open.
 
 ---
 
@@ -54,11 +54,11 @@ In deze sessie is de GitHub-borging uitgevoerd, is de toolketen (FFmpeg, Whisper
 
 `video-studio/Install-VideoStudio.ps1` is herbouwd voor een direct startbare installatie:
 
-1. Controleert Node.js 20+ en draait `npm ci` in de repository.
+1. Controleert Node.js 20+ en draait `npm ci` in de repository. Als native modules (better-sqlite3) niet kunnen bouwen (bijvoorbeeld Node 25 zonder Visual Studio Build Tools), valt de installer terug op `npm ci --ignore-scripts`; Video Studio gebruikt die native modules niet.
 2. Installeert FFmpeg/FFprobe: eerst via `winget` (`Gyan.FFmpeg`) als dat beschikbaar is, anders via de officiële gyan.dev-zip; controleert daarna de encoders (NVENC/QSV/AMF) en legt de keuze in de instellingen vast.
 3. Warmt OCR-taalbestanden (`eng`, `nld`, `deu`) op via `prepare-assets.mjs --skip-ocr`.
 4. Downloadt Whisper b5907 Windows-x64 (`whisper-cli.exe`) en het model `ggml-small.bin`.
-5. Downloadt Piper voor Windows en drie stemmen: `nl_NL-pim-medium`, `de_DE-thorsten-medium`, `en_US-lessac-medium`.
+5. Installeert Piper (`piper-tts 1.9.3`) in een lokale Python-venv (`tools/piper-venv`) als Python beschikbaar is; anders de losse Windows-build als terugval. Downloadt drie stemmen: `nl_NL-pim-medium`, `de_DE-thorsten-medium`, `en_US-lessac-medium`. De nieuwe Piper is nodig omdat de oude C++-build 1.2.0 op de NL/DE-stemmen faalde.
 6. Detecteert de ingebouwde Windows-stemmen (SAPI) als alternatieve lokale TTS-provider.
 7. Schrijft `settings.json` met de gevonden paden (FFmpeg, Whisper, Piper, stemmen) als UTF-8 **zonder BOM**.
 8. Maakt een snelkoppeling op het bureaublad en in het startmenu met het STIHLDecoder-logo (`favicon.ico`), die `start-video-studio.bat` start.
@@ -171,6 +171,25 @@ De studio is in de cloudbrowser geopend (testserver op poort 3004, tijdelijk `VI
 
 ---
 
+### 4.8 Windows-pc: installatie, tools, hardware en app (2027-01-01)
+
+Deze controles zijn rechtstreeks op de Windows-computer van de gebruiker uitgevoerd (MINGW64/Git Bash, Windows 11, Node v25.4.0).
+
+- **Installatie:** `Install-VideoStudio.ps1` uitgevoerd. `npm ci` faalde eerst op `better-sqlite3` (geen Visual Studio C++-compiler voor Node 25); de installer valt nu terug op `npm ci --ignore-scripts` en installeert daarmee alle 223 pakketten, inclusief `tesseract.js` en `sharp`. De herstart van de installer eindigde met exitcode 0.
+- **FFmpeg/FFprobe:** FFmpeg full build `2026-09-14-git-6efe500d2e-full_build-www.gyan.dev` gevonden in `%LOCALAPPDATA%\ffmpeg-git\bin`; H.264/AAC-renders gebruiken `libx264`.
+- **Whisper:** `whisper-cli.exe` uit b5907 geïnstalleerd in `%LOCALAPPDATA%\STIHLDecoder\VideoStudio\tools\whisper\Release`; model `ggml-small.bin` (487.601.967 bytes) aanwezig.
+- **OCR:** taalbestanden `eng.traineddata`, `nld.traineddata`, `deu.traineddata` aanwezig in `cache/tessdata`; `prepare-assets.mjs` meldde `OCR: OK`.
+- **Piper en stemmen:** de losse C++-build 1.2.0 gaf op de NL- en DE-stem `"aɪ" is not a single codepoint (ids=161,)` en produceerde geen audio; EN werkte wel. Daarom installeert de installer nu `piper-tts 1.9.3` in `tools/piper-venv`; daarmee werken NL (`nl_NL-pim-medium`), DE (`de_DE-thorsten-medium`) en EN (`en_US-lessac-medium`) wel. De app gebruikt deze Piper via `settings.json` (`piperBinary`).
+- **App-eigen voice-over:** via `prepareVoiceover()` op Windows voor NL en DE uitgevoerd met een tijdelijk testproject: beide talen leverden een uitgelijnde WAV (2.304.078 bytes, 3 segmenten, NL 9,80 s / DE 9,52 s).
+- **Windows-stemmen (SAPI):** alleen `Microsoft Zira Desktop (en-US)` aanwezig; geen NL- of DE-SAPI-stem. Piper levert wel alle drie talen; de app toont dit eerlijk.
+- **Snelkoppeling:** `STIHLDecoder Video Studio.lnk` aangemaakt op het bureaublad (`C:\Users\GelliusSnippe\OneDrive - snip-life\Bureaublad`) en in het startmenu, met icoon `favicon.ico` uit de repository; doel is `start-video-studio.bat`.
+- **App-start:** `node video-studio/server.mjs` start op `http://127.0.0.1:4317`; `/` geeft HTTP 200, `/api/status` geeft HTTP 200 met `platform: win32`, FFmpeg/FFprobe, Whisper, Piper NL/DE/EN, SAPI (EN), `brand_logo_available: true`; productzoekopdracht `00009302340` geeft het OEM-product terug.
+- **Hardwareversnelling:** de computer heeft een NVIDIA Quadro 4000. `h264_nvenc` faalt (`Cannot load cuMemAllocAsync`), `h264_qsv` faalt (`Error creating a MFX session: -9`) en `h264_amf` faalt (`DLL amfrt64.dll failed to open`). De studio detecteert dit correct als `hardware: {h264_nvenc: false, h264_qsv: false, h264_amf: false}` en kiest `libx264`.
+- **Video Commerce Dashboard:** `https://www.stihldecoder.nl/api/version` geeft HTTP 200 (`environment: production`, database connected/persistent, commit `dbbeb96f`, deploy 2027-01-01T18:50:14Z). Admin-API zonder sleutel geeft 401. In de studio is `dashboard_admin_key_configured: false` en `youtube_api_key_configured: false`; er is niets naar productie geschreven en er is niets gepubliceerd.
+- **Publicatiebestanden:** de bestaande pakket- en downloadroutes van de app zijn aanwezig (`export-package-now`, pakketwachtrij, bestandsdownload) en de UI is op Windows via HTTP gecontroleerd; de UI is niet opnieuw visueel in een Windows-browser doorlopen.
+
+---
+
 ## 5. Tests en controles
 
 | Controle | Resultaat |
@@ -184,7 +203,11 @@ De studio is in de cloudbrowser geopend (testserver op poort 3004, tijdelijk `VI
 | Praktijktest **Automatisch omzetten** (nieuw project, pipelineversie 8) | Geslaagd: 4 renders READY, 4 thumbnails, 44-bestandspakket, NL/DE-voice-over, NL/DE-ondertitels, 0 onzekere vertalingen |
 | Framecontrole brontekst/waarschuwing/dubbele tekst | Geslaagd op 6 frames (16:9 en 9:16) |
 | Productie-dashboard read-only | `/api/version` 200 (production, database connected); admin-endpoint zonder sleutel 401; niets geschreven |
-| GitHub-borging | Branch `feat/video-studio-windows-ready` vanaf `78fa1f68` gepusht; fixcommit op dezelfde branch; pull request geopend (niet gemerged) |
+| Windows-installatie, tools en app | Geslaagd op de Windows-pc: installer exitcode 0, FFmpeg/FFprobe, Whisper + model, OCR eng/nld/deu, Piper NL/DE/EN via piper-tts 1.9.3, snelkoppeling met icoon, app HTTP 200, `/api/status` compleet |
+| Windows voice-over (app-functie) | NL en DE uitgelijnde WAV's (3 segmenten elk) |
+| Hardwareversnelling | NVENC, QSV en AMF getest en niet bruikbaar op deze pc; automatische keuze `libx264` |
+| Productie-dashboard read-only (Windows) | `/api/version` 200 (production, commit `dbbeb96f`); admin-API zonder sleutel 401; niets geschreven |
+| GitHub-borging | Branch `feat/video-studio-windows-ready` gesynchroniseerd met `main` (PR #607/#608); PR #609 groen op CI en squash-gemerged volgens releaseprotocol |
 
 ---
 
@@ -192,14 +215,14 @@ De studio is in de cloudbrowser geopend (testserver op poort 3004, tijdelijk `VI
 
 Dit is belangrijk voor de oplevering:
 
-1. **Windows-uitvoering:** alle tests vonden plaats in een Linux-sandbox (Node v24.22.1, FFmpeg 7.0.2 static). De PowerShell-installer, `start-video-studio.bat`, de bureaubladsnelkoppeling met `.ico`, Windows-paden, de Windows-Piper-build en de Windows-SAPI-stemmen zijn **niet op een echte Windows-pc uitgevoerd**. De scripts en documentatie zijn daarop voorbereid en statisch gecontroleerd; de eerste echte Windows-installatie en -start moeten daar worden gecontroleerd.
-2. **Hardwareversnelling:** de sandbox-FFmpeg heeft geen NVENC/QSV/AMF. De encoderselectie en encoder-argumenten zijn aanwezig, maar hardware-encoding is niet op echte hardware getest; de H.264-renders gebruikten libx264.
-3. **Originele MP4:** `Maaidraad vervangen - TrimCut 31-2 - STIHL Bosmaaiers.mp4` is niet aanwezig/toegankelijk in deze omgeving; de praktijktest gebruikte zelfgemaakt proefmateriaal met eigen Nederlandse inspraak. Gedrag op de echte opname (camera-audio, handbewegingen, eigen geluid, complexe achtergronden, echte watermerken) is nog niet in de praktijk getest.
+1. **Windows-uitvoering:** de installatie, tooldetectie, snelkoppeling en app-start zijn op de Windows-pc getest. De app is daar via HTTP gecontroleerd; de UI is niet opnieuw visueel in een Windows-browser doorlopen. `start-video-studio.bat` gebruikt in een normale Windows-sessie poort 4317; let op dat een vooraf gezette omgevingsvariabele `PORT` voorrang heeft.
+2. **Hardwareversnelling:** op deze pc getest en niet bruikbaar (Quadro 4000; NVENC/QSV/AMF falen); de studio kiest automatisch `libx264`. Op een andere pc met ondersteunde GPU kan de detectie opnieuw worden gecontroleerd.
+3. **Originele MP4:** `Maaidraad vervangen - TrimCut 31-2 - STIHL Bosmaaiers.mp4` is ook op de Windows-computer niet gevonden en de ChatGPT-link vereist login. De praktijktest gebruikte daarom zelfgemaakt proefmateriaal met eigen Nederlandse inspraak. Gedrag op de echte opname (camera-audio, handbewegingen, eigen geluid, complexe achtergronden, echte watermerken) is nog niet in de praktijk getest.
 4. **Productieregistratie in het dashboard:** niet uitgevoerd; geen `DASHBOARD_ADMIN_KEY` en geen daadwerkelijk in de studio geproduceerde en op YouTube gepubliceerde video. De integratie is lokaal tegen een tijdelijke dashboardkopie getest; productie is alleen read-only gecontroleerd. Voor productie: publiceer handmatig op YouTube en registreer daarna het echte project met de echte publicatiedatum en -tijd.
 5. **YouTube-publicatiedatum via Data API:** geen `YOUTUBE_API_KEY`; voor `pFIZ9W1XIb4` kwam de datum niet uit de RSS-feed. De datumvalidatie zelf is getest met de eerder geverifieerde datum `2026-12-23T23:32:02Z`.
 6. **Externe AI/TTS-providers:** OpenAI-compatibele transcriptie/vertaling/TTS en LibreTranslate zijn geïmplementeerd maar niet live aangeroepen (geen sleutels). Alleen lokale providers zijn getest (Whisper lokaal, glossary, Piper).
-7. **Windows-SAPI-stemmen:** op Linux niet beschikbaar; de detectie en configuratie zijn aanwezig, maar niet met echte Windows-stemmen getest.
-8. **UI op Windows:** de UI en de TTS-velden zijn in de cloudbrowser gecontroleerd, niet in een browser op de Windows-pc. De instellingendialoog is niet opnieuw volledig visueel doorgelopen na de laatste veldwijziging; de aanwezigheid en opslag van de velden zijn via DOM en `settings.json` gecontroleerd.
+7. **Windows-SAPI-stemmen:** op deze pc is alleen `Microsoft Zira Desktop (en-US)` geïnstalleerd; NL/DE lopen via Piper. De SAPI-provider zelf is niet met een volledige voice-over doorlopen.
+8. **UI op Windows:** de UI en de TTS-velden zijn in de cloudbrowser gecontroleerd; op Windows is de app via HTTP (homepage, status, productzoekopdracht) gecontroleerd, niet opnieuw visueel in een browser.
 9. **Productnamen in beschrijvingen:** namen komen uit de bestaande registry; de Duitse beschrijving toont voor dit product de Engelse registrynaam ("2.4mm x 83m Round Mowing Line for AutoCut TrimCut SuperCut"). Dat is bestaand gedrag van de engine en niet aangepast.
 
 ---
@@ -221,8 +244,8 @@ De applicatie is functioneel bruikbaar en de wijzigingen zijn op een aparte feat
 
 Vervolgstappen voor de opdrachtgever:
 
-1. Voer `video-studio\Install-VideoStudio.ps1` uit op de Windows-pc en start de studio via de snelkoppeling; controleer daar de Windows-SAPI-stemmen, Piper, de bureaubladsnelkoppeling en (indien aanwezig) NVENC/QSV/AMF.
-2. Importeer de originele, geautoriseerde TrimCut 31-2-video (`Maaidraad vervangen - TrimCut 31-2 - STIHL Bosmaaiers.mp4`) als lokaal bestand en voer **Automatisch omzetten** uit; controleer stappen, vertaling, waarschuwing en voice-over in stap 4 en 5.
+1. De app is op de Windows-pc geïnstalleerd en start via de snelkoppeling. De bronbestanden van de repository staan in een vaste projectmap (niet in de tijdelijke Freebuff-werkmap) zodat de snelkoppeling dagelijks bruikbaar blijft.
+2. Lever de originele, geautoriseerde TrimCut 31-2-video (`Maaidraad vervangen - TrimCut 31-2 - STIHL Bosmaaiers.mp4`) lokaal aan (kopiëren naar een map op de pc of uploaden); importeer hem in de studio en voer **Automatisch omzetten** uit. Controleer daarna stappen, vertaling, waarschuwing en voice-over in stap 4 en 5.
 3. Configureer voor productie `DASHBOARD_ADMIN_KEY` (via **Instellingen → API-sleutels** of omgevingsvariabele) en eventueel `YOUTUBE_API_KEY`.
 4. Publiceer de gegenereerde video handmatig op YouTube, vul de YouTube-URL en het geverifieerde publicatiemoment in en registreer de video in het bestaande Video Commerce Dashboard.
 

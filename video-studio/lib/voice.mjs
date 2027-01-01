@@ -66,6 +66,7 @@ function piperCandidates(settings) {
   return [
     settings.piperBinary,
     process.env.PIPER_BIN,
+    dataPath('tools', 'piper-venv', 'Scripts', exe('piper')),
     dataPath('tools', 'piper', exe('piper')),
     dataPath('tools', 'piper', 'piper', exe('piper')),
     path.join(dataPath('tools', 'piper'), 'piper.exe'),
