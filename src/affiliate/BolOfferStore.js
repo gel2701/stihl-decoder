@@ -26,6 +26,22 @@ export function createEmptyBolOfferStore() {
   };
 }
 
+const bolOfferStoreCache = new Map();
+
+export function invalidateBolOfferStoreCache() {
+  bolOfferStoreCache.clear();
+}
+
+function getBolFileSignature(filePath) {
+  if (!filePath) return 'none';
+  try {
+    const st = fs.statSync(filePath);
+    return `${st.mtimeMs}:${st.size}:${st.ino || 0}`;
+  } catch {
+    return 'missing';
+  }
+}
+
 export function loadBolOfferStore(storePath = getBolOfferStorePath()) {
   let effectivePath = storePath;
   const hasExplicitOverride = Boolean(
@@ -35,6 +51,19 @@ export function loadBolOfferStore(storePath = getBolOfferStorePath()) {
   if (!hasExplicitOverride && (!effectivePath || !fs.existsSync(effectivePath)) && storePath === getBolOfferStorePath() && fs.existsSync(REPO_BOL_OFFER_STORE_PATH)) {
     effectivePath = REPO_BOL_OFFER_STORE_PATH;
   }
+  const shouldMergeSeed = Boolean(
+    !hasExplicitOverride
+    && storePath === getBolOfferStorePath()
+    && effectivePath !== REPO_BOL_OFFER_STORE_PATH
+    && fs.existsSync(REPO_BOL_OFFER_STORE_PATH)
+  );
+  const cacheKey = `${effectivePath || ''}||${shouldMergeSeed ? REPO_BOL_OFFER_STORE_PATH : ''}`;
+  const sig = `${getBolFileSignature(effectivePath)}||${shouldMergeSeed ? getBolFileSignature(REPO_BOL_OFFER_STORE_PATH) : 'noseed'}`;
+  const cached = bolOfferStoreCache.get(cacheKey);
+  if (cached && cached.sig === sig) {
+    return cached.store;
+  }
+
   let store = createEmptyBolOfferStore();
   if (effectivePath && fs.existsSync(effectivePath)) {
     try {
@@ -55,7 +84,7 @@ export function loadBolOfferStore(storePath = getBolOfferStorePath()) {
   // deploy/run, add-only merge any newly deployed repo seed offers without
   // overwriting existing persistent records (except migrating legacy
   // BOL_NL_NOT_ORDERABLE REJECTED records to UNAVAILABLE).
-  if (!hasExplicitOverride && storePath === getBolOfferStorePath() && effectivePath !== REPO_BOL_OFFER_STORE_PATH && fs.existsSync(REPO_BOL_OFFER_STORE_PATH)) {
+  if (shouldMergeSeed) {
     try {
       const repoParsed = JSON.parse(fs.readFileSync(REPO_BOL_OFFER_STORE_PATH, 'utf8'));
       if (repoParsed && Array.isArray(repoParsed.offers)) {
@@ -91,6 +120,7 @@ export function loadBolOfferStore(storePath = getBolOfferStorePath()) {
       // Keep existing persistent store untouched if repo seed cannot be read
     }
   }
+  bolOfferStoreCache.set(cacheKey, { sig, store });
   return store;
 }
 
@@ -182,5 +212,6 @@ export function mergeBolOffersIntoStore(baseStore, incomingOffers = [], nowIso =
 export function saveBolOfferStore(store, storePath = getBolOfferStorePath()) {
   fs.mkdirSync(path.dirname(storePath), { recursive: true });
   fs.writeFileSync(storePath, `${JSON.stringify(store, null, 2)}\n`, 'utf8');
+  invalidateBolOfferStoreCache();
   return storePath;
 }
