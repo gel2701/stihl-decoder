@@ -1,7 +1,7 @@
 {
   "schema_version": "wave11b-central-quota-ledger-v1",
   "created_at": "2026-12-31T12:08:30.468Z",
-  "updated_at": "2027-01-01T09:59:53.672Z",
+  "updated_at": "2027-01-01T09:59:57.991Z",
   "windows": {
     "2027-01-01T08:00:00.000Z": {
       "window_reset_utc": "2027-01-01T08:00:00.000Z",
@@ -100,19 +100,32 @@
       "window_reset_utc": "2027-01-02T08:00:00.000Z",
       "window_start_utc": "2027-01-01T08:00:00.000Z",
       "created_at": "2027-01-01T09:38:07.309Z",
-      "updated_at": "2027-01-01T09:59:53.672Z",
-      "blocked": false,
-      "blocked_reason": null,
-      "blocked_at": null,
-      "blocked_details": null,
+      "updated_at": "2027-01-01T09:59:57.990Z",
+      "blocked": true,
+      "blocked_reason": "QUOTA_RECONCILIATION_MISMATCH_LOCAL_EXCEEDS_OFFICIAL",
+      "blocked_at": "2027-01-01T09:59:57.990Z",
+      "blocked_details": {
+        "resource": "buy.browse",
+        "trigger": "daily_postflight",
+        "measured_at": "2027-01-01T09:59:57.990Z",
+        "official_used": 1390,
+        "official_remaining": 3610,
+        "official_limit": 5000,
+        "central_reported": 1394,
+        "central_expected_upper": 1400,
+        "unaccounted": -10,
+        "over_reported": 4,
+        "tolerance": 3,
+        "ok": false
+      },
       "official_quota": {
-        "measured_at": "2027-01-01T09:38:07.309Z",
+        "measured_at": "2027-01-01T09:59:57.990Z",
         "resources": {
           "buy.browse": {
             "resource": "buy.browse",
             "limit": 5000,
-            "remaining": 5000,
-            "count": 0,
+            "remaining": 3610,
+            "count": 1390,
             "reset": "2027-01-02T08:00:00.000Z",
             "window_start_utc": "2027-01-01T08:00:00.000Z",
             "time_window_seconds": 86400
@@ -130,17 +143,17 @@
       },
       "last_reconciliation": {
         "resource": "buy.browse",
-        "trigger": "daily_preflight",
-        "measured_at": "2027-01-01T09:38:07.309Z",
-        "official_used": 0,
-        "official_remaining": 5000,
+        "trigger": "daily_postflight",
+        "measured_at": "2027-01-01T09:59:57.990Z",
+        "official_used": 1390,
+        "official_remaining": 3610,
         "official_limit": 5000,
-        "central_reported": 0,
-        "central_expected_upper": 0,
-        "unaccounted": 0,
-        "over_reported": 0,
+        "central_reported": 1394,
+        "central_expected_upper": 1400,
+        "unaccounted": -10,
+        "over_reported": 4,
         "tolerance": 3,
-        "ok": true
+        "ok": false
       },
       "lease": {
         "lease_id": "8d9e182f-7071-4ee2-bea2-25b1ca2df455",
@@ -154,24 +167,25 @@
         "daily": {
           "batch_id": "daily",
           "first_seen_at": "2027-01-01T09:38:07.309Z",
-          "calls_reported": 1390,
-          "search_calls": 1155,
-          "get_item_calls": 235,
+          "calls_reported": 1394,
+          "search_calls": 1158,
+          "get_item_calls": 236,
           "get_items_calls": 0,
           "granted_calls": 1400,
           "max_batch_budget": 1400,
           "released": false,
           "released_at": null,
           "interrupted": false,
-          "blocked": false,
-          "block_reason": null,
+          "blocked": true,
+          "block_reason": "QUOTA_RECONCILIATION_MISMATCH_LOCAL_EXCEEDS_OFFICIAL",
           "workflow": "Dual Market Affiliate Expansion (NL + DE)",
           "agent": "Agent-1-daily-run",
           "client_id_fingerprint": "9f65dbd7631eaeab",
           "metadata": {
             "window_start_utc": "2027-01-01T08:00:00.000Z"
           },
-          "updated_at": "2027-01-01T09:59:53.672Z"
+          "updated_at": "2027-01-01T09:59:57.990Z",
+          "blocked_at": "2027-01-01T09:59:57.990Z"
         }
       }
     }
