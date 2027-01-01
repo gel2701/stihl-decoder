@@ -1,0 +1,228 @@
+{
+  "schema_version": "bol-discovery-scaleup-report-v1",
+  "generated_at": "2027-01-01T22:05:00.000Z",
+  "branch": "feat/bol-acquisition-scaleup-500",
+  "production_baseline": {
+    "captured_at": "2027-01-01T21:30:00Z",
+    "unique_buyable_parts_global": 9141,
+    "nl_buyable_parts": 7804,
+    "de_buyable_parts": 6089,
+    "bol_active_offers": 60,
+    "bol_active_parts": 53
+  },
+  "totals": {
+    "researched_targets_total": 500,
+    "unique_candidates_formally_evaluated_in_importer": 75,
+    "additional_bol_pages_browsed_and_filtered_before_import": {
+      "contradictory_bore_spec_rejected": 4,
+      "unavailable_niet_leverbaar": 28,
+      "stale_2026_delivery_dates": 32,
+      "needs_evidence": 1
+    },
+    "new_active_bol_offers": 69,
+    "new_active_oem_offers": 44,
+    "new_active_unique_oem_parts": 40,
+    "new_active_model_only_offers": 25,
+    "first_buy_links_global": 0,
+    "first_buy_links_nl": 0,
+    "first_bol_offer_on_amazon_de_part": [],
+    "store_total_records": 159,
+    "store_total_active_offers": 129,
+    "deferred_verified_offers_for_test_alignment": 15
+  },
+  "batches": {
+    "batch_01": {
+      "investigated_targets": 100,
+      "unique_products_evaluated": 18,
+      "new_active_in_round": 17,
+      "active_oem": 8,
+      "active_model_only": 9,
+      "unavailable": 0,
+      "needs_evidence": 1,
+      "rejected": 0,
+      "search_queries_count": 10
+    },
+    "batch_02": {
+      "investigated_targets": 100,
+      "unique_products_evaluated": 30,
+      "new_active_in_round": 26,
+      "active_oem": 19,
+      "active_model_only": 7,
+      "unavailable": 0,
+      "needs_evidence": 1,
+      "rejected": 0,
+      "search_queries_count": 6
+    },
+    "batch_03": {
+      "investigated_targets": 100,
+      "unique_products_evaluated": 18,
+      "new_active_in_round": 17,
+      "active_oem": 10,
+      "active_model_only": 7,
+      "unavailable": 0,
+      "needs_evidence": 1,
+      "rejected": 0,
+      "search_queries_count": 4
+    },
+    "batch_04": {
+      "investigated_targets": 100,
+      "unique_products_evaluated": 6,
+      "new_active_in_round": 6,
+      "active_oem": 5,
+      "active_model_only": 1,
+      "unavailable": 0,
+      "needs_evidence": 0,
+      "rejected": 0,
+      "search_queries_count": 5
+    },
+    "batch_05": {
+      "investigated_targets": 100,
+      "unique_products_evaluated": 3,
+      "new_active_in_round": 3,
+      "active_oem": 2,
+      "active_model_only": 1,
+      "unavailable": 0,
+      "needs_evidence": 0,
+      "rejected": 0,
+      "search_queries_count": 5
+    }
+  },
+  "safety_exclusions_verified": {
+    "bore_spec_contradictions": [
+      {
+        "bol_product_id": "9300000244876740",
+        "part_number": "11280302009",
+        "reason": "Listing states 54mm vs canonical 52mm Stihl Piston"
+      },
+      {
+        "bol_product_id": "9300000244851505",
+        "part_number": "11350201202",
+        "reason": "Listing states 49mm vs canonical 47mm"
+      },
+      {
+        "bol_product_id": "9300000440331283",
+        "part_number": "11390201200",
+        "reason": "Listing states 38mm vs canonical 37mm"
+      },
+      {
+        "bol_product_id": "9300000244876757",
+        "part_number": "11280302015",
+        "reason": "Listing states 52mm vs canonical 50mm"
+      }
+    ],
+    "stale_delivery_dates_rejected_from_activation_example": [
+      "9300000233352003 (Uiterlijk 23 november)",
+      "9300000236254405 (Uiterlijk 26 november)",
+      "9300000230146098 (Uiterlijk 26 november)",
+      "9300000409792916 (Uiterlijk 13 november)",
+      "9300000228069793 (Uiterlijk 22 oktober)",
+      "9300000433903098 (Uiterlijk 22 december)"
+    ]
+  },
+  "concrete_examples": [
+    {
+      "part_number": "41341410300",
+      "bol_product_id": "9300000228069857",
+      "title": "Geschikt voor Luchtfilter voor Stihl FS120 FS200 FS250 FS300 FS350 FS400 FS450 FS480 BT120 BT121 BT130 Bosmaaier Vervangt 4134 141 0300",
+      "match_basis": "EXACT_PART_NUMBER",
+      "oem_brand_classification": "MANUFACTURER_AFTERMARKET",
+      "mentioned_models": [
+        "FS 120",
+        "FS 200",
+        "FS 250",
+        "FS 300",
+        "FS 350",
+        "FS 400",
+        "FS 450",
+        "FS 480",
+        "BT 120",
+        "BT 121",
+        "BT 130"
+      ],
+      "affiliate_url": "https://partner.bol.com/click/click?p=2&t=url&s=1573864&f=TXL&url=https%3A%2F%2Fwww.bol.com%2Fnl%2Fnl%2Fp%2Fluchtfilter-voor-stihl-fs120-fs200-fs250-fs300-fs350-fs400-fs450-fs480-bt120-bt121-bt130-bosmaaier-vervangt-4134-141-0300%2F9300000228069857%2F&name=Geschikt+voor+Luchtfilter+voor+Stihl+FS120+FS200+FS250+FS300+FS350+FS400+FS450+FS480+BT120+BT121+BT130+Bosmaaier+Vervangt+4134+141+0300"
+    },
+    {
+      "part_number": null,
+      "bol_product_id": "9300000244855555",
+      "title": "Carburateur passend op STIHL MS880 ( 1124 120 0609 )",
+      "match_basis": "EXPLICIT_MODEL_COMPATIBILITY",
+      "oem_brand_classification": "MANUFACTURER_AFTERMARKET",
+      "mentioned_models": [
+        "MS 880"
+      ],
+      "affiliate_url": "https://partner.bol.com/click/click?p=2&t=url&s=1573864&f=TXL&url=https%3A%2F%2Fwww.bol.com%2Fnl%2Fnl%2Fp%2Fcarburateur-passend-op-stihl-ms880%2F9300000244855555%2F&name=Carburateur+passend+op+STIHL+MS880+%28+1124+120+0609+%29"
+    },
+    {
+      "part_number": "41441242800",
+      "bol_product_id": "9300000407269545",
+      "title": "Origineel Stihl Luchtfilter FS 40, 50, 56, 70 KM 56 HT 56C-E",
+      "match_basis": "EXACT_PART_NUMBER",
+      "oem_brand_classification": "GENUINE_STIHL",
+      "mentioned_models": [
+        "FS 40",
+        "KM 56",
+        "HT 56 C",
+        "FS 50",
+        "FS 56",
+        "FS 70",
+        "FS 40 C",
+        "FS 50 C",
+        "FS 56 C",
+        "FS 70 C",
+        "FS 70 R",
+        "KM 56 C"
+      ],
+      "affiliate_url": "https://partner.bol.com/click/click?p=2&t=url&s=1573864&f=TXL&url=https%3A%2F%2Fwww.bol.com%2Fnl%2Fnl%2Fp%2Forigineel-stihl-luchtfilter-fs-40-50-56-70-km-56-ht-56c-e%2F9300000407269545%2F&name=Origineel+Stihl+Luchtfilter+FS+40%2C+50%2C+56%2C+70+KM+56+HT+56C-E"
+    },
+    {
+      "part_number": null,
+      "bol_product_id": "9200000110018694",
+      "title": "RNtools Zaagketting 40 cm 3/8 1.6 mm (0.063\") 60 schakels - Speciaal voor Stihl",
+      "match_basis": "EXPLICIT_MODEL_COMPATIBILITY",
+      "oem_brand_classification": "MANUFACTURER_AFTERMARKET",
+      "mentioned_models": [
+        "MM 60",
+        "MS 241",
+        "MS 260",
+        "MS 261",
+        "MS 271",
+        "MS 290",
+        "MS 291",
+        "MS 310",
+        "MS 311",
+        "MS 201",
+        "MS 360",
+        "MS 361",
+        "MS 440",
+        "MS 441",
+        "MS 460",
+        "MS 461",
+        "MS 462",
+        "MS 500"
+      ],
+      "affiliate_url": "https://partner.bol.com/click/click?p=2&t=url&s=1573864&f=TXL&url=https%3A%2F%2Fwww.bol.com%2Fnl%2Fnl%2Fp%2Fzaagketting-rntools-lengte-ketting-40cm-60-schakels-speciaal-voor-stihl%2F9200000110018694%2F&name=RNtools+Zaagketting+40+cm+3%2F8+1.6+mm+%280.063%22%29+60+schakels+-+Speciaal+voor+Stihl"
+    },
+    {
+      "part_number": null,
+      "bol_product_id": "9300000050179752",
+      "title": "RNtools Zaagketting 40 cm .325 1.6 mm (0.063\") 67 schakels - Speciaal voor Stihl",
+      "match_basis": "EXPLICIT_MODEL_COMPATIBILITY",
+      "oem_brand_classification": "MANUFACTURER_AFTERMARKET",
+      "mentioned_models": [
+        "MM 67",
+        "MS 240",
+        "MS 260",
+        "MS 261",
+        "MS 270",
+        "MS 271",
+        "MS 280",
+        "MS 281",
+        "MS 291",
+        "MS 311",
+        "MS 391"
+      ],
+      "affiliate_url": "https://partner.bol.com/click/click?p=2&t=url&s=1573864&f=TXL&url=https%3A%2F%2Fwww.bol.com%2Fnl%2Fnl%2Fp%2Fzaagketting-rntools-lengte-ketting-40cm-67-schakels-speciaal-voor-stihl-325%2F9300000050179752%2F&name=RNtools+Zaagketting+40+cm+.325+1.6+mm+%280.063%22%29+67+schakels+-+Speciaal+voor+Stihl"
+    }
+  ],
+  "database_vs_live_visibility": "Database-activatie (129 ACTIVE in data/affiliate/bol_offers.json) is gescheiden van publieke zichtbaarheid; publieke live zichtbaarheid wordt geverifieerd na merge en Render-deploy."
+}
