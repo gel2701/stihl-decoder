@@ -1,0 +1,1052 @@
+{
+  "schema_version": "ux2-gsc-acquisition-handoff-v1",
+  "generated_at": "2027-01-01T17:57:28.184Z",
+  "recipient": "parallelle acquisitieagent (Amazon / eBay / Bol.com)",
+  "source_audit": "output/ux2/gsc_conversion_audit.json",
+  "gsc_period": "2026-11-02..2026-11-29",
+  "gsc_currency_note": "Laatste beschikbare GSC-export (historisch); live GSC-sync is geblokkeerd zonder credentials. GA4 dient als actuele cross-check.",
+  "rules": [
+    "Alleen kandidaten leveren; geen aanbieding als actief of geverifieerd publiceren zonder bestaande Two-Gate-verificatie.",
+    "Behoud ACTIVE-status, lokale levering (Amazon NL/DE, eBay NL/DE, Bol.com NL), trackings-ID's en de centrale affiliate-engine.",
+    "Geen prijzen, voorraad, levertijden, ratings of posities verzinnen.",
+    "Geen extra eBay API-verbruik; geen gesimuleerde affiliateklikken of testaankopen.",
+    "NL/DE-pariteit behouden; Bol.com alleen voor de NL-markt."
+  ],
+  "summary": {
+    "part_targets": 15,
+    "part_targets_hoog": 1,
+    "part_targets_without_any_direct_offer": 2,
+    "model_coverage_targets": 11,
+    "search_targets": 3,
+    "missing_by_marketplace": {
+      "bol.com": 14,
+      "ebay.nl": 9,
+      "amazon.nl": 6
+    }
+  },
+  "part_targets": [
+    {
+      "part_number": "42411201800",
+      "part_number_display": "4241 120 1800",
+      "part_name": "Filter",
+      "catalog_status": "IN_CATALOG",
+      "gsc_queries": [
+        "4241 120 1800",
+        "4241-120-1800"
+      ],
+      "impressions": 2,
+      "clicks": 0,
+      "priority_score": 80,
+      "acquisition_priority": "LAAG",
+      "existing_marketplaces": [
+        "amazon.de",
+        "amazon.nl",
+        "ebay.de",
+        "ebay.nl"
+      ],
+      "existing_providers": [
+        "amazon",
+        "ebay"
+      ],
+      "missing_marketplaces": [
+        "bol.com"
+      ],
+      "missing_providers": [
+        "bol"
+      ],
+      "target_languages": [
+        "nl"
+      ],
+      "landing_pages": [
+        "/onderdeelnummer/42411201800/"
+      ],
+      "compatible_models_count": 7,
+      "compatible_models_sample": [
+        "BG 56",
+        "BG 66",
+        "BG 86",
+        "BR 200",
+        "SH 56"
+      ],
+      "source": "GSC_CONVERSION_AUDIT"
+    },
+    {
+      "part_number": "41476400104",
+      "part_number_display": "4147 640 0104",
+      "part_name": "Hoekoverbrenging",
+      "catalog_status": "IN_CATALOG",
+      "gsc_queries": [
+        "4147 640 0104"
+      ],
+      "impressions": 1,
+      "clicks": 1,
+      "priority_score": 65,
+      "acquisition_priority": "HOOG",
+      "existing_marketplaces": [
+        "amazon.de",
+        "amazon.nl",
+        "ebay.de"
+      ],
+      "existing_providers": [
+        "amazon",
+        "ebay"
+      ],
+      "missing_marketplaces": [
+        "bol.com",
+        "ebay.nl"
+      ],
+      "missing_providers": [
+        "bol"
+      ],
+      "target_languages": [
+        "nl"
+      ],
+      "landing_pages": [
+        "/onderdeelnummer/41476400104/"
+      ],
+      "compatible_models_count": 5,
+      "compatible_models_sample": [
+        "FS 260",
+        "FS 360",
+        "FS 410",
+        "FS 460 C-EM",
+        "FS 490"
+      ],
+      "source": "GSC_CONVERSION_AUDIT"
+    },
+    {
+      "part_number": "00006421223",
+      "part_number_display": "0000 642 1223",
+      "part_name": "Ringkettingwiel 3/8\" 7T",
+      "catalog_status": "IN_CATALOG",
+      "gsc_queries": [
+        "0000 642 1223"
+      ],
+      "impressions": 2,
+      "clicks": 0,
+      "priority_score": 50,
+      "acquisition_priority": "MIDDEL",
+      "existing_marketplaces": [
+        "amazon.de",
+        "amazon.nl",
+        "ebay.de",
+        "ebay.nl"
+      ],
+      "existing_providers": [
+        "amazon",
+        "ebay"
+      ],
+      "missing_marketplaces": [
+        "bol.com"
+      ],
+      "missing_providers": [
+        "bol"
+      ],
+      "target_languages": [
+        "nl"
+      ],
+      "landing_pages": [
+        "/onderdeelnummer/00006421223/"
+      ],
+      "compatible_models_count": 26,
+      "compatible_models_sample": [
+        "034",
+        "036",
+        "038",
+        "044",
+        "046"
+      ],
+      "source": "GSC_CONVERSION_AUDIT"
+    },
+    {
+      "part_number": "41477103800",
+      "part_number_display": "4147 710 3800",
+      "part_name": "Drukplaat",
+      "catalog_status": "IN_CATALOG",
+      "gsc_queries": [
+        "4147 710 3800"
+      ],
+      "impressions": 2,
+      "clicks": 0,
+      "priority_score": 50,
+      "acquisition_priority": "MIDDEL",
+      "existing_marketplaces": [
+        "ebay.de",
+        "ebay.nl"
+      ],
+      "existing_providers": [
+        "ebay"
+      ],
+      "missing_marketplaces": [
+        "amazon.nl",
+        "bol.com"
+      ],
+      "missing_providers": [
+        "amazon",
+        "bol"
+      ],
+      "target_languages": [
+        "nl"
+      ],
+      "landing_pages": [
+        "/onderdeelnummer/41477103800/"
+      ],
+      "compatible_models_count": 15,
+      "compatible_models_sample": [
+        "FS 160",
+        "FS 180",
+        "FS 220",
+        "FS 260",
+        "FS 280"
+      ],
+      "source": "GSC_CONVERSION_AUDIT"
+    },
+    {
+      "part_number": "00003500532",
+      "part_number_display": "0000 350 0532",
+      "part_name": "Brandstoftankdop",
+      "catalog_status": "IN_CATALOG",
+      "gsc_queries": [
+        "0000 350 0532"
+      ],
+      "impressions": 1,
+      "clicks": 0,
+      "priority_score": 40,
+      "acquisition_priority": "MIDDEL",
+      "existing_marketplaces": [
+        "amazon.de",
+        "amazon.nl",
+        "ebay.de"
+      ],
+      "existing_providers": [
+        "amazon",
+        "ebay"
+      ],
+      "missing_marketplaces": [
+        "bol.com",
+        "ebay.nl"
+      ],
+      "missing_providers": [
+        "bol"
+      ],
+      "target_languages": [
+        "nl"
+      ],
+      "landing_pages": [
+        "/onderdeelnummer/00003500532/"
+      ],
+      "compatible_models_count": 16,
+      "compatible_models_sample": [
+        "FS 40",
+        "FS 50",
+        "FS 56",
+        "FS 70",
+        "HS 46"
+      ],
+      "source": "GSC_CONVERSION_AUDIT"
+    },
+    {
+      "part_number": "00003503518",
+      "part_number_display": "0000 350 3518",
+      "part_name": "Zuigkop",
+      "catalog_status": "IN_CATALOG",
+      "gsc_queries": [
+        "0000 350 3518"
+      ],
+      "impressions": 1,
+      "clicks": 0,
+      "priority_score": 40,
+      "acquisition_priority": "LAAG",
+      "existing_marketplaces": [
+        "amazon.de",
+        "amazon.nl",
+        "ebay.de",
+        "ebay.nl"
+      ],
+      "existing_providers": [
+        "amazon",
+        "ebay"
+      ],
+      "missing_marketplaces": [
+        "bol.com"
+      ],
+      "missing_providers": [
+        "bol"
+      ],
+      "target_languages": [
+        "nl"
+      ],
+      "landing_pages": [
+        "/onderdeelnummer/00003503518/"
+      ],
+      "compatible_models_count": 44,
+      "compatible_models_sample": [
+        "044",
+        "046",
+        "064",
+        "066",
+        "084"
+      ],
+      "source": "GSC_CONVERSION_AUDIT"
+    },
+    {
+      "part_number": "00008901701",
+      "part_number_display": "0000 890 1701",
+      "part_name": "Set Of Testing Tools",
+      "catalog_status": "IN_CATALOG",
+      "gsc_queries": [
+        "0000 890 1701"
+      ],
+      "impressions": 1,
+      "clicks": 0,
+      "priority_score": 40,
+      "acquisition_priority": "MIDDEL",
+      "existing_marketplaces": [
+        "ebay.de"
+      ],
+      "existing_providers": [
+        "ebay"
+      ],
+      "missing_marketplaces": [
+        "amazon.nl",
+        "bol.com",
+        "ebay.nl"
+      ],
+      "missing_providers": [
+        "amazon",
+        "bol"
+      ],
+      "target_languages": [
+        "nl"
+      ],
+      "landing_pages": [
+        "/onderdeelnummer/00008901701/"
+      ],
+      "compatible_models_count": 1,
+      "compatible_models_sample": [
+        "FS 90"
+      ],
+      "source": "GSC_CONVERSION_AUDIT"
+    },
+    {
+      "part_number": "00009980604",
+      "part_number_display": "0000 998 0604",
+      "part_name": "Torsieveer",
+      "catalog_status": "IN_CATALOG",
+      "gsc_queries": [
+        "0000-998-0604"
+      ],
+      "impressions": 1,
+      "clicks": 0,
+      "priority_score": 40,
+      "acquisition_priority": "MIDDEL",
+      "existing_marketplaces": [
+        "amazon.de",
+        "ebay.de",
+        "ebay.nl"
+      ],
+      "existing_providers": [
+        "amazon",
+        "ebay"
+      ],
+      "missing_marketplaces": [
+        "amazon.nl",
+        "bol.com"
+      ],
+      "missing_providers": [
+        "bol"
+      ],
+      "target_languages": [
+        "nl"
+      ],
+      "landing_pages": [
+        "/onderdeelnummer/00009980604/"
+      ],
+      "compatible_models_count": 97,
+      "compatible_models_sample": [
+        "039",
+        "044",
+        "045",
+        "046",
+        "056"
+      ],
+      "source": "GSC_CONVERSION_AUDIT"
+    },
+    {
+      "part_number": "11206403001",
+      "part_number_display": "1120 640 3001",
+      "part_name": null,
+      "catalog_status": "NOT_IN_CATALOG",
+      "gsc_queries": [
+        "1120 640 3001"
+      ],
+      "impressions": 1,
+      "clicks": 0,
+      "priority_score": 40,
+      "acquisition_priority": "MIDDEL",
+      "existing_marketplaces": [],
+      "existing_providers": [],
+      "missing_marketplaces": [
+        "amazon.nl",
+        "bol.com",
+        "ebay.nl"
+      ],
+      "missing_providers": [
+        "amazon",
+        "bol",
+        "ebay"
+      ],
+      "target_languages": [
+        "nl"
+      ],
+      "landing_pages": [
+        "/onderdeelnummer/11206403001/"
+      ],
+      "compatible_models_count": 0,
+      "compatible_models_sample": [],
+      "source": "GSC_CONVERSION_AUDIT"
+    },
+    {
+      "part_number": "11216486610",
+      "part_number_display": "1121 648 6610",
+      "part_name": "Stootlijst",
+      "catalog_status": "IN_CATALOG",
+      "gsc_queries": [
+        "1121 648 6610"
+      ],
+      "impressions": 1,
+      "clicks": 0,
+      "priority_score": 40,
+      "acquisition_priority": "LAAG",
+      "existing_marketplaces": [
+        "amazon.de",
+        "amazon.nl",
+        "ebay.de",
+        "ebay.nl"
+      ],
+      "existing_providers": [
+        "amazon",
+        "ebay"
+      ],
+      "missing_marketplaces": [
+        "bol.com"
+      ],
+      "missing_providers": [
+        "bol"
+      ],
+      "target_languages": [
+        "nl"
+      ],
+      "landing_pages": [
+        "/onderdeelnummer/11216486610/"
+      ],
+      "compatible_models_count": 58,
+      "compatible_models_sample": [
+        "024",
+        "026",
+        "028",
+        "029",
+        "034"
+      ],
+      "source": "GSC_CONVERSION_AUDIT"
+    },
+    {
+      "part_number": "11286409100",
+      "part_number_display": "1128 640 9100",
+      "part_name": "Klep",
+      "catalog_status": "IN_CATALOG",
+      "gsc_queries": [
+        "1128 640 9100"
+      ],
+      "impressions": 1,
+      "clicks": 0,
+      "priority_score": 40,
+      "acquisition_priority": "MIDDEL",
+      "existing_marketplaces": [
+        "amazon.de",
+        "amazon.nl",
+        "ebay.de"
+      ],
+      "existing_providers": [
+        "amazon",
+        "ebay"
+      ],
+      "missing_marketplaces": [
+        "bol.com",
+        "ebay.nl"
+      ],
+      "missing_providers": [
+        "bol"
+      ],
+      "target_languages": [
+        "nl"
+      ],
+      "landing_pages": [
+        "/onderdeelnummer/11286409100/"
+      ],
+      "compatible_models_count": 103,
+      "compatible_models_sample": [
+        "020",
+        "021",
+        "023",
+        "024",
+        "025"
+      ],
+      "source": "GSC_CONVERSION_AUDIT"
+    },
+    {
+      "part_number": "11400071012",
+      "part_number_display": "1140 007 1012",
+      "part_name": null,
+      "catalog_status": "NOT_IN_CATALOG",
+      "gsc_queries": [
+        "1140 007 1012"
+      ],
+      "impressions": 1,
+      "clicks": 0,
+      "priority_score": 40,
+      "acquisition_priority": "MIDDEL",
+      "existing_marketplaces": [],
+      "existing_providers": [],
+      "missing_marketplaces": [
+        "amazon.nl",
+        "bol.com",
+        "ebay.nl"
+      ],
+      "missing_providers": [
+        "amazon",
+        "bol",
+        "ebay"
+      ],
+      "target_languages": [
+        "nl"
+      ],
+      "landing_pages": [
+        "/onderdeelnummer/11400071012/"
+      ],
+      "compatible_models_count": 0,
+      "compatible_models_sample": [],
+      "source": "GSC_CONVERSION_AUDIT"
+    },
+    {
+      "part_number": "41441200603",
+      "part_number_display": "4144 120 0603",
+      "part_name": "Carburateur C1M-S207A",
+      "catalog_status": "IN_CATALOG",
+      "gsc_queries": [
+        "4144 120 0603"
+      ],
+      "impressions": 1,
+      "clicks": 0,
+      "priority_score": 40,
+      "acquisition_priority": "MIDDEL",
+      "existing_marketplaces": [
+        "amazon.de",
+        "amazon.nl",
+        "ebay.de"
+      ],
+      "existing_providers": [
+        "amazon",
+        "ebay"
+      ],
+      "missing_marketplaces": [
+        "bol.com",
+        "ebay.nl"
+      ],
+      "missing_providers": [
+        "bol"
+      ],
+      "target_languages": [
+        "nl"
+      ],
+      "landing_pages": [
+        "/onderdeelnummer/41441200603/"
+      ],
+      "compatible_models_count": 5,
+      "compatible_models_sample": [
+        "FS 50",
+        "FS 56",
+        "FS 70",
+        "KM 56",
+        "KM 56 RC E"
+      ],
+      "source": "GSC_CONVERSION_AUDIT"
+    },
+    {
+      "part_number": "42290071700",
+      "part_number_display": "4229 007 1700",
+      "part_name": "Vergasersatz",
+      "catalog_status": "IN_CATALOG",
+      "gsc_queries": [
+        "4229 007 1700"
+      ],
+      "impressions": 1,
+      "clicks": 0,
+      "priority_score": 40,
+      "acquisition_priority": "MIDDEL",
+      "existing_marketplaces": [
+        "ebay.de"
+      ],
+      "existing_providers": [
+        "ebay"
+      ],
+      "missing_marketplaces": [
+        "amazon.nl",
+        "bol.com",
+        "ebay.nl"
+      ],
+      "missing_providers": [
+        "amazon",
+        "bol"
+      ],
+      "target_languages": [
+        "nl"
+      ],
+      "landing_pages": [
+        "/onderdeelnummer/42290071700/"
+      ],
+      "compatible_models_count": 2,
+      "compatible_models_sample": [
+        "FR 85",
+        "HS 45"
+      ],
+      "source": "GSC_CONVERSION_AUDIT"
+    },
+    {
+      "part_number": "42371201800",
+      "part_number_display": "4237 120 1800",
+      "part_name": "Filter",
+      "catalog_status": "IN_CATALOG",
+      "gsc_queries": [
+        "4237-120-1800"
+      ],
+      "impressions": 1,
+      "clicks": 0,
+      "priority_score": 40,
+      "acquisition_priority": "LAAG",
+      "existing_marketplaces": [
+        "amazon.de",
+        "amazon.nl",
+        "bol.com",
+        "ebay.de"
+      ],
+      "existing_providers": [
+        "amazon",
+        "bol",
+        "ebay"
+      ],
+      "missing_marketplaces": [
+        "ebay.nl"
+      ],
+      "missing_providers": [],
+      "target_languages": [
+        "nl"
+      ],
+      "landing_pages": [
+        "/onderdeelnummer/42371201800/"
+      ],
+      "compatible_models_count": 4,
+      "compatible_models_sample": [
+        "HS 81",
+        "HS 82",
+        "HS 86",
+        "HS 87"
+      ],
+      "source": "GSC_CONVERSION_AUDIT"
+    }
+  ],
+  "model_coverage_targets": [
+    {
+      "model_name": "MS 200 / 020 T",
+      "model_slug": "ms-200",
+      "gsc_queries": [
+        "stihl ms 200"
+      ],
+      "impressions": 19,
+      "clicks": 0,
+      "priority_score": 210,
+      "acquisition_priority": "HOOG",
+      "model_parts_count": 208,
+      "buyable_parts_count": 190,
+      "buyable_share_pct": 91.35,
+      "existing_providers": [
+        "amazon",
+        "ebay"
+      ],
+      "missing_marketplaces": [
+        "bol.com"
+      ],
+      "missing_providers": [
+        "bol"
+      ],
+      "landing_page": "/kettingzagen/ms-200/",
+      "source": "GSC_CONVERSION_AUDIT"
+    },
+    {
+      "model_name": "MS 200 / 020 T",
+      "model_slug": "ms-200",
+      "gsc_queries": [
+        "stihl ms200"
+      ],
+      "impressions": 13,
+      "clicks": 1,
+      "priority_score": 175,
+      "acquisition_priority": "HOOG",
+      "model_parts_count": 208,
+      "buyable_parts_count": 190,
+      "buyable_share_pct": 91.35,
+      "existing_providers": [
+        "amazon",
+        "ebay"
+      ],
+      "missing_marketplaces": [
+        "bol.com"
+      ],
+      "missing_providers": [
+        "bol"
+      ],
+      "landing_page": "/kettingzagen/ms-200/",
+      "source": "GSC_CONVERSION_AUDIT"
+    },
+    {
+      "model_name": "MS 880",
+      "model_slug": "ms-880",
+      "gsc_queries": [
+        "stihl ms 880"
+      ],
+      "impressions": 13,
+      "clicks": 0,
+      "priority_score": 150,
+      "acquisition_priority": "HOOG",
+      "model_parts_count": 276,
+      "buyable_parts_count": 221,
+      "buyable_share_pct": 80.07,
+      "existing_providers": [
+        "amazon",
+        "ebay"
+      ],
+      "missing_marketplaces": [
+        "bol.com"
+      ],
+      "missing_providers": [
+        "bol"
+      ],
+      "landing_page": "/kettingzagen/ms-880/",
+      "source": "GSC_CONVERSION_AUDIT"
+    },
+    {
+      "model_name": "MS 200 / 020 T",
+      "model_slug": "ms-200",
+      "gsc_queries": [
+        "ms 200"
+      ],
+      "impressions": 10,
+      "clicks": 0,
+      "priority_score": 120,
+      "acquisition_priority": "HOOG",
+      "model_parts_count": 208,
+      "buyable_parts_count": 190,
+      "buyable_share_pct": 91.35,
+      "existing_providers": [
+        "amazon",
+        "ebay"
+      ],
+      "missing_marketplaces": [
+        "bol.com"
+      ],
+      "missing_providers": [
+        "bol"
+      ],
+      "landing_page": "/kettingzagen/ms-200/",
+      "source": "GSC_CONVERSION_AUDIT"
+    },
+    {
+      "model_name": "MS 200 / 020 T",
+      "model_slug": "ms-200",
+      "gsc_queries": [
+        "sthil ms 200"
+      ],
+      "impressions": 5,
+      "clicks": 0,
+      "priority_score": 70,
+      "acquisition_priority": "MIDDEL",
+      "model_parts_count": 208,
+      "buyable_parts_count": 190,
+      "buyable_share_pct": 91.35,
+      "existing_providers": [
+        "amazon",
+        "ebay"
+      ],
+      "missing_marketplaces": [
+        "bol.com"
+      ],
+      "missing_providers": [
+        "bol"
+      ],
+      "landing_page": "/kettingzagen/ms-200/",
+      "source": "GSC_CONVERSION_AUDIT"
+    },
+    {
+      "model_name": "BR 800",
+      "model_slug": "br-800",
+      "gsc_queries": [
+        "stihl br 800 onderdelen"
+      ],
+      "impressions": 4,
+      "clicks": 0,
+      "priority_score": 60,
+      "acquisition_priority": "MIDDEL",
+      "model_parts_count": 2,
+      "buyable_parts_count": 2,
+      "buyable_share_pct": 100,
+      "existing_providers": [
+        "amazon",
+        "ebay"
+      ],
+      "missing_marketplaces": [
+        "bol.com"
+      ],
+      "missing_providers": [
+        "bol"
+      ],
+      "landing_page": "/bladblazers/br-800/",
+      "source": "GSC_CONVERSION_AUDIT"
+    },
+    {
+      "model_name": "BR 800",
+      "model_slug": "br-800",
+      "gsc_queries": [
+        "stihl bladblazer br 800"
+      ],
+      "impressions": 3,
+      "clicks": 0,
+      "priority_score": 50,
+      "acquisition_priority": "MIDDEL",
+      "model_parts_count": 2,
+      "buyable_parts_count": 2,
+      "buyable_share_pct": 100,
+      "existing_providers": [
+        "amazon",
+        "ebay"
+      ],
+      "missing_marketplaces": [
+        "bol.com"
+      ],
+      "missing_providers": [
+        "bol"
+      ],
+      "landing_page": "/bladblazers/br-800/",
+      "source": "GSC_CONVERSION_AUDIT"
+    },
+    {
+      "model_name": "MS 200 / 020 T",
+      "model_slug": "ms-200",
+      "gsc_queries": [
+        "ms 200 stihl"
+      ],
+      "impressions": 3,
+      "clicks": 0,
+      "priority_score": 50,
+      "acquisition_priority": "MIDDEL",
+      "model_parts_count": 208,
+      "buyable_parts_count": 190,
+      "buyable_share_pct": 91.35,
+      "existing_providers": [
+        "amazon",
+        "ebay"
+      ],
+      "missing_marketplaces": [
+        "bol.com"
+      ],
+      "missing_providers": [
+        "bol"
+      ],
+      "landing_page": "/kettingzagen/ms-200/",
+      "source": "GSC_CONVERSION_AUDIT"
+    },
+    {
+      "model_name": "MS 880",
+      "model_slug": "ms-880",
+      "gsc_queries": [
+        "ms880 stihl"
+      ],
+      "impressions": 3,
+      "clicks": 0,
+      "priority_score": 50,
+      "acquisition_priority": "MIDDEL",
+      "model_parts_count": 276,
+      "buyable_parts_count": 221,
+      "buyable_share_pct": 80.07,
+      "existing_providers": [
+        "amazon",
+        "ebay"
+      ],
+      "missing_marketplaces": [
+        "bol.com"
+      ],
+      "missing_providers": [
+        "bol"
+      ],
+      "landing_page": "/kettingzagen/ms-880/",
+      "source": "GSC_CONVERSION_AUDIT"
+    },
+    {
+      "model_name": "MS 880",
+      "model_slug": "ms-880",
+      "gsc_queries": [
+        "stihl ms880"
+      ],
+      "impressions": 3,
+      "clicks": 0,
+      "priority_score": 50,
+      "acquisition_priority": "MIDDEL",
+      "model_parts_count": 276,
+      "buyable_parts_count": 221,
+      "buyable_share_pct": 80.07,
+      "existing_providers": [
+        "amazon",
+        "ebay"
+      ],
+      "missing_marketplaces": [
+        "bol.com"
+      ],
+      "missing_providers": [
+        "bol"
+      ],
+      "landing_page": "/kettingzagen/ms-880/",
+      "source": "GSC_CONVERSION_AUDIT"
+    },
+    {
+      "model_name": "MSA 120",
+      "model_slug": "msa-120",
+      "gsc_queries": [
+        "stihl msa 120"
+      ],
+      "impressions": 3,
+      "clicks": 0,
+      "priority_score": 50,
+      "acquisition_priority": "MIDDEL",
+      "model_parts_count": 3,
+      "buyable_parts_count": 2,
+      "buyable_share_pct": 66.67,
+      "existing_providers": [
+        "amazon",
+        "ebay"
+      ],
+      "missing_marketplaces": [
+        "amazon.nl",
+        "bol.com"
+      ],
+      "missing_providers": [
+        "bol"
+      ],
+      "landing_page": "/kettingzagen/msa-120/",
+      "source": "GSC_CONVERSION_AUDIT"
+    }
+  ],
+  "search_offer_targets": [
+    {
+      "query": "stihl onderdelen catalogus",
+      "intent": "component",
+      "impressions": 26,
+      "clicks": 0,
+      "priority_score": 270,
+      "acquisition_priority": "HOOG",
+      "findable": false,
+      "results_count": 0,
+      "buyable_parts_count": 0,
+      "failed_search": true,
+      "existing_providers": [],
+      "missing_marketplaces": [
+        "amazon.nl",
+        "ebay.nl",
+        "bol.com"
+      ],
+      "missing_providers": [
+        "amazon",
+        "ebay",
+        "bol"
+      ],
+      "landing_page": "/onderdelen/?q=stihl%20onderdelen%20catalogus",
+      "source": "GSC_CONVERSION_AUDIT"
+    },
+    {
+      "query": "stihl onderdelen tekening",
+      "intent": "component",
+      "impressions": 19,
+      "clicks": 0,
+      "priority_score": 200,
+      "acquisition_priority": "HOOG",
+      "findable": false,
+      "results_count": 0,
+      "buyable_parts_count": 0,
+      "failed_search": true,
+      "existing_providers": [],
+      "missing_marketplaces": [
+        "amazon.nl",
+        "ebay.nl",
+        "bol.com"
+      ],
+      "missing_providers": [
+        "amazon",
+        "ebay",
+        "bol"
+      ],
+      "landing_page": "/onderdelen/?q=stihl%20onderdelen%20tekening",
+      "source": "GSC_CONVERSION_AUDIT"
+    },
+    {
+      "query": "stihl onderdelenlijst",
+      "intent": "component",
+      "impressions": 6,
+      "clicks": 1,
+      "priority_score": 95,
+      "acquisition_priority": "HOOG",
+      "findable": false,
+      "results_count": 0,
+      "buyable_parts_count": 0,
+      "failed_search": true,
+      "existing_providers": [],
+      "missing_marketplaces": [
+        "amazon.nl",
+        "ebay.nl",
+        "bol.com"
+      ],
+      "missing_providers": [
+        "amazon",
+        "ebay",
+        "bol"
+      ],
+      "landing_page": "/onderdelen/?q=stihl%20onderdelenlijst",
+      "source": "GSC_CONVERSION_AUDIT"
+    }
+  ],
+  "ga4_cross_check": {
+    "source": "Google Analytics 4 (connected app google_analytics_appay-grosso), property properties/551280812 (Stihl Decoder)",
+    "period": {
+      "recent_28d": {
+        "start": "2026-12-04",
+        "end": "2027-01-01",
+        "sessions": 507,
+        "users": 445,
+        "engaged_sessions": 241,
+        "pageviews": 1058
+      },
+      "events_window_30d": {
+        "start": "2026-12-30",
+        "end": "2027-01-01",
+        "sessions": 65
+      },
+      "organic_28d": {
+        "start": "2026-12-04",
+        "end": "2027-01-01",
+        "NL": 111,
+        "BE": 27,
+        "DE": 86,
+        "note": "Sessies per land voor organisch verkeer; NL 80 engaged, DE 58 engaged."
+      }
+    },
+    "top_organic_landing_pages": [],
+    "note": "Actuele GA4-cijfers als cross-check naast de historische GSC-export. Sessies zijn niet exact te splitsen rond de UX-1B-deploy (2026-12-31T22:26:27Z); 1 januari is een onvolledige dag (meting 17:34Z)."
+  }
+}

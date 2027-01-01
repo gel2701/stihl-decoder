@@ -2159,7 +2159,7 @@ export function renderGermanPartPage(partNumber, database = {}) {
       <a href="/onderdeelnummer/${escapeHtml(normalized)}/" hreflang="nl-NL" lang="nl" class="text-2xs text-gray-400 hover:underline">${escapeHtml(t('model.switchToDutch'))} →</a>
     </section>
 
-    <section class="bg-gray-900 border border-gray-800 rounded-2xl p-5 space-y-3" data-de-buy-section="true">
+    <section id="kaufoptionen" class="bg-gray-900 border border-gray-800 rounded-2xl p-5 space-y-3 scroll-mt-20" data-de-buy-section="true">
       <h2 class="text-lg font-bold text-white">${escapeHtml(t('parts.buyTitle'))}</h2>
       ${renderGermanOfferBlock({ partNumber: normalized, partName, resolved: resolvedOffers, pageType: 'part_detail' })}
     </section>
@@ -2167,7 +2167,7 @@ export function renderGermanPartPage(partNumber, database = {}) {
     ${serviceKitHtml}
 
     ${uniquePilotModels.length > 0 ? `
-    <section class="space-y-2 text-xs">
+    <section id="kompatible-modelle" class="space-y-2 text-xs scroll-mt-20">
       <h2 class="text-lg font-bold text-white">${escapeHtml(t('part.compatibleModels'))} (${uniquePilotModels.length})</h2>
       <ul class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2">
         ${uniquePilotModels.map((model) => `<li class="bg-gray-900 border border-gray-800 rounded-xl p-3 flex items-center justify-between gap-2"><a href="${escapeHtml(getDeModelPath(model))}" class="text-orange-400 font-bold hover:underline">STIHL ${escapeHtml(model.model_name)}</a><a href="${escapeHtml(getDeModelPartsPath(model))}" class="text-2xs text-gray-300 hover:text-orange-300 hover:underline whitespace-nowrap">Ersatzteile →</a></li>`).join('')}
@@ -2230,6 +2230,21 @@ export function renderGermanPartPage(partNumber, database = {}) {
         });
       })();
     </script>
+    ${(() => {
+      const totalOfferCountDe = new Set([
+        ...(resolvedOffers?.direct_offers || []),
+        ...(resolvedOffers?.search_offers || []),
+        ...(resolvedOffers?.offers || [])
+      ].filter(Boolean).map((offer) => `${offer.provider || ''}|${offer.marketplace || ''}|${offer.url || offer.asin || offer.item_id || offer.bol_product_id || ''}`)).size;
+      if (totalOfferCountDe === 0 && uniquePilotModels.length === 0) return '';
+      return `
+    <div data-sticky-mobile-cta="true" data-sticky-mobile-buy="true" class="sm:hidden fixed bottom-0 inset-x-0 z-30 bg-gray-950/95 border-t border-orange-500/40 px-3 py-2 flex items-center gap-2 shadow-[0_-8px_24px_rgba(0,0,0,.35)]">
+      <a href="${totalOfferCountDe > 0 ? '#kaufoptionen' : '#kompatible-modelle'}" class="flex-1 inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-xl bg-orange-600 hover:bg-orange-500 text-white text-xs font-bold" data-sticky-mobile-buy-link="true">
+        ${totalOfferCountDe > 0 ? `🛒 Kaufoptionen ansehen (${totalOfferCountDe})` : '⚙️ Kompatible Modelle ansehen'}
+      </a>
+    </div>
+    <style>@media (max-width:639px){ body:has([data-sticky-mobile-cta]) main{padding-bottom:5.5rem} body:has(#cookie-consent-banner) [data-sticky-mobile-cta]{display:none} }</style>`;
+    })()}
   `;
 
   const hasCustomPartName = Boolean(partName && partName !== displayNumber && partName !== normalized);

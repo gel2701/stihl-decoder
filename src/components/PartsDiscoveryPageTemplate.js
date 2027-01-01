@@ -410,7 +410,11 @@ export function renderPartsDiscoveryPageHtml(query = '', database = {}, baseUrl 
               ${exactMatchResult.clean_name}
             </p>
             <p class="text-xs text-gray-400 pt-1">
-              Gedocumenteerd voor ${exactMatchResult.compatible_models ? exactMatchResult.compatible_models.length : 1} STIHL ${exactMatchResult.compatible_models && exactMatchResult.compatible_models.length === 1 ? 'model' : 'modellen'}${exactMatchResult.technical_profile?.sections?.[0] ? ` • Sectie: ${exactMatchResult.technical_profile.sections[0]}` : ''}.
+              ${(() => {
+                const exactModels = (exactMatchResult.compatible_models || []).map(m => typeof m === 'string' ? m : (m.model_name || m)).filter(Boolean);
+                const exactModelCount = exactModels.length || 1;
+                return `Gedocumenteerd voor ${exactModelCount} STIHL ${exactModelCount === 1 ? 'model' : 'modellen'}${exactModels.length ? `: ${exactModels.slice(0, 4).join(', ')}${exactModels.length > 4 ? ` +${exactModels.length - 4}` : ''}` : ''}${exactMatchResult.technical_profile?.sections?.[0] ? ` • Sectie: ${exactMatchResult.technical_profile.sections[0]}` : ''}.`;
+              })()}
             </p>
             <div class="pt-2 flex flex-wrap gap-2 items-center">
               <span class="px-2.5 py-0.5 rounded-full text-2xs font-bold bg-emerald-500/10 text-emerald-300 border border-emerald-500/20">
@@ -661,9 +665,14 @@ export function renderPartsDiscoveryPageHtml(query = '', database = {}, baseUrl 
                     <span class="inline-block px-2 py-0.5 rounded text-2xs font-bold ${p.compatibility_class || 'bg-emerald-500/10 text-emerald-300 border border-emerald-500/20'}">
                       ${p.compatibility_badge || '✓ Bevestigde compatibiliteit'}
                     </span>
-                    <span class="text-2xs text-gray-400 font-mono block pt-0.5">
-                      ${p.compatible_models_count ? `${p.compatible_models_count} modellen` : '1 model'}
-                    </span>
+                    ${(() => {
+                      const modelNames = (p.compatible_models || []).map(m => typeof m === 'string' ? m : (m.model_name || m)).filter(Boolean);
+                      const modelCount = Math.max(modelNames.length, Number(p.compatible_models_count) || 0) || 1;
+                      const nameList = modelNames.slice(0, 3).join(', ');
+                      return `<span class="text-2xs text-gray-400 font-mono block pt-0.5" title="${escapePartsHtml(modelNames.join(', '))}">
+                        ${modelCount === 1 ? '1 model' : `${modelCount} modellen`}${nameList ? `: ${escapePartsHtml(nameList)}${modelCount > 3 ? ` +${modelCount - 3}` : ''}` : ''}
+                      </span>`;
+                    })()}
                   </td>
                   <td class="py-2.5 px-3 text-2xs text-gray-400 font-mono">
                     <div>${formatPublicSectionName(p.diagram_section, 'Algemeen')}</div>
