@@ -120,6 +120,17 @@ test.describe('Phase 52C — Parts Production Integration Journeys', () => {
     expect(externalRequests.length).toBe(0);
   });
 
+  async function revealOffer(page, locator) {
+    const target = locator.first();
+    for (let attempt = 0; attempt < 4; attempt += 1) {
+      if (await target.isVisible()) return;
+      const closedDetails = target.locator('xpath=ancestor::details[not(@open)][1]');
+      if ((await closedDetails.count()) === 0) break;
+      await closedDetails.locator('summary').first().click();
+    }
+    await expect(target).toBeVisible();
+  }
+
   test('7. Phase 79B — direct Amazon buy button sits above the full model list', async ({ page }) => {
     const gates = await attachIntegrityGates(page);
     const offer = activeOffer('11104007005', 'amazon.nl');
@@ -131,7 +142,8 @@ test.describe('Phase 52C — Parts Production Integration Journeys', () => {
     const buyButton = page.locator(
       'a[data-part-number="11104007005"][data-offer-type="MANUAL_ASIN"][data-marketplace="amazon.nl"]'
     ).first();
-    await expect(buyButton).toBeVisible();
+    await revealOffer(page, buyButton);
+    await page.evaluate(() => window.scrollTo(0, 0));
     const href = await buyButton.getAttribute('href');
     expect(href).toContain(offer.asin);
     expect(href).toContain(`tag=${offer.affiliate_tag}`);
@@ -154,7 +166,8 @@ test.describe('Phase 52C — Parts Production Integration Journeys', () => {
     await page.goto('/onderdeelnummer/11104007005/');
 
     const buyButton = page.locator('a[data-part-number="11104007005"][data-offer-type="MANUAL_ASIN"]').first();
-    await expect(buyButton).toBeVisible();
+    await revealOffer(page, buyButton);
+    await page.evaluate(() => window.scrollTo(0, 0));
 
     const buyBox = await buyButton.boundingBox();
     expect(buyBox.y).toBeLessThan(844);
@@ -174,7 +187,7 @@ test.describe('Phase 52C — Parts Production Integration Journeys', () => {
     const deButton = page.locator(
       'a[data-part-number="30050003905"][data-offer-type="MANUAL_ASIN"][data-marketplace="amazon.de"]'
     ).first();
-    await expect(deButton).toBeVisible();
+    await revealOffer(page, deButton);
     const href = await deButton.getAttribute('href');
     expect(href).toContain(offer.asin);
     expect(href).toContain(`tag=${offer.affiliate_tag}`);
@@ -193,8 +206,8 @@ test.describe('Phase 52C — Parts Production Integration Journeys', () => {
 
     const nlButton = page.locator('a[data-marketplace="amazon.nl"][data-offer-type="MANUAL_ASIN"]').first();
     const deButton = page.locator('a[data-marketplace="amazon.de"][data-offer-type="MANUAL_ASIN"]').first();
-    await expect(nlButton).toBeVisible();
-    await expect(deButton).toBeVisible();
+    await revealOffer(page, nlButton);
+    await revealOffer(page, deButton);
 
     const nlHref = await nlButton.getAttribute('href');
     const deHref = await deButton.getAttribute('href');

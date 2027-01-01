@@ -55,24 +55,24 @@ function directEbay(overrides = {}) {
 }
 
 test('OfferCtaCopy: direct CTAs are neutral and exact in NL and DE', () => {
-  assert.equal(directOfferCtaLabel(directEbay(), 'nl-NL'), 'Bekijk op eBay');
-  assert.equal(directOfferCtaLabel(directAmazon(), 'nl-NL'), 'Bekijk op Amazon');
-  assert.equal(directOfferCtaLabel(directEbay(), 'de-DE'), 'Bei eBay ansehen');
-  assert.equal(directOfferCtaLabel(directAmazon(), 'de-DE'), 'Bei Amazon ansehen');
-  assert.equal(directOfferCtaLabel({ provider: 'bol' }, 'nl-NL'), 'Bekijk op Bol.com');
-  assert.equal(directOfferCtaLabel({ provider: 'bol' }, 'de-DE'), 'Bei Bol.com ansehen');
+  assert.equal(directOfferCtaLabel(directEbay(), 'nl-NL'), 'Koop bij eBay');
+  assert.equal(directOfferCtaLabel(directAmazon(), 'nl-NL'), 'Koop bij Amazon');
+  assert.equal(directOfferCtaLabel(directEbay(), 'de-DE'), 'Kaufen bei eBay');
+  assert.equal(directOfferCtaLabel(directAmazon(), 'de-DE'), 'Kaufen bei Amazon');
+  assert.equal(directOfferCtaLabel({ provider: 'bol' }, 'nl-NL'), 'Koop bij Bol');
+  assert.equal(directOfferCtaLabel({ provider: 'bol' }, 'de-DE'), 'Kaufen bei Bol');
 
   // OEM and aftermarket share the same direct button text.
   const genuine = directAmazon({ oem_brand_classification: 'GENUINE_STIHL', brand: 'STIHL', is_genuine_oem: true });
-  assert.equal(directOfferCtaLabel(genuine, 'nl-NL'), 'Bekijk op Amazon');
-  assert.equal(directOfferCtaLabel(genuine, 'de-DE'), 'Bei Amazon ansehen');
+  assert.equal(directOfferCtaLabel(genuine, 'nl-NL'), 'Koop bij Amazon');
+  assert.equal(directOfferCtaLabel(genuine, 'de-DE'), 'Kaufen bei Amazon');
 
   // Complete maintenance sets keep a clear specific indication.
   const kit = directAmazon({ package_class: 'SERVICE_KIT' });
-  assert.equal(directOfferCtaLabel(kit, 'nl-NL'), 'Bekijk op Amazon');
-  assert.equal(directOfferCtaLabel(kit, 'de-DE'), 'Bei Amazon ansehen');
-  assert.equal(directOfferCtaLabel(directEbay({ package_class: 'SERVICE_KIT' }), 'nl-NL'), 'Bekijk op eBay');
-  assert.equal(directOfferCtaLabel({ provider: 'bol', package_class: 'SERVICE_KIT' }, 'nl-NL'), 'Bekijk op Bol.com');
+  assert.equal(directOfferCtaLabel(kit, 'nl-NL'), 'Koop bij Amazon');
+  assert.equal(directOfferCtaLabel(kit, 'de-DE'), 'Kaufen bei Amazon');
+  assert.equal(directOfferCtaLabel(directEbay({ package_class: 'SERVICE_KIT' }), 'nl-NL'), 'Koop bij eBay');
+  assert.equal(directOfferCtaLabel({ provider: 'bol', package_class: 'SERVICE_KIT' }, 'nl-NL'), 'Koop bij Bol');
 });
 
 test('OfferCtaCopy: search fallbacks stay recognisable as search in NL and DE', () => {
@@ -110,8 +110,12 @@ test('MarketplaceButtons NL: neutral direct buttons, separate product label and 
     search_offers: []
   }, { partNumber: '11231201612' });
 
-  assert.ok(html.includes('Bekijk op Amazon'));
-  assert.ok(html.includes('Bekijk op eBay'));
+  assert.ok(html.includes('Bekijk koopopties (3)'), 'Multiple suitable offers collapse into one compact summary');
+  assert.ok(html.includes('data-compact-buy-details="true"'));
+  assert.ok(html.includes('data-provider-chip="amazon"'));
+  assert.ok(html.includes('data-provider-chip="ebay"'));
+  assert.ok(html.includes('Koop bij Amazon'));
+  assert.ok(html.includes('Koop bij eBay'));
   assert.ok(html.includes('data-product-label="Aftermarket"'));
   assert.ok(html.includes('data-product-label="Origineel STIHL"'));
   assert.ok(!html.includes('Bekijk passend alternatief'));
@@ -120,6 +124,8 @@ test('MarketplaceButtons NL: neutral direct buttons, separate product label and 
   assert.ok(html.includes('min-h-[44px]'));
   assert.ok(html.includes(AMAZON_DIRECT));
   assert.ok(html.includes(EBAY_DIRECT));
+  // Every partner has at most one primary offer in the grouped panel.
+  assert.equal((html.match(/data-compact-partner-group=/g) || []).length, 2);
 
   const searchOnly = renderMultiMarketplaceButtonsHtml({
     direct_offers: [],
@@ -154,11 +160,13 @@ test('MarketplaceButtons DE: exact German direct, service-kit and search copy pl
     search_offers: []
   }, { locale: 'de-DE', partNumber: '11231201612' });
 
-  assert.ok(html.includes('Bei eBay ansehen'));
-  assert.ok(html.includes('Bei Amazon ansehen'));
+  assert.ok(html.includes('Kaufoptionen ansehen (2)'), 'German multi-offer summary is compact and localised');
+  assert.ok(html.includes('Kaufen bei eBay'));
+  assert.ok(html.includes('Kaufen bei Amazon'));
   assert.ok(html.includes('data-product-label="Original STIHL"'));
   assert.ok(html.includes('data-product-label="Wartungsset"'));
   assert.ok(!html.includes('Bekijk '));
+  assert.ok(!html.includes('Koop bij '));
   assert.ok(!html.includes('Passende Alternative'));
   assert.ok(!html.includes('Originalprodukt'));
   assert.ok(html.includes('flex-wrap'));
@@ -203,7 +211,8 @@ test('PartDetailPageTemplate NL: direct verified cards and quick-buy use new cop
     ]
   }, null, 'https://www.stihldecoder.nl');
 
-  assert.ok(html.includes('Bekijk op Amazon'));
+  assert.ok(html.includes('Bekijk koopopties (2)'), 'Two direct quick-buy offers collapse into one compact control');
+  assert.ok(html.includes('Koop bij Amazon'));
   assert.ok(html.includes('data-product-label="Aftermarket"'));
   assert.ok(html.includes('data-product-label="Origineel STIHL"'));
   assert.ok(!html.includes('Bekijk passend alternatief'));
@@ -223,7 +232,7 @@ test('VerifiedOfferRegistry taxonomy exposes neutral label and separate product 
     brand: 'STIHL',
     product_title: 'Original STIHL Luftfilter 1123 120 1612'
   });
-  assert.equal(genuine.label, 'Bekijk op Amazon');
+  assert.equal(genuine.label, 'Koop bij Amazon');
   assert.equal(genuine.product_label, 'Origineel STIHL');
 
   const kit = VerifiedOfferRegistry.getTaxonomyDisplayMeta({
@@ -233,14 +242,14 @@ test('VerifiedOfferRegistry taxonomy exposes neutral label and separate product 
     brand: 'STIHL',
     product_title: 'STIHL Service Kit 11'
   });
-  assert.equal(kit.label, 'Bekijk op Amazon');
+  assert.equal(kit.label, 'Koop bij Amazon');
   assert.equal(kit.product_label, 'Onderhoudsset');
 });
 
 test('German passport localizer maps the neutral client fallback copy to German', () => {
-  const localized = localizePassportHubHtmlDe(`<script>const a = 'Bekijk onderhoudsset op ' + providerLabel; const b = 'Bekijk onderdeel op ' + providerLabel; const c = 'Bekijk op eBay'; const d = 'Bekijk op Bol.com';</script>`);
-  assert.ok(localized.includes("'Wartungsset bei ' + providerLabel + ' ansehen'"));
-  assert.ok(localized.includes("'Teil bei ' + providerLabel + ' ansehen'"));
-  assert.ok(localized.includes("'Bei eBay ansehen'"));
-  assert.ok(localized.includes("'Bei Bol.com ansehen'"));
+  const localized = localizePassportHubHtmlDe(`<script>const a = 'Koop bij Amazon'; const b = 'Koop bij eBay'; const c = 'Koop bij Bol'; const d = 'Koop bij ' + providerLabel;</script>`);
+  assert.ok(localized.includes("'Kaufen bei Amazon'"));
+  assert.ok(localized.includes("'Kaufen bei eBay'"));
+  assert.ok(localized.includes("'Kaufen bei Bol'"));
+  assert.ok(localized.includes("'Kaufen bei ' + providerLabel"));
 });

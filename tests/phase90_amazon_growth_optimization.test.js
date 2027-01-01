@@ -185,8 +185,8 @@ test('Phase 90 — 4. Section 7 conversion ordering, marketplace labels, and off
     }, { partNumber: realMixedPn });
     assert.ok(btns.includes('data-offer-position="1"'));
     assert.ok(btns.includes('data-offer-position="2"'));
-    assert.ok(btns.includes('op Amazon'));
-    assert.ok(btns.includes('op eBay'));
+    assert.ok(btns.includes('Koop bij Amazon'));
+    assert.ok(btns.includes('Koop bij eBay'));
   } finally {
     process.env = originalEnv;
   }

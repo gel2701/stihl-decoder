@@ -455,14 +455,14 @@ test('12. Affiliate clicktracking en responsieve kaartmarkup in templates', () =
     assert.ok(cardHtml.includes('data-offer-group="alternatives"'), 'Extra verified buy options render in a compact alternatives row');
     assert.ok(cardHtml.includes('data-marketplace="amazon.de"'), 'Verified Amazon.de offer stays reachable as alternative');
     assert.ok(cardHtml.includes('data-product-label="Aftermarket"'), 'Alternative keeps a separate Aftermarket product label');
-    assert.ok(cardHtml.includes('Bekijk op Amazon'), 'Alternative direct button uses the neutral CTA');
+    assert.ok(cardHtml.includes('Koop bij Amazon'), 'Direct and alternative buttons use the uniform partner CTA');
     assert.ok(res.direct_offers.some(o => o.marketplace === 'amazon.de'), 'Underlying Amazon.de offer stays intact in direct_offers');
     assert.ok(cardHtml.includes('data-marketplace="ebay.nl"'));
     assert.ok(cardHtml.includes('handleAffiliateClick'));
     assert.ok(cardHtml.includes('flex-wrap'));
     assert.ok(cardHtml.includes('min-h-[44px]'));
-    assert.ok(cardHtml.includes('Bekijk op Amazon'));
-    assert.ok(cardHtml.includes('Bekijk op eBay'));
+    assert.ok(cardHtml.includes('Bekijk koopopties (3)'), 'All verified direct offers collapse behind one summary');
+    assert.ok(cardHtml.includes('Koop bij eBay'));
 
     // Also test visual separation when both direct and search offers exist
     const mixed = {
@@ -499,12 +499,12 @@ test('13. Regressie: ModelPartsPageTemplate, PartsDiscoveryPageTemplate en Direc
   }, () => {
     const modelHtml = renderModelPartsPageHtml(model, database, PRIMARY_ORIGIN);
     assert.ok(modelHtml.includes('data-multi-marketplace-buttons="true"'));
-    assert.ok(modelHtml.includes('Bekijk op eBay') || modelHtml.includes('Zoek onderdeel op eBay'), 'Model parts page keeps eBay buy/search copy');
-    assert.ok(modelHtml.includes('Zoek onderdeel op Amazon') || modelHtml.includes('Bekijk op Amazon'), 'Model parts page keeps Amazon buy/search copy');
+    assert.ok(modelHtml.includes('Koop bij eBay') || modelHtml.includes('Zoek onderdeel op eBay'), 'Model parts page keeps eBay buy/search copy');
+    assert.ok(modelHtml.includes('Zoek onderdeel op Amazon') || modelHtml.includes('Koop bij Amazon'), 'Model parts page keeps Amazon buy/search copy');
 
     const discoveryHtml = renderPartsDiscoveryPageHtml('11231602050', database, PRIMARY_ORIGIN);
     assert.ok(discoveryHtml.includes('data-multi-marketplace-buttons="true"'));
-    assert.ok(discoveryHtml.includes('Bekijk op eBay') || discoveryHtml.includes('Zoek onderdeel op eBay'), 'Discovery page keeps eBay buy/search copy');
+    assert.ok(discoveryHtml.includes('Koop bij eBay') || discoveryHtml.includes('Zoek onderdeel op eBay'), 'Discovery page keeps eBay buy/search copy');
 
     const directResult = getDirectPartsForModel(model, database);
     assert.ok(directResult.parts.length > 0);
@@ -572,13 +572,14 @@ test('16. Backward compatibility: getPartAffiliateOffer behoudt oorspronkelijke 
   assert.ok(Array.isArray(offer.offers));
 });
 
-test('17. UI-hiërarchie: elke geverifieerde koopknop zichtbaar, alleen zoekopties inklapbaar en geen Unresolved Diagram Section', () => {
+test('17. UI-hiërarchie: compacte koopknop, aanbiedingen per partner gegroepeerd en geen Unresolved Diagram Section', () => {
   const mkAmzUrl = (asin) => ['https://www.amazon.nl', 'dp', asin].join('/');
   const oneDirect = renderMultiMarketplaceButtonsHtml({
     direct_offers: [{ provider: 'amazon', marketplace: 'amazon.nl', display_marketplace: 'Amazon.nl', url: mkAmzUrl('B00NL12345'), is_direct: true }],
     search_offers: []
   }, { partNumber: '00006421223' });
   assert.ok(oneDirect.includes('bg-orange-600'));
+  assert.ok(oneDirect.includes('Koop bij Amazon'), 'Single direct offer shows the immediate partner CTA');
   assert.ok(!oneDirect.includes('<details'), 'Single direct offer must not render a collapsible <details> block');
 
   const multiDirect = renderMultiMarketplaceButtonsHtml({
@@ -590,13 +591,19 @@ test('17. UI-hiërarchie: elke geverifieerde koopknop zichtbaar, alleen zoekopti
       { provider: 'amazon', marketplace: 'amazon.de', display_marketplace: 'Amazon.de', url: 'https://www.amazon.de/s?k=00006421223', is_direct: false }
     ]
   }, { partNumber: '00006421223' });
-  // Both verified marketplaces stay visible; Amazon search fallback is suppressed because Amazon has a direct offer.
-  assert.ok(!multiDirect.includes('<details'), 'Consolidated UI avoids nested <details> clutter');
+  // Multiple verified offers collapse behind one summary; provider chips stay compact and visible.
+  const multiVisible = multiDirect.split('data-compact-buy-panel="true"')[0];
+  assert.ok(multiVisible.includes('Bekijk koopopties (2)'), 'Default summary states the number of buy options');
+  assert.ok(multiVisible.includes('data-provider-chip="amazon"'));
+  assert.ok(multiVisible.includes('data-provider-chip="ebay"'));
+  assert.ok(multiDirect.includes('data-compact-buy-details="true"'));
+  assert.ok(!/<details[^>]*\bopen\b/i.test(multiDirect), 'Buy options stay collapsed until requested');
   assert.ok(!multiDirect.includes('Zoek onderdeel op Amazon'), 'Search fallback is omitted when provider already has direct offer');
-  assert.ok(multiDirect.includes('Bekijk op Amazon'), 'Amazon direct button must stay visible');
-  assert.ok(multiDirect.includes('Bekijk op eBay'), 'eBay direct button must stay visible next to Amazon');
-  assert.ok(!multiDirect.includes('Meer koopopties'), 'A verified direct offer must never be collapsed');
+  assert.ok(multiDirect.includes('Koop bij Amazon'), 'Amazon direct offer stays available in the panel');
+  assert.ok(multiDirect.includes('Koop bij eBay'), 'eBay direct offer stays available next to Amazon');
+  assert.ok(!multiDirect.includes('Meer koopopties'), 'No legacy more-offers label');
   assert.equal((multiDirect.match(/data-offer-group="direct"/g) || []).length, 1);
+  assert.equal((multiDirect.match(/data-compact-partner-group="(?:amazon|ebay)"/g) || []).length, 2);
   assert.equal((multiDirect.match(/data-provider="(?:amazon|ebay)"/g) || []).length, 2);
 
   const searchOnly = renderMultiMarketplaceButtonsHtml({
@@ -607,6 +614,7 @@ test('17. UI-hiërarchie: elke geverifieerde koopknop zichtbaar, alleen zoekopti
     ]
   }, { partNumber: '00006421223' });
   assert.ok(!searchOnly.includes('bg-orange-600'), 'Search-only fallback must not use primary orange buy button styling');
+  assert.ok(!searchOnly.includes('<details'), 'Search-only fallback is directly visible');
   assert.ok(searchOnly.includes('Zoek onderdeel op Amazon'));
   assert.ok(searchOnly.includes('Zoek onderdeel op eBay'));
 
@@ -618,7 +626,7 @@ test('17. UI-hiërarchie: elke geverifieerde koopknop zichtbaar, alleen zoekopti
   assert.ok(!discoveryHtml.includes('Unresolved Diagram Section'), 'PartsDiscoveryPageTemplate must never leak Unresolved Diagram Section');
 });
 
-test('18. Beide marketplaces met een ACTIVE direct aanbod zijn direct zichtbaar naast elkaar', () => {
+test('18. Beide marketplaces met een ACTIVE direct aanbod staan compact gegroepeerd en behouden tracking', () => {
   const part = '11231602050';
   const registry = makeRegistry([makeAmazonRecord(part, 'B00NL12345', 'amazon.nl')]);
   const ebay = makeMockEbayProvider({ [part]: [makeEbayOffer(part)] }, true);
@@ -634,25 +642,27 @@ test('18. Beide marketplaces met een ACTIVE direct aanbod zijn direct zichtbaar 
   }, () => {
     const res = getPartAffiliateOffers(part, 'Koppelingsveer', { verifiedRegistry: registry, ebayProvider: ebay });
     const cardHtml = renderMultiMarketplaceButtonsHtml(res, { partNumber: part });
-    const visible = cardHtml.split('<details')[0];
+    const visible = cardHtml.split('data-compact-buy-panel="true"')[0];
 
-    assert.ok(visible.includes('Bekijk op Amazon'));
-    assert.ok(visible.includes('Bekijk op eBay'));
-    assert.ok(visible.includes('data-product-label="Aftermarket"'), 'Product label stays visible next to the neutral buttons');
-    assert.equal((visible.match(/data-provider="(?:amazon|ebay)"/g) || []).length, 2);
+    assert.ok(visible.includes('Bekijk koopopties (2)'), 'Both offers sit behind one compact summary');
+    assert.ok(visible.includes('data-provider-chip="amazon"') && visible.includes('data-provider-chip="ebay"'));
+    assert.ok(cardHtml.includes('Koop bij Amazon'));
+    assert.ok(cardHtml.includes('Koop bij eBay'));
+    assert.ok(cardHtml.includes('data-product-label="Aftermarket"'), 'Product label stays visible next to the buy options');
+    assert.equal((cardHtml.match(/data-provider="(?:amazon|ebay)"/g) || []).length, 2);
 
-    // Both direct buttons keep the full 44px mobile tap target.
-    assert.equal((visible.match(/min-h-\[44px\]/g) || []).length, 2);
+    // Both direct offers and the summary keep the full 44px mobile tap target.
+    assert.ok((cardHtml.match(/min-h-\[44px\]/g) || []).length >= 3);
 
     // Tracking still resolves the real marketplace/provider per button.
-    assert.ok(visible.includes('data-provider="amazon"'));
-    assert.ok(visible.includes('data-provider="ebay"'));
-    assert.ok(visible.includes('data-marketplace="ebay.nl"'));
-    assert.ok(visible.includes('handleAffiliateClick'));
+    assert.ok(cardHtml.includes('data-provider="amazon"'));
+    assert.ok(cardHtml.includes('data-provider="ebay"'));
+    assert.ok(cardHtml.includes('data-marketplace="ebay.nl"'));
+    assert.ok(cardHtml.includes('handleAffiliateClick'));
 
     // Amazon.nl keeps its NL tag, eBay keeps EPN campaign 5339245312.
-    assert.ok(visible.includes('tag=srihldecoder2-21'));
-    assert.ok(visible.includes('campid=5339245312'));
+    assert.ok(cardHtml.includes('tag=srihldecoder2-21'));
+    assert.ok(cardHtml.includes('campid=5339245312'));
   });
 });
 
@@ -671,10 +681,10 @@ test('19. Alleen eBay direct: eBay zichtbaar, Amazon als geconsolideerde zoekopd
   }, () => {
     const res = getPartAffiliateOffers(part, 'Koppelingsveer', { verifiedRegistry: registry, ebayProvider: ebay });
     const cardHtml = renderMultiMarketplaceButtonsHtml(res, { partNumber: part });
-    const visible = cardHtml.split('<details')[0];
+    const visible = cardHtml.split('data-compact-buy-panel="true"')[0];
 
-    assert.ok(visible.includes('Bekijk op eBay'));
-    assert.ok(!visible.includes('Bekijk op Amazon'));
+    assert.ok(visible.includes('Koop bij eBay'), 'Single direct offer shows the immediate eBay CTA');
+    assert.ok(!visible.includes('Koop bij Amazon'));
     assert.ok(cardHtml.includes('Zoek onderdeel op Amazon'));
     assert.ok(cardHtml.includes('data-offer-type="SEARCH_LINK"'), 'Search fallbacks must stay labelled as search links');
   });
@@ -696,7 +706,7 @@ test('20. Wave 6C Productieregister: 1123 120 1612 & 1123 120 1613 geconsolideer
     assert.ok(res1612.direct_offers.some(o => o.asin === 'B007TK18ZU'), 'B007TK18ZU moet actief zijn voor 1123 120 1612');
     assert.ok(!res1612.direct_offers.some(o => o.asin === 'B0DPKJSV2N'), 'B0DPKJSV2N moet geblokkeerd zijn');
     const html1612 = renderMultiMarketplaceButtonsHtml(res1612, { partNumber: '11231201612' });
-    assert.ok(html1612.includes('Bekijk op Amazon'));
+    assert.ok(html1612.includes('Koop bij Amazon'));
     assert.ok(html1612.includes('data-product-label="Origineel STIHL"'));
     assert.ok(html1612.includes('B007TK18ZU'));
 
@@ -707,6 +717,6 @@ test('20. Wave 6C Productieregister: 1123 120 1612 & 1123 120 1613 geconsolideer
     const html1613 = renderMultiMarketplaceButtonsHtml(res1613, { partNumber: '11231201613' });
     assert.ok(html1613.includes('data-product-label="Origineel STIHL"'), 'OEM DE label stays visible alongside NL Aftermarket');
     assert.ok(html1613.includes('data-product-label="Aftermarket"'), 'Aftermarket NL label stays visible');
-    assert.ok(html1613.includes('Bekijk op Amazon'), 'Both direct buttons use the neutral CTA');
+    assert.ok(html1613.includes('Koop bij Amazon'), 'Both direct buttons use the uniform partner CTA');
   });
 });

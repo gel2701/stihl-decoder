@@ -323,22 +323,19 @@ export function renderModelPartsPageHtml(model, database, baseUrl = PRIMARY_ORIG
       <p class="text-xs text-gray-400 leading-relaxed">
         Gedocumenteerde onderdelen voor regulier onderhoud en periodieke vervanging op de STIHL ${model.model_name}.
       </p>
-      <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3 pt-1">
+      <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3 pt-1 items-start">
         ${maintenanceParts.map(p => {
           const multiOffer = getPartAffiliateOffers(p.part_number, p.part_name);
-          const buttonsHtml = renderMultiMarketplaceButtonsHtml(multiOffer, {
-            partNumber: p.part_number,
-            sectionContext: formatPublicSectionName(p.section_name),
-            modelContext: model.slug || model.model_name || '',
-            trackingMode: 'handleAffiliateClick',
-            pageType: 'search',
-            placementMode: 'listing',
-            compact: true,
-            align: 'start'
-          });
+          const directCount = Array.isArray(multiOffer?.direct_offers) ? multiOffer.direct_offers.length : 0;
+          // UX-2A: the catalog row below owns the single buy component for this
+          // part. The highlight card only links to it, so the same buy UI is
+          // never rendered twice on the page.
+          const buttonsHtml = directCount > 0
+            ? `<a href="#diagram-part-${p.part_number}" class="inline-flex min-h-[44px] items-center justify-center rounded-lg border border-gray-700 bg-gray-900 hover:bg-gray-800 px-2.5 py-1.5 text-2xs font-semibold text-gray-300 whitespace-nowrap" data-maintenance-buy-jump="true" aria-label="Koopopties voor onderdeel ${p.part_number} in de catalogus">Koopopties (${directCount}) ↓</a>`
+            : '';
           const cardSection = formatPublicSectionName(p.section_name, null);
           return `
-          <div class="bg-gray-950 p-4 rounded-xl border border-gray-800/90 hover:border-gray-700 transition flex flex-col justify-between space-y-3">
+          <div class="bg-gray-950 p-4 rounded-xl border border-gray-800/90 hover:border-gray-700 transition flex flex-col gap-3 self-start">
             <div>
               <div class="flex flex-wrap items-center justify-between gap-1.5">
                 <a href="/onderdeelnummer/${p.part_number}/" class="text-xs font-mono font-semibold text-orange-400 hover:underline whitespace-nowrap">STIHL ${p.part_number_display || p.part_number}</a>

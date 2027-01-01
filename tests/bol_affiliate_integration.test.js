@@ -172,9 +172,9 @@ test('BolOfferStore deduplicates by bol_product_id and EAN while preserving ACTI
   fs.rmSync(tmpDir, { recursive: true, force: true });
 });
 
-test('NL-only Bol offers render with "Bekijk op Bol.com" and tracking attributes without DE leakage', () => {
+test('NL-only Bol offers render with "Koop bij Bol" and tracking attributes without DE leakage', () => {
   assert.equal(offerProviderCopyName({ provider: 'bol' }), 'Bol.com');
-  assert.equal(directOfferCtaLabel({ provider: 'bol' }, 'nl'), 'Bekijk op Bol.com');
+  assert.equal(directOfferCtaLabel({ provider: 'bol' }, 'nl'), 'Koop bij Bol');
 
   const nlResult = getPartAffiliateOffers('07811201109', '', { market: 'NL' });
   const deResult = getPartAffiliateOffers('07811201109', '', { market: 'DE' });
@@ -183,18 +183,18 @@ test('NL-only Bol offers render with "Bekijk op Bol.com" and tracking attributes
 
   const bolNl = nlOffers.find(o => o.provider === 'bol');
   assert.ok(bolNl, 'Expected ACTIVE Bol offer for 07811201109 on NL');
-  assert.equal(directOfferCtaLabel(bolNl, 'nl'), 'Bekijk op Bol.com');
+  assert.equal(directOfferCtaLabel(bolNl, 'nl'), 'Koop bij Bol');
   assert.ok(bolNl.affiliate_url.includes('partner.bol.com/click/click'));
   assert.ok(bolNl.affiliate_url.includes('s=1573864'));
   assert.ok(bolNl.affiliate_url.includes('f=TXL'));
 
   assert.equal(deOffers.some(o => o.provider === 'bol'), false, 'Bol NL offer must never appear on DE market');
 
-  // Verify PartDetailPageTemplate renders "Bekijk op Bol.com" with rel="sponsored nofollow noopener"
+  // Verify PartDetailPageTemplate renders "Koop bij Bol" with rel="sponsored nofollow noopener"
   const html = renderPartDetailPageHtml('07811201109');
-  assert.ok(html.includes('Bekijk op Bol.com'));
+  assert.ok(html.includes('Koop bij Bol'));
   assert.ok(html.includes('Bol.com-ID'));
-  assert.ok(!html.includes('Koop bij Bol'));
+  assert.ok(html.includes('partner.bol.com/click/click'));
   assert.ok(html.includes('rel="sponsored nofollow noopener"'));
   assert.ok(html.includes('handleAffiliateClick'));
 

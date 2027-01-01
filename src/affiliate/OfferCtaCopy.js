@@ -66,19 +66,21 @@ export function directOfferCtaLabel(offer = {}, locale = 'nl-NL') {
   const isGerman = isGermanLocale(locale);
   const provider = offerProviderCopyName(offer);
   const providerKey = String(offer.provider || 'amazon').toLowerCase();
-  // UX-2: one uniform direct-CTA pattern for every marketplace and every
-  // product class. Amazon Global Earnings may send a visitor to a local shop,
-  // so the CTA names the partner but never promises a specific product,
-  // marketplace domain or delivery destination. The product class
+  // UX-2A: one direct purchase-CTA pattern for every marketplace and every
+  // product class. The partner name is explicit and never promises a specific
+  // product, marketplace domain or delivery destination. The product class
   // (Origineel STIHL / Aftermarket / Onderhoudsset) stays visible as its own
   // label, so service kits remain recognisable without a second button text.
   if (providerKey === 'amazon') {
-    return isGerman ? 'Bei Amazon ansehen' : 'Bekijk op Amazon';
+    return isGerman ? 'Kaufen bei Amazon' : 'Koop bij Amazon';
   }
   if (providerKey === 'bol') {
-    return isGerman ? 'Bei Bol.com ansehen' : 'Bekijk op Bol.com';
+    return isGerman ? 'Kaufen bei Bol' : 'Koop bij Bol';
   }
-  return isGerman ? `Bei ${provider} ansehen` : `Bekijk op ${provider}`;
+  if (providerKey === 'ebay') {
+    return isGerman ? 'Kaufen bei eBay' : 'Koop bij eBay';
+  }
+  return isGerman ? `Kaufen bei ${provider}` : `Koop bij ${provider}`;
 }
 
 export function searchOfferCtaLabel(offer = {}, locale = 'nl-NL') {

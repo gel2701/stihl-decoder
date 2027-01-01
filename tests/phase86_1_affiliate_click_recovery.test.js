@@ -86,7 +86,7 @@ test('Phase 86.1 — 3. Gesuspendeerde Amazon-aanbiedingen worden nooit ongeveri
   }
 });
 
-test('Phase 86.1 — 4. Beide geverifieerde marketplaces zijn direct zichtbaar, zoekopties niet', () => {
+test('Phase 86.1 — 4. Beide geverifieerde marketplaces staan compact gegroepeerd, zoekopties niet', () => {
   const multiOffer = {
     direct_offers: [
       {
@@ -126,11 +126,15 @@ test('Phase 86.1 — 4. Beide geverifieerde marketplaces zijn direct zichtbaar, 
   };
 
   const html = renderMultiMarketplaceButtonsHtml(multiOffer, { partNumber: '11231602050' });
-  const visible = html.split('<details')[0];
+  const visible = html.split('data-compact-buy-panel="true"')[0];
 
-  assert.ok(visible.includes('Bekijk op Amazon'));
-  assert.ok(visible.includes('Bekijk op eBay'));
-  assert.equal((visible.match(/min-h-\[44px\]/g) || []).length, 2, 'both direct buttons keep a 44px mobile tap target');
+  assert.ok(visible.includes('Bekijk koopopties (2)'), 'Both offers collapse into one compact summary');
+  assert.ok(visible.includes('data-provider-chip="amazon"'));
+  assert.ok(visible.includes('data-provider-chip="ebay"'));
+  assert.ok(html.includes('Koop bij Amazon') && html.includes('Koop bij eBay'));
+  assert.ok((html.match(/min-h-\[44px\]/g) || []).length >= 3, 'summary and both direct buttons keep a 44px mobile tap target');
+  assert.equal((html.match(/data-compact-partner-group="amazon"/g) || []).length, 1, 'Amazon has one primary partner group');
+  assert.equal((html.match(/data-compact-partner-group="ebay"/g) || []).length, 1, 'eBay has one primary partner group');
 
   assert.ok(!html.includes('Zoek onderdeel op Amazon'), 'Amazon search fallback is omitted when Amazon already has a direct offer');
   assert.ok(!visible.includes('Zoek op'), 'no search fallback may be presented as a verified offer');

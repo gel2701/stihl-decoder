@@ -106,7 +106,11 @@ test.describe('Phase 60.1: Affiliate Tracking & Conversion Measurement', () => {
     expect(captured[0].data.part_number).toMatch(/^\d{11}$/);
     expect(partClicks).toHaveLength(0);
 
-    const tableAffiliate = page.locator('tbody a[href*="amazon.nl"]').first();
+    // Use a second, distinct part row: the same element is covered by the
+    // double-click debounce assertion below and must not count as two clicks.
+    const firstPartNumber = await firstLink.getAttribute('data-part-number');
+    const secondTableAffiliate = page.locator(`tbody a[href*="amazon.nl"]:not([data-part-number="${firstPartNumber}"])`).first();
+    const tableAffiliate = (await secondTableAffiliate.count()) ? secondTableAffiliate : page.locator('tbody a[href*="amazon.nl"]').first();
     await tableAffiliate.dispatchEvent('click');
     await expect.poll(() => trackRequests.length).toBe(2);
     expect(trackRequests[1].postData.is_test).toBe(1);

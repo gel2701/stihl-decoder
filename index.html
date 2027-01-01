@@ -547,7 +547,7 @@
             </div>
 
             <!-- Compact Parts Cards Grid -->
-            <div id="model-direct-parts-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+            <div id="model-direct-parts-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 items-start">
               <!-- Dynamically populated -->
             </div>
 
@@ -1028,7 +1028,7 @@
             </div>
 
             <!-- Compact Parts Cards Grid -->
-            <div id="res-direct-parts-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+            <div id="res-direct-parts-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 items-start">
               <!-- Dynamically populated -->
             </div>
 
@@ -1934,39 +1934,10 @@
         const safePurchaseLabel = escapeHtml(p.purchase_label || 'Zoek op Amazon.nl');
         const safePurchaseUrl = p.purchase_url ? escapeHtml(p.purchase_url) : null;
 
-        const multi = p.purchase_offers;
-        let offersHtml = '';
-        if (multi && (Array.isArray(multi.direct_offers) || Array.isArray(multi.search_offers))) {
-          const directList = Array.isArray(multi.direct_offers) ? multi.direct_offers : [];
-          const searchList = Array.isArray(multi.search_offers) ? multi.search_offers : [];
-          const hasDirect = directList.length > 0;
-          // Every verified direct offer stays visible: a buyer must see Amazon
-          // and eBay side by side instead of finding one behind a collapse.
-          const primaryHtml = hasDirect
-            ? `<div class="flex flex-wrap gap-1.5" data-offer-group="direct" aria-label="Direct bestellen">${directList.map(o => renderDirectPartOfferButton(o, safePartNo, p.part_number, 'primary')).join('')}</div>`
-            : (searchList.length > 0
-              ? `<div class="flex flex-wrap gap-1.5" data-offer-group="search">${renderDirectPartOfferButton(searchList[0], safePartNo, p.part_number, 'search-primary')}</div>`
-              : '');
-          const extraSearch = hasDirect ? searchList : searchList.slice(1);
-          const secondaryCount = extraSearch.length;
-          let secondaryHtml = '';
-          if (secondaryCount > 0) {
-            const summaryLabel = `Meer zoekopties (+${secondaryCount})`;
-            const extraSearchHtml = `<div class="flex flex-wrap gap-1.5 ${hasDirect ? 'pt-1.5 border-t border-gray-800/60' : 'pt-1.5'}" data-offer-group="search">${extraSearch.map(o => renderDirectPartOfferButton(o, safePartNo, p.part_number, 'search-secondary')).join('')}</div>`;
-            secondaryHtml = `
-              <details class="w-full">
-                <summary class="cursor-pointer select-none inline-flex items-center justify-between gap-2 text-2xs font-medium text-gray-400 hover:text-gray-200 px-2.5 py-1.5 rounded-lg border border-gray-800 bg-gray-950/70 hover:bg-gray-900 transition min-h-[36px] w-full focus:outline-none focus:ring-2 focus:ring-orange-500/70">
-                  <span>${summaryLabel}</span>
-                  <span class="text-3xs opacity-70" aria-hidden="true">▾</span>
-                </summary>
-                <div class="space-y-1.5">${extraSearchHtml}</div>
-              </details>
-            `;
-          }
-          offersHtml = (primaryHtml || secondaryHtml)
-            ? `<div class="flex flex-col gap-1.5 w-full" data-multi-marketplace-buttons="true">${primaryHtml}${secondaryHtml}</div>`
-            : '';
-        } else if (safePurchaseUrl) {
+        // UX-2A: the central server-side compact buy component supplies the
+        // complete offer DOM (default collapsed, all ACTIVE offers preserved).
+        let offersHtml = p.purchase_offers_html || '';
+        if (!offersHtml && safePurchaseUrl) {
           const legacyDirect = Boolean(p.is_direct_offer || p.is_direct_asin);
           const legacyProvider = escapeHtml(p.purchase_provider || 'amazon');
           const legacyMarketplace = escapeHtml(p.purchase_marketplace || '');
@@ -1978,7 +1949,7 @@
         }
 
         return `
-          <div class="bg-gray-950 border border-gray-800/90 rounded-xl p-4 flex flex-col justify-between space-y-3 hover:border-gray-700 transition">
+          <div class="bg-gray-950 border border-gray-800/90 rounded-xl p-4 flex flex-col gap-3 self-start hover:border-gray-700 transition">
             <div class="space-y-1.5">
               <div class="flex flex-wrap items-center justify-between gap-1.5">
                 <span class="text-xs font-mono font-semibold text-orange-400 whitespace-nowrap">STIHL ${safePartNo}</span>
@@ -2045,6 +2016,11 @@
         if (gridEl) {
           gridEl.innerHTML = directPartsData.parts.map(p => renderDirectPartCard(p, displayModel)).join('');
         }
+        // Only one direct-parts result section is active at a time; clear the
+        // other one so the same part buy component is never duplicated in the DOM.
+        const otherPrefix = prefix === 'model-' ? 'res-' : 'model-';
+        const otherGridEl = document.getElementById(`${otherPrefix}direct-parts-grid`);
+        if (otherGridEl) otherGridEl.innerHTML = '';
 
         containerEl.classList.remove('hidden');
       }

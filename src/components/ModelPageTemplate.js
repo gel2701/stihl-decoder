@@ -91,7 +91,7 @@ function getSharedAffiliateResolver() {
 const NL_MODEL_BUY_LIMIT = 6;
 const NL_MODEL_BUY_SCAN_LIMIT = 60;
 
-function collectNlBuyableParts(modelSections = [], modelName = '', limit = NL_MODEL_BUY_LIMIT) {
+function collectNlBuyableParts(modelSections = [], modelName = '', limit = NL_MODEL_BUY_LIMIT, buyDedupeRegistry = null) {
   const rows = [];
   let scanned = 0;
   // Maintenance parts (spark plugs, filters, carburettors, starters, service
@@ -113,7 +113,7 @@ function collectNlBuyableParts(modelSections = [], modelName = '', limit = NL_MO
     const badge = getPartOriginBadge({ part_name: part.part_name, available_offers: nlDirect }, 'nl-NL');
     const buttonsHtml = renderMultiMarketplaceButtonsHtml(
       { direct_offers: nlDirect, search_offers: [] },
-      { locale: 'nl-NL', partNumber: pn, compact: true, sectionContext: 'model_buyable', modelContext: modelName }
+      { locale: 'nl-NL', partNumber: pn, compact: true, sectionContext: 'model_buyable', modelContext: modelName, dedupeRegistry: buyDedupeRegistry, dedupeKey: pn }
     );
     if (!buttonsHtml) continue;
     rows.push({
@@ -368,7 +368,8 @@ export function renderModelPageHtml(model, database, baseUrl = PRIMARY_ORIGIN) {
     intents: intentSignals.status === 'MEASURED_GSC' ? intentSignals.intents : [],
     primaryIntent: intentSignals.primaryIntent
   });
-  const nlBuyableParts = hasParts ? collectNlBuyableParts(modelSections, model.model_name) : [];
+  const buyDedupeRegistry = new Set();
+  const nlBuyableParts = hasParts ? collectNlBuyableParts(modelSections, model.model_name, NL_MODEL_BUY_LIMIT, buyDedupeRegistry) : [];
   const modelCompatibleBolOffers = collectModelCompatibleBolOffers(model.model_name);
   const modelCompatibleBolOffersHtml = modelCompatibleBolOffers.length > 0 ? `
     <section class="bg-gray-900 border border-orange-500/30 rounded-2xl p-5 space-y-3" data-nl-model-bol-offers="${modelCompatibleBolOffers.length}">
@@ -948,23 +949,40 @@ export function renderModelPageHtml(model, database, baseUrl = PRIMARY_ORIGIN) {
         const escapeAttr = (v) => String(v ?? '').replace(/&/g, '&amp;').replace(/'/g, '&#39;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
         const renderTrackedMarketplaceButtons = (offers = [], partNumber, partName, sectionContext) => {
           if (!Array.isArray(offers) || offers.length === 0) return '';
-          const consolidated = consolidateOffersForDisplay(offers, { locale: 'nl-NL' }).direct_offers;
-          const toRender = consolidated.length > 0 ? consolidated : offers;
-          return `<div class="flex flex-wrap items-center gap-1.5" data-multi-marketplace-repair="true">
-            ${toRender.map((offer, idx) => {
-              const provLower = String(offer.provider || 'amazon').toLowerCase();
-              const provLabel = provLower === 'ebay' ? 'eBay' : 'Amazon';
-              const mpLabel = offer.marketplace || (provLower === 'ebay' ? 'ebay.nl' : 'amazon.nl');
-              const isGenuine = Boolean(offer.is_genuine_oem);
+          const prepared = offers
+            .filter((offer) => offer && offer.url)
+            .map((offer) => {
+              const provider = String(offer.provider || (String(offer.marketplace || '').toLowerCase().includes('ebay') ? 'ebay' : 'amazon')).toLowerCase();
               const pkgClass = offer.package_class || (sectionContext === 'service_kit_intelligence' ? 'SERVICE_KIT' : 'SINGLE_UNIT');
-              const ctaText = directOfferCtaLabel({ ...offer, package_class: pkgClass }, 'nl-NL');
-              const productLabel = productLabelMetaForOffer({ ...offer, package_class: pkgClass }, 'nl-NL');
-              const pos = idx + 1;
-              const payloadExpr = `{provider:'${escapeAttr(provLower)}',marketplace:'${escapeAttr(mpLabel)}',part_number:'${escapeAttr(partNumber)}',model:'${escapeAttr(model.model_name)}',model_slug:'${escapeAttr(slug)}',offer_type:'${escapeAttr(offer.offer_type || 'MANUAL_ASIN')}',match_type:'${escapeAttr(offer.match_type || offer.offer_type || 'MANUAL_ASIN')}',link_type:'DIRECT_OFFER',is_genuine_oem:${isGenuine},package_class:'${escapeAttr(pkgClass)}',offer_position:${pos},section_context:'${escapeAttr(sectionContext)}',wave_identifier:'wave6',asin_if_known:'${escapeAttr(offer.asin || '')}',product_verified:true}`;
-              const trackedUrl = withAffiliateAttribution(offer.url, { provider: provLower, marketplace: mpLabel, pageType: 'model', partNumber, model: slug, placement: 'repair', linkType: 'DIRECT_OFFER' });
-              return `<span class="inline-flex flex-col items-start gap-0.5" data-offer-wrap="true"><span class="inline-flex items-center px-1.5 py-0.5 rounded border text-3xs font-bold whitespace-nowrap ${productLabel.cssClass}" data-product-label="${escapeAttr(productLabel.label)}" data-product-label-code="${escapeAttr(productLabel.code)}">${escapeAttr(productLabel.label)}</span><a href="${escapeAttr(trackedUrl)}" target="_blank" rel="sponsored nofollow noopener" data-part-number="${escapeAttr(partNumber)}" data-provider="${escapeAttr(provLower)}" data-marketplace="${escapeAttr(mpLabel)}" data-offer-position="${pos}" data-section-context="${escapeAttr(sectionContext)}" data-link-type="DIRECT_OFFER" onclick="if(window.handleAffiliateClick){window.handleAffiliateClick(this, event, ${payloadExpr});}" title="${escapeAttr(`${productLabel.label} · via ${mpLabel}`)}" class="px-2.5 py-1 rounded-lg bg-emerald-600/20 border border-emerald-500/40 text-emerald-300 hover:bg-emerald-600/30 text-3xs font-bold inline-flex items-center gap-1 transition">${!String(ctaText).toLowerCase().includes(String(mpLabel).toLowerCase()) ? `<span class="opacity-75 font-mono">${escapeAttr(mpLabel)}</span> ` : ''}${escapeAttr(ctaText)} ↗</a></span>`;
-            }).join('')}
-          </div>`;
+              return {
+                ...offer,
+                provider,
+                is_direct: true,
+                offer_type: offer.offer_type || 'MANUAL_ASIN',
+                match_type: offer.match_type || offer.offer_type || 'MANUAL_ASIN',
+                package_class: pkgClass
+              };
+            });
+          if (prepared.length === 0) return '';
+          const compactHtml = renderMultiMarketplaceButtonsHtml(
+            { direct_offers: prepared, search_offers: [] },
+            {
+              locale: 'nl-NL',
+              partNumber,
+              sectionContext,
+              modelContext: model.model_name,
+              modelSlug: slug,
+              pageType: 'model',
+              trackingMode: 'handleAffiliateClick',
+              waveIdentifier: 'wave6',
+              placementOverride: 'repair',
+              compact: true,
+              align: 'start',
+              dedupeRegistry: buyDedupeRegistry,
+              dedupeKey: partNumber
+            }
+          );
+          return compactHtml ? `<div data-multi-marketplace-repair="true">${compactHtml}</div>` : '';
         };
 
         if (
@@ -1006,7 +1024,11 @@ export function renderModelPageHtml(model, database, baseUrl = PRIMARY_ORIGIN) {
                 const valid = (offers || []).filter(o => o && o.url && validateMarketAffiliateUrl(o.url, 'NL').valid);
                 const direct = sortOffersForMarket(partitionOffersForMarket(valid, 'NL').direct_offers, 'NL');
                 if (!direct.length) return '';
-                return renderMultiMarketplaceButtonsHtml({ direct_offers: direct, search_offers: [] }, ctx);
+                return renderMultiMarketplaceButtonsHtml({ direct_offers: direct, search_offers: [] }, {
+                  ...ctx,
+                  dedupeRegistry: buyDedupeRegistry,
+                  dedupeKey: ctx.partNumber || ''
+                });
               }
             }) : ''}
             ${repairCards.length > 0 ? `<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 text-xs">${repairCards.join('')}</div>` : ''}
@@ -1191,7 +1213,7 @@ export function renderModelPageHtml(model, database, baseUrl = PRIMARY_ORIGIN) {
 
     ${renderOfficialManualsSection({ model, database, locale: 'nl' })}
 
-    ${renderMaintenancePartsSection({ model, database, locale: 'nl-NL', mode: 'model_page' })}
+    ${renderMaintenancePartsSection({ model, database, locale: 'nl-NL', mode: 'model_page', buyDedupeRegistry })}
 
     ${model.basic_classification ? `
     <section class="bg-gray-900/60 border border-gray-800 rounded-2xl p-5 space-y-3">

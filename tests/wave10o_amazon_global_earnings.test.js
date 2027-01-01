@@ -135,12 +135,12 @@ test('Wave 10O: auditdata wordt alleen per bestaande URL gevalideerd op tag, dom
 });
 
 test('Wave 10O: Amazon-CTA is neutraal en de tooltip bevat nog steeds de bestaande leveringsproef plus voorbehoud', () => {
-  assert.equal(directOfferCtaLabel({ provider: 'amazon', isServiceKit: false }, 'nl-NL'), 'Bekijk op Amazon');
-  assert.equal(directOfferCtaLabel({ provider: 'amazon', package_class: 'SERVICE_KIT' }, 'nl-NL'), 'Bekijk op Amazon');
-  assert.equal(directOfferCtaLabel({ provider: 'amazon', isServiceKit: false }, 'de-DE'), 'Bei Amazon ansehen');
-  assert.equal(directOfferCtaLabel({ provider: 'amazon', package_class: 'SERVICE_KIT' }, 'de-DE'), 'Bei Amazon ansehen');
-  assert.equal(directOfferCtaLabel({ provider: 'ebay', isServiceKit: false }, 'nl-NL'), 'Bekijk op eBay');
-  assert.equal(directOfferCtaLabel({ provider: 'ebay', package_class: 'SERVICE_KIT' }, 'de-DE'), 'Bei eBay ansehen');
+  assert.equal(directOfferCtaLabel({ provider: 'amazon', isServiceKit: false }, 'nl-NL'), 'Koop bij Amazon');
+  assert.equal(directOfferCtaLabel({ provider: 'amazon', package_class: 'SERVICE_KIT' }, 'nl-NL'), 'Koop bij Amazon');
+  assert.equal(directOfferCtaLabel({ provider: 'amazon', isServiceKit: false }, 'de-DE'), 'Kaufen bei Amazon');
+  assert.equal(directOfferCtaLabel({ provider: 'amazon', package_class: 'SERVICE_KIT' }, 'de-DE'), 'Kaufen bei Amazon');
+  assert.equal(directOfferCtaLabel({ provider: 'ebay', isServiceKit: false }, 'nl-NL'), 'Koop bij eBay');
+  assert.equal(directOfferCtaLabel({ provider: 'ebay', package_class: 'SERVICE_KIT' }, 'de-DE'), 'Kaufen bei eBay');
 
   const source = fs.readFileSync(path.join(root, 'src', 'components', 'MarketplaceButtons.js'), 'utf8');
   assert.match(source, /Amazon kan de uiteindelijke winkel bepalen/);
