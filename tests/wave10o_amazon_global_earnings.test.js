@@ -139,8 +139,8 @@ test('Wave 10O: Amazon-CTA is neutraal en de tooltip bevat nog steeds de bestaan
   assert.equal(directOfferCtaLabel({ provider: 'amazon', package_class: 'SERVICE_KIT' }, 'nl-NL'), 'Bekijk op Amazon');
   assert.equal(directOfferCtaLabel({ provider: 'amazon', isServiceKit: false }, 'de-DE'), 'Bei Amazon ansehen');
   assert.equal(directOfferCtaLabel({ provider: 'amazon', package_class: 'SERVICE_KIT' }, 'de-DE'), 'Bei Amazon ansehen');
-  assert.equal(directOfferCtaLabel({ provider: 'ebay', isServiceKit: false }, 'nl-NL'), 'Bekijk onderdeel op eBay');
-  assert.equal(directOfferCtaLabel({ provider: 'ebay', package_class: 'SERVICE_KIT' }, 'de-DE'), 'Wartungsset bei eBay ansehen');
+  assert.equal(directOfferCtaLabel({ provider: 'ebay', isServiceKit: false }, 'nl-NL'), 'Bekijk op eBay');
+  assert.equal(directOfferCtaLabel({ provider: 'ebay', package_class: 'SERVICE_KIT' }, 'de-DE'), 'Bei eBay ansehen');
 
   const source = fs.readFileSync(path.join(root, 'src', 'components', 'MarketplaceButtons.js'), 'utf8');
   assert.match(source, /Amazon kan de uiteindelijke winkel bepalen/);

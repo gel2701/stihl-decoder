@@ -55,6 +55,15 @@ function quoteJsValue(value) {
   return `'${String(value).replace(/\\/g, '\\\\').replace(/'/g, "\\'")}'`;
 }
 
+function escapeHtml(value) {
+  return String(value ?? '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
 function truncateAtWord(text, maxLength) {
   const value = String(text || '').replace(/\s+/g, ' ').trim();
   if (value.length <= maxLength) return value;
@@ -471,11 +480,11 @@ export function renderPartDetailPageHtml(rawPartNumberOrResolved, database = nul
     </header>
     <!-- Compact purchase actions: visible immediately on mobile before technical details. -->
     ${offers.length > 0 ? `
-    <nav aria-label="Snel bestellen" class="rounded-xl border border-orange-500/30 bg-orange-950/20 p-3 sm:p-4">
+    <nav aria-label="Snel bestellen" data-quick-buy-nav="true" data-quick-buy-mode="${hasAnyDirectOffer ? 'direct' : 'search'}" class="rounded-xl border border-orange-500/30 bg-orange-950/20 p-3 sm:p-4">
       <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
         <div class="flex flex-wrap items-center gap-2">
-          <span class="text-sm font-bold text-white">Direct bestellen</span>
-          <span class="text-xs text-gray-300">Prijs en beschikbaarheid bij de webshop</span>
+          <span class="text-sm font-bold text-white">${hasAnyDirectOffer ? 'Direct bestellen' : 'Zoek dit onderdeel online'}</span>
+          <span class="text-xs text-gray-300">${hasAnyDirectOffer ? 'Prijs en beschikbaarheid bij de webshop' : 'Nog geen bevestigd direct aanbod; bekijk de zoekopties bij de webshop'}</span>
         </div>
         <div class="flex flex-wrap items-center gap-1.5">
           <span class="inline-flex items-center px-2 py-0.5 rounded border text-3xs font-bold ${partOriginBadge.cssClass}">${partOriginBadge.label}</span>
@@ -504,12 +513,22 @@ export function renderPartDetailPageHtml(rawPartNumberOrResolved, database = nul
                 package_class: offer.package_class || (/onderhoudsset|wartungsset/i.test(String(label)) ? 'SERVICE_KIT' : undefined)
               }, 'nl-NL')
             : null;
+          const directPeerCount = isDirect ? primaryOffers.filter((other) => {
+            if (!other || other === offer) return false;
+            const otherProv = String(other.provider || 'amazon').toLowerCase();
+            const otherMkt = other.marketplace || (otherProv === 'ebay' ? 'ebay.nl' : (otherProv === 'bol' ? 'bol.com' : 'amazon.nl'));
+            const otherDirect = otherProv === 'ebay' ? (other.is_direct !== false && other.offer_type !== 'SEARCH_LINK') : (otherProv === 'bol' ? (other.is_direct !== false && other.offer_type !== 'SEARCH_LINK') : Boolean(other.is_verified || other.match_type === 'MANUAL_ASIN'));
+            return otherDirect && otherProv === providerId && otherMkt === market;
+          }).length : 0;
+          const quickVariant = isDirect && directPeerCount > 0
+            ? (offer.brand || offer.seller_name || offer.manufacturer || `Aanbieding ${offerPosition}`)
+            : '';
           const attributedUrl = withAffiliateAttribution(offer.url, { provider: providerId, marketplace: market, pageType: 'part_detail', partNumber: resolved.part_number, model: trackedModelContext || undefined, placement: 'quick_buy', linkType: isDirect ? 'DIRECT_OFFER' : 'SEARCH_FALLBACK' });
           const quickAnchor = `<a href="${attributedUrl}" target="_blank" rel="sponsored nofollow noopener"
             data-part-number="${resolved.part_number}" data-provider="${providerId}" data-marketplace="${market}" data-offer-type="${kind}" data-offer-position="${offerPosition}" data-offer-id="${trackedOfferId(offer)}" data-placement="primary" data-product-class="${trackedProductClass(offer) || ''}" data-page-type="part_detail"
             class="flex items-center justify-center gap-1.5 min-h-[44px] w-full sm:w-auto px-4 py-2.5 rounded-lg text-sm font-bold ${isDirect ? 'bg-orange-600 hover:bg-orange-500 text-white' : 'bg-gray-800 hover:bg-gray-700 text-white'}"
             onclick="window.handleAffiliateClick?.(this,event,{provider:'${providerId}',marketplace:'${market}',part_number:'${resolved.part_number}',offer_type:'${kind}',link_type:'${isDirect ? 'DIRECT_OFFER' : 'SEARCH_FALLBACK'}',offer_position:${offerPosition},is_genuine_oem:${Boolean(offer.is_genuine_oem)},package_class:'${offer.package_class || 'SINGLE_UNIT'}',asin_if_known:'${offer.asin || ''}',offer_id:${quoteJsValue(trackedOfferId(offer))},product_class:${quoteJsValue(trackedProductClass(offer))},page_type:'part_detail',model:${trackedModelJs},product_verified:${isDirect},placement:'part_detail_quick_buy',section_context:'quick_buy',page_path:window.location.pathname});">
-            ${marketplaceCtaBadge(label, market)}${label} ↗</a>`;
+            ${marketplaceCtaBadge(label, market)}${label}${quickVariant ? ` <span class="text-3xs font-normal opacity-80" data-offer-variant="true">· ${escapeHtml(quickVariant)}</span>` : ''} ↗</a>`;
           return quickProductLabel
             ? `<span class="inline-flex flex-col items-stretch sm:items-start gap-0.5 w-full sm:w-auto" data-offer-wrap="true"><span class="inline-flex items-center px-1.5 py-0.5 rounded border text-3xs font-bold whitespace-nowrap ${quickProductLabel.cssClass}" data-product-label="${quickProductLabel.label}" data-product-label-code="${quickProductLabel.code}">${quickProductLabel.label}</span>${quickAnchor}</span>`
             : quickAnchor;
@@ -541,12 +560,12 @@ export function renderPartDetailPageHtml(rawPartNumberOrResolved, database = nul
 ${supersessionHtml}
 
     ${offers.length > 0 ? (() => {
-      const hasVerifiedOffer = offers.some(o => o.match_type === 'MANUAL_ASIN' || o.is_verified === true);
+      const hasVerifiedOffer = hasAnyDirectOffer || offers.some(o => isDirectOfferRow(o));
       const sectionTitle = hasVerifiedOffer ? 'Waar te koop — Beschikbare Aanbiedingen' : 'Zoek dit onderdeel online';
       const sectionPill = hasVerifiedOffer ? 'Geverifieerde Producten & Zoekopties' : 'Online zoeken';
       const sectionIntro = hasVerifiedOffer
         ? 'Voor dit onderdeel is een gecontroleerde productaanbieding beschikbaar via aangesloten webwinkels, inclusief technische compatibiliteitsinformatie.'
-        : 'Zoek op Amazon naar dit onderdeelnummer. Beschikbaarheid en exacte productmatch zijn niet vooraf bevestigd.';
+        : 'Er is nog geen vooraf bevestigde directe productaanbieding. Gebruik de zoekopdrachten bij de aangesloten webwinkels. Beschikbaarheid en exacte productmatch zijn niet vooraf bevestigd.';
       const sectionId = hasVerifiedOffer ? 'waar-te-koop-heading' : 'zoek-online-heading';
 
       return `
@@ -572,7 +591,7 @@ ${supersessionHtml}
           const marketplace = offer.marketplace || (isEbay ? 'ebay.nl' : (isBol ? 'bol.com' : 'amazon.nl'));
           const isGerman = marketplace === 'amazon.de' || marketplace === 'ebay.de';
           const marketplaceDisplay = isBol
-            ? 'Bol'
+            ? 'Bol.com'
             : (isEbay
               ? (marketplace === 'ebay.de' ? 'eBay.de' : 'eBay.nl')
               : (marketplace === 'amazon.de' ? 'Amazon.de' : 'Amazon.nl'));
@@ -593,7 +612,7 @@ ${supersessionHtml}
           const productLabel = productLabelForOffer({ ...offer, package_class: pkgClass }, 'nl-NL');
           const descriptionText = isVerified
             ? (isBol
-                ? `Directe productvermelding via Bol${offer.brand ? ` (${offer.brand})` : ''}. Verpakking: ${pkgLabelNl}. Controleer uitvoering en compatibiliteit vóór bestelling.`
+                ? `Directe productvermelding via Bol.com${offer.brand ? ` (${offer.brand})` : ''}. Verpakking: ${pkgLabelNl}. Controleer uitvoering en compatibiliteit vóór bestelling.`
                 : (isEbay
                   ? `Directe aanbieding via ${marketplaceDisplay}${offer.seller_name ? ` (verkoper: ${offer.seller_name})` : ''}. Verpakking: ${pkgLabelNl}. Verzending naar Nederland is bevestigd.`
                   : `Gecontroleerde directe productvermelding via ${marketplaceDisplay}${isSagenspezi ? ' (Sägenspezi)' : (offer.brand ? ` (${offer.brand})` : '')}. Verpakking: ${pkgLabelNl}. Controleer uitvoering en bouwjaar vóór bestelling.`))
@@ -645,7 +664,7 @@ ${supersessionHtml}
                   </span>
                   ` : ''}
                 </div>
-                <span class="text-3xs text-gray-400 font-mono">${isBol ? `Bol-ID: ${offer.bol_product_id || '—'} · Bol` : (isEbay ? `eBay Item: ${offer.item_id || '—'} · ${marketplaceDisplay}` : `ASIN: ${offer.asin || '—'} · ${marketplaceDisplay}`)}</span>
+                <span class="text-3xs text-gray-400 font-mono">${isBol ? `Bol.com-ID: ${offer.bol_product_id || '—'} · Bol.com` : (isEbay ? `eBay Item: ${offer.item_id || '—'} · ${marketplaceDisplay}` : `ASIN: ${offer.asin || '—'} · ${marketplaceDisplay}`)}</span>
               </div>
 
               <div>
@@ -688,7 +707,7 @@ ${supersessionHtml}
                   href="${withAffiliateAttribution(offer.url, { provider: providerId, marketplace, pageType: 'part_detail', partNumber: resolved.part_number, model: trackedModelContext || undefined, placement, linkType: 'DIRECT_OFFER' })}"
                   target="_blank"
                   rel="sponsored nofollow noopener"
-                  class="w-full sm:w-auto min-h-[44px] inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl ${isGerman ? 'bg-amber-600 hover:bg-amber-500' : 'bg-orange-600 hover:bg-orange-500'} text-white font-bold text-xs shadow-sm hover:shadow transition flex-shrink-0 focus:outline-none focus:ring-2 focus:ring-orange-500 focus:ring-offset-2 focus:ring-offset-gray-950"
+                  class="w-full sm:w-auto min-h-[44px] inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-orange-600 hover:bg-orange-500 text-white font-bold text-xs shadow-sm hover:shadow transition flex-shrink-0 focus:outline-none focus:ring-2 focus:ring-orange-500 focus:ring-offset-2 focus:ring-offset-gray-950"
                   aria-label="${ariaLabel}"
                   data-affiliate-endpoint="/api/affiliate/out?${redirectParams.toString()}"
                   data-tracking-url="/api/affiliate/track"
@@ -952,10 +971,17 @@ ${supersessionHtml}
           const safeModelId = (m.model_id || '').replace(/'/g, "\\'");
           const safeSectionCtx = (m.sections?.[0] || primarySectionContext || '').replace(/'/g, "\\'");
           const backlinkClick = `if(window.trackStihlEvent){window.trackStihlEvent('part_to_model_click', {part_number: '${resolved.part_number}', model: '${safeModelId}', section_context: '${safeSectionCtx}', seo_tier: '${indexEntry?.seo_tier || (isIndexable ? 'SEO_TIER_A' : 'SEO_TIER_C')}', commercial_tier: '${indexEntry?.commercial_tier || 'COMMERCIAL_UNKNOWN'}', wave_identifier: '${waveIdentifier}', page_path: window.location.pathname});}`;
+          const summaryModelKey = String(m.model_id || '').toLowerCase().replace(/[^a-z0-9]+/g, '_');
+          const hasDiagramPosition = fitments.some((f) => {
+            if (!f || !f.diagram_position) return false;
+            const fitmentModelKey = String(f.canonical_model_id || '').toLowerCase().replace(/[^a-z0-9]+/g, '_');
+            return fitmentModelKey === summaryModelKey;
+          });
+          const modelPartsUrl = safePath ? `${safePath}onderdelen/${fitmentQuery}` : null;
           return `
             <div class="bg-gray-900/70 border border-gray-800 rounded-xl p-4 space-y-2 hover:border-gray-700 transition">
               <div class="flex justify-between items-start">
-                <span class="font-bold text-white text-sm">${m.model_name}</span>
+                ${modelPartsUrl ? `<a href="${modelPartsUrl}" class="font-bold text-white text-sm hover:text-orange-300 hover:underline" onclick="${backlinkClick}">${m.model_name}</a>` : `<span class="font-bold text-white text-sm">${m.model_name}</span>`}
                 <span class="text-2xs font-mono text-orange-400 bg-orange-500/10 px-2 py-0.5 rounded">${m.fitment_count} posities</span>
               </div>
               ${(m.variants && m.variants.length > 0) ? `
@@ -970,11 +996,12 @@ ${supersessionHtml}
                   <span>${m.configurations.join(', ')}</span>
                 </div>
               ` : ''}
-              ${safePath ? `
-                <div class="pt-1">
-                  <a href="${safePath}onderdelen/${fitmentQuery}" class="text-xs font-semibold text-orange-400 hover:underline" onclick="${backlinkClick}">
+              ${modelPartsUrl ? `
+                <div class="pt-1 flex flex-wrap items-center gap-x-3 gap-y-1">
+                  <a href="${modelPartsUrl}" class="text-xs font-semibold text-orange-400 hover:underline" onclick="${backlinkClick}">
                     Bekijk alle onderdelen voor ${m.model_name} →
                   </a>
+                  ${hasDiagramPosition ? `<a href="${modelPartsUrl}#diagram-viewer" class="text-xs font-semibold text-orange-300 hover:underline" data-model-diagram-link="true" onclick="${backlinkClick}">Bekijk positiediagram →</a>` : ''}
                 </div>
               ` : ''}
             </div>
@@ -1025,6 +1052,15 @@ ${supersessionHtml}
     </section>
 
   </main>
+
+  ${(offers.length > 0 || compatibleModels.length > 0) ? `
+  <div data-sticky-mobile-cta="true" data-sticky-mobile-buy="true" class="sm:hidden fixed bottom-0 inset-x-0 z-30 bg-gray-950/95 border-t border-orange-500/40 px-3 py-2 flex items-center gap-2 shadow-[0_-8px_24px_rgba(0,0,0,.35)]">
+    <a href="#${offers.length > 0 ? (hasAnyDirectOffer ? 'waar-te-koop-heading' : 'zoek-online-heading') : 'geschikte-modellen'}" class="flex-1 inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-xl bg-orange-600 hover:bg-orange-500 text-white text-xs font-bold" data-sticky-mobile-buy-link="true">
+      ${offers.length > 0 ? `🛒 Bekijk koopopties (${offers.length})` : '⚙️ Bekijk geschikte modellen'}
+    </a>
+    ${offers.length > 0 && compatibleModels.length > 0 ? `<a href="#geschikte-modellen" class="inline-flex min-h-[44px] items-center justify-center px-3 rounded-xl border border-gray-700 bg-gray-900 text-gray-200 text-xs font-bold" data-sticky-mobile-models-link="true">Modellen</a>` : ''}
+  </div>
+  <style>@media (max-width:639px){ body:has([data-sticky-mobile-cta]) main{padding-bottom:5.5rem} body:has(#cookie-consent-banner) [data-sticky-mobile-cta]{display:none} }</style>` : ''}
 
   <footer class="border-t border-gray-800 bg-gray-950 py-8 text-center text-xs text-gray-500 mt-12">
     <div class="max-w-6xl mx-auto px-4 space-y-3">

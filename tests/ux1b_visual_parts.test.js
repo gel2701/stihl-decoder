@@ -73,10 +73,10 @@ function rowSnippet(html, pn) {
   return end > 0 ? rest.slice(0, end) : rest.slice(0, 4000);
 }
 
-test('visual finder exposes nine first-party part-type pictograms and generic type labels', () => {
-  assert.equal(VISUAL_PART_TYPES.length, 9);
+test('visual finder exposes fifteen first-party technical part-type illustrations and generic type labels', () => {
+  assert.equal(VISUAL_PART_TYPES.length, 15);
   const ids = VISUAL_PART_TYPES.map((t) => t.id).sort();
-  assert.deepEqual(ids, ['airfilter', 'blade', 'carburetor', 'fuelfilter', 'guidebar', 'sawchain', 'sparkplug', 'sprocket', 'starter']);
+  assert.deepEqual(ids, ['airfilter', 'blade', 'carburetor', 'clutch', 'cylinder', 'fuelfilter', 'guidebar', 'ignition', 'muffler', 'oilpump', 'piston', 'sawchain', 'sparkplug', 'sprocket', 'starter']);
   for (const type of VISUAL_PART_TYPES) {
     assert.ok(type.labels.nl && type.labels.de, `labels missing for ${type.id}`);
     assert.ok(type.icon.includes('<svg') && type.icon.includes('viewBox="0 0 64 64"'));
@@ -209,7 +209,7 @@ test('visual finder labels stay within drive and category context (battery tools
     assert.ok(model, `battery model missing: ${name}`);
     assert.equal(isBatteryModel(model), true, `${name} expected battery model`);
     const exclude = visualExcludeTypesForContext({ isBattery: true, categorySlug: getSafeCategorySlug(model) });
-    for (const type of ['sparkplug', 'carburetor', 'fuelfilter']) assert.ok(exclude.includes(type), `${name} exclude missing ${type}`);
+    for (const type of ['sparkplug', 'carburetor', 'fuelfilter', 'ignition', 'muffler', 'piston', 'cylinder', 'clutch']) assert.ok(exclude.includes(type), `${name} exclude missing ${type}`);
     const nl = renderModelPartsPageHtml(model, database, BASE, {});
     const de = renderGermanModelPartsPage(model, database, {});
     for (const html of [nl, de]) {
