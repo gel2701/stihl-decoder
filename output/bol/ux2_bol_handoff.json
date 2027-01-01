@@ -1,9 +1,9 @@
 {
-  "generated_at": "2027-01-01T18:06:30.000Z",
+  "generated_at": "2027-01-01T18:35:00.000Z",
   "from_agent": "Agent Bol-acquisitie",
   "to_agent": "Agent UX-2",
-  "branch": "feat/bol-acquisition-ux2-parallel",
-  "base_commit": "211e7838adfe0528659be4d22ef75cdac4c08f45",
+  "branch": "feat/bol-acquisition-phase6",
+  "base_commit": "35fa42ed312cba9030a1a2046f3710d9d2ef05ab",
   "site_id": "1573864",
   "tracking_format": "TXL",
   "handoffs": {
@@ -14,8 +14,14 @@
       "match_basis": "EXACT_PART_NUMBER",
       "oem_equivalent_proven": true,
       "product_type": "Luchtfilter",
-      "mentioned_models": ["MS 290", "MS 310", "MS 390"],
-      "gsc_models": ["MS 390"],
+      "mentioned_models": [
+        "MS 290",
+        "MS 310",
+        "MS 390"
+      ],
+      "gsc_models": [
+        "MS 390"
+      ],
       "brand": "PerfektGarten",
       "oem_brand_classification": "MANUFACTURER_AFTERMARKET",
       "product_url": "https://www.bol.com/nl/nl/p/luchtfilter-voor-kettingzaag-stihl-ms-290-390-1127-120-1610-11271201620-11271201621/9300000394737782/",
@@ -28,7 +34,9 @@
         "offer_type": "DIRECT_BOL_ITEM",
         "ships_to_nl": true,
         "in_live_buyable_parts_json": true,
-        "live_marketplaces": ["bol.com"]
+        "live_marketplaces": [
+          "bol.com"
+        ]
       },
       "ux2_action_needed": "Publieke onderdeelpagina /onderdeelnummer/11271201610/ toont nu de compacte noindex-melding zonder koopknop. UX-2 verzorgt een zichtbare koopmogelijkheid en bereikbare bezoekersroute zonder dat Bol-acquisitie templates of SEO-regels aanpast."
     },
@@ -40,7 +48,11 @@
       "status": "ACTIVE",
       "match_basis": "EXPLICIT_MODEL_COMPATIBILITY",
       "product_type": "Luchtfilter",
-      "mentioned_models": ["BR 500", "BR 550", "BR 600"],
+      "mentioned_models": [
+        "BR 500",
+        "BR 550",
+        "BR 600"
+      ],
       "compatibility_evidence_text": "Luchtfilter passend voor Stihl BR 500, BR 550, BR 600 bladblazer",
       "brand": "BoParts",
       "oem_brand_classification": "MANUFACTURER_AFTERMARKET",
@@ -53,7 +65,9 @@
         "BR 600": 1,
         "getActiveOffersForPart_leakage": 0
       },
-      "ux2_action_needed": "Modelaanbieding zonder bewezen OEM-identiteit (part_number: null). UX-2 verzorgt plaatsing bij het model en producttype op de NL-modelpagina's voor BR 500, BR 550 en BR 600 zonder verzonnen OEM-koppeling."
+      "ux2_action_needed": "Modelaanbieding zonder bewezen OEM-identiteit (part_number: null). UX-2 verzorgt plaatsing bij het model en producttype op de NL-modelpagina's voor BR 500, BR 550 en BR 600 zonder verzonnen OEM-koppeling.",
+      "package_contents": "1x luchtfilter (vervangend)",
+      "technical_specs": {}
     },
     "point_c_model_offer_9300000250181394": {
       "store_key": "MODEL_COMPAT::9300000250181394",
@@ -63,14 +77,135 @@
       "status": "ACTIVE",
       "match_basis": "EXPLICIT_MODEL_COMPATIBILITY",
       "product_type": "Zaagketting",
-      "mentioned_models": ["MS 210", "MS 211", "MS 230", "MS 231", "MS 250", "MS 251"],
+      "mentioned_models": [
+        "MS 210",
+        "MS 211",
+        "MS 230",
+        "MS 231",
+        "MS 250",
+        "MS 251"
+      ],
       "compatibility_evidence_text": "Zaagketting geschikt voor STIHL 021,MS210,MS211,023,MS230,MS231,025,MS250,MS251 ( 1,3mm groefbreedte -50 aandrijfschakels)",
       "brand": "Merkloos / Sans marque",
       "oem_brand_classification": "UNVERIFIED_AFTERMARKET",
       "product_url": "https://www.bol.com/nl/nl/p/zaagketting-passend-voor-stihl-021-ms210-ms211-023-ms230-ms231-025-ms250-ms251/9300000250181394/",
       "affiliate_url": "https://partner.bol.com/click/click?p=2&t=url&s=1573864&f=TXL&url=https%3A%2F%2Fwww.bol.com%2Fnl%2Fnl%2Fp%2Fzaagketting-passend-voor-stihl-021-ms210-ms211-023-ms230-ms231-025-ms250-ms251%2F9300000250181394%2F&name=Zaagketting+geschikt+voor+STIHL+021%2CMS210%2CMS211%2C023%2CMS230%2CMS231%2C025%2CMS250%2CMS251+%28+1%2C3mm+groefbreedte+-50+aandrijfschakels%29",
       "provider_method": "BolAffiliateProvider.getActiveOffersForModel(modelName, { productType: 'Zaagketting', market: 'NL' })",
-      "ux2_action_needed": "Nieuwe modelaanbieding zonder bewezen OEM-identiteit (35 cm, 1,3 mm, 50 schakels) voor o.a. GSC-topmodellen MS 210 en MS 250. UX-2 verzorgt plaatsing bij model en producttype."
+      "ux2_action_needed": "Nieuwe modelaanbieding zonder bewezen OEM-identiteit (35 cm, 1,3 mm, 50 schakels) voor o.a. GSC-topmodellen MS 210 en MS 250. UX-2 verzorgt plaatsing bij model en producttype.",
+      "package_contents": "1x zaagketting",
+      "technical_specs": {
+        "bar_length_cm": 35,
+        "gauge_mm": "1.3",
+        "drive_links": 50
+      }
+    },
+    "part_42410074101": {
+      "part_number": "42410074101",
+      "bol_product_id": "9300000447434588",
+      "status": "ACTIVE",
+      "match_basis": "EXACT_PART_NUMBER",
+      "oem_equivalent_proven": true,
+      "product_type": "Service Kit",
+      "mentioned_models": [
+        "BG 86"
+      ],
+      "package_contents": [
+        "1x HD2-luchtfilter",
+        "1x bougie",
+        "1x brandstoffilter"
+      ],
+      "technical_specs": {},
+      "brand": "Stihl",
+      "oem_brand_classification": "GENUINE_STIHL",
+      "product_url": "https://www.bol.com/nl/nl/p/stihl-service-kit-37-voor-bladblazer-bg-86-en-zuighakselaar-sh-86-4241-007-4101/9300000447434588/",
+      "affiliate_url": "https://partner.bol.com/click/click?p=2&t=url&s=1573864&f=TXL&url=https%3A%2F%2Fwww.bol.com%2Fnl%2Fnl%2Fp%2Fstihl-service-kit-37-voor-bladblazer-bg-86-en-zuighakselaar-sh-86-4241-007-4101%2F9300000447434588%2F&name=Stihl+Service+Kit+37+voor+bladblazer+BG+86+en+zuighakselaar+SH+86+-+4241+007+4101",
+      "ux2_action_needed": "Onderdeel 42410074101 heeft een ACTIVE Bol-aanbieding; UX-2 verzorgt publieke zichtbaarheid/route."
+    },
+    "part_42411404400": {
+      "part_number": "42411404400",
+      "bol_product_id": "9300000250412784",
+      "status": "ACTIVE",
+      "match_basis": "EXACT_PART_NUMBER",
+      "oem_equivalent_proven": true,
+      "product_type": "Luchtfilter",
+      "mentioned_models": [
+        "BG 56",
+        "BG 66"
+      ],
+      "package_contents": "SINGLE_UNIT",
+      "technical_specs": {},
+      "brand": "BPC Parts",
+      "oem_brand_classification": "MANUFACTURER_AFTERMARKET",
+      "product_url": "https://www.bol.com/nl/nl/p/luchtfilter-passend-op-stihl-bg56-bg66-sh56-sh86-merk-bpc-parts/9300000250412784/",
+      "affiliate_url": "https://partner.bol.com/click/click?p=2&t=url&s=1573864&f=TXL&url=https%3A%2F%2Fwww.bol.com%2Fnl%2Fnl%2Fp%2Fluchtfilter-passend-op-stihl-bg56-bg66-sh56-sh86-merk-bpc-parts%2F9300000250412784%2F&name=Luchtfilter+passend+op+STIHL+BG56+%2C+BG66+%2C+SH56+%2C+SH86+%28+4241+124+3800+%2C+4241+140+4400+%29+Merk+BPC+Parts",
+      "ux2_action_needed": "Onderdeel 42411404400 heeft een ACTIVE Bol-aanbieding; UX-2 verzorgt publieke zichtbaarheid/route."
+    },
+    "model_offer_9300000397002032": {
+      "store_key": "MODEL_COMPAT::9300000397002032",
+      "part_number": null,
+      "oem_equivalent_proven": false,
+      "bol_product_id": "9300000397002032",
+      "status": "ACTIVE",
+      "match_basis": "EXPLICIT_MODEL_COMPATIBILITY",
+      "product_type": "Zaagketting",
+      "mentioned_models": [
+        "MS 162",
+        "MS 017",
+        "MS 170",
+        "MS 171",
+        "MS 172"
+      ],
+      "compatibility_evidence_text": "Zaagketting geschikt voor STHIL MS162,MS017,MS170,MS171,MS172 (1,1 mm groefbreedte- 44 aandrijfschakels)",
+      "package_contents": "1x zaagketting",
+      "brand": "Merkloos / Sans marque",
+      "oem_brand_classification": "MANUFACTURER_AFTERMARKET",
+      "product_url": "https://www.bol.com/nl/nl/p/zaagketting-geschikt-voor-sthil-ms162-ms017-ms170-ms171-ms172/9300000397002032/",
+      "affiliate_url": "https://partner.bol.com/click/click?p=2&t=url&s=1573864&f=TXL&url=https%3A%2F%2Fwww.bol.com%2Fnl%2Fnl%2Fp%2Fzaagketting-geschikt-voor-sthil-ms162-ms017-ms170-ms171-ms172%2F9300000397002032%2F&name=Zaagketting+geschikt+voor+STHIL+MS162%2CMS017%2CMS170%2CMS171%2CMS172+%281%2C1+mm+groefbreedte-+44+aandrijfschakels%29",
+      "provider_method": "BolAffiliateProvider.getActiveOffersForModel(modelName, { productType: 'Zaagketting', market: 'NL' })",
+      "ux2_action_needed": "Nieuwe modelaanbieding zonder OEM-nummer (30 cm, 3/8, 1,1 mm, 44 schakels) na STHIL-normalisatie voor MS 162, MS 017, MS 170, MS 171, MS 172."
+    },
+    "model_offer_9300000226892001": {
+      "store_key": "MODEL_COMPAT::9300000226892001",
+      "part_number": null,
+      "oem_equivalent_proven": false,
+      "bol_product_id": "9300000226892001",
+      "status": "ACTIVE",
+      "match_basis": "EXPLICIT_MODEL_COMPATIBILITY",
+      "product_type": "Service Kit",
+      "mentioned_models": [
+        "BR 800"
+      ],
+      "compatibility_evidence_text": "Stihl Service Kit No. 40 voor BR800",
+      "package_contents": null,
+      "package_class": "SERVICE_KIT",
+      "is_kit": true,
+      "package_quantity": 1,
+      "brand": "Stihl",
+      "oem_brand_classification": "GENUINE_STIHL",
+      "product_url": "https://www.bol.com/nl/nl/p/stihl-service-kit-no-40-voor-br800/9300000226892001/",
+      "affiliate_url": "https://partner.bol.com/click/click?p=2&t=url&s=1573864&f=TXL&url=https%3A%2F%2Fwww.bol.com%2Fnl%2Fnl%2Fp%2Fstihl-service-kit-no-40-voor-br800%2F9300000226892001%2F&name=Stihl+Service+Kit+No.+40+voor+BR800",
+      "provider_method": "BolAffiliateProvider.getActiveOffersForModel('BR 800', { productType: 'Service Kit', market: 'NL' })",
+      "ux2_action_needed": "Nieuwe modelaanbieding zonder OEM-nummer (Stihl Service Kit No. 40, 3-delig) voor UX-2 GSC-modelkans BR 800."
+    },
+    "part_11291200653": {
+      "store_key": "11291200653::9300000394757819",
+      "part_number": "11291200653",
+      "bol_product_id": "9300000394757819",
+      "status": "ACTIVE",
+      "match_basis": "EXACT_PART_NUMBER",
+      "oem_equivalent_proven": true,
+      "product_type": "Carburateur",
+      "mentioned_models": [
+        "MS 200",
+        "MS 200 T"
+      ],
+      "package_contents": "1x carburateur",
+      "brand": "PerfektGarten",
+      "oem_brand_classification": "MANUFACTURER_AFTERMARKET",
+      "product_url": "https://www.bol.com/nl/nl/p/carburateur-voor-stihl-020-020t-ms-200-ms200t-1129-120-0653-c1q-s126-kettingzaag/9300000394757819/",
+      "affiliate_url": "https://partner.bol.com/click/click?p=2&t=url&s=1573864&f=TXL&url=https%3A%2F%2Fwww.bol.com%2Fnl%2Fnl%2Fp%2Fcarburateur-voor-stihl-020-020t-ms-200-ms200t-1129-120-0653-c1q-s126-kettingzaag%2F9300000394757819%2F&name=carburateur+voor+STIHL+020%2C+020T%2C+MS+200%2C+MS200T+%2F+1129%2C+120%2C+0653%2C+C1Q-S126+kettingzaag",
+      "provider_method": "BolAffiliateProvider.getActiveOffersForPart('11291200653', { market: 'NL' })",
+      "ux2_action_needed": "Extra Bol-aanbieding voor bestaand koopbaar onderdeel 11291200653 (carburateur C1Q-S126) op UX-2 GSC-topmodel MS 200 / 020 T."
     }
   }
 }
