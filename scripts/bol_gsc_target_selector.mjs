@@ -22,8 +22,8 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const ROOT = path.resolve(__dirname, '..');
 
-const PROD_BUYABLE_CACHE = '/home/antigravity/.gemini/jetski/brain/v1/default/jetski_remote_agents_3p_devbox/3fa6a411-d50d-4e45-adb8-d5466bb47662/scratch/phase2_prod_before_buyable.json';
-const OUTPUT_PATH = path.join(ROOT, 'output', 'bol', 'bol_phase2_targets_100.json');
+const PROD_BUYABLE_CACHE = '/home/antigravity/.gemini/jetski/brain/v1/default/jetski_remote_agents_3p_devbox/3fa6a411-d50d-4e45-adb8-d5466bb47662/scratch/phase3_prod_before_buyable.json';
+const OUTPUT_PATH = path.join(ROOT, 'output', 'bol', 'bol_phase3_targets_100.json');
 
 const MAINTENANCE_KEYWORDS = [
   'luchtfilter', 'air filter', 'brandstoffilter', 'fuel filter', 'bougie', 'spark plug',
@@ -94,17 +94,23 @@ function main() {
   const nlBuyableSet = new Set();
   for (const [pnRaw, markets] of Object.entries(deliveryMarkets)) {
     const pn = PartNormalizer.normalizePartNumber(pnRaw);
-    if (pn && Array.isArray(markets) && markets.includes('NL')) {
+    if (pn && Array.isArray(markets) && markets.some(m => String(m).toUpperCase() === 'NL')) {
       nlBuyableSet.add(pn);
     }
   }
 
   const bolStore = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/affiliate/bol_offers.json'), 'utf8'));
-  const researchedBatch1 = new Set(
+  const researchedSet = new Set(
     (bolStore.offers || []).map(o => PartNormalizer.normalizePartNumber(o.part_number)).filter(Boolean)
   );
-  // Explicitly allow 07815161331 (SynthPlus 1L) for Phase 2 identity-proof re-investigation
-  researchedBatch1.delete('07815161331');
+  try {
+    const phase2Targets = JSON.parse(fs.readFileSync(path.join(ROOT, 'output/bol/bol_phase2_targets_100.json'), 'utf8'));
+    for (const t of (phase2Targets.targets || [])) {
+      const pn = PartNormalizer.normalizePartNumber(t.part_number);
+      if (pn) researchedSet.add(pn);
+    }
+  } catch { /* optional */ }
+  const researchedBatch1 = researchedSet;
 
   const catalogRaw = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/parts_catalog.json'), 'utf8'));
   const catalogList = Array.isArray(catalogRaw) ? catalogRaw : (catalogRaw.parts || Object.values(catalogRaw));

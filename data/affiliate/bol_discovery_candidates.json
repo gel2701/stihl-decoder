@@ -1,6 +1,6 @@
 {
   "schema_version": "bol-discovery-candidates-v1",
-  "updated_at": "2026-12-31T23:18:00.000Z",
+  "updated_at": "2027-01-01T00:26:45.000Z",
   "notes": "Resumable source-evidence ledger for Bol.com Phase 2 discovery. Direct HTTP requests to www.bol.com return HTTP 403 bot-shield and Bol Partner feed/API access is not yet active; observations are recorded from public google_search and google:browse captures.",
   "candidates": [
     {
@@ -157,6 +157,233 @@
       "source": "bol_public_search_only",
       "evidence_notes": "Gevonden via google_search met exact onderdeelnummer 0000 350 5802; blijft NEEDS_EVIDENCE zolang NL-bestelbaarheid niet geverifieerd is.",
       "observed_at": "2026-12-31T23:16:30.000Z"
+    },
+    {
+      "part_number": "41441290900",
+      "bol_product_id": "9300000245548051",
+      "product_url": "https://www.bol.com/nl/nl/p/carburateur-pakking-passend-op-stihl-fs-40-fs-50-fs-70/9300000245548051/",
+      "title": "Carburateur pakking passend op STIHL FS 40 , FS 50 , FS 70 ( 4144 129 0900 )",
+      "brand": "BPC Parts",
+      "gtin": "5903299880757",
+      "gtin_verified_for_part": false,
+      "ships_to_nl": true,
+      "last_shipping_verified_nl": "2027-01-01T00:25:40.000Z",
+      "shipping_evidence_nl": "Bol.com NL productpagina (google:browse): Uiterlijk 8 januari in huis, Verkoop door bpc-autoparts.nl, knop In winkelwagen, EUR 9,95",
+      "source": "bol_public_page_browse",
+      "search_queries_used": [
+        "site:bol.com/nl/nl/p \"41441290900\" OR \"4144 129 0900\" stihl"
+      ],
+      "evidence_notes": "Aftermarket BPC Parts carburateurpakking met exact onderdeelnummer 4144 129 0900 in titel en beschrijving; EAN 5903299880757 (GS1 controlesom geldig).",
+      "observed_at": "2027-01-01T00:25:40.000Z"
+    },
+    {
+      "part_number": "11131958200",
+      "bol_product_id": "9300000245547390",
+      "product_url": "https://www.bol.com/nl/nl/p/trekstarter-handvat-passend-op-stihl-4-2mm-elastostart/9300000245547390/",
+      "title": "Trekstarter handvat passend op STIHL 4,2mm Elastostart ( 1113 195 8200 )",
+      "brand": "BPC Parts",
+      "gtin": "5903299804371",
+      "gtin_verified_for_part": false,
+      "ships_to_nl": true,
+      "last_shipping_verified_nl": "2027-01-01T00:25:55.000Z",
+      "shipping_evidence_nl": "Bol.com NL productpagina (google:browse): Uiterlijk 10 december in huis, Verkoop door bpc-autoparts.nl, knop In winkelwagen, EUR 27,50",
+      "source": "bol_public_page_browse",
+      "search_queries_used": [
+        "site:bol.com/nl/nl/p \"11131958200\" OR \"1113 195 8200\" stihl"
+      ],
+      "evidence_notes": "Aftermarket BPC Parts trekstarter-handvat met exact onderdeelnummer 1113 195 8200 in titel en beschrijving; EAN 5903299804371 (GS1 controlesom geldig).",
+      "observed_at": "2027-01-01T00:25:55.000Z"
+    },
+    {
+      "part_number": "00001201653",
+      "bol_product_id": "9300000236127085",
+      "product_url": "https://www.bol.com/nl/nl/p/geschikt-voor-luchtfilter-voor-stihl-kettingzaag-044-046-066-ms460-ms660-luchtfilter-brandstoffilter-bougie-service-kit-vervangen-0000-120-1654-503-44-32-01-0000-120-1653-0000-120-1654-0000-140-4402/9300000236127085/",
+      "title": "Geschikt voor Luchtfilter voor Stihl kettingzaag 044 046 066 MS460 MS660 Luchtfilter Brandstoffilter Bougie Service Kit Vervangen 0000-120-1654 503 44 32-01 0000 120 1653 0000 120 1654 0000 140 4402",
+      "brand": "Merkloos / Sans marque",
+      "ships_to_nl": false,
+      "shipping_evidence_nl": "Bol.com NL productpagina (google:browse): Niet leverbaar",
+      "source": "bol_public_page_browse",
+      "search_queries_used": [
+        "site:bol.com/nl/nl/p \"00001201653\" OR \"0000 120 1653\" stihl"
+      ],
+      "evidence_notes": "Aftermarket set die 0000 120 1653 vermeldt, momenteel Niet leverbaar.",
+      "observed_at": "2027-01-01T00:25:55.000Z"
+    },
+    {
+      "part_number": "36100000044",
+      "bol_product_id": "9200000065554870",
+      "product_url": "https://www.bol.com/nl/nl/p/stihl-zaagketting-3-8-p-1-1/9200000065554870/",
+      "title": "Stihl Accessoires Zaagketting | 3/8\" P Picco Micro Mini 3 (PMM 3), 1,1mm, 30cm - 36100000044",
+      "brand": "Stihl",
+      "ships_to_nl": true,
+      "last_shipping_verified_nl": "2027-01-01T00:26:00.000Z",
+      "shipping_evidence_nl": "Bol.com NL productpagina (google:browse): Uiterlijk 4 januari in huis, Verkoop door Die Flora, knop In winkelwagen, EUR 29,64",
+      "source": "bol_public_page_browse",
+      "search_queries_used": [
+        "site:bol.com/nl/nl/p \"stihl\" (\"zaagketting\" \"Picco Micro Mini\")"
+      ],
+      "evidence_notes": "Originele STIHL PMM 3 zaagketting 3/8\" P, 1,1 mm, 30 cm (44 TG), exact onderdeelnummer 36100000044 in titel.",
+      "observed_at": "2027-01-01T00:26:00.000Z"
+    },
+    {
+      "part_number": "41371241500",
+      "bol_product_id": "9300000240481519",
+      "product_url": "https://www.bol.com/nl/nl/p/luchtfilter-passend-op-stihl-fs-85-merk-bpc-parts/9300000240481519/",
+      "title": "Luchtfilter passend op STIHL FS 85 ( 4137 124 1500 ) Merk BPC Parts",
+      "brand": "BPC Parts",
+      "ships_to_nl": true,
+      "last_shipping_verified_nl": "2027-01-01T00:26:00.000Z",
+      "shipping_evidence_nl": "Bol.com NL productpagina (google:browse): Uiterlijk 15 december in huis, Verkoop door bpc-autoparts.nl, knop In winkelwagen, EUR 5,99",
+      "source": "bol_public_page_browse",
+      "search_queries_used": [
+        "site:bol.com/nl/nl/p \"BPC Parts\" \"stihl\" \"luchtfilter\""
+      ],
+      "evidence_notes": "Aftermarket BPC Parts voorfilter/luchtfilter met exact onderdeelnummer 4137 124 1500 in titel en beschrijving.",
+      "observed_at": "2027-01-01T00:26:00.000Z"
+    },
+    {
+      "part_number": "42031410300",
+      "bol_product_id": "9300000234796235",
+      "product_url": "https://www.bol.com/nl/nl/p/luchtfilter-passend-op-stihl-br320-br400-merk-bpc-parts/9300000234796235/",
+      "title": "Luchtfilter passend op STIHL BR320 , BR400 ( 4203 141 0300 ) Merk BPC Parts",
+      "brand": "BPC Parts",
+      "ships_to_nl": true,
+      "last_shipping_verified_nl": "2027-01-01T00:26:00.000Z",
+      "shipping_evidence_nl": "Bol.com NL productpagina (google:browse): Uiterlijk 21 december in huis, Verkoop door bpc-autoparts.nl, knop In winkelwagen, EUR 19,95",
+      "source": "bol_public_page_browse",
+      "search_queries_used": [
+        "site:bol.com/nl/nl/p \"BPC Parts\" \"stihl\" \"luchtfilter\""
+      ],
+      "evidence_notes": "Aftermarket BPC Parts luchtfilter met exact onderdeelnummer 4203 141 0300 in titel en beschrijving.",
+      "observed_at": "2027-01-01T00:26:00.000Z"
+    },
+    {
+      "part_number": "41371242800",
+      "bol_product_id": "9300000240481605",
+      "product_url": "https://www.bol.com/nl/nl/p/luchtfilter-passend-op-stihl-fs-85-merk-bpc-parts/9300000240481605/",
+      "title": "Luchtfilter passend op STIHL FS 85 ( 4137 124 2800 ) Merk BPC Parts",
+      "brand": "BPC Parts",
+      "ships_to_nl": true,
+      "last_shipping_verified_nl": "2027-01-01T00:26:05.000Z",
+      "shipping_evidence_nl": "Bol.com NL productpagina (google:browse): Uiterlijk 23 november in huis, Verkoop door bpc-autoparts.nl, knop In winkelwagen, EUR 5,99",
+      "source": "bol_public_page_browse",
+      "search_queries_used": [
+        "site:bol.com/nl/nl/p \"BPC Parts\" \"stihl\" \"luchtfilter\""
+      ],
+      "evidence_notes": "Aftermarket BPC Parts vilten luchtfilter met exact onderdeelnummer 4137 124 2800 in titel en beschrijving.",
+      "observed_at": "2027-01-01T00:26:05.000Z"
+    },
+    {
+      "part_number": "42291201800",
+      "bol_product_id": "9300000236855978",
+      "product_url": "https://www.bol.com/nl/nl/p/luchtfilter-passend-op-stihl-bg45-bg55-sh55-sh85-merk-bpc-parts/9300000236855978/",
+      "title": "Luchtfilter passend op STIHL BG45 , BG55 , SH55 , SH85 ( 4229 120 1800 ) Merk BPC Parts",
+      "brand": "BPC Parts",
+      "ships_to_nl": true,
+      "last_shipping_verified_nl": "2027-01-01T00:26:05.000Z",
+      "shipping_evidence_nl": "Bol.com NL productpagina (google:browse): Op voorraad, Verkoop door bpc-autoparts.nl, knop In winkelwagen, EUR 8,95",
+      "source": "bol_public_page_browse",
+      "search_queries_used": [
+        "site:bol.com/nl/nl/p \"BPC Parts\" \"stihl\" \"luchtfilter\""
+      ],
+      "evidence_notes": "Aftermarket BPC Parts luchtfilter met exact onderdeelnummer 4229 120 1800 in titel en beschrijving.",
+      "observed_at": "2027-01-01T00:26:05.000Z"
+    },
+    {
+      "part_number": "41340201212",
+      "bol_product_id": "9300000240319977",
+      "product_url": "https://www.bol.com/nl/nl/p/cilinder-met-zuiger-passend-op-stihl-fs200-38mm-merk-bpc-parts/9300000240319977/",
+      "title": "Cilinder met Zuiger passend op STIHL FS200 38mm ( 4134 020 1212 ) Merk BPC Parts",
+      "brand": "BPC Parts",
+      "ships_to_nl": true,
+      "last_shipping_verified_nl": "2027-01-01T00:26:05.000Z",
+      "shipping_evidence_nl": "Bol.com NL productpagina (google:browse): Uiterlijk 11 januari in huis, Verkoop door bpc-autoparts.nl, knop In winkelwagen, EUR 49,95",
+      "source": "bol_public_page_browse",
+      "search_queries_used": [
+        "site:bol.com/nl/nl/p \"BPC Parts\" \"stihl\" \"zuiger\""
+      ],
+      "evidence_notes": "Aftermarket BPC Parts 38mm cilinder- en zuigerset met exact onderdeelnummer 4134 020 1212 in titel en beschrijving.",
+      "observed_at": "2027-01-01T00:26:05.000Z"
+    },
+    {
+      "part_number": "42031410301",
+      "bol_product_id": "9300000245954881",
+      "product_url": "https://www.bol.com/nl/nl/p/luchtfilter-passend-op-stihl-br340-br420-sr340-sr420-132x88x33-merk-bpc-parts/9300000245954881/",
+      "title": "Luchtfilter passend op STIHL BR340 , BR420 , SR340 , SR420 ( 4203 141 0301 ) 132X88X33 Merk BPC Parts",
+      "brand": "BPC Parts",
+      "ships_to_nl": true,
+      "last_shipping_verified_nl": "2027-01-01T00:26:05.000Z",
+      "shipping_evidence_nl": "Bol.com NL productpagina (google:browse): Uiterlijk 5 oktober in huis, Verkoop door bpc-autoparts.nl, knop In winkelwagen, EUR 14,95",
+      "source": "bol_public_page_browse",
+      "search_queries_used": [
+        "site:bol.com/nl/nl/p \"BPC Parts\" \"stihl\" \"luchtfilter\""
+      ],
+      "evidence_notes": "Aftermarket BPC Parts luchtfilter met exact onderdeelnummer 4203 141 0301 in titel en beschrijving.",
+      "observed_at": "2027-01-01T00:26:05.000Z"
+    },
+    {
+      "part_number": "41284001306",
+      "bol_product_id": "9300000244851007",
+      "product_url": "https://www.bol.com/nl/nl/p/bobine-passend-op-stihl-fs400-fs450-fs480/9300000244851007/",
+      "title": "Bobine passend op STIHL FS400 , FS450 , FS480 ( 4128 400 1306 )",
+      "brand": "BPC Parts",
+      "gtin": "5903299824744",
+      "gtin_verified_for_part": false,
+      "ships_to_nl": true,
+      "last_shipping_verified_nl": "2027-01-01T00:26:15.000Z",
+      "shipping_evidence_nl": "Bol.com NL productpagina (google:browse): Voor 23:59 uur besteld, woensdag in huis, Verkoop door bpc-autoparts.nl, knop In winkelwagen, EUR 46,65",
+      "source": "bol_public_page_browse",
+      "search_queries_used": [
+        "site:bol.com/nl/nl/p \"BPC Parts\" \"stihl\" \"4128\""
+      ],
+      "evidence_notes": "Aftermarket BPC Parts bobine met exact onderdeelnummer 4128 400 1306 in titel en beschrijving; EAN 5903299824744 (GS1 controlesom geldig).",
+      "observed_at": "2027-01-01T00:26:15.000Z"
+    },
+    {
+      "part_number": "41470074102",
+      "bol_product_id": "9300000159051732",
+      "product_url": "https://www.bol.com/nl/nl/p/stihl-service-kit-41-voor-benzine-bosmaaiers-4147-007-4102/9300000159051732/",
+      "title": "Stihl Service Kit 41 voor benzine-bosmaaiers - 4147 007 4102",
+      "brand": "Stihl",
+      "ships_to_nl": true,
+      "last_shipping_verified_nl": "2027-01-01T00:26:35.000Z",
+      "shipping_evidence_nl": "Bol.com NL productpagina (google:browse): Voor 23:59 uur besteld, maandag in huis, Verkoop door bpc-autoparts.nl, knop In winkelwagen, EUR 29,95",
+      "source": "bol_public_page_browse",
+      "search_queries_used": [
+        "site:bol.com/nl/nl/p \"stihl\" \"Service Kit 41\""
+      ],
+      "evidence_notes": "Originele STIHL Service Kit 41 (4147 007 4102) voor FS 240, FS 261, FS 361, FS 411, FS 461.",
+      "observed_at": "2027-01-01T00:26:35.000Z"
+    },
+    {
+      "part_number": "40037102115",
+      "bol_product_id": "9300000328925997",
+      "product_url": "https://www.bol.com/nl/nl/p/brushcutter-heads-suitable-for-stihl-autocut-46-2-fs220-fs280-fs290-xu-fs300-fs310-fs350-fs360-fs400-fs410-fs450-fs460-fs480-fs49040037102115/9300000328925997/",
+      "title": "Brushcutter heads suitable for STIHL AutoCut 46-2 FS220 FS280 FS290, XU, FS300 FS310 FS350 FS360 FS400 FS410 FS450 FS460 FS480 FS49040037102115",
+      "brand": "Merkloos / Sans marque",
+      "ships_to_nl": false,
+      "shipping_evidence_nl": "Bol.com NL productpagina (google:browse): Niet leverbaar",
+      "source": "bol_public_page_browse",
+      "search_queries_used": [
+        "site:bol.com/nl/nl/p \"40037102115\" stihl"
+      ],
+      "evidence_notes": "Aftermarket maaikop geschikt voor AutoCut 46-2 (40037102115), momenteel Niet leverbaar.",
+      "observed_at": "2027-01-01T00:26:40.000Z"
+    },
+    {
+      "part_number": "40067102137",
+      "bol_product_id": "9300000144393506",
+      "product_url": "https://www.bol.com/nl/nl/p/stihl-maaikop-polycut-6-2/9300000144393506/",
+      "title": "Stihl Maaikop PolyCut 6-2 - 40067102137",
+      "brand": "Stihl",
+      "ships_to_nl": false,
+      "shipping_evidence_nl": "Bol.com NL productpagina (google:browse): Niet leverbaar",
+      "source": "bol_public_page_browse",
+      "search_queries_used": [
+        "site:bol.com/nl/nl/p \"40067102137\" OR \"PolyCut 6-2\" stihl"
+      ],
+      "evidence_notes": "Originele STIHL PolyCut 6-2 maaikop (40067102137), momenteel Niet leverbaar.",
+      "observed_at": "2027-01-01T00:26:40.000Z"
     }
   ]
 }
