@@ -194,24 +194,20 @@ export class BolAffiliateProvider {
 
   loadStore() {
     const store = loadBolOfferStore(this.storePath);
+    if (this._indexedStoreRef !== store) {
+      this._buildIndexes(store);
+    }
     return store;
   }
 
-  getActiveOffersForPart(partNumber, { market = 'NL' } = {}) {
-    if (!this.isEnabled()) return [];
-    if (String(market || 'NL').toUpperCase() !== 'NL') return [];
-    const norm = PartNormalizer.normalizePartNumber(partNumber);
-    if (!norm) return [];
+  _buildIndexes(store) {
+    const partIndex = new Map();
+    const partSeenIds = new Map();
+    const modelIndex = new Map();
+    const modelSeenIds = new Map();
 
-    const store = this.loadStore();
-    const out = [];
-    const seenProductIds = new Set();
-
-    for (const offer of store.offers) {
+    for (const offer of (store?.offers || [])) {
       if (!offer || offer.status !== 'ACTIVE') continue;
-      if (offer.oem_equivalent_proven === false) continue;
-      const offerPart = PartNormalizer.normalizePartNumber(offer.part_number);
-      if (offerPart !== norm) continue;
       if (String(offer.market || 'NL').toUpperCase() !== 'NL') continue;
       if (offer.ships_to_nl !== true) continue;
 
@@ -220,19 +216,8 @@ export class BolAffiliateProvider {
       const affCheck = validateBolAffiliateUrl(offer.affiliate_url, this.siteId);
       if (!affCheck.valid) continue;
       if (affCheck.bolProductId !== prodCheck.bolProductId) continue;
-      if (seenProductIds.has(prodCheck.bolProductId)) continue;
 
-      if (offer.gtin && !validateGtin(String(offer.gtin)).valid) continue;
-      const mismatch = checkHistoricalMismatch({
-        partNumber: norm,
-        title: offer.title || offer.product_title || '',
-        brand: offer.brand || '',
-        gtin: offer.gtin || ''
-      });
-      if (mismatch && mismatch.mismatch) continue;
-
-      seenProductIds.add(prodCheck.bolProductId);
-      out.push({
+      const normalizedOffer = {
         ...offer,
         provider: 'bol',
         marketplace: BOL_MARKETPLACE,
@@ -243,9 +228,74 @@ export class BolAffiliateProvider {
         is_direct: true,
         is_verified: true,
         offer_type: 'DIRECT_BOL_ITEM'
-      });
+      };
+
+      if (offer.oem_equivalent_proven !== false) {
+        const offerPart = PartNormalizer.normalizePartNumber(offer.part_number);
+        if (offerPart) {
+          let validForPart = true;
+          if (offer.gtin && !validateGtin(String(offer.gtin)).valid) validForPart = false;
+          if (validForPart) {
+            const mismatch = checkHistoricalMismatch({
+              partNumber: offerPart,
+              title: offer.title || offer.product_title || '',
+              brand: offer.brand || '',
+              gtin: offer.gtin || ''
+            });
+            if (mismatch && mismatch.mismatch) validForPart = false;
+          }
+          if (validForPart) {
+            let seen = partSeenIds.get(offerPart);
+            if (!seen) {
+              seen = new Set();
+              partSeenIds.set(offerPart, seen);
+            }
+            if (!seen.has(prodCheck.bolProductId)) {
+              seen.add(prodCheck.bolProductId);
+              let list = partIndex.get(offerPart);
+              if (!list) {
+                list = [];
+                partIndex.set(offerPart, list);
+              }
+              list.push(normalizedOffer);
+            }
+          }
+        }
+      }
+
+      const models = Array.isArray(offer.mentioned_models) ? offer.mentioned_models : [];
+      for (const m of models) {
+        const normModel = String(m || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
+        if (!normModel) continue;
+        let seen = modelSeenIds.get(normModel);
+        if (!seen) {
+          seen = new Set();
+          modelSeenIds.set(normModel, seen);
+        }
+        if (seen.has(prodCheck.bolProductId)) continue;
+        seen.add(prodCheck.bolProductId);
+        let list = modelIndex.get(normModel);
+        if (!list) {
+          list = [];
+          modelIndex.set(normModel, list);
+        }
+        list.push(normalizedOffer);
+      }
     }
-    return out;
+
+    this._partOffersCache = partIndex;
+    this._modelOffersCache = modelIndex;
+    this._indexedStoreRef = store;
+  }
+
+  getActiveOffersForPart(partNumber, { market = 'NL' } = {}) {
+    if (!this.isEnabled()) return [];
+    if (String(market || 'NL').toUpperCase() !== 'NL') return [];
+    const norm = PartNormalizer.normalizePartNumber(partNumber);
+    if (!norm) return [];
+
+    this.loadStore();
+    return [...(this._partOffersCache?.get(norm) || [])];
   }
 
   getActiveOffersForModel(modelName, { productType = '', market = 'NL' } = {}) {
@@ -255,41 +305,10 @@ export class BolAffiliateProvider {
     if (!normModel) return [];
     const normType = String(productType || '').trim().toLowerCase();
 
-    const store = this.loadStore();
-    const out = [];
-    const seenProductIds = new Set();
-
-    for (const offer of store.offers) {
-      if (!offer || offer.status !== 'ACTIVE') continue;
-      if (String(offer.market || 'NL').toUpperCase() !== 'NL') continue;
-      if (offer.ships_to_nl !== true) continue;
-      const models = Array.isArray(offer.mentioned_models) ? offer.mentioned_models : [];
-      const matchesModel = models.some(m => String(m || '').toUpperCase().replace(/[^A-Z0-9]/g, '') === normModel);
-      if (!matchesModel) continue;
-      if (normType && String(offer.product_type || '').trim().toLowerCase() !== normType) continue;
-
-      const prodCheck = validateBolProductUrl(offer.product_url);
-      if (!prodCheck.valid) continue;
-      const affCheck = validateBolAffiliateUrl(offer.affiliate_url, this.siteId);
-      if (!affCheck.valid) continue;
-      if (affCheck.bolProductId !== prodCheck.bolProductId) continue;
-      if (seenProductIds.has(prodCheck.bolProductId)) continue;
-
-      seenProductIds.add(prodCheck.bolProductId);
-      out.push({
-        ...offer,
-        provider: 'bol',
-        marketplace: BOL_MARKETPLACE,
-        bol_product_id: prodCheck.bolProductId,
-        product_url: prodCheck.productUrl,
-        affiliate_url: affCheck.url,
-        url: affCheck.url,
-        is_direct: true,
-        is_verified: true,
-        offer_type: 'DIRECT_BOL_ITEM'
-      });
-    }
-    return out;
+    this.loadStore();
+    const list = this._modelOffersCache?.get(normModel) || [];
+    if (!normType) return [...list];
+    return list.filter((offer) => String(offer.product_type || '').trim().toLowerCase() === normType);
   }
 }
 
