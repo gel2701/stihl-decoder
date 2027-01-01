@@ -25,10 +25,10 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const ROOT = path.resolve(__dirname, '..');
 
-const TARGETS_PATH = path.join(ROOT, 'output', 'bol', 'bol_phase2_targets_100.json');
+const TARGETS_PATH = path.join(ROOT, 'output', 'bol', 'bol_phase3_targets_100.json');
 const LEDGER_PATH = path.join(ROOT, 'data', 'affiliate', 'bol_discovery_candidates.json');
-const PROD_BUYABLE_CACHE = '/home/antigravity/.gemini/jetski/brain/v1/default/jetski_remote_agents_3p_devbox/3fa6a411-d50d-4e45-adb8-d5466bb47662/scratch/phase2_prod_before_buyable.json';
-const REPORT_PATH = path.join(ROOT, 'output', 'bol', 'bol_discovery_batch2_report.json');
+const PROD_BUYABLE_CACHE = '/home/antigravity/.gemini/jetski/brain/v1/default/jetski_remote_agents_3p_devbox/3fa6a411-d50d-4e45-adb8-d5466bb47662/scratch/phase3_prod_before_buyable.json';
+const REPORT_PATH = path.join(ROOT, 'output', 'bol', 'bol_discovery_batch3_report.json');
 
 function loadCatalogIndex() {
   const raw = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/parts_catalog.json'), 'utf8'));
@@ -53,7 +53,7 @@ function loadBeforeCoverage() {
   const nlBuyable = new Set();
   for (const [pnRaw, markets] of Object.entries(snap.delivery_markets_by_part || {})) {
     const pn = PartNormalizer.normalizePartNumber(pnRaw);
-    if (pn && Array.isArray(markets) && markets.includes('NL')) nlBuyable.add(pn);
+    if (pn && Array.isArray(markets) && markets.some(m => String(m).toUpperCase() === 'NL')) nlBuyable.add(pn);
   }
   const bolActive = new Set();
   for (const [pnRaw, providers] of Object.entries(snap.marketplace_by_part || {})) {
