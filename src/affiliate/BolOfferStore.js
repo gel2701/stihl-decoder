@@ -95,7 +95,7 @@ export function loadBolOfferStore(storePath = getBolOfferStorePath()) {
 }
 
 export function bolOfferKey(offer = {}) {
-  const part = PartNormalizer.normalizePartNumber(offer.part_number) || String(offer.part_number || '').trim();
+  const part = PartNormalizer.normalizePartNumber(offer.part_number) || String(offer.part_number || '').trim() || 'MODEL_COMPAT';
   const bolId = String(offer.bol_product_id || '').trim();
   return `${part}::${bolId}`;
 }
@@ -132,7 +132,7 @@ export function mergeBolOffersIntoStore(baseStore, incomingOffers = [], nowIso =
 
   for (const incoming of (Array.isArray(incomingOffers) ? incomingOffers : [])) {
     if (!incoming || typeof incoming !== 'object') continue;
-    const part = PartNormalizer.normalizePartNumber(incoming.part_number) || incoming.part_number;
+    const part = PartNormalizer.normalizePartNumber(incoming.part_number) || incoming.part_number || (incoming.match_basis === 'EXPLICIT_MODEL_COMPATIBILITY' ? 'MODEL_COMPAT' : '');
     const bolId = String(incoming.bol_product_id || '').trim();
     if (!part || !bolId) continue;
 
