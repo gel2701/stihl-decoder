@@ -565,7 +565,7 @@ ${supersessionHtml}
       const sectionPill = hasVerifiedOffer ? 'Geverifieerde Producten & Zoekopties' : 'Online zoeken';
       const sectionIntro = hasVerifiedOffer
         ? 'Voor dit onderdeel is een gecontroleerde productaanbieding beschikbaar via aangesloten webwinkels, inclusief technische compatibiliteitsinformatie.'
-        : 'Er is nog geen vooraf bevestigde directe productaanbieding. Gebruik de zoekopdrachten bij de aangesloten webwinkels; beschikbaarheid en exacte productmatch zijn niet vooraf bevestigd.';
+        : 'Er is nog geen vooraf bevestigde directe productaanbieding. Gebruik de zoekopdrachten bij de aangesloten webwinkels. Beschikbaarheid en exacte productmatch zijn niet vooraf bevestigd.';
       const sectionId = hasVerifiedOffer ? 'waar-te-koop-heading' : 'zoek-online-heading';
 
       return `
