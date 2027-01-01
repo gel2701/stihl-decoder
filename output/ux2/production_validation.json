@@ -1,0 +1,61 @@
+{
+  "checked_at": "2027-01-01T18:42:00Z",
+  "commit": "dbbeb96f653227f8d3b6f540d31315cf60d4faf5",
+  "deployed_at_first_seen": "2027-01-01T18:38:49.763Z",
+  "deployed_at_recheck": "2027-01-01T18:43:30.267Z",
+  "environment": "production",
+  "method": "Cloudbrowser Playwright; telemetry/analytics requests fulfilled with 204; no affiliate links opened or clicked",
+  "summary": {
+    "page_views_checked": 16,
+    "page_errors": 0,
+    "horizontal_overflow_issues": 0,
+    "affiliate_links_clicked": 0,
+    "legacy_bol_label_hits": 0
+  },
+  "checks": {
+    "nl_part_00003503502": {
+      "url": "/onderdeelnummer/00003503502/",
+      "status": 200,
+      "desktop": { "viewport": "1366x900", "overflow": false, "offer_links": 23, "sticky_visible": false, "quick_buy_mode": "direct", "bol_com_id": true, "direct_link_bol_com": true, "legacy_bol_label": false, "model_diagram_links": 64 },
+      "mobile": { "viewport": "390x844", "overflow": false, "offer_links": 23, "sticky_visible": true, "sticky_text": "Bekijk koopopties (17) Modellen", "quick_buy_mode": "direct", "bol_com_id": true, "direct_link_bol_com": true, "legacy_bol_label": false, "model_diagram_links": 64 },
+      "uniform_cta_labels_observed": ["Bekijk op Amazon", "Bekijk op eBay", "Bekijk op Bol.com"],
+      "screenshots": ["post-ux2-nl-part-desktop.png", "post-ux2-nl-part-mobile.png"]
+    },
+    "nl_ms192_variant_ce": {
+      "url": "/kettingzagen/ms-192/onderdelen/?variant=c_e",
+      "status": 200,
+      "desktop": { "viewport": "1366x1000", "overflow": false, "visual_type_buttons_visible": 13, "visual_types_defined_in_code": 15, "note": "13 relevant types shown for this petrol model; battery/charger types are hidden by drive context", "diagram_nodes": 1, "diagram_node_labels": 1, "diagram_part_buy_links": 169, "panel_after_click": { "title": "Bougie", "count_text": "1 onderdelen", "part_name_links": 1, "part_href_sample": "/onderdeelnummer/00004007011/", "buy_links": 5, "buy_labels": ["Bekijk op Amazon", "Bekijk op eBay"] } },
+      "mobile": { "viewport": "390x1000", "overflow": false, "visual_type_buttons_visible": 13 },
+      "screenshots": ["post-ux2-ms192-desktop.png", "post-ux2-ms192-mobile.png", "post-ux2-ms192-finder-desktop.png", "post-ux2-ms192-diagram-desktop.png"]
+    },
+    "nl_search_ms192_luchtfilter": {
+      "url": "/onderdelen/?q=MS%20192%20luchtfilter",
+      "status": 200,
+      "desktop": { "viewport": "1366x900", "overflow": false, "result_rows": 2, "model_compatibility_visible": "1 model: MS 192", "geschikt_voor_visible": "Geschikt voor: MS 192", "offer_links": 5, "uniform_cta_labels_observed": ["Bekijk op Amazon", "Bekijk op eBay"] },
+      "mobile": { "viewport": "390x844", "overflow": false, "geschikt_voor_occurrences": 2 },
+      "screenshots": ["post-ux2-search-desktop.png", "post-ux2-search-mobile.png", "post-ux2-search-results-desktop.png", "post-ux2-search-results-mobile.png"]
+    },
+    "de_part_11480074101_search_only": {
+      "url": "/de/ersatzteil/11480074101/",
+      "status": 200,
+      "desktop": { "viewport": "1366x900", "overflow": false, "offer_links": 2, "kaufoptionen_anchor": true, "kompatible_modelle_anchor": true, "sticky_visible": false, "sticky_text": "Kaufoptionen ansehen (2)", "labels": "Teil bei Amazon suchen / Teil bei eBay suchen (search-only part)" },
+      "mobile": { "viewport": "390x844", "overflow": false, "sticky_visible": true, "sticky_text": "Kaufoptionen ansehen (2)" },
+      "screenshots": ["post-ux2-de-part-desktop.png", "post-ux2-de-part-mobile.png"]
+    },
+    "de_part_00003503502_direct": {
+      "url": "/de/ersatzteil/00003503502/",
+      "status": 200,
+      "desktop": { "viewport": "1366x900", "overflow": false, "bei_amazon_ansehen": true, "bei_ebay_ansehen": true, "kaufoptionen_anchor": true, "kompatible_modelle_anchor": true, "sticky_visible": false, "sticky_text": "Kaufoptionen ansehen (13)", "legacy_bol_label": false },
+      "mobile": { "viewport": "390x844", "overflow": false, "sticky_visible": true, "sticky_text": "Kaufoptionen ansehen (13)" },
+      "screenshots": ["post-ux2-de-part-direct-desktop.png", "post-ux2-de-part-direct-mobile.png"]
+    },
+    "de_ms192_model_parts": {
+      "url": "/de/kettingzagen/ms-192/ersatzteile/",
+      "status": 200,
+      "desktop": { "viewport": "1366x900", "overflow": false, "offer_links": 52, "uniform_cta_labels_observed": ["Bei Amazon ansehen", "Bei eBay ansehen", "Teil bei Amazon suchen", "Teil bei eBay suchen"], "visual_type_buttons_visible": 5, "diagram_part_buy_links": 19 },
+      "screenshots": ["post-ux2-de-model-parts-desktop.png"]
+    }
+  },
+  "screenshots_pre_deploy": ["pre-ux2-nl-part-desktop.png", "pre-ux2-nl-part-mobile.png", "pre-ux2-search-desktop.png", "pre-ux2-de-part-mobile.png"],
+  "known_minor_issue": "Vinder pane count shows '1 onderdelen' instead of '1 onderdeel' (pre-existing pluralization, no functional impact)."
+}
