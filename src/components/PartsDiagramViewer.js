@@ -255,15 +255,18 @@ export function renderPartsDiagramViewerHtml({
   const nodes = hotspots.map((hotspot) => {
     const label = displayNameFor(hotspot, locale);
     const displayNo = hotspot.part_number_display || PartNormalizer.formatPartNumber(hotspot.part_number) || hotspot.part_number;
+    const shortLabel = String(label || '').length > 18 ? `${String(label).slice(0, 17).trimEnd()}…` : String(label || '');
     return `<a href="#diagram-part-${escapeHtml(hotspot.part_number)}"
         class="diagram-position-node"
         data-diagram-position-node="true"
         data-part-number="${escapeHtml(hotspot.part_number)}"
         data-diagram-position="${escapeHtml(hotspot.diagram_position)}"
         aria-label="${escapeHtml(copy.positionLabel)} ${escapeHtml(hotspot.diagram_position)}: STIHL ${escapeHtml(label)} (${escapeHtml(displayNo)})">
+        <title>${escapeHtml(copy.positionLabel)} ${escapeHtml(hotspot.diagram_position)}: ${escapeHtml(label)} (${escapeHtml(displayNo)})</title>
         <circle cx="${hotspot.cx}" cy="${hotspot.cy}" r="${hotspot.hit_radius}" fill="transparent" />
         <circle class="diagram-node-dot" cx="${hotspot.cx}" cy="${hotspot.cy}" r="17" fill="#111827" stroke="#f97316" stroke-width="2.5" />
         <text x="${hotspot.cx}" y="${hotspot.cy + 4}" text-anchor="middle" fill="#ffffff" font-family="monospace" font-size="11" font-weight="bold" pointer-events="none">${escapeHtml(hotspot.diagram_position)}</text>
+        <text x="${hotspot.cx}" y="${hotspot.cy + 34}" text-anchor="middle" fill="#9ca3af" font-family="sans-serif" font-size="9" pointer-events="none" data-diagram-node-label="true">${escapeHtml(shortLabel)}</text>
       </a>`;
   }).join('');
 

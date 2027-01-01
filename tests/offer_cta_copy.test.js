@@ -55,10 +55,12 @@ function directEbay(overrides = {}) {
 }
 
 test('OfferCtaCopy: direct CTAs are neutral and exact in NL and DE', () => {
-  assert.equal(directOfferCtaLabel(directEbay(), 'nl-NL'), 'Bekijk onderdeel op eBay');
+  assert.equal(directOfferCtaLabel(directEbay(), 'nl-NL'), 'Bekijk op eBay');
   assert.equal(directOfferCtaLabel(directAmazon(), 'nl-NL'), 'Bekijk op Amazon');
-  assert.equal(directOfferCtaLabel(directEbay(), 'de-DE'), 'Teil bei eBay ansehen');
+  assert.equal(directOfferCtaLabel(directEbay(), 'de-DE'), 'Bei eBay ansehen');
   assert.equal(directOfferCtaLabel(directAmazon(), 'de-DE'), 'Bei Amazon ansehen');
+  assert.equal(directOfferCtaLabel({ provider: 'bol' }, 'nl-NL'), 'Bekijk op Bol.com');
+  assert.equal(directOfferCtaLabel({ provider: 'bol' }, 'de-DE'), 'Bei Bol.com ansehen');
 
   // OEM and aftermarket share the same direct button text.
   const genuine = directAmazon({ oem_brand_classification: 'GENUINE_STIHL', brand: 'STIHL', is_genuine_oem: true });
@@ -69,7 +71,8 @@ test('OfferCtaCopy: direct CTAs are neutral and exact in NL and DE', () => {
   const kit = directAmazon({ package_class: 'SERVICE_KIT' });
   assert.equal(directOfferCtaLabel(kit, 'nl-NL'), 'Bekijk op Amazon');
   assert.equal(directOfferCtaLabel(kit, 'de-DE'), 'Bei Amazon ansehen');
-  assert.equal(directOfferCtaLabel(directEbay({ package_class: 'SERVICE_KIT' }), 'nl-NL'), 'Bekijk onderhoudsset op eBay');
+  assert.equal(directOfferCtaLabel(directEbay({ package_class: 'SERVICE_KIT' }), 'nl-NL'), 'Bekijk op eBay');
+  assert.equal(directOfferCtaLabel({ provider: 'bol', package_class: 'SERVICE_KIT' }, 'nl-NL'), 'Bekijk op Bol.com');
 });
 
 test('OfferCtaCopy: search fallbacks stay recognisable as search in NL and DE', () => {
@@ -77,6 +80,8 @@ test('OfferCtaCopy: search fallbacks stay recognisable as search in NL and DE', 
   assert.equal(searchOfferCtaLabel({ provider: 'ebay' }, 'nl-NL'), 'Zoek onderdeel op eBay');
   assert.equal(searchOfferCtaLabel({ provider: 'amazon' }, 'de-DE'), 'Teil bei Amazon suchen');
   assert.equal(searchOfferCtaLabel({ provider: 'ebay' }, 'de-DE'), 'Teil bei eBay suchen');
+  assert.equal(searchOfferCtaLabel({ provider: 'bol' }, 'nl-NL'), 'Zoek onderdeel op Bol.com');
+  assert.equal(searchOfferCtaLabel({ provider: 'bol' }, 'de-DE'), 'Teil bei Bol.com suchen');
 });
 
 test('OfferCtaCopy: product labels show Origineel STIHL, Aftermarket or Onderhoudsset separately', () => {
@@ -106,7 +111,7 @@ test('MarketplaceButtons NL: neutral direct buttons, separate product label and 
   }, { partNumber: '11231201612' });
 
   assert.ok(html.includes('Bekijk op Amazon'));
-  assert.ok(html.includes('Bekijk onderdeel op eBay'));
+  assert.ok(html.includes('Bekijk op eBay'));
   assert.ok(html.includes('data-product-label="Aftermarket"'));
   assert.ok(html.includes('data-product-label="Origineel STIHL"'));
   assert.ok(!html.includes('Bekijk passend alternatief'));
@@ -149,7 +154,7 @@ test('MarketplaceButtons DE: exact German direct, service-kit and search copy pl
     search_offers: []
   }, { locale: 'de-DE', partNumber: '11231201612' });
 
-  assert.ok(html.includes('Teil bei eBay ansehen'));
+  assert.ok(html.includes('Bei eBay ansehen'));
   assert.ok(html.includes('Bei Amazon ansehen'));
   assert.ok(html.includes('data-product-label="Original STIHL"'));
   assert.ok(html.includes('data-product-label="Wartungsset"'));
@@ -233,7 +238,9 @@ test('VerifiedOfferRegistry taxonomy exposes neutral label and separate product 
 });
 
 test('German passport localizer maps the neutral client fallback copy to German', () => {
-  const localized = localizePassportHubHtmlDe(`<script>const a = 'Bekijk onderhoudsset op ' + providerLabel; const b = 'Bekijk onderdeel op ' + providerLabel;</script>`);
+  const localized = localizePassportHubHtmlDe(`<script>const a = 'Bekijk onderhoudsset op ' + providerLabel; const b = 'Bekijk onderdeel op ' + providerLabel; const c = 'Bekijk op eBay'; const d = 'Bekijk op Bol.com';</script>`);
   assert.ok(localized.includes("'Wartungsset bei ' + providerLabel + ' ansehen'"));
   assert.ok(localized.includes("'Teil bei ' + providerLabel + ' ansehen'"));
+  assert.ok(localized.includes("'Bei eBay ansehen'"));
+  assert.ok(localized.includes("'Bei Bol.com ansehen'"));
 });

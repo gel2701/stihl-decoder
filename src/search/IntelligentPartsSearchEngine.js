@@ -691,7 +691,7 @@ export function getPartAffiliateOffers(partNumber, partName = '', options = {}) 
       const nlLower = cleanNlBase.charAt(0).toLowerCase() + cleanNlBase.slice(1);
       const displayTitleNl = isBolOem
         ? `Origineel STIHL ${nlLower} – ${formattedNo}`
-        : `Passend ${nlLower} (${offer.brand || 'Bol'}) – ${formattedNo}`;
+        : `Passend ${nlLower} (${offer.brand || 'Bol.com'}) – ${formattedNo}`;
       const consolidatedLabel = directOfferCtaLabel({
         provider: 'bol',
         marketplace: 'bol.com',
@@ -704,7 +704,7 @@ export function getPartAffiliateOffers(partNumber, partName = '', options = {}) 
         type: 'DIRECT_BOL_ITEM',
         provider: 'bol',
         marketplace: 'bol.com',
-        display_marketplace: 'Bol',
+        display_marketplace: 'Bol.com',
         asin: null,
         item_id: null,
         bol_product_id: bolId,
@@ -726,7 +726,7 @@ export function getPartAffiliateOffers(partNumber, partName = '', options = {}) 
         shipping_status: 'SHIPS_TO_NL_CONFIRMED',
         shipping_evidence_nl: offer.shipping_evidence_nl || null,
         last_shipping_verified_nl: offer.last_shipping_verified_nl || null,
-        label: 'Koop bij Bol',
+        label: 'Bekijk op Bol.com',
         consolidated_label: consolidatedLabel,
         is_direct: true,
         is_verified: true,

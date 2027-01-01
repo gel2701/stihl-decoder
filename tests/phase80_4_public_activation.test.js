@@ -34,8 +34,8 @@ const ebayOffer = {
   decision: 'ACCEPT',
   offer_status: 'ACTIVE',
   is_verified: true,
-  label: 'Bekijk onderdeel op eBay',
-  cta_aria_label: `Bekijk onderdeel op eBay – STIHL onderdeel ${PART}`,
+  label: 'Bekijk op eBay',
+  cta_aria_label: `Bekijk op eBay – STIHL onderdeel ${PART}`,
   placement: 'verified_product_card_ebay'
 };
 

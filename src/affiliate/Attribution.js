@@ -15,7 +15,7 @@ const MARKETPLACE_DISPLAY = Object.freeze({
   'ebay.nl': 'eBay.nl',
   'ebay.de': 'eBay.de',
   'ebay.com': 'eBay.com',
-  'bol.com': 'Bol'
+  'bol.com': 'Bol.com'
 });
 
 const AMAZON_HOST_PATTERN = /^(?:www\.)?amazon\.(?:nl|de|com)$/i;
@@ -46,7 +46,10 @@ export function localizeMarketplaceLabel(label, marketplace) {
   if (!text) return text;
   const display = getMarketplaceDisplayName(marketplace);
   if (!display) return text;
-  if (display === 'Bol') return text;
+  if (display === 'Bol.com') {
+    if (/bol\.com/i.test(text)) return text;
+    return text.replace(/\bBol\b/g, 'Bol.com');
+  }
   const provider = display.startsWith('Amazon') ? 'Amazon' : 'eBay';
   if (new RegExp(`${provider}\\.(?:nl|de|com)`, 'i').test(text)) return text;
   return text.replace(new RegExp(`\\b${provider}\\b`, 'g'), display);

@@ -152,7 +152,7 @@ test('81.1 ModelPartsPageTemplate shows proven eBay direct offers instead of fal
     assert.equal(offer.type, 'DIRECT_EBAY_ITEM', 'resolvePurchaseOffer must return type: DIRECT_EBAY_ITEM');
 
     const html = renderModelPartsPageHtml(targetModel, database, PRIMARY_ORIGIN);
-    assert.ok(html.includes('🛒 Bekijk onderdeel op eBay'), 'Model parts page must render direct eBay buy button');
+    assert.ok(html.includes('🛒 Bekijk op eBay'), 'Model parts page must render direct eBay buy button');
     assert.ok(html.includes('data-provider="ebay"'), 'Model parts page must attribute eBay button to ebay');
     assert.ok(html.includes('zoekopdracht'), 'Parts without proven direct offer must indicate search is a zoekopdracht');
   });
@@ -166,7 +166,7 @@ test('81.1 PartsDiscoveryPageTemplate renders eBay direct offers and marks searc
 
   withEbayOffers({ [partNumber]: ebayOffers }, () => {
     const html = renderPartsDiscoveryPageHtml(partNumber, database, PRIMARY_ORIGIN);
-    assert.ok(html.includes('Bekijk onderdeel op eBay'), 'Discovery page exact match must show eBay direct CTA');
+    assert.ok(html.includes('Bekijk op eBay'), 'Discovery page exact match must show eBay direct CTA');
     assert.ok(html.includes('data-provider="ebay"'), 'Discovery page must tag eBay CTA with data-provider="ebay"');
     assert.ok(!html.includes('<span>🛒 Amazon</span>'), 'Discovery page must not mislabel search fallback as 🛒 Amazon');
   });
@@ -210,6 +210,6 @@ test('81.1 DirectPartsEngine preserves eBay direct offer label instead of overwr
   if (matched) {
     assert.equal(matched.is_direct_offer, true);
     assert.equal(matched.purchase_provider, 'ebay');
-    assert.equal(matched.purchase_label, 'Bekijk onderdeel op eBay');
+    assert.equal(matched.purchase_label, 'Bekijk op eBay');
   }
 });

@@ -3753,13 +3753,15 @@ ${!isGermanLocale ? `        if (!IS_GERMAN_LOCALE) {
       offers.forEach((offer, idx) => {
         if (!offer || !offer.url) return;
         const provider = String(offer.provider || 'amazon').toLowerCase();
-        const providerLabel = provider === 'ebay' ? 'eBay' : 'Amazon';
-        const marketplace = offer.marketplace || (provider === 'ebay' ? 'ebay.nl' : 'amazon.nl');
+        const providerLabel = provider === 'ebay' ? 'eBay' : (provider === 'bol' ? 'Bol.com' : 'Amazon');
+        const marketplace = offer.marketplace || (provider === 'ebay' ? 'ebay.nl' : (provider === 'bol' ? 'bol.com' : 'amazon.nl'));
         const ctaText = offer.label || (provider === 'amazon'
           ? 'Bekijk op Amazon'
-          : (sectionContext === 'service_kit_intelligence'
-            ? 'Bekijk onderhoudsset op ' + providerLabel
-            : 'Bekijk onderdeel op ' + providerLabel));
+          : (provider === 'bol'
+            ? 'Bekijk op Bol.com'
+            : (sectionContext === 'service_kit_intelligence'
+              ? 'Bekijk onderhoudsset op ' + providerLabel
+              : 'Bekijk op ' + providerLabel)));
         const link = document.createElement('a');
         link.href = offer.url;
         link.target = '_blank';

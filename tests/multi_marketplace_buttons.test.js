@@ -462,7 +462,7 @@ test('12. Affiliate clicktracking en responsieve kaartmarkup in templates', () =
     assert.ok(cardHtml.includes('flex-wrap'));
     assert.ok(cardHtml.includes('min-h-[44px]'));
     assert.ok(cardHtml.includes('Bekijk op Amazon'));
-    assert.ok(cardHtml.includes('Bekijk onderdeel op eBay'));
+    assert.ok(cardHtml.includes('Bekijk op eBay'));
 
     // Also test visual separation when both direct and search offers exist
     const mixed = {
@@ -499,12 +499,12 @@ test('13. Regressie: ModelPartsPageTemplate, PartsDiscoveryPageTemplate en Direc
   }, () => {
     const modelHtml = renderModelPartsPageHtml(model, database, PRIMARY_ORIGIN);
     assert.ok(modelHtml.includes('data-multi-marketplace-buttons="true"'));
-    assert.ok(modelHtml.includes('Bekijk onderdeel op eBay') || modelHtml.includes('Zoek onderdeel op eBay'), 'Model parts page keeps eBay buy/search copy');
+    assert.ok(modelHtml.includes('Bekijk op eBay') || modelHtml.includes('Zoek onderdeel op eBay'), 'Model parts page keeps eBay buy/search copy');
     assert.ok(modelHtml.includes('Zoek onderdeel op Amazon') || modelHtml.includes('Bekijk op Amazon'), 'Model parts page keeps Amazon buy/search copy');
 
     const discoveryHtml = renderPartsDiscoveryPageHtml('11231602050', database, PRIMARY_ORIGIN);
     assert.ok(discoveryHtml.includes('data-multi-marketplace-buttons="true"'));
-    assert.ok(discoveryHtml.includes('Bekijk onderdeel op eBay') || discoveryHtml.includes('Zoek onderdeel op eBay'), 'Discovery page keeps eBay buy/search copy');
+    assert.ok(discoveryHtml.includes('Bekijk op eBay') || discoveryHtml.includes('Zoek onderdeel op eBay'), 'Discovery page keeps eBay buy/search copy');
 
     const directResult = getDirectPartsForModel(model, database);
     assert.ok(directResult.parts.length > 0);
@@ -594,7 +594,7 @@ test('17. UI-hiërarchie: elke geverifieerde koopknop zichtbaar, alleen zoekopti
   assert.ok(!multiDirect.includes('<details'), 'Consolidated UI avoids nested <details> clutter');
   assert.ok(!multiDirect.includes('Zoek onderdeel op Amazon'), 'Search fallback is omitted when provider already has direct offer');
   assert.ok(multiDirect.includes('Bekijk op Amazon'), 'Amazon direct button must stay visible');
-  assert.ok(multiDirect.includes('Bekijk onderdeel op eBay'), 'eBay direct button must stay visible next to Amazon');
+  assert.ok(multiDirect.includes('Bekijk op eBay'), 'eBay direct button must stay visible next to Amazon');
   assert.ok(!multiDirect.includes('Meer koopopties'), 'A verified direct offer must never be collapsed');
   assert.equal((multiDirect.match(/data-offer-group="direct"/g) || []).length, 1);
   assert.equal((multiDirect.match(/data-provider="(?:amazon|ebay)"/g) || []).length, 2);
@@ -637,7 +637,7 @@ test('18. Beide marketplaces met een ACTIVE direct aanbod zijn direct zichtbaar 
     const visible = cardHtml.split('<details')[0];
 
     assert.ok(visible.includes('Bekijk op Amazon'));
-    assert.ok(visible.includes('Bekijk onderdeel op eBay'));
+    assert.ok(visible.includes('Bekijk op eBay'));
     assert.ok(visible.includes('data-product-label="Aftermarket"'), 'Product label stays visible next to the neutral buttons');
     assert.equal((visible.match(/data-provider="(?:amazon|ebay)"/g) || []).length, 2);
 
@@ -673,7 +673,7 @@ test('19. Alleen eBay direct: eBay zichtbaar, Amazon als geconsolideerde zoekopd
     const cardHtml = renderMultiMarketplaceButtonsHtml(res, { partNumber: part });
     const visible = cardHtml.split('<details')[0];
 
-    assert.ok(visible.includes('Bekijk onderdeel op eBay'));
+    assert.ok(visible.includes('Bekijk op eBay'));
     assert.ok(!visible.includes('Bekijk op Amazon'));
     assert.ok(cardHtml.includes('Zoek onderdeel op Amazon'));
     assert.ok(cardHtml.includes('data-offer-type="SEARCH_LINK"'), 'Search fallbacks must stay labelled as search links');
