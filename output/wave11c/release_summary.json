@@ -1,0 +1,85 @@
+{
+ "release": "WAVE11C_EBAY_RELEASE_RECOVERY",
+ "pr": 605,
+ "head_sha": "b3d800ba528986c5c18d48a77bb144ac30a09342",
+ "ci_run_id": 53202308114,
+ "ci_checks_passed": 10,
+ "squash_sha": "07b63bdf455db6a66ca0a5c6ce3103ecdcb64ac9",
+ "production_commit": "07b63bdf455db6a66ca0a5c6ce3103ecdcb64ac9",
+ "production_deployed_at": "2027-01-01T21:42:26.702Z",
+ "live_browse_calls": 0,
+ "before": {
+  "generated_at": "2027-01-01T21:27:56.823Z",
+  "unique_parts": 9141,
+  "nl_unique_parts": 7804,
+  "de_unique_parts": 6089,
+  "both_markets": 4752,
+  "nl_only": 3052,
+  "de_only": 1337,
+  "active_offers_total": 25097,
+  "ebay_active_offers": 16657,
+  "ebay_active_parts": 7879,
+  "amazon_active_offers": 8380,
+  "amazon_active_parts": 2321,
+  "bol_active_offers": 60,
+  "bol_active_parts": 53
+ },
+ "after": {
+  "generated_at": "2027-01-01T21:42:55.366Z",
+  "unique_parts": 9177,
+  "nl_unique_parts": 7804,
+  "de_unique_parts": 6176,
+  "both_markets": 4803,
+  "nl_only": 3001,
+  "de_only": 1373,
+  "active_offers_total": 25178,
+  "ebay_active_offers": 16738,
+  "ebay_active_parts": 7918,
+  "amazon_active_offers": 8380,
+  "amazon_active_parts": 2321,
+  "bol_active_offers": 60,
+  "bol_active_parts": 53
+ },
+ "delta": {
+  "unique_parts": 36,
+  "nl_unique_parts": 0,
+  "de_unique_parts": 87,
+  "both_markets": 51,
+  "nl_only": -51,
+  "de_only": 36,
+  "active_offers_total": 81,
+  "ebay_active_offers": 81,
+  "ebay_active_parts": 39,
+  "amazon_active_offers": 0,
+  "bol_active_offers": 0
+ },
+ "batch": {
+  "new_active_offers": 96,
+  "new_parts_with_offers": 96,
+  "first_buy_links_batch": 36,
+  "first_de_links_batch": 87,
+  "first_nl_links_batch": 0,
+  "existing_removed": 0
+ },
+ "progress_50pct": {
+  "target_parts": 9240,
+  "before_pct": 49.46,
+  "after_pct": 49.66,
+  "remaining_parts": 63
+ },
+ "preservation": {
+  "lost_buyable_parts": 0,
+  "lost_delivery_markets": 0,
+  "lost_marketplaces": 0
+ },
+ "live_offer_visibility": {
+  "de_pages_200_item_present": 90,
+  "total_new_offers": 96
+ },
+ "coverage": {
+  "before_ebay_store_active_offers": 16657,
+  "after_ebay_store_active_offers": 16738,
+  "before_discrepancy_parts": 6,
+  "after_discrepancy_parts": 6
+ }
+}
