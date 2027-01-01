@@ -56,8 +56,19 @@ export function extractMentionedStihlModels(text = '') {
   return [...found];
 }
 
+function hasStihlBrandReference(text = '') {
+  const s = String(text || '');
+  if (/\bstihl\b/i.test(s)) return true;
+  // Bounded transposition typo ("STHIL") only when explicit STIHL model codes are present and no conflicting brand exists.
+  if (/\bsthil\b/i.test(s) && extractMentionedStihlModels(s).length > 0 && !CONFLICTING_MACHINE_BRANDS_RE.test(s)) {
+    return true;
+  }
+  return false;
+}
+
 export function hasExplicitModelCompatibilityStatement(text = '') {
-  return EXPLICIT_COMPAT_PHRASE_RE.test(String(text || '')) && /\bstihl\b/i.test(String(text || ''));
+  const s = String(text || '');
+  return EXPLICIT_COMPAT_PHRASE_RE.test(s) && hasStihlBrandReference(s);
 }
 
 function extractChainSpecs(text = '') {
