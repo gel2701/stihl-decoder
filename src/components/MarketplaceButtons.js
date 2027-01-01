@@ -418,7 +418,7 @@ export function renderCompactBuyOptionsHtml(multiOffer, ctx = {}) {
   if (rankedDirect.length === 1) {
     const directButton = renderSingleButton(rankedDirect[0], ctxForOffer(rankedDirect[0]), 'primary', 1);
     const searchDetails = renderSearchDetails(rankedSearch, 2);
-    return `<div${rootIdAttr} class="flex flex-col ${alignClass} gap-1.5" data-multi-marketplace-buttons="true" data-compact-buy-options="true" data-compact-mode="single" data-compact-offer-count="1"><div class="flex flex-wrap items-center ${alignEnd ? 'justify-end' : 'justify-start'} gap-1.5" data-offer-group="direct">${directButton}</div>${searchDetails}</div>`;
+    return `<div${rootIdAttr} class="flex flex-col ${alignClass} gap-1.5" data-multi-marketplace-buttons="true" data-compact-buy-options="true" data-compact-mode="single" data-compact-offer-count="1"><div class="flex w-full sm:w-auto flex-wrap items-center ${alignEnd ? 'justify-end' : 'justify-start'} gap-1.5" data-offer-group="direct">${directButton}</div>${searchDetails}</div>`;
   }
 
   // Multiple suitable direct offers: one primary summary, provider chips, grouped offers.
