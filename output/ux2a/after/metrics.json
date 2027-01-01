@@ -1,0 +1,126 @@
+{
+  "captured_at": "2027-01-01T23:12Z",
+  "environment": "production post-UX-2A (commit fa379f0c656f6620fb8b0fa5200482014b2c5226; deployed 23:10:49Z, /api/version hercontrole 23:13:30Z)",
+  "method": "Cloud browser Playwright: getBoundingClientRect + checkVisibility; analytics/telemetry routes blocked with 204; no affiliate links clicked; defaultVisibleBuyControls = visible direct partner anchors + visible compact summary controls",
+  "pages": {
+    "ms260_desktop": {
+      "url": "https://www.stihldecoder.nl/kettingzagen/ms-260/",
+      "viewport": "1366x900",
+      "scrollHeight": 17377,
+      "screens": 19.31,
+      "affiliateLinksTotal": 60,
+      "affiliateLinksVisible": 18,
+      "visibleDirectPartnerLinks": 18,
+      "compactSummariesTotal": 23,
+      "compactSummariesVisible": 12,
+      "defaultVisibleBuyControls": 30,
+      "visibleBuyBreakdown": {
+        "direct-partner": 18,
+        "compact-summary": 12
+      },
+      "orangeAffiliateVisible": 18,
+      "compactRootsTotal": 30,
+      "compactModes": {
+        "single": 18,
+        "multi": 12
+      },
+      "dedupedVisible": 12,
+      "buyComponentHeightMedian": 64,
+      "touchTargetsUnder44": 0,
+      "horizontalOverflow": 0,
+      "pageErrors": 0
+    },
+    "ms260_mobile": {
+      "url": "https://www.stihldecoder.nl/kettingzagen/ms-260/",
+      "viewport": "390x844",
+      "scrollHeight": 29310,
+      "screens": 34.73,
+      "affiliateLinksTotal": 60,
+      "affiliateLinksVisible": 18,
+      "visibleDirectPartnerLinks": 18,
+      "compactSummariesTotal": 23,
+      "compactSummariesVisible": 12,
+      "defaultVisibleBuyControls": 30,
+      "visibleBuyBreakdown": {
+        "direct-partner": 18,
+        "compact-summary": 12
+      },
+      "orangeAffiliateVisible": 18,
+      "compactRootsTotal": 30,
+      "compactModes": {
+        "single": 18,
+        "multi": 12
+      },
+      "dedupedVisible": 12,
+      "buyComponentHeightMedian": 64,
+      "touchTargetsUnder44": 0,
+      "horizontalOverflow": 0,
+      "pageErrors": 0
+    },
+    "ms260_parts_desktop": {
+      "url": "https://www.stihldecoder.nl/kettingzagen/ms-260/onderdelen/",
+      "viewport": "1366x900",
+      "scrollHeight": 6954,
+      "screens": 7.73,
+      "affiliateLinksTotal": 1584,
+      "affiliateLinksVisible": 3,
+      "visibleDirectPartnerLinks": 3,
+      "compactSummariesTotal": 630,
+      "compactSummariesVisible": 5,
+      "defaultVisibleBuyControls": 8,
+      "visibleBuyBreakdown": {
+        "direct-partner": 3,
+        "compact-summary": 5
+      },
+      "orangeAffiliateVisible": 3,
+      "compactRootsTotal": 292,
+      "compactModes": {
+        "single": 33,
+        "multi": 218,
+        "search": 41
+      },
+      "dedupedVisible": 0,
+      "buyComponentHeightMedian": 68,
+      "touchTargetsUnder44": 0,
+      "horizontalOverflow": 0,
+      "pageErrors": 0
+    }
+  },
+  "comparison_vs_before": {
+    "ms260_desktop": {
+      "scrollHeightDeltaPx": 234,
+      "scrollHeightDeltaPct": 1.37,
+      "defaultVisibleBuyControls": "65 -> 30 (-35, -53.8%)",
+      "orangeAffiliateVisible": "35 -> 18 (-17, -48.6%)",
+      "buyComponentHeightMedian": "66 -> 64 (-3.0%)",
+      "note": "Between the 21:46Z baseline and the 23:12Z release, other commercial releases merged extra offers and model sections (#605/#616); mobile and parts page length still decreased."
+    },
+    "ms260_mobile": {
+      "scrollHeightDeltaPx": -354,
+      "scrollHeightDeltaPct": -1.19,
+      "defaultVisibleBuyControls": "65 -> 30 (-35, -53.8%)",
+      "orangeAffiliateVisible": "35 -> 18 (-17, -48.6%)",
+      "buyComponentHeightMedian": "133 -> 64 (-51.9%)"
+    },
+    "ms260_parts_desktop": {
+      "scrollHeightDeltaPx": -1454,
+      "scrollHeightDeltaPct": -17.3,
+      "defaultVisibleBuyControls": "43 -> 8 (-35, -81.4%)",
+      "orangeAffiliateVisible": "23 -> 3 (-20, -87.0%)",
+      "buyComponentHeightMedian": "273 -> 68 (-75.1%)"
+    }
+  },
+  "screenshots": [
+    "output/ux2a/after/ms-260-desktop.png",
+    "output/ux2a/after/ms-260-mobile.png",
+    "output/ux2a/after/ms-260-parts-desktop.png",
+    "output/ux2a/after/ms-260-desktop-buy-section.png",
+    "output/ux2a/after/ms-260-de-desktop-buy-section.png",
+    "output/ux2a/after/ms-260-parts-cards-desktop.png",
+    "output/ux2a/after/onderdeel-11231201612-desktop.png",
+    "output/ux2a/after/onderdeel-11231201612-mobile.png",
+    "output/ux2a/after/onderdeel-11231201612-mobile-open.png",
+    "output/ux2a/after/onderdeel-11231201612-mobile-open-all.png",
+    "output/ux2a/after/ms-260-mobile-maintenance.png"
+  ]
+}
