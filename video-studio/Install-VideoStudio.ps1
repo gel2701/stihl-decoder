@@ -111,7 +111,15 @@ Push-Location $repoRoot
 try {
   Write-Host 'Afhankelijkheden installeren met npm ci...'
   & npm ci
-  if ($LASTEXITCODE -ne 0) { throw "npm ci is mislukt (exitcode $LASTEXITCODE)." }
+  if ($LASTEXITCODE -ne 0) {
+    # Native modules van de hoofdrepo (zoals better-sqlite3) kunnen bouwen
+    # Visual Studio Build Tools vereisen. Video Studio gebruikt die modules
+    # niet; installeer daarom de overige pakketten zonder install-scripts.
+    Write-Warning "npm ci met native builds is mislukt (exitcode $LASTEXITCODE). Opnieuw proberen zonder install-scripts..."
+    & npm ci --ignore-scripts
+    if ($LASTEXITCODE -ne 0) { throw "npm ci --ignore-scripts is mislukt (exitcode $LASTEXITCODE)." }
+    Write-Warning 'Video Studio-afhankelijkheden zijn geinstalleerd. Hoofdrepo-tests die native modules (better-sqlite3) nodig hebben, vereisen Visual Studio Build Tools of Node.js 22/24.'
+  }
 } finally { Pop-Location }
 
 # ---- 2. FFmpeg / FFprobe ----------------------------------------------------
