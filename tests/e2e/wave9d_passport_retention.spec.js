@@ -76,11 +76,15 @@ test.describe('Wave 9D/9E Smart Machine Passport & Retention (Desktop + Mobile, 
     const planText = await page.locator('#detail-maintenance-plan-container').innerText();
     expect(planText).toMatch(/officiële stihl-onderhoudsvoorschrift|OFFICIAL_STIHL_DOCUMENTED/i);
 
-    // Verify NL marketplace buy button is present in maintenance plan or service kits (never DE links on NL)
+    // Verify an NL marketplace buy option is present in maintenance plan or service kits; DE cross-border
+    // service-kit offers with NL delivery remain valid and must also use a supported marketplace host.
     const offerLinks = page.locator('#detail-maintenance-plan-container a[rel*="sponsored"], #detail-service-kits a[rel*="sponsored"]');
     expect(await offerLinks.count()).toBeGreaterThan(0);
-    const firstHref = await offerLinks.first().getAttribute('href');
-    expect(firstHref).toMatch(/amazon\.nl|ebay\.nl/);
+    const offerHrefs = await offerLinks.evaluateAll(els => els.map(el => el.getAttribute('href') || ''));
+    expect(offerHrefs.some(href => /amazon\.nl|ebay\.nl|bol\.com/.test(href))).toBe(true);
+    for (const href of offerHrefs) {
+      expect(href).toMatch(/^https:\/\/(amazon\.(nl|de)|ebay\.(nl|de)|partner\.bol\.com)\//);
+    }
 
     // Trigger account-free .ics export
     const [icsDownload] = await Promise.all([
