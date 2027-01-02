@@ -267,7 +267,7 @@ Branch `feat/video-studio-quality-pass` vanaf `f3ad21b6` (PR #623 squash). Nieuw
 | Browsercontrole kwaliteitsronde | Stappen 1–7 en instellingendialoog geladen; 2 onzekere kaarten bewerkt/goedgekeurd; 8 previewkaarten met thumbnail/video/titel/beschrijving/hashtags/luidheid; titelkopie bevestigd; pakketknop bevestigd; console leeg |
 | Audio praktijkvideo (na pipeline 9) | Alle 8 renders gemeten en `ok`; waveforms Short 1 NL en Short 4 DE visueel gecontroleerd (5 gescheiden spraaksegmenten, stereo, geen clipping); Whisper-controle eerste 18 s Short 1 NL: Nederlandse spraak verstaanbaar herkend (NMT-formulering blijft letterlijk) |
 | Release praktijkvideo | PR #623 gemerged: head `53c4fdcbab2e77dd9e3344ca67d4c83ef02523c2`, CI run `53327468055` 10/10 groen, squash `f3ad21b6172e14e90a367ee0955ccbc0085edc05`; productie live 16:58:47Z, `DE_INDEX_APPROVED=true de4_production_verification` 62/62 |
-| Kwaliteitsronde release | Branch `feat/video-studio-quality-pass`; PR/CI/squash en productiecontrole volgens releaseprotocol (zie `docs/RELEASE_MERGE_PROTOCOL.md`) |
+| Kwaliteitsronde release | PR #628: head `9dbd6e43a2df4fe1e70c3c6001a7834a95fe50f2`, CI run `53339495765` 10/10 groen (dispatch `53339521279` ook 10/10), squash `863e61c706f50b09cac10a938a31c11214962336`; productie live 18:38:44Z (`/api/version` commit `863e61c7`, production, database connected/persistent, schema 4, homepage 200), `DE_INDEX_APPROVED=true de4_production_verification` 62/62, launch-readiness alleen bestaande runway-waarschuwing |
 
 ---
 
