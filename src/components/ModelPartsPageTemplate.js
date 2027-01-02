@@ -76,11 +76,17 @@ export function renderModelPartsPageHtml(model, database, baseUrl = PRIMARY_ORIG
   const selectedConfig = requestedConfig || autoConfig;
   // A variant view renders only the fitments registered for that verified
   // uitvoering; it never widens the compatibility scope of this page.
-  const sections = selectedVariant
+  let sections = selectedVariant
     ? PartCatalogResolver.getSectionsForModel(model, selectedVariant.variant_key, requestedConfig, database)
     : (autoConfig
       ? PartCatalogResolver.getSectionsForModel(model, null, autoConfig, database)
       : baseSections);
+  // UX-3C: local-only archive drawing preview. The synthetic section is built
+  // server-side from proven UX-3B catalog bindings and is only supplied when
+  // the explicit local preview gate is enabled.
+  if (options.archiveSection && options.archiveDrawingId) {
+    sections = [options.archiveSection];
+  }
   const totalPartsCount = sections.reduce((acc, s) => acc + s.parts.length, 0);
   const allModelSections = (!requestedConfig && !autoConfig)
     ? baseSections
@@ -123,7 +129,10 @@ export function renderModelPartsPageHtml(model, database, baseUrl = PRIMARY_ORIG
         variantKey: selectedVariant?.variant_key || '',
         sections,
         selectedSectionIndex: diagramSectionIndex,
-        locale: 'nl-NL'
+        locale: 'nl-NL',
+        requestedDrawingId: options.archiveDrawingId || null,
+        allowArchivePreview: options.allowArchivePreview ?? null,
+        archiveVisualValidation: options.archiveVisualValidation || null
       })
     : null;
   const diagramViewerHtml = diagramSectionIndex >= 0
@@ -413,7 +422,7 @@ export function renderModelPartsPageHtml(model, database, baseUrl = PRIMARY_ORIG
     <section id="chain-parts" class="space-y-6">
       ${maintenanceHighlightHtml}
       ${sectionNavPillsHtml}
-      ${renderDiagramAvailabilityNoticeHtml()}
+      ${diagramSourceContext?.licensed_drawing ? '' : renderDiagramAvailabilityNoticeHtml()}
 
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-gray-800 pb-3">
         <div>

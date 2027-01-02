@@ -70,7 +70,9 @@ const COPY = {
     matchGroup: 'machinegroep',
     licensedBadge: 'Technische onderdelentekening',
     licensedNote: (attribution) => `Getoonde technische tekening met vergunde bronvermelding: ${attribution}. De posities komen uit onze geverifieerde catalogus.`,
-    licensedEmpty: 'Geladen tekening bevat geen geverifieerde posities; gebruik de onderdelenlijst.'
+    licensedEmpty: 'Geladen tekening bevat geen geverifieerde posities; gebruik de onderdelenlijst.',
+    archivePreviewBadge: 'Lokale archiefpreview',
+    archivePreviewNote: 'Lokaal voorbereide archieftekening. Niet gepubliceerd; publicatierechten zijn niet bevestigd. De posities komen uit onze geverifieerde catalogus.'
   },
   'de-DE': {
     badge: 'Interaktives Positionendiagramm',
@@ -114,7 +116,9 @@ const COPY = {
     matchGroup: 'Baugruppe',
     licensedBadge: 'Technische Explosionszeichnung',
     licensedNote: (attribution) => `Angezeigte technische Zeichnung mit lizenzierter Quellenangabe: ${attribution}. Die Positionen stammen aus unserem verifizierten Katalog.`,
-    licensedEmpty: 'Die geladene Zeichnung enthält keine verifizierten Positionen; nutze die Teileliste.'
+    licensedEmpty: 'Die geladene Zeichnung enthält keine verifizierten Positionen; nutze die Teileliste.',
+    archivePreviewBadge: 'Lokale Archivvorschau',
+    archivePreviewNote: 'Lokal vorbereitete Archivzeichnung. Nicht veröffentlicht; Publikationsrechte sind nicht bestätigt. Die Positionen stammen aus unserem verifizierten Katalog.'
   }
 };
 
@@ -243,7 +247,9 @@ function renderSourceRefsBlock({ copy, sourceRefs = [], primarySourceRef = null,
     : '';
   return `
     <div class="space-y-1.5" data-diagram-source-refs="true">
-      ${licensedDrawing ? `<p class="text-2xs text-emerald-200 leading-relaxed" data-diagram-licensed-note="true">${escapeHtml(copy.licensedNote(licensedDrawing.attribution || licensedDrawing.licence || ''))}</p>` : ''}
+      ${licensedDrawing ? (licensedDrawing.preview_only
+        ? `<p class="text-2xs text-amber-200 leading-relaxed" data-diagram-licensed-note="true" data-diagram-archive-preview-note="true">${escapeHtml(copy.archivePreviewNote)}</p>`
+        : `<p class="text-2xs text-emerald-200 leading-relaxed" data-diagram-licensed-note="true">${escapeHtml(copy.licensedNote(licensedDrawing.attribution || licensedDrawing.licence || ''))}</p>`) : ''}
       ${primary && !licensedDrawing ? `<div class="flex flex-wrap items-center gap-2">
         <a href="${escapeHtml(primary.url)}" target="_blank" rel="noopener noreferrer nofollow" data-diagram-source-link="true" data-source-id="${escapeHtml(primary.source_id)}" class="inline-flex min-h-[44px] items-center justify-center gap-2 px-3.5 py-2 rounded-xl bg-orange-600/20 border border-orange-500/50 text-orange-200 text-xs font-bold hover:bg-orange-600/30">${escapeHtml(copy.sourceButton)}</a>
         <span class="text-2xs text-gray-400">${escapeHtml(primary.source_name)}${primary.matched_positions_in_section > 0 ? ` · ${escapeHtml(matchText(primary))}` : ''}</span>
@@ -375,8 +381,8 @@ export function renderPartsDiagramViewerHtml({
     : 0;
   const drawingWidth = licensedDrawing ? licensedDrawing.width : svgWidth;
   const stageInnerHtml = licensedDrawing
-    ? `<div class="relative select-none" data-diagram-licensed-drawing="true" style="width:${licensedDrawing.width}px;height:${licensedDrawing.height}px;">
-        <img src="${escapeHtml(licensedDrawing.asset_url)}" alt="${escapeHtml(licensedDrawing.alt || copy.title(modelName))}" width="${licensedDrawing.width}" height="${licensedDrawing.height}" class="block w-full h-full select-none" loading="lazy" decoding="async" draggable="false" data-diagram-licensed-image="true" />
+    ? `<div class="relative select-none" data-diagram-licensed-drawing="true"${licensedDrawing.preview_only ? ' data-diagram-archive-preview="true"' : ''} style="width:${licensedDrawing.width}px;height:${licensedDrawing.height}px;">
+        <img src="${escapeHtml(licensedDrawing.asset_url)}" alt="${escapeHtml(licensedDrawing.alt || copy.title(modelName))}" width="${licensedDrawing.width}" height="${licensedDrawing.height}" class="block w-full h-full select-none" loading="lazy" decoding="async" draggable="false" data-diagram-licensed-image="true"${licensedDrawing.preview_only ? ' data-diagram-archive-preview-image="true"' : ''} />
         ${licensedNodes}
         ${licensedHotspotCount === 0 ? `<p class="absolute inset-x-4 bottom-4 rounded-lg bg-gray-950/90 border border-amber-500/40 p-2 text-2xs text-amber-100">${escapeHtml(copy.licensedEmpty)}</p>` : ''}
       </div>`
@@ -430,22 +436,25 @@ export function renderPartsDiagramViewerHtml({
   const sourceBlockHtml = renderSourceRefsBlock({ copy, sourceRefs, primarySourceRef, licensedDrawing });
 
   return `
-<section id="diagram-viewer" class="interactive-diagram-viewer bg-gray-900 border border-gray-800 rounded-2xl p-4 sm:p-5 space-y-4" data-diagram-viewer="true" data-diagram-model-slug="${escapeHtml(modelSlug)}" data-diagram-section="${escapeHtml(sectionLabel)}" data-diagram-locale="${escapeHtml(locale)}"${licensedDrawing ? ' data-diagram-has-licensed-drawing="true"' : ''}>
+<section id="diagram-viewer" class="interactive-diagram-viewer bg-gray-900 border border-gray-800 rounded-2xl p-4 sm:p-5 space-y-4" data-diagram-viewer="true" data-diagram-model-slug="${escapeHtml(modelSlug)}" data-diagram-section="${escapeHtml(sectionLabel)}" data-diagram-locale="${escapeHtml(locale)}"${licensedDrawing ? ' data-diagram-has-licensed-drawing="true"' : ''}${licensedDrawing?.preview_only ? ' data-diagram-archive-preview-root="true"' : ''}>
   <style data-diagram-viewer-style="true">
     #diagram-viewer:fullscreen { width: 100vw; height: 100vh; border-radius: 0; overflow: auto; padding: 1rem; background: #111827; }
     #diagram-viewer:fullscreen [data-diagram-stage] { height: calc(100vh - 220px) !important; }
     #diagram-viewer.diagram-fullscreen { position: fixed; inset: 0; z-index: 100; width: 100vw; height: 100vh; border-radius: 0; overflow: auto; padding: 1rem; background: #111827; }
     #diagram-viewer.diagram-fullscreen [data-diagram-stage] { height: calc(100vh - 220px) !important; }
+    @media (min-width: 1024px) { #diagram-viewer .diagram-main-col { grid-column: span 2 / span 2; } }
+    #diagram-viewer [data-diagram-canvas] { transform-origin: top left; }
+    #diagram-viewer [data-diagram-licensed-drawing] [data-diagram-position-node] { transform: translate(-50%, -50%); }
     .diagram-node-active .diagram-node-dot { background: #f97316 !important; border-color: #ffffff !important; color: #ffffff !important; }
     .diagram-list-selected { border-color: #f97316 !important; background: rgba(249, 115, 22, 0.12) !important; }
   </style>
   <header class="space-y-1.5 border-b border-gray-800 pb-3">
     <div class="flex flex-wrap items-center gap-2">
-      <span class="text-2xs font-mono uppercase tracking-wider px-2 py-0.5 rounded bg-orange-500/10 text-orange-400 border border-orange-500/30">${escapeHtml(licensedDrawing ? copy.licensedBadge : copy.badge)}</span>
+      <span class="text-2xs font-mono uppercase tracking-wider px-2 py-0.5 rounded bg-orange-500/10 text-orange-400 border border-orange-500/30">${escapeHtml(licensedDrawing ? (licensedDrawing.preview_only ? copy.archivePreviewBadge : copy.licensedBadge) : copy.badge)}</span>
       <span class="text-2xs font-mono text-gray-400">${escapeHtml(copy.positions(hotspots.length))}${unpositioned.length ? ` • ${escapeHtml(copy.unpositioned(unpositioned.length))}` : ''}</span>
     </div>
     <h2 class="text-base sm:text-lg font-bold text-white">${escapeHtml(copy.title(modelName))}</h2>
-    <p class="text-2xs text-gray-400 leading-relaxed">${licensedDrawing ? escapeHtml(copy.licensedNote(licensedDrawing.attribution || licensedDrawing.licence || '')) : escapeHtml(copy.note)} ${escapeHtml(copy.variantNote)}</p>
+    <p class="text-2xs text-gray-400 leading-relaxed">${licensedDrawing ? escapeHtml(licensedDrawing.preview_only ? copy.archivePreviewNote : copy.licensedNote(licensedDrawing.attribution || licensedDrawing.licence || '')) : escapeHtml(copy.note)} ${escapeHtml(copy.variantNote)}</p>
   </header>
 
   ${variantNavHtml}
@@ -456,7 +465,7 @@ export function renderPartsDiagramViewerHtml({
   </nav>
 
   <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
-    <div class="lg:col-span-2 space-y-2">
+    <div class="diagram-main-col lg:col-span-2 space-y-2">
       <div class="flex flex-wrap items-center gap-2" role="group" aria-label="${escapeHtml(copy.selectGroup)}">
         <button type="button" data-diagram-zoom="in" class="min-h-[44px] min-w-[44px] px-3 rounded-xl bg-gray-950 border border-gray-700 text-gray-200 font-bold hover:border-orange-500" aria-label="${escapeHtml(copy.zoomIn)}">＋</button>
         <button type="button" data-diagram-zoom="out" class="min-h-[44px] min-w-[44px] px-3 rounded-xl bg-gray-950 border border-gray-700 text-gray-200 font-bold hover:border-orange-500" aria-label="${escapeHtml(copy.zoomOut)}">－</button>
@@ -574,11 +583,31 @@ export function renderPartsDiagramViewerHtml({
 
       var stage = root.querySelector('[data-diagram-stage]');
       var canvas = root.querySelector('[data-diagram-canvas]');
-      var scale = 1, tx = 0, ty = 0;
+      var licensedContent = canvas ? canvas.querySelector('[data-diagram-licensed-drawing]') : null;
+      var scale = 1, tx = 0, ty = 0, fitScale = 1;
       function applyTransform() {
         if (canvas) canvas.style.transform = 'translate(' + tx + 'px, ' + ty + 'px) scale(' + scale + ')';
       }
-      function clampScale(value) { return Math.max(0.5, Math.min(3, value)); }
+      function clampScale(value) { return Math.max(0.05, Math.min(3, value)); }
+      // Archived/licensed raster drawings can be wider than the stage. Start with
+      // a fitted, centred view so the complete drawing is visible and readable;
+      // zoom, pan and fullscreen remain unchanged.
+      function fitDrawing() {
+        if (!licensedContent || !stage || !canvas) {
+          scale = 1; tx = 0; ty = 0; applyTransform();
+          return;
+        }
+        var cw = licensedContent.offsetWidth || 1;
+        var ch = licensedContent.offsetHeight || 1;
+        var sw = stage.clientWidth || cw;
+        var sh = stage.clientHeight || ch;
+        var next = clampScale(Math.min(sw / cw, sh / ch, 1));
+        fitScale = next;
+        scale = next;
+        tx = Math.max(0, Math.round((sw - cw * scale) / 2));
+        ty = Math.max(0, Math.round((sh - ch * scale) / 2));
+        applyTransform();
+      }
       function zoomBy(factor, originX, originY) {
         var next = clampScale(scale * factor);
         var sx = originX != null ? originX : ((stage ? stage.clientWidth : 0) / 2);
@@ -593,8 +622,16 @@ export function renderPartsDiagramViewerHtml({
           var mode = btn.getAttribute('data-diagram-zoom');
           if (mode === 'in') zoomBy(1.25);
           else if (mode === 'out') zoomBy(0.8);
+          else if (licensedContent) fitDrawing();
           else { scale = 1; tx = 0; ty = 0; applyTransform(); }
         });
+      });
+      fitDrawing();
+      var resizeFitTimer = null;
+      window.addEventListener('resize', function() {
+        if (!licensedContent) return;
+        if (resizeFitTimer) clearTimeout(resizeFitTimer);
+        resizeFitTimer = setTimeout(fitDrawing, 120);
       });
 
       // UX-3: fullscreen with native Fullscreen API and a CSS fallback.
@@ -610,6 +647,7 @@ export function renderPartsDiagramViewerHtml({
         if (fullscreenLabel && fullscreenBtn) {
           fullscreenLabel.textContent = active ? (fullscreenBtn.getAttribute('data-fullscreen-exit-label') || fullscreenTextDefault) : fullscreenTextDefault;
         }
+        if (licensedContent) setTimeout(fitDrawing, 80);
       }
       function toggleFullscreen() {
         if (document.fullscreenElement) {
@@ -621,11 +659,20 @@ export function renderPartsDiagramViewerHtml({
           updateFullscreenUi();
           return;
         }
-        if (typeof root.requestFullscreen === 'function') {
-          root.requestFullscreen().catch(function() { root.classList.add('diagram-fullscreen'); updateFullscreenUi(); });
-        } else {
+        function enableCssFullscreen() {
           root.classList.add('diagram-fullscreen');
           updateFullscreenUi();
+        }
+        if (typeof root.requestFullscreen === 'function') {
+          try {
+            var request = root.requestFullscreen();
+            if (request && typeof request.catch === 'function') request.catch(enableCssFullscreen);
+            else if (!isFullscreen()) enableCssFullscreen();
+          } catch (e) {
+            enableCssFullscreen();
+          }
+        } else {
+          enableCssFullscreen();
         }
       }
       if (fullscreenBtn) fullscreenBtn.addEventListener('click', toggleFullscreen);

@@ -32,6 +32,13 @@ import { renderPartDetailPageHtml } from './src/components/PartDetailPageTemplat
 import { renderPrivacyPolicyHtml } from './src/components/PrivacyPolicyTemplate.js';
 import { PartCatalogResolver } from './src/parts/PartCatalogResolver.js';
 import { PartNormalizer } from './src/parts/PartNormalizer.js';
+import {
+  loadArchiveDiagramCandidates,
+  loadArchiveVisualValidation,
+  findArchivePreviewDrawingById,
+  buildArchivePreviewSection
+} from './src/parts/DiagramSourceRegister.js';
+import { renderArchivePreviewGalleryHtml } from './src/components/ArchivePreviewGalleryTemplate.js';
 import { renderGuidePageHtml } from './src/components/GuidePageTemplate.js';
 import { renderRepairFinderHtml } from './src/components/RepairFinderTemplate.js';
 import { renderRepairAuthorityPageHtml } from './src/components/RepairAuthorityPageTemplate.js';
@@ -2244,7 +2251,37 @@ const server = http.createServer(async (req, res) => {
         const selectedConfig = urlObj.searchParams.get('config') || null;
         const selectedVariant = urlObj.searchParams.get('variant') || null;
         const selectedDiagram = urlObj.searchParams.get('diagram');
-        const partsHtml = renderModelPartsPageHtml(targetModel, database, PRIMARY_ORIGIN, { configurationKey: selectedConfig, variantKey: selectedVariant, diagramSectionIndex: selectedDiagram !== null ? Number(selectedDiagram) : null });
+        // UX-3C: explicit archive drawing selection is a local-only preview gate.
+        const selectedArchiveId = isLocalArchivePreviewEnabled() ? (urlObj.searchParams.get('archief') || '').trim() : '';
+        let archiveDrawingId = null;
+        let archiveSection = null;
+        if (selectedArchiveId) {
+          const archiveDrawing = findArchivePreviewDrawingById(selectedArchiveId);
+          const modelMatch = archiveDrawing && (archiveDrawing.models || []).some((model) => (
+            (model.model_slug && model.model_slug === modelSlug)
+            || (model.model_id && (model.model_id === targetModel.id
+              || model.model_id === targetModel.id.replace(/^stihl_/, '')
+              || model.model_id === String(targetModel.slug || '').replace(/-/g, '_')))
+            || (model.model_name && model.model_name === targetModel.model_name)
+          ));
+          if (!archiveDrawing || !modelMatch) {
+            renderNotFound(res);
+            return;
+          }
+          archiveDrawingId = archiveDrawing.drawing_id;
+          archiveSection = buildArchivePreviewSection(archiveDrawing);
+          if (!archiveSection || !Array.isArray(archiveSection.parts) || !archiveSection.parts.some((p) => PartNormalizer.isMeaningfulDiagramPosition(p.diagram_position))) {
+            renderNotFound(res);
+            return;
+          }
+        }
+        const partsHtml = renderModelPartsPageHtml(targetModel, database, PRIMARY_ORIGIN, {
+          configurationKey: selectedConfig,
+          variantKey: selectedVariant,
+          diagramSectionIndex: archiveSection ? 0 : (selectedDiagram !== null ? Number(selectedDiagram) : null),
+          archiveDrawingId,
+          archiveSection
+        });
         const nlPartsGeo = extractCoarseVisitorCountry(req);
         logStihlEvent(EVENT_TYPES.PART_SEARCH, { model: targetModel.model_name }, req.headers['user-agent']);
         logStihlEvent(EVENT_TYPES.MODEL_PARTS_PAGE_VIEW, {
@@ -2257,12 +2294,36 @@ const server = http.createServer(async (req, res) => {
           visitor_country: nlPartsGeo.country,
           visitor_country_source: nlPartsGeo.source
         }, req.headers['user-agent']);
-        res.writeHead(200, { 'Content-Type': 'text/html; charset=UTF-8' });
+        if (archiveDrawingId) {
+          res.writeHead(200, { 'Content-Type': 'text/html; charset=UTF-8', 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex, nofollow' });
+        } else {
+          res.writeHead(200, { 'Content-Type': 'text/html; charset=UTF-8' });
+        }
         res.end(partsHtml);
         return;
       }
     }
     renderNotFound(res);
+    return;
+  }
+
+  // 8b. UX-3C local-only archive preview gallery (env-gated, never in production).
+  if (pathname === '/intern/ux3b-archief' || pathname === '/intern/ux3b-archief/') {
+    if (!isLocalArchivePreviewEnabled()) {
+      renderNotFound(res);
+      return;
+    }
+    const galleryHtml = renderArchivePreviewGalleryHtml({
+      database,
+      candidates: loadArchiveDiagramCandidates(),
+      visualValidation: loadArchiveVisualValidation()
+    });
+    res.writeHead(200, {
+      'Content-Type': 'text/html; charset=UTF-8',
+      'Cache-Control': 'no-store, max-age=0',
+      'X-Robots-Tag': 'noindex, nofollow'
+    });
+    res.end(galleryHtml);
     return;
   }
 
@@ -3509,7 +3570,10 @@ const server = http.createServer(async (req, res) => {
     const isVersionedAsset = urlObj.searchParams.has('v');
     const isVendorAsset = pathname.startsWith('/vendor/');
     let cacheControl = 'public, max-age=0, must-revalidate';
-    if (isVendorAsset || (isVersionedAsset && (ext === '.css' || ext === '.js' || ext === '.mjs'))) {
+    const isArchivePreviewAsset = pathname.startsWith('/archive-preview/');
+    if (isArchivePreviewAsset) {
+      cacheControl = 'private, no-store, max-age=0';
+    } else if (isVendorAsset || (isVersionedAsset && (ext === '.css' || ext === '.js' || ext === '.mjs'))) {
       // Content-hashed URLs and pinned vendor bundles never change in place.
       cacheControl = 'public, max-age=31536000, immutable';
     } else if (ext === '.css' || ext === '.js' || ext === '.mjs') {
@@ -3537,11 +3601,13 @@ const server = http.createServer(async (req, res) => {
           res.end(`Server Fout: ${err.code}`);
         }
       } else {
-        res.writeHead(200, {
+        const headers = {
           'Content-Type': contentType,
           'Cache-Control': cacheControl,
           'ETag': etag
-        });
+        };
+        if (pathname.startsWith('/archive-preview/')) headers['X-Robots-Tag'] = 'noindex, nofollow';
+        res.writeHead(200, headers);
         res.end(content);
       }
     });
@@ -4057,9 +4123,24 @@ function findModelBySlug(modelSlug, database) {
   }) || null;
 }
 
+function isLocalArchivePreviewEnabled() {
+  return process.env.UX3B_LOCAL_ARCHIVE_PREVIEW === '1' && process.env.NODE_ENV !== 'production';
+}
+
 function resolveStaticFilePath(pathname) {
   if (pathname === '/') {
     return path.join(__dirname, 'index.html');
+  }
+
+  // UX-3B/UX-3C: local-only archive preview assets. Never served unless the explicit
+  // local preview flag is enabled outside production; these files are not published artwork.
+  if (pathname.startsWith('/archive-preview/')) {
+    if (!isLocalArchivePreviewEnabled()) return null;
+    const archiveDir = path.resolve(__dirname, 'output', 'ux3b', 'prepared', 'archive');
+    const resolved = path.resolve(archiveDir, pathname.slice('/archive-preview/'.length));
+    const relativePath = path.relative(archiveDir, resolved);
+    if (relativePath.startsWith('..') || path.isAbsolute(relativePath)) return null;
+    return resolved;
   }
 
   const publicPrefix = PUBLIC_PREFIXES.find((prefix) => pathname.startsWith(prefix));
