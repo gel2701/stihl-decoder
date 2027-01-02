@@ -25,6 +25,8 @@ De laatste [UX-2-lijst](../../ux2/GSC_ACQUISITION_HANDOFF.md) gebruikt de GSC-pe
 
 ## Vrijgave en overdracht
 
-[Lokale HTML-controle](local_render.json) op 178 routes vond alle 99 product-ID’s met ‘Koop bij Bol’, site-ID 1573864, TXL en de juiste productbestemming. Controleer na deploy opnieuw het productietotaal, de openbare pagina’s en specifiek de voorheen inactieve sleutel 00004001306::9300000394764186 op persistent volume. Een oude kopie van het register kan de nieuwe status missen. De laadlogica en de cache zijn intact.
+[Lokale HTML-controle](local_render.json) op 178 routes vond alle 99 product-ID’s met ‘Koop bij Bol’, site-ID 1573864, TXL en de juiste productbestemming. Voor 9300000238814323 is de linknaam verduidelijkt tot bladmoer M8 met maat en onderdeelnummer. De oorspronkelijke titel staat in [batch 3](batch_03.json). De kooplink is ook op de onderdelenpagina’s van FS 500 en FS 550 opnieuw gecontroleerd.
+
+Bij het laden van het eerdere register vervangt de nieuwe controle van 00004001306::9300000394764186 uitsluitend de verlopen leveringscontrole van 1 januari om 01:58 UTC. De cache blijft intact. Met het volledige register van 91ebdd38 als tijdelijk Render-volume kwamen alle aanbiedingen overeen met het nieuwe register, inclusief 326 ACTIVE en 157 nummers met Bol. De test bevestigt ook dat een later besluit en andere bewijsgaten behouden blijven. Controleer na deploy het productietotaal, de openbare pagina’s en specifiek de bobine opnieuw.
 
 Op productie 91ebdd38 gaf /kettingzagen/ms-200/ om 20:24:15 UTC HTTP 200 zonder de elf modelproducten uit #621. De 40 mm cilinder 9300000244852757 miste eerder ook een alternatieve plaatsing. UX ontvangt per ID de bron, compatibiliteit voor MS 200 en eerdere waarnemingen. Geschiktheid voor 020 T volgt daar niet uit. De [DE-eigenaar](de_handoff.json) heeft de bewijsverversing vóór 4 januari als apart aandachtspunt.

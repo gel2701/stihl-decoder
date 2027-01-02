@@ -42,6 +42,24 @@ function getBolFileSignature(filePath) {
   }
 }
 
+// A seed must name the exact stale check on the same offer. Never replace
+// a later decision or resolve a separate compatibility gap by shipping proof.
+function replacesStaleShippingCheck(existing, seed) {
+  return seed.supersedes_stale_check_at === existing.checked_at
+    && Date.parse(seed.last_shipping_verified_nl) > Date.parse(existing.checked_at)
+    && existing.status === 'NEEDS_EVIDENCE'
+    && existing.product_match_status === 'VERIFIED'
+    && existing.shipping_evidence_stale === true
+    && existing.missing_evidence?.length === 1
+    && existing.missing_evidence[0] === `STALE_BOL_DELIVERY_PROMISE_DATE:${existing.delivery_promise_date}`
+    && !existing.rejection_reasons?.length
+    && seed.status === 'ACTIVE'
+    && seed.product_match_status === 'VERIFIED'
+    && seed.availability_status === 'AVAILABLE'
+    && seed.shipping_evidence_stale === false
+    && seed.ships_to_nl === true;
+}
+
 export function loadBolOfferStore(storePath = getBolOfferStorePath()) {
   let effectivePath = storePath;
   const hasExplicitOverride = Boolean(
@@ -81,9 +99,7 @@ export function loadBolOfferStore(storePath = getBolOfferStorePath()) {
   }
 
   // On Render persistent disk, if bol_offers.json already exists from an earlier
-  // deploy/run, add-only merge any newly deployed repo seed offers without
-  // overwriting existing persistent records (except migrating legacy
-  // BOL_NL_NOT_ORDERABLE REJECTED records to UNAVAILABLE).
+  // deploy/run, add new offers and apply only the explicit migrations below.
   if (shouldMergeSeed) {
     try {
       const repoParsed = JSON.parse(fs.readFileSync(REPO_BOL_OFFER_STORE_PATH, 'utf8'));
@@ -110,6 +126,7 @@ export function loadBolOfferStore(storePath = getBolOfferStorePath()) {
                 && seedOffer.shipping_evidence_stale === true)
               || (existing?.status === 'NEEDS_EVIDENCE'
                 && seedOffer.status === 'REJECTED')
+              || replacesStaleShippingCheck(existing, seedOffer)
             ) {
               store.offers[existingIdx] = seedOffer;
             }
