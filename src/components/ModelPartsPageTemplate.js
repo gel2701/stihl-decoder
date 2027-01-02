@@ -26,6 +26,7 @@ import { localizePartSectionName } from '../parts/PartSectionLabels.js';
 import { getDeModelPartsPath, isDeIndexApproved, isDeIndexableModel } from '../i18n/dePublication.js';
 import { renderDiagramAvailabilityNoticeHtml } from './DiagramAvailabilityNotice.js';
 import { renderPartsDiagramViewerHtml, resolveDiagramSectionIndex } from './PartsDiagramViewer.js';
+import { resolveDiagramSourceContext } from '../parts/DiagramSourceRegister.js';
 import { renderPartsVisualFinderHtml, visualExcludeTypesForContext } from './PartsVisualFinder.js';
 import { renderPartsListButtonsHtml, PARTS_CONTROLS_SCRIPT_HTML } from '../parts/PartsListButtons.js';
 import { appendInstructionVideoJsonLd, getInstructionVideo, isChainsawVideoModel, isPetrolChainsawForStartVideo, INSTRUCTION_VIDEO_START_CAUSES_KEY, renderInstructionVideoTriggerHtml } from './InstructionVideo.js';
@@ -98,6 +99,33 @@ export function renderModelPartsPageHtml(model, database, baseUrl = PRIMARY_ORIG
     ? (configurations.find((c) => c.configuration_key === selectedConfig)?.display_label || selectedConfig)
     : '';
   const compatibilityLabel = selectedVariant?.variant_name || selectedConfigLabel || '';
+  // UX-3: variant selector inside the viewer and verified external source pages.
+  const viewerVariantOptions = variantViews.length > 0
+    ? [
+        {
+          key: '',
+          label: 'Basisuitvoering',
+          url: `?${selectedConfig ? `config=${encodeURIComponent(selectedConfig)}` : `diagram=${diagramSectionIndex}`}#diagram-viewer`,
+          current: !selectedVariant
+        },
+        ...variantViews.map((variant) => ({
+          key: variant.variant_key,
+          label: variant.display_label || variant.variant_name || variant.variant_key,
+          url: `?variant=${encodeURIComponent(variant.variant_key)}${selectedConfig ? `&config=${encodeURIComponent(selectedConfig)}` : ''}#diagram-viewer`,
+          current: Boolean(selectedVariant && selectedVariant.variant_key === variant.variant_key)
+        }))
+      ]
+    : [];
+  const diagramSourceContext = diagramSectionIndex >= 0
+    ? resolveDiagramSourceContext({
+        modelSlug: slug,
+        canonicalModelId: model.id,
+        variantKey: selectedVariant?.variant_key || '',
+        sections,
+        selectedSectionIndex: diagramSectionIndex,
+        locale: 'nl-NL'
+      })
+    : null;
   const diagramViewerHtml = diagramSectionIndex >= 0
     ? renderPartsDiagramViewerHtml({
         modelName: model.model_name,
@@ -106,7 +134,11 @@ export function renderModelPartsPageHtml(model, database, baseUrl = PRIMARY_ORIG
         selectedSectionIndex: diagramSectionIndex,
         locale: 'nl-NL',
         extraQuery: diagramExtraQuery,
-        variantLabel: compatibilityLabel
+        variantLabel: compatibilityLabel,
+        variantOptions: viewerVariantOptions,
+        sourceRefs: diagramSourceContext?.source_refs || [],
+        primarySourceRef: diagramSourceContext?.primary_ref || null,
+        licensedDrawing: diagramSourceContext?.licensed_drawing || null
       })
     : '';
   // UX-1B: own generic part-type pictograms linked only to verified fitments

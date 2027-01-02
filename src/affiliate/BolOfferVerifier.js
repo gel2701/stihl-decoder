@@ -41,7 +41,7 @@ export const BOL_STATUSES = Object.freeze({
 });
 
 const CONFLICTING_MACHINE_BRANDS_RE = /\b(?:nilfisk|karcher|kärcher|bosch|makita|husqvarna|gardena|ryobi|einhell|black\s*&\s*decker|worx)\b/i;
-const MODEL_COMPAT_MODEL_RE = /\b(msa|fsa|fse|hsa|bga|bra|rma|srma|ms|fs|hs|bg|br|ts|km|fc|fr|ht|hl|bt|se|ps|sp|sr|mm|bs|re)\s*-?\s*(\d{2,4})(?:\s*(c-?be|c-?bm|c-?em|c-?m|c-?b|tc|t|c|r|z))?\b/gi;
+const MODEL_COMPAT_MODEL_RE = /\b(msa|mse|fsa|fse|hsa|bga|bra|rma|srma|ms|fs|hs|bg|br|ts|km|fc|fr|ht|hl|bt|se|ps|sp|sr|mm|bs|re)\s*-?\s*(\d{2,4})(?:\s*(c-?bq|c-?q|c-?be|c-?bm|c-?em|c-?m|c-?b|tc|t|c|r|z))?\b/gi;
 const EXPLICIT_COMPAT_PHRASE_RE = /\b(?:geschikt\s+voor|passend\s+(?:op|voor)|compatibel\s+met|suitable\s+for|compatible\s+with|fits|voor\s+stihl)\b/i;
 
 export function extractMentionedStihlModels(text = '') {
