@@ -165,7 +165,8 @@ test('voice: step prefix is stripped and TTS narration is aligned to the edited 
   assert.equal(segments.length, 2);
   assert.equal(segments[0].kind, 'warning');
   assert.equal(segments[0].targetStart, 0);
-  assert.equal(segments[1].text, 'Motor abstellen');
+  // Narration text gets closing punctuation for natural TTS phrasing.
+  assert.equal(segments[1].text, 'Motor abstellen.');
   assert.equal(segments[1].targetStart, 6);
   const cost = voiceCostPreview(project, loadSettings());
   assert.equal(cost.estimated_usd, 0);

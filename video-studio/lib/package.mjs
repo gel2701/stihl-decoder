@@ -12,7 +12,8 @@ import { loadSettings } from './settings.mjs';
 import { loadBrandProfile, renderBrandSummary } from './brand.mjs';
 import { generateCommercialKit, buildRegistrationPayload, resolveCommerceProducts } from './commerce.mjs';
 import { terminologySnapshot } from './terminology.mjs';
-import { allChannelSummaries, channelSummary } from './channels.mjs';
+import { allChannelSummaries, channelSummary, getChannelProfile } from './channels.mjs';
+import { buildShortLocalization } from './shorts.mjs';
 import { normalizeSourceLanguage } from './translate.mjs';
 
 function ensureCleanDir(dir) {
@@ -72,6 +73,101 @@ async function trackedAffiliateLinks(project, products) {
  * Collect all READY output videos: classic renders plus per-Short renders.
  * Returns entries `{ render, short }` (short is null for a full-length render).
  */
+/**
+ * Build playable preview cards for every READY output (full videos and Shorts):
+ * thumbnail, localized title, description, hashtags, video stream and audio
+ * loudness check. Relative paths are safe to use in the Studio browser UI.
+ */
+export function buildProjectPreviews(project, kit = null) {
+  const previews = [];
+  const thumbs = project.thumbnails?.variants || [];
+  const findThumb = (lang, orientation) => thumbs.find((v) => v.lang === lang && v.variant === orientation)
+    || thumbs.find((v) => v.variant === orientation) || null;
+  const rel = (file) => relProjectPath(project, file);
+  for (const render of project.renders || []) {
+    if (render.status !== 'READY' || !render.file || !fs.existsSync(render.file)) continue;
+    const lang = render.lang === 'original' ? 'nl' : render.lang;
+    const locale = kit?.locales?.[lang] || null;
+    const channel = channelSummary(lang);
+    const manual = project.title_meta?.[lang]?.source === 'manual' ? project.titles?.[lang] : null;
+    const title = locale?.title || manual || project.titles?.[lang] || project.title;
+    const thumb = findThumb(lang, render.orientation === 'portrait' ? 'vertical' : 'horizontal');
+    previews.push({
+      id: `full-${render.key || lang}`,
+      kind: 'full',
+      index: null,
+      lang,
+      channel,
+      title,
+      description: locale?.description || '',
+      hashtags: kit?.hashtags?.[lang] || [],
+      thumbnail: thumb?.file ? rel(thumb.file) : null,
+      thumbnail_file: thumb?.file || null,
+      video: rel(render.file),
+      video_file: render.file,
+      duration_seconds: render.duration ?? null,
+      width: render.width || null,
+      height: render.height || null,
+      format: render.format || null,
+      needs_review: false,
+      ready: true,
+      audio: render.checks?.audio || null
+    });
+  }
+  for (const short of project.shorts?.items || []) {
+    for (const render of short.renders || []) {
+      if (render.status !== 'READY' || !render.file || !fs.existsSync(render.file)) continue;
+      const lang = render.lang === 'original' ? 'nl' : render.lang;
+      const channel = channelSummary(lang);
+      const loc = short.localization?.[lang]
+        || buildShortLocalization(short, { ...project, translations: short.translations || project.translations }, lang, { channel: getChannelProfile(lang) });
+      const thumb = short.thumbnails?.[lang] || null;
+      previews.push({
+        id: `short-${short.index}-${lang}`,
+        kind: 'short',
+        index: short.index,
+        lang,
+        channel,
+        title: loc?.title || render.label || `Short ${short.index}`,
+        description: loc?.description || '',
+        hashtags: loc?.hashtags || [],
+        thumbnail: thumb?.file ? rel(thumb.file) : null,
+        thumbnail_file: thumb?.file || null,
+        video: rel(render.file),
+        video_file: render.file,
+        duration_seconds: render.duration ?? short.total_duration ?? null,
+        width: render.width || null,
+        height: render.height || null,
+        format: render.format || 'shorts-9x16',
+        needs_review: Boolean(loc?.needs_review),
+        ready: true,
+        start: short.start ?? null,
+        end: short.end ?? null,
+        audio: render.checks?.audio || null
+      });
+    }
+  }
+  previews.sort((a, b) => {
+    if (a.kind !== b.kind) return a.kind === 'short' ? -1 : 1;
+    if ((a.index || 0) !== (b.index || 0)) return (a.index || 0) - (b.index || 0);
+    return String(a.lang).localeCompare(String(b.lang));
+  });
+  return previews;
+}
+
+function relProjectPath(project, file) {
+  const norm = (value) => String(value || '').replace(/\\/g, '/');
+  const target = norm(file);
+  const marker = `/projects/${norm(project.id)}/`;
+  const idx = target.indexOf(marker);
+  if (idx >= 0) return target.slice(idx + marker.length);
+  try {
+    return path.relative(projectFile(project.id, ''), file).replace(/\\/g, '/');
+  } catch {
+    return path.basename(file);
+  }
+}
+
 export function collectReadyOutputs(project) {
   const out = [];
   for (const render of project.renders || []) {
@@ -386,6 +482,8 @@ export async function exportPublicationPackage(projectId) {
     '- shorts/         Zelfstandige Shorts (max. 180 s) per taal met titel, beschrijving, thumbnail en ondertitels',
     '- channels/       Kanaalprofielen (NL: STIHLDecoder.nl, DE: STIHLDecoder.nl/de/) met marktgerichte affiliatelinks',
     '- publication_readiness.json  Publicatiestatus en blokkades (bijv. onbetrouwbare vertaling of testrechten)',
+    '- previews.json   Afspeelbare voorbeelden per video/Short met thumbnail, titel, beschrijving en hashtags',
+    '- seo/gsc_keywords.json  Gebruikte bestaande GSC-query\'s en natuurlijke titelbron',
     '- thumbnails/     Horizontale (1280×720) en verticale (1080×1920) thumbnails per taal',
     '- subtitles/      SRT- en VTT-ondertitels per taal',
     '- youtube/        Titels, beschrijvingen (NL/DE/EN/gecombineerd), hoofdstukken, hashtags, zoekwoorden, vastgezette reacties',
@@ -397,6 +495,9 @@ export async function exportPublicationPackage(projectId) {
 
   const readiness = computePublicationReadiness(project, allOutputs);
   addJson('publication_readiness.json', readiness);
+  const previews = buildProjectPreviews(project, kit);
+  addJson('previews.json', { generated_at: nowIso(), count: previews.length, previews });
+  if (kit.seo) addJson('seo/gsc_keywords.json', { generated_at: nowIso(), ...kit.seo });
 
   const manifest = {
     dir: pkgDir,

@@ -112,7 +112,9 @@ en transcriptie/vertalingen worden gecachet op basis van de bronbestand-hash, zo
 
 ### Stap 5 — Voorbeeld en correcties
 
-- Pas stappen en vertalingen per taal aan en sla op.
+- **Onzekere vertalingen**: fragmenten die de publicatiepoort blokkeren staan bovenaan met brontekst en conceptvertaling. Bewerk de tekst en klik **Goedkeuren en alleen dit fragment bijwerken**. Alleen dat fragment in die taal wordt opnieuw verwerkt; andere talen, Shorts buiten het fragment en bestaande renders worden hergebruikt. De melding noemt welke render(s) opnieuw moeten.
+- **Vertalingen en stappendeksten**: pas losse stappen aan en klik **Gewijzigde fragmenten opslaan**. Alleen gewijzigde fragmenten worden opgeslagen; de bijbehorende taal en overlappende Shorts worden gericht ongeldig gemaakt, de rest blijft staan.
+- **Natuurlijke titels en GSC**: de Studio stelt per taal een natuurlijke, commerciële titel voor op basis van de werkelijke video-inhoud (model, onderdelen, handelingen) en gebruikt relevante zoekwoorden uit de bestaande GSC-export (`data/gsc/`) wanneer die aansluiten op de inhoud. Eigen handmatige titels blijven behouden.
 - Pas thumbnailteksten en frametijd aan en genereer thumbnails opnieuw.
 - De verticale thumbnail gebruikt dezelfde focuspositie als de verticale video.
 - **Beschrijvingen en productlinks vernieuwen** maakt de commerciële kit opnieuw.
@@ -123,7 +125,10 @@ en transcriptie/vertalingen worden gecachet op basis van de bronbestand-hash, zo
 Kies talen en formaten en klik **Renderen**. De voortgang, huidige stap en geschatte resterende tijd staan in de wachtrij. Een basisvideo per formaat wordt herbruikt zolang de invoer niet is gewijzigd; eindrenders worden overgeslagen als ze al bestaan (tenzij je **opnieuw renderen** aanvinkt). Na afloop controleert de studio:
 
 - audio-videosynchronisatie (drift in ms);
-- leesbaarheid van stapteksten (fontgrootte, contrast, tekstlengte).
+- leesbaarheid van stapteksten (fontgrootte, contrast, tekstlengte);
+- **geïntegreerde luidheid en piek** van de eindmix (doel −16 LUFS, true peak ≤ −1,5 dBFS; de eindmix gebruikt EBU R128-luidheidsnormalisatie). De gemeten waarden staan op de renderkaarten en in de previews.
+
+**Voice-over**: de tekst wordt voor TTS opgeschoond (vulwoorden en dubbele zinnen weg, nette zinsbouw en pauzes) voor een natuurlijker en beter verstaanbaar resultaat.
 
 **Videotype en automatische Shorts**: een verticale video van maximaal 180 seconden is een Short en gaat door de gewone workflow. Een **verticale video langer dan 180 seconden** wordt automatisch opgesplitst in meerdere zelfstandige Shorts van maximaal 180 seconden (inclusief intro en outro). De studio kiest inhoudelijk waardevolle fragmenten op stappengrenzen (technische handelingen, onderdelen, model- en OEM-nummers, metingen, veiligheidswaarschuwingen) en maakt per Short per taal een titel, beschrijving, hashtags, voice-over en verticale thumbnail. Een liggende video houdt de gewone volledige render.
 
@@ -131,10 +136,13 @@ Kies talen en formaten en klik **Renderen**. De voortgang, huidige stap en gesch
 
 **Verwerkingstijd**: de studio bewaart per fase de werkelijke verwerkingstijd (proces, transcriptie, OCR, vertaling, render, pakket) in het project; hergebruikte caches staan er met 0 s en `reused` bij.
 
+**Afspeelbare voorbeelden**: onderaan stap 6 en stap 7 staat per video en per Short een voorbeeldkaart met afspeelbare video, thumbnail, natuurlijke titel, beschrijving, hashtags en knoppen **Kopieer titel**, **Kopieer beschrijving** en **Kopieer hashtags**. De kaart toont ook de kanaal-/taalvariant en de gemeten luidheid.
+
 ### Stap 7 — Exporteren en publiceren
 
 - **Exporteer publicatiepakket** maakt een projectmap met video's, thumbnails, ondertitels, titels, beschrijvingen (NL/DE/EN/gecombineerd), hoofdstukken, hashtags, zoekwoorden, vastgezette reacties, affiliatelinks, projectinstellingen, bron- en rechteninformatie, registratielading en een README. Bij Shorts bevat het pakket `shorts/short_<n>/` met videobestanden, ondertitels, thumbnail en `nl_youtube.json`/`de_youtube.json` (titel, beschrijving, hashtags) plus `shorts_manifest.json`. Onder `channels/` staan de kanaalprofielen en per markt de affiliatelinks (`channels/nl/...`, `channels/de/...`).
 - **Publicatiestatus**: `publication_readiness.json` (en het veld `publication_ready` in het pakket) toont of de uitvoer publicatieklaar is. De status staat op **niet publicatieklaar** zolang de vertaling onbetrouwbaar of onvolledig is (bijvoorbeeld achtergebleven brontaal, verloren getal of verzonnen modelnummer), een Short om vertaalcontrole vraagt, de rechten als testmateriaal of niet bevestigd staan, of er nog geen render is.
+- **Previews en kanaalteksten**: het pakket bevat `previews.json` met per video/Short de afspeelbare video, thumbnail, titel, beschrijving, hashtags en audiogegevens, plus `seo/gsc_keywords.json` met de gebruikte GSC-bron en relevante queries. De NL- en DE-kanaalprofielen blijven volledig gescheiden (eigen site, markt, stem, titelachtervoegsel en thumbnailteksten).
 - **Publiceren op YouTube** doe je zelf. Vul daarna in de studio de **YouTube-URL en het geverifieerde publicatiemoment** in en registreer de video in het bestaande Video Commerce Dashboard.
 - **VideoObject**-gegevens worden alleen aangemaakt met een geverifieerde YouTube-publicatiedatum en -tijd. Zonder publicatie staat in het pakket `videoobject.NOT_AVAILABLE.txt`.
 - Automatische YouTube-publicatie is bewust niet ingebouwd; publiceren gebeurt altijd handmatig met jouw goedkeuring.
@@ -198,9 +206,9 @@ Externe diensten zijn optioneel. Zonder sleutels werkt de studio volledig lokaal
 ## 7. Ontwikkelaarsnotities
 
 - Server: `video-studio/server.mjs` (alleen Node built-ins, geen extra webframework).
-- Modules: `video-studio/lib/*.mjs` (import, media, analysis, translate, timeline, subtitles, voice, render, thumbnails, commerce, package, queue, autopilot, projects).
+- Modules: `video-studio/lib/*.mjs` (import, media, analysis, translate, timeline, subtitles, voice, render, thumbnails, commerce, package, queue, autopilot, projects, titles, gsc, translation-edits).
 - UI: `video-studio/public/` (vanilla JS/CSS, geen buildstap).
 - Hulpscript voor installatie/toolcontrole: `node video-studio/scripts/prepare-assets.mjs` (toont FFmpeg/Whisper/Piper-status en warmt OCR-taalbestanden op).
-- Tests: `node --test video-studio/tests/studio.test.mjs` (13 tests).
+- Tests: `node --test video-studio/tests/*.test.mjs` (47 tests: studio, analysis, translation en quality).
 - De bestaande STIHLDecoder-modules (`src/video/*`, `src/search/*`, `src/affiliate/*`, data-catalogi) worden alleen read-only geïmporteerd. Er is geen tweede affiliate-engine en de productiewebsite wordt niet gewijzigd.
 - Zie `STIHLDECODER_VIDEO_STUDIO_REPORT.md` in de repositoryroot voor architectuur, testresultaten en beperkingen.

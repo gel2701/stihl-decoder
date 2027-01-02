@@ -26,6 +26,8 @@ import { getProject, updateProject } from './projects.mjs';
 import { computeProjectTimeline } from './render.mjs';
 import { translateUnit, normalizeSourceLanguage } from './translate.mjs';
 import { AMAZON_ASSOCIATES_DISCLOSURE_EN } from '../../src/affiliate/AffiliateDisclosure.js';
+import { naturalProjectTitle } from './titles.mjs';
+import { selectGscKeywords } from './gsc.mjs';
 
 if (process.env.EBAY_ENABLED === undefined) process.env.EBAY_ENABLED = 'true';
 
@@ -231,15 +233,22 @@ export function chapterLines(steps, { lang = 'nl' } = {}) {
 async function projectTitleTranslations(project) {
   const fallback = project.title || 'STIHLDecoder video';
   const settings = loadSettings();
-  const out = { nl: project.titles?.nl || fallback, de: project.titles?.de || null, en: project.titles?.en || null };
-  for (const lang of ['de', 'en']) {
-    if (out[lang]) continue;
+  // Natural content-based titles instead of literal machine translations.
+  const isManual = (lang) => project.title_meta?.[lang]?.source === 'manual' && project.titles?.[lang];
+  const out = {
+    nl: isManual('nl') ? project.titles.nl : naturalProjectTitle(project, 'nl'),
+    de: isManual('de') ? project.titles.de : naturalProjectTitle(project, 'de'),
+    en: project.titles?.en || null
+  };
+  if (!out.nl) out.nl = fallback;
+  if (!out.de) out.de = out.nl;
+  if (!out.en) {
     try {
-      const res = await translateUnit(fallback, 'nl', lang, { settings, cache: new Map() });
-      const translated = res?.text || fallback;
-      out[lang] = translated.charAt(0).toUpperCase() + translated.slice(1);
+      const res = await translateUnit(out.nl, 'nl', 'en', { settings, cache: new Map() });
+      const translated = res?.text || out.nl;
+      out.en = translated.charAt(0).toUpperCase() + translated.slice(1);
     } catch {
-      out[lang] = fallback;
+      out.en = out.nl;
     }
   }
   return out;
@@ -326,6 +335,7 @@ export async function generateCommercialKit(project) {
   let timeline;
   try { timeline = computeProjectTimeline(project); } catch { timeline = null; }
   const titles = await projectTitleTranslations(project);
+  const gsc = selectGscKeywords(project);
   const topic = project.analysis?.topic || 'general';
   // Only use the engine's topic-specific maintenance intro when a transcript
   // actually grounds it; otherwise keep the neutral "Instructievideo van STIHLDecoder." intro.
@@ -434,6 +444,11 @@ export async function generateCommercialKit(project) {
         if (word.length >= 4) words.add(word.toLowerCase());
       }
     }
+    for (const row of gsc.matched || []) {
+      const query = String(row.query || '').toLowerCase();
+      if (query) words.add(query);
+      for (const word of query.split(/[^\p{L}\p{N}-]+/u)) if (word.length >= 3) words.add(word);
+    }
     words.add('stihl');
     words.add('stihldecoder');
     keywords[lang] = [...words].slice(0, 40);
@@ -488,7 +503,13 @@ export async function generateCommercialKit(project) {
     video_object: videoObject,
     video_object_valid: Boolean(videoObjectValidation.valid),
     video_object_errors: videoObjectValidation.errors || [],
-    affiliate_summary: summarizeAffiliate(resolvedProducts.primary_products)
+    affiliate_summary: summarizeAffiliate(resolvedProducts.primary_products),
+    seo: {
+      generated_at: nowIso(),
+      title_generation: 'content-natural',
+      titles: { nl: titles.nl, de: titles.de },
+      gsc
+    }
   };
 }
 

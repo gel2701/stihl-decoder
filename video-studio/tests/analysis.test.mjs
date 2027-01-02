@@ -332,14 +332,20 @@ test('shorts: localization uses the existing translation and channel profile', (
   });
   const loc = buildShortLocalization(sampleShort, project, 'nl', { channel: channelNl });
   assert.equal(loc.needs_review, false);
-  assert.equal(loc.title, 'Vervang de koppeling en de trommel | STIHLDecoder.nl');
+  // The title is natural and content-based, not a literal step translation.
+  assert.ok(loc.title.endsWith('| STIHLDecoder.nl'), loc.title);
   assert.ok(loc.title.length <= 100);
+  assert.match(loc.title, /Koppeling|Kupplung/);
+  assert.ok(!loc.title.includes('…'));
   assert.ok(loc.description.includes('https://www.stihldecoder.nl'));
   assert.ok(loc.description.includes('Meer informatie en onderdelen:'));
+  assert.ok(loc.description.includes('Vervang de koppeling en de trommel.'));
   assert.ok(!loc.description.includes('CONTROLE') && !loc.description.includes('Vertaling controleren'));
   assert.ok(loc.thumbnail_headline.length <= 46);
-  assert.equal(loc.thumbnail_headline, 'Vervang de koppeling en de trommel');
-  assert.equal(loc.thumbnail_kicker, 'STIHLDecoder.nl');
+  assert.match(loc.thumbnail_headline, /Koppeling/i);
+  assert.ok(!loc.thumbnail_headline.includes('…'));
+  assert.match(loc.thumbnail_kicker, /STIHL-uitleg/);
+  assert.match(loc.thumbnail_kicker, /MS 500i/);
   assert.ok(loc.hashtags.includes('#STIHL') && loc.hashtags.includes('#STIHLDecoder') && loc.hashtags.includes('#MS500I'));
   assert.ok(loc.voiceover_text.includes('Vervang de koppeling en de trommel'));
   assert.equal(loc.lang, 'nl');
@@ -348,8 +354,10 @@ test('shorts: localization uses the existing translation and channel profile', (
 test('shorts: missing or uncertain translation falls back to the source and flags review', () => {
   const missing = buildShortLocalization(sampleShort, localizedProject({}), 'de', { channel: channelDe });
   assert.equal(missing.needs_review, true);
-  assert.ok(missing.title.startsWith('Replace the clutch and the drum'));
+  assert.ok(missing.title.endsWith('| STIHLDecoder.nl'), missing.title);
   assert.ok(missing.title.length <= 100);
+  assert.ok(!missing.title.startsWith('Replace the clutch and the drum'));
+  assert.match(missing.title, /Kupplung|ersetzen/i);
   assert.ok(missing.description.includes('https://www.stihldecoder.nl/de/'));
   assert.ok(missing.description.includes('Mehr Informationen und Teile:'));
   assert.ok(missing.description.includes('Übersetzung prüfen'));
@@ -366,7 +374,8 @@ test('shorts: missing or uncertain translation falls back to the source and flag
   });
   const uncertain = buildShortLocalization(sampleShort, uncertainProject, 'de', { channel: channelDe });
   assert.equal(uncertain.needs_review, true);
-  assert.ok(uncertain.title.startsWith('Replace the clutch and the drum'));
+  assert.ok(uncertain.title.endsWith('| STIHLDecoder.nl'), uncertain.title);
+  assert.ok(!uncertain.title.includes('UNSICHERE UEBERSETZUNG'));
   assert.ok(!uncertain.description.includes('UNSICHERE UEBERSETZUNG'));
 });
 
