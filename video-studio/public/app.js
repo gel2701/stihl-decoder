@@ -879,9 +879,11 @@ function renderCommerceBox() {
 function renderStep6(root) {
   const p = state.project;
   if (!p) { root.innerHTML = '<p class="hint">Maak eerst een project aan.</p>'; return; }
-  const renders = (p.renders || []).filter((r) => r.status === 'READY');
+  const renders = [...(p.renders || []), ...((p.shorts?.items || []).flatMap((s) => s.renders || []))].filter((r) => r.status === 'READY');
+  const kindLabel = { 'vertical-long': 'verticale lange video → meerdere Shorts (max. 180 s)', 'short': 'verticale Short (≤ 180 s)', 'landscape-long': 'liggende lange video', 'clip': 'liggende clip' }[p.video_kind] || null;
   root.innerHTML = `
     <h2>Renderen</h2>
+    ${kindLabel ? `<p class="hint">Videotype: ${esc(kindLabel)}</p>` : ''}
     ${p.analysis?.status !== 'ANALYZED' ? '<p class="hint">Analyseer de video eerst.</p>' : ''}
     <div class="grid-2">
       <div>
@@ -899,7 +901,7 @@ function renderStep6(root) {
     </div>
     <h3>Renderresultaten (${renders.length})</h3>
     ${renders.length ? `<div class="render-grid">${renders.map((r) => `<div class="render-card">
-      <strong>${esc(LANG_LABELS[r.lang] || r.lang)} · ${esc(FORMAT_LABELS[r.format] || r.format)}</strong>
+      <strong>${esc(r.label || `${LANG_LABELS[r.lang] || r.lang} · ${FORMAT_LABELS[r.format] || r.format}`)}</strong>
       <div class="hint">${r.width}×${r.height} · ${fmtTime(r.duration)} · ${fmtBytes(r.size_bytes)} · ${esc(r.encoder || '')} · ${fmtDate(r.created_at)}</div>
       <video controls preload="metadata" src="${fileUrl(p.id, pathRelative(p, r.file))}"></video>
       <div class="checks">
@@ -939,11 +941,27 @@ function renderStep7(root) {
   if (!p) { root.innerHTML = '<p class="hint">Maak eerst een project aan.</p>'; return; }
   const pkg = p.package;
   const pub = p.publish || {};
+  const allReady = [...(p.renders || []), ...((p.shorts?.items || []).flatMap((s) => s.renders || []))].some((r) => r.status === 'READY');
+  const hasThumbs = Boolean(p.thumbnails?.variants?.length) || (p.shorts?.items || []).some((s) => Object.keys(s.thumbnails || {}).length > 0);
+  const readiness = p.publication_readiness || null;
+  const readinessHtml = readiness ? `
+    <p><span class="tag ${readiness.publication_ready ? 'ok' : 'warn'}">${readiness.publication_ready ? 'publicatieklaar' : 'niet publicatieklaar'}</span>
+    ${readiness.publication_ready ? '' : `
+      <ul class="hint">${(readiness.blockers || []).map((b) => `<li><strong>${esc(b.code)}</strong>: ${esc(b.message || '')}</li>`).join('')}</ul>`}</p>` : '<p class="hint">Publicatiestatus verschijnt nadat het pakket is geëxporteerd.</p>';
+  const shorts = p.shorts?.items || [];
+  const shortsHtml = shorts.length ? `
+    <h3>Shorts (${shorts.length})</h3>
+    <table class="table"><thead><tr><th>#</th><th>Bron</th><th>Titels</th><th>Video</th></tr></thead><tbody>
+      ${shorts.map((s) => `<tr><td>${s.index}</td><td>${fmtTime(s.start)}–${fmtTime(s.end)} (${fmtTime(s.total_duration)})</td><td>${Object.entries(s.localization || {}).map(([l, loc]) => `<div><strong>${esc(l.toUpperCase())}:</strong> ${esc(loc.title)}${loc.needs_review ? ' <span class="tag warn">controle</span>' : ''}</div>`).join('')}</td><td>${(s.renders || []).map((r) => `<a href="${fileUrl(p.id, pathRelative(p, r.file))}" target="_blank">${esc(r.lang)}</a>`).join(' · ')}</td></tr>`).join('')}
+    </tbody></table>` : '';
   root.innerHTML = `
     <h2>Exporteren en publiceren</h2>
+    <h3>Publicatiestatus</h3>
+    ${readinessHtml}
+    ${shortsHtml}
     <h3>Publicatiepakket</h3>
     <div class="row">
-      <button class="btn btn-primary" id="btn-package" ${(p.renders || []).some((r) => r.status === 'READY') && p.thumbnails?.variants?.length ? '' : 'disabled'}>Exporteer publicatiepakket</button>
+      <button class="btn btn-primary" id="btn-package" ${allReady && hasThumbs ? '' : 'disabled'}>Exporteer publicatiepakket</button>
       ${pkg ? `<span class="hint">Map: <code>${esc(pkg.dir)}</code> · ${pkg.file_count} bestanden · ${fmtDate(pkg.created_at)}</span>` : '<span class="hint">Render en thumbnails zijn nodig voordat je kunt exporteren.</span>'}
     </div>
     ${pkg ? `<table class="table"><thead><tr><th>Bestand</th><th>Openen</th></tr></thead><tbody>
@@ -1025,7 +1043,8 @@ function openSettingsDialog() {
     <h3>AI-diensten (configureerbaar)</h3>
     <div class="grid-2">
       <label class="field">Vertaalprovider
-        <select id="set-trprov">${['glossary', 'openai', 'libretranslate', 'manual'].map((v) => `<option value="${v}" ${s.translationProvider === v ? 'selected' : ''}>${v}</option>`).join('')}</select>
+        <select id="set-trprov">${['local-ai', 'glossary', 'openai', 'libretranslate', 'manual'].map((v) => `<option value="${v}" ${s.translationProvider === v ? 'selected' : ''}>${v}</option>`).join('')}</select>
+        <span class="hint">local-ai = lokale OPUS-MT-vertaling (EN/NL/DE, geen externe kosten); glossary = alleen woordenlijst.</span>
       </label>
       <label class="field">OpenAI-compatibele basis-URL <input type="text" id="set-base" value="${esc(s.llmBaseUrl || '')}"></label>
       <label class="field">LLM-model <input type="text" id="set-model" value="${esc(s.llmModel || '')}"></label>

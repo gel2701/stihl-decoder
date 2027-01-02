@@ -24,6 +24,7 @@ export const DEFAULT_SETTINGS = Object.freeze({
   hwAccel: 'auto',
   outputFps: 30,
   videoCrf: 20,
+  videoPreset: 'fast',
   audioBitrate: '192k',
   whisperBinary: '',
   whisperModel: '',
@@ -36,7 +37,8 @@ export const DEFAULT_SETTINGS = Object.freeze({
   transcriptionProvider: 'local',
   transcribeModel: 'whisper-1',
   transcribeCostPerMinuteUsd: 0.006,
-  translationProvider: 'glossary',
+  translationProvider: 'local-ai',
+  localAiPython: '',
   llmBaseUrl: 'https://api.openai.com/v1',
   llmModel: 'gpt-4o-mini',
   translateCostPerMillionTokensUsd: 0.6,
@@ -97,6 +99,7 @@ export function saveSettings(patch = {}) {
   next.silenceMinSeconds = clamp(next.silenceMinSeconds, 0.3, 5);
   next.outputFps = clamp(next.outputFps, 24, 60);
   next.videoCrf = clamp(next.videoCrf, 16, 30);
+  next.videoPreset = ['ultrafast', 'superfast', 'veryfast', 'faster', 'fast', 'medium', 'slow'].includes(next.videoPreset) ? next.videoPreset : 'fast';
   writeJsonAtomic(settingsPath(), next);
   return next;
 }

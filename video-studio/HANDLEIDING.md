@@ -83,6 +83,8 @@ Voice-over:
 
 Bij een TTS-voice-over worden de ondertitels automatisch afgeleid van dezelfde vertaalde stappen en waarschuwingen als de Voice-over, zodat beeld en stem gelijk zijn.
 
+**Lokale AI-vertaling (standaard, `local-ai`)**: de studio vertaalt met lokale OPUS-MT-modellen (Helsinki-NLP, licentie Apache-2.0 OR CC-BY-4.0, commercieel toegestaan) voor EN, NL en DE. De technische woordenlijst is alleen terminologische ondersteuning en kan geen catalogusteksten of productlijsten in de vertaling zetten. Installeer de modellen met `node video-studio/scripts/prepare-translation-models.mjs --pairs en-nl,en-de,nl-en,de-en` (of via de Windows-installer); modellen staan in de datamap en nooit in Git. Elke vertaling wordt gecontroleerd op achtergebleven brontaal, verloren getallen/artikelnummers en verzonnen modelnummers. Externe AI-vertaling (`openai`) blijft optioneel en vraagt altijd om kostenbevestiging.
+
 Achtergrondmuziek kan alleen met bevestigde rechten worden toegevoegd. Gebruik geen muziek uit externe video's en geen stemklonen.
 
 ### Stap 3 — Stijl en formaat
@@ -123,9 +125,16 @@ Kies talen en formaten en klik **Renderen**. De voortgang, huidige stap en gesch
 - audio-videosynchronisatie (drift in ms);
 - leesbaarheid van stapteksten (fontgrootte, contrast, tekstlengte).
 
+**Videotype en automatische Shorts**: een verticale video van maximaal 180 seconden is een Short en gaat door de gewone workflow. Een **verticale video langer dan 180 seconden** wordt automatisch opgesplitst in meerdere zelfstandige Shorts van maximaal 180 seconden (inclusief intro en outro). De studio kiest inhoudelijk waardevolle fragmenten op stappengrenzen (technische handelingen, onderdelen, model- en OEM-nummers, metingen, veiligheidswaarschuwingen) en maakt per Short per taal een titel, beschrijving, hashtags, voice-over en verticale thumbnail. Een liggende video houdt de gewone volledige render.
+
+**Kanaalprofielen**: elke taal gebruikt het eigen publicatieprofiel: NL = STIHLDecoder.nl (Nederlandse site, markt NL, NL-voice-over) en DE = STIHLDecoder.nl/de/ (Duitse site, markt DE, DE-voice-over). Huisstijl, websiteverwijzingen, infobalk, thumbnailtekst en de marktgerichte affiliatelinks (alleen bestaande ACTIVE-aanbiedingen uit de Video Commerce Engine) volgen dat profiel.
+
+**Verwerkingstijd**: de studio bewaart per fase de werkelijke verwerkingstijd (proces, transcriptie, OCR, vertaling, render, pakket) in het project; hergebruikte caches staan er met 0 s en `reused` bij.
+
 ### Stap 7 — Exporteren en publiceren
 
-- **Exporteer publicatiepakket** maakt een projectmap met video's, thumbnails, ondertitels, titels, beschrijvingen (NL/DE/EN/gecombineerd), hoofdstukken, hashtags, zoekwoorden, vastgezette reacties, affiliatelinks, projectinstellingen, bron- en rechteninformatie, registratielading en een README.
+- **Exporteer publicatiepakket** maakt een projectmap met video's, thumbnails, ondertitels, titels, beschrijvingen (NL/DE/EN/gecombineerd), hoofdstukken, hashtags, zoekwoorden, vastgezette reacties, affiliatelinks, projectinstellingen, bron- en rechteninformatie, registratielading en een README. Bij Shorts bevat het pakket `shorts/short_<n>/` met videobestanden, ondertitels, thumbnail en `nl_youtube.json`/`de_youtube.json` (titel, beschrijving, hashtags) plus `shorts_manifest.json`. Onder `channels/` staan de kanaalprofielen en per markt de affiliatelinks (`channels/nl/...`, `channels/de/...`).
+- **Publicatiestatus**: `publication_readiness.json` (en het veld `publication_ready` in het pakket) toont of de uitvoer publicatieklaar is. De status staat op **niet publicatieklaar** zolang de vertaling onbetrouwbaar of onvolledig is (bijvoorbeeld achtergebleven brontaal, verloren getal of verzonnen modelnummer), een Short om vertaalcontrole vraagt, de rechten als testmateriaal of niet bevestigd staan, of er nog geen render is.
 - **Publiceren op YouTube** doe je zelf. Vul daarna in de studio de **YouTube-URL en het geverifieerde publicatiemoment** in en registreer de video in het bestaande Video Commerce Dashboard.
 - **VideoObject**-gegevens worden alleen aangemaakt met een geverifieerde YouTube-publicatiedatum en -tijd. Zonder publicatie staat in het pakket `videoobject.NOT_AVAILABLE.txt`.
 - Automatische YouTube-publicatie is bewust niet ingebouwd; publiceren gebeurt altijd handmatig met jouw goedkeuring.
@@ -144,13 +153,14 @@ Onder **⚙ Instellingen** stel je in:
 
 - FFmpeg/FFprobe-pad, encoder (hardwareversnelling waar beschikbaar, anders libx264), output-fps, kwaliteit (CRF), audiobitrate;
 - transcriptieprovider (lokaal Whisper CLI of OpenAI-compatibel), model, whisper-binary/-model;
-- vertaalprovider (lokaal woordenlijst/glossary, OpenAI-compatibel, LibreTranslate of handmatig) en TTS-provider;
+- vertaalprovider (`local-ai` = lokale OPUS-MT AI-vertaling, `glossary` = alleen woordenlijst, `openai` = externe AI met kostenbevestiging, `libretranslate` of `manual`) en TTS-provider;
+- encoder-preset voor libx264 (`fast` standaard sinds de snelle CPU-instelling, instelbaar tot `medium`/`slow`);
 - externe kosten: **Toon geschatte kosten** en **kostenbevestiging vereisen** voor externe AI-diensten.
 
 API-sleutels worden alleen lokaal opgeslagen in `<datamap>/secrets.env` (bestandsrechten 0600) en nooit naar de browser verstuurd of in Git opgenomen. Voer sleutels in via **Instellingen → API-sleutels**, niet in bestanden in de repository.
 
 Externe diensten zijn optioneel. Zonder sleutels werkt de studio volledig lokaal:
-- vertaling via de technische woordenlijst (NL/DE/EN, 3.570 termen uit de bestaande onderdelen- en accessoirecatalogus plus eigen termen);
+- vertaling via lokale OPUS-MT AI-modellen (EN/NL/DE; Apache-2.0 OR CC-BY-4.0) met de technische woordenlijst (3.570 termen) alleen als terminologische ondersteuning; zonder modellen valt de vertaling terug op de woordenlijst en blokkeert de publicatiestatus;
 - transcriptie via het lokale Whisper-model dat de installer plaatst (`whisper-cli.exe` + `ggml-small.bin`), of een eigen pad;
 - voice-over via Piper (meegeleverde NL/DE/EN-stemmen; de stemmen zijn per taal instelbaar via **Instellingen → TTS** onder `piperVoices`), de ingebouwde Windows-stemmen (SAPI) of een handmatig ingesproken bestand;
 - OCR via tesseract.js.

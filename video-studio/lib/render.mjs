@@ -25,9 +25,25 @@ import { buildBrandAss, buildSrt, buildVtt, checkReadability } from './subtitles
 import { translateUnit, normalizeSourceLanguage, translateProject } from './translate.mjs';
 import { prepareVoiceover, resolveMusic } from './voice.mjs';
 import { ALLOWED_FORMATS } from './util.mjs';
+import { channelBrand, getChannelProfile } from './channels.mjs';
+import { planShorts, buildShortLocalization } from './shorts.mjs';
 
 function escapeFilterPath(p) {
   return String(p).replace(/\\/g, '/').replace(/:/g, '\\:').replace(/'/g, "\\'");
+}
+
+// FFmpeg 8 removed -filter_complex_script; FFmpeg 7+ reads an option value from
+// a file with -/filter_complex <file>. Older builds only know the script option.
+export function filterGraphArgVariants(tools, filterFile, filterComplex) {
+  const version = String(tools?.ffmpeg_version || '');
+  const semver = version.match(/version\s+(\d+)\./i);
+  const date = version.match(/(20\d{2})-\d{2}-\d{2}/);
+  let major = semver ? Number(semver[1]) : null;
+  if (major === null && date) major = Number(date[1]) >= 2024 ? 7 : 6;
+  const modern = ['-/filter_complex', filterFile];
+  const legacy = ['-filter_complex_script', filterFile];
+  if (major === null) return [['-filter_complex', filterComplex], modern, legacy];
+  return major >= 7 ? [modern, legacy] : [legacy, modern];
 }
 
 function mapBboxToOutput(bbox, { srcW, srcH, width, height, orientation, focusX }) {
@@ -71,6 +87,7 @@ function audioKeyFor(project, lang, voiceInfo, settings, totalDuration) {
     music: voiceInfo.music?.file ? `${path.basename(voiceInfo.music.file)}:${voiceInfo.music.volume}` : null,
     duration: round(totalDuration, 2),
     encoder: settings.hwAccel,
+    preset: settings.videoPreset || 'fast',
     fps: settings.outputFps
   }).slice(0, 12);
 }
@@ -197,7 +214,7 @@ function buildFilterGraph({
   return filters.join(';');
 }
 
-function computeCovers(project, timeline) {
+function computeCovers(project, timeline, { range = null } = {}) {
   if (!project.options.replaceOnScreenText) return [];
   if (project.rights?.allow_text_replacement === false) return [];
   const covers = [];
@@ -211,6 +228,7 @@ function computeCovers(project, timeline) {
   for (const block of project.analysis?.onscreen || []) {
     if (!block.bbox_norm || block.protected) continue;
     if (!block.replaceable && !block.is_warning) continue;
+    if (range && (Number(block.end) <= range.start || Number(block.start) >= range.end)) continue;
     let start = timeline.mapSourceToOutput(block.start);
     let end = Math.max(start + 0.5, timeline.mapSourceToOutput(block.end));
     // A source warning is visible from the first frame; start covering it
@@ -287,19 +305,31 @@ async function renderBase({ project, format, formatInfo, timeline, covers, voice
   });
   const filterFile = path.join(renderDir, `filter_${baseKey}.txt`);
   fs.writeFileSync(filterFile, filterComplex);
-  const enc = encoderArgs(encoder, { crf: settings.videoCrf, fps });
-  const ffArgs = [
-    ...args,
-    '-filter_complex_script', filterFile,
-    '-map', '[vout]', '-map', '[audout]',
-    ...enc,
-    '-c:a', 'aac', '-b:a', settings.audioBitrate || '192k', '-ar', '48000', '-ac', '2',
-    '-t', String(totalDuration),
-    '-movflags', '+faststart',
-    baseFile
-  ];
+  const enc = encoderArgs(encoder, { crf: settings.videoCrf, fps, preset: settings.videoPreset || 'fast' });
   onProgress({ stage: `basis ${format}`, detail: `${width}×${height} · encoder ${encoder}` });
-  await runFfmpeg(ffArgs, { timeoutMs: 2 * 60 * 60 * 1000 });
+  let lastError = null;
+  for (const graphArgs of filterGraphArgVariants(tools, filterFile, filterComplex)) {
+    const ffArgs = [
+      ...args,
+      ...graphArgs,
+      '-map', '[vout]', '-map', '[audout]',
+      ...enc,
+      '-c:a', 'aac', '-b:a', settings.audioBitrate || '192k', '-ar', '48000', '-ac', '2',
+      '-t', String(totalDuration),
+      '-movflags', '+faststart',
+      baseFile
+    ];
+    try {
+      await runFfmpeg(ffArgs, { timeoutMs: 2 * 60 * 60 * 1000 });
+      lastError = null;
+      break;
+    } catch (error) {
+      lastError = error;
+      if (!/Unrecognized option|Option not found|option not found/i.test(String(error?.message || ''))) throw error;
+      try { if (fs.existsSync(baseFile)) fs.rmSync(baseFile, { force: true }); } catch { /* ignore */ }
+    }
+  }
+  if (lastError) throw lastError;
   if (!fs.existsSync(baseFile)) throw new Error('Basisvideo is niet aangemaakt.');
   return { file: baseFile, reused: false, encoder };
 }
@@ -409,12 +439,17 @@ async function renderFinalForLanguage({ project, baseFile, lang, format, formatI
   // Subtitles are not drawn over a visible safety warning (source warning in
   // landscape, branded warning card in portrait): the warning text is already
   // on screen and the subtitle bar would cover it.
-  const subtitleEntries = (translationData?.subtitles || []).map((sub) => ({
-    start: timeline.mapSourceToOutput(sub.start),
-    end: Math.max(timeline.mapSourceToOutput(sub.start) + 0.4, timeline.mapSourceToOutput(sub.end)),
-    text: sub.text,
-    uncertain: Boolean(sub.uncertain)
-  })).filter((sub) => sub.end > timeline.introSeconds && sub.start < contentEnd)
+  const subtitleEntries = (translationData?.subtitles || []).map((sub) => {
+    const start = timeline.mapSourceToOutput(sub.start);
+    const end = Math.max(start + 0.4, timeline.mapSourceToOutput(Math.max(Number(sub.end) || 0, Number(sub.start) + 0.05)));
+    return { start, end, text: sub.text, uncertain: Boolean(sub.uncertain) };
+  }).filter((sub) => sub.end > timeline.introSeconds && sub.start < contentEnd)
+    .map((sub) => ({
+      ...sub,
+      start: Math.max(sub.start, timeline.introSeconds),
+      end: Math.min(sub.end, contentEnd)
+    }))
+    .filter((sub) => sub.end > sub.start + 0.05)
     .filter((sub) => !warningWindows.some((w) => sub.start < w.end - 0.05 && sub.end > w.start + 0.05));
 
   const assPath = path.join(renderDir, `brand_${lang}_${format}.ass`);
@@ -439,7 +474,7 @@ async function renderFinalForLanguage({ project, baseFile, lang, format, formatI
     fs.copyFileSync(fontFile, path.join(fonts, path.basename(fontFile)));
   }
   const encoder = tools.selected_encoder || 'libx264';
-  const enc = encoderArgs(encoder, { crf: settings.videoCrf, fps: settings.outputFps });
+  const enc = encoderArgs(encoder, { crf: settings.videoCrf, fps: settings.outputFps, preset: settings.videoPreset || 'fast' });
   const filter = `subtitles=${escapeFilterPath(path.basename(assPath))}:fontsdir=${escapeFilterPath(path.basename(fonts))}`;
   onProgress({ stage: `eindrender ${lang} ${format}`, detail: 'Huisstijl en ondertitels inbranden' });
   await runFfmpeg([
@@ -572,6 +607,7 @@ export async function renderProject(projectId, {
   for (const format of targetFormats) {
     const formatInfo = ALLOWED_FORMATS[format];
     for (const lang of targetLanguages) {
+      const langBrand = channelBrand(lang, brand);
       const voiceInfo = { ...voiceByLang[lang] };
       if (music?.file) voiceInfo.music = music;
       else delete voiceInfo.music;
@@ -591,9 +627,10 @@ export async function renderProject(projectId, {
           tempo: voiceInfo.tempo || 1,
           sync: voiceInfo.sync || null
         } : voiceInfo.type,
-        brand,
+        brand: langBrand,
         covers: covers.map((c) => ({ start: c.start, end: c.end, text: c.source_text, bbox: c.bbox })),
         encoder: settings.hwAccel,
+        preset: settings.videoPreset || 'fast',
         crf: settings.videoCrf
       }).slice(0, 20);
       const key = `${lang}-${format}`;
@@ -608,12 +645,12 @@ export async function renderProject(projectId, {
 
       onProgress({ stage: 'render', detail: `${lang} ${format}: basisvideo`, progress: Math.round((done / totalSteps) * 100) });
       const base = await renderBase({
-        project, format, formatInfo, timeline, covers, voiceInfo, settings, tools, brand, renderDir, baseKey,
+        project, format, formatInfo, timeline, covers, voiceInfo, settings, tools, brand: langBrand, renderDir, baseKey,
         onProgress: (ev) => onProgress({ ...ev, progress: Math.round((done / totalSteps) * 100) })
       });
       const result = await renderFinalForLanguage({
         project, baseFile: base.file, lang, format, formatInfo, timeline, covers,
-        translation: project.translations?.[lang], settings, tools, brand, renderDir,
+        translation: project.translations?.[lang], settings, tools, brand: langBrand, renderDir,
         onProgress: (ev) => onProgress({ ...ev, progress: Math.round(((done + 0.5) / totalSteps) * 100) }),
         confirmPaidCalls, fetchImpl
       });
@@ -649,4 +686,182 @@ export async function renderProject(projectId, {
   }
   project = updateProject(project.id, (p) => ({ ...p, renders, active_render_keys: produced.map((r) => r.key) }));
   return { renders: produced, project, timeline: { intro: timeline.introSeconds, content: timeline.contentDuration, outro: timeline.outroSeconds, total: timeline.totalDuration, removed: timeline.removedSeconds } };
+}
+
+/**
+ * Timeline for one standalone Short: one kept source segment, mapped into the
+ * branded intro/outro timeline. Total duration never exceeds the Shorts limit.
+ */
+export function buildShortTimeline(short, brand = loadBrandProfile()) {
+  const start = Math.max(0, Number(short?.start) || 0);
+  const end = Math.max(start + 0.1, Number(short?.end) || start + 0.1);
+  const introSeconds = Number(brand?.intro?.seconds ?? 3);
+  const outroSeconds = Number(brand?.outro?.seconds ?? 4);
+  const contentDuration = round(end - start);
+  const totalDuration = round(introSeconds + contentDuration + outroSeconds);
+  const mapSourceToOutput = (t) => {
+    const time = Math.min(Math.max(start, Number(t) || 0), end);
+    return round(introSeconds + (time - start));
+  };
+  return {
+    kept: [{ start: round(start), end: round(end) }],
+    offsets: [{ start: round(start), end: round(end), outputStart: 0, outputEnd: contentDuration }],
+    removed: [],
+    introSeconds,
+    outroSeconds,
+    contentDuration,
+    totalDuration,
+    removedSeconds: 0,
+    mapSourceToOutput,
+    short_start: round(start),
+    short_end: round(end)
+  };
+}
+
+/**
+ * Render every planned Short as a standalone vertical video per language:
+ *  - virtual sub-project per Short (its own steps, warnings and translations);
+ *  - channel brand per language (NL site, DE site);
+ *  - existing base/final stage reuse and input hashes;
+ *  - rendered files live under <project>/shorts/short-N/render/.
+ * Existing renders are reused when the input hash is unchanged.
+ */
+export async function renderProjectShorts(projectId, {
+  languages = null,
+  shorts = null,
+  onProgress = () => {},
+  confirmPaidCalls = false,
+  rerender = false,
+  fetchImpl = fetch
+} = {}) {
+  const settings = loadSettings();
+  const tools = await requireFfmpeg();
+  const baseBrand = loadBrandProfile();
+  let project = getProject(projectId);
+  if (!project) throw new Error('Project niet gevonden.');
+  if (!project.source?.file || !fs.existsSync(project.source.file)) throw new Error('Geen bronbestand beschikbaar.');
+  if (!project.analysis || project.analysis.status !== 'ANALYZED') throw new Error('Analyseer de video eerst.');
+  const sourceLang = normalizeSourceLanguage(project.analysis, project);
+  const items = Array.isArray(shorts) ? shorts : (project.shorts?.items?.length ? project.shorts.items : planShorts(project));
+  if (!items.length) throw new Error('Geen Shorts gevonden voor deze video.');
+  const targetLanguages = (languages || project.options.languages || ['nl']).filter((l) => ['nl', 'de', 'en', 'original'].includes(l));
+  if (!targetLanguages.length) throw new Error('Kies minimaal één taal.');
+  const format = 'shorts-9x16';
+  const formatInfo = ALLOWED_FORMATS[format];
+  const totalOutputs = items.length * targetLanguages.length;
+  let done = 0;
+  const updatedItems = [];
+
+  const totalMs = Date.now();
+  for (const short of items) {
+    const shortStartedMs = Date.now();
+    const renderDir = projectFile(projectId, 'shorts', `short-${short.index}`, 'render');
+    fs.mkdirSync(renderDir, { recursive: true });
+    const steps = (short.steps || []).map((s, idx) => ({ ...s, number: idx + 1 }));
+    const inWindow = (t) => Number(t) >= Number(short.start) - 0.05 && Number(t) <= Number(short.end) + 0.05;
+    const virtual = structuredClone(project);
+    virtual.analysis = {
+      ...project.analysis,
+      duration: round(Number(short.end) - Number(short.start)),
+      steps,
+      transcript: (project.analysis.transcript || []).filter((seg) => inWindow((Number(seg.start) + Number(seg.end)) / 2)).map((seg) => ({ ...seg })),
+      warnings: (short.warnings || []).map((w) => ({ ...w })),
+      onscreen: (project.analysis.onscreen || []).filter((b) => Number(b.start) < Number(short.end) && Number(b.end) > Number(short.start)),
+      silences: []
+    };
+    virtual.translations = {};
+    const timeline = buildShortTimeline(short, baseBrand);
+    onProgress({ stage: `short ${short.index}: vertaling`, detail: 'Vertaling en lokalisatie voorbereiden', progress: Math.round((done / totalOutputs) * 100) });
+    const translated = await translateProject(virtual, { confirmPaidCalls, fetchImpl });
+    if (translated.errors?.length) {
+      throw new Error(`Vertaling onvolledig voor Short ${short.index}: ${translated.errors.map((e) => `${e.lang}: ${e.message}`).join('; ')}`);
+    }
+    virtual.translations = translated.translations;
+    const covers = computeCovers(virtual, timeline, { range: { start: Number(short.start), end: Number(short.end) } });
+    const localization = {};
+    const renders = [...(short.renders || [])];
+    for (const lang of targetLanguages) {
+      const langBrand = channelBrand(lang, baseBrand);
+      const channel = getChannelProfile(lang);
+      localization[lang] = buildShortLocalization({ ...short, steps }, { ...project, translations: translated.translations }, lang, { channel });
+      const voiceInfo = await prepareVoiceover(virtual, lang, {
+        confirmPaidCalls, fetchImpl, contentDuration: timeline.contentDuration, timeline,
+        recordKey: `short-${short.index}:${lang}`, subdir: `short-${short.index}`
+      });
+      const baseKey = `${format}-v${RENDER_PIPELINE_VERSION}-${audioKeyFor(virtual, lang, voiceInfo, settings, timeline.totalDuration)}`;
+      const inputHash = hashObject({
+        short: [Number(short.start), Number(short.end)],
+        short_index: short.index,
+        source: project.source.original_sha256 || project.source.file,
+        options: project.options,
+        format, lang,
+        translation: (virtual.translations?.[lang]?.steps || []).map((s) => s.text),
+        subtitles: (virtual.translations?.[lang]?.subtitles || []).map((s) => s.text),
+        brand: langBrand,
+        covers: covers.map((c) => ({ start: c.start, end: c.end, text: c.source_text, bbox: c.bbox })),
+        encoder: settings.hwAccel,
+        preset: settings.videoPreset || 'fast',
+        crf: settings.videoCrf
+      }).slice(0, 20);
+      const key = `${lang}-${format}`;
+      const existing = renders.find((r) => r.key === key && r.input_hash === inputHash && fs.existsSync(r.file));
+      if (existing && !rerender) {
+        done += 1;
+        onProgress({ stage: `short ${short.index}`, detail: `${lang}: al aanwezig, overgeslagen`, progress: Math.round((done / totalOutputs) * 100) });
+        continue;
+      }
+      const base = await renderBase({
+        project: virtual, format, formatInfo, timeline, covers, voiceInfo, settings, tools, brand: langBrand, renderDir, baseKey,
+        onProgress: (ev) => onProgress({ ...ev, stage: `short ${short.index}: ${ev.stage}`, progress: Math.round((done / totalOutputs) * 100) })
+      });
+      const result = await renderFinalForLanguage({
+        project: virtual, baseFile: base.file, lang, format, formatInfo, timeline, covers,
+        translation: virtual.translations?.[lang], settings, tools, brand: langBrand, renderDir,
+        onProgress: (ev) => onProgress({ ...ev, stage: `short ${short.index}: ${ev.stage}`, progress: Math.round(((done + 0.5) / totalOutputs) * 100) }),
+        confirmPaidCalls, fetchImpl
+      });
+      const record = {
+        key,
+        short_index: short.index,
+        lang,
+        channel: channel.id,
+        format,
+        label: `Short ${short.index} · ${formatInfo.label} · ${lang.toUpperCase()}`,
+        file: result.file,
+        srt_file: result.srtFile,
+        vtt_file: result.vttFile,
+        trailer_file: result.trailerFile,
+        width: formatInfo.width,
+        height: formatInfo.height,
+        orientation: formatInfo.orientation,
+        duration: result.probe.duration,
+        size_bytes: result.probe.size_bytes,
+        encoder: tools.selected_encoder,
+        status: 'READY',
+        input_hash: inputHash,
+        created_at: nowIso(),
+        checks: { av_sync: result.sync, readability: result.readability, voice_sync: voiceInfo.sync || null },
+        timeline: result.timeline,
+        steps: result.steps,
+        subtitles: result.subtitleEntries
+      };
+      const idx = renders.findIndex((r) => r.key === key);
+      if (idx >= 0) renders[idx] = record; else renders.push(record);
+      done += 1;
+      onProgress({ stage: `short ${short.index}`, detail: `${lang}: klaar`, progress: Math.round((done / totalOutputs) * 100) });
+    }
+    updatedItems.push({
+      ...short,
+      steps,
+      translations: translated.translations,
+      localization,
+      renders,
+      render_seconds: round((Date.now() - shortStartedMs) / 1000, 1)
+    });
+  }
+  project = updateProject(projectId, (p) => ({
+    ...p,
+    shorts: { ...(p.shorts || {}), mode: 'shorts', kind: 'vertical-long', items: updatedItems, render_total_seconds: round((Date.now() - totalMs) / 1000, 1) }
+  }));
+  return { project, shorts: updatedItems, source_language: sourceLang };
 }

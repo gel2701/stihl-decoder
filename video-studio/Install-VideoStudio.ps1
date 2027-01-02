@@ -213,6 +213,16 @@ if (-not $SkipWhisper) {
   } catch { Write-Warning "Whisper installeren mislukt: $($_.Exception.Message)" }
 } else { Write-Host 'Overgeslagen (-SkipWhisper).' }
 
+# ---- 4b. Lokale AI-vertaalmodellen (OPUS-MT, Apache-2.0 OR CC-BY-4.0) -------
+Write-Step '4b/8 Lokale vertaalmodellen (OPUS-MT EN/NL/DE) installeren'
+if (-not $SkipModels) {
+  try {
+    $env:VIDEO_STUDIO_DATA_DIR = $dataDir
+    & node (Join-Path $studioDir 'scripts\prepare-translation-models.mjs') --pairs 'en-nl,en-de,nl-en,de-en'
+    if ($LASTEXITCODE -ne 0) { Write-Warning 'Vertaalmodellen niet volledig geinstalleerd. Installeer later met: node video-studio/scripts/prepare-translation-models.mjs' }
+  } catch { Write-Warning "Vertaalmodellen installeren mislukt: $($_.Exception.Message)" }
+} else { Write-Host 'Overgeslagen (-SkipModels).' }
+
 # ---- 5. Piper-stemmen -------------------------------------------------------
 Write-Step '5/8 Piper met Nederlandse, Duitse en Engelse stemmen installeren'
 if (-not $SkipPiper) {

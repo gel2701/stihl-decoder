@@ -12,6 +12,8 @@ import { loadSettings } from './settings.mjs';
 import { loadBrandProfile, renderBrandSummary } from './brand.mjs';
 import { generateCommercialKit, buildRegistrationPayload, resolveCommerceProducts } from './commerce.mjs';
 import { terminologySnapshot } from './terminology.mjs';
+import { allChannelSummaries, channelSummary } from './channels.mjs';
+import { normalizeSourceLanguage } from './translate.mjs';
 
 function ensureCleanDir(dir) {
   if (fs.existsSync(dir)) fs.rmSync(dir, { recursive: true, force: true });
@@ -66,12 +68,95 @@ async function trackedAffiliateLinks(project, products) {
   return links;
 }
 
+/**
+ * Collect all READY output videos: classic renders plus per-Short renders.
+ * Returns entries `{ render, short }` (short is null for a full-length render).
+ */
+export function collectReadyOutputs(project) {
+  const out = [];
+  for (const render of project.renders || []) {
+    if (render.status === 'READY' && render.file && fs.existsSync(render.file)) out.push({ render, short: null });
+  }
+  for (const short of project.shorts?.items || []) {
+    for (const render of short.renders || []) {
+      if (render.status === 'READY' && render.file && fs.existsSync(render.file)) out.push({ render, short });
+    }
+  }
+  return out;
+}
+
+/**
+ * Publication gate: the status "publication-ready" is blocked when a
+ * translation is missing or not reliable, when a Short needs translation
+ * review, when rights are not cleared or when there is no finished render.
+ */
+export function computePublicationReadiness(project, outputs = null) {
+  const blockers = [];
+  const allOutputs = outputs || collectReadyOutputs(project);
+  if (!allOutputs.length) {
+    blockers.push({ code: 'NO_READY_RENDERS', message: 'Er is nog geen voltooide video-render.' });
+  }
+  const rights = project.rights || {};
+  if (rights.basis === 'test' || /niet voor publicatie|not for publication/i.test(String(rights.notes || '')) || rights.confirmed !== true) {
+    blockers.push({ code: 'RIGHTS_NOT_CLEARED_FOR_PUBLICATION', message: rights.basis === 'test' || /niet voor publicatie/i.test(String(rights.notes || ''))
+      ? 'De bronrechten zijn als testmateriaal vastgelegd (niet voor publicatie).'
+      : 'De bronrechten zijn niet bevestigd voor publicatie.' });
+  }
+  const sourceLang = normalizeSourceLanguage(project.analysis, project);
+  const languages = (project.options?.languages || ['nl']).filter((l) => l !== 'original');
+  for (const lang of languages) {
+    const t = project.translations?.[lang];
+    if (!t) {
+      blockers.push({ code: 'TRANSLATION_MISSING', lang, message: `Vertaling voor ${lang.toUpperCase()} ontbreekt.` });
+      continue;
+    }
+    if (lang === sourceLang) continue;
+    if (t.quality?.reliable === false) {
+      blockers.push({
+        code: 'TRANSLATION_UNRELIABLE', lang, provider: t.provider || null,
+        unreliable: t.quality.unreliable ?? null, total: t.quality.total ?? null,
+        issues: (t.quality.issues || []).slice(0, 12).map((i) => ({ type: i.type, start: i.start, end: i.end })),
+        message: `Vertaling ${lang.toUpperCase()} is onvoldoende betrouwbaar (${t.quality.unreliable ?? '?'} van ${t.quality.total ?? '?'} eenheden). Controleer en corrigeer de tekst.`
+      });
+    } else if (!t.quality && (t.provider === 'glossary' || t.provider === 'manual' || (t.uncertain || []).length > 0)) {
+      blockers.push({
+        code: 'TRANSLATION_UNVERIFIED', lang, provider: t.provider || null,
+        message: `Vertaling ${lang.toUpperCase()} gebruikt provider ${t.provider || 'onbekend'} zonder betrouwbaarheidscontrole.`
+      });
+    }
+  }
+  for (const short of project.shorts?.items || []) {
+    for (const [lang, loc] of Object.entries(short.localization || {})) {
+      if (loc?.needs_review) {
+        blockers.push({ code: 'SHORT_TRANSLATION_REVIEW', short: short.index, lang, message: `Short ${short.index} (${lang.toUpperCase()}) bevat niet-vertrouwde vertaling.` });
+      }
+    }
+    for (const [lang, t] of Object.entries(short.translations || {})) {
+      if (lang !== sourceLang && t?.quality?.reliable === false) {
+        blockers.push({
+          code: 'SHORT_TRANSLATION_UNRELIABLE', short: short.index, lang,
+          unreliable: t.quality.unreliable ?? null, total: t.quality.total ?? null,
+          message: `Vertaling van Short ${short.index} (${lang.toUpperCase()}) is onvoldoende betrouwbaar.`
+        });
+      }
+    }
+  }
+  return {
+    publication_ready: blockers.length === 0,
+    status: blockers.length === 0 ? 'PUBLICATION_READY' : 'BLOCKED',
+    blockers,
+    checked_at: nowIso()
+  };
+}
+
 export async function exportPublicationPackage(projectId) {
   let project = getProject(projectId);
   if (!project) throw new Error('Project niet gevonden.');
-  const renders = (project.renders || []).filter((r) => r.status === 'READY' && fs.existsSync(r.file));
+  const allOutputs = collectReadyOutputs(project);
+  const renders = allOutputs.map((entry) => entry.render);
+  const shortThumbnails = (project.shorts?.items || []).flatMap((s) => Object.values(s.thumbnails || {}).filter(Boolean));
   if (renders.length === 0) throw new Error('Render eerst minimaal één video voordat je het publicatiepakket exporteert.');
-  if (!project.thumbnails?.variants?.length) throw new Error('Genereer eerst thumbnails.');
+  if (!project.thumbnails?.variants?.length && !shortThumbnails.length) throw new Error('Genereer eerst thumbnails.');
   const settings = loadSettings();
   const brand = loadBrandProfile();
 
@@ -93,14 +178,60 @@ export async function exportPublicationPackage(projectId) {
     files.push(rel);
   };
 
-  // 1. Publication-ready videos
-  for (const render of renders) {
-    addCopy(render.file, `video/${render.lang}_${render.format}.mp4`);
-    if (render.trailer_file) addCopy(render.trailer_file, `video/trailer_${render.lang}_${render.format}.mp4`);
+  // 1. Publication-ready videos (full renders and per-Short renders)
+  for (const { render, short } of allOutputs) {
+    if (short) {
+      addCopy(render.file, `shorts/short_${short.index}/video/${render.lang}_${render.format}.mp4`);
+      if (render.srt_file) addCopy(render.srt_file, `shorts/short_${short.index}/subtitles/${render.lang}.srt`);
+      if (render.vtt_file) addCopy(render.vtt_file, `shorts/short_${short.index}/subtitles/${render.lang}.vtt`);
+    } else {
+      addCopy(render.file, `video/${render.lang}_${render.format}.mp4`);
+      if (render.trailer_file) addCopy(render.trailer_file, `video/trailer_${render.lang}_${render.format}.mp4`);
+    }
+  }
+
+  // 1b. Shorts metadata per language (title, description, hashtags, thumbnail, voice-over text)
+  const shortItems = project.shorts?.items || [];
+  if (shortItems.length) {
+    const manifest = { generated_at: nowIso(), mode: 'shorts', kind: project.shorts.kind || 'vertical-long', max_seconds: 180, shorts: [] };
+    for (const short of shortItems) {
+      const entry = {
+        index: short.index, start: short.start, end: short.end,
+        content_duration: short.content_duration, total_duration: short.total_duration,
+        score: short.score, reasons: short.reasons || [], step_numbers: short.step_numbers || [],
+        title_source: short.title_source, languages: {}
+      };
+      for (const lang of ['nl', 'de', 'en']) {
+        const loc = short.localization?.[lang];
+        const thumb = short.thumbnails?.[lang] || null;
+        if (!loc) continue;
+        const render = (short.renders || []).find((r) => r.lang === lang && r.status === 'READY');
+        const channel = channelSummary(lang);
+        const meta = {
+          channel,
+          lang,
+          title: loc.title,
+          description: loc.description,
+          hashtags: loc.hashtags || [],
+          thumbnail_headline: loc.thumbnail_headline,
+          thumbnail_kicker: loc.thumbnail_kicker,
+          needs_review: Boolean(loc.needs_review),
+          voiceover_text: loc.voiceover_text || '',
+          video: render ? `shorts/short_${short.index}/video/${render.lang}_${render.format}.mp4` : null,
+          duration_seconds: render?.duration ?? short.total_duration,
+          thumbnail: thumb ? `shorts/short_${short.index}/thumbnails/vertical_${lang}.jpg` : null
+        };
+        entry.languages[lang] = { title: meta.title, description: meta.description, needs_review: meta.needs_review, video: meta.video, thumbnail: meta.thumbnail, duration_seconds: meta.duration_seconds };
+        addJson(`shorts/short_${short.index}/${lang}_youtube.json`, meta);
+        if (thumb?.file) addCopy(thumb.file, `shorts/short_${short.index}/thumbnails/vertical_${lang}.jpg`);
+      }
+      manifest.shorts.push(entry);
+    }
+    addJson('shorts/shorts_manifest.json', manifest);
   }
 
   // 2. Thumbnails
-  const variants = project.thumbnails.variants || [];
+  const variants = project.thumbnails?.variants || [];
   for (const v of variants) {
     addCopy(v.file, `thumbnails/${v.variant}_${v.lang}_${v.width}x${v.height}.jpg`);
   }
@@ -115,10 +246,24 @@ export async function exportPublicationPackage(projectId) {
 
   // 3. Subtitles per language
   const languages = [...new Set(renders.map((r) => r.lang))];
+  const fullRenders = renders.filter((r) => !r.short_index);
   for (const lang of languages) {
-    const render = renders.find((r) => r.lang === lang && r.format === 'youtube-16x9') || renders.find((r) => r.lang === lang);
+    const render = fullRenders.find((r) => r.lang === lang && r.format === 'youtube-16x9') || fullRenders.find((r) => r.lang === lang);
     if (render?.srt_file) addCopy(render.srt_file, `subtitles/${lang}.srt`);
     if (render?.vtt_file) addCopy(render.vtt_file, `subtitles/${lang}.vtt`);
+  }
+
+  // 3b. Channel profiles and market-specific affiliate link sets (existing engine only)
+  const channelProfiles = allChannelSummaries().filter((c) => languages.includes(c.language) || !languages.length);
+  addJson('channels/profiles.json', { generated_at: nowIso(), profiles: channelProfiles });
+  for (const channel of channelProfiles) {
+    addJson(`channels/${channel.id}/affiliate_links.json`, {
+      generated_at: nowIso(),
+      channel,
+      market: channel.market,
+      policy: 'Alleen aanbiedingen die in de bestaande STIHLDecoder-engine ACTIVE en markt-eligibel zijn voor deze markt. Two-Gate, marktvoorwaarden en Activation-First blijven ongewijzigd.',
+      links: links.filter((entry) => entry.market === channel.market)
+    });
   }
 
   // 4. YouTube titles, descriptions, hashtags, keywords, chapters, pinned comments
@@ -166,6 +311,8 @@ export async function exportPublicationPackage(projectId) {
     products: project.products,
     languages,
     formats: [...new Set(renders.map((r) => r.format))],
+    channels: channelProfiles,
+    shorts_mode: shortItems.length ? 'shorts' : 'single',
     brand: renderBrandSummary(brand),
     brand_profile: brand,
     terminology: terminologySnapshot(),
@@ -175,9 +322,9 @@ export async function exportPublicationPackage(projectId) {
       encoder: r.encoder, created_at: r.created_at, checks: r.checks, timeline: r.timeline
     })),
     thumbnails: {
-      frame_time: project.thumbnails.frame_time,
-      headlines: project.thumbnails.headlines,
-      kickers: project.thumbnails.kickers,
+      frame_time: project.thumbnails?.frame_time ?? null,
+      headlines: project.thumbnails?.headlines ?? null,
+      kickers: project.thumbnails?.kickers ?? null,
       variants: variants.map((v) => ({ variant: v.variant, lang: v.lang, width: v.width, height: v.height, frame_time: v.frame_time, headline: v.headline }))
     }
   });
@@ -235,7 +382,10 @@ export async function exportPublicationPackage(projectId) {
     `Geëxporteerd: ${nowIso()}`,
     '',
     'Inhoud:',
-    '- video/          Publicatieklare MP4-video\'s per taal en formaat (plus optionele trailer)',
+    '- video/          MP4-video\'s per taal en formaat (plus optionele trailer)',
+    '- shorts/         Zelfstandige Shorts (max. 180 s) per taal met titel, beschrijving, thumbnail en ondertitels',
+    '- channels/       Kanaalprofielen (NL: STIHLDecoder.nl, DE: STIHLDecoder.nl/de/) met marktgerichte affiliatelinks',
+    '- publication_readiness.json  Publicatiestatus en blokkades (bijv. onbetrouwbare vertaling of testrechten)',
     '- thumbnails/     Horizontale (1280×720) en verticale (1080×1920) thumbnails per taal',
     '- subtitles/      SRT- en VTT-ondertitels per taal',
     '- youtube/        Titels, beschrijvingen (NL/DE/EN/gecombineerd), hoofdstukken, hashtags, zoekwoorden, vastgezette reacties',
@@ -245,10 +395,16 @@ export async function exportPublicationPackage(projectId) {
     'Publicatie: upload de video zelf op YouTube, gebruik daarna de knop "Registreren na publicatie" in de Video Studio met de echte publicatiedatum en -tijd. Automatische publicatie op YouTube is niet ingebouwd; goedkeuring blijft handmatig.'
   ].join('\n'));
 
+  const readiness = computePublicationReadiness(project, allOutputs);
+  addJson('publication_readiness.json', readiness);
+
   const manifest = {
     dir: pkgDir,
     created_at: nowIso(),
     file_count: files.length,
+    publication_ready: readiness.publication_ready,
+    publication_status: readiness.status,
+    publication_blockers: readiness.blockers.map((b) => b.code),
     files,
     kit_summary: {
       products: kit.products.length,
@@ -258,6 +414,6 @@ export async function exportPublicationPackage(projectId) {
       video_object_valid: kit.video_object_valid
     }
   };
-  project = updateProject(projectId, (p) => ({ ...p, package: manifest }));
-  return { package: manifest, project };
+  project = updateProject(projectId, (p) => ({ ...p, package: manifest, publication_readiness: readiness }));
+  return { package: manifest, project, publication_readiness: readiness };
 }

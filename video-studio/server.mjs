@@ -132,7 +132,7 @@ async function saveRawUpload(req, targetDir, filename, maxBytes = 8 * 1024 * 102
   const safeName = `upload${path.extname(filename || '').toLowerCase().replace(/[^.a-z0-9]/g, '') || '.bin'}`;
   const target = path.join(targetDir, safeName);
   let total = 0;
-  const nodeStream = Readable.fromWeb ? Readable.fromWeb(req) : req;
+  const nodeStream = req;
   const counter = new TransformCounter((n) => {
     total += n;
     if (total > maxBytes) throw new Error('Upload is te groot (maximaal 8 GB).');

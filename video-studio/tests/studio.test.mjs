@@ -17,7 +17,7 @@ const { translateUnit } = await import('../lib/translate.mjs');
 const { loadSettings } = await import('../lib/settings.mjs');
 const { ALLOWED_FORMATS, formatDuration } = await import('../lib/util.mjs');
 const { terminologySnapshot } = await import('../lib/terminology.mjs');
-const { groupOcrLinesByProximity } = await import('../lib/analysis.mjs');
+const { groupOcrLinesByProximity, ocrBlockIsReliable, whisperTimeoutMs, transcriptCacheMatches } = await import('../lib/analysis.mjs');
 const { stripStepPrefix, buildNarrationSegments, voiceCostPreview } = await import('../lib/voice.mjs');
 
 test('timeline: intro and outro are added to the output duration', () => {
@@ -169,4 +169,142 @@ test('voice: step prefix is stripped and TTS narration is aligned to the edited 
   assert.equal(segments[1].targetStart, 6);
   const cost = voiceCostPreview(project, loadSettings());
   assert.equal(cost.estimated_usd, 0);
+});
+
+test('analysis: OCR noise below ocrMinConfidence is rejected as step or replacement text', () => {
+  assert.equal(ocrBlockIsReliable({ confidence: 35 }, 75), false);
+  assert.equal(ocrBlockIsReliable({ confidence: 75 }, 75), true);
+  assert.equal(ocrBlockIsReliable({ confidence: null }, 75), false);
+  assert.equal(ocrBlockIsReliable({ confidence: 90 }, 0), true);
+});
+
+test('analysis: cached local-whisper transcript is reused by the local transcription setting', () => {
+  const cached = { provider: 'local-whisper', status: 'OK', segments: [] };
+  assert.equal(transcriptCacheMatches(cached, { transcriptionProvider: 'local' }), true);
+  assert.equal(transcriptCacheMatches(cached, { transcriptionProvider: 'local-whisper' }), true);
+  assert.equal(transcriptCacheMatches(cached, { transcriptionProvider: 'openai' }), false);
+  assert.equal(transcriptCacheMatches({ provider: 'openai' }, { transcriptionProvider: 'local' }), false);
+  assert.equal(transcriptCacheMatches(null, { transcriptionProvider: 'local' }), false);
+});
+
+test('analysis: Whisper timeout grows with long audio instead of a fixed 30 minutes', () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'vs-whisper-timeout-'));
+  const shortWav = path.join(dir, 'short.wav');
+  fs.writeFileSync(shortWav, Buffer.alloc(44 + 30 * 32000));
+  assert.equal(whisperTimeoutMs(shortWav), 30 * 60 * 1000);
+  const longWav = path.join(dir, 'long.wav');
+  fs.writeFileSync(longWav, Buffer.alloc(44 + 600 * 32000));
+  assert.ok(whisperTimeoutMs(longWav) >= 600 * 15 * 1000);
+  assert.ok(whisperTimeoutMs(longWav) > 30 * 60 * 1000);
+  fs.rmSync(dir, { recursive: true, force: true });
+});
+
+test('channels: NL and DE profiles have their own site, market, voice language and brand references', async () => {
+  const { getChannelProfile, channelBrand, allChannelSummaries } = await import('../lib/channels.mjs');
+  const nl = getChannelProfile('nl');
+  const de = getChannelProfile('de');
+  assert.equal(nl.site_url, 'https://www.stihldecoder.nl');
+  assert.equal(nl.market, 'NL');
+  assert.equal(nl.voice_lang, 'nl');
+  assert.equal(de.site_url, 'https://www.stihldecoder.nl/de/');
+  assert.equal(de.site_label, 'STIHLDecoder.nl/de/');
+  assert.equal(de.market, 'DE');
+  assert.equal(de.voice_lang, 'de');
+  const baseBrand = loadBrandProfile();
+  const deBrand = channelBrand('de', baseBrand);
+  assert.equal(deBrand.site_label, 'STIHLDecoder.nl/de/');
+  assert.equal(deBrand.info_bar.text, 'STIHLDecoder.nl/de/');
+  assert.equal(baseBrand.site_label, 'STIHLDecoder.nl', 'the shared brand profile must not be mutated');
+  assert.deepEqual(allChannelSummaries().map((c) => c.id), ['nl', 'de', 'en']);
+});
+
+test('shorts: mergeShortPlans keeps renders, translations and thumbnails of unchanged windows', async () => {
+  const { mergeShortPlans } = await import('../lib/shorts.mjs');
+  const plans = [{ index: 1, start: 10, end: 90, score: 4 }, { index: 2, start: 100, end: 200, score: 3 }];
+  const existing = [
+    { index: 1, start: 10, end: 90, renders: [{ lang: 'nl', status: 'READY' }], translations: { nl: { steps: [] } }, thumbnails: { nl: { file: 'a.jpg' } } },
+    { index: 2, start: 100, end: 210, renders: [{ lang: 'nl', status: 'READY' }] }
+  ];
+  const merged = mergeShortPlans(plans, existing);
+  assert.deepEqual(merged[0].renders, existing[0].renders);
+  assert.deepEqual(merged[0].localization, undefined);
+  assert.deepEqual(merged[0].translations, existing[0].translations);
+  assert.deepEqual(merged[0].thumbnails, existing[0].thumbnails);
+  // A changed window (different end) must not reuse the old render.
+  assert.equal(merged[1].renders, undefined);
+  assert.equal(merged[1].score, 3);
+});
+
+test('timings: a successful retry clears the error of an earlier failed phase', async () => {
+  const { createPhaseTracker } = await import('../lib/timings.mjs');
+  const tracker = createPhaseTracker({});
+  tracker.start('package');
+  tracker.fail('package', new Error('oude fout'));
+  assert.equal(tracker.snapshot().package.status, 'error');
+  tracker.start('package');
+  assert.equal(tracker.snapshot().package.error, undefined);
+  tracker.finish('package', { detail: { files: 1 } });
+  assert.equal(tracker.snapshot().package.status, 'done');
+  assert.equal(tracker.snapshot().package.error, undefined);
+});
+
+test('render: short timeline stays within 180 seconds and maps source times into the intro/content/outro timeline', async () => {
+  const { buildShortTimeline } = await import('../lib/render.mjs');
+  const brand = loadBrandProfile();
+  const intro = Number(brand.intro.seconds);
+  const tl = buildShortTimeline({ start: 100, end: 250 }, brand);
+  assert.equal(tl.contentDuration, 150);
+  assert.ok(tl.totalDuration <= 180);
+  assert.equal(tl.mapSourceToOutput(100), intro);
+  assert.equal(tl.mapSourceToOutput(250), intro + 150);
+  assert.equal(tl.mapSourceToOutput(80), intro);
+  assert.equal(tl.mapSourceToOutput(400), intro + 150);
+});
+
+test('package: publication-ready is blocked by unreliable translation, test rights or an unverified provider', async () => {
+  const { computePublicationReadiness } = await import('../lib/package.mjs');
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'vs-readiness-'));
+  const file = path.join(dir, 'video.mp4');
+  fs.writeFileSync(file, 'x');
+  const base = {
+    rights: { confirmed: true, basis: 'own-work', notes: 'eigen werk' },
+    options: { languages: ['nl', 'de'] },
+    analysis: { language_detected: 'en' },
+    translations: {
+      nl: { provider: 'local-ai', quality: { reliable: true, unreliable: 0, total: 10, issues: [] } },
+      de: { provider: 'local-ai', quality: { reliable: true, unreliable: 0, total: 10, issues: [] } }
+    },
+    renders: [{ key: 'nl-shorts-9x16', status: 'READY', file, lang: 'nl', format: 'shorts-9x16' }]
+  };
+  assert.equal(computePublicationReadiness(base).publication_ready, true);
+  const unreliable = structuredClone(base);
+  unreliable.translations.de.quality = { reliable: false, unreliable: 2, total: 10, issues: [{ type: 'SOURCE_LANGUAGE_LEFTOVER' }] };
+  const r2 = computePublicationReadiness(unreliable);
+  assert.equal(r2.publication_ready, false);
+  assert.ok(r2.blockers.some((b) => b.code === 'TRANSLATION_UNRELIABLE'));
+  const testRights = structuredClone(base);
+  testRights.rights = { confirmed: true, basis: 'test', notes: 'Niet voor publicatie' };
+  const r3 = computePublicationReadiness(testRights);
+  assert.equal(r3.publication_ready, false);
+  assert.ok(r3.blockers.some((b) => b.code === 'RIGHTS_NOT_CLEARED_FOR_PUBLICATION'));
+  const glossary = structuredClone(base);
+  glossary.translations.nl = { provider: 'glossary', uncertain: [] };
+  const r4 = computePublicationReadiness(glossary);
+  assert.equal(r4.publication_ready, false);
+  assert.ok(r4.blockers.some((b) => b.code === 'TRANSLATION_UNVERIFIED'));
+  const noRenders = structuredClone(base);
+  noRenders.renders = [];
+  const r5 = computePublicationReadiness(noRenders);
+  assert.equal(r5.publication_ready, false);
+  assert.ok(r5.blockers.some((b) => b.code === 'NO_READY_RENDERS'));
+  fs.rmSync(dir, { recursive: true, force: true });
+});
+
+test('render: FFmpeg 8 reads the filter graph from a file without the removed -filter_complex_script option', async () => {
+  const { filterGraphArgVariants } = await import('../lib/render.mjs');
+  const v8 = filterGraphArgVariants({ ffmpeg_version: 'ffmpeg version 2026-09-14-git-6efe500d2e-full_build-www.gyan.dev' }, 'filter.txt', 'graph');
+  assert.deepEqual(v8[0], ['-/filter_complex', 'filter.txt']);
+  assert.deepEqual(v8[1], ['-filter_complex_script', 'filter.txt']);
+  const v6 = filterGraphArgVariants({ ffmpeg_version: 'ffmpeg version 6.1.1-full_build' }, 'filter.txt', 'graph');
+  assert.deepEqual(v6[0], ['-filter_complex_script', 'filter.txt']);
 });
