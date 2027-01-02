@@ -217,6 +217,7 @@ export const currentProductionSuites = [
   'tests/ux2_conversion_catalog.test.js',
   'tests/ux2_bol_placements.test.js',
   'tests/ux2a_compact_commerce.test.js',
+  'tests/ui_marketplace_buttons.test.js',
   'tests/ux2c_customer_first_layout.test.js',
   'tests/ux3_exploded_parts_catalog.test.js',
   'tests/wave8m_sitemap_seo_analytics.test.js',

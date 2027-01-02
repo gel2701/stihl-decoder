@@ -115,13 +115,15 @@ test('UX-2.2 marketplace buttons keep all three partners recognisable and unifor
     assert.ok(html.includes(`data-provider-chip="${provider}"`), `missing compact provider chip: ${provider}`);
     assert.ok(html.includes(`data-compact-partner-group="${provider}"`), `missing partner group: ${provider}`);
   }
-  assert.ok(html.includes('Amazon.nl') && html.includes('eBay.nl'));
+  assert.ok(html.includes('Amazon.nl') && html.includes('data-marketplace="ebay.nl"'));
   assert.ok(html.includes('Koop bij Bol'));
   assert.ok(!html.includes('Bekijk onderdeel op eBay'));
-  // One default orange summary; inside the opened panel each partner has one orange primary.
+  // One default summary control; every marketplace uses the central house-style button.
   const visible = html.split('data-compact-buy-panel="true"')[0];
-  assert.equal((visible.match(/bg-orange-600/g) || []).length, 1, 'Only the compact summary is orange by default');
-  assert.equal((html.match(/bg-orange-600/g) || []).length, 4, 'Summary plus one primary per partner');
+  assert.equal((visible.match(/mp-summary-btn/g) || []).length, 1, 'Only the compact summary is visible by default');
+  assert.equal((html.match(/mp-summary-btn/g) || []).length, 1, 'Exactly one summary control');
+  assert.equal((html.match(/\bmp-btn\b/g) || []).length, 3, 'One central marketplace button per partner');
+  assert.ok(!html.includes('bg-orange-600'), 'Old per-partner orange styling is gone');
   assert.ok((html.match(/min-h-\[44px\]/g) || []).length >= 4);
   assert.ok(!/<details[^>]*\bopen\b/i.test(html), 'Offer panel starts collapsed');
 });

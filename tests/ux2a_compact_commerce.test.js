@@ -115,8 +115,8 @@ test('UX-2A.1 one suitable direct offer shows the immediate partner CTA in NL an
   assert.ok(nl.includes('tag=srihldecoder2-21'), 'Amazon.nl tag stays untouched');
   assert.ok(nl.includes('min-h-[44px]'), 'Tap target is at least 44px');
   assert.ok(nl.includes('w-full sm:w-auto'), 'Primary action is full-width on mobile');
-  assert.match(nl, /data-compact-mode="single"[\s\S]*bg-orange-600/, 'The single primary action is orange');
-  assert.equal((nl.match(/bg-orange-600/g) || []).length, 1);
+  assert.match(nl, /<a [^>]*data-provider="amazon"[^>]*class="[^"]*\bmp-btn\b[^"]*"/, 'The single primary action uses the central marketplace button');
+  assert.ok(!nl.includes('bg-orange-600'), 'Marketplace buttons no longer use the old STIHL-orange styling');
 
   for (const [provider, expected] of [['ebay', 'Koop bij eBay'], ['bol', 'Koop bij Bol']]) {
     const html = renderCompactBuyOptionsHtml({
@@ -171,9 +171,11 @@ test('UX-2A.2 multiple offers collapse into one summary, partner groups and coll
   assert.equal((html.match(/data-compact-buy-summary="true"/g) || []).length, 1, 'One default primary summary');
 
   const visible = html.split('data-compact-buy-panel="true"')[0];
-  assert.equal((visible.match(/bg-orange-600/g) || []).length, 1, 'Only the summary is orange while closed');
+  assert.equal((visible.match(/mp-summary-btn/g) || []).length, 1, 'Only the multi-marketplace summary is visible while closed');
   assert.ok(!visible.includes('B0AMZOEM01'), 'Offers are not rendered above the fold when collapsed');
-  assert.equal((html.match(/bg-orange-600/g) || []).length, 4, 'Summary plus one primary per partner');
+  assert.equal((html.match(/mp-summary-btn/g) || []).length, 1, 'Exactly one multi-marketplace summary control');
+  assert.equal((html.match(/\bmp-btn\b/g) || []).length, 4, 'One central marketplace button per distinct offer');
+  assert.ok(!html.includes('bg-orange-600'), 'Old per-partner orange styling is gone');
 
   // Every distinct offer stays in the DOM with its original destination and tags.
   for (const token of ['B0AMZLOW01', 'B0AMZOEM01', '123456789012', '9300000172424720']) {
@@ -228,6 +230,7 @@ test('UX-2A.3 search-only fallbacks stay visible, grey and never look like direc
 
   assert.ok(!html.includes('<details'), 'Search-only part stays directly visible');
   assert.ok(!html.includes('bg-orange-600'), 'Search fallbacks never use primary orange');
+  assert.equal((html.match(/\bmp-btn\b/g) || []).length, 2, 'Search fallbacks also use the central marketplace button');
   assert.ok(html.includes('data-compact-mode="search"'));
   assert.ok(html.includes('Zoek onderdeel op Amazon'));
   assert.ok(html.includes('Zoek onderdeel op eBay'));

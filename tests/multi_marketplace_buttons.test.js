@@ -578,7 +578,9 @@ test('17. UI-hiërarchie: compacte koopknop, aanbiedingen per partner gegroepeer
     direct_offers: [{ provider: 'amazon', marketplace: 'amazon.nl', display_marketplace: 'Amazon.nl', url: mkAmzUrl('B00NL12345'), is_direct: true }],
     search_offers: []
   }, { partNumber: '00006421223' });
-  assert.ok(oneDirect.includes('bg-orange-600'));
+  assert.ok(oneDirect.includes('mp-btn'), 'Single direct offer uses the central marketplace button');
+  assert.ok(oneDirect.includes('data-provider="amazon"'));
+  assert.ok(!oneDirect.includes('bg-orange-600'), 'Old STIHL-orange buy button styling is gone');
   assert.ok(oneDirect.includes('Koop bij Amazon'), 'Single direct offer shows the immediate partner CTA');
   assert.ok(!oneDirect.includes('<details'), 'Single direct offer must not render a collapsible <details> block');
 

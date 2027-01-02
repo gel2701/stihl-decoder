@@ -106,16 +106,44 @@ function getPartnerLabel(provider) {
   return provider ? provider.charAt(0).toUpperCase() + provider.slice(1) : 'Amazon';
 }
 
+/**
+ * Resolves the marketplace house style from the existing provider/marketplace
+ * identification (Amazon, Bol.com or eBay).
+ * @param {Object|string} offer
+ * @returns {'amazon'|'bol'|'ebay'|string}
+ */
+export function marketplaceKeyFor(offer = {}) {
+  const source = typeof offer === 'string' ? { provider: offer } : (offer || {});
+  const provider = String(source.provider || '').toLowerCase();
+  const marketplace = String(source.marketplace || '').toLowerCase();
+  if (provider.includes('ebay') || marketplace.startsWith('ebay')) return 'ebay';
+  if (provider.includes('bol') || marketplace.startsWith('bol')) return 'bol';
+  if (provider.includes('amazon') || marketplace.startsWith('amazon')) return 'amazon';
+  return provider || 'amazon';
+}
+
+/**
+ * Renders the visible marketplace label. For eBay the brand name gets the
+ * four house colours on its letters (red, blue, yellow, green); all other
+ * marketplaces keep their plain accessible label.
+ * @param {string} label
+ * @param {Object|string} offer
+ * @returns {string}
+ */
+export function renderMarketplaceLabelHtml(label, offer = {}) {
+  const escaped = escapeAttr(label);
+  if (marketplaceKeyFor(offer) !== 'ebay') return escaped;
+  return escaped.replace(/eBay/gi, '<span class="mp-ebay-name"><span class="mp-ebay-e">e</span><span class="mp-ebay-b">B</span><span class="mp-ebay-a">a</span><span class="mp-ebay-y">y</span></span>');
+}
+
 function renderProviderChip(provider, { labelOnly = false } = {}) {
   const key = getProviderKey({ provider });
   const label = getPartnerLabel(key);
-  const accent = key === 'ebay'
-    ? 'border-emerald-700/50'
-    : (key === 'bol' ? 'border-blue-700/50' : 'border-sky-700/50');
+  const labelHtml = renderMarketplaceLabelHtml(label, { provider: key });
   if (labelOnly) {
-    return `<span class="inline-flex items-center rounded-lg border ${accent} bg-gray-950/80 px-2 py-1 text-2xs font-bold text-gray-100" data-partner-group-label="${escapeAttr(key)}">${escapeAttr(label)}</span>`;
+    return `<span class="mp-chip inline-flex items-center px-2 py-1 text-2xs font-bold" data-partner-group-label="${escapeAttr(key)}">${labelHtml}</span>`;
   }
-  return `<span class="inline-flex items-center rounded border ${accent} bg-gray-900 px-1.5 py-0.5 text-3xs font-semibold text-gray-200 whitespace-nowrap" data-provider-chip="${escapeAttr(key)}">${escapeAttr(label)}</span>`;
+  return `<span class="mp-chip inline-flex items-center px-1.5 py-0.5 text-3xs font-semibold" data-provider-chip="${escapeAttr(key)}">${labelHtml}</span>`;
 }
 
 /**
@@ -152,7 +180,7 @@ function renderSingleButton(offer, ctx, tier = 'primary', offerPosition = 1) {
   const productLabel = isDirect ? productLabelMetaForOffer(offer, locale) : null;
   const displayMarketplace = getMarketplaceDisplayName(marketplace) || marketplace;
   const marketplaceBadge = displayMarketplace && !String(label).toLowerCase().includes(displayMarketplace.toLowerCase())
-    ? `<span class="opacity-80 text-3xs font-mono" data-cta-marketplace="${escapeAttr(marketplace)}">${escapeAttr(displayMarketplace)}</span>`
+    ? `<span class="opacity-80 text-3xs font-mono" data-cta-marketplace="${escapeAttr(marketplace)}">${renderMarketplaceLabelHtml(displayMarketplace, { provider, marketplace })}</span>`
     : '';
   const attributedUrl = withAffiliateAttribution(offer.url, {
     provider,
@@ -226,26 +254,13 @@ function renderSingleButton(offer, ctx, tier = 'primary', offerPosition = 1) {
       ? (tier === 'primary' ? `px-3 py-2 text-xs min-h-[44px]` : 'px-2.5 py-1.5 text-2xs min-h-[44px]')
       : (tier === 'primary' ? `px-3.5 py-2 text-xs min-h-[44px]` : 'px-2.5 py-1.5 text-2xs min-h-[44px]'));
 
-  let colorClass;
-  if (isDirect && tier === 'primary') {
-    colorClass = 'bg-orange-600 hover:bg-orange-500 text-white border border-orange-500/80';
-  } else if (isDirect) {
-    colorClass = 'bg-gray-900 hover:bg-gray-800 text-gray-100 border border-gray-700';
-  } else if (tier === 'search-primary') {
-    colorClass = 'bg-gray-900 hover:bg-gray-800 text-gray-200 border border-gray-700';
-  } else if (tier === 'alternative') {
-    colorClass = 'bg-gray-900/80 hover:bg-gray-800 text-gray-200 border border-gray-700';
-  } else {
-    colorClass = 'bg-gray-950 hover:bg-gray-800/80 text-gray-400 hover:text-gray-200 border border-gray-800';
-  }
-
   const icon = isDirect ? '🛒' : '🔍';
   const offerVariant = ctx.offerVariant ? String(ctx.offerVariant).trim() : '';
   const variantBadge = offerVariant
     ? `<span class="text-3xs font-normal opacity-80" data-offer-variant="true">· ${escapeAttr(offerVariant)}</span>`
     : '';
 
-  const anchorHtml = `<a href="${escapeAttr(attributedUrl)}" target="_blank" rel="sponsored nofollow noopener" data-part-number="${escapeAttr(partNumber)}" data-provider="${escapeAttr(provider)}" data-marketplace="${escapeAttr(marketplace)}" data-offer-type="${escapeAttr(offerType)}" data-offer-position="${posNum}" data-offer-id="${escapeAttr(offerId)}" data-placement="${escapeAttr(placement)}" data-product-class="${escapeAttr(productClass || '')}"${pageType ? ` data-page-type="${escapeAttr(pageType)}"` : ''}${modelContext ? ` data-model="${escapeAttr(modelContext)}"` : ''} class="${widthClass}${sizeClass} ${colorClass} rounded-lg font-semibold transition inline-flex items-center justify-center gap-1.5 whitespace-nowrap focus:outline-none focus:ring-2 focus:ring-orange-500/70" onclick="${escapeAttr(onclickAttr)}" title="${escapeAttr(title)}"><span>${icon} ${escapeAttr(label)}</span>${variantBadge}${marketplaceBadge}<span class="opacity-65 text-3xs" aria-hidden="true">↗</span></a>`;
+  const anchorHtml = `<a href="${escapeAttr(attributedUrl)}" target="_blank" rel="sponsored nofollow noopener" data-part-number="${escapeAttr(partNumber)}" data-provider="${escapeAttr(provider)}" data-marketplace="${escapeAttr(marketplace)}" data-offer-type="${escapeAttr(offerType)}" data-offer-position="${posNum}" data-offer-id="${escapeAttr(offerId)}" data-placement="${escapeAttr(placement)}" data-product-class="${escapeAttr(productClass || '')}"${pageType ? ` data-page-type="${escapeAttr(pageType)}"` : ''}${modelContext ? ` data-model="${escapeAttr(modelContext)}"` : ''} class="${widthClass}${sizeClass} mp-btn font-semibold" onclick="${escapeAttr(onclickAttr)}" title="${escapeAttr(title)}" aria-label="${escapeAttr(title)}"><span>${icon} ${renderMarketplaceLabelHtml(label, { provider, marketplace })}</span>${variantBadge}${marketplaceBadge}<span class="opacity-65 text-3xs" aria-hidden="true">↗</span></a>`;
 
   if (!productLabel) return anchorHtml;
   return `<span class="inline-flex flex-col items-start gap-0.5 w-full sm:w-auto" data-offer-wrap="true"><span class="inline-flex items-center px-1.5 py-0.5 rounded border text-3xs font-bold whitespace-nowrap ${productLabel.cssClass}" data-product-label="${escapeAttr(productLabel.label)}" data-product-label-code="${escapeAttr(productLabel.code)}">${escapeAttr(productLabel.label)}</span>${anchorHtml}</span>`;
@@ -484,7 +499,7 @@ export function renderCompactBuyOptionsHtml(multiOffer, ctx = {}) {
     }).join('');
 
     const searchDetails = renderSearchDetails(rankedSearch, directOffers.length + 1);
-    return `<div${rootIdAttr} class="flex w-full flex-col ${alignClass} gap-1.5" data-multi-marketplace-buttons="true" data-compact-buy-options="true" data-compact-mode="multi" data-compact-offer-count="${rankedDirect.length}"><details class="w-full" data-compact-buy-details="true"><summary class="cursor-pointer select-none list-none flex w-full flex-wrap items-center gap-1.5 min-h-[44px] rounded-lg focus:outline-none focus:ring-2 focus:ring-orange-500/70" data-compact-buy-summary="true" aria-label="${escapeAttr(summaryLabel)} — ${escapeAttr(localeText.providers)}: ${escapeAttr(partnerGroups.map((group) => getPartnerLabel(group.provider)).join(', '))}"><span class="inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-lg bg-orange-600 hover:bg-orange-500 text-white border border-orange-500/80 px-3 py-2 text-xs font-semibold whitespace-nowrap">🛒 ${escapeAttr(summaryLabel)}</span><span class="inline-flex flex-wrap items-center gap-1" data-compact-provider-chips="true" aria-label="${escapeAttr(localeText.providers)}">${providerChips}</span><span class="text-2xs text-gray-400" aria-hidden="true">▾</span></summary><div class="mt-1.5 w-full rounded-lg border border-gray-800 bg-gray-950/80 p-2 space-y-2" data-compact-buy-panel="true"><div class="space-y-2" data-offer-group="direct">${partnerGroupsHtml}</div>${searchDetails}</div></details></div>`;
+    return `<div${rootIdAttr} class="flex w-full flex-col ${alignClass} gap-1.5" data-multi-marketplace-buttons="true" data-compact-buy-options="true" data-compact-mode="multi" data-compact-offer-count="${rankedDirect.length}"><details class="w-full" data-compact-buy-details="true"><summary class="cursor-pointer select-none list-none flex w-full flex-wrap items-center gap-1.5 min-h-[44px] rounded-lg focus:outline-none focus:ring-2 focus:ring-orange-500/70" data-compact-buy-summary="true" aria-label="${escapeAttr(summaryLabel)} — ${escapeAttr(localeText.providers)}: ${escapeAttr(partnerGroups.map((group) => getPartnerLabel(group.provider)).join(', '))}"><span class="mp-summary-btn inline-flex items-center justify-center gap-1.5 px-3 py-2 text-xs font-semibold">🛒 ${escapeAttr(summaryLabel)}</span><span class="inline-flex flex-wrap items-center gap-1" data-compact-provider-chips="true" aria-label="${escapeAttr(localeText.providers)}">${providerChips}</span><span class="text-2xs text-gray-400" aria-hidden="true">▾</span></summary><div class="mt-1.5 w-full rounded-lg border border-gray-800 bg-gray-950/80 p-2 space-y-2" data-compact-buy-panel="true"><div class="space-y-2" data-offer-group="direct">${partnerGroupsHtml}</div>${searchDetails}</div></details></div>`;
   }
 
   // Search-only fallback: these are not buy offers. Keep the search nature

@@ -1712,13 +1712,24 @@ ${topHeaderMarkup}
       a.target = '_blank';
       a.rel = 'sponsored noopener noreferrer';
       const isAmz = String(offer.provider || '').toLowerCase().includes('amazon') || String(offer.marketplace || '').includes('amazon');
-      a.className = isAmz
-        ? 'inline-flex items-center gap-1 px-2 py-1 rounded bg-orange-600/20 hover:bg-orange-600 text-orange-300 hover:text-white border border-orange-500/40 text-3xs font-bold transition no-underline'
-        : 'inline-flex items-center gap-1 px-2 py-1 rounded bg-blue-600/20 hover:bg-blue-600 text-blue-300 hover:text-white border border-blue-500/40 text-3xs font-bold transition no-underline';
+      a.className = 'mp-btn min-h-[44px] px-2.5 py-1.5 text-2xs font-bold no-underline';
       const mp = offer.marketplace || (isAmz ? (IS_GERMAN_LOCALE ? 'amazon.de' : 'amazon.nl') : (IS_GERMAN_LOCALE ? 'ebay.de' : 'ebay.nl'));
-      a.textContent = (isAmz ? 'Amazon' : 'eBay') + ' (' + mp + ') ↗';
+      const providerKey = isAmz ? 'amazon' : 'ebay';
+      const providerName = isAmz ? 'Amazon' : 'eBay';
+      const labelSpan = document.createElement('span');
+      setMarketplaceButtonLabel(labelSpan, providerName, providerKey, mp);
+      const suffixSpan = document.createElement('span');
+      suffixSpan.textContent = ' (' + mp + ')';
+      const arrowSpan = document.createElement('span');
+      arrowSpan.setAttribute('aria-hidden', 'true');
+      arrowSpan.textContent = '↗';
+      a.appendChild(labelSpan);
+      a.appendChild(suffixSpan);
+      a.appendChild(arrowSpan);
+      a.setAttribute('aria-label', providerName + ' (' + mp + ')');
+      a.title = providerName + ' (' + mp + ')';
       a.dataset.marketplace = mp;
-      a.dataset.provider = isAmz ? 'amazon' : 'ebay';
+      a.dataset.provider = providerKey;
       a.dataset.offerId = offer.asin || offer.item_id || offer.listing_id || offer.offer_id || '';
       a.dataset.placement = 'primary';
       a.dataset.pageType = 'repair';
@@ -1837,6 +1848,28 @@ ${topHeaderMarkup}
       return GARAGE_TXT.statusNoPlan;
     }
 
+    function setMarketplaceButtonLabel(el, label, provider, marketplace) {
+      const providerKey = String(provider || '').toLowerCase();
+      const marketplaceKey = String(marketplace || '').toLowerCase();
+      const isEbay = providerKey.indexOf('ebay') !== -1 || marketplaceKey.indexOf('ebay') === 0;
+      const match = isEbay ? /eBay/i.exec(label) : null;
+      if (!match) {
+        el.textContent = label;
+        return;
+      }
+      el.textContent = label.slice(0, match.index);
+      const name = document.createElement('span');
+      name.className = 'mp-ebay-name';
+      ['e', 'B', 'a', 'y'].forEach((letter) => {
+        const letterEl = document.createElement('span');
+        letterEl.className = 'mp-ebay-' + letter.toLowerCase();
+        letterEl.textContent = letter;
+        name.appendChild(letterEl);
+      });
+      el.appendChild(name);
+      el.appendChild(document.createTextNode(label.slice(match.index + match[0].length)));
+    }
+
     function appendGarageOfferButton(parent, offer, part, dossier, idx) {
       if (!offer || !offer.url || !isGarageOfferForActiveMarket(offer)) return;
       const providerRaw = String(offer.provider || '').toLowerCase();
@@ -1855,12 +1888,18 @@ ${topHeaderMarkup}
       link.href = offer.url;
       link.target = '_blank';
       link.rel = 'sponsored nofollow noopener';
-      link.className = idx === 0
-        ? 'inline-flex min-h-[44px] items-center gap-1 px-3 py-2 rounded-lg bg-orange-600 hover:bg-orange-500 text-white border border-orange-500/80 text-2xs font-semibold transition no-underline'
-        : 'inline-flex min-h-[44px] items-center gap-1 px-2.5 py-1.5 rounded-lg bg-gray-900 hover:bg-gray-800 text-gray-100 border border-gray-700 text-2xs font-semibold transition no-underline';
+      link.className = 'mp-btn min-h-[44px] px-3 py-2 text-2xs font-semibold no-underline';
       const partnerName = provider === 'bol' ? 'Bol' : providerLabel;
       const cta = GARAGE_TXT.buyOn + ' ' + partnerName;
-      link.textContent = cta + ' ↗';
+      const labelSpan = document.createElement('span');
+      setMarketplaceButtonLabel(labelSpan, cta, provider, marketplace);
+      const arrowSpan = document.createElement('span');
+      arrowSpan.setAttribute('aria-hidden', 'true');
+      arrowSpan.textContent = '↗';
+      link.appendChild(labelSpan);
+      link.appendChild(arrowSpan);
+      link.setAttribute('aria-label', cta);
+      link.title = cta;
       link.dataset.garageOffer = 'true';
       link.dataset.partNumber = partNumber;
       link.dataset.provider = provider;
@@ -3762,10 +3801,16 @@ ${!isGermanLocale ? `        if (!IS_GERMAN_LOCALE) {
         link.href = offer.url;
         link.target = '_blank';
         link.rel = 'sponsored nofollow noopener';
-        link.className = idx === 0
-          ? 'px-2.5 py-1.5 rounded-lg bg-orange-600 hover:bg-orange-500 border border-orange-500/80 text-white text-2xs font-semibold min-h-[44px] inline-flex items-center gap-1 transition'
-          : 'px-2.5 py-1.5 rounded-lg bg-gray-900 hover:bg-gray-800 border border-gray-700 text-gray-100 text-2xs font-semibold min-h-[44px] inline-flex items-center gap-1 transition';
-        link.textContent = ctaText + ' ↗';
+        link.className = 'mp-btn min-h-[44px] px-2.5 py-1.5 text-2xs font-semibold no-underline';
+        const labelSpan = document.createElement('span');
+        setMarketplaceButtonLabel(labelSpan, ctaText, provider, marketplace);
+        const arrowSpan = document.createElement('span');
+        arrowSpan.setAttribute('aria-hidden', 'true');
+        arrowSpan.textContent = '↗';
+        link.appendChild(labelSpan);
+        link.appendChild(arrowSpan);
+        link.setAttribute('aria-label', ctaText);
+        link.title = ctaText;
         link.dataset.partNumber = kit.part_number || kit.part_number_display || '';
         link.dataset.provider = provider;
         link.dataset.marketplace = marketplace;
