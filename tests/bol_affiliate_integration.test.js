@@ -251,6 +251,56 @@ test('BolOfferStore preserves existing ACTIVE offers and supports UNAVAILABLE st
   fs.rmSync(tmpDir, { recursive: true, force: true });
 });
 
+test('Render seed replaces only the superseded stale Bol delivery check and preserves the cache', () => {
+  const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'bol-refresh-'));
+  const storePath = path.join(tmpDir, 'affiliate', 'bol_offers.json');
+  const env = { ...process.env };
+  const stale = {
+    part_number: '00004001306', bol_product_id: '9300000394764186',
+    status: 'NEEDS_EVIDENCE', product_match_status: 'VERIFIED',
+    checked_at: '2027-01-01T01:58:00.000Z', shipping_evidence_stale: true,
+    delivery_promise_date: '2026-12-11',
+    missing_evidence: ['STALE_BOL_DELIVERY_PROMISE_DATE:2026-12-11'],
+    rejection_reasons: []
+  };
+  try {
+    delete process.env.AFFILIATE_DATA_DIR;
+    delete process.env.BOL_OFFER_STORE_PATH;
+    process.env.RENDER_DISK_PATH = tmpDir;
+    const loadWith = row => {
+      saveBolOfferStore({ ...createEmptyBolOfferStore(), offers: [row] }, storePath);
+      return loadBolOfferStore();
+    };
+    const refreshed = loadWith(stale);
+    const matches = refreshed.offers.filter(o => o.bol_product_id === stale.bol_product_id);
+    assert.equal(matches.length, 1);
+    assert.equal(matches[0].status, 'ACTIVE');
+    assert.equal(matches[0].ships_to_nl, true);
+    assert.strictEqual(loadBolOfferStore(), refreshed);
+    process.env.BOL_OFFER_STORE_PATH = storePath;
+    assert.deepEqual(loadBolOfferStore().offers, [stale]);
+    delete process.env.BOL_OFFER_STORE_PATH;
+    assert.deepEqual(JSON.parse(fs.readFileSync(storePath, 'utf8')).offers, [stale]);
+    for (const change of [
+      { checked_at: '2027-01-03T00:00:00.000Z' },
+      { status: 'ACTIVE', title: 'Preserved' },
+      { status: 'UNAVAILABLE' },
+      { status: 'REJECTED' },
+      { missing_evidence: [...stale.missing_evidence, 'CHECK_VARIANT'] },
+      { part_number: '07811201109', bol_product_id: '9300000172424720' }
+    ]) {
+      const row = { ...stale, ...change };
+      assert.deepEqual(loadWith(row).offers[0], row);
+    }
+  } finally {
+    for (const key of ['AFFILIATE_DATA_DIR', 'BOL_OFFER_STORE_PATH', 'RENDER_DISK_PATH']) {
+      if (env[key] === undefined) delete process.env[key];
+      else process.env[key] = env[key];
+    }
+    fs.rmSync(tmpDir, { recursive: true, force: true });
+  }
+});
+
 test('Recent observed_at never validates expired delivery promise dates as fresh NL verification', () => {
   const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'bol-stale-test-'));
   const storePath = path.join(tmpDir, 'bol_offers.json');
