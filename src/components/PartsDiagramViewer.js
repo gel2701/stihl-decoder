@@ -235,9 +235,9 @@ function renderSourceRefsBlock({ copy, sourceRefs = [], primarySourceRef = null,
     : copy.matchGroup;
   const groupLinks = primary && !licensedDrawing && Array.isArray(primary.source_groups) && primary.source_groups.length > 0
     ? `<details class="rounded-lg bg-gray-950 border border-gray-800 px-3 py-2" data-diagram-source-groups="true">
-        <summary class="cursor-pointer min-h-[32px] text-2xs font-semibold text-gray-300">${escapeHtml(copy.sourceGroupsTitle(primary.source_group_count || primary.source_groups.length))}</summary>
+        <summary class="cursor-pointer min-h-[44px] text-2xs font-semibold text-gray-300">${escapeHtml(copy.sourceGroupsTitle(primary.source_group_count || primary.source_groups.length))}</summary>
         <ul class="mt-1.5 space-y-1">
-          ${primary.source_groups.map((group) => `<li><a href="${escapeHtml(group.url)}" target="_blank" rel="noopener noreferrer nofollow" class="inline-flex min-h-[36px] items-center text-2xs text-orange-300 hover:underline" data-diagram-source-group-link="true">${escapeHtml(group.label)}</a></li>`).join('')}
+          ${primary.source_groups.map((group) => `<li><a href="${escapeHtml(group.url)}" target="_blank" rel="noopener noreferrer nofollow" class="inline-flex min-h-[44px] items-center text-2xs text-orange-300 hover:underline" data-diagram-source-group-link="true">${escapeHtml(group.label)}</a></li>`).join('')}
         </ul>
       </details>`
     : '';
@@ -251,9 +251,9 @@ function renderSourceRefsBlock({ copy, sourceRefs = [], primarySourceRef = null,
       <p class="text-2xs text-gray-400 leading-relaxed" data-diagram-source-note="true">${escapeHtml(copy.sourceNote(primary.source_name, primary.label, primary.verified_at))}</p>` : ''}
       ${groupLinks}
       ${refs.length > 1 ? `<details class="rounded-lg bg-gray-950 border border-gray-800 px-3 py-2" data-diagram-source-list="true">
-        <summary class="cursor-pointer min-h-[32px] text-2xs font-semibold text-gray-300">${escapeHtml(copy.sourceListTitle(refs.length))}</summary>
+        <summary class="cursor-pointer min-h-[44px] text-2xs font-semibold text-gray-300">${escapeHtml(copy.sourceListTitle(refs.length))}</summary>
         <ul class="mt-1.5 space-y-1">
-          ${refs.map((ref) => `<li><a href="${escapeHtml(ref.url)}" target="_blank" rel="noopener noreferrer nofollow" data-diagram-source-alternative="true" data-source-id="${escapeHtml(ref.source_id)}" class="inline-flex min-h-[36px] items-center gap-1.5 text-2xs text-gray-300 hover:text-orange-300 hover:underline"><span class="font-semibold">${escapeHtml(ref.label)}</span><span class="text-gray-500">· ${escapeHtml(ref.source_name)} · ${escapeHtml(matchText(ref))}</span></a></li>`).join('')}
+          ${refs.map((ref) => `<li><a href="${escapeHtml(ref.url)}" target="_blank" rel="noopener noreferrer nofollow" data-diagram-source-alternative="true" data-source-id="${escapeHtml(ref.source_id)}" class="inline-flex min-h-[44px] items-center gap-1.5 text-2xs text-gray-300 hover:text-orange-300 hover:underline"><span class="font-semibold">${escapeHtml(ref.label)}</span><span class="text-gray-500">· ${escapeHtml(ref.source_name)} · ${escapeHtml(matchText(ref))}</span></a></li>`).join('')}
         </ul>
       </details>` : ''}
     </div>`.trim();
@@ -417,7 +417,7 @@ export function renderPartsDiagramViewerHtml({
           ${hotspots.map((hotspot) => {
             const label = displayNameFor(hotspot, locale);
             const displayNo = hotspot.part_number_display || PartNormalizer.formatPartNumber(hotspot.part_number) || hotspot.part_number;
-            return `<li><a href="#diagram-part-${escapeHtml(hotspot.part_number)}" data-diagram-list-item="true" data-part-number="${escapeHtml(hotspot.part_number)}" data-diagram-position="${escapeHtml(hotspot.diagram_position)}" class="flex items-center gap-2 min-h-[36px] px-2 py-1 rounded-lg border border-gray-800 hover:border-orange-500/60 hover:bg-gray-900 text-2xs leading-tight">
+            return `<li><a href="#diagram-part-${escapeHtml(hotspot.part_number)}" data-diagram-list-item="true" data-part-number="${escapeHtml(hotspot.part_number)}" data-diagram-position="${escapeHtml(hotspot.diagram_position)}" class="flex items-center gap-2 min-h-[44px] px-2 py-1 rounded-lg border border-gray-800 hover:border-orange-500/60 hover:bg-gray-900 text-2xs leading-tight">
               <span class="font-mono font-bold text-orange-400 w-7 shrink-0 text-center">${escapeHtml(hotspot.diagram_position)}</span>
               <span class="font-mono text-gray-300 shrink-0">${escapeHtml(displayNo)}</span>
               <span class="text-gray-400 truncate">${escapeHtml(label)}</span>
