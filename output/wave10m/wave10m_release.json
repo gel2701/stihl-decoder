@@ -1,0 +1,178 @@
+{
+  "schema_version": "wave10m-release-v1",
+  "generated_at": "2026-12-25T17:59:39.494Z",
+  "status": "VERIFIED",
+  "pr": {
+    "number": 516,
+    "title": "feat(commercial): Wave 10M commercial coverage acceleration",
+    "head_sha": "f969f5dbbbaaf3576f4e93038e1c32f639b70e1e",
+    "initial_head_sha": "448c52909068309991d380be92ff6934f0b8304a",
+    "base_sha_before_merge": "01674b251e0a7faf99dd8f7f2d276add8efcaf59",
+    "merged": true,
+    "merged_at": "2026-12-25T17:54:06Z",
+    "merge_commit_sha": "709be59757f41b0c930e5f4331f8182a5b165380",
+    "merge_method": "squash",
+    "url": "https://github.com/gel2701/stihl-decoder/pull/516",
+    "review_followups": [
+      "CI fix: first-party demand fetch is skipped for non-production (mock) snapshot hosts, keeping the wave10j simulated-API contract local-only.",
+      "Codex bot P2: exhausted NO_BUY_LINK query plans are excluded before queue truncation (skipped_exhausted_by_query_plan).",
+      "Codex bot P2: report-only retry_state changes are committed by the DE refresh workflow so fruitless runs keep their three-day deferral."
+    ]
+  },
+  "ci": {
+    "workflow": "CI",
+    "run_id": 51824346454,
+    "event": "pull_request",
+    "head_sha": "f969f5dbbbaaf3576f4e93038e1c32f639b70e1e",
+    "conclusion": "success",
+    "checks": {
+      "node-contract-tests": "success",
+      "node-contract-shard (1/6)": "success",
+      "node-contract-shard (5/6)": "success",
+      "node-contract-shard (4/6)": "success",
+      "node-contract-shard (6/6)": "success",
+      "node-contract-shard (3/6)": "success",
+      "node-contract-shard (2/6)": "success",
+      "trust-audit": "success",
+      "browser-e2e": "success",
+      "quality-gate": "success"
+    },
+    "passed": 10,
+    "total": 10,
+    "main_after_merge": {
+      "head_sha": "709be59757f41b0c930e5f4331f8182a5b165380",
+      "checks": {
+        "node-contract-tests": "success",
+        "node-contract-shard (1/6)": "success",
+        "node-contract-shard (5/6)": "success",
+        "node-contract-shard (4/6)": "success",
+        "node-contract-shard (6/6)": "success",
+        "node-contract-shard (3/6)": "success",
+        "node-contract-shard (2/6)": "success",
+        "trust-audit": "success",
+        "browser-e2e": "success",
+        "quality-gate": "success"
+      },
+      "all_success": true,
+      "scheduled_run": {
+        "id": 51825315351,
+        "event": "schedule",
+        "conclusion": "success",
+        "commercial_steps_skipped": true,
+        "api_calls": 0
+      }
+    }
+  },
+  "production": {
+    "version": {
+      "commit": "709be59757f41b0c930e5f4331f8182a5b165380",
+      "branch": "main",
+      "environment": "production",
+      "deployed_at": "2026-12-25T17:56:35.485Z",
+      "database": {
+        "connected": true,
+        "persistent": true,
+        "path_type": "persistent_disk",
+        "analytics_schema_ready": true,
+        "schema_version": 4,
+        "last_error": null
+      }
+    },
+    "buyable": {
+      "generatedAt": "2026-12-25T17:56:47.259Z",
+      "active_offers_total": 19023,
+      "ebay_active_offers_count": 15423,
+      "amazon_active_offers_count": 3600,
+      "unique_parts_count": 8436,
+      "ebay_active_parts_count": 7135,
+      "amazon_active_parts_count": 2180,
+      "nl_unique_parts_count": 7733,
+      "de_unique_parts_count": 4647,
+      "both_markets_parts_count": 3944,
+      "nl_only_parts_count": 3789,
+      "de_only_parts_count": 703,
+      "ebay_store_path_type": "PERSISTENT_STORE"
+    },
+    "combined_coverage": {
+      "store_unique_parts_with_buy_option": 8436,
+      "published_unique_parts_with_buy_option": 8436,
+      "country_union_unique_parts": 8436,
+      "discrepancy_parts": 0
+    },
+    "gsc_priority_coverage": {
+      "total": 20,
+      "with_page": 20,
+      "with_parts": 20,
+      "with_buy_option": 20
+    },
+    "delta_vs_baseline": {
+      "active_offers_total": 0,
+      "ebay_active_offers": 0,
+      "amazon_active_offers": 0,
+      "unique_buyable_parts": 0,
+      "nl_buyable_parts": 0,
+      "de_buyable_parts": 0,
+      "amazon_priority_parts_still_buyable": 0
+    },
+    "checks": {
+      "api_version_http_200": true,
+      "buyable_parts_http_200": true,
+      "coverage_http_200": true,
+      "coverage_discrepancy_parts": 0,
+      "published_equals_country_union": true,
+      "baseline_exact_match": true,
+      "de4_production_verification": {
+        "exit_code": 2,
+        "passed": 52,
+        "total": 62,
+        "note": "Failures are existing DE sitemap/robots and DE_INDEX_APPROVED=false gates, not caused by Wave 10M."
+      },
+      "de3_launch_readiness": {
+        "exit_code": 2,
+        "remaining_warnings": [
+          "evidence.de_refresh_runway — first evidence expires 2027-01-04 (10 days; warning under 14)",
+          "DE_INDEX_APPROVED=false"
+        ]
+      }
+    }
+  },
+  "daily_run_26_12": {
+    "status": "PENDING_NOT_STARTED_IN_OBSERVATION_WINDOW",
+    "checked_at": "2026-12-25T17:59:39.494Z",
+    "latest_ledger_record": {
+      "window_start_utc": "2026-12-25T08:00:00.000Z",
+      "run_id": "51758446258",
+      "outcome": "COMMERCIAL_RUN_COMPLETED",
+      "publication_status": "PUBLISHED",
+      "pr_number": 509,
+      "live_api_calls": 1341,
+      "new_active_offers": 127,
+      "first_any_buyable_parts_added": 10,
+      "first_nl_buyable_parts_added": 2,
+      "first_de_buyable_parts_added": 106,
+      "event_name": "workflow_dispatch"
+    },
+    "ledger_records": 13,
+    "ledger_updated_at": "2026-12-25T15:46:04.986Z",
+    "second_batch_forced": false,
+    "latest_scheduled_run": {
+      "id": 51825315351,
+      "started_at": "2026-12-25T17:56:05Z",
+      "head_sha": "709be59757f41b0c930e5f4331f8182a5b165380",
+      "conclusion": "success",
+      "commercial_steps_skipped": true,
+      "api_calls": 0,
+      "note": "Idempotent daily run guard skip; no commercial batch."
+    }
+  },
+  "evidence": [
+    "output/wave10m/wave10m_production_baseline.json",
+    "output/wave10m/wave10m_dagrun_check.json",
+    "output/wave10m/wave10m_no_buy_link_acceleration.json",
+    "output/wave10m/wave10m_no_buy_queue_preview.json",
+    "output/wave10m/wave10m_de_evidence_runway.json",
+    "output/wave10m/wave10m_amazon_evidence_pack.json",
+    "output/wave10m/wave10m_release.json",
+    "WAVE10M_COMMERCIAL_COVERAGE_ACCELERATION_REPORT.md"
+  ]
+}
