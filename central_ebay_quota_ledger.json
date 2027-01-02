@@ -1,7 +1,7 @@
 {
   "schema_version": "wave11b-central-quota-ledger-v1",
   "created_at": "2026-12-31T12:08:30.468Z",
-  "updated_at": "2027-01-02T11:37:27.665Z",
+  "updated_at": "2027-01-02T11:37:29.301Z",
   "windows": {
     "2027-01-01T08:00:00.000Z": {
       "window_reset_utc": "2027-01-01T08:00:00.000Z",
@@ -193,13 +193,13 @@
       "window_reset_utc": "2027-01-03T08:00:00.000Z",
       "window_start_utc": "2027-01-02T08:00:00.000Z",
       "created_at": "2027-01-02T11:37:27.664Z",
-      "updated_at": "2027-01-02T11:37:27.664Z",
+      "updated_at": "2027-01-02T11:37:29.301Z",
       "blocked": false,
       "blocked_reason": null,
       "blocked_at": null,
       "blocked_details": null,
       "official_quota": {
-        "measured_at": "2027-01-02T11:37:27.664Z",
+        "measured_at": "2027-01-02T11:37:29.301Z",
         "resources": {
           "buy.browse": {
             "resource": "buy.browse",
@@ -223,14 +223,14 @@
       },
       "last_reconciliation": {
         "resource": "buy.browse",
-        "trigger": "central_lease_required",
-        "measured_at": "2027-01-02T11:37:27.664Z",
+        "trigger": "pre_call",
+        "measured_at": "2027-01-02T11:37:29.301Z",
         "official_used": 0,
         "official_remaining": 5000,
         "official_limit": 5000,
         "central_reported": 0,
-        "central_expected_upper": 0,
-        "unaccounted": 0,
+        "central_expected_upper": 10,
+        "unaccounted": -10,
         "over_reported": 0,
         "tolerance": 3,
         "ok": true
@@ -240,8 +240,8 @@
         "owner_id": "runnervmtxfie:2521:de-evidence-refresh",
         "batch_id": "de-evidence-refresh",
         "acquired_at": "2027-01-02T11:37:27.664Z",
-        "renewed_at": "2027-01-02T11:37:27.664Z",
-        "expires_at": "2027-01-02T11:47:27.664Z"
+        "renewed_at": "2027-01-02T11:37:29.301Z",
+        "expires_at": "2027-01-02T11:47:29.301Z"
       },
       "batches": {
         "de-evidence-refresh": {
@@ -262,7 +262,7 @@
           "agent": "de-evidence-refresh",
           "client_id_fingerprint": "9f65dbd7631eaeab",
           "metadata": null,
-          "updated_at": "2027-01-02T11:37:27.664Z"
+          "updated_at": "2027-01-02T11:37:29.301Z"
         }
       }
     }
