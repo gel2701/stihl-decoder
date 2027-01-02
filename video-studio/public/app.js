@@ -9,6 +9,9 @@ const state = {
   commerce: null,
   costs: null,
   registration: null,
+  previews: null,
+  previewsProject: null,
+  previewsLoadingFor: null,
   lastJobSignature: '',
   busy: false
 };
@@ -76,6 +79,29 @@ async function api(method, url, body = undefined, raw = false) {
   return data;
 }
 
+async function copyText(text, label = 'Tekst') {
+  const value = String(text || '');
+  try {
+    if (navigator.clipboard?.writeText) await navigator.clipboard.writeText(value);
+    else throw new Error('no clipboard');
+    toast(`${label} gekopieerd.`);
+  } catch {
+    try {
+      const area = document.createElement('textarea');
+      area.value = value;
+      area.style.position = 'fixed';
+      area.style.opacity = '0';
+      document.body.appendChild(area);
+      area.select();
+      document.execCommand('copy');
+      area.remove();
+      toast(`${label} gekopieerd.`);
+    } catch {
+      toast('Kopiëren mislukt.', true);
+    }
+  }
+}
+
 function toast(message, isError = false) {
   const el = $('#toast');
   el.textContent = message;
@@ -113,6 +139,8 @@ async function loadProject(id = state.project?.id) {
   state.costs = data.costs;
   state.commerce = null;
   state.registration = null;
+  state.previewsProject = null;
+  state.previewsLoadingFor = null;
   localStorage.setItem('vs_active_project', id);
   state.projects = state.projects.map((p) => p.id === id ? {
     ...p, title: data.project.title, updated_at: data.project.updated_at,
@@ -755,6 +783,41 @@ async function ensureThumbData() {
   try { state.thumbs = await api('GET', `/api/projects/${state.project.id}/thumbnails`); } catch { state.thumbs = null; }
 }
 
+function uncertainUnitHtml(p, lang, unit) {
+  const t = p.translations?.[lang] || {};
+  const step = (t.steps || []).find((s) => Math.abs(Number(s.start) - Number(unit.start)) < 0.05 && Math.abs(Number(s.end) - Number(unit.end)) < 0.05)
+    || (t.steps || []).find((s) => Math.abs(Number(s.start) - Number(unit.start)) < 0.05);
+  const sub = (t.subtitles || []).find((s) => Math.abs(Number(s.start) - Number(unit.start)) < 0.05);
+  const sourceStep = step ? (p.analysis?.steps || []).find((s) => Math.abs(Number(s.start) - Number(step.start)) < 0.05) : null;
+  const current = step?.text || sub?.text || unit.translated_text || '';
+  const sourceText = sourceStep?.text || unit.source_text || '';
+  const issues = (unit.issues || []).map((i) => i.type).filter(Boolean);
+  return `<div class="uncertain-card" data-lang="${esc(lang)}" data-start="${esc(unit.start)}" data-end="${esc(unit.end)}" data-kind="${step ? 'step' : 'subtitle'}">
+    <div class="row" style="justify-content:space-between">
+      <strong>${esc(lang.toUpperCase())} · ${fmtTime(unit.start)}–${fmtTime(unit.end)}${step ? ` · stap ${esc(step.number)}` : ''}</strong>
+      <span>${issues.map((type) => `<span class="tag warn">${esc(type)}</span>`).join('')}</span>
+    </div>
+    <div class="hint">Bron: ${esc(sourceText)}</div>
+    <label class="field">Vertaling (direct te corrigeren en goed te keuren)
+      <textarea class="uncertain-text" data-original="${esc(current)}">${esc(current)}</textarea>
+    </label>
+    <div class="row">
+      <button class="btn btn-sm btn-primary" data-approve-uncertain>Goedkeuren en alleen dit fragment bijwerken</button>
+      <span class="hint">Alleen dit fragment in ${esc(lang.toUpperCase())} wordt opnieuw verwerkt; overige talen, Shorts en renders blijven hergebruikt.</span>
+    </div>
+  </div>`;
+}
+
+function uncertainTranslationsHtml(p) {
+  const translations = p.translations || {};
+  const cards = [];
+  for (const [lang, t] of Object.entries(translations)) {
+    for (const unit of t.uncertain || []) cards.push(uncertainUnitHtml(p, lang, unit));
+  }
+  if (!cards.length) return '<p class="hint"><span class="tag ok">Geen onzekere vertalingen</span> Alle vertaaleenheden zijn betrouwbaar bevonden.</p>';
+  return `<p class="hint">Deze fragmenten blokkeren de publicatiepoort tot ze zijn gecontroleerd. Bewerk de tekst en keur één fragment goed; daarna wordt uitsluitend dat fragment opnieuw verwerkt.</p>${cards.join('')}`;
+}
+
 function renderStep5(root) {
   const p = state.project;
   if (!p) { root.innerHTML = '<p class="hint">Maak eerst een project aan.</p>'; return; }
@@ -764,12 +827,14 @@ function renderStep5(root) {
   const langs = Object.keys(translations);
   root.innerHTML = `
     <h2>Voorbeeld en correcties</h2>
+    <h3>Onzekere vertalingen direct bewerken en goedkeuren</h3>
+    <div id="uncertain-box">${uncertainTranslationsHtml(p)}</div>
     <h3>Vertalingen en stappendeksten</h3>
     ${langs.length ? langs.map((lang) => {
       const t = translations[lang];
       return `<details ${lang === langs[0] ? 'open' : ''}><summary>${LANG_LABELS[lang] || lang} — provider ${esc(t.provider)} · ${t.uncertain?.length || 0} onzeker</summary>
         <table class="table"><thead><tr><th>#</th><th>Start</th><th>Tekst (aanpasbaar)</th></tr></thead><tbody>
-        ${(t.steps || []).map((s, i) => `<tr><td>${s.number}</td><td>${fmtTime(s.start)}</td><td><textarea data-tr-step="${esc(lang)}:${i}">${esc(s.text)}</textarea>${s.uncertain ? ' <span class="tag warn">vertaling onzeker — controleer</span>' : ''}</td></tr>`).join('')}
+        ${(t.steps || []).map((s, i) => `<tr><td>${s.number}</td><td>${fmtTime(s.start)}</td><td><textarea data-tr-step="${esc(lang)}:${i}" data-original="${esc(s.text)}">${esc(s.text)}</textarea>${s.manually_edited ? ' <span class="tag ok">eigen correctie</span>' : ''}${s.uncertain ? ' <span class="tag warn">vertaling onzeker — controleer</span>' : ''}</td></tr>`).join('')}
         </tbody></table>
         ${(t.uncertain || []).length ? `<p class="hint">Onzekere vertalingen: ${t.uncertain.map((u) => `<span class="tag warn">${esc((u.source_text || u.message || '').slice(0, 80))}</span>`).join('')}</p>` : ''}
       </details>`;
@@ -804,23 +869,46 @@ function renderStep5(root) {
     <div id="commerce-box" style="margin-top:8px">${renderCommerceBox()}</div>
     <div style="margin-top:10px">${costHtml(state.costs)}</div>`;
 
+  async function saveTranslationPatch(patch, messagePrefix) {
+    const data = await api('PUT', `/api/projects/${p.id}/translations`, { translations: patch, approved: true });
+    state.project = data.project;
+    state.previews = null;
+    state.thumbs = null;
+    const inv = data.invalidated || {};
+    const parts = [];
+    if (inv.project_renders?.length) parts.push(`volledige video`);
+    if (inv.short_renders?.length) parts.push(`${inv.short_renders.length} Short-render(s)`);
+    if (inv.thumbnails?.length) parts.push(`${inv.thumbnails.length} thumbnail(s)`);
+    toast(`${messagePrefix}${parts.length ? ` Opnieuw verwerken: ${parts.join(', ')}.` : ' Geen renders opnieuw nodig; bestaande blijven hergebruikt.'}`);
+    renderAll();
+  }
+  $$('[data-approve-uncertain]', root).forEach((btn) => btn.addEventListener('click', async () => {
+    const card = btn.closest('.uncertain-card');
+    const lang = card?.dataset.lang;
+    const text = $('.uncertain-text', card)?.value.trim() || '';
+    if (!text) { toast('Vul eerst een vertaling in.', true); return; }
+    try {
+      await saveTranslationPatch({
+        [lang]: { units: [{ start: Number(card.dataset.start), end: Number(card.dataset.end), text }] }
+      }, `Fragment goedgekeurd (${lang.toUpperCase()}).`);
+    } catch (e) { toast(e.message, true); }
+  }));
   $('#btn-save-tr', root)?.addEventListener('click', async () => {
     try {
       const patch = {};
       for (const lang of langs) {
-        patch[lang] = {
-          steps: (translations[lang].steps || []).map((s, i) => ({
-            number: s.number,
-            text: $(`[data-tr-step="${lang}:${i}"]`, root).value,
-            start: s.start
-          }))
-        };
+        const changed = [];
+        for (let i = 0; i < (translations[lang].steps || []).length; i += 1) {
+          const s = translations[lang].steps[i];
+          const area = $(`[data-tr-step="${lang}:${i}"]`, root);
+          if (!area) continue;
+          if (area.value.trim() === String(area.dataset.original || '').trim()) continue;
+          changed.push({ number: s.number, text: area.value, start: s.start });
+        }
+        if (changed.length) patch[lang] = { steps: changed };
       }
-      const data = await api('PUT', `/api/projects/${p.id}/translations`, { translations: patch });
-      state.project = data.project;
-      toast('Vertalingen opgeslagen. Renders zijn ongeldig gemaakt.');
-      state.thumbs = null;
-      renderAll();
+      if (!Object.keys(patch).length) { toast('Geen gewijzigde fragmenten.'); return; }
+      await saveTranslationPatch(patch, 'Gewijzigde fragmenten opgeslagen.');
     } catch (e) { toast(e.message, true); }
   });
   $('#btn-thumbs', root).addEventListener('click', async () => {
@@ -875,6 +963,54 @@ function renderCommerceBox() {
     <p class="hint">VideoObject: ${kit.video_object_valid ? '<span class="tag ok">geldig met geverifieerde publicatiedatum</span>' : '<span class="tag warn">niet gegenereerd — alleen met een geverifieerde YouTube-publicatiedatum en -tijd</span>'}</p>`;
 }
 
+/* --------------------------- Playable previews ----------------------------- */
+function renderPreviewSection(p) {
+  if (!state.previews) return '<p class="hint">Voorbeelden laden…</p>';
+  const previews = state.previews.previews || [];
+  if (!previews.length) return '<p class="hint">Nog geen afspeelbare video\'s. Render eerst een video; daarna verschijnen hier voorbeelden met thumbnail, titel, beschrijving en kopieerknoppen.</p>';
+  const gsc = state.previews.seo?.gsc || null;
+  const gscHtml = gsc
+    ? (gsc.available
+      ? `<p class="hint">GSC-bron: ${esc(gsc.source || '')}${gsc.period ? ` (${esc(gsc.period)})` : ''} · ${gsc.matched?.length ? `relevante queries gebruikt: ${gsc.matched.map((m) => `<span class="tag">${esc(m.query)}</span>`).join('')}` : esc(gsc.note || 'geen relevante queries')}</p>`
+      : `<p class="hint">GSC: ${esc(gsc.note || 'niet beschikbaar')}</p>`)
+    : '';
+  const cards = previews.map((v, idx) => `
+    <div class="preview-card" data-preview-id="${esc(v.id)}">
+      <div class="preview-thumb">${v.thumbnail ? `<img src="${fileUrl(p.id, v.thumbnail)}" alt="Thumbnail: ${esc(v.title)}">` : '<div class="preview-noimg">Geen thumbnail</div>'}</div>
+      <div class="preview-body">
+        <div class="row" style="justify-content:space-between">
+          <strong>${v.kind === 'short' ? `Short ${esc(v.index)}` : 'Volledige video'} · ${esc(v.lang.toUpperCase())} · ${esc(v.channel?.site_label || '')}</strong>
+          <span>${v.needs_review ? '<span class="tag warn">vertaling controleren</span>' : ''} ${v.audio?.measured ? `<span class="tag ${v.audio.ok ? 'ok' : 'warn'}">${esc(v.audio.integrated_lufs)} LUFS · piek ${esc(v.audio.true_peak_db)} dBFS</span>` : ''}</span>
+        </div>
+        <div class="hint">${v.width || '?'}×${v.height || '?'} · ${fmtTime(v.duration_seconds)}${v.audio?.measured ? ` · doel -16 LUFS` : ''}</div>
+        <video controls preload="metadata" playsinline ${v.thumbnail ? `poster="${fileUrl(p.id, v.thumbnail)}"` : ''} src="${fileUrl(p.id, v.video)}"></video>
+        <label class="field">Titel (${String(v.title || '').length}/100)
+          <textarea readonly class="copy-field" data-copy-field="title:${idx}">${esc(v.title)}</textarea>
+        </label>
+        <label class="field">Beschrijving
+          <textarea readonly class="copy-field" data-copy-field="description:${idx}">${esc(v.description)}</textarea>
+        </label>
+        <div class="row">
+          <button class="btn btn-sm btn-primary" data-copy="title:${idx}">Kopieer titel</button>
+          <button class="btn btn-sm btn-secondary" data-copy="description:${idx}">Kopieer beschrijving</button>
+          ${(v.hashtags || []).length ? `<button class="btn btn-sm btn-secondary" data-copy="hashtags:${idx}">Kopieer hashtags</button>` : ''}
+          <a class="btn btn-sm btn-ghost" href="${fileUrl(p.id, v.video, true)}">Download MP4</a>
+        </div>
+      </div>
+    </div>`).join('');
+  return `${gscHtml}<div class="preview-grid">${cards}</div>`;
+}
+
+function bindPreviewButtons(root) {
+  $$('[data-copy]', root).forEach((btn) => btn.addEventListener('click', async () => {
+    const [kind, idxRaw] = btn.dataset.copy.split(':');
+    const entry = state.previews?.previews?.[Number(idxRaw)];
+    if (!entry) return;
+    const text = kind === 'hashtags' ? (entry.hashtags || []).join(' ') : (kind === 'title' ? entry.title : entry.description);
+    await copyText(text || '', kind === 'title' ? 'Titel' : (kind === 'description' ? 'Beschrijving' : 'Hashtags'));
+  }));
+}
+
 /* ------------------------------- Step 6 ----------------------------------- */
 function renderStep6(root) {
   const p = state.project;
@@ -907,6 +1043,7 @@ function renderStep6(root) {
       <div class="checks">
         <span class="tag ${r.checks?.av_sync?.ok ? 'ok' : 'warn'}">sync: ${r.checks?.av_sync?.ok ? `ok (${r.checks.av_sync.drift_ms} ms)` : esc(r.checks?.av_sync?.message || 'onbekend')}</span>
         <span class="tag ${r.checks?.readability?.ok ? 'ok' : 'warn'}">leesbaarheid: ${r.checks?.readability?.ok ? 'ok' : 'aandacht'}</span>
+        ${r.checks?.audio?.measured ? `<span class="tag ${r.checks.audio.ok ? 'ok' : 'warn'}">audio: ${esc(r.checks.audio.integrated_lufs)} LUFS · piek ${esc(r.checks.audio.true_peak_db)} dBFS</span>` : ''}
         ${r.checks?.readability?.warnings?.map((w) => `<span class="tag warn">${esc(w)}</span>`).join('')}
       </div>
       <div class="row" style="margin-top:6px">
@@ -916,8 +1053,12 @@ function renderStep6(root) {
         ${r.trailer_file ? `<a href="${fileUrl(p.id, pathRelative(p, r.trailer_file), true)}">Trailer</a>` : ''}
       </div>
       <details><summary>Stappen en tijdlijn</summary><pre class="output">${esc((r.steps || []).map((s) => `${fmtTime(s.start)}–${fmtTime(s.end)} ${s.text}`).join('\n'))}\n\nVerwijderde stiltes: ${r.timeline?.removed_seconds ?? 0}s · totaal ${fmtTime(r.timeline?.total_duration || 0)}</pre></details>
-    </div>`).join('')}</div>` : '<p class="hint">Nog geen renders.</p>'}`;
+    </div>`).join('')}</div>` : '<p class="hint">Nog geen renders.</p>'}
+    <h3>Afspeelbare voorbeelden per video</h3>
+    <p class="hint">Per video en Short: afspeelbare video, thumbnail, titel, beschrijving en knoppen om titel, beschrijving en hashtags te kopiëren.</p>
+    <div id="preview-section">${renderPreviewSection(p)}</div>`;
 
+  bindPreviewButtons(root);
   $('#btn-render', root).addEventListener('click', async () => {
     try {
       const preview = await api('GET', `/api/cost-preview?project=${p.id}`);
@@ -958,6 +1099,9 @@ function renderStep7(root) {
     <h2>Exporteren en publiceren</h2>
     <h3>Publicatiestatus</h3>
     ${readinessHtml}
+    <h3>Afspeelbare voorbeelden per video</h3>
+    <div class="row"><button class="btn btn-sm btn-secondary" id="btn-preview-refresh">Voorbeelden vernieuwen</button></div>
+    <div id="preview-section">${renderPreviewSection(p)}</div>
     ${shortsHtml}
     <h3>Publicatiepakket</h3>
     <div class="row">
@@ -984,6 +1128,16 @@ function renderStep7(root) {
     ${pub.video_object_valid ? `<details open><summary>VideoObject (gevalideerd)</summary><pre class="output">${esc(JSON.stringify(pub.video_object, null, 2))}</pre></details>` : '<p class="hint">VideoObject nog niet beschikbaar zonder geverifieerde publicatiedatum en -tijd.</p>'}
     ${pub.registration_payload ? `<details><summary>Registratiepayload voor het dashboard</summary><pre class="output">${esc(JSON.stringify(pub.registration_payload, null, 2))}</pre></details>` : ''}`;
 
+  bindPreviewButtons(root);
+  $('#btn-preview-refresh', root)?.addEventListener('click', async () => {
+    try {
+      state.previews = null; state.previewsProject = null; state.previewsLoadingFor = null;
+      const data = await api('GET', `/api/projects/${p.id}/previews`);
+      state.previews = data;
+      state.previewsProject = `${p.id}:${p.updated_at || ''}`;
+      renderStep();
+    } catch (e) { toast(e.message, true); }
+  });
   $('#btn-package', root)?.addEventListener('click', async () => {
     try { await api('POST', `/api/projects/${p.id}/package`, {}); toast('Publicatiepakket in wachtrij.'); await loadJobs(); } catch (e) { toast(e.message, true); }
   });
@@ -1190,6 +1344,18 @@ renderStep = function patchedRenderStep() {
   if (state.step === 5 && state.project && thumbsLoadedFor !== state.project.id) {
     thumbsLoadedFor = state.project.id;
     ensureThumbData().then(() => { if (state.step === 5) originalRenderStep(); }).catch(() => {});
+  }
+  if ((state.step === 6 || state.step === 7) && state.project) {
+    const p = state.project;
+    const key = `${p.id}:${p.updated_at || ''}`;
+    if (state.previewsProject !== key && state.previewsLoadingFor !== key) {
+      state.previewsLoadingFor = key;
+      api('GET', `/api/projects/${p.id}/previews`).then((data) => {
+        state.previews = data;
+        state.previewsProject = key;
+        if (state.project?.id === p.id && (state.step === 6 || state.step === 7)) originalRenderStep();
+      }).catch(() => { state.previewsLoadingFor = null; });
+    }
   }
   originalRenderStep();
 };

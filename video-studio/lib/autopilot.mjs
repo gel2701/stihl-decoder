@@ -21,6 +21,8 @@ import { exportPublicationPackage } from './package.mjs';
 import { clamp, nowIso, round } from './util.mjs';
 import { classifyVideo, planShorts, mergeShortPlans } from './shorts.mjs';
 import { createPhaseTracker, persistTimings } from './timings.mjs';
+import { naturalProjectTitle, NATURAL_TITLE_VERSION } from './titles.mjs';
+import { selectGscKeywords } from './gsc.mjs';
 
 function autoSelectProducts(analysis) {
   const products = [];
@@ -155,6 +157,23 @@ export async function runAutoPipeline(projectId, { confirmPaidCalls = false, onP
     tracker.record('translation', 0, { reused: true, detail: 'Bestaande vertaling gebruikt (zelfde bronhash)' });
   }
   stepTranslate(100, 'vertaling', 'Vertaling klaar');
+
+  // 5b. Natural content titles and existing GSC keywords (manual titles stay).
+  const gsc = selectGscKeywords(project);
+  const projectWithSeo = { ...project, seo: { generated_at: nowIso(), gsc } };
+  const generatedTitles = { ...(project.titles || {}) };
+  const titleMeta = { ...(project.title_meta || {}) };
+  for (const lang of ['nl', 'de']) {
+    if (titleMeta[lang]?.source === 'manual' && generatedTitles[lang]) continue;
+    generatedTitles[lang] = naturalProjectTitle(projectWithSeo, lang);
+    titleMeta[lang] = { source: 'content-natural', version: NATURAL_TITLE_VERSION, generated_at: nowIso() };
+  }
+  project = updateProject(projectId, (p) => ({
+    ...p,
+    titles: generatedTitles,
+    title_meta: titleMeta,
+    seo: projectWithSeo.seo
+  }));
 
   // 6. Shorts workflow for long vertical videos
   if (shortPlans.length) {

@@ -17,6 +17,7 @@
  */
 import { normalizeText, round } from './util.mjs';
 import { conciseStepTitle } from './analysis.mjs';
+import { naturalShortTitle, detectModel } from './titles.mjs';
 
 export const SHORTS_MAX_SECONDS = 180;
 
@@ -310,6 +311,13 @@ function sourceLanguageOf(project) {
   return 'nl';
 }
 
+function capTitle(text) {
+  const clean = normalizeText(text).replace(/…/g, '');
+  if (!clean) return 'STIHLDecoder';
+  const short = clean.length <= 46 ? clean : clean.split(/\s+/).slice(0, 4).join(' ');
+  return short.charAt(0).toUpperCase() + short.slice(1);
+}
+
 function trimTitle(text, maxLength) {
   let clean = normalizeText(String(text || '')).replace(/^[\s,;:.!?\-–)]+/u, '');
   if (clean.length > maxLength) {
@@ -333,8 +341,8 @@ export function buildShortLocalization(short, project, lang = 'nl', { channel = 
   const translatedSteps = Array.isArray(translation?.steps) ? translation.steps : [];
   const findTranslation = (step) => {
     if (sameLanguage) return { text: step.text || step.title, title: step.title || step.text, reliable: true };
-    const match = translatedSteps.find((t) => t.number === step.number)
-      || translatedSteps.find((t) => Math.abs((Number(t.start) || 0) - (Number(step.start) || 0)) < 0.05);
+    const match = translatedSteps.find((t) => Math.abs((Number(t.start) || 0) - (Number(step.start) || 0)) < 0.05)
+      || translatedSteps.find((t) => t.number === step.number);
     if (!match) return null;
     const text = normalizeText(match.text || match.title || '');
     return { text, title: normalizeText(match.title || text), reliable: Boolean(text) && !match.uncertain };
@@ -358,19 +366,11 @@ export function buildShortLocalization(short, project, lang = 'nl', { channel = 
   const sourceTitle = normalizeText(short?.title_source || primaryStep?.title || primaryStep?.text || project?.title || 'STIHLDecoder');
   const primaryTitle = primaryLocalized?.title || '';
   const primaryText = primaryLocalized?.text || '';
-  let rawTitle = (primaryTitle && primaryTitle.length <= 80 && primaryTitle !== primaryText)
-    ? primaryTitle
-    : conciseStepTitle(primaryText || primaryTitle || sourceTitle);
-  rawTitle = stripFillerPrefix(rawTitle);
-  if (rawTitle.length > 70) {
-    const sentence = rawTitle.match(/^(.{20,70}?[.!?])(?:\s|$)/);
-    rawTitle = sentence ? sentence[1] : rawTitle;
-  }
+  // Natural content-based title per language and channel; never a literal
+  // word-for-word translation and never cut off with an ellipsis.
+  const natural = naturalShortTitle(short, project, targetLang, { channel, maxTitleLength: 100 });
   const brandSuffix = channel?.brand_suffix ? ` | ${normalizeText(channel.brand_suffix)}` : '';
-  const maxTitleBase = Math.max(20, 100 - brandSuffix.length);
-  let title = trimTitle(rawTitle, maxTitleBase).replace(/[.!?]+$/u, '');
-  if (!title) title = normalizeText(project?.title || 'STIHLDecoder');
-  title = `${title}${brandSuffix}`.slice(0, 100);
+  const title = `${natural.title}${brandSuffix}`;
 
   const labels = REVIEW_LABELS[targetLang] || REVIEW_LABELS.nl;
   const summarySource = primaryLocalized?.text || sourceTitle;
@@ -393,13 +393,12 @@ export function buildShortLocalization(short, project, lang = 'nl', { channel = 
   if (channelRef) descriptionParts.push('', `${labels.more} ${channelRef}`);
   if (needsReview) descriptionParts.push('', labels.review);
 
-  const titleForHeadline = brandSuffix && title.endsWith(brandSuffix) ? title.slice(0, -brandSuffix.length) : title;
-  const thumbnail_headline = trimTitle(titleForHeadline, 46) || trimTitle(sourceTitle, 46) || 'STIHLDecoder';
-  const modelToken = (short?.models || [])[0] || (String(titleForHeadline).match(MODEL_RE) || [])[0] || null;
-  const thumbnail_kicker = normalizeText(channel?.thumbnail_kicker || channel?.site_label || channel?.name || 'STIHLDecoder.nl');
+  const thumbnail_headline = natural.headline || capTitle(natural.topic || sourceTitle);
+  const modelToken = natural.model || (short?.models || [])[0] || detectModel(project) || null;
+  const thumbnail_kicker = natural.kicker || normalizeText(channel?.thumbnail_kicker || channel?.site_label || channel?.name || 'STIHLDecoder.nl');
   const hashtags = ['#STIHL', '#STIHLDecoder'];
   if (modelToken) {
-    const tag = `#${String(modelToken).replace(/[^A-Za-z0-9]/g, '')}`;
+    const tag = `#${String(modelToken).replace(/[^A-Za-z0-9]/g, '').toUpperCase()}`;
     if (tag.length > 4 && !hashtags.includes(tag)) hashtags.push(tag);
   }
 
@@ -414,6 +413,7 @@ export function buildShortLocalization(short, project, lang = 'nl', { channel = 
     voiceover_text: localizedSteps.map((s) => s.text).filter(Boolean).join(' '),
     localized_steps: localizedSteps,
     needs_review: needsReview,
-    source_title: sourceTitle
+    source_title: sourceTitle,
+    natural_title: natural
   };
 }

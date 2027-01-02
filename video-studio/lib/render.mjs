@@ -18,7 +18,7 @@ import path from 'node:path';
 import { round, sha256, hashObject, nowIso, normalizeText } from './util.mjs';
 import { loadSettings } from './settings.mjs';
 import { getProject, updateProject, projectFile } from './projects.mjs';
-import { probeMedia, requireFfmpeg, encoderArgs, runFfmpeg, ffprobeJson } from './media.mjs';
+import { probeMedia, requireFfmpeg, encoderArgs, runFfmpeg, ffprobeJson, measureLoudness, loudnessOk } from './media.mjs';
 import { loadBrandProfile, fontPath, logoPath, ffmpegColor } from './brand.mjs';
 import { buildTimeline } from './timeline.mjs';
 import { buildBrandAss, buildSrt, buildVtt, checkReadability } from './subtitles.mjs';
@@ -27,6 +27,7 @@ import { prepareVoiceover, resolveMusic } from './voice.mjs';
 import { ALLOWED_FORMATS } from './util.mjs';
 import { channelBrand, getChannelProfile } from './channels.mjs';
 import { planShorts, buildShortLocalization } from './shorts.mjs';
+import { naturalProjectTitle, titleWithoutBrand } from './titles.mjs';
 
 function escapeFilterPath(p) {
   return String(p).replace(/\\/g, '/').replace(/:/g, '\\:').replace(/'/g, "\\'");
@@ -194,7 +195,7 @@ function buildFilterGraph({
     }
     filters.push('[aintro][amain][aoutro]concat=n=3:v=0:a=1[abase]');
     if (audioPlan.mode === 'original') {
-      filters.push('[abase]highpass=f=80,loudnorm=I=-16:TP=-1.5:LRA=11[audbase]');
+      filters.push('[abase]highpass=f=80[audbase]');
     } else {
       filters.push('[abase]anull[audbase]');
     }
@@ -207,9 +208,17 @@ function buildFilterGraph({
     if (audioPlan.mode === 'silent') {
       // baseAudio already is an all-duration silence.
     }
-    filters.push(`${baseAudio}[music]amix=inputs=2:duration=first:dropout_transition=0:normalize=0[audout]`);
+    filters.push(`${baseAudio}[music]amix=inputs=2:duration=first:dropout_transition=0:normalize=0[audmix]`);
   } else {
-    filters.push(`${baseAudio}anull[audout]`);
+    filters.push(`${baseAudio}anull[audmix]`);
+  }
+  if (audioPlan.mode === 'silent') {
+    filters.push('[audmix]anull[audout]');
+  } else {
+    // Integrated loudness normalization (EBU R128): voice-over and original
+    // audio are brought to -16 LUFS with a -1.5 dBTP ceiling for clear,
+    // consistent speech on YouTube and Shorts.
+    filters.push(`[audmix]loudnorm=I=-16:TP=-1.5:LRA=11,aresample=48000,atrim=0:${round(totalDuration, 3)},asetpts=PTS-STARTPTS[audout]`);
   }
   return filters.join(';');
 }
@@ -334,7 +343,7 @@ async function renderBase({ project, format, formatInfo, timeline, covers, voice
   return { file: baseFile, reused: false, encoder };
 }
 
-async function renderFinalForLanguage({ project, baseFile, lang, format, formatInfo, timeline, covers, translation, settings, tools, brand, renderDir, onProgress, confirmPaidCalls, fetchImpl }) {
+async function renderFinalForLanguage({ project, baseFile, lang, format, formatInfo, timeline, covers, translation, settings, tools, brand, renderDir, onProgress, confirmPaidCalls, fetchImpl, introTitle = null }) {
   const { width, height, orientation } = formatInfo;
   const sourceLang = normalizeSourceLanguage(project.analysis, project);
   const targetLang = lang === 'original' ? sourceLang : lang;
@@ -458,7 +467,7 @@ async function renderFinalForLanguage({ project, baseFile, lang, format, formatI
     introSeconds: timeline.introSeconds, outroSeconds: timeline.outroSeconds,
     totalDuration: timeline.totalDuration, steps, replacements,
     subtitles: subtitleEntries, includeSubtitles: project.options.burnSubtitles !== false,
-    title: project.title, warnings: warningEntries
+    title: introTitle || project.title, warnings: warningEntries
   }));
 
   const srtFile = path.join(renderDir, `subtitles_${lang}_${format}.srt`);
@@ -489,6 +498,8 @@ async function renderFinalForLanguage({ project, baseFile, lang, format, formatI
   const probe = await probeMedia(finalFile);
   const sync = await checkAudioVideoSync(finalFile);
   const readability = checkReadability({ brand, width, height, orientation, steps });
+  const loudness = await measureLoudness(finalFile);
+  const audio = { ...loudness, ok: loudnessOk(loudness), target_lufs: -16 };
   let trailerFile = null;
   if (project.options.createTrailer) {
     trailerFile = path.join(renderDir, `trailer_${lang}_${format}.mp4`);
@@ -507,6 +518,7 @@ async function renderFinalForLanguage({ project, baseFile, lang, format, formatI
     trailerFile,
     sync,
     readability,
+    audio,
     subtitleEntries,
     timeline: {
       intro_seconds: timeline.introSeconds,
@@ -520,8 +532,8 @@ async function renderFinalForLanguage({ project, baseFile, lang, format, formatI
   };
 }
 
-// Bump when the visual pipeline (cover boxes, layout) changes so cached bases rebuild.
-const RENDER_PIPELINE_VERSION = '8';
+// Bump when the visual/audio pipeline (cover boxes, layout, loudness) changes so cached bases rebuild.
+const RENDER_PIPELINE_VERSION = '9';
 
 async function checkAudioVideoSync(file) {
   try {
@@ -621,6 +633,8 @@ export async function renderProject(projectId, {
         translation: (project.translations?.[lang]?.steps || []).map((s) => s.text),
         subtitles: (project.translations?.[lang]?.subtitles || []).map((s) => s.text),
         steps: project.analysis.steps,
+        pipeline: RENDER_PIPELINE_VERSION,
+        intro_title: lang === 'original' ? naturalProjectTitle(project, 'nl') : naturalProjectTitle(project, lang),
         voice: voiceInfo.type === 'file' ? {
           file: path.basename(voiceInfo.file),
           size: fs.existsSync(voiceInfo.file) ? fs.statSync(voiceInfo.file).size : 0,
@@ -652,7 +666,8 @@ export async function renderProject(projectId, {
         project, baseFile: base.file, lang, format, formatInfo, timeline, covers,
         translation: project.translations?.[lang], settings, tools, brand: langBrand, renderDir,
         onProgress: (ev) => onProgress({ ...ev, progress: Math.round(((done + 0.5) / totalSteps) * 100) }),
-        confirmPaidCalls, fetchImpl
+        confirmPaidCalls, fetchImpl,
+        introTitle: lang === 'original' ? naturalProjectTitle(project, 'nl') : naturalProjectTitle(project, lang)
       });
       done += 1;
       const record = {
@@ -673,7 +688,7 @@ export async function renderProject(projectId, {
         status: 'READY',
         input_hash: inputHash,
         created_at: nowIso(),
-        checks: { av_sync: result.sync, readability: result.readability, voice_sync: voiceInfo.sync || null },
+        checks: { av_sync: result.sync, readability: result.readability, audio: result.audio, voice_sync: voiceInfo.sync || null },
         timeline: result.timeline,
         steps: result.steps,
         subtitles: result.subtitleEntries
@@ -784,6 +799,7 @@ export async function renderProjectShorts(projectId, {
       const langBrand = channelBrand(lang, baseBrand);
       const channel = getChannelProfile(lang);
       localization[lang] = buildShortLocalization({ ...short, steps }, { ...project, translations: translated.translations }, lang, { channel });
+      const introTitle = titleWithoutBrand(localization[lang].title, channel);
       const voiceInfo = await prepareVoiceover(virtual, lang, {
         confirmPaidCalls, fetchImpl, contentDuration: timeline.contentDuration, timeline,
         recordKey: `short-${short.index}:${lang}`, subdir: `short-${short.index}`
@@ -797,6 +813,8 @@ export async function renderProjectShorts(projectId, {
         format, lang,
         translation: (virtual.translations?.[lang]?.steps || []).map((s) => s.text),
         subtitles: (virtual.translations?.[lang]?.subtitles || []).map((s) => s.text),
+        pipeline: RENDER_PIPELINE_VERSION,
+        intro_title: introTitle,
         brand: langBrand,
         covers: covers.map((c) => ({ start: c.start, end: c.end, text: c.source_text, bbox: c.bbox })),
         encoder: settings.hwAccel,
@@ -818,7 +836,7 @@ export async function renderProjectShorts(projectId, {
         project: virtual, baseFile: base.file, lang, format, formatInfo, timeline, covers,
         translation: virtual.translations?.[lang], settings, tools, brand: langBrand, renderDir,
         onProgress: (ev) => onProgress({ ...ev, stage: `short ${short.index}: ${ev.stage}`, progress: Math.round(((done + 0.5) / totalOutputs) * 100) }),
-        confirmPaidCalls, fetchImpl
+        confirmPaidCalls, fetchImpl, introTitle
       });
       const record = {
         key,
@@ -840,7 +858,7 @@ export async function renderProjectShorts(projectId, {
         status: 'READY',
         input_hash: inputHash,
         created_at: nowIso(),
-        checks: { av_sync: result.sync, readability: result.readability, voice_sync: voiceInfo.sync || null },
+        checks: { av_sync: result.sync, readability: result.readability, audio: result.audio, voice_sync: voiceInfo.sync || null },
         timeline: result.timeline,
         steps: result.steps,
         subtitles: result.subtitleEntries

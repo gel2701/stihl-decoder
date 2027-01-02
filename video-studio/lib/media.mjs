@@ -227,6 +227,42 @@ export async function toJpgFromPng(input, output, quality = 2) {
   return output;
 }
 
+/**
+ * Measure integrated loudness (LUFS), loudness range and true peak of an
+ * audio or video file with FFmpeg's EBU R128 analyzer.
+ */
+export async function measureLoudness(file) {
+  const tools = await requireFfmpeg();
+  const res = await runProcess(tools.ffmpeg, [
+    '-hide_banner', '-nostdin', '-i', file, '-vn',
+    '-af', 'loudnorm=I=-16:TP=-1.5:LRA=11:print_format=json', '-f', 'null', '-'
+  ], { allowFailure: true, timeoutMs: 300000 });
+  const text = `${res.stderr || ''}`;
+  const jsonStart = text.lastIndexOf('{');
+  const jsonEnd = text.lastIndexOf('}');
+  let parsed = null;
+  if (jsonStart >= 0 && jsonEnd > jsonStart) {
+    try { parsed = JSON.parse(text.slice(jsonStart, jsonEnd + 1)); } catch { parsed = null; }
+  }
+  if (!parsed) return { measured: false, message: 'Luidheid kon niet worden gemeten.' };
+  const num = (value) => (Number.isFinite(Number(value)) ? Math.round(Number(value) * 100) / 100 : null);
+  return {
+    measured: true,
+    integrated_lufs: num(parsed.input_i),
+    true_peak_db: num(parsed.input_tp),
+    lra: num(parsed.input_lra),
+    threshold: num(parsed.input_thresh),
+    target_lufs: -16,
+    checked_at: new Date().toISOString()
+  };
+}
+
+export function loudnessOk(measurement, { target = -16, tolerance = 2.5, maxTruePeak = -1.0 } = {}) {
+  if (!measurement?.measured || measurement.integrated_lufs === null) return false;
+  return Math.abs(measurement.integrated_lufs - target) <= tolerance
+    && (measurement.true_peak_db === null || measurement.true_peak_db <= maxTruePeak + 0.5);
+}
+
 export function cacheKeyForFile(file) {
   const stat = fs.statSync(file);
   return sha256(`${path.resolve(file)}:${stat.size}:${stat.mtimeMs}`);
