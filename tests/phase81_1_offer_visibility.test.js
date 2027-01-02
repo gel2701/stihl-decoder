@@ -152,7 +152,8 @@ test('81.1 ModelPartsPageTemplate shows proven eBay direct offers instead of fal
     assert.equal(offer.type, 'DIRECT_EBAY_ITEM', 'resolvePurchaseOffer must return type: DIRECT_EBAY_ITEM');
 
     const html = renderModelPartsPageHtml(targetModel, database, PRIMARY_ORIGIN);
-    assert.ok(html.includes('🛒 Koop bij eBay'), 'Model parts page must render direct eBay buy button');
+    assert.ok(html.includes('🛒 Koop bij <span class="mp-ebay-name">'), 'Model parts page must render direct eBay buy button');
+    assert.ok(html.includes('title="Koop bij eBay (ebay.nl)"'), 'eBay buy button keeps its accessible CTA label');
     assert.ok(html.includes('data-provider="ebay"'), 'Model parts page must attribute eBay button to ebay');
     assert.ok(html.includes('zoekopdracht'), 'Parts without proven direct offer must indicate search is a zoekopdracht');
   });

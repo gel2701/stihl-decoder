@@ -18,6 +18,7 @@ import { isDeIndexApproved } from '../i18n/dePublication.js';
 import { getStructuredGuide } from '../content/guides/index.js';
 import { resolveGuideSource, getDeclaredSourceId } from '../guideSourceResolver.js';
 import { renderAffiliateDisclosureHtml } from '../affiliate/AffiliateDisclosure.js';
+import { renderMarketplaceLabelHtml } from './MarketplaceButtons.js';
 import { AffiliateOfferResolver, defaultResolverInstance } from '../affiliate/AffiliateOfferResolver.js';
 import { withAffiliateAttribution } from '../affiliate/Attribution.js';
 
@@ -925,8 +926,10 @@ function renderStructuredGuideBody(guide, { diagnosisHtml = '' } = {}) {
                      href="${escapeOffer(withAffiliateAttribution(offer.url, { provider: offer.provider, marketplace: offer.marketplace, pageType: 'guide', partNumber: part.stihl_part_number, placement: 'guide_content', linkType: offer.link_type === 'DIRECT_ASIN' ? 'DIRECT_OFFER' : 'SEARCH_FALLBACK' }))}"
                      target="_blank"
                      rel="sponsored nofollow noopener"
-                     class="w-full sm:w-auto min-h-[44px] inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-orange-600 hover:bg-orange-500 text-white font-bold text-xs shadow-sm hover:shadow transition flex-shrink-0 focus:outline-none focus:ring-2 focus:ring-orange-500 focus:ring-offset-2 focus:ring-offset-gray-950"
+                     class="mp-btn w-full sm:w-auto min-h-[44px] px-5 py-2.5 text-xs font-bold shadow-sm flex-shrink-0"
                      aria-label="${escapeOffer(offer.cta_aria_label || offer.label)}"
+                     title="${escapeOffer(offer.cta_aria_label || offer.label)}"
+                     data-provider="${escapeOffer(offer.provider || '')}"
                      data-part-number="${escapeOffer(offer.part_number)}"
                      data-offer-type="${offer.link_type === 'DIRECT_ASIN' ? 'MANUAL_ASIN' : 'SEARCH_LINK'}"
                      data-asin="${escapeOffer(offer.asin || '')}"
@@ -936,7 +939,7 @@ function renderStructuredGuideBody(guide, { diagnosisHtml = '' } = {}) {
                      data-placement="guide_content"
                      data-page-type="repair"
                    >
-                     <span>${escapeOffer(offer.label)}</span>
+                     <span>${renderMarketplaceLabelHtml(offer.label, { provider: offer.provider, marketplace: offer.marketplace })}</span>
                      <span aria-hidden="true">↗</span>
                    </a>` : ''}
                 </div>

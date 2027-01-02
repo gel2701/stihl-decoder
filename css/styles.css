@@ -354,3 +354,180 @@ footer.text-gray-500, footer .text-gray-500 {
   min-height: 0 !important;
   overflow: hidden !important;
 }
+
+/* ==========================================================================
+   Marketplace buy buttons — single central styling (NL + DE)
+   Every affiliate/buy button uses .mp-btn plus the existing data-provider /
+   data-marketplace identification; chips use .mp-chip. Brand colours follow
+   the marketplace house style; copy, URLs, routing and tracking are unchanged.
+   ========================================================================== */
+:root {
+  --mp-amazon-bg: #FF9900;
+  --mp-amazon-bg-hover: #E68A00;
+  --mp-amazon-bg-active: #CC7A00;
+  --mp-amazon-text: #111111;
+  --mp-bol-bg: #0000A4;
+  --mp-bol-bg-hover: #00008C;
+  --mp-bol-bg-active: #000072;
+  --mp-bol-text: #FFFFFF;
+  --mp-ebay-red: #E53238;
+  --mp-ebay-blue: #0064D2;
+  --mp-ebay-yellow: #F5AF02;
+  --mp-ebay-green: #86B817;
+  --mp-ebay-text: #111111;
+  --mp-ebay-bg: #FFFFFF;
+  --mp-ebay-bg-hover: #F2F4F7;
+  --mp-ebay-bg-active: #E4E7EC;
+  --mp-stihl-orange: #EA580C;
+  --mp-stihl-orange-hover: #F97316;
+  --mp-stihl-orange-active: #C2410C;
+}
+
+.mp-btn,
+.mp-summary-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.375rem;
+  min-height: 44px;
+  min-width: 44px;
+  max-width: 100%;
+  padding: 0.5rem 0.875rem;
+  border: 1px solid transparent;
+  border-radius: 0.5rem;
+  box-sizing: border-box;
+  font-weight: 700;
+  line-height: 1.25;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.mp-btn:focus-visible,
+.mp-summary-btn:focus-visible {
+  outline: 2px solid #FFFFFF;
+  outline-offset: 2px;
+}
+
+/* Amazon.nl / Amazon.de */
+.mp-btn[data-provider="amazon"],
+.mp-btn[data-marketplace^="amazon"] {
+  background-color: var(--mp-amazon-bg);
+  border-color: var(--mp-amazon-bg);
+  color: var(--mp-amazon-text);
+}
+.mp-btn[data-provider="amazon"]:hover,
+.mp-btn[data-marketplace^="amazon"]:hover {
+  background-color: var(--mp-amazon-bg-hover);
+  border-color: var(--mp-amazon-bg-hover);
+  color: var(--mp-amazon-text);
+}
+.mp-btn[data-provider="amazon"]:active,
+.mp-btn[data-marketplace^="amazon"]:active {
+  background-color: var(--mp-amazon-bg-active);
+  border-color: var(--mp-amazon-bg-active);
+  color: var(--mp-amazon-text);
+}
+
+/* Bol.com */
+.mp-btn[data-provider="bol"],
+.mp-btn[data-marketplace^="bol"] {
+  background-color: var(--mp-bol-bg);
+  border-color: var(--mp-bol-bg);
+  color: var(--mp-bol-text);
+}
+.mp-btn[data-provider="bol"]:hover,
+.mp-btn[data-marketplace^="bol"]:hover {
+  background-color: var(--mp-bol-bg-hover);
+  border-color: var(--mp-bol-bg-hover);
+  color: var(--mp-bol-text);
+}
+.mp-btn[data-provider="bol"]:active,
+.mp-btn[data-marketplace^="bol"]:active {
+  background-color: var(--mp-bol-bg-active);
+  border-color: var(--mp-bol-bg-active);
+  color: var(--mp-bol-text);
+}
+
+/* eBay: white button with a four-colour border (red, blue, yellow, green). */
+.mp-btn[data-provider="ebay"],
+.mp-btn[data-marketplace^="ebay"] {
+  color: var(--mp-ebay-text);
+  background-color: var(--mp-ebay-bg);
+  background-image: linear-gradient(var(--mp-ebay-bg), var(--mp-ebay-bg)), conic-gradient(from 0deg, var(--mp-ebay-red) 0deg 90deg, var(--mp-ebay-blue) 90deg 180deg, var(--mp-ebay-yellow) 180deg 270deg, var(--mp-ebay-green) 270deg 360deg);
+  background-origin: border-box;
+  background-clip: padding-box, border-box;
+  border: 2px solid transparent;
+}
+.mp-btn[data-provider="ebay"]:hover,
+.mp-btn[data-marketplace^="ebay"]:hover {
+  background-image: linear-gradient(var(--mp-ebay-bg-hover), var(--mp-ebay-bg-hover)), conic-gradient(from 0deg, var(--mp-ebay-red) 0deg 90deg, var(--mp-ebay-blue) 90deg 180deg, var(--mp-ebay-yellow) 180deg 270deg, var(--mp-ebay-green) 270deg 360deg);
+}
+.mp-btn[data-provider="ebay"]:active,
+.mp-btn[data-marketplace^="ebay"]:active {
+  background-image: linear-gradient(var(--mp-ebay-bg-active), var(--mp-ebay-bg-active)), conic-gradient(from 0deg, var(--mp-ebay-red) 0deg 90deg, var(--mp-ebay-blue) 90deg 180deg, var(--mp-ebay-yellow) 180deg 270deg, var(--mp-ebay-green) 270deg 360deg);
+}
+
+.mp-ebay-name {
+  font-weight: 800;
+  letter-spacing: 0.01em;
+}
+.mp-ebay-e { color: var(--mp-ebay-red); }
+.mp-ebay-b { color: var(--mp-ebay-blue); }
+.mp-ebay-a {
+  color: var(--mp-ebay-yellow);
+  text-shadow: 0 0 0.6px rgba(17, 17, 17, 0.55);
+}
+.mp-ebay-y {
+  color: var(--mp-ebay-green);
+  text-shadow: 0 0 0.6px rgba(17, 17, 17, 0.35);
+}
+
+/* Multi-marketplace summary control (covers several shops, STIHL brand colour). */
+.mp-summary-btn {
+  background-color: var(--mp-stihl-orange);
+  border-color: var(--mp-stihl-orange-hover);
+  color: #FFFFFF;
+}
+.mp-summary-btn:hover {
+  background-color: var(--mp-stihl-orange-hover);
+}
+.mp-summary-btn:active {
+  background-color: var(--mp-stihl-orange-active);
+}
+
+/* Marketplace provider chips follow the same automatic brand colours. */
+.mp-chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  max-width: 100%;
+  box-sizing: border-box;
+  border: 1px solid transparent;
+  border-radius: 0.375rem;
+  font-weight: 800;
+  line-height: 1.15;
+  white-space: nowrap;
+}
+.mp-chip[data-provider-chip="amazon"],
+.mp-chip[data-partner-group-label="amazon"] {
+  background-color: var(--mp-amazon-bg);
+  border-color: var(--mp-amazon-bg);
+  color: var(--mp-amazon-text);
+}
+.mp-chip[data-provider-chip="bol"],
+.mp-chip[data-partner-group-label="bol"] {
+  background-color: var(--mp-bol-bg);
+  border-color: var(--mp-bol-bg);
+  color: var(--mp-bol-text);
+}
+.mp-chip[data-provider-chip="ebay"],
+.mp-chip[data-partner-group-label="ebay"] {
+  color: var(--mp-ebay-text);
+  background-color: var(--mp-ebay-bg);
+  background-image: linear-gradient(var(--mp-ebay-bg), var(--mp-ebay-bg)), conic-gradient(from 0deg, var(--mp-ebay-red) 0deg 90deg, var(--mp-ebay-blue) 90deg 180deg, var(--mp-ebay-yellow) 180deg 270deg, var(--mp-ebay-green) 270deg 360deg);
+  background-origin: border-box;
+  background-clip: padding-box, border-box;
+  border: 2px solid transparent;
+}
