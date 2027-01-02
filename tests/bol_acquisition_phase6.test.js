@@ -3,6 +3,7 @@ import { test } from 'node:test';
 
 import {
   evaluateBolCandidate,
+  extractMentionedStihlModels,
   hasExplicitModelCompatibilityStatement,
   BOL_STATUSES
 } from '../src/affiliate/BolOfferVerifier.js';
@@ -37,4 +38,12 @@ test('BolOfferVerifier normalizes evident STHIL transposition typo when STIHL mo
 test('BolOfferVerifier does not generalize STHIL normalization to conflicting brands or missing model codes', () => {
   assert.equal(hasExplicitModelCompatibilityStatement('Zaagketting geschikt voor STHIL kettingzaag'), false);
   assert.equal(hasExplicitModelCompatibilityStatement('Zaagketting geschikt voor Husqvarna en STHIL MS170'), false);
+});
+
+test('Bol separates explicitly listed MSE chain variants from MS and MSA', () => {
+  assert.deepEqual(extractMentionedStihlModels('voor STIHL MS192T, MS200, MSE140, MSE160, MSE 160 C en MSE 180 C'),
+    ['MS 192 T', 'MS 200', 'MSE 140', 'MSE 160', 'MSE 160 C', 'MSE 180 C']);
+  assert.deepEqual(extractMentionedStihlModels('MSE 170 C-BQ, MSE 141 C-Q, MSA 140, MS 170'),
+    ['MSE 170 C-BQ', 'MSE 141 C-Q', 'MSA 140', 'MS 170']);
+  assert.equal(hasExplicitModelCompatibilityStatement('MSE 160 C zaagketting'), false);
 });

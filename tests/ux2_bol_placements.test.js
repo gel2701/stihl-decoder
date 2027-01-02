@@ -105,13 +105,35 @@ test('UX-2B.2 searching a non-canonical part number shows the active offer route
   assert.ok(formatted.includes('data-search-noncanonical-offer="9300000394737782"'));
 });
 
-test('UX-2B.3 model pages place only the part-numberless model offer for the listed models', () => {
+function assertModelSection(html, modelName) {
+  const expected = defaultBolAffiliateProvider.getActiveOffersForModel(modelName, { market: 'NL' })
+    .filter(o => !o.part_number && o.match_basis === 'EXPLICIT_MODEL_COMPATIBILITY');
+  const section = sectionFor(html, 'data-nl-model-bol-offers=');
+  if (!expected.length) {
+    assert.equal(section, '', modelName);
+    return section;
+  }
+  assert.ok(section.startsWith(`data-nl-model-bol-offers="${expected.length}"`), modelName);
+  const rendered = [...section.matchAll(/data-nl-model-bol-offer="(\d+)"/g)].map(m => m[1]);
+  assert.deepEqual(rendered.sort(), expected.map(o => o.bol_product_id).sort(), modelName);
+  for (const offer of expected) {
+    assert.ok(offer.mentioned_models.includes(modelName), `unrelated product on ${modelName}`);
+    const item = sectionFor(section, `data-nl-model-bol-offer="${offer.bol_product_id}"`, '</li>');
+    assert.ok(item.includes('data-model-offer-oem-linked="false"'));
+    assert.ok(item.includes(`data-model-offer-type="${offer.product_type}"`));
+    assert.ok(item.includes('Koop bij Bol') && item.includes('s=1573864') && item.includes('f=TXL'));
+    assert.ok(item.includes('partner.bol.com/click/click'));
+  }
+  return section;
+}
+
+test('UX-2B.3 model pages place all and only eligible model offers', () => {
   for (const { bolProductId, productType, models } of modelPlacements) {
     for (const modelName of models) {
       const model = (database.models || []).find((m) => m.model_name === modelName);
       assert.ok(model, `model ${modelName} must exist`);
       const html = renderModelPageHtml(model, database, BASE);
-      const section = sectionFor(html, `data-nl-model-bol-offers="1"`);
+      const section = assertModelSection(html, modelName);
       assert.ok(section, `${modelName} needs the model offer section`);
       assert.ok(section.includes(`data-nl-model-bol-offer="${bolProductId}"`));
       assert.ok(section.includes(`data-model-offer-type="${productType}"`));
@@ -128,8 +150,13 @@ test('UX-2B.3 model pages place only the part-numberless model offer for the lis
     }
   }
   const ms192 = (database.models || []).find((m) => m.model_name === 'MS 192');
-  const unrelatedHtml = renderModelPageHtml(ms192, database, BASE);
-  assert.ok(!unrelatedHtml.includes('data-nl-model-bol-offers'));
+  const section192 = assertModelSection(renderModelPageHtml(ms192, database, BASE), 'MS 192');
+  assert.ok(section192.includes('data-nl-model-bol-offer="9300000230144773"'));
+  for (const { bolProductId } of modelPlacements) assert.ok(!section192.includes(bolProductId));
+  const unrelated = database.models.find(m => m.model_name === 'BR 700');
+  assert.ok(unrelated);
+  const other = assertModelSection(renderModelPageHtml(unrelated, database, BASE), 'BR 700');
+  for (const { bolProductId } of modelPlacements) assert.ok(!other.includes(bolProductId));
 });
 
 test('UX-2B.4 handoff identifiers and provider isolation remain unchanged', () => {
