@@ -2,7 +2,7 @@
 
 **Datum:** 2027-01-02 (UTC)
 **Branch:** `freebuff/ux3-exploded-catalog`
-**Status:** implementatie en productievalidatie — zie §8 voor de release-uitkomst.
+**Status:** gemerged (PR #624, squash `ce05f70a`) en op productie gevalideerd (live `2027-01-02T12:50:58.563Z`, commit `ce05f70a`, database connected/persistent, schema 4).
 
 ## 0. Samenvatting
 
@@ -94,8 +94,13 @@ Per verwijzing vastgelegd: `drawing_id`, bron (`source_id`, `source_name`, `sour
 
 ## 8. Validatie en release
 
-- **Lokale gerichte checks:** `node tests/ux3_exploded_parts_catalog.test.js` 8/8; `ux1` 12/12; `ux1b` 9/9; `ux2` 9/9; `ux2c` groen; `phase61d_diagram_honesty` groen; `de_international_parity` 8/8; `npm run test:gate` groen; `node --check` en `git diff --check` groen.
-- **Productie:** release-uitkomst, CI-status, squash-SHA, Render-deploy en NL/DE desktop+mobiele browservalidatie staan in `docs/RELEASE_MERGE_PROTOCOL.md` en `output/ux3/production_validation.json` (bijgewerkt in de docs-PR).
+- **Lokale gerichte checks:** `node tests/ux3_exploded_parts_catalog.test.js` 8/8; `ux1` 12/12; `ux1b` 9/9; `ux2` 9/9; `ux2c` groen; `phase61d_diagram_honesty` groen; `de_international_parity` 8/8; `de6_international_seo` groen; `npm run test:gate` groen; `node --check` en `git diff --check` groen.
+- **CI en merge:** PR [#624](https://github.com/gel2701/stihl-decoder/pull/624), head `040addbc`, CI run `53298904879` **10/10 groen** (`quality-gate`, 6× `node-contract-shard`, `node-contract-tests` incl. UX-3, `browser-e2e`, `trust-audit`). Eerste run (head `0e8d4586`) faalde alleen op shard 2: de nieuwe viewersource-/onderdeellijstknoppen gebruikten `min-h-[36px]`/`min-h-[32px]`, waardoor de bestaande DE-6 44px-touchtargettest op MS 170 faalde. Herstel in `040addbc`: alle nieuwe bedieningselementen op `min-h-[44px]`, zonder de test aan te passen. Squash-merge `ce05f70aa893cd55493d276f70bb6ea6e2169eea` op 2027-01-02; geen Codex Review.
+- **Productie live:** `2027-01-02T12:50:58.563Z`, `/api/version` commit `ce05f70a`, environment `production`, database connected/persistent, path `persistent_disk`, schema 4.
+- **Cloudbrowser-productievalidatie (NL/DE, desktop 1366 + mobiel 390):** 12 paginacontroles op 6 URL's — NL MS 260 basis en `?variant=c_b`, MS 192 `?variant=t`, TS 360, MS 170 en DE MS 260: **12/12 HTTP 200, 0 page errors, 0 horizontale overflow, 0 ingesloten tekeningen**. Per pagina: bronknop met verwachte tekst (NL "Bekijk technische onderdelentekening ↗", DE "Technische Explosionszeichnung ansehen ↗"), juiste geverifieerde bronhost, `target="_blank"`, `rel="noopener noreferrer nofollow"`, bronnotitie met verificatiedatum, positieklik highlight 1 node en vult de compacte koopcomponent (3–8 gekloonde knoppen), fullscreen native (`aria-pressed` true → false), NL/DE-labels en uitvoeringskeuze met juiste `aria-current`. MS 260 C-B toont bewust **geen** bronlink (strikte variantscope). MS 192 T toont 11 bron Groepen, TS 360 12, MS 170 17 alternatieven. Geen affiliatelinks of bronlinks aangeklikt; analytics/telemetry 48 requests op 204 gezet; 0 eBay API-calls.
+- **Koopbaarheid vóór → na deploy:** 9.178 uniek / 25.345 ACTIVE (NL 7.805, DE 6.176; Amazon 8.380, eBay 16.738, Bol 227) → **ongewijzigd, 0 verlies** (`output/ux3/production_buyable_before.json` en `output/ux3/production_buyable_after.json`). Post-deploy catalogusvalidatie opnieuw gedraaid met de after-snapshot: 0 licentietekeningen, 254 externe verwijzingen, 15 modellen, 2.889 positiebindingen, 9.178 koopbare onderdelen, 8 licentieblokkades; invarianten 18.480 onderdelen / 181.394 fitments / 843 indexeerbaar / 1.024 sitemap-URL's behouden.
+- **`de4_production_verification`:** 52/62, uitsluitend door bestaande productiestatus: de Duitse indexatiegate staat open (DE-pagina's indexeerbaar, 3.812 DE-URL's in sitemap) terwijl het script de gesloten gate verwacht. UX-3 wijzigt geen SEO, indexatie of sitemap; dit is geen regressie van deze wijziging.
+- **Bewijs:** `output/ux3/production_validation.json`, `output/ux3/diagram_catalog_validation.json`, `output/ux3/source_verification.json`, `output/ux3/production_buyable_before.json`, `output/ux3/production_buyable_after.json`, screenshots `output/ux3/screenshots/nl-ms260-desktop.png` en `de-ms260-mobile.png`.
 
 ## 9. Resterende blokkades en vervolg
 
