@@ -1,7 +1,7 @@
 {
   "schema_version": "wave11b-central-quota-ledger-v1",
   "created_at": "2026-12-31T12:08:30.468Z",
-  "updated_at": "2027-01-01T09:59:57.991Z",
+  "updated_at": "2027-01-02T11:37:27.665Z",
   "windows": {
     "2027-01-01T08:00:00.000Z": {
       "window_reset_utc": "2027-01-01T08:00:00.000Z",
@@ -186,6 +186,83 @@
           },
           "updated_at": "2027-01-01T09:59:57.990Z",
           "blocked_at": "2027-01-01T09:59:57.990Z"
+        }
+      }
+    },
+    "2027-01-03T08:00:00.000Z": {
+      "window_reset_utc": "2027-01-03T08:00:00.000Z",
+      "window_start_utc": "2027-01-02T08:00:00.000Z",
+      "created_at": "2027-01-02T11:37:27.664Z",
+      "updated_at": "2027-01-02T11:37:27.664Z",
+      "blocked": false,
+      "blocked_reason": null,
+      "blocked_at": null,
+      "blocked_details": null,
+      "official_quota": {
+        "measured_at": "2027-01-02T11:37:27.664Z",
+        "resources": {
+          "buy.browse": {
+            "resource": "buy.browse",
+            "limit": 5000,
+            "remaining": 5000,
+            "count": 0,
+            "reset": "2027-01-03T08:00:00.000Z",
+            "window_start_utc": "2027-01-02T08:00:00.000Z",
+            "time_window_seconds": 86400
+          },
+          "buy.browse.item.bulk": {
+            "resource": "buy.browse.item.bulk",
+            "limit": 5000,
+            "remaining": 5000,
+            "count": 0,
+            "reset": "2027-01-03T08:00:00.000Z",
+            "window_start_utc": "2027-01-02T08:00:00.000Z",
+            "time_window_seconds": 86400
+          }
+        }
+      },
+      "last_reconciliation": {
+        "resource": "buy.browse",
+        "trigger": "central_lease_required",
+        "measured_at": "2027-01-02T11:37:27.664Z",
+        "official_used": 0,
+        "official_remaining": 5000,
+        "official_limit": 5000,
+        "central_reported": 0,
+        "central_expected_upper": 0,
+        "unaccounted": 0,
+        "over_reported": 0,
+        "tolerance": 3,
+        "ok": true
+      },
+      "lease": {
+        "lease_id": "f22363d1-8ed3-4650-9ec6-e310f5f14370",
+        "owner_id": "runnervmtxfie:2521:de-evidence-refresh",
+        "batch_id": "de-evidence-refresh",
+        "acquired_at": "2027-01-02T11:37:27.664Z",
+        "renewed_at": "2027-01-02T11:37:27.664Z",
+        "expires_at": "2027-01-02T11:47:27.664Z"
+      },
+      "batches": {
+        "de-evidence-refresh": {
+          "batch_id": "de-evidence-refresh",
+          "first_seen_at": "2027-01-02T11:37:27.664Z",
+          "calls_reported": 0,
+          "search_calls": 0,
+          "get_item_calls": 0,
+          "get_items_calls": 0,
+          "granted_calls": 1400,
+          "max_batch_budget": 1400,
+          "released": false,
+          "released_at": null,
+          "interrupted": false,
+          "blocked": false,
+          "block_reason": null,
+          "workflow": "DE evidence refresh",
+          "agent": "de-evidence-refresh",
+          "client_id_fingerprint": "9f65dbd7631eaeab",
+          "metadata": null,
+          "updated_at": "2027-01-02T11:37:27.664Z"
         }
       }
     }
