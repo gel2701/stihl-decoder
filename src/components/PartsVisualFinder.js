@@ -312,7 +312,9 @@ export function renderPartsVisualFinderHtml({
   variantLabel = '',
   parts = [],
   locale = 'nl-NL',
-  excludeTypes = []
+  excludeTypes = [],
+  buyUrlForPart = null,
+  pageType = 'model_parts'
 } = {}) {
   const isDe = locale === 'de-DE';
   const groups = buildVisualPartGroups(parts, locale, { excludeTypes });
@@ -327,6 +329,7 @@ export function renderPartsVisualFinderHtml({
     hintBody: 'Klicke oder tippe auf ein Piktogramm. Du siehst sofort Teilename, Teilenummer, Kompatibilität, eventuelle Ersatznummer und die verfügbaren Kaufoptionen.',
     morePrefix: 'weitere passende Teile in der Teileliste unten',
     noBuy: 'Kein direkter Kauflink; öffne die Teiledetails.',
+    buyLink: 'Teil und Kaufoptionen ansehen →',
     detailLink: 'Teiledetails und Kompatibilität →',
     noscript: 'JavaScript ist deaktiviert. Nutze die Teileliste unten; diese Piktogramme sind nur eine zusätzliche Hilfe.',
     base: 'Basisausführung'
@@ -340,6 +343,7 @@ export function renderPartsVisualFinderHtml({
     hintBody: 'Klik of tik op een pictogram. U ziet direct de onderdeelbenaming, het OEM-nummer, de compatibiliteit, een eventueel vervangingsnummer en de beschikbare koopmogelijkheden.',
     morePrefix: 'meer passende onderdelen in de onderdelentabel hieronder',
     noBuy: 'Geen directe kooplink; bekijk de onderdeelgegevens.',
+    buyLink: 'Bekijk onderdeel en koopopties →',
     detailLink: 'Bekijk onderdeelgegevens en compatibiliteit →',
     noscript: 'JavaScript is uitgeschakeld. Gebruik de onderdelentabel hieronder; deze pictogrammen zijn alleen een extra hulpmiddel.',
     base: 'basisuitvoering'
@@ -355,7 +359,9 @@ export function renderPartsVisualFinderHtml({
         compat: compatibilityLabel,
         replacement: part.superseded_by_display,
         replacement_url: part.superseded_by ? `${isDe ? '/de/ersatzteil/' : '/onderdeelnummer/'}${part.superseded_by}/` : null,
-        url: `${isDe ? '/de/ersatzteil/' : '/onderdeelnummer/'}${part.part_number}/`
+        url: `${isDe ? '/de/ersatzteil/' : '/onderdeelnummer/'}${part.part_number}/`,
+        buy_url: typeof buyUrlForPart === 'function' ? (buyUrlForPart(part) || null) : null,
+        buy_label: copy.buyLink
       };
     }
   }
@@ -378,12 +384,15 @@ export function renderPartsVisualFinderHtml({
     </button>`).join('');
 
   const noscriptLinks = groups.map((group) => {
-    const links = group.parts.slice(0, 3).map((part) => `<a href="#diagram-part-${escapeHtml(part.part_number)}" class="text-orange-400 underline font-mono">${escapeHtml(part.part_number_display)}</a>`).join(', ');
+    const links = group.parts.slice(0, 3).map((part) => {
+      const target = partsJson[part.part_number]?.buy_url || `#diagram-part-${part.part_number}`;
+      return `<a href="${escapeHtml(target)}" class="text-orange-400 underline font-mono">${escapeHtml(part.part_number_display)}</a>`;
+    }).join(', ');
     return `<li><strong>${escapeHtml(group.label)}</strong>: ${links}${group.parts.length > 3 ? ` (+${group.parts.length - 3})` : ''}</li>`;
   }).join('');
 
   return `
-<section data-parts-visual-finder="true" data-visual-model-slug="${escapeHtml(modelSlug)}" data-visual-locale="${escapeHtml(locale)}"
+<section data-parts-visual-finder="true" data-visual-model-slug="${escapeHtml(modelSlug)}" data-visual-locale="${escapeHtml(locale)}" data-visual-page-type="${escapeHtml(pageType)}"
   class="bg-gray-900/90 border border-orange-500/30 rounded-2xl p-4 sm:p-5 space-y-3">
   <header class="space-y-1 border-b border-gray-800 pb-3">
     <span class="text-2xs font-mono uppercase tracking-wider px-2 py-0.5 rounded bg-orange-500/10 text-orange-400 border border-orange-500/30">${escapeHtml(copy.badge)}</span>
@@ -419,6 +428,7 @@ export function renderPartsVisualFinderHtml({
       var root = document.querySelector('[data-parts-visual-finder]');
       if (!root) return;
       var modelSlug = root.getAttribute('data-visual-model-slug') || '';
+      var pageType = root.getAttribute('data-visual-page-type') || 'model_parts';
       var partsData = {};
       var groups = {};
       try {
@@ -471,9 +481,14 @@ export function renderPartsVisualFinderHtml({
         var row = document.querySelector('[data-diagram-part-row][data-part-number="' + pn + '"]');
         var buySource = row ? row.querySelector('[data-diagram-part-buy]') : null;
         if (buySource && buySource.innerHTML.trim()) {
-          var buyWrap = el('div', 'flex flex-col gap-1.5');
+          var buyWrap = el('div', 'flex flex-col gap-1.5 w-full');
           buyWrap.innerHTML = buySource.innerHTML;
           actions.appendChild(buyWrap);
+        } else if (info.buy_url) {
+          var buyLink = el('a', 'inline-flex min-h-[44px] w-full items-center justify-center rounded-lg border border-orange-500/50 bg-orange-600/20 px-3 py-2 text-2xs font-semibold text-orange-300 hover:bg-orange-600/30', info.buy_label || '${copy.buyLink}');
+          buyLink.href = info.buy_url;
+          buyLink.setAttribute('data-visual-panel-buy-link', 'true');
+          actions.appendChild(buyLink);
         } else {
           actions.appendChild(el('p', 'text-2xs text-gray-400', '${copy.noBuy}'));
         }
@@ -515,7 +530,7 @@ export function renderPartsVisualFinderHtml({
             window.trackStihlEvent('parts_visual_type_click', {
               model_slug: modelSlug,
               placement: 'parts_visual_finder',
-              page_type: 'model_parts',
+              page_type: pageType,
               action_context: typeId
             });
           }

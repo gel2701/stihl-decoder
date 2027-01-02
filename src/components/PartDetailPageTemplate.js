@@ -11,6 +11,7 @@ import { PRIMARY_ORIGIN } from '../config.js';
 import { PartCatalogResolver } from '../parts/PartCatalogResolver.js';
 import { PartNormalizer } from '../parts/PartNormalizer.js';
 import { PartNameNormalizer } from '../parts/PartNameNormalizer.js';
+import { localizePartSectionName } from '../parts/PartSectionLabels.js';
 import { getSafeModelPath } from '../publicationRules.js';
 import { AffiliateOfferResolver } from '../affiliate/AffiliateOfferResolver.js';
 import { buildCanonicalPartSearchUrl } from '../affiliate/AmazonAffiliateProvider.js';
@@ -28,7 +29,7 @@ import { isPartIndexationPilotEnabled, getPartIndexationPilotEntry } from '../se
 import { renderDiagramAvailabilityNoticeHtml } from './DiagramAvailabilityNotice.js';
 import { getVerifiedIndexedPart } from '../parts/VerifiedPartNumberIndex.js';
 import { consolidateOffersForDisplay, getPartAffiliateOffers } from '../search/IntelligentPartsSearchEngine.js';
-import { renderMultiMarketplaceButtonsHtml } from './MarketplaceButtons.js';
+import { renderMultiMarketplaceButtonsHtml, countCompactBuyOptions } from './MarketplaceButtons.js';
 import { getPartOriginBadge } from '../RepairSymptomIntelligence.js';
 import { directOfferCtaLabel, productLabelForOffer, productLabelMetaForOffer, searchOfferCtaLabel } from '../affiliate/OfferCtaCopy.js';
 import { renderPartsListButtonsHtml, PARTS_CONTROLS_SCRIPT_HTML } from '../parts/PartsListButtons.js';
@@ -238,7 +239,7 @@ export function renderPartDetailPageHtml(rawPartNumberOrResolved, database = nul
   const waveIdentifier = indexEntry?.wave_identifier || (isIndexable ? 'indexed' : 'noindex');
   const pageTitle = buildPartSeoTitle(formattedPartNo, displayPartName, isIndexable);
   let metaDescription = truncateAtWord(isIndexable
-    ? `Bekijk op welke STIHL machines onderdeel ${formattedPartNo} (${displayPartName.toLowerCase()}) voorkomt (${compatibleModels.length} modellen${primarySectionContext ? `, sectie ${primarySectionContext}` : ''}), met bekende uitvoeringen, montageposities en compatibiliteitsinformatie.`
+    ? `Bekijk op welke STIHL machines onderdeel ${formattedPartNo} (${displayPartName.toLowerCase()}) voorkomt (${compatibleModels.length} modellen${primarySectionContext ? `, sectie ${localizePartSectionName(primarySectionContext, 'nl-NL')}` : ''}), met bekende uitvoeringen, montageposities en compatibiliteitsinformatie.`
     : `STIHL onderdeelnummer ${formattedPartNo} (${displayPartName}). Bekijk geschikte modellen, montagelocatie en diagramposities.`, 155);
 
   const suppliedOffers = (rawPartNumberOrResolved && typeof rawPartNumberOrResolved === 'object' && Array.isArray(rawPartNumberOrResolved.offers))
@@ -268,6 +269,7 @@ export function renderPartDetailPageHtml(rawPartNumberOrResolved, database = nul
     ? [...consolidatedOffersResult.direct_offers, ...consolidatedOffersResult.search_offers]
     : rawOffers;
   const hasVerifiedDirectOffer = offers.some((o) => o && o.offer_type !== 'SEARCH_LINK' && o.match_type !== 'SEARCH_LINK' && (o.is_verified || o.match_type === 'MANUAL_ASIN' || o.is_direct === true));
+  const compactBuyCount = countCompactBuyOptions(rawOffers, { locale: 'nl-NL' });
   const alternativeBuyOptionsHtml = alternativeOffers.length > 0 ? (() => {
     const shown = alternativeOffers.slice(0, 3);
     const rest = alternativeOffers.length - shown.length;
@@ -311,7 +313,7 @@ export function renderPartDetailPageHtml(rawPartNumberOrResolved, database = nul
   // visitors and search engines about the purchase option in the snippet,
   // without making price, stock or sales claims.
   if (isIndexable && directOffersForNav.some(isDirectOfferRow)) {
-    metaDescription = truncateAtWord(`Bekijk op welke STIHL machines onderdeel ${formattedPartNo} (${displayPartName.toLowerCase()}) voorkomt (${compatibleModels.length} modellen${primarySectionContext ? `, sectie ${primarySectionContext}` : ''}). Directe koopmogelijkheden en compatibiliteit.`, 155);
+    metaDescription = truncateAtWord(`Bekijk op welke STIHL machines onderdeel ${formattedPartNo} (${displayPartName.toLowerCase()}) voorkomt (${compatibleModels.length} modellen${primarySectionContext ? `, sectie ${localizePartSectionName(primarySectionContext, 'nl-NL')}` : ''}). Directe koopmogelijkheden en compatibiliteit.`, 155);
   }
   const partOriginBadge = getPartOriginBadge({ part_name: displayPartName, available_offers: offers }, 'nl-NL');
   const hasNlShippingQuick = offers.some(o => o
@@ -859,7 +861,7 @@ ${supersessionHtml}
         </div>
         <div>
           <span class="text-gray-400 block">Sectie</span>
-          <span class="text-gray-200">${primarySectionContext || 'Niet gespecificeerd'}</span>
+          <span class="text-gray-200">${primarySectionContext ? localizePartSectionName(primarySectionContext, 'nl-NL') : 'Niet gespecificeerd'}</span>
         </div>
         <div>
           <span class="text-gray-400 block">Gedocumenteerde modellen</span>
@@ -879,7 +881,7 @@ ${supersessionHtml}
         for (const v of (m.variants || [])) variantsSet.add(v);
         for (const c of (m.configurations || [])) configSet.add(c);
       }
-      const sectionNames = Array.from(sectionMap.keys());
+      const sectionNames = Array.from(sectionMap.keys()).map((name) => localizePartSectionName(name, 'nl-NL'));
       const seriesPrefix = resolved.part_number.slice(0, 4);
       const isMaintenanceRole = /\b(?:luchtfilter|air\s*filter|brandstoffilter|fuel\s*filter|bougie|spark\s*plug|service\s*kit|onderhouds?set|startkoord|starter|membraan|diaphragm|carburateur|carburett?or|kettingwiel|sprocket|koppelingstrommel|clutch|keerring|oil\s*seal|zuigerveer|piston\s*ring)\b/i.test(displayPartName || '');
       if (compatibleModels.length === 0 && sectionNames.length === 0 && !isMaintenanceRole) return '';
@@ -926,7 +928,7 @@ ${supersessionHtml}
       <div class="space-y-4">
         ${Array.from(sectionMap.entries()).map(([secName, fList]) => `
           <div class="border-b border-gray-800/80 pb-3 last:border-b-0 space-y-1.5">
-            <div class="font-semibold text-orange-300 text-xs">${secName}</div>
+            <div class="font-semibold text-orange-300 text-xs">${localizePartSectionName(secName, 'nl-NL')}</div>
             <div class="flex flex-wrap gap-2 text-2xs text-gray-400">
               ${fList.map(f => `
                 <span class="bg-gray-950 px-2 py-1 rounded border border-gray-800 font-mono">
@@ -1073,7 +1075,7 @@ ${supersessionHtml}
   ${(offers.length > 0 || compatibleModels.length > 0) ? `
   <div data-sticky-mobile-cta="true" data-sticky-mobile-buy="true" class="sm:hidden fixed bottom-0 inset-x-0 z-30 bg-gray-950/95 border-t border-orange-500/40 px-3 py-2 flex items-center gap-2 shadow-[0_-8px_24px_rgba(0,0,0,.35)]">
     <a href="#${offers.length > 0 ? (hasAnyDirectOffer ? 'waar-te-koop-heading' : 'zoek-online-heading') : 'geschikte-modellen'}" class="flex-1 inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-xl bg-orange-600 hover:bg-orange-500 text-white text-xs font-bold" data-sticky-mobile-buy-link="true">
-      ${offers.length > 0 ? `🛒 Bekijk koopopties (${offers.length})` : '⚙️ Bekijk geschikte modellen'}
+      ${compactBuyCount > 0 ? `🛒 Bekijk koopopties (${compactBuyCount})` : '⚙️ Bekijk geschikte modellen'}
     </a>
     ${offers.length > 0 && compatibleModels.length > 0 ? `<a href="#geschikte-modellen" class="inline-flex min-h-[44px] items-center justify-center px-3 rounded-xl border border-gray-700 bg-gray-900 text-gray-200 text-xs font-bold" data-sticky-mobile-models-link="true">Modellen</a>` : ''}
   </div>

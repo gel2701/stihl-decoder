@@ -10,8 +10,14 @@
 
 import {
   getSearchIntentSignalsForModel,
-  INTENT_LABELS
+  INTENT_LABELS,
+  loadKeywordBaseline,
+  buildKeywordMapping
 } from '../seo/KeywordIntelligence.js';
+
+function escapeHtml(value) {
+  return String(value ?? '').replace(/[&<>"']/g, (character) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[character]);
+}
 
 const INTENT_ORDER = Object.freeze([
   'MODEL_IDENTIFICATION',
@@ -149,4 +155,97 @@ export function renderModelSearchIntentBlockHtml(model) {
         ${hasFamilyVariants ? 'Zoekopdrachten op familieniveau staan bij de familiepagina; uitvoeringen zonder eigen pagina worden hier niet als aparte machine gepresenteerd.' : ''}
       </p>
     </section>`;
+}
+
+/**
+ * UX-2C — Internal GSC overview for the protected quality dashboard.
+ * Public model pages no longer show GSC impressions/clicks/CTR/position; the
+ * measured query intelligence lives here behind the existing admin route.
+ *
+ * @returns {string}
+ */
+export function renderAdminGscSearchIntentSectionHtml() {
+  try {
+    const baseline = loadKeywordBaseline();
+    const mapping = buildKeywordMapping(baseline);
+    const rows = Array.isArray(mapping.rows) ? mapping.rows : [];
+    const measurement = mapping.measurement || baseline.measurement || {};
+    const totals = rows.reduce((acc, row) => {
+      const impressions = Number(row.impressions) || 0;
+      const clicks = Number(row.clicks) || 0;
+      const position = Number(row.average_position);
+      acc.impressions += impressions;
+      acc.clicks += clicks;
+      if (Number.isFinite(position)) acc.positionWeighted += position * impressions;
+      return acc;
+    }, { impressions: 0, clicks: 0, positionWeighted: 0 });
+    const totalCtr = totals.impressions > 0 ? totals.clicks / totals.impressions : null;
+    const totalPosition = totals.impressions > 0 ? totals.positionWeighted / totals.impressions : null;
+    const groups = new Map();
+    for (const row of rows) {
+      const key = row.page_model || row.canonical_model || row.model_family || 'Niet aan model gekoppeld';
+      if (!groups.has(key)) groups.set(key, { key, rows: [], impressions: 0, clicks: 0 });
+      const group = groups.get(key);
+      group.rows.push(row);
+      group.impressions += Number(row.impressions) || 0;
+      group.clicks += Number(row.clicks) || 0;
+    }
+    const sortedGroups = [...groups.values()].sort((a, b) => (b.impressions - a.impressions) || a.key.localeCompare(b.key, 'nl'));
+    const groupsHtml = sortedGroups.map((group) => `
+      <details class="rounded-xl border border-gray-800 bg-gray-950/60" data-admin-gsc-model="${escapeHtml(group.key)}">
+        <summary class="cursor-pointer select-none list-none flex flex-wrap items-center justify-between gap-2 p-3 min-h-[44px] text-xs">
+          <span class="font-bold text-white">${escapeHtml(group.key)}</span>
+          <span class="font-mono text-2xs text-gray-400">${group.rows.length} zoekopdrachten · ${formatNumber(group.impressions)} vertoningen · ${formatNumber(group.clicks)} klikken</span>
+        </summary>
+        <div class="overflow-x-auto border-t border-gray-800 px-3 pb-3">
+          <table class="w-full text-left text-2xs">
+            <thead class="text-gray-500"><tr><th class="py-2 pr-3">Zoekopdracht</th><th class="py-2 pr-3">Intentie</th><th class="py-2 pr-3 text-right">Vertoningen</th><th class="py-2 pr-3 text-right">Klikken</th><th class="py-2 pr-3 text-right">CTR</th><th class="py-2 pr-3 text-right">Positie</th><th class="py-2">Doel</th></tr></thead>
+            <tbody class="divide-y divide-gray-800/70">
+              ${group.rows.slice().sort((a, b) => (Number(b.impressions) || 0) - (Number(a.impressions) || 0)).map((row) => `
+                <tr>
+                  <td class="py-1.5 pr-3 text-gray-200">${escapeHtml(row.query)}</td>
+                  <td class="py-1.5 pr-3 text-gray-400">${escapeHtml(INTENT_LABELS[row.target_intent] || row.target_intent || 'Onbekend')}</td>
+                  <td class="py-1.5 pr-3 text-right font-mono text-gray-300">${formatNumber(Number(row.impressions))}</td>
+                  <td class="py-1.5 pr-3 text-right font-mono text-gray-300">${formatNumber(Number(row.clicks))}</td>
+                  <td class="py-1.5 pr-3 text-right font-mono text-gray-300">${formatCtr(Number(row.ctr))}</td>
+                  <td class="py-1.5 pr-3 text-right font-mono text-gray-300">${formatPosition(Number(row.average_position))}</td>
+                  <td class="py-1.5 font-mono text-orange-400 break-all">${escapeHtml(row.target_url || 'Geen landingspagina')}</td>
+                </tr>`).join('')}
+            </tbody>
+          </table>
+        </div>
+      </details>`).join('');
+
+    const period = measurement.start && measurement.end
+      ? `${measurement.start} t/m ${measurement.end}`
+      : 'onbekende meetperiode';
+    return `
+    <!-- UX-2C: internal GSC search-intent overview, never rendered on public pages -->
+    <section class="bg-gray-900/60 p-5 rounded-2xl border border-purple-500/30 space-y-4" data-admin-gsc-search-intent="true">
+      <div class="flex flex-wrap items-start justify-between gap-2 border-b border-gray-800 pb-3">
+        <div>
+          <span class="text-3xs uppercase tracking-wider font-mono text-purple-300 bg-purple-500/10 px-2 py-0.5 rounded border border-purple-500/20">Alleen intern · noindex</span>
+          <h2 class="text-lg font-bold text-white mt-1">Google Search Console — zoekintentie</h2>
+          <p class="text-2xs text-gray-400">Gemeten zoekopdrachten voor ${escapeHtml(baseline.property || 'stihldecoder.nl')} · ${escapeHtml(period)}.</p>
+        </div>
+        <div class="flex flex-wrap gap-2 text-right">
+          <div class="bg-gray-950/80 px-3 py-1.5 rounded-lg border border-gray-800"><span class="text-3xs text-gray-400 block">Zoekopdrachten</span><span class="font-mono text-sm font-bold text-white">${formatNumber(rows.length)}</span></div>
+          <div class="bg-gray-950/80 px-3 py-1.5 rounded-lg border border-gray-800"><span class="text-3xs text-gray-400 block">Vertoningen</span><span class="font-mono text-sm font-bold text-orange-400">${formatNumber(measurement.visible_query_impressions ?? totals.impressions)}</span></div>
+          <div class="bg-gray-950/80 px-3 py-1.5 rounded-lg border border-gray-800"><span class="text-3xs text-gray-400 block">Klikken</span><span class="font-mono text-sm font-bold text-white">${formatNumber(measurement.visible_query_clicks ?? totals.clicks)}</span></div>
+          <div class="bg-gray-950/80 px-3 py-1.5 rounded-lg border border-gray-800"><span class="text-3xs text-gray-400 block">CTR</span><span class="font-mono text-sm font-bold text-white">${formatCtr(totalCtr)}</span></div>
+          <div class="bg-gray-950/80 px-3 py-1.5 rounded-lg border border-gray-800"><span class="text-3xs text-gray-400 block">Gem. positie</span><span class="font-mono text-sm font-bold text-white">${formatPosition(totalPosition)}</span></div>
+        </div>
+      </div>
+      <p class="text-2xs text-gray-400 leading-relaxed">
+        Deze cijfers zijn de werkelijk gemeten waarden uit de Search Console-export (${formatNumber(measurement.impressions)} property-vertoningen en ${formatNumber(measurement.clicks)} property-klikken totaal). De tabel toont uitsluitend de zichtbare zoekopdrachten uit de export; er worden geen cijfers aangevuld of geschat. Publieke machinepagina's bevatten deze interne statistieken niet meer.
+      </p>
+      <div class="space-y-2">${groupsHtml}</div>
+    </section>`;
+  } catch (error) {
+    return `
+    <section class="bg-gray-900/60 p-5 rounded-2xl border border-gray-800/80 space-y-2" data-admin-gsc-search-intent="error">
+      <h2 class="text-lg font-bold text-white">Google Search Console — zoekintentie</h2>
+      <p class="text-xs text-amber-300">Het GSC-overzicht kon tijdelijk niet worden geladen: ${escapeHtml(error?.message || error)}.</p>
+    </section>`;
+  }
 }

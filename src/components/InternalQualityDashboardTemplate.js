@@ -7,6 +7,8 @@
  * and data improvement priorities.
  */
 
+import { renderAdminGscSearchIntentSectionHtml } from './ModelSearchIntentBlock.js';
+
 function escapeHtml(value) {
   return String(value ?? '').replace(/[&<>"']/g, character => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[character]);
 }
@@ -282,6 +284,8 @@ export function renderInternalQualityDashboardHtml(report, baseUrl = 'https://ww
     </div>
 
     ${affiliateOverviewHtml}
+
+    ${renderAdminGscSearchIntentSectionHtml()}
 
     <!-- Prioriteitsmodellen Tabel -->
     <div class="space-y-4">

@@ -53,6 +53,7 @@ import { resolveTechnicalFields } from '../../TechnicalFieldResolver.js';
 import { PartCatalogResolver } from '../../parts/PartCatalogResolver.js';
 import { PartNameNormalizer } from '../../parts/PartNameNormalizer.js';
 import { PartNormalizer } from '../../parts/PartNormalizer.js';
+import { localizePartSectionName } from '../../parts/PartSectionLabels.js';
 import { SERVICE_KITS_REGISTRY } from '../../data/serviceKitsRegistry.js';
 import { isDePartQualifiedForIndexation } from './dePartIndexation.js';
 import {
@@ -73,7 +74,7 @@ import {
   validateMarketAffiliateUrl
 } from '../../affiliate/MarketContext.js';
 import { consolidateOffersForDisplay, getPartAffiliateOffers } from '../../search/IntelligentPartsSearchEngine.js';
-import { renderMultiMarketplaceButtonsHtml } from '../MarketplaceButtons.js';
+import { renderMultiMarketplaceButtonsHtml, countCompactBuyOptions } from '../MarketplaceButtons.js';
 import { prioritizeMaintenanceParts } from '../../parts/MaintenancePartPriority.js';
 import { DE_PREFIX } from '../../i18n/locales.js';
 import { getGermanLegalProfile, getGermanLegalBlockers } from '../../legal/germanLegalProfile.js';
@@ -1001,6 +1002,22 @@ export function renderGermanModelPage(model, database = {}, options = {}) {
   // DE-18: the landing page of German organic traffic gets its own buy route.
   const buyDedupeRegistry = new Set();
   const buyable = collectGermanBuyableParts(model, database, MODEL_BUY_LIMIT, options.resolveOffers || resolveGermanOffers, buyDedupeRegistry);
+  // UX-2C: interactive part-type finder on the machine page, before featured offers.
+  const deVisualFinderParts = modelSections.flatMap((sec) => (sec.parts || []).map((part) => {
+    const deName = part.part_name_de || PartNameNormalizer.normalizeGermanDisplayName(part.part_name_raw || part.part_name, part.part_number);
+    return { ...part, part_name_de: deName, part_name: part.part_name, section_name: sec.section_name };
+  }));
+  const deVisualFinderHtml = partsPath && deVisualFinderParts.length > 0
+    ? renderPartsVisualFinderHtml({
+        modelName: model.model_name,
+        modelSlug: slug,
+        parts: deVisualFinderParts,
+        locale: 'de-DE',
+        excludeTypes: visualExcludeTypesForContext({ isBattery, categorySlug }),
+        buyUrlForPart: (part) => `${partsPath}#diagram-part-${part.part_number}`,
+        pageType: 'model_page'
+      })
+    : '';
   const related = getGermanRelatedModels(model, database);
   const productionPeriod = model.production_years
     || (model.production_start_year ? `${model.production_start_year} – ${model.production_end_year || 'heute'}` : null)
@@ -1137,6 +1154,27 @@ export function renderGermanModelPage(model, database = {}, options = {}) {
       </div>
     </section>
 
+    ${deVisualFinderHtml}
+
+    ${buyable.length > 0 ? `
+    <section class="bg-gray-900 border border-orange-500/30 rounded-2xl p-5 space-y-3" data-de-model-buyable="${buyable.length}">
+      <h2 class="text-lg font-bold text-white">${escapeHtml(t('model.buyTitle'))}</h2>
+      <p class="text-xs text-gray-300 leading-relaxed">${escapeHtml(t('model.buyLead', { count: buyable.length }))}</p>
+      <ul class="space-y-2">
+        ${buyable.map(({ partNumber, partLabel, html, originBadge }) => `<li class="bg-gray-950/70 border border-gray-800 rounded-xl p-3 space-y-2" data-de-buyable-part="${escapeHtml(partNumber)}">
+          <div class="flex flex-wrap items-start justify-between gap-2">
+            <div class="flex flex-wrap items-baseline gap-2">
+              <a href="${escapeHtml(getDePartPath(partNumber))}" class="font-mono text-sm font-bold text-white hover:text-orange-400 hover:underline">${escapeHtml(partNumber)}</a>
+              <span class="text-2xs text-gray-300">${escapeHtml(partLabel || '')}</span>
+            </div>
+            ${originBadge ? `<span class="inline-flex items-center px-2 py-0.5 rounded border text-3xs font-bold ${originBadge.cssClass}">${escapeHtml(originBadge.label)}</span>` : ''}
+          </div>
+          ${html}
+        </li>`).join('')}
+      </ul>
+      ${partsPath ? `<a href="${escapeHtml(partsPath)}" class="inline-flex px-4 py-2.5 rounded-xl bg-orange-600 hover:bg-orange-500 text-white text-xs font-bold transition" data-de-buyable-all="${counts.parts}">${escapeHtml(t('model.buyAll', { count: counts.parts }))} →</a>` : ''}
+    </section>` : ''}
+
     <section id="technische-daten" class="space-y-3" data-de-model-specs="${specs.length}">
       <div class="flex flex-wrap items-center justify-between gap-2 border-b border-gray-800 pb-2">
         <h2 class="text-xl font-bold text-white">${escapeHtml(t('model.specs'))}</h2>
@@ -1176,25 +1214,6 @@ export function renderGermanModelPage(model, database = {}, options = {}) {
     ${renderOfficialManualsSection({ model, database, locale: 'de' })}
 
     ${renderMaintenancePartsSection({ model, database, locale: 'de-DE', mode: 'model_page', buyDedupeRegistry })}
-
-    ${buyable.length > 0 ? `
-    <section class="bg-gray-900 border border-orange-500/30 rounded-2xl p-5 space-y-3" data-de-model-buyable="${buyable.length}">
-      <h2 class="text-lg font-bold text-white">${escapeHtml(t('model.buyTitle'))}</h2>
-      <p class="text-xs text-gray-300 leading-relaxed">${escapeHtml(t('model.buyLead', { count: buyable.length }))}</p>
-      <ul class="space-y-2">
-        ${buyable.map(({ partNumber, partLabel, html, originBadge }) => `<li class="bg-gray-950/70 border border-gray-800 rounded-xl p-3 space-y-2" data-de-buyable-part="${escapeHtml(partNumber)}">
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <div class="flex flex-wrap items-baseline gap-2">
-              <a href="${escapeHtml(getDePartPath(partNumber))}" class="font-mono text-sm font-bold text-white hover:text-orange-400 hover:underline">${escapeHtml(partNumber)}</a>
-              <span class="text-2xs text-gray-300">${escapeHtml(partLabel || '')}</span>
-            </div>
-            ${originBadge ? `<span class="inline-flex items-center px-2 py-0.5 rounded border text-3xs font-bold ${originBadge.cssClass}">${escapeHtml(originBadge.label)}</span>` : ''}
-          </div>
-          ${html}
-        </li>`).join('')}
-      </ul>
-      ${partsPath ? `<a href="${escapeHtml(partsPath)}" class="inline-flex px-4 py-2.5 rounded-xl bg-orange-600 hover:bg-orange-500 text-white text-xs font-bold transition" data-de-buyable-all="${counts.parts}">${escapeHtml(t('model.buyAll', { count: counts.parts }))} →</a>` : ''}
-    </section>` : ''}
 
     ${(hasTorquesTable || hasWearLimits || hasSpecialTools || hasTimetables || hasAnyServiceKits || hasMaint || hasTestPressures || hasBearingsSeals || hasValveClearance || validPartsLinks.length > 0 || hasSymptoms) ? `
     <section id="reparatur-daten" class="space-y-3" data-repair-intelligence="wave4">
@@ -1458,9 +1477,7 @@ export function renderGermanModelPage(model, database = {}, options = {}) {
         ${modelSections.slice(0, 6).map((sec, idx) => {
           const secKey = sec.section_key || sec.section_name || `baugruppe-${idx}`;
           const secHref = partsPath ? `${partsPath}?baugruppe=${encodeURIComponent(secKey)}#baugruppe-${idx}` : '#';
-          const secLabel = sec.section_name === 'Unresolved Diagram Section' || sec.section_name === 'general_unresolved'
-            ? 'Allgemeine Ersatzteile'
-            : (sec.section_name === 'Model Parts Breakdown' ? 'Modell-Teileübersicht' : (sec.section_name || t('parts.section')));
+          const secLabel = localizePartSectionName(sec.section_name, 'de-DE', t('parts.section'));
           return `
           <a href="${escapeHtml(secHref)}" class="bg-gray-950 p-3 min-h-[44px] rounded-xl border border-gray-800/80 hover:border-orange-500/50 transition flex items-center justify-between gap-2 group" data-de-model-section-link="${escapeHtml(secKey)}">
             <span class="font-bold text-white group-hover:text-orange-400 transition truncate">${escapeHtml(secLabel)}</span>
@@ -1473,8 +1490,12 @@ export function renderGermanModelPage(model, database = {}, options = {}) {
         : `<p class="text-xs text-gray-400">${escapeHtml(t('parts.noPartsBody'))}</p>`}
     </section>
 
-    <section class="bg-gray-900/60 border border-gray-800 rounded-2xl p-5 space-y-3 text-xs">
-      <h2 class="text-lg font-bold text-white">${escapeHtml(t('model.evidenceNote'))}</h2>
+    <details class="bg-gray-900/60 border border-gray-800 rounded-2xl text-xs" data-de-model-evidence="true">
+      <summary class="cursor-pointer select-none list-none flex flex-wrap items-center justify-between gap-2 p-4 min-h-[44px]">
+        <span class="text-lg font-bold text-white">${escapeHtml(t('model.evidenceNote'))}</span>
+        <span class="text-2xs text-gray-400">Quelle und Status anzeigen ▾</span>
+      </summary>
+      <div class="px-5 pb-5 pt-3 border-t border-gray-800/80 space-y-3">
       <dl class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
         <div class="bg-gray-950 p-3 rounded-xl border border-gray-800/80 space-y-0.5">
           <dt class="text-3xs uppercase tracking-wide text-gray-500 font-bold">${escapeHtml(t('common.sourceLabel'))}</dt>
@@ -1500,7 +1521,8 @@ export function renderGermanModelPage(model, database = {}, options = {}) {
         </div>` : ''}
       </dl>
       <p class="text-2xs text-gray-500 leading-relaxed">${escapeHtml(t('footer.disclaimer'))}</p>
-    </section>
+      </div>
+    </details>
 
     ${renderCleaningMaintenanceProductsHtml(model, { locale: 'de-DE', modelSlug: slug })}
 
@@ -1760,8 +1782,7 @@ export function renderGermanModelPartsPage(model, database = {}, options = {}) {
     const raw = String(section?.section_name || section?.name || '').trim();
     if (!raw) return t('parts.section');
     if (raw === 'Unresolved Diagram Section' || raw === 'general_unresolved') return 'Allgemeine Ersatzteile';
-    if (raw === 'Model Parts Breakdown') return 'Modell-Teileübersicht';
-    return raw;
+    return localizePartSectionName(raw, 'de-DE', t('parts.section'));
   };
   const getDeSectionKey = (section, idx) => String(section?.section_key || section?.key || section?.section_name || section?.name || `baugruppe-${idx}`);
 
@@ -1782,7 +1803,7 @@ export function renderGermanModelPartsPage(model, database = {}, options = {}) {
         const searchIndex = `${part.part_number || ''} ${part.part_number_display || ''} ${dePartLabel || ''} ${sectionLabel} ${getPartDiagramPosition(part)}`.toLowerCase();
         const hasMeaningfulPosition = Boolean(part.diagram_position && PartNormalizer.isMeaningfulDiagramPosition(part.diagram_position));
         return `
-            <article id="diagram-part-${escapeHtml(part.part_number || '')}" class="bg-gray-900 border ${hasDirectOffer ? 'border-emerald-500/30' : 'border-gray-800'} rounded-xl p-3 space-y-2 scroll-mt-24" data-de-part="${escapeHtml(part.part_number || '')}" data-diagram-part-row="true" data-part-number="${escapeHtml(part.part_number || '')}"${hasMeaningfulPosition ? ` data-diagram-position="${escapeHtml(String(part.diagram_position).trim())}"` : ''} data-de-has-direct-offer="${hasDirectOffer ? 'true' : 'false'}" data-de-search-text="${escapeHtml(searchIndex)}">
+            <article id="diagram-part-${escapeHtml(part.part_number || '')}" class="bg-gray-900 border ${hasDirectOffer ? 'border-emerald-500/30' : 'border-gray-800'} rounded-xl p-3 space-y-2 scroll-mt-24 self-start" data-de-part="${escapeHtml(part.part_number || '')}" data-diagram-part-row="true" data-part-number="${escapeHtml(part.part_number || '')}"${hasMeaningfulPosition ? ` data-diagram-position="${escapeHtml(String(part.diagram_position).trim())}"` : ''} data-de-has-direct-offer="${hasDirectOffer ? 'true' : 'false'}" data-de-search-text="${escapeHtml(searchIndex)}">
               <div class="flex flex-wrap items-baseline justify-between gap-2">
                 <div class="space-y-0.5 min-w-0">
                   <a href="${escapeHtml(getDePartPath(part.part_number))}" class="font-mono text-sm font-bold text-white hover:text-orange-400 hover:underline">${escapeHtml(part.part_number_display || part.part_number)}</a>
@@ -1795,7 +1816,7 @@ export function renderGermanModelPartsPage(model, database = {}, options = {}) {
                   <span>${escapeHtml(t('parts.position'))}: <span class="font-mono text-gray-200">${escapeHtml(getPartDiagramPosition(part))}</span></span>
                 </div>
               </div>
-              <div data-diagram-part-buy="true" class="space-y-2">
+              <div data-diagram-part-buy="true" class="w-full space-y-2">
               ${renderGermanOfferBlock({
                 partNumber: part.part_number,
                 partName: dePartLabel,
@@ -1803,7 +1824,10 @@ export function renderGermanModelPartsPage(model, database = {}, options = {}) {
                 withDisclosure: sectionIndex === 0 && index === 0,
                 resolved: resolvedOffers,
                 model: model.model_name,
-                sectionContext: sectionLabel,
+                sectionContext: (() => {
+                  const raw = String(section.section_name || section.name || '').trim();
+                  return (!raw || raw === 'Unresolved Diagram Section' || raw === 'general_unresolved') ? 'Allgemeine Ersatzteile' : raw;
+                })(),
                 trackingMode: 'model_parts_table',
                 pageType: 'search'
               })}
@@ -2237,11 +2261,7 @@ export function renderGermanPartPage(partNumber, database = {}) {
       })();
     </script>
     ${(() => {
-      const totalOfferCountDe = new Set([
-        ...(resolvedOffers?.direct_offers || []),
-        ...(resolvedOffers?.search_offers || []),
-        ...(resolvedOffers?.offers || [])
-      ].filter(Boolean).map((offer) => `${offer.provider || ''}|${offer.marketplace || ''}|${offer.url || offer.asin || offer.item_id || offer.bol_product_id || ''}`)).size;
+      const totalOfferCountDe = countCompactBuyOptions(resolvedOffers, { locale: 'de-DE' });
       if (totalOfferCountDe === 0 && uniquePilotModels.length === 0) return '';
       return `
     <div data-sticky-mobile-cta="true" data-sticky-mobile-buy="true" class="sm:hidden fixed bottom-0 inset-x-0 z-30 bg-gray-950/95 border-t border-orange-500/40 px-3 py-2 flex items-center gap-2 shadow-[0_-8px_24px_rgba(0,0,0,.35)]">

@@ -306,23 +306,32 @@ export function renderModelKnowledgeBlockHtml(model, database = {}, options = {}
 
       <p class="text-sm text-gray-200 leading-relaxed" data-knowledge-answer="phase104">${knowledge.answer}</p>
 
-      <dl class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-        ${renderRowsHtml(knowledge.rows)}
-      </dl>
+      <!-- UX-2C: extensive source details stay in the DOM for SEO/answers, collapsed by default. -->
+      <details class="border-t border-gray-800 pt-3" data-knowledge-details="true">
+        <summary class="cursor-pointer select-none list-none flex items-center justify-between gap-2 min-h-[44px] text-xs font-bold text-white">
+          <span>Bronnen, onderbouwing en gerelateerde pagina's</span>
+          <span class="text-2xs font-normal text-gray-400">Uitklappen ▾</span>
+        </summary>
+        <div class="space-y-4 pt-3">
+          <dl class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            ${renderRowsHtml(knowledge.rows)}
+          </dl>
 
-      <nav aria-label="Gerelateerde pagina's voor STIHL ${knowledge.modelName}" class="border-t border-gray-800 pt-4">
-        <h3 class="text-xs font-bold text-white mb-2">Verder op deze site</h3>
-        <ul class="text-2xs space-y-1.5">
-          ${renderLinksHtml(knowledge.links)}
-        </ul>
-      </nav>
+          <nav aria-label="Gerelateerde pagina's voor STIHL ${knowledge.modelName}" class="border-t border-gray-800 pt-4">
+            <h3 class="text-xs font-bold text-white mb-2">Verder op deze site</h3>
+            <ul class="text-2xs space-y-1.5">
+              ${renderLinksHtml(knowledge.links)}
+            </ul>
+          </nav>
 
-      <p class="text-2xs text-gray-400 leading-relaxed">
-        Dit kennisblok gebruikt uitsluitend gegevens uit de bestaande bronlaag. Ontbrekende waarden worden
-        als "niet gedocumenteerd" benoemd en niet als nul of schatting gepresenteerd. Er worden geen prijzen,
-        reviews of officiële STIHL-affiliatie geclaimd. Zie de
-        <a href="/methodologie/" class="text-orange-400 hover:underline">methodologie</a> en het
-        <a href="/onafhankelijkheid/" class="text-orange-400 hover:underline">onafhankelijkheidsbeleid</a>.
-      </p>
+          <p class="text-2xs text-gray-400 leading-relaxed">
+            Dit kennisblok gebruikt uitsluitend gegevens uit de bestaande bronlaag. Ontbrekende waarden worden
+            als "niet gedocumenteerd" benoemd en niet als nul of schatting gepresenteerd. Er worden geen prijzen,
+            reviews of officiële STIHL-affiliatie geclaimd. Zie de
+            <a href="/methodologie/" class="text-orange-400 hover:underline">methodologie</a> en het
+            <a href="/onafhankelijkheid/" class="text-orange-400 hover:underline">onafhankelijkheidsbeleid</a>.
+          </p>
+        </div>
+      </details>
     </section>`;
 }
