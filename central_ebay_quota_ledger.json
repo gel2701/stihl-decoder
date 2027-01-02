@@ -1,7 +1,7 @@
 {
   "schema_version": "wave11b-central-quota-ledger-v1",
   "created_at": "2026-12-31T12:08:30.468Z",
-  "updated_at": "2027-01-02T11:37:39.728Z",
+  "updated_at": "2027-01-02T11:37:41.511Z",
   "windows": {
     "2027-01-01T08:00:00.000Z": {
       "window_reset_utc": "2027-01-01T08:00:00.000Z",
@@ -193,19 +193,32 @@
       "window_reset_utc": "2027-01-03T08:00:00.000Z",
       "window_start_utc": "2027-01-02T08:00:00.000Z",
       "created_at": "2027-01-02T11:37:27.664Z",
-      "updated_at": "2027-01-02T11:37:39.728Z",
-      "blocked": false,
-      "blocked_reason": null,
-      "blocked_at": null,
-      "blocked_details": null,
+      "updated_at": "2027-01-02T11:37:41.511Z",
+      "blocked": true,
+      "blocked_reason": "QUOTA_RECONCILIATION_MISMATCH_LOCAL_EXCEEDS_OFFICIAL",
+      "blocked_at": "2027-01-02T11:37:41.511Z",
+      "blocked_details": {
+        "resource": "buy.browse",
+        "trigger": "pre_call",
+        "measured_at": "2027-01-02T11:37:41.511Z",
+        "official_used": 1,
+        "official_remaining": 4999,
+        "official_limit": 5000,
+        "central_reported": 10,
+        "central_expected_upper": 20,
+        "unaccounted": -19,
+        "over_reported": 9,
+        "tolerance": 3,
+        "ok": false
+      },
       "official_quota": {
-        "measured_at": "2027-01-02T11:37:29.301Z",
+        "measured_at": "2027-01-02T11:37:41.511Z",
         "resources": {
           "buy.browse": {
             "resource": "buy.browse",
             "limit": 5000,
-            "remaining": 5000,
-            "count": 0,
+            "remaining": 4999,
+            "count": 1,
             "reset": "2027-01-03T08:00:00.000Z",
             "window_start_utc": "2027-01-02T08:00:00.000Z",
             "time_window_seconds": 86400
@@ -224,16 +237,16 @@
       "last_reconciliation": {
         "resource": "buy.browse",
         "trigger": "pre_call",
-        "measured_at": "2027-01-02T11:37:29.301Z",
-        "official_used": 0,
-        "official_remaining": 5000,
+        "measured_at": "2027-01-02T11:37:41.511Z",
+        "official_used": 1,
+        "official_remaining": 4999,
         "official_limit": 5000,
-        "central_reported": 0,
-        "central_expected_upper": 10,
-        "unaccounted": -10,
-        "over_reported": 0,
+        "central_reported": 10,
+        "central_expected_upper": 20,
+        "unaccounted": -19,
+        "over_reported": 9,
         "tolerance": 3,
-        "ok": true
+        "ok": false
       },
       "lease": {
         "lease_id": "f22363d1-8ed3-4650-9ec6-e310f5f14370",
@@ -256,13 +269,14 @@
           "released": false,
           "released_at": null,
           "interrupted": false,
-          "blocked": false,
-          "block_reason": null,
+          "blocked": true,
+          "block_reason": "QUOTA_RECONCILIATION_MISMATCH_LOCAL_EXCEEDS_OFFICIAL",
           "workflow": "DE evidence refresh",
           "agent": "de-evidence-refresh",
           "client_id_fingerprint": "9f65dbd7631eaeab",
           "metadata": null,
-          "updated_at": "2027-01-02T11:37:39.728Z"
+          "updated_at": "2027-01-02T11:37:41.511Z",
+          "blocked_at": "2027-01-02T11:37:41.511Z"
         }
       }
     }
