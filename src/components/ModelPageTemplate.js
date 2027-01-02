@@ -448,10 +448,16 @@ export function renderModelPageHtml(model, database, baseUrl = PRIMARY_ORIGIN) {
   // UX-2C: interactive part-type finder on every machine page, before any
   // featured commercial offers. It links to the matching part row on the
   // model parts page; the existing buy component stays the single source.
-  const modelVisualFinderParts = modelSections.flatMap((sec) => (sec.parts || []).map((part) => ({
-    ...part,
-    section_name: sec.section_name
-  })));
+  // Service kits are bundles, not a single part type. They keep their own
+  // section/CTA on this page and are kept out of the part-type finder so a kit
+  // description (for example a named spark plug) is not misclassified as one
+  // generic part and does not introduce unverified product wording.
+  const modelVisualFinderParts = modelSections
+    .filter((sec) => !/^service\s*kits?$/i.test(String(sec.section_name || '').trim()))
+    .flatMap((sec) => (sec.parts || []).map((part) => ({
+      ...part,
+      section_name: sec.section_name
+    })));
   const modelVisualFinderHtml = hasParts && safePartsPath && modelVisualFinderParts.length > 0
     ? renderPartsVisualFinderHtml({
         modelName: model.model_name,
