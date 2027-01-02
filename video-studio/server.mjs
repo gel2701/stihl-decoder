@@ -28,7 +28,8 @@ import { translationCostPreview, normalizeSourceLanguage } from './lib/translate
 import { generateThumbnails, pickCandidateFrames, defaultHeadline, defaultKicker } from './lib/thumbnails.mjs';
 import { listJobs, getJob, enqueueJob, cancelQueuedJob, kickWorker } from './lib/queue.mjs';
 import { searchParts, generateCommercialKit, registerPublishedVideo, onlineCommerceStatus, resolveCommerceProducts, buildRegistrationPayload } from './lib/commerce.mjs';
-import { exportPublicationPackage } from './lib/package.mjs';
+import { exportPublicationPackage, computePublicationReadiness, buildProjectPreviews } from './lib/package.mjs';
+import { applyTranslationEdits } from './lib/translation-edits.mjs';
 import { runAutoPipeline } from './lib/autopilot.mjs';
 
 const PUBLIC_DIR = path.join(STUDIO_DIR, 'public');
@@ -266,7 +267,16 @@ async function handleApi(req, res, urlObj) {
         const updated = updateProject(projectId, (p) => {
           const next = { ...p };
           if (body.title !== undefined) next.title = String(body.title).slice(0, 200);
-          if (body.titles) next.titles = { ...(p.titles || {}), ...body.titles };
+          if (body.titles) {
+            next.titles = { ...(p.titles || {}), ...body.titles };
+            next.title_meta = { ...(p.title_meta || {}) };
+            for (const [lang, value] of Object.entries(body.titles)) {
+              if (value === undefined) continue;
+              next.title_meta[lang] = String(value || '').trim()
+                ? { source: 'manual', updated_at: nowIso() }
+                : { source: 'content-natural', updated_at: nowIso() };
+            }
+          }
           if (body.rights) next.rights = { ...p.rights, ...body.rights };
           if (body.options) next.options = normalizeMergedOptions(next, body.options);
           return next;
@@ -379,32 +389,18 @@ async function handleApi(req, res, urlObj) {
 
     if (action === 'translations' && method === 'PUT') {
       const body = await readJsonBody(req);
+      let applied = null;
       const updated = updateProject(projectId, (p) => {
-        const translations = structuredClone(p.translations || {});
-        for (const [lang, patch] of Object.entries(body.translations || {})) {
-          const current = translations[lang];
-          if (!current) continue;
-          if (Array.isArray(patch.steps)) {
-            current.steps = (current.steps || []).map((step, idx) => {
-              const edited = patch.steps.find((s) => s.number === step.number) || patch.steps[idx];
-              if (!edited) return step;
-              return { ...step, text: normalizeText(edited.text ?? step.text), title: normalizeText(edited.text ?? step.title), uncertain: false, manually_edited: true };
-            });
-            current.uncertain = (current.uncertain || []).filter((u) => u.type !== 'TRANSLATION_UNCERTAIN' || !patch.steps.some((s) => Math.abs((Number(s.start) || 0) - (u.start || 0)) < 0.01));
-          }
-          if (Array.isArray(patch.subtitles)) {
-            current.subtitles = (current.subtitles || []).map((sub, idx) => {
-              const edited = patch.subtitles.find((s) => s.index === idx) || patch.subtitles[idx];
-              if (!edited) return sub;
-              return { ...sub, text: normalizeText(edited.text ?? sub.text), uncertain: false, manually_edited: true };
-            });
-          }
-          current.manually_edited_at = nowIso();
-        }
-        // Remove stale renders: content changed, so the renderer must not reuse old output.
-        return { ...p, translations, renders: [], package: null };
+        applied = applyTranslationEdits(p, body.translations || {}, { approved: body.approved !== false });
+        const readiness = computePublicationReadiness(applied.project);
+        return { ...applied.project, publication_readiness: readiness };
       });
-      return sendJson(res, 200, { project: updated });
+      return sendJson(res, 200, {
+        project: updated,
+        changed: applied?.changed || { langs: [], ranges: {}, units: [] },
+        invalidated: applied?.invalidated || { project_renders: [], short_renders: [], thumbnails: [] },
+        affected: { changed: applied?.changed || null, invalidated: applied?.invalidated || null }
+      });
     }
 
     if (action === 'products' && method === 'PUT') {
@@ -417,7 +413,9 @@ async function handleApi(req, res, urlObj) {
         seen.add(partNumber);
         products.push({ part_number: partNumber, role: item.role || 'primary', source: item.source || 'studio' });
       }
-      const updated = updateProject(projectId, (p) => ({ ...p, products, renders: [], package: null }));
+      // Product links only change the description/package metadata, not the
+      // rendered video itself: existing renders stay reusable.
+      const updated = updateProject(projectId, (p) => ({ ...p, products, package: null }));
       const resolved = await resolveCommerceProducts(updated);
       return sendJson(res, 200, { project: updated, resolved });
     }
@@ -425,6 +423,18 @@ async function handleApi(req, res, urlObj) {
     if (action === 'commerce' && method === 'GET') {
       const kit = await generateCommercialKit(project);
       return sendJson(res, 200, { kit });
+    }
+
+    if (action === 'previews' && method === 'GET') {
+      const kit = await generateCommercialKit(project);
+      const previews = buildProjectPreviews(project, kit);
+      return sendJson(res, 200, {
+        previews,
+        seo: kit.seo || null,
+        titles: kit.titles,
+        publication_readiness: computePublicationReadiness(project),
+        channels: kit.resolved ? [...new Set(previews.map((p) => p.channel))] : []
+      });
     }
 
     if (action === 'thumbnails' && method === 'POST') {

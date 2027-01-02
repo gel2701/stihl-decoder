@@ -29,6 +29,45 @@ export function stripStepPrefix(text) {
   return normalizeText(text).replace(/^(stap|schritt|step|etappe)\s*\d{1,2}\s*[:.\-–)]*\s*/i, '');
 }
 
+const FILLER_CLAUSE_RE = /^(?:okay|ok|oké|alright|all right|there we go|here we go|we're good|we are good|good stuff|daar gaan we|we zijn ok(?:é|e)|we zijn goed|los geht'?s|wir sind gut|alles gut|so|now|nu|ja|nee|right)[.!,\s-]*$/i;
+const LEADING_FILLER_RE = /^(?:alright|all right|okay|ok|well)[\s,.:-]+/i;
+
+/**
+ * Clean narration text for TTS: strip filler clauses, collapse repeated
+ * phrases and guarantee closing punctuation. This makes the voice-over more
+ * natural and easier to understand without changing technical content.
+ */
+export function cleanNarrationText(text) {
+  let out = normalizeText(stripStepPrefix(text || ''));
+  out = out.replace(/^[\s,;:.!?\-–)]+/u, '');
+  // Collapse immediately repeated phrases ("we zijn oké, we zijn oké").
+  for (let i = 0; i < 6; i += 1) {
+    const next = out.replace(/(?<![\p{L}\p{N}])([\p{L}'’]+(?:\s+[\p{L}'’]+){1,5})(?:[\s,;]+)\1(?![\p{L}\p{N}])/giu, '$1');
+    if (next === out) break;
+    out = next;
+  }
+  // Split on sentence punctuation or a comma followed by a letter (so
+  // decimals such as "1,5 mm" stay intact), then drop filler and duplicates.
+  const chunks = out.split(/(?<=[.!?])\s+|,\s+(?=[\p{L}])/iu)
+    .map((part) => part.replace(LEADING_FILLER_RE, '').trim())
+    .filter(Boolean);
+  const seen = new Set();
+  const kept = [];
+  for (const chunk of chunks) {
+    const core = chunk.replace(/[.!?]+$/u, '').trim();
+    if (!core || FILLER_CLAUSE_RE.test(core)) continue;
+    const key = core.toLowerCase().replace(/[^\p{L}\p{N}]/gu, '');
+    if (!key || seen.has(key)) continue;
+    seen.add(key);
+    kept.push(core);
+  }
+  out = kept.join('. ').replace(/\.{2,}/g, '.').trim();
+  out = out.replace(/^[,;:\s\-–]+/u, '').replace(/\s+([,.!?])/g, '$1').replace(/,\s*,/g, ',');
+  out = out.replace(/(^|[.!?]\s+)(\p{Ll})/gu, (m, prefix, letter) => prefix + letter.toUpperCase());
+  if (out && !/[.!?]$/.test(out)) out += '.';
+  return out;
+}
+
 function effectiveProvider(project, settings = loadSettings()) {
   const chosen = project?.options?.voice?.ttsProvider || settings.ttsProvider || 'none';
   return LOCAL_TTS_PROVIDERS.has(chosen) || EXTERNAL_TTS_PROVIDERS.has(chosen) ? chosen : 'none';
@@ -281,7 +320,7 @@ export function buildNarrationSegments(project, lang, { timeline = null, content
   const items = [];
   const seen = new Set();
   const add = (text, start, end, kind) => {
-    const clean = stripStepPrefix(text);
+    const clean = cleanNarrationText(text);
     const key = keyOf(clean);
     if (!clean || !key || seen.has(key)) return;
     seen.add(key);
@@ -482,7 +521,7 @@ export async function prepareVoiceover(project, lang, {
       voiceDuration: round(voiceDuration, 2), tempo: round(tempo, 3),
       drift_seconds: round(start - seg.targetStart, 2)
     });
-    cursor = start + effectiveDuration + 0.12;
+    cursor = start + effectiveDuration + 0.22;
   }
   await composeAlignedVoice(placed, alignedFile, targetDuration);
   const maxDrift = placed.reduce((max, seg) => Math.max(max, Math.abs(seg.drift_seconds)), 0);
