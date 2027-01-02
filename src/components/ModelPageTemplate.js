@@ -30,7 +30,8 @@ import { partitionOffersForMarket, sortOffersForMarket, validateMarketAffiliateU
 import { PartNameNormalizer } from '../parts/PartNameNormalizer.js';
 import { renderDiagramAvailabilityNoticeHtml } from './DiagramAvailabilityNotice.js';
 import { renderModelKnowledgeBlockHtml } from './ModelKnowledgeBlock.js';
-import { renderModelSearchIntentBlockHtml } from './ModelSearchIntentBlock.js';
+import { renderPartsVisualFinderHtml, visualExcludeTypesForContext } from './PartsVisualFinder.js';
+import { localizePartSectionName } from '../parts/PartSectionLabels.js';
 import { renderOfficialManualsSection } from './OfficialManuals.js';
 import { renderMaintenancePartsSection } from './MaintenanceParts.js';
 import { OFFICIAL_MANUAL_FIELD_LABELS, formatOfficialManualValueWithUnit } from '../officialManualLabels.js';
@@ -302,9 +303,13 @@ function renderSourceStatusSection(model, verification, publicSummary = null) {
         </div>`).join('');
 
   return `
-    <!-- Source, Status & Verification (Phase 103 GEO Authority) -->
-    <section id="bron-status" class="bg-gray-900/60 border border-gray-800 p-5 rounded-2xl space-y-3 text-xs">
-      <h3 class="text-sm font-bold text-white">Bron, status en verificatie</h3>
+    <!-- Source, Status & Verification (Phase 103 GEO Authority; UX-2C compact collapsible) -->
+    <details id="bron-status" class="bg-gray-900/60 border border-gray-800 rounded-2xl text-xs" data-source-status-collapsible="true">
+      <summary class="cursor-pointer select-none list-none flex flex-wrap items-center justify-between gap-2 p-4 min-h-[44px]">
+        <span class="text-sm font-bold text-white">Bron, status en verificatie</span>
+        <span class="text-2xs text-gray-400">Bekijk bron en verificatiestatus ▾</span>
+      </summary>
+      <div class="px-5 pb-5 space-y-3 border-t border-gray-800/80 pt-3">
       ${hasProvenance
         ? `<dl class="grid grid-cols-1 sm:grid-cols-2 gap-3">${rowsHtml}
       </dl>`
@@ -317,7 +322,8 @@ function renderSourceStatusSection(model, verification, publicSummary = null) {
       <p class="text-2xs text-gray-400">
         Technische inhoud: <a href="/auteur/" class="text-orange-400 hover:underline">Gellius Snippe</a>
       </p>
-    </section>`;
+      </div>
+    </details>`;
 }
 
 export function renderModelPageHtml(model, database, baseUrl = PRIMARY_ORIGIN) {
@@ -439,6 +445,24 @@ export function renderModelPageHtml(model, database, baseUrl = PRIMARY_ORIGIN) {
       </div>
       ${nlBuyableParts.length > 0 || modelSections.length > 0 ? `<p class="text-2xs text-gray-400">Direct bestelbare onderdelen en beschikbare koopmogelijkheden staan per onderdeel in de onderdelengids. Controleer altijd uitvoering en serienummer.</p>` : ''}
     </section>`;
+  // UX-2C: interactive part-type finder on every machine page, before any
+  // featured commercial offers. It links to the matching part row on the
+  // model parts page; the existing buy component stays the single source.
+  const modelVisualFinderParts = modelSections.flatMap((sec) => (sec.parts || []).map((part) => ({
+    ...part,
+    section_name: sec.section_name
+  })));
+  const modelVisualFinderHtml = hasParts && safePartsPath && modelVisualFinderParts.length > 0
+    ? renderPartsVisualFinderHtml({
+        modelName: model.model_name,
+        modelSlug: slug,
+        parts: modelVisualFinderParts,
+        locale: 'nl-NL',
+        excludeTypes: visualExcludeTypesForContext({ isBattery: isBatteryModel(model), categorySlug }),
+        buyUrlForPart: (part) => `${safePartsPath}#diagram-part-${part.part_number}`,
+        pageType: 'model_page'
+      })
+    : '';
   const stickyMobileCtaHtml = `
     <div data-sticky-mobile-cta="true" class="sm:hidden fixed bottom-0 inset-x-0 z-30 bg-gray-950/95 border-t border-orange-500/40 px-3 py-2 flex items-center gap-2 shadow-[0_-8px_24px_rgba(0,0,0,.35)]">
       <a href="${hasVerifiedDiagramPositions && hasParts ? `${safePartsPath}#diagram-viewer` : `/onderdelen/?q=${encodeURIComponent(`${model.model_name} onderdelen`)}`}" class="flex-1 inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-xl bg-orange-600 hover:bg-orange-500 text-white text-xs font-bold" data-sticky-mobile-cta-link="parts">🔍 Onderdelen zoeken</a>
@@ -667,6 +691,10 @@ export function renderModelPageHtml(model, database, baseUrl = PRIMARY_ORIGIN) {
       ${slug === 'she-71' ? `<p class="text-xs text-amber-200/90 bg-amber-950/25 border border-amber-500/30 rounded-xl p-3 max-w-3xl" data-model-disambiguation="she-71">Uitvoeringsonderscheid: de <strong>STIHL SHE 71</strong> is een elektrische bladzuiger &amp; versnipperaar (1.1 kW · 230V), afzonderlijk vastgelegd naast bladblazer <a href="/bladblazers/bge-71/" class="text-orange-300 font-bold underline">STIHL BGE 71 →</a></p>` : ''}
     </header>
 
+    <!-- UX-2C customer-first route: search + interactive finder before commercial offers -->
+    ${modelCommercialActionsHtml}
+    ${modelVisualFinderHtml}
+
     ${hasParts && safePartsPath ? `
     <!-- High-Converting Parts Direct Action Banner (Phase 72 SEO & Conversion) -->
     <div class="bg-gradient-to-r from-orange-950/40 via-gray-900 to-gray-900 p-4 sm:p-5 rounded-2xl border border-orange-500/30 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 shadow-sm">
@@ -697,7 +725,7 @@ export function renderModelPageHtml(model, database, baseUrl = PRIMARY_ORIGIN) {
       <ul class="space-y-2">
         ${nlBuyableParts.map(({ partNumber, partNumberDisplay, partName, badge, buttonsHtml }) => `
         <li class="bg-gray-950/75 border border-gray-800 rounded-xl p-3 space-y-2" data-nl-buyable-part="${partNumber}">
-          <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex flex-wrap items-start justify-between gap-2">
             <div class="flex flex-wrap items-baseline gap-2">
               <a href="/onderdeelnummer/${partNumber}/" class="font-mono text-sm font-bold text-white hover:text-orange-400 hover:underline">${partNumberDisplay}</a>
               <span class="text-2xs text-gray-300">${partName}</span>
@@ -763,7 +791,6 @@ export function renderModelPageHtml(model, database, baseUrl = PRIMARY_ORIGIN) {
       </div>
     </section>
 
-    ${modelCommercialActionsHtml}
     ${instructionVideoSectionHtml}
     ${startInstructionVideoSectionHtml}
     ${!chainVideoInPartsPreview ? chainInstructionVideoSectionHtml : ''}
@@ -776,8 +803,6 @@ export function renderModelPageHtml(model, database, baseUrl = PRIMARY_ORIGIN) {
         ? { href: `/vergelijk/${comparisonSlug}/`, label: `Vergelijking met STIHL ${comparisonPartner.model_name}` }
         : null
     })}
-
-    ${renderModelSearchIntentBlockHtml(model)}
 
     <!-- Technical Specifications Grid -->
     <section id="technische-gegevens" class="space-y-4">
@@ -1393,7 +1418,7 @@ export function renderModelPageHtml(model, database, baseUrl = PRIMARY_ORIGIN) {
         ${modelSections.slice(0, 6).map(sec => `
           <a href="${safePartsPath}?diagram=${modelSections.indexOf(sec)}#section-${modelSections.indexOf(sec)}" class="bg-gray-950 p-3.5 rounded-xl border border-gray-800/80 hover:border-gray-700 transition space-y-1 block group" data-model-section-card="${modelSections.indexOf(sec)}">
             <div class="font-bold text-white text-xs flex items-center justify-between">
-              <span class="group-hover:text-orange-400 transition">${sec.section_name}</span>
+              <span class="group-hover:text-orange-400 transition">${localizePartSectionName(sec.section_name, 'nl-NL')}</span>
               <span class="text-3xs font-mono text-gray-500 bg-gray-900 px-1.5 py-0.5 rounded">${sec.parts.length}</span>
             </div>
             <p class="text-3xs text-gray-400">Sectie met tekeningposities</p>

@@ -8,6 +8,7 @@
 
 import { PartCatalogResolver } from './PartCatalogResolver.js';
 import { PartNormalizer } from './PartNormalizer.js';
+import { localizePartSectionName } from './PartSectionLabels.js';
 import { AffiliateOfferResolver } from '../affiliate/AffiliateOfferResolver.js';
 import { getPartAffiliateOffers, consolidateOffersForDisplay } from '../search/IntelligentPartsSearchEngine.js';
 import { directOfferCtaLabel, searchOfferCtaLabel } from '../affiliate/OfferCtaCopy.js';
@@ -425,7 +426,7 @@ export function getDirectPartsForModel(modelInput, options = {}, database = null
         compatibility_badge_text: isConfirmed ? '✓ Bevestigde compatibiliteit' : '≈ Indicatieve compatibiliteit',
         compatibility_badge_class: isConfirmed ? 'bg-emerald-500/10 text-emerald-400 border border-emerald-500/20' : 'bg-amber-500/10 text-amber-400 border border-amber-500/20',
         diagram_position: candidate.has_meaningful_position ? candidate.diagram_position : null,
-        diagram_section_name: isMeaningfulSection ? candidate.section_name : null,
+        diagram_section_name: isMeaningfulSection ? localizePartSectionName(candidate.section_name, 'nl-NL') : null,
         diagram_url: diagramUrl,
         diagram_kind: diagramUrl ? 'SECTION_ANCHOR' : null,
         diagram_label: diagramUrl ? 'Onderdelenlijst met tekeningposities' : null,

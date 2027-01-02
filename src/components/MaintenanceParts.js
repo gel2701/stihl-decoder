@@ -499,12 +499,12 @@ export function renderMaintenancePartsSection({
               )
             : '';
           return `
-            <div class="flex flex-wrap items-center justify-between gap-2 rounded-lg bg-gray-950/70 border border-gray-800 px-2.5 py-2" data-maintenance-part="${escapeAttr(pn)}" data-part-name="${escapeAttr(part.part_name || '')}" data-direct-offer="${offers.length > 0 ? 'true' : 'false'}" data-market="${escapeAttr(market)}">
-              <div class="flex flex-wrap items-baseline gap-x-2 gap-y-0.5 min-w-0">
+            <div class="rounded-lg bg-gray-950/70 border border-gray-800 px-2.5 py-2 space-y-2" data-maintenance-part="${escapeAttr(pn)}" data-part-name="${escapeAttr(part.part_name || '')}" data-direct-offer="${offers.length > 0 ? 'true' : 'false'}" data-market="${escapeAttr(market)}">
+              <div class="flex flex-wrap items-start gap-x-2 gap-y-0.5 min-w-0">
                 <span class="text-xs font-semibold text-gray-100">${escapeHtml(label)}</span>
                 <a href="${escapeAttr(partHref(pn, locale))}" class="font-mono text-2xs font-bold text-orange-300 hover:underline whitespace-nowrap" data-maintenance-part-link="true">${escapeHtml(strings.partOem)} ${escapeHtml(partNumberDisplay(part))}</a>
               </div>
-              ${buttonsHtml ? `<div class="flex flex-wrap items-center gap-1.5" data-maintenance-offers="true">${buttonsHtml}</div>` : ''}
+              ${buttonsHtml ? `<div class="w-full" data-maintenance-offers="true">${buttonsHtml}</div>` : ''}
             </div>
           `;
         }).join('')}

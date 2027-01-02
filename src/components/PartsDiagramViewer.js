@@ -17,6 +17,7 @@
  */
 
 import { PartNormalizer } from '../parts/PartNormalizer.js';
+import { localizePartSectionName } from '../parts/PartSectionLabels.js';
 import { PartNameNormalizer } from '../parts/PartNameNormalizer.js';
 
 const COPY = {
@@ -117,8 +118,7 @@ function sectionLabelFor(section, locale, idx) {
   const raw = String(section?.section_name || section?.name || '').trim();
   const generic = locale === 'de-DE' ? 'Allgemeine Ersatzteile' : 'Algemene onderdelen';
   if (!raw || raw === 'Unresolved Diagram Section' || raw === 'general_unresolved') return `${generic} ${idx + 1}`;
-  if (raw === 'Model Parts Breakdown') return locale === 'de-DE' ? 'Modell-Teileübersicht' : 'Modelonderdelen';
-  return raw;
+  return localizePartSectionName(raw, locale, `${generic} ${idx + 1}`);
 }
 
 /**

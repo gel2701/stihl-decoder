@@ -9,6 +9,7 @@ import { renderGermanDocument, resolveGermanOffers, renderGermanOfferBlock } fro
 import { escapeHtml } from '../../i18n/index.js';
 import { searchIntelligentParts, PART_CATEGORIES, MACHINE_TYPES } from '../../search/IntelligentPartsSearchEngine.js';
 import { PartNormalizer } from '../../parts/PartNormalizer.js';
+import { localizePartSectionName } from '../../parts/PartSectionLabels.js';
 import { getDePartPath, isDePublishedModel } from '../../i18n/dePublication.js';
 import { getSafeModelSlug, getSafeCategorySlug } from '../../publicationRules.js';
 
@@ -20,10 +21,7 @@ function germanName(part) {
 }
 
 function sectionLabel(part) {
-  const raw = String(part.diagram_section || '').trim();
-  if (!raw || raw === 'Unresolved Diagram Section' || raw === 'general_unresolved') return 'Allgemeine Ersatzteile';
-  if (raw === 'Model Parts Breakdown') return 'Modell-Teileübersicht';
-  return raw;
+  return localizePartSectionName(part.diagram_section, 'de-DE', 'Allgemeine Ersatzteile');
 }
 
 export function renderGermanPartsSearchPage(database = {}, options = {}) {

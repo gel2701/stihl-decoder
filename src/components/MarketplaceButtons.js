@@ -337,16 +337,16 @@ function normalizeSearchOffer(offer) {
 }
 
 /**
- * Central compact buy-options component.
+ * UX-2C — Prepares offers with the exact same consolidation, market eligibility
+ * and deduplication rules used by the compact buy-options renderer.
  *
  * @param {Object|Array|null} multiOffer Result of getPartAffiliateOffers() or an offer array
- * @param {Object} [ctx] Presentation and tracking context
- * @returns {string}
+ * @param {Object} [options] `{ locale }`
+ * @returns {{ directOffers: Array, searchOffers: Array, rankedDirect: Array, rankedSearch: Array }}
  */
-export function renderCompactBuyOptionsHtml(multiOffer, ctx = {}) {
-  if (!multiOffer) return '';
-  const locale = ctx.locale === 'de-DE' ? 'de-DE' : 'nl-NL';
-  const localeText = getLocaleText(locale);
+export function prepareCompactBuyOptions(multiOffer, options = {}) {
+  const locale = options.locale === 'de-DE' ? 'de-DE' : 'nl-NL';
+  if (!multiOffer) return { directOffers: [], searchOffers: [], rankedDirect: [], rankedSearch: [] };
   const consolidated = consolidateOffersForDisplay(multiOffer, { locale });
 
   const seenDirect = new Set();
@@ -367,10 +367,41 @@ export function renderCompactBuyOptionsHtml(multiOffer, ctx = {}) {
     seenSearch.add(key);
     searchOffers.push(normalizeSearchOffer(raw));
   }
-  if (directOffers.length === 0 && searchOffers.length === 0) return '';
 
   const rankedDirect = rankCompactOffers(directOffers, { locale });
   const rankedSearch = rankCompactOffers(searchOffers, { locale });
+  return { directOffers, searchOffers, rankedDirect, rankedSearch };
+}
+
+/**
+ * Returns the exact number shown in the compact component's summary
+ * ("Bekijk koopopties (N)" / "Kaufoptionen ansehen (N)").
+ * Direct offers take precedence over search-only fallbacks, matching the
+ * renderer and its `data-compact-offer-count` attribute.
+ *
+ * @param {Object|Array|null} multiOffer
+ * @param {Object} [options] `{ locale }`
+ * @returns {number}
+ */
+export function countCompactBuyOptions(multiOffer, options = {}) {
+  const prepared = prepareCompactBuyOptions(multiOffer, options);
+  return prepared.rankedDirect.length || prepared.rankedSearch.length;
+}
+
+/**
+ * Central compact buy-options component.
+ *
+ * @param {Object|Array|null} multiOffer Result of getPartAffiliateOffers() or an offer array
+ * @param {Object} [ctx] Presentation and tracking context
+ * @returns {string}
+ */
+export function renderCompactBuyOptionsHtml(multiOffer, ctx = {}) {
+  if (!multiOffer) return '';
+  const locale = ctx.locale === 'de-DE' ? 'de-DE' : 'nl-NL';
+  const localeText = getLocaleText(locale);
+  const { directOffers, rankedDirect, rankedSearch } = prepareCompactBuyOptions(multiOffer, { locale });
+  if (directOffers.length === 0 && rankedSearch.length === 0) return '';
+
   const alignEnd = ctx.align === 'end';
   const alignClass = alignEnd ? 'items-end' : 'items-start';
   const baseCtx = { ...ctx, locale, compact: true };
@@ -389,7 +420,7 @@ export function renderCompactBuyOptionsHtml(multiOffer, ctx = {}) {
       const targetId = `koopopties-${safeKey}`;
       const linkText = locale === 'de-DE' ? `Kaufoptionen (${offerCount}) →` : `Koopopties (${offerCount}) →`;
       const linkAria = locale === 'de-DE' ? 'Kaufoptionen für dieses Teil' : 'Koopopties voor dit onderdeel';
-      return `<div class="flex flex-col ${alignClass} gap-1" data-compact-buy-deduped="true" data-compact-dedupe-key="${escapeAttr(dedupeKey)}"><a href="#${escapeAttr(targetId)}" class="inline-flex min-h-[44px] items-center justify-center rounded-lg border border-gray-700 bg-gray-900 hover:bg-gray-800 px-2.5 py-1.5 text-2xs font-semibold text-gray-300 whitespace-nowrap" data-compact-buy-link="true" aria-label="${escapeAttr(linkAria)}" title="${escapeAttr(linkAria)}">🛒 ${escapeAttr(linkText)}</a></div>`;
+      return `<div class="flex w-full flex-col ${alignClass} gap-1" data-compact-buy-deduped="true" data-compact-dedupe-key="${escapeAttr(dedupeKey)}"><a href="#${escapeAttr(targetId)}" class="inline-flex min-h-[44px] items-center justify-center rounded-lg border border-gray-700 bg-gray-900 hover:bg-gray-800 px-2.5 py-1.5 text-2xs font-semibold text-gray-300 whitespace-nowrap" data-compact-buy-link="true" aria-label="${escapeAttr(linkAria)}" title="${escapeAttr(linkAria)}">🛒 ${escapeAttr(linkText)}</a></div>`;
     }
     dedupeRegistry.add(dedupeKey);
     rootIdAttr = ` id="${escapeAttr(`koopopties-${dedupeKey.replace(/[^a-zA-Z0-9_-]/g, '-')}`)}"`;
@@ -410,15 +441,15 @@ export function renderCompactBuyOptionsHtml(multiOffer, ctx = {}) {
 
   const renderSearchDetails = (offers, startPosition = 1) => {
     if (offers.length === 0) return '';
-    const searchHtml = `<div class="flex flex-wrap items-center ${alignEnd ? 'justify-end' : 'justify-start'} gap-1.5" data-offer-group="search">${offers.map((offer, idx) => renderSingleButton(offer, baseCtx, 'search-secondary', startPosition + idx)).join('')}</div>`;
-    return `<details class="w-full sm:w-auto" data-search-options="collapsed"><summary class="cursor-pointer select-none list-none inline-flex items-center min-h-[44px] px-1 text-2xs text-gray-400 hover:text-gray-200 font-semibold">🔍 ${escapeAttr(localeText.moreSearchCount(offers.length))}</summary><div class="pt-1.5">${searchHtml}</div></details>`;
+    const searchHtml = `<div class="flex w-full flex-wrap items-center ${alignEnd ? 'justify-end' : 'justify-start'} gap-1.5" data-offer-group="search">${offers.map((offer, idx) => renderSingleButton(offer, baseCtx, 'search-secondary', startPosition + idx)).join('')}</div>`;
+    return `<details class="w-full" data-search-options="collapsed"><summary class="cursor-pointer select-none list-none inline-flex items-center min-h-[44px] px-1 text-2xs text-gray-400 hover:text-gray-200 font-semibold">🔍 ${escapeAttr(localeText.moreSearchCount(offers.length))}</summary><div class="w-full pt-1.5">${searchHtml}</div></details>`;
   };
 
   // Exactly one suitable direct offer: direct buy CTA, no collapsed wrapper.
   if (rankedDirect.length === 1) {
     const directButton = renderSingleButton(rankedDirect[0], ctxForOffer(rankedDirect[0]), 'primary', 1);
     const searchDetails = renderSearchDetails(rankedSearch, 2);
-    return `<div${rootIdAttr} class="flex flex-col ${alignClass} gap-1.5" data-multi-marketplace-buttons="true" data-compact-buy-options="true" data-compact-mode="single" data-compact-offer-count="1"><div class="flex w-full sm:w-auto flex-wrap items-center ${alignEnd ? 'justify-end' : 'justify-start'} gap-1.5" data-offer-group="direct">${directButton}</div>${searchDetails}</div>`;
+    return `<div${rootIdAttr} class="flex w-full flex-col ${alignClass} gap-1.5" data-multi-marketplace-buttons="true" data-compact-buy-options="true" data-compact-mode="single" data-compact-offer-count="1"><div class="flex w-full sm:w-auto flex-wrap items-center ${alignEnd ? 'justify-end' : 'justify-start'} gap-1.5" data-offer-group="direct">${directButton}</div>${searchDetails}</div>`;
   }
 
   // Multiple suitable direct offers: one primary summary, provider chips, grouped offers.
@@ -449,17 +480,17 @@ export function renderCompactBuyOptionsHtml(multiOffer, ctx = {}) {
         extraHtml = `<details class="w-full" data-partner-more-offers="${escapeAttr(group.provider)}"><summary class="cursor-pointer select-none list-none inline-flex items-center min-h-[44px] px-1 text-2xs font-semibold text-gray-300 hover:text-white">${escapeAttr(localeText.moreOffers(extraOffers.length))}</summary><div class="pt-1.5 space-y-1.5" data-offer-group="alternatives" data-partner-extra="true" data-partner="${escapeAttr(group.provider)}">${extraOffers.map((offer, idx) => renderSingleButton(offer, ctxForOffer(offer), 'alternative', extraStart + idx)).join('')}</div></details>`;
       }
       const offerWord = group.offers.length === 1 ? localeText.offer : localeText.offers;
-      return `<div class="rounded-lg border border-gray-800 bg-gray-900/50 p-2 space-y-1.5" data-compact-partner-group="${escapeAttr(group.provider)}"><div class="flex flex-wrap items-center justify-between gap-2"><span class="inline-flex items-center gap-1.5">${renderProviderChip(group.provider, { labelOnly: true })}</span><span class="text-3xs text-gray-500">${group.offers.length} ${escapeAttr(offerWord)}</span></div>${primaryHtml}${extraHtml}</div>`;
+      return `<div class="w-full rounded-lg border border-gray-800 bg-gray-900/50 p-2 space-y-1.5" data-compact-partner-group="${escapeAttr(group.provider)}"><div class="flex flex-wrap items-center justify-between gap-2"><span class="inline-flex items-center gap-1.5">${renderProviderChip(group.provider, { labelOnly: true })}</span><span class="text-3xs text-gray-500">${group.offers.length} ${escapeAttr(offerWord)}</span></div>${primaryHtml}${extraHtml}</div>`;
     }).join('');
 
     const searchDetails = renderSearchDetails(rankedSearch, directOffers.length + 1);
-    return `<div${rootIdAttr} class="flex flex-col ${alignClass} gap-1.5" data-multi-marketplace-buttons="true" data-compact-buy-options="true" data-compact-mode="multi" data-compact-offer-count="${rankedDirect.length}"><details class="w-full" data-compact-buy-details="true"><summary class="cursor-pointer select-none list-none flex w-full flex-wrap items-center gap-1.5 min-h-[44px] rounded-lg focus:outline-none focus:ring-2 focus:ring-orange-500/70" data-compact-buy-summary="true" aria-label="${escapeAttr(summaryLabel)} — ${escapeAttr(localeText.providers)}: ${escapeAttr(partnerGroups.map((group) => getPartnerLabel(group.provider)).join(', '))}"><span class="inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-lg bg-orange-600 hover:bg-orange-500 text-white border border-orange-500/80 px-3 py-2 text-xs font-semibold whitespace-nowrap">🛒 ${escapeAttr(summaryLabel)}</span><span class="inline-flex flex-wrap items-center gap-1" data-compact-provider-chips="true" aria-label="${escapeAttr(localeText.providers)}">${providerChips}</span><span class="text-2xs text-gray-400" aria-hidden="true">▾</span></summary><div class="mt-1.5 rounded-lg border border-gray-800 bg-gray-950/80 p-2 space-y-2" data-compact-buy-panel="true"><div class="space-y-2" data-offer-group="direct">${partnerGroupsHtml}</div>${searchDetails}</div></details></div>`;
+    return `<div${rootIdAttr} class="flex w-full flex-col ${alignClass} gap-1.5" data-multi-marketplace-buttons="true" data-compact-buy-options="true" data-compact-mode="multi" data-compact-offer-count="${rankedDirect.length}"><details class="w-full" data-compact-buy-details="true"><summary class="cursor-pointer select-none list-none flex w-full flex-wrap items-center gap-1.5 min-h-[44px] rounded-lg focus:outline-none focus:ring-2 focus:ring-orange-500/70" data-compact-buy-summary="true" aria-label="${escapeAttr(summaryLabel)} — ${escapeAttr(localeText.providers)}: ${escapeAttr(partnerGroups.map((group) => getPartnerLabel(group.provider)).join(', '))}"><span class="inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-lg bg-orange-600 hover:bg-orange-500 text-white border border-orange-500/80 px-3 py-2 text-xs font-semibold whitespace-nowrap">🛒 ${escapeAttr(summaryLabel)}</span><span class="inline-flex flex-wrap items-center gap-1" data-compact-provider-chips="true" aria-label="${escapeAttr(localeText.providers)}">${providerChips}</span><span class="text-2xs text-gray-400" aria-hidden="true">▾</span></summary><div class="mt-1.5 w-full rounded-lg border border-gray-800 bg-gray-950/80 p-2 space-y-2" data-compact-buy-panel="true"><div class="space-y-2" data-offer-group="direct">${partnerGroupsHtml}</div>${searchDetails}</div></details></div>`;
   }
 
   // Search-only fallback: these are not buy offers. Keep the search nature
   // explicit and honest, and keep every search route directly visible.
-  const searchHtml = `<div class="flex flex-wrap items-center ${alignEnd ? 'justify-end' : 'justify-start'} gap-1.5" data-offer-group="search">${rankedSearch.map((offer, idx) => renderSingleButton(offer, baseCtx, idx === 0 ? 'search-primary' : 'search-secondary', idx + 1)).join('')}</div>`;
-  return `<div${rootIdAttr} class="flex flex-col ${alignClass} gap-1.5" data-multi-marketplace-buttons="true" data-compact-buy-options="true" data-compact-mode="search" data-compact-offer-count="${rankedSearch.length}">${searchHtml}</div>`;
+  const searchHtml = `<div class="flex w-full flex-wrap items-center ${alignEnd ? 'justify-end' : 'justify-start'} gap-1.5" data-offer-group="search">${rankedSearch.map((offer, idx) => renderSingleButton(offer, baseCtx, idx === 0 ? 'search-primary' : 'search-secondary', idx + 1)).join('')}</div>`;
+  return `<div${rootIdAttr} class="flex w-full flex-col ${alignClass} gap-1.5" data-multi-marketplace-buttons="true" data-compact-buy-options="true" data-compact-mode="search" data-compact-offer-count="${rankedSearch.length}">${searchHtml}</div>`;
 }
 
 /**

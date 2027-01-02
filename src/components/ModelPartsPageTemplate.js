@@ -21,7 +21,8 @@ import { PartCatalogResolver } from '../parts/PartCatalogResolver.js';
 import { PartNormalizer } from '../parts/PartNormalizer.js';
 import { PartNameNormalizer } from '../parts/PartNameNormalizer.js';
 import { getPartAffiliateOffers } from '../search/IntelligentPartsSearchEngine.js';
-import { renderMultiMarketplaceButtonsHtml } from './MarketplaceButtons.js';
+import { renderMultiMarketplaceButtonsHtml, countCompactBuyOptions } from './MarketplaceButtons.js';
+import { localizePartSectionName } from '../parts/PartSectionLabels.js';
 import { getDeModelPartsPath, isDeIndexApproved, isDeIndexableModel } from '../i18n/dePublication.js';
 import { renderDiagramAvailabilityNoticeHtml } from './DiagramAvailabilityNotice.js';
 import { renderPartsDiagramViewerHtml, resolveDiagramSectionIndex } from './PartsDiagramViewer.js';
@@ -41,12 +42,7 @@ function renderSafeTechnicalValue(model, field, database, formatter) {
 }
 
 function formatPublicSectionName(sectionName, fallback = 'Algemene onderdelen') {
-  if (!sectionName) return fallback;
-  const trimmed = String(sectionName).trim();
-  if (!trimmed || trimmed === 'Unresolved Diagram Section' || trimmed === 'general_unresolved') {
-    return fallback;
-  }
-  return trimmed;
+  return localizePartSectionName(sectionName, 'nl-NL', fallback);
 }
 
 export function renderModelPartsPageHtml(model, database, baseUrl = PRIMARY_ORIGIN, options = {}) {
@@ -323,15 +319,17 @@ export function renderModelPartsPageHtml(model, database, baseUrl = PRIMARY_ORIG
       <p class="text-xs text-gray-400 leading-relaxed">
         Gedocumenteerde onderdelen voor regulier onderhoud en periodieke vervanging op de STIHL ${model.model_name}.
       </p>
+      <p class="text-2xs text-gray-500 leading-relaxed" data-offer-count-note="true">
+        Koopopties tellen unieke directe aanbiedingen voor de Nederlandse markt: aanbiedingen voor een andere markt en zoeklinks tellen niet mee. De koopcomponent toont één primaire aanbieding per aanbieder, OEM-status en verpakkingseenheid plus ontdubbelde alternatieven; de catalogusrij gebruikt exact dezelfde telling.
+      </p>
       <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3 pt-1 items-start">
         ${maintenanceParts.map(p => {
           const multiOffer = getPartAffiliateOffers(p.part_number, p.part_name);
-          const directCount = Array.isArray(multiOffer?.direct_offers) ? multiOffer.direct_offers.length : 0;
-          // UX-2A: the catalog row below owns the single buy component for this
-          // part. The highlight card only links to it, so the same buy UI is
-          // never rendered twice on the page.
+          const directCount = countCompactBuyOptions(multiOffer, { locale: 'nl-NL' });
+          // UX-2A/2C: the catalog row below owns the single buy component for this
+          // part. The highlight card uses the exact same count and links to it.
           const buttonsHtml = directCount > 0
-            ? `<a href="#diagram-part-${p.part_number}" class="inline-flex min-h-[44px] items-center justify-center rounded-lg border border-gray-700 bg-gray-900 hover:bg-gray-800 px-2.5 py-1.5 text-2xs font-semibold text-gray-300 whitespace-nowrap" data-maintenance-buy-jump="true" aria-label="Koopopties voor onderdeel ${p.part_number} in de catalogus">Koopopties (${directCount}) ↓</a>`
+            ? `<a href="#diagram-part-${p.part_number}" class="inline-flex min-h-[44px] items-center justify-center rounded-lg border border-gray-700 bg-gray-900 hover:bg-gray-800 px-2.5 py-1.5 text-2xs font-semibold text-gray-300 whitespace-nowrap" data-maintenance-buy-jump="true" data-offer-count="${directCount}" aria-label="Koopopties voor onderdeel ${p.part_number}: ${directCount} unieke aanbiedingen voor markt NL" title="Koopopties (${directCount}) — ${directCount} unieke directe aanbiedingen voor markt NL na ontdubbeling">Koopopties (${directCount}) ↓</a>`
             : '';
           const cardSection = formatPublicSectionName(p.section_name, null);
           return `
@@ -408,8 +406,8 @@ export function renderModelPartsPageHtml(model, database, baseUrl = PRIMARY_ORIG
                 <span class="text-2xs font-mono text-gray-400 bg-gray-950 px-2.5 py-1 rounded-lg border border-gray-800">${sec.parts.length} onderdelen</span>
               </div>
             </summary>
-            <div class="overflow-x-auto pb-4">
-              <table class="w-full text-left text-xs">
+            <div class="parts-cards-wrap w-full pb-4">
+              <table class="parts-card-table w-full text-left text-xs">
                 <thead>
                   <tr class="text-gray-400 border-b border-gray-800 text-2xs font-mono uppercase tracking-wider">
                     <th class="py-2 pr-3 w-16">Pos.</th>
@@ -419,19 +417,23 @@ export function renderModelPartsPageHtml(model, database, baseUrl = PRIMARY_ORIG
                     <th class="py-2 pl-3 text-right w-36">Aankoop</th>
                   </tr>
                 </thead>
-                <tbody class="divide-y divide-gray-800/50">
+                <tbody>
                   ${sec.parts.map(p => {
+                    const rawSectionCandidate = String(sec.section_name || '').trim();
+                    const rawSectionName = (!rawSectionCandidate || rawSectionCandidate === 'Unresolved Diagram Section' || rawSectionCandidate === 'general_unresolved')
+                      ? 'Algemene onderdelen'
+                      : rawSectionCandidate;
                     const displaySection = formatPublicSectionName(sec.section_name);
-                    const safeSectionCtx = displaySection.replace(/'/g, "\\'");
+                    const safeSectionCtx = rawSectionName.replace(/'/g, "\\'");
                     const clickHandler = `window.trackModelPartClick?.('${p.part_number}','${safeSectionCtx}','${p.commercial_tier || 'COMMERCIAL_UNKNOWN'}','${p.seo_tier || 'SEO_TIER_C'}','${p.wave_identifier || 'none'}')`;
                     const multiOffer = getPartAffiliateOffers(p.part_number, p.part_name);
                     const buttonsHtml = renderMultiMarketplaceButtonsHtml(multiOffer, {
                       partNumber: p.part_number,
-                      sectionContext: displaySection,
+                      sectionContext: rawSectionName,
                       trackingMode: 'model_table',
                       pageType: 'search',
                       compact: true,
-                      align: 'end'
+                      align: 'start'
                     });
                     // Phase 105: een rij zonder enkele gecontroleerde aanbieding is geen
                     // dood spoor; de bezoeker gaat naar de onderdeelpagina met de
@@ -439,19 +441,19 @@ export function renderModelPartsPageHtml(model, database, baseUrl = PRIMARY_ORIG
                     const buyCellHtml = buttonsHtml || `<a href="/onderdeelnummer/${p.part_number}/" class="inline-flex items-center justify-center gap-1 px-2.5 py-1.5 text-2xs min-h-[36px] rounded-lg border border-gray-800 bg-gray-950 text-gray-400 hover:text-gray-200 transition whitespace-nowrap" onclick="${clickHandler}" title="Geen directe aanbieding; bekijk de onderdeelpagina">Bekijk onderdeel ↗</a>`;
                     const hasMeaningfulPosition = Boolean(p.diagram_position && PartNormalizer.isMeaningfulDiagramPosition(p.diagram_position));
                     return `
-                    <tr id="diagram-part-${p.part_number}" data-diagram-part-row="true" data-part-number="${p.part_number}"${hasMeaningfulPosition ? ` data-diagram-position="${String(p.diagram_position).replace(/"/g, '&quot;')}"` : ''} class="hover:bg-gray-800/40 transition scroll-mt-24">
-                      <td class="py-2 pr-3 font-mono text-gray-400">${hasMeaningfulPosition ? p.diagram_position : '—'}</td>
-                      <td class="py-2 px-3 font-mono font-bold text-orange-400 whitespace-nowrap">
+                    <tr id="diagram-part-${p.part_number}" data-diagram-part-row="true" data-part-number="${p.part_number}"${hasMeaningfulPosition ? ` data-diagram-position="${String(p.diagram_position).replace(/"/g, '&quot;')}"` : ''} class="parts-card-row hover:bg-gray-800/40 transition scroll-mt-24">
+                      <td class="pc-pos py-2 pr-3 font-mono text-gray-400">${hasMeaningfulPosition ? p.diagram_position : '—'}</td>
+                      <td class="pc-num py-2 px-3 font-mono font-bold text-orange-400 whitespace-nowrap">
                         <a href="/onderdeelnummer/${p.part_number}/" class="hover:underline" onclick="${clickHandler}">${p.part_number_display || p.part_number}</a>
                       </td>
-                      <td class="py-2 px-3 text-gray-200">
+                      <td class="pc-desc py-2 px-3 text-gray-200">
                         <a href="/onderdeelnummer/${p.part_number}/" class="hover:text-orange-300 hover:underline transition" onclick="${clickHandler}">${p.part_name_normalized || PartNameNormalizer.normalizeDisplayName(p.part_name, p.part_number)}</a>
                         ${(p.is_indexable && p.commercial_tier === 'COMMERCIAL_HIGH') ? `<a href="/onderdeelnummer/${p.part_number}/" class="ml-2 text-3xs font-mono text-emerald-400 bg-emerald-500/10 px-1.5 py-0.5 rounded border border-emerald-500/20 hover:border-emerald-400 transition whitespace-nowrap" onclick="${clickHandler}">Onderdeelgids →</a>` : ''}
                         ${p.configuration_name ? `<span class="ml-2 text-2xs font-mono text-gray-400 bg-gray-950 px-1.5 py-0.5 rounded border border-gray-800">${p.configuration_name}</span>` : ''}
                       </td>
-                      <td class="py-2 px-3 text-center font-mono text-gray-400">${p.quantity || 1}</td>
-                      <td class="py-2 pl-3 text-right">
-                        <div data-diagram-part-buy="true" class="inline-flex flex-col items-end gap-1.5">
+                      <td class="pc-qty py-2 px-3 text-center font-mono text-gray-400">${p.quantity || 1}</td>
+                      <td class="pc-buy py-2 pl-3 text-right">
+                        <div data-diagram-part-buy="true" class="flex w-full min-w-0 flex-col items-stretch gap-1.5">
                         ${buyCellHtml}
                         ${renderPartsListButtonsHtml({
                           partNumber: p.part_number,
@@ -460,7 +462,7 @@ export function renderModelPartsPageHtml(model, database, baseUrl = PRIMARY_ORIG
                           modelName: model.model_name,
                           fitmentProven: true,
                           locale: 'nl-NL',
-                          hasVerifiedOffer: Boolean(multiOffer && Array.isArray(multiOffer.direct_offers) && multiOffer.direct_offers.length > 0),
+                          hasVerifiedOffer: countCompactBuyOptions(multiOffer, { locale: 'nl-NL' }) > 0,
                           compact: true
                         })}
                         </div>
@@ -482,6 +484,23 @@ export function renderModelPartsPageHtml(model, database, baseUrl = PRIMARY_ORIG
   ${seoMetaHtml}
   <link rel="preload" href="/css/tailwind.css" as="style">
   <link rel="stylesheet" href="/css/tailwind.css">
+  <style>
+    /* UX-2C: top-aligned part cards with a full-width buy panel; the semantic table stays intact. */
+    .parts-card-table { display: block; width: 100%; }
+    .parts-card-table thead { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+    .parts-card-table tbody { display: flex; flex-direction: column; gap: 0.75rem; }
+    .parts-card-table tr.parts-card-row { display: grid; grid-template-columns: auto minmax(96px, 0.7fr) minmax(0, 1.7fr) auto; grid-template-areas: "pos num desc qty" "buy buy buy buy"; column-gap: 1rem; row-gap: 0.75rem; align-items: start; background: #111827; border: 1px solid #1f2937; border-radius: 0.75rem; padding: 0.875rem; scroll-margin-top: 6rem; }
+    .parts-card-table tr.parts-card-row:hover { background: #1f2937; }
+    .parts-card-table td { display: block; padding: 0; min-width: 0; text-align: left; vertical-align: top; }
+    .parts-card-table .pc-pos { grid-area: pos; color: #9ca3af; }
+    .parts-card-table .pc-num { grid-area: num; white-space: nowrap; }
+    .parts-card-table .pc-desc { grid-area: desc; overflow-wrap: anywhere; }
+    .parts-card-table .pc-qty { grid-area: qty; text-align: right; color: #9ca3af; }
+    .parts-card-table .pc-buy { grid-area: buy; border-top: 1px solid #1f2937; padding-top: 0.75rem; width: 100%; }
+    @media (max-width: 639px) {
+      .parts-card-table tr.parts-card-row { grid-template-columns: auto minmax(0, 1fr) auto; grid-template-areas: "pos num qty" "desc desc desc" "buy buy buy"; column-gap: 0.75rem; }
+    }
+  </style>
 </head>
 <body class="bg-gray-950 text-gray-100 min-h-screen flex flex-col font-sans">
   <a class="skip-link" href="#main-content">Naar de hoofdinhoud</a>

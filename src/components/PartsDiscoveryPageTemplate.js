@@ -26,6 +26,7 @@ import { isPartIndexable, getIndexablePartEntry } from '../seo/PartIndexationReg
 import { getPartAffiliateOffers } from '../search/IntelligentPartsSearchEngine.js';
 import { findMaintenanceAccessory, ACCESSORIES_NL_PATH } from '../maintenance/AccessoryCatalog.js';
 import { renderMultiMarketplaceButtonsHtml } from './MarketplaceButtons.js';
+import { localizePartSectionName } from '../parts/PartSectionLabels.js';
 import { appendInstructionVideoJsonLd, getInstructionVideoCopy, INSTRUCTION_VIDEO_START_CAUSES_KEY, renderInstructionVideoTriggerHtml } from './InstructionVideo.js';
 import {
   searchIntelligentParts,
@@ -44,12 +45,7 @@ function escapePartsHtml(value) {
 }
 
 function formatPublicSectionName(sectionName, fallback = 'Algemeen') {
-  if (!sectionName) return fallback;
-  const trimmed = String(sectionName).trim();
-  if (!trimmed || trimmed === 'Unresolved Diagram Section' || trimmed === 'general_unresolved') {
-    return fallback;
-  }
-  return trimmed;
+  return localizePartSectionName(sectionName, 'nl-NL', fallback);
 }
 
 export function renderPartsDiscoveryPageHtml(query = '', database = {}, baseUrl = PRIMARY_ORIGIN, options = {}) {
