@@ -354,3 +354,61 @@ footer.text-gray-500, footer .text-gray-500 {
   min-height: 0 !important;
   overflow: hidden !important;
 }
+
+/* Merchant colors for direct purchase links only, including garage/service kits.
+   Search fallbacks and generic buy-options controls retain their own styling. */
+
+:is(a[data-direct-buy="true"], a[data-garage-offer="true"], a[data-link-type="DIRECT_OFFER"]):is([data-provider="amazon"], [data-marketplace^="amazon."]),
+[data-provider-chip="amazon"],
+[data-partner-group-label="amazon"] {
+  background-color: #FF9900;
+  border-color: #FF9900;
+  color: #111827;
+}
+
+:is(a[data-direct-buy="true"], a[data-garage-offer="true"], a[data-link-type="DIRECT_OFFER"]):is([data-provider="amazon"], [data-marketplace^="amazon."]):hover {
+  background-color: #FF9900;
+  color: #111827;
+  filter: brightness(0.9);
+}
+
+:is(a[data-direct-buy="true"], a[data-garage-offer="true"], a[data-link-type="DIRECT_OFFER"]):is([data-provider="ebay"], [data-marketplace^="ebay."]),
+[data-provider-chip="ebay"],
+[data-partner-group-label="ebay"] {
+  background-color: #3665F3;
+  border-color: #3665F3;
+  color: #FFFFFF;
+}
+
+:is(a[data-direct-buy="true"], a[data-garage-offer="true"], a[data-link-type="DIRECT_OFFER"]):is([data-provider="ebay"], [data-marketplace^="ebay."]):hover {
+  background-color: #3665F3;
+  color: #FFFFFF;
+  filter: brightness(0.9);
+}
+
+:is(a[data-direct-buy="true"], a[data-garage-offer="true"], a[data-link-type="DIRECT_OFFER"]):is([data-provider="bol"], [data-marketplace="bol.com"]),
+[data-provider-chip="bol"],
+[data-partner-group-label="bol"] {
+  background-color: #0000A4;
+  border-color: #0000A4;
+  color: #FFFFFF;
+}
+
+:is(a[data-direct-buy="true"], a[data-garage-offer="true"], a[data-link-type="DIRECT_OFFER"]):is([data-provider="bol"], [data-marketplace="bol.com"]):hover {
+  background-color: #0000A4;
+  color: #FFFFFF;
+  filter: brightness(0.9);
+}
+
+:is(a[data-direct-buy="true"], a[data-garage-offer="true"], a[data-link-type="DIRECT_OFFER"]) {
+  min-height: 44px;
+}
+
+:is(a[data-direct-buy="true"], a[data-garage-offer="true"], a[data-link-type="DIRECT_OFFER"]):focus-visible {
+  outline: 3px solid #FFFFFF;
+  outline-offset: 2px;
+}
+
+:is(a[data-direct-buy="true"], a[data-garage-offer="true"], a[data-link-type="DIRECT_OFFER"]) :is([data-cta-marketplace], [data-offer-variant]) {
+  opacity: 1;
+}
