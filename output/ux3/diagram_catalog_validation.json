@@ -1,0 +1,2254 @@
+{
+  "schema_version": "ux3-diagram-catalog-validation-v1",
+  "generated_at": "2027-01-02T12:24:19.340Z",
+  "read_only": true,
+  "buyable_snapshot": "output/ux3/production_buyable_before.json",
+  "canonical_invariants": {
+    "catalog_parts": 18480,
+    "fitments": 181394,
+    "indexable_parts_min": 843,
+    "sitemap_urls_min": 1024
+  },
+  "measures": {
+    "models_with_real_licensed_drawings": {
+      "value": 0,
+      "licensed_drawings_registered": 0,
+      "licensed_drawings_published": 0,
+      "note": "Geen schriftelijke publicatietoestemming of gelicenseerde feed; de viewer kan een licentietekening tonen zodra die is vastgelegd."
+    },
+    "available_external_drawing_references": {
+      "verified_pages_checked": 267,
+      "verified_pages_ok": 267,
+      "verified_references": 254,
+      "references_with_drawing_on_source_page": 254,
+      "models": 15,
+      "by_source": {
+        "keizers": {
+          "source_name": "Keizers.nu",
+          "rights_holder": "ANDREAS STIHL AG & Co. KG (tekening); Keizers.nu (webpagina)",
+          "publication_status": "RIGHTS_UNKNOWN",
+          "permission_status": "NOT_REQUESTED",
+          "reuse_decision": "EXTERNAL_REFERENCE_ONLY",
+          "verified_drawing_references": 249,
+          "source_positions": 5282,
+          "matched_positions": 2889,
+          "matched_parts": 4234,
+          "models": [
+            "ms-170",
+            "ms-180",
+            "ms-211",
+            "ms-260",
+            "ms-261",
+            "fs-55",
+            "fs-65",
+            "fs-85",
+            "ms-210",
+            "ms-440",
+            "ms-362",
+            "br-600",
+            "ms-880"
+          ]
+        },
+        "vankats": {
+          "source_name": "Van Kats Machines",
+          "rights_holder": "ANDREAS STIHL AG & Co. KG (tekening); Van Kats Machines (webpagina)",
+          "publication_status": "PUBLICATION_RESTRICTED",
+          "permission_status": "NOT_REQUESTED",
+          "reuse_decision": "EXTERNAL_REFERENCE_ONLY",
+          "verified_drawing_references": 2,
+          "source_positions": 0,
+          "matched_positions": 0,
+          "matched_parts": 0,
+          "models": [
+            "ms-170",
+            "ms-260"
+          ]
+        },
+        "diyspareparts": {
+          "source_name": "DIY Spare Parts (Vision Spares Ltd)",
+          "rights_holder": "ANDREAS STIHL AG & Co. KG (tekening); Vision Spares Ltd (webpagina)",
+          "publication_status": "PUBLICATION_RESTRICTED",
+          "permission_status": "NOT_REQUESTED",
+          "reuse_decision": "EXTERNAL_REFERENCE_ONLY",
+          "verified_drawing_references": 3,
+          "source_positions": 0,
+          "matched_positions": 0,
+          "matched_parts": 0,
+          "models": [
+            "ms-192",
+            "ts-360"
+          ]
+        }
+      },
+      "by_model": {
+        "ms-170": {
+          "model_name": "MS 170",
+          "source_group": "PRIORITY",
+          "references": 17,
+          "drawing_groups": 17,
+          "machine_groups": [
+            {
+              "machine_group": "Carter",
+              "source_id": "keizers",
+              "source_position_count": 19,
+              "matched_positions": 19,
+              "position_binding": "VERIFIED_SOURCE_TO_CATALOG_POSITIONS"
+            },
+            {
+              "machine_group": "Cilinder",
+              "source_id": "keizers",
+              "source_position_count": 14,
+              "matched_positions": 14,
+              "position_binding": "VERIFIED_SOURCE_TO_CATALOG_POSITIONS"
+            },
+            {
+              "machine_group": "Uitlaatdemper",
+              "source_id": "keizers",
+              "source_position_count": 5,
+              "matched_positions": 4,
+              "position_binding": "VERIFIED_SOURCE_TO_CATALOG_POSITIONS"
+            },
+            {
+              "machine_group": "Startmechanisme",
+              "source_id": "keizers",
+              "source_position_count": 16,
+              "matched_positions": 15,
+              "position_binding": "VERIFIED_SOURCE_TO_CATALOG_POSITIONS"
+            },
+            {
+              "machine_group": "Ontstekingssysteem, AV-systeem",
+              "source_id": "keizers",
+              "source_position_count": 20,
+              "matched_positions": 12,
+              "position_binding": "VERIFIED_SOURCE_TO_CATALOG_POSITIONS"
+            },
+            {
+              "machine_group": "Handbeschermer, kettingrem",
+              "source_id": "keizers",
+              "source_position_count": 27,
+              "matched_positions": 27,
+              "position_binding": "VERIFIED_SOURCE_TO_CATALOG_POSITIONS"
+            },
+            {
+              "machine_group": "Kettingsnelspanner",
+              "source_id": "keizers",
+              "source_position_count": 13,
+              "matched_positions": 12,
+              "position_binding": "VERIFIED_SOURCE_TO_CATALOG_POSITIONS"
+            },
+            {
+              "machine_group": "Luchtfilter, kap",
+              "source_id": "keizers",
+              "source_position_count": 18,
+              "matched_positions": 15,
+              "position_binding": "VERIFIED_SOURCE_TO_CATALOG_POSITIONS"
+            },
+            {
+              "machine_group": "Carburateur C1Q-S57, C1Q-S57, C1Q-S264",
+              "source_id": "keizers",
+              "source_position_count": 31,
+              "matched_positions": 0,
+              "position_binding": "PART_OVERLAP_ONLY"
+            },
+            {
+              "machine_group": "Achterhandgreep, gereedschap",
+              "source_id": "keizers",
+              "source_position_count": 11,
+              "matched_positions": 11,
+              "position_binding": "VERIFIED_SOURCE_TO_CATALOG_POSITIONS"
+            },
+            {
+              "machine_group": "Laser 2-in-1",
+              "source_id": "keizers",
+              "source_position_count": 6,
+              "matched_positions": 4,
+              "position_binding": "VERIFIED_SOURCE_TO_CATALOG_POSITIONS"
+            },
+            {
+              "machine_group": "Machinenummer",
+              "source_id": "keizers",
+              "source_position_count": 0,
+              "matched_positions": 0,
+              "position_binding": "SOURCE_PAGE_ONLY"
+            },
+            {
+              "machine_group": "Smart Connector 1.1",
+              "source_id": "keizers",
+              "source_position_count": 0,
+              "matched_positions": 0,
+              "position_binding": "SOURCE_PAGE_ONLY"
+            },
+            {
+              "machine_group": "Aanhaalmomenten",
+              "source_id": "keizers",
+              "source_position_count": 8,
+              "matched_positions": 0,
+              "position_binding": "PART_OVERLAP_ONLY"
+            },
+            {
+              "machine_group": "Aanhaalmomenten",
+              "source_id": "keizers",
+              "source_position_count": 8,
+              "matched_positions": 0,
+              "position_binding": "PART_OVERLAP_ONLY"
+            },
+            {
+              "machine_group": "Carburator C1Q-S137, C1Q-S137 BR",
+              "source_id": "keizers",
+              "source_position_count": 30,
+              "matched_positions": 27,
+              "position_binding": "VERIFIED_SOURCE_TO_CATALOG_POSITIONS"
+            },
+            {
+              "machine_group": "MS 170 — alle onderdeelgroepen",
+              "source_id": "vankats",
+              "source_position_count": 0,
+              "matched_positions": 0,
+              "position_binding": "SOURCE_PAGE_ONLY"
+            }
+          ]
+        },
+        "ms-180": {
+          "model_name": "MS 180",
+          "source_group": "PRIORITY",
+          "references": 15,
+          "drawing_groups": 15,
+          "machine_groups": [
+            {
+              "machine_group": "Carter",
+              "source_id": "keizers",
+              "source_position_count": 20,
+              "matched_positions": 20,
+              "position_binding": "VERIFIED_SOURCE_TO_CATALOG_POSITIONS"
+            },
+            {
+              "machine_group": "Cilinder",
+              "source_id": "keizers",
+              "source_position_count": 13,
+              "matched_positions": 13,
+              "position_binding": "VERIFIED_SOURCE_TO_CATALOG_POSITIONS"
+            },
+            {
+              "machine_group": "Uitlaatdemper",
+              "source_id": "keizers",
+              "source_position_count": 13,
+              "matched_positions": 7,
+              "position_binding": "VERIFIED_SOURCE_TO_CATALOG_POSITIONS"
+            },
+            {
+              "machine_group": "Startmechanisme",
+              "source_id": "keizers",
+              "source_position_count": 16,
+              "matched_positions": 14,
+              "position_binding": "VERIFIED_SOURCE_TO_CATALOG_POSITIONS"
+            },
+            {
+              "machine_group": "Ontstekingssysteem, AV-systeem",
+              "source_id": "keizers",
+              "source_position_count": 25,
+              "matched_positions": 13,
+              "position_binding": "VERIFIED_SOURCE_TO_CATALOG_POSITIONS"
+            },
+            {
+              "machine_group": "Handbeschermer, kettingrem",
+              "source_id": "keizers",
+              "source_position_count": 34,
+              "matched_positions": 28,
+              "position_binding": "VERIFIED_SOURCE_TO_CATALOG_POSITIONS"
+            },
+            {
+              "machine_group": "Luchtfilter, kap",
+              "source_id": "keizers",
+              "source_position_count": 20,
+              "matched_positions": 15,
+              "position_binding": "VERIFIED_SOURCE_TO_CATALOG_POSITIONS"
+            },
+            {
+              "machine_group": "Carburateur C1Q-S57, C1Q-S57, C1Q-S264",
+              "source_id": "keizers",
+              "source_position_count": 31,
+              "matched_positions": 0,
+              "position_binding": "PART_OVERLAP_ONLY"
+            },
+            {
+              "machine_group": "Carburateur C1Q-S152",
+              "source_id": "keizers",
+              "source_position_count": 29,
+              "matched_positions": 29,
+              "position_binding": "VERIFIED_SOURCE_TO_CATALOG_POSITIONS"
+            },
+            {
+              "machine_group": "Achterhandgreep, gereedschap",
+              "source_id": "keizers",
+              "source_position_count": 12,
+              "matched_positions": 11,
+              "position_binding": "VERIFIED_SOURCE_TO_CATALOG_POSITIONS"
+            },
+            {
+              "machine_group": "Laser 2-in-1",
+              "source_id": "keizers",
+              "source_position_count": 6,
+              "matched_positions": 4,
+              "position_binding": "VERIFIED_SOURCE_TO_CATALOG_POSITIONS"
+            },
+            {
+              "machine_group": "Machinenummer",
+              "source_id": "keizers",
+              "source_position_count": 0,
+              "matched_positions": 0,
+              "position_binding": "SOURCE_PAGE_ONLY"
+            },
+            {
+              "machine_group": "Smart Connector 1.1",
+              "source_id": "keizers",
+              "source_position_count": 0,
+              "matched_positions": 0,
+              "position_binding": "SOURCE_PAGE_ONLY"
+            },
+            {
+              "machine_group": "Aanhaalmomenten",
+              "source_id": "keizers",
+              "source_position_count": 11,
+              "matched_positions": 0,
+              "position_binding": "PART_OVERLAP_ONLY"
+            },
+            {
+              "machine_group": "Aanhaalmomenten",
+              "source_id": "keizers",
+              "source_position_count": 7,
+              "matched_positions": 0,
+              "position_binding": "PART_OVERLAP_ONLY"
+            }
+          ]
+        },
+        "ms-211": {
+          "model_name": "MS 211",
+          "source_group": "PRIORITY",
+          "references": 15,
+          "drawing_groups": 15,
+          "machine_groups": [
+            {
+              "machine_group": "Carter",
+              "source_id": "keizers",
+              "source_position_count": 24,
+              "matched_positions": 23,
+              "position_binding": "VERIFIED_SOURCE_TO_CATALOG_POSITIONS"
+            },
+            {
+              "machine_group": "Cilinder, uitlaatdemper",
+              "source_id": "keizers",
+              "source_position_count": 24,
+              "matched_positions": 23,
+              "position_binding": "VERIFIED_SOURCE_TO_CATALOG_POSITIONS"
+            },
+            {
+              "machine_group": "Startmechanisme",
+              "source_id": "keizers",
+              "source_position_count": 20,
+              "matched_positions": 18,
+              "position_binding": "VERIFIED_SOURCE_TO_CATALOG_POSITIONS"
+            },
+            {
+              "machine_group": "Ontstekingssysteem MS 211; MS 211-Z",
+              "source_id": "keizers",
+              "source_position_count": 12,
+              "matched_positions": 12,
+              "position_binding": "VERIFIED_SOURCE_TO_CATALOG_POSITIONS"
+            },
+            {
+              "machine_group": "Handbeschermer, kettingrem MS 211",
+              "source_id": "keizers",
+              "source_position_count": 37,
+              "matched_positions": 37,
+              "position_binding": "VERIFIED_SOURCE_TO_CATALOG_POSITIONS"
+            },
+            {
+              "machine_group": "Luchtfilter, spruitstuk MS 211",
+              "source_id": "keizers",
+              "source_position_count": 16,
+              "matched_positions": 14,
+              "position_binding": "VERIFIED_SOURCE_TO_CATALOG_POSITIONS"
+            },
+            {
+              "machine_group": "Carburateur 1139/24",
+              "source_id": "keizers",
+              "source_position_count": 33,
+              "matched_positions": 33,
+              "position_binding": "VERIFIED_SOURCE_TO_CATALOG_POSITIONS"
+            },
+            {
+              "machine_group": "Carburateur 1139/22; C1Q-S268",
+              "source_id": "keizers",
+              "source_position_count": 38,
+              "matched_positions": 2,
+              "position_binding": "VERIFIED_SOURCE_TO_CATALOG_POSITIONS"
+            },
+            {
+              "machine_group": "Carburateur C1Q-S119",
+              "source_id": "keizers",
+              "source_position_count": 37,
+              "matched_positions": 14,
+              "position_binding": "VERIFIED_SOURCE_TO_CATALOG_POSITIONS"
+            },
+            {
+              "machine_group": "Achterhandgreep, kap MS 211",
+              "source_id": "keizers",
+              "source_position_count": 22,
+              "matched_positions": 21,
+              "position_binding": "VERIFIED_SOURCE_TO_CATALOG_POSITIONS"
+            },
+            {
+              "machine_group": "Gereedschap, toebehoren",
+              "source_id": "keizers",
+              "source_position_count": 5,
+              "matched_positions": 0,
+              "position_binding": "SOURCE_PAGE_ONLY"
+            },
+            {
+              "machine_group": "Machinenummer",
+              "source_id": "keizers",
+              "source_position_count": 0,
+              "matched_positions": 0,
+              "position_binding": "SOURCE_PAGE_ONLY"
+            },
+            {
+              "machine_group": "Aanhaalmomenten",
+              "source_id": "keizers",
+              "source_position_count": 12,
+              "matched_positions": 1,
+              "position_binding": "VERIFIED_SOURCE_TO_CATALOG_POSITIONS"
+            },
+            {
+              "machine_group": "Aanhaalmomenten",
+              "source_id": "keizers",
+              "source_position_count": 11,
+              "matched_positions": 0,
+              "position_binding": "PART_OVERLAP_ONLY"
+            },
+            {
+              "machine_group": "Laser 2-in-1",
+              "source_id": "keizers",
+              "source_position_count": 6,
+              "matched_positions": 0,
+              "position_binding": "SOURCE_PAGE_ONLY"
+            }
+          ]
+        },
+        "ms-260": {
+          "model_name": "MS 260",
+          "source_group": "PRIORITY",
+          "references": 19,
+          "drawing_groups": 19,
+          "machine_groups": [
+            {
+              "machine_group": "Carter",
+              "source_id": "keizers",
+              "source_position_count": 33,
+              "matched_positions": 28,
+              "position_binding": "VERIFIED_SOURCE_TO_CATALOG_POSITIONS"
+            },
+            {
+              "machine_group": "Cilinder, uitlaatdemper",
+              "source_id": "keizers",
+              "source_position_count": 26,
+              "matched_positions": 13,
+              "position_binding": "VERIFIED_SOURCE_TO_CATALOG_POSITIONS"
+            },
+            {
+              "machine_group": "Oliepomp",
+              "source_id": "keizers",
+              "source_position_count": 22,
+              "matched_positions": 0,
+              "position_binding": "PART_OVERLAP_ONLY"
+            },
+            {
+              "machine_group": "Koppeling, kettingtandwiel",
+              "source_id": "keizers",
+              "source_position_count": 25,
+              "matched_positions": 6,
+              "position_binding": "VERIFIED_SOURCE_TO_CATALOG_POSITIONS"
+            },
+            {
+              "machine_group": "kettingrem, kettingspanner",
+              "source_id": "keizers",
+              "source_position_count": 23,
+              "matched_positions": 1,
+              "position_binding": "VERIFIED_SOURCE_TO_CATALOG_POSITIONS"
+            },
+            {
+              "machine_group": "Ontstekingssysteem",
+              "source_id": "keizers",
+              "source_position_count": 25,
+              "matched_positions": 6,
+              "position_binding": "VERIFIED_SOURCE_TO_CATALOG_POSITIONS"
+            },
+            {
+              "machine_group": "Startmechanisme",
+              "source_id": "keizers",
+              "source_position_count": 17,
+              "matched_positions": 11,
+              "position_binding": "VERIFIED_SOURCE_TO_CATALOG_POSITIONS"
+            },
+            {
+              "machine_group": "Tankhuis",
+              "source_id": "keizers",
+              "source_position_count": 20,
+              "matched_positions": 4,
+              "position_binding": "VERIFIED_SOURCE_TO_CATALOG_POSITIONS"
+            },
+            {
+              "machine_group": "AV-systeem, Handgreep",
+              "source_id": "keizers",
+              "source_position_count": 30,
+              "matched_positions": 3,
+              "position_binding": "VERIFIED_SOURCE_TO_CATALOG_POSITIONS"
+            },
+            {
+              "machine_group": "Luchtfilter, Gasklepmechanisme",
+              "source_id": "keizers",
+              "source_position_count": 19,
+              "matched_positions": 1,
+              "position_binding": "VERIFIED_SOURCE_TO_CATALOG_POSITIONS"
+            },
+            {
+              "machine_group": "Carburateur WTE-1, WTE-2, WTE-4, WTE-11",
+              "source_id": "keizers",
+              "source_position_count": 37,
+              "matched_positions": 0,
+              "position_binding": "PART_OVERLAP_ONLY"
+            },
+            {
+              "machine_group": "Carburateur WT-426",
+              "source_id": "keizers",
+              "source_position_count": 31,
+              "matched_positions": 0,
+              "position_binding": "PART_OVERLAP_ONLY"
+            },
+            {
+              "machine_group": "Carburateur WT-427, WT-581, WT-590",
+              "source_id": "keizers",
+              "source_position_count": 28,
+              "matched_positions": 0,
+              "position_binding": "PART_OVERLAP_ONLY"
+            },
+            {
+              "machine_group": "Kap, carburateurkastdeksel",
+              "source_id": "keizers",
+              "source_position_count": 15,
+              "matched_positions": 8,
+              "position_binding": "VERIFIED_SOURCE_TO_CATALOG_POSITIONS"
+            },
+            {
+              "machine_group": "Gereedschap, speciaal toebehoren",
+              "source_id": "keizers",
+              "source_position_count": 7,
+              "matched_positions": 1,
+              "position_binding": "VERIFIED_SOURCE_TO_CATALOG_POSITIONS"
+            },
+            {
+              "machine_group": "Machinenummer",
+              "source_id": "keizers",
+              "source_position_count": 0,
+              "matched_positions": 0,
+              "position_binding": "SOURCE_PAGE_ONLY"
+            },
+            {
+              "machine_group": "Laser 2-in-1",
+              "source_id": "keizers",
+              "source_position_count": 6,
+              "matched_positions": 4,
+              "position_binding": "VERIFIED_SOURCE_TO_CATALOG_POSITIONS"
+            },
+            {
+              "machine_group": "Hulp- en bedrijfsmiddelen",
+              "source_id": "keizers",
+              "source_position_count": 5,
+              "matched_positions": 0,
+              "position_binding": "SOURCE_PAGE_ONLY"
+            },
+            {
+              "machine_group": "MS 260 — alle onderdeelgroepen",
+              "source_id": "vankats",
+              "source_position_count": 0,
+              "matched_positions": 0,
+              "position_binding": "SOURCE_PAGE_ONLY"
+            }
+          ]
+        },
+        "ms-261": {
+          "model_name": "MS 261",
+          "source_group": "PRIORITY",
+          "references": 18,
+          "drawing_groups": 18,
+          "machine_groups": [
+            {
+              "machine_group": "Carter",
+              "source_id": "keizers",
+              "source_position_count": 40,
+              "matched_positions": 32,
+              "position_binding": "VERIFIED_SOURCE_TO_CATALOG_POSITIONS"
+            },
+            {
+              "machine_group": "Cilinder, uitlaatdemper",
+              "source_id": "keizers",
+              "source_position_count": 30,
+              "matched_positions": 15,
+              "position_binding": "VERIFIED_SOURCE_TO_CATALOG_POSITIONS"
+            },
+            {
+              "machine_group": "Oliepomp, koppeling",
+              "source_id": "keizers",
+              "source_position_count": 31,
+              "matched_positions": 31,
+              "position_binding": "VERIFIED_SOURCE_TO_CATALOG_POSITIONS"
+            },
+            {
+              "machine_group": "kettingrem, kettingspanner",
+              "source_id": "keizers",
+              "source_position_count": 23,
+              "matched_positions": 9,
+              "position_binding": "VERIFIED_SOURCE_TO_CATALOG_POSITIONS"
+            },
+            {
+              "machine_group": "Kettingspanner, kettingtandwieldeksel",
+              "source_id": "keizers",
+              "source_position_count": 33,
+              "matched_positions": 17,
+              "position_binding": "VERIFIED_SOURCE_TO_CATALOG_POSITIONS"
+            },
+            {
+              "machine_group": "Ontstekingssysteem, kabelboom",
+              "source_id": "keizers",
+              "source_position_count": 29,
+              "matched_positions": 10,
+              "position_binding": "VERIFIED_SOURCE_TO_CATALOG_POSITIONS"
+            },
+            {
+              "machine_group": "Startmechanisme, Handbeschermer",
+              "source_id": "keizers",
+              "source_position_count": 34,
+              "matched_positions": 19,
+              "position_binding": "VERIFIED_SOURCE_TO_CATALOG_POSITIONS"
+            },
+            {
+              "machine_group": "Tankhuis",
+              "source_id": "keizers",
+              "source_position_count": 18,
+              "matched_positions": 9,
+              "position_binding": "VERIFIED_SOURCE_TO_CATALOG_POSITIONS"
+            },
+            {
+              "machine_group": "AV-systeem, Handgreep",
+              "source_id": "keizers",
+              "source_position_count": 25,
+              "matched_positions": 13,
+              "position_binding": "VERIFIED_SOURCE_TO_CATALOG_POSITIONS"
+            },
+            {
+              "machine_group": "Kap, Luchtgeleiding",
+              "source_id": "keizers",
+              "source_position_count": 33,
+              "matched_positions": 6,
+              "position_binding": "VERIFIED_SOURCE_TO_CATALOG_POSITIONS"
+            },
+            {
+              "machine_group": "Carburateurdrager, Luchtfilter",
+              "source_id": "keizers",
+              "source_position_count": 20,
+              "matched_positions": 7,
+              "position_binding": "VERIFIED_SOURCE_TO_CATALOG_POSITIONS"
+            },
+            {
+              "machine_group": "Carburateur 1141/46, C1Q-S211, C1Q-S178",
+              "source_id": "keizers",
+              "source_position_count": 33,
+              "matched_positions": 29,
+              "position_binding": "VERIFIED_SOURCE_TO_CATALOG_POSITIONS"
+            },
+            {
+              "machine_group": "Gasklepmechanisme",
+              "source_id": "keizers",
+              "source_position_count": 22,
+              "matched_positions": 9,
+              "position_binding": "VERIFIED_SOURCE_TO_CATALOG_POSITIONS"
+            },
+            {
+              "machine_group": "Gereedschap, speciaal toebehoren",
+              "source_id": "keizers",
+              "source_position_count": 6,
+              "matched_positions": 4,
+              "position_binding": "VERIFIED_SOURCE_TO_CATALOG_POSITIONS"
+            },
+            {
+              "machine_group": "Laser 2-in-1",
+              "source_id": "keizers",
+              "source_position_count": 6,
+              "matched_positions": 5,
+              "position_binding": "VERIFIED_SOURCE_TO_CATALOG_POSITIONS"
+            },
+            {
+              "machine_group": "Machinenummer",
+              "source_id": "keizers",
+              "source_position_count": 0,
+              "matched_positions": 0,
+              "position_binding": "SOURCE_PAGE_ONLY"
+            },
+            {
+              "machine_group": "Smart Connector 1.1",
+              "source_id": "keizers",
+              "source_position_count": 0,
+              "matched_positions": 0,
+              "position_binding": "SOURCE_PAGE_ONLY"
+            },
+            {
+              "machine_group": "Hulp- en bedrijfsmiddelen",
+              "source_id": "keizers",
+              "source_position_count": 5,
+              "matched_positions": 0,
+              "position_binding": "SOURCE_PAGE_ONLY"
+            }
+          ]
+        },
+        "fs-55": {
+          "model_name": "FS 55",
+          "source_group": "PRIORITY",
+          "references": 32,
+          "drawing_groups": 32,
+          "machine_groups": [
+            {
+              "machine_group": "Carter, cilinder",
+              "source_id": "keizers",
+              "source_position_count": 19,
+              "matched_positions": 16,
+              "position_binding": "VERIFIED_SOURCE_TO_CATALOG_POSITIONS"
+            },
+            {
+              "machine_group": "Startmechanisme",
+              "source_id": "keizers",
+              "source_position_count": 16,
+              "matched_positions": 13,
+              "position_binding": "VERIFIED_SOURCE_TO_CATALOG_POSITIONS"
+            },
+            {
+              "machine_group": "Uitlaatdemper",
+              "source_id": "keizers",
+              "source_position_count": 6,
+              "matched_positions": 5,
+              "position_binding": "VERIFIED_SOURCE_TO_CATALOG_POSITIONS"
+            },
+            {
+              "machine_group": "Ontstekingssysteem, koppeling",
+              "source_id": "keizers",
+              "source_position_count": 10,
+              "matched_positions": 8,
+              "position_binding": "VERIFIED_SOURCE_TO_CATALOG_POSITIONS"
+            },
+            {
+              "machine_group": "Carter",
+              "source_id": "keizers",
+              "source_position_count": 8,
+              "matched_positions": 0,
+              "position_binding": "PART_OVERLAP_ONLY"
+            },
+            {
+              "machine_group": "Luchtfilter, tussenflens",
+              "source_id": "keizers",
+              "source_position_count": 30,
+              "matched_positions": 14,
+              "position_binding": "VERIFIED_SOURCE_TO_CATALOG_POSITIONS"
+            },
+            {
+              "machine_group": "benzinetank",
+              "source_id": "keizers",
+              "source_position_count": 19,
+              "matched_positions": 12,
+              "position_binding": "VERIFIED_SOURCE_TO_CATALOG_POSITIONS"
+            },
+            {
+              "machine_group": "Carburateur 4140/34",
+              "source_id": "keizers",
+              "source_position_count": 30,
+              "matched_positions": 0,
+              "position_binding": "PART_OVERLAP_ONLY"
+            },
+            {
+              "machine_group": "Carburateur C1Q-S186, C1Q-S153 (16.2014), (46.2012), (29.2010),",
+              "source_id": "keizers",
+              "source_position_count": 36,
+              "matched_positions": 6,
+              "position_binding": "VERIFIED_SOURCE_TO_CATALOG_POSITIONS"
+            },
+            {
+              "machine_group": "Carburateur C1Q-S66",
+              "source_id": "keizers",
+              "source_position_count": 35,
+              "matched_positions": 21,
+              "position_binding": "VERIFIED_SOURCE_TO_CATALOG_POSITIONS"
+            },
+            {
+              "machine_group": "Carburateur C1Q-S58",
+              "source_id": "keizers",
+              "source_position_count": 30,
+              "matched_positions": 27,
+              "position_binding": "VERIFIED_SOURCE_TO_CATALOG_POSITIONS"
+            },
+            {
+              "machine_group": "Carburateur C1Q-S53",
+              "source_id": "keizers",
+              "source_position_count": 30,
+              "matched_positions": 25,
+              "position_binding": "VERIFIED_SOURCE_TO_CATALOG_POSITIONS"
+            },
+            {
+              "machine_group": "Carburateur C1Q-S44",
+              "source_id": "keizers",
+              "source_position_count": 30,
+              "matched_positions": 25,
+              "position_binding": "VERIFIED_SOURCE_TO_CATALOG_POSITIONS"
+            },
+            {
+              "machine_group": "Steel FS 55, Beugelhandgreep",
+              "source_id": "keizers",
+              "source_position_count": 18,
+              "matched_positions": 10,
+              "position_binding": "VERIFIED_SOURCE_TO_CATALOG_POSITIONS"
+            },
+            {
+              "machine_group": "Dubbele handgreep",
+              "source_id": "keizers",
+              "source_position_count": 27,
+              "matched_positions": 24,
+              "position_binding": "VERIFIED_SOURCE_TO_CATALOG_POSITIONS"
+            },
+            {
+              "machine_group": "Dubbele handgreep",
+              "source_id": "keizers",
+              "source_position_count": 22,
+              "matched_positions": 10,
+              "position_binding": "VERIFIED_SOURCE_TO_CATALOG_POSITIONS"
+            },
+            {
+              "machine_group": "Aandrijfkop",
+              "source_id": "keizers",
+              "source_position_count": 17,
+              "matched_positions": 17,
+              "position_binding": "VERIFIED_SOURCE_TO_CATALOG_POSITIONS"
+            },
+            {
+              "machine_group": "Beschermer",
+              "source_id": "keizers",
+              "source_position_count": 17,
+              "matched_positions": 16,
+              "position_binding": "VERIFIED_SOURCE_TO_CATALOG_POSITIONS"
+            },
+            {
+              "machine_group": "Gereedschap, speciaal toebehoren",
+              "source_id": "keizers",
+              "source_position_count": 20,
+              "matched_positions": 13,
+              "position_binding": "VERIFIED_SOURCE_TO_CATALOG_POSITIONS"
+            },
+            {
+              "machine_group": "Machinenummer",
+              "source_id": "keizers",
+              "source_position_count": 0,
+              "matched_positions": 0,
+              "position_binding": "SOURCE_PAGE_ONLY"
+            },
+            {
+              "machine_group": "Smart Connector 1.1",
+              "source_id": "keizers",
+              "source_position_count": 0,
+              "matched_positions": 0,
+              "position_binding": "SOURCE_PAGE_ONLY"
+            },
+            {
+              "machine_group": "Hulp- en bedrijfsmiddelen",
+              "source_id": "keizers",
+              "source_position_count": 6,
+              "matched_positions": 0,
+              "position_binding": "PART_OVERLAP_ONLY"
+            },
+            {
+              "machine_group": "Hulp- en bedrijfsmiddelen",
+              "source_id": "keizers",
+              "source_position_count": 4,
+              "matched_positions": 0,
+              "position_binding": "PART_OVERLAP_ONLY"
+            },
+            {
+              "machine_group": "Carburator C1Q-S97 (16.2014), (46.2012), (29.2010),",
+              "source_id": "keizers",
+              "source_position_count": 34,
+              "matched_positions": 22,
+              "position_binding": "VERIFIED_SOURCE_TO_CATALOG_POSITIONS"
+            },
+            {
+              "machine_group": "Carburator 4140/35",
+              "source_id": "keizers",
+              "source_position_count": 29,
+              "matched_positions": 0,
+              "position_binding": "PART_OVERLAP_ONLY"
+            },
+            {
+              "machine_group": "Carburator C1Q-S187, C1Q-S160 (16.2014), (29.2010),",
+              "source_id": "keizers",
+              "source_position_count": 35,
+              "matched_positions": 2,
+              "position_binding": "VERIFIED_SOURCE_TO_CATALOG_POSITIONS"
+            },
+            {
+              "machine_group": "Carburator C1Q-S143 BR (16.2014), (29.2010),",
+              "source_id": "keizers",
+              "source_position_count": 34,
+              "matched_positions": 13,
+              "position_binding": "VERIFIED_SOURCE_TO_CATALOG_POSITIONS"
+            },
+            {
+              "machine_group": "Carburator 4140/32",
+              "source_id": "keizers",
+              "source_position_count": 27,
+              "matched_positions": 0,
+              "position_binding": "PART_OVERLAP_ONLY"
+            },
+            {
+              "machine_group": "Carburator C1Q-S290 BR",
+              "source_id": "keizers",
+              "source_position_count": 29,
+              "matched_positions": 0,
+              "position_binding": "PART_OVERLAP_ONLY"
+            },
+            {
+              "machine_group": "Carburator 4140/31",
+              "source_id": "keizers",
+              "source_position_count": 27,
+              "matched_positions": 0,
+              "position_binding": "PART_OVERLAP_ONLY"
+            },
+            {
+              "machine_group": "Carburator C1Q-S265",
+              "source_id": "keizers",
+              "source_position_count": 29,
+              "matched_positions": 0,
+              "position_binding": "PART_OVERLAP_ONLY"
+            },
+            {
+              "machine_group": "Aandrijfkop, beschermkap",
+              "source_id": "keizers",
+              "source_position_count": 23,
+              "matched_positions": 2,
+              "position_binding": "VERIFIED_SOURCE_TO_CATALOG_POSITIONS"
+            }
+          ]
+        },
+        "fs-65": {
+          "model_name": "FS 65",
+          "source_group": "PRIORITY",
+          "references": 10,
+          "drawing_groups": 10,
+          "machine_groups": [
+            {
+              "machine_group": "Carter, cilinder",
+              "source_id": "keizers",
+              "source_position_count": 26,
+              "matched_positions": 8,
+              "position_binding": "VERIFIED_SOURCE_TO_CATALOG_POSITIONS"
+            },
+            {
+              "machine_group": "Startmechanisme",
+              "source_id": "keizers",
+              "source_position_count": 38,
+              "matched_positions": 8,
+              "position_binding": "VERIFIED_SOURCE_TO_CATALOG_POSITIONS"
+            },
+            {
+              "machine_group": "Carburateur, luchtfilter",
+              "source_id": "keizers",
+              "source_position_count": 49,
+              "matched_positions": 32,
+              "position_binding": "VERIFIED_SOURCE_TO_CATALOG_POSITIONS"
+            },
+            {
+              "machine_group": "benzinetank",
+              "source_id": "keizers",
+              "source_position_count": 20,
+              "matched_positions": 5,
+              "position_binding": "VERIFIED_SOURCE_TO_CATALOG_POSITIONS"
+            },
+            {
+              "machine_group": "Koppelingshuis",
+              "source_id": "keizers",
+              "source_position_count": 20,
+              "matched_positions": 6,
+              "position_binding": "VERIFIED_SOURCE_TO_CATALOG_POSITIONS"
+            },
+            {
+              "machine_group": "Steel",
+              "source_id": "keizers",
+              "source_position_count": 34,
+              "matched_positions": 3,
+              "position_binding": "VERIFIED_SOURCE_TO_CATALOG_POSITIONS"
+            },
+            {
+              "machine_group": "Aandrijfkop",
+              "source_id": "keizers",
+              "source_position_count": 18,
+              "matched_positions": 6,
+              "position_binding": "VERIFIED_SOURCE_TO_CATALOG_POSITIONS"
+            },
+            {
+              "machine_group": "Beschermer",
+              "source_id": "keizers",
+              "source_position_count": 15,
+              "matched_positions": 5,
+              "position_binding": "VERIFIED_SOURCE_TO_CATALOG_POSITIONS"
+            },
+            {
+              "machine_group": "Gereedschap, speciaal toebehoren",
+              "source_id": "keizers",
+              "source_position_count": 16,
+              "matched_positions": 1,
+              "position_binding": "VERIFIED_SOURCE_TO_CATALOG_POSITIONS"
+            },
+            {
+              "machine_group": "Carburateur, luchtfilter",
+              "source_id": "keizers",
+              "source_position_count": 43,
+              "matched_positions": 8,
+              "position_binding": "VERIFIED_SOURCE_TO_CATALOG_POSITIONS"
+            }
+          ]
+        },
+        "fs-85": {
+          "model_name": "FS 85",
+          "source_group": "PRIORITY",
+          "references": 36,
+          "drawing_groups": 36,
+          "machine_groups": [
+            {
+              "machine_group": "Carter, cilinder",
+              "source_id": "keizers",
+              "source_position_count": 33,
+              "matched_positions": 21,
+              "position_binding": "VERIFIED_SOURCE_TO_CATALOG_POSITIONS"
+            },
+            {
+              "machine_group": "Startmechanisme, uitlaatdemper",
+              "source_id": "keizers",
+              "source_position_count": 28,
+              "matched_positions": 18,
+              "position_binding": "VERIFIED_SOURCE_TO_CATALOG_POSITIONS"
+            },
+            {
+              "machine_group": "Ontstekingssysteem, koppeling",
+              "source_id": "keizers",
+              "source_position_count": 32,
+              "matched_positions": 24,
+              "position_binding": "VERIFIED_SOURCE_TO_CATALOG_POSITIONS"
+            },
+            {
+              "machine_group": "Luchtfilter, benzinetank",
+              "source_id": "keizers",
+              "source_position_count": 50,
+              "matched_positions": 36,
+              "position_binding": "VERIFIED_SOURCE_TO_CATALOG_POSITIONS"
+            },
+            {
+              "machine_group": "Carburateur 4137/41 BR",
+              "source_id": "keizers",
+              "source_position_count": 24,
+              "matched_positions": 5,
+              "position_binding": "VERIFIED_SOURCE_TO_CATALOG_POSITIONS"
+            },
+            {
+              "machine_group": "Carburateur 4137/37 BR",
+              "source_id": "keizers",
+              "source_position_count": 29,
+              "matched_positions": 7,
+              "position_binding": "VERIFIED_SOURCE_TO_CATALOG_POSITIONS"
+            },
+            {
+              "machine_group": "Carburateur 4137/29 BR",
+              "source_id": "keizers",
+              "source_position_count": 30,
+              "matched_positions": 8,
+              "position_binding": "VERIFIED_SOURCE_TO_CATALOG_POSITIONS"
+            },
+            {
+              "machine_group": "Carburateur 4137/23 BR",
+              "source_id": "keizers",
+              "source_position_count": 35,
+              "matched_positions": 3,
+              "position_binding": "VERIFIED_SOURCE_TO_CATALOG_POSITIONS"
+            },
+            {
+              "machine_group": "Carburateur C1Q-S157, C1Q-S69 (41.2017)",
+              "source_id": "keizers",
+              "source_position_count": 38,
+              "matched_positions": 0,
+              "position_binding": "PART_OVERLAP_ONLY"
+            },
+            {
+              "machine_group": "Carburateur C1Q-S80 BR",
+              "source_id": "keizers",
+              "source_position_count": 35,
+              "matched_positions": 22,
+              "position_binding": "VERIFIED_SOURCE_TO_CATALOG_POSITIONS"
+            },
+            {
+              "machine_group": "Carburateur C1Q-S63, C1Q-S78 BR",
+              "source_id": "keizers",
+              "source_position_count": 36,
+              "matched_positions": 7,
+              "position_binding": "VERIFIED_SOURCE_TO_CATALOG_POSITIONS"
+            },
+            {
+              "machine_group": "Carburateur C1Q-S56",
+              "source_id": "keizers",
+              "source_position_count": 27,
+              "matched_positions": 24,
+              "position_binding": "VERIFIED_SOURCE_TO_CATALOG_POSITIONS"
+            },
+            {
+              "machine_group": "Carburateur C1Q-S60 BR",
+              "source_id": "keizers",
+              "source_position_count": 30,
+              "matched_positions": 23,
+              "position_binding": "VERIFIED_SOURCE_TO_CATALOG_POSITIONS"
+            },
+            {
+              "machine_group": "Carburateur C1Q-S45",
+              "source_id": "keizers",
+              "source_position_count": 30,
+              "matched_positions": 25,
+              "position_binding": "VERIFIED_SOURCE_TO_CATALOG_POSITIONS"
+            },
+            {
+              "machine_group": "Carburateur C1Q-S28, C1Q-S41",
+              "source_id": "keizers",
+              "source_position_count": 37,
+              "matched_positions": 7,
+              "position_binding": "VERIFIED_SOURCE_TO_CATALOG_POSITIONS"
+            },
+            {
+              "machine_group": "Carburateur WT-447",
+              "source_id": "keizers",
+              "source_position_count": 37,
+              "matched_positions": 32,
+              "position_binding": "VERIFIED_SOURCE_TO_CATALOG_POSITIONS"
+            },
+            {
+              "machine_group": "Handgreep",
+              "source_id": "keizers",
+              "source_position_count": 20,
+              "matched_positions": 0,
+              "position_binding": "PART_OVERLAP_ONLY"
+            },
+            {
+              "machine_group": "Handgreep",
+              "source_id": "keizers",
+              "source_position_count": 15,
+              "matched_positions": 0,
+              "position_binding": "PART_OVERLAP_ONLY"
+            },
+            {
+              "machine_group": "Steel FS 80, 80 R, 85, 85 R, 85 RX",
+              "source_id": "keizers",
+              "source_position_count": 17,
+              "matched_positions": 10,
+              "position_binding": "VERIFIED_SOURCE_TO_CATALOG_POSITIONS"
+            },
+            {
+              "machine_group": "Aandrijfkop FS 80, 80 R, 85, 85 R, 85 T, 85 RX",
+              "source_id": "keizers",
+              "source_position_count": 18,
+              "matched_positions": 14,
+              "position_binding": "VERIFIED_SOURCE_TO_CATALOG_POSITIONS"
+            },
+            {
+              "machine_group": "Beschermer",
+              "source_id": "keizers",
+              "source_position_count": 18,
+              "matched_positions": 14,
+              "position_binding": "VERIFIED_SOURCE_TO_CATALOG_POSITIONS"
+            },
+            {
+              "machine_group": "Transportbeschermer",
+              "source_id": "keizers",
+              "source_position_count": 8,
+              "matched_positions": 7,
+              "position_binding": "VERIFIED_SOURCE_TO_CATALOG_POSITIONS"
+            },
+            {
+              "machine_group": "Gereedschap, speciaal toebehoren",
+              "source_id": "keizers",
+              "source_position_count": 19,
+              "matched_positions": 17,
+              "position_binding": "VERIFIED_SOURCE_TO_CATALOG_POSITIONS"
+            },
+            {
+              "machine_group": "Machinenummer",
+              "source_id": "keizers",
+              "source_position_count": 0,
+              "matched_positions": 0,
+              "position_binding": "SOURCE_PAGE_ONLY"
+            },
+            {
+              "machine_group": "Hulp- en bedrijfsmiddelen",
+              "source_id": "keizers",
+              "source_position_count": 6,
+              "matched_positions": 0,
+              "position_binding": "PART_OVERLAP_ONLY"
+            },
+            {
+              "machine_group": "Dubbele handgreep USA, CDN, BR, PRC",
+              "source_id": "keizers",
+              "source_position_count": 23,
+              "matched_positions": 13,
+              "position_binding": "VERIFIED_SOURCE_TO_CATALOG_POSITIONS"
+            },
+            {
+              "machine_group": "Dubbele handgreep (24.2002),",
+              "source_id": "keizers",
+              "source_position_count": 22,
+              "matched_positions": 18,
+              "position_binding": "VERIFIED_SOURCE_TO_CATALOG_POSITIONS"
+            },
+            {
+              "machine_group": "Dubbele handgreep",
+              "source_id": "keizers",
+              "source_position_count": 18,
+              "matched_positions": 8,
+              "position_binding": "VERIFIED_SOURCE_TO_CATALOG_POSITIONS"
+            },
+            {
+              "machine_group": "Aandrijfkop FS 80, 80 R, 85, 85 R",
+              "source_id": "keizers",
+              "source_position_count": 22,
+              "matched_positions": 5,
+              "position_binding": "VERIFIED_SOURCE_TO_CATALOG_POSITIONS"
+            },
+            {
+              "machine_group": "Carburateur 4137/36",
+              "source_id": "keizers",
+              "source_position_count": 28,
+              "matched_positions": 9,
+              "position_binding": "VERIFIED_SOURCE_TO_CATALOG_POSITIONS"
+            },
+            {
+              "machine_group": "Carburateur 4137/28",
+              "source_id": "keizers",
+              "source_position_count": 30,
+              "matched_positions": 9,
+              "position_binding": "VERIFIED_SOURCE_TO_CATALOG_POSITIONS"
+            },
+            {
+              "machine_group": "Carburateur 4137/22",
+              "source_id": "keizers",
+              "source_position_count": 34,
+              "matched_positions": 7,
+              "position_binding": "VERIFIED_SOURCE_TO_CATALOG_POSITIONS"
+            },
+            {
+              "machine_group": "Carburateur 4137/39",
+              "source_id": "keizers",
+              "source_position_count": 25,
+              "matched_positions": 6,
+              "position_binding": "VERIFIED_SOURCE_TO_CATALOG_POSITIONS"
+            },
+            {
+              "machine_group": "Dubbele handgreep",
+              "source_id": "keizers",
+              "source_position_count": 32,
+              "matched_positions": 23,
+              "position_binding": "VERIFIED_SOURCE_TO_CATALOG_POSITIONS"
+            },
+            {
+              "machine_group": "Hulp- en bedrijfsmiddelen",
+              "source_id": "keizers",
+              "source_position_count": 4,
+              "matched_positions": 0,
+              "position_binding": "PART_OVERLAP_ONLY"
+            },
+            {
+              "machine_group": "Versnellingsbak FS 80, 80 R, 85, 85 R",
+              "source_id": "keizers",
+              "source_position_count": 19,
+              "matched_positions": 1,
+              "position_binding": "VERIFIED_SOURCE_TO_CATALOG_POSITIONS"
+            }
+          ]
+        },
+        "ms-210": {
+          "model_name": "MS 210",
+          "source_group": "GSC_PRIORITY",
+          "references": 15,
+          "drawing_groups": 15,
+          "machine_groups": [
+            {
+              "machine_group": "Motor",
+              "source_id": "keizers",
+              "source_position_count": 16,
+              "matched_positions": 15,
+              "position_binding": "VERIFIED_SOURCE_TO_CATALOG_POSITIONS"
+            },
+            {
+              "machine_group": "Carter",
+              "source_id": "keizers",
+              "source_position_count": 23,
+              "matched_positions": 20,
+              "position_binding": "VERIFIED_SOURCE_TO_CATALOG_POSITIONS"
+            },
+            {
+              "machine_group": "Oliepomp",
+              "source_id": "keizers",
+              "source_position_count": 8,
+              "matched_positions": 8,
+              "position_binding": "VERIFIED_SOURCE_TO_CATALOG_POSITIONS"
+            },
+            {
+              "machine_group": "koppeling",
+              "source_id": "keizers",
+              "source_position_count": 13,
+              "matched_positions": 13,
+              "position_binding": "VERIFIED_SOURCE_TO_CATALOG_POSITIONS"
+            },
+            {
+              "machine_group": "Handbeschermer, kettingrem",
+              "source_id": "keizers",
+              "source_position_count": 19,
+              "matched_positions": 17,
+              "position_binding": "VERIFIED_SOURCE_TO_CATALOG_POSITIONS"
+            },
+            {
+              "machine_group": "Uitlaatdemper",
+              "source_id": "keizers",
+              "source_position_count": 3,
+              "matched_positions": 3,
+              "position_binding": "VERIFIED_SOURCE_TO_CATALOG_POSITIONS"
+            },
+            {
+              "machine_group": "Ontstekingssysteem",
+              "source_id": "keizers",
+              "source_position_count": 16,
+              "matched_positions": 10,
+              "position_binding": "VERIFIED_SOURCE_TO_CATALOG_POSITIONS"
+            },
+            {
+              "machine_group": "Ventilatorhuis met startmechanisme",
+              "source_id": "keizers",
+              "source_position_count": 16,
+              "matched_positions": 14,
+              "position_binding": "VERIFIED_SOURCE_TO_CATALOG_POSITIONS"
+            },
+            {
+              "machine_group": "Luchtfilter",
+              "source_id": "keizers",
+              "source_position_count": 13,
+              "matched_positions": 8,
+              "position_binding": "VERIFIED_SOURCE_TO_CATALOG_POSITIONS"
+            },
+            {
+              "machine_group": "Handgreephuis",
+              "source_id": "keizers",
+              "source_position_count": 32,
+              "matched_positions": 25,
+              "position_binding": "VERIFIED_SOURCE_TO_CATALOG_POSITIONS"
+            },
+            {
+              "machine_group": "Carburateur C1Q-100335, C1Q-S86",
+              "source_id": "keizers",
+              "source_position_count": 39,
+              "matched_positions": 36,
+              "position_binding": "VERIFIED_SOURCE_TO_CATALOG_POSITIONS"
+            },
+            {
+              "machine_group": "Carburateur WT-215, WT-286",
+              "source_id": "keizers",
+              "source_position_count": 34,
+              "matched_positions": 31,
+              "position_binding": "VERIFIED_SOURCE_TO_CATALOG_POSITIONS"
+            },
+            {
+              "machine_group": "Gereedschap, toebehoren",
+              "source_id": "keizers",
+              "source_position_count": 7,
+              "matched_positions": 0,
+              "position_binding": "PART_OVERLAP_ONLY"
+            },
+            {
+              "machine_group": "Machinenummer",
+              "source_id": "keizers",
+              "source_position_count": 0,
+              "matched_positions": 0,
+              "position_binding": "SOURCE_PAGE_ONLY"
+            },
+            {
+              "machine_group": "Carburator WT-1007 BR",
+              "source_id": "keizers",
+              "source_position_count": 34,
+              "matched_positions": 25,
+              "position_binding": "VERIFIED_SOURCE_TO_CATALOG_POSITIONS"
+            }
+          ]
+        },
+        "ms-440": {
+          "model_name": "MS 440",
+          "source_group": "GSC_PRIORITY",
+          "references": 15,
+          "drawing_groups": 15,
+          "machine_groups": [
+            {
+              "machine_group": "Carter, krukas",
+              "source_id": "keizers",
+              "source_position_count": 37,
+              "matched_positions": 31,
+              "position_binding": "VERIFIED_SOURCE_TO_CATALOG_POSITIONS"
+            },
+            {
+              "machine_group": "Cilinder",
+              "source_id": "keizers",
+              "source_position_count": 31,
+              "matched_positions": 19,
+              "position_binding": "VERIFIED_SOURCE_TO_CATALOG_POSITIONS"
+            },
+            {
+              "machine_group": "Oliepomp, koppeling",
+              "source_id": "keizers",
+              "source_position_count": 26,
+              "matched_positions": 26,
+              "position_binding": "VERIFIED_SOURCE_TO_CATALOG_POSITIONS"
+            },
+            {
+              "machine_group": "Kettingrem, kettingtandwieldeksel",
+              "source_id": "keizers",
+              "source_position_count": 30,
+              "matched_positions": 25,
+              "position_binding": "VERIFIED_SOURCE_TO_CATALOG_POSITIONS"
+            },
+            {
+              "machine_group": "Ontstekingssysteem",
+              "source_id": "keizers",
+              "source_position_count": 18,
+              "matched_positions": 13,
+              "position_binding": "VERIFIED_SOURCE_TO_CATALOG_POSITIONS"
+            },
+            {
+              "machine_group": "Startmechanisme",
+              "source_id": "keizers",
+              "source_position_count": 18,
+              "matched_positions": 15,
+              "position_binding": "VERIFIED_SOURCE_TO_CATALOG_POSITIONS"
+            },
+            {
+              "machine_group": "Tankhuis",
+              "source_id": "keizers",
+              "source_position_count": 25,
+              "matched_positions": 23,
+              "position_binding": "VERIFIED_SOURCE_TO_CATALOG_POSITIONS"
+            },
+            {
+              "machine_group": "AV-systeem",
+              "source_id": "keizers",
+              "source_position_count": 25,
+              "matched_positions": 23,
+              "position_binding": "VERIFIED_SOURCE_TO_CATALOG_POSITIONS"
+            },
+            {
+              "machine_group": "Carburateur HD-15, HD-17",
+              "source_id": "keizers",
+              "source_position_count": 39,
+              "matched_positions": 33,
+              "position_binding": "VERIFIED_SOURCE_TO_CATALOG_POSITIONS"
+            },
+            {
+              "machine_group": "Kap, luchtfilter",
+              "source_id": "keizers",
+              "source_position_count": 24,
+              "matched_positions": 16,
+              "position_binding": "VERIFIED_SOURCE_TO_CATALOG_POSITIONS"
+            },
+            {
+              "machine_group": "Handgreep, verwarmingsfolie",
+              "source_id": "keizers",
+              "source_position_count": 3,
+              "matched_positions": 3,
+              "position_binding": "VERIFIED_SOURCE_TO_CATALOG_POSITIONS"
+            },
+            {
+              "machine_group": "Gereedschap, speciaal toebehoren",
+              "source_id": "keizers",
+              "source_position_count": 7,
+              "matched_positions": 4,
+              "position_binding": "VERIFIED_SOURCE_TO_CATALOG_POSITIONS"
+            },
+            {
+              "machine_group": "Machinenummer",
+              "source_id": "keizers",
+              "source_position_count": 0,
+              "matched_positions": 0,
+              "position_binding": "SOURCE_PAGE_ONLY"
+            },
+            {
+              "machine_group": "Hulp- en bedrijfsmiddelen",
+              "source_id": "keizers",
+              "source_position_count": 5,
+              "matched_positions": 0,
+              "position_binding": "SOURCE_PAGE_ONLY"
+            },
+            {
+              "machine_group": "Lifesaw conversiekit (27.2000), (31.2005),",
+              "source_id": "keizers",
+              "source_position_count": 39,
+              "matched_positions": 0,
+              "position_binding": "PART_OVERLAP_ONLY"
+            }
+          ]
+        },
+        "ms-362": {
+          "model_name": "MS 362",
+          "source_group": "GSC_PRIORITY",
+          "references": 20,
+          "drawing_groups": 20,
+          "machine_groups": [
+            {
+              "machine_group": "Carter",
+              "source_id": "keizers",
+              "source_position_count": 39,
+              "matched_positions": 22,
+              "position_binding": "VERIFIED_SOURCE_TO_CATALOG_POSITIONS"
+            },
+            {
+              "machine_group": "Cilinder, uitlaatdemper",
+              "source_id": "keizers",
+              "source_position_count": 27,
+              "matched_positions": 12,
+              "position_binding": "VERIFIED_SOURCE_TO_CATALOG_POSITIONS"
+            },
+            {
+              "machine_group": "Oliepomp, koppeling",
+              "source_id": "keizers",
+              "source_position_count": 34,
+              "matched_positions": 26,
+              "position_binding": "VERIFIED_SOURCE_TO_CATALOG_POSITIONS"
+            },
+            {
+              "machine_group": "kettingrem, kettingspanner",
+              "source_id": "keizers",
+              "source_position_count": 13,
+              "matched_positions": 10,
+              "position_binding": "VERIFIED_SOURCE_TO_CATALOG_POSITIONS"
+            },
+            {
+              "machine_group": "Kettingspanner, kettingtandwieldeksel",
+              "source_id": "keizers",
+              "source_position_count": 34,
+              "matched_positions": 17,
+              "position_binding": "VERIFIED_SOURCE_TO_CATALOG_POSITIONS"
+            },
+            {
+              "machine_group": "Ontstekingssysteem, vliegwiel",
+              "source_id": "keizers",
+              "source_position_count": 21,
+              "matched_positions": 2,
+              "position_binding": "VERIFIED_SOURCE_TO_CATALOG_POSITIONS"
+            },
+            {
+              "machine_group": "Ontstekingssysteem",
+              "source_id": "keizers",
+              "source_position_count": 18,
+              "matched_positions": 6,
+              "position_binding": "VERIFIED_SOURCE_TO_CATALOG_POSITIONS"
+            },
+            {
+              "machine_group": "Startmechanisme, Handbeschermer",
+              "source_id": "keizers",
+              "source_position_count": 24,
+              "matched_positions": 23,
+              "position_binding": "VERIFIED_SOURCE_TO_CATALOG_POSITIONS"
+            },
+            {
+              "machine_group": "Tankhuis",
+              "source_id": "keizers",
+              "source_position_count": 11,
+              "matched_positions": 11,
+              "position_binding": "VERIFIED_SOURCE_TO_CATALOG_POSITIONS"
+            },
+            {
+              "machine_group": "AV-systeem, Handgreep",
+              "source_id": "keizers",
+              "source_position_count": 17,
+              "matched_positions": 15,
+              "position_binding": "VERIFIED_SOURCE_TO_CATALOG_POSITIONS"
+            },
+            {
+              "machine_group": "Beugelhandgreep",
+              "source_id": "keizers",
+              "source_position_count": 29,
+              "matched_positions": 0,
+              "position_binding": "PART_OVERLAP_ONLY"
+            },
+            {
+              "machine_group": "Carburateurdrager",
+              "source_id": "keizers",
+              "source_position_count": 22,
+              "matched_positions": 8,
+              "position_binding": "VERIFIED_SOURCE_TO_CATALOG_POSITIONS"
+            },
+            {
+              "machine_group": "Luchtfilter, kap",
+              "source_id": "keizers",
+              "source_position_count": 14,
+              "matched_positions": 1,
+              "position_binding": "VERIFIED_SOURCE_TO_CATALOG_POSITIONS"
+            },
+            {
+              "machine_group": "Luchtfilter, kap (27.2015),(26.2015),(18.2013),",
+              "source_id": "keizers",
+              "source_position_count": 13,
+              "matched_positions": 10,
+              "position_binding": "VERIFIED_SOURCE_TO_CATALOG_POSITIONS"
+            },
+            {
+              "machine_group": "Carburateur WTE-8, WTE-18, WTE-20",
+              "source_id": "keizers",
+              "source_position_count": 40,
+              "matched_positions": 34,
+              "position_binding": "VERIFIED_SOURCE_TO_CATALOG_POSITIONS"
+            },
+            {
+              "machine_group": "Gasklepmechanisme",
+              "source_id": "keizers",
+              "source_position_count": 18,
+              "matched_positions": 9,
+              "position_binding": "VERIFIED_SOURCE_TO_CATALOG_POSITIONS"
+            },
+            {
+              "machine_group": "Gereedschap, speciaal toebehoren",
+              "source_id": "keizers",
+              "source_position_count": 11,
+              "matched_positions": 5,
+              "position_binding": "VERIFIED_SOURCE_TO_CATALOG_POSITIONS"
+            },
+            {
+              "machine_group": "Machinenummer",
+              "source_id": "keizers",
+              "source_position_count": 0,
+              "matched_positions": 0,
+              "position_binding": "SOURCE_PAGE_ONLY"
+            },
+            {
+              "machine_group": "Smart Connector 1.1",
+              "source_id": "keizers",
+              "source_position_count": 0,
+              "matched_positions": 0,
+              "position_binding": "SOURCE_PAGE_ONLY"
+            },
+            {
+              "machine_group": "Hulp- en bedrijfsmiddelen",
+              "source_id": "keizers",
+              "source_position_count": 5,
+              "matched_positions": 0,
+              "position_binding": "SOURCE_PAGE_ONLY"
+            }
+          ]
+        },
+        "br-600": {
+          "model_name": "BR 600",
+          "source_group": "GSC_PRIORITY",
+          "references": 22,
+          "drawing_groups": 22,
+          "machine_groups": [
+            {
+              "machine_group": "Motor",
+              "source_id": "keizers",
+              "source_position_count": 42,
+              "matched_positions": 28,
+              "position_binding": "VERIFIED_SOURCE_TO_CATALOG_POSITIONS"
+            },
+            {
+              "machine_group": "Uitlaatdemper, ontstekingssysteem",
+              "source_id": "keizers",
+              "source_position_count": 18,
+              "matched_positions": 15,
+              "position_binding": "VERIFIED_SOURCE_TO_CATALOG_POSITIONS"
+            },
+            {
+              "machine_group": "Luchtfilter, spruitstuk",
+              "source_id": "keizers",
+              "source_position_count": 28,
+              "matched_positions": 9,
+              "position_binding": "VERIFIED_SOURCE_TO_CATALOG_POSITIONS"
+            },
+            {
+              "machine_group": "Startmechanisme",
+              "source_id": "keizers",
+              "source_position_count": 13,
+              "matched_positions": 10,
+              "position_binding": "VERIFIED_SOURCE_TO_CATALOG_POSITIONS"
+            },
+            {
+              "machine_group": "Carburateur 4282/11",
+              "source_id": "keizers",
+              "source_position_count": 43,
+              "matched_positions": 29,
+              "position_binding": "VERIFIED_SOURCE_TO_CATALOG_POSITIONS"
+            },
+            {
+              "machine_group": "Carburateur C1Q-S184",
+              "source_id": "keizers",
+              "source_position_count": 44,
+              "matched_positions": 28,
+              "position_binding": "VERIFIED_SOURCE_TO_CATALOG_POSITIONS"
+            },
+            {
+              "machine_group": "Carburateur C1Q-S100",
+              "source_id": "keizers",
+              "source_position_count": 48,
+              "matched_positions": 26,
+              "position_binding": "VERIFIED_SOURCE_TO_CATALOG_POSITIONS"
+            },
+            {
+              "machine_group": "Rotorhuis, kap",
+              "source_id": "keizers",
+              "source_position_count": 17,
+              "matched_positions": 14,
+              "position_binding": "VERIFIED_SOURCE_TO_CATALOG_POSITIONS"
+            },
+            {
+              "machine_group": "Benzinetank, rugplaat",
+              "source_id": "keizers",
+              "source_position_count": 30,
+              "matched_positions": 16,
+              "position_binding": "VERIFIED_SOURCE_TO_CATALOG_POSITIONS"
+            },
+            {
+              "machine_group": "Harmonicaslang, blaaspijp",
+              "source_id": "keizers",
+              "source_position_count": 22,
+              "matched_positions": 20,
+              "position_binding": "VERIFIED_SOURCE_TO_CATALOG_POSITIONS"
+            },
+            {
+              "machine_group": "Bedieningshandgreep",
+              "source_id": "keizers",
+              "source_position_count": 16,
+              "matched_positions": 8,
+              "position_binding": "VERIFIED_SOURCE_TO_CATALOG_POSITIONS"
+            },
+            {
+              "machine_group": "Bedieningshandgreep",
+              "source_id": "keizers",
+              "source_position_count": 17,
+              "matched_positions": 13,
+              "position_binding": "VERIFIED_SOURCE_TO_CATALOG_POSITIONS"
+            },
+            {
+              "machine_group": "Dubbele handgreep",
+              "source_id": "keizers",
+              "source_position_count": 14,
+              "matched_positions": 11,
+              "position_binding": "VERIFIED_SOURCE_TO_CATALOG_POSITIONS"
+            },
+            {
+              "machine_group": "Gereedschap, speciaal toebehoren",
+              "source_id": "keizers",
+              "source_position_count": 2,
+              "matched_positions": 0,
+              "position_binding": "SOURCE_PAGE_ONLY"
+            },
+            {
+              "machine_group": "Machinenummer",
+              "source_id": "keizers",
+              "source_position_count": 0,
+              "matched_positions": 0,
+              "position_binding": "SOURCE_PAGE_ONLY"
+            },
+            {
+              "machine_group": "Smart Connector 1.1",
+              "source_id": "keizers",
+              "source_position_count": 2,
+              "matched_positions": 0,
+              "position_binding": "SOURCE_PAGE_ONLY"
+            },
+            {
+              "machine_group": "Hulp- en bedrijfsmiddelen",
+              "source_id": "keizers",
+              "source_position_count": 6,
+              "matched_positions": 0,
+              "position_binding": "SOURCE_PAGE_ONLY"
+            },
+            {
+              "machine_group": "Bedieningshandgreep",
+              "source_id": "keizers",
+              "source_position_count": 15,
+              "matched_positions": 9,
+              "position_binding": "VERIFIED_SOURCE_TO_CATALOG_POSITIONS"
+            },
+            {
+              "machine_group": "Carburator C1Q-S100",
+              "source_id": "keizers",
+              "source_position_count": 46,
+              "matched_positions": 26,
+              "position_binding": "VERIFIED_SOURCE_TO_CATALOG_POSITIONS"
+            },
+            {
+              "machine_group": "Motor",
+              "source_id": "keizers",
+              "source_position_count": 38,
+              "matched_positions": 29,
+              "position_binding": "VERIFIED_SOURCE_TO_CATALOG_POSITIONS"
+            },
+            {
+              "machine_group": "Luchtfilter, spruitstuk",
+              "source_id": "keizers",
+              "source_position_count": 24,
+              "matched_positions": 16,
+              "position_binding": "VERIFIED_SOURCE_TO_CATALOG_POSITIONS"
+            },
+            {
+              "machine_group": "Carburateur 4282/13",
+              "source_id": "keizers",
+              "source_position_count": 35,
+              "matched_positions": 34,
+              "position_binding": "VERIFIED_SOURCE_TO_CATALOG_POSITIONS"
+            }
+          ]
+        },
+        "ms-880": {
+          "model_name": "MS 880",
+          "source_group": "GSC_PRIORITY",
+          "references": 17,
+          "drawing_groups": 17,
+          "machine_groups": [
+            {
+              "machine_group": "Carter",
+              "source_id": "keizers",
+              "source_position_count": 28,
+              "matched_positions": 25,
+              "position_binding": "VERIFIED_SOURCE_TO_CATALOG_POSITIONS"
+            },
+            {
+              "machine_group": "Cilinder, uitlaatdemper",
+              "source_id": "keizers",
+              "source_position_count": 21,
+              "matched_positions": 16,
+              "position_binding": "VERIFIED_SOURCE_TO_CATALOG_POSITIONS"
+            },
+            {
+              "machine_group": "Cilinder, uitlaatdemper",
+              "source_id": "keizers",
+              "source_position_count": 22,
+              "matched_positions": 14,
+              "position_binding": "VERIFIED_SOURCE_TO_CATALOG_POSITIONS"
+            },
+            {
+              "machine_group": "Oliepomp",
+              "source_id": "keizers",
+              "source_position_count": 27,
+              "matched_positions": 22,
+              "position_binding": "VERIFIED_SOURCE_TO_CATALOG_POSITIONS"
+            },
+            {
+              "machine_group": "koppeling",
+              "source_id": "keizers",
+              "source_position_count": 24,
+              "matched_positions": 24,
+              "position_binding": "VERIFIED_SOURCE_TO_CATALOG_POSITIONS"
+            },
+            {
+              "machine_group": "kettingrem, kettingspanner",
+              "source_id": "keizers",
+              "source_position_count": 23,
+              "matched_positions": 23,
+              "position_binding": "VERIFIED_SOURCE_TO_CATALOG_POSITIONS"
+            },
+            {
+              "machine_group": "Ontstekingssysteem",
+              "source_id": "keizers",
+              "source_position_count": 26,
+              "matched_positions": 16,
+              "position_binding": "VERIFIED_SOURCE_TO_CATALOG_POSITIONS"
+            },
+            {
+              "machine_group": "Startmechanisme",
+              "source_id": "keizers",
+              "source_position_count": 16,
+              "matched_positions": 15,
+              "position_binding": "VERIFIED_SOURCE_TO_CATALOG_POSITIONS"
+            },
+            {
+              "machine_group": "Tankhuis, AV-systeem",
+              "source_id": "keizers",
+              "source_position_count": 34,
+              "matched_positions": 28,
+              "position_binding": "VERIFIED_SOURCE_TO_CATALOG_POSITIONS"
+            },
+            {
+              "machine_group": "Luchtfilter",
+              "source_id": "keizers",
+              "source_position_count": 28,
+              "matched_positions": 25,
+              "position_binding": "VERIFIED_SOURCE_TO_CATALOG_POSITIONS"
+            },
+            {
+              "machine_group": "Carburateur WG-12, WG-13",
+              "source_id": "keizers",
+              "source_position_count": 32,
+              "matched_positions": 28,
+              "position_binding": "VERIFIED_SOURCE_TO_CATALOG_POSITIONS"
+            },
+            {
+              "machine_group": "Carburateur HT-12",
+              "source_id": "keizers",
+              "source_position_count": 36,
+              "matched_positions": 14,
+              "position_binding": "VERIFIED_SOURCE_TO_CATALOG_POSITIONS"
+            },
+            {
+              "machine_group": "Handgreep, Kap",
+              "source_id": "keizers",
+              "source_position_count": 13,
+              "matched_positions": 12,
+              "position_binding": "VERIFIED_SOURCE_TO_CATALOG_POSITIONS"
+            },
+            {
+              "machine_group": "Handstuk, Kettingbeschermer",
+              "source_id": "keizers",
+              "source_position_count": 28,
+              "matched_positions": 0,
+              "position_binding": "PART_OVERLAP_ONLY"
+            },
+            {
+              "machine_group": "Gereedschap, speciaal toebehoren",
+              "source_id": "keizers",
+              "source_position_count": 7,
+              "matched_positions": 0,
+              "position_binding": "SOURCE_PAGE_ONLY"
+            },
+            {
+              "machine_group": "Machinenummer",
+              "source_id": "keizers",
+              "source_position_count": 0,
+              "matched_positions": 0,
+              "position_binding": "SOURCE_PAGE_ONLY"
+            },
+            {
+              "machine_group": "Hulp- en bedrijfsmiddelen",
+              "source_id": "keizers",
+              "source_position_count": 5,
+              "matched_positions": 0,
+              "position_binding": "SOURCE_PAGE_ONLY"
+            }
+          ]
+        },
+        "ms-192": {
+          "model_name": "MS 192",
+          "source_group": "PRIORITY",
+          "references": 2,
+          "drawing_groups": 2,
+          "machine_groups": [
+            {
+              "machine_group": "MS 192 T — alle onderdeelgroepen",
+              "source_id": "diyspareparts",
+              "source_position_count": 0,
+              "matched_positions": 0,
+              "position_binding": "SOURCE_PAGE_ONLY"
+            },
+            {
+              "machine_group": "MS 192 — alle onderdelentekeningen",
+              "source_id": "diyspareparts",
+              "source_position_count": 0,
+              "matched_positions": 0,
+              "position_binding": "SOURCE_PAGE_ONLY"
+            }
+          ]
+        },
+        "ts-360": {
+          "model_name": "TS 360",
+          "source_group": "PRIORITY",
+          "references": 1,
+          "drawing_groups": 1,
+          "machine_groups": [
+            {
+              "machine_group": "TS 360 — alle onderdeelgroepen",
+              "source_id": "diyspareparts",
+              "source_position_count": 0,
+              "matched_positions": 0,
+              "position_binding": "SOURCE_PAGE_ONLY"
+            }
+          ]
+        }
+      }
+    },
+    "proven_interactive_position_bindings": {
+      "source_positions_checked": 5282,
+      "source_to_catalog_position_matches": 2889,
+      "source_to_catalog_part_matches": 4234,
+      "references_with_verified_position_binding": 192,
+      "catalog_viewer_all_views": {
+        "views_with_drawable_positions": 534,
+        "models_with_any_viewer": 342,
+        "drawable_view_sections": 1622,
+        "position_links": 59112,
+        "distinct_part_numbers_exposed": 10071,
+        "distinct_model_part_combinations_exposed": 56540
+      },
+      "catalog_viewer_base_view": {
+        "models_with_drawable_positions": 253,
+        "drawable_sections": 845,
+        "position_links": 43431,
+        "sum_of_unique_parts_per_model": 42569
+      },
+      "variant_resolution_mismatches": 0
+    },
+    "models_with_usable_external_source_references": {
+      "total": 15,
+      "priority_models": 10,
+      "gsc_priority_models": 5,
+      "priority_slugs": [
+        "ms-170",
+        "ms-180",
+        "ms-211",
+        "ms-260",
+        "ms-261",
+        "fs-55",
+        "fs-65",
+        "fs-85",
+        "ms-192",
+        "ts-360"
+      ],
+      "gsc_priority_slugs": [
+        "ms-210",
+        "ms-440",
+        "ms-362",
+        "br-600",
+        "ms-880"
+      ]
+    },
+    "parts_with_direct_buy_options": {
+      "unique_buyable_parts": 9178,
+      "active_offers_total": 25345,
+      "nl_unique_parts": 7805,
+      "de_unique_parts": 6176,
+      "amazon_active_offers": 8380,
+      "ebay_active_offers": 16738,
+      "bol_active_offers": 227,
+      "buyable_parts_in_verified_source_position_set": 1780,
+      "source_snapshot_file": "output/ux3/production_buyable_before.json"
+    },
+    "remaining_licence_blocks": [
+      {
+        "source_id": "keizers",
+        "source_name": "Keizers.nu",
+        "publication_status": "RIGHTS_UNKNOWN",
+        "permission_status": "NOT_REQUESTED",
+        "reuse_decision": "EXTERNAL_REFERENCE_ONLY",
+        "terms_url": "https://keizers.nu/policies/terms-of-service",
+        "blocker": "Geen expliciete licentie voor hergebruik/publicatie van tekeningen gevonden. De STIHL-tekening staat achter het zakelijke account; de assemblepagina toont positienummers en onderdeelnummers.",
+        "next_step": "Schriftelijke toestemming of licentie vragen voor het tonen van de tekening op stihldecoder.nl."
+      },
+      {
+        "source_id": "vankats",
+        "source_name": "Van Kats Machines",
+        "publication_status": "PUBLICATION_RESTRICTED",
+        "permission_status": "NOT_REQUESTED",
+        "reuse_decision": "EXTERNAL_REFERENCE_ONLY",
+        "terms_url": "https://www.vankats.nl/mod/Upload01/_Files/Algemene-voorwaarden-VanKat.pdf",
+        "blocker": "Algemene voorwaarden (Koninklijke Metaalunie) artikel 3: auteursrecht op tekeningen/afbeeldingen; kopiëren of tonen aan derden zonder schriftelijke toestemming niet toegestaan.",
+        "next_step": "Schriftelijke toestemming vragen voor verwijzing of licentie voor publicatie."
+      },
+      {
+        "source_id": "diyspareparts",
+        "source_name": "DIY Spare Parts (Vision Spares Ltd)",
+        "publication_status": "PUBLICATION_RESTRICTED",
+        "permission_status": "NOT_REQUESTED",
+        "reuse_decision": "EXTERNAL_REFERENCE_ONLY",
+        "terms_url": "https://www.diyspareparts.com/terms",
+        "blocker": "Terms and Conditions (18 mei 2026) artikel 2: alle IE-rechten blijven bij Vision Spares of rechthebbenden; productafbeeldingen van derden met toestemming van fabrikanten/leveranciers. Geen publicatielicentie.",
+        "next_step": "Toestemming vragen aan Vision Spares Ltd (enquiries@diyspareparts.com); ARI PartStream-resellerroute (Vision Spares was eerder PartStream-partner) onderzoeken."
+      },
+      {
+        "source_id": "lsengineers",
+        "source_name": "L&S Engineers",
+        "publication_status": "PUBLICATION_RESTRICTED",
+        "permission_status": "NOT_REQUESTED",
+        "reuse_decision": "EXTERNAL_REFERENCE_ONLY",
+        "terms_url": "https://www.lsengineers.co.uk/terms-and-conditions",
+        "blocker": "Terms & Conditions clausule 11: geen gebruik, reproductie of distributie van inhoud zonder schriftelijke toestemming. Volledige STIHL-tekeningen alleen voor trade-accounts.",
+        "next_step": "Schriftelijke toestemming of licentie vragen; trade-account biedt alleen download voor eigen gebruik."
+      },
+      {
+        "source_id": "motoruf",
+        "source_name": "Motoruf",
+        "publication_status": "PUBLICATION_RESTRICTED",
+        "permission_status": "NOT_REQUESTED",
+        "reuse_decision": "EXTERNAL_REFERENCE_ONLY",
+        "terms_url": "https://www.motoruf.de/n/impressum.html",
+        "blocker": "Impressum: eigen publicaties auteursrechtelijk beschermd; reproductie of gebruik in andere elektronische/gedrukte publicaties zonder uitdrukkelijke toestemming verboden. MS 260-assemblepagina toont geen ingesloten tekening.",
+        "next_step": "Geen directe tekeningbron op MS 260; alleen als aanvullende Duitse verwijzing na toestemming."
+      },
+      {
+        "source_id": "ghs",
+        "source_name": "Garden Hire Spares (GHS)",
+        "publication_status": "RIGHTS_UNKNOWN",
+        "permission_status": "NOT_REQUESTED",
+        "reuse_decision": "EXTERNAL_REFERENCE_ONLY_NOT_VERIFIED",
+        "terms_url": "https://www.gardenhirespares.co.uk/",
+        "blocker": "2.377 metadata-regels met bronpagina-URL bestaan in de catalogus. De bronpagina is vanuit deze omgeving niet te verifiëren (Cloudflare 403). Geen publicatierecht vastgesteld; niets gedownload of gehotlinkt.",
+        "next_step": "Toestemming vragen en pagina’s verifiëren vanuit een omgeving met toegang; daarna als externe verwijzing opnemen."
+      },
+      {
+        "source_id": "stihl_official",
+        "source_name": "STIHL officiële IPL / Workshop Manager",
+        "publication_status": "PUBLICATION_RESTRICTED",
+        "permission_status": "NOT_REQUESTED",
+        "reuse_decision": "WRITTEN_PERMISSION_REQUIRED",
+        "terms_url": "https://www.stihl.co.uk/en/legal-info/terms-of-use",
+        "blocker": "Workshop Manager is een betaald, gelicenseerd toegangsprogramma voor professionele gebruikers/werkplaatsen; geen embed-API of publicatierecht. STIHL-voorwaarden verbieden commercieel hergebruik zonder licentie.",
+        "next_step": "Schriftelijk toestemmingsverzoek indienen bij STIHL (zie docs/UX3_PERMISSION_REQUESTS.md); geen betaalde licentie afsluiten zonder goedkeuring eigenaar."
+      },
+      {
+        "source_id": "ari_partstream",
+        "source_name": "ARI PartStream / DataSmart",
+        "publication_status": "PUBLICATION_RESTRICTED",
+        "permission_status": "NOT_REQUESTED",
+        "reuse_decision": "COMMERCIAL_LICENCE_REQUIRED",
+        "terms_url": "https://arinet.com/outdoorpower/ecatalogs/datasmart/",
+        "blocker": "PartStream is een dealer-weblookup; DataSmart is een maandelijkse datafeed. Publiek niet bevestigd dat STIHL IPL-tekeningen met sublicentierecht voor openbare weergave zijn inbegrepen. Geen prijzen of licentievoorwaarden publiek.",
+        "next_step": "Schriftelijke bevestiging en offerte opvragen; geen betaalde licentie zonder toestemming eigenaar."
+      }
+    ]
+  },
+  "priority_model_coverage": {
+    "ms-170": {
+      "model_name": "MS 170",
+      "base_drawable_sections": 3,
+      "base_position_links": 168,
+      "variant_views_with_viewer": [
+        "2_mix",
+        "c_e"
+      ],
+      "verified_external_source_refs": 17,
+      "verified_drawing_groups": 17,
+      "proven_position_bindings": 160,
+      "context_available": true
+    },
+    "ms-180": {
+      "model_name": "MS 180",
+      "base_drawable_sections": 6,
+      "base_position_links": 162,
+      "variant_views_with_viewer": [
+        "2_mix",
+        "c_b",
+        "c_be"
+      ],
+      "verified_external_source_refs": 15,
+      "verified_drawing_groups": 15,
+      "proven_position_bindings": 154,
+      "context_available": true
+    },
+    "ms-211": {
+      "model_name": "MS 211",
+      "base_drawable_sections": 2,
+      "base_position_links": 196,
+      "variant_views_with_viewer": [
+        "c_be"
+      ],
+      "verified_external_source_refs": 15,
+      "verified_drawing_groups": 15,
+      "proven_position_bindings": 198,
+      "context_available": true
+    },
+    "ms-260": {
+      "model_name": "MS 260",
+      "base_drawable_sections": 10,
+      "base_position_links": 265,
+      "variant_views_with_viewer": [
+        "c_b"
+      ],
+      "verified_external_source_refs": 19,
+      "verified_drawing_groups": 19,
+      "proven_position_bindings": 86,
+      "context_available": true
+    },
+    "ms-261": {
+      "model_name": "MS 261",
+      "base_drawable_sections": 9,
+      "base_position_links": 224,
+      "variant_views_with_viewer": [
+        "c_bm",
+        "c_m_vw",
+        "c_m",
+        "c",
+        "c_be"
+      ],
+      "verified_external_source_refs": 18,
+      "verified_drawing_groups": 18,
+      "proven_position_bindings": 215,
+      "context_available": true
+    },
+    "fs-55": {
+      "model_name": "FS 55",
+      "base_drawable_sections": 18,
+      "base_position_links": 373,
+      "variant_views_with_viewer": [
+        "2_mix",
+        "c_e",
+        "r",
+        "rc_e",
+        "t"
+      ],
+      "verified_external_source_refs": 32,
+      "verified_drawing_groups": 32,
+      "proven_position_bindings": 301,
+      "context_available": true
+    },
+    "fs-65": {
+      "model_name": "FS 65",
+      "base_drawable_sections": 1,
+      "base_position_links": 82,
+      "variant_views_with_viewer": [],
+      "verified_external_source_refs": 10,
+      "verified_drawing_groups": 10,
+      "proven_position_bindings": 82,
+      "context_available": true
+    },
+    "fs-85": {
+      "model_name": "FS 85",
+      "base_drawable_sections": 15,
+      "base_position_links": 346,
+      "variant_views_with_viewer": [
+        "r",
+        "t"
+      ],
+      "verified_external_source_refs": 36,
+      "verified_drawing_groups": 36,
+      "proven_position_bindings": 423,
+      "context_available": true
+    },
+    "ms-192": {
+      "model_name": "MS 192",
+      "base_drawable_sections": 0,
+      "base_position_links": 0,
+      "variant_views_with_viewer": [
+        "c_e",
+        "t"
+      ],
+      "verified_external_source_refs": 2,
+      "verified_drawing_groups": 2,
+      "proven_position_bindings": 0,
+      "context_available": false
+    },
+    "ts-360": {
+      "model_name": "TS 360",
+      "base_drawable_sections": 2,
+      "base_position_links": 297,
+      "variant_views_with_viewer": [],
+      "verified_external_source_refs": 1,
+      "verified_drawing_groups": 1,
+      "proven_position_bindings": 0,
+      "context_available": true
+    }
+  }
+}
