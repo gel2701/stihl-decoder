@@ -16,6 +16,7 @@ import { renderCleaningMaintenanceProductsHtml } from '../CleaningMaintenancePro
 import { appendInstructionVideoJsonLd, getInstructionVideo, getInstructionVideoForModel, isChainsawVideoModel, isPetrolChainsawForStartVideo, INSTRUCTION_VIDEO_COLD_WARM_START_KEY, INSTRUCTION_VIDEO_START_CAUSES_KEY, renderInstructionVideoTriggerHtml } from '../InstructionVideo.js';
 import { renderPartsListButtonsHtml, PARTS_CONTROLS_SCRIPT_HTML } from '../../parts/PartsListButtons.js';
 import { renderPartsDiagramViewerHtml, resolveDiagramSectionIndex } from '../PartsDiagramViewer.js';
+import { resolveDiagramSourceContext } from '../../parts/DiagramSourceRegister.js';
 import { renderPartsVisualFinderHtml, visualExcludeTypesForContext } from '../PartsVisualFinder.js';
 import { renderSeoMeta } from '../SeoMeta.js';
 import { renderOfficialManualsSection, getOfficialManualLinksForModel } from '../OfficialManuals.js';
@@ -1674,6 +1675,33 @@ export function renderGermanModelPartsPage(model, database = {}, options = {}) {
   const deCompatibilityLabel = selectedVariant
     ? (selectedVariant.variant_name || selectedVariant.variant_key)
     : (selectedConfigLabel || '');
+  // UX-3: German parity for variant selection and verified external source pages.
+  const deViewerVariantOptions = variantViews.length > 0
+    ? [
+        {
+          key: '',
+          label: 'Basisausführung',
+          url: `?${selectedConfig ? `config=${encodeURIComponent(selectedConfig)}` : `diagram=${diagramSectionIndex}`}#diagram-viewer`,
+          current: !selectedVariant
+        },
+        ...variantViews.map((variant) => ({
+          key: variant.variant_key,
+          label: variant.display_label || variant.variant_name || variant.variant_key,
+          url: `?variant=${encodeURIComponent(variant.variant_key)}${selectedConfig ? `&config=${encodeURIComponent(selectedConfig)}` : ''}#diagram-viewer`,
+          current: Boolean(selectedVariant && selectedVariant.variant_key === variant.variant_key)
+        }))
+      ]
+    : [];
+  const deDiagramSourceContext = diagramSectionIndex >= 0
+    ? resolveDiagramSourceContext({
+        modelSlug: getSafeModelSlug(model),
+        canonicalModelId: model.id,
+        variantKey: selectedVariant?.variant_key || '',
+        sections,
+        selectedSectionIndex: diagramSectionIndex,
+        locale: 'de-DE'
+      })
+    : null;
   const diagramViewerHtml = diagramSectionIndex >= 0
     ? renderPartsDiagramViewerHtml({
         modelName: model.model_name,
@@ -1682,7 +1710,11 @@ export function renderGermanModelPartsPage(model, database = {}, options = {}) {
         selectedSectionIndex: diagramSectionIndex,
         locale: 'de-DE',
         extraQuery: diagramExtraQuery,
-        variantLabel: deCompatibilityLabel
+        variantLabel: deCompatibilityLabel,
+        variantOptions: deViewerVariantOptions,
+        sourceRefs: deDiagramSourceContext?.source_refs || [],
+        primarySourceRef: deDiagramSourceContext?.primary_ref || null,
+        licensedDrawing: deDiagramSourceContext?.licensed_drawing || null
       })
     : '';
   const visualFinderParts = sections.flatMap((sec) => (sec.parts || []).map((part) => {

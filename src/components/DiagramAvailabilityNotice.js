@@ -7,7 +7,7 @@
  */
 
 export const DIAGRAM_AVAILABILITY_TEXT =
-  'Echte STIHL-explosietekeningen (afbeeldingen) zijn hier niet beschikbaar. U ziet de onderdelenlijst met tekeningposities: de sectienaam en het positienummer waaronder het onderdeel in de officiële onderdelentekening staat.';
+  'Echte STIHL-explosietekeningen (afbeeldingen) zijn hier niet beschikbaar. U ziet de onderdelenlijst met tekeningposities: de sectienaam en het positienummer waaronder het onderdeel in de officiële onderdelentekening staat. Waar een geverifieerde bronpagina bekend is, verwijst de viewer naar de technische onderdelentekening op die externe pagina.';
 
 export function renderDiagramAvailabilityNoticeHtml(options = {}) {
   const extraClass = options.className ? ` ${options.className}` : '';
