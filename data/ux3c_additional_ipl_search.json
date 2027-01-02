@@ -1,0 +1,233 @@
+{
+  "schema_version": "ux3c-additional-ipl-search-v1",
+  "generated_at": "2027-01-02T18:58:50Z",
+  "method": "TARGETED_REMAINING_ARCHIVES_NO_REEXTRACTION",
+  "processed_reference": {
+    "source_register": "data/archive_diagram_candidates.json",
+    "unique_pdfs_in_ux3b_index": 542,
+    "ipl_documents_already_processed": 3,
+    "ipl_document_files": [
+      "stihl_ms-180.vald.ipl.pdf",
+      "stihl_ms-210_ms-230_ms-250.ipl.pdf",
+      "stihl_ms-341.ipl.pdf"
+    ]
+  },
+  "scope": {
+    "local_archive_folders_checked": [
+      "LOCAL_SERVICE_MANUALS",
+      "LOCAL_SCS_LIBRARY",
+      "LOCAL_STIHL_ARCHIVE",
+      "KNOWLEDGE_BANK_ARCHIVE_DOWNLOADS"
+    ],
+    "knowledge_bank_zips_checked": 8,
+    "knowledge_bank_pdf_cache_checked": 95,
+    "extraction_rerun": false,
+    "images_extracted": 0,
+    "absolute_paths_stored": false
+  },
+  "folder_checks": [
+    {
+      "collection": "LOCAL_SERVICE_MANUALS",
+      "pdf_files_seen": 78,
+      "pdf_files_not_in_ux3b_index": 0,
+      "extra_pdfs": []
+    },
+    {
+      "collection": "LOCAL_SCS_LIBRARY",
+      "pdf_files_seen": 317,
+      "pdf_files_not_in_ux3b_index": 0,
+      "extra_pdfs": []
+    },
+    {
+      "collection": "LOCAL_STIHL_ARCHIVE",
+      "pdf_files_seen": 51,
+      "pdf_files_not_in_ux3b_index": 0,
+      "extra_pdfs": []
+    },
+    {
+      "collection": "KNOWLEDGE_BANK_ARCHIVE_DOWNLOADS",
+      "pdf_files_seen": 112,
+      "pdf_files_not_in_ux3b_index": 0,
+      "extra_pdfs": []
+    }
+  ],
+  "zip_checks": [
+    {
+      "archive": "stihl_archive_official_documentation.zip",
+      "entries": 93,
+      "pdf_entries": 93,
+      "pdf_entries_not_in_ux3b_index": 0,
+      "ipl_keyword_entries": 0,
+      "ipl_keyword_non_pdf_entries": 0
+    },
+    {
+      "archive": "stihl_archive_official_documentation_v2.zip",
+      "entries": 112,
+      "pdf_entries": 112,
+      "pdf_entries_not_in_ux3b_index": 0,
+      "ipl_keyword_entries": 0,
+      "ipl_keyword_non_pdf_entries": 0
+    },
+    {
+      "archive": "stihl_gardenhirespares_chainsaws_archive.zip",
+      "entries": 354,
+      "pdf_entries": 0,
+      "pdf_entries_not_in_ux3b_index": 0,
+      "ipl_keyword_entries": 0,
+      "ipl_keyword_non_pdf_entries": 0
+    },
+    {
+      "archive": "stihl_gardenhirespares_semantic_archive.zip",
+      "entries": 362,
+      "pdf_entries": 0,
+      "pdf_entries_not_in_ux3b_index": 0,
+      "ipl_keyword_entries": 0,
+      "ipl_keyword_non_pdf_entries": 0
+    },
+    {
+      "archive": "stihl_models_documentation_archive.zip",
+      "entries": 180,
+      "pdf_entries": 0,
+      "pdf_entries_not_in_ux3b_index": 0,
+      "ipl_keyword_entries": 0,
+      "ipl_keyword_non_pdf_entries": 0
+    },
+    {
+      "archive": "stihl_models_full_documentation_archive.zip",
+      "entries": 180,
+      "pdf_entries": 0,
+      "pdf_entries_not_in_ux3b_index": 0,
+      "ipl_keyword_entries": 0,
+      "ipl_keyword_non_pdf_entries": 0
+    },
+    {
+      "archive": "stihl_scribd_official_documents_archive.zip",
+      "entries": 1214,
+      "pdf_entries": 0,
+      "pdf_entries_not_in_ux3b_index": 0,
+      "ipl_keyword_entries": 62,
+      "ipl_keyword_non_pdf_entries": 62
+    },
+    {
+      "archive": "stihlusa_semantic_archive.zip",
+      "entries": 116,
+      "pdf_entries": 0,
+      "pdf_entries_not_in_ux3b_index": 0,
+      "ipl_keyword_entries": 0,
+      "ipl_keyword_non_pdf_entries": 0
+    }
+  ],
+  "pdf_cache_check": {
+    "files_seen": 95,
+    "parsed": 95,
+    "invalid_json": 0,
+    "ipl_mentions": [
+      {
+        "cache_key": "15f8e9ebf002c94fb8122581a9fa7e7dc7e4a7933be2500f9ee2d22eefad05cc",
+        "file_name": "Stihl 088 Workshop Manual.pdf",
+        "name_matches_ipl_keyword": false,
+        "text_mentions_ipl": true,
+        "in_ux3b_processed_index": true,
+        "pages": 58
+      },
+      {
+        "cache_key": "fc21e35a011dd58a1663e514d32341a7cebe2284acf50d8a8acf85daf56856b4",
+        "file_name": "Stihl 09 010 011 Workshop Manual.pdf",
+        "name_matches_ipl_keyword": false,
+        "text_mentions_ipl": true,
+        "in_ux3b_processed_index": true,
+        "pages": 52
+      }
+    ],
+    "unmatched_cache_names": [
+      {
+        "file_name": "Stihl 026 Instruction Manual.pdf",
+        "in_ux3b_processed_index": false,
+        "ipl_keyword": false,
+        "pages": 56
+      }
+    ],
+    "unmatched_ipl_mentions": []
+  },
+  "non_pdf_ipl_leads": [
+    {
+      "archive": "stihl_scribd_official_documents_archive.zip",
+      "kind": "NON_PDF_MARKDOWN_EXTRACTS",
+      "count": 62,
+      "titles": [
+        "Scribd_1001134390_Stihl_-_MS362_Parts_List.md",
+        "Scribd_1005869786_Stihl_MS_880_Parts_List_xnzjb4.md",
+        "Scribd_1010394456_Spare_Parts_List_United_States,_English_02_25_2022.md",
+        "Scribd_1010394459_MS_210_C-BE__Spare_Parts_List_United_States,_English_11_18_2025.md",
+        "Scribd_1051266430_Stihl_Ms_720_Ipl.md",
+        "Scribd_1051266682_Stihl_Ms_341_Ipl.md",
+        "Scribd_1051266686_Stihl_Ms_361,361_c_Ipl.md",
+        "Scribd_1069846783_Stihl_FS_80_Brushcutter_Spare_Parts_List.md",
+        "Scribd_194734583_Stihl_Chainsaw_Model_371_Parts_List.md",
+        "Scribd_292381210_Stihl_020_Parts_List_and_Diagrams.md",
+        "Scribd_297239873_Stihl_MS180_Spare_Parts.md",
+        "Scribd_323925628_Stihl_070_IPL_PDF.md",
+        "Scribd_340718132_STIHL_010,_011__Ersatzteilliste_Spare_Parts_List_Liste_Des_Pièces.md",
+        "Scribd_374683790_Stihl_066_Parts_List.md",
+        "Scribd_423299391_Stihl_070_IPL.md",
+        "Scribd_437478836_045_Spare_Parts_List.md",
+        "Scribd_443980802_Stihl_075_IPL.md",
+        "Scribd_445380807_IPL-piece_021_023_025_PDF.md",
+        "Scribd_455282812_Stihl_Ms_440__Ersatzteilliste_Spare_Parts_List_Liste_Des_Pièces.md",
+        "Scribd_495195383_STIHL_012__Ersatzteilliste_Spare_Parts_List_Liste_Des_Pièces.md",
+        "Scribd_500400536_stihl_ms-180.разборка.ipl.md",
+        "Scribd_500511201_Stihl_028_Spare_Parts.md",
+        "Scribd_502884682_STIHL_Obsolete_Parts_List.md",
+        "Scribd_516124987_Stihl_041AV_IPL.md",
+        "Scribd_540134299_STIHL_TS410,_TS420_Spare_Parts.md",
+        "Scribd_575610280_STIHL_029,_039__Ersatzteilliste_Spare_Parts_List_Liste_Des_Pièces.md",
+        "Scribd_584862633_Stihl_MS290_Farm_Boss_Parts_List.md",
+        "Scribd_609004171_Stihl_048_IPL.md",
+        "Scribd_675498152_Stihl_Ms180_(1130)_Ipl.md",
+        "Scribd_675498180_Stihl_010_011_(1120)_IPL.md",
+        "Scribd_737450491_Stihl_FS_131_Parts_List.md",
+        "Scribd_74388809_Stihl_070_Chainsaw_Spare_Parts_List.md",
+        "Scribd_745063464_MS_390-Z_Spare_Parts_List_2024.md",
+        "Scribd_782186256_Joist_Spareparts__Stihl_Motorsägen___Benzin___MS_462,_MS_462_C_Stückliste_(1_34)___A_-_Kurbelgehäuse.md",
+        "Scribd_790945155_BR_550-Z_Spare_Parts_List_2023.md",
+        "Scribd_790945573_BR_600_Spare_Parts_List_2022.md",
+        "Scribd_790945800_BR_800_X-Z_Magnum_Parts_List.md",
+        "Scribd_822772930_MS_661_Magnum_Spare_Parts_List.md",
+        "Scribd_823262146_TS_800_Parts_List_and_Diagrams.md",
+        "Scribd_850153654_201_201_T_C-M_-_IPL-Service_Manual-Tech_Notes.md",
+        "Scribd_864647103_Joist_Spareparts__Stihl_Motorsägen___Benzin___048_Stückliste_(1_11)___A_-_Kurbelgehäuse,_Kurbelwelle.md",
+        "Scribd_866128870_MS_194_T_Spare_Parts_List.md",
+        "Scribd_891534826_TS_420_Spare_Parts_List_Guide.md",
+        "Scribd_892716998_MS_382_Parts_List_and_Diagram_PDF.md",
+        "Scribd_911021413_STIHL_TS_420-Z_Cylinder_&_Muffler_Parts_List.md",
+        "Scribd_911021470_TS_420-Z_Ignition_System_Parts_List.md",
+        "Scribd_911327258_STIHL_Spare_Parts_List_070.md",
+        "Scribd_923789430_Stihl_MS_382_Parts_List_and_Diagram.md",
+        "Scribd_925879607_Spare_Parts_List_for_MS_210.md",
+        "Scribd_933023602_STIHL_FS_55_Spare_Parts_List.md",
+        "Scribd_935786357_Spare_Parts_for_Chainsaws_&_Brushcutters.md",
+        "Scribd_954796259_Stihl_MS_381_Ipl.md",
+        "Scribd_956111544_BR_800_-_Explosionszeichnung_Stihl.md",
+        "Scribd_957108047_Stihl_MS360_IPL.md",
+        "Scribd_960482477_MS_720_Spare_Parts_List_Overview.md",
+        "Scribd_960961218_Stihl_038_IPL.md",
+        "Scribd_962136836_Stihl_KM_131,_KM_131R_IPL.md",
+        "Scribd_966055882_Spare_Parts_List_for_BR_800.md",
+        "Scribd_970194116_FS_220_Brush_Cutter_Parts_List.md",
+        "Scribd_972294690_Stihl_MS_441_IPL_PDF.md",
+        "Scribd_972321670_Freischneider_Stihl_Fs300_Ersatzteilliste.md",
+        "Scribd_972769906_Stihl_Ms_381_Ipl.md"
+      ]
+    }
+  ],
+  "summary": {
+    "additional_pdf_hashes_found_in_folders": 0,
+    "additional_pdf_hashes_found_in_zips": 0,
+    "additional_ipl_pdfs_found": 0,
+    "pdf_cache_ipl_mentions": 2,
+    "pdf_cache_unmatched_ipl_mentions": 0,
+    "non_pdf_markdown_ipl_leads": 62
+  },
+  "additional_ipl_pdfs": [],
+  "conclusion": "No additional IPL PDFs were found in the remaining local archive locations. All PDFs in the knowledge-bank ZIPs already match the UX-3B processed hashes; the remaining IPL-named items are Scribd Markdown extracts (not PDFs) and cached text mentions of already processed PDFs. No new extraction was run."
+}

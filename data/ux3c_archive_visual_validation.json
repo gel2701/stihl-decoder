@@ -1,0 +1,5160 @@
+{
+  "schema_version": "ux3c-archive-visual-validation-v1",
+  "generated_at": "2027-01-02T19:32:28Z",
+  "status": "LOCAL_VISUAL_VALIDATION_ONLY",
+  "policy": {
+    "public_artwork_published": 0,
+    "local_preview_only": true,
+    "no_invented_hotspots": true,
+    "no_generic_pictograms": true,
+    "source_artwork_committed": false
+  },
+  "criteria": {
+    "exploded_readable": "width >= 600, height >= 600, bytes >= 30000, edge_stddev >= 15, dark_pixel_ratio >= 0.02",
+    "technical_readable": "width >= 340, height >= 270, min side >= 200, aspect 0.45-4.0, bytes >= 18000, edge_stddev >= 20, dark_pixel_ratio >= 0.02",
+    "technical_integration": "Only readable part-identification drawings with usable catalog position callouts are integrated. Parts tables, instruction/repair step illustrations, maintenance-setting diagrams, narrative pages, text fragments and photographs are excluded. Visual review found 0 qualifying technical drawings."
+  },
+  "summary": {
+    "drawings_reviewed": 137,
+    "exploded_views_reviewed": 38,
+    "exploded_views_integrated": 38,
+    "exploded_views_readable": 38,
+    "exploded_views_with_hotspots": 34,
+    "exploded_views_without_confirmed_hotspots": 4,
+    "technical_drawings_reviewed": 99,
+    "technical_drawings_integrated": 0,
+    "technical_drawings_not_integrated": 99,
+    "technical_readable": 72,
+    "technical_outcomes": {
+      "NARRATIVE_INSTRUCTION_PAGE": 7,
+      "MAINTENANCE_SETTING_DIAGRAM": 24,
+      "INSTRUCTION_STEP_DIAGRAM": 26,
+      "PARTS_TABLE_OR_LIST": 34,
+      "INSTRUCTION_MANUAL_TEXT_FRAGMENT": 6,
+      "LOW_RESOLUTION_OR_TEXT_FRAGMENT": 1,
+      "PHOTOGRAPH_NOT_DIAGRAM": 1
+    },
+    "models_with_prepared_images": 60,
+    "models_with_integrated_images": 5,
+    "total_proven_part_bindings": 1236,
+    "total_confirmed_hotspots": 414
+  },
+  "integrated_technical_drawing_ids": [],
+  "models": [
+    {
+      "model_id": "stihl_017",
+      "model_slug": "017",
+      "model_name": "017",
+      "prepared_drawings": 2,
+      "exploded_views_available": 0,
+      "technical_detail_drawings_available": 2,
+      "integrated_exploded_views": 0,
+      "integrated_technical_drawings": 0,
+      "hotspots_available": 0,
+      "exploded_drawing_ids": [],
+      "integrated_technical_drawing_ids": [],
+      "has_available_images": true,
+      "has_integrated_images": false
+    },
+    {
+      "model_id": "stihl_021",
+      "model_slug": "021",
+      "model_name": "021",
+      "prepared_drawings": 2,
+      "exploded_views_available": 0,
+      "technical_detail_drawings_available": 2,
+      "integrated_exploded_views": 0,
+      "integrated_technical_drawings": 0,
+      "hotspots_available": 0,
+      "exploded_drawing_ids": [],
+      "integrated_technical_drawing_ids": [],
+      "has_available_images": true,
+      "has_integrated_images": false
+    },
+    {
+      "model_id": "stihl_024",
+      "model_slug": "024",
+      "model_name": "024",
+      "prepared_drawings": 2,
+      "exploded_views_available": 0,
+      "technical_detail_drawings_available": 2,
+      "integrated_exploded_views": 0,
+      "integrated_technical_drawings": 0,
+      "hotspots_available": 0,
+      "exploded_drawing_ids": [],
+      "integrated_technical_drawing_ids": [],
+      "has_available_images": true,
+      "has_integrated_images": false
+    },
+    {
+      "model_id": "stihl_026",
+      "model_slug": "026",
+      "model_name": "026",
+      "prepared_drawings": 2,
+      "exploded_views_available": 0,
+      "technical_detail_drawings_available": 2,
+      "integrated_exploded_views": 0,
+      "integrated_technical_drawings": 0,
+      "hotspots_available": 0,
+      "exploded_drawing_ids": [],
+      "integrated_technical_drawing_ids": [],
+      "has_available_images": true,
+      "has_integrated_images": false
+    },
+    {
+      "model_id": "stihl_046",
+      "model_slug": "046",
+      "model_name": "046",
+      "prepared_drawings": 2,
+      "exploded_views_available": 0,
+      "technical_detail_drawings_available": 2,
+      "integrated_exploded_views": 0,
+      "integrated_technical_drawings": 0,
+      "hotspots_available": 0,
+      "exploded_drawing_ids": [],
+      "integrated_technical_drawing_ids": [],
+      "has_available_images": true,
+      "has_integrated_images": false
+    },
+    {
+      "model_id": "stihl_br_350",
+      "model_slug": "br-350",
+      "model_name": "BR 350",
+      "prepared_drawings": 2,
+      "exploded_views_available": 0,
+      "technical_detail_drawings_available": 2,
+      "integrated_exploded_views": 0,
+      "integrated_technical_drawings": 0,
+      "hotspots_available": 0,
+      "exploded_drawing_ids": [],
+      "integrated_technical_drawing_ids": [],
+      "has_available_images": true,
+      "has_integrated_images": false
+    },
+    {
+      "model_id": "stihl_br_500",
+      "model_slug": "br-500",
+      "model_name": "BR 500",
+      "prepared_drawings": 2,
+      "exploded_views_available": 0,
+      "technical_detail_drawings_available": 2,
+      "integrated_exploded_views": 0,
+      "integrated_technical_drawings": 0,
+      "hotspots_available": 0,
+      "exploded_drawing_ids": [],
+      "integrated_technical_drawing_ids": [],
+      "has_available_images": true,
+      "has_integrated_images": false
+    },
+    {
+      "model_id": "stihl_bt_45",
+      "model_slug": "bt-45",
+      "model_name": "BT 45",
+      "prepared_drawings": 2,
+      "exploded_views_available": 0,
+      "technical_detail_drawings_available": 2,
+      "integrated_exploded_views": 0,
+      "integrated_technical_drawings": 0,
+      "hotspots_available": 0,
+      "exploded_drawing_ids": [],
+      "integrated_technical_drawing_ids": [],
+      "has_available_images": true,
+      "has_integrated_images": false
+    },
+    {
+      "model_id": "stihl_e_14",
+      "model_slug": "e-14",
+      "model_name": "E 14",
+      "prepared_drawings": 4,
+      "exploded_views_available": 0,
+      "technical_detail_drawings_available": 4,
+      "integrated_exploded_views": 0,
+      "integrated_technical_drawings": 0,
+      "hotspots_available": 0,
+      "exploded_drawing_ids": [],
+      "integrated_technical_drawing_ids": [],
+      "has_available_images": true,
+      "has_integrated_images": false
+    },
+    {
+      "model_id": "stihl_e_140",
+      "model_slug": "e-140",
+      "model_name": "E 140",
+      "prepared_drawings": 4,
+      "exploded_views_available": 0,
+      "technical_detail_drawings_available": 4,
+      "integrated_exploded_views": 0,
+      "integrated_technical_drawings": 0,
+      "hotspots_available": 0,
+      "exploded_drawing_ids": [],
+      "integrated_technical_drawing_ids": [],
+      "has_available_images": true,
+      "has_integrated_images": false
+    },
+    {
+      "model_id": "stihl_fr_350",
+      "model_slug": "fr-350",
+      "model_name": "FR 350",
+      "prepared_drawings": 2,
+      "exploded_views_available": 0,
+      "technical_detail_drawings_available": 2,
+      "integrated_exploded_views": 0,
+      "integrated_technical_drawings": 0,
+      "hotspots_available": 0,
+      "exploded_drawing_ids": [],
+      "integrated_technical_drawing_ids": [],
+      "has_available_images": true,
+      "has_integrated_images": false
+    },
+    {
+      "model_id": "stihl_fs_120",
+      "model_slug": "fs-120",
+      "model_name": "FS 120",
+      "prepared_drawings": 2,
+      "exploded_views_available": 0,
+      "technical_detail_drawings_available": 2,
+      "integrated_exploded_views": 0,
+      "integrated_technical_drawings": 0,
+      "hotspots_available": 0,
+      "exploded_drawing_ids": [],
+      "integrated_technical_drawing_ids": [],
+      "has_available_images": true,
+      "has_integrated_images": false
+    },
+    {
+      "model_id": "stihl_fs_25",
+      "model_slug": "fs-25",
+      "model_name": "FS 25",
+      "prepared_drawings": 1,
+      "exploded_views_available": 0,
+      "technical_detail_drawings_available": 1,
+      "integrated_exploded_views": 0,
+      "integrated_technical_drawings": 0,
+      "hotspots_available": 0,
+      "exploded_drawing_ids": [],
+      "integrated_technical_drawing_ids": [],
+      "has_available_images": true,
+      "has_integrated_images": false
+    },
+    {
+      "model_id": "stihl_fs_500",
+      "model_slug": "fs-500",
+      "model_name": "FS 500",
+      "prepared_drawings": 1,
+      "exploded_views_available": 0,
+      "technical_detail_drawings_available": 1,
+      "integrated_exploded_views": 0,
+      "integrated_technical_drawings": 0,
+      "hotspots_available": 0,
+      "exploded_drawing_ids": [],
+      "integrated_technical_drawing_ids": [],
+      "has_available_images": true,
+      "has_integrated_images": false
+    },
+    {
+      "model_id": "stihl_fs_510",
+      "model_slug": "fs-510",
+      "model_name": "FS 510",
+      "prepared_drawings": 1,
+      "exploded_views_available": 0,
+      "technical_detail_drawings_available": 1,
+      "integrated_exploded_views": 0,
+      "integrated_technical_drawings": 0,
+      "hotspots_available": 0,
+      "exploded_drawing_ids": [],
+      "integrated_technical_drawing_ids": [],
+      "has_available_images": true,
+      "has_integrated_images": false
+    },
+    {
+      "model_id": "stihl_fs_560",
+      "model_slug": "fs-560",
+      "model_name": "FS 560",
+      "prepared_drawings": 1,
+      "exploded_views_available": 0,
+      "technical_detail_drawings_available": 1,
+      "integrated_exploded_views": 0,
+      "integrated_technical_drawings": 0,
+      "hotspots_available": 0,
+      "exploded_drawing_ids": [],
+      "integrated_technical_drawing_ids": [],
+      "has_available_images": true,
+      "has_integrated_images": false
+    },
+    {
+      "model_id": "stihl_gs_461",
+      "model_slug": "gs-461",
+      "model_name": "GS 461",
+      "prepared_drawings": 1,
+      "exploded_views_available": 0,
+      "technical_detail_drawings_available": 1,
+      "integrated_exploded_views": 0,
+      "integrated_technical_drawings": 0,
+      "hotspots_available": 0,
+      "exploded_drawing_ids": [],
+      "integrated_technical_drawing_ids": [],
+      "has_available_images": true,
+      "has_integrated_images": false
+    },
+    {
+      "model_id": "stihl_hs_45",
+      "model_slug": "hs-45",
+      "model_name": "HS 45",
+      "prepared_drawings": 1,
+      "exploded_views_available": 0,
+      "technical_detail_drawings_available": 1,
+      "integrated_exploded_views": 0,
+      "integrated_technical_drawings": 0,
+      "hotspots_available": 0,
+      "exploded_drawing_ids": [],
+      "integrated_technical_drawing_ids": [],
+      "has_available_images": true,
+      "has_integrated_images": false
+    },
+    {
+      "model_id": "stihl_hs_46",
+      "model_slug": "hs-46",
+      "model_name": "HS 46",
+      "prepared_drawings": 2,
+      "exploded_views_available": 0,
+      "technical_detail_drawings_available": 2,
+      "integrated_exploded_views": 0,
+      "integrated_technical_drawings": 0,
+      "hotspots_available": 0,
+      "exploded_drawing_ids": [],
+      "integrated_technical_drawing_ids": [],
+      "has_available_images": true,
+      "has_integrated_images": false
+    },
+    {
+      "model_id": "stihl_hs_81",
+      "model_slug": "hs-81",
+      "model_name": "HS 81",
+      "prepared_drawings": 2,
+      "exploded_views_available": 0,
+      "technical_detail_drawings_available": 2,
+      "integrated_exploded_views": 0,
+      "integrated_technical_drawings": 0,
+      "hotspots_available": 0,
+      "exploded_drawing_ids": [],
+      "integrated_technical_drawing_ids": [],
+      "has_available_images": true,
+      "has_integrated_images": false
+    },
+    {
+      "model_id": "stihl_hsa_66",
+      "model_slug": "hsa-66",
+      "model_name": "HSA 66",
+      "prepared_drawings": 1,
+      "exploded_views_available": 0,
+      "technical_detail_drawings_available": 1,
+      "integrated_exploded_views": 0,
+      "integrated_technical_drawings": 0,
+      "hotspots_available": 0,
+      "exploded_drawing_ids": [],
+      "integrated_technical_drawing_ids": [],
+      "has_available_images": true,
+      "has_integrated_images": false
+    },
+    {
+      "model_id": "stihl_hsa_86",
+      "model_slug": "hsa-86",
+      "model_name": "HSA 86",
+      "prepared_drawings": 1,
+      "exploded_views_available": 0,
+      "technical_detail_drawings_available": 1,
+      "integrated_exploded_views": 0,
+      "integrated_technical_drawings": 0,
+      "hotspots_available": 0,
+      "exploded_drawing_ids": [],
+      "integrated_technical_drawing_ids": [],
+      "has_available_images": true,
+      "has_integrated_images": false
+    },
+    {
+      "model_id": "stihl_hse_61",
+      "model_slug": "hse-61",
+      "model_name": "HSE 61",
+      "prepared_drawings": 1,
+      "exploded_views_available": 0,
+      "technical_detail_drawings_available": 1,
+      "integrated_exploded_views": 0,
+      "integrated_technical_drawings": 0,
+      "hotspots_available": 0,
+      "exploded_drawing_ids": [],
+      "integrated_technical_drawing_ids": [],
+      "has_available_images": true,
+      "has_integrated_images": false
+    },
+    {
+      "model_id": "stihl_ht_100",
+      "model_slug": "ht-100",
+      "model_name": "HT 100",
+      "prepared_drawings": 1,
+      "exploded_views_available": 0,
+      "technical_detail_drawings_available": 1,
+      "integrated_exploded_views": 0,
+      "integrated_technical_drawings": 0,
+      "hotspots_available": 0,
+      "exploded_drawing_ids": [],
+      "integrated_technical_drawing_ids": [],
+      "has_available_images": true,
+      "has_integrated_images": false
+    },
+    {
+      "model_id": "stihl_ms_150",
+      "model_slug": "ms-150",
+      "model_name": "MS 150",
+      "prepared_drawings": 2,
+      "exploded_views_available": 0,
+      "technical_detail_drawings_available": 2,
+      "integrated_exploded_views": 0,
+      "integrated_technical_drawings": 0,
+      "hotspots_available": 0,
+      "exploded_drawing_ids": [],
+      "integrated_technical_drawing_ids": [],
+      "has_available_images": true,
+      "has_integrated_images": false
+    },
+    {
+      "model_id": "stihl_ms_170",
+      "model_slug": "ms-170",
+      "model_name": "MS 170",
+      "prepared_drawings": 4,
+      "exploded_views_available": 0,
+      "technical_detail_drawings_available": 4,
+      "integrated_exploded_views": 0,
+      "integrated_technical_drawings": 0,
+      "hotspots_available": 0,
+      "exploded_drawing_ids": [],
+      "integrated_technical_drawing_ids": [],
+      "has_available_images": true,
+      "has_integrated_images": false
+    },
+    {
+      "model_id": "stihl_ms_171",
+      "model_slug": "ms-171",
+      "model_name": "MS 171",
+      "prepared_drawings": 2,
+      "exploded_views_available": 0,
+      "technical_detail_drawings_available": 2,
+      "integrated_exploded_views": 0,
+      "integrated_technical_drawings": 0,
+      "hotspots_available": 0,
+      "exploded_drawing_ids": [],
+      "integrated_technical_drawing_ids": [],
+      "has_available_images": true,
+      "has_integrated_images": false
+    },
+    {
+      "model_id": "stihl_ms_180",
+      "model_slug": "ms-180",
+      "model_name": "MS 180",
+      "prepared_drawings": 11,
+      "exploded_views_available": 9,
+      "technical_detail_drawings_available": 2,
+      "integrated_exploded_views": 9,
+      "integrated_technical_drawings": 0,
+      "hotspots_available": 55,
+      "exploded_drawing_ids": [
+        "ux3b-ipl-ms180-a-p1",
+        "ux3b-ipl-ms180-b-p3",
+        "ux3b-ipl-ms180-c-p5",
+        "ux3b-ipl-ms180-d-p7",
+        "ux3b-ipl-ms180-e-p9",
+        "ux3b-ipl-ms180-f-p11",
+        "ux3b-ipl-ms180-g-p13",
+        "ux3b-ipl-ms180-h-p15",
+        "ux3b-ipl-ms180-j-p17"
+      ],
+      "integrated_technical_drawing_ids": [],
+      "has_available_images": true,
+      "has_integrated_images": true
+    },
+    {
+      "model_id": "stihl_ms_190",
+      "model_slug": "ms-190",
+      "model_name": "MS 190",
+      "prepared_drawings": 2,
+      "exploded_views_available": 0,
+      "technical_detail_drawings_available": 2,
+      "integrated_exploded_views": 0,
+      "integrated_technical_drawings": 0,
+      "hotspots_available": 0,
+      "exploded_drawing_ids": [],
+      "integrated_technical_drawing_ids": [],
+      "has_available_images": true,
+      "has_integrated_images": false
+    },
+    {
+      "model_id": "stihl_ms_192",
+      "model_slug": "ms-192",
+      "model_name": "MS 192",
+      "prepared_drawings": 2,
+      "exploded_views_available": 0,
+      "technical_detail_drawings_available": 2,
+      "integrated_exploded_views": 0,
+      "integrated_technical_drawings": 0,
+      "hotspots_available": 0,
+      "exploded_drawing_ids": [],
+      "integrated_technical_drawing_ids": [],
+      "has_available_images": true,
+      "has_integrated_images": false
+    },
+    {
+      "model_id": "stihl_ms_200",
+      "model_slug": "ms-200",
+      "model_name": "MS 200 / 020 T",
+      "prepared_drawings": 2,
+      "exploded_views_available": 0,
+      "technical_detail_drawings_available": 2,
+      "integrated_exploded_views": 0,
+      "integrated_technical_drawings": 0,
+      "hotspots_available": 0,
+      "exploded_drawing_ids": [],
+      "integrated_technical_drawing_ids": [],
+      "has_available_images": true,
+      "has_integrated_images": false
+    },
+    {
+      "model_id": "stihl_ms_210",
+      "model_slug": "ms-210",
+      "model_name": "MS 210",
+      "prepared_drawings": 18,
+      "exploded_views_available": 14,
+      "technical_detail_drawings_available": 4,
+      "integrated_exploded_views": 14,
+      "integrated_technical_drawings": 0,
+      "hotspots_available": 191,
+      "exploded_drawing_ids": [
+        "ux3b-ipl-ms210-a-p2",
+        "ux3b-ipl-ms210-d-p5",
+        "ux3b-ipl-ms210-e-p6",
+        "ux3b-ipl-ms210-f-p7",
+        "ux3b-ipl-ms210-g-p8",
+        "ux3b-ipl-ms210-h-p9",
+        "ux3b-ipl-ms210-j-p10",
+        "ux3b-ipl-ms210-k-p11",
+        "ux3b-ipl-ms210-l-p12",
+        "ux3b-ipl-ms210-m-p13",
+        "ux3b-ipl-ms210-n-p14",
+        "ux3b-ipl-ms210-o-p15",
+        "ux3b-ipl-ms210-p-p16",
+        "ux3b-ipl-ms210-q-p17"
+      ],
+      "integrated_technical_drawing_ids": [],
+      "has_available_images": true,
+      "has_integrated_images": true
+    },
+    {
+      "model_id": "stihl_ms_230",
+      "model_slug": "ms-230",
+      "model_name": "MS 230",
+      "prepared_drawings": 16,
+      "exploded_views_available": 14,
+      "technical_detail_drawings_available": 2,
+      "integrated_exploded_views": 14,
+      "integrated_technical_drawings": 0,
+      "hotspots_available": 192,
+      "exploded_drawing_ids": [
+        "ux3b-ipl-ms210-b-p3",
+        "ux3b-ipl-ms210-d-p5",
+        "ux3b-ipl-ms210-e-p6",
+        "ux3b-ipl-ms210-f-p7",
+        "ux3b-ipl-ms210-g-p8",
+        "ux3b-ipl-ms210-h-p9",
+        "ux3b-ipl-ms210-j-p10",
+        "ux3b-ipl-ms210-k-p11",
+        "ux3b-ipl-ms210-l-p12",
+        "ux3b-ipl-ms210-m-p13",
+        "ux3b-ipl-ms210-n-p14",
+        "ux3b-ipl-ms210-o-p15",
+        "ux3b-ipl-ms210-p-p16",
+        "ux3b-ipl-ms210-q-p17"
+      ],
+      "integrated_technical_drawing_ids": [],
+      "has_available_images": true,
+      "has_integrated_images": true
+    },
+    {
+      "model_id": "stihl_ms_231",
+      "model_slug": "ms-231",
+      "model_name": "MS 231",
+      "prepared_drawings": 2,
+      "exploded_views_available": 0,
+      "technical_detail_drawings_available": 2,
+      "integrated_exploded_views": 0,
+      "integrated_technical_drawings": 0,
+      "hotspots_available": 0,
+      "exploded_drawing_ids": [],
+      "integrated_technical_drawing_ids": [],
+      "has_available_images": true,
+      "has_integrated_images": false
+    },
+    {
+      "model_id": "stihl_ms_240",
+      "model_slug": "ms-240",
+      "model_name": "MS 240",
+      "prepared_drawings": 2,
+      "exploded_views_available": 0,
+      "technical_detail_drawings_available": 2,
+      "integrated_exploded_views": 0,
+      "integrated_technical_drawings": 0,
+      "hotspots_available": 0,
+      "exploded_drawing_ids": [],
+      "integrated_technical_drawing_ids": [],
+      "has_available_images": true,
+      "has_integrated_images": false
+    },
+    {
+      "model_id": "stihl_ms_250",
+      "model_slug": "ms-250",
+      "model_name": "MS 250",
+      "prepared_drawings": 17,
+      "exploded_views_available": 14,
+      "technical_detail_drawings_available": 3,
+      "integrated_exploded_views": 14,
+      "integrated_technical_drawings": 0,
+      "hotspots_available": 192,
+      "exploded_drawing_ids": [
+        "ux3b-ipl-ms210-c-p4",
+        "ux3b-ipl-ms210-d-p5",
+        "ux3b-ipl-ms210-e-p6",
+        "ux3b-ipl-ms210-f-p7",
+        "ux3b-ipl-ms210-g-p8",
+        "ux3b-ipl-ms210-h-p9",
+        "ux3b-ipl-ms210-j-p10",
+        "ux3b-ipl-ms210-k-p11",
+        "ux3b-ipl-ms210-l-p12",
+        "ux3b-ipl-ms210-m-p13",
+        "ux3b-ipl-ms210-n-p14",
+        "ux3b-ipl-ms210-o-p15",
+        "ux3b-ipl-ms210-p-p16",
+        "ux3b-ipl-ms210-q-p17"
+      ],
+      "integrated_technical_drawing_ids": [],
+      "has_available_images": true,
+      "has_integrated_images": true
+    },
+    {
+      "model_id": "stihl_ms_260",
+      "model_slug": "ms-260",
+      "model_name": "MS 260",
+      "prepared_drawings": 2,
+      "exploded_views_available": 0,
+      "technical_detail_drawings_available": 2,
+      "integrated_exploded_views": 0,
+      "integrated_technical_drawings": 0,
+      "hotspots_available": 0,
+      "exploded_drawing_ids": [],
+      "integrated_technical_drawing_ids": [],
+      "has_available_images": true,
+      "has_integrated_images": false
+    },
+    {
+      "model_id": "stihl_ms_261_cm",
+      "model_slug": "ms-261",
+      "model_name": "MS 261",
+      "prepared_drawings": 2,
+      "exploded_views_available": 0,
+      "technical_detail_drawings_available": 2,
+      "integrated_exploded_views": 0,
+      "integrated_technical_drawings": 0,
+      "hotspots_available": 0,
+      "exploded_drawing_ids": [],
+      "integrated_technical_drawing_ids": [],
+      "has_available_images": true,
+      "has_integrated_images": false
+    },
+    {
+      "model_id": "stihl_ms_270",
+      "model_slug": "ms-270",
+      "model_name": "MS 270",
+      "prepared_drawings": 2,
+      "exploded_views_available": 0,
+      "technical_detail_drawings_available": 2,
+      "integrated_exploded_views": 0,
+      "integrated_technical_drawings": 0,
+      "hotspots_available": 0,
+      "exploded_drawing_ids": [],
+      "integrated_technical_drawing_ids": [],
+      "has_available_images": true,
+      "has_integrated_images": false
+    },
+    {
+      "model_id": "stihl_ms_271",
+      "model_slug": "ms-271",
+      "model_name": "MS 271",
+      "prepared_drawings": 2,
+      "exploded_views_available": 0,
+      "technical_detail_drawings_available": 2,
+      "integrated_exploded_views": 0,
+      "integrated_technical_drawings": 0,
+      "hotspots_available": 0,
+      "exploded_drawing_ids": [],
+      "integrated_technical_drawing_ids": [],
+      "has_available_images": true,
+      "has_integrated_images": false
+    },
+    {
+      "model_id": "stihl_ms_290",
+      "model_slug": "ms-290",
+      "model_name": "MS 290 Farm Boss",
+      "prepared_drawings": 2,
+      "exploded_views_available": 0,
+      "technical_detail_drawings_available": 2,
+      "integrated_exploded_views": 0,
+      "integrated_technical_drawings": 0,
+      "hotspots_available": 0,
+      "exploded_drawing_ids": [],
+      "integrated_technical_drawing_ids": [],
+      "has_available_images": true,
+      "has_integrated_images": false
+    },
+    {
+      "model_id": "stihl_ms_310",
+      "model_slug": "ms-310",
+      "model_name": "MS 310",
+      "prepared_drawings": 2,
+      "exploded_views_available": 0,
+      "technical_detail_drawings_available": 2,
+      "integrated_exploded_views": 0,
+      "integrated_technical_drawings": 0,
+      "hotspots_available": 0,
+      "exploded_drawing_ids": [],
+      "integrated_technical_drawing_ids": [],
+      "has_available_images": true,
+      "has_integrated_images": false
+    },
+    {
+      "model_id": "stihl_ms_311",
+      "model_slug": "ms-311",
+      "model_name": "MS 311",
+      "prepared_drawings": 2,
+      "exploded_views_available": 0,
+      "technical_detail_drawings_available": 2,
+      "integrated_exploded_views": 0,
+      "integrated_technical_drawings": 0,
+      "hotspots_available": 0,
+      "exploded_drawing_ids": [],
+      "integrated_technical_drawing_ids": [],
+      "has_available_images": true,
+      "has_integrated_images": false
+    },
+    {
+      "model_id": "stihl_ms_341",
+      "model_slug": "ms-341",
+      "model_name": "MS 341",
+      "prepared_drawings": 17,
+      "exploded_views_available": 13,
+      "technical_detail_drawings_available": 4,
+      "integrated_exploded_views": 13,
+      "integrated_technical_drawings": 0,
+      "hotspots_available": 132,
+      "exploded_drawing_ids": [
+        "ux3b-ipl-ms341-a-p1",
+        "ux3b-ipl-ms341-b-p3",
+        "ux3b-ipl-ms341-c-p5",
+        "ux3b-ipl-ms341-d-p7",
+        "ux3b-ipl-ms341-e-p9",
+        "ux3b-ipl-ms341-e-p11",
+        "ux3b-ipl-ms341-f-p13",
+        "ux3b-ipl-ms341-g-p15",
+        "ux3b-ipl-ms341-h-p17",
+        "ux3b-ipl-ms341-j-p19",
+        "ux3b-ipl-ms341-j-p21",
+        "ux3b-ipl-ms341-k-p23",
+        "ux3b-ipl-ms341-l-p25"
+      ],
+      "integrated_technical_drawing_ids": [],
+      "has_available_images": true,
+      "has_integrated_images": true
+    },
+    {
+      "model_id": "stihl_ms_360",
+      "model_slug": "ms-360",
+      "model_name": "MS 360 / 036 Pro",
+      "prepared_drawings": 2,
+      "exploded_views_available": 0,
+      "technical_detail_drawings_available": 2,
+      "integrated_exploded_views": 0,
+      "integrated_technical_drawings": 0,
+      "hotspots_available": 0,
+      "exploded_drawing_ids": [],
+      "integrated_technical_drawing_ids": [],
+      "has_available_images": true,
+      "has_integrated_images": false
+    },
+    {
+      "model_id": "stihl_ms_361",
+      "model_slug": "ms-361",
+      "model_name": "MS 361",
+      "prepared_drawings": 2,
+      "exploded_views_available": 0,
+      "technical_detail_drawings_available": 2,
+      "integrated_exploded_views": 0,
+      "integrated_technical_drawings": 0,
+      "hotspots_available": 0,
+      "exploded_drawing_ids": [],
+      "integrated_technical_drawing_ids": [],
+      "has_available_images": true,
+      "has_integrated_images": false
+    },
+    {
+      "model_id": "stihl_ms_362",
+      "model_slug": "ms-362",
+      "model_name": "MS 362",
+      "prepared_drawings": 2,
+      "exploded_views_available": 0,
+      "technical_detail_drawings_available": 2,
+      "integrated_exploded_views": 0,
+      "integrated_technical_drawings": 0,
+      "hotspots_available": 0,
+      "exploded_drawing_ids": [],
+      "integrated_technical_drawing_ids": [],
+      "has_available_images": true,
+      "has_integrated_images": false
+    },
+    {
+      "model_id": "stihl_ms_390",
+      "model_slug": "ms-390",
+      "model_name": "MS 390",
+      "prepared_drawings": 2,
+      "exploded_views_available": 0,
+      "technical_detail_drawings_available": 2,
+      "integrated_exploded_views": 0,
+      "integrated_technical_drawings": 0,
+      "hotspots_available": 0,
+      "exploded_drawing_ids": [],
+      "integrated_technical_drawing_ids": [],
+      "has_available_images": true,
+      "has_integrated_images": false
+    },
+    {
+      "model_id": "stihl_ms_440",
+      "model_slug": "ms-440",
+      "model_name": "MS 440",
+      "prepared_drawings": 2,
+      "exploded_views_available": 0,
+      "technical_detail_drawings_available": 2,
+      "integrated_exploded_views": 0,
+      "integrated_technical_drawings": 0,
+      "hotspots_available": 0,
+      "exploded_drawing_ids": [],
+      "integrated_technical_drawing_ids": [],
+      "has_available_images": true,
+      "has_integrated_images": false
+    },
+    {
+      "model_id": "stihl_ms_441",
+      "model_slug": "ms-441",
+      "model_name": "MS 441",
+      "prepared_drawings": 2,
+      "exploded_views_available": 0,
+      "technical_detail_drawings_available": 2,
+      "integrated_exploded_views": 0,
+      "integrated_technical_drawings": 0,
+      "hotspots_available": 0,
+      "exploded_drawing_ids": [],
+      "integrated_technical_drawing_ids": [],
+      "has_available_images": true,
+      "has_integrated_images": false
+    },
+    {
+      "model_id": "stihl_ms_460",
+      "model_slug": "ms-460",
+      "model_name": "MS 460 / 046 Magnum",
+      "prepared_drawings": 2,
+      "exploded_views_available": 0,
+      "technical_detail_drawings_available": 2,
+      "integrated_exploded_views": 0,
+      "integrated_technical_drawings": 0,
+      "hotspots_available": 0,
+      "exploded_drawing_ids": [],
+      "integrated_technical_drawing_ids": [],
+      "has_available_images": true,
+      "has_integrated_images": false
+    },
+    {
+      "model_id": "stihl_ms_650",
+      "model_slug": "ms-650",
+      "model_name": "MS 650",
+      "prepared_drawings": 2,
+      "exploded_views_available": 0,
+      "technical_detail_drawings_available": 2,
+      "integrated_exploded_views": 0,
+      "integrated_technical_drawings": 0,
+      "hotspots_available": 0,
+      "exploded_drawing_ids": [],
+      "integrated_technical_drawing_ids": [],
+      "has_available_images": true,
+      "has_integrated_images": false
+    },
+    {
+      "model_id": "stihl_ms_660",
+      "model_slug": "ms-660",
+      "model_name": "MS 660",
+      "prepared_drawings": 2,
+      "exploded_views_available": 0,
+      "technical_detail_drawings_available": 2,
+      "integrated_exploded_views": 0,
+      "integrated_technical_drawings": 0,
+      "hotspots_available": 0,
+      "exploded_drawing_ids": [],
+      "integrated_technical_drawing_ids": [],
+      "has_available_images": true,
+      "has_integrated_images": false
+    },
+    {
+      "model_id": "stihl_ms_880",
+      "model_slug": "ms-880",
+      "model_name": "MS 880",
+      "prepared_drawings": 2,
+      "exploded_views_available": 0,
+      "technical_detail_drawings_available": 2,
+      "integrated_exploded_views": 0,
+      "integrated_technical_drawings": 0,
+      "hotspots_available": 0,
+      "exploded_drawing_ids": [],
+      "integrated_technical_drawing_ids": [],
+      "has_available_images": true,
+      "has_integrated_images": false
+    },
+    {
+      "model_id": "stihl_mse_140",
+      "model_slug": "mse-140",
+      "model_name": "MSE 140",
+      "prepared_drawings": 4,
+      "exploded_views_available": 0,
+      "technical_detail_drawings_available": 4,
+      "integrated_exploded_views": 0,
+      "integrated_technical_drawings": 0,
+      "hotspots_available": 0,
+      "exploded_drawing_ids": [],
+      "integrated_technical_drawing_ids": [],
+      "has_available_images": true,
+      "has_integrated_images": false
+    },
+    {
+      "model_id": "stihl_sr_200",
+      "model_slug": "sr-200",
+      "model_name": "SR 200",
+      "prepared_drawings": 2,
+      "exploded_views_available": 0,
+      "technical_detail_drawings_available": 2,
+      "integrated_exploded_views": 0,
+      "integrated_technical_drawings": 0,
+      "hotspots_available": 0,
+      "exploded_drawing_ids": [],
+      "integrated_technical_drawing_ids": [],
+      "has_available_images": true,
+      "has_integrated_images": false
+    },
+    {
+      "model_id": "stihl_sr_430",
+      "model_slug": "sr-430",
+      "model_name": "SR 430",
+      "prepared_drawings": 2,
+      "exploded_views_available": 0,
+      "technical_detail_drawings_available": 2,
+      "integrated_exploded_views": 0,
+      "integrated_technical_drawings": 0,
+      "hotspots_available": 0,
+      "exploded_drawing_ids": [],
+      "integrated_technical_drawing_ids": [],
+      "has_available_images": true,
+      "has_integrated_images": false
+    },
+    {
+      "model_id": "stihl_sr_450",
+      "model_slug": "sr-450",
+      "model_name": "SR 450",
+      "prepared_drawings": 2,
+      "exploded_views_available": 0,
+      "technical_detail_drawings_available": 2,
+      "integrated_exploded_views": 0,
+      "integrated_technical_drawings": 0,
+      "hotspots_available": 0,
+      "exploded_drawing_ids": [],
+      "integrated_technical_drawing_ids": [],
+      "has_available_images": true,
+      "has_integrated_images": false
+    },
+    {
+      "model_id": "stihl_ts_410",
+      "model_slug": "ts-410",
+      "model_name": "TS 410",
+      "prepared_drawings": 2,
+      "exploded_views_available": 0,
+      "technical_detail_drawings_available": 2,
+      "integrated_exploded_views": 0,
+      "integrated_technical_drawings": 0,
+      "hotspots_available": 0,
+      "exploded_drawing_ids": [],
+      "integrated_technical_drawing_ids": [],
+      "has_available_images": true,
+      "has_integrated_images": false
+    },
+    {
+      "model_id": "stihl_ts_510",
+      "model_slug": "ts-510",
+      "model_name": "TS 510",
+      "prepared_drawings": 2,
+      "exploded_views_available": 0,
+      "technical_detail_drawings_available": 2,
+      "integrated_exploded_views": 0,
+      "integrated_technical_drawings": 0,
+      "hotspots_available": 0,
+      "exploded_drawing_ids": [],
+      "integrated_technical_drawing_ids": [],
+      "has_available_images": true,
+      "has_integrated_images": false
+    }
+  ],
+  "drawings": [
+    {
+      "drawing_id": "ux3b-ipl-ms180-a-p1",
+      "classification": "EXPLODED_VIEW",
+      "models": [
+        "MS 180"
+      ],
+      "machine_group_nl": "Carter",
+      "illustration_letter": "A",
+      "source_document_file_name": "stihl_ms-180.vald.ipl.pdf",
+      "source_page": 1,
+      "extraction_kind": "EMBEDDED_RASTER",
+      "proven_part_count": 22,
+      "unique_bound_part_numbers": 21,
+      "bindings_with_catalog_position": 22,
+      "hotspot_count": 7,
+      "hotspot_coordinate_basis": [
+        "OCR_CALLOUT_DIGIT"
+      ],
+      "visual_metrics": {
+        "width": 2020,
+        "height": 1594,
+        "min_side_px": 1594,
+        "aspect_ratio": 1.267,
+        "bytes": 76095,
+        "luminance_mean": 240.7,
+        "luminance_stddev": 46.9,
+        "edge_stddev": 72.6,
+        "dark_pixel_ratio": 0.0885,
+        "non_white_ratio": 0.1148
+      },
+      "readable_resolution": true,
+      "integrated": true,
+      "review_outcome": "INTEGRATED_WITH_HOTSPOTS",
+      "review_reason": "Readable exploded parts list drawing; integrated in secure local preview with proven hotspots."
+    },
+    {
+      "drawing_id": "ux3b-ipl-ms180-b-p3",
+      "classification": "EXPLODED_VIEW",
+      "models": [
+        "MS 180"
+      ],
+      "machine_group_nl": "Cilinder",
+      "illustration_letter": "B",
+      "source_document_file_name": "stihl_ms-180.vald.ipl.pdf",
+      "source_page": 3,
+      "extraction_kind": "EMBEDDED_RASTER",
+      "proven_part_count": 13,
+      "unique_bound_part_numbers": 13,
+      "bindings_with_catalog_position": 13,
+      "hotspot_count": 7,
+      "hotspot_coordinate_basis": [
+        "OCR_CALLOUT_DIGIT"
+      ],
+      "visual_metrics": {
+        "width": 2020,
+        "height": 1593,
+        "min_side_px": 1593,
+        "aspect_ratio": 1.268,
+        "bytes": 47031,
+        "luminance_mean": 244.3,
+        "luminance_stddev": 42.9,
+        "edge_stddev": 60.8,
+        "dark_pixel_ratio": 0.0617,
+        "non_white_ratio": 0.0778
+      },
+      "readable_resolution": true,
+      "integrated": true,
+      "review_outcome": "INTEGRATED_WITH_HOTSPOTS",
+      "review_reason": "Readable exploded parts list drawing; integrated in secure local preview with proven hotspots."
+    },
+    {
+      "drawing_id": "ux3b-ipl-ms180-c-p5",
+      "classification": "EXPLODED_VIEW",
+      "models": [
+        "MS 180"
+      ],
+      "machine_group_nl": "Uitlaat",
+      "illustration_letter": "C",
+      "source_document_file_name": "stihl_ms-180.vald.ipl.pdf",
+      "source_page": 5,
+      "extraction_kind": "EMBEDDED_RASTER",
+      "proven_part_count": 11,
+      "unique_bound_part_numbers": 10,
+      "bindings_with_catalog_position": 11,
+      "hotspot_count": 3,
+      "hotspot_coordinate_basis": [
+        "OCR_CALLOUT_DIGIT"
+      ],
+      "visual_metrics": {
+        "width": 2020,
+        "height": 1593,
+        "min_side_px": 1593,
+        "aspect_ratio": 1.268,
+        "bytes": 39366,
+        "luminance_mean": 249.2,
+        "luminance_stddev": 29.5,
+        "edge_stddev": 53.4,
+        "dark_pixel_ratio": 0.0369,
+        "non_white_ratio": 0.0497
+      },
+      "readable_resolution": true,
+      "integrated": true,
+      "review_outcome": "INTEGRATED_WITH_HOTSPOTS",
+      "review_reason": "Readable exploded parts list drawing; integrated in secure local preview with proven hotspots."
+    },
+    {
+      "drawing_id": "ux3b-ipl-ms180-d-p7",
+      "classification": "EXPLODED_VIEW",
+      "models": [
+        "MS 180"
+      ],
+      "machine_group_nl": "Startinrichting - Ontsteking",
+      "illustration_letter": "D",
+      "source_document_file_name": "stihl_ms-180.vald.ipl.pdf",
+      "source_page": 7,
+      "extraction_kind": "EMBEDDED_RASTER",
+      "proven_part_count": 24,
+      "unique_bound_part_numbers": 23,
+      "bindings_with_catalog_position": 23,
+      "hotspot_count": 6,
+      "hotspot_coordinate_basis": [
+        "OCR_CALLOUT_DIGIT"
+      ],
+      "visual_metrics": {
+        "width": 2020,
+        "height": 1594,
+        "min_side_px": 1594,
+        "aspect_ratio": 1.267,
+        "bytes": 85435,
+        "luminance_mean": 241.6,
+        "luminance_stddev": 42.0,
+        "edge_stddev": 72.5,
+        "dark_pixel_ratio": 0.0928,
+        "non_white_ratio": 0.1277
+      },
+      "readable_resolution": true,
+      "integrated": true,
+      "review_outcome": "INTEGRATED_WITH_HOTSPOTS",
+      "review_reason": "Readable exploded parts list drawing; integrated in secure local preview with proven hotspots."
+    },
+    {
+      "drawing_id": "ux3b-ipl-ms180-e-p9",
+      "classification": "EXPLODED_VIEW",
+      "models": [
+        "MS 180"
+      ],
+      "machine_group_nl": "Kettingsrem",
+      "illustration_letter": "E",
+      "source_document_file_name": "stihl_ms-180.vald.ipl.pdf",
+      "source_page": 9,
+      "extraction_kind": "EMBEDDED_RASTER",
+      "proven_part_count": 24,
+      "unique_bound_part_numbers": 24,
+      "bindings_with_catalog_position": 24,
+      "hotspot_count": 8,
+      "hotspot_coordinate_basis": [
+        "OCR_CALLOUT_DIGIT"
+      ],
+      "visual_metrics": {
+        "width": 2020,
+        "height": 1593,
+        "min_side_px": 1593,
+        "aspect_ratio": 1.268,
+        "bytes": 69233,
+        "luminance_mean": 244.2,
+        "luminance_stddev": 38.7,
+        "edge_stddev": 68.3,
+        "dark_pixel_ratio": 0.0726,
+        "non_white_ratio": 0.0986
+      },
+      "readable_resolution": true,
+      "integrated": true,
+      "review_outcome": "INTEGRATED_WITH_HOTSPOTS",
+      "review_reason": "Readable exploded parts list drawing; integrated in secure local preview with proven hotspots."
+    },
+    {
+      "drawing_id": "ux3b-ipl-ms180-f-p11",
+      "classification": "EXPLODED_VIEW",
+      "models": [
+        "MS 180"
+      ],
+      "machine_group_nl": "Kettingspanner",
+      "illustration_letter": "F",
+      "source_document_file_name": "stihl_ms-180.vald.ipl.pdf",
+      "source_page": 11,
+      "extraction_kind": "EMBEDDED_RASTER",
+      "proven_part_count": 11,
+      "unique_bound_part_numbers": 11,
+      "bindings_with_catalog_position": 10,
+      "hotspot_count": 6,
+      "hotspot_coordinate_basis": [
+        "OCR_CALLOUT_DIGIT"
+      ],
+      "visual_metrics": {
+        "width": 2020,
+        "height": 1598,
+        "min_side_px": 1598,
+        "aspect_ratio": 1.264,
+        "bytes": 63682,
+        "luminance_mean": 244.8,
+        "luminance_stddev": 37.4,
+        "edge_stddev": 65.2,
+        "dark_pixel_ratio": 0.0701,
+        "non_white_ratio": 0.0916
+      },
+      "readable_resolution": true,
+      "integrated": true,
+      "review_outcome": "INTEGRATED_WITH_HOTSPOTS",
+      "review_reason": "Readable exploded parts list drawing; integrated in secure local preview with proven hotspots."
+    },
+    {
+      "drawing_id": "ux3b-ipl-ms180-g-p13",
+      "classification": "EXPLODED_VIEW",
+      "models": [
+        "MS 180"
+      ],
+      "machine_group_nl": "Luchtfilter - Kap",
+      "illustration_letter": "G",
+      "source_document_file_name": "stihl_ms-180.vald.ipl.pdf",
+      "source_page": 13,
+      "extraction_kind": "EMBEDDED_RASTER",
+      "proven_part_count": 17,
+      "unique_bound_part_numbers": 17,
+      "bindings_with_catalog_position": 17,
+      "hotspot_count": 7,
+      "hotspot_coordinate_basis": [
+        "OCR_CALLOUT_DIGIT"
+      ],
+      "visual_metrics": {
+        "width": 2020,
+        "height": 1593,
+        "min_side_px": 1593,
+        "aspect_ratio": 1.268,
+        "bytes": 68838,
+        "luminance_mean": 245.1,
+        "luminance_stddev": 35.5,
+        "edge_stddev": 66.4,
+        "dark_pixel_ratio": 0.0709,
+        "non_white_ratio": 0.098
+      },
+      "readable_resolution": true,
+      "integrated": true,
+      "review_outcome": "INTEGRATED_WITH_HOTSPOTS",
+      "review_reason": "Readable exploded parts list drawing; integrated in secure local preview with proven hotspots."
+    },
+    {
+      "drawing_id": "ux3b-ipl-ms180-h-p15",
+      "classification": "EXPLODED_VIEW",
+      "models": [
+        "MS 180"
+      ],
+      "machine_group_nl": "Handgreepframe - Gereedschap",
+      "illustration_letter": "H",
+      "source_document_file_name": "stihl_ms-180.vald.ipl.pdf",
+      "source_page": 15,
+      "extraction_kind": "EMBEDDED_RASTER",
+      "proven_part_count": 9,
+      "unique_bound_part_numbers": 9,
+      "bindings_with_catalog_position": 9,
+      "hotspot_count": 0,
+      "hotspot_coordinate_basis": [],
+      "visual_metrics": {
+        "width": 2020,
+        "height": 1593,
+        "min_side_px": 1593,
+        "aspect_ratio": 1.268,
+        "bytes": 53417,
+        "luminance_mean": 245.8,
+        "luminance_stddev": 36.5,
+        "edge_stddev": 65.7,
+        "dark_pixel_ratio": 0.0604,
+        "non_white_ratio": 0.0814
+      },
+      "readable_resolution": true,
+      "integrated": true,
+      "review_outcome": "INTEGRATED_WITHOUT_CONFIRMED_CALLOUT_HOTSPOTS",
+      "review_reason": "Readable exploded parts list drawing; integrated in secure local preview; no confirmed callout coordinates, verified part list fallback."
+    },
+    {
+      "drawing_id": "ux3b-ipl-ms180-j-p17",
+      "classification": "EXPLODED_VIEW",
+      "models": [
+        "MS 180"
+      ],
+      "machine_group_nl": "Carburateur",
+      "illustration_letter": "J",
+      "source_document_file_name": "stihl_ms-180.vald.ipl.pdf",
+      "source_page": 17,
+      "extraction_kind": "EMBEDDED_RASTER",
+      "proven_part_count": 28,
+      "unique_bound_part_numbers": 28,
+      "bindings_with_catalog_position": 28,
+      "hotspot_count": 11,
+      "hotspot_coordinate_basis": [
+        "OCR_CALLOUT_DIGIT"
+      ],
+      "visual_metrics": {
+        "width": 2020,
+        "height": 1605,
+        "min_side_px": 1605,
+        "aspect_ratio": 1.259,
+        "bytes": 47005,
+        "luminance_mean": 246.9,
+        "luminance_stddev": 35.8,
+        "edge_stddev": 58.7,
+        "dark_pixel_ratio": 0.0506,
+        "non_white_ratio": 0.0659
+      },
+      "readable_resolution": true,
+      "integrated": true,
+      "review_outcome": "INTEGRATED_WITH_HOTSPOTS",
+      "review_reason": "Readable exploded parts list drawing; integrated in secure local preview with proven hotspots."
+    },
+    {
+      "drawing_id": "ux3b-ipl-ms210-a-p2",
+      "classification": "EXPLODED_VIEW",
+      "models": [
+        "MS 210"
+      ],
+      "machine_group_nl": "Korte motor",
+      "illustration_letter": "A",
+      "source_document_file_name": "stihl_ms-210_ms-230_ms-250.ipl.pdf",
+      "source_page": 2,
+      "extraction_kind": "EMBEDDED_VECTOR",
+      "proven_part_count": 18,
+      "unique_bound_part_numbers": 18,
+      "bindings_with_catalog_position": 17,
+      "hotspot_count": 17,
+      "hotspot_coordinate_basis": [
+        "PDF_TEXT_CALLOUT"
+      ],
+      "visual_metrics": {
+        "width": 1033,
+        "height": 879,
+        "min_side_px": 879,
+        "aspect_ratio": 1.175,
+        "bytes": 130652,
+        "luminance_mean": 244.6,
+        "luminance_stddev": 41.7,
+        "edge_stddev": 59.9,
+        "dark_pixel_ratio": 0.0612,
+        "non_white_ratio": 0.0771
+      },
+      "readable_resolution": true,
+      "integrated": true,
+      "review_outcome": "INTEGRATED_WITH_HOTSPOTS",
+      "review_reason": "Readable exploded parts list drawing; integrated in secure local preview with proven hotspots."
+    },
+    {
+      "drawing_id": "ux3b-ipl-ms210-b-p3",
+      "classification": "EXPLODED_VIEW",
+      "models": [
+        "MS 230"
+      ],
+      "machine_group_nl": "Korte motor",
+      "illustration_letter": "B",
+      "source_document_file_name": "stihl_ms-210_ms-230_ms-250.ipl.pdf",
+      "source_page": 3,
+      "extraction_kind": "EMBEDDED_VECTOR",
+      "proven_part_count": 19,
+      "unique_bound_part_numbers": 19,
+      "bindings_with_catalog_position": 19,
+      "hotspot_count": 18,
+      "hotspot_coordinate_basis": [
+        "PDF_TEXT_CALLOUT"
+      ],
+      "visual_metrics": {
+        "width": 1033,
+        "height": 879,
+        "min_side_px": 879,
+        "aspect_ratio": 1.175,
+        "bytes": 132071,
+        "luminance_mean": 244.5,
+        "luminance_stddev": 41.9,
+        "edge_stddev": 60.3,
+        "dark_pixel_ratio": 0.062,
+        "non_white_ratio": 0.0781
+      },
+      "readable_resolution": true,
+      "integrated": true,
+      "review_outcome": "INTEGRATED_WITH_HOTSPOTS",
+      "review_reason": "Readable exploded parts list drawing; integrated in secure local preview with proven hotspots."
+    },
+    {
+      "drawing_id": "ux3b-ipl-ms210-c-p4",
+      "classification": "EXPLODED_VIEW",
+      "models": [
+        "MS 250"
+      ],
+      "machine_group_nl": "Korte motor",
+      "illustration_letter": "C",
+      "source_document_file_name": "stihl_ms-210_ms-230_ms-250.ipl.pdf",
+      "source_page": 4,
+      "extraction_kind": "EMBEDDED_VECTOR",
+      "proven_part_count": 19,
+      "unique_bound_part_numbers": 19,
+      "bindings_with_catalog_position": 18,
+      "hotspot_count": 18,
+      "hotspot_coordinate_basis": [
+        "PDF_TEXT_CALLOUT"
+      ],
+      "visual_metrics": {
+        "width": 1033,
+        "height": 878,
+        "min_side_px": 878,
+        "aspect_ratio": 1.177,
+        "bytes": 132006,
+        "luminance_mean": 244.5,
+        "luminance_stddev": 41.8,
+        "edge_stddev": 60.4,
+        "dark_pixel_ratio": 0.0616,
+        "non_white_ratio": 0.0779
+      },
+      "readable_resolution": true,
+      "integrated": true,
+      "review_outcome": "INTEGRATED_WITH_HOTSPOTS",
+      "review_reason": "Readable exploded parts list drawing; integrated in secure local preview with proven hotspots."
+    },
+    {
+      "drawing_id": "ux3b-ipl-ms210-d-p5",
+      "classification": "EXPLODED_VIEW",
+      "models": [
+        "MS 210",
+        "MS 230",
+        "MS 250"
+      ],
+      "machine_group_nl": "Motorbehuizing",
+      "illustration_letter": "D",
+      "source_document_file_name": "stihl_ms-210_ms-230_ms-250.ipl.pdf",
+      "source_page": 5,
+      "extraction_kind": "EMBEDDED_VECTOR",
+      "proven_part_count": 44,
+      "unique_bound_part_numbers": 19,
+      "bindings_with_catalog_position": 38,
+      "hotspot_count": 19,
+      "hotspot_coordinate_basis": [
+        "PDF_TEXT_CALLOUT"
+      ],
+      "visual_metrics": {
+        "width": 1033,
+        "height": 880,
+        "min_side_px": 880,
+        "aspect_ratio": 1.174,
+        "bytes": 146190,
+        "luminance_mean": 244.4,
+        "luminance_stddev": 40.7,
+        "edge_stddev": 61.0,
+        "dark_pixel_ratio": 0.0657,
+        "non_white_ratio": 0.0845
+      },
+      "readable_resolution": true,
+      "integrated": true,
+      "review_outcome": "INTEGRATED_WITH_HOTSPOTS",
+      "review_reason": "Readable exploded parts list drawing; integrated in secure local preview with proven hotspots."
+    },
+    {
+      "drawing_id": "ux3b-ipl-ms210-e-p6",
+      "classification": "EXPLODED_VIEW",
+      "models": [
+        "MS 210",
+        "MS 230",
+        "MS 250"
+      ],
+      "machine_group_nl": "Snelkettingspanner",
+      "illustration_letter": "E",
+      "source_document_file_name": "stihl_ms-210_ms-230_ms-250.ipl.pdf",
+      "source_page": 6,
+      "extraction_kind": "EMBEDDED_VECTOR",
+      "proven_part_count": 36,
+      "unique_bound_part_numbers": 12,
+      "bindings_with_catalog_position": 33,
+      "hotspot_count": 0,
+      "hotspot_coordinate_basis": [],
+      "visual_metrics": {
+        "width": 1031,
+        "height": 869,
+        "min_side_px": 869,
+        "aspect_ratio": 1.186,
+        "bytes": 157475,
+        "luminance_mean": 247.1,
+        "luminance_stddev": 30.5,
+        "edge_stddev": 60.5,
+        "dark_pixel_ratio": 0.0602,
+        "non_white_ratio": 0.0841
+      },
+      "readable_resolution": true,
+      "integrated": true,
+      "review_outcome": "INTEGRATED_WITHOUT_CONFIRMED_CALLOUT_HOTSPOTS",
+      "review_reason": "Readable exploded parts list drawing; integrated in secure local preview; no confirmed callout coordinates, verified part list fallback."
+    },
+    {
+      "drawing_id": "ux3b-ipl-ms210-f-p7",
+      "classification": "EXPLODED_VIEW",
+      "models": [
+        "MS 210",
+        "MS 230",
+        "MS 250"
+      ],
+      "machine_group_nl": "Oliepomp",
+      "illustration_letter": "F",
+      "source_document_file_name": "stihl_ms-210_ms-230_ms-250.ipl.pdf",
+      "source_page": 7,
+      "extraction_kind": "EMBEDDED_VECTOR",
+      "proven_part_count": 22,
+      "unique_bound_part_numbers": 8,
+      "bindings_with_catalog_position": 22,
+      "hotspot_count": 8,
+      "hotspot_coordinate_basis": [
+        "PDF_TEXT_CALLOUT"
+      ],
+      "visual_metrics": {
+        "width": 1033,
+        "height": 879,
+        "min_side_px": 879,
+        "aspect_ratio": 1.175,
+        "bytes": 107871,
+        "luminance_mean": 249.0,
+        "luminance_stddev": 29.2,
+        "edge_stddev": 51.3,
+        "dark_pixel_ratio": 0.0403,
+        "non_white_ratio": 0.0534
+      },
+      "readable_resolution": true,
+      "integrated": true,
+      "review_outcome": "INTEGRATED_WITH_HOTSPOTS",
+      "review_reason": "Readable exploded parts list drawing; integrated in secure local preview with proven hotspots."
+    },
+    {
+      "drawing_id": "ux3b-ipl-ms210-g-p8",
+      "classification": "EXPLODED_VIEW",
+      "models": [
+        "MS 210",
+        "MS 230",
+        "MS 250"
+      ],
+      "machine_group_nl": "Koppeling",
+      "illustration_letter": "G",
+      "source_document_file_name": "stihl_ms-210_ms-230_ms-250.ipl.pdf",
+      "source_page": 8,
+      "extraction_kind": "EMBEDDED_VECTOR",
+      "proven_part_count": 36,
+      "unique_bound_part_numbers": 12,
+      "bindings_with_catalog_position": 33,
+      "hotspot_count": 10,
+      "hotspot_coordinate_basis": [
+        "PDF_TEXT_CALLOUT"
+      ],
+      "visual_metrics": {
+        "width": 1033,
+        "height": 880,
+        "min_side_px": 880,
+        "aspect_ratio": 1.174,
+        "bytes": 159506,
+        "luminance_mean": 245.4,
+        "luminance_stddev": 37.2,
+        "edge_stddev": 61.7,
+        "dark_pixel_ratio": 0.0628,
+        "non_white_ratio": 0.084
+      },
+      "readable_resolution": true,
+      "integrated": true,
+      "review_outcome": "INTEGRATED_WITH_HOTSPOTS",
+      "review_reason": "Readable exploded parts list drawing; integrated in secure local preview with proven hotspots."
+    },
+    {
+      "drawing_id": "ux3b-ipl-ms210-h-p9",
+      "classification": "EXPLODED_VIEW",
+      "models": [
+        "MS 210",
+        "MS 230",
+        "MS 250"
+      ],
+      "machine_group_nl": "Kettingsrem",
+      "illustration_letter": "H",
+      "source_document_file_name": "stihl_ms-210_ms-230_ms-250.ipl.pdf",
+      "source_page": 9,
+      "extraction_kind": "EMBEDDED_VECTOR",
+      "proven_part_count": 38,
+      "unique_bound_part_numbers": 14,
+      "bindings_with_catalog_position": 38,
+      "hotspot_count": 14,
+      "hotspot_coordinate_basis": [
+        "PDF_TEXT_CALLOUT"
+      ],
+      "visual_metrics": {
+        "width": 1013,
+        "height": 651,
+        "min_side_px": 651,
+        "aspect_ratio": 1.556,
+        "bytes": 175116,
+        "luminance_mean": 238.7,
+        "luminance_stddev": 48.3,
+        "edge_stddev": 76.2,
+        "dark_pixel_ratio": 0.1004,
+        "non_white_ratio": 0.1489
+      },
+      "readable_resolution": true,
+      "integrated": true,
+      "review_outcome": "INTEGRATED_WITH_HOTSPOTS",
+      "review_reason": "Readable exploded parts list drawing; integrated in secure local preview with proven hotspots."
+    },
+    {
+      "drawing_id": "ux3b-ipl-ms210-j-p10",
+      "classification": "EXPLODED_VIEW",
+      "models": [
+        "MS 210",
+        "MS 230",
+        "MS 250"
+      ],
+      "machine_group_nl": "Uitlaat",
+      "illustration_letter": "J",
+      "source_document_file_name": "stihl_ms-210_ms-230_ms-250.ipl.pdf",
+      "source_page": 10,
+      "extraction_kind": "EMBEDDED_VECTOR",
+      "proven_part_count": 10,
+      "unique_bound_part_numbers": 4,
+      "bindings_with_catalog_position": 10,
+      "hotspot_count": 6,
+      "hotspot_coordinate_basis": [
+        "PDF_TEXT_CALLOUT"
+      ],
+      "visual_metrics": {
+        "width": 745,
+        "height": 821,
+        "min_side_px": 745,
+        "aspect_ratio": 0.907,
+        "bytes": 135520,
+        "luminance_mean": 243.6,
+        "luminance_stddev": 40.9,
+        "edge_stddev": 65.6,
+        "dark_pixel_ratio": 0.07,
+        "non_white_ratio": 0.1087
+      },
+      "readable_resolution": true,
+      "integrated": true,
+      "review_outcome": "INTEGRATED_WITH_HOTSPOTS",
+      "review_reason": "Readable exploded parts list drawing; integrated in secure local preview with proven hotspots."
+    },
+    {
+      "drawing_id": "ux3b-ipl-ms210-k-p11",
+      "classification": "EXPLODED_VIEW",
+      "models": [
+        "MS 210",
+        "MS 230",
+        "MS 250"
+      ],
+      "machine_group_nl": "Ontsteking",
+      "illustration_letter": "K",
+      "source_document_file_name": "stihl_ms-210_ms-230_ms-250.ipl.pdf",
+      "source_page": 11,
+      "extraction_kind": "EMBEDDED_VECTOR",
+      "proven_part_count": 39,
+      "unique_bound_part_numbers": 13,
+      "bindings_with_catalog_position": 36,
+      "hotspot_count": 12,
+      "hotspot_coordinate_basis": [
+        "PDF_TEXT_CALLOUT"
+      ],
+      "visual_metrics": {
+        "width": 1033,
+        "height": 880,
+        "min_side_px": 880,
+        "aspect_ratio": 1.174,
+        "bytes": 139156,
+        "luminance_mean": 246.2,
+        "luminance_stddev": 35.1,
+        "edge_stddev": 59.4,
+        "dark_pixel_ratio": 0.0588,
+        "non_white_ratio": 0.0772
+      },
+      "readable_resolution": true,
+      "integrated": true,
+      "review_outcome": "INTEGRATED_WITH_HOTSPOTS",
+      "review_reason": "Readable exploded parts list drawing; integrated in secure local preview with proven hotspots."
+    },
+    {
+      "drawing_id": "ux3b-ipl-ms210-l-p12",
+      "classification": "EXPLODED_VIEW",
+      "models": [
+        "MS 210",
+        "MS 230",
+        "MS 250"
+      ],
+      "machine_group_nl": "Startinrichting",
+      "illustration_letter": "L",
+      "source_document_file_name": "stihl_ms-210_ms-230_ms-250.ipl.pdf",
+      "source_page": 12,
+      "extraction_kind": "EMBEDDED_VECTOR",
+      "proven_part_count": 47,
+      "unique_bound_part_numbers": 19,
+      "bindings_with_catalog_position": 44,
+      "hotspot_count": 18,
+      "hotspot_coordinate_basis": [
+        "PDF_TEXT_CALLOUT"
+      ],
+      "visual_metrics": {
+        "width": 1030,
+        "height": 880,
+        "min_side_px": 880,
+        "aspect_ratio": 1.17,
+        "bytes": 128283,
+        "luminance_mean": 247.8,
+        "luminance_stddev": 32.0,
+        "edge_stddev": 54.8,
+        "dark_pixel_ratio": 0.0488,
+        "non_white_ratio": 0.0644
+      },
+      "readable_resolution": true,
+      "integrated": true,
+      "review_outcome": "INTEGRATED_WITH_HOTSPOTS",
+      "review_reason": "Readable exploded parts list drawing; integrated in secure local preview with proven hotspots."
+    },
+    {
+      "drawing_id": "ux3b-ipl-ms210-m-p13",
+      "classification": "EXPLODED_VIEW",
+      "models": [
+        "MS 210",
+        "MS 230",
+        "MS 250"
+      ],
+      "machine_group_nl": "Luchtfilter",
+      "illustration_letter": "M",
+      "source_document_file_name": "stihl_ms-210_ms-230_ms-250.ipl.pdf",
+      "source_page": 13,
+      "extraction_kind": "EMBEDDED_VECTOR",
+      "proven_part_count": 33,
+      "unique_bound_part_numbers": 11,
+      "bindings_with_catalog_position": 24,
+      "hotspot_count": 17,
+      "hotspot_coordinate_basis": [
+        "PDF_TEXT_CALLOUT"
+      ],
+      "visual_metrics": {
+        "width": 1033,
+        "height": 880,
+        "min_side_px": 880,
+        "aspect_ratio": 1.174,
+        "bytes": 80228,
+        "luminance_mean": 250.2,
+        "luminance_stddev": 27.1,
+        "edge_stddev": 47.9,
+        "dark_pixel_ratio": 0.0305,
+        "non_white_ratio": 0.0405
+      },
+      "readable_resolution": true,
+      "integrated": true,
+      "review_outcome": "INTEGRATED_WITH_HOTSPOTS",
+      "review_reason": "Readable exploded parts list drawing; integrated in secure local preview with proven hotspots."
+    },
+    {
+      "drawing_id": "ux3b-ipl-ms210-n-p14",
+      "classification": "EXPLODED_VIEW",
+      "models": [
+        "MS 210",
+        "MS 230",
+        "MS 250"
+      ],
+      "machine_group_nl": "Handgreepbehuizing",
+      "illustration_letter": "N",
+      "source_document_file_name": "stihl_ms-210_ms-230_ms-250.ipl.pdf",
+      "source_page": 14,
+      "extraction_kind": "EMBEDDED_VECTOR",
+      "proven_part_count": 81,
+      "unique_bound_part_numbers": 27,
+      "bindings_with_catalog_position": 75,
+      "hotspot_count": 38,
+      "hotspot_coordinate_basis": [
+        "PDF_TEXT_CALLOUT"
+      ],
+      "visual_metrics": {
+        "width": 1033,
+        "height": 880,
+        "min_side_px": 880,
+        "aspect_ratio": 1.174,
+        "bytes": 238340,
+        "luminance_mean": 237.5,
+        "luminance_stddev": 50.9,
+        "edge_stddev": 78.1,
+        "dark_pixel_ratio": 0.1078,
+        "non_white_ratio": 0.1418
+      },
+      "readable_resolution": true,
+      "integrated": true,
+      "review_outcome": "INTEGRATED_WITH_HOTSPOTS",
+      "review_reason": "Readable exploded parts list drawing; integrated in secure local preview with proven hotspots."
+    },
+    {
+      "drawing_id": "ux3b-ipl-ms210-o-p15",
+      "classification": "EXPLODED_VIEW",
+      "models": [
+        "MS 210",
+        "MS 230",
+        "MS 250"
+      ],
+      "machine_group_nl": "Carburateur WT-215, WT-286",
+      "illustration_letter": "O",
+      "source_document_file_name": "stihl_ms-210_ms-230_ms-250.ipl.pdf",
+      "source_page": 15,
+      "extraction_kind": "EMBEDDED_VECTOR",
+      "proven_part_count": 99,
+      "unique_bound_part_numbers": 33,
+      "bindings_with_catalog_position": 90,
+      "hotspot_count": 0,
+      "hotspot_coordinate_basis": [],
+      "visual_metrics": {
+        "width": 1032,
+        "height": 879,
+        "min_side_px": 879,
+        "aspect_ratio": 1.174,
+        "bytes": 123798,
+        "luminance_mean": 247.2,
+        "luminance_stddev": 35.2,
+        "edge_stddev": 55.7,
+        "dark_pixel_ratio": 0.0475,
+        "non_white_ratio": 0.0639
+      },
+      "readable_resolution": true,
+      "integrated": true,
+      "review_outcome": "INTEGRATED_WITHOUT_CONFIRMED_CALLOUT_HOTSPOTS",
+      "review_reason": "Readable exploded parts list drawing; integrated in secure local preview; no confirmed callout coordinates, verified part list fallback."
+    },
+    {
+      "drawing_id": "ux3b-ipl-ms210-p-p16",
+      "classification": "EXPLODED_VIEW",
+      "models": [
+        "MS 210",
+        "MS 230",
+        "MS 250"
+      ],
+      "machine_group_nl": "Carburateur C1Q-S75, C1Q-S76, C1Q-S77 USA",
+      "illustration_letter": "P",
+      "source_document_file_name": "stihl_ms-210_ms-230_ms-250.ipl.pdf",
+      "source_page": 16,
+      "extraction_kind": "EMBEDDED_VECTOR",
+      "proven_part_count": 96,
+      "unique_bound_part_numbers": 32,
+      "bindings_with_catalog_position": 93,
+      "hotspot_count": 26,
+      "hotspot_coordinate_basis": [
+        "PDF_TEXT_CALLOUT"
+      ],
+      "visual_metrics": {
+        "width": 1033,
+        "height": 889,
+        "min_side_px": 889,
+        "aspect_ratio": 1.162,
+        "bytes": 172373,
+        "luminance_mean": 243.6,
+        "luminance_stddev": 41.1,
+        "edge_stddev": 67.4,
+        "dark_pixel_ratio": 0.0727,
+        "non_white_ratio": 0.0955
+      },
+      "readable_resolution": true,
+      "integrated": true,
+      "review_outcome": "INTEGRATED_WITH_HOTSPOTS",
+      "review_reason": "Readable exploded parts list drawing; integrated in secure local preview with proven hotspots."
+    },
+    {
+      "drawing_id": "ux3b-ipl-ms210-q-p17",
+      "classification": "EXPLODED_VIEW",
+      "models": [
+        "MS 210",
+        "MS 230",
+        "MS 250"
+      ],
+      "machine_group_nl": "Gereedschap, extra's",
+      "illustration_letter": "Q",
+      "source_document_file_name": "stihl_ms-210_ms-230_ms-250.ipl.pdf",
+      "source_page": 17,
+      "extraction_kind": "EMBEDDED_VECTOR",
+      "proven_part_count": 12,
+      "unique_bound_part_numbers": 6,
+      "bindings_with_catalog_position": 7,
+      "hotspot_count": 6,
+      "hotspot_coordinate_basis": [
+        "PDF_TEXT_CALLOUT"
+      ],
+      "visual_metrics": {
+        "width": 1033,
+        "height": 880,
+        "min_side_px": 880,
+        "aspect_ratio": 1.174,
+        "bytes": 117096,
+        "luminance_mean": 245.9,
+        "luminance_stddev": 39.4,
+        "edge_stddev": 58.5,
+        "dark_pixel_ratio": 0.0528,
+        "non_white_ratio": 0.0687
+      },
+      "readable_resolution": true,
+      "integrated": true,
+      "review_outcome": "INTEGRATED_WITH_HOTSPOTS",
+      "review_reason": "Readable exploded parts list drawing; integrated in secure local preview with proven hotspots."
+    },
+    {
+      "drawing_id": "ux3b-ipl-ms341-a-p1",
+      "classification": "EXPLODED_VIEW",
+      "models": [
+        "MS 341"
+      ],
+      "machine_group_nl": "Carter",
+      "illustration_letter": "A",
+      "source_document_file_name": "stihl_ms-341.ipl.pdf",
+      "source_page": 1,
+      "extraction_kind": "EMBEDDED_RASTER",
+      "proven_part_count": 24,
+      "unique_bound_part_numbers": 23,
+      "bindings_with_catalog_position": 22,
+      "hotspot_count": 13,
+      "hotspot_coordinate_basis": [
+        "OCR_CALLOUT_DIGIT"
+      ],
+      "visual_metrics": {
+        "width": 2021,
+        "height": 1596,
+        "min_side_px": 1596,
+        "aspect_ratio": 1.266,
+        "bytes": 66014,
+        "luminance_mean": 16.9,
+        "luminance_stddev": 54.0,
+        "edge_stddev": 60.2,
+        "dark_pixel_ratio": 0.9621,
+        "non_white_ratio": 0.9843
+      },
+      "readable_resolution": true,
+      "integrated": true,
+      "review_outcome": "INTEGRATED_WITH_HOTSPOTS",
+      "review_reason": "Readable exploded parts list drawing; integrated in secure local preview with proven hotspots."
+    },
+    {
+      "drawing_id": "ux3b-ipl-ms341-b-p3",
+      "classification": "EXPLODED_VIEW",
+      "models": [
+        "MS 341"
+      ],
+      "machine_group_nl": "Cilinder - Uitlaat",
+      "illustration_letter": "B",
+      "source_document_file_name": "stihl_ms-341.ipl.pdf",
+      "source_page": 3,
+      "extraction_kind": "EMBEDDED_RASTER",
+      "proven_part_count": 19,
+      "unique_bound_part_numbers": 19,
+      "bindings_with_catalog_position": 18,
+      "hotspot_count": 4,
+      "hotspot_coordinate_basis": [
+        "OCR_CALLOUT_DIGIT"
+      ],
+      "visual_metrics": {
+        "width": 2021,
+        "height": 1592,
+        "min_side_px": 1592,
+        "aspect_ratio": 1.269,
+        "bytes": 66675,
+        "luminance_mean": 17.2,
+        "luminance_stddev": 54.4,
+        "edge_stddev": 61.1,
+        "dark_pixel_ratio": 0.9617,
+        "non_white_ratio": 0.9834
+      },
+      "readable_resolution": true,
+      "integrated": true,
+      "review_outcome": "INTEGRATED_WITH_HOTSPOTS",
+      "review_reason": "Readable exploded parts list drawing; integrated in secure local preview with proven hotspots."
+    },
+    {
+      "drawing_id": "ux3b-ipl-ms341-c-p5",
+      "classification": "EXPLODED_VIEW",
+      "models": [
+        "MS 341"
+      ],
+      "machine_group_nl": "Oliepomp - Koppeling",
+      "illustration_letter": "C",
+      "source_document_file_name": "stihl_ms-341.ipl.pdf",
+      "source_page": 5,
+      "extraction_kind": "EMBEDDED_RASTER",
+      "proven_part_count": 24,
+      "unique_bound_part_numbers": 24,
+      "bindings_with_catalog_position": 23,
+      "hotspot_count": 11,
+      "hotspot_coordinate_basis": [
+        "OCR_CALLOUT_DIGIT"
+      ],
+      "visual_metrics": {
+        "width": 2021,
+        "height": 1592,
+        "min_side_px": 1592,
+        "aspect_ratio": 1.269,
+        "bytes": 76879,
+        "luminance_mean": 18.5,
+        "luminance_stddev": 54.8,
+        "edge_stddev": 64.3,
+        "dark_pixel_ratio": 0.9646,
+        "non_white_ratio": 0.9874
+      },
+      "readable_resolution": true,
+      "integrated": true,
+      "review_outcome": "INTEGRATED_WITH_HOTSPOTS",
+      "review_reason": "Readable exploded parts list drawing; integrated in secure local preview with proven hotspots."
+    },
+    {
+      "drawing_id": "ux3b-ipl-ms341-d-p7",
+      "classification": "EXPLODED_VIEW",
+      "models": [
+        "MS 341"
+      ],
+      "machine_group_nl": "Kettingsrem - Ontsteking",
+      "illustration_letter": "D",
+      "source_document_file_name": "stihl_ms-341.ipl.pdf",
+      "source_page": 7,
+      "extraction_kind": "EMBEDDED_RASTER",
+      "proven_part_count": 18,
+      "unique_bound_part_numbers": 17,
+      "bindings_with_catalog_position": 17,
+      "hotspot_count": 7,
+      "hotspot_coordinate_basis": [
+        "OCR_CALLOUT_DIGIT"
+      ],
+      "visual_metrics": {
+        "width": 2021,
+        "height": 1592,
+        "min_side_px": 1592,
+        "aspect_ratio": 1.269,
+        "bytes": 80524,
+        "luminance_mean": 19.3,
+        "luminance_stddev": 56.0,
+        "edge_stddev": 65.7,
+        "dark_pixel_ratio": 0.9627,
+        "non_white_ratio": 0.9864
+      },
+      "readable_resolution": true,
+      "integrated": true,
+      "review_outcome": "INTEGRATED_WITH_HOTSPOTS",
+      "review_reason": "Readable exploded parts list drawing; integrated in secure local preview with proven hotspots."
+    },
+    {
+      "drawing_id": "ux3b-ipl-ms341-e-p9",
+      "classification": "EXPLODED_VIEW",
+      "models": [
+        "MS 341"
+      ],
+      "machine_group_nl": "Startinrichting",
+      "illustration_letter": "E",
+      "source_document_file_name": "stihl_ms-341.ipl.pdf",
+      "source_page": 9,
+      "extraction_kind": "EMBEDDED_RASTER",
+      "proven_part_count": 27,
+      "unique_bound_part_numbers": 27,
+      "bindings_with_catalog_position": 23,
+      "hotspot_count": 11,
+      "hotspot_coordinate_basis": [
+        "OCR_CALLOUT_DIGIT"
+      ],
+      "visual_metrics": {
+        "width": 2029,
+        "height": 1592,
+        "min_side_px": 1592,
+        "aspect_ratio": 1.274,
+        "bytes": 70263,
+        "luminance_mean": 17.4,
+        "luminance_stddev": 54.7,
+        "edge_stddev": 61.0,
+        "dark_pixel_ratio": 0.9606,
+        "non_white_ratio": 0.9838
+      },
+      "readable_resolution": true,
+      "integrated": true,
+      "review_outcome": "INTEGRATED_WITH_HOTSPOTS",
+      "review_reason": "Readable exploded parts list drawing; integrated in secure local preview with proven hotspots."
+    },
+    {
+      "drawing_id": "ux3b-ipl-ms341-e-p11",
+      "classification": "EXPLODED_VIEW",
+      "models": [
+        "MS 341"
+      ],
+      "machine_group_nl": "Startinrichting",
+      "illustration_letter": "E",
+      "source_document_file_name": "stihl_ms-341.ipl.pdf",
+      "source_page": 11,
+      "extraction_kind": "EMBEDDED_RASTER",
+      "proven_part_count": 27,
+      "unique_bound_part_numbers": 27,
+      "bindings_with_catalog_position": 23,
+      "hotspot_count": 11,
+      "hotspot_coordinate_basis": [
+        "OCR_CALLOUT_DIGIT"
+      ],
+      "visual_metrics": {
+        "width": 2029,
+        "height": 1592,
+        "min_side_px": 1592,
+        "aspect_ratio": 1.274,
+        "bytes": 70263,
+        "luminance_mean": 17.4,
+        "luminance_stddev": 54.7,
+        "edge_stddev": 61.0,
+        "dark_pixel_ratio": 0.9606,
+        "non_white_ratio": 0.9838
+      },
+      "readable_resolution": true,
+      "integrated": true,
+      "review_outcome": "INTEGRATED_WITH_HOTSPOTS",
+      "review_reason": "Readable exploded parts list drawing; integrated in secure local preview with proven hotspots."
+    },
+    {
+      "drawing_id": "ux3b-ipl-ms341-f-p13",
+      "classification": "EXPLODED_VIEW",
+      "models": [
+        "MS 341"
+      ],
+      "machine_group_nl": "Brandstoftankbehuizing",
+      "illustration_letter": "F",
+      "source_document_file_name": "stihl_ms-341.ipl.pdf",
+      "source_page": 13,
+      "extraction_kind": "EMBEDDED_RASTER",
+      "proven_part_count": 16,
+      "unique_bound_part_numbers": 16,
+      "bindings_with_catalog_position": 13,
+      "hotspot_count": 6,
+      "hotspot_coordinate_basis": [
+        "OCR_CALLOUT_DIGIT"
+      ],
+      "visual_metrics": {
+        "width": 2021,
+        "height": 1592,
+        "min_side_px": 1592,
+        "aspect_ratio": 1.269,
+        "bytes": 59352,
+        "luminance_mean": 15.4,
+        "luminance_stddev": 52.0,
+        "edge_stddev": 57.7,
+        "dark_pixel_ratio": 0.965,
+        "non_white_ratio": 0.9847
+      },
+      "readable_resolution": true,
+      "integrated": true,
+      "review_outcome": "INTEGRATED_WITH_HOTSPOTS",
+      "review_reason": "Readable exploded parts list drawing; integrated in secure local preview with proven hotspots."
+    },
+    {
+      "drawing_id": "ux3b-ipl-ms341-g-p15",
+      "classification": "EXPLODED_VIEW",
+      "models": [
+        "MS 341"
+      ],
+      "machine_group_nl": "Trillingdemping - Gasklepbediening",
+      "illustration_letter": "G",
+      "source_document_file_name": "stihl_ms-341.ipl.pdf",
+      "source_page": 15,
+      "extraction_kind": "EMBEDDED_RASTER",
+      "proven_part_count": 22,
+      "unique_bound_part_numbers": 21,
+      "bindings_with_catalog_position": 22,
+      "hotspot_count": 11,
+      "hotspot_coordinate_basis": [
+        "OCR_CALLOUT_DIGIT"
+      ],
+      "visual_metrics": {
+        "width": 2021,
+        "height": 1592,
+        "min_side_px": 1592,
+        "aspect_ratio": 1.269,
+        "bytes": 77359,
+        "luminance_mean": 19.1,
+        "luminance_stddev": 55.5,
+        "edge_stddev": 66.0,
+        "dark_pixel_ratio": 0.9637,
+        "non_white_ratio": 0.9868
+      },
+      "readable_resolution": true,
+      "integrated": true,
+      "review_outcome": "INTEGRATED_WITH_HOTSPOTS",
+      "review_reason": "Readable exploded parts list drawing; integrated in secure local preview with proven hotspots."
+    },
+    {
+      "drawing_id": "ux3b-ipl-ms341-h-p17",
+      "classification": "EXPLODED_VIEW",
+      "models": [
+        "MS 341"
+      ],
+      "machine_group_nl": "Kap - Luchtfilter",
+      "illustration_letter": "H",
+      "source_document_file_name": "stihl_ms-341.ipl.pdf",
+      "source_page": 17,
+      "extraction_kind": "EMBEDDED_RASTER",
+      "proven_part_count": 13,
+      "unique_bound_part_numbers": 13,
+      "bindings_with_catalog_position": 12,
+      "hotspot_count": 8,
+      "hotspot_coordinate_basis": [
+        "OCR_CALLOUT_DIGIT"
+      ],
+      "visual_metrics": {
+        "width": 2021,
+        "height": 1592,
+        "min_side_px": 1592,
+        "aspect_ratio": 1.269,
+        "bytes": 64424,
+        "luminance_mean": 15.8,
+        "luminance_stddev": 51.0,
+        "edge_stddev": 59.8,
+        "dark_pixel_ratio": 0.9702,
+        "non_white_ratio": 0.9898
+      },
+      "readable_resolution": true,
+      "integrated": true,
+      "review_outcome": "INTEGRATED_WITH_HOTSPOTS",
+      "review_reason": "Readable exploded parts list drawing; integrated in secure local preview with proven hotspots."
+    },
+    {
+      "drawing_id": "ux3b-ipl-ms341-j-p19",
+      "classification": "EXPLODED_VIEW",
+      "models": [
+        "MS 341"
+      ],
+      "machine_group_nl": "Carburateur",
+      "illustration_letter": "J",
+      "source_document_file_name": "stihl_ms-341.ipl.pdf",
+      "source_page": 19,
+      "extraction_kind": "EMBEDDED_RASTER",
+      "proven_part_count": 34,
+      "unique_bound_part_numbers": 34,
+      "bindings_with_catalog_position": 31,
+      "hotspot_count": 18,
+      "hotspot_coordinate_basis": [
+        "OCR_CALLOUT_DIGIT"
+      ],
+      "visual_metrics": {
+        "width": 2029,
+        "height": 1592,
+        "min_side_px": 1592,
+        "aspect_ratio": 1.274,
+        "bytes": 53215,
+        "luminance_mean": 13.8,
+        "luminance_stddev": 49.0,
+        "edge_stddev": 55.5,
+        "dark_pixel_ratio": 0.97,
+        "non_white_ratio": 0.9873
+      },
+      "readable_resolution": true,
+      "integrated": true,
+      "review_outcome": "INTEGRATED_WITH_HOTSPOTS",
+      "review_reason": "Readable exploded parts list drawing; integrated in secure local preview with proven hotspots."
+    },
+    {
+      "drawing_id": "ux3b-ipl-ms341-j-p21",
+      "classification": "EXPLODED_VIEW",
+      "models": [
+        "MS 341"
+      ],
+      "machine_group_nl": "Carburateur",
+      "illustration_letter": "J",
+      "source_document_file_name": "stihl_ms-341.ipl.pdf",
+      "source_page": 21,
+      "extraction_kind": "EMBEDDED_RASTER",
+      "proven_part_count": 34,
+      "unique_bound_part_numbers": 34,
+      "bindings_with_catalog_position": 31,
+      "hotspot_count": 18,
+      "hotspot_coordinate_basis": [
+        "OCR_CALLOUT_DIGIT"
+      ],
+      "visual_metrics": {
+        "width": 2029,
+        "height": 1592,
+        "min_side_px": 1592,
+        "aspect_ratio": 1.274,
+        "bytes": 53215,
+        "luminance_mean": 13.8,
+        "luminance_stddev": 49.0,
+        "edge_stddev": 55.5,
+        "dark_pixel_ratio": 0.97,
+        "non_white_ratio": 0.9873
+      },
+      "readable_resolution": true,
+      "integrated": true,
+      "review_outcome": "INTEGRATED_WITH_HOTSPOTS",
+      "review_reason": "Readable exploded parts list drawing; integrated in secure local preview with proven hotspots."
+    },
+    {
+      "drawing_id": "ux3b-ipl-ms341-k-p23",
+      "classification": "EXPLODED_VIEW",
+      "models": [
+        "MS 341"
+      ],
+      "machine_group_nl": "Kettingspanner",
+      "illustration_letter": "K",
+      "source_document_file_name": "stihl_ms-341.ipl.pdf",
+      "source_page": 23,
+      "extraction_kind": "EMBEDDED_RASTER",
+      "proven_part_count": 24,
+      "unique_bound_part_numbers": 22,
+      "bindings_with_catalog_position": 24,
+      "hotspot_count": 14,
+      "hotspot_coordinate_basis": [
+        "OCR_CALLOUT_DIGIT"
+      ],
+      "visual_metrics": {
+        "width": 2025,
+        "height": 1596,
+        "min_side_px": 1596,
+        "aspect_ratio": 1.269,
+        "bytes": 75727,
+        "luminance_mean": 17.3,
+        "luminance_stddev": 52.8,
+        "edge_stddev": 63.1,
+        "dark_pixel_ratio": 0.9685,
+        "non_white_ratio": 0.99
+      },
+      "readable_resolution": true,
+      "integrated": true,
+      "review_outcome": "INTEGRATED_WITH_HOTSPOTS",
+      "review_reason": "Readable exploded parts list drawing; integrated in secure local preview with proven hotspots."
+    },
+    {
+      "drawing_id": "ux3b-ipl-ms341-l-p25",
+      "classification": "EXPLODED_VIEW",
+      "models": [
+        "MS 341"
+      ],
+      "machine_group_nl": "Gereedschap - Speciale accessoires",
+      "illustration_letter": "L",
+      "source_document_file_name": "stihl_ms-341.ipl.pdf",
+      "source_page": 25,
+      "extraction_kind": "EMBEDDED_RASTER",
+      "proven_part_count": 5,
+      "unique_bound_part_numbers": 5,
+      "bindings_with_catalog_position": 4,
+      "hotspot_count": 0,
+      "hotspot_coordinate_basis": [],
+      "visual_metrics": {
+        "width": 2029,
+        "height": 1592,
+        "min_side_px": 1592,
+        "aspect_ratio": 1.274,
+        "bytes": 47486,
+        "luminance_mean": 13.4,
+        "luminance_stddev": 47.4,
+        "edge_stddev": 56.1,
+        "dark_pixel_ratio": 0.9758,
+        "non_white_ratio": 0.9884
+      },
+      "readable_resolution": true,
+      "integrated": true,
+      "review_outcome": "INTEGRATED_WITHOUT_CONFIRMED_CALLOUT_HOTSPOTS",
+      "review_reason": "Readable exploded parts list drawing; integrated in secure local preview; no confirmed callout coordinates, verified part list fallback."
+    },
+    {
+      "drawing_id": "ux3b-fig-11c18ca5-p42-55",
+      "classification": "TECHNICAL_DETAIL_DRAWING",
+      "models": [
+        "024"
+      ],
+      "machine_group": "- Démonter le carter de ventilateur",
+      "source_document_file_name": "RA_127_00_02_01_STIHL 024, 026.pdf",
+      "source_page": 42,
+      "proven_part_count": 1,
+      "hotspot_count": 0,
+      "visual_metrics": {
+        "width": 1075,
+        "height": 1480,
+        "min_side_px": 1075,
+        "aspect_ratio": 0.726,
+        "bytes": 329632,
+        "luminance_mean": 236.2,
+        "luminance_stddev": 45.1,
+        "edge_stddev": 85.7,
+        "dark_pixel_ratio": 0.1386,
+        "non_white_ratio": 0.2066
+      },
+      "readable_resolution": true,
+      "integrated": false,
+      "review_outcome": "NARRATIVE_INSTRUCTION_PAGE",
+      "review_reason": "Full instruction/repair narrative page; not a focused detail drawing for part identification."
+    },
+    {
+      "drawing_id": "ux3b-fig-11c18ca5-p43-56",
+      "classification": "TECHNICAL_DETAIL_DRAWING",
+      "models": [
+        "024"
+      ],
+      "machine_group": "L’assemblage antivibratoire entre",
+      "source_document_file_name": "RA_127_00_02_01_STIHL 024, 026.pdf",
+      "source_page": 43,
+      "proven_part_count": 1,
+      "hotspot_count": 0,
+      "visual_metrics": {
+        "width": 1067,
+        "height": 1473,
+        "min_side_px": 1067,
+        "aspect_ratio": 0.724,
+        "bytes": 345669,
+        "luminance_mean": 235.0,
+        "luminance_stddev": 45.6,
+        "edge_stddev": 87.7,
+        "dark_pixel_ratio": 0.147,
+        "non_white_ratio": 0.2263
+      },
+      "readable_resolution": true,
+      "integrated": false,
+      "review_outcome": "NARRATIVE_INSTRUCTION_PAGE",
+      "review_reason": "Full instruction/repair narrative page; not a focused detail drawing for part identification."
+    },
+    {
+      "drawing_id": "ux3b-fig-6cfabeab-p17-27",
+      "classification": "TECHNICAL_DETAIL_DRAWING",
+      "models": [
+        "021"
+      ],
+      "machine_group": "Remarque: Si la dépression",
+      "source_document_file_name": "RA_135_00_02_01_STIHL 021, 023, 025.pdf",
+      "source_page": 17,
+      "proven_part_count": 1,
+      "hotspot_count": 0,
+      "visual_metrics": {
+        "width": 721,
+        "height": 1473,
+        "min_side_px": 721,
+        "aspect_ratio": 0.489,
+        "bytes": 238301,
+        "luminance_mean": 236.4,
+        "luminance_stddev": 44.0,
+        "edge_stddev": 85.9,
+        "dark_pixel_ratio": 0.1423,
+        "non_white_ratio": 0.2074
+      },
+      "readable_resolution": true,
+      "integrated": false,
+      "review_outcome": "NARRATIVE_INSTRUCTION_PAGE",
+      "review_reason": "Full instruction/repair narrative page; not a focused detail drawing for part identification."
+    },
+    {
+      "drawing_id": "ux3b-fig-6cfabeab-p18-28",
+      "classification": "TECHNICAL_DETAIL_DRAWING",
+      "models": [
+        "021"
+      ],
+      "machine_group": "- Présenter la bague d’étanchéité",
+      "source_document_file_name": "RA_135_00_02_01_STIHL 021, 023, 025.pdf",
+      "source_page": 18,
+      "proven_part_count": 1,
+      "hotspot_count": 0,
+      "visual_metrics": {
+        "width": 705,
+        "height": 1473,
+        "min_side_px": 705,
+        "aspect_ratio": 0.479,
+        "bytes": 199278,
+        "luminance_mean": 240.1,
+        "luminance_stddev": 39.7,
+        "edge_stddev": 80.0,
+        "dark_pixel_ratio": 0.1103,
+        "non_white_ratio": 0.17
+      },
+      "readable_resolution": true,
+      "integrated": false,
+      "review_outcome": "NARRATIVE_INSTRUCTION_PAGE",
+      "review_reason": "Full instruction/repair narrative page; not a focused detail drawing for part identification."
+    },
+    {
+      "drawing_id": "ux3b-fig-e1610056-p81-234",
+      "classification": "TECHNICAL_DETAIL_DRAWING",
+      "models": [
+        "MS 270"
+      ],
+      "machine_group": "MS 270, MS 280",
+      "source_document_file_name": "RA_146_00_02_02_STIHL MS 270, 280.pdf",
+      "source_page": 81,
+      "proven_part_count": 1,
+      "hotspot_count": 0,
+      "visual_metrics": {
+        "width": 719,
+        "height": 291,
+        "min_side_px": 291,
+        "aspect_ratio": 2.471,
+        "bytes": 43858,
+        "luminance_mean": 239.6,
+        "luminance_stddev": 46.9,
+        "edge_stddev": 79.1,
+        "dark_pixel_ratio": 0.0994,
+        "non_white_ratio": 0.1331
+      },
+      "readable_resolution": true,
+      "integrated": false,
+      "review_outcome": "MAINTENANCE_SETTING_DIAGRAM",
+      "review_reason": "Maintenance/depth-gauge setting diagram without catalog position callouts; does not identify a part."
+    },
+    {
+      "drawing_id": "ux3b-fig-e1610056-p81-235",
+      "classification": "TECHNICAL_DETAIL_DRAWING",
+      "models": [
+        "MS 270"
+      ],
+      "machine_group": "MS 270, MS 280",
+      "source_document_file_name": "RA_146_00_02_02_STIHL MS 270, 280.pdf",
+      "source_page": 81,
+      "proven_part_count": 1,
+      "hotspot_count": 0,
+      "visual_metrics": {
+        "width": 350,
+        "height": 282,
+        "min_side_px": 282,
+        "aspect_ratio": 1.241,
+        "bytes": 20874,
+        "luminance_mean": 239.6,
+        "luminance_stddev": 50.7,
+        "edge_stddev": 81.3,
+        "dark_pixel_ratio": 0.0843,
+        "non_white_ratio": 0.113
+      },
+      "readable_resolution": true,
+      "integrated": false,
+      "review_outcome": "INSTRUCTION_STEP_DIAGRAM",
+      "review_reason": "Instruction/repair step illustration (numbered sequence or special tool), not a parts-identification drawing with catalog position callouts."
+    },
+    {
+      "drawing_id": "ux3b-fig-e976dbae-p20-8",
+      "classification": "TECHNICAL_DETAIL_DRAWING",
+      "models": [
+        "MS 200 / 020 T"
+      ],
+      "machine_group": "MS 200, MS 200 T",
+      "source_document_file_name": "RA_161_00_02_02_STIHL MS 200, 200 T.pdf",
+      "source_page": 20,
+      "proven_part_count": 1,
+      "hotspot_count": 0,
+      "visual_metrics": {
+        "width": 1083,
+        "height": 933,
+        "min_side_px": 933,
+        "aspect_ratio": 1.161,
+        "bytes": 235033,
+        "luminance_mean": 235.8,
+        "luminance_stddev": 47.9,
+        "edge_stddev": 83.3,
+        "dark_pixel_ratio": 0.1373,
+        "non_white_ratio": 0.201
+      },
+      "readable_resolution": true,
+      "integrated": false,
+      "review_outcome": "NARRATIVE_INSTRUCTION_PAGE",
+      "review_reason": "Full instruction/repair narrative page; not a focused detail drawing for part identification."
+    },
+    {
+      "drawing_id": "ux3b-fig-e976dbae-p115-147",
+      "classification": "TECHNICAL_DETAIL_DRAWING",
+      "models": [
+        "MS 200 / 020 T"
+      ],
+      "machine_group": "MS 200, MS 200 T",
+      "source_document_file_name": "RA_161_00_02_02_STIHL MS 200, 200 T.pdf",
+      "source_page": 115,
+      "proven_part_count": 2,
+      "hotspot_count": 0,
+      "visual_metrics": {
+        "width": 1059,
+        "height": 1333,
+        "min_side_px": 1059,
+        "aspect_ratio": 0.794,
+        "bytes": 272078,
+        "luminance_mean": 236.6,
+        "luminance_stddev": 45.6,
+        "edge_stddev": 85.9,
+        "dark_pixel_ratio": 0.1277,
+        "non_white_ratio": 0.186
+      },
+      "readable_resolution": true,
+      "integrated": false,
+      "review_outcome": "PARTS_TABLE_OR_LIST",
+      "review_reason": "Parts table or parts list text page; carries no part-callout drawing."
+    },
+    {
+      "drawing_id": "ux3b-fig-574ac6dc-p117-182",
+      "classification": "TECHNICAL_DETAIL_DRAWING",
+      "models": [
+        "MS 240"
+      ],
+      "machine_group": "MS 240, MS 260, MS 260 C",
+      "source_document_file_name": "RA_165_00_02_04_STIHL MS 240, 260.pdf",
+      "source_page": 117,
+      "proven_part_count": 3,
+      "hotspot_count": 0,
+      "visual_metrics": {
+        "width": 1060,
+        "height": 1357,
+        "min_side_px": 1060,
+        "aspect_ratio": 0.781,
+        "bytes": 289592,
+        "luminance_mean": 235.7,
+        "luminance_stddev": 46.3,
+        "edge_stddev": 87.4,
+        "dark_pixel_ratio": 0.137,
+        "non_white_ratio": 0.1979
+      },
+      "readable_resolution": true,
+      "integrated": false,
+      "review_outcome": "PARTS_TABLE_OR_LIST",
+      "review_reason": "Parts table or parts list text page; carries no part-callout drawing."
+    },
+    {
+      "drawing_id": "ux3b-fig-2537dd4c-p117-182",
+      "classification": "TECHNICAL_DETAIL_DRAWING",
+      "models": [
+        "MS 240"
+      ],
+      "machine_group": "MS 240, MS 260, MS 260 C",
+      "source_document_file_name": "RA_165_00_02_05_STIHL MS 240, 260.pdf",
+      "source_page": 117,
+      "proven_part_count": 3,
+      "hotspot_count": 0,
+      "visual_metrics": {
+        "width": 1060,
+        "height": 1357,
+        "min_side_px": 1060,
+        "aspect_ratio": 0.781,
+        "bytes": 290992,
+        "luminance_mean": 235.6,
+        "luminance_stddev": 46.3,
+        "edge_stddev": 87.3,
+        "dark_pixel_ratio": 0.1377,
+        "non_white_ratio": 0.1982
+      },
+      "readable_resolution": true,
+      "integrated": false,
+      "review_outcome": "PARTS_TABLE_OR_LIST",
+      "review_reason": "Parts table or parts list text page; carries no part-callout drawing."
+    },
+    {
+      "drawing_id": "ux3b-fig-629d3116-p27-45",
+      "classification": "TECHNICAL_DETAIL_DRAWING",
+      "models": [
+        "MS 440"
+      ],
+      "machine_group": "MS 440, MS 440 C",
+      "source_document_file_name": "RA_175_00_02_02_STIHL MS 440.pdf",
+      "source_page": 27,
+      "proven_part_count": 1,
+      "hotspot_count": 0,
+      "visual_metrics": {
+        "width": 1067,
+        "height": 289,
+        "min_side_px": 289,
+        "aspect_ratio": 3.692,
+        "bytes": 75293,
+        "luminance_mean": 237.6,
+        "luminance_stddev": 44.4,
+        "edge_stddev": 87.4,
+        "dark_pixel_ratio": 0.1276,
+        "non_white_ratio": 0.1914
+      },
+      "readable_resolution": true,
+      "integrated": false,
+      "review_outcome": "INSTRUCTION_STEP_DIAGRAM",
+      "review_reason": "Instruction/repair step illustration (numbered sequence or special tool), not a parts-identification drawing with catalog position callouts."
+    },
+    {
+      "drawing_id": "ux3b-fig-629d3116-p27-46",
+      "classification": "TECHNICAL_DETAIL_DRAWING",
+      "models": [
+        "MS 440"
+      ],
+      "machine_group": "MS 440, MS 440 C",
+      "source_document_file_name": "RA_175_00_02_02_STIHL MS 440.pdf",
+      "source_page": 27,
+      "proven_part_count": 1,
+      "hotspot_count": 0,
+      "visual_metrics": {
+        "width": 352,
+        "height": 282,
+        "min_side_px": 282,
+        "aspect_ratio": 1.248,
+        "bytes": 36909,
+        "luminance_mean": 227.3,
+        "luminance_stddev": 68.0,
+        "edge_stddev": 94.3,
+        "dark_pixel_ratio": 0.1536,
+        "non_white_ratio": 0.1842
+      },
+      "readable_resolution": true,
+      "integrated": false,
+      "review_outcome": "INSTRUCTION_STEP_DIAGRAM",
+      "review_reason": "Instruction/repair step illustration (numbered sequence or special tool), not a parts-identification drawing with catalog position callouts."
+    },
+    {
+      "drawing_id": "ux3b-fig-8851fdbb-p93-265",
+      "classification": "TECHNICAL_DETAIL_DRAWING",
+      "models": [
+        "MS 460 / 046 Magnum"
+      ],
+      "machine_group": "MS 460, MS 460 C",
+      "source_document_file_name": "RA_176_00_02_02_STIHL MS 460.pdf",
+      "source_page": 93,
+      "proven_part_count": 1,
+      "hotspot_count": 0,
+      "visual_metrics": {
+        "width": 1066,
+        "height": 879,
+        "min_side_px": 879,
+        "aspect_ratio": 1.213,
+        "bytes": 121152,
+        "luminance_mean": 242.9,
+        "luminance_stddev": 40.7,
+        "edge_stddev": 73.4,
+        "dark_pixel_ratio": 0.0766,
+        "non_white_ratio": 0.1097
+      },
+      "readable_resolution": true,
+      "integrated": false,
+      "review_outcome": "PARTS_TABLE_OR_LIST",
+      "review_reason": "Parts table or parts list text page; carries no part-callout drawing."
+    },
+    {
+      "drawing_id": "ux3b-fig-a8b82590-p84-215",
+      "classification": "TECHNICAL_DETAIL_DRAWING",
+      "models": [
+        "MS 650"
+      ],
+      "machine_group": "MS 650, MS 660",
+      "source_document_file_name": "RA_178_00_02_02_STIHL MS 650, 660.pdf",
+      "source_page": 84,
+      "proven_part_count": 2,
+      "hotspot_count": 0,
+      "visual_metrics": {
+        "width": 1066,
+        "height": 286,
+        "min_side_px": 286,
+        "aspect_ratio": 3.727,
+        "bytes": 87690,
+        "luminance_mean": 233.4,
+        "luminance_stddev": 50.4,
+        "edge_stddev": 90.4,
+        "dark_pixel_ratio": 0.162,
+        "non_white_ratio": 0.2206
+      },
+      "readable_resolution": true,
+      "integrated": false,
+      "review_outcome": "INSTRUCTION_STEP_DIAGRAM",
+      "review_reason": "Instruction/repair step illustration (numbered sequence or special tool), not a parts-identification drawing with catalog position callouts."
+    },
+    {
+      "drawing_id": "ux3b-fig-a8b82590-p84-216",
+      "classification": "TECHNICAL_DETAIL_DRAWING",
+      "models": [
+        "MS 650"
+      ],
+      "machine_group": "MS 650, MS 660",
+      "source_document_file_name": "RA_178_00_02_02_STIHL MS 650, 660.pdf",
+      "source_page": 84,
+      "proven_part_count": 2,
+      "hotspot_count": 0,
+      "visual_metrics": {
+        "width": 355,
+        "height": 282,
+        "min_side_px": 282,
+        "aspect_ratio": 1.259,
+        "bytes": 21772,
+        "luminance_mean": 233.3,
+        "luminance_stddev": 63.1,
+        "edge_stddev": 81.2,
+        "dark_pixel_ratio": 0.114,
+        "non_white_ratio": 0.1314
+      },
+      "readable_resolution": true,
+      "integrated": false,
+      "review_outcome": "MAINTENANCE_SETTING_DIAGRAM",
+      "review_reason": "Maintenance/depth-gauge setting diagram without catalog position callouts; does not identify a part."
+    },
+    {
+      "drawing_id": "ux3b-fig-498544e2-p28-55",
+      "classification": "TECHNICAL_DETAIL_DRAWING",
+      "models": [
+        "MS 210"
+      ],
+      "machine_group": "MS 210, MS 210 C, MS 230, MS 230 C, MS 250, MS 250 C",
+      "source_document_file_name": "RA_208_00_02_02_STIHL MS 210, 230, 250.pdf",
+      "source_page": 28,
+      "proven_part_count": 1,
+      "hotspot_count": 0,
+      "visual_metrics": {
+        "width": 1058,
+        "height": 284,
+        "min_side_px": 284,
+        "aspect_ratio": 3.725,
+        "bytes": 93812,
+        "luminance_mean": 229.6,
+        "luminance_stddev": 56.5,
+        "edge_stddev": 94.7,
+        "dark_pixel_ratio": 0.1689,
+        "non_white_ratio": 0.244
+      },
+      "readable_resolution": true,
+      "integrated": false,
+      "review_outcome": "INSTRUCTION_STEP_DIAGRAM",
+      "review_reason": "Instruction/repair step illustration (numbered sequence or special tool), not a parts-identification drawing with catalog position callouts."
+    },
+    {
+      "drawing_id": "ux3b-fig-498544e2-p28-56",
+      "classification": "TECHNICAL_DETAIL_DRAWING",
+      "models": [
+        "MS 210"
+      ],
+      "machine_group": "MS 210, MS 210 C, MS 230, MS 230 C, MS 250, MS 250 C",
+      "source_document_file_name": "RA_208_00_02_02_STIHL MS 210, 230, 250.pdf",
+      "source_page": 28,
+      "proven_part_count": 1,
+      "hotspot_count": 0,
+      "visual_metrics": {
+        "width": 350,
+        "height": 281,
+        "min_side_px": 281,
+        "aspect_ratio": 1.246,
+        "bytes": 32332,
+        "luminance_mean": 230.0,
+        "luminance_stddev": 64.7,
+        "edge_stddev": 86.4,
+        "dark_pixel_ratio": 0.1387,
+        "non_white_ratio": 0.1636
+      },
+      "readable_resolution": true,
+      "integrated": false,
+      "review_outcome": "INSTRUCTION_STEP_DIAGRAM",
+      "review_reason": "Instruction/repair step illustration (numbered sequence or special tool), not a parts-identification drawing with catalog position callouts."
+    },
+    {
+      "drawing_id": "ux3b-fig-57f941d9-p28-56",
+      "classification": "TECHNICAL_DETAIL_DRAWING",
+      "models": [
+        "MS 290 Farm Boss"
+      ],
+      "machine_group": "MS 290, MS 310, MS 390",
+      "source_document_file_name": "RA_209_00_02_01_STIHL MS 290, 310, 390.pdf",
+      "source_page": 28,
+      "proven_part_count": 2,
+      "hotspot_count": 0,
+      "visual_metrics": {
+        "width": 366,
+        "height": 286,
+        "min_side_px": 286,
+        "aspect_ratio": 1.28,
+        "bytes": 25723,
+        "luminance_mean": 231.1,
+        "luminance_stddev": 66.7,
+        "edge_stddev": 79.1,
+        "dark_pixel_ratio": 0.117,
+        "non_white_ratio": 0.1406
+      },
+      "readable_resolution": true,
+      "integrated": false,
+      "review_outcome": "INSTRUCTION_STEP_DIAGRAM",
+      "review_reason": "Instruction/repair step illustration (numbered sequence or special tool), not a parts-identification drawing with catalog position callouts."
+    },
+    {
+      "drawing_id": "ux3b-fig-57f941d9-p28-57",
+      "classification": "TECHNICAL_DETAIL_DRAWING",
+      "models": [
+        "MS 290 Farm Boss"
+      ],
+      "machine_group": "MS 290, MS 310, MS 390",
+      "source_document_file_name": "RA_209_00_02_01_STIHL MS 290, 310, 390.pdf",
+      "source_page": 28,
+      "proven_part_count": 2,
+      "hotspot_count": 0,
+      "visual_metrics": {
+        "width": 352,
+        "height": 291,
+        "min_side_px": 291,
+        "aspect_ratio": 1.21,
+        "bytes": 39413,
+        "luminance_mean": 231.3,
+        "luminance_stddev": 60.5,
+        "edge_stddev": 94.1,
+        "dark_pixel_ratio": 0.1386,
+        "non_white_ratio": 0.1756
+      },
+      "readable_resolution": true,
+      "integrated": false,
+      "review_outcome": "INSTRUCTION_STEP_DIAGRAM",
+      "review_reason": "Instruction/repair step illustration (numbered sequence or special tool), not a parts-identification drawing with catalog position callouts."
+    },
+    {
+      "drawing_id": "ux3b-fig-28f19d53-p35-73",
+      "classification": "TECHNICAL_DETAIL_DRAWING",
+      "models": [
+        "MS 341"
+      ],
+      "machine_group": "MS 341, MS 361, MS 361 C",
+      "source_document_file_name": "RA_212_00_02_03_STIHL MS 341, 361.pdf",
+      "source_page": 35,
+      "proven_part_count": 1,
+      "hotspot_count": 0,
+      "visual_metrics": {
+        "width": 369,
+        "height": 288,
+        "min_side_px": 288,
+        "aspect_ratio": 1.281,
+        "bytes": 38711,
+        "luminance_mean": 233.6,
+        "luminance_stddev": 57.4,
+        "edge_stddev": 92.7,
+        "dark_pixel_ratio": 0.1243,
+        "non_white_ratio": 0.16
+      },
+      "readable_resolution": true,
+      "integrated": false,
+      "review_outcome": "INSTRUCTION_STEP_DIAGRAM",
+      "review_reason": "Instruction/repair step illustration (numbered sequence or special tool), not a parts-identification drawing with catalog position callouts."
+    },
+    {
+      "drawing_id": "ux3b-fig-28f19d53-p104-307",
+      "classification": "TECHNICAL_DETAIL_DRAWING",
+      "models": [
+        "MS 341"
+      ],
+      "machine_group": "MS 341, MS 361, MS 361 C",
+      "source_document_file_name": "RA_212_00_02_03_STIHL MS 341, 361.pdf",
+      "source_page": 104,
+      "proven_part_count": 2,
+      "hotspot_count": 0,
+      "visual_metrics": {
+        "width": 1062,
+        "height": 1420,
+        "min_side_px": 1062,
+        "aspect_ratio": 0.748,
+        "bytes": 303704,
+        "luminance_mean": 236.0,
+        "luminance_stddev": 45.3,
+        "edge_stddev": 87.6,
+        "dark_pixel_ratio": 0.1364,
+        "non_white_ratio": 0.1955
+      },
+      "readable_resolution": true,
+      "integrated": false,
+      "review_outcome": "PARTS_TABLE_OR_LIST",
+      "review_reason": "Parts table or parts list text page; carries no part-callout drawing."
+    },
+    {
+      "drawing_id": "ux3b-fig-8751ab41-p31-54",
+      "classification": "TECHNICAL_DETAIL_DRAWING",
+      "models": [
+        "MS 192"
+      ],
+      "machine_group": "MS 192 T",
+      "source_document_file_name": "RA_217_00_02_01_STIHL MS 192 T.pdf",
+      "source_page": 31,
+      "proven_part_count": 2,
+      "hotspot_count": 0,
+      "visual_metrics": {
+        "width": 742,
+        "height": 329,
+        "min_side_px": 329,
+        "aspect_ratio": 2.255,
+        "bytes": 68943,
+        "luminance_mean": 235.9,
+        "luminance_stddev": 50.4,
+        "edge_stddev": 84.3,
+        "dark_pixel_ratio": 0.1284,
+        "non_white_ratio": 0.1872
+      },
+      "readable_resolution": true,
+      "integrated": false,
+      "review_outcome": "MAINTENANCE_SETTING_DIAGRAM",
+      "review_reason": "Maintenance/depth-gauge setting diagram without catalog position callouts; does not identify a part."
+    },
+    {
+      "drawing_id": "ux3b-fig-8751ab41-p31-55",
+      "classification": "TECHNICAL_DETAIL_DRAWING",
+      "models": [
+        "MS 192"
+      ],
+      "machine_group": "MS 192 T",
+      "source_document_file_name": "RA_217_00_02_01_STIHL MS 192 T.pdf",
+      "source_page": 31,
+      "proven_part_count": 2,
+      "hotspot_count": 0,
+      "visual_metrics": {
+        "width": 404,
+        "height": 351,
+        "min_side_px": 351,
+        "aspect_ratio": 1.151,
+        "bytes": 41710,
+        "luminance_mean": 236.5,
+        "luminance_stddev": 53.2,
+        "edge_stddev": 85.5,
+        "dark_pixel_ratio": 0.1142,
+        "non_white_ratio": 0.1404
+      },
+      "readable_resolution": true,
+      "integrated": false,
+      "review_outcome": "INSTRUCTION_STEP_DIAGRAM",
+      "review_reason": "Instruction/repair step illustration (numbered sequence or special tool), not a parts-identification drawing with catalog position callouts."
+    },
+    {
+      "drawing_id": "ux3b-fig-21e79916-p41-54",
+      "classification": "TECHNICAL_DETAIL_DRAWING",
+      "models": [
+        "MS 441"
+      ],
+      "machine_group": "MS 441, MS 441 C",
+      "source_document_file_name": "RA_219_00_02_02_STIHL MS 441.pdf",
+      "source_page": 41,
+      "proven_part_count": 1,
+      "hotspot_count": 0,
+      "visual_metrics": {
+        "width": 1113,
+        "height": 424,
+        "min_side_px": 424,
+        "aspect_ratio": 2.625,
+        "bytes": 124585,
+        "luminance_mean": 234.7,
+        "luminance_stddev": 48.9,
+        "edge_stddev": 87.0,
+        "dark_pixel_ratio": 0.1376,
+        "non_white_ratio": 0.2309
+      },
+      "readable_resolution": true,
+      "integrated": false,
+      "review_outcome": "INSTRUCTION_STEP_DIAGRAM",
+      "review_reason": "Instruction/repair step illustration (numbered sequence or special tool), not a parts-identification drawing with catalog position callouts."
+    },
+    {
+      "drawing_id": "ux3b-fig-21e79916-p41-55",
+      "classification": "TECHNICAL_DETAIL_DRAWING",
+      "models": [
+        "MS 441"
+      ],
+      "machine_group": "MS 441, MS 441 C",
+      "source_document_file_name": "RA_219_00_02_02_STIHL MS 441.pdf",
+      "source_page": 41,
+      "proven_part_count": 1,
+      "hotspot_count": 0,
+      "visual_metrics": {
+        "width": 1098,
+        "height": 351,
+        "min_side_px": 351,
+        "aspect_ratio": 3.128,
+        "bytes": 93653,
+        "luminance_mean": 237.5,
+        "luminance_stddev": 45.7,
+        "edge_stddev": 83.3,
+        "dark_pixel_ratio": 0.1231,
+        "non_white_ratio": 0.1943
+      },
+      "readable_resolution": true,
+      "integrated": false,
+      "review_outcome": "PARTS_TABLE_OR_LIST",
+      "review_reason": "Parts table or parts list text page; carries no part-callout drawing."
+    },
+    {
+      "drawing_id": "ux3b-fig-afba9927-p33-32",
+      "classification": "TECHNICAL_DETAIL_DRAWING",
+      "models": [
+        "FR 350",
+        "FS 120"
+      ],
+      "machine_group": "- Déposer le carter de ventilateur",
+      "source_document_file_name": "RA_250_00_02_01_STIHL FS 120, 200, 300, 350, 400, 450, FR 350, 450.pdf",
+      "source_page": 33,
+      "proven_part_count": 1,
+      "hotspot_count": 0,
+      "visual_metrics": {
+        "width": 1080,
+        "height": 1480,
+        "min_side_px": 1080,
+        "aspect_ratio": 0.73,
+        "bytes": 351555,
+        "luminance_mean": 236.5,
+        "luminance_stddev": 44.4,
+        "edge_stddev": 84.5,
+        "dark_pixel_ratio": 0.1357,
+        "non_white_ratio": 0.2061
+      },
+      "readable_resolution": true,
+      "integrated": false,
+      "review_outcome": "NARRATIVE_INSTRUCTION_PAGE",
+      "review_reason": "Full instruction/repair narrative page; not a focused detail drawing for part identification."
+    },
+    {
+      "drawing_id": "ux3b-fig-afba9927-p62-61",
+      "classification": "TECHNICAL_DETAIL_DRAWING",
+      "models": [
+        "FR 350",
+        "FS 120"
+      ],
+      "machine_group": "No",
+      "source_document_file_name": "RA_250_00_02_01_STIHL FS 120, 200, 300, 350, 400, 450, FR 350, 450.pdf",
+      "source_page": 62,
+      "proven_part_count": 2,
+      "hotspot_count": 0,
+      "visual_metrics": {
+        "width": 1059,
+        "height": 1436,
+        "min_side_px": 1059,
+        "aspect_ratio": 0.737,
+        "bytes": 115578,
+        "luminance_mean": 247.5,
+        "luminance_stddev": 29.3,
+        "edge_stddev": 62.9,
+        "dark_pixel_ratio": 0.0563,
+        "non_white_ratio": 0.0777
+      },
+      "readable_resolution": true,
+      "integrated": false,
+      "review_outcome": "PARTS_TABLE_OR_LIST",
+      "review_reason": "Parts table or parts list text page; carries no part-callout drawing."
+    },
+    {
+      "drawing_id": "ux3b-fig-4fbc3fe6-p42-100",
+      "classification": "TECHNICAL_DETAIL_DRAWING",
+      "models": [
+        "HS 45"
+      ],
+      "machine_group": "Composants 4140 HS 45",
+      "source_document_file_name": "RA_253_00_02_01_STIHL Composants 4140 - HS 45.pdf",
+      "source_page": 42,
+      "proven_part_count": 2,
+      "hotspot_count": 0,
+      "visual_metrics": {
+        "width": 1062,
+        "height": 486,
+        "min_side_px": 486,
+        "aspect_ratio": 2.185,
+        "bytes": 57697,
+        "luminance_mean": 244.3,
+        "luminance_stddev": 38.0,
+        "edge_stddev": 72.0,
+        "dark_pixel_ratio": 0.0727,
+        "non_white_ratio": 0.1002
+      },
+      "readable_resolution": true,
+      "integrated": false,
+      "review_outcome": "PARTS_TABLE_OR_LIST",
+      "review_reason": "Parts table or parts list text page; carries no part-callout drawing."
+    },
+    {
+      "drawing_id": "ux3b-fig-32a5bf43-p62-88",
+      "classification": "TECHNICAL_DETAIL_DRAWING",
+      "models": [
+        "HSE 61"
+      ],
+      "machine_group": "HSE 61, HSE 71, HSE 81",
+      "source_document_file_name": "RA_279_00_02_01_STIHL HSE 61, 71, 81.pdf",
+      "source_page": 62,
+      "proven_part_count": 1,
+      "hotspot_count": 0,
+      "visual_metrics": {
+        "width": 1065,
+        "height": 531,
+        "min_side_px": 531,
+        "aspect_ratio": 2.006,
+        "bytes": 91237,
+        "luminance_mean": 246.1,
+        "luminance_stddev": 30.8,
+        "edge_stddev": 62.4,
+        "dark_pixel_ratio": 0.0527,
+        "non_white_ratio": 0.1236
+      },
+      "readable_resolution": true,
+      "integrated": false,
+      "review_outcome": "PARTS_TABLE_OR_LIST",
+      "review_reason": "Parts table or parts list text page; carries no part-callout drawing."
+    },
+    {
+      "drawing_id": "ux3b-fig-c56396b9-p102-109",
+      "classification": "TECHNICAL_DETAIL_DRAWING",
+      "models": [
+        "TS 410"
+      ],
+      "machine_group": "TS 410, TS 420",
+      "source_document_file_name": "RA_370_00_02_03_STIHL TS 410, 420.pdf",
+      "source_page": 102,
+      "proven_part_count": 1,
+      "hotspot_count": 0,
+      "visual_metrics": {
+        "width": 1059,
+        "height": 946,
+        "min_side_px": 946,
+        "aspect_ratio": 1.119,
+        "bytes": 185158,
+        "luminance_mean": 237.1,
+        "luminance_stddev": 48.6,
+        "edge_stddev": 84.8,
+        "dark_pixel_ratio": 0.1175,
+        "non_white_ratio": 0.1607
+      },
+      "readable_resolution": true,
+      "integrated": false,
+      "review_outcome": "PARTS_TABLE_OR_LIST",
+      "review_reason": "Parts table or parts list text page; carries no part-callout drawing."
+    },
+    {
+      "drawing_id": "ux3b-fig-c56396b9-p102-110",
+      "classification": "TECHNICAL_DETAIL_DRAWING",
+      "models": [
+        "TS 410"
+      ],
+      "machine_group": "TS 410, TS 420",
+      "source_document_file_name": "RA_370_00_02_03_STIHL TS 410, 420.pdf",
+      "source_page": 102,
+      "proven_part_count": 1,
+      "hotspot_count": 0,
+      "visual_metrics": {
+        "width": 1059,
+        "height": 284,
+        "min_side_px": 284,
+        "aspect_ratio": 3.729,
+        "bytes": 46393,
+        "luminance_mean": 238.0,
+        "luminance_stddev": 46.4,
+        "edge_stddev": 86.2,
+        "dark_pixel_ratio": 0.1099,
+        "non_white_ratio": 0.1615
+      },
+      "readable_resolution": true,
+      "integrated": false,
+      "review_outcome": "PARTS_TABLE_OR_LIST",
+      "review_reason": "Parts table or parts list text page; carries no part-callout drawing."
+    },
+    {
+      "drawing_id": "ux3b-fig-72589833-p14-8",
+      "classification": "TECHNICAL_DETAIL_DRAWING",
+      "models": [
+        "BT 45"
+      ],
+      "machine_group": "BT 45",
+      "source_document_file_name": "RA_421_00_02_02_STIHL Composants 4140 BT 45.pdf",
+      "source_page": 14,
+      "proven_part_count": 1,
+      "hotspot_count": 0,
+      "visual_metrics": {
+        "width": 724,
+        "height": 286,
+        "min_side_px": 286,
+        "aspect_ratio": 2.531,
+        "bytes": 45565,
+        "luminance_mean": 236.6,
+        "luminance_stddev": 49.2,
+        "edge_stddev": 85.6,
+        "dark_pixel_ratio": 0.1239,
+        "non_white_ratio": 0.1716
+      },
+      "readable_resolution": true,
+      "integrated": false,
+      "review_outcome": "INSTRUCTION_STEP_DIAGRAM",
+      "review_reason": "Instruction/repair step illustration (numbered sequence or special tool), not a parts-identification drawing with catalog position callouts."
+    },
+    {
+      "drawing_id": "ux3b-fig-72589833-p14-9",
+      "classification": "TECHNICAL_DETAIL_DRAWING",
+      "models": [
+        "BT 45"
+      ],
+      "machine_group": "BT 45",
+      "source_document_file_name": "RA_421_00_02_02_STIHL Composants 4140 BT 45.pdf",
+      "source_page": 14,
+      "proven_part_count": 1,
+      "hotspot_count": 0,
+      "visual_metrics": {
+        "width": 360,
+        "height": 282,
+        "min_side_px": 282,
+        "aspect_ratio": 1.277,
+        "bytes": 30249,
+        "luminance_mean": 233.1,
+        "luminance_stddev": 60.2,
+        "edge_stddev": 89.7,
+        "dark_pixel_ratio": 0.1246,
+        "non_white_ratio": 0.1504
+      },
+      "readable_resolution": true,
+      "integrated": false,
+      "review_outcome": "INSTRUCTION_STEP_DIAGRAM",
+      "review_reason": "Instruction/repair step illustration (numbered sequence or special tool), not a parts-identification drawing with catalog position callouts."
+    },
+    {
+      "drawing_id": "ux3b-fig-0485e002-p107-323",
+      "classification": "TECHNICAL_DETAIL_DRAWING",
+      "models": [
+        "HS 81"
+      ],
+      "machine_group": "HS 81, HS 86",
+      "source_document_file_name": "RA_442_00_02_01_STIHL HS 81, 86.pdf",
+      "source_page": 107,
+      "proven_part_count": 1,
+      "hotspot_count": 0,
+      "visual_metrics": {
+        "width": 1061,
+        "height": 491,
+        "min_side_px": 491,
+        "aspect_ratio": 2.161,
+        "bytes": 96079,
+        "luminance_mean": 237.4,
+        "luminance_stddev": 48.2,
+        "edge_stddev": 85.8,
+        "dark_pixel_ratio": 0.1157,
+        "non_white_ratio": 0.1581
+      },
+      "readable_resolution": true,
+      "integrated": false,
+      "review_outcome": "PARTS_TABLE_OR_LIST",
+      "review_reason": "Parts table or parts list text page; carries no part-callout drawing."
+    },
+    {
+      "drawing_id": "ux3b-fig-0485e002-p108-324",
+      "classification": "TECHNICAL_DETAIL_DRAWING",
+      "models": [
+        "HS 81"
+      ],
+      "machine_group": "HS 81, HS 86",
+      "source_document_file_name": "RA_442_00_02_01_STIHL HS 81, 86.pdf",
+      "source_page": 108,
+      "proven_part_count": 1,
+      "hotspot_count": 0,
+      "visual_metrics": {
+        "width": 1067,
+        "height": 855,
+        "min_side_px": 855,
+        "aspect_ratio": 1.248,
+        "bytes": 124637,
+        "luminance_mean": 242.0,
+        "luminance_stddev": 42.2,
+        "edge_stddev": 76.4,
+        "dark_pixel_ratio": 0.0838,
+        "non_white_ratio": 0.1215
+      },
+      "readable_resolution": true,
+      "integrated": false,
+      "review_outcome": "PARTS_TABLE_OR_LIST",
+      "review_reason": "Parts table or parts list text page; carries no part-callout drawing."
+    },
+    {
+      "drawing_id": "ux3b-fig-da798508-p86-91",
+      "classification": "TECHNICAL_DETAIL_DRAWING",
+      "models": [
+        "HS 46"
+      ],
+      "machine_group": "HS 46, HS 46 C, HS 56 C",
+      "source_document_file_name": "RA_447_00_02_01_STIHL HS 46, 56.pdf",
+      "source_page": 86,
+      "proven_part_count": 1,
+      "hotspot_count": 0,
+      "visual_metrics": {
+        "width": 1106,
+        "height": 304,
+        "min_side_px": 304,
+        "aspect_ratio": 3.638,
+        "bytes": 77159,
+        "luminance_mean": 237.3,
+        "luminance_stddev": 47.7,
+        "edge_stddev": 83.0,
+        "dark_pixel_ratio": 0.1188,
+        "non_white_ratio": 0.1837
+      },
+      "readable_resolution": true,
+      "integrated": false,
+      "review_outcome": "PARTS_TABLE_OR_LIST",
+      "review_reason": "Parts table or parts list text page; carries no part-callout drawing."
+    },
+    {
+      "drawing_id": "ux3b-fig-da798508-p97-100",
+      "classification": "TECHNICAL_DETAIL_DRAWING",
+      "models": [
+        "HS 46"
+      ],
+      "machine_group": "HS 46, HS 46 C, HS 56 C",
+      "source_document_file_name": "RA_447_00_02_01_STIHL HS 46, 56.pdf",
+      "source_page": 97,
+      "proven_part_count": 2,
+      "hotspot_count": 0,
+      "visual_metrics": {
+        "width": 1059,
+        "height": 821,
+        "min_side_px": 821,
+        "aspect_ratio": 1.29,
+        "bytes": 117344,
+        "luminance_mean": 241.8,
+        "luminance_stddev": 42.5,
+        "edge_stddev": 76.4,
+        "dark_pixel_ratio": 0.0868,
+        "non_white_ratio": 0.12
+      },
+      "readable_resolution": true,
+      "integrated": false,
+      "review_outcome": "PARTS_TABLE_OR_LIST",
+      "review_reason": "Parts table or parts list text page; carries no part-callout drawing."
+    },
+    {
+      "drawing_id": "ux3b-fig-71f0e008-p32-72",
+      "classification": "TECHNICAL_DETAIL_DRAWING",
+      "models": [
+        "BR 500"
+      ],
+      "machine_group": "BR 500, BR 550, BR 600",
+      "source_document_file_name": "RA_452_00_02_01_STIHL BR 500, 550, 600.pdf",
+      "source_page": 32,
+      "proven_part_count": 1,
+      "hotspot_count": 0,
+      "visual_metrics": {
+        "width": 384,
+        "height": 286,
+        "min_side_px": 286,
+        "aspect_ratio": 1.343,
+        "bytes": 33644,
+        "luminance_mean": 233.6,
+        "luminance_stddev": 59.6,
+        "edge_stddev": 90.2,
+        "dark_pixel_ratio": 0.1194,
+        "non_white_ratio": 0.1507
+      },
+      "readable_resolution": true,
+      "integrated": false,
+      "review_outcome": "MAINTENANCE_SETTING_DIAGRAM",
+      "review_reason": "Maintenance/depth-gauge setting diagram without catalog position callouts; does not identify a part."
+    },
+    {
+      "drawing_id": "ux3b-fig-71f0e008-p32-73",
+      "classification": "TECHNICAL_DETAIL_DRAWING",
+      "models": [
+        "BR 500"
+      ],
+      "machine_group": "BR 500, BR 550, BR 600",
+      "source_document_file_name": "RA_452_00_02_01_STIHL BR 500, 550, 600.pdf",
+      "source_page": 32,
+      "proven_part_count": 1,
+      "hotspot_count": 0,
+      "visual_metrics": {
+        "width": 361,
+        "height": 290,
+        "min_side_px": 290,
+        "aspect_ratio": 1.245,
+        "bytes": 36474,
+        "luminance_mean": 228.7,
+        "luminance_stddev": 67.4,
+        "edge_stddev": 91.0,
+        "dark_pixel_ratio": 0.142,
+        "non_white_ratio": 0.1701
+      },
+      "readable_resolution": true,
+      "integrated": false,
+      "review_outcome": "MAINTENANCE_SETTING_DIAGRAM",
+      "review_reason": "Maintenance/depth-gauge setting diagram without catalog position callouts; does not identify a part."
+    },
+    {
+      "drawing_id": "ux3b-fig-6349b909-p108-159",
+      "classification": "TECHNICAL_DETAIL_DRAWING",
+      "models": [
+        "SR 430",
+        "SR 450"
+      ],
+      "machine_group": "SR 430, SR 450",
+      "source_document_file_name": "RA_454_00_02_01_STIHL SR 430, 450.pdf",
+      "source_page": 108,
+      "proven_part_count": 1,
+      "hotspot_count": 0,
+      "visual_metrics": {
+        "width": 1059,
+        "height": 1056,
+        "min_side_px": 1056,
+        "aspect_ratio": 1.003,
+        "bytes": 214989,
+        "luminance_mean": 236.7,
+        "luminance_stddev": 49.3,
+        "edge_stddev": 84.9,
+        "dark_pixel_ratio": 0.1209,
+        "non_white_ratio": 0.1627
+      },
+      "readable_resolution": true,
+      "integrated": false,
+      "review_outcome": "PARTS_TABLE_OR_LIST",
+      "review_reason": "Parts table or parts list text page; carries no part-callout drawing."
+    },
+    {
+      "drawing_id": "ux3b-fig-6349b909-p108-160",
+      "classification": "TECHNICAL_DETAIL_DRAWING",
+      "models": [
+        "SR 430",
+        "SR 450"
+      ],
+      "machine_group": "SR 430, SR 450",
+      "source_document_file_name": "RA_454_00_02_01_STIHL SR 430, 450.pdf",
+      "source_page": 108,
+      "proven_part_count": 1,
+      "hotspot_count": 0,
+      "visual_metrics": {
+        "width": 1059,
+        "height": 114,
+        "min_side_px": 114,
+        "aspect_ratio": 9.289,
+        "bytes": 12883,
+        "luminance_mean": 241.9,
+        "luminance_stddev": 39.6,
+        "edge_stddev": 85.9,
+        "dark_pixel_ratio": 0.0856,
+        "non_white_ratio": 0.1341
+      },
+      "readable_resolution": false,
+      "integrated": false,
+      "review_outcome": "PARTS_TABLE_OR_LIST",
+      "review_reason": "Parts table or parts list text page; carries no part-callout drawing."
+    },
+    {
+      "drawing_id": "ux3b-fig-7aebd12b-p74-113",
+      "classification": "TECHNICAL_DETAIL_DRAWING",
+      "models": [
+        "BR 350"
+      ],
+      "machine_group": "BR 350, BR 430",
+      "source_document_file_name": "RA_456_00_02_01_STIHL BR 350, 430.pdf",
+      "source_page": 74,
+      "proven_part_count": 1,
+      "hotspot_count": 0,
+      "visual_metrics": {
+        "width": 1117,
+        "height": 827,
+        "min_side_px": 827,
+        "aspect_ratio": 1.351,
+        "bytes": 221670,
+        "luminance_mean": 234.2,
+        "luminance_stddev": 51.2,
+        "edge_stddev": 86.5,
+        "dark_pixel_ratio": 0.1374,
+        "non_white_ratio": 0.1988
+      },
+      "readable_resolution": true,
+      "integrated": false,
+      "review_outcome": "NARRATIVE_INSTRUCTION_PAGE",
+      "review_reason": "Full instruction/repair narrative page; not a focused detail drawing for part identification."
+    },
+    {
+      "drawing_id": "ux3b-fig-7aebd12b-p95-155",
+      "classification": "TECHNICAL_DETAIL_DRAWING",
+      "models": [
+        "BR 350"
+      ],
+      "machine_group": "BR 350, BR 430",
+      "source_document_file_name": "RA_456_00_02_01_STIHL BR 350, 430.pdf",
+      "source_page": 95,
+      "proven_part_count": 1,
+      "hotspot_count": 0,
+      "visual_metrics": {
+        "width": 1059,
+        "height": 1227,
+        "min_side_px": 1059,
+        "aspect_ratio": 0.863,
+        "bytes": 256200,
+        "luminance_mean": 236.4,
+        "luminance_stddev": 47.2,
+        "edge_stddev": 85.2,
+        "dark_pixel_ratio": 0.1273,
+        "non_white_ratio": 0.1803
+      },
+      "readable_resolution": true,
+      "integrated": false,
+      "review_outcome": "PARTS_TABLE_OR_LIST",
+      "review_reason": "Parts table or parts list text page; carries no part-callout drawing."
+    },
+    {
+      "drawing_id": "ux3b-fig-334def9d-p67-120",
+      "classification": "TECHNICAL_DETAIL_DRAWING",
+      "models": [
+        "SR 200"
+      ],
+      "machine_group": "SR 200",
+      "source_document_file_name": "RA_457_00_02_01_STIHL SR 200.pdf",
+      "source_page": 67,
+      "proven_part_count": 1,
+      "hotspot_count": 0,
+      "visual_metrics": {
+        "width": 1093,
+        "height": 467,
+        "min_side_px": 467,
+        "aspect_ratio": 2.34,
+        "bytes": 127031,
+        "luminance_mean": 233.6,
+        "luminance_stddev": 52.8,
+        "edge_stddev": 87.1,
+        "dark_pixel_ratio": 0.1428,
+        "non_white_ratio": 0.1929
+      },
+      "readable_resolution": true,
+      "integrated": false,
+      "review_outcome": "INSTRUCTION_STEP_DIAGRAM",
+      "review_reason": "Instruction/repair step illustration (numbered sequence or special tool), not a parts-identification drawing with catalog position callouts."
+    },
+    {
+      "drawing_id": "ux3b-fig-334def9d-p67-121",
+      "classification": "TECHNICAL_DETAIL_DRAWING",
+      "models": [
+        "SR 200"
+      ],
+      "machine_group": "SR 200",
+      "source_document_file_name": "RA_457_00_02_01_STIHL SR 200.pdf",
+      "source_page": 67,
+      "proven_part_count": 1,
+      "hotspot_count": 0,
+      "visual_metrics": {
+        "width": 357,
+        "height": 330,
+        "min_side_px": 330,
+        "aspect_ratio": 1.082,
+        "bytes": 36071,
+        "luminance_mean": 235.6,
+        "luminance_stddev": 56.2,
+        "edge_stddev": 85.8,
+        "dark_pixel_ratio": 0.1092,
+        "non_white_ratio": 0.1462
+      },
+      "readable_resolution": true,
+      "integrated": false,
+      "review_outcome": "MAINTENANCE_SETTING_DIAGRAM",
+      "review_reason": "Maintenance/depth-gauge setting diagram without catalog position callouts; does not identify a part."
+    },
+    {
+      "drawing_id": "ux3b-fig-80121d26-p32-22",
+      "classification": "TECHNICAL_DETAIL_DRAWING",
+      "models": [
+        "MS 171"
+      ],
+      "machine_group": "MS 171, MS 181, MS 211",
+      "source_document_file_name": "RA_533_00_02_01_STIHL MS 171, 181, 211.pdf",
+      "source_page": 32,
+      "proven_part_count": 2,
+      "hotspot_count": 0,
+      "visual_metrics": {
+        "width": 1141,
+        "height": 1165,
+        "min_side_px": 1141,
+        "aspect_ratio": 0.979,
+        "bytes": 325513,
+        "luminance_mean": 236.0,
+        "luminance_stddev": 47.6,
+        "edge_stddev": 84.8,
+        "dark_pixel_ratio": 0.1288,
+        "non_white_ratio": 0.1998
+      },
+      "readable_resolution": true,
+      "integrated": false,
+      "review_outcome": "INSTRUCTION_STEP_DIAGRAM",
+      "review_reason": "Instruction/repair step illustration (numbered sequence or special tool), not a parts-identification drawing with catalog position callouts."
+    },
+    {
+      "drawing_id": "ux3b-fig-0e574a04-p32-23",
+      "classification": "TECHNICAL_DETAIL_DRAWING",
+      "models": [
+        "MS 171"
+      ],
+      "machine_group": "MS 171, MS 181, MS 211",
+      "source_document_file_name": "RA_533_00_02_04_STIHL MS 171, 181, 211.pdf",
+      "source_page": 32,
+      "proven_part_count": 2,
+      "hotspot_count": 0,
+      "visual_metrics": {
+        "width": 1141,
+        "height": 1165,
+        "min_side_px": 1141,
+        "aspect_ratio": 0.979,
+        "bytes": 325725,
+        "luminance_mean": 235.7,
+        "luminance_stddev": 48.1,
+        "edge_stddev": 85.3,
+        "dark_pixel_ratio": 0.1289,
+        "non_white_ratio": 0.2
+      },
+      "readable_resolution": true,
+      "integrated": false,
+      "review_outcome": "INSTRUCTION_STEP_DIAGRAM",
+      "review_reason": "Instruction/repair step illustration (numbered sequence or special tool), not a parts-identification drawing with catalog position callouts."
+    },
+    {
+      "drawing_id": "ux3b-fig-3a21d9c7-p31-18",
+      "classification": "TECHNICAL_DETAIL_DRAWING",
+      "models": [
+        "MS 311"
+      ],
+      "machine_group": "MS 311, MS 391",
+      "source_document_file_name": "RA_542_00_02_01_STIHL MS 311, 391.pdf",
+      "source_page": 31,
+      "proven_part_count": 2,
+      "hotspot_count": 0,
+      "visual_metrics": {
+        "width": 1139,
+        "height": 727,
+        "min_side_px": 727,
+        "aspect_ratio": 1.567,
+        "bytes": 178321,
+        "luminance_mean": 239.2,
+        "luminance_stddev": 44.0,
+        "edge_stddev": 79.3,
+        "dark_pixel_ratio": 0.1093,
+        "non_white_ratio": 0.1651
+      },
+      "readable_resolution": true,
+      "integrated": false,
+      "review_outcome": "INSTRUCTION_STEP_DIAGRAM",
+      "review_reason": "Instruction/repair step illustration (numbered sequence or special tool), not a parts-identification drawing with catalog position callouts."
+    },
+    {
+      "drawing_id": "ux3b-fig-3a21d9c7-p31-19",
+      "classification": "TECHNICAL_DETAIL_DRAWING",
+      "models": [
+        "MS 311"
+      ],
+      "machine_group": "MS 311, MS 391",
+      "source_document_file_name": "RA_542_00_02_01_STIHL MS 311, 391.pdf",
+      "source_page": 31,
+      "proven_part_count": 2,
+      "hotspot_count": 0,
+      "visual_metrics": {
+        "width": 350,
+        "height": 285,
+        "min_side_px": 285,
+        "aspect_ratio": 1.228,
+        "bytes": 28214,
+        "luminance_mean": 234.2,
+        "luminance_stddev": 59.9,
+        "edge_stddev": 85.5,
+        "dark_pixel_ratio": 0.115,
+        "non_white_ratio": 0.1394
+      },
+      "readable_resolution": true,
+      "integrated": false,
+      "review_outcome": "INSTRUCTION_STEP_DIAGRAM",
+      "review_reason": "Instruction/repair step illustration (numbered sequence or special tool), not a parts-identification drawing with catalog position callouts."
+    },
+    {
+      "drawing_id": "ux3b-fig-131433f0-p102-169",
+      "classification": "TECHNICAL_DETAIL_DRAWING",
+      "models": [
+        "MS 362"
+      ],
+      "machine_group": "MS 362, MS 362 C",
+      "source_document_file_name": "RA_553_00_02_03_STIHL MS 362.pdf",
+      "source_page": 102,
+      "proven_part_count": 1,
+      "hotspot_count": 0,
+      "visual_metrics": {
+        "width": 736,
+        "height": 336,
+        "min_side_px": 336,
+        "aspect_ratio": 2.19,
+        "bytes": 60245,
+        "luminance_mean": 237.2,
+        "luminance_stddev": 51.8,
+        "edge_stddev": 81.3,
+        "dark_pixel_ratio": 0.1119,
+        "non_white_ratio": 0.1544
+      },
+      "readable_resolution": true,
+      "integrated": false,
+      "review_outcome": "INSTRUCTION_STEP_DIAGRAM",
+      "review_reason": "Instruction/repair step illustration (numbered sequence or special tool), not a parts-identification drawing with catalog position callouts."
+    },
+    {
+      "drawing_id": "ux3b-fig-131433f0-p102-170",
+      "classification": "TECHNICAL_DETAIL_DRAWING",
+      "models": [
+        "MS 362"
+      ],
+      "machine_group": "MS 362, MS 362 C",
+      "source_document_file_name": "RA_553_00_02_03_STIHL MS 362.pdf",
+      "source_page": 102,
+      "proven_part_count": 1,
+      "hotspot_count": 0,
+      "visual_metrics": {
+        "width": 422,
+        "height": 394,
+        "min_side_px": 394,
+        "aspect_ratio": 1.071,
+        "bytes": 30852,
+        "luminance_mean": 244.7,
+        "luminance_stddev": 40.4,
+        "edge_stddev": 71.6,
+        "dark_pixel_ratio": 0.0602,
+        "non_white_ratio": 0.0828
+      },
+      "readable_resolution": true,
+      "integrated": false,
+      "review_outcome": "INSTRUCTION_STEP_DIAGRAM",
+      "review_reason": "Instruction/repair step illustration (numbered sequence or special tool), not a parts-identification drawing with catalog position callouts."
+    },
+    {
+      "drawing_id": "ux3b-fig-47b56d51-p20-7",
+      "classification": "TECHNICAL_DETAIL_DRAWING",
+      "models": [
+        "MS 150"
+      ],
+      "machine_group": "MS 150 C, MS 150 TC",
+      "source_document_file_name": "RA_560_00_02_01_STIHL MS 150, MS 150 T.pdf",
+      "source_page": 20,
+      "proven_part_count": 1,
+      "hotspot_count": 0,
+      "visual_metrics": {
+        "width": 742,
+        "height": 413,
+        "min_side_px": 413,
+        "aspect_ratio": 1.797,
+        "bytes": 88598,
+        "luminance_mean": 235.2,
+        "luminance_stddev": 53.4,
+        "edge_stddev": 82.9,
+        "dark_pixel_ratio": 0.1252,
+        "non_white_ratio": 0.1735
+      },
+      "readable_resolution": true,
+      "integrated": false,
+      "review_outcome": "INSTRUCTION_STEP_DIAGRAM",
+      "review_reason": "Instruction/repair step illustration (numbered sequence or special tool), not a parts-identification drawing with catalog position callouts."
+    },
+    {
+      "drawing_id": "ux3b-fig-47b56d51-p20-8",
+      "classification": "TECHNICAL_DETAIL_DRAWING",
+      "models": [
+        "MS 150"
+      ],
+      "machine_group": "MS 150 C, MS 150 TC",
+      "source_document_file_name": "RA_560_00_02_01_STIHL MS 150, MS 150 T.pdf",
+      "source_page": 20,
+      "proven_part_count": 1,
+      "hotspot_count": 0,
+      "visual_metrics": {
+        "width": 742,
+        "height": 383,
+        "min_side_px": 383,
+        "aspect_ratio": 1.937,
+        "bytes": 80972,
+        "luminance_mean": 234.8,
+        "luminance_stddev": 54.1,
+        "edge_stddev": 83.1,
+        "dark_pixel_ratio": 0.1243,
+        "non_white_ratio": 0.1758
+      },
+      "readable_resolution": true,
+      "integrated": false,
+      "review_outcome": "INSTRUCTION_STEP_DIAGRAM",
+      "review_reason": "Instruction/repair step illustration (numbered sequence or special tool), not a parts-identification drawing with catalog position callouts."
+    },
+    {
+      "drawing_id": "ux3b-fig-d13316df-p119-148",
+      "classification": "TECHNICAL_DETAIL_DRAWING",
+      "models": [
+        "MS 261"
+      ],
+      "machine_group": "MS 261, MS 261 C",
+      "source_document_file_name": "RA_573_00_02_02_STIHL MS 261.pdf",
+      "source_page": 119,
+      "proven_part_count": 1,
+      "hotspot_count": 0,
+      "visual_metrics": {
+        "width": 1081,
+        "height": 740,
+        "min_side_px": 740,
+        "aspect_ratio": 1.461,
+        "bytes": 221319,
+        "luminance_mean": 231.0,
+        "luminance_stddev": 54.6,
+        "edge_stddev": 91.0,
+        "dark_pixel_ratio": 0.1592,
+        "non_white_ratio": 0.2271
+      },
+      "readable_resolution": true,
+      "integrated": false,
+      "review_outcome": "PARTS_TABLE_OR_LIST",
+      "review_reason": "Parts table or parts list text page; carries no part-callout drawing."
+    },
+    {
+      "drawing_id": "ux3b-fig-d13316df-p149-179",
+      "classification": "TECHNICAL_DETAIL_DRAWING",
+      "models": [
+        "MS 261"
+      ],
+      "machine_group": "MS 261, MS 261 C",
+      "source_document_file_name": "RA_573_00_02_02_STIHL MS 261.pdf",
+      "source_page": 149,
+      "proven_part_count": 2,
+      "hotspot_count": 0,
+      "visual_metrics": {
+        "width": 1061,
+        "height": 1216,
+        "min_side_px": 1061,
+        "aspect_ratio": 0.873,
+        "bytes": 254085,
+        "luminance_mean": 236.0,
+        "luminance_stddev": 47.8,
+        "edge_stddev": 86.9,
+        "dark_pixel_ratio": 0.1273,
+        "non_white_ratio": 0.1819
+      },
+      "readable_resolution": true,
+      "integrated": false,
+      "review_outcome": "PARTS_TABLE_OR_LIST",
+      "review_reason": "Parts table or parts list text page; carries no part-callout drawing."
+    },
+    {
+      "drawing_id": "ux3b-fig-23bf7c24-p33-21",
+      "classification": "TECHNICAL_DETAIL_DRAWING",
+      "models": [
+        "MS 271"
+      ],
+      "machine_group": "MS 271 C, MS 291 C",
+      "source_document_file_name": "RA_574_00_02_01_STIHL  MS 271, 291.pdf",
+      "source_page": 33,
+      "proven_part_count": 1,
+      "hotspot_count": 0,
+      "visual_metrics": {
+        "width": 1065,
+        "height": 668,
+        "min_side_px": 668,
+        "aspect_ratio": 1.594,
+        "bytes": 189838,
+        "luminance_mean": 233.4,
+        "luminance_stddev": 51.7,
+        "edge_stddev": 89.1,
+        "dark_pixel_ratio": 0.145,
+        "non_white_ratio": 0.213
+      },
+      "readable_resolution": true,
+      "integrated": false,
+      "review_outcome": "INSTRUCTION_STEP_DIAGRAM",
+      "review_reason": "Instruction/repair step illustration (numbered sequence or special tool), not a parts-identification drawing with catalog position callouts."
+    },
+    {
+      "drawing_id": "ux3b-fig-23bf7c24-p33-22",
+      "classification": "TECHNICAL_DETAIL_DRAWING",
+      "models": [
+        "MS 271"
+      ],
+      "machine_group": "MS 271 C, MS 291 C",
+      "source_document_file_name": "RA_574_00_02_01_STIHL  MS 271, 291.pdf",
+      "source_page": 33,
+      "proven_part_count": 1,
+      "hotspot_count": 0,
+      "visual_metrics": {
+        "width": 445,
+        "height": 320,
+        "min_side_px": 320,
+        "aspect_ratio": 1.391,
+        "bytes": 40028,
+        "luminance_mean": 237.9,
+        "luminance_stddev": 52.7,
+        "edge_stddev": 83.6,
+        "dark_pixel_ratio": 0.0998,
+        "non_white_ratio": 0.1282
+      },
+      "readable_resolution": true,
+      "integrated": false,
+      "review_outcome": "INSTRUCTION_STEP_DIAGRAM",
+      "review_reason": "Instruction/repair step illustration (numbered sequence or special tool), not a parts-identification drawing with catalog position callouts."
+    },
+    {
+      "drawing_id": "ux3b-fig-ab5f70f0-p48-75",
+      "classification": "TECHNICAL_DETAIL_DRAWING",
+      "models": [
+        "HSA 66",
+        "HSA 86"
+      ],
+      "machine_group": "HSA 66, HSA 86",
+      "source_document_file_name": "RA_703_00_02_01_STIHL HSA 66, 86.pdf",
+      "source_page": 48,
+      "proven_part_count": 1,
+      "hotspot_count": 0,
+      "visual_metrics": {
+        "width": 1060,
+        "height": 403,
+        "min_side_px": 403,
+        "aspect_ratio": 2.63,
+        "bytes": 54463,
+        "luminance_mean": 242.1,
+        "luminance_stddev": 41.3,
+        "edge_stddev": 77.7,
+        "dark_pixel_ratio": 0.087,
+        "non_white_ratio": 0.1161
+      },
+      "readable_resolution": true,
+      "integrated": false,
+      "review_outcome": "PARTS_TABLE_OR_LIST",
+      "review_reason": "Parts table or parts list text page; carries no part-callout drawing."
+    },
+    {
+      "drawing_id": "ux3b-fig-704a528a-p36-18",
+      "classification": "TECHNICAL_DETAIL_DRAWING",
+      "models": [
+        "MS 231"
+      ],
+      "machine_group": "MS 231, MS 231 C, MS 251, MS 251 C",
+      "source_document_file_name": "RA_737_00_02_01_STIHL MS 231, 251.pdf",
+      "source_page": 36,
+      "proven_part_count": 2,
+      "hotspot_count": 0,
+      "visual_metrics": {
+        "width": 1107,
+        "height": 995,
+        "min_side_px": 995,
+        "aspect_ratio": 1.113,
+        "bytes": 262995,
+        "luminance_mean": 235.4,
+        "luminance_stddev": 49.9,
+        "edge_stddev": 84.6,
+        "dark_pixel_ratio": 0.1306,
+        "non_white_ratio": 0.1914
+      },
+      "readable_resolution": true,
+      "integrated": false,
+      "review_outcome": "PARTS_TABLE_OR_LIST",
+      "review_reason": "Parts table or parts list text page; carries no part-callout drawing."
+    },
+    {
+      "drawing_id": "ux3b-fig-704a528a-p40-22",
+      "classification": "TECHNICAL_DETAIL_DRAWING",
+      "models": [
+        "MS 231"
+      ],
+      "machine_group": "MS 231, MS 231 C, MS 251, MS 251 C",
+      "source_document_file_name": "RA_737_00_02_01_STIHL MS 231, 251.pdf",
+      "source_page": 40,
+      "proven_part_count": 2,
+      "hotspot_count": 0,
+      "visual_metrics": {
+        "width": 1081,
+        "height": 1157,
+        "min_side_px": 1081,
+        "aspect_ratio": 0.934,
+        "bytes": 315862,
+        "luminance_mean": 232.8,
+        "luminance_stddev": 53.4,
+        "edge_stddev": 87.5,
+        "dark_pixel_ratio": 0.1425,
+        "non_white_ratio": 0.216
+      },
+      "readable_resolution": true,
+      "integrated": false,
+      "review_outcome": "INSTRUCTION_STEP_DIAGRAM",
+      "review_reason": "Instruction/repair step illustration (numbered sequence or special tool), not a parts-identification drawing with catalog position callouts."
+    },
+    {
+      "drawing_id": "ux3b-fig-c90f0da0-p85-72",
+      "classification": "TECHNICAL_DETAIL_DRAWING",
+      "models": [
+        "GS 461"
+      ],
+      "machine_group": "GS 461",
+      "source_document_file_name": "RA_761_00_02_01_STIHL GS 461.pdf",
+      "source_page": 85,
+      "proven_part_count": 1,
+      "hotspot_count": 0,
+      "visual_metrics": {
+        "width": 1062,
+        "height": 1256,
+        "min_side_px": 1062,
+        "aspect_ratio": 0.846,
+        "bytes": 272795,
+        "luminance_mean": 235.5,
+        "luminance_stddev": 47.8,
+        "edge_stddev": 88.2,
+        "dark_pixel_ratio": 0.1328,
+        "non_white_ratio": 0.1895
+      },
+      "readable_resolution": true,
+      "integrated": false,
+      "review_outcome": "PARTS_TABLE_OR_LIST",
+      "review_reason": "Parts table or parts list text page; carries no part-callout drawing."
+    },
+    {
+      "drawing_id": "ux3b-fig-bbad1bf2-p151-180",
+      "classification": "TECHNICAL_DETAIL_DRAWING",
+      "models": [
+        "FS 510",
+        "FS 560"
+      ],
+      "machine_group": "FS 490 C, FS 510 C, FS 560 C",
+      "source_document_file_name": "RA_772_00_02_01_STIHL FS 490 C, FS 510 C, FS 560 C.pdf",
+      "source_page": 151,
+      "proven_part_count": 4,
+      "hotspot_count": 0,
+      "visual_metrics": {
+        "width": 1060,
+        "height": 598,
+        "min_side_px": 598,
+        "aspect_ratio": 1.773,
+        "bytes": 82032,
+        "luminance_mean": 241.8,
+        "luminance_stddev": 42.0,
+        "edge_stddev": 76.2,
+        "dark_pixel_ratio": 0.0845,
+        "non_white_ratio": 0.1208
+      },
+      "readable_resolution": true,
+      "integrated": false,
+      "review_outcome": "PARTS_TABLE_OR_LIST",
+      "review_reason": "Parts table or parts list text page; carries no part-callout drawing."
+    },
+    {
+      "drawing_id": "ux3b-fig-befee44e-p44-58",
+      "classification": "TECHNICAL_DETAIL_DRAWING",
+      "models": [
+        "FS 25"
+      ],
+      "machine_group": "No.",
+      "source_document_file_name": "RA_FS25-4_65-4_01.PDF",
+      "source_page": 44,
+      "proven_part_count": 1,
+      "hotspot_count": 0,
+      "visual_metrics": {
+        "width": 1060,
+        "height": 809,
+        "min_side_px": 809,
+        "aspect_ratio": 1.31,
+        "bytes": 86977,
+        "luminance_mean": 245.3,
+        "luminance_stddev": 37.1,
+        "edge_stddev": 67.1,
+        "dark_pixel_ratio": 0.0627,
+        "non_white_ratio": 0.0867
+      },
+      "readable_resolution": true,
+      "integrated": false,
+      "review_outcome": "PARTS_TABLE_OR_LIST",
+      "review_reason": "Parts table or parts list text page; carries no part-callout drawing."
+    },
+    {
+      "drawing_id": "ux3b-fig-18fd6100-p51-49",
+      "classification": "TECHNICAL_DETAIL_DRAWING",
+      "models": [
+        "FS 500"
+      ],
+      "machine_group": "No.",
+      "source_document_file_name": "RA_FS500_550_01.PDF",
+      "source_page": 51,
+      "proven_part_count": 3,
+      "hotspot_count": 0,
+      "visual_metrics": {
+        "width": 1059,
+        "height": 1437,
+        "min_side_px": 1059,
+        "aspect_ratio": 0.737,
+        "bytes": 96277,
+        "luminance_mean": 248.2,
+        "luminance_stddev": 28.6,
+        "edge_stddev": 60.2,
+        "dark_pixel_ratio": 0.0489,
+        "non_white_ratio": 0.0674
+      },
+      "readable_resolution": true,
+      "integrated": false,
+      "review_outcome": "PARTS_TABLE_OR_LIST",
+      "review_reason": "Parts table or parts list text page; carries no part-callout drawing."
+    },
+    {
+      "drawing_id": "ux3b-fig-51eee18e-p48-108",
+      "classification": "TECHNICAL_DETAIL_DRAWING",
+      "models": [
+        "026"
+      ],
+      "machine_group": "'\u0004",
+      "source_document_file_name": "STIHL026_Manual.pdf",
+      "source_page": 48,
+      "proven_part_count": 2,
+      "hotspot_count": 0,
+      "visual_metrics": {
+        "width": 358,
+        "height": 216,
+        "min_side_px": 216,
+        "aspect_ratio": 1.657,
+        "bytes": 10103,
+        "luminance_mean": 240.4,
+        "luminance_stddev": 52.9,
+        "edge_stddev": 73.1,
+        "dark_pixel_ratio": 0.0728,
+        "non_white_ratio": 0.091
+      },
+      "readable_resolution": false,
+      "integrated": false,
+      "review_outcome": "MAINTENANCE_SETTING_DIAGRAM",
+      "review_reason": "Maintenance/depth-gauge setting diagram without catalog position callouts; does not identify a part."
+    },
+    {
+      "drawing_id": "ux3b-fig-51eee18e-p48-109",
+      "classification": "TECHNICAL_DETAIL_DRAWING",
+      "models": [
+        "026"
+      ],
+      "machine_group": "'\u0004",
+      "source_document_file_name": "STIHL026_Manual.pdf",
+      "source_page": 48,
+      "proven_part_count": 2,
+      "hotspot_count": 0,
+      "visual_metrics": {
+        "width": 357,
+        "height": 216,
+        "min_side_px": 216,
+        "aspect_ratio": 1.653,
+        "bytes": 8706,
+        "luminance_mean": 240.6,
+        "luminance_stddev": 52.4,
+        "edge_stddev": 70.9,
+        "dark_pixel_ratio": 0.0702,
+        "non_white_ratio": 0.0911
+      },
+      "readable_resolution": false,
+      "integrated": false,
+      "review_outcome": "MAINTENANCE_SETTING_DIAGRAM",
+      "review_reason": "Maintenance/depth-gauge setting diagram without catalog position callouts; does not identify a part."
+    },
+    {
+      "drawing_id": "ux3b-fig-fe2b4ff5-p19-55",
+      "classification": "TECHNICAL_DETAIL_DRAWING",
+      "models": [
+        "E 14",
+        "E 140",
+        "MSE 140"
+      ],
+      "machine_group": "Инструкция по эксплуатации",
+      "source_document_file_name": "manual_stihl-mse-140-160-180-200.pdf",
+      "source_page": 19,
+      "proven_part_count": 1,
+      "hotspot_count": 0,
+      "visual_metrics": {
+        "width": 1013,
+        "height": 407,
+        "min_side_px": 407,
+        "aspect_ratio": 2.489,
+        "bytes": 78484,
+        "luminance_mean": 235.6,
+        "luminance_stddev": 42.9,
+        "edge_stddev": 94.1,
+        "dark_pixel_ratio": 0.153,
+        "non_white_ratio": 0.2317
+      },
+      "readable_resolution": true,
+      "integrated": false,
+      "review_outcome": "INSTRUCTION_MANUAL_TEXT_FRAGMENT",
+      "review_reason": "Instruction-manual text/table fragment, not a technical detail drawing with part callouts."
+    },
+    {
+      "drawing_id": "ux3b-fig-fe2b4ff5-p19-56",
+      "classification": "TECHNICAL_DETAIL_DRAWING",
+      "models": [
+        "E 14",
+        "E 140",
+        "MSE 140"
+      ],
+      "machine_group": "Инструкция по эксплуатации",
+      "source_document_file_name": "manual_stihl-mse-140-160-180-200.pdf",
+      "source_page": 19,
+      "proven_part_count": 1,
+      "hotspot_count": 0,
+      "visual_metrics": {
+        "width": 1013,
+        "height": 250,
+        "min_side_px": 250,
+        "aspect_ratio": 4.052,
+        "bytes": 58120,
+        "luminance_mean": 225.9,
+        "luminance_stddev": 52.0,
+        "edge_stddev": 106.4,
+        "dark_pixel_ratio": 0.224,
+        "non_white_ratio": 0.328
+      },
+      "readable_resolution": false,
+      "integrated": false,
+      "review_outcome": "INSTRUCTION_MANUAL_TEXT_FRAGMENT",
+      "review_reason": "Instruction-manual text/table fragment, not a technical detail drawing with part callouts."
+    },
+    {
+      "drawing_id": "ux3b-fig-fe2b4ff5-p19-57",
+      "classification": "TECHNICAL_DETAIL_DRAWING",
+      "models": [
+        "E 14",
+        "E 140",
+        "MSE 140"
+      ],
+      "machine_group": "Инструкция по эксплуатации",
+      "source_document_file_name": "manual_stihl-mse-140-160-180-200.pdf",
+      "source_page": 19,
+      "proven_part_count": 1,
+      "hotspot_count": 0,
+      "visual_metrics": {
+        "width": 713,
+        "height": 226,
+        "min_side_px": 226,
+        "aspect_ratio": 3.155,
+        "bytes": 30098,
+        "luminance_mean": 235.2,
+        "luminance_stddev": 49.2,
+        "edge_stddev": 89.8,
+        "dark_pixel_ratio": 0.1479,
+        "non_white_ratio": 0.1775
+      },
+      "readable_resolution": false,
+      "integrated": false,
+      "review_outcome": "INSTRUCTION_MANUAL_TEXT_FRAGMENT",
+      "review_reason": "Instruction-manual text/table fragment, not a technical detail drawing with part callouts."
+    },
+    {
+      "drawing_id": "ux3b-fig-fe2b4ff5-p19-58",
+      "classification": "TECHNICAL_DETAIL_DRAWING",
+      "models": [
+        "E 14",
+        "E 140",
+        "MSE 140"
+      ],
+      "machine_group": "Инструкция по эксплуатации",
+      "source_document_file_name": "manual_stihl-mse-140-160-180-200.pdf",
+      "source_page": 19,
+      "proven_part_count": 1,
+      "hotspot_count": 0,
+      "visual_metrics": {
+        "width": 66,
+        "height": 443,
+        "min_side_px": 66,
+        "aspect_ratio": 0.149,
+        "bytes": 7424,
+        "luminance_mean": 186.6,
+        "luminance_stddev": 44.4,
+        "edge_stddev": 62.9,
+        "dark_pixel_ratio": 0.7111,
+        "non_white_ratio": 0.7276
+      },
+      "readable_resolution": false,
+      "integrated": false,
+      "review_outcome": "INSTRUCTION_MANUAL_TEXT_FRAGMENT",
+      "review_reason": "Instruction-manual text/table fragment, not a technical detail drawing with part callouts."
+    },
+    {
+      "drawing_id": "ux3b-fig-6398cb16-p26-64",
+      "classification": "TECHNICAL_DETAIL_DRAWING",
+      "models": [
+        "MS 170"
+      ],
+      "machine_group": "3/8 - PMN",
+      "source_document_file_name": "manual_stihl-ms-170-180.pdf",
+      "source_page": 26,
+      "proven_part_count": 1,
+      "hotspot_count": 0,
+      "visual_metrics": {
+        "width": 1038,
+        "height": 547,
+        "min_side_px": 547,
+        "aspect_ratio": 1.898,
+        "bytes": 103666,
+        "luminance_mean": 236.7,
+        "luminance_stddev": 41.1,
+        "edge_stddev": 91.9,
+        "dark_pixel_ratio": 0.1473,
+        "non_white_ratio": 0.2164
+      },
+      "readable_resolution": true,
+      "integrated": false,
+      "review_outcome": "PARTS_TABLE_OR_LIST",
+      "review_reason": "Parts table or parts list text page; carries no part-callout drawing."
+    },
+    {
+      "drawing_id": "ux3b-fig-6398cb16-p26-65",
+      "classification": "TECHNICAL_DETAIL_DRAWING",
+      "models": [
+        "MS 170"
+      ],
+      "machine_group": "3/8 - PMN",
+      "source_document_file_name": "manual_stihl-ms-170-180.pdf",
+      "source_page": 26,
+      "proven_part_count": 1,
+      "hotspot_count": 0,
+      "visual_metrics": {
+        "width": 927,
+        "height": 355,
+        "min_side_px": 355,
+        "aspect_ratio": 2.611,
+        "bytes": 71618,
+        "luminance_mean": 228.9,
+        "luminance_stddev": 54.0,
+        "edge_stddev": 98.8,
+        "dark_pixel_ratio": 0.178,
+        "non_white_ratio": 0.2649
+      },
+      "readable_resolution": true,
+      "integrated": false,
+      "review_outcome": "PARTS_TABLE_OR_LIST",
+      "review_reason": "Parts table or parts list text page; carries no part-callout drawing."
+    },
+    {
+      "drawing_id": "ux3b-fig-1cca48b2-p20-53",
+      "classification": "TECHNICAL_DETAIL_DRAWING",
+      "models": [
+        "MS 190"
+      ],
+      "machine_group": "Инструкция по эксплуатации",
+      "source_document_file_name": "manual_stihl-ms-190t.pdf",
+      "source_page": 20,
+      "proven_part_count": 1,
+      "hotspot_count": 0,
+      "visual_metrics": {
+        "width": 976,
+        "height": 249,
+        "min_side_px": 249,
+        "aspect_ratio": 3.92,
+        "bytes": 61910,
+        "luminance_mean": 223.4,
+        "luminance_stddev": 53.4,
+        "edge_stddev": 109.5,
+        "dark_pixel_ratio": 0.2358,
+        "non_white_ratio": 0.3619
+      },
+      "readable_resolution": false,
+      "integrated": false,
+      "review_outcome": "PARTS_TABLE_OR_LIST",
+      "review_reason": "Parts table or parts list text page; carries no part-callout drawing."
+    },
+    {
+      "drawing_id": "ux3b-fig-1cca48b2-p20-54",
+      "classification": "TECHNICAL_DETAIL_DRAWING",
+      "models": [
+        "MS 190"
+      ],
+      "machine_group": "Инструкция по эксплуатации",
+      "source_document_file_name": "manual_stihl-ms-190t.pdf",
+      "source_page": 20,
+      "proven_part_count": 1,
+      "hotspot_count": 0,
+      "visual_metrics": {
+        "width": 66,
+        "height": 443,
+        "min_side_px": 66,
+        "aspect_ratio": 0.149,
+        "bytes": 7424,
+        "luminance_mean": 186.6,
+        "luminance_stddev": 44.4,
+        "edge_stddev": 62.9,
+        "dark_pixel_ratio": 0.7111,
+        "non_white_ratio": 0.7276
+      },
+      "readable_resolution": false,
+      "integrated": false,
+      "review_outcome": "INSTRUCTION_MANUAL_TEXT_FRAGMENT",
+      "review_reason": "Instruction-manual text/table fragment, not a technical detail drawing with part callouts."
+    },
+    {
+      "drawing_id": "ux3b-fig-d346d14c-p28-62",
+      "classification": "TECHNICAL_DETAIL_DRAWING",
+      "models": [
+        "MS 260"
+      ],
+      "machine_group": "Инструкция по эксплуатации",
+      "source_document_file_name": "manual_stihl-ms-260.pdf",
+      "source_page": 28,
+      "proven_part_count": 2,
+      "hotspot_count": 0,
+      "visual_metrics": {
+        "width": 1027,
+        "height": 675,
+        "min_side_px": 675,
+        "aspect_ratio": 1.521,
+        "bytes": 118520,
+        "luminance_mean": 237.9,
+        "luminance_stddev": 39.9,
+        "edge_stddev": 88.6,
+        "dark_pixel_ratio": 0.1333,
+        "non_white_ratio": 0.2016
+      },
+      "readable_resolution": true,
+      "integrated": false,
+      "review_outcome": "PARTS_TABLE_OR_LIST",
+      "review_reason": "Parts table or parts list text page; carries no part-callout drawing."
+    },
+    {
+      "drawing_id": "ux3b-fig-d346d14c-p28-63",
+      "classification": "TECHNICAL_DETAIL_DRAWING",
+      "models": [
+        "MS 260"
+      ],
+      "machine_group": "Инструкция по эксплуатации",
+      "source_document_file_name": "manual_stihl-ms-260.pdf",
+      "source_page": 28,
+      "proven_part_count": 2,
+      "hotspot_count": 0,
+      "visual_metrics": {
+        "width": 1002,
+        "height": 268,
+        "min_side_px": 268,
+        "aspect_ratio": 3.739,
+        "bytes": 56240,
+        "luminance_mean": 228.4,
+        "luminance_stddev": 48.7,
+        "edge_stddev": 105.2,
+        "dark_pixel_ratio": 0.2073,
+        "non_white_ratio": 0.2998
+      },
+      "readable_resolution": false,
+      "integrated": false,
+      "review_outcome": "PARTS_TABLE_OR_LIST",
+      "review_reason": "Parts table or parts list text page; carries no part-callout drawing."
+    },
+    {
+      "drawing_id": "ux3b-fig-3cdc1415-p21-49",
+      "classification": "TECHNICAL_DETAIL_DRAWING",
+      "models": [
+        "MS 360 / 036 Pro"
+      ],
+      "machine_group": "Инструкция по эксплуатации",
+      "source_document_file_name": "manual_stihl-ms-360.pdf",
+      "source_page": 21,
+      "proven_part_count": 1,
+      "hotspot_count": 0,
+      "visual_metrics": {
+        "width": 238,
+        "height": 736,
+        "min_side_px": 238,
+        "aspect_ratio": 0.323,
+        "bytes": 157457,
+        "luminance_mean": 227.3,
+        "luminance_stddev": 55.8,
+        "edge_stddev": 80.5,
+        "dark_pixel_ratio": 0.1496,
+        "non_white_ratio": 0.3187
+      },
+      "readable_resolution": false,
+      "integrated": false,
+      "review_outcome": "LOW_RESOLUTION_OR_TEXT_FRAGMENT",
+      "review_reason": "Low-resolution text strip or unreadable fragment; unsuitable for identification."
+    },
+    {
+      "drawing_id": "ux3b-fig-3cdc1415-p21-50",
+      "classification": "TECHNICAL_DETAIL_DRAWING",
+      "models": [
+        "MS 360 / 036 Pro"
+      ],
+      "machine_group": "Инструкция по эксплуатации",
+      "source_document_file_name": "manual_stihl-ms-360.pdf",
+      "source_page": 21,
+      "proven_part_count": 1,
+      "hotspot_count": 0,
+      "visual_metrics": {
+        "width": 66,
+        "height": 443,
+        "min_side_px": 66,
+        "aspect_ratio": 0.149,
+        "bytes": 7424,
+        "luminance_mean": 186.6,
+        "luminance_stddev": 44.4,
+        "edge_stddev": 62.9,
+        "dark_pixel_ratio": 0.7111,
+        "non_white_ratio": 0.7276
+      },
+      "readable_resolution": false,
+      "integrated": false,
+      "review_outcome": "INSTRUCTION_MANUAL_TEXT_FRAGMENT",
+      "review_reason": "Instruction-manual text/table fragment, not a technical detail drawing with part callouts."
+    },
+    {
+      "drawing_id": "ux3b-fig-98e67d94-p30-33",
+      "classification": "TECHNICAL_DETAIL_DRAWING",
+      "models": [
+        "MS 460 / 046 Magnum"
+      ],
+      "machine_group": "Инструкция по эксплуатации Stihl MS 460",
+      "source_document_file_name": "manual_stihl-ms-460.pdf",
+      "source_page": 30,
+      "proven_part_count": 1,
+      "hotspot_count": 0,
+      "visual_metrics": {
+        "width": 1145,
+        "height": 955,
+        "min_side_px": 955,
+        "aspect_ratio": 1.199,
+        "bytes": 169650,
+        "luminance_mean": 237.6,
+        "luminance_stddev": 38.7,
+        "edge_stddev": 90.9,
+        "dark_pixel_ratio": 0.1425,
+        "non_white_ratio": 0.2156
+      },
+      "readable_resolution": true,
+      "integrated": false,
+      "review_outcome": "PARTS_TABLE_OR_LIST",
+      "review_reason": "Parts table or parts list text page; carries no part-callout drawing."
+    },
+    {
+      "drawing_id": "ux3b-fig-a8e8f2ca-p28-62",
+      "classification": "TECHNICAL_DETAIL_DRAWING",
+      "models": [
+        "MS 660"
+      ],
+      "machine_group": "Инструкция по эксплуатации",
+      "source_document_file_name": "manual_stihl-ms-660.pdf",
+      "source_page": 28,
+      "proven_part_count": 1,
+      "hotspot_count": 0,
+      "visual_metrics": {
+        "width": 1013,
+        "height": 630,
+        "min_side_px": 630,
+        "aspect_ratio": 1.608,
+        "bytes": 113809,
+        "luminance_mean": 236.4,
+        "luminance_stddev": 42.2,
+        "edge_stddev": 91.0,
+        "dark_pixel_ratio": 0.142,
+        "non_white_ratio": 0.2085
+      },
+      "readable_resolution": true,
+      "integrated": false,
+      "review_outcome": "PARTS_TABLE_OR_LIST",
+      "review_reason": "Parts table or parts list text page; carries no part-callout drawing."
+    },
+    {
+      "drawing_id": "ux3b-fig-a8e8f2ca-p28-63",
+      "classification": "TECHNICAL_DETAIL_DRAWING",
+      "models": [
+        "MS 660"
+      ],
+      "machine_group": "Инструкция по эксплуатации",
+      "source_document_file_name": "manual_stihl-ms-660.pdf",
+      "source_page": 28,
+      "proven_part_count": 1,
+      "hotspot_count": 0,
+      "visual_metrics": {
+        "width": 1021,
+        "height": 330,
+        "min_side_px": 330,
+        "aspect_ratio": 3.094,
+        "bytes": 68142,
+        "luminance_mean": 229.2,
+        "luminance_stddev": 49.4,
+        "edge_stddev": 101.6,
+        "dark_pixel_ratio": 0.1979,
+        "non_white_ratio": 0.2833
+      },
+      "readable_resolution": true,
+      "integrated": false,
+      "review_outcome": "PARTS_TABLE_OR_LIST",
+      "review_reason": "Parts table or parts list text page; carries no part-callout drawing."
+    },
+    {
+      "drawing_id": "ux3b-fig-f8c55bb2-p47-97",
+      "classification": "TECHNICAL_DETAIL_DRAWING",
+      "models": [
+        "017"
+      ],
+      "machine_group": "Depth gauge setting",
+      "source_document_file_name": "STIHL 017 018.pdf",
+      "source_page": 47,
+      "proven_part_count": 1,
+      "hotspot_count": 0,
+      "visual_metrics": {
+        "width": 358,
+        "height": 216,
+        "min_side_px": 216,
+        "aspect_ratio": 1.657,
+        "bytes": 9985,
+        "luminance_mean": 239.6,
+        "luminance_stddev": 54.9,
+        "edge_stddev": 73.0,
+        "dark_pixel_ratio": 0.0781,
+        "non_white_ratio": 0.092
+      },
+      "readable_resolution": false,
+      "integrated": false,
+      "review_outcome": "MAINTENANCE_SETTING_DIAGRAM",
+      "review_reason": "Maintenance/depth-gauge setting diagram without catalog position callouts; does not identify a part."
+    },
+    {
+      "drawing_id": "ux3b-fig-f8c55bb2-p47-98",
+      "classification": "TECHNICAL_DETAIL_DRAWING",
+      "models": [
+        "017"
+      ],
+      "machine_group": "Depth gauge setting",
+      "source_document_file_name": "STIHL 017 018.pdf",
+      "source_page": 47,
+      "proven_part_count": 1,
+      "hotspot_count": 0,
+      "visual_metrics": {
+        "width": 358,
+        "height": 216,
+        "min_side_px": 216,
+        "aspect_ratio": 1.657,
+        "bytes": 8781,
+        "luminance_mean": 239.9,
+        "luminance_stddev": 54.2,
+        "edge_stddev": 71.6,
+        "dark_pixel_ratio": 0.0773,
+        "non_white_ratio": 0.0903
+      },
+      "readable_resolution": false,
+      "integrated": false,
+      "review_outcome": "MAINTENANCE_SETTING_DIAGRAM",
+      "review_reason": "Maintenance/depth-gauge setting diagram without catalog position callouts; does not identify a part."
+    },
+    {
+      "drawing_id": "ux3b-fig-446b0787-p49-103",
+      "classification": "TECHNICAL_DETAIL_DRAWING",
+      "models": [
+        "046"
+      ],
+      "machine_group": "Depth gauge setting",
+      "source_document_file_name": "STIHL 046.pdf",
+      "source_page": 49,
+      "proven_part_count": 2,
+      "hotspot_count": 0,
+      "visual_metrics": {
+        "width": 358,
+        "height": 216,
+        "min_side_px": 216,
+        "aspect_ratio": 1.657,
+        "bytes": 9985,
+        "luminance_mean": 239.6,
+        "luminance_stddev": 54.9,
+        "edge_stddev": 73.0,
+        "dark_pixel_ratio": 0.0781,
+        "non_white_ratio": 0.092
+      },
+      "readable_resolution": false,
+      "integrated": false,
+      "review_outcome": "MAINTENANCE_SETTING_DIAGRAM",
+      "review_reason": "Maintenance/depth-gauge setting diagram without catalog position callouts; does not identify a part."
+    },
+    {
+      "drawing_id": "ux3b-fig-446b0787-p49-104",
+      "classification": "TECHNICAL_DETAIL_DRAWING",
+      "models": [
+        "046"
+      ],
+      "machine_group": "Depth gauge setting",
+      "source_document_file_name": "STIHL 046.pdf",
+      "source_page": 49,
+      "proven_part_count": 2,
+      "hotspot_count": 0,
+      "visual_metrics": {
+        "width": 358,
+        "height": 216,
+        "min_side_px": 216,
+        "aspect_ratio": 1.657,
+        "bytes": 8781,
+        "luminance_mean": 239.9,
+        "luminance_stddev": 54.2,
+        "edge_stddev": 71.6,
+        "dark_pixel_ratio": 0.0773,
+        "non_white_ratio": 0.0903
+      },
+      "readable_resolution": false,
+      "integrated": false,
+      "review_outcome": "MAINTENANCE_SETTING_DIAGRAM",
+      "review_reason": "Maintenance/depth-gauge setting diagram without catalog position callouts; does not identify a part."
+    },
+    {
+      "drawing_id": "ux3b-fig-5ab66862-p55-139",
+      "classification": "TECHNICAL_DETAIL_DRAWING",
+      "models": [
+        "MS 250"
+      ],
+      "machine_group": "MS 210, MS 210 C, MS 230, MS 230 C, MS 250, MS 250 C",
+      "source_document_file_name": "STIHL Chainsaw MS 250 User's Manual.pdf",
+      "source_page": 55,
+      "proven_part_count": 2,
+      "hotspot_count": 0,
+      "visual_metrics": {
+        "width": 357,
+        "height": 216,
+        "min_side_px": 216,
+        "aspect_ratio": 1.653,
+        "bytes": 12490,
+        "luminance_mean": 240.0,
+        "luminance_stddev": 50.3,
+        "edge_stddev": 79.6,
+        "dark_pixel_ratio": 0.0873,
+        "non_white_ratio": 0.1034
+      },
+      "readable_resolution": false,
+      "integrated": false,
+      "review_outcome": "MAINTENANCE_SETTING_DIAGRAM",
+      "review_reason": "Maintenance/depth-gauge setting diagram without catalog position callouts; does not identify a part."
+    },
+    {
+      "drawing_id": "ux3b-fig-a934eb7b-p40-155",
+      "classification": "TECHNICAL_DETAIL_DRAWING",
+      "models": [
+        "HT 100"
+      ],
+      "machine_group": "HT 100, HT 101, HT 130, HT 131",
+      "source_document_file_name": "STIHL HT 100 Instruction Manual.pdf",
+      "source_page": 40,
+      "proven_part_count": 1,
+      "hotspot_count": 0,
+      "visual_metrics": {
+        "width": 357,
+        "height": 216,
+        "min_side_px": 216,
+        "aspect_ratio": 1.653,
+        "bytes": 12506,
+        "luminance_mean": 239.9,
+        "luminance_stddev": 50.5,
+        "edge_stddev": 79.7,
+        "dark_pixel_ratio": 0.0877,
+        "non_white_ratio": 0.103
+      },
+      "readable_resolution": false,
+      "integrated": false,
+      "review_outcome": "MAINTENANCE_SETTING_DIAGRAM",
+      "review_reason": "Maintenance/depth-gauge setting diagram without catalog position callouts; does not identify a part."
+    },
+    {
+      "drawing_id": "ux3b-fig-25485943-p49-195",
+      "classification": "TECHNICAL_DETAIL_DRAWING",
+      "models": [
+        "MS 170",
+        "MS 180"
+      ],
+      "machine_group": "MS 170, MS 170 C, MS 180, MS 180 C",
+      "source_document_file_name": "STIHL MS 170, 180 Owners Instruction Manual.pdf",
+      "source_page": 49,
+      "proven_part_count": 1,
+      "hotspot_count": 0,
+      "visual_metrics": {
+        "width": 358,
+        "height": 216,
+        "min_side_px": 216,
+        "aspect_ratio": 1.657,
+        "bytes": 12430,
+        "luminance_mean": 240.0,
+        "luminance_stddev": 49.7,
+        "edge_stddev": 79.0,
+        "dark_pixel_ratio": 0.0878,
+        "non_white_ratio": 0.1027
+      },
+      "readable_resolution": false,
+      "integrated": false,
+      "review_outcome": "MAINTENANCE_SETTING_DIAGRAM",
+      "review_reason": "Maintenance/depth-gauge setting diagram without catalog position callouts; does not identify a part."
+    },
+    {
+      "drawing_id": "ux3b-fig-25485943-p49-196",
+      "classification": "TECHNICAL_DETAIL_DRAWING",
+      "models": [
+        "MS 170",
+        "MS 180"
+      ],
+      "machine_group": "MS 170, MS 170 C, MS 180, MS 180 C",
+      "source_document_file_name": "STIHL MS 170, 180 Owners Instruction Manual.pdf",
+      "source_page": 49,
+      "proven_part_count": 1,
+      "hotspot_count": 0,
+      "visual_metrics": {
+        "width": 357,
+        "height": 216,
+        "min_side_px": 216,
+        "aspect_ratio": 1.653,
+        "bytes": 14969,
+        "luminance_mean": 232.8,
+        "luminance_stddev": 63.7,
+        "edge_stddev": 80.5,
+        "dark_pixel_ratio": 0.116,
+        "non_white_ratio": 0.1299
+      },
+      "readable_resolution": false,
+      "integrated": false,
+      "review_outcome": "MAINTENANCE_SETTING_DIAGRAM",
+      "review_reason": "Maintenance/depth-gauge setting diagram without catalog position callouts; does not identify a part."
+    },
+    {
+      "drawing_id": "ux3b-fig-500d478f-p59-130",
+      "classification": "TECHNICAL_DETAIL_DRAWING",
+      "models": [
+        "MS 210",
+        "MS 230",
+        "MS 250"
+      ],
+      "machine_group": "MS 210, MS 210 C, MS 230, MS 230 C, MS 250, MS 250 C",
+      "source_document_file_name": "STIHL MS 210, 230, 250.pdf",
+      "source_page": 59,
+      "proven_part_count": 3,
+      "hotspot_count": 0,
+      "visual_metrics": {
+        "width": 359,
+        "height": 216,
+        "min_side_px": 216,
+        "aspect_ratio": 1.662,
+        "bytes": 12302,
+        "luminance_mean": 240.5,
+        "luminance_stddev": 48.5,
+        "edge_stddev": 81.4,
+        "dark_pixel_ratio": 0.0874,
+        "non_white_ratio": 0.1031
+      },
+      "readable_resolution": false,
+      "integrated": false,
+      "review_outcome": "MAINTENANCE_SETTING_DIAGRAM",
+      "review_reason": "Maintenance/depth-gauge setting diagram without catalog position callouts; does not identify a part."
+    },
+    {
+      "drawing_id": "ux3b-fig-500d478f-p59-131",
+      "classification": "TECHNICAL_DETAIL_DRAWING",
+      "models": [
+        "MS 210",
+        "MS 230",
+        "MS 250"
+      ],
+      "machine_group": "MS 210, MS 210 C, MS 230, MS 230 C, MS 250, MS 250 C",
+      "source_document_file_name": "STIHL MS 210, 230, 250.pdf",
+      "source_page": 59,
+      "proven_part_count": 3,
+      "hotspot_count": 0,
+      "visual_metrics": {
+        "width": 358,
+        "height": 216,
+        "min_side_px": 216,
+        "aspect_ratio": 1.657,
+        "bytes": 15020,
+        "luminance_mean": 233.4,
+        "luminance_stddev": 62.5,
+        "edge_stddev": 81.6,
+        "dark_pixel_ratio": 0.1154,
+        "non_white_ratio": 0.1294
+      },
+      "readable_resolution": false,
+      "integrated": false,
+      "review_outcome": "MAINTENANCE_SETTING_DIAGRAM",
+      "review_reason": "Maintenance/depth-gauge setting diagram without catalog position callouts; does not identify a part."
+    },
+    {
+      "drawing_id": "ux3b-fig-b07ea129-p52-112",
+      "classification": "TECHNICAL_DETAIL_DRAWING",
+      "models": [
+        "MS 310",
+        "MS 390"
+      ],
+      "machine_group": "MS 290, MS 310, MS 390",
+      "source_document_file_name": "STIHL MS 290, 310, 390.pdf",
+      "source_page": 52,
+      "proven_part_count": 2,
+      "hotspot_count": 0,
+      "visual_metrics": {
+        "width": 359,
+        "height": 216,
+        "min_side_px": 216,
+        "aspect_ratio": 1.662,
+        "bytes": 12293,
+        "luminance_mean": 240.5,
+        "luminance_stddev": 48.7,
+        "edge_stddev": 81.4,
+        "dark_pixel_ratio": 0.0874,
+        "non_white_ratio": 0.103
+      },
+      "readable_resolution": false,
+      "integrated": false,
+      "review_outcome": "MAINTENANCE_SETTING_DIAGRAM",
+      "review_reason": "Maintenance/depth-gauge setting diagram without catalog position callouts; does not identify a part."
+    },
+    {
+      "drawing_id": "ux3b-fig-b07ea129-p52-113",
+      "classification": "TECHNICAL_DETAIL_DRAWING",
+      "models": [
+        "MS 310",
+        "MS 390"
+      ],
+      "machine_group": "MS 290, MS 310, MS 390",
+      "source_document_file_name": "STIHL MS 290, 310, 390.pdf",
+      "source_page": 52,
+      "proven_part_count": 2,
+      "hotspot_count": 0,
+      "visual_metrics": {
+        "width": 358,
+        "height": 216,
+        "min_side_px": 216,
+        "aspect_ratio": 1.657,
+        "bytes": 15035,
+        "luminance_mean": 233.4,
+        "luminance_stddev": 62.5,
+        "edge_stddev": 81.6,
+        "dark_pixel_ratio": 0.1153,
+        "non_white_ratio": 0.1294
+      },
+      "readable_resolution": false,
+      "integrated": false,
+      "review_outcome": "MAINTENANCE_SETTING_DIAGRAM",
+      "review_reason": "Maintenance/depth-gauge setting diagram without catalog position callouts; does not identify a part."
+    },
+    {
+      "drawing_id": "ux3b-fig-84a2f2d3-p56-123",
+      "classification": "TECHNICAL_DETAIL_DRAWING",
+      "models": [
+        "MS 341",
+        "MS 361"
+      ],
+      "machine_group": "MS 341, MS 361, MS 361 C",
+      "source_document_file_name": "STIHL MS 341, 361.pdf",
+      "source_page": 56,
+      "proven_part_count": 2,
+      "hotspot_count": 0,
+      "visual_metrics": {
+        "width": 359,
+        "height": 216,
+        "min_side_px": 216,
+        "aspect_ratio": 1.662,
+        "bytes": 12297,
+        "luminance_mean": 240.5,
+        "luminance_stddev": 48.5,
+        "edge_stddev": 81.4,
+        "dark_pixel_ratio": 0.0874,
+        "non_white_ratio": 0.103
+      },
+      "readable_resolution": false,
+      "integrated": false,
+      "review_outcome": "MAINTENANCE_SETTING_DIAGRAM",
+      "review_reason": "Maintenance/depth-gauge setting diagram without catalog position callouts; does not identify a part."
+    },
+    {
+      "drawing_id": "ux3b-fig-84a2f2d3-p56-124",
+      "classification": "TECHNICAL_DETAIL_DRAWING",
+      "models": [
+        "MS 341",
+        "MS 361"
+      ],
+      "machine_group": "MS 341, MS 361, MS 361 C",
+      "source_document_file_name": "STIHL MS 341, 361.pdf",
+      "source_page": 56,
+      "proven_part_count": 2,
+      "hotspot_count": 0,
+      "visual_metrics": {
+        "width": 358,
+        "height": 216,
+        "min_side_px": 216,
+        "aspect_ratio": 1.657,
+        "bytes": 15020,
+        "luminance_mean": 233.4,
+        "luminance_stddev": 62.5,
+        "edge_stddev": 81.6,
+        "dark_pixel_ratio": 0.1154,
+        "non_white_ratio": 0.1294
+      },
+      "readable_resolution": false,
+      "integrated": false,
+      "review_outcome": "MAINTENANCE_SETTING_DIAGRAM",
+      "review_reason": "Maintenance/depth-gauge setting diagram without catalog position callouts; does not identify a part."
+    },
+    {
+      "drawing_id": "ux3b-fig-ed38a7b6-p52-212",
+      "classification": "TECHNICAL_DETAIL_DRAWING",
+      "models": [
+        "MS 880"
+      ],
+      "machine_group": "MS 880",
+      "source_document_file_name": "STIHL MS 880.pdf",
+      "source_page": 52,
+      "proven_part_count": 1,
+      "hotspot_count": 0,
+      "visual_metrics": {
+        "width": 358,
+        "height": 216,
+        "min_side_px": 216,
+        "aspect_ratio": 1.657,
+        "bytes": 12430,
+        "luminance_mean": 240.0,
+        "luminance_stddev": 49.7,
+        "edge_stddev": 79.0,
+        "dark_pixel_ratio": 0.0878,
+        "non_white_ratio": 0.1027
+      },
+      "readable_resolution": false,
+      "integrated": false,
+      "review_outcome": "MAINTENANCE_SETTING_DIAGRAM",
+      "review_reason": "Maintenance/depth-gauge setting diagram without catalog position callouts; does not identify a part."
+    },
+    {
+      "drawing_id": "ux3b-fig-ed38a7b6-p52-213",
+      "classification": "TECHNICAL_DETAIL_DRAWING",
+      "models": [
+        "MS 880"
+      ],
+      "machine_group": "MS 880",
+      "source_document_file_name": "STIHL MS 880.pdf",
+      "source_page": 52,
+      "proven_part_count": 1,
+      "hotspot_count": 0,
+      "visual_metrics": {
+        "width": 357,
+        "height": 216,
+        "min_side_px": 216,
+        "aspect_ratio": 1.653,
+        "bytes": 14969,
+        "luminance_mean": 232.8,
+        "luminance_stddev": 63.7,
+        "edge_stddev": 80.5,
+        "dark_pixel_ratio": 0.116,
+        "non_white_ratio": 0.1299
+      },
+      "readable_resolution": false,
+      "integrated": false,
+      "review_outcome": "MAINTENANCE_SETTING_DIAGRAM",
+      "review_reason": "Maintenance/depth-gauge setting diagram without catalog position callouts; does not identify a part."
+    },
+    {
+      "drawing_id": "ux3b-fig-fbab5293-p29-42",
+      "classification": "TECHNICAL_DETAIL_DRAWING",
+      "models": [
+        "TS 510"
+      ],
+      "machine_group": "TS 350",
+      "source_document_file_name": "STIHL TS 510.pdf",
+      "source_page": 29,
+      "proven_part_count": 1,
+      "hotspot_count": 0,
+      "visual_metrics": {
+        "width": 515,
+        "height": 575,
+        "min_side_px": 515,
+        "aspect_ratio": 0.896,
+        "bytes": 249956,
+        "luminance_mean": 216.4,
+        "luminance_stddev": 51.5,
+        "edge_stddev": 33.5,
+        "dark_pixel_ratio": 0.1708,
+        "non_white_ratio": 0.916
+      },
+      "readable_resolution": true,
+      "integrated": false,
+      "review_outcome": "PHOTOGRAPH_NOT_DIAGRAM",
+      "review_reason": "Photograph of a machine, not a technical detail drawing."
+    },
+    {
+      "drawing_id": "ux3b-fig-fbab5293-p29-43",
+      "classification": "TECHNICAL_DETAIL_DRAWING",
+      "models": [
+        "TS 510"
+      ],
+      "machine_group": "TS 350",
+      "source_document_file_name": "STIHL TS 510.pdf",
+      "source_page": 29,
+      "proven_part_count": 1,
+      "hotspot_count": 0,
+      "visual_metrics": {
+        "width": 367,
+        "height": 430,
+        "min_side_px": 367,
+        "aspect_ratio": 0.853,
+        "bytes": 130540,
+        "luminance_mean": 238.4,
+        "luminance_stddev": 29.3,
+        "edge_stddev": 63.3,
+        "dark_pixel_ratio": 0.0706,
+        "non_white_ratio": 0.2571
+      },
+      "readable_resolution": true,
+      "integrated": false,
+      "review_outcome": "INSTRUCTION_STEP_DIAGRAM",
+      "review_reason": "Instruction/repair step illustration (numbered sequence or special tool), not a parts-identification drawing with catalog position callouts."
+    }
+  ]
+}

@@ -219,6 +219,8 @@ export const currentProductionSuites = [
   'tests/ux2a_compact_commerce.test.js',
   'tests/ux2c_customer_first_layout.test.js',
   'tests/ux3_exploded_parts_catalog.test.js',
+  'tests/ux3b_archive_diagram_recovery.test.js',
+  'tests/ux3c_archive_visual_validation.test.js',
   'tests/wave8m_sitemap_seo_analytics.test.js',
   'tests/wave8n_autonomous_growth.test.js',
   'tests/phase113_amazon_continuous_engine.test.js',
@@ -321,6 +323,8 @@ export const SUITE_DURATION_HINTS_MS = {
   'tests/ux2a_compact_commerce.test.js': 20000,
   'tests/ux2c_customer_first_layout.test.js': 20000,
   'tests/ux3_exploded_parts_catalog.test.js': 25000,
+  'tests/ux3b_archive_diagram_recovery.test.js': 25000,
+  'tests/ux3c_archive_visual_validation.test.js': 15000,
   'tests/wave8m_sitemap_seo_analytics.test.js': 5000
 };
 
