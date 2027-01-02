@@ -362,13 +362,16 @@ export async function prepareVoiceover(project, lang, {
   confirmPaidCalls = false,
   fetchImpl = fetch,
   contentDuration = null,
-  timeline = null
+  timeline = null,
+  recordKey = null,
+  subdir = ''
 } = {}) {
   const settings = loadSettings();
   const options = project.options.voice || { mode: 'none' };
   const mode = options.mode || 'none';
   const updated = structuredClone(project);
-  const record = updated.voiceovers?.[lang] || {};
+  const storeKey = recordKey || lang;
+  const record = updated.voiceovers?.[storeKey] || {};
   const targetDuration = Number(contentDuration ?? timeline?.contentDuration ?? project.analysis?.duration ?? 0.1) || 0.1;
 
   if (mode === 'none') {
@@ -406,8 +409,8 @@ export async function prepareVoiceover(project, lang, {
       strategy,
       checked_at: nowIso()
     };
-    updated.voiceovers = { ...(updated.voiceovers || {}), [lang]: record };
-    updateProject(project.id, (p) => ({ ...p, voiceovers: { ...(p.voiceovers || {}), [lang]: updated.voiceovers[lang] } }));
+    updated.voiceovers = { ...(updated.voiceovers || {}), [storeKey]: record };
+    updateProject(project.id, (p) => ({ ...p, voiceovers: { ...(p.voiceovers || {}), [storeKey]: updated.voiceovers[storeKey] } }));
     return {
       type: 'file', file: manualPath, source: 'manual', language: lang, mode,
       rate: Number(options.rate) || 1,
@@ -429,6 +432,26 @@ export async function prepareVoiceover(project, lang, {
   const rate = Number(options.rate) || 1;
   const narration = buildNarrationSegments(project, lang, { timeline, contentDuration: targetDuration });
   if (!narration.length) throw new Error(`Geen tekst om in te spreken voor taal ${lang}.`);
+  const dir = subdir ? projectFile(project.id, 'voiceover', subdir) : projectFile(project.id, 'voiceover');
+  fs.mkdirSync(dir, { recursive: true });
+  const alignedFile = path.join(dir, `voiceover-${lang}-aligned.wav`);
+  // Reuse an already aligned voice track when the narration, timeline, voice
+  // and provider did not change: a new render must not re-synthesize audio.
+  const narrationHash = sha256(JSON.stringify({
+    provider, targetLang, rate, voiceId,
+    voiceModel: settings.piperVoices?.[targetLang] || resolvePiperVoice(settings, targetLang) || null,
+    music: options.musicFile || null,
+    contentDuration: targetDuration,
+    segments: narration.map((n) => [n.kind, n.text, n.targetStart, n.targetEnd])
+  }));
+  if (record.aligned && record.input_hash === narrationHash && record.file && fs.existsSync(record.file)) {
+    return {
+      type: 'file', file: record.file, source: provider, provider, language: lang, mode,
+      rate, volume: Number.isFinite(Number(options.volume)) ? Number(options.volume) : 1,
+      tempo: 1, padToSeconds: 0, trimToSeconds: null,
+      aligned: true, sync: record.sync, music: resolveMusic(project), reused: true
+    };
+  }
   const translateCache = new Map();
   const placed = [];
   let cursor = 0;
@@ -461,9 +484,6 @@ export async function prepareVoiceover(project, lang, {
     });
     cursor = start + effectiveDuration + 0.12;
   }
-  const dir = projectFile(project.id, 'voiceover');
-  fs.mkdirSync(dir, { recursive: true });
-  const alignedFile = path.join(dir, `voiceover-${lang}-aligned.wav`);
   await composeAlignedVoice(placed, alignedFile, targetDuration);
   const maxDrift = placed.reduce((max, seg) => Math.max(max, Math.abs(seg.drift_seconds)), 0);
   const lastEnd = placed.reduce((max, seg) => Math.max(max, seg.placedStart + seg.voiceDuration / seg.tempo), 0);
@@ -488,13 +508,14 @@ export async function prepareVoiceover(project, lang, {
     segments: placed.length,
     checked_at: nowIso()
   };
-  updated.voiceovers = { ...(updated.voiceovers || {}), [lang]: record };
-  updateProject(project.id, (p) => ({ ...p, voiceovers: { ...(p.voiceovers || {}), [lang]: updated.voiceovers[lang] } }));
+  record.input_hash = narrationHash;
+  updated.voiceovers = { ...(updated.voiceovers || {}), [storeKey]: record };
+  updateProject(project.id, (p) => ({ ...p, voiceovers: { ...(p.voiceovers || {}), [storeKey]: updated.voiceovers[storeKey] } }));
   return {
     type: 'file', file: alignedFile, source: provider, provider, language: lang, mode,
     rate, volume: Number.isFinite(Number(options.volume)) ? Number(options.volume) : 1,
     tempo: 1, padToSeconds: 0, trimToSeconds: null,
-    aligned: true, sync: record.sync, music: resolveMusic(project)
+    aligned: true, sync: record.sync, music: resolveMusic(project), reused: false
   };
 }
 

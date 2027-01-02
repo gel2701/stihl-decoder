@@ -9,6 +9,8 @@ import { round, normalizeText, nowIso, sha256 } from './util.mjs';
 import { getProject, updateProject, projectFile } from './projects.mjs';
 import { extractFrame, requireFfmpeg, runFfmpeg, probeMedia } from './media.mjs';
 import { loadBrandProfile, fontPath, logoPath, ffmpegColor } from './brand.mjs';
+import { channelBrand, getChannelProfile } from './channels.mjs';
+import { buildShortLocalization } from './shorts.mjs';
 import { buildThumbnailAss } from './subtitles.mjs';
 import { loadSettings } from './settings.mjs';
 
@@ -121,7 +123,7 @@ export async function renderThumbnail({ project, brand, variant, lang, frameTime
   // Cover instruction text that is visible in the chosen frame (never safety warnings or protected attributions).
   const coverBoxes = [];
   for (const block of project.analysis?.onscreen || []) {
-    if (!block.bbox_norm || block.is_warning || block.protected) continue;
+    if (!block.bbox_norm || block.is_warning || block.protected || !block.replaceable) continue;
     if (!(block.start <= frameTime + 0.15 && block.end >= frameTime - 0.15)) continue;
     const m = mapPoint(block.bbox_norm);
     const w = Math.round(m.x1 - m.x0);
@@ -183,14 +185,15 @@ export async function generateThumbnails(projectId, {
   const defaultTime = frameTimes?.default ?? candidates[0]?.time ?? 1;
   const variants = [];
   for (const lang of effectiveLangs) {
+    const langBrand = channelBrand(lang, brand);
     const headline = normalizeText(headlines?.[lang] || project.thumbnails?.headlines?.[lang] || defaultHeadline(project, lang));
     const kicker = normalizeText(kickers?.[lang] || project.thumbnails?.kickers?.[lang] || defaultKicker(project, lang));
-    const footer = `${brand.site_label} · ${brand.site_url.replace(/^https?:\/\//, '')}`;
+    const footer = `${langBrand.site_label} · ${langBrand.site_url.replace(/^https?:\/\//, '')}`;
     for (const variant of ['horizontal', 'vertical']) {
       const time = Number.isFinite(Number(frameTimes?.[variant])) ? Number(frameTimes[variant])
         : (Number.isFinite(Number(frameTimes?.[lang]?.[variant])) ? Number(frameTimes[lang][variant]) : defaultTime);
       variants.push(await renderThumbnail({
-        project, brand, variant, lang, frameTime: time, headline, kicker, footer, settings, outDir
+        project, brand: langBrand, variant, lang, frameTime: time, headline, kicker, footer, settings, outDir
       }));
     }
   }
@@ -208,4 +211,46 @@ export async function generateThumbnails(projectId, {
     }))
   };
   return updateProject(projectId, (p) => ({ ...p, thumbnails }));
+}
+
+/**
+ * Generate one vertical thumbnail per language for every planned Short, using
+ * the short's localized headline/kicker and the channel profile footer.
+ */
+export async function generateShortThumbnails(projectId, { shorts = null, languages = null } = {}) {
+  const project = getProject(projectId);
+  if (!project) throw new Error('Project niet gevonden.');
+  if (!project.source?.file) throw new Error('Geen bronbestand.');
+  const brand = loadBrandProfile();
+  const settings = loadSettings();
+  const items = Array.isArray(shorts) ? shorts : (project.shorts?.items || []);
+  if (!items.length) return project;
+  const langs = (languages && languages.length ? languages : (project.options.languages || ['nl'])).filter((l) => l !== 'original');
+  const effectiveLangs = langs.length ? langs : ['nl'];
+  const updatedItems = [];
+  for (const short of items) {
+    const item = { ...short, thumbnails: { ...(short.thumbnails || {}) } };
+    const outDir = projectFile(projectId, 'shorts', `short-${short.index}`, 'thumbnails');
+    const primaryStep = (short.steps || []).find((s) => s.number === short.primary_step_number) || (short.steps || [])[0];
+    const frameTime = primaryStep
+      ? round(Number(primaryStep.start) + Math.min(4, Math.max(0.5, (Number(primaryStep.end) - Number(primaryStep.start)) * 0.45)), 2)
+      : round(Number(short.start) + 1, 2);
+    const l10nProject = item.translations ? { ...project, translations: item.translations } : project;
+    for (const lang of effectiveLangs) {
+      const channel = getChannelProfile(lang);
+      const langBrand = channelBrand(lang, brand);
+      const l10n = item.localization?.[lang] || buildShortLocalization(item, l10nProject, lang, { channel });
+      const footer = `${langBrand.site_label} · ${langBrand.site_url.replace(/^https?:\/\//, '')}`;
+      item.thumbnails[lang] = await renderThumbnail({
+        project, brand: langBrand, variant: 'vertical', lang, frameTime,
+        headline: l10n.thumbnail_headline, kicker: l10n.thumbnail_kicker, footer, settings, outDir
+      });
+    }
+    updatedItems.push(item);
+  }
+  updateProject(projectId, (p) => ({
+    ...p,
+    shorts: { ...(p.shorts || {}), items: updatedItems, thumbnails_generated_at: nowIso() }
+  }));
+  return getProject(projectId);
 }

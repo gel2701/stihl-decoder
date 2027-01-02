@@ -2,15 +2,25 @@
  * "Automatisch omzetten": runs the complete workflow with preset preferences:
  * import -> analysis -> product mapping -> translation -> thumbnails ->
  * render -> publication package.
+ *
+ * Vertical videos longer than the Shorts limit (180 s) are split into several
+ * standalone Shorts (see lib/shorts.mjs). Short portrait videos, landscape
+ * videos and landscape clips keep the single full-length workflow.
+ *
+ * Every phase records its real processing time (lib/timings.mjs). Existing
+ * analysis, OCR/transcript caches, translations and rendered outputs are
+ * reused when their inputs did not change.
  */
 import { getProject, updateProject } from './projects.mjs';
 import { importProjectSource } from './import.mjs';
 import { analyzeProjectMedia } from './analysis.mjs';
-import { translateProject } from './translate.mjs';
-import { generateThumbnails } from './thumbnails.mjs';
-import { renderProject } from './render.mjs';
+import { translateProject, buildTranslationHash } from './translate.mjs';
+import { generateThumbnails, generateShortThumbnails } from './thumbnails.mjs';
+import { renderProject, renderProjectShorts } from './render.mjs';
 import { exportPublicationPackage } from './package.mjs';
-import { clamp } from './util.mjs';
+import { clamp, nowIso, round } from './util.mjs';
+import { classifyVideo, planShorts } from './shorts.mjs';
+import { createPhaseTracker, persistTimings } from './timings.mjs';
 
 function autoSelectProducts(analysis) {
   const products = [];
@@ -25,9 +35,29 @@ function autoSelectProducts(analysis) {
   return products.slice(0, 5);
 }
 
+function translationIsCurrent(project) {
+  const hash = buildTranslationHash(project);
+  const languages = (project.options?.languages || ['nl']);
+  return languages.every((lang) => {
+    const t = project.translations?.[lang];
+    return t && t.source_hash === hash;
+  });
+}
+
 export async function runAutoPipeline(projectId, { confirmPaidCalls = false, onProgress = () => {} } = {}) {
   let project = getProject(projectId);
   if (!project) throw new Error('Project niet gevonden.');
+  const phases = project.metrics?.phases || {};
+  const tracker = createPhaseTracker(phases);
+  // Persist phase timings after every phase so progress survives an interruption.
+  for (const method of ['finish', 'record']) {
+    const original = tracker[method].bind(tracker);
+    tracker[method] = (phase, ...rest) => {
+      const result = original(phase, ...rest);
+      try { persistTimings(projectId, tracker); } catch { /* project still exists; next save retries */ }
+      return result;
+    };
+  }
   const map = (start, end) => (pct, stage, detail) => {
     const overall = clamp(start + ((Number(pct) || 0) / 100) * (end - start), start, end);
     onProgress({ stage, detail, progress: Math.round(overall) });
@@ -37,67 +67,194 @@ export async function runAutoPipeline(projectId, { confirmPaidCalls = false, onP
   if (!project.source?.file) {
     const step = map(0, 5);
     step(10, 'import', 'Bronbestand en metadata ophalen');
-    project = await importProjectSource(projectId, {});
-    if (project.source?.status === 'SOURCE_FILE_REQUIRED' || !project.source?.file) {
-      const error = new Error(project.source?.required_action || 'Bronbestand vereist. De metadata is behouden; lever het videobestand aan en start opnieuw.');
-      error.code = 'SOURCE_FILE_REQUIRED';
+    tracker.start('import');
+    try {
+      project = await importProjectSource(projectId, {});
+      if (project.source?.status === 'SOURCE_FILE_REQUIRED' || !project.source?.file) {
+        const error = new Error(project.source?.required_action || 'Bronbestand vereist. De metadata is behouden; lever het videobestand aan en start opnieuw.');
+        error.code = 'SOURCE_FILE_REQUIRED';
+        throw error;
+      }
+      tracker.finish('import');
+    } catch (error) {
+      tracker.fail('import', error);
+      persistTimings(projectId, tracker);
       throw error;
     }
   } else {
     onProgress({ stage: 'import', detail: 'Bronbestand aanwezig', progress: 4 });
+    tracker.record('import', 0, { reused: true, detail: 'Bronbestand aanwezig' });
   }
 
-  // 2. Analysis
+  // 2. Analysis (reuse the existing analysis and caches when already done)
   if (!project.analysis || project.analysis.status !== 'ANALYZED') {
-    const step = map(5, 45);
-    const analysis = await analyzeProjectMedia(project, {
-      confirmPaidCalls,
-      onProgress: (ev) => step(ev.progress, `analyse: ${ev.stage}`, ev.detail)
-    });
-    project = updateProject(projectId, (p) => ({ ...p, analysis }));
+    const step = map(5, 40);
+    tracker.start('analysis');
+    try {
+      const analysis = await analyzeProjectMedia(project, {
+        confirmPaidCalls,
+        onProgress: (ev) => step(ev.progress, `analyse: ${ev.stage}`, ev.detail)
+      });
+      project = updateProject(projectId, (p) => ({ ...p, analysis }));
+      const total = Object.values(analysis.timings || {}).reduce((sum, t) => sum + (Number(t.seconds) || 0), 0);
+      tracker.finish('analysis', { reused: false, seconds: round(total, 1), detail: analysis.timings || null });
+    } catch (error) {
+      tracker.fail('analysis', error);
+      persistTimings(projectId, tracker);
+      throw error;
+    }
   } else {
-    onProgress({ stage: 'analyse', detail: 'Bestaande analyse gebruikt', progress: 40 });
+    onProgress({ stage: 'analyse', detail: 'Bestaande analyse gebruikt', progress: 35 });
+    tracker.record('analysis', 0, { reused: true, detail: 'Bestaande analyse en caches gebruikt' });
   }
 
-  // 3. Product mapping (detected OEM numbers and glossary keywords only)
+  // 3. Video kind and Shorts planning (vertical videos > 180 s become Shorts)
+  const kind = classifyVideo(project);
+  let shortPlans = [];
+  if (kind === 'vertical-long') {
+    shortPlans = planShorts(project);
+  }
+  project = updateProject(projectId, (p) => ({
+    ...p,
+    video_kind: kind,
+    shorts: shortPlans.length
+      ? { ...(p.shorts || {}), mode: 'shorts', kind, items: shortPlans, generated_at: nowIso() }
+      : (p.shorts || null)
+  }));
+
+  // 4. Product mapping (detected OEM numbers and glossary keywords only)
   if (!project.products?.length) {
     const products = autoSelectProducts(project.analysis);
     project = updateProject(projectId, (p) => ({ ...p, products }));
   }
 
-  // 4. Translation
-  const stepTranslate = map(45, 55);
+  // 5. Translation (reuse when the source hash still matches)
+  const stepTranslate = map(40, 55);
   stepTranslate(20, 'vertaling', 'Talen voorbereiden');
-  const missingTranslations = (project.options.languages || ['nl']).filter((lang) => !project.translations?.[lang]);
-  if (missingTranslations.length > 0) {
-    const translated = await translateProject(project, { confirmPaidCalls });
-    if (translated.errors?.length) {
-      throw new Error(`Vertaling onvolledig: ${translated.errors.map((e) => `${e.lang}: ${e.message}`).join('; ')}`);
+  if (!translationIsCurrent(project)) {
+    tracker.start('translation');
+    try {
+      const translated = await translateProject(project, { confirmPaidCalls });
+      if (translated.errors?.length) {
+        throw new Error(`Vertaling onvolledig: ${translated.errors.map((e) => `${e.lang}: ${e.message}`).join('; ')}`);
+      }
+      project = updateProject(projectId, (p) => ({ ...p, translations: { ...p.translations, ...translated.translations } }));
+      tracker.finish('translation', {
+        reused: false,
+        detail: Object.fromEntries(Object.entries(translated.translations).map(([lang, t]) => [lang, {
+          provider: t.provider, reliable: t.quality?.reliable ?? null, unreliable: t.quality?.unreliable ?? null, total: t.quality?.total ?? null
+        }]))
+      });
+    } catch (error) {
+      tracker.fail('translation', error);
+      persistTimings(projectId, tracker);
+      throw error;
     }
-    project = updateProject(projectId, (p) => ({ ...p, translations: { ...p.translations, ...translated.translations } }));
+  } else {
+    tracker.record('translation', 0, { reused: true, detail: 'Bestaande vertaling gebruikt (zelfde bronhash)' });
   }
   stepTranslate(100, 'vertaling', 'Vertaling klaar');
 
-  // 5. Thumbnails
-  await generateThumbnails(projectId);
+  // 6. Shorts workflow for long vertical videos
+  if (shortPlans.length) {
+    const stepShorts = map(55, 90);
+    tracker.start('shorts_render');
+    try {
+      await renderProjectShorts(projectId, {
+        confirmPaidCalls,
+        onProgress: (ev) => stepShorts(ev.progress, ev.stage, ev.detail)
+      });
+      project = getProject(projectId);
+      tracker.finish('shorts_render', { detail: { shorts: shortPlans.length } });
+    } catch (error) {
+      tracker.fail('shorts_render', error);
+      persistTimings(projectId, tracker);
+      throw error;
+    }
+    tracker.start('shorts_thumbnails');
+    try {
+      await generateShortThumbnails(projectId);
+      tracker.finish('shorts_thumbnails', { detail: { shorts: shortPlans.length } });
+    } catch (error) {
+      tracker.fail('shorts_thumbnails', error);
+      persistTimings(projectId, tracker);
+      throw error;
+    }
+    onProgress({ stage: 'thumbnails', detail: 'Shorts-thumbnails klaar', progress: 90 });
+    tracker.start('package');
+    try {
+      const pkg = await exportPublicationPackage(projectId);
+      tracker.finish('package', { detail: { files: pkg.package.file_count } });
+      onProgress({ stage: 'pakket', detail: `Pakket klaar: ${pkg.package.file_count} bestanden`, progress: 99 });
+      persistTimings(projectId, tracker);
+      onProgress({ stage: 'klaar', detail: 'Volledige workflow afgerond', progress: 100 });
+      const updated = getProject(projectId);
+      return {
+        project_id: projectId,
+        video_kind: kind,
+        shorts: (updated.shorts?.items || []).map((s) => ({
+          index: s.index, start: s.start, end: s.end, title_source: s.title_source,
+          renders: (s.renders || []).map((r) => ({ lang: r.lang, file: r.file, duration: r.duration }))
+        })),
+        renders: (updated.renders || []).map((r) => ({ key: r.key, file: r.file, lang: r.lang, format: r.format })),
+        package: pkg.package,
+        publication_readiness: pkg.publication_readiness,
+        timings: tracker.snapshot()
+      };
+    } catch (error) {
+      tracker.fail('package', error);
+      persistTimings(projectId, tracker);
+      throw error;
+    }
+  }
+
+  // 7. Single full-length workflow (Short, landscape video or clip)
+  tracker.start('thumbnails');
+  try {
+    await generateThumbnails(projectId);
+    tracker.finish('thumbnails');
+  } catch (error) {
+    tracker.fail('thumbnails', error);
+    persistTimings(projectId, tracker);
+    throw error;
+  }
   onProgress({ stage: 'thumbnails', detail: 'Horizontale en verticale thumbnails klaar', progress: 60 });
 
-  // 6. Render
   const stepRender = map(60, 92);
-  const renderResult = await renderProject(projectId, {
-    confirmPaidCalls,
-    onProgress: (ev) => stepRender(ev.progress, ev.stage, ev.detail)
-  });
+  tracker.start('render');
+  let renderResult;
+  try {
+    renderResult = await renderProject(projectId, {
+      confirmPaidCalls,
+      onProgress: (ev) => stepRender(ev.progress, ev.stage, ev.detail)
+    });
+    tracker.finish('render', { detail: { renders: renderResult.renders.length } });
+  } catch (error) {
+    tracker.fail('render', error);
+    persistTimings(projectId, tracker);
+    throw error;
+  }
 
-  // 7. Package
   const stepPackage = map(92, 99);
   stepPackage(30, 'pakket', 'Publicatiepakket samenstellen');
-  const pkg = await exportPublicationPackage(projectId);
-  stepPackage(100, 'pakket', `Pakket klaar: ${pkg.package.file_count} bestanden`);
-  onProgress({ stage: 'klaar', detail: 'Volledige workflow afgerond', progress: 100 });
-  return {
-    project_id: projectId,
-    renders: renderResult.renders.map((r) => ({ key: r.key, file: r.file, lang: r.lang, format: r.format })),
-    package: pkg.package
-  };
+  tracker.start('package');
+  try {
+    const pkg = await exportPublicationPackage(projectId);
+    stepPackage(100, 'pakket', `Pakket klaar: ${pkg.package.file_count} bestanden`);
+    tracker.finish('package', { detail: { files: pkg.package.file_count } });
+    persistTimings(projectId, tracker);
+    onProgress({ stage: 'klaar', detail: 'Volledige workflow afgerond', progress: 100 });
+    return {
+      project_id: projectId,
+      video_kind: kind,
+      renders: renderResult.renders.map((r) => ({ key: r.key, file: r.file, lang: r.lang, format: r.format })),
+      package: pkg.package,
+      publication_readiness: pkg.publication_readiness,
+      timings: tracker.snapshot()
+    };
+  } catch (error) {
+    tracker.fail('package', error);
+    persistTimings(projectId, tracker);
+    throw error;
+  }
 }

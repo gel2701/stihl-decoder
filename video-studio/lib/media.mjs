@@ -93,7 +93,7 @@ function selectEncoder(preference, encoders, hardware) {
   return encoders.libx264 ? 'libx264' : null;
 }
 
-export function encoderArgs(encoder, { crf = 20, fps = 30 } = {}) {
+export function encoderArgs(encoder, { crf = 20, fps = 30, preset = 'medium' } = {}) {
   if (encoder === 'h264_nvenc') {
     return ['-c:v', 'h264_nvenc', '-preset', 'p5', '-cq', String(Math.max(18, crf - 2)), '-b:v', '0', '-r', String(fps)];
   }
@@ -106,7 +106,7 @@ export function encoderArgs(encoder, { crf = 20, fps = 30 } = {}) {
   if (encoder === 'h264_videotoolbox') {
     return ['-c:v', 'h264_videotoolbox', '-b:v', '8M', '-r', String(fps)];
   }
-  return ['-c:v', 'libx264', '-preset', 'medium', '-crf', String(crf), '-pix_fmt', 'yuv420p', '-r', String(fps)];
+  return ['-c:v', 'libx264', '-preset', String(preset || 'medium'), '-crf', String(crf), '-pix_fmt', 'yuv420p', '-r', String(fps)];
 }
 
 export async function requireFfmpeg() {

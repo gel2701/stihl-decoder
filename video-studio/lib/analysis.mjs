@@ -100,18 +100,30 @@ export async function analyzeProjectMedia(project, { onProgress = () => {}, conf
   const workDir = cacheDirFor(fileHash);
   const progress = (stage, pct, detail = '') => onProgress({ stage, progress: pct, detail });
 
+  // Real processing time per sub-phase (seconds); cached results report 0 s.
+  const timings = {};
+  const clock = (name, startMs, meta = {}) => {
+    timings[name] = { seconds: round((Date.now() - startMs) / 1000, 1), ...meta };
+  };
+  let phaseStart = Date.now();
+
   progress('probe', 3, 'Bronbestand analyseren');
   const probe = project.source.probe || await probeMedia(sourceFile);
   const duration = probe.duration || 0;
+  clock('probe', phaseStart);
 
   progress('audio', 10, 'Audio voorbereiden');
   let audioWav = null;
   if (probe.has_audio) {
+    phaseStart = Date.now();
     audioWav = path.join(workDir, 'audio.wav');
-    if (!fs.existsSync(audioWav)) await extractAudioWav(sourceFile, audioWav);
+    const audioCached = fs.existsSync(audioWav);
+    if (!audioCached) await extractAudioWav(sourceFile, audioWav);
+    clock('audio', phaseStart, { reused: audioCached });
   }
 
   progress('silence', 18, 'Stiltes en scènes detecteren');
+  phaseStart = Date.now();
   let silences = [];
   if (probe.has_audio) {
     try {
@@ -123,21 +135,31 @@ export async function analyzeProjectMedia(project, { onProgress = () => {}, conf
   }
   let scenes = [];
   try { scenes = await detectScenes(sourceFile); } catch { scenes = []; }
+  clock('silence_scenes', phaseStart);
 
   progress('transcript', 30, 'Gesproken tekst transcriberen');
+  phaseStart = Date.now();
+  const transcriptCached = fs.existsSync(path.join(workDir, 'transcript.json'));
   const transcriptResult = await transcribeAudio(project, audioWav, workDir, {
     settings, confirmPaidCalls, fetchImpl, fileHash, probe
   });
+  clock('transcript', phaseStart, { reused: transcriptCached, status: transcriptResult.status, provider: transcriptResult.provider || null });
 
   progress('ocr', 55, 'Instructieteksten in beeld lezen (OCR)');
+  phaseStart = Date.now();
+  const ocrCacheFile = path.join(workDir, `ocr_v2_${sha256(`${(settings.ocrLanguages?.length ? settings.ocrLanguages : ['eng']).join('+')}|${Number(settings.ocrIntervalSeconds) || 2}|${settings.ocrMinConfidence}`).slice(0, 10)}.json`);
+  const ocrCached = fs.existsSync(ocrCacheFile);
   const ocrResult = await ocrVideo(sourceFile, workDir, {
     settings, duration, probe, onProgress: (pct, detail) => progress('ocr', 55 + Math.round(pct * 0.3), detail)
   });
+  clock('ocr', phaseStart, { reused: ocrCached, blocks: (ocrResult.blocks || []).length });
 
   progress('structure', 90, 'Stappen, onderdelen en onzekerheden bepalen');
+  phaseStart = Date.now();
   const structured = buildStructuredAnalysis({
     project, probe, duration, transcript: transcriptResult, ocr: ocrResult, scenes, silences, settings
   });
+  clock('structure', phaseStart);
 
   progress('done', 100, 'Analyse klaar');
   return {
@@ -145,6 +167,7 @@ export async function analyzeProjectMedia(project, { onProgress = () => {}, conf
     analyzed_at: nowIso(),
     source_hash: fileHash,
     ...structured,
+    timings,
     transcript_status: transcriptResult.status,
     ocr_sampled_interval: ocrResult.sampled_interval || null,
     caches: {
@@ -167,10 +190,23 @@ function pickCacheSettings(settings) {
   };
 }
 
+/**
+ * A cached transcript is reusable when it was made by the configured provider.
+ * Local Whisper caches store provider "local-whisper" while the setting is
+ * "local" (or "local-whisper"); both refer to the same local engine.
+ */
+export function transcriptCacheMatches(cached, settings = {}) {
+  if (!cached) return false;
+  const provider = settings.transcriptionProvider || 'local';
+  if (cached.provider === provider) return true;
+  if (provider === 'local' && cached.provider === 'local-whisper') return true;
+  return false;
+}
+
 async function transcribeAudio(project, audioWav, workDir, { settings, confirmPaidCalls, fetchImpl, fileHash, probe }) {
   const cacheFile = path.join(workDir, 'transcript.json');
   const cached = readJson(cacheFile, null);
-  if (cached && cached.provider === settings.transcriptionProvider) return cached;
+  if (transcriptCacheMatches(cached, settings)) return cached;
   if (!audioWav || !probe.has_audio) {
     return { status: 'NO_AUDIO', provider: 'none', language: null, segments: [], text: '', average_confidence: null };
   }
@@ -242,7 +278,7 @@ async function transcribeLocal(audioWav, workDir, settings) {
   const prompt = 'STIHL, STIHLDecoder, TrimCut, maaidraad, Mähfaden, maaikop, Mähkopf, luchtfilter, Luftfilter, bougie, Zündkerze, kettingzaag, Motorsäge, zaagketting, Sägekette, artikelnummer, Teilenummer, waarschuwing, draag beschermende handschoenen en een veiligheidsbril.';
   const res = await runProcess(binary, [
     '-m', model, '-f', audioWav, '-oj', '-of', outPrefix, '-l', settings.whisperLanguage || 'auto', '--prompt', prompt
-  ], { allowFailure: true, timeoutMs: 30 * 60 * 1000 });
+  ], { allowFailure: true, timeoutMs: whisperTimeoutMs(audioWav) });
   if (res.code !== 0) {
     return { status: 'ERROR', provider: 'local', error: (res.stderr || '').slice(-300), language: null, segments: [], text: '', average_confidence: null };
   }
@@ -457,6 +493,253 @@ async function ocrVideo(sourceFile, workDir, { settings, duration, probe, onProg
  * merged box would hide the whole frame (and the title would leak into the
  * step text). Kept as a pure helper for the tests.
  */
+/**
+ * Tesseract returns low-confidence noise on busy frames. Only blocks at or
+ * above the configured ocrMinConfidence may become steps or replace text.
+ */
+export function ocrBlockIsReliable(block, minConfidence = 75) {
+  const conf = Number(block?.confidence);
+  const min = Number.isFinite(Number(minConfidence)) ? Number(minConfidence) : 75;
+  return Number.isFinite(conf) && conf >= min;
+}
+
+/**
+ * Whisper runs on CPU, so long videos need more than a fixed 30 minutes.
+ * Scale the timeout with the WAV duration (16 kHz mono s16le = 32000 bytes/s).
+ */
+export function whisperTimeoutMs(audioWav) {
+  let seconds = 0;
+  try {
+    seconds = Math.max(0, fs.statSync(audioWav).size - 44) / 32000;
+  } catch { seconds = 0; }
+  return Math.min(6 * 60 * 60 * 1000, Math.max(30 * 60 * 1000, Math.ceil(seconds * 15) * 1000));
+}
+
+/** Defaults for bundling speech transcript segments into logical steps. */
+export const TRANSCRIPT_STEP_DEFAULTS = Object.freeze({
+  softDurationSeconds: 34,
+  maxDurationSeconds: 45,
+  hardMaxDurationSeconds: 60,
+  maxChars: 320,
+  hardMaxChars: 460,
+  minDurationSeconds: 5,
+  minChars: 32,
+  pauseBreakSeconds: 1.2,
+  maxStepsPer36Seconds: 36,
+  minMaxSteps: 12
+});
+
+const SENTENCE_END_RE = /[.!?]["')\]]*\s*$/;
+const SENTENCE_START_RE = /^[\p{Lu}\p{N}"'(]/u;
+
+function stripStepNumberPrefix(text) {
+  return normalizeText(text).replace(/^(stap|schritt|step|etappe)\s*\d{1,2}\s*[:.\-–)]*\s*/i, '');
+}
+
+/** Concise on-screen title from the first sentence of a step text. */
+export function conciseStepTitle(text) {
+  const clean = stripStepNumberPrefix(text);
+  if (!clean) return '';
+  const sentences = clean.split(/(?<=[.!?])\s+/u).filter(Boolean);
+  // Prefer the first sentence that starts as a proper sentence; a step can
+  // start mid-sentence when the previous step ended at the maximum length.
+  const sentence = sentences.find((s) => /^[\p{Lu}\p{N}]/u.test(s) && s.replace(/[^\p{L}\p{N}]/gu, '').length >= 12)
+    || sentences[0] || clean;
+  let title = sentence.replace(/^[\s,;:.!?\-–)]+/u, '').replace(/[\s,;:.\-–]+$/u, '');
+  if (title.length > 72) {
+    const cut = title.slice(0, 71);
+    const at = cut.lastIndexOf(' ');
+    title = `${(at > 30 ? cut.slice(0, at) : cut).replace(/[\s,;:.\-–]+$/u, '')}…`;
+  }
+  return title ? title.charAt(0).toUpperCase() + title.slice(1) : '';
+}
+
+/**
+ * Bundle speech transcript segments into coherent instruction steps.
+ *
+ * One sentence is not one step: segments are merged until a sentence is
+ * finished at a pause or after the soft duration, until the maximum step size
+ * is reached, or until a safety warning starts or ends. Warnings stay verbatim
+ * and are kept in their own step where possible. Tiny fragments are merged into
+ * a neighbour, and very long videos are capped to a sensible step count. Pure
+ * and deterministic (no I/O); used by buildStructuredAnalysis and the tests.
+ */
+export function groupTranscriptIntoSteps(segments = [], options = {}) {
+  const cfg = { ...TRANSCRIPT_STEP_DEFAULTS, ...options };
+  const list = (Array.isArray(segments) ? segments : [])
+    .filter((s) => s && normalizeText(s.text))
+    .map((s) => {
+      const start = Math.max(0, Number(s.start) || 0);
+      const end = Math.max(start, Number(s.end) || start);
+      return {
+        start,
+        end,
+        text: normalizeText(s.text),
+        confidence: Number.isFinite(Number(s.confidence)) ? Number(s.confidence) : null,
+        uncertain: Boolean(s.uncertain)
+      };
+    })
+    .sort((a, b) => a.start - b.start || a.end - b.end);
+  if (!list.length) return [];
+
+  const hasWarning = (seg) => WARNING_PATTERN.test(seg.text);
+  const bundleInfo = (arr) => {
+    const first = arr[0];
+    const last = arr[arr.length - 1];
+    let warningOpen = false;
+    let isWarning = false;
+    for (const seg of arr) {
+      if (hasWarning(seg)) {
+        isWarning = true;
+        warningOpen = !SENTENCE_END_RE.test(seg.text);
+      } else if (warningOpen && SENTENCE_END_RE.test(seg.text)) {
+        warningOpen = false;
+      }
+    }
+    return {
+      start: first.start,
+      end: last.end,
+      duration: last.end - first.start,
+      chars: arr.reduce((sum, s) => sum + s.text.length + 1, 0) - 1,
+      endsSentence: SENTENCE_END_RE.test(last.text),
+      isWarning,
+      warningOpen
+    };
+  };
+
+  const bundles = [];
+  let cur = [];
+  for (const seg of list) {
+    if (!cur.length) { cur = [seg]; continue; }
+    const info = bundleInfo(cur);
+    const gap = seg.start - info.end;
+    const segIsWarning = hasWarning(seg);
+    const startsSentence = SENTENCE_START_RE.test(seg.text);
+    const nextDuration = seg.end - info.start;
+    const nextChars = info.chars + 1 + seg.text.length;
+    let breakBefore = false;
+
+    if (info.endsSentence) {
+      if (gap >= cfg.pauseBreakSeconds) breakBefore = true;
+      else if (segIsWarning) breakBefore = true;
+      else if (info.duration >= cfg.softDurationSeconds && (startsSentence || gap >= 0.25)) breakBefore = true;
+    }
+    // A completed safety warning stays in its own step where possible.
+    if (!breakBefore && info.isWarning && info.endsSentence && !info.warningOpen) breakBefore = true;
+    // Never split a sentence while a warning is still being spoken.
+    if (!breakBefore && !info.warningOpen) {
+      if (nextDuration > cfg.maxDurationSeconds || nextChars > cfg.maxChars) breakBefore = true;
+    }
+    if (!breakBefore && info.warningOpen && info.endsSentence && nextDuration > cfg.hardMaxDurationSeconds) breakBefore = true;
+
+    if (breakBefore) { bundles.push(cur); cur = [seg]; } else cur.push(seg);
+  }
+  if (cur.length) bundles.push(cur);
+
+  const mergeSteps = (a, b) => {
+    const text = `${a.text} ${b.text}`.trim();
+    const hasConfidence = a.confidence !== null && b.confidence !== null;
+    const confidence = hasConfidence
+      ? Math.round((a.confidence * a.text.length + b.confidence * b.text.length) / Math.max(1, a.text.length + b.text.length))
+      : (a.confidence ?? b.confidence ?? null);
+    return {
+      number: a.number,
+      start: a.start,
+      end: b.end,
+      title: conciseStepTitle(text),
+      text,
+      source: 'transcript',
+      confidence,
+      uncertain: Boolean(a.uncertain || b.uncertain),
+      _warning: Boolean(a._warning || b._warning),
+      _duration: b.end - a.start,
+      _chars: text.length
+    };
+  };
+  const canCombine = (a, b) => (b.end - a.start) <= cfg.hardMaxDurationSeconds
+    && (a._chars + 1 + b._chars) <= cfg.hardMaxChars;
+
+  let steps = bundles.map((arr, idx) => {
+    const text = arr.map((s) => s.text).join(' ');
+    const confs = arr.map((s) => Number(s.confidence)).filter((v) => Number.isFinite(v));
+    const confidence = confs.length ? Math.round(confs.reduce((a, b) => a + b, 0) / confs.length) : null;
+    return {
+      number: idx + 1,
+      start: arr[0].start,
+      end: arr[arr.length - 1].end,
+      title: conciseStepTitle(text),
+      text,
+      source: 'transcript',
+      confidence,
+      uncertain: arr.some((s) => s.uncertain),
+      _warning: arr.some((s) => hasWarning(s)),
+      _duration: arr[arr.length - 1].end - arr[0].start,
+      _chars: text.length
+    };
+  });
+
+  // Merge tiny fragments into a neighbour so no single "yes" or "to saw." remains a step.
+  let merged = true;
+  while (merged && steps.length > 1) {
+    merged = false;
+    for (let i = 0; i < steps.length; i += 1) {
+      const s = steps[i];
+      if (s._duration >= cfg.minDurationSeconds && s._chars >= cfg.minChars) continue;
+      const prev = steps[i - 1];
+      const next = steps[i + 1];
+      if (prev && canCombine(prev, s)) {
+        steps.splice(i - 1, 2, mergeSteps(prev, s));
+        merged = true;
+        break;
+      }
+      if (next && canCombine(s, next)) {
+        steps.splice(i, 2, mergeSteps(s, next));
+        merged = true;
+        break;
+      }
+    }
+  }
+
+  // Cap very long videos to a sensible number of steps by merging the smallest neighbours.
+  const totalDuration = Number(options.totalDuration) > 0
+    ? Number(options.totalDuration)
+    : Math.max(...steps.map((s) => s.end), 0);
+  const maxSteps = Number(options.maxSteps) > 0
+    ? Number(options.maxSteps)
+    : Math.max(cfg.minMaxSteps, Math.ceil(totalDuration / cfg.maxStepsPer36Seconds));
+  while (steps.length > maxSteps) {
+    let bestIdx = -1;
+    let bestCost = Infinity;
+    for (let i = 0; i < steps.length - 1; i += 1) {
+      const a = steps[i];
+      const b = steps[i + 1];
+      if (!canCombine(a, b)) continue;
+      const cost = (b.end - a.start) + (a._chars + b._chars) * 0.04 + ((a._warning || b._warning) ? 20 : 0);
+      if (cost < bestCost) { bestCost = cost; bestIdx = i; }
+    }
+    if (bestIdx < 0) break;
+    steps.splice(bestIdx, 2, mergeSteps(steps[bestIdx], steps[bestIdx + 1]));
+  }
+
+  steps.sort((a, b) => a.start - b.start);
+  let lastEnd = 0;
+  return steps.map((s, idx) => {
+    const start = Math.max(round(s.start), lastEnd);
+    const end = Math.max(round(s.end), start);
+    lastEnd = end;
+    return {
+      number: idx + 1,
+      start,
+      end,
+      title: s.title,
+      text: s.text,
+      source: 'transcript',
+      confidence: s.confidence ?? null,
+      uncertain: Boolean(s.uncertain)
+    };
+  });
+}
+
 export function groupOcrLinesByProximity(lines = []) {
   const groups = [];
   let current = [];
@@ -496,6 +779,8 @@ function normalizeKey(text) {
 
 function buildStructuredAnalysis({ project, probe, duration, transcript, ocr, scenes, silences, settings }) {
   const blocks = ocr.blocks || [];
+  const minOcrConfidence = Number.isFinite(Number(settings.ocrMinConfidence)) ? Number(settings.ocrMinConfidence) : 75;
+  const reliableBlocks = blocks.filter((b) => ocrBlockIsReliable(b, minOcrConfidence));
   const transcriptSegments = (transcript.segments || []).map((seg) => ({
     ...seg,
     uncertain: seg.uncertain || (seg.confidence !== null && seg.confidence < 55)
@@ -503,7 +788,7 @@ function buildStructuredAnalysis({ project, probe, duration, transcript, ocr, sc
   const allText = [
     project.title || '',
     transcript.text || '',
-    ...blocks.map((b) => b.text)
+    ...reliableBlocks.map((b) => b.text)
   ].join('\n');
 
   const uncertainties = [];
@@ -547,7 +832,7 @@ function buildStructuredAnalysis({ project, probe, duration, transcript, ocr, sc
   };
   const orderedBlocks = [...blocks].sort((a, b) => a.start - b.start);
   for (const block of orderedBlocks) {
-    if (!block.is_instruction || block.protected) continue;
+    if (!block.is_instruction || block.protected || !ocrBlockIsReliable(block, minOcrConfidence)) continue;
     const match = block.text.match(STEP_PATTERN);
     if (match) {
       const rest = block.text.replace(STEP_PATTERN, '').trim();
@@ -567,31 +852,16 @@ function buildStructuredAnalysis({ project, probe, duration, transcript, ocr, sc
   }
   if (steps.length === 0) {
     for (const block of orderedBlocks) {
-      if (!block.is_instruction || block.protected) continue;
+      if (!block.is_instruction || block.protected || !ocrBlockIsReliable(block, minOcrConfidence)) continue;
       pushStep({ start: block.start, end: block.end, title: block.text, text: block.text, source: 'ocr', confidence: block.confidence, uncertain: block.uncertain });
     }
   }
   if (steps.length === 0 && transcriptSegments.length > 0) {
-    let current = null;
-    for (const seg of transcriptSegments) {
-      if (!current || (seg.end - current.start) > 8 || current.title.length > 70) {
-        if (current) steps.push(current);
-        current = {
-          number: steps.length + 1,
-          start: round(seg.start),
-          end: round(seg.end),
-          title: seg.text.slice(0, 80),
-          text: seg.text,
-          source: 'transcript',
-          confidence: seg.confidence,
-          uncertain: seg.uncertain
-        };
-      } else {
-        current.end = round(seg.end);
-        if (current.text.length < 160) current.text = `${current.text} ${seg.text}`.trim();
-      }
+    // Bundle sentences into coherent maintenance steps instead of one step per
+    // spoken fragment (see groupTranscriptIntoSteps).
+    for (const grouped of groupTranscriptIntoSteps(transcriptSegments, { totalDuration: duration })) {
+      steps.push({ ...grouped, number: steps.length + 1 });
     }
-    if (current) steps.push(current);
   }
   if (steps.length === 0) {
     steps.push({
@@ -613,7 +883,7 @@ function buildStructuredAnalysis({ project, probe, duration, transcript, ocr, sc
   // never protected attribution or copyright text.
   const onscreen = blocks.map((b) => ({
     ...b,
-    replaceable: Boolean(b.is_instruction && !b.is_warning && !b.protected && b.bbox_norm),
+    replaceable: Boolean(b.is_instruction && !b.is_warning && !b.protected && b.bbox_norm && ocrBlockIsReliable(b, minOcrConfidence)),
     reason: b.is_warning ? 'SAFETY_WARNING_PRESERVED' : (b.protected ? 'ATTRIBUTION_PRESERVED' : null)
   }));
 
@@ -719,7 +989,7 @@ function buildStructuredAnalysis({ project, probe, duration, transcript, ocr, sc
 
   // Focus point for vertical repositioning, based on detected on-screen
   // instruction regions; falls back to the horizontal center.
-  const boxes = onscreen.filter((b) => b.bbox_norm && b.is_instruction && !b.is_warning).map((b) => b.bbox_norm);
+  const boxes = onscreen.filter((b) => b.bbox_norm && b.is_instruction && !b.is_warning && ocrBlockIsReliable(b, minOcrConfidence)).map((b) => b.bbox_norm);
   let focusX = null;
   let repositioning;
   if (boxes.length > 0) {

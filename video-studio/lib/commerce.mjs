@@ -231,12 +231,11 @@ export function chapterLines(steps, { lang = 'nl' } = {}) {
 async function projectTitleTranslations(project) {
   const fallback = project.title || 'STIHLDecoder video';
   const settings = loadSettings();
-  const localSettings = { ...settings, translationProvider: 'glossary' };
   const out = { nl: project.titles?.nl || fallback, de: project.titles?.de || null, en: project.titles?.en || null };
   for (const lang of ['de', 'en']) {
     if (out[lang]) continue;
     try {
-      const res = await translateUnit(fallback, 'nl', lang, { settings: localSettings, cache: new Map() });
+      const res = await translateUnit(fallback, 'nl', lang, { settings, cache: new Map() });
       const translated = res?.text || fallback;
       out[lang] = translated.charAt(0).toUpperCase() + translated.slice(1);
     } catch {
