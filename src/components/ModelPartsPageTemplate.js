@@ -21,7 +21,7 @@ import { PartCatalogResolver } from '../parts/PartCatalogResolver.js';
 import { PartNormalizer } from '../parts/PartNormalizer.js';
 import { PartNameNormalizer } from '../parts/PartNameNormalizer.js';
 import { getPartAffiliateOffers } from '../search/IntelligentPartsSearchEngine.js';
-import { renderMultiMarketplaceButtonsHtml, countCompactBuyOptions } from './MarketplaceButtons.js';
+import { renderMultiMarketplaceButtonsHtml, countCompactBuyOptions, prepareCompactBuyOptions } from './MarketplaceButtons.js';
 import { localizePartSectionName } from '../parts/PartSectionLabels.js';
 import { getDeModelPartsPath, isDeIndexApproved, isDeIndexableModel } from '../i18n/dePublication.js';
 import { renderDiagramAvailabilityNoticeHtml } from './DiagramAvailabilityNotice.js';
@@ -462,7 +462,7 @@ export function renderModelPartsPageHtml(model, database, baseUrl = PRIMARY_ORIG
                           modelName: model.model_name,
                           fitmentProven: true,
                           locale: 'nl-NL',
-                          hasVerifiedOffer: countCompactBuyOptions(multiOffer, { locale: 'nl-NL' }) > 0,
+                          hasVerifiedOffer: prepareCompactBuyOptions(multiOffer, { locale: 'nl-NL' }).rankedDirect.length > 0,
                           compact: true
                         })}
                         </div>
