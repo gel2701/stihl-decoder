@@ -322,9 +322,9 @@ export async function exportPublicationPackage(projectId) {
       encoder: r.encoder, created_at: r.created_at, checks: r.checks, timeline: r.timeline
     })),
     thumbnails: {
-      frame_time: project.thumbnails.frame_time,
-      headlines: project.thumbnails.headlines,
-      kickers: project.thumbnails.kickers,
+      frame_time: project.thumbnails?.frame_time ?? null,
+      headlines: project.thumbnails?.headlines ?? null,
+      kickers: project.thumbnails?.kickers ?? null,
       variants: variants.map((v) => ({ variant: v.variant, lang: v.lang, width: v.width, height: v.height, frame_time: v.frame_time, headline: v.headline }))
     }
   });

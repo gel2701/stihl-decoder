@@ -19,7 +19,7 @@ import { generateThumbnails, generateShortThumbnails } from './thumbnails.mjs';
 import { renderProject, renderProjectShorts } from './render.mjs';
 import { exportPublicationPackage } from './package.mjs';
 import { clamp, nowIso, round } from './util.mjs';
-import { classifyVideo, planShorts } from './shorts.mjs';
+import { classifyVideo, planShorts, mergeShortPlans } from './shorts.mjs';
 import { createPhaseTracker, persistTimings } from './timings.mjs';
 
 function autoSelectProducts(analysis) {
@@ -112,7 +112,8 @@ export async function runAutoPipeline(projectId, { confirmPaidCalls = false, onP
   const kind = classifyVideo(project);
   let shortPlans = [];
   if (kind === 'vertical-long') {
-    shortPlans = planShorts(project);
+    // Keep finished renders, translations and thumbnails of unchanged windows.
+    shortPlans = mergeShortPlans(planShorts(project), project.shorts?.items || []);
   }
   project = updateProject(projectId, (p) => ({
     ...p,

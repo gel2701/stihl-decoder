@@ -273,6 +273,29 @@ export function planShorts(project, {
   });
 }
 
+/**
+ * Merge freshly planned Shorts with previously stored items. Existing renders,
+ * translations, localizations and thumbnails are kept when the window (start,
+ * end and index) did not change, so a new run reuses finished outputs instead
+ * of rendering them again.
+ */
+export function mergeShortPlans(plans, existingItems = []) {
+  const existing = Array.isArray(existingItems) ? existingItems : [];
+  const carried = ['renders', 'translations', 'localization', 'thumbnails', 'render_seconds', 'thumbnails_generated_at'];
+  return (plans || []).map((plan) => {
+    const prev = existing.find((item) => item
+      && Number(item.index) === Number(plan.index)
+      && Math.abs(Number(item.start) - Number(plan.start)) < 0.05
+      && Math.abs(Number(item.end) - Number(plan.end)) < 0.05);
+    if (!prev) return plan;
+    const merged = { ...plan };
+    for (const key of carried) {
+      if (prev[key] !== undefined) merged[key] = prev[key];
+    }
+    return merged;
+  });
+}
+
 const REVIEW_LABELS = {
   nl: { more: 'Meer informatie en onderdelen:', warning: 'Let op:', review: 'Vertaling controleren: niet alle tekst is betrouwbaar vertaald.', steps: 'In deze video:' },
   de: { more: 'Mehr Informationen und Teile:', warning: 'Achtung:', review: 'Übersetzung prüfen: nicht alle Texte sind zuverlässig übersetzt.', steps: 'In diesem Video:' },

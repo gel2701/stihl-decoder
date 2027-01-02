@@ -218,6 +218,36 @@ test('channels: NL and DE profiles have their own site, market, voice language a
   assert.deepEqual(allChannelSummaries().map((c) => c.id), ['nl', 'de', 'en']);
 });
 
+test('shorts: mergeShortPlans keeps renders, translations and thumbnails of unchanged windows', async () => {
+  const { mergeShortPlans } = await import('../lib/shorts.mjs');
+  const plans = [{ index: 1, start: 10, end: 90, score: 4 }, { index: 2, start: 100, end: 200, score: 3 }];
+  const existing = [
+    { index: 1, start: 10, end: 90, renders: [{ lang: 'nl', status: 'READY' }], translations: { nl: { steps: [] } }, thumbnails: { nl: { file: 'a.jpg' } } },
+    { index: 2, start: 100, end: 210, renders: [{ lang: 'nl', status: 'READY' }] }
+  ];
+  const merged = mergeShortPlans(plans, existing);
+  assert.deepEqual(merged[0].renders, existing[0].renders);
+  assert.deepEqual(merged[0].localization, undefined);
+  assert.deepEqual(merged[0].translations, existing[0].translations);
+  assert.deepEqual(merged[0].thumbnails, existing[0].thumbnails);
+  // A changed window (different end) must not reuse the old render.
+  assert.equal(merged[1].renders, undefined);
+  assert.equal(merged[1].score, 3);
+});
+
+test('timings: a successful retry clears the error of an earlier failed phase', async () => {
+  const { createPhaseTracker } = await import('../lib/timings.mjs');
+  const tracker = createPhaseTracker({});
+  tracker.start('package');
+  tracker.fail('package', new Error('oude fout'));
+  assert.equal(tracker.snapshot().package.status, 'error');
+  tracker.start('package');
+  assert.equal(tracker.snapshot().package.error, undefined);
+  tracker.finish('package', { detail: { files: 1 } });
+  assert.equal(tracker.snapshot().package.status, 'done');
+  assert.equal(tracker.snapshot().package.error, undefined);
+});
+
 test('render: short timeline stays within 180 seconds and maps source times into the intro/content/outro timeline', async () => {
   const { buildShortTimeline } = await import('../lib/render.mjs');
   const brand = loadBrandProfile();

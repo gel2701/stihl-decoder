@@ -14,24 +14,29 @@ export function createPhaseTracker(phases = {}) {
   return {
     start(phase, meta = {}) {
       startedAt.set(phase, Date.now());
-      phases[phase] = {
+      const next = {
         ...(phases[phase] || {}),
         ...meta,
         status: 'running',
         started_at: nowIso()
       };
+      delete next.error;
+      phases[phase] = next;
       return phases[phase];
     },
     finish(phase, meta = {}) {
       const start = startedAt.get(phase) ?? Date.now();
       const seconds = round((Date.now() - start) / 1000, 1);
-      phases[phase] = {
+      const next = {
         ...(phases[phase] || {}),
         ...meta,
         status: 'done',
         seconds,
         finished_at: nowIso()
       };
+      // A successful retry must not keep the error text of an earlier failed run.
+      delete next.error;
+      phases[phase] = next;
       startedAt.delete(phase);
       return phases[phase];
     },
@@ -48,7 +53,9 @@ export function createPhaseTracker(phases = {}) {
       return phases[phase];
     },
     record(phase, seconds, meta = {}) {
-      phases[phase] = { ...(phases[phase] || {}), ...meta, status: 'done', seconds: round(Number(seconds) || 0, 1), finished_at: nowIso() };
+      const next = { ...(phases[phase] || {}), ...meta, status: 'done', seconds: round(Number(seconds) || 0, 1), finished_at: nowIso() };
+      delete next.error;
+      phases[phase] = next;
       return phases[phase];
     },
     snapshot() {
